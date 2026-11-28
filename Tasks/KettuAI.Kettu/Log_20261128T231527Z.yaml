@@ -1,0 +1,39 @@
+Version: 0.1.36
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.1.36/Kettu-0.1.36-x64-setup.exe
+- Architecture: arm64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.1.36/Kettu-0.1.36-arm64-setup.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Adds multi-repository projects and task-folder worktrees, introduces in-session Generative Interactive UI (GenUI) and an in-app release notes modal, hardens remote-access trust boundaries with 6-digit link pairing verification codes, fixes delayed push replay when stepping away from the host, and ships broad Bots, agent-host, and desktop UI improvements.
+    What changed
+    - Multi-repository projects and task-folder worktrees: discovers nested repositories automatically, adds multi-repo management in Edit project, multi-root Files and Terminal folder pickers, per-repo session folder grants with turn undo, and task-folder worktrees for multi-repo sessions. (#3139, #3148, #3150, #3151)
+    - In-session Generative Interactive UI (GenUI): renders structured interactive cards inside sessions and adds Tier-2 sandboxed HTML micro-apps with one-click promotion to Artifacts. (#3142, #3143, #2703)
+    - In-app release notes modal: opens update highlights and full release notes directly inside Kettu with category filtering and version copy instead of jumping to an external browser. (#3147, #3062)
+    - Bots workbench refresh and access scope hardening: redesigns the Bots workbench shell, minimalist composer, and workspace files; keeps Bots creation accessible in the sidebar and Cmd+K; enforces Bot target whitelists, safe local defaults, and remote scope sync; keeps archived Bot main history accessible; injects Bot main context via hidden system instructions so user message bubbles stay clean; and persists botId changes in Routines.update. (#3141, #3133, #3129, #3109, #3123, #3154, #3112, #3116, #3119, thanks @xiaolfeng)
+    - Remote access hardening and link pairing verification: restricts sensitive remote settings, device pairing, reset, and own-relay changes to the host (paired devices can only remove themselves), adds a 6-digit out-of-band verification code to link/QR pairing, caps direct-port sockets per source, and gates the cleartext LAN HTTP web client behind a default-off setting (kettu direct web on|off). (#3144, #3145, #3100)
+    - Timely push notifications when stepping away: stops replaying hours-old unseen turn completions when transitioning to away (bounded to a 5-minute handoff window), clears pending notices on archive/delete or new turns, preserves event timestamps, and bounds APNs alert TTL by event kind. (#3153, #3099, thanks @Ariember)
+    - Artifact comment draft deletion: tracks per-message sent state for Artifact comment threads so unsent user drafts can be deleted individually without affecting sent history. (#3146, #3057, thanks @xiaolfeng)
+    - Session cards, composer, and markdown polish: refines frameless session outputs and unifies interactive cards to a clean neutral surface, collapses Context popover details behind a Details toggle by default, improves CJK word segmentation on word motion, and improves wide Markdown table layout. (#3138, #3140, #3127, #3114, #3111, #3070, #3060, thanks @isleep-59)
+    - Agent host, harnesses, and memory fixes: applies mid-turn Full access upgrades immediately to running turns and subagents, prevents rewind deadlocks on failed turns and forked sessions, calibrates Antigravity context breakdown against real API input tokens, preserves and populates update status for all harnesses across restarts, and adds a query argument to list_memories. (#3110, #3122, #3131, #3130, #3125, #3124, #3095, #3118, #3128, #3126, thanks @4xian, @TinyTigerPan)
+    - Desktop UI, browser, terminal, and Linux fixes: keeps hover previews inside the session column without thaw black flash, flips and clamps dropdown flyout submenus within viewport bounds, prevents Edit project input overflow, restores URL schemes when copying from the browser address bar, handles cloud-off/pending sign-in states in Community, patches xterm WebGL font shorthand, ships multi-size Linux hicolor icons with padded tray PNGs, and opens the main window on Linux tray icon click. (#3120, #3117, #3105, #3104, #3103, #3101, #3115, #3107, #3106, #3073, #3061, #3067, #3097, #3081, #3082, #3083, thanks @xiaolfeng, @Ariember, @uzxz, @matrixc7)
+    中文
+    - 多仓库项目与任务目录 Worktree：支持自动发现嵌套 Git 仓库、在「编辑项目」中管理多仓库、多根文件树与终端文件夹选择、会话按项目目录授权（逐仓库查看更改与回合撤销）以及多仓库任务目录 worktree。(#3139, #3148, #3150, #3151)
+    - 会话内生成式交互 UI（GenUI）：上线会话内结构化交互卡片，并支持 Tier-2 沙箱化 HTML 微应用及一键提升为 Artifact。(#3142, #3143, #2703)
+    - 客户端内更新内容模态框：更新提醒与设置 › 关于改为在客户端内直接阅读更新日志，支持分类筛选与一键复制版本信息，无需跳转外部浏览器。(#3147, #3062)
+    - Bots 工作台重设计与作用域加固：全新 Bots 工作台外壳、极简输入框与工作区文件视图，侧边栏与 Cmd+K 常驻新建入口；强化 Bot 目标白名单、本地安全默认策略与远程同步；保留已归档 Bot 主历史记录；改由隐藏系统通道注入 Bot 主对话上下文，修复用户气泡暴露 <kettu-bot-context> 问题，并修复 Routines.update 持久化 botId。(#3141, #3133, #3129, #3109, #3123, #3154, #3112, #3116, #3119，感谢 @xiaolfeng)
+    - 远程访问安全加固与配对核对码：将敏感远程设置、添加/重置设备及自建中继变更收口至主机本机操作（已配对设备仅支持移除自身）；为链接/二维码配对新增 6 位带外核对码；限制单源直连 socket 上限，并默认关闭局域网明文 HTTP 网页端（可通过 kettu direct web on|off 开关）。(#3144, #3145, #3100)
+    - 修复离开电脑时的历史通知延迟补发：离开电脑仅补发 5 分钟交接窗口内的未读回合完成通知（仍在等待的权限审批不受限制），归档/删除会话或开启新回合时自动清理残留通知，保留真实发生时间并按事件类型收紧 APNs 有效期。(#3153, #3099，感谢 @Ariember)
+    - Artifact 评论未发草稿逐条删除：按消息级持久化 Artifact 评论发送状态，支持单独删除尚未发送的用户评论草稿。(#3146, #3057，感谢 @xiaolfeng)
+    - 会话卡片、输入框与 Markdown 体验优化：统一无框会话输出与纯中性交互卡片风格，Context 浮层默认折叠详情，优化中文词边界移动光标与宽 Markdown 表格排版。(#3138, #3140, #3127, #3114, #3111, #3070, #3060，感谢 @isleep-59)
+    - Agent Host、Harness 与记忆修复：运行中会话与子代理升级 Full access 即时生效，修复失败回合与分叉会话的 rewind 死锁，按真实 API input token 校准 Antigravity 上下文占用，重启后保留并刷新全部 Harness 更新状态，为 list_memories 新增 query 检索参数。(#3110, #3122, #3131, #3130, #3125, #3124, #3095, #3118, #3128, #3126，感谢 @4xian、@TinyTigerPan)
+    - 桌面界面、内置浏览器、终端与 Linux 修复：修复悬停预览越界与解冻黑闪、二级下拉菜单贴边翻转防裁切、「编辑项目」输入栏溢出、浏览器地址栏复制丢失协议头、Community 离线/登录中状态处理、xterm WebGL 字体兼容，以及 Linux 多尺寸图标与托盘点击唤起主窗。(#3120, #3117, #3105, #3104, #3103, #3101, #3115, #3107, #3106, #3073, #3061, #3067, #3097, #3081, #3082, #3083，感谢 @xiaolfeng、@Ariember、@uzxz、@matrixc7)
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/KettuAI/Kettu/releases/tag/v0.1.36
+ReleaseTime: 2026-11-28T22:48:09.0000000Z
