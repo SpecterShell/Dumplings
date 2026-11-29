@@ -1,9 +1,14 @@
-$Object1 = Invoke-WebRequest -Uri 'https://kiro.dev/downloads/'
+$Object1 = Use-PlaywrightPage -Stealth -Headless {
+  param($Page)
+  # The server renders a macOS fallback first, so wait for the client-side switch to the Windows downloads
+  $null = Open-PlaywrightPage -Page $Page -Uri 'https://kiro.dev/downloads/' -WaitUntil 'NetworkIdle'
+  Read-PlaywrightPageContent -Page $Page
+} | Get-EmbeddedLinks
 
 # Installer
 $this.CurrentState.Installer += [ordered]@{
   Architecture = 'x64'
-  InstallerUrl = $Object1.Links.Where({ try { $_.href.EndsWith('.exe') -and $_.href.Contains('x64') } catch {} }, 'First')[0].href
+  InstallerUrl = $Object1.Where({ try { $_.href.EndsWith('.exe') -and $_.href.Contains('x64') } catch {} }, 'First')[0].href
 }
 
 # Version
