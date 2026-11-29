@@ -1,18 +1,13 @@
-$Object1 = Use-PlaywrightPage -Stealth -Headless {
-  param($Page)
-  # The server renders a macOS fallback first, so wait for the client-side switch to the Windows downloads
-  $null = Open-PlaywrightPage -Page $Page -Uri 'https://kiro.dev/downloads/' -WaitUntil 'NetworkIdle'
-  Read-PlaywrightPageContent -Page $Page
-} | Get-EmbeddedLinks
+$Object1 = Invoke-RestMethod -Uri 'https://prod.download.desktop.kiro.dev/stable/metadata-win32-x64-user-stable.json'
 
 # Installer
 $this.CurrentState.Installer += [ordered]@{
   Architecture = 'x64'
-  InstallerUrl = $Object1.Where({ try { $_.href.EndsWith('.exe') -and $_.href.Contains('x64') } catch {} }, 'First')[0].href
+  InstallerUrl = @($Object1.releases).Where({ $_.version -eq $Object1.currentRelease }, 'First')[0].updateTo.url
 }
 
 # Version
-$this.CurrentState.Version = [regex]::Match($this.CurrentState.Installer[0].InstallerUrl, '(\d+(?:\.\d+)+)').Groups[1].Value
+$this.CurrentState.Version = $Object1.currentRelease
 
 switch -Regex ($this.Check()) {
   'New|Changed|Updated' {
