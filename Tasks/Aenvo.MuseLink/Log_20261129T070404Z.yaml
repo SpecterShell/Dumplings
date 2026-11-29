@@ -1,0 +1,93 @@
+Version: 0.3.4
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/Aenvo/MuseLink/releases/download/v0.3.4/MuseLink-0.3.4-windows-x64-setup.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Aenvo/MuseLink/releases/tag/v0.3.4
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Aenvo/MuseLink/releases/tag/v0.3.4
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    新增功能
+    - macOS Spotlight 快速文件搜索与自动回退（#17，感谢 @Acrabxie）：macOS 现优先通过系统 Spotlight（/usr/bin/mdfind）在已授权目录内快速检索文件，对 Spotlight 未索引或超出候选上限的目录自动回退内置目录遍历索引。
+      - 新增 core/spotlight.rs 并在 search.rs、access_runtime.rs 接入 search_spotlight（游标前缀 sp-）：并发读取输出避免管道阻塞、支持请求取消与超时终止、转义引号与通配符、按 OsStr 零损解析路径并在大小写敏感卷上保留精确文件名去重；未命中结果时对根目录执行轻量样本覆盖探测并缓存，防止未索引目录静默返回空结果。
+      - 设置页在 macOS 下将就绪状态展示为「Spotlight 索引已就绪」（同步中 / 英 / 日三语），并将 open_tool_setup("everything") 调整为平台提示。
+    - Agent 条件写入前置版本校验：整文件读取与写入接口现在返回基于内容哈希的 edit_version，写入时传入 if_version 可避免同一实例内的并发编辑静默覆盖。
+      - /agent/v1/read 整文件 JSON 响应与 /agent/v1/write 成功响应均返回 sha256-... 格式的 edit_version；写入请求传入 if_version 时通过实例内 file_commits 独占锁校验当前文件内容哈希，不一致或目标缺失时返回 HTTP 412 提示先重读再合并，显式传 null 视作无条件写入，非法格式返回 HTTP 400；已同步更新中 / 英 / 日三语 Muse 接入说明。
+    问题修复与体验优化
+    - Tailscale 诊断信息增强、Unix 路径语义与 macOS CI 覆盖完善（#17，感谢 @Acrabxie）：Tailscale 配置解析与命令错误现在会附带工具路径、输出摘要及多行授权提示（含 Funnel 一次性授权链接），macOS / Linux 允许合法 Unix 文件名并补齐符号链接逃逸测试与 macOS Universal 双架构 CI 检查。
+      - tunnel.rs 的 run_cli 在命令失败时保留最多 3 行非空 stderr（或 stdout 兜底），JSON 解析失败时附带工具路径与截断后的原始输出摘要，同时保留对官方 Tailscale.app 与 Homebrew CLI 的发现并新增 ~/.local/bin 兜底候选。
+      - path_guard.rs 将反斜杠分隔符、盘符/UNC、ADS 冒号、尾部点空格与 Windows 保留设备名限定为 Windows 专属检查，并在 api.rs 为 macOS / Linux 启用无提权 symlink_escape 逃逸回归测试；build.rs 补充监听 icons/icon.icns，CI（.github/workflows/windows.yml）的 macOS 任务同步增加 aarch64-apple-darwin 与 x86_64-apple-darwin 目标校验。
+    - 连接断网持续退避恢复与 Cloudflare 边缘就绪诊断：临时网络故障不再在重试 5 次后永久停摆，端口或映射冲突支持处理后一键「立即重试」，Cloudflare 命名隧道可真实反映边缘连接状态与错误类别。
+      - 移除 supervisor 的 5 次重试硬上限，按 15s → 30s → 60s → 120s 退避持续恢复，并区分配置/端口冲突（Health::Conflict 暂停自动重试）与临时故障；toggle(true) 在维护或退出阶段返回明确提示。
+      - 托管的 cloudflared 显式启用 --loglevel info --metrics 127.0.0.1:0，启动后给予短暂就绪等待并探测本地 /ready（readyConnections > 0），仅保留脱敏后的 DNS / 边缘 / 本地回源错误分类与时间戳，且在异常退出自动重启期间保留最近一次诊断直至边缘恢复就绪；连接页新增统一风格的进程、边缘连接、本机验证时间与「立即重试」状态区。
+    - 独立轻量鉴权健康探测：本机归属探测与入口连接验证改为使用固定体积的鉴权健康接口，不再因授权目录数量庞大而触发响应大小上限误判。
+      - 新增 GET /agent/v1/health（返回 {"ok": true, "version": "1"}）以及旧版 GET /api/health?compact=1，并同步接入 probe_owned_agent_api、probe_owned_api 与 test_public_connection（仍纳入审计且不计入文件活动统计）。
+    - 跨平台首次指引、主机名建议与命令执行平台门禁：macOS / Linux 上可自动建议主机名并打开对应系统的 Tailscale 帮助文档，同时仅在 Windows 且具备可读写授权范围时向 Muse 公布命令执行能力。
+      - suggested_device_name 在 Unix 平台通过 libc::gethostname 获取建议设备名，open_tool_setup 补齐 Linux Tailscale 下载与安装文档入口，首次指引改为按系统与连接方式（Funnel / Serve / Cloudflare）展示准确说明。
+      - 新增 ExecRuntime::available 与快照 exec_supported / exec_available 字段（与用户开关偏好 exec_enabled 清晰分离），GET /agent/v1/roots 新增 exec 布尔字段，非 Windows 启动时自动关闭旧残留偏好并拒绝开启命令执行。
+    - 大小写敏感卷目录按文件系统对象去重：选择授权文件夹时按实际目录对象标识去重，不再按路径小写字符串合并，大小写敏感卷上的 Project 与 project 可独立授权。
+      - 在 core/handle 中提供瞬态 (volume, object) 目录对象标识比对，供 pick_directory 保留重复选择时的既有路径拼写并在 AccessRuntime::validate 拦截重复指向同一目录的别名（不变更配置文件版本）。
+    - 修复启动时自动检查更新被提前取消导致无法弹出新版本通知的问题：全平台（macOS / Windows / Linux）打开应用后现在会稳定自动检查新版本并第一时间提示，长期驻留托盘或从休眠/断网恢复后也会按冷却周期自动复查。
+      - 修复前端 useUpdater 依赖整份 snapshot 对象并在 4 秒定时器触发前提前置位 autoChecked 的竞态缺陷（此前启动阶段 bridge-snapshot 推送或 1.5s 索引轮询会触发 cleanup 取消定时器，导致首次自动检查永久失效）。
+      - 抽离纯调度模块 updater-schedule.ts 接入窗口可见性、冷却周期（成功后 6 小时、静默失败后 10 分钟）、网络 online 恢复补查与焦点恢复检查；窗口隐藏到托盘时不运行后台定时器，静默复查失败不再擦除已发现的新版本状态，且静默检查在途时点击「检查更新」会复用同一请求并升级为手动反馈。
+      - 在顶部导航栏「关于」页签新增新版本指示圆点，与右下角更新浮窗互补；同时在后端 updater.rs 补齐非 200 状态码、读取中断与清单解析失败的运行日志，并为开发模式本地回环 Mock 增加跨平台 auto_update_check_enabled 验收开关（正式构建编译期恒定关闭）。
+    安全与稳定性加固
+    - 命令执行授权收紧与启动前重校验（#18）：保存并收紧文件授权后，失去授权项目的待审批请求、会话免打扰与运行中命令（含子进程树）会立即停止，其他仍获授权的项目不受影响。
+      - 在 AccessRuntime::save_and_reconcile 写锁内同步调用 ExecRuntime::reconcile_access，按目录范围精准撤销失权会话、拒绝待审批并取消运行中作业；并在 run_process 真正拉起子进程前持有 legacy_requests 读锁再次校验工作区授权，消除审批通过到进程启动之间的竞态窗口；同步收紧敏感写保护目录对 Operation::Write 权限的校验。
+    - Linux / macOS 凭证目录与令牌文件权限加固（#18）：Unix 平台上 ~/.muse-bridge 专用目录（0700）与令牌文件（0600）默认仅允许当前用户访问，旧版本升级后加载时自动收紧权限且保持令牌不变。
+      - 新增 core/token/private.rs，通过 O_DIRECTORY | O_NOFOLLOW、openat / renameat 句柄相对操作与 nlink == 1 / UID 校验拒绝符号链接、硬链接和跨用户凭证文件；macOS 侧在存在扩展 ACL 时自动清理并兼容不支持 ACL 的文件系统；load_agent_token 在读取或校验失败时显式阻断启动，避免静默回退旧版迁移。
+    - 保留手动及外部修改的 Tailscale Serve / Funnel 映射（#18）：复用已有手动映射时，暂停或退出连接仅停止本地文件服务并保留手动映射，不再误删用户原有配置。
+      - 将隧道归属模型拆分为 Borrowed 与 Created(mapping) 并升级持久化文件至 tunnel-owner-v2.json（旧版 tunnel-owner.json 不再作为自动清理依据）；stop() 仅在确认端口映射与本次创建快照一致时执行 off，若映射为借用或已被外部修改则完整保留并向界面反馈对应提示。
+    - 旧版 /api/write 强制要求显式传入字符串 content（#18）：缺少 content 字段的旧版写入请求将返回 HTTP 400 并保留原文件，避免异常客户端意外将已有文件清空为 0 字节（写入空文件需显式传入 "content": ""）。
+    - 发布工作流锁定已核验标签提交（#18）：标签推送与手动触发的 Release 流程均先核验标签、三份清单版本与多语言日志，再固定从同一提交构建三平台资产、更新清单与发布说明，并在创建 Draft Release 前复核远端标签未漂移。
+      - 新增 muse-connector/scripts/resolve-release-source.ps1 与回归测试 muse-connector/tests/release_source.py；generate-release-notes.ps1 将发布正文文档链接固定到对应提交 SHA，CI（.github/workflows/windows.yml）同步补齐 Linux / macOS Rust 测试与发布源解析测试。
+    完整变更见 CHANGELOG.md，使用说明见 中文使用指南。
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Added
+    - macOS Spotlight fast file search with automatic fallback (#17 by @Acrabxie): macOS now queries system Spotlight (/usr/bin/mdfind) scoped to authorized folders first and falls back automatically to the built-in directory-walk index for unindexed directories or oversized candidate sets.
+      - Added core/spotlight.rs wired into search.rs and access_runtime.rs (search_spotlight, sp- cursors) with concurrent stdout draining (preventing pipe deadlocks), cancellation and timeout handling, quote/wildcard escaping, lossless OsStr path decoding, case-preserving deduplication on case-sensitive volumes, and cached per-root sample coverage probes so unindexed folders never return false empty results.
+      - Updated Settings → Data to display Spotlight index ready on macOS across all three locales, and returned platform-specific guidance when open_tool_setup("everything") is invoked off Windows.
+    - Content-version preconditions for Agent writes: Whole-file JSON reads and writes now return a content-hash edit_version, and passing if_version on writes prevents concurrent edits within the same MuseLink instance from silently overwriting each other.
+      - Both /agent/v1/read (whole-file JSON) and /agent/v1/write now return edit_version (sha256-...); conditional writes acquire an exclusive file_commits lock to verify the live file digest (case-insensitive hex), returning HTTP 412 on mismatch or missing file so callers can reread and merge, treating null as unconditional and malformed values as HTTP 400; updated Muse setup instructions across all three locales.
+    Fixes & Improvements
+    - Richer Tailscale diagnostics, Unix filename semantics, and macOS CI coverage (#17 by @Acrabxie): Tailscale CLI and JSON parse errors now surface the binary path, output excerpt, and multiline messages (including Funnel one-time authorization links), Unix hosts accept valid filenames while running symlink escape tests, and CI validates both macOS Universal targets.
+      - Updated tunnel.rs to keep up to three non-empty error lines from stderr (falling back to stdout) and include the executable path and truncated output on JSON parse failures, while preserving discovery of official Tailscale.app and Homebrew CLIs and adding ~/.local/bin as a Unix fallback.
+      - Scoped Windows-only path rules (backslash separators, drive/UNC prefixes, ADS colons, trailing dots/spaces, and reserved device names) in path_guard.rs to Windows, enabled unconditional Unix symlink_escape tests in api.rs, watched icons/icon.icns in build.rs, and added aarch64-apple-darwin and x86_64-apple-darwin cargo check steps to the macOS CI job.
+    - Continuous connection recovery and Cloudflare edge readiness diagnostics: Transient outages now keep retrying with bounded backoff instead of giving up after five attempts, port/mapping conflicts expose a one-click Retry now control, and Cloudflare named tunnels verify actual edge readiness with sanitized error categories.
+      - Removed the 5-retry hard cap in the supervisor in favor of bounded 15s → 30s → 60s → 120s backoff, separating configuration/port conflicts (Health::Conflict pauses auto-retry) from transient failures, and rejecting toggle(true) during maintenance or exit.
+      - Managed cloudflared now runs with explicit --loglevel info --metrics 127.0.0.1:0, waits briefly on startup before probing local /ready (readyConnections > 0), retains only categorized DNS/edge/origin diagnostics with timestamps (no raw tool output in logs), preserves the last crash diagnostic across auto-restarts until edge readiness recovers, and renders process state, edge readiness, local endpoint probe timestamp, and Retry now cleanly on the Connection page.
+    - Compact authenticated health probes: Local ownership checks and endpoint tests now use constant-size authenticated health endpoints so authorizing hundreds of folders never exceeds health response limits.
+      - Added GET /agent/v1/health ({"ok": true, "version": "1"}) and legacy GET /api/health?compact=1, wired into probe_owned_agent_api, probe_owned_api, and test_public_connection while keeping health checks audited and excluded from file activity counters.
+    - Cross-platform setup guidance, hostname suggestions, and command availability gating: macOS and Linux now suggest the host name automatically and open OS-specific Tailscale help links, while command execution is advertised only on Windows when enabled with a readable and writable scope.
+      - Implemented Unix suggested_device_name via libc::gethostname, added Linux Tailscale download/install links in open_tool_setup, and replaced Windows-only setup wording with provider-specific guidance for Funnel, Serve, and Cloudflare.
+      - Added ExecRuntime::available and separate exec_supported / exec_available snapshot fields (distinct from the user toggle exec_enabled), included exec in GET /agent/v1/roots, and clamped stale preferences while rejecting set_exec_enabled(true) on non-Windows hosts.
+    - Filesystem-identity folder deduplication on case-sensitive volumes: Folder selection now deduplicates by actual directory identity instead of lowercased path strings, allowing Project and project on case-sensitive volumes to be granted independently.
+      - Added transient (volume, object) directory identity checks in core/handle used by pick_directory to preserve existing spellings on re-selection and by AccessRuntime::validate to reject duplicate directory aliases without changing config schema versions.
+    - Fixed startup auto-update checks being cancelled before running: Opening MuseLink on macOS, Windows, or Linux now reliably checks for new releases and shows the update notice automatically, and long-running tray sessions also re-check on a cooldown after waking or coming back online.
+      - Fixed a useUpdater race where autoChecked was set before the 4-second timer fired while the effect depended on the full snapshot object—initial bridge-snapshot pushes or 1.5s index polling triggered cleanup, clearing the timer and permanently skipping startup checks.
+      - Extracted pure scheduling helpers (updater-schedule.ts) wired to window visibility, cooldowns (6 hours after success, 10 minutes after silent failure), online retry, and focus wake checks; no timers run while hidden in the tray, silent failures never wipe an already-detected update, and clicking Check for updates during an in-flight silent check reuses and upgrades the request.
+      - Added a subtle update indicator dot on the About tab alongside the floating notice, logged non-200 HTTP statuses, read interruptions, and manifest parse errors in updater.rs, and exposed a debug-only auto_update_check_enabled flag for cross-platform loopback mock QA (compiled out in release builds).
+    Security & Stability
+    - Revalidate command execution grants on access changes and process launch (#18): Saving tighter file permissions now immediately stops running commands (including child process trees) and revokes approvals and session grants for projects that lose access, while other authorized projects keep running.
+      - Wired AccessRuntime::save_and_reconcile to invoke ExecRuntime::reconcile_access under the policy write lock and hold the legacy_requests read lock through native process spawn in run_process to close the approval-to-launch race window; tightened Operation::Write checks for sensitive write-protected workspaces as well.
+    - Hardened Unix credential directory and token file permissions (#18): On Linux and macOS, the private ~/.muse-bridge directory (0700) and token files (0600) now enforce owner-only permissions, tightening migrated installations on load without changing token values.
+      - Added core/token/private.rs using O_DIRECTORY | O_NOFOLLOW, fd-relative openat/renameat, and UID/nlink == 1 checks to reject symlinks, hardlinks, and foreign-owned credentials; clears extended ACLs on macOS when present while tolerating volumes without ACL support, and fails closed on unreadable agent-token files instead of silently triggering legacy migration.
+    - Preserve manual and externally modified Tailscale Serve / Funnel mappings (#18): Borrowing an existing manual Tailscale mapping now stops only the local API when pausing or quitting and preserves manual or externally modified forwarding rules.
+      - Separated Borrowed vs Created(mapping) tunnel ownership persisted in tunnel-owner-v2.json (ignoring legacy tunnel-owner.json records for auto-cleanup); stop() runs off only when the live port mapping still matches the exact snapshot created by MuseLink, and surfaces clear status messages when mappings are preserved.
+    - Require explicit string content on legacy /api/write (#18): Legacy write requests omitting content now return HTTP 400 and leave the existing file untouched instead of silently truncating it to 0 bytes (send "content": "" to write an empty file).
+    - Pin release builds and draft metadata to the verified tag commit (#18): Both tag-push and manual Release workflow runs verify the tag, all three package manifests, and multilingual changelogs before building all platform assets, updater manifests, and release notes from that exact commit.
+      - Added muse-connector/scripts/resolve-release-source.ps1 and its regression test muse-connector/tests/release_source.py, pinned release note blob links in generate-release-notes.ps1 to the verified commit SHA, and expanded CI (.github/workflows/windows.yml) with Linux / macOS Rust test jobs and the release resolver test.
+    ⚠️ Important note for macOS first launch: macOS packages are ad-hoc signed and not notarized with an Apple Developer ID. On first launch:
+    1. Try opening MuseLink.app once, then open System Settings → Privacy & Security → Security and click Open Anyway.
+    2. If macOS Sequoia (15+) still reports that the app "is damaged and can't be opened", run once in Terminal:
+       xattr -dr com.apple.quarantine /Applications/MuseLink.app
+    See CHANGELOG.en.md and the English quick start.
+ReleaseTime: 2026-11-29T06:12:14.0000000Z
