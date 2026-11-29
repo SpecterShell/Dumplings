@@ -1,0 +1,504 @@
+Version: 19.3.0
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/can1357/oh-my-pi/releases/download/v19.3.0/omp-windows-x64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    @oh-my-pi/pi-agent-core
+    Added
+    - Added Agent.inheritToolDescriptions() and Agent.normalizedTools() so forked agents can reuse their parent’s prompt cache when tool descriptions differ only in wording.
+    - Added CompactionSettings.summaryMaxTokens to control the output token budget for regular compaction summaries. Compaction preserves history that fits alongside the previous summary and the requested output budget (#18688).
+    Changed
+    - Capped the default reserve-based compaction threshold at 690,000 tokens for large context windows. Explicit percentage and fixed thresholds, as well as baseWindowTokens overrides, remain uncapped.
+    Fixed
+    - Turn-end hooks can now identify calls that did not name a tool through AgentTurnEndContext.unresolvedToolCallIds (#10876).
+    - generateHandoffFromContext now sets an output limit so handoffs cannot stream indefinitely on servers without their own limit. Handoffs that reach the limit without finishing report an incomplete-output error (#18031).
+    - Reduced authentication-gateway request sizes by excluding internal host state from tool definitions.
+    - OpenTelemetry chat spans now report the model that actually served the response.
+    - Fixed shake recovery increasing context size by replacing tool results that were smaller than the replacement text (#7204).
+    - Fixed context token counts used by the status line and compaction to include $ Python output, @file mentions, and terminal images from ! commands, while excluding !! output that is not sent to the model (#20834 by @sjawhar).
+    - Fixed token counting failing on stored custom messages whose content is neither text nor content blocks (#20834 by @sjawhar).
+    - Compaction now stops in-flight summary requests and avoids sending new ones after cancellation or failure, including during split-turn compaction (#20713 by @sjawhar, #20887 by @sjawhar).
+    @oh-my-pi/pi-ai
+    Breaking Changes
+    - Removed KnownProvider and OAuthProvider. Use Provider and OAuthProviderId, respectively; provider IDs are plain strings.
+    - Rename OpenAI promptCache.breakpoint from latest-stable-message to message-boundaries in your configuration. Explicit caching now marks the leading instructions, each user message, and each consecutive group of tool outputs so later requests can reuse cached prefixes. Nested gateway cache markers are rejected (#12880 by @ZenAlexa).
+    - Import the SPEECH_FORMATS value from @oh-my-pi/pi-catalog/types. The SpeechFormat type is still exported by this package (#19183 by @Xytronix).
+    Added
+    - Added encryption at rest for SQLite credentials, backed by the OS credential vault. Set encrypt: true on SqliteAuthCredentialStore.open() or .unlock() to enable it, or encrypt: false to decrypt existing credentials and stop using the vault. The "auto" mode preserves an existing store’s mode and encrypts a new store only if the vault is available without prompting. Local agent.db uses "auto" unless overridden by auth.encrypt or OMP_AUTH_ENCRYPT. macOS builds without a Team ID signature do not access the vault.
+    - omp usage now reports Venice USD and DIEM balances, available bundled credits, and the DIEM epoch reset with a regular API key (#20701 by @dagurval).
+    - Added xAI speech-to-text transcription (xai-stt), including through the authentication gateway (#19184 by @Xytronix).
+    - Mock provider responses can set upstreamModel to report a serving model different from the one requested (#20466 by @byhow).
+    - Devin models now support the priority service tier for faster inference at the corresponding priority price.
+    - synthesizeSpeech uses the model’s configured voice when none is requested. Use speechModelSupportsFormat to check which audio formats a model supports via Model.speechFormats (#19183 by @Xytronix).
+    - Added kimi-code-global support for streaming and quota reporting through Kimi Code’s global region (#15889 by @z80dev, #20509 by @digi4care).
+    - Added the onDiscardedAttempt stream callback to track attempts discarded during safe retries that may still incur charges. Attempts with neither token usage nor charges are omitted (#20667, #20806 by @wapenshaw).
+    - Factory Droid now supports xhigh thinking on Gemini models that offer it, such as Gemini 4 Neon (#19841).
+    - Set PI_ANTHROPIC_OAUTH_CALLBACK_PORT to override the Anthropic OAuth callback port. The default is 54545; use 0 to select a free port automatically (#14135).
+    - Added the sign-out provider hook and OAuthApi.signOut. Removing a login now runs the provider’s hook to clear secrets stored outside the credential store and revoke the OAuth grant.
+    Changed
+    - GitHub Copilot now distinguishes AI-credit billing from premium-request billing. Claude and GPT replies record server-reported AI-credit charges and their token-type breakdown in usage.aiu, or set usage.aiuMissing when no charge was reported. AI-credit accounts show “AI Credits” in quota reports and omit usage.premiumRequests estimates; request-billed accounts retain their existing reporting, and accounts with unknown billing still retain the estimate (#20667, #20806 by @wapenshaw, #20807 by @wapenshaw).
+    - GitHub Copilot’s gpt-6.2-sol now defaults to detailed reasoning summaries to avoid blank summaries. Explicit settings still take precedence (#20804 by @wapenshaw).
+    - xAI text-to-speech now supports configurable playback speed, PCM output, and inputs up to 60,000 characters.
+    - The tool-call loop guard now catches repeated calls that differ only in numeric arguments when the assistant repeats its text, without interrupting pagination or work across distinct file paths (#13426 by @nick-maderight).
+    Fixed
+    - Codex accounts with only a weekly quota are no longer deprioritized by the 85% short-window usage guard (#20958).
+    - Codex now fires after_provider_response for extensions, providing SSE response metadata and one upgrade notification per WebSocket connection (#20952).
+    - OpenAI Responses retries after an empty completion keep their original provider session without restoring it for subsequent turns after a model switch (#20858 by @JustasMasiulis).
+    - Fixed DeepSeek requests failing after a tool result quoted reserved chat-template tokens (#20832 by @dany-on-demand).
+    - Usage checks no longer send private gateway credentials to a built-in provider’s public quota service.
+    - Authentication-gateway (pi-native) requests no longer send unsupported options, including providerOptions, cwd, and fallback-credit replay bodies.
+    - Speech synthesis now raises ProviderHttpError if a successful HTTP response contains JSON instead of audio, using the reported error status or 502 if none is provided (#19183 by @Xytronix).
+    - omp usage now reports Kimi Code plan limits for API-key-only logins, including global-region keys (#12405 by @evanmaranzano, #20509 by @digi4care).
+    - Signing back in to an MCP OAuth server now clears the disabled credential left by a failed refresh (#20627).
+    - Fixed GitHub Copilot Claude replies being replaced by a cached-data-not-found placeholder (#20678).
+    - /session pin now preserves the selected account even when automatic account selection is already in progress (#20634, #20638 by @roboomp).
+    - OpenAI Responses and Codex now record provider-reported input_transformations on the message (#19721).
+    - Vertex AI API-key requests now honor GOOGLE_CLOUD_PROJECT, allowing access to models published only in the global location (#18827).
+    - Fixed OAuth login on Android and Termux when the app cannot enumerate network interfaces (#16127).
+    - Anthropic streaming rate limits now report HTTP 429 even after text has started streaming. Overload errors before output report 529 (#20835 by @sjawhar).
+    - The tool-call loop guard now stops repeated turns that call only nonexistent tools, even when the tool names or arguments vary (#10876).
+    - OpenCode Zen free models now show an explanation and point to /model instead of rejecting and disabling stored keys. Those keys remain usable for paid models (#12306).
+    - Fixed Anthropic rejecting follow-up requests after an interrupted Claude turn replayed unsigned reasoning as plain text (#19740).
+    - Authentication-gateway requests now honor configured Authorization headers regardless of capitalization and fall back to the API key if the header is empty or absent (#20472 by @enieuwy).
+    - Inference requests canceled while their bodies are being prepared are no longer sent.
+    - Reasoning-loop detection now handles Chinese, Japanese, Thai, and other unspaced writing systems without mistaking recurring English terms for loops (#20096).
+    - Claude usage reports now label premium Team seats “Team 5x” rather than “Max 5x.”
+    - OpenCode Go usage limits remain visible when using first-party models such as Gemini and Jev.
+    - Devin sessions now switch to another stored login when the active login has exhausted its weekly quota and has no on-demand balance, instead of continuing to fail requests (#20524 by @will-bogusz).
+    Removed
+    - Removed the paused Google Antigravity provider (google-antigravity) and the Gemini CLI Cloud Code Assist transport (google-gemini-cli). Gemini remains available through a Gemini API key or Vertex AI.
+    @oh-my-pi/pi-catalog
+    Breaking Changes
+    - Provider IDs are now plain strings. Removed KnownProvider and the generated compat/auth-ids and compat/provider-ids modules, including AuthProviderId and LoginProviderId.
+    - Moonshot Open Platform now accepts only MOONSHOT_API_KEY. Move Moonshot keys stored in KIMI_API_KEY to MOONSHOT_API_KEY; KIMI_API_KEY now resolves to Kimi Code for model discovery, requests, and usage checks (#20509 by @digi4care, #12405 by @evanmaranzano, #960 by @tsubus).
+    - Import SPEECH_FORMATS and SpeechFormat from @oh-my-pi/catalog instead of @oh-my-pi/pi-ai. Speech models now expose their default voice through Model.voice and their output audio formats through Model.speechFormats (#19183 by @Xytronix).
+    - Removed unused public compatibility, model-ID, host, and utility exports.
+    Added
+    - Added neutralizeDeepseekSpecialTokens (neutralize-deepseek-special-tokens) to neutralize DeepSeek special tokens, enabled by default for DeepSeek-class models on Chat Completions (#20832 by @dany-on-demand).
+    - Added GitHub Copilot account discovery via discoverGitHubCopilotAccount, which returns the account endpoint and token-based billing mode. The wire/github-copilot API also exposes readCopilotTokenBilling, rememberCopilotTokenBilling, resolveCopilotTokenBilling, and ParsedGitHubCopilotApiKey.tokenBasedBilling (#20807 by @wapenshaw).
+    - Added ArkaneCloud with /login arkanecloud, ARKANECLOUD_API_KEY authentication, and live model and pricing discovery for each API key (#20506 by @Randyopo).
+    - Added SuperGrok speech-to-text through xai-oauth/grok-voice-transcribe-2.0 and the new xai-stt runner API (#19184 by @Xytronix).
+    - Added Refuseless with /login refuseless, REFUSELESS_API_KEY authentication, and live discovery of abliterated and standard open-weight models.
+    - Added reasoningSummaryDefault (reasoning-summary-default) to set the reasoning summary level for Responses requests when callers omit it. GitHub Copilot defaults to detailed for gpt-6.2-sol (#20804 by @wapenshaw).
+    - Added OpenAI’s gpt-transcribe speech-to-text model. It replaces whisper-1, gpt-4o-transcribe, and gpt-4o-mini-transcribe, which OpenAI will shut down on February 26, 2027.
+    - Added eight OpenRouter speech-to-text models: openai/gpt-transcribe, openai/whisper-large-v3-turbo, nvidia/nemotron-3.5-transcribe, elevenlabs/scribe-v2, assemblyai/universal-3-6-pro, deepgram/nova-3, qwen/qwen3-asr-1.7b, and x-ai/grok-stt-2.0.
+    - Added DeepInfra text-to-speech models Qwen/Qwen3-TTS and sesame/csm-1b.
+    - Added provider auth settings connected-name for the signed-in provider label and active-notice for the transcript message shown when a session starts using one of its models.
+    - Added window-ms to hook-based login refresh configuration so access tokens can renew earlier than the default 60 seconds.
+    - Added device-bound to keep logins that require a local key out of the auth broker, and sign-out hook to revoke credentials with the provider when a login is removed.
+    - Added kimi-code-global for the global Kimi Code deployment, with OAuth and KIMI_CODE_GLOBAL_API_KEY authentication. Global OAuth host overrides use KIMI_GLOBAL_OAUTH_HOST or KIMI_GLOBAL_AUTH_HOST, falling back to KIMI_CODE_OAUTH_HOST and KIMI_OAUTH_HOST. The existing kimi-code provider is now labeled Kimi Code (China) (#15889 by @z80dev, #20509 by @digi4care).
+    - Added /login google to save a Google AI Studio Gemini API key for the google provider without setting GEMINI_API_KEY (#3784).
+    - Added the reports-aiu catalog setting for providers that report AI-credit charges. For GitHub Copilot Messages and Responses, replies without a reported charge now count as unknown spend rather than zero (#20667, #20806 by @wapenshaw).
+    - Added Factory Droid’s Gemini 4 Neon (gemini-4-neon, 1,048,576-token context, 1.2× input credit rate) and Gemini 4 Hydrogen (gemini-4-hydrogen, 1,000,000-token context, 0.6× input credit rate) when the corresponding account feature flags are enabled. Both use Google’s list pricing and support low, medium, high, and xhigh thinking, defaulting to high (#19841, #19173).
+    Changed
+    - Large provider catalogs load faster and use less disk space after their next refresh. Existing offline snapshots remain usable.
+    - Seeded models remain available even when provider model exclusions would otherwise hide them.
+    - Dictation now defaults to fluid-speech-pro instead of the local parakeet-tdt-0.6b-v3 model. Added parakeet-tdt-0.6b-v2 as an English dictation option.
+    - Devin now lists lead models directly instead of Fusion lead/sidekick pairings. Use /fast to access the fast lane instead of selecting a separate -fast model.
+    Fixed
+    - Fixed QwenCloud Token Plan (alibaba-token-plan) models deepseek-v4.1-flash and deepseek-v4.1-flash-1017 dropping attached images. Both now accept image input (#20773).
+    - Fixed understated GitHub Copilot -1m cost estimates: missing cache-read prices now use the base model’s rate, with the applicable 2× input multiplier for GPT long-context tiers (#20667, #20803 by @wapenshaw).
+    - Antigravity models are now shown as included with the Google AI plan, can be selected as the cheapest configured vision fallback, and report zero cost in OTLP telemetry.
+    - Fixed first-attempt request failures for Claude Fable 5.1 and later on google-vertex (#20765).
+    - Fixed ClinePass deepseek-v4.1-flash-1017 to offer low, high, and max thinking levels and honor the selected level (#16414, #16417 by @jhste102lab).
+    - Fixed a startup failure for custom providers that load the OpenRouter model roster on the openrouter chat API. typesafe/jev-router is no longer misclassified as a judge model (#15244).
+    @oh-my-pi/pi-coding-agent
+    Breaking Changes
+    - /fast, /ultrafast, and /computer now toggle with no arguments and accept on or off. Check their state with /session info. /fast ultra still enables Ultrafast.
+    - Snapcompact uses one installed font for the whole transcript. If it cannot cover the content, automatic compaction and manual compaction without a specified method try the next configured method; inline content stays text. The silver16-bw layout is now cjk16-bw.
+    - The bash tool and eval sh helper no longer accept cwd. Commands start in the session directory; use cd <path> && … to run them elsewhere.
+    - Use providers.fetch: local in place of native, trafilatura, or lynx.
+    - RPC and SDK logout no longer accept disconnect. Logout revokes the credential when the provider supports revocation.
+    - omp no longer imports other agents’ user configuration automatically. The first launch offers to migrate previously inherited settings to ~/.omp/agent. Project discovery is limited to supported MCP servers, skills, commands, and .claude/CLAUDE.md; Gemini CLI, Copilot, Cursor, Windsurf, VS Code, and Cline configuration discovery was removed.
+    - Use MOONSHOT_API_KEY for Moonshot. KIMI_API_KEY is for mainland Kimi Code; use KIMI_CODE_GLOBAL_API_KEY for global Kimi Code (#20509 by @digi4care, #15889 by @z80dev, #960 by @tsubus, #12405 by @evanmaranzano).
+    - Replace display.hideToolActivity with display.toolActivity, which supports detailed, concise, and hidden (#2785).
+    Added
+    - Startup and recovery: Start with a saved model preset for one run using --preset <name>. Control early composer rendering with --prepaint=on|off|force. Compatible terminals can restore open sessions through OSC 7577 (#20306 by @nick-maderight).
+    - Terminal: Opt in to fullscreen with tui.screen: fullscreen for scrollback search, prompt navigation, and text selection. Press Esc to hide streaming command output without interrupting the turn, or choose “Insert as editable text” when pasting a large block (#17954, #2040, #2103 by @shoucandanghehe, #20766 by @camjac251, #17037).
+    - Display: tui.showLinkUrl can hide the printed URL after a named terminal hyperlink. statusLine.segmentOptions.model controls the provider label, model name or ID, and maximum label length. completion.notify alerts the terminal when a plan is ready for approval (#13162 by @pavel-kalmykov, #20559 by @Xytronix, #7724).
+    - Credentials: Encrypt stored credentials with auth.encrypt or OMP_AUTH_ENCRYPT, using the OS credential vault where available. Manage the master key with omp auth key.
+    - Providers: Added kimi-code-global for accounts outside mainland China, with regional login, API keys, quota reporting, and web search. Copilot AI credits now appear in session status, usage views, RPC statistics, and related scan and retry usage (#15889 by @z80dev, #960 by @tsubus, #12405 by @evanmaranzano, #20509 by @digi4care, #20667, #20806 by @wapenshaw).
+    - Voice: Added xAI transcription, including xai-oauth/grok-voice-transcribe-2.0; local English dictation with local/parakeet-tdt-0.6b-v2; and 17 Codex live voices. Configure speech output formats with models.yml voice and speechFormats, and cloud playback with speech.cloud (#19184 by @Xytronix, #19183 by @Xytronix).
+    - GitLab: The opt-in gitlab tool covers projects, files, issues, merge requests, discussions, search, worktrees, and CI. mr:// resources now expose listings, cached overviews, and diff slices (#20396 by @asuffield).
+    - Annotations and skills: /annotate highlights source, selections, and diffs in ANSI terminals and Tern. Use /skills learned to inspect where learned skills came from and /skills forget <name> to remove one (#20776 by @anatoli-tsinovoy, #2189).
+    - Routing and budgets: Keep image questions on the active model with images.questionRouting: active. Set the compaction summary budget with compaction.summaryMaxTokens, the find deadline with find.timeoutMs, and the wait deadline with wait.idleTimeout, including unlimited waits. codexResets.expirySalvage controls early redemption of expiring Codex resets (#18485, #20029, #18688, #18335, #18308).
+    - Model configuration: Set compat.neutralizeDeepseekSpecialTokens per model in models.yml. omp models --json reports compatibility overrides under compat, with sensitive extraBody values redacted (#20832 by @dany-on-demand, #17092).
+    - Extensions and RPC: Cancel a session job with ctx.cancelAsyncJob(id), validate todo updates with the backend’s apply hook, and track active agents and subagent models through events and task metadata. clear_context and RpcClient.clearContext() reset context without changing the transcript or session ID (#20355 by @Dangerboi, #19807, #18033, #16686, #16546, #16017).
+    - Repository discovery: Disable automatic adoption of a lone child checkout with git.childRepoDiscovery.
+    - Uninstall: Use --uninstall (-Uninstall on PowerShell); add --purge (-Purge) to remove ~/.omp too (#3351).
+    Changed
+    - Interactive startup reaches the composer sooner. The model picker puts primary roles first and sorts background-role models by recent use. Tool-mount and model-scope notices are off by default; restore them with tools.commandNotices and startup.modelScopeNotice (#20643 by @Petyok).
+    - Find and message peer agents across projects. Mentions show folder context and separate models, agents, sessions, Git, pull requests, issues, MCP resources, and SSH hosts.
+    - /tan uses the parent conversation as reference, stops when the tangent is done, and reports back on the next message. Subagents can run scoped checks on their own changes; the parent handles full builds and suites.
+    - Million-token models compact at 690,000 tokens by default. Override the threshold with compaction.thresholdPercent, compaction.thresholdTokens, or a per-model limit. Idle waits now follow the prompt-cache lifetime up to 30 minutes, instead of using a fixed four-minute window.
+    - Shell and search tools block accidental filesystem-root searches. Explicit shallow searches and --allow-root/-allow-root still work. bash.gitGuard covers more history-changing operations in shared checkouts, and Bash can load approved .envrc and opt-in .env files without direnv.
+    - URL reads keep cookies across redirects, follow meta refreshes, and use browser fallback or site-specific readers where supported. Raw reads bypass rendering.
+    - Local dictation defaults to Fluid Speech Pro; existing Parakeet v3 roles and fallbacks migrate automatically. Live voice uses Codex’s gpt-live-1.1-codex.
+    - Language servers shut down after 15 minutes of inactivity by default. Set idleTimeoutMs: 0 to keep them running. Configured MCP OAuth scopes take precedence during sign-in and reauthorization (#17477, #7841).
+    - Recovery messages show what failed and which retry or fallback worked. Account usage-limit errors are clearer (#20770 by @dagurval, #10733).
+    - Clarified in /settings and the settings reference that statusLine.separator applies to built-in box and band composer layouts (and top-border/top-band attachments) and is ignored by other layouts (#20890 by @5UM-4N).
+    - Print mode (-p, --mode json) now waits for the run's background jobs and continues the session with their results before exiting, instead of cancelling them; set async.printWake: false to restore single-shot runs, which also keep slow bash/eval calls in the foreground (#20971)
+    - MCP/extension tool mount notices (Tool commands: added …) are now off by default; set tools.commandNotices: true to show them (#20643 by @Petyok)
+    - The startup Model scope: … (Ctrl+P to cycle) notice is now off by default; set startup.modelScopeNotice: true to show it
+    - The model picker pins only the default, smol, slow and plan role models to the top; models holding background roles (tiny, memory, commit, vision, …) sort by recent use
+    - Launches with --config draw the composer before startup finishes unless an overlay sets a setting that frame shows (tui.screen, theme, symbols, composer shape, vim mode, quiet startup); PI_CONFIG_FILES overlays that set one now skip it too
+    - OTLP export runs on OpenTelemetry JS SDK 3; OTEL_TRACES_SAMPLER, OTEL_TRACES_SAMPLER_ARG, OTEL_BSP_* and the span limit variables are no longer read (the documented OTEL_* variables work as before)
+    - On public sites, browser tab.console() and tab.errors() record from the first call on a tab (the result's captureStartedAt marks when), so pages cannot detect the capture; local and dev pages still record from load
+    - Interactive startup loads fewer modules, and reading settings or caches no longer unlocks stored credentials.
+    - Startup no longer blocks the event loop while scanning session folders, relay endpoints, or old logs.
+    - Startup loads the selected or saved model’s provider first when possible and reuses matching local catalog entries between launch and session setup.
+    - Interactive startup resolves more configured default models without waiting for the full catalog and discovers task agents earlier.
+    - The composer accepts commands sooner at startup, including in projects with large session histories.
+    - Fresh interactive sessions can finish loading model caches after first paint when no native judge is available and startup only needs the selected model.
+    - Cross-instance agent messaging now spans projects: agent://peers still lists this folder's instances, agent://peers?all lists every project's, and agent://<pid> reads or messages an instance in any folder; @p2p: includes local agents and peers from every project, labeled with their folder when different, while plain @ searches only this folder's peers
+    - The @ mention palette and mention chips draw their icons from the symbol preset: Nerd Font glyphs under nerd, plain ASCII under ascii, and a single-width unicode set otherwise (themes can override the mention.* symbols)
+    - The @ mention palette is colored: icons take their category's color, or the status of the row (running/idle/aborted agent, dirty file, open/merged/closed PR), and status badges take their tone
+    - Mention categories use @m: for models, @p2p: for agents and peers, @ses: for sessions, @git: for Git, @pr: for pull requests, @iss: for issues, @mcp: for MCP resources, and @ssh: for SSH hosts. Use @ followed by a path to mention files; Git results can be narrowed with @git:branch:, @git:commit:, @git:tag:, or @git:diff:
+    - A bare @ predicts files, and typing searches every category. Before you type, Tab and Shift+Tab walk the categories as scopes (Files, Models, Agents, Sessions, Git, PRs, Issues, MCP, SSH) in a scope bar over the list, and Backspace leaves the scope; once you type, Tab completes the highlighted row. In Tern what you type after the @ goes into the scope bar's search field instead of showing in the message, the list stays open while nothing matches, and a click on a scope enters or leaves it
+    - Mixed mention results head each category with its icon and match count
+    - Role mentions now insert only the model without an explicit thinking level
+    - Models with 1M-class context windows (Claude extended context, GPT-6.2 Astra and Sol at 922K) auto-compact at 690K tokens by default instead of 85% of the window, cutting cache-read cost on long sessions; set compaction.thresholdPercent, compaction.thresholdTokens, or a /models compaction limit to compact later
+    - Back-to-back idle wait calls on jobs and services stretch their top window to the session's prompt-cache lifetime less 1m (up to 30m) instead of a fixed 4m, as reply waits already did
+    - Models configuration accepts supportsPromptCacheBreakpoints for custom OpenAI-compatible gateways (#12880 by @ZenAlexa).
+    - Updated task prompt to forbid full builds or test suites mid‑flight and allow quick scoped checks
+    - The shell's find, grep -r, rg, fd and ast-grep refuse to search a filesystem root such as / and explain why; find, rg and fd still allow a shallow look (max depth 2), and -allow-root (find) or --allow-root searches the whole disk on purpose
+    - The grep, glob, ast_grep and ast_edit tools refuse a search scope that resolves to a filesystem root (/usr/.., ../../.., C:\) and explain why; a bare / still means the workspace
+    - /tan agents now treat the conversation they fork from as reference only and stop after finishing your request, instead of picking up or deferring to the main agent's in-progress work
+    - The main agent no longer sees /tan dispatch notices or gets woken when a tangent finishes; with your next message it gets a short record linking the tangent's output
+    - Subagents may now run quick checks on their own files; only full builds and whole test suites wait for the parent agent.
+    - Recovered retry notices preview the saved error and show the successful fallback route (#20770 by @dagurval).
+    - Redesigned the /live call panel in Tern: your voice as a moving wave in the call's color, the transcript as a caption, and the call's status beside Mute and End call.
+    - Redesigned the composer's dictation control in Tern: while recording it shows a live wave of your voice and the time recorded beside a stop button.
+    - In Tern, only a click on a /btw note's question line points the composer at the note; clicking its answer to read or select it no longer does.
+    - Bash can now load approved .envrc files and opt-in .env files without requiring direnv, using the exact approved file contents.
+    - URL reading now preserves cookies across redirects, follows meta refreshes, falls back to the headless browser when plain fetching is blocked, and uses the native reader for X, YouTube, docs.rs, Discourse, and Mastodon while raw reads bypass site-specific rendering.
+    - Expanded bash.gitGuard protection in shared checkouts to cover more history-changing Git operations, including rebase, merge, pull, cherry-pick, revert, amend, and non-dry-run clean operations.
+    - Improved bash approval guidance by explaining which shell syntax prevents a bash.patterns rule from bypassing approval prompts.
+    - Exiting or restarting no longer flashes a "Closing session…" toast; a status appears only when closing takes longer than 3 seconds.
+    - Local dictation now defaults to Fluid Speech Pro (local/fluid-speech-pro), a further-trained Parakeet TDT 0.6B v3 that stays accurate with noise or music in the room. local/parakeet-tdt-0.6b-v3 roles and fallback chains migrate to it automatically.
+    - Live voice mode now uses Codex's gpt-live-1.1-codex realtime model.
+    - Updated the local speech runtimes to sherpa-onnx 2.0.3 and Transformers.js 4.3.2; they reinstall on first use.
+    - Shortened and bracketed bash's notices, e.g. [next call: cwd → …, set -e off], [timeout clamped: 7200s → 3600s], [backgrounded as bg_3, killed at 300s total; …], [took 1.23s], [exit code 3], [timed out after 30s], [cancelled]; eval's notices follow suit, e.g. [Python kernel restarted; earlier state gone], [timed out after 30s; kernel interrupted, state kept].
+    - cfg:// writes to map settings such as modelRoles now change only the entries they name (null removes one), so approval prompts and transcripts show just those entries instead of the whole map, and saving one entry keeps the others in your config.
+    - During /live, the coding agent is told that requests arrive by voice and its final message is read aloud, so it answers in speakable prose instead of tables; it is also told when the live session ends (#20700 by @materemias)
+    - The task tool's agent list now shows each restricted agent's tools (e.g. scout has no shell), and scout reports a requested method it cannot perform instead of silently substituting a weaker one (#7020)
+    - The tool-call loop guard now also flags consecutive tool calls whose arguments drift only in numbers when the assistant's text repeats, and the loop-guard setting's description covers the wider detection. Progress-bearing arguments such as grep's skip and file names inside shell commands stay distinct. Valid pagination and file sweeps are not interrupted (#13426 by @nick-maderight)
+    - Moonshot no longer accepts KIMI_API_KEY as a fallback alias for MOONSHOT_API_KEY: the alias silently authenticated Moonshot and exposed Moonshot models whenever a Kimi Code key was set. KIMI_API_KEY now belongs to the kimi-code / kimi-code-global providers; set MOONSHOT_API_KEY for Moonshot (#20509 by @digi4care).
+    - The eval commit draft summary now ends Review with a scoped recovery hint (show(path), then take(path, units) for the units your edits or commands such as a formatter produced), and Unrecorded points to take(path, units) for part of a file (#20556)
+    - LSP servers now shut down after 15 minutes idle by default instead of staying alive for the whole session; set idleTimeoutMs: 0 in lsp.json to keep them running (#17477)
+    - omp plugin disable and the Settings → Plugins enable toggle now note that running sessions keep the plugin until they restart (#9722)
+    - Status line keeps the auto indicator on an auto-resolved thinking effort (e.g. ⟳ high) so it is distinguishable from a pinned level (#5951)
+    - A configured MCP oauth.scope now overrides scopes advertised by the server on initial authorization and /mcp reauth, so you can request a narrower (or different) scope set than discovery reports (#7841)
+    Fixed
+    - Sessions: Fixed stale output after restart or resume, unexpected jumps in rewind and copy, and todo updates hiding subsequent tool output. Fixed lost background-job status, subagent cleanup, and model restoration on resume (#20964, #20811 by @satansdeer, #20705 by @JustasMasiulis, #20724 by @JustasMasiulis, #20656 by @loishi, #20603 by @JustasMasiulis, #20610 by @JustasMasiulis, #20597 by @daandden, #20533 by @g0spel, #17611, #16448).
+    - Terminal and Tern: Fixed focus, selection, shortcuts, and rendering across forms, pickers, overlays, plan review, and fullscreen. Images size and place correctly more often, including WebP and GIF embeds and annotated pastes. Collab hosts now show when the relay reconnects (#20969, #20945, #20912 by @thebtf, #20873, #20791 by @anatoli-tsinovoy, #20843, #20845, #20842, #20844, #20819, #20793, #20123, #17369, #20771, #20774 by @C-W-Z, #20746, #20731, #20753 by @yyydddkkk, #20694, #20681, #20675 by @H4vC, #20715 by @JustasMasiulis, #20658 by @H4vC, #20651, #20620 by @JustasMasiulis, #20628, #20569, #20576 by @FYWinds, #20539, #20537, #20552, #20521 by @shgew, #20512, #20503 by @SenCha930511, #20642 by @Petyok, #20548, #20532, #20636, #20691 by @Quik95, #18605, #17411, #16923, #10664, #20880 by @brianzilla).
+    - Compaction and recovery: Automatic compaction no longer gets in the way of plan review; failed or incomplete responses recover more reliably, and calls to nonexistent tools no longer loop (#18031, #10876, #20754 by @Waldenz, #20662, #15101, #7932).
+    - Providers: Fixed Copilot web search, OpenAI-compatible pricing and reasoning metadata, Bedrock model references, OpenRouter prompts, and model switching during streaming. Usage views now handle quota windows, authorization failures, and retry accounting more reliably (#20667, #20806 by @wapenshaw, #20858 by @JustasMasiulis, #20678, #20701 by @dagurval, #20581, #18756, #16568, #16487, #16081, #15655, #15551, #20879 by @Xytronix).
+    - Shell and file tools: Improved GNU compatibility for Bash built-ins, including grep, sed, and awk. Fixed false approval prompts, nested-shell cleanup, and wildcard-rule freezes. File edits no longer treat truncated reads as complete; SSH fixes cover concurrent changes, symlinks, and remote notebooks (#16631 by @lHyperionl, #20591, #20686 by @asuffield, #20241, #20244 by @roboomp, #20317, #20047, #18855).
+    - Browser: Fixed relay discovery, concurrent tab use, viewport emulation, and selector and storage validation, along with browser reuse and hidden windows on Windows (#20809 by @taibenvenuti, #5397, #5524 by @dragonbaba, #18858, #16100, #16618).
+    - MCP and sign-in: Fixed discovery on HTTP 415 responses, proxy TLS, OAuth reauthentication, and project-server precedence. Canceled sign-ins and revoked credentials now give clearer errors (#20588, #20499 by @eggpeat, #20627, #18609).
+    - Extension and editor tooling: Fixed JSX/TSX extension loading, custom editor behavior, widget restoration, and stale configuration overlays. Fixed LSP watcher crashes, diagnostics timeouts, and memory use in large trees (#20853, #20840, #20725, #20546 by @rierek, #20532, #20517, #20372, #17092, #10701).
+    - Git and worktrees: Fixed selective commit and cross-worktree edit reporting, including handling of stale or conflicting remote changes (#20801 by @Quantum-Quasar, #20823 by @Quantum-Quasar, #17446, #20252).
+    - Dictation: Fixed live transcription, GPU fallback messages, and completion notifications (#11040, #16121).
+    - Settings reference: Documented 14 tui.* settings, including boxed-prompt IME layout, Kitty text sizing, inline image budget placeholders, and Mermaid diagrams (#20863, #20956 by @koeria).
+    Removed
+    - Removed speculative reads and shadow eval execution, along with tools.speculativeExecution.enabled and tools.speculativeExecution.maxInFlight. task.speculativeLaunch is unchanged.
+    - Removed unused public CLI parser exports for configuration, grep, plugins, setup, shell, web search, and updates (#20526).
+    @oh-my-pi/collab-web
+    Added
+    - Shared sessions and HTML exports now display GitLab tool activity.
+    - Edit cards in shared sessions and HTML exports now indicate when an edit modifies a sibling Git worktree (#20823 by @Quantum-Quasar).
+    @oh-my-pi/pi-mnemopi
+    Breaking Changes
+    - Removed unused public exports from @oh-my-pi/pi-mnemopi/config.
+    Fixed
+    - Fixed repeated timeouts when rebuilding local embeddings for large memory backlogs (#18559).
+    - Fixed an issue where some recovered memory databases could exceed the configured working memory limit and retain expired memories (#20808 by @sjawhar).
+    @oh-my-pi/pi-natives
+    Breaking Changes
+    - The embedded cp, mv, and rm no longer accept -g or --progress.
+    - Snapcompact now uses one installed font per transcript and no longer bundles the bitmap or Silver fonts.
+    - Removed htmlToMarkdown, htmlToText, and LynxSession. Use renderHtml for offline HTML conversion or Reader for URLs. Interactive terminal browsing is no longer available.
+    - Outside --posix, the built-in sed now follows GNU sed replacement rules: \u and \U change case instead of introducing Unicode escapes. For example, s/a/\u0041x/ now produces 0041x rather than Ax. Other replacement escapes also follow GNU sed behavior (#20932 by @sjawhar).
+    Added
+    - Added renderHtml for offline HTML conversion to Markdown or plain text, and Reader for step-by-step URL reading using HTTP and browser access supplied by the host. Both select the main content by default, offer mode: "full" to retain all visible content, and let callers control how hidden content is handled. Reader mode preserves useful content such as tables, code indentation, and sign-in instructions while filtering unrelated page elements.
+    - Added analyzeBashApproval(command, dialect?) to synchronously analyze Bash 5.3 or Zsh 5.9 syntax for command approval.
+    - Added spawnBreakaway(options) to launch a detached Windows process outside the caller’s job objects when those jobs permit breakaway (#20722).
+    - Native crash reports now include module base addresses and module-relative frame offsets (raw_frames) so stack traces can be resolved even for builds that ship without symbols (#20948 by @pedropaulovc).
+    Changed
+    - Standalone releases no longer extract a native addon into the user’s cache.
+    - The embedded ls now uses spaces between columns regardless of --tabsize. When LS_COLORS is unset, it colors entries by file type rather than filename extension.
+    - Cherry-picks, stash applies, and three-way patch applies now report conflicts when both sides edit adjacent lines, matching git merge-file.
+    - Snapcompact produces smaller PNG frames without sacrificing smooth text rendering.
+    Fixed
+    - Process.terminate() now reliably stops descendants that start their own sessions, and Shell.abort() now cancels runs queued behind another command on the same shell (#17105).
+    - The Linux GNU native addon no longer requires libm.so.6 to provide Perl’s POSIX acosh and asinh builtins.
+    - Fixed Wayland capture crashes on unreadable portal frames while retaining support for readable shared-memory frames on older PipeWire versions (#19647).
+    - Fixed the built-in rsync --timeout ending healthy transfers prematurely while waiting for a quiet peer on a busy system (#20763 by @sjawhar).
+    - Fixed Mermaid flowchart edges entering top-rank nodes so they route around other nodes and display arrowheads (#20781 by @loishi).
+    - The built-in grep now matches GNU grep when -s suppresses directory errors and when -m 0 skips matching, including with -L (#20901 by @sjawhar, #20960 by @sjawhar).
+    - Fixed native memory growth when repeatedly running shell commands, searches, or other native operations with new AbortSignal objects (#20895 by @sjawhar).
+    - The built-in sed now matches GNU sed more closely when listing escaped bytes and newlines with l, disabling wrapping with l 0, continuing after n, editing files separately with -i, and applying c to negated or stepped addresses (#20894 by @sjawhar, #20929 by @sjawhar).
+    - Improved GNU sed compatibility for labels, script whitespace, missing final newlines, and output from e and s///e. Separate R commands now share a read position only when their filenames are spelled identically (#20933 by @sjawhar, #20936 by @sjawhar, #20940 by @sjawhar).
+    - Fixed the built-in sed crashing on very large or deeply nested scripts.
+    - The built-in grep now searches non-UTF-8 input byte by byte in the C locale. Locale-aware builtins recognize codeset-only locale names such as LC_CTYPE=UTF-8 where supported, and case-insensitive grep and sed better match GNU behavior for bracket ranges and dotless ı (#20935 by @sjawhar, #20959 by @sjawhar).
+    - Fixed a crash on macOS 14 when the computer tool brought a background app to the foreground (#20951).
+    - Fixed the Bash tool crashing on Windows when low system memory prevented a large executable from starting (#20947 by @pedropaulovc).
+    - The built-in bash and sh now keep an inherited $PWD only if it points to their actual working directory (#20931 by @sjawhar).
+    @oh-my-pi/snapcompact
+    Breaking Changes
+    - Snapcompact now renders the entire transcript with a single installed font. If no installed font covers all characters, it returns plain text instead of an image. The silver16-bw shape has been renamed to cjk16-bw.
+    Changed
+    - Increased row spacing in CJK frames so vision models can better distinguish adjacent lines.
+    - Claude Opus 5.5 and GPT-6.1 Terra now use the denser 8on16-bw layout for English text.
+    @oh-my-pi/omp-stats
+    Added
+    - The stats database now lets you query tool approval requests and their outcomes across sessions.
+    - omp stats now shows server-reported GitHub Copilot AI credits in the overview, model and provider views, request details, and --summary output. Date ranges with no reported credits show a dash instead of zero (#20667, #20806 by @wapenshaw).
+    Fixed
+    - Fixed live updates and synchronization in the omp stats dashboard when session directories are inaccessible or agents are continuously writing.
+    - omp stats now attributes copied activity and costs to the original session even when a /tan clone syncs first. The next sync corrects existing misattributions (#20805 by @wapenshaw).
+    - Usage history now skips unreadable session files instead of failing entirely, and forked requests remain in stats when their transcripts are temporarily unreadable (#18566).
+    @oh-my-pi/pi-tui
+    Breaking Changes
+    - MarkdownLook.linkUrls is now required. Include it when calling setMarkdownLook.
+    - Replace TermBackendOptions.tickInterval and TermBackend.setReduceMotion() with the spinnerInterval and reduceMotion options on TermBackendOptions or HostOptions. Import DEFAULT_SPINNER_INTERVAL_MS instead of SPINNER_INTERVAL_MS from term/paint. Custom painters can use spinnerIndex with PaintContext.spinnerInterval; a value of 0 keeps spinners still (#20844).
+    Added
+    - Terminal canvas views can handle mouse clicks, movement, and scroll wheel events with onMouse (#20819).
+    - Native picker hosts now receive the caret anchor alongside the query range.
+    - Use MarkdownOptions.linkUrls or MarkdownLook.linkUrls to control whether the URL appears after the label of a named OSC 8 hyperlink (#13162 by @pavel-kalmykov).
+    - Set HostOptions.clear to clear the terminal display when the renderer draws its first frame.
+    - Change how scrollback is handled on resize without restarting the driver using ProcessTerminalDriver.setResizeScrollback() or FrameWriter.setResizeScrollback() (#20845).
+    - Added opt-in fullscreen terminal rendering with a scrollable transcript, a pinned dock, a draggable scrollbar, character, word, and line selection, and incremental search. On exit, choose whether to append the transcript or restore the original screen unchanged (#2040, #2103 by @shoucandanghehe, #20766 by @camjac251).
+    - TextEdit.paste identifies edits produced by a bracketed paste (#20681).
+    - Use Host.requestFrame() to schedule a terminal frame even when the display hasn't changed (#20704 by @JustasMasiulis).
+    - Use Host.contentInHistory(node) to check whether the terminal has acknowledged any of a main node’s own content in scrollback, rather than just the separator above it (#20724 by @JustasMasiulis).
+    - Added the tool.gl symbol for GitLab to the Unicode, Nerd Font, and ASCII presets (#20396 by @asuffield).
+    - Terminal painters can attach marks that are emitted once when a row enters scrollback, without repeating on redraw.
+    Changed
+    - Updated the dark and light theme palettes for better readability and consistency.
+    Fixed
+    - Bottom-aligned inline docks stay on the last row during transcript updates and resizes, while prompts in short sessions no longer jump to the bottom during a resize. An explicit display reset still starts a fresh viewport (#20912 by @thebtf).
+    - Navigating question options with the arrow keys in Tern no longer scrolls the chat back to the question on every keypress.
+    - Editing large documents and updating or closing views with many reactive values is faster.
+    - Resizing panes in Herdr no longer triggers repeated redraws.
+    - SIXEL and iTerm2 images no longer overflow their rows, scroll the terminal unexpectedly, lose their bottom row in terminals such as xterm.js, or overlap the transcript and dock as they scroll offscreen (#20752, #20915 by @eggpeat).
+    - Fast Vietnamese Telex typing on Windows no longer drops or duplicates characters.
+    - Streaming code blocks enter terminal scrollback as their lines move offscreen, without waiting for the block to finish.
+    - Reduced idle CPU usage on Windows after /restart.
+    - Tern recovers more reliably when a surface is lost or a TSP response is malformed.
+    - Tern keeps typing responsive while the agent streams and dismisses submitted forms immediately, even when the terminal is slow to acknowledge frames.
+    - Inverse video styling no longer spills into padding or borders at the end of wrapped lines.
+    - Fixed Windows input handling so raw key records no longer appear as composer text and Windows Terminal pastes preserve the original text, including CJK characters and line breaks (#20718).
+    - With codeIndent: 0, code fences align with the code at column zero, so copying the full block preserves its Markdown (#20752).
+    - Avoided redraw flashes during streaming by ignoring inherited synchronized-update hints inside tmux and screen panes (#20091).
+    - Rex now uses Kitty Unicode placeholders for inline images by default. In tmux, terminals without placeholder support use SIXEL when available or skip the image instead of drawing it at the cursor (#19830, #19396).
+    - Catppuccin, Rosé Pine, GitHub Dark, and Celestial now use their own palette text color for the composer and messages (#16374).
+    @oh-my-pi/pi-utils
+    Breaking Changes
+    - Removed the getToolsDir() export. Custom tool discovery is unchanged.
+    - @oh-my-pi/pi-utils/chalk now detects color support on first use rather than at import time. Replace supportsColor and supportsColorStderr with detectColorLevel(process.env, Boolean(stream.isTTY)), using the corresponding output stream.
+    Added
+    - Added getBunStubDir() to locate the cache directory for the bun executable stub used by compiled applications.
+    Fixed
+    - Startup diagnostics now report elapsed wall time, distinguish overlapping and unfinished phases, and separate optional module read and evaluation times without counting loader gaps. PI_TIMING=full includes sub-millisecond phases and reports custom tool preparation, import, and factory times by file.
+    - HTTP 429 retry guidance now honors the quota reset timestamp in rests until <ISO-8601> responses.
+    - Fixed parseImageMetadata not reporting dimensions for lossless WebP images with short VP8L headers.
+    - NODE_EXTRA_CA_CERTS now extends the runtime’s default trust store without dropping system certificates enabled by NODE_USE_SYSTEM_CA=1, including for remote MCP requests over HTTP or SSE (#18556).
+    @oh-my-pi/pi-wire
+    Added
+    - Added the TSP meter style wave, which uses animated bars to show live voice or audio levels.
+    - Added the TSP picker’s bar search mode, which shows a search field beside the list and renders scopes as buttons that emit a scope action with the selected value. The picker’s caret anchor now accepts a query range ([from, to]) so users can see and edit the anchored query in the search bar instead of the editor.
+    What's Changed
+    - feat(ai): xAI speech-to-text runner (xai-stt); xai-tts speed, pcm and 60k input by @Xytronix in https://github.com/can1357/oh-my-pi/pull/19184
+    - feat(catalog): add ArkaneCloud provider with credential-scoped discovery by @Randyopo in https://github.com/can1357/oh-my-pi/pull/20506
+    - fix(coding-agent): keep an eval cell's bun from starting a headless omp by @mccraigmccraig in https://github.com/can1357/oh-my-pi/pull/19241
+    - refactor(mnemopi): remove unread config getters by @H4vC in https://github.com/can1357/oh-my-pi/pull/20530
+    - refactor(catalog): remove unreferenced helpers by @H4vC in https://github.com/can1357/oh-my-pi/pull/20528
+    - refactor(coding-agent): remove dead CLI argument parsers and help printers by @H4vC in https://github.com/can1357/oh-my-pi/pull/20526
+    - docs(models): describe live startup model precedence by @H4vC in https://github.com/can1357/oh-my-pi/pull/20540
+    - fix(ai): rotate Devin logins whose weekly quota is spent by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/20524
+    - fix(tui): let input-driven frames overdraw stalled TSP credits by @Xytronix in https://github.com/can1357/oh-my-pi/pull/20463
+    - fix(agent): report the model that served a turn as gen_ai.response.model by @byhow in https://github.com/can1357/oh-my-pi/pull/20466
+    - fix(ai): preserved configured authorization on pi-native streams by @enieuwy in https://github.com/can1357/oh-my-pi/pull/20472
+    - fix(slash-commands): honor MCP precedence, overrides, and session cwd by @eggpeat in https://github.com/can1357/oh-my-pi/pull/20499
+    - fix(composer): restore the IME-safe bottom border by @SenCha930511 in https://github.com/can1357/oh-my-pi/pull/20503
+    - fix(coding-agent): kept presenter span styles and packing on compact tool rows by @roboomp in https://github.com/can1357/oh-my-pi/pull/20514
+    - fix(shell): build the Windows env_cwd test with the errexit field by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/20516
+    - fix(tui): render WebP tool images and GIF embeds by @shgew in https://github.com/can1357/oh-my-pi/pull/20521
+    - fix(natives): bundle acosh and asinh in bundled_libc for linux-gnu by @pedropaulovc in https://github.com/can1357/oh-my-pi/pull/20522
+    - fix(task): don't crash on a task result saved without results by @g0spel in https://github.com/can1357/oh-my-pi/pull/20533
+    - fix(coding-agent): suspend the TUI around a dialog's external editor by @rierek in https://github.com/can1357/oh-my-pi/pull/20546
+    - fix(coding-agent): kept /agents hub keys after it swaps its root by @roboomp in https://github.com/can1357/oh-my-pi/pull/20557
+    - fix(tui): settle the finished lines of a streaming fenced code block by @Frexxis in https://github.com/can1357/oh-my-pi/pull/20561
+    - Fix the watchdog polling interval to prevent wasted CPU time by @ethancawse in https://github.com/can1357/oh-my-pi/pull/20518
+    - feat(coding-agent): added provider and id display options to the status-line model segment by @Xytronix in https://github.com/can1357/oh-my-pi/pull/20559
+    - refactor(edit): use typed disk locations and URL answers by @lHyperionl in https://github.com/can1357/oh-my-pi/pull/19356
+    - fix(tui): kept image rows when trimming transcript block edges by @roboomp in https://github.com/can1357/oh-my-pi/pull/20571
+    - fix(coding-agent): resolved provider base url from chat rows before judges by @roboomp in https://github.com/can1357/oh-my-pi/pull/20582
+    - fix(mcp): fell back to initialize on a plain 415 to server/discover by @roboomp in https://github.com/can1357/oh-my-pi/pull/20589
+    - fix(cli): kept sessions open when restart cwd was deleted by @roboomp in https://github.com/can1357/oh-my-pi/pull/20596
+    - fix(blob-broker): hid windows tunnel consoles by @roboomp in https://github.com/can1357/oh-my-pi/pull/20600
+    - fix(coding-agent): kept the background-wait row while the run waits by @JustasMasiulis in https://github.com/can1357/oh-my-pi/pull/20603
+    - fix(coding-agent): kept the status line working across /fork and /wt while the run waits by @JustasMasiulis in https://github.com/can1357/oh-my-pi/pull/20610
+    - fix(coding-agent): highlighted a single read's path like grouped read rows by @JustasMasiulis in https://github.com/can1357/oh-my-pi/pull/20615
+    - feat(coding-agent): highlighted glob patterns in the glob tool's header by @JustasMasiulis in https://github.com/can1357/oh-my-pi/pull/20616
+    - fix(tui,coding-agent): fitted large inline images within the screen by @JustasMasiulis in https://github.com/can1357/oh-my-pi/pull/20620
+    - perf(tui): laid editor text out once per edit and re-wrapped only changed lines by @H4vC in https://github.com/can1357/oh-my-pi/pull/20659
+    - perf(coding-agent): retained transcript blocks in one list write by @H4vC in https://github.com/can1357/oh-my-pi/pull/20658
+    - perf(tui): tracked reactive reads with run stamps instead of a linear scan by @H4vC in https://github.com/can1357/oh-my-pi/pull/20657
+    - fix(tui): stopped disposed computeds from running or leaking what they created by @H4vC in https://github.com/can1357/oh-my-pi/pull/20670
+    - perf(coding-agent): recomputed the block list once per in-place transcript rebuild by @H4vC in https://github.com/can1357/oh-my-pi/pull/20675
+    - perf(tui): kept reactive observers in an insertion-ordered Set by @H4vC in https://github.com/can1357/oh-my-pi/pull/20674
+    - Add tui.showLinkUrl to hide the URL suffix on named links by @pavel-kalmykov in https://github.com/can1357/oh-my-pi/pull/13162
+    - Highlight mark spans in ask form HTML by @pavel-kalmykov in https://github.com/can1357/oh-my-pi/pull/19559
+    - fix(agent): silenced eager todo warning for sessions without todo by @roboomp in https://github.com/can1357/oh-my-pi/pull/20652
+    - fix(tui): wrapped long lines in ask form textareas by @roboomp in https://github.com/can1357/oh-my-pi/pull/20655
+    - fix(tui): preserve scrollback below replayed background tasks by @loishi in https://github.com/can1357/oh-my-pi/pull/20656
+    - fix(coding-agent): showed /plugins list as a report by @roboomp in https://github.com/can1357/oh-my-pi/pull/20660
+    - fix(coding-agent): treated null lsp optional args as omitted in renderer by @roboomp in https://github.com/can1357/oh-my-pi/pull/20664
+    - test(stats): pin the tariff in the orchestration repricing test by @sjawhar in https://github.com/can1357/oh-my-pi/pull/20671
+    - fix(ai): do not send a request whose signal aborted before dispatch by @sjawhar in https://github.com/can1357/oh-my-pi/pull/20673
+    - fix(ai): labelled Claude Team premium seats as Team 5x by @ndecool in https://github.com/can1357/oh-my-pi/pull/20677
+    - fix(stats): kept the live watcher through unreadable directories and spaced full syncs by @Xytronix in https://github.com/can1357/oh-my-pi/pull/20682
+    - fix(composer): kept pasted @ tokens from opening file completion by @roboomp in https://github.com/can1357/oh-my-pi/pull/20683
+    - fix(utils): parse rests until ISO-8601 reset timestamps in 429 retry hints by @harshaygadekar in https://github.com/can1357/oh-my-pi/pull/20685
+    - fix(cli): remove unsupported ANTHROPIC_SEARCH_BASE_URL from --help by @eggpeat in https://github.com/can1357/oh-my-pi/pull/20562
+    - fix(tui): repaint in place on resize inside Herdr panes by @koeria in https://github.com/can1357/oh-my-pi/pull/20570
+    - fix(coding-agent): focused the /debug sheet's picker by @FYWinds in https://github.com/can1357/oh-my-pi/pull/20576
+    - fix(catalog): mark Antigravity CLI pricing as included by @SuperUserA in https://github.com/can1357/oh-my-pi/pull/20577
+    - fix(tui): preserve Win32 input order in mixed reads by @rk3usox3iz38wom in https://github.com/can1357/oh-my-pi/pull/20579
+    - fix(coding-agent): matched bash.patterns globs in linear time by @roboomp in https://github.com/can1357/oh-my-pi/pull/20592
+    - fix(shell): kept a terminated tree's new-session descendants in both signal waves by @daandden in https://github.com/can1357/oh-my-pi/pull/20597
+    - fix(cli): preserve spaces in Bash path completions by @yyydddkkk in https://github.com/can1357/oh-my-pi/pull/20604
+    - fix(tui): preserved win32 records across stdin timeout races by @roboomp in https://github.com/can1357/oh-my-pi/pull/20609
+    - fix(tui): focused the advisor transcript card when no editor renders by @roboomp in https://github.com/can1357/oh-my-pi/pull/20631
+    - test(stats): make the snapcompact gain fixture ingest order deterministic by @sjawhar in https://github.com/can1357/oh-my-pi/pull/20672
+    - feat(stats): index tool approval prompt records into stats.db by @asuffield in https://github.com/can1357/oh-my-pi/pull/20294
+    - feat(coding-agent): document output-spill and approval-operator rules in bash tool prompt by @asuffield in https://github.com/can1357/oh-my-pi/pull/20305
+    - feat(coding-agent): add gitlab tool and expand mr:// protocol by @asuffield in https://github.com/can1357/oh-my-pi/pull/20396
+    - fix(shell,vcs): harden bash.gitGuard for shared checkouts by @asuffield in https://github.com/can1357/oh-my-pi/pull/20545
+    - feat(bash): replace approval scanners with native AST analyzer and command-aware guard by @asuffield in https://github.com/can1357/oh-my-pi/pull/20686
+    - fix(coding-agent): kept output after a todo update in terminal scrollback by @JustasMasiulis in https://github.com/can1357/oh-my-pi/pull/20705
+    - perf(coding-agent): drew only the recent tail of the branch in /copy and /rewind by @JustasMasiulis in https://github.com/can1357/oh-my-pi/pull/20703
+    - fix(coding-agent): showed a loader while the rewind, copy and tree pickers draw the history by @JustasMasiulis in https://github.com/can1357/oh-my-pi/pull/20704
+    - fix(coding-agent): opened /tree on sessions thousands of entries deep by @JustasMasiulis in https://github.com/can1357/oh-my-pi/pull/20702
+    - fix(coding-agent): fetch ssh:// edit targets only after approval and guard writes by checksum by @lHyperionl in https://github.com/can1357/oh-my-pi/pull/16631
+    - fix(coding-agent): draw IRC card rail and receipt branches as one line by @JustasMasiulis in https://github.com/can1357/oh-my-pi/pull/20715
+    - fix(coding-agent): broke the windows daemon away from the terminal job by @roboomp in https://github.com/can1357/oh-my-pi/pull/20723
+    - fix(tui): windowed completion popup over rows instead of items by @roboomp in https://github.com/can1357/oh-my-pi/pull/20732
+    - fix(coding-agent): applied full scan to all-projects resume picker by @roboomp in https://github.com/can1357/oh-my-pi/pull/20750
+    - fix(tui): erased an anchored image's row before drawing it by @roboomp in https://github.com/can1357/oh-my-pi/pull/20756
+    - fix(catalog): dropped thinking binding controls for vertex fable by @roboomp in https://github.com/can1357/oh-my-pi/pull/20767
+    - fix(coding-agent): passed unbound keys on from focused ask surfaces by @roboomp in https://github.com/can1357/oh-my-pi/pull/20778
+    - feat(speech): per-model default voice and formats; cloud speech for the vocalizer by @Xytronix in https://github.com/can1357/oh-my-pi/pull/19183
+    - fix(task): skip subagent progress snapshots that only advance the clock by @Xytronix in https://github.com/can1357/oh-my-pi/pull/20810
+    - fix(catalog): price Copilot long-context tiers from the row they derive from by @wapenshaw in https://github.com/can1357/oh-my-pi/pull/20803
+    - fix(coding-agent,stats): leave a reset fork's copied calls to its parent in stats by @wapenshaw in https://github.com/can1357/oh-my-pi/pull/20805
+    - feat: count GitHub Copilot's server-reported AI credits by @wapenshaw in https://github.com/can1357/oh-my-pi/pull/20806
+    - feat(ai): retire the Copilot premium-request estimate for token-billed accounts by @wapenshaw in https://github.com/can1357/oh-my-pi/pull/20807
+    - fix(ai,coding-agent): send Copilot web search through Copilot auth, endpoint and session header by @H4vC in https://github.com/can1357/oh-my-pi/pull/20838
+    - fix(ai): neutralize DeepSeek special tokens quoted in outgoing text by @dany-on-demand in https://github.com/can1357/oh-my-pi/pull/20832
+    - fix(tui): applied tui.maxInlineImages to the terminal image budget by @roboomp in https://github.com/can1357/oh-my-pi/pull/20846
+    - fix(tui): applied tui.resizeScrollback changes without restart by @roboomp in https://github.com/can1357/oh-my-pi/pull/20848
+    - fix(tui): restored automatic charts in graphics terminals by @roboomp in https://github.com/can1357/oh-my-pi/pull/20849
+    - fix(tui): applied tui.spinnerInterval and tui.motion to in-app animations by @roboomp in https://github.com/can1357/oh-my-pi/pull/20850
+    - fix(ttsr): reset repeat history on new sessions by @roboomp in https://github.com/can1357/oh-my-pi/pull/20852
+    - fix(coding-agent): bounded memory of lsp watch rescans after lost changes by @roboomp in https://github.com/can1357/oh-my-pi/pull/20856
+    - fix(browser): restore Windows relay discovery from WSL2 by @taibenvenuti in https://github.com/can1357/oh-my-pi/pull/20809
+    - fix(builtins): counted rsync's next timeout check from the keepalive's write by @sjawhar in https://github.com/can1357/oh-my-pi/pull/20763
+    - feat(annotate): highlight code in annotation panes by @anatoli-tsinovoy in https://github.com/can1357/oh-my-pi/pull/20776
+    - test(shell): cleared the host's x, z and w before the loopback export cases by @sjawhar in https://github.com/can1357/oh-my-pi/pull/20779
+    - fix(coding-agent): sent memory extraction and consolidation without prompt-cache writes by @farnoy in https://github.com/can1357/oh-my-pi/pull/20783
+    - fix(coding-agent): omp render / other omp processes no longer reap a live session's bash processes by @satansdeer in https://github.com/can1357/oh-my-pi/pull/20811
+    - fix(coding-agent,collab-web): address cross-worktree edit notice follow-ups by @Quantum-Quasar in https://github.com/can1357/oh-my-pi/pull/20823
+    - fix(agent): count app-role messages as the request sends them by @sjawhar in https://github.com/can1357/oh-my-pi/pull/20834
+    - fix(ai): map anthropic stream rate limits and overloads to 429/529 by @sjawhar in https://github.com/can1357/oh-my-pi/pull/20835
+    - fix(coding-agent): release yield queue entries once a message settles by @sjawhar in https://github.com/can1357/oh-my-pi/pull/20836
+    - fix(coding-agent): keep a tall tool card's head and newest rows in its viewport allocation by @Petyok in https://github.com/can1357/oh-my-pi/pull/20642
+    - fix(coding-agent): stop listing every MCP tool on startup and resume by @Petyok in https://github.com/can1357/oh-my-pi/pull/20643
+    - fix(coding-agent): draw JPEG and WebP tool-result images inline by @Quik95 in https://github.com/can1357/oh-my-pi/pull/20691
+    - fix(tui): kept the ask other caret visible by @roboomp in https://github.com/can1357/oh-my-pi/pull/20697
+    - feat(ai): show Venice balances in omp usage by @dagurval in https://github.com/can1357/oh-my-pi/pull/20701
+    - fix(agent): cancel the sibling before returning a split summary failure by @sjawhar in https://github.com/can1357/oh-my-pi/pull/20713
+    - test(shell): stopped assuming which end of a FIFO opens first by @sjawhar in https://github.com/can1357/oh-my-pi/pull/20747
+    - fix(memory): say automatic retention is on only when it is by @sjawhar in https://github.com/can1357/oh-my-pi/pull/20748
+    - fix(coding-agent): kept task agents scoped to their sessions by @sjawhar in https://github.com/can1357/oh-my-pi/pull/20751
+    - fix(tui): refresh resume search after renaming a session by @yyydddkkk in https://github.com/can1357/oh-my-pi/pull/20753
+    - fix(agent): recover thinking-only stops during speculative handoff by @Waldenz in https://github.com/can1357/oh-my-pi/pull/20754
+    - fix(todo): round-trip multiline tasks through Markdown by @yyydddkkk in https://github.com/can1357/oh-my-pi/pull/20757
+    - fix(coding-agent): refuse a cwd move only for memory that ran before it by @sjawhar in https://github.com/can1357/oh-my-pi/pull/20760
+    - test(shell): each completion step waits for its own screen by @sjawhar in https://github.com/can1357/oh-my-pi/pull/20761
+    - fix(coding-agent): show why recovered retries happened by @dagurval in https://github.com/can1357/oh-my-pi/pull/20770
+    - fix(natives): keep Mermaid edges into top-rank nodes out of bundles by @loishi in https://github.com/can1357/oh-my-pi/pull/20781
+    - fix(mnemopi): trimmed working memory by rowid, so a row with no id cannot stall it by @sjawhar in https://github.com/can1357/oh-my-pi/pull/20808
+    - fix(coding-agent): delivered Hindsight outbox events in the order they were queued by @sjawhar in https://github.com/can1357/oh-my-pi/pull/20817
+    - feat(coding-agent): let a todo backend veto the model's todo call with apply by @Dangerboi in https://github.com/can1357/oh-my-pi/pull/20355
+    - fix(annotate): make session blocks reachable in Tern by @anatoli-tsinovoy in https://github.com/can1357/oh-my-pi/pull/20791
+    - fix(coding-agent): kept a streaming response open across a model preset switch by @JustasMasiulis in https://github.com/can1357/oh-my-pi/pull/20858
+    - fix(tui): keep background Bash cards live until scrollback by @JustasMasiulis in https://github.com/can1357/oh-my-pi/pull/20724
+    - fix(coding-agent): clamped glob limits above 200 instead of rejecting them by @JustasMasiulis in https://github.com/can1357/oh-my-pi/pull/20893
+    - docs: sync remaining zh-CN README with English README by @bigHippoZz in https://github.com/can1357/oh-my-pi/pull/20859
+    - feat(ai,catalog): default Copilot gpt-6.2-sol to detailed reasoning summaries by @wapenshaw in https://github.com/can1357/oh-my-pi/pull/20804
+    - refactor(ai,catalog): declare Copilot's X-Client-Session-Id in KDL by @wapenshaw in https://github.com/can1357/oh-my-pi/pull/20837
+    - fix(coding-agent): ignore null text/images returned by extension input handlers by @asuffield in https://github.com/can1357/oh-my-pi/pull/20862
+    - fix(discovery): read advertised reasoning ladders from the object wire shape by @Xytronix in https://github.com/can1357/oh-my-pi/pull/20879
+    - fix(tui): wrap option notes while editing ask forms by @brianzilla in https://github.com/can1357/oh-my-pi/pull/20880
+    - fix(session): make repeat yield-queue settlement hooks no-ops and release entries while idle turn runs by @sjawhar in https://github.com/can1357/oh-my-pi/pull/20886
+    - fix(agent): stop folded compaction summaries after abort and cover caller cancellation by @sjawhar in https://github.com/can1357/oh-my-pi/pull/20887
+    - docs(coding-agent): clarify statusLine.separator applies only to box and band layouts (#20877) by @5UM-4N in https://github.com/can1357/oh-my-pi/pull/20890
+    - fix(builtins): made sed l list each byte of a character in octal and a newline as \n by @sjawhar in https://github.com/can1357/oh-my-pi/pull/20894
+    - fix(natives): stop leaking an N-API reference on every AbortSignal wrap by @sjawhar in https://github.com/can1357/oh-my-pi/pull/20895
+    - fix(builtins): silenced grep's directory message under -s as GNU grep by @sjawhar in https://github.com/can1357/oh-my-pi/pull/20901
+    - fix(tui): keep the input dock at the bottom after compaction by @thebtf in https://github.com/can1357/oh-my-pi/pull/20912
+    - fix(tui): leave out anchored images cut across streaming history batches by @eggpeat in https://github.com/can1357/oh-my-pi/pull/20915
+    - test(daemon): retire untracked detached fixture processes on Linux by @taibenvenuti in https://github.com/can1357/oh-my-pi/pull/20916
+    - fix(ask): preserved controls wrapped by matching labels by @roboomp in https://github.com/can1357/oh-my-pi/pull/20946
+    - fix(natives): skipped macOS make-key records below macOS 15 by @roboomp in https://github.com/can1357/oh-my-pi/pull/20953
+    - fix(ai): notified response observers on codex streams by @roboomp in https://github.com/can1357/oh-my-pi/pull/20954
+    - fix(auth): ranked codex weekly-only quota as a long window by @roboomp in https://github.com/can1357/oh-my-pi/pull/20962
+    - fix(tui): stabilized scrolling on long transcript turns by @roboomp in https://github.com/can1357/oh-my-pi/pull/20966
+    - fix(builtins): made sed n go on with the next command and -i imply -s by @sjawhar in https://github.com/can1357/oh-my-pi/pull/20929
+    - fix(shell): kept an inherited $PWD in a new shell only where it names the working directory, as bash does by @sjawhar in https://github.com/can1357/oh-my-pi/pull/20931
+    - fix(builtins): sed converts case one character to one with \U, \L, \E, \u and \l by @sjawhar in https://github.com/can1357/oh-my-pi/pull/20932
+    - fix(builtins): read sed labels and the blanks after a command as GNU sed does by @sjawhar in https://github.com/can1357/oh-my-pi/pull/20933
+    - fix(builtins): read grep's lines that are not UTF-8 a byte to a character in the C locale by @sjawhar in https://github.com/can1357/oh-my-pi/pull/20935
+    - fix(builtins): made sed keep a missing last newline as GNU and strip one record delimiter in s///e by @sjawhar in https://github.com/can1357/oh-my-pi/pull/20936
+    - fix(builtins): kept sed from overflowing the stack on deeply nested or long scripts by @sjawhar in https://github.com/can1357/oh-my-pi/pull/20937
+    - fix(builtins): sed reads an R file once for each spelling of its name, as GNU sed 4.9 does by @sjawhar in https://github.com/can1357/oh-my-pi/pull/20940
+    - fix(shell): bound binary header probes and recognize Windows OOM spawn errors by @pedropaulovc in https://github.com/can1357/oh-my-pi/pull/20947
+    - fix(natives): include module base and frame RVAs in crash reports by @pedropaulovc in https://github.com/can1357/oh-my-pi/pull/20948
+    - docs(settings): document the 13 missing tui.* settings by @koeria in https://github.com/can1357/oh-my-pi/pull/20956
+    - fix(builtins): read grep -i's and sed I's bracket ranges and the dotless i by the locale, as GNU by @sjawhar in https://github.com/can1357/oh-my-pi/pull/20959
+    - fix(builtins): listed each input under grep -L -m 0 and compiled no pattern for other -m 0 searches, as GNU grep by @sjawhar in https://github.com/can1357/oh-my-pi/pull/20960
+    - fix(collab): reported successful host relay reconnects by @roboomp in https://github.com/can1357/oh-my-pi/pull/20970
+    - fix(coding-agent): kept print-mode bash calls in the foreground by @roboomp in https://github.com/can1357/oh-my-pi/pull/20972
+    New Contributors
+    - @Randyopo made their first contribution in https://github.com/can1357/oh-my-pi/pull/20506
+    - @byhow made their first contribution in https://github.com/can1357/oh-my-pi/pull/20466
+    - @g0spel made their first contribution in https://github.com/can1357/oh-my-pi/pull/20533
+    - @rierek made their first contribution in https://github.com/can1357/oh-my-pi/pull/20546
+    - @Frexxis made their first contribution in https://github.com/can1357/oh-my-pi/pull/20561
+    - @lHyperionl made their first contribution in https://github.com/can1357/oh-my-pi/pull/19356
+    - @loishi made their first contribution in https://github.com/can1357/oh-my-pi/pull/20656
+    - @ndecool made their first contribution in https://github.com/can1357/oh-my-pi/pull/20677
+    - @FYWinds made their first contribution in https://github.com/can1357/oh-my-pi/pull/20576
+    - @rk3usox3iz38wom made their first contribution in https://github.com/can1357/oh-my-pi/pull/20579
+    - @yyydddkkk made their first contribution in https://github.com/can1357/oh-my-pi/pull/20604
+    - @wapenshaw made their first contribution in https://github.com/can1357/oh-my-pi/pull/20803
+    - @dany-on-demand made their first contribution in https://github.com/can1357/oh-my-pi/pull/20832
+    - @satansdeer made their first contribution in https://github.com/can1357/oh-my-pi/pull/20811
+    - @Quantum-Quasar made their first contribution in https://github.com/can1357/oh-my-pi/pull/20823
+    - @Quik95 made their first contribution in https://github.com/can1357/oh-my-pi/pull/20691
+    - @Waldenz made their first contribution in https://github.com/can1357/oh-my-pi/pull/20754
+    - @brianzilla made their first contribution in https://github.com/can1357/oh-my-pi/pull/20880
+    - @5UM-4N made their first contribution in https://github.com/can1357/oh-my-pi/pull/20890
+    Full Changelog: https://github.com/can1357/oh-my-pi/compare/v19.2.1...v19.3.0
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/can1357/oh-my-pi/releases/tag/v19.3.0
+ReleaseTime: 2026-11-29T00:31:19.0000000Z
