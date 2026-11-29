@@ -1,0 +1,220 @@
+Version: 0.20.0
+Installer:
+- Query:
+    Architecture: x64
+  InstallerUrl: https://github.com/storytold/gridcraft/releases/download/v0.20.0/gridcraft-0.20.0-windows-x64.msi
+- Query:
+    Architecture: arm64
+  InstallerUrl: https://github.com/storytold/gridcraft/releases/download/v0.20.0/gridcraft-0.20.0-windows-arm64.msi
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Highlights
+    - Improvements to charts, pivot refresh, filtering, CSV import, and printing.
+    - Spreadsheet compatibility fixes covering formulas, table resizing, sorting, and preserved chart XML.
+    Parity delta
+    The command catalog increased from 281/296 (94.9%) to 282/296 (95.3%), adding Decorative Text. All 282 implemented catalog commands are available through the engine registry used by the CLI and MCP server. This measures command coverage, not complete feature fidelity.
+    What's Changed
+    - fix(engine): calculated pivot fields may not build arrays from scalars by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/3812
+    - fix(mcp): send the control token only to a loopback address by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/3814
+    - fix(formula): bound the wrappers stacked on one path of a parsed formula by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/3813
+    - print: bound the print area to the grid; render charts once and budget picture and chart output by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/3314
+    - Security: one work budget across every call of a lifted function by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/3197
+    - check, xtask stats: visited directories keyed by (dev, inode); stats reads only regular files by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/3287
+    - engine: index merges and bound the page in HTML export and clipboard HTML by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/3266
+    - engine: work limits for Advanced Filter, Remove Duplicates, filters, AutoFit, macro footprints; range sizes saturate by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/3295
+    - CI: nightly release dry run by @FredApps in https://github.com/storytold/gridcraft/pull/3820
+    - xlsx: read .xls through craft-xls by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/3840
+    - xlsx, engine: CSV and SYLK through craft-csv by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/3841
+    - xlsx: encrypted workbooks through craft-offcrypto and craft-cfb by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/3842
+    - xlsx: OPC packages through craft-opc; craft-libs at aa84415b by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/3843
+    - xlsx: .xls data validation from craft-xls by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/3844
+    - Insert: WordArt (insert.wordArt) (#784) by @vangel76 in https://github.com/storytold/gridcraft/pull/789
+    - Shift+arrows, Enter and Tab no longer get stuck on a merged cell by @vangel76 in https://github.com/storytold/gridcraft/pull/3624
+    - Grid: resizing several selected columns applies the width on release (#1082) by @vangel76 in https://github.com/storytold/gridcraft/pull/1135
+    - LINEST, LOGEST, TREND, GROWTH: solve by Householder QR (#3322) by @vangel76 in https://github.com/storytold/gridcraft/pull/3323
+    - PDF: writer cleanup, q nesting limit, image dedupe, style only on change (#816) by @vangel76 in https://github.com/storytold/gridcraft/pull/818
+    - Charts: resolved data and rendering are cached between frames (#1139) by @vangel76 in https://github.com/storytold/gridcraft/pull/1140
+    - functions: ACCRINTM accrues zero when issue equals settlement (#4096) by @ZIDAN44 in https://github.com/storytold/gridcraft/pull/4102
+    - Linux: the title bar carries the window controls, as in Excel by @gyurix in https://github.com/storytold/gridcraft/pull/192
+    - fix(functions): reject negative fractions in GCD and LCM by @MMexicann in https://github.com/storytold/gridcraft/pull/2072
+    - calc: linear dependency extraction for range-operator chains (#2183) by @Higgs32584 in https://github.com/storytold/gridcraft/pull/2198
+    - Keep mid-field quotes when splitting with Text to Columns by @Silvertree2010 in https://github.com/storytold/gridcraft/pull/2438
+    - XLSX: warn when a PivotTable's cache is unreadable or too large by @Harrison-Booth in https://github.com/storytold/gridcraft/pull/2491
+    - perf: win back formula-entry and XLSX-save time lost since 23829d8c by @nihilist-narwhal in https://github.com/storytold/gridcraft/pull/2654
+    - Tests: the oversized pivot cache warning names the part limit (main is red) by @FredApps in https://github.com/storytold/gridcraft/pull/4190
+    - ci: provision pinned fonts for coverage tests by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/4242
+    - Sandbox: refuse fcntl's asynchronous notification on Linux by @skylartaylor in https://github.com/storytold/gridcraft/pull/3846
+    - Sandbox: test that a confined program can't point an inherited socket at another process by @skylartaylor in https://github.com/storytold/gridcraft/pull/4245
+    - Calc: overlapping spills resolve by anchor order, incremental matches full recalc by @vangel76 in https://github.com/storytold/gridcraft/pull/2483
+    - Shape and preserve Arabic text in PDF exports by @Mouhand-Kaddo in https://github.com/storytold/gridcraft/pull/940
+    - Preserve Arabic cell direction and RTL sheet layout in PDF exports by @Mouhand-Kaddo in https://github.com/storytold/gridcraft/pull/955
+    - Engine: compile the insert submodules again (#2950) by @AxylumRust in https://github.com/storytold/gridcraft/pull/3023
+    - xlsx: reuse shared XML byte escaping by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/4304
+    - pdf: use shared RunLength encoding for image streams by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/4314
+    - Native JSON workbook: read and write through craft-gridcraft-format by @FredApps in https://github.com/storytold/gridcraft/pull/4320
+    - Functions: GETPIVOTDATA (#284) by @vangel76 in https://github.com/storytold/gridcraft/pull/290
+    - engine: custom-list sort puts unlisted values A to Z after the list (#3949) by @ZIDAN44 in https://github.com/storytold/gridcraft/pull/4182
+    - engine: paste repeats a copied row down a taller, narrower selection (#3934) by @ZIDAN44 in https://github.com/storytold/gridcraft/pull/4183
+    - docs: bring ROADMAP.md and parity assessment current through 2026-11-15 by @gmrmad1 in https://github.com/storytold/gridcraft/pull/4247
+    - engine: Subtotal groups every row under the grand total (#3945) by @ZIDAN44 in https://github.com/storytold/gridcraft/pull/4184
+    - docs: prefer shared Craft libraries for reusable features by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/4364
+    - XLSX: keep Page Setup's first page number by @Hamza0101 in https://github.com/storytold/gridcraft/pull/4382
+    - XLSX: a hidden Total Row keeps its calculations by @Hamza0101 in https://github.com/storytold/gridcraft/pull/4383
+    - xlsx: share SpreadsheetML string reader/writer codec (cutover stage 1) by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/4399
+    - Equation fallback text in xlsx is drawn at a normal font size by @vangel76 in https://github.com/storytold/gridcraft/pull/4165
+    - Status bar statistics, resize tips, sheet notes and macro toasts follow the interface language by @vangel76 in https://github.com/storytold/gridcraft/pull/3626
+    - Equation parse errors follow the interface language by @vangel76 in https://github.com/storytold/gridcraft/pull/4262
+    - pdf: move object and xref envelope writing to craft-pdf by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/4398
+    - ci: lock workflow actions through an actions.lock lockfile by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/3879
+    - pdf: follow up shared writer cutover with merged-library pin by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/4407
+    - Sort: Custom Sort dialog redesign by @Cheejyg in https://github.com/storytold/gridcraft/pull/1593
+    - Flush a saved workbook to disk before replacing the old one by @vangel76 in https://github.com/storytold/gridcraft/pull/3178
+    - Fuzzer: undo checks follow the bounded undo history by @nihilist-narwhal in https://github.com/storytold/gridcraft/pull/2332
+    - Keyboard: punctuation shortcuts follow the character the layout types (#1384) by @vedran-dobos in https://github.com/storytold/gridcraft/pull/1385
+    - Space on a checkbox cell toggles it and nothing else by @Hamza0101 in https://github.com/storytold/gridcraft/pull/1960
+    - IME: the first keystroke of a composition no longer lands in the cell by @alphazw in https://github.com/storytold/gridcraft/pull/2040
+    - test: header AutoFit check measures the text as AutoFit did by @pick2510 in https://github.com/storytold/gridcraft/pull/2273
+    - Regression tests for #223, #360 and #1485 by @skylartaylor in https://github.com/storytold/gridcraft/pull/2293
+    - Tables: Give each style row its own look by @dfendr in https://github.com/storytold/gridcraft/pull/2298
+    - XLSX: write spilled text as cached strings, not shared strings (#2285) by @MarekSpodBiedry in https://github.com/storytold/gridcraft/pull/2303
+    - fix(web): mark PDF exports in gridcraft:save (#2452) by @Zaxaerith in https://github.com/storytold/gridcraft/pull/2535
+    - Linux: run on native Wayland again by default (revert #165) by @bmh129 in https://github.com/storytold/gridcraft/pull/2789
+    - Calc: a contested spill area stays with its array on full recalc and reopening (#964) by @quantforge-br in https://github.com/storytold/gridcraft/pull/3046
+    - Calc: a contested spill area stays with its array on full recalc and reopening (#964) by @quantmind-br in https://github.com/storytold/gridcraft/pull/984
+    - UI: Brazilian Portuguese function help by @quantforge-br in https://github.com/storytold/gridcraft/pull/3047
+    - UI: Brazilian Portuguese function help by @quantmind-br in https://github.com/storytold/gridcraft/pull/2250
+    - XLSX: NETWORKDAYS.INTL and WORKDAY.INTL are saved without _xlfn. (fixes #3517) by @SBaksa in https://github.com/storytold/gridcraft/pull/3574
+    - Updates: take craft-update from craft-libs main at e98299546 by @dotCooCoo in https://github.com/storytold/gridcraft/pull/3784
+    - CSV/text export: General numbers without exponents (integers below 1e16 exact); & switches to scientific past 21 characters by @neilcawse in https://github.com/storytold/gridcraft/pull/449
+    - links: spawn the Windows opener by absolute path (#2176) by @Higgs32584 in https://github.com/storytold/gridcraft/pull/2204
+    - Create new saved files without group/other write permission by @Silvertree2010 in https://github.com/storytold/gridcraft/pull/2567
+    - Delete separate rows or columns in one pass by @Silvertree2010 in https://github.com/storytold/gridcraft/pull/2385
+    - xlsx/csv: cap secondary reader allocations (#2159) by @Higgs32584 in https://github.com/storytold/gridcraft/pull/2199
+    - xtask: parity --check accepts a CRLF checkout of the checklist by @CRBBeesy in https://github.com/storytold/gridcraft/pull/2028
+    - main: fix the build after today's merges (keyboard complexity, pivot_pane import) by @FredApps in https://github.com/storytold/gridcraft/pull/4474
+    - RATE follows Excel's iteration by @Harrison-Booth in https://github.com/storytold/gridcraft/pull/2502
+    - XLSX: read, evaluate and write Excel 2010 conditional formats by @neilcawse in https://github.com/storytold/gridcraft/pull/717
+    - Drag a selected chart's data outline to change its range (#4389, #4390) by @Higgs32584 in https://github.com/storytold/gridcraft/pull/4391
+    - Cut over gridcraft-xlsx ODS reader to craft-ods by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/4513
+    - Find and Replace: Undo and Redo reach the sheet while the dialog is open by @webglobepl in https://github.com/storytold/gridcraft/pull/2140
+    - xlsx: fix main after the ODS cutover (clippy, empty first sheet, values, package checks) by @FredApps in https://github.com/storytold/gridcraft/pull/4518
+    - Cut over xlsx omml to craft-math by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/4515
+    - Wire craft-xls and craft-drawingml from craft-libs main by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/4516
+    - Shapes: select, resize from every handle and rotate by @fluorine in https://github.com/storytold/gridcraft/pull/1321
+    - Preserve OMML import fallback after shared math cutover by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/4523
+    - mcp: delegate server framing to craft-mcp-server by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/4553
+    - xlsx: delegate XLSB record and package parsing to craft-xlsx by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/4561
+    - Adopt the shared AGENTS.md (RFC-0072) by @aiongg in https://github.com/storytold/gridcraft/pull/4570
+    - xlsx: delegate worksheet, drawing, and chart XML to craft-xlsx (storytold/craft-libs#778) by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/4562
+    - XLSB: use the shared decoded-text budget on desktop (#2126) by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/4577
+    - xlsx: partial sheet retention, trendline metadata pairing, and XLSB formulas/names by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/4584
+    - i18n(ru): translate 547 more labels, dialog strings and tooltips by @xmaks82 in https://github.com/storytold/gridcraft/pull/676
+    - mcp: add stdio protocol transcript tests for initialize, cancel, and batch by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/4588
+    - xlsx: add full workbook import/save/reopen round-trip parity test (craft-libs#778) by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/4589
+    - xlsx: adopt craft-libs#1347 for XLSB external-book formula decoding (craft-libs#778) by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/4593
+    - xlsx: preserve external workbook target relationships on XLSB → XLSX save by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/4596
+    - test(xlsb): cover external sheetData cell types and definedName attributes by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/4597
+    - xlsx: emit placeholder externalLink part and r:id for missing XLSB link slots by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/4598
+    - xlsx: emit schema-valid externalLink child for missing/other XLSB slots by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/4599
+    - xlsx: drop unresolved/non-workbook XLSB external formulas before remapping by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/4601
+    - i18n: fill-handle and Home › Fill menu labels in every catalog by @FredApps in https://github.com/storytold/gridcraft/pull/4459
+    - test(io): tolerate errno 45 as ENOTSUP when this host's std does by @FredApps in https://github.com/storytold/gridcraft/pull/4656
+    - ci(release): forward ARTCRAFT_SERVICES_DISPATCH_TOKEN to release workflow by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/4690
+    - ci(release): publish scheduled nightly prereleases by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/4695
+    - revert: restore scheduled release.yml dry-run on main by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/4698
+    - Charts: series drawn and saved by their own kind; XLSX groups per drawn kind (groundwork for ODS) by @alehel in https://github.com/storytold/gridcraft/pull/4142
+    - engine, model: one workbook-wide reference rewrite; rule formulas follow their ranges (ODS groundwork) by @alehel in https://github.com/storytold/gridcraft/pull/4136
+    - Dropdown filter by @kbarni in https://github.com/storytold/gridcraft/pull/2119
+    - PivotTables: Distinct Count as a value summary by @vangel76 in https://github.com/storytold/gridcraft/pull/3385
+    - packaging(linux): support co-installable nightly packages by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/4733
+    - Use the shared nightly launcher template by @skylartaylor in https://github.com/storytold/gridcraft/pull/4758
+    - GridCraft: minimal port to craft-libs next by @aiongg in https://github.com/storytold/gridcraft/pull/4732
+    - Switch on supervised nightlies on the nightly-signer branch by @skylartaylor in https://github.com/storytold/gridcraft/pull/4767
+    - Re-pin nightly callers to craft-common-actions 8389cad8 (signer Windows fix) by @skylartaylor in https://github.com/storytold/gridcraft/pull/4777
+    - paste: a cut moves only as a plain Paste onto one cell or its own size by @alehel in https://github.com/storytold/gridcraft/pull/4699
+    - fix(ui): leave out status statistics that would overlap the mode text (#4187) by @gmrmad1 in https://github.com/storytold/gridcraft/pull/4267
+    - Nested equation colours stay per part after reopening a file by @vangel76 in https://github.com/storytold/gridcraft/pull/4166
+    - Fonts: outlined letters kept through XLSX open and save (groundwork for ODS) by @alehel in https://github.com/storytold/gridcraft/pull/4144
+    - UI: Quick Analysis (Ctrl+Q) (#791) by @vangel76 in https://github.com/storytold/gridcraft/pull/795
+    - Style model: cell padding kept in Alignment (groundwork for ODS) by @alehel in https://github.com/storytold/gridcraft/pull/4143
+    - Nightly: open the Launcher's files rather than its --, and stop blocking a refused launch on macOS by @skylartaylor in https://github.com/storytold/gridcraft/pull/4775
+    - fix(functions): reject a negative fractional basis instead of truncating it to zero (#4058) by @gmrmad1 in https://github.com/storytold/gridcraft/pull/4257
+    - fix(ui): left-align the font name box (#2454) by @Zaxaerith in https://github.com/storytold/gridcraft/pull/2636
+    - Deps: update zip past GHSA-m665-v7pm-7grj by @dotCooCoo in https://github.com/storytold/gridcraft/pull/4603
+    - Selection: a merged active cell is selected whole on open and on a sheet's first visit (#1348) by @switch87 in https://github.com/storytold/gridcraft/pull/1393
+    - AutoSum on one cell proposes its range in the editor, like Excel (fixes #1834) by @kezmdor in https://github.com/storytold/gridcraft/pull/2034
+    - Formula entry: a leading + or - starts a formula, like Excel (fixes #2023) by @kezmdor in https://github.com/storytold/gridcraft/pull/2029
+    - View: zooming is not an undo step by @marcoarnulfo in https://github.com/storytold/gridcraft/pull/2318
+    - SORT, SORTBY and Data > Sort order numbers exactly, like Excel by @Harrison-Booth in https://github.com/storytold/gridcraft/pull/2503
+    - Paste Special: a transposed paste turns formula references as Excel does (fixes #2450) by @zyzabruh in https://github.com/storytold/gridcraft/pull/2606
+    - model, engine, xlsx: protection passwords keep both file forms; one shared base64 (ODS groundwork) by @alehel in https://github.com/storytold/gridcraft/pull/4145
+    - Recalc: array entry of a constant fills every cell and recalculates its readers by @Harrison-Booth in https://github.com/storytold/gridcraft/pull/2489
+    - Wayland: wheel without Ctrl scrolls again after a Ctrl+wheel zoom (#2213) by @MarekSpodBiedry in https://github.com/storytold/gridcraft/pull/2302
+    - Calc: a one-value dynamic-array result in a table is not #SPILL! by @Harrison-Booth in https://github.com/storytold/gridcraft/pull/2490
+    - nightly: forward the signer's secrets from the caller, and allow just those by @skylartaylor in https://github.com/storytold/gridcraft/pull/4779
+    - Fill handle: Linear Trend and Growth Trend on the right-drag menu for numbers by @dotCooCoo in https://github.com/storytold/gridcraft/pull/2628
+    - LAMBDA tail recursion reaches Excel's depth (5,459) by @Harrison-Booth in https://github.com/storytold/gridcraft/pull/2660
+    - Contributors: add gmrmad1's name for the About window by @gmrmad1 in https://github.com/storytold/gridcraft/pull/4377
+    - XLSX: keep self-contained workbook and sheet extLst entries on save by @Harrison-Booth in https://github.com/storytold/gridcraft/pull/2492
+    - Security: PDF export keeps a bounded amount of picture data across pages by @Higgs32584 in https://github.com/storytold/gridcraft/pull/2720
+    - Keyboard: F8 Extend Selection and Shift+F8 Add or Remove Selection by @Harrison-Booth in https://github.com/storytold/gridcraft/pull/2395
+    - Resize Table: refuse merged cells, PivotTables and arrays; name new columns like Excel by @Harrison-Booth in https://github.com/storytold/gridcraft/pull/2505
+    - Format: number formats widen columns that weren't sized by hand (#1077) by @vedran-dobos in https://github.com/storytold/gridcraft/pull/2271
+    - Conditional formatting: 2-/3-colour scale editor with per-stop thresholds by @alosslessdev in https://github.com/storytold/gridcraft/pull/1822
+    - AutoFit: a table's header is measured in the table style's bold font by @vedran-dobos in https://github.com/storytold/gridcraft/pull/2269
+    - Excel open check: save workbooks with the CLI and open them in real Excel by @Harrison-Booth in https://github.com/storytold/gridcraft/pull/2650
+    - Grid: italic and bold in a one-face font are slanted and thickened, as in Excel by @DerKarussellbremser in https://github.com/storytold/gridcraft/pull/2439
+    - model::paper: one paper-size table for print layout and XLSX (ODS groundwork) by @alehel in https://github.com/storytold/gridcraft/pull/4139
+    - Fix cascading AutoFilter dropdown values by @TheRenegadeDev in https://github.com/storytold/gridcraft/pull/2672
+    - XLSX: keep PivotTables on a data connection, the Data Model or another workbook on save by @Harrison-Booth in https://github.com/storytold/gridcraft/pull/2499
+    - Filter: SUBTOTAL over filtered table rows keeps its value after save and reopen by @Harrison-Booth in https://github.com/storytold/gridcraft/pull/2506
+    - XIRR and IRR follow Excel's solvers by @Harrison-Booth in https://github.com/storytold/gridcraft/pull/2398
+    - Charts: 100% Stacked Line, with or without markers, draws values as shares of each category's total by @dotCooCoo in https://github.com/storytold/gridcraft/pull/2602
+    - XLSX: password to modify is kept on save and asked for on open by @Harrison-Booth in https://github.com/storytold/gridcraft/pull/2508
+    - Cap text at 32,767 characters like Excel (#2635) by @Harrison-Booth in https://github.com/storytold/gridcraft/pull/2656
+    - Print: Print Selection in File > Print > Settings, several selected areas print one after the other by @marcoarnulfo in https://github.com/storytold/gridcraft/pull/2371
+    - Make HYPERLINK formula cells behave as clickable links by @Silvertree2010 in https://github.com/storytold/gridcraft/pull/2374
+    - i18n: Paste Special's Add and Text to Columns' Comma get their own keys by @nihilist-narwhal in https://github.com/storytold/gridcraft/pull/2645
+    - Tables never hold merged cells, which Excel removes the table for on open by @nihilist-narwhal in https://github.com/storytold/gridcraft/pull/2331
+    - cargo xtask bench: calculation benchmarks on fixed in-code workbooks by @nihilist-narwhal in https://github.com/storytold/gridcraft/pull/2651
+    - i18n: add Vietnamese (vi) interface translations by @sonth87 in https://github.com/storytold/gridcraft/pull/2227
+    - XLSX: keep an unedited embedded chart's XML on save (#1668) by @helenkwok in https://github.com/storytold/gridcraft/pull/2404
+    - nightly: forward the thirteen signing secrets the sign steps actually read by @skylartaylor in https://github.com/storytold/gridcraft/pull/4802
+    - PivotTables: refresh keeps sort by value, captions, item order and layout settings by @neilcawse in https://github.com/storytold/gridcraft/pull/722
+    - Set ő, ű and other Latin Extended-A letters in the Latin PDF font by @Silvertree2010 in https://github.com/storytold/gridcraft/pull/2556
+    - CSV: an Excel sep= first line names the delimiter (#1446) by @vedran-dobos in https://github.com/storytold/gridcraft/pull/2270
+    - XLSX: PivotCharts plot their cached points; deleted automatic titles stay off by @neilcawse in https://github.com/storytold/gridcraft/pull/684
+    - fix(filter): ignore surrounding whitespace in AutoFilter values by @AnhNgoo in https://github.com/storytold/gridcraft/pull/2943
+    - fix(chart): render explicit Excel chart styles 1 and 9 by @AnhNgoo in https://github.com/storytold/gridcraft/pull/2867
+    - fix(ui): keep dialog errors visible after Enter (#2189) by @AnhNgoo in https://github.com/storytold/gridcraft/pull/3402
+    - AutoFilter: match Unicode case-insensitively (#2912) by @AnhNgoo in https://github.com/storytold/gridcraft/pull/3341
+    - nightly: pin the signer timestamp fix by @skylartaylor in https://github.com/storytold/gridcraft/pull/4831
+    - ci: notify artcraft-services on release state changes by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/4832
+    - nightly: pick up the Windows signing wrapper fix by @skylartaylor in https://github.com/storytold/gridcraft/pull/4846
+    - nightly: put macOS notices where Launcher expects them by @skylartaylor in https://github.com/storytold/gridcraft/pull/4851
+    - Parity checklist: headless column (RFC-0052) by @FredApps in https://github.com/storytold/gridcraft/pull/4860
+    - Model: workbook text defaults: languages, Asian and complex fonts (ODS groundwork) by @alehel in https://github.com/storytold/gridcraft/pull/4140
+    - fix(nightly): allow reopening nightly profile with saved settings and session files by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/4872
+    - ci(nightly): enable all signed Linux package formats by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/4887
+    - ci: pin storytold/craft-common-actions to @main universally by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/4889
+    - fix(nightly): enable Linux package_formats (including Flatpak) in signing policy by @dylanmtaylor in https://github.com/storytold/gridcraft/pull/4896
+    - Release: GridCraft v0.20.0 by @FredApps in https://github.com/storytold/gridcraft/pull/4897
+    New Contributors
+    - @gmrmad1 made their first contribution in https://github.com/storytold/gridcraft/pull/4247
+    - @Cheejyg made their first contribution in https://github.com/storytold/gridcraft/pull/1593
+    - @alphazw made their first contribution in https://github.com/storytold/gridcraft/pull/2040
+    - @SBaksa made their first contribution in https://github.com/storytold/gridcraft/pull/3574
+    - @CRBBeesy made their first contribution in https://github.com/storytold/gridcraft/pull/2028
+    - @fluorine made their first contribution in https://github.com/storytold/gridcraft/pull/1321
+    - @xmaks82 made their first contribution in https://github.com/storytold/gridcraft/pull/676
+    - @alehel made their first contribution in https://github.com/storytold/gridcraft/pull/4142
+    - @kbarni made their first contribution in https://github.com/storytold/gridcraft/pull/2119
+    - @DerKarussellbremser made their first contribution in https://github.com/storytold/gridcraft/pull/2439
+    - @sonth87 made their first contribution in https://github.com/storytold/gridcraft/pull/2227
+    Full Changelog: https://github.com/storytold/gridcraft/compare/v0.19.1...v0.20.0
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/storytold/gridcraft/releases/tag/v0.20.0
+ReleaseTime: 2026-11-29T04:23:55.0000000Z
