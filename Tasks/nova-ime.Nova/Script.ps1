@@ -5,9 +5,11 @@ $this.CurrentState.Version = $Object1.tag_name -replace '^v'
 
 # Installer
 $this.CurrentState.Installer += [ordered]@{
-  Architecture  = 'x64'
-  InstallerType = 'nullsoft'
-  InstallerUrl  = $Object1.assets.Where({ $_.name.EndsWith('.exe') -and $_.name -match 'installer' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
+  Architecture         = 'x64'
+  InstallerType        = 'nullsoft'
+  InstallerUrl         = $Object1.assets.Where({ $_.name.EndsWith('.exe') -and $_.name -match 'installer' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
+  # Nova installs beside earlier versions, so the directory carries the version.
+  InstallationMetadata = [ordered]@{ DefaultInstallLocation = "%ProgramFiles%\Nova\nova-$($this.CurrentState.Version)" }
 }
 
 switch -Regex ($this.Check()) {
