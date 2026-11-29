@@ -1,0 +1,51 @@
+Version: 0.1.0
+Installer:
+- Architecture: x64
+  InstallerType: zip
+  NestedInstallerType: portable
+  NestedInstallerFiles:
+  - RelativeFilePath: Evihcra-0.1.0-windows-x64\Evihcra.exe
+  - RelativeFilePath: Evihcra-0.1.0-windows-x64\evihcra-cli.exe
+    PortableCommandAlias: evihcra-cli
+  InstallerUrl: https://github.com/Henglie/Evihcra/releases/download/v0.1.0/Evihcra-0.1.0-windows-x64.zip
+- Architecture: x86
+  InstallerType: zip
+  NestedInstallerType: portable
+  NestedInstallerFiles:
+  - RelativeFilePath: Evihcra-0.1.0-windows-x86\Evihcra.exe
+  - RelativeFilePath: Evihcra-0.1.0-windows-x86\evihcra-cli.exe
+    PortableCommandAlias: evihcra-cli
+  InstallerUrl: https://github.com/Henglie/Evihcra/releases/download/v0.1.0/Evihcra-0.1.0-windows-x86.zip
+- Architecture: arm64
+  InstallerType: zip
+  NestedInstallerType: portable
+  NestedInstallerFiles:
+  - RelativeFilePath: Evihcra-0.1.0-windows-arm64\Evihcra.exe
+  - RelativeFilePath: Evihcra-0.1.0-windows-arm64\evihcra-cli.exe
+    PortableCommandAlias: evihcra-cli
+  InstallerUrl: https://github.com/Henglie/Evihcra/releases/download/v0.1.0/Evihcra-0.1.0-windows-arm64.zip
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    把文件压得更大，还能正常解压。
+    这次连软件的发行包都交给 Evihcra 自己压了：每包约 10 MiB，包里没有用来凑体积的垃圾文件。解压后就是完整程序、文档和演示文件。
+    这一版能做什么
+    - 创建 ZIP、7z、gzip、zlib、XZ 及 TAR 组合格式；可预估体积、设置目标比例或最大化。
+    - 流式读写与加密，默认不设人为文件大小、条目数或块数上限；大文件和大量成员自动使用 ZIP64。
+    - ZIP AES-256 / ZipCrypto、7z AES-256 密码保护。
+    - Win32 + GDI+ 原生界面，中英双语、明暗主题、真实取消和内置投喂图片；另有 CLI / JSON 接口。
+    示例中的三个原文件共 208,484 字节，生成 625,491 字节 ZIP，实际比例 300.019%。所有完整包已独立解包并核对文件哈希；Windows x64/x86 和 Linux 包内 CLI 已实际复现示例，Windows x64 GUI 通过入口回归检查。
+    RAR 仍在独立开源研究中，本版不创建 RAR。ZIP 密码目前限可打印 ASCII；中文密码请用 7z AES-256。7z 加密内容时文件名仍可见。其他平台原生 GUI 尚未提供。
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Henglie/Evihcra/releases/tag/v0.1.0
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Evihcra makes files larger using valid archive encodings, without meaningless filler. These complete packages were encoded by Evihcra itself to approximately 10 MiB each.
+    Choose the Windows ZIP matching your architecture, or the Linux x64 CLI tar.xz. All packages include documentation, the three original demo files and their ZIP; SHA256SUMS.txt verifies the downloads. Windows x64/x86 and Linux CLI were run and checked; ARM64 is cross-compiled without a target-device runtime check. RAR creation is not available in this version.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Henglie/Evihcra/releases/tag/v0.1.0
+ReleaseTime: 2026-11-28T13:28:46.0000000Z
