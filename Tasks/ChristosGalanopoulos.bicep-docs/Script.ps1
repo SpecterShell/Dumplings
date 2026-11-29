@@ -12,7 +12,7 @@ $this.CurrentState.Installer += [ordered]@{
   Architecture         = 'x64'
   InstallerType        = 'zip'
   InstallerUrl         = $Asset.browser_download_url | ConvertTo-UnescapedUri
-  InstallationMetadata = [ordered]@{ DefaultInstallLocation = '%LocalAppData%\Microsoft\WinGet\Packages\christosgalano.bicep-docs_Microsoft.Winget.Source_8wekyb3d8bbwe' }
+  InstallationMetadata = [ordered]@{ DefaultInstallLocation = '%LocalAppData%\Microsoft\WinGet\Packages\ChristosGalanopoulos.bicep-docs_Microsoft.Winget.Source_8wekyb3d8bbwe' }
 }
 
 $Asset = $Object1.assets.Where({ $_.name.Contains('_windows_arm64') -and $_.name.EndsWith('.zip') }, 'First')[0]
@@ -20,7 +20,7 @@ $this.CurrentState.Installer += [ordered]@{
   Architecture         = 'arm64'
   InstallerType        = 'zip'
   InstallerUrl         = $Asset.browser_download_url | ConvertTo-UnescapedUri
-  InstallationMetadata = [ordered]@{ DefaultInstallLocation = '%LocalAppData%\Microsoft\WinGet\Packages\christosgalano.bicep-docs_Microsoft.Winget.Source_8wekyb3d8bbwe' }
+  InstallationMetadata = [ordered]@{ DefaultInstallLocation = '%LocalAppData%\Microsoft\WinGet\Packages\ChristosGalanopoulos.bicep-docs_Microsoft.Winget.Source_8wekyb3d8bbwe' }
 }
 
 switch -Regex ($this.Check()) {
