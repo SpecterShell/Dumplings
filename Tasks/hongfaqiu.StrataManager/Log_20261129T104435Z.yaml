@@ -1,0 +1,22 @@
+Version: 0.2.55
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/hongfaqiu/strata-manager/releases/download/v0.2.55/Strata.Manager_0.2.55_x64-setup.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    - Fix the headless Server build failing to send chat requests (#251, from PR #252): in the headless Strata Manager Server, sending a message in the browser failed immediately with a transformCallback error and no request went out, because server mode still used the Tauri channel that only the desktop shell has. Now only the real desktop app uses the Tauri channel; server mode uses the existing non-streaming strata_request, so conversations send and receive normally, with usage, timings, finish reason and tool calls preserved, and cancel really aborts the request.
+    - Fix local tests on macOS and keep the deferred-upgrade reason: the local supervisor, configuration and path tests now use physical paths, fixing four test failures on macOS caused by the /var symlink. When the ownership check fails, the reason the background upgrade was deferred now shows in the UI status instead of being dropped; the background upgrade is still only deferred and never stops anything that is running.
+    - Improve stability tests to reduce intermittent failures: fix an observer test that failed intermittently on slower CI machines. The observer's internal revision checks now wait for the data to actually be written before asserting, and the timeout is raised from 3 to 15 seconds; the assertions themselves are unchanged.
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    - 修复无头 Server 版聊天发不出请求（#251，来自 PR #252）：无头 Strata Manager Server 在浏览器里一发送消息就报 transformCallback 错误，会话完全发不出请求。原因是服务器模式下仍走了只有桌面壳才有的 Tauri 通道。现在只有真实桌面应用走 Tauri 通道，服务器模式改用已有的非流式 strata_request，会话可以正常发送和收到回复，用量、耗时、结束原因和工具调用都保留，点取消也会真正中止请求。
+    - 修复本机测试在 macOS 上失败，并保留升级延后原因：本机后台、配置和路径相关测试改用物理路径，修掉 macOS 上 /var 符号链接导致的 4 项测试失败。所有权校验没通过时，延后后台升级的原因现在会显示在界面状态里，不再被丢掉；后台升级仍只延后，不会关停任何正在运行的服务。
+    - 改进稳定性测试，减少偶发失败：修好观察器测试在较慢 CI 机器上的偶发失败。观察器内部的版本号检查改为等数据真正写入后再断言，超时从 3 秒放宽到 15 秒，检查标准不变。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/hongfaqiu/strata-manager/releases/tag/v0.2.55
+ReleaseTime: 2026-11-29T10:18:24.0000000Z
