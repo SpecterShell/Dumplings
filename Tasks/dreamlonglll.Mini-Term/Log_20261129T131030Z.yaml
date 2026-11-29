@@ -1,0 +1,24 @@
+Version: 1.14.10
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/dreamlonglll/mini-term/releases/download/v1.14.10/Mini-Term_1.14.10_x64-setup.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    更新内容
+    新功能
+    - OpenCode 2.x 精确状态：在「设置 → AI → Hook 事件」里注册 OpenCode 后，它的状态灯、任务完成通知，以及停下来等你批准权限 / 回答提问时的提醒，都改由 OpenCode 官方插件上报，比进程轮询更准。只跟随你当前看着的那个会话，派出的子代理全部收尾后才算完成；Mini-Term 重启还原布局时可自动续接上次的 OpenCode 会话
+      - 只支持 OpenCode 2.x（npm 包 @opencode/cli）；正在运行的 opencode 需要退出重开才会加载插件
+      - OpenCode 没有可读取的会话记录，对话镜像、历史会话与用量统计仍不支持
+    - 按 AI CLI 停用会话记录扫描：「设置 → AI → 会话记录」里只勾你在用的几家 AI CLI，历史面板（含 WSL / SSH 远程项目）、分支树、用量统计和手机端会话列表就只读这几家，打开更快。状态灯、Hook 和会话续接不受影响；已统计的用量保留，重新勾选后立即恢复
+    体验
+    - 远端 Git helper 合成一张卡片：「设置 → 扩展」里四个服务器平台的 helper 不再各占一张卡片，改为在标题旁用平台下拉切换，大小、状态与下载 / 删除按钮跟随所选平台；所选之外已装的平台列在卡片底部
+    修复
+    - 手机端：中转按 http:// 部署、手机经 http 打开页面时，点发送没反应、历史会话打不开（#109）
+      - 需要同时重新部署中转服务端（cd relay-server && docker compose up -d --build），手机端页面随中转一起更新
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/dreamlonglll/mini-term/releases/tag/v1.14.10
+ReleaseTime: 2026-11-29T12:27:14.0000000Z
