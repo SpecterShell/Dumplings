@@ -1,5 +1,10 @@
-$Object1 = Invoke-WebRequest -Uri 'https://www.ipu.dk/products/co2-cycles-application/'
-$InstallerLink = $Object1.Links.Where({ try { $_.href.EndsWith('.exe') } catch {} }, 'First')[0]
+$Object1 = Use-PlaywrightPage -Stealth -Headless {
+  param($Page)
+  $null = Open-PlaywrightPage -Page $Page -Uri 'https://www.ipu.dk/products/co2-cycles-application/' -WaitUntil 'NetworkIdle'
+  Read-PlaywrightPageContent -Page $Page
+} | Get-EmbeddedLinks
+
+$InstallerLink = $Object1.Where({ try { $_.href -match '\.crdownload$' } catch {} }, 'First')[0]
 
 # Version
 $this.CurrentState.Version = [regex]::Match($InstallerLink.outerHTML, '(\d+(?:\.\d+)+)').Groups[1].Value
