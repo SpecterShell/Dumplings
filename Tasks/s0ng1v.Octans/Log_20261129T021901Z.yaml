@@ -1,0 +1,33 @@
+Version: 1.2.6
+Installer:
+- InstallerType: inno
+  InstallerUrl: https://github.com/s0ng1v/Octans/releases/download/v1.2.6/Octans-Setup-v1.2.6.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Octans v1.2.6 — 扫描中面板高度锁定 & 开机自启自动扫描加固
+
+    | 下载通道                | 文件                    | 说明                |
+    | ----------------------- | ----------------------- | ------------------- |
+    | 国内高速下载（AtomGit） | Octans-Setup-v1.2.6.exe | 国内 CDN 免登录直下 |
+    | GitHub 官方下载         | Octans-Setup-v1.2.6.exe | 全球官方发布        |
+
+    本次优化与修复
+    - 扫描中面板高度稳定不跳变：
+      - 统一 0 台设备空态、1 台设备卡片与扫描态的单行网格高度（134dp），消除此前点击扫描时面板突然增高的跳变；
+      - 进入扫描时自动锁定当前面板尺寸直至扫描完成恢复正常卡片视图，并针对单行高度微调天体扫描与完成动效比例及空状态布局，保持上下留白对称无遮挡。
+    - 开机自启（--silent）自动发现加固：
+      - 修复 octans_engine_poll 中 force_rescan 短路导致热插拔快照基线未初始化/同步的问题；
+      - 新增 --silent 开机自启阶段一次性引导补扫定时器（登录后 3 秒、11 秒、26 秒自动补扫并随后销毁，零常驻后台开销），避免 Windows 蓝牙/HID 服务启动慢时首轮漏检；
+      - 点击托盘打开面板若仍处于 0 设备空态，将自动触发一次即时后台刷新。
+
+    质量与体量校验
+    - 单元测试：807/807 断言全部通过
+    - 主程序体积：Octans.exe 397.5 KB，octans-cli.exe 193.5 KB，零非系统 / 网络 / GPU 静态 DLL 导入
+    - 安装包：Octans-Setup-v1.2.6.exe (2,407,101 bytes)
+    - SHA-256：4CA63862C619A04039054F9A90390E4765C4BFBF9AB0448CF4F2EA927FD95C81
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/s0ng1v/Octans/releases/tag/v1.2.6
+ReleaseTime: 2026-11-29T01:58:19.0000000Z

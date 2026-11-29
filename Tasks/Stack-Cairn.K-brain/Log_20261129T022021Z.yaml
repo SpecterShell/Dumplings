@@ -1,0 +1,27 @@
+Version: 0.107.49
+Installer:
+- Architecture: x64
+  InstallerUrl: https://github.com/Stack-Cairn/K-brain/releases/download/v0.107.49/k-brain-windows-x64.exe
+- Architecture: arm64
+  InstallerUrl: https://github.com/Stack-Cairn/K-brain/releases/download/v0.107.49/k-brain-windows-arm64.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    新增
+    - 模型可以读取本条消息里用 @ 引用的其他会话。
+      - 新的运行选项 referenced_conversations：客户端把本条消息引用的会话（最多 3 条）随请求发来，只授权当次运行。
+      - 新的只读工具 ReadConversation(conversation_id, max_turns, cursor)：按页读取被引用会话的内容，每页最多 20 轮、30000 字符，用 next_cursor 继续读更早的内容。不走审批，计划模式可用，不继承给子代理。
+      - 没有被引用的会话读不到；被引用的会话已删除，或游标对应的历史已变化时，返回工具错误，运行本身不失败。
+      - /v1/health 新增能力 conversation_references = 1，客户端据此决定是否发送这个选项。
+      （#257，#258）
+    兼容性
+    - 不发送 referenced_conversations 的客户端行为不变。
+    - 唤醒运行不会带上上一次的引用授权；目标轮次保留。
+    其他
+    - 文档：docs/liveagent-backend.md、docs/liveagent-compatibility-matrix.md 增加了选项、工具和能力的说明。
+    - 新增 internal/backend/referenced_conversations*_test.go 和 internal/agent/mode_read_conversation_test.go。
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Stack-Cairn/K-brain/releases/tag/v0.107.49
+ReleaseTime: 2026-11-29T02:08:49.0000000Z
