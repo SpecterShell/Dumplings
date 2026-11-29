@@ -173,7 +173,7 @@ Use the official purchase, subscription, pricing, or entitlement page. Omit it w
 
 ### InstallationNotes
 
-Use only for information the user needs after installation, such as a required first-run action or configuration step. Do not repeat installer switches or generic success messages.
+Do not author this field for new packages. Leave it out unless the maintainers ask for it in review; behavior that belongs to the installer (service, tray icon, ports, drivers, first-run steps) is described in the package description, the installer evidence in the PR body, or the upstream documentation. An existing manifest keeps the field it already has, and a reviewer request is the only reason to add one back.
 
 ## Icons
 

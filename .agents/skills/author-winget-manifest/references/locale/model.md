@@ -101,7 +101,7 @@ The required fields are a schema minimum, not an authoring target. For the defau
 - Discovery and explanation: `Description`, `Moniker`, and `Tags`.
 - Commercial information: `PurchaseUrl` when the package has an official purchase option.
 - License acceptance: `Agreements` only when unattended installation requires explicit license-acceptance arguments, as described in [Agreements](content-and-resources.md#agreements).
-- Release and operation: version-specific `ReleaseNotes`, `ReleaseNotesUrl`, and necessary `InstallationNotes`.
+- Release and operation: version-specific `ReleaseNotes` and `ReleaseNotesUrl`. `InstallationNotes` is omitted for new packages; see [InstallationNotes](content-and-resources.md#installationnotes).
 - Help resources: useful official `Documentations`, including an enabled and populated repository Wiki where applicable.
 
 Search the official product, download, support, contact, privacy, terms/license, purchase, documentation, FAQ, and release-history pages. `Icons` is excluded by this project.

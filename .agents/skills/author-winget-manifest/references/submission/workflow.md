@@ -53,6 +53,25 @@ If the package has no reference manifests yet, submission fails by default. The 
 
 For an existing package, [existing-package PR updates](existing-packages.md) provide `WinGetExistingPackageAction: UpdatePullRequest`. The selected PR may add one version and remove one older published version. The default remains `NewPullRequest`.
 
+## Concurrent automation
+
+Several third-party bots submit to the same repository. Search open PR titles for the package first, then sweep the accounts that run these bots before calling a package or version unclaimed:
+
+- `UnownBot` (run by `UnownPlain`, shard engine in [UnownPlain/anthelion](https://github.com/UnownPlain/anthelion)) opens `New version: <identifier> version <x>` on branches named `<identifier>-<version>-<uuid>`. New-package submissions come from the human account `UnownPlain`.
+- `damn-good-b0t` (run by a-mnich and utesgui, [b0t-at/winget-pkgs-updates](https://github.com/b0t-at/winget-pkgs-updates)) opens `Update version: <identifier> version <x>` on branches prefixed `winget-autosubmit/`.
+- `PckgrBot` (from intunepckgr.com) opens `New version: <identifier> version <x>` on branches named `<identifier>-<version>-<uuid>`.
+- `powerstacks-wingetbot` ([powerstacks.com/monitored-apps](https://powerstacks.com/monitored-apps/)) opens `New version: ...` on the same branch shape and conflicts with our tasks most often.
+
+At the time of writing those four accounts held 27, 19, 28, and 7 open PRs, all for packages that already exist, so the usual collision is two PRs for one version rather than two first-version PRs. The package also counts as claimed when an `[Update Request]` issue, one of these bot PRs, or a PR linked from a `Package Request` issue names it.
+
+`wingetbot` is WinGet's own updater. It opens a new-version PR when the file served at a versionless `InstallerUrl` changes hash, which is how packages without a version in the URL get bumped. Do not open a second PR for that version; either leave the bot's PR to merge or keep the package on `WinGetExistingPackageAction: UpdatePullRequest` so one PR stays open.
+
+## Packages that cannot pass upstream validation
+
+[pl4nty/winget-extras](https://github.com/pl4nty/winget-extras) is a third-party WinGet source for packages upstream rejects: interactive-only installers, third-party download links, installers that trip binary malware detection, hardware-specific installers, and fonts. Route there rather than forcing a submission when an installer has no silent mode, or when its silent install is blocked by driver installation or a driver-signing prompt.
+
+Open a [New Package Request](https://github.com/pl4nty/winget-extras/issues/new?template=package_request.yml) with the download page URL, publisher, package name, description, package version, installer URL, a link to the attempted winget-pkgs PR, and one line on why upstream cannot take it. That repository updates and tests its own packages, so no manifest pull request is needed.
+
 ## Common Blocking Issues
 
 Check for these before opening or updating a PR:
