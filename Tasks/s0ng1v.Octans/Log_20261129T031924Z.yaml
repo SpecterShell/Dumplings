@@ -1,0 +1,34 @@
+Version: 1.2.7
+Installer:
+- InstallerType: inno
+  InstallerUrl: https://github.com/s0ng1v/Octans/releases/download/v1.2.7/Octans-Setup-v1.2.7.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Octans v1.2.7 — 全面优化更新体验：日志可读、秒退防弹窗、安装后自动重启
+
+    | 下载通道                | 文件                    | 说明                |
+    | ----------------------- | ----------------------- | ------------------- |
+    | 国内高速下载（AtomGit） | Octans-Setup-v1.2.7.exe | 国内 CDN 免登录直下 |
+    | GitHub 官方下载         | Octans-Setup-v1.2.7.exe | 全球官方发布        |
+
+    本次优化与修复
+    - 更新日志清晰可读、完整展示：
+      - 自动解析 Release Markdown 并过滤下载表格与校验尾注，保留分点更新说明；
+      - 发现新版本时弹窗自动扩展为 408×392，显示新旧版本号对比，并在分隔区支持多行自动换行与鼠标滚轮滚动查看完整更新日志。
+    - 秒级退出与静默升级防拦截弹窗：
+      - 主程序退出等待后台线程上限由 5000ms 缩至 300ms 并主动清理互斥锁，快速退出不卡死；
+      - 安装脚本移除会提前拦截的 AppMutex，改用主动退出等待 + CloseApplications=force，消除「请关闭 Octans」重复确认弹窗。
+    - 安装完成后自动打开新版：
+      - 静默升级结束后自动拉起新版 Octans.exe 并弹出面板，无需再次手动双击启动。
+
+    质量与体量校验
+    - 单元测试：807/807 断言全部通过
+    - 主程序体积：Octans.exe 399.5 KB，octans-cli.exe 193.5 KB，零非系统 / 网络 / GPU 静态 DLL 导入
+    - 安装包：Octans-Setup-v1.2.7.exe (2,426,585 bytes)
+    - SHA-256：41EA45569B48D2A963FF35F708F15F12C2C5E765B5C2B5B318128363AD2C0A32
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/s0ng1v/Octans/releases/tag/v1.2.7
+ReleaseTime: 2026-11-29T02:28:55.0000000Z

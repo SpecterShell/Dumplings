@@ -1,0 +1,19 @@
+Version: 2.0.33
+Installer:
+- InstallerUrl: https://github.com/AutoHotkey/AutoHotkey/releases/download/v2.0.33/AutoHotkey_2.0.33_setup.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Several changes have been made in an effort to reduce malware false positives.
+    AutoHotkey executable files depend on a number of C runtime functions which were originally statically linked into each file to avoid the need to install an additional Visual C++ runtime. AutoHotkey now links to the Universal CRT instead, which is pre-installed and updated as a system component on Windows 10 and later. For Windows 7, 8 and 8.1 systems, refer to C Runtime Library.
+    Note: Windows 7, 8 and 8.1 systems require specific updates or an additional installation.
+    The getaddrinfo function is now linked statically rather than dynamically (an obsolete SDK header had been used for pre-XP compatibility).
+    A_IsAdmin now checks token elevation directly instead of opening the service control manager (a roundabout approach compatible with OS versions which are no longer supported).
+    The base AutoHotkey executable file used to compile AutoHotkey_setup.exe has several features stripped out to reduce risk indicators which might contribute to false positives, such as functions associated with keylogging, screen capture, network access, clipboard access, debugger evasion or access token manipulation.
+    Other changes:
+    Fixed #Include *resource to not query the file system.
+    Fixed characters with ordinal values between 0xFC00 and 0xFFFF incorrectly being treated as invalid when used at the start or end of a RegEx pattern or haystack [broken by v2.0.32].
+- Key: ReleaseNotesUrl
+  Value: https://github.com/AutoHotkey/AutoHotkey/releases/tag/v2.0.33
+ReleaseTime: 2026-11-29T02:07:31.0000000Z
