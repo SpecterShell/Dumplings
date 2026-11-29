@@ -101,6 +101,7 @@ Under [Windows Package Manager policy 1.5.1](https://github.com/microsoft/winget
 - For publishers in mainland China, ICP registration and corporate registry information can provide corroborating evidence. Services such as [QCC](https://www.qcc.com/) and [Tianyancha](https://www.tianyancha.com/) are evidence sources only. Never use them as publisher or package URLs.
 - Cross-check developer, brand, ownership, and legal identities independently when evidence differs. An acquisition changes ownership context, but the acquired company can remain the correct `Author` and identifier namespace.
 - Do not infer or expand a legal name from a brand, account name, certificate subject, or domain without current official corroboration.
+- Author `Author` in the default locale manifest whenever the evidence identifies the developer. The field is optional in the schema, which makes it easy to drop by omission and hard for a reviewer to notice; treat a missing `Author` as an incomplete identity block rather than a stylistic choice. Non-default locales inherit it, so do not copy the value into them.
 
 ## Package Identity And URLs
 
