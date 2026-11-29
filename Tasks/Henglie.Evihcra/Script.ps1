@@ -11,7 +11,10 @@ foreach ($Architecture in 'x64', 'x86', 'arm64') {
     Architecture         = $Architecture
     InstallerType        = 'zip'
     NestedInstallerType  = 'portable'
-    NestedInstallerFiles = @([ordered]@{ RelativeFilePath = "Evihcra-$Version-windows-$Architecture\Evihcra.exe" })
+    NestedInstallerFiles = @(
+      [ordered]@{ RelativeFilePath = "Evihcra-$Version-windows-$Architecture\Evihcra.exe" }
+      [ordered]@{ RelativeFilePath = "Evihcra-$Version-windows-$Architecture\evihcra-cli.exe"; PortableCommandAlias = 'evihcra-cli' }
+    )
     InstallerUrl         = $Asset.browser_download_url | ConvertTo-UnescapedUri
   }
 }
