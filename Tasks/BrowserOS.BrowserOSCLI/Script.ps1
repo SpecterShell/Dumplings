@@ -1,4 +1,12 @@
-$Object1 = (Invoke-GitHubApi -Uri 'https://api.github.com/repos/browseros-ai/BrowserOS/releases').Where({ -not $_.prerelease -and $_.tag_name.StartsWith('browseros-cli-v') }, 'First')[0]
+# The CLI release is not the newest release in the repository, so page through the release list until it is found
+$Object1 = $null
+foreach ($Page in 1..10) {
+  $Releases = Invoke-GitHubApi -Uri "https://api.github.com/repos/browseros-ai/BrowserOS/releases?per_page=100&page=${Page}"
+  if (-not $Releases) { break }
+  $Matched = @($Releases).Where({ -not $_.prerelease -and $_.tag_name.StartsWith('browseros-cli-v') })
+  if ($Matched.Count) { $Object1 = $Matched[0]; break }
+}
+if (-not $Object1) { throw 'No browseros-cli release found' }
 
 # Version
 $this.CurrentState.Version = $Object1.tag_name -replace '^browseros-cli-v'
