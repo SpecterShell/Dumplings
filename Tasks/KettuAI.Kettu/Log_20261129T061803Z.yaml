@@ -1,0 +1,36 @@
+Version: 0.1.37
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.1.37/Kettu-0.1.37-x64-setup.exe
+- Architecture: arm64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.1.37/Kettu-0.1.37-arm64-setup.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Bug fixes for Web client startup, Bot conversations, plugin hot reload, flipped popovers, built-in browser screenshots, rewind editing, and sustained CPU usage.
+    What changed
+    - Fix Web client white-screen crash on startup: Initialize window.kettu before evaluating renderer modules across Direct, Hosted, and Relay Web builds, load Web diagnostics dynamically in order, and remove static i18n coupling from Web frame helpers (#3184, fixes #3182, thanks @gaoao-3).
+    - Fix white-screen crash on Bot memory entries: Render Bot-layer memory cards and proposals cleanly without crashing the window when opening a Bot conversation that saved Bot memories (#3164, fixes #3163, thanks @uzxz).
+    - Strip Bot context and internal preamble blocks across history and replay: Strip legacy Bot context and all Kettu-injected preamble tags when reading session history, outlines, titles, and replaying turns, so mobile and remote clients never show system instructions inside user bubbles (#3174).
+    - Hot-reload plugin views, link cards, and active MCP tools: Automatically refresh Marketplace Status views and sidebar plugin panes after saving plugin settings or secrets, wait for script registration before broadcasting plugin updates, invalidate changed and failed link cards by revision, send MCP notifications/tools/list_changed to active sessions, and sync plugins on host reconnect (#3175, fixes #3167, #3169, thanks @xiaolfeng).
+    - Stop flipped popover flicker: Keep data-side, data-align, and translate stable during popover and date-range re-measurements and ignore bubbled child animationend events so upward-flipped menus such as the Settings > Memory project picker stay steady (#3178, fixes #3168, thanks @tingyuxuan123).
+    - Recover cleanly from built-in browser screenshot timeouts: Wake hidden browser views during screenshots, enforce bounded main-process timeouts with synchronous overlay cleanup and debugger recovery, and isolate per-call tab state so animation frames and ResizeObserver keep running on current and new tabs (#3180, fixes #3176).
+    - Fix rewind deadlock after cancelling an empty turn: Exclude cancelled turns with no agent output when deciding whether a turn answered, guard option changes during rewind, and restore forked message references reliably (#3160, fixes #3158).
+    - Reduce sustained CPU usage while watching remote streaming sessions: Negotiate relay tool digests, switch Node relay crypto and compression to native sync primitives, pace offscreen windows, gate idle local host work, and reduce renderer streaming and patch recomputation (#3156, #3157).
+    中文
+    修复网页客户端启动白屏崩溃、Bot 对话渲染崩溃与系统提示词泄露、插件热刷新与热加载、向上翻转弹窗闪烁、内置浏览器截图超时停帧、取消空回合编辑死锁，并降低远程流式观看时的持续 CPU 占用。
+    - 修复网页客户端启动白屏崩溃：在直连、托管版（app.kettu.sh）与自建中继三种网页入口中确保先完成 window.kettu 初始化再加载渲染模块，按序动态加载网页诊断状态并解除帧模块对 i18n 的提前静态依赖（#3184，修复 #3182，感谢 @gaoao-3）。
+    - 修复打开含 Bot 记忆的对话时整窗白屏崩溃：完整支持 bot 层级记忆卡片与确认提案渲染，并补齐渲染层判空防护（#3164，修复 #3163，感谢 @uzxz）。
+    - 彻底剥离历史与回放中的 Bot 上下文及内部前缀块：在主机侧读盘、历史大纲、标题提取与各智能体回合回放中统一剥离旧版 Bot 上下文与全部内部注入标签，避免手机端和远端客户端在用户气泡中露出系统提示词（#3174）。
+    - 修复插件状态视图刷新、链接卡片与活跃会话 MCP 工具热加载：保存插件设置或密钥后自动原地刷新详情页状态视图与侧栏插件面板，等待脚本同步完成再广播变更消除空窗期，按修订指纹精准刷新链接卡片与失败态缓存，插件工具变更时向活跃 MCP 会话推送 notifications/tools/list_changed，并完善宿主重连同步（#3175，修复 #3167、#3169，感谢 @xiaolfeng）。
+    - 修复向上翻转下拉弹窗持续闪烁：测量布局时不再反复重置 data-side / data-align / translate 并过滤子元素动画冒泡，解决「设置 › 记忆」项目下拉等向上弹出菜单反复重播进场动画的问题（#3178，修复 #3168，感谢 @tingyuxuan123）。
+    - 修复内置浏览器截图超时后可见页面停帧与标签锁死：隐藏视图截图期间自动唤醒合成器，为主进程补齐有界超时、静态遮罩清理与调试器恢复，并按调用隔离标签上下文，确保当前与新建标签的 requestAnimationFrame 与 ResizeObserver 正常运行（#3180，修复 #3176）。
+    - 修复取消零输出回合后编辑回退死锁：排除无输出的已取消回合误判、为回退期间的配置变更增加竞态保护，并补齐分叉消息引用映射（#3160，修复 #3158）。
+    - 降低远程流式观看与闲置时的持续 CPU 占用：协商中继工具摘要、改用原生同步加解密与压缩、离屏窗口降速、减少闲置本机轮询，并优化渲染层流式与补丁重算开销（#3156、#3157）。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/KettuAI/Kettu/releases/tag/v0.1.37
+ReleaseTime: 2026-11-29T05:55:04.0000000Z

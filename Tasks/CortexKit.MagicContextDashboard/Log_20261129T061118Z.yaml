@@ -1,0 +1,19 @@
+Version: 0.21.4
+Installer:
+- Architecture: x64
+  InstallerType: wix
+  InstallerUrl: https://github.com/cortexkit/magic-context/releases/download/dashboard-v0.21.4/magic-context-dashboard-windows-x64.msi
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/cortexkit/magic-context/releases/download/dashboard-v0.21.4/magic-context-dashboard-windows-x64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Fixed
+    - The dashboard's bundled SQLite is updated from 3.45.0 to 3.54.1. SQLite versions before 3.51.3 have a rare fault: when two connections write or checkpoint the same database at the same moment, part of a committed change can be lost. The dashboard opens the Magic Context store while your coding host writes to it, so it could meet that condition. The fix is in SQLite itself; the dashboard now carries it, and a test fails if a later build goes back below 3.51.3 (issue 1014).
+    No settings change. The update arrives through the in-app updater. Building the dashboard from source now needs Rust 1.90 or newer.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/cortexkit/magic-context/releases/tag/dashboard-v0.21.4
+ReleaseTime: 2026-11-29T05:15:20.0000000Z

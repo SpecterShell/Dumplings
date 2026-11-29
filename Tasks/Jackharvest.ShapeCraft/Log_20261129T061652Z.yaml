@@ -1,0 +1,55 @@
+Version: 0.13.6-alpha
+Installer:
+- Architecture: x64
+  InstallerType: inno
+  InstallerUrl: https://github.com/jackharvest/shapecraft/releases/download/v0.13.6-alpha/shapecraft-0.13.6-windows-x64-setup.exe
+- Architecture: x64
+  InstallerType: wix
+  InstallerUrl: https://github.com/jackharvest/shapecraft/releases/download/v0.13.6-alpha/shapecraft-0.13.6-windows-x64.msi
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    .shapr files go back and forth: no more crash on the other side, sketches keep their ellipses, letters and
+    constraints, and plain extrudes and fillets stay editable.
+    New
+    - Extrudes and their fillets stay editable in .shapr files. A body made by one extrude of a sketch profile (with holes,
+      a draft or both sides), and then one fillet, now goes out as an Extrude (and a Fillet) of its sketch instead of a fixed
+      imported body, so its distance and radius can still be changed on the other side, and History lists Sketch 01,
+      Extrude 01 … in the order you made them.
+    - Sketch constraints and dimensions cross over both ways: horizontal, vertical, parallel, perpendicular, equal,
+      tangent, coincident, midpoint, symmetric, lengths, distances, radii and angles. Ones coming in are kept only when they
+      already hold, so nothing in a sketch moves.
+    - Construction planes and axes, pictures (Insert ▸ Image, with their see-through and hidden state) and empty folders
+      go out in .shapr files and come back in.
+    Fixed
+    - A .shapr file with a construction line in a sketch (a Slot's centre line, say) no longer crashes the app it is opened
+      in.
+    - Ellipses, letters and control-point splines made in the other app are no longer lost when its .shapr file opens
+      here; ellipses come in as ellipses.
+    - Text in .shapr exports keeps every letter, as exact outlines, instead of stopping after 20,000 short lines.
+    - Parasolid export writes one file with every body (text for .x_t, binary for .x_b) instead of one .x_b per body.
+    - Ellipses in DXF exports open in other apps instead of turning into a dot at the origin.
+    - OBJ files come in at their real size and one body per group, with their colours: files written in metres no longer
+      come in a thousand times too small.
+    - STL files with several separate pieces come in as one mesh body per piece.
+
+    Alpha: keep copies of anything important. ShapeCraft updates itself from here on: it downloads new
+    versions in the background and installs them when you close it.
+    Mac: download the -macos-universal.dmg (Apple silicon and Intel). The two autoupdate-only
+    copies are the same file, there for copies of ShapeCraft up to 0.8.5 to update from.
+    First launch: macOS asks once: System Settings ▸ Privacy & Security ▸ Open Anyway.
+    Windows on Arm (Surface and other Snapdragon PCs): the -windows-arm64 MSI or portable zip, when present.
+    Windows SmartScreen: More info ▸ Run anyway. Linux: make the AppImage executable, then double-click it,
+    or install the .deb (Debian, Ubuntu) or .rpm (Fedora, openSUSE) package.
+    Android (test build, arm64, Android 8.0+): open the APK on the device and allow installs from that app.
+    A copy installed from an earlier test build (debug-signed) has to be uninstalled once first.
+    iPhone (test build, iOS 17+, iPhone Duo included): sideload the -ios-arm64.ipa with AltStore,
+    Sideloadly or a similar tool, signed with your own Apple account (a free one re-signs every 7 days).
+    Or build it from source: docs/ios.md.
+    Check a download against SHA256SUMS.txt: shasum -a 256 FILE (macOS, Linux) or Get-FileHash FILE (Windows).
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/jackharvest/shapecraft/releases/tag/v0.13.6-alpha
+ReleaseTime: 2026-11-29T05:23:42.0000000Z
+RealVersion: 0.13.6
