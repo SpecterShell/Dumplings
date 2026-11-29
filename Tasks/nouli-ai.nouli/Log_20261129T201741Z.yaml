@@ -1,0 +1,31 @@
+Version: 0.6.0
+Installer:
+- Architecture: x64
+  InstallerType: zip
+  NestedInstallerType: portable
+  InstallerUrl: https://github.com/nouli-ai/nouli/releases/download/v0.6.0/nouli-0.6.0-x86_64-pc-windows-msvc.zip
+  NestedInstallerFiles:
+  - RelativeFilePath: nouli.exe
+    PortableCommandAlias: nouli
+- Architecture: arm64
+  InstallerType: zip
+  NestedInstallerType: portable
+  InstallerUrl: https://github.com/nouli-ai/nouli/releases/download/v0.6.0/nouli-0.6.0-aarch64-pc-windows-msvc.zip
+  NestedInstallerFiles:
+  - RelativeFilePath: nouli.exe
+    PortableCommandAlias: nouli
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Added
+    - Native Windows 11 ARM64 and x64 MSVC source-build support for nouli-core and the CLI/TUI, including private ledger and credential ACLs, atomic settings updates, Windows home-directory defaults, owned subprocess cleanup, redirected workflow output, and native terminal input and file drops. Unsafe existing Windows stores are refused with repair guidance.
+    - nouli-core::storage::private_file exposes protected directory/file creation, reads, sibling locks, and atomic publication for embedding applications.
+    - Windows 11 ARM64 and x64 release ZIPs and a checksum-verifying PowerShell installer at https://nouli.ai/install.ps1. Installation and updates work without administrator rights and preserve an existing executable when download, verification, or replacement fails.
+    Changed
+    - First launch opens the interactive view immediately and shows /connect guidance when no model is configured, or /model guidance when a connection needs a model. Connection and credential setup starts only when requested.
+    - Connection setup lists TypeSafe, OpenRouter, and Cloudflare before OpenAI.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/nouli-ai/nouli/releases/tag/v0.6.0
+ReleaseTime: 2026-11-17T23:05:12.0000000Z
