@@ -6,8 +6,9 @@ $Object1 = Invoke-WebRequest -Uri 'https://www.seafile.com/en/download/'
 # Installer
 $this.CurrentState.Installer += [ordered]@{
   # InstallerLocale = 'en-US'
-  InstallerUrl    = $InstallerUrl = $Object1.Links.Where({ try { $_.href -match 'seafile-\d+(?:\.\d+)+-en+\.msi$' } catch {} }, 'First')[0].href
+  InstallerUrl    = $InstallerUrl = [regex]::Match($Object1.Content, 'data-download-url="([^"]*seafile-\d+(?:\.\d+)+-en+\.msi)"').Groups[1].Value
 }
+if ([string]::IsNullOrWhiteSpace($InstallerUrl)) { throw 'Installer URL not found in page scripts' }
 $Version = [regex]::Match($InstallerUrl, '(\d+(\.\d+)+)').Groups[1].Value
 
 # $this.CurrentState.Installer += [ordered]@{
