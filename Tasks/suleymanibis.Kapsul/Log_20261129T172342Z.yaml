@@ -1,0 +1,23 @@
+Version: 1.5.1
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/suleymanibis/kapsul-desk/releases/download/v1.5.1/Kapsul-Setup-1.5.1.exe
+Locale:
+- Locale: tr-TR
+  Key: ReleaseNotesUrl
+  Value: 
+- Locale: tr-TR
+  Key: ReleaseNotes
+  Value: |-
+    ## Kapsül v1.5.1 — Deep Audit, Stability & Reliability Hardening
+    Düzeltmeler & İyileştirmeler / Fixes & Hardening
+    - Veri Bütünlüğü & Çakışma Koruması: state.json ve usage-stats.json için atomik yazım (.tmp + rename) ve asenkron yazma kilidi eklendi; paralel kayıt işlemlerinde veri kaybı/bozulma önlendi. Tek-örnek (Single Instance) kilidi ile sistem tepsisinde açıkken ikinci kopya açılması engellendi.
+    - React Arayüz & Performans Hataları: UpdateModal bozuk CSS sınıfı (.modal-card → .modal-box) düzeltildi. App.tsx callback memoization ve ref izolasyonu ile toast/dil değişimlerinde gereksiz PowerShell yeniden tetiklenme döngüsü giderildi. Özel klasör kurallarında virgül yazılamama hatası çözüldü. ErrorBoundary, canlı 15sn sistem telemetri yenileme, kullanım sıfırlama onayı ve Escape ile modal kapatma eklendi.
+    - Windows & NTFS Uyumluluğu: OneDrive ile yönlendirilmiş Masaüstü/İndirilenler/Belgeler/Resimler yolları (pp.getPath), NTFS büyük/küçük harf duyarsız Undo geri alma, zincirli toplu alt klasör adlandırma (�1->02, �2->03), seçili olmayan kardeş klasör çakışma kontrolü ve tüm PowerShell çağrılarında windowsHide: true + -LiteralPath + UTF-8 BOM eklendi.
+    - Güvenlik & Telemetri Doğruluğu: Başlangıç yöneticisine klasör ekleme ve klasör dışı silme engellendi; yönetici yetkisi (UAC elevation) otomatik algılanıyor. MsiExec /I boşluklu komut desteği, Chrome/Edge çoklu profil önbellek taraması, tek dosyalı Win32 toplu çöp kutusu düzeltmesi ve uyku/PID yeniden kullanımı sonrası kullanım istatistik sapma koruması eklendi.
+    - CI/CD & Testler: GitHub Actions checkout@v7.0.1, setup-node@v7.1.0, upload-artifact@v7.0.2 (Node 24 uyumlu, 0 uyarı) yükseltildi; regresyon test paketi 31/31 teste çıkarıldı.
+- Locale: tr-TR
+  Key: ReleaseNotesUrl
+  Value: https://github.com/suleymanibis/kapsul-desk/releases/tag/v1.5.1
+ReleaseTime: 2026-11-29T16:34:09.0000000Z
