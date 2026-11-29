@@ -11,7 +11,7 @@ $this.CurrentState.Installer += [ordered]@{
   Architecture         = 'x64'
   InstallerType        = 'zip'
   InstallerUrl         = $Asset.browser_download_url | ConvertTo-UnescapedUri
-  InstallationMetadata = [ordered]@{ DefaultInstallLocation = '%LocalAppData%\Microsoft\WinGet\Packages\Meshery.Mesheryctl_Microsoft.Winget.Source_8wekyb3d8bbwe' }
+  InstallationMetadata = [ordered]@{ DefaultInstallLocation = '%LocalAppData%\Microsoft\WinGet\Packages\Meshery.mesheryctl_Microsoft.Winget.Source_8wekyb3d8bbwe' }
 }
 
 switch -Regex ($this.Check()) {
