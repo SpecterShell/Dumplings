@@ -1,7 +1,7 @@
 # x86
-$Object1 = Invoke-WebRequest -Uri 'https://storage.googleapis.com/dialpad_native/stable/win32/ia32/RELEASES' | Read-ResponseContent | ConvertFrom-SquirrelReleases | Where-Object -FilterScript { -not $_.IsDelta } | Sort-Object -Property { [ChunkVersion]($_.Version) } -Bottom 1
+$Object1 = Invoke-WebRequest -Uri 'https://download.dialpad.com/win32/ia32/RELEASES' | Read-ResponseContent | ConvertFrom-SquirrelReleases | Where-Object -FilterScript { -not $_.IsDelta } | Sort-Object -Property { [ChunkVersion]($_.Version) } -Bottom 1
 # x64
-$Object2 = Invoke-WebRequest -Uri 'https://storage.googleapis.com/dialpad_native/stable/win32/x64/RELEASES' | Read-ResponseContent | ConvertFrom-SquirrelReleases | Where-Object -FilterScript { -not $_.IsDelta } | Sort-Object -Property { [ChunkVersion]($_.Version) } -Bottom 1
+$Object2 = Invoke-WebRequest -Uri 'https://download.dialpad.com/win32/x64/RELEASES' | Read-ResponseContent | ConvertFrom-SquirrelReleases | Where-Object -FilterScript { -not $_.IsDelta } | Sort-Object -Property { [ChunkVersion]($_.Version) } -Bottom 1
 
 if ($Object1.Version -ne $Object2.Version) {
   $this.Log("x86 version: $($Object1.Version)")
@@ -16,12 +16,12 @@ $this.CurrentState.Version = $Object2.Version
 $this.CurrentState.Installer += [ordered]@{
   Architecture  = 'x86'
   InstallerType = 'exe'
-  InstallerUrl  = "https://storage.googleapis.com/dialpad_native/stable/win32/ia32/DialpadSetup-$($this.CurrentState.Version).exe"
+  InstallerUrl  = 'https://download.dialpad.com/win32/ia32/DialpadSetup.exe'
 }
 $this.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'exe'
-  InstallerUrl  = "https://storage.googleapis.com/dialpad_native/stable/win32/x64/DialpadSetup-$($this.CurrentState.Version)_x64.exe"
+  InstallerUrl  = 'https://download.dialpad.com/win32/x64/DialpadSetup_x64.exe'
 }
 
 switch -Regex ($this.Check()) {
