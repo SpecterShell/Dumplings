@@ -5,8 +5,17 @@ $this.CurrentState.Version = $Object1.tag_name -replace '^v'
 
 # Installer
 $this.CurrentState.Installer += [ordered]@{
+  Architecture  = 'x64'
   InstallerType = 'nullsoft'
   InstallerUrl  = $Object1.assets.Where({ $_.name -match '^orca-windows-setup\.exe$' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
+}
+$Arm64Assets = $Object1.assets.Where({ $_.name -match '^orca-windows-setup-arm64\.exe$' }, 'First')
+if ($Arm64Assets.Count -gt 0) {
+  $this.CurrentState.Installer += [ordered]@{
+    Architecture  = 'arm64'
+    InstallerType = 'nullsoft'
+    InstallerUrl  = $Arm64Assets[0].browser_download_url | ConvertTo-UnescapedUri
+  }
 }
 
 switch -Regex ($this.Check()) {
