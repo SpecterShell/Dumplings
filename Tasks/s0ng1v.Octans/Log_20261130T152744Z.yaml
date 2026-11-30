@@ -1,0 +1,31 @@
+Version: 1.2.10
+Installer:
+- InstallerType: inno
+  InstallerUrl: https://github.com/s0ng1v/Octans/releases/download/v1.2.10/Octans-Setup-v1.2.10.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Octans v1.2.10 — 蓝牙断连误报 100% 电量修复 & 蓝牙外设图标识别
+
+    | 下载通道                | 文件                     | 说明                |
+    | ----------------------- | ------------------------ | ------------------- |
+    | 国内高速下载（AtomGit） | Octans-Setup-v1.2.10.exe | 国内 CDN 免登录直下 |
+    | GitHub 官方下载         | Octans-Setup-v1.2.10.exe | 全球官方发布        |
+
+    修复与优化
+    - 修复蓝牙断连仍显示 100% 假电量（Xbox 无线手柄等 BLE 外设）：
+      - 根因：Windows 对已配对但已关机的 BLE 设备会保留 PnP 节点及上次缓存的 DEVPKEY_Bluetooth_Battery（常见为 100%）。
+      - 修复：在纯原生 C11 后端新增按 MAC 聚合的蓝牙节点枚举，并通过动态加载的 WinRT BluetoothLEDevice / BluetoothDevice ConnectionStatus（与 Windows 设置同源）、bthprops.cpl 与 DEVPKEY_Aep_IsConnected 三层校验实时连接态；未连接的蓝牙外设将直接过滤，断连后卡片也会立即移除（同时保护经典蓝牙耳机避免因 PnP 标志抖动误隐藏）。
+    - 新增蓝牙外设图标与品类识别：
+      - 支持基于蓝牙 Class of Device、音频服务 UUID 与设备名自动识别 手柄（Xbox / DualSense 等）、入耳式耳机（AirPods / Buds / TWS）、头戴式耳机、蓝牙鼠标、蓝牙键盘、蓝牙音箱、触控笔，不再统一显示通用电池图标。
+
+    质量与体量校验
+    - 单元测试：1073/1073 断言全部通过
+    - 主程序体积：Octans.exe 396.0 KB，octans-cli.exe 163.5 KB，零非系统 / 网络 / GPU 静态 DLL 导入
+    - 安装包：Octans-Setup-v1.2.10.exe (2,440,082 bytes)
+    - SHA-256：75AB4DB0C9460D64344DD89EDE49184D6C3407E54B9F0F40F804CE26AAEBED3F
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/s0ng1v/Octans/releases/tag/v1.2.10
+ReleaseTime: 2026-11-30T14:59:46.0000000Z
