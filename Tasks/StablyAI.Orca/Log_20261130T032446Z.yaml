@@ -1,0 +1,325 @@
+Version: 1.4.283
+Installer:
+- InstallerType: nullsoft
+  InstallerUrl: https://github.com/stablyai/orca/releases/download/v1.4.283/orca-windows-setup-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    A clearer pull request view, steadier bot chats & easier updates from your phone ✨
+    - Reduce background work on desktop. Orca loads more components when needed and uses less memory for terminal scrollback, caches and inactive worktrees.
+    - Improved terminal input on mobile. Update your paired computer to Orca v1.4.283 to receive the improvement on your phone through an over-the-air update.
+    - Review pull requests with more room for the diff. The pull request page has a compact header, a files toolbar and a status strip.
+    - Keep your bot chats ready to use. Chats retain their tools across an Orca restart or update, and Needs you items group the question and answers in one panel.
+    - Cleaner bot in-progress status & agent notification bell. In progress items use a still icon, and the bell uses a single dot to signal updates.
+    - Manage more updates from your phone. Use Edit computer to update servers that a paired computer can reach. Update prompts show which computer or server needs attention.
+    - Find your AI accounts faster. Search provider account lists and spot the active account at a glance.
+    Coming soon
+    - More desktop and mobile UI polish
+    - MCP servers you add once for every agent on a computer
+    - More connectors and easier moves for bots between computers
+    - More performance improvements
+    - Improvements to pull request review, plugins and the sidebar
+
+    What's Changed
+    ⌨️ Terminals & WSL
+    Terminals
+    Terminal sessions and file links behave more consistently across local and remote workspaces.
+    - Retire drained legacy terminal-host daemons once empty of PTYs and relays by @AmethystLiang in https://github.com/stablyai/orca/pull/52112
+    - Use host in Russian terminal limit settings by @AmethystLiang in https://github.com/stablyai/orca/pull/52162
+    - Compact xterm.js scrollback BufferLines and share empty sparse-map sentinels by @nwparker in https://github.com/stablyai/orca/pull/52213
+    - Upgrade @xterm/* to 6.1.0-beta.340 (upstream 196f7bc) and regenerate patches by @nwparker in https://github.com/stablyai/orca/pull/52240
+    - Compact @xterm/headless scrollback lines to cut daemon memory by @nwparker in https://github.com/stablyai/orca/pull/52254
+    - Release WebGL2 probe context after Linux auto-policy check by @nwparker in https://github.com/stablyai/orca/pull/52265
+    - Clear pending output buffers on SessionOutputPlane disposal by @nwparker in https://github.com/stablyai/orca/pull/52263
+    - Re-compact xterm scrollback lines after Buffer.resize() reflow by @nwparker in https://github.com/stablyai/orca/pull/52270
+    - Release replay frame canvas backing stores on unhide by @nwparker in https://github.com/stablyai/orca/pull/52274
+    - Release temporary Windows font-weight probe canvas by @nwparker in https://github.com/stablyai/orca/pull/52290
+    - Pack uniform-attr Latin-1 scrollback lines and release vacated CircularList slots by @nwparker in https://github.com/stablyai/orca/pull/52310
+    - Pack multi-attribute and BMP scrollback lines in xterm by @nwparker in https://github.com/stablyai/orca/pull/52502
+    - Keep literal backslashes in POSIX terminal startup cwd by @SeungWoonSong in https://github.com/stablyai/orca/pull/52558
+    - Fix remote terminal ignoring all typing after it reopens onto a different shell by @Jinwoo-H in https://github.com/stablyai/orca/pull/52597
+    - Back off relay-only legacy rechecks; skip legacy daemons that already retired by @brennanb2025 in https://github.com/stablyai/orca/pull/52598
+    - Link bare file:line locations followed by a colon by @hsusul in https://github.com/stablyai/orca/pull/52634
+    SSH, WSL & remote hosts
+    Remote sessions and paired views get more consistent behavior on Windows, Linux and the web.
+    - Hide console windows from the update signature check and OpenCode preflight by @theobinomy in https://github.com/stablyai/orca/pull/52063
+    - An SSH host launch no longer deletes its own PID file by @Jinwoo-H in https://github.com/stablyai/orca/pull/52191
+    - Keep startup alive when antivirus removes the PowerShell self-extracting bootstrap by @milcho0604 in https://github.com/stablyai/orca/pull/52282
+    - Throttle markEnvironmentUsed on main thread without clearing read caches by @AmethystLiang in https://github.com/stablyai/orca/pull/52348
+    - Allow Microsoft Windows Kits Publisher for ARM64 d3dcompiler_47.dll by @nwparker in https://github.com/stablyai/orca/pull/52433
+    - Keep a paired browser's UI zoom setting from zooming the desktop by @yeong-chae in https://github.com/stablyai/orca/pull/52390
+    💬 Chat UI
+    Chat compaction is easier to follow, and you can see workers running in chats you handed work to.
+    - Quieter "Context compacted" marker by @AmethystLiang in https://github.com/stablyai/orca/pull/52108
+    - Defer inline writer checkpoints during slow off-thread flushes and raise active writer SQLite cache by @AmethystLiang in https://github.com/stablyai/orca/pull/52026
+    - Bound journal commit worker echoes and items-by-kind page bytes by @AmethystLiang in https://github.com/stablyai/orca/pull/52110
+    - Paint the worker dock row's hover fill in one layer by @AmethystLiang in https://github.com/stablyai/orca/pull/51963
+    - Show workers running in chats this chat handed work to by @AmethystLiang in https://github.com/stablyai/orca/pull/52156
+    - Lift the approval card off the dark chat pane by @orca-remote-automation[bot] in https://github.com/stablyai/orca/pull/52420
+    - Sample a Codex next-prompt suggestion when a hidden chat is shown again by @bbingz in https://github.com/stablyai/orca/pull/52380
+    - Read OMP ask fields wrapped in a matching by @Aeternologist in https://github.com/stablyai/orca/pull/52501
+    - Show bot answers in the project chat that asked by @lazy9sascha in https://github.com/stablyai/orca/pull/52517
+    - Drop blank rows left by mid-turn NO_REPLY answers by @chrobson in https://github.com/stablyai/orca/pull/52568
+    - Reattach chats kept by a newer Orca's daemon after a downgrade by @brennanb2025 in https://github.com/stablyai/orca/pull/51687
+    - Prevent transcript horizontal scroll and wrap long tokens in bot/chat rows by @thefrikidude in https://github.com/stablyai/orca/pull/49807
+    - Show a long question in full instead of clipping it by @2SinceJuly in https://github.com/stablyai/orca/pull/50257
+    - Let a mouse click reach a background task row's Stop by @brennanb2025 in https://github.com/stablyai/orca/pull/51760
+    🤖 Bots
+    Bot workflows, connectors & access
+    Bot chats keep their tools across a restart or update. Items, automations and connector workflows get clearer feedback.
+    - Keep a Memory upkeep worker in place across tool-free turns by @2SinceJuly in https://github.com/stablyai/orca/pull/51990
+    - Lazy-load GoogleTriggerChecker until an enabled Google automation rule exists by @nwparker in https://github.com/stablyai/orca/pull/52068
+    - Lazy-load bot memory tidy-up runner on automation tick when bots exist by @nwparker in https://github.com/stablyai/orca/pull/52071
+    - Lazy-load automation dispatch, precheck runner, and bot launcher by @nwparker in https://github.com/stablyai/orca/pull/52073
+    - Show the saved schedule time on DST spring-forward days by @SeungWoonSong in https://github.com/stablyai/orca/pull/52107
+    - Say that a comment posted through another GitHub App asks no bot by @AmethystLiang in https://github.com/stablyai/orca/pull/49371
+    - Keep Memory Quick add from silently dropping a fact in an open code fence by @AmethystLiang in https://github.com/stablyai/orca/pull/47437
+    - A turn a person stopped reads as stopped in its thread and chat, not an error by @AmethystLiang in https://github.com/stablyai/orca/pull/51690
+    - Drop the question-mark badge from the folded Bots row by @orca-remote-automation[bot] in https://github.com/stablyai/orca/pull/52139
+    - Preload lazy launch modules before final admission check and fence updateMany (STA-19678) by @nwparker in https://github.com/stablyai/orca/pull/52185
+    - Send one push notification per phone with multiple pairings by @zifengjiang in https://github.com/stablyai/orca/pull/52203
+    - Show the Needs you tag on the comment an item waits on again by @orca-remote-automation[bot] in https://github.com/stablyai/orca/pull/52234
+    - Show a work item card's full text, with no Show more toggle by @AmethystLiang in https://github.com/stablyai/orca/pull/52241
+    - Let 'automations edit --base-branch=' clear the saved base branch by @SeungWoonSong in https://github.com/stablyai/orca/pull/52235
+    - Put the Needs you tag next to the bot name in item comment cards by @orca-remote-automation[bot] in https://github.com/stablyai/orca/pull/52273
+    - Release temporary Slack icon rasterization canvas by @nwparker in https://github.com/stablyai/orca/pull/52289
+    - Mark a question's suggested reply with a star by @orca-remote-automation[bot] in https://github.com/stablyai/orca/pull/52236
+    - Drop the outline on an answered comment card by @orca-remote-automation[bot] in https://github.com/stablyai/orca/pull/52300
+    - Keep a label's escaped closing bracket when shortening local paths by @AmethystLiang in https://github.com/stablyai/orca/pull/52292
+    - Request mimeType when creating docs so the Drive response parses by @nwparker in https://github.com/stablyai/orca/pull/52346
+    - Copy cached skill summary fields so they stop pinning whole SKILL.md files by @xwc2020-2 in https://github.com/stablyai/orca/pull/52336
+    - Stop a paired computer's bot worker on that computer by @AmethystLiang in https://github.com/stablyai/orca/pull/52223
+    - Batch bot_work open-row checks and coalesce active-work reads by @AmethystLiang in https://github.com/stablyai/orca/pull/52349
+    - Complete team feature control enforcement for Bots by @nwparker in https://github.com/stablyai/orca/pull/52396
+    - Route --item mail and its files to the Home Chat once the item's chat is closed by @yeong-chae in https://github.com/stablyai/orca/pull/52378
+    - Show the usage limit as the sidebar badge alone, with a two-line tooltip by @orca-remote-automation[bot] in https://github.com/stablyai/orca/pull/52428
+    - Show Suggestions Start/Dismiss actions on devices without hover by @daikivazi in https://github.com/stablyai/orca/pull/52514
+    - Quieter "Couldn't check host" line with Retry and remove-host menu by @AmethystLiang in https://github.com/stablyai/orca/pull/52631
+    - Bot chats keep their tools across an Orca restart and update by @brennanb2025 in https://github.com/stablyai/orca/pull/51086
+    - Group the question and answers in a shaded panel on Needs you items by @orca-remote-automation[bot] in https://github.com/stablyai/orca/pull/52763 (included commit)
+    🧠 Agents, models & accounts
+    Search AI provider account lists and spot the active account more easily.
+    - Report a Codex pane waiting on folder trust (esc back footer) by @joei4cm in https://github.com/stablyai/orca/pull/52027
+    - Show OpenCode Go usage for OpenCode 2 Console sign-ins by @luisgonzaleznf in https://github.com/stablyai/orca/pull/52034
+    - Retry Claude text tasks without --effort on CLIs before 2.1.38 by @shiroinock in https://github.com/stablyai/orca/pull/52060
+    - Keep UTF-8 characters split across agent output chunks by @Pr1p in https://github.com/stablyai/orca/pull/52069
+    - Avoid repeated full refreshes on window activation by @AmethystLiang in https://github.com/stablyai/orca/pull/52102
+    - Skip the reopen permission-mode write when the session already has it by @nwparker in https://github.com/stablyai/orca/pull/52174
+    - Show the Claude organization in the account list and Settings by @og-orca in https://github.com/stablyai/orca/pull/52166
+    - Send a chat model's #variant as provider/model/variant on the ACP model option by @2SinceJuly in https://github.com/stablyai/orca/pull/52142
+    - Release LastStatusStore savedRows after hydration by @nwparker in https://github.com/stablyai/orca/pull/52243
+    - Show agy accounts as the same cards as Claude and Codex by @AmoabaKelvin in https://github.com/stablyai/orca/pull/51779
+    - Drop permanent module-level status plugin source string caches by @nwparker in https://github.com/stablyai/orca/pull/52262
+    - Keep a stopped compaction's Stop link to its own turn and window by @AmethystLiang in https://github.com/stablyai/orca/pull/52251
+    - Read OpenCode Go API key from the cached login-shell environment by @joei4cm in https://github.com/stablyai/orca/pull/52324
+    - Redesign AI provider account lists with search, bounded scroll, and high-contrast active badge by @orca-remote-automation[bot] in https://github.com/stablyai/orca/pull/52261
+    - Install Orca's status plugin into the active Hermes profile by @nwparker in https://github.com/stablyai/orca/pull/52340
+    - Balanced 12px padding under the launch card's Launch row by @orca-remote-automation[bot] in https://github.com/stablyai/orca/pull/52384
+    - Detect console WindowsApps execution aliases on Windows by @qwerwanghao in https://github.com/stablyai/orca/pull/52342
+    - Show "Other" free-text input on request_user_input cards by @nwparker in https://github.com/stablyai/orca/pull/52469
+    - Recognise Orca's own Windows exec-form hook entries when the profile path has spaces by @nwparker in https://github.com/stablyai/orca/pull/52483
+    - Retract a deleted chat's status so its usage-limit stop leaves the parent by @nwparker in https://github.com/stablyai/orca/pull/52533
+    - Keep every saved agent hook event on one readable line by @brennanb2025 in https://github.com/stablyai/orca/pull/51696
+    - Stop posting a "Fixing" reply when sending review comments to an agent by @brennanb2025 in https://github.com/stablyai/orca/pull/52625
+    - Cap persisted catalog entries per agent by @nwparker in https://github.com/stablyai/orca/pull/52658
+    🤝 Workers & coordination
+    Paired-server worker starts report back where you asked, and worker tabs and task updates are more consistent.
+    - Eliminate full table scans in worker_terminal_resources prefix and pane-leaf lookups by @AmethystLiang in https://github.com/stablyai/orca/pull/52055
+    - Batch bot linked-worker lineage and projection reads and isolate LinkedWorkerStates cache by @AmethystLiang in https://github.com/stablyai/orca/pull/52181
+    - Push down worker-terminal listing filters, aggregate counts in SQL, and offload worker-list reads by @AmethystLiang in https://github.com/stablyai/orca/pull/52172
+    - Report a paired server's start outcome where it was asked, as a local one by @brennanb2025 in https://github.com/stablyai/orca/pull/49313
+    - Contain post-commit worker dock wake failures (STA-19792) by @AmethystLiang in https://github.com/stablyai/orca/pull/52655
+    📱 Phone & mobile
+    Edit computer can update servers a paired computer reaches, and update prompts identify what needs attention.
+    - Readable item comment cards and a cleaner reply box by @AmethystLiang in https://github.com/stablyai/orca/pull/51695
+    - Bound item page Links preview and add full Links page by @AmethystLiang in https://github.com/stablyai/orca/pull/51575
+    - Keep directly paired servers hidden from the first frame after launch by @AmoabaKelvin in https://github.com/stablyai/orca/pull/52212
+    - Keep phone update rows true to the computer's latest answer by @AmoabaKelvin in https://github.com/stablyai/orca/pull/52206
+    - Open the destination folder when a rename moves a file into it by @AmoabaKelvin in https://github.com/stablyai/orca/pull/52209
+    - Keep an Automations screen's server selected when the phone pairs with it directly by @AmoabaKelvin in https://github.com/stablyai/orca/pull/52232
+    - Keep the telling part of long account emails in Accounts by @AmoabaKelvin in https://github.com/stablyai/orca/pull/52227
+    - Release video stream canvas backing store on cleanup by @nwparker in https://github.com/stablyai/orca/pull/52278
+    - Translate built-in workspace status names and this computer's name by @x-Ai in https://github.com/stablyai/orca/pull/52318
+    - Keep focus in Android text fields when an arrow key hits the text edge by @nwparker in https://github.com/stablyai/orca/pull/52421
+    - Bump to 0.0.72 and Android versionCode 36 by @AmoabaKelvin in https://github.com/stablyai/orca/pull/52581
+    - Update the servers a computer reaches from Edit computer by @AmoabaKelvin in https://github.com/stablyai/orca/pull/52332
+    - Show the computer-update walls as the shared update notice by @AmoabaKelvin in https://github.com/stablyai/orca/pull/52328
+    - Show the shared update notice when a computer is too old to open PDFs or media by @AmoabaKelvin in https://github.com/stablyai/orca/pull/52369
+    - Say dictation's computer and server updates with the shared update notice by @AmoabaKelvin in https://github.com/stablyai/orca/pull/52329
+    - Say agent launches' computer updates with the shared update notice by @AmoabaKelvin in https://github.com/stablyai/orca/pull/52330
+    - Show the shared update notice for form errors from an older computer by @AmoabaKelvin in https://github.com/stablyai/orca/pull/52368
+    - Name each computer too old for push in notification settings by @AmoabaKelvin in https://github.com/stablyai/orca/pull/52370
+    - Say chat refusals' computer updates with the shared update notice by @AmoabaKelvin in https://github.com/stablyai/orca/pull/52331
+    - Show the shared update notice for refusals whose text desktop shares by @AmoabaKelvin in https://github.com/stablyai/orca/pull/52372
+    - Show the shared update notice on bot screens for an older computer by @AmoabaKelvin in https://github.com/stablyai/orca/pull/52371
+    - Show the shared update notice when an automation's computer can't check agents by @AmoabaKelvin in https://github.com/stablyai/orca/pull/52373
+    - Keep a phone's managed server update to Update anyway by @AmoabaKelvin in https://github.com/stablyai/orca/pull/52610
+    - List plain SSH terminals on the phone's restart confirm by @AmoabaKelvin in https://github.com/stablyai/orca/pull/52612
+    🌐 Browser
+    Extension popups, dark scrollbars and page capture get refinements.
+    - Improve session handling when browser extensions load on demand by @nwparker in https://github.com/stablyai/orca/pull/52187
+    - Stop clipping extension popup corners by @AmethystLiang in https://github.com/stablyai/orca/pull/52231
+    - Stop server page captures from crashing the serve host on Linux by @Jinwoo-H in https://github.com/stablyai/orca/pull/52233
+    - Release temporary markup screenshot canvas backing stores by @nwparker in https://github.com/stablyai/orca/pull/52275
+    - Release markup editor canvas backing stores on unmount by @nwparker in https://github.com/stablyai/orca/pull/52279
+    - Avoid full-buffer copy on screencast snapshot frames by @nwparker in https://github.com/stablyai/orca/pull/52321
+    🗂️ Workspaces, sidebar & tabs
+    Project and worktree lists stay in sync across views, and artifacts get keyboard and focus refinements.
+    - Keep off by default and hidden from Settings for new users by @AmethystLiang in https://github.com/stablyai/orca/pull/51694
+    - Keep text-only agent dialogs at the standard width by @bbingz in https://github.com/stablyai/orca/pull/52134
+    - Announce icon card errors and keep the repo name in a long subtitle by @orca-remote-automation[bot] in https://github.com/stablyai/orca/pull/52170
+    - Hide the Color row on the Image tab of the project icon card by @orca-remote-automation[bot] in https://github.com/stablyai/orca/pull/52257
+    - Hash local worktree prune-gate listing fingerprint with sha256 by @nwparker in https://github.com/stablyai/orca/pull/52315
+    - No hover highlight on usage row; match neighbor text size by @orca-remote-automation[bot] in https://github.com/stablyai/orca/pull/52351
+    - Replace the bell's "?" + count with a single dot by @orca-remote-automation[bot] in https://github.com/stablyai/orca/pull/52389
+    - Simplify Keep computer awake tooltip by @nwparker in https://github.com/stablyai/orca/pull/52419
+    - Standardize Keep computer awake tooltip states by @nwparker in https://github.com/stablyai/orca/pull/52425
+    - Zoom the Space window with Cmd+= / Cmd+- / Cmd+0 by @yeong-chae in https://github.com/stablyai/orca/pull/52382
+    - List worktrees for projects added via CLI while the sidebar is hidden or during startup by @nwparker in https://github.com/stablyai/orca/pull/52435
+    - Make the right panel's divider 8px wide to grab by @AmethystLiang in https://github.com/stablyai/orca/pull/52468
+    - Keyboard, focus, and delete-batch follow-ups on the Artifacts list by @AmethystLiang in https://github.com/stablyai/orca/pull/52626
+    - Show this machine's project name when another host refreshes by @brennanb2025 in https://github.com/stablyai/orca/pull/52628
+    📝 Editor & files
+    Notebooks, Markdown previews and file actions get small interaction fixes.
+    - Keep a cell in edit mode when the app loses focus by @nwparker in https://github.com/stablyai/orca/pull/52074
+    - Expect platform watcher roots in pause, crash-fuse and handover tests by @Pr1p in https://github.com/stablyai/orca/pull/52115
+    - Launch Zed from its macOS app bundle when the zed CLI is not on PATH by @2SinceJuly in https://github.com/stablyai/orca/pull/52245
+    - Give the editor focus back when the line-number menu closes by @yeong-chae in https://github.com/stablyai/orca/pull/52498
+    - Slug preview TOC anchors from the raw heading text by @SeungWoonSong in https://github.com/stablyai/orca/pull/52512
+    🔀 Source control & integrations
+    Pull request review gets a compact header, a files toolbar and a status strip.
+    - Share repo-level StampedGitConfig across worktrees and pre-stamp discovered system configs by @AmethystLiang in https://github.com/stablyai/orca/pull/52024
+    - Cache config-signed remote URLs and origin stand-in lookups by @AmethystLiang in https://github.com/stablyai/orca/pull/52025
+    - Stat-memoize local .git/config include parsing and scan lines without split by @nwparker in https://github.com/stablyai/orca/pull/52164
+    - Recognize teleport:// remotes as GitHub transports by @bbingz in https://github.com/stablyai/orca/pull/52143
+    - Bound worktree libuv stat storms and eliminate sparse/fingerprint thrashing by @AmethystLiang in https://github.com/stablyai/orca/pull/52161
+    - Coalesce worktree scans across callers and patch cached catalog heads on HEAD-only moves by @AmethystLiang in https://github.com/stablyai/orca/pull/52168
+    - One-row header, files toolbar and status strip by @orca-remote-automation[bot] in https://github.com/stablyai/orca/pull/52184
+    - E2e setup: don't let an inherited git env re-init the parent repo by @Jinwoo-H in https://github.com/stablyai/orca/pull/51805
+    🎨 Settings, plugins & languages
+    More desktop strings are translated, and settings, themes and plugins get updates.
+    - Lazy-load plugin frame entry IPC and guest session manager by @nwparker in https://github.com/stablyai/orca/pull/52049
+    - Translate 625 missing desktop strings across ten languages by @yohangwak in https://github.com/stablyai/orca/pull/52057
+    - Lazy-load PluginAutoUpdater, release store, and review notices until scheduled or enabled by @nwparker in https://github.com/stablyai/orca/pull/52093
+    - Translate 883 missing French strings in the mobile app by @yohangwak in https://github.com/stablyai/orca/pull/52085
+    - Translate 103 missing Turkish phone strings by @yohangwak in https://github.com/stablyai/orca/pull/52091
+    - Translate 390 missing Russian phone strings by @yohangwak in https://github.com/stablyai/orca/pull/52089
+    - Translate 879 missing Portuguese (Brazil) phone strings by @yohangwak in https://github.com/stablyai/orca/pull/52087
+    - Translate 883 missing Spanish strings in the mobile app by @yohangwak in https://github.com/stablyai/orca/pull/52083
+    - Translate 866 missing Japanese phone strings by @yohangwak in https://github.com/stablyai/orca/pull/52077
+    - Say what Move does in its confirmations by @AmethystLiang in https://github.com/stablyai/orca/pull/51996
+    - Translate 862 missing Traditional Chinese phone strings by @yohangwak in https://github.com/stablyai/orca/pull/52079
+    - Add German translations for 883 missing mobile catalog strings by @yohangwak in https://github.com/stablyai/orca/pull/52081
+    - Translate 869 missing Korean phone strings by @yohangwak in https://github.com/stablyai/orca/pull/52075
+    - Stop capability setup install label from flickering on toggle by @isaquebock in https://github.com/stablyai/orca/pull/52151
+    - Show theme backgrounds behind group rooms by @KhangTranManh in https://github.com/stablyai/orca/pull/52242
+    - Release temporary sprite-sheet canvas backing store after processing by @nwparker in https://github.com/stablyai/orca/pull/52281
+    - Release PetOverlay canvas backing store on unmount by @nwparker in https://github.com/stablyai/orca/pull/52291
+    - Retire idle session-search reader worker threads after 60s by @nwparker in https://github.com/stablyai/orca/pull/52312
+    - Drop machine-translated 的 from short Simplified Chinese labels by @x-Ai in https://github.com/stablyai/orca/pull/52288
+    - Say 粘贴 and 推送/拉取/获取 on the phone, add missing alreadyCurrent, drop the Computer Use window's final 。 in zh by @x-Ai in https://github.com/stablyai/orca/pull/52317
+    - Scroll Chat UI per-agent lists past five rows by @AmethystLiang in https://github.com/stablyai/orca/pull/52214
+    - Fix lint, TS, Vitest, Vite, mobile, and cloud config issues by @nwparker in https://github.com/stablyai/orca/pull/52444
+    - Align cloud TS/deps and activate zero-debt native oxlint overrides by @nwparker in https://github.com/stablyai/orca/pull/52462
+    - Show Chat UI list scrollbar at rest; keyboard-scroll read-only rows by @AmethystLiang in https://github.com/stablyai/orca/pull/52456
+    - Translate the Activity Center experiment into Simplified Chinese by @x-Ai in https://github.com/stablyai/orca/pull/52521
+    ⚡ Performance & reliability
+    Orca loads more components when you use them and reduces memory used by scrollback, background tabs and caches.
+    - Lazy-load WSL hook relay and guest readiness until first WSL PTY by @nwparker in https://github.com/stablyai/orca/pull/52047
+    - Move CrewReadModel and approval stream out of eager runtime into lazy crew RPC by @nwparker in https://github.com/stablyai/orca/pull/52052
+    - Lazy-load worktree and project structured-session teardown modules by @nwparker in https://github.com/stablyai/orca/pull/52054
+    - Lazy-load WSL filesystem watcher and git status/abort IPC handlers by @nwparker in https://github.com/stablyai/orca/pull/52070
+    - Lazy-load process-gone recorder, minidump parser, and Windows GPU diagnostics by @nwparker in https://github.com/stablyai/orca/pull/52095
+    - Lazy-load renderer recovery reload watchdog until first renderer crash by @nwparker in https://github.com/stablyai/orca/pull/52098
+    - Lazy-load quit-only Codex backfill recovery and Windows WSL channel shutdown by @nwparker in https://github.com/stablyai/orca/pull/52099
+    - Reuse the running fixture server when Vite is slow to respond by @AmethystLiang in https://github.com/stablyai/orca/pull/47856
+    - Reuse cached Linux desktop native helpers in release-cut and revert Windows MSBuild overlap by @nwparker in https://github.com/stablyai/orca/pull/52117
+    - Lazy-load editable context menu on first context-menu event by @nwparker in https://github.com/stablyai/orca/pull/52109
+    - Lazy-load folder-repo git upgrade watch until a local folder repo exists by @nwparker in https://github.com/stablyai/orca/pull/52113
+    - Lazy-load plugin marketplace service and installer on first use by @nwparker in https://github.com/stablyai/orca/pull/52116
+    - Dispose desktop browser bridge via reconcile hook on quit by @nwparker in https://github.com/stablyai/orca/pull/52118
+    - Release idle SQLite page cache on OrchestrationDbCore by @nwparker in https://github.com/stablyai/orca/pull/52126
+    - Release idle SQLite page cache on JournalHostDatabase by @nwparker in https://github.com/stablyai/orca/pull/52127
+    - Lazy-load markdown tab disk host and file reads on first mobile markdown tab access by @nwparker in https://github.com/stablyai/orca/pull/52130
+    - Lazy-load RuntimeFileWatches on first file-explorer dir/watch call by @nwparker in https://github.com/stablyai/orca/pull/52131
+    - Lazy-load filesystem-watcher-local-removal on first worktree removal by @nwparker in https://github.com/stablyai/orca/pull/52135
+    - Lazy-load worktree metadata and host-catalog IPC handler groups by @nwparker in https://github.com/stablyai/orca/pull/52136
+    - Lazy-load filesystem-download-promotion inside closeDownloadSession by @nwparker in https://github.com/stablyai/orca/pull/52138
+    - Lazy-load repo git remote-identity and username enrichment by @nwparker in https://github.com/stablyai/orca/pull/52140
+    - Answer Needs you questions from keyed rows in the item panel by @orca-remote-automation[bot] in https://github.com/stablyai/orca/pull/49587
+    - Stream KeyedJsonRowCache reads and patch dirty agent-model-catalog rows by @nwparker in https://github.com/stablyai/orca/pull/52159
+    - Schedule post-open idle shrink_memory in journal-sql-writer by @nwparker in https://github.com/stablyai/orca/pull/52163
+    - Bound hidden-worktree WebGL canvas backing to warm LRU cap by @nwparker in https://github.com/stablyai/orca/pull/52144
+    - Clarify memory usage in the Resources popover by @orca-remote-automation[bot] in https://github.com/stablyai/orca/pull/52160
+    - Raise warm hidden-worktree WebGL surface limit to 8 for multi-pane headroom by @nwparker in https://github.com/stablyai/orca/pull/52215
+    - Stream mobile-notification-dismissals hydration and patch dirty rows by @nwparker in https://github.com/stablyai/orca/pull/52216
+    - Schedule idle shrink_memory in SessionParseCacheDatabase by @nwparker in https://github.com/stablyai/orca/pull/52218
+    - Stop retaining full AppState roots in agent-status projection and terminal parking by @AmethystLiang in https://github.com/stablyai/orca/pull/52153
+    - Schedule idle shrink_memory in SessionSearchStore by @nwparker in https://github.com/stablyai/orca/pull/52244
+    - Stream github-cache-database startup rows instead of buffering full array by @nwparker in https://github.com/stablyai/orca/pull/52246
+    - Release temporary PNG export and clipboard canvas backing stores by @nwparker in https://github.com/stablyai/orca/pull/52276
+    - Patch changed worktree-metadata rows instead of reserializing all three domains by @AmethystLiang in https://github.com/stablyai/orca/pull/52267
+    - Release temporary bot avatar and clipboard thumbnail canvases by @nwparker in https://github.com/stablyai/orca/pull/52283
+    - Update README downloads badge by @buf0-bot[bot] in https://github.com/stablyai/orca/pull/52327
+    - Update WeChat Group 19 QR code by @AmethystLiang in https://github.com/stablyai/orca/pull/52354
+    - Fix bright scrollbars on dark browser pages by @AmethystLiang in https://github.com/stablyai/orca/pull/52374
+    - Fix profile-state-writer whole fallback, double allocation, O(N) patch re-hashing, and remote layout bursts by @AmethystLiang in https://github.com/stablyai/orca/pull/52350
+    - Apply team feature control to Keep computer awake by @nwparker in https://github.com/stablyai/orca/pull/52418
+    - Use a still icon for In progress items by @AmethystLiang in https://github.com/stablyai/orca/pull/52440
+    - Update README downloads badge by @buf0-bot[bot] in https://github.com/stablyai/orca/pull/52454
+    - Update README downloads badge by @buf0-bot[bot] in https://github.com/stablyai/orca/pull/52585
+    - Fix store publication measurement in the fleet gate by @brennanb2025 in https://github.com/stablyai/orca/pull/51269
+    - Count partially applied skill changes in CLI JSON by @AmethystLiang in https://github.com/stablyai/orca/pull/52437
+    - Release non-prewarmed hidden worktree WebGL canvas backings after 30s by @nwparker in https://github.com/stablyai/orca/pull/52650
+    🛠️ Tests, CI & maintenance
+    Changes cover installer packaging, release builds, tests and developer tooling.
+    - Preserve FIFO slot errors and test coverage by @AmethystLiang in https://github.com/stablyai/orca/pull/48816
+    - Reject --trigger none combined with --schedule on automations edit by @SeungWoonSong in https://github.com/stablyai/orca/pull/52106
+    - Overlap Linux apt and Windows Rust setup in release-cut build job by @nwparker in https://github.com/stablyai/orca/pull/52157
+    - Batch Windows x64 and ARM64 SignPath signing into 2 approvals by @nwparker in https://github.com/stablyai/orca/pull/52210
+    - Report workspace and terminal navigation as requests, not as a changed screen by @AmethystLiang in https://github.com/stablyai/orca/pull/52219
+    - Say terminal switch asks the desktop only when the server succeeds without confirming by @AmethystLiang in https://github.com/stablyai/orca/pull/52248
+    - Extract unpacked Windows artifacts into dist/ for batched SignPath repack by @nwparker in https://github.com/stablyai/orca/pull/52266
+    - Lint the files each main push changes, and name the PR that broke it by @AmethystLiang in https://github.com/stablyai/orca/pull/47190
+    - Raise Install dependencies timeout to 20m for cold windows-11-arm builds by @nwparker in https://github.com/stablyai/orca/pull/52306
+    - Distinguish skipped vs completed Windows signing on reruns (STA-19731) by @nwparker in https://github.com/stablyai/orca/pull/52308
+    - Include hidden files in unpacked Windows uploads and download x64+ARM64 in parallel by @nwparker in https://github.com/stablyai/orca/pull/52319
+    - Sign both Windows x64 and ARM64 installers via windows-inner-binaries-zip by @nwparker in https://github.com/stablyai/orca/pull/52341
+    - Reuse compact prepare-native-runtime cache for Windows release builds by @nwparker in https://github.com/stablyai/orca/pull/52367
+    - Submit x64 and ARM64 Windows installers separately to github-actions-windows-installer by @nwparker in https://github.com/stablyai/orca/pull/52375
+    - Prune build-only, duplicate, and unreachable assets from release bundles by @nwparker in https://github.com/stablyai/orca/pull/52363
+    - Use Azure Ubuntu apt mirror in skill-sharing-linux-floor-release-gate by @nwparker in https://github.com/stablyai/orca/pull/52402
+    - Use preview thumbnails for app icon selector and prune remaining build-only assets by @nwparker in https://github.com/stablyai/orca/pull/52408
+    - Exclude .cache, .tmp, .anti-slop-plugin, and .mcp.json from app.asar by @nwparker in https://github.com/stablyai/orca/pull/52415
+    - Refine desktop packaging, bundling and release builds by @nwparker in https://github.com/stablyai/orca/pull/52429
+    - Align workspace cleanup table columns for wide names by @SeungWoonSong in https://github.com/stablyai/orca/pull/52403
+    - Refine Windows uninstall handling, RPM dependencies and the macOS launcher by @nwparker in https://github.com/stablyai/orca/pull/52438
+    - Remove unused daily release channel from CI and app by @nwparker in https://github.com/stablyai/orca/pull/52449
+    - Fix workflow timeouts, token refresh, cache keys, native reuse, stale paths, and concurrency guards by @nwparker in https://github.com/stablyai/orca/pull/52441
+    - Exclude duplicate node_modules from CI app.asar and prune non-runtime artifacts by @nwparker in https://github.com/stablyai/orca/pull/52465
+    - Minify emitted locale JSON assets and align web Vite output by @nwparker in https://github.com/stablyai/orca/pull/52467
+    - Retire 12 temporary/dead workflows, dead action, and stale .npmrc filters by @nwparker in https://github.com/stablyai/orca/pull/52472
+    - Bundle lazy qrcode chunk and prune sonner/argparse from runtime deps by @nwparker in https://github.com/stablyai/orca/pull/52484
+    - Dedupe @radix-ui/react-dialog via pnpm override by @nwparker in https://github.com/stablyai/orca/pull/52487
+    - Drop dead module_cache warm restore from pr.yml unit shards by @nwparker in https://github.com/stablyai/orca/pull/52491
+    - Re-encode bot-mascot outfit WebPs to q=90 + lossless alpha (-2.05 MiB) by @nwparker in https://github.com/stablyai/orca/pull/52509
+    - Let worktree set --display-name "" return the name to automatic by @hsusul in https://github.com/stablyai/orca/pull/52635
+    New Contributors
+    - @theobinomy made their first contribution in https://github.com/stablyai/orca/pull/52063
+    - @shiroinock made their first contribution in https://github.com/stablyai/orca/pull/52060
+    - @isaquebock made their first contribution in https://github.com/stablyai/orca/pull/52151
+    - @og-orca made their first contribution in https://github.com/stablyai/orca/pull/52166
+    - @zifengjiang made their first contribution in https://github.com/stablyai/orca/pull/52203
+    - @KhangTranManh made their first contribution in https://github.com/stablyai/orca/pull/52242
+    - @milcho0604 made their first contribution in https://github.com/stablyai/orca/pull/52282
+    - @xwc2020-2 made their first contribution in https://github.com/stablyai/orca/pull/52336
+    - @qwerwanghao made their first contribution in https://github.com/stablyai/orca/pull/52342
+    - @daikivazi made their first contribution in https://github.com/stablyai/orca/pull/52514
+    - @lazy9sascha made their first contribution in https://github.com/stablyai/orca/pull/52517
+    - @chrobson made their first contribution in https://github.com/stablyai/orca/pull/52568
+    Full Changelog: https://github.com/stablyai/orca/compare/v1.4.282...v1.4.283
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/stablyai/orca/releases/tag/v1.4.283
+ReleaseTime: 2026-11-30T02:22:43.0000000Z
