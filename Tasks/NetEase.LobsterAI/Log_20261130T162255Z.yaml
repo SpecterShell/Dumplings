@@ -1,0 +1,38 @@
+Version: 2026.11.30
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/netease-youdao/LobsterAI/releases/download/2026.11.30/LobsterAI--win-x64.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    What's Changed
+    This release builds on the new DeepSeek Harness (DSH) engine with deeper plugin ecosystem compatibility, native binary attachment handling, resilient context-overflow compaction, live session telemetry, and full IM channel parity for streaming replies and native file transfers.
+    ✨ Highlights
+    - DSH plugin ecosystem & external session sync — third-party DSH plugin models, agent presets, read-only plugin skills, an "Open in DSH Full View" escape hatch, and live sidebar sync for external DSH sessions (#3242)
+    - Native DSH attachments & persistent image history — binary fileUploads / receiptId protocol with macOS sandboxed clipboard paste fallback (e.g. WeChat) and cross-turn image history that adapts automatically when switching between vision and text-only models (#3243, #3252)
+    - Smarter context-overflow recovery — unified LobsterCompactionEngine with Map-Reduce chunked compaction, pre-flight overflow checks, and consistent context-window alignment up to 1M tokens (#3244)
+    - Live session telemetry & refined chat UI — session context popover, floating decode-speed / cache-hit telemetry pill, upgraded code/Markdown rendering, and image zoom controls (#3243, #3247)
+    - Full IM streaming & native file transfer parity — incremental streaming replies across Feishu, DingTalk, WeCom, POPO and QQ, parallel Weixin accounts, and native inbound/outbound file transfers across channels (#3249, #3250, #3251)
+    ⚠️ Security & Upgrade Notes
+    - Telegram & Discord default to fail-closed allowlists. Existing Telegram and Discord instances are automatically migrated from open DM policy to allowlist on upgrade to prevent unauthorized access (domestic/enterprise IM channels are unaffected). Add permitted user IDs in channel settings—or explicitly change the policy—if you rely on open DMs (#3241).
+    🧩 DSH Runtime & Plugin Ecosystem
+    - Add DSH plugin ecosystem compatibility (dynamic plugin model catalog, third-party agent presets with persona yield, read-only plugin skills, DSH Full View escape hatch, and Advanced Runtime Mode) and external DSH session sync (#3242) by @fisherdaddy
+    - Align session-level effective context window across model-bridge, compaction, and UI, add pre-flight overflow validation with oversized-input rollback, and introduce LobsterCompactionEngine with Map-Reduce chunked summarization (#3244) by @fisherdaddy
+    - Throttle rapid DSH streaming messageUpdate persistence/IPC emits in main and coalesce bursts per frame in renderer; prevent stopped sessions from flipping back to running (#3241) by @fisherdaddy
+    💬 Cowork, Agents & UI
+    - Align attachment intake and uploads with DSH native fileUploads / receiptId, fix macOS sandboxed clipboard image paste via Electron bitmap fallback, and refine CodeBlock, Markdown rendering, ImagePreviewModal zoom, artifact deliverables, and HTML title detection (#3243) by @fisherdaddy
+    - Add session context popover (agent info, workspace actions, performance toggles) and floating live telemetry pill for decode speed and cache hit rate (#3247) by @fisherdaddy
+    - Clarify that the Main Agent inherits globally enabled skills and MCP connectors, add a Manage Skills ↗ shortcut, and fix false unsaved-changes prompts on upgraded profiles (#3248) by @btc69m979y-dotcom
+    - Preserve uploaded images in DSH session history across model switches (with inline guidance for text-only models) and restore full close-button hit areas in Settings and plugin failure dialogs (#3252) by @btc69m979y-dotcom
+    📡 IM Channels
+    - Harden Telegram and Discord DM/group access control to fail-closed allowlists with automatic migration and settings warnings (#3241) by @fisherdaddy
+    - Restore Feishu typing indicator and incremental card streaming, restore parallel multi-account Weixin sessions from legacy indexes, and support inbound regular/quoted files on DingTalk and Feishu (#3249) by @btc69m979y-dotcom
+    - Restore inbound file reading and native outbound attachment delivery (up to 15 MiB, including scheduled task deliverables and WeCom chunked upload/decryption) across QQ, WeCom, POPO, Telegram, and Discord (#3250) by @btc69m979y-dotcom
+    - Align streaming replies across Feishu (CardKit), DingTalk (AI cards), WeCom, POPO, and opt-in QQ private chats, and retain captions and attachments in Feishu rich-text/quoted messages, DingTalk quotes, and Weixin files (#3251) by @btc69m979y-dotcom
+    Full Changelog: https://github.com/netease-youdao/LobsterAI/compare/2026.11.27...2026.11.30
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/netease-youdao/LobsterAI/releases/tag/2026.11.30
+ReleaseTime: 2026-11-30T15:47:06.0000000Z
