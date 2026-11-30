@@ -1,0 +1,42 @@
+Version: 0.5.4
+Installer:
+- Architecture: x64
+  InstallerType: zip
+  NestedInstallerType: portable
+  InstallerUrl: https://github.com/Victor-Quqi/Axiopera/releases/download/v0.5.4/axiopera-v0.5.4-x86_64-pc-windows-msvc.zip
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Added
+    - On Antigravity CLI (AGY) 1.5.20+, new read tasks use the default agent. They can search the web and find workspace files by name or content. A task-specific hook blocks writes, shell commands, native subagents and third-party MCP tools. Existing read sessions keep their original agent.
+    Improved
+    - When AGY’s ACP model list omits a requested model, the error points to axiopera models agy. Pi reports invalid models.json settings in model queries and task logs, and can still use models supplied by other providers.
+    Fixed
+    - On AGY 1.5.16+, concurrent native subagent approvals identify the requesting subagent. Rejecting one request no longer leaves the parent task running after the other children finish.
+    - Pi restores a task’s custom profile after a daemon restart. The command printed by axiopera detach opens the original session file even after an explicit profile change.
+    - On OpenCode 2.4, model queries and new tasks wait for project plugins to load before choosing the project agent and model.
+    - You can spawn or resume a task immediately after axiopera daemon stop returns.
+    Other notes
+    - Upgrade AGY to 1.5.16 or later before Axiopera 0.6.0. That release will drop support for earlier AGY versions.
+    - For native Pi handoff with a custom profile, upgrade to Pi 1.7 or later before Axiopera 0.6.0. That release will remove the older detach command format that sets PI_CODING_AGENT_DIR.
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    AGY 只读任务新增网页和工作区搜索。本版还修复了 Pi 会话接管和 OpenCode 冷启动时的模型选择。
+    新增
+    - Antigravity CLI（AGY）1.5.20 起，新建的 read 任务使用默认 agent，可搜索网页，也可按文件名或正文查找工作区文件。任务专用 hook 会拦截写入、shell 命令、原生子任务和第三方 MCP 工具。已创建的只读会话沿用原有 agent。
+    改进
+    - AGY 的 ACP 模型目录缺少指定模型时，错误信息会提示运行 axiopera models agy。Pi 的模型查询和任务日志会指出 models.json 的配置错误，其他提供方的可用模型仍可派发。
+    修复
+    - AGY 1.5.16 起，多个原生子任务同时请求审批时，各项请求会标明发起者。拒绝其中一项后，其余子任务结束时，父任务也能正常结束等待。
+    - daemon 重启后，Pi 任务沿用原自定义配置目录。即使显式切换了目录，axiopera detach 给出的命令仍能打开原会话文件。
+    - OpenCode 2.4 冷启动时，模型查询和新任务会等项目插件加载完成，再选择项目指定的 agent 和模型。
+    - axiopera daemon stop 返回后，可以立即派发或续接任务。
+    其它说明
+    - 请在升级 Axiopera 0.6.0 前将 AGY 更新到 1.5.16 或更高版本。0.6.0 将停止支持更早的 AGY。
+    - 使用自定义配置目录接管 Pi 会话时，请在升级 Axiopera 0.6.0 前将 Pi 更新到 1.7 或更高版本。0.6.0 将移除通过 PI_CODING_AGENT_DIR 指定目录的旧版 detach 接管命令。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Victor-Quqi/Axiopera/releases/tag/v0.5.4
+ReleaseTime: 2026-11-30T06:14:52.0000000Z
