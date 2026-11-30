@@ -18,18 +18,9 @@ switch -Regex ($this.Check()) {
 
       if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
         $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-        $Skip = $true
-        # Allow the first heading to end the initial preamble skip.
-        $SkippedHeadingLevel = 6
+        # The body opens with an h1 release title; the rest is the changelog.
         $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
-          if ($Node.Name -match '^h([1-6])$') {
-            $HeadingLevel = [int]$Matches[1]
-            if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-              $Skip = $Node.InnerText -notmatch '^(Highlights|Improved|Fixed|Platform)$'
-              if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
-            }
-          }
-          if (-not $Skip) { $Node }
+          if ($Node.Name -ne 'h1') { $Node }
         }
 
         # ReleaseNotes (en-US)
