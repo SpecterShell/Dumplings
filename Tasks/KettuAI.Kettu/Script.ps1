@@ -22,8 +22,8 @@ switch -Regex ($this.Check()) {
       $this.CurrentState.ReleaseTime = $Object1.published_at.ToUniversalTime()
 
       $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-      # The localized notes are folded into a <details> block that follows the English notes.
-      $ReleaseNotesCNNode = $ReleaseNotesObject.SelectSingleNode('./details[contains(./summary, "中文")]')
+      # The Chinese notes follow the English ones under a "中文" heading.
+      $ReleaseNotesCNNode = $ReleaseNotesObject.SelectSingleNode('./h2[contains(., "中文")]')
       if ($ReleaseNotesCNNode) {
         $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node -and $Node -ne $ReleaseNotesCNNode; $Node = $Node.NextSibling) { $Node }
         # ReleaseNotes (en-US)
@@ -34,7 +34,7 @@ switch -Regex ($this.Check()) {
         }
 
         # ReleaseNotes (zh-CN)
-        $ReleaseNotesCNNodes = $ReleaseNotesCNNode.ChildNodes | Where-Object { $_.Name -notin @('summary', 'h2') }
+        $ReleaseNotesCNNodes = for ($Node = $ReleaseNotesCNNode.NextSibling; $Node -and $Node.Name -notin @('h1', 'h2', 'hr'); $Node = $Node.NextSibling) { $Node }
         $this.CurrentState.Locale += [ordered]@{
           Locale = 'zh-CN'
           Key    = 'ReleaseNotes'
