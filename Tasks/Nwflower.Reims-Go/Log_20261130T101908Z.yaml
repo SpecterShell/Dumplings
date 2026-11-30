@@ -1,0 +1,21 @@
+Version: 0.2.10
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/Nwflower/Reims-Go/releases/download/v0.2.10/reims-go-v0.2.10-windows-amd64.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Nwflower/Reims-Go/releases/tag/v0.2.10
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    新功能
+    - 插件市场默认索引切换至 reims-go/plugins 组织仓库并新增 jsDelivr CDN 备选镜像自动回退；新增内置 ed25519 公钥环验签机制（internal/plugin/keyring.go）与 reims-go plugin pack 打包签名命令（自动执行静态门禁、生成 SHA256SUMS 与可选 SHA256SUMS.sig）。
+    优化与修复
+    - 修复虚拟机键盘打字时偶发字符重复/错序（如 ABC 变为 ABCC/ABCAC/ABCAB）及中文拼音首字连发（如 h 跳出两个 h 变为 h 好的）的问题（#14）：在运行时补丁中改用 WM_CHAR 硬件扫描码区分物理与非物理字符，并在客户端按能力门控 REIMS_GO_INPUT_URL（同时受「宿主输入服务与 IME 桥接」插件开关控制），使已安装 runtime-3731afd-p3 的用户升级应用后即可直接恢复。
+    - 修复标题栏菜单切换闪烁与浮层焦点提示竞争问题（#16）。
+    - 将界面繁体中文（zh-TW）语言标签调整为更中性的表述。
+    已知限制
+    - 没有代码签名，第一次运行时 Windows SmartScreen 会拦截，需要点「更多信息」→「仍要运行」。
+ReleaseTime: 2026-11-30T09:31:41.0000000Z
