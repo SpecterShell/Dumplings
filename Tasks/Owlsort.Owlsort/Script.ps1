@@ -1,9 +1,17 @@
-# owlsort.com serves one versionless Windows artifact, and the release-notes page only documents the
-# macOS release line: it never mentions Windows and its highest entry (0.2.19) is a Mac build. The
-# Windows installer carries its own version and bilingual release notes in the nuspec embedded by
-# Velopack, and that nuspec version is what Windows writes to ARP DisplayVersion. So the version and
-# the notes both come from the downloaded installer, and ReleaseTime is left to the framework's
-# Last-Modified fallback on the installer URL rather than to the Mac page date.
+# owlsort.com serves one versionless Windows artifact, and its release-notes page only documents the
+# macOS release line: it never mentions Windows and its highest entry is a Mac build. The Windows
+# build ships as a Velopack app: Owlsort.dll holds UpdateManager("https://dl.owlsort.com/windows/"),
+# and that base URL serves releases.win.json, a structured feed carrying the Windows version and its
+# bilingual notes. The feed is the version authority; the installer itself is tracked by ETag and its
+# nuspec version must agree with the feed before anything is written. ReleaseTime stays with the
+# framework's Last-Modified fallback on the installer URL.
+$Feed = Invoke-RestMethod -Uri 'https://dl.owlsort.com/windows/releases.win.json'
+$FeedAsset = @($Feed.Assets) | Where-Object { $_.Type -eq 'Full' -and $_.PackageId -eq 'OwlsortApp' } | Select-Object -First 1
+if (-not $FeedAsset) {
+  throw 'The Velopack feed does not list a Full asset for OwlsortApp.'
+}
+$FeedVersion = [string]$FeedAsset.Version
+
 $this.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'exe'
@@ -15,6 +23,10 @@ $Result = $this.CheckInstallerUpdates(@{
   Validator   = 'ETag'
   ReadVersion = { param($Path) [string](Get-SquirrelInfo -Path $Path).Nuspec.Version }
 })
+
+if ($this.CurrentState.Version -ne $FeedVersion) {
+  throw "The Velopack feed reports $FeedVersion but the installer carries $($this.CurrentState.Version)."
+}
 
 if ($Result.NeedsMetadata) {
   try {
