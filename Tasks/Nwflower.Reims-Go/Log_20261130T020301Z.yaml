@@ -1,0 +1,20 @@
+Version: 0.2.8
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/Nwflower/Reims-Go/releases/download/v0.2.8/reims-go-v0.2.8-windows-amd64.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Nwflower/Reims-Go/releases/tag/v0.2.8
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    优化与修复
+    - 修复 Windows 10 22H2 等环境下系统自带 tar.exe 缺少 zstd 解压器导致在线下载或导入本地 .tar.zst 运行时包失败的问题（#5），改为内置纯 Go 解压 .tar.zst。
+    - 新增真实 Vulkan 1.3 能力探测与显卡兼容性分级：启动器与 reims-go doctor 直接通过 vulkan-1.dll 核验 Vulkan 版本、PCI ID 与必需扩展，自动标记不满足门槛的老显卡及 Windows 下存在上游黑屏/设备丢失风险的 AMD Vega/Polaris（#4）与 RX 6600 XT 型号，并在向导与设置页支持一键改用 VMware SVGA。
+    - 修复 ClassifyGPU 对 AMD 核显（AMD Radeon Graphics / 680M/780M/890M / Vega）与 Intel Core Ultra 集成 Arc 显卡的识别，过滤已失效的注册表 ICD 路径；新建虚拟机默认显卡改为 auto，避免升级显卡驱动后因 DriverStore 路径变化导致配置失效。
+    - 启动虚拟机前预先检查 WHPX 虚拟化平台状态，未开启虚拟化时给出明确中文/英文指引，不再因 QEMU 返回 -ENOSPC 误报磁盘空间不足；同时识别启动日志中的 ERROR_DEVICE_LOST 与 Vulkan 门槛拒绝并在排障包中记录 GPU 诊断结论。
+    已知限制
+    - 没有代码签名，第一次运行时 Windows SmartScreen 会拦截，需要点「更多信息」→「仍要运行」。
+ReleaseTime: 2026-11-30T01:19:45.0000000Z
