@@ -8,7 +8,7 @@ if ($this.CurrentState.Version -notmatch '^[0-9]+(\.[0-9]+)*$') {
 }
 
 # Installer
-$Asset = $Object1.assets.Where({ $_.name.EndsWith('.exe') -and $_.name.Contains('x64') -and $_.name -match 'setup' -and $_.name -notmatch 'portable|update' }, 'First')[0]
+$Asset = $Object1.assets.Where({ $_.name.EndsWith('.exe') -and $_.name.Contains('x64') -and $_.name -match 'setup' -and $_.name -notmatch 'portable|update' }, 'First')
 if (-not $Asset) {
   throw 'The latest release does not provide a Windows x64 setup installer.'
 }
@@ -31,7 +31,7 @@ switch -Regex ($this.Check()) {
     $InstallerUrl = [string]$this.CurrentState.Installer[0].InstallerUrl
     $this.InstallerFiles[$InstallerUrl] = $InstallerFile = Get-TempFile -Uri $InstallerUrl
 
-    $ChecksumAsset = $Object1.assets.Where({ $_.name.EndsWith('.txt') -and $_.name -match 'SHA256SUMS' }, 'First')[0]
+    $ChecksumAsset = $Object1.assets.Where({ $_.name.EndsWith('.txt') -and $_.name -match 'SHA256SUMS' }, 'First')
     if (-not $ChecksumAsset) {
       $this.Log("No SHA256SUMS.txt asset for version $($this.CurrentState.Version), so the downloaded installer is not verified", 'Warning')
     } else {
@@ -76,7 +76,7 @@ switch -Regex ($this.Check()) {
           'en-US' = "What'?s new"
         }
         foreach ($Locale in $TitlePatterns.Keys) {
-          $ReleaseNotesTitleNode = $ReleaseNotesObject.SelectNodes('./h2|./h3').Where({ $_.InnerText -match $TitlePatterns[$Locale] }, 'First')[0]
+          $ReleaseNotesTitleNode = $ReleaseNotesObject.SelectNodes('./h2|./h3').Where({ $_.InnerText -match $TitlePatterns[$Locale] }, 'First')
           if (-not $ReleaseNotesTitleNode) {
             $this.Log("No ReleaseNotes ($Locale) for version $($this.CurrentState.Version)", 'Warning')
             continue
