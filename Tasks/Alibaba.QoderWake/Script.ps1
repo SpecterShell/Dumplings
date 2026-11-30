@@ -24,13 +24,13 @@ switch -Regex ($this.Check()) {
     try {
       $Object2 = Invoke-WebRequest -Uri 'https://docs.qoder.com/release-notes/qoderwake' | ConvertFrom-Html
 
-      $ReleaseNotesTitleNode = $Object2.SelectSingleNode("//div[contains(./div[last()]/text(), 'QoderWake $($this.CurrentState.Version)')]")
+      $ReleaseNotesTitleNode = $Object2.SelectSingleNode("//div[@data-component-part='update-description' and contains(., 'QoderWake $($this.CurrentState.Version)')]")
       if ($ReleaseNotesTitleNode) {
         # ReleaseNotes (en-US)
         $this.CurrentState.Locale += [ordered]@{
           Locale = 'en-US'
           Key    = 'ReleaseNotes'
-          Value  = $ReleaseNotesTitleNode.SelectSingleNode('./following-sibling::node()') | Get-TextContent | Format-Text
+          Value  = $ReleaseNotesTitleNode.SelectSingleNode("../../div[@data-component-part='update-content']") | Get-TextContent | Format-Text
         }
       } else {
         $this.Log("No ReleaseNotes (en-US) for version $($this.CurrentState.Version)", 'Warning')
@@ -43,13 +43,13 @@ switch -Regex ($this.Check()) {
     try {
       $Object2 = Invoke-WebRequest -Uri 'https://docs.qoder.cn/product-overview/qoderwake-cn-update-log' | ConvertFrom-Html
 
-      $ReleaseNotesCNTitleNode = $Object2.SelectSingleNode("//div[contains(./div[last()]/text(), 'QoderWake $($this.CurrentState.Version)')]")
+      $ReleaseNotesCNTitleNode = $Object2.SelectSingleNode("//div[@data-component-part='update-description' and contains(., 'QoderWake $($this.CurrentState.Version)')]")
       if ($ReleaseNotesCNTitleNode) {
         # ReleaseNotes (zh-CN)
         $this.CurrentState.Locale += [ordered]@{
           Locale = 'zh-CN'
           Key    = 'ReleaseNotes'
-          Value  = $ReleaseNotesCNTitleNode.SelectSingleNode('./following-sibling::node()') | Get-TextContent | Format-Text
+          Value  = $ReleaseNotesCNTitleNode.SelectSingleNode("../../div[@data-component-part='update-content']") | Get-TextContent | Format-Text
         }
       } else {
         $this.Log("No ReleaseNotes (zh-CN) for version $($this.CurrentState.Version)", 'Warning')
