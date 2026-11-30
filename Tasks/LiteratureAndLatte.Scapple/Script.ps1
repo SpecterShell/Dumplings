@@ -5,7 +5,7 @@ $this.CurrentState.Version = $Object1.installerInformation.version
 
 # Installer
 $this.CurrentState.Installer += [ordered]@{
-  InstallerUrl = [string]$Object1.installerInformation.downloadLocationList.downloadLocation.url + [string]$Object1.installerInformation.platformFileList.platformFile.windowsfilename
+  InstallerUrl = ([string]$Object1.installerInformation.downloadLocationList.downloadLocation.url + [string]$Object1.installerInformation.platformFileList.platformFile.windowsfilename) -replace '^http://', 'https://'
 }
 
 switch -Regex ($this.Check()) {
