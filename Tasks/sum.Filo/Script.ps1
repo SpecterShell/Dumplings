@@ -33,6 +33,18 @@ switch -Regex ($this.Check()) {
       throw 'The downloaded installer does not match the SHA-256 published by filoapp.dev.'
     }
 
+    # The version sidecar is the vendor's live endpoint (Cache-Control: no-store, no Last-Modified),
+    # so cross-check it against the product version embedded in the downloaded installer. A sidecar
+    # that lags behind or runs ahead of the published installer therefore fails here instead of
+    # publishing a version the package does not carry.
+    $InstallerVersion = $InstallerFile | Read-ProductVersionFromExe
+    $this.Log("Installer product version: '$InstallerVersion'", 'Info')
+    if (-not $InstallerVersion) {
+      $this.Log('The downloaded installer exposes no product version; the version sidecar is the only source.', 'Warning')
+    } elseif ($InstallerVersion -ne $this.CurrentState.Version) {
+      throw "The version endpoint reports $($this.CurrentState.Version) but the installer carries $InstallerVersion."
+    }
+
     $this.Print()
     $this.Write()
   }
