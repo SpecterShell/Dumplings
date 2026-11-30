@@ -1,68 +1,78 @@
-# owlsort.com serves one versionless Windows artifact, and its release-notes page only documents the
-# macOS release line: it never mentions Windows and its highest entry is a Mac build. The Windows
-# build ships as a Velopack app: Owlsort.dll holds UpdateManager("https://dl.owlsort.com/windows/"),
-# and that base URL serves releases.win.json, a structured feed carrying the Windows version and its
-# bilingual notes. The feed is the version authority; the installer itself is tracked by ETag and its
-# nuspec version must agree with the feed before anything is written. ReleaseTime stays with the
-# framework's Last-Modified fallback on the installer URL.
+# owlsort.com ships a rolling Windows setup, but the app is a Velopack client: Owlsort.dll calls
+# UpdateManager("https://dl.owlsort.com/windows/"), and that base URL serves releases.win.json. The
+# feed carries the Windows version and its bilingual notes, and the same version is published as a
+# versioned installer, https://dl.owlsort.com/windows/Owlsort-<version>-win-Setup.exe, which serves
+# byte-identical content to the rolling Owlsort-win-Setup.exe (same size, SHA256 and ETag for 1.0.14).
+# So the version comes from the feed and the installer URL is pinned to that version.
 $Feed = Invoke-RestMethod -Uri 'https://dl.owlsort.com/windows/releases.win.json'
-$FeedAsset = @($Feed.Assets) | Where-Object { $_.Type -eq 'Full' -and $_.PackageId -eq 'OwlsortApp' } | Select-Object -First 1
-if (-not $FeedAsset) {
+$Full = @($Feed.Assets) | Where-Object { $_.Type -eq 'Full' -and $_.PackageId -eq 'OwlsortApp' } | Select-Object -First 1
+if (-not $Full) {
   throw 'The Velopack feed does not list a Full asset for OwlsortApp.'
 }
-$FeedVersion = [string]$FeedAsset.Version
 
+# Version
+$this.CurrentState.Version = [string]$Full.Version
+$InstallerUrl = "https://dl.owlsort.com/windows/Owlsort-$($this.CurrentState.Version)-win-Setup.exe"
+
+# Installer
 $this.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'exe'
   Scope         = 'user'
-  InstallerUrl  = 'https://dl.owlsort.com/windows/Owlsort-win-Setup.exe'
+  InstallerUrl  = $InstallerUrl
 }
 
-$Result = $this.CheckInstallerUpdates(@{
-  Validator   = 'ETag'
-  ReadVersion = { param($Path) [string](Get-SquirrelInfo -Path $Path).Nuspec.Version }
-})
-
-if ($this.CurrentState.Version -ne $FeedVersion) {
-  throw "The Velopack feed reports $FeedVersion but the installer carries $($this.CurrentState.Version)."
-}
-
-if ($Result.NeedsMetadata) {
-  try {
-    $Artifact = @($Result.Artifacts)[0]
-    if (-not $Artifact.Path -or -not (Test-Path -LiteralPath $Artifact.Path)) {
-      throw 'The downloaded installer is no longer available to read its release notes from.'
+switch -Regex ($this.Check()) {
+  'New|Changed|Updated' {
+    # The feed's SHA256 belongs to the Velopack nupkg, not to the setup container, so identity is
+    # checked from the downloaded installer: its nuspec version must match the feed version.
+    $this.InstallerFiles[$InstallerUrl] = $InstallerFile = Get-TempFile -Uri $InstallerUrl
+    $InstallerVersion = [string](Get-SquirrelInfo -Path $InstallerFile).Nuspec.Version
+    if ($InstallerVersion -ne $this.CurrentState.Version) {
+      throw "The Velopack feed reports $($this.CurrentState.Version) but the installer carries $InstallerVersion."
     }
 
-    # The publisher writes the nuspec notes in two languages: Chinese first, then English, split by a
-    # horizontal rule. Keep each half for its own locale document.
-    $Nuspec = (Get-SquirrelInfo -Path $Artifact.Path).Nuspec
-    $Sections = ([string]$Nuspec.ReleaseNotes) -split '(?m)^\s*(?:---+|\*\*\*+|<hr ?/?>)\s*$'
-    if ($Sections.Count -lt 2) { $Sections = @($Nuspec.ReleaseNotesHtml -split '(?i)<hr ?/?>') }
-    if ($Sections.Count -lt 2) { throw 'The embedded release notes are not split into Chinese and English sections.' }
 
-    $ZhNotes = $Sections[0].Trim() | Convert-MarkdownToHtml -Extensions 'advanced', 'hardlinebreak' | Get-TextContent | Format-Text
-    $EnNotes = ($Sections[1..($Sections.Count - 1)] -join "`n").Trim() | Convert-MarkdownToHtml -Extensions 'advanced', 'hardlinebreak' | Get-TextContent | Format-Text
-
-    if ([string]::IsNullOrWhiteSpace($EnNotes)) { throw 'The embedded English release notes are empty.' }
-    $this.CurrentState.Locale += [ordered]@{
-      Locale = 'en-US'
-      Key    = 'ReleaseNotes'
-      Value  = $EnNotes
-    }
-
-    if (-not [string]::IsNullOrWhiteSpace($ZhNotes)) {
-      $this.CurrentState.Locale += [ordered]@{
-        Locale = 'zh-CN'
-        Key    = 'ReleaseNotes'
-        Value  = $ZhNotes
+    try {
+      # ReleaseNotes. The publisher writes the notes in two languages inside the feed, Chinese first
+      # and English after a horizontal rule.
+      $Sections = ([string]$Full.NotesMarkdown) -split '(?m)^\s*(?:---+|\*\*\*+)\s*$'
+      if ($Sections.Count -lt 2) {
+        throw 'The feed release notes are not split into Chinese and English sections.'
       }
+
+      $ZhNotes = $Sections[0].Trim() | Convert-MarkdownToHtml -Extensions 'advanced', 'hardlinebreak' | Get-TextContent | Format-Text
+      $EnNotes = ($Sections[1..($Sections.Count - 1)] -join "`n").Trim() | Convert-MarkdownToHtml -Extensions 'advanced', 'hardlinebreak' | Get-TextContent | Format-Text
+
+      if ([string]::IsNullOrWhiteSpace($EnNotes)) {
+        throw 'The feed English release notes are empty.'
+      }
+
+      $this.CurrentState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotes'
+        Value  = $EnNotes
+      }
+
+      if (-not [string]::IsNullOrWhiteSpace($ZhNotes)) {
+        $this.CurrentState.Locale += [ordered]@{
+          Locale = 'zh-CN'
+          Key    = 'ReleaseNotes'
+          Value  = $ZhNotes
+        }
+      }
+    } catch {
+      $_ | Out-Host
+      $this.Log($_, 'Warning')
     }
-  } catch {
-    $_ | Out-Host
-    $this.Log($_, 'Warning')
+
+    $this.Print()
+    $this.Write()
+  }
+  'Changed|Updated' {
+    $this.Message()
+  }
+  'Updated' {
+    $this.Submit()
   }
 }
-
-$this.CompleteInstallerUpdates($Result)
