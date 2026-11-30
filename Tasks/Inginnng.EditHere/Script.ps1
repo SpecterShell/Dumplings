@@ -20,9 +20,10 @@ switch -Regex ($this.Check()) {
         $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
 
         $ReleaseNotesTitleNode = $ReleaseNotesObject.SelectSingleNode('./h2[contains(., "English")]')
-        $ReleaseNotesCNTitleNode = $ReleaseNotesObject.ChildNodes[0]
-        if ($ReleaseNotesTitleNode -and $ReleaseNotesCNTitleNode) {
-          $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode[0].NextSibling; $Node -and $Node.Name -notin @('h1', 'h2', 'hr'); $Node = $Node.NextSibling) { $Node }
+        if ($ReleaseNotesTitleNode) {
+          # Each section opens with an h1 version heading and a link to the other language; neither is part of the notes.
+          $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node; $Node = $Node.NextSibling) { $Node }
+          $ReleaseNotesNodes = $ReleaseNotesNodes | Where-Object { $_.Name -ne 'h1' -and -not ($_.Name -eq 'p' -and $_.InnerText.Trim() -in @('English', '简体中文')) }
           # ReleaseNotes (en-US)
           $this.CurrentState.Locale += [ordered]@{
             Locale = 'en-US'
@@ -30,7 +31,8 @@ switch -Regex ($this.Check()) {
             Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
           }
 
-          $ReleaseNotesCNNodes = for ($Node = $ReleaseNotesCNTitleNode[0].NextSibling; $Node -and $Node.Name -notin @('h1', 'h2', 'hr'); $Node = $Node.NextSibling) { $Node }
+          $ReleaseNotesCNNodes = for ($Node = $ReleaseNotesObject.ChildNodes[1]; $Node -and $Node -ne $ReleaseNotesTitleNode -and $Node.Name -ne 'hr'; $Node = $Node.NextSibling) { $Node }
+          $ReleaseNotesCNNodes = $ReleaseNotesCNNodes | Where-Object { $_.Name -ne 'h1' -and -not ($_.Name -eq 'p' -and $_.InnerText.Trim() -in @('English', '简体中文')) }
           # ReleaseNotes (zh-CN)
           $this.CurrentState.Locale += [ordered]@{
             Locale = 'zh-CN'
