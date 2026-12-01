@@ -23,15 +23,31 @@ switch -Regex ($this.Check()) {
 
       if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
         $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-        $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node -and -not ($Node.Name -match '^h[12]$' -and $Node.InnerText -match 'Installation'); $Node = $Node.NextSibling) { $Node }
-        # ReleaseNotes (zh-CN)
-        $this.CurrentState.Locale += [ordered]@{
-          Locale = 'zh-CN'
-          Key    = 'ReleaseNotes'
-          Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+        $Separator = $ReleaseNotesObject.SelectSingleNode('./hr')
+        if ($Separator) {
+          foreach ($Locale in 'zh-CN', 'en-US') {
+            $ReleaseNotesNodes = if ($Locale -eq 'zh-CN') {
+              for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node -and $Node -ne $Separator; $Node = $Node.NextSibling) { $Node }
+            } else {
+              for ($Node = $Separator.NextSibling; $Node -and -not ($Node.Name -match '^h[12]$' -and $Node.InnerText -match 'Install|致谢'); $Node = $Node.NextSibling) { $Node }
+            }
+            # ReleaseNotes ($Locale)
+            $this.CurrentState.Locale += [ordered]@{
+              Locale = $Locale
+              Key    = 'ReleaseNotes'
+              Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+            }
+          }
+        } else {
+          # ReleaseNotes (zh-CN)
+          $this.CurrentState.Locale += [ordered]@{
+            Locale = 'zh-CN'
+            Key    = 'ReleaseNotes'
+            Value  = $ReleaseNotesObject | Get-TextContent | Format-Text
+          }
         }
       } else {
-        $this.Log("No ReleaseNotes (zh-CN) for version $($this.CurrentState.Version)", 'Warning')
+        $this.Log("No ReleaseNotes for version $($this.CurrentState.Version)", 'Warning')
       }
 
       # ReleaseNotesUrl (zh-CN)
