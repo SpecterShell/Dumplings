@@ -1,4 +1,4 @@
-$Object1 = Invoke-GitHubApi -Uri "https://api.github.com/repos/qier222/YesPlayMusic/releases/latest"
+$Object1 = Invoke-GitHubApi -Uri 'https://api.github.com/repos/qier222/YesPlayMusic/releases/latest'
 
 # Version
 $this.CurrentState.Version = $Object1.tag_name -replace '^v'
@@ -6,8 +6,14 @@ $this.CurrentState.Version = $Object1.tag_name -replace '^v'
 # Installer
 # Version 3.0.0 is a Flutter rewrite and switched from an electron-builder NSIS installer to Inno Setup.
 $this.CurrentState.Installer += [ordered]@{
+  Architecture  = 'x64'
   InstallerType = 'inno'
-  InstallerUrl  = $Object1.assets.Where({ $_.name.EndsWith('.exe') -and $_.name -match 'Setup' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
+  InstallerUrl  = $Object1.assets.Where({ $_.name.EndsWith('.exe') -and $_.name.Contains('x64') -and $_.name -match 'Setup' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
+}
+$this.CurrentState.Installer += [ordered]@{
+  Architecture  = 'arm64'
+  InstallerType = 'inno'
+  InstallerUrl  = $Object1.assets.Where({ $_.name.EndsWith('.exe') -and $_.name.Contains('arm64') -and $_.name -match 'Setup' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
 }
 
 switch -Regex ($this.Check()) {
@@ -38,11 +44,6 @@ switch -Regex ($this.Check()) {
       $_ | Out-Host
       $this.Log($_, 'Warning')
     }
-
-    $Object2 = Invoke-RestMethod -Uri $Object1.assets.Where({ $_.name -eq 'latest.yml' }, 'First')[0].browser_download_url | ConvertFrom-Yaml
-
-    # RealVersion
-    $this.CurrentState.RealVersion = $Object2.version
 
     $this.Print()
     $this.Write()
