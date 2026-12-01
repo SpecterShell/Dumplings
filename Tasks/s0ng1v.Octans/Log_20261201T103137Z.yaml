@@ -1,0 +1,26 @@
+Version: 1.2.16
+Installer:
+- InstallerType: inno
+  InstallerUrl: https://github.com/s0ng1v/Octans/releases/download/v1.2.16/Octans-Setup-v1.2.16.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Octans v1.2.16
+    本次更新内容
+    1. 合并 PR #7（感谢 @ShenEnL！）+ 完整修复前行者 EWEADN X23 Pro 无线/有线识别
+       - 远大芯方案（04F3:026F 2.4G / 04F3:026E 有线 / 04F3:026D）：实机验证通过！支持 Windows 跨集合零写入 GetFeature(0x05) 触发 Input 集合推送 Report 0x04、5 秒周期心跳兜底、以及满电 st==1 && lvl>=100 / st==2 识别。
+       - 富芮坤方案（A8A5:2255 2.4G / A8A4:2255 有线，x23pro2/x23pro3 等）：修复 Scheme C 0xF0 Report ID 直发、补充官方桌面驱动 DeviceDriver.exe 的校验帧 55 30 A5 2E 2E 及任意 Win32 Report ID 响应解析。
+    2. 修复雷柏 VT9 Air 有线（24AE:4400）电量识别（来自 PR #7 实机验证）
+       - 修正 0xBA 报文目标集合 0xFF00:0x000E 与 32B HID caps 长度判定。
+    3. 补全索尼 PlayStation PS4 / PS5 手柄有线、蓝牙与官方无线适配器支持（对照 Linux 内核 hid-playstation.c 源码逐字节实现）
+       - PS5 DualSense（054C:0CE6）/ DualSense Edge（054C:0DF2）：USB 有线 Report 0x01（buf[53]）+ 蓝牙只读 GetFeature(0x05) 激活 78B 完整 Report 0x31（buf[54]），零写入不干扰 Steam/游戏。
+       - PS4 DualShock 4（054C:05C4 / 054C:09CC）& 官方无线适配器（054C:0BA0）：修正此前误用 PS5 偏移的问题，精确解析 USB/适配器 Report 0x01（buf[30] + 0BA0 断连状态位 buf[31]&0x04）与蓝牙只读 GetFeature(0x05/0x02) 激活 78B Report 0x11（buf[32]）。
+    校验信息
+    - 安装包：Octans-Setup-v1.2.16.exe
+    - SHA-256：FECAE127D1423FC00E0188F93F869FA33C79D74D305A218ABD445834761C21D9
+    - 单元测试：1303/1303 通过；主程序 Octans.exe 400 KB / CLI octans-cli.exe 167 KB
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/s0ng1v/Octans/releases/tag/v1.2.16
+ReleaseTime: 2026-12-01T10:10:56.0000000Z
