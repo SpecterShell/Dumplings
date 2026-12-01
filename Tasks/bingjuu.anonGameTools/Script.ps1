@@ -16,14 +16,21 @@ switch -Regex ($this.Check()) {
       $this.CurrentState.ReleaseTime = $Object1.published_at.ToUniversalTime()
 
       if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
-        # ReleaseNotes (zh-CN)
-        $this.CurrentState.Locale += [ordered]@{
-          Locale = 'zh-CN'
-          Key    = 'ReleaseNotes'
-          Value  = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+        $ReleaseNotesObject = $Object1.body.TrimStart([char]0xFEFF) | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+        if ($ReleaseNotesObject.SelectSingleNode('./hr')) {
+          foreach ($Locale in 'zh-CN', 'en-US') {
+            # ReleaseNotes ($Locale)
+            $this.CurrentState.Locale += [ordered]@{
+              Locale = $Locale
+              Key    = 'ReleaseNotes'
+              Value  = $ReleaseNotesObject.SelectNodes($Locale -eq 'zh-CN' ? './node()[following-sibling::hr]' : './node()[preceding-sibling::hr]') | Get-TextContent | Format-Text
+            }
+          }
+        } else {
+          $this.Log("No bilingual release notes separator for version $($this.CurrentState.Version)", 'Warning')
         }
       } else {
-        $this.Log("No ReleaseNotes (zh-CN) for version $($this.CurrentState.Version)", 'Warning')
+        $this.Log("No GitHub release body for version $($this.CurrentState.Version)", 'Warning')
       }
 
       # ReleaseNotesUrl (zh-CN)
