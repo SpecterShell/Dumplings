@@ -18,21 +18,29 @@ switch -Regex ($this.Check()) {
       # ReleaseTime
       $this.CurrentState.ReleaseTime = $Object1.published_at.ToUniversalTime()
 
-      # The body opens with a product summary and a Borland-headers notice; the release notes are the
-      # section under the "## Changes" heading.
-      $BodyHtml = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-      $ChangesTitleNode = $BodyHtml.SelectSingleNode("//h2[starts-with(text(), 'Changes')]")
-      if ($ChangesTitleNode) {
-        $ReleaseNotesNodes = for ($Node = $ChangesTitleNode.NextSibling; $Node -and $Node.Name -ne 'h2'; $Node = $Node.NextSibling) { $Node }
-
-        # ReleaseNotes (en-GB)
-        $this.CurrentState.Locale += [ordered]@{
-          Locale = 'en-GB'
-          Key    = 'ReleaseNotes'
-          Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+      # The body opens with a product summary and a Borland-headers notice, so the release notes are
+      # the section under the "## Changes" heading. The body carries no download or asset section, so
+      # when that heading is missing the whole body is usable as the notes.
+      if ($Object1.body) {
+        $BodyHtml = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+        $ChangesTitleNode = $BodyHtml.SelectSingleNode("//h2[starts-with(text(), 'Changes')]")
+        if ($ChangesTitleNode) {
+          $ReleaseNotesNodes = for ($Node = $ChangesTitleNode.NextSibling; $Node -and $Node.Name -ne 'h2'; $Node = $Node.NextSibling) { $Node }
+          $ReleaseNotes = $ReleaseNotesNodes | Get-TextContent | Format-Text
+        } else {
+          $ReleaseNotes = $BodyHtml | Get-TextContent | Format-Text
         }
-      } else {
-        $this.Log("No ReleaseNotes (en-GB) section for version $($this.CurrentState.Version)", 'Warning')
+
+        if (-not [string]::IsNullOrWhiteSpace($ReleaseNotes)) {
+          # ReleaseNotes (en-GB)
+          $this.CurrentState.Locale += [ordered]@{
+            Locale = 'en-GB'
+            Key    = 'ReleaseNotes'
+            Value  = $ReleaseNotes
+          }
+        } else {
+          $this.Log("No ReleaseNotes (en-GB) for version $($this.CurrentState.Version)", 'Warning')
+        }
       }
 
       # ReleaseNotesUrl (en-GB)
