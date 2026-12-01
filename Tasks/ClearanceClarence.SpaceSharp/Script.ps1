@@ -48,6 +48,25 @@ $this.CurrentState.Installer += [ordered]@{
   InstallerUrl  = $InstallerUrlX86
 }
 
+# The release also ships WiX MSIs. They install the same per-user Velopack payload, but their only
+# visible ARP entry is the HKCU key "MSI:SpaceSharp" written by the MSI custom actions, so each MSI
+# entry carries that identity through AppsAndFeaturesEntries. ALLUSERS=2 means no Scope field.
+foreach ($Rid in 'x64', 'x86') {
+  $this.CurrentState.Installer += [ordered]@{
+    Architecture           = $Rid
+    InstallerType          = 'wix'
+    InstallerUrl           = "https://github.com/SpaceSharpApp/SpaceSharp/releases/download/$Version/SpaceSharp-win-$Rid.msi"
+    InstallerSwitches      = [ordered]@{ InstallLocation = 'INSTALLFOLDER="<INSTALLPATH>"' }
+    AppsAndFeaturesEntries = @([ordered]@{
+      DisplayName    = 'SpaceSharp'
+      Publisher      = 'ClearanceClarence'
+      DisplayVersion = $Version
+      ProductCode    = 'MSI:SpaceSharp'
+    })
+  }
+}
+
+
 switch -Regex ($this.Check()) {
   'New|Changed|Updated' {
     # The feed SHA256 belongs to the inner .nupkg, not to the Setup.exe container, so identity is

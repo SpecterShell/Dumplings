@@ -47,12 +47,18 @@ $Arm64 = Select-GnTextAsset -Name "gn-text_${Version}_windows_arm64.zip"
 # Installer
 $this.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
-  InstallerType = 'zip'
+  InstallerType = 'zip'
+  NestedInstallerType  = 'portable'
+  NestedInstallerFiles = @([ordered]@{ RelativeFilePath = 'gn-text.exe'; PortableCommandAlias = 'gn-text' })
+  Commands      = @('gn-text')
   InstallerUrl  = $X64.Url
 }
 $this.CurrentState.Installer += [ordered]@{
   Architecture  = 'arm64'
-  InstallerType = 'zip'
+  InstallerType = 'zip'
+  NestedInstallerType  = 'portable'
+  NestedInstallerFiles = @([ordered]@{ RelativeFilePath = 'gn-text.exe'; PortableCommandAlias = 'gn-text' })
+  Commands      = @('gn-text')
   InstallerUrl  = $Arm64.Url
 }
 

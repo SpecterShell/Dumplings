@@ -8,8 +8,13 @@ $InstallerUrl = $ZipAsset.browser_download_url | ConvertTo-UnescapedUri
 
 # Installer
 $this.CurrentState.Installer += [ordered]@{
-  Architecture = 'x64'
-  InstallerUrl = $InstallerUrl
+  Architecture         = 'x64'
+  InstallerType        = 'zip'
+  NestedInstallerType  = 'portable'
+  NestedInstallerFiles = @([ordered]@{ RelativeFilePath = 'agy-tui.exe'; PortableCommandAlias = 'agy-tui' })
+  Commands             = @('agy-tui')
+  Dependencies         = @([ordered]@{ PackageIdentifier = 'Microsoft.VCRedist.2015+.x64' })
+  InstallerUrl         = $InstallerUrl
 }
 
 switch -Regex ($this.Check()) {
