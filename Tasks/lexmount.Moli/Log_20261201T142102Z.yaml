@@ -1,0 +1,247 @@
+Version: 1.1.29
+Installer:
+- Architecture: x64
+  InstallerType: zip
+  NestedInstallerType: portable
+  NestedInstallerFiles:
+  - RelativeFilePath: moli-v1.1.29-x86_64-pc-windows-msvc/moli.exe
+  InstallerUrl: https://github.com/lexmount/moli/releases/download/v1.1.29/moli-x86_64-pc-windows-msvc.zip
+- Architecture: arm64
+  InstallerType: zip
+  NestedInstallerType: portable
+  NestedInstallerFiles:
+  - RelativeFilePath: moli-v1.1.29-aarch64-pc-windows-msvc/moli.exe
+  InstallerUrl: https://github.com/lexmount/moli/releases/download/v1.1.29/moli-aarch64-pc-windows-msvc.zip
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    What's Changed
+    CLI, Platforms & Molio
+    - refactor(cli): make --lazy the on-demand layout flag #3843
+    - feat(cli): add explicit mock layout flag #3871
+    - feat(fetch): add --viewport and --force-device-scale-factor by @iatsuk in #4030
+    - revert(skill): remove unreleased fetch viewport flags from recipes #4126
+    - feat(ios): support ios build by @SpringCorel in #3839
+    - feat(browser): support local files with a hosted access policy by @iatsuk in #3075
+    - fix(serve): derive Accept-Language from the host locale by @x22x22 in #3836
+    - fix(molio): honor canceled keydown for printable input #4074
+    Realtime, Lazy Layout & Retained Rendering
+    - Reuse retained screen paint for Realtime screenshots #3814
+    - Prepare inline SVG on demand for paint and frozen geometry #3802
+    - fix(layout): preserve measured OnDemand iframe viewports #3838
+    - fix(layout): keep Lazy iframe geometry on the published snapshot #3863
+    - fix(layout): reuse current geometry when document readiness changes #4092
+    - fix(layout): refresh border image references before screenshot reuse #4094
+    - perf(layout): reuse equivalent pure-text measurements #3957
+    - perf(layout): retain boxes under display contents #3956
+    - perf(layout): avoid redundant whole-box scans #3844
+    DenseSlotMap & Layout Box Tree
+    - perf(layout): retain stable box identities with DenseSlotMap #3795
+    - perf(layout): streamline retained layout and projection passes #3857
+    - perf(layout): replace retained text boxes in place #3858
+    - Make the working layout world own its box order #3860
+    - Build local scroll spaces in coordinate dependency order #3861
+    - Preserve inline fragment order independently of box indices #3862
+    - Use dense slot positions for layout box geometry #3865
+    - Bound box traversal scratch by tree depth #3866
+    - Use dense positions for overflow dependency walks #3867
+    - perf(layout): build inline source maps during normalization #4107
+    - perf(layout): store inline fragment box models sparsely #4109
+    - perf(layout): share source ranges in retained text fragments #4112
+    - perf(layout): compact output coordinate projection #4125
+    - perf(layout): coalesce adjacent inline text records #4131
+    - perf(layout): share copy-on-write Taffy numeric styles #4129
+    - perf(layout): store scrollbar control geometry on demand #4132
+    Stylo, CSSOM & Style Invalidation
+    - perf(cssom): parse detached container conditions once #3705
+    - fix(style): invalidate renamed and forwarded shadow parts #3806
+    - fix(style): scope presentational attribute invalidation #3835
+    - fix(style): route attribute invalidation through Stylo #3837
+    - fix(style): preserve positional matches across deferred splices #3807
+    - fix(style): clear computed styles when elements change documents #3808
+    - fix(style): recheck relative selectors at scope boundaries #3809
+    - perf(style): keep subject-only relative invalidation local #3955
+    - fix(selectors): recover open CSS tokens at end of input #3825
+    - fix(cssom): validate outline offsets through Stylo #3888
+    - feat(cssom): expose native counter-style descriptors #3886
+    - refactor(cssom): remove unsupported property shells #3885
+    - feat(css): enable the progress() math function #3875
+    - feat(css): enable light-dark image selection #3873
+    - refactor(cssom): simplify counter-style property bindings #3894
+    - fix(selectors): stop focus-within at the top layer #3833
+    - fix(css): invalidate shadow styles when inline sheets are removed #3877
+    - fix(cssom): read link disabled from the content attribute #3911
+    - fix(cssom): expose computed styles for details content and first line #3944
+    - fix(css): honor legacy font size and color hints #3905
+    - fix(cssom): expose declaration names on style instances #4117
+    CDP, BiDi & Protocol Output Ordering
+    - fix(cdp): preserve duplicate raw response headers #3846
+    - fix(cdp): deliver renderer output in stream order #3995
+    - refactor(cdp): consume bounded protocol drains in place #3996
+    - refactor(renderer): unify initial and live document lifecycle output #3997
+    - refactor(cdp): publish Load and stopped-loading together #3998
+    - refactor(protocol): project finite renderer output synchronously #3999
+    - refactor(protocol): separate owner actions from protocol output #4000
+    - refactor(protocol): deliver renderer output from per-stream FIFOs #4001
+    - Separate CDP file chooser output from BiDi node resolution #4077
+    - Move Page and Worker subresource decisions to owner work #4078
+    - Project Worker facts independently of binding replay #4079
+    - Own auxiliary Page and Worker cleanup through retirement #4080
+    - Give owner results independent output batches #4081
+    - Make Renderer fact projection synchronous #4082
+    - Preserve Renderer FIFO order through protocol delivery by @XDLCS in #4121
+    - fix(cdp): compile scheduler load checks in default builds #4031
+    - fix(cdp): expose execution contexts for initial empty iframes #4091
+    - fix(cdp): report console calls from synchronously exposed frames #4108
+    - refactor(cdp): read context identity during Inspector registration #4116
+    - fix(inspector): resolve DOM objects through native handles #4110
+    - fix(inspector): preserve binding replay during native session lookup #4122
+    Runtime, Task Scheduling & Memory
+    - fix(renderer): wake only the completed runtime evaluation #3971
+    - fix(renderer): recheck Page waiters after completed work #3972
+    - fix(renderer): schedule Window promise rejection events as DOM tasks #3973
+    - Use DenseSlotMap for Window task ledgers #4005
+    - perf(renderer): throttle idle moderate memory pressure maintenance by @wasabihu in #3891
+    - perf(renderer): release retired page presentation and reuse screenshot layout #4090
+    - refactor(v8): let UTF-16 string creation take a shared scope #3913
+    - fix(renderer): share WebAssembly memory within isolated agent clusters #4008
+    - refactor(service-worker): share a DenseSlotMap pending promise ledger #4075
+    - fix(runtime): keep Window state and native DOM bridge private #4111
+    - refactor(renderer): remove duplicated document runtime state #4160
+    CSS, SVG, Canvas & Layout Compatibility
+    - fix(css): use content-box for text inputs by default #3797
+    - fix(layout): bound deep layout recursion #3773
+    - fix(layout): honor iframe width and height attributes #3801
+    - fix(paint): preserve rounded joins on partially visible borders #3792
+    - fix(paint): align layered gradient borders to device pixels #3804
+    - fix(layout): preserve atomic inline baselines in block-size probes #3915
+    - refactor(svg): build legacy matrices with the native DOMMatrix factory #3880
+    - refactor(svg): use generated receivers for SVGLength #4040
+    - refactor(svg): use generated SVGMatrix component receiver checks #4041
+    - refactor(svg): use generated receiver checks for value-list lengths #4047
+    - refactor(svg): share conditional attribute tokenization #4054
+    - fix(svg): dispatch outermost SVG load before Window load #4066
+    - fix(canvas): resolve dimensions from native content attributes #3895
+    - feat(canvas): encode JPEG data URLs with the native encoder #4023
+    - fix(images): apply SVG density before resolving natural size #3943
+    - fix(paint): calibrate CSS box shadow blur width #4103
+    - perf(paint): reuse rasterized box shadows across translations #4104
+    - fix(svg): implement the legacy redraw methods with native bindings #4039
+    - perf(paint): apply software opacity directly to alpha #4148
+    - fix(layout): resolve percentage heights through anonymous blocks #4157
+    Navigation, Frames & Window
+    - fix(navigation): classify fragments against committed URLs #3824
+    - fix(navigation): classify fragments against committed documents #3922
+    - Hand off initial navigation requests by target owner #3937
+    - Derive Target URLs from navigation and document state #3938
+    - Fix navigation URL updates across document handoff #3942
+    - refactor(protocol): split target state by document and navigation lifetime #3961
+    - fix(html): create initial empty iframe documents in quirks mode #3964
+    - refactor(navigation): reuse the shared wrapper-world check #4059
+    - fix(history): synchronize child scroll restoration with its navigation seed #4053
+    - fix(renderer): preserve cookies when opening links in a new tab #4098
+    - fix(window): parse popup geometry as integer features #3992
+    Fetch, Cookies, Service Workers & Encoding
+    - fix(fetch): honor Clear-Site-Data when storing response cookies #3762
+    - fix(service-worker): implement ServiceWorkerRegistration.update() by @wasabihu in #3701
+    - fix(file-api): settle Blob reads when result allocation fails #3889
+    - fix(streams): preserve write rejection precedence while closing #4056
+    - fix(encoding): use the selected MIME charset for streamed documents #4058
+    - fix(html): resolve URL queries using the owning document encoding #3988
+    - fix(html): use UTF-8 for srcdoc document snapshots #3990
+    - fix(streams): preserve writable stream closing error precedence #3993
+    DOM, HTML, Forms & Native Attributes
+    - fix(dom): preserve incremental writes to detached documents #3796
+    - fix(dom): keep text control selectionchange within shadow trees #3847
+    - fix(dom): read DOMTokenList from native content attributes #3898
+    - fix(dom): assign only slottable node types #3878
+    - fix(images): read loading from the native content attribute #3902
+    - fix(media): resolve track kind from the content attribute #3914
+    - fix(html): read native fetch priority hints #3924
+    - fix(html): inherit translation from native content attributes #3931
+    - fix(html): isolate native content attribute reflection by namespace #3941
+    - refactor(dom): export NativeNodeReference from its defining module #3890
+    - refactor(forms): share newline normalization #3950
+    - fix(html): expose live document named properties #3945
+    - fix(html): read marquee numeric attributes in the null namespace #3906
+    - fix(forms): read native meter and progress attributes #3907
+    - fix(html): read ordered-list controls from native attributes #3908
+    - fix(forms): read native input length and checked attributes #3903
+    - fix(html): read dialog and details open state from native attributes #3897
+    - fix(forms): resolve submission method from native content attributes #3899
+    - fix(forms): keep select and option reflection in the null namespace #3909
+    - fix(shadow-dom): read template options from native attributes #3910
+    - Read HTML attributes from native storage #4006
+    - fix(dom): preserve the Document location accessor during named lookup #4029
+    - refactor(forms): consolidate native option state and text handling #4071
+    - fix(focus): stop superseded focus transitions #3848
+    - refactor(dom): use one focus state diff #4156
+    Events, Media & Web API Bindings
+    - feat(urlpattern): expose native Window and Worker bindings #4115
+    - feat(close-watcher): handle trusted Escape and cancellation groups #4138
+    - feat(media): capture canvas frames into WebIDL MediaStreams #4143
+    - feat(reporting): deliver native ReportingObserver records #4144
+    - feat(webcodecs): implement native VideoFrame values #4145
+    - fix(events): cancel Window error events only for true #3962
+    - fix(animation): dispatch AnimationPlaybackEvent on finish #4007
+    - fix(performance): construct resource-buffer overflow events natively #4033
+    - refactor(webapi): consolidate generated receiver checks #4072
+    - feat(webcodecs): expose native EncodedAudioChunk storage #4055
+    - refactor(media): share the intrinsic video size lookup #4037
+    - fix(events): invoke capture listeners first on standalone targets #3983
+    - fix(webidl): register Window interfaces in stable order #4124
+    - fix(webidl): identify interfaces in illegal constructor errors #4119
+    - fix(console): preserve the native Window and Worker namespaces #4099
+    - fix(webidl): align Window and CSS declaration property order #4139
+    - fix(console): preserve Window namespace property order #4130
+    Build & Dependencies
+    - build(deps): deduplicate Moli release dependencies #4101
+    WPT, Testing & CI
+    - fix(wpt-cross): honor static fixture cache policy #3811
+    - fix(wpt-cross): serve Clear-Site-Data cache fixtures #3812
+    - test(wpt): refresh Realtime release case lists #3813
+    - test(wpt): default Moli cross-engine runs to realtime #3850
+    - fix(ci): stabilize Nextest on shared runners #3849
+    - test(cdp): cover Lazy iframe screen snapshots #3864
+    - test(import-maps): clarify coverage for late map registration #3883
+    - fix(ci): repair Clippy and CDP smoke on main #3893
+    - fix(tests): gate the Realtime repaint test on DevTools #3868
+    - test(wpt-cross): serve the delayed broken media fixture #3870
+    - test(modules): distinguish child JSON syntax errors from missing sources #3896
+    - test(webidl): reject buffer conversion options on inherited dictionaries #3904
+    - test(events): cover independent modifier initialization #3923
+    - test(wpt): record seven verified passing baselines #3940
+    - test(events): validate event arguments on retired simple targets #3954
+    - test(indexeddb): cover invalid explicit keys #3953
+    - refactor(tests): reuse the owned font loading fixture #3949
+    - test(indexeddb): cover connection close and upgrade ordering #3947
+    - test(css): cover parser stylesheet import ownership #3946
+    - test(html): cover protocol getters for invalid hyperlink URLs #3951
+    - test(css): cover textarea auto direction after value edits #3952
+    - test(css): invalidate the styles of options under a disabled optgroup #3969
+    - test(events): cover BeforeUnloadEvent string return values #3982
+    - test(wpt): serve the common slow response fixture #3974
+    - fix(wpt-cross): preserve authored script variant URLs #3975
+    - test: group browser regressions and WPT fixtures #3994
+    - test(svg): cover animated href and xlink fallback #3965
+    - test(events): cover modifier conversion and legacy initialization #3967
+    - test(css): cover inherited direction through slots #3966
+    - test(media): exercise cue updates with a loaded resource #3879
+    - test(wpt): refresh verified compatibility baselines #4011
+    - test: expand browser and protocol regression coverage #4016
+    - test(webidl): remove duplicated conversion tests #4049
+    - test(runtime): consolidate regression coverage and remove duplicates #4073
+    - fix(wpt-cross): route Clear-Site-Data cases through mixed-content fixtures #4010
+    - test(ci): stabilize media cues and 403 deadline fixtures #4087
+    - test(cdp): cover empty iframe evaluation in Playwright #4093
+    - test(cdp): cover screenshots with stalled subframes #4095
+    - fix(tests): stabilize macOS nextest regressions #4102
+    - test(cdp): exercise screenshot masking across independent frame navigations #4127
+    New Contributors
+    - @x22x22 made their first contribution in #3836
+    Full Changelog: https://github.com/lexmount/moli/compare/v1.1.28...v1.1.29
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/lexmount/moli/releases/tag/v1.1.29
+ReleaseTime: 2026-12-01T13:50:20.0000000Z
