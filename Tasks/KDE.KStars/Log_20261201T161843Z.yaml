@@ -1,0 +1,103 @@
+Version: 3.8.6
+Installer:
+- InstallerUrl: https://cdn.kde.org/ci-builds/education/kstars/stable-3.8.6/windows/kstars-stable-3.8.6-11111-windows-cl-msvc2022-x86_64.exe
+  InstallerSha256: 8ABE90F159E8115FB6EAE732AB038DE100A3709C600EE8004F59F0C809076E0A
+Locale:
+- Key: ReleaseNotesUrl
+  Value: https://knro.blogspot.com/2026/12/kstars-386-released.html
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    KStars v3.8.6 is released on 2026.12.01 for Windows, Linux, and MacOS.
+    For Linux users, it's highly recommended to use the official KStars Flatpak hosted at Flathub.
+    This is a big release! Flats can now be calibrated with your light box brightness, Align and Focus can diagnose why they failed and suggest fixes, and there is field derotation for Alt-Az mounts and live tracking for planets while streaming. The Scheduler got a lot of hardening for real-world nights, and a long list of crash fixes landed across Ekos. Here are some highlights:
+    Flats & Light Box Calibration
+    - JD de Keijzer taught Ekos to reach the target flat ADU by adjusting light box brightness at a fixed exposure, instead of only changing the exposure. Ekos picks the method automatically, falls back to exposure when the brightness range can't reach the target, and restores your original brightness when the job ends
+    - ADU is now the default flat duration for new jobs, with a new Auto target of 40% of the frame's bit depth range. Calibration also stops with a clear message instead of looping when the target can't be reached
+    - Thanks to JD de Keijzer's follow-ups, a flat job no longer restores brightness 0 (which switches some light boxes off, like the Wanderer Cover V4-EC), and a light box that gives no light stops the job early
+    - Flat previews now take a single frame as-is, with no calibration
+    - The light box is now turned off when capturing ends, instead of staying on indefinitely after a standalone flat sequence
+    - Logan Stucki fixed a race where the exposure could start before the focuser finished moving to the filter's focus offset
+    Camera & Capture
+
+    - Planets, Moon, and Sun tracking while streaming: cameras that report a tracking offset can now keep the target centered using guide pulses to your mount or ST4 guider. Settings live on the new Stream Tracking page in Capture options
+    - Captured previews are now debayered smartly by frame type. Dark and bias stay raw, flats use a 2x2 superpixel debayer, and lights keep the full debayer unless memory is tight. A burst of 52 MP flats now settles at 1.04 GB instead of 2.48 GB, which matters a lot on an 8 GB resource limited computers.
+    - Long SER video recordings are no longer interrupted by the single-frame exposure timeout
+    - In-sequence autofocus now runs with the capture job's filter, not whichever filter another module left behind
+    - The driver restart counter now resets when the camera delivers a frame, so recovered restarts no longer pile up over a night and abort a module
+    - Previews and Loop no longer wait for the camera to reach the target temperature
+    - Fixed an extra frame being taken after the guide timeout and stopped focus runs aborting captures that were not running
+    - The Dark Library no longer keeps the previous camera's masters when you switch trains, and defect map pixel counts now reach EkosLive clients
+    - Fixed dark subtraction and defect maps: stopped runs no longer produce over-bright masters, every pixel is now examined, and colour frames are corrected plane by plane
+    Scheduler & Observatory Automation
+    - Fixed an unattended schedule ending with the mount unparked when a meridian flip came due at shutdown. Andreas R.'s fix makes the scheduler wait for flips and slews before parking, and reports a failed shutdown as a failure instead of "Shutdown complete"
+    - Andreas R. fixed the startup never completing after a pause/resume, and jobs hanging when they finished while paused
+    - Andreas R. also made the scheduler resume the interrupted sequence after a guiding restart, so it no longer starts over from row one. A running job's own abort no longer bumps it, and the guiding stage timer resets on each run
+    - Slews that end without tracking are now handled: the scheduler switches tracking on, or terminates the job after five restarts instead of looping all night. Thanks to Andreas R. for the OnStep field testing
+    - Fixed the park/unpark tasks hanging when task templates had not been loaded
+    - "On" jobs that were aborted or failed after their start are now restarted until their end time, and "On + Until" jobs are correctly planned in the simulation
+    - Mosaic planner jobs now honor the completion condition. Sequence files are written with UTF-8 names, so targets like "Vénus" work
+    - The default observatory queues now open and close the dome shutter, and tasks are skipped for domes without one, such as roll-off roofs
+    - Fixed the extra frame at the end of a repeating job's cycle
+    - Steve Roger fixed the "Re-schedule errors" option not being saved, and the misleading "cannot run because" diagnostics
+    - Chris Madson fixed task queue Stop cancellation and late-progress crashes, and Park status recovery after an INDI Alert
+    - The job editor keeps the selected optical train, the Save Schedule button works after adding a job, and the option tooltips are rewritten in plain language
+    Guiding
+    - New failure diagnosis for calibration, guiding, and dither failures, with mount-first suggestions (balance, clutch, backlash, cabling) and a check-up for low guide rates
+    - Andreas R. added an optional local star search for SEP MultiStar. On a real rig, guide frame processing dropped from 263 ms to 78 ms, and the guide pulse goes out about 200 ms earlier
+    - Thanks to Andreas R., locally searched frames are now drawn with blue guide star boxes so you can see the feature working
+    - Andreas R. made guiding recalibrate when the guide camera or optics change, warn early when a saved calibration doesn't fit, and pick up new frame sizes after a camera resolution change (important for users of ToupTek cameras)
+    - Andreas R. fixed Capture seeing a "0.000 deviation" and starting an exposure when there was no guide star
+    - A manually entered GPG period is no longer overwritten by an old learned value
+    - Calibration now works in all four directions even with guide directions limited, and the first RA calibration step is fixed
+    Alignment, Plate Solving & Polar Alignment
+    - New Align diagnosis: when an alignment fails, you get a ranked report of likely causes with fixes you can apply or dismiss, also available over D-Bus and in EkosLive. It looks at devices, index files, clocks, and the frame itself (too few stars, out of focus, trailed). When nothing failed, a setup check-up reviews your configuration
+    - Align can recover from the wrong pointing and wrong FOV, and now learns the effective FOV properly
+    - Plate solving defaults are now hint-based, with a single built-in 1-Default profile. Saved profiles migrate once, and temp files from external solvers are cleaned up
+    - Andreas R. made Align fail cleanly when a mount ends a slew without tracking, instead of waiting forever, and added the missing "ms" unit to the Settle field
+    - Align no longer counts waits for the dome, focus, or rotator as camera timeouts that restart your driver
+    - Polar Alignment now sends the actual correction to the PAC rather than the measured error, so it moves toward the pole on the first pass. It also skips negligible corrections and excludes PAC motion time from the timeout
+    Focus
+    - New autofocus failure diagnosis, like Align: rings in the frame, no stars, curve failures, and device problems each get tailored fixes
+    - Linear 1 Pass runs that never actually reached focus are now failed instead of being reported as a "GREAT result" thousands of steps away
+    - Andreas R. fixed failed autofocus retries creeping the focuser further out of focus under clouds
+    - The focuser now returns to its initial position correctly when autofocus is aborted mid-move. Manual star selection after a failed automatic selection works again
+    Rotator & Alt-Az Mounts
+
+    - New field derotation for rotators on Alt-Az mounts, with a threshold setting and the rotator offset following the parallactic angle. The idea builds on earlier work by Toni Schriber
+    - At Toni Schriber's request, the sensor FOV on the sky map now previews the Alt-Az orientation the camera would have at the map center
+    - Pier side and flip policy are now ignored on Alt-Az mounts, so a stale pier side can't swing your rotator
+    - Fixed Load & Slew with "Preserve rotator angle" turning the camera by 180° because of a stale pier side, which a ZWO CAA refused with a safe limits error
+    Live Stacking
+    - During a sequence, live stacking now stacks only tonight's frames instead of mixing in frames from previous sessions.
+    - Logan Stucki fixed meridian-flipped subs being rejected when Downscale is 2x or higher. In his NGC 7822 data, rejections dropped from 388 to 0
+    - Matteo Beretta fixed a crash when the stored solver profile index is out of range.
+    - Failed sub solves are retried with a blind scale, which helps with cameras that report the wrong pixel size
+    FITS Viewer
+    - Madhur Dhillon fixed header values and comments being truncated at slash characters
+    - Madhur Dhillon also fixed the Histogram and Header actions opening the wrong sidebar tabs
+    - Fixed the per-channel median estimate, which was wrong for colour frames and truncated float images. It is also about 8x faster on a Raspberry Pi
+    Sky Map, Catalogs & Data
+    - Star catalog fixes: bright stars still held J1991.25 positions, so fast movers like Sirius, Arcturus, and 61 Cyg A were drawn up to 1' off. Positions are now J2000.0, and duplicates and rounding errors are cleaned up
+    - Satellites are now read in OMM JSON format, so objects with catalog numbers above 99999 work, and "Last Launches" is back. One failing group no longer stops the others from updating
+    - The CDS servers changed host names and have been flaky, so KStars uses the current names with mirror fallbacks for Sesame, SIMBAD, and HiPS
+    - The Exposure Calculator now downloads camera data from the new indilib/camera-data repository. Thanks to Gustav Lundby for contributing more camera data
+    - Andreas R. fixed random noise covering the sky map with an invalid offline HiPS path, and stale resolution levels after correcting it
+    - Andreas R. also fixed a crash from NaN coordinates for points exactly at a celestial pole, seen with OnStep home positions
+    - Madhur Dhillon removed the default + and - shortcuts from the timestep unit actions, so they zoom the sky map again
+    - Fabrice Fleurot fixed stale FOV position and rotation after unlocking the celestial pole
+    DBus Integration
+    - Marco Gulino exposed HFR and guiding stats over DBus for his ekos-telemetry monitoring sidecar
+    - Added meridianFlipStatus and setTracking() to the Mount DBus interface, plus a diagnosisCheckup() method
+    - Optical train settings can now keep per-module metadata, such as the Tilt Correction Advisory plate settings
+    - INDI text values are now sent as UTF-8, and non-ASCII file paths work across FITS, RAW, and the star catalogs
+    - Fabrice Fleurot made Escape no longer close the Ekos Manager
+    Stability
+    - Many crashes fixed, most traced from Sentry reports. They involved Focus, Capture, Align, and Polar Alignment when a camera, focuser, filter wheel, or mount is deleted or missing, the INDI server dropping during capture, the Solar System Viewer double-click, the star hopper, the Horizon Manager, the logging thread on exit, and Ekos Manager creation during shutdown
+    - Fixed a QImage warning flood from altitude graphs squeezed too small
+    - Chris Madson fixed adding a filter through the Equipment Writer
+    - Eli Schwartz stopped installing the static htmesh library, which helps distro packagers
+    - KStars now builds with Qt6 by default. Use -DBUILD_WITH_QT6=OFF for Qt5
+    Many thanks to Andreas R. (who contributed an amazing 23 commits this cycle), JD de Keijzer, Logan Stucki, Chris Madson, Steve Roger, Fabrice Fleurot, Madhur Dhillon, Marco Gulino, Matteo Beretta, Eli Schwartz, Toni Schriber, Gustav Lundby, and everyone who reported bugs, tested betas, and shared logs from their rigs. Special thanks to everyone testing on real hardware under real sky!
+    Ready to try it? Grab the KStars Flatpak, or download for Windows, Linux, and MacOS. Clear skies!
+ReleaseTime: 2026-12-01

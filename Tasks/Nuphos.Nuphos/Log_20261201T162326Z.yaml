@@ -1,0 +1,121 @@
+Version: 0.148.0
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://nuphos-releases.s3.amazonaws.com/desktop/Nuphos-0.148.0-x64.exe
+- Architecture: arm64
+  InstallerType: nullsoft
+  InstallerUrl: https://nuphos-releases.s3.amazonaws.com/desktop/Nuphos-0.148.0-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/nuphos/nuphos/releases
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Desktop 0.148.0 runs one desktop per computer and keeps a Linux desktop after a run ends. Take-over cards can hand over another computer's screen. Agents can read Vault items shared with the computer, and a guided tour introduces Nuphos after sign-in.
+    Highlights
+    New
+    - One desktop per computer. A computer now runs one shared desktop instead of one per run. On Linux the desktop pool uses display :1000. (#5552)
+    - Computer cards for any computer. A take-over card can show the screen of a computer other than the Task's own, and it opens in the Inbox with one source line. (#5593, #5591)
+    - Take over in a Bot chat fills the pane. (#5596)
+    - Vault tools for agents. Agents can list and read the Vault items shared with this computer (vault_list, vault_get). (#5588)
+    - Guided onboarding tour after sign-in, with the AI consent step right after signing in. (#5369)
+    - XLSX preview for spreadsheet files. (#4741)
+    - macOS Dock badge shows the unread count. (#5595)
+    - Runtimes: CodeBuddy is available as a runtime (#5480). Hermes offers the OpenCode Go models (#5575). Figma is in the connector catalog (#5412). A Box's own OpenCode shows its free credit (#5578).
+    Fixes
+    - A Linux desktop is kept after a run ends. It is no longer torn down when the run ends. It stays until the computer restarts and uses about 550 MB of memory. Records of the 64 most recent desktops are kept. Fixes #5602. (#5603)
+    - A computer's own screen no longer mirrors itself. Fixes #5434. (#5440)
+    - The computer card note names only the computer. Fixes #5604. (#5605)
+    - Compact banner buttons. The composer banner's action and the Grafana Explore button use the new small xs button. Fixes #5561. (#5570)
+    - Updates wait for a running turn. An update is held while a turn is still running across a tunnel reconnect. (#5549)
+    - Antigravity signs in with its own sign-in. (#5581)
+    - No "Request failed" after you take back a message. (#5553)
+    - Computer screen no longer draws an extra overlay frame. (#5551)
+    Behavior change
+    - The couldn't-reply card in channels is gone. The agent is woken again on its own. (#5572)
+    Compatibility
+
+    | Feature                                    | Minimum backend         | On an older backend                                                                                      |
+    | ------------------------------------------ | ----------------------- | -------------------------------------------------------------------------------------------------------- |
+    | Linux desktop at display :1000 (#5552)     | v0.168.0                | The backend rejects this computer's status report and cannot open its desktop. Update the backend first. |
+    | Computer card for another computer (#5593) | v0.168.0                | The card shows the Task's own computer.                                                                  |
+    | vault_list / vault_get (#5588)             | v0.168.0                | The tools are not offered (not verified).                                                                |
+    | Box free credit (#5578)                    | v0.168.0                | No free credit banner.                                                                                   |
+    | CodeBuddy (#5480), Figma (#5412)           | v0.167.0                | Not listed.                                                                                              |
+    | Everything else                            | unchanged from v0.147.1 |                                                                                                          |
+
+    - Nuphos Cloud will run backend v0.168.0 before this release goes out.
+    - iOS 0.61.0 and Android send no device for a computer card on another computer, so on those apps the owner sees the Task's own screen and an invited teammate gets an error.
+    - Local runtime: Runtime 0.1.87 with Claude Agent SDK 0.3.333 (was 0.3.332), claude-agent-acp 0.74.0, codex-acp 1.1.4 and Codex CLI 0.172.0 (unchanged). OpenAB 0.10.0 in-tree, with jsonwebtoken 10.3.0 (#4896). Team MCP servers are passed straight to the agent (#4883); this adapter change is also in the runtime 0.1.87 images.
+    Upgrading from v0.147.1
+    No action needed. The app updates itself. A self-hosted backend must be on v0.168.0 before Linux computers with a desktop pool update to this version.
+    Download
+    macOS builds are signed and notarized. Windows builds are signed. Linux builds are unsigned.
+    - macOS Apple Silicon
+    - macOS Intel
+    - Windows x64
+    - Windows arm64
+    - Linux x64
+    - Linux arm64
+    What's Changed
+    - feat(desktop): guided onboarding tour that starts the first Bot by @leechenghsiu in https://github.com/nuphos/nuphos/pull/5369
+    - docs(desktop): describe local_cua on Windows by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/5534
+    - feat: add CodeBuddy Code as a computer runtime by @yuaanlin in https://github.com/nuphos/nuphos/pull/5480
+    - feat(boards): add the team Boards API and built-in skill by @dada878 in https://github.com/nuphos/nuphos/pull/5532
+    - feat(android): show conversation desktop beside wide chats by @canyugs in https://github.com/nuphos/nuphos/pull/5481
+    - fix(android): keep each agent's sign-out alert until that agent's next alert by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/5537
+    - feat(desktop): preview XLSX attachments in the artifact dock by @dada878 in https://github.com/nuphos/nuphos/pull/4741
+    - fix(chats): a Bot that was away is woken for other Bots' posts it missed by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/5531
+    - fix(backend): index team device lookups and read runtimes once by @yuaanlin in https://github.com/nuphos/nuphos/pull/5546
+    - test(android): a long computer ID still shows its sign-out alert by @yuaanlin in https://github.com/nuphos/nuphos/pull/5548
+    - feat(connectors): add a read-only Figma connector through Composio OAuth by @dada878 in https://github.com/nuphos/nuphos/pull/5412
+    - chore(release): backend 0.167.0 by @yuaanlin in https://github.com/nuphos/nuphos/pull/5558
+    - feat(android): add Dock New Tab recent and workspace sections by @canyugs in https://github.com/nuphos/nuphos/pull/5555
+    - fix(desktop): show no "Request failed" after a refused queued message is taken back by @yuaanlin in https://github.com/nuphos/nuphos/pull/5553
+    - fix(desktop): keep the drop overlay's frame inside the rounded sheet by @leechenghsiu in https://github.com/nuphos/nuphos/pull/5551
+    - docs(cli): describe screen handover on Linux and Windows, and fix the vault sharing comment by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/5556
+    - One desktop per computer by @yuaanlin in https://github.com/nuphos/nuphos/pull/5552
+    - feat(android): open each chat on its last read after a relaunch by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/5542
+    - docs(cli): a Linux computer has one desktop shared by its conversations by @yuaanlin in https://github.com/nuphos/nuphos/pull/5564
+    - feat(android): add Dock favorites and connected sources by @canyugs in https://github.com/nuphos/nuphos/pull/5560
+    - chore(deploy): pin self-hosting to backend 0.167.0 and runtime 0.1.85 by @yuaanlin in https://github.com/nuphos/nuphos/pull/5567
+    - fix(desktop): defer updates while a turn survives a tunnel reconnect by @yuaanlin in https://github.com/nuphos/nuphos/pull/5549
+    - chore(deps): Bump jsonwebtoken from 9.3.1 to 10.3.0 in /apps/runtime/openab by @dependabot[bot] in https://github.com/nuphos/nuphos/pull/4896
+    - feat(android): search Dock destinations and history by @canyugs in https://github.com/nuphos/nuphos/pull/5569
+    - fix(backend): do not requeue a channel wake its Bot answered before a runtime restart by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/5568
+    - test(ios): a Bot moved off an offline computer clears its chat's strip by @yuaanlin in https://github.com/nuphos/nuphos/pull/5544
+    - fix(runtime): send MCP servers on the command line to Claude Code older than 2.1.326 by @yuaanlin in https://github.com/nuphos/nuphos/pull/5566
+    - fix(runtime): update Claude SDK to 0.3.333 (runtime-v0.1.86) by @yuaanlin in https://github.com/nuphos/nuphos/pull/5574
+    - fix(desktop): list Hermes' OpenCode Go models when their read outlasts the probe by @yuaanlin in https://github.com/nuphos/nuphos/pull/5575
+    - fix(backend): keep a local agent's models when a control choice has an empty value by @yuaanlin in https://github.com/nuphos/nuphos/pull/5579
+    - Remove the channel couldn't-reply card by @yuaanlin in https://github.com/nuphos/nuphos/pull/5572
+    - fix(desktop): sign Antigravity in with its own sign-in, not Claude's by @yuaanlin in https://github.com/nuphos/nuphos/pull/5581
+    - fix(backend): keep a team change stream open so a quick disconnect leaves no cursor by @yuaanlin in https://github.com/nuphos/nuphos/pull/5582
+    - fix(ios): show the Live Activity on Apple Watch without a gray square by @leechenghsiu in https://github.com/nuphos/nuphos/pull/5466
+    - feat(desktop): show the Box free model credit and warn when it runs low by @leechenghsiu in https://github.com/nuphos/nuphos/pull/5578
+    - fix(agent): hand a QR code or sign-in over with a take over card by @yuaanlin in https://github.com/nuphos/nuphos/pull/5590
+    - feat(backend): add team custom remote MCP servers and session ACP injection by @DystopiaOwO in https://github.com/nuphos/nuphos/pull/4883
+    - fix(desktop): show a computer card as itself in the Inbox, with one source line by @yuaanlin in https://github.com/nuphos/nuphos/pull/5591
+    - feat(vault): let agents list and open Vault items shared with a computer by @yuaanlin in https://github.com/nuphos/nuphos/pull/5588
+    - fix(ios): Take over on a computer card opens the desktop full screen on iPad by @yuaanlin in https://github.com/nuphos/nuphos/pull/5559
+    - fix(android): reload runtimes on Home while a Box is on its way by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/5550
+    - fix(desktop): show the unread count on the macOS Dock icon by @yuaanlin in https://github.com/nuphos/nuphos/pull/5595
+    - fix(desktop): Take over in a Bot chat fills the chat pane by @yuaanlin in https://github.com/nuphos/nuphos/pull/5596
+    - fix(backend): accept desktop displays above 255 by @yuaanlin in https://github.com/nuphos/nuphos/pull/5600
+    - fix(desktop): keep a Linux computer's desktop after a conversation's run ends by @yuaanlin in https://github.com/nuphos/nuphos/pull/5603
+    - fix(desktop): give the composer banner action a real compact Button size by @leechenghsiu in https://github.com/nuphos/nuphos/pull/5570
+    - Hand over the computer a page is open on in computer cards by @yuaanlin in https://github.com/nuphos/nuphos/pull/5593
+    - test(e2e): keep the Desktop away from this computer's own agent CLIs by @yuaanlin in https://github.com/nuphos/nuphos/pull/5601
+    - fix(ios): show the onboarding tour to new users in release builds by @leechenghsiu in https://github.com/nuphos/nuphos/pull/5586
+    - fix(desktop,ios): name only the computer in the computer card's sign-in note by @yuaanlin in https://github.com/nuphos/nuphos/pull/5605
+    - fix(desktop): stop a computer's own screen from mirroring itself by @leechenghsiu in https://github.com/nuphos/nuphos/pull/5440
+    - chore(release): backend 0.168.0, runtime 0.1.87, desktop 0.148.0, cli 0.35.0, android 1.29.0 by @yuaanlin in https://github.com/nuphos/nuphos/pull/5606
+    New Contributors
+    - @DystopiaOwO made their first contribution in https://github.com/nuphos/nuphos/pull/4883
+    Full Changelog: https://github.com/nuphos/nuphos/compare/v0.147.1...v0.148.0
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/nuphos/nuphos/releases/tag/v0.148.0
+ReleaseTime: 2026-12-01T14:43:07.0000000Z
