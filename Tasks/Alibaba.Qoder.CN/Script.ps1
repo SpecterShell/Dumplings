@@ -35,13 +35,13 @@ switch -Regex ($this.Check()) {
     try {
       $Object2 = Invoke-WebRequest -Uri 'https://docs.qoder.cn/product-overview/qoder-update-log' | ConvertFrom-Html
 
-      $ReleaseNotesCNTitleNode = $Object2.SelectSingleNode("//div[contains(./div[last()]/text(), 'Qoder $($this.CurrentState.Version)')]")
+      $ReleaseNotesCNTitleNode = $Object2.SelectSingleNode("//div[@data-component-part='update-description' and contains(., 'Qoder $($this.CurrentState.Version)')]")
       if ($ReleaseNotesCNTitleNode) {
         # ReleaseNotes (zh-CN)
         $this.CurrentState.Locale += [ordered]@{
           Locale = 'zh-CN'
           Key    = 'ReleaseNotes'
-          Value  = $ReleaseNotesCNTitleNode.SelectSingleNode('./following-sibling::node()') | Get-TextContent | Format-Text
+          Value  = $ReleaseNotesCNTitleNode.SelectSingleNode("../../div[@data-component-part='update-content']") | Get-TextContent | Format-Text
         }
       } else {
         $this.Log("No ReleaseNotes (zh-CN) for version $($this.CurrentState.Version)", 'Warning')
