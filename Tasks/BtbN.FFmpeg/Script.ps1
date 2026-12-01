@@ -1,12 +1,12 @@
 $TargetDate = (Get-Date -AsUTC).AddDays(1).ToString('yyyy-MM-01').ToDateTime($null).AddDays(-1)
 
-$Object1 = (Invoke-GitHubApi -Uri "https://api.github.com/repos/BtbN/FFmpeg-Builds/releases").Where({ $_.tag_name.Contains($TargetDate.ToString('yyyy-MM-dd')) }, 'First')[0]
+$Object1 = (Invoke-GitHubApi -Uri "https://api.github.com/repos/FFmpeg-Builds/FFmpeg-Builds/releases").Where({ $_.tag_name.Contains($TargetDate.ToString('yyyy-MM-dd')) }, 'First')
 
 # Version
 $this.CurrentState.Version = $Object1.tag_name -replace '^autobuild-'
 
 # Installer
-$Asset = $Object1.assets.Where({ $_.name.EndsWith('.zip') -and $_.name.Contains('win64') -and $_.name -match '-gpl' -and $_.name -notmatch 'shared' -and $_.name -match 'N-' }, 'First')[0]
+$Asset = $Object1.assets.Where({ $_.name.EndsWith('.zip') -and $_.name.Contains('win64') -and $_.name -match '-gpl' -and $_.name -notmatch 'shared' -and $_.name -match 'N-' }, 'First')
 $this.CurrentState.Installer += [ordered]@{
   Architecture         = 'x64'
   InstallerUrl         = $Asset.browser_download_url | ConvertTo-UnescapedUri
@@ -25,7 +25,7 @@ $this.CurrentState.Installer += [ordered]@{
     }
   )
 }
-$Asset = $Object1.assets.Where({ $_.name.EndsWith('.zip') -and $_.name.Contains('winarm64') -and $_.name.Contains('-gpl') -and -not $_.name.Contains('shared') -and $_.name.Contains('N-') }, 'First')[0]
+$Asset = $Object1.assets.Where({ $_.name.EndsWith('.zip') -and $_.name.Contains('winarm64') -and $_.name.Contains('-gpl') -and -not $_.name.Contains('shared') -and $_.name.Contains('N-') }, 'First')
 $this.CurrentState.Installer += [ordered]@{
   Architecture         = 'arm64'
   InstallerUrl         = $Asset.browser_download_url | ConvertTo-UnescapedUri
@@ -72,10 +72,10 @@ switch -Regex ($this.Check()) {
   'Updated' {
     foreach ($License in @('GPL', 'LGPL')) {
       foreach ($Shared in @($false, $true)) {
-        foreach ($Branch in @('master', '8.1', '9.0')) {
+        foreach ($Branch in @('master', '8.1', '9.1')) {
           $this.Config.WinGetIdentifier = "BtbN.FFmpeg.${License}$($Shared ? '.Shared' : '')$($Branch -eq 'master' ? '' : ".${Branch}")"
 
-          $Asset = $Object1.assets.Where({ $_.name.EndsWith('.zip') -and $_.name.Contains('win64') -and $_.name.Contains("-$($License.ToLower())") -and ($Shared -eq $_.name.Contains('shared')) -and ($Branch -eq 'master' ? $_.name.Contains('N-') : $_.name.Contains("n${Branch}")) }, 'First')[0]
+          $Asset = $Object1.assets.Where({ $_.name.EndsWith('.zip') -and $_.name.Contains('win64') -and $_.name.Contains("-$($License.ToLower())") -and ($Shared -eq $_.name.Contains('shared')) -and ($Branch -eq 'master' ? $_.name.Contains('N-') : $_.name.Contains("n${Branch}")) }, 'First')
           $this.CurrentState.RealVersion = $Branch -eq 'master' ? "$([regex]::Match($Asset.name, '(N-\d+-[a-zA-Z0-9]+)').Groups[1].Value)-$($TargetDate.ToString('yyyyMMdd'))" : "$([regex]::Match($Asset.name, '-n(\d+(?:\.\d+)+)').Groups[1].Value)-$($TargetDate.ToString('yyyyMMdd'))"
           $this.CurrentState.Installer = @(
             [ordered]@{
@@ -98,7 +98,7 @@ switch -Regex ($this.Check()) {
             }
           )
 
-          $Asset = $Object1.assets.Where({ $_.name.EndsWith('.zip') -and $_.name.Contains('winarm64') -and $_.name.Contains("-$($License.ToLower())") -and ($Shared -eq $_.name.Contains('shared')) -and ($Branch -eq 'master' ? $_.name.Contains('N-') : $_.name.Contains("n${Branch}")) }, 'First')[0]
+          $Asset = $Object1.assets.Where({ $_.name.EndsWith('.zip') -and $_.name.Contains('winarm64') -and $_.name.Contains("-$($License.ToLower())") -and ($Shared -eq $_.name.Contains('shared')) -and ($Branch -eq 'master' ? $_.name.Contains('N-') : $_.name.Contains("n${Branch}")) }, 'First')
           $this.CurrentState.Installer += [ordered]@{
             Architecture         = 'arm64'
             InstallerUrl         = $Asset.browser_download_url | ConvertTo-UnescapedUri
