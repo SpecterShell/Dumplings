@@ -50,7 +50,6 @@ $this.CurrentState.Installer += [ordered]@{
   InstallerType = 'zip'
   NestedInstallerType  = 'portable'
   NestedInstallerFiles = @([ordered]@{ RelativeFilePath = 'gn-text.exe'; PortableCommandAlias = 'gn-text' })
-  Commands      = @('gn-text')
   InstallerUrl  = $X64.Url
 }
 $this.CurrentState.Installer += [ordered]@{
@@ -58,7 +57,6 @@ $this.CurrentState.Installer += [ordered]@{
   InstallerType = 'zip'
   NestedInstallerType  = 'portable'
   NestedInstallerFiles = @([ordered]@{ RelativeFilePath = 'gn-text.exe'; PortableCommandAlias = 'gn-text' })
-  Commands      = @('gn-text')
   InstallerUrl  = $Arm64.Url
 }
 

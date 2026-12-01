@@ -12,7 +12,6 @@ $this.CurrentState.Installer += [ordered]@{
   InstallerType        = 'zip'
   NestedInstallerType  = 'portable'
   NestedInstallerFiles = @([ordered]@{ RelativeFilePath = 'agy-tui.exe'; PortableCommandAlias = 'agy-tui' })
-  Commands             = @('agy-tui')
   InstallerUrl         = $InstallerUrl
 }
 

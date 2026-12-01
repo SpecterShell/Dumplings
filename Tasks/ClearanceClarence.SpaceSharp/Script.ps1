@@ -36,36 +36,50 @@ $InstallerUrlX86 = "https://github.com/SpaceSharpApp/SpaceSharp/releases/downloa
 
 # Installer
 $this.CurrentState.Installer += [ordered]@{
-  Architecture  = 'x64'
-  InstallerType = 'exe'
-  Scope         = 'user'
-  InstallerUrl  = $InstallerUrlX64
+  Architecture         = 'x64'
+  InstallerType        = 'exe'
+  Scope                = 'user'
+  InstallModes         = @('interactive', 'silent')
+  InstallerSwitches    = [ordered]@{
+    Silent             = '--silent'
+    SilentWithProgress = '--silent'
+    InstallLocation    = '--installto "<INSTALLPATH>"'
+    Log                = '--log "<LOGPATH>"'
+  }
+  ProductCode          = 'SpaceSharp'
+  InstallationMetadata = [ordered]@{ DefaultInstallLocation = '%LocalAppData%\SpaceSharp' }
+  InstallerUrl         = $InstallerUrlX64
 }
 $this.CurrentState.Installer += [ordered]@{
-  Architecture  = 'x86'
-  InstallerType = 'exe'
-  Scope         = 'user'
-  InstallerUrl  = $InstallerUrlX86
+  Architecture         = 'x86'
+  InstallerType        = 'exe'
+  Scope                = 'user'
+  InstallModes         = @('interactive', 'silent')
+  InstallerSwitches    = [ordered]@{
+    Silent             = '--silent'
+    SilentWithProgress = '--silent'
+    InstallLocation    = '--installto "<INSTALLPATH>"'
+    Log                = '--log "<LOGPATH>"'
+  }
+  ProductCode          = 'SpaceSharp'
+  InstallationMetadata = [ordered]@{ DefaultInstallLocation = '%LocalAppData%\SpaceSharp' }
+  InstallerUrl         = $InstallerUrlX86
 }
 
-# The release also ships WiX MSIs. They install the same per-user Velopack payload, but their only
-# visible ARP entry is the HKCU key "MSI:SpaceSharp" written by the MSI custom actions, so each MSI
-# entry carries that identity through AppsAndFeaturesEntries. ALLUSERS=2 means no Scope field.
+# The release also ships WiX MSIs. They install the same per-user Velopack payload, and the only
+# visible ARP entry is the HKCU key "MSI:SpaceSharp" written by the MSI custom actions, so the MSI
+# installers carry that ProductCode and an exe-shaped AppsAndFeaturesEntries entry. ALLUSERS=2 means
+# no Scope field.
 foreach ($Rid in 'x64', 'x86') {
   $this.CurrentState.Installer += [ordered]@{
     Architecture           = $Rid
     InstallerType          = 'wix'
     InstallerUrl           = "https://github.com/SpaceSharpApp/SpaceSharp/releases/download/$Version/SpaceSharp-win-$Rid.msi"
     InstallerSwitches      = [ordered]@{ InstallLocation = 'INSTALLFOLDER="<INSTALLPATH>"' }
-    AppsAndFeaturesEntries = @([ordered]@{
-      DisplayName    = 'SpaceSharp'
-      Publisher      = 'ClearanceClarence'
-      DisplayVersion = $Version
-      ProductCode    = 'MSI:SpaceSharp'
-    })
+    ProductCode            = 'MSI:SpaceSharp'
+    AppsAndFeaturesEntries = @([ordered]@{ InstallerType = 'exe' })
   }
 }
-
 
 switch -Regex ($this.Check()) {
   'New|Changed|Updated' {
