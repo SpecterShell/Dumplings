@@ -1,4 +1,4 @@
-$Object1 = Invoke-GitHubApi -Uri "https://api.github.com/repos/chen08209/FlClash/releases/latest"
+$Object1 = Invoke-GitHubApi -Uri "https://api.github.com/repos/concord-net/FlClash/releases/latest"
 
 # Version
 $this.CurrentState.Version = $Object1.tag_name -replace '^v'
