@@ -13,7 +13,6 @@ $this.CurrentState.Installer += [ordered]@{
   NestedInstallerType  = 'portable'
   NestedInstallerFiles = @([ordered]@{ RelativeFilePath = 'agy-tui.exe'; PortableCommandAlias = 'agy-tui' })
   Commands             = @('agy-tui')
-  Dependencies         = @([ordered]@{ PackageIdentifier = 'Microsoft.VCRedist.2015+.x64' })
   InstallerUrl         = $InstallerUrl
 }
 
