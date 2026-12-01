@@ -21,7 +21,7 @@ switch -Regex ($this.Check()) {
       # The body opens with a product summary and a Borland-headers notice, so the release notes are
       # the section under the "## Changes" heading. The body carries no download or asset section, so
       # when that heading is missing the whole body is usable as the notes.
-      if ($Object1.body) {
+      if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
         $BodyHtml = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
         $ChangesTitleNode = $BodyHtml.SelectSingleNode("//h2[starts-with(text(), 'Changes')]")
         if ($ChangesTitleNode) {
@@ -31,16 +31,14 @@ switch -Regex ($this.Check()) {
           $ReleaseNotes = $BodyHtml | Get-TextContent | Format-Text
         }
 
-        if (-not [string]::IsNullOrWhiteSpace($ReleaseNotes)) {
-          # ReleaseNotes (en-GB)
-          $this.CurrentState.Locale += [ordered]@{
-            Locale = 'en-GB'
-            Key    = 'ReleaseNotes'
-            Value  = $ReleaseNotes
-          }
-        } else {
-          $this.Log("No ReleaseNotes (en-GB) for version $($this.CurrentState.Version)", 'Warning')
+        # ReleaseNotes (en-GB)
+        $this.CurrentState.Locale += [ordered]@{
+          Locale = 'en-GB'
+          Key    = 'ReleaseNotes'
+          Value  = $ReleaseNotes
         }
+      } else {
+        $this.Log("No ReleaseNotes (en-GB) for version $($this.CurrentState.Version)", 'Warning')
       }
 
       # ReleaseNotesUrl (en-GB)
