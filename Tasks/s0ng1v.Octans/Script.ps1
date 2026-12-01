@@ -17,10 +17,20 @@ switch -Regex ($this.Check()) {
 
       if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
         $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+        foreach ($Node in $ReleaseNotesObject.SelectNodes('./ul/li')) {
+          if ($Node.InnerText -match '^\s*(安装包.*SHA-?256|SHA-?256\s*[:：])') { $Node.Remove() }
+        }
         $Skip = $false
+        $SkippedHeadingLevel = 0
         $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.FirstChild; $Node; $Node = $Node.NextSibling) {
-          if ($Node.Name -match '^h[1-6]$' -and $Node.InnerText -match '安装包信息') { $Skip = $true }
-          if (-not $Skip) { $Node }
+          if ($Node.Name -match '^h([1-6])$') {
+            $HeadingLevel = [int]$Matches[1]
+            if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
+              $Skip = $Node.InnerText -match '安装包信息|校验信息|质量与体量校验'
+              if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
+            }
+          }
+          if (-not $Skip -and -not ($Node.Name -eq 'table' -and $Node.InnerText -match '下载通道|SHA-?256')) { $Node }
         }
 
         # ReleaseNotes (zh-CN)
