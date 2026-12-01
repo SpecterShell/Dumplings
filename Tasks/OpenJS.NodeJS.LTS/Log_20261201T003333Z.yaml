@@ -1,0 +1,402 @@
+Version: 26.14.0
+Installer:
+- Architecture: x64
+  InstallerType: wix
+  InstallerUrl: https://nodejs.org/dist/v26.14.0/node-v26.14.0-x64.msi
+- Architecture: arm64
+  InstallerType: wix
+  InstallerUrl: https://nodejs.org/dist/v26.14.0/node-v26.14.0-arm64.msi
+- Architecture: x64
+  InstallerType: zip
+  NestedInstallerType: portable
+  InstallerUrl: https://nodejs.org/dist/v26.14.0/node-v26.14.0-win-x64.zip
+  NestedInstallerFiles:
+  - RelativeFilePath: node-v26.14.0-win-x64/node.exe
+    PortableCommandAlias: node
+- Architecture: arm64
+  InstallerType: zip
+  NestedInstallerType: portable
+  InstallerUrl: https://nodejs.org/dist/v26.14.0/node-v26.14.0-win-arm64.zip
+  NestedInstallerFiles:
+  - RelativeFilePath: node-v26.14.0-win-arm64/node.exe
+    PortableCommandAlias: node
+Locale:
+- Locale: en-US
+  Key: Documentations
+  Value:
+  - DocumentLabel: Learn
+    DocumentUrl: https://nodejs.org/learn/
+  - DocumentLabel: Documentation
+    DocumentUrl: https://nodejs.org/docs/v26.14.0/api/
+  - DocumentLabel: About
+    DocumentUrl: https://nodejs.org/about/
+- Locale: zh-CN
+  Key: Documentations
+  Value:
+  - DocumentLabel: 学习
+    DocumentUrl: https://nodejs.org/zh-cn/learn/
+  - DocumentLabel: 文档
+    DocumentUrl: https://nodejs.org/docs/v26.14.0/api/
+  - DocumentLabel: 关于
+    DocumentUrl: https://nodejs.org/zh-cn/about/
+- Locale: en-US
+  Key: LicenseUrl
+  Value: https://github.com/nodejs/node/blob/v26.14.0/LICENSE
+- Locale: en-US
+  Key: PublisherSupportUrl
+  Value: https://github.com/nodejs/node/blob/v26.14.0/.github/SUPPORT.md
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/nodejs/node/releases
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Notable Changes
+    - [c1b8f0e971] - (SEMVER-MINOR) child_process: add subprocess.timedOut (Marco) #66639
+    - [f00c4f6430] - doc: add efekrskl to collaborators (Efe Karasakal) #67376
+    - [293fbcc0cd] - doc: add Philipp Dunkel to contributors (Philipp Dunkel) #67378
+    - [d8db12ede8] - doc: add christianaurichzm to collaborators (Christian Aurich Zanettini Martins) #67377
+    - [a2f43ceb19] - (SEMVER-MINOR) fs: add mkstemp() (Marco) #66484
+    - [22717d1d8f] - (SEMVER-MINOR) http: batch body spans per parser execute (Guilherme Araújo) #67187
+    - [6fef75c41f] - (SEMVER-MINOR) lib: speed up AbortSignal (Robert Nagy) #66789
+    - [900ec5791a] - (SEMVER-MINOR) module: add --experimental-strip-private-modules (Marco Ippolito) #63869
+    - [1f5d6a6fcc] - (SEMVER-MINOR) process: return unregister fn from finalization (Matteo Collina) #66482
+    - [972da90d42] - test_runner: use AsyncLocalStorage instead of async_hooks (Matteo Collina) #66795
+    - [7bdf3cb1d1] - (SEMVER-MINOR) test_runner: add mockReturnValue and promise helpers (Guilherme Araújo) #66631
+    - [632576930e] - (SEMVER-MINOR) worker: preload streams into startup snapshot (Matteo Collina) #66311
+    - [36b1de5ebd] - (SEMVER-MINOR) zlib: add crc32c (Philipp Dunkel) #66828
+    Commits
+    - [a5709be4e4] - Reapply "module: synchronously load most ES modules" (Antoine du Hamel) #66786
+    - [1ab60fd1df] - benchmark: add URLSearchParams iterator consumers benchmark (Kevin Gibbons) #66837
+    - [53828e73e6] - Revert "benchmark: add URLSearchParams iterator consumers benchmark" (Antoine du Hamel) #66837
+    - [b4afb79d69] - benchmark: add URLSearchParams iterator consumers benchmark (Kevin Gibbons) #66837
+    - [6f3282bf2f] - benchmark: merge crc32c into crc32 zlib benchmark (Trivikram Kamat) #67004
+    - [4a5081a41e] - benchmark: honor n in perf_hooks usertiming (Rafael Gonzaga) #66746
+    - [803cc10528] - benchmark: use process.execPath when pinning CPUs in run.js (Rafael Gonzaga) #66724
+    - [bfeb3900a4] - benchmark: fix hideStackFrames error benchmarks (Rafael Gonzaga) #66723
+    - [ba50acec27] - buffer: limit UTF-8 fast calls to safe one-byte strings (Robert Nagy) #67136
+    - [767fdc82bc] - build: enable V8 undefined double support (Yuya Inoue) #66733
+    - [9c0526ed05] - build: do not pass vendored headers when building against shared libs (Antoine du Hamel) #66844
+    - [a27bdb71e4] - build: do not include vendored simdutf with --shared-simdutf (Yao Zi) #67410
+    - [4f282b8063] - build: enable pie on linux (Chengzhong Wu) #67386
+    - [1d8f0e0930] - build: separate host and target Rust artifacts in cross builds (Yuya Inoue) #66823
+    - [8d0b5894fd] - build: refresh markdown lint dependencies on lockfile changes (Yuya Inoue) #67185
+    - [fd581886b0] - build: use a single producer for shared generated files (Yuya Inoue) #66804
+    - [4c8cece947] - build: sort the ICU source lists (Shelley Vohr) #67206
+    - [4d73c14454] - build: fix overriding node_path in GN build (David Babenko-Sanders) #66805
+    - [5b6ac38549] - build: warn on incompatible dtls configure flags (Antoine du Hamel) #66892
+    - [e1d02f7cdc] - build: include v8_debug_helper sources in the tarball (Chengzhong Wu) #66763
+    - [fac766f7b2] - build: warn on incompatible quic configure flags (Antoine du Hamel) #66754
+    - [d9e59ede58] - build: fail Windows CI on missing GYP sources (Yuya Inoue) #66787
+    - [f0a74d23b6] - build: fix gtest integration (Antoine du Hamel) #66735
+    - [8664e708ca] - build,test: setup perfetto tests on windows build (Chengzhong Wu) #66731
+    - [621b99d2e4] - build,win: minify pgo training build (Stefan Stojanovic) #67214
+    - [114bc1c73f] - build,win: fix Perfetto (StefanStojanovic) #66876
+    - [84636ed5af] - build,win: fail fast in vcbuild without cargo (Ved Chaudhari) #66858
+    - [b0c030c3d1] - child_process: inherit a reassigned process.env (Caleb Everett) #66883
+    - [c1b8f0e971] - (SEMVER-MINOR) child_process: add subprocess.timedOut (Marco) #66639
+    - [63a72c4548] - crypto: remove the FIPS provider name check (Filip Skokan) #67358
+    - [2987e12154] - crypto: fix ncrypto provider behavior (Brad Anderson) #67039
+    - [6dbf32742c] - crypto: prevent stale OpenSSL errors (Matteo Collina) #67225
+    - [15cae397d8] - crypto: reuse HMAC contexts in createHmac() (Yagiz Nizipli) #67109
+    - [c5cc25fc38] - crypto: cache digests for synchronous operations (Yagiz Nizipli) #67109
+    - [9a3f498d06] - crypto: skip DH checks for recognized groups (Filip Skokan) #67071
+    - [92f61d001f] - crypto: add X509Certificate inspection getters (Filip Skokan) #67082
+    - [e76a35c134] - crypto: preserve errors during X.509 issuer checks (Filip Skokan) #66898
+    - [7e7d6cfbcd] - crypto: skip clearing empty OpenSSL error queues (Yagiz Nizipli) #67109
+    - [4a92e8a862] - crypto: reject immutable random fill buffers (Filip Skokan) #66944
+    - [12f0e03b22] - crypto: wire up SHA-3 with BoringSSL (Filip Skokan) #66922
+    - [015034140e] - crypto: fix BoringSSL RSA-PSS macro redefinitions (Filip Skokan) #66900
+    - [92d3939f6c] - crypto: use OPENSSL_SIZE_T instead of hard coding int (Antoine du Hamel) #66889
+    - [1441eae2bf] - crypto: do not leak scrypt param check errors (Lazizbek Ergashev) #66671
+    - [3f012c21f8] - crypto: use OPENSSL_SIZE_T instead of hard coding int (Antoine du Hamel) #66752
+    - [ca5de65787] - crypto: avoid reusing randomInt() cache bytes (Jiawen Geng) #66597
+    - [04e5a39ebf] - crypto,tls: clone X.509 chains across isolates (Filip Skokan) #66898
+    - [3249978973] - deps: upgrade npm to 11.21.3 (npm team) #67628
+    - [fd53482db2] - deps: V8: cherry-pick be84cdeee94e (Igor Sheludko) #67570
+    - [899d01304c] - deps: V8: backport f607706154ea (Jakob Linke) #67527
+    - [7d0a65d733] - deps: V8: backport 35423c16d252 (pthier) #67527
+    - [4b2345a19e] - deps: V8: cherry-pick bb0e798c09e3 (Jakob Linke) #67527
+    - [ef6a738922] - deps: V8: backport ee1c92f63568 (Jakob Linke) #67527
+    - [b0f6cf740b] - deps: V8: cherry-pick 53588faba3ed (Jakob Linke) #67527
+    - [c87bb324f3] - deps: update Rust crates for V8 14.6.202.34-node.40 (Renegade334) #67474
+    - [07cb738977] - deps: V8: cherry-pick third_party/rust update from cce7146a7a2a (v8-ci-autoroll-builder) #67474
+    - [d8069acf8a] - deps: V8: backport a05177279022 (René) #67416
+    - [79e5ba48c3] - deps: update nghttp3 to 1.19.0 (Node.js GitHub Bot) #67333
+    - [01c4a050cd] - deps: V8: cherry-pick 785a2ea88a90 (Antoine du Hamel) #66876
+    - [c55fbe5af6] - deps: V8: backport 2444c109f4f8 (Austin Burdine) #66736
+    - [1137e8a544] - deps: V8: backport 8521e2e77535 (LuYahan) #65898
+    - [748cfdc9f5] - deps: V8: backport 1e7ee91de775 (Jakob Linke) #67207
+    - [e37da67f49] - deps: V8: backport d315af3d83cf (pthier) #67207
+    - [3c0d8636c3] - deps: V8: backport b69a1a1d8613 (Jakob Linke) #67207
+    - [1bb15f6cef] - deps: V8: cherry-pick 19e7a57bce3e (pthier) #67207
+    - [1b18d776ac] - deps: V8: backport e540e1161b02 (pthier) #67207
+    - [33e69431ea] - deps: V8: cherry-pick f331137d5968 (Milad Fa) #67261
+    - [96e056676b] - deps: V8: cherry-pick c21a93ec80d5 (Olivier Flückiger) #66729
+    - [8a9c7ccbe3] - deps: V8: cherry-pick 497c2e6a2434 (Dominik Inführ) #66728
+    - [44905d6700] - deps: upgrade npm to 11.21.2 (npm team) #67264
+    - [16fd46d775] - deps: update nghttp2 to 1.71.0 (Node.js GitHub Bot) #67331
+    - [c9221de87d] - deps: update ngtcp2 to 1.26.0 (Node.js GitHub Bot) #67257
+    - [0bd4e80001] - deps: update simdjson to 5.1.1 (Node.js GitHub Bot) #67332
+    - [65670b858d] - deps: load amaro from dist/internal.js (Geoffrey Booth) #66144
+    - [273d0fabbe] - deps: update amaro to 1.3.0 (Node.js GitHub Bot) #66144
+    - [92441a0216] - deps: update perfetto to 59.1 (Node.js GitHub Bot) #67171
+    - [e491c695e1] - deps: update simdjson to 5.1.0 (Node.js GitHub Bot) #67172
+    - [c55e6091eb] - deps: update zlib to 1.3.2.1-motley-9f9f52c (Node.js GitHub Bot) #66989
+    - [c08a79da41] - deps: update googletest to cd8e73f067129f8489e35c7b51c7a68552b289d2 (Node.js GitHub Bot) #66814
+    - [dbe7d0e346] - deps: update simdjson to 5.0.5 (Node.js GitHub Bot) #66817
+    - [bae10aa822] - diagnostics_channel: fix dangling binding pointer (Trevor Burnham) #65860
+    - [ad53122f3c] - doc: fix typo in releases.md (Ultron) #67463
+    - [c69d3f534d] - doc: add aduh95 as last security release stewards (Antoine du Hamel) #67434
+    - [a8cdbb076f] - doc: explain how sqlite binds numbers and BigInts (Trevor Burnham) #67424
+    - [e7bc0a94ac] - doc: document invalid X509Certificate validity times (Sarthak Ahuja) #67406
+    - [af95ef04d1] - doc: explain fallback arrays in package exports targets (Manjeet Singh) #67393
+    - [891e24c5a9] - doc: document this binding in TLS callbacks (Robert I Nilsson) #66682
+    - [77925a426d] - doc: document --allow-fs-vfs in the permission model page (Rafael Gonzaga) #66793
+    - [b9e4abf4e5] - doc: list openssl-store channel and drop field in permissions (Rafael Gonzaga) #66558
+    - [6e90b7ca31] - doc: update readable.read() for v26 one-chunk behaviour (Fuma) #67341
+    - [f00c4f6430] - doc: add efekrskl to collaborators (Efe Karasakal) #67376
+    - [293fbcc0cd] - doc: add Philipp Dunkel to contributors (Philipp Dunkel) #67378
+    - [d8db12ede8] - doc: add christianaurichzm to collaborators (Christian Aurich Zanettini Martins) #67377
+    - [cf2a3eb1f3] - doc: fix process import in test runner workerId example (Daijiro Wachi) #67316
+    - [ae48779d97] - doc: clarify process.loadEnvFile variable precedence (manjit singh) #67276
+    - [f1c005497f] - doc: fix security pre-alert template (Antoine du Hamel) #67240
+    - [65d4f1cfad] - doc: fix execFile/execFileSync shell option docs (Paul Bouchon) #64437
+    - [139507aaf0] - doc: document C++ formatting in the pull request guide (Yuya Inoue) #67205
+    - [97dfaed090] - doc: describe how the permission model grants the entrypoint (Rafael Gonzaga) #67038
+    - [e099865024] - doc: add LIEF to the dependency list (Yuya Inoue) #67165
+    - [b0e7aef4db] - doc: ffi rename OS/400 → IBM i (Abdirahim Musse) #67144
+    - [a43f9a1f8d] - doc: remove CI lockdown steps from security releases (Ulises Gascón) #67116
+    - [546277a806] - doc: clarify that V8 major upgrade uses stable release (Joyee Cheung) #67106
+    - [c89f5391f7] - doc: note linear history rule on branch-off (Rafael Gonzaga) #67057
+    - [5816401bcd] - doc: remove outdated platform note for --watch-path (yuki motokane) #66749
+    - [f69426a7c5] - doc: fix sqlite tagged template examples (Donghoon Kang) #66920
+    - [f87b1d5637] - doc: document the alpha release process (Rafael Gonzaga) #66796
+    - [a2858eaaee] - doc: fix grammar and phrasing in typescript.md (Ravi Arnan Irianto) #66977
+    - [a066b2cf04] - doc: add rafael and antoine as last security release stewards (Rafael Gonzaga) #66909
+    - [6390e0ee67] - doc: update config schema for test-forbid-only (Filip Skokan) #66945
+    - [5374634610] - doc: mark test runner watch mode as stable (Guilherme Araújo) #66708
+    - [5f984385ee] - doc: update node-config-schema.json (Marco Ippolito) #66827
+    - [214d5e77dd] - doc: update V8 ABI release policy (Rafael Gonzaga) #64196
+    - [3e8eb44660] - doc: add doc on when to backport V8 patches to main (Chengzhong Wu) #66710
+    - [0f93f4a75c] - doc: add hoondongkang as triager (Donghoon Kang) #66427
+    - [f534a4c31f] - doc: warn against awaiting replies in module hooks (Paul Bouchon) #65590
+    - [1a6d5e0365] - doc: correct QuicStream direction and id types (Kisnner Obando) #66687
+    - [9ef0b7ad92] - doc: clarify hex code usage in styleText docs (Chris Swithinbank) #66539
+    - [281d50af7b] - doc,crypto: mark raw key formats as stable (Filip Skokan) #66829
+    - [53a5bd6560] - events: report original once() listener on removal (Ved Chaudhari) #66621
+    - [831d5a12da] - ffi: reject multi-argument buffer fast trampolines (Trivikram Kamat) #67046
+    - [59943ca000] - ffi: reject signature conflicts from getFunctions getters (Trivikram Kamat) #67194
+    - [d69c446bd6] - ffi: support function calls from pointers (Damiano Mazzella) #66458
+    - [237fd0d169] - ffi: make Fast API functions collectable (Trivikram Kamat) #67177
+    - [4f1597c4de] - ffi: define function pointer property as own data property (Trivikram Kamat) #67170
+    - [a613c18f06] - ffi: keep DynamicLibrary alive while callbacks are registered (Trivikram Kamat) #66842
+    - [e4879ef5fe] - ffi: reject arguments after callback in registerCallback (Trivikram Kamat) #66997
+    - [c9dddad6df] - ffi: accept -0 for int32 and uint32 arguments (Trivikram Kamat) #67035
+    - [7145dcb47c] - ffi: free libuv error message on failed dlopen (Trivikram Kamat) #67007
+    - [53570d28da] - ffi: drain task queues after event loop callbacks (Trivikram Kamat) #66918
+    - [1103d3f48c] - ffi: fix handle leak in fast buffer arguments (Trivikram Kamat) #66867
+    - [eb17705099] - ffi: add getFunction cache-miss benchmark (Donghoon Kang) #66456
+    - [30dbe1487a] - ffi: add binary parameter to internal binding type (Donghoon Kang) #66502
+    - [d59e71d80f] - fs: keep readFile abortable on non-regular files (Christian Aurich Zanettini Martins) #66940
+    - [9960109e99] - fs: resolve symlinks before parent components (Jason Zhang) #65457
+    - [942fd1b903] - fs: fix cpSync() abort when dest is a dangling symlink (Yohannes Desta) #67142
+    - [19cae95c1e] - fs: fix readFileSync utf8 overflow on short reads (Christian Aurich Zanettini Martins) #66939
+    - [117f2ecc52] - fs: do not swallow exceptions thrown by completion callbacks (Marco) #66308
+    - [a2f43ceb19] - (SEMVER-MINOR) fs: add mkstemp() (Marco) #66484
+    - [81e2f39b03] - http: emit 'drain' after flushing coalesced chunks (junyup0503) #66782
+    - [22717d1d8f] - (SEMVER-MINOR) http: batch body spans per parser execute (Guilherme Araújo) #67187
+    - [c5fa6da66f] - http2: exclude queued data from response memory checks (Yuya Inoue) #67114
+    - [395b870f83] - http2: do not reset stream before END_STREAM is sent (Barath Raj) #66672
+    - [4c9f87877c] - http2: preserve multiple content-encoding values (Yuya Inoue) #67184
+    - [19957e3521] - http2: release queued data memory on stream cancellation (Yuya Inoue) #67113
+    - [8d169a89cc] - http2: clear the session timeout before marking it destroyed (Huang-404-Q) #66886
+    - [b8bfb2a05b] - inspector: fix out-of-bounds read in ws frame decoding (nashit hayat) #64618
+    - [fd16b0b1b4] - lib: reintroduce _http_ aliases (Antoine du Hamel) #67546
+    - [26d9982c23] - lib: lib: move _http_* to internal/http (Antoine du Hamel) #67546
+    - [b2347deb85] - lib: place value before done in iterator results (Kevin Gibbons) #66837
+    - [6fef75c41f] - (SEMVER-MINOR) lib: speed up AbortSignal (Robert Nagy) #66789
+    - [1a8c999b02] - lib: optimize TextEncoder.encode for short strings (Mert Can Altin) #66831
+    - [b977b28102] - meta: add Fatih Güzel to .mailmap (Fatih Güzel) #67622
+    - [a686210bcb] - meta: update Trevor Burnham's email in .mailmap (Trevor Burnham) #67425
+    - [487cfb3f37] - meta: bump rtCamp/action-slack-notify from 2.4.0 to 2.4.1 (dependabot[bot]) #67190
+    - [afc2418140] - meta: bump step-security/harden-runner from 2.21.1 to 2.22.3 (dependabot[bot]) #67191
+    - [82addc3612] - meta: bump cachix/install-nix-action from 31.11.1 to 31.11.3 (dependabot[bot]) #67019
+    - [af7b97d574] - meta: bump ossf/scorecard-action from 2.4.4 to 2.5.0 (dependabot[bot]) #67020
+    - [d2446118fe] - meta: bump actions/setup-python from 7.0.0 to 7.1.0 (dependabot[bot]) #67021
+    - [0805564c46] - meta: bump actions/setup-node from 7.0.0 to 7.1.0 (dependabot[bot]) #67032
+    - [e233b55e0d] - meta: bump actions/download-artifact from 8.0.1 to 8.0.2 (dependabot[bot]) #67018
+    - [52ad018f3c] - meta: bump actions/upload-artifact from 7.0.1 to 7.0.2 (dependabot[bot]) #67024
+    - [1ab11281a7] - meta: bump github/codeql-action/init from 4.38.2 to 4.39.1 (dependabot[bot]) #67028
+    - [c994c7fe02] - meta: label top-level GN build files (Yuya Inoue) #66808
+    - [47768fba23] - meta: ignore AGENTS.override.md (Matteo Collina) #66629
+    - [fc80c6c1c8] - module: avoid reparsing package.json in esm format detection (Gürgün Dayıoğlu) #66982
+    - [bb6de74919] - module: add "worker" condition for Web Worker threads (Guy Bedford) #66635
+    - [900ec5791a] - (SEMVER-MINOR) module: add --experimental-strip-private-modules (Marco Ippolito) #63869
+    - [473173ca88] - module: fix require(esm) on the module.register() hooks thread (Matteo Collina) #66770
+    - [a12ec11d7b] - net: fail closed when BlockList peer address is unavailable (Matteo Collina) #66640
+    - [6a9db450cb] - net,tls: fix session reuse with provided sockets (Harjoth Khara) #64430
+    - [ae36323cf8] - node-api: fix crash on TSFN finalization reentrance at shutdown (Chengzhong Wu) #65967
+    - [1f5d6a6fcc] - (SEMVER-MINOR) process: return unregister fn from finalization (Matteo Collina) #66482
+    - [bd6f51c5b2] - querystring: precompute Latin-1 escapes (Roberto Bianchi) #66756
+    - [47de18cc61] - quic: retain readers for readable streams (Dustin) #66407
+    - [4b9a0b7bb2] - quic: fix crypto error classification (Efe Karasakal) #66968
+    - [27e67c9be7] - quic: fix internal error code conversion (Efe Karasakal) #66967
+    - [066e03d402] - quic: remove obsolete setOutbound() (Efe Karasakal) #66646
+    - [37b4435191] - quic: truncate CONNECTION_CLOSE frame reason field (Efe Karasakal) #66644
+    - [4a37d08ceb] - quic: allow null body when opening streams (Efe Karasakal) #66690
+    - [613b8b61f9] - quic: reuse header support assertion (Efe Karasakal) #66777
+    - [a05ff481f9] - quic: validate stream error codes (Efe Karasakal) #66650
+    - [5becd96658] - sqlite: add ReadOptionalString helper (Guilherme Araújo) #67042
+    - [f168543aaa] - sqlite: use 64-bit result APIs for UDF return values (Guilherme Araújo) #67089
+    - [1dd9dbef18] - sqlite: cache the SQLTagStore constructor template (Guilherme Araújo) #66912
+    - [2ae36bda76] - sqlite: settle BackupJob through a single exit point (Guilherme Araújo) #66912
+    - [8e9fef5321] - sqlite: use DeleteFnPtr for all SQLite handles (Guilherme Araújo) #66912
+    - [1fb58b93fc] - sqlite: track statements in the Statement constructor (Guilherme Araújo) #66912
+    - [f033c5aa2c] - sqlite: avoid sqlite3_clear_bindings() before every run (Michał Fox) #66983
+    - [fd7dc863d0] - sqlite: retry busy or locked backup steps (Lazizbek Ergashev) #66769
+    - [6360b8ab53] - sqlite: validate backup() source is a Database (Guilherme Araújo) #66797
+    - [fbbacb939d] - sqlite: skip return() on exhausted virtual table iterators (Trivikram Kamat) #66519
+    - [558bc8ebb8] - sqlite: propagate errors from Database option getters (Guilherme Araújo) #66748
+    - [8da7c4f4c6] - sqlite: use shared-shape objects for result rows (Guilherme Araújo) #66385
+    - [00839e2d84] - src: do not enable the inspector during snapshot building (Joyee Cheung) #67154
+    - [c558d85160] - Revert "src: seed V8 from the OS CSPRNG instead of OpenSSL's DRBG" (Filip Skokan) #66903
+    - [d47af538e3] - src: fix build with --shared-brotli (Lazizbek Ergashev) #66895
+    - [08ea9a1ab7] - src: avoid truncating Blob sizes to 32 bits (Christian Aurich Zanettini Martins) #66207
+    - [14cb1f52a4] - src: cut small costs in node::MakeCallback (Nigro Simone) #66395
+    - [bde88e106a] - src: keep ALS store in AsyncResource::MakeCallback (Nigro Simone) #66326
+    - [0529e7853c] - src,permission: do not grant cwd read access without entrypoint (Rafael Gonzaga) #66645
+    - [1ecb5d3ac6] - stream: keep async context of the pipeTo pump (Matteo Collina) #67054
+    - [3c334ad92d] - stream: trim webstreams sink wrappers and BYOB transfers (Matteo Collina) #66702
+    - [1d82e0ff74] - stream: fix pipeTo assert when writer is released during microtask (Qingyu Wang) #63733
+    - [a330e6f66c] - stream: reject writes during WritableStream close (Matteo Collina) #67058
+    - [c9dc9dcb45] - stream: keep async context of fromWeb writes (Matteo Collina) #67055
+    - [4f2e200e1b] - stream: keep async context of pipeTo watchers (Matteo Collina) #67052
+    - [6563ba17aa] - stream: trim TransformStream construction costs (Matteo Collina) #66643
+    - [3b6a489cf3] - stream: make stream/iter from() cancellation waits cheaper (James M Snell) #66648
+    - [efa7bb55b1] - stream: share the once option for stream/iter abort listeners (James M Snell) #66648
+    - [d99c0416df] - stream: do not miss 'drain' in fromWritable() (James M Snell) #66648
+    - [bd793f1313] - stream: construct the options passed to stream/iter transforms (James M Snell) #66648
+    - [80c84f9ac7] - stream: construct stream/iter wait and merge records (James M Snell) #66648
+    - [d164ecd7ff] - stream: construct stream/iter byte view snapshots and batch entries (James M Snell) #66648
+    - [b58e5b64b5] - stream: avoid per-write allocations in stream/iter writers (James M Snell) #66648
+    - [ee8d377e50] - stream: create stream/iter iterator results with a constructor (James M Snell) #66648
+    - [05d9793857] - stream: make endSync() optional in pipeToSync() (James M Snell) #66648
+    - [a20322182b] - stream: keep long-lived stream/iter objects in fast mode (James M Snell) #66648
+    - [a5bbc7b880] - stream: keep async context of parked writes (Matteo Collina) #66907
+    - [5e1d56509d] - test: fix on zfs build host (Marcel) #67517
+    - [a9e2af0aad] - test: add regression test for worker terminate during TLA parent evaluation (Matteo Collina) #67570
+    - [4a5604382d] - test: extend http2 cancellation coverage (Fatih Güzel) #66784
+    - [86cbf80be2] - test: use relative paths within test directory in test-watch-mode.mjs (Livia Medeiros) #67343
+    - [fb4695aff8] - test: deflake test-tls-resume-servername (Christian Aurich Zanettini Martins) #67450
+    - [40410667b5] - test: deflake test-fs-stat-cancel-inflight under FIPS (Christian Aurich Zanettini Martins) #67449
+    - [6b95ba09de] - test: deflake test-watch-mode-files_watcher (Yuya Inoue) #67298
+    - [811b2e460f] - test: deflake watch mode test for missing env file (Farid Zakaria) #67041
+    - [363093606d] - test: increase iterations on histogram test after snapshot changes (Stewart X Addison) #67379
+    - [4db6f865e7] - test: update WPT for WebCryptoAPI to e87deca336 (Node.js GitHub Bot) #67330
+    - [cd4e1417db] - test: deflake test-runner-mock-timers-scheduler (Yuya Inoue) #67296
+    - [8554feb650] - test: deflake test-worker-eventlooputil (Matteo Collina) #67260
+    - [730c582463] - test: skip readFileSync pipe test without proc io (Jay) #67242
+    - [c824e7cd1b] - test: use experimental flags in wpt tests (Aviv Keller) #67258
+    - [20d6055008] - test: use valid PBKDF2 inputs in domain test (Filip Skokan) #67250
+    - [d0c7be40f1] - test: cover crypto digest and HMAC caches (Yagiz Nizipli) #67109
+    - [b92e0f6669] - test: fix cluster dgram 1 test on macos (gegham1) #66986
+    - [64d75bc661] - test: convert forEach to for of test-buffer-inheritance file (Antonio Duran) #67121
+    - [41e8612056] - test: replace for each with for of (Sergio Calderon) #67122
+    - [9f214f5f58] - test: use spawnSyncAndAssert in nested async stack overflow test (Antonio Duran) #67123
+    - [59d390fba6] - test: convert .forEach to for...of (Jan Peer Stöcklmair) #67124
+    - [16d1cfd187] - test: convert .forEach to for...of in test-net-write-arguments.js (Emmanuel Florencio Trujillo) #67125
+    - [d08d94384f] - test: convert for each to for of in test/parallel/test-net-server-close (Raymundo Lopez Santiago) #67127
+    - [8bd2acdf53] - test: use for...of in test-require-resolve-invalid-paths (Raul Garcia) #67128
+    - [43b993d4f9] - test: deflake test-worker-message-port-transfer-filehandle-fd0 (Christian Aurich Zanettini Martins) #66980
+    - [9c7b282076] - test: remove duplicate common imports (Livia Medeiros) #67088
+    - [45d622c014] - test: add test for concurrent first use of OpenSSL (Christian Aurich Zanettini Martins) #66966
+    - [75ad54c48b] - test: use registerHooks() over module.register() (Geoffrey Booth) #67074
+    - [62f8c7485e] - test: update test426-fixtures to fae1fa49815813088c433e8486e330e8d953a44 (Node.js GitHub Bot) #66815
+    - [a8ae8e6bd7] - test: check html and json doc files are generated (Richard Lau) #66613
+    - [ac1666a023] - test: adapt test-blocklist to libuv 1.53+ (Antoine du Hamel) #67002
+    - [4cd1a7fd76] - test: remove obsolete BoringSSL skips (Filip Skokan) #66922
+    - [fdadf15323] - test: fix TLS coalescing test for OpenSSL 4.1 (Filip Skokan) #66962
+    - [7d9d18ea1c] - Revert "test: mark worker init failure flaky on SmartOS" (Filip Skokan) #66903
+    - [08428bebf4] - test: handle stringbytes allocation failures (Filip Skokan) #66887
+    - [5fd81baf19] - test: deflake test-http-agent-keepalive (Filip Skokan) #66887
+    - [f293b86c9b] - test: send SNI in CA certificate test (Tamir Duberstein) #66835
+    - [674fc34195] - test: keep objects alive in finalization fixtures (Matteo Collina) #66869
+    - [2d72918af3] - test: update WPT for WebCryptoAPI to e15690d276 (Node.js GitHub Bot) #66813
+    - [a251f737b9] - test: skip openssl config test under BoringSSL (David Babenko-Sanders) #66780
+    - [47437d98ac] - test: account for OpenSSL 4.x changes (Filip Skokan) #66775
+    - [5a615b0272] - test: deflake test-filehandle-close (Filip Skokan) #66750
+    - [9c2b2ade76] - test: wait for shared-isolate Worker exit (Filip Skokan) #66722
+    - [44c7188a26] - test: move large SQLite string cases to pummel (Filip Skokan) #66722
+    - [8189a563ba] - test: allow periodic flush to finish under load (Filip Skokan) #66722
+    - [c01f8dfe17] - test: wait for inspector restart before exit (Filip Skokan) #66722
+    - [2f39614d27] - test: retry unready process timeout reports (Filip Skokan) #66722
+    - [f5eb0d89f5] - test: cover source-specific membership on closed sockets (Rich Trott) #66624
+    - [57231f2c7c] - test: update WPT for WebCryptoAPI to b638c093cd (Node.js GitHub Bot) #66689
+    - [9fc002efd4] - test: skip test failing when run under root (Livia Medeiros) #66666
+    - [e8066562a0] - test_runner: add option to forbid exclusive tests (joao-oliveira-softtor) #66578
+    - [972da90d42] - test_runner: use AsyncLocalStorage instead of async_hooks (Matteo Collina) #66795
+    - [7bdf3cb1d1] - (SEMVER-MINOR) test_runner: add mockReturnValue and promise helpers (Guilherme Araújo) #66631
+    - [3a85380c63] - tls: reject hostnames with forbidden code points (Matteo Collina) #67254
+    - [03d24b0f4d] - tls: test the SPKI blocklist with a fixture key (Ulises Gascón) #66949
+    - [0504aab04e] - tls: configure TLS 1.3 ciphers with BoringSSL (Filip Skokan) #66922
+    - [fc502dde5e] - tls: coalesce buffered records into one read (Robert Nagy) #66698
+    - [ad94073ae7] - tls: add tlsSocket.socket, to access the raw stream beneath TLS (Tim Perry) #66598
+    - [ecbd6f7879] - tls,tools: update BoringSSL pin and TLS errors (Filip Skokan) #66922
+    - [699e37dd0b] - tools: remove duplicate variables (Antoine du Hamel) #67511
+    - [3f6bebde97] - tools: sort OpenSSL releases numerically (Filip Skokan) #67441
+    - [ff84886cfa] - tools: check notarization status when verifying macOS binaries (Ulises Gascon) #67541
+    - [b39b22b7e4] - tools: add support for multiple-commit PRs in review_backport.sh (Antoine du Hamel) #67108
+    - [8c899b43c7] - tools: notarize bin/node in the darwin tarballs (Ulises Gascón) #67143
+    - [c5d31ace8c] - tools: update mk-ca-bundle to 1.35 (René) #67403
+    - [9dd04eb879] - tools: enable strict mode for yamllint (Antoine du Hamel) #67380
+    - [6e292ec34a] - tools: aggregate Nix changes in a table (Antoine du Hamel) #67348
+    - [86d5cd6ec9] - tools: use ubuntu-latest for public lint-js-and-md jobs (Yuya Inoue) #66409
+    - [1e8274169f] - tools: warn when undici WPT report is missing (Filip Skokan) #67229
+    - [f94f25db87] - tools: require value before done in iterator results (Kevin Gibbons) #66837
+    - [73b47ca18c] - tools: bump the eslint group in /tools/eslint with 2 updates (dependabot[bot]) #67189
+    - [d919a87cdc] - tools: remove node.gyp and node.gypi from v8.nix requisites (Antoine du Hamel) #66955
+    - [c085cec88e] - tools: fix number comparison if Nix diff viewer (Antoine du Hamel) #66904
+    - [755d919ae7] - tools: bump the eslint group in /tools/eslint with 5 updates (dependabot[bot]) #67025
+    - [5dcb9b1d22] - tools: bump piscina from 5.2.0 to 5.3.2 in /tools/doc (dependabot[bot]) #67026
+    - [c77f2e339b] - tools: bump undici from 6.28.0 to 6.29.1 in /tools/doc (dependabot[bot]) #67027
+    - [d14f217a90] - tools: update gyp-next to 0.22.4 (Node.js GitHub Bot) #66988
+    - [e68efadc33] - tools: do not lint GYP JS files (Antoine du Hamel) #66988
+    - [92b6c09ed7] - tools: bump remark-preset-lint-node (dependabot[bot]) #67023
+    - [f07e33fc17] - tools: grant CI workflows Actions read permission (Filip Skokan) #66919
+    - [aab3384b4c] - tools: limit checkout for lint-addon-docs (Yuya Inoue) #66505
+    - [ab6f045ebd] - tools: add lint rule for unread benchmark n (Murat Kirazkaya) #66807
+    - [5276445f09] - tools: skip dependency update if PR has non-bot commits (Marco Ippolito) #66503
+    - [7f9f5d5d6c] - tools: tolerate non-UTF-8 test output (Filip Skokan) #66783
+    - [763587a280] - tools: update OpenSSL on the selected branch (Filip Skokan) #66704
+    - [e4f931249d] - tools: add read-only access in nix-changes.yml (Antoine du Hamel) #66691
+    - [60649e5300] - typings: fix internal type resolution (Seongeun Lee) #66512
+    - [04f072c9b1] - typings: share Sign and Verify handle methods (Seongeun Lee) #66499
+    - [92bfe9ae4f] - url: use indexed appends in search params getAll (Roberto Bianchi) #66872
+    - [1540dfd21e] - url: skip plain prefixes in percent-escape checks (Roberto Bianchi) #66696
+    - [be145b610b] - url: reduce search params sort buffering (Roberto Bianchi) #66665
+    - [1d2be62b5e] - util: use internal hexSlice directly in util.inspect() (Livia Medeiros) #66974
+    - [3f5f257a60] - util: fix inspecting URL subclass prototypes (Donghoon Kang) #66822
+    - [43b8f56a57] - v8: support X509Certificate serialization (Filip Skokan) #67083
+    - [422149fd7b] - vfs: do not reuse the path of a loaded memfd image (Philipp Dunkel) #67068
+    - [de4fc5400d] - vfs: place value before done in iterator result (LiviaMedeiros) #67231
+    - [e4e5d1c5cb] - vfs: forward the watchFile listener through RealFSProvider (Trivikram Kamat) #66224
+    - [4c5cc142c5] - vfs: fix readlink, realpath and mkdtemp encoding (Christian Aurich Zanettini Martins) #66352
+    - [4956a1f053] - vfs: fix promises.watch() with an already-aborted signal (Trivikram Kamat) #66254
+    - [fc5d0b3aec] - vfs: keep open memory handles in sync with file (Trivikram Kamat) #66356
+    - [7eb0f7a90f] - vfs: enforce readonly state on open handles (Harjoth Khara) #64403
+    - [2906fede22] - vfs: allow mounting in permission audit mode (Rafael Gonzaga) #66745
+    - [817eee082a] - wasi: accept wasm i32 pointers with high bit set (Guy Bedford) #66636
+    - [54626ad322] - watch: track all dependencies of an owner (Christian Aurich Zanettini Martins) #66139
+    - [632576930e] - (SEMVER-MINOR) worker: preload streams into startup snapshot (Matteo Collina) #66311
+    - [3791c7b075] - zlib: avoid an extra empty zstd frame (Marco) #66161
+    - [594525ae67] - zlib: restart format detection when resetting Unzip (Marco) #66169
+    - [ba673eb18b] - zlib: grow the output buffer of large async one-shot calls (Yagiz Nizipli) #66863
+    - [34134917a3] - zlib: finish async convenience calls in one write (Yagiz Nizipli) #66863
+    - [2d64e56faa] - zlib: skip the stream in sync convenience calls without options (Yagiz Nizipli) #66864
+    - [91cd10a868] - zlib: add raw content read methods to ZipEntry (Philipp Dunkel) #66801
+    - [36b1de5ebd] - (SEMVER-MINOR) zlib: add crc32c (Philipp Dunkel) #66828
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/nodejs/node/releases/tag/v26.14.0
+ReleaseTime: 2026-11-30

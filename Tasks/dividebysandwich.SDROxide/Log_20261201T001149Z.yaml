@@ -1,0 +1,85 @@
+Version: 1.8.0
+Installer:
+- Architecture: x64
+  InstallerType: wix
+  InstallerUrl: https://github.com/dividebysandwich/sdroxide/releases/download/v1.8.0/sdroxide-v1.8.0-windows-x86_64.msi
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Highlights
+    - NR VOICE: a sixth noise reduction engine, the Inworld Voice Isolator running on the GPU, which keeps the voice and removes the noise. It falls back to RNNoise when no fast enough GPU is available
+    - Microtelecom Perseus: supported as a new receiver (ported from the Brown fork by @madmedicnl)
+    - Redesigned band/mode menu: modes on tabs by use, a recent list, and transmitting modes marked
+    - SAM against fading: noise measured per sideband, MRC+NR for music, and a pattern memory that fills in double fades
+    - Antenna tuners on HPSDR radios: generic tuner and AH-4 control, with TX blocked while the tuner works
+    - External PTT and per-radio T/R relays: sdroxide follows a PTT keyed outside it, and each radio gets its own relay module
+    - A steadier panadapter: the noise floor stays put across zoom steps, FIT holds still on TX, and CW click-tuning lands on the pitch
+    - Band stack rework: three SSB/CW places plus a digital entry per band, and the band in use is saved before cycling (#954)
+    What's Changed
+    - TCI now supports radios that do not supply an IQ stream - for example the X6100 with the OpenX6X00 firmware. (Unfortunately this is a hardware limitation and not something the OpenX6X00 folks can fix)
+    - The band/mode menu has been redesigned: the modes sit on tabs (Voice, Broadcast, Keyboard, Weak signal, Utility) with a recent list above them, and a red edge bar marks the modes that put themselves on the air. This replaces the HAM/MONITOR split from 1.7.4
+    - Microtelecom Perseus: a new receive-only backend through Microtelecom's libperseus-sdr, loaded at run time. The attenuator, preselector (out automatically below 1.5 MHz), dithering and preamp work while it plays. Ported from the Brown fork by @madmedicnl
+    - Band stack: pressing the band you are on stores the dial and mode before it cycles, each band keeps three SSB/CW places to cycle through beside a digital entry, and a press adds a place while the stack has room (#954)
+    - Waterfall: a setting to hide the UTC time labels, from the Brown fork (#952)
+    - Skimmer: the timing decoder is used on a first run, and machines with 4 cores or fewer use one inference thread, from the Brown fork
+    - NR: VOICE, a sixth noise reduction engine - Inworld Voice Isolator v1 (realtime model) on the GPU by @HDZucht in https://github.com/dividebysandwich/sdroxide/pull/981
+    - NR VOICE: the model downloads in pieces that resume after an interruption, a GPU too slow for realtime is given up on, and if VOICE fails the receiver switches to RNNoise at the same strength and says why
+    - SAM: MRC with noise measured per sideband, MRC+NR for music, a pattern memory against double fades, and one MRC switch with a Grad (strength) rail by @HDZucht in https://github.com/dividebysandwich/sdroxide/pull/975
+    - SK post-filter: one switch with one recipe, beside HUM by @HDZucht in https://github.com/dividebysandwich/sdroxide/pull/974
+    - Antenna tuners on HPSDR radios: generic tuner support and guarded AH-4 control - TX is blocked while the tuner works, the tuner is bypassed after a band change, and Reg7 diagnostics are shown in the ATU tooltip by @radi8 in https://github.com/dividebysandwich/sdroxide/pull/807
+    - External PTT: sdroxide follows a PTT keyed outside it, with an Allow/Disable setting per radio by @K7MDL2 in https://github.com/dividebysandwich/sdroxide/pull/951
+    - T/R switch: one relay module per radio, and HID relay discovery fixed, Noyito modules included by @K7MDL2 in https://github.com/dividebysandwich/sdroxide/pull/953 (#627)
+    - T/R switch: a notice when an older shared switch was wired to another tab
+    - Hermes Lite 2 PA: a band with no saved choice uses the configured default, and clicking the lit chip pins it by @K7MDL2 in https://github.com/dividebysandwich/sdroxide/pull/956
+    - S-meter: an LEDs face - green and red blocks with the reading in bold amber, between the bar and the trace in the click cycle by @dielectric-coder in https://github.com/dividebysandwich/sdroxide/pull/985
+    - Panadapter: the noise floor stays in place across zoom steps by @prof7bit in https://github.com/dividebysandwich/sdroxide/pull/978
+    - Panadapter: the zoom lane's window follows the zoom by @prof7bit in https://github.com/dividebysandwich/sdroxide/pull/977
+    - Panadapter: FIT holds still while transmitting by @prof7bit in https://github.com/dividebysandwich/sdroxide/pull/979
+    - Click-tune rounding (CW): a setting of its own, 1 Hz by default, so a clicked CW signal lands on the pitch by @prof7bit in https://github.com/dividebysandwich/sdroxide/pull/982
+    - Panorama: the receive gain is held while sweeping and the passband curve is taken out of every slice by @HDZucht in https://github.com/dividebysandwich/sdroxide/pull/960
+    - Panorama: Doppelblick - every other sweep starts half a stride further on, the receiver's own peaks are lowered, and the chip reads BUILD PANO by @HDZucht in https://github.com/dividebysandwich/sdroxide/pull/989
+    - SDRplay: the IF chip names the IF (IF 0 / IF 1.62M), the SR chip is on the panel, and the diversity mode chip is lit in both modes by @HDZucht in https://github.com/dividebysandwich/sdroxide/pull/973
+    - rigctl: \dump_caps lists the spans SPECTRUM_SPAN can give by @AJ6CU in https://github.com/dividebysandwich/sdroxide/pull/990
+    - rigctl: the view refits when the span is changed from outside by @AJ6CU in https://github.com/dividebysandwich/sdroxide/pull/991
+    - JS8: a message of several frames is shown while it is arriving by @prof7bit in https://github.com/dividebysandwich/sdroxide/pull/972
+    - ADS-B log: GRAPHS - the station over time (rate, aircraft, range quartiles, readsb level and station temperature) by @HDZucht in https://github.com/dividebysandwich/sdroxide/pull/958
+    - ADS-B: a self-learning range model rejects CPR zone errors, and a fix that would mean a jump faster than 2000 kt is dropped by @HDZucht in https://github.com/dividebysandwich/sdroxide/pull/965
+    - ADS-B map: SIG chip - trails coloured by signal level, aircraft by its recent mean by @HDZucht in https://github.com/dividebysandwich/sdroxide/pull/966
+    - ADS-B map: the aircraft tooltip opens with its route code by @HDZucht in https://github.com/dividebysandwich/sdroxide/pull/968
+    - ADS-B map: the STORMS layer has been removed by @HDZucht in https://github.com/dividebysandwich/sdroxide/pull/959
+    - ADS-B standing data: shown from disk while Online lookups is off, with a SETUP line and RELOAD by @HDZucht in https://github.com/dividebysandwich/sdroxide/pull/986
+    Bug Fixes
+    - Icom LAN: late retransmits are no longer taken for a sequence restart, and a radio that stops sending audio ends the session so it reconnects (#904)
+    - Linux: the x86_64 release runs again on CPUs without AVX2 - the build is pinned to Ubuntu 24.04 and fails if the C compiler targets more than the baseline (#957)
+    - MIDI straight key: losing window focus no longer cuts every element to one frame until CLEAR is pressed (#961)
+    - Mode profiles: one value this build cannot read no longer resets every mode's settings by @HDZucht in https://github.com/dividebysandwich/sdroxide/pull/976
+    - SDRplay: the zero-IF LO stays behind the VFO's preselector filter, so MW is no longer lost at 6/8/10 Msps by @HDZucht in https://github.com/dividebysandwich/sdroxide/pull/988
+    - SDRplay: wideband windows land where they are sent, the LO retunes when the dial crosses an edge and is never negative, and a sample rate off the ladder steps to the nearest rung
+    - HD Radio: the channel is low-passed before resampling, so a strong neighbour no longer folds onto the digital sidebands by @dielectric-coder in https://github.com/dividebysandwich/sdroxide/pull/983
+    - HFDL: auto-follow moves the dial only while the receiver is in HFDL, so a station tuned in another mode stays put by @dielectric-coder in https://github.com/dividebysandwich/sdroxide/pull/984
+    - Audio: receive audio no longer runs about a second late when the speaker ring filled once while the outputs were opening by @prof7bit in https://github.com/dividebysandwich/sdroxide/pull/980
+    - Audio: the speaker reserve grows when the ring runs dry after a cut
+    - JS8: focus stays in the compose box while typing by @prof7bit in https://github.com/dividebysandwich/sdroxide/pull/971
+    - JS8 speech: waits for the first text of a message that is still arriving
+    - External PTT: a half-duplex receiver is paused and flushed around a local over fed by the host
+    - ADS-B Beast input: one connection per address, closed and redialled when it goes silent by @HDZucht in https://github.com/dividebysandwich/sdroxide/pull/964
+    - ADS-B header: counter slots grow to fit translated words by @HDZucht in https://github.com/dividebysandwich/sdroxide/pull/967
+    - ADS-B map: the innermost RANGE ring is one disc, not a starburst by @HDZucht in https://github.com/dividebysandwich/sdroxide/pull/969
+    - ADS-B: the Beast host is asked for stats only while GRAPHS is shown, a RELOAD drops fetches already under way, and old configs start GRAPHS at the 1 h span
+    - Panorama: Doppelblick can no longer drop a peak on one pair of looks
+    - Panadapter: a floor fader sets the floor as drawn, and a noise reference keeps only a carrier at the ceiling in that colour (#978)
+    - Engine: the device is released first on shutdown, and the first failed reconnect is logged, from the Brown fork
+    - DEC chip: waits 5 s for an answer, so web and relayed links have time to reply
+    - Text: line breaks in 19 user-facing messages (the QO-100 notices among them) no longer show up as runs of spaces
+    - Hermes Lite 2: the PA default is held in the engine instead of reading radio.json on every tick
+    Notes
+    - The network protocol version changed (now 232), so remote clients and servers both need 1.8.0.
+    - NR VOICE ships in every release build, which makes each binary about 99 MB larger. The model is downloaded the first time VOICE is picked, and it needs a GPU that keeps up in realtime; otherwise the receiver falls back to RNNoise.
+    - The Perseus needs Microtelecom's libperseus-sdr installed at run time, and on Linux the udev rule packaging/linux/60-sdroxide-perseus.rules.
+    - Noyito relay modules are now discovered, but switching on them has not been verified on hardware yet. On Linux the permissions must cover /dev/hidraw*.
+    Full Changelog: https://github.com/dividebysandwich/sdroxide/compare/v1.7.4...v1.8.0
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/dividebysandwich/sdroxide/releases/tag/v1.8.0
+ReleaseTime: 2026-11-30T21:44:29.0000000Z
