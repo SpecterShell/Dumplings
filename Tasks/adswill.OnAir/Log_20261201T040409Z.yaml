@@ -1,0 +1,106 @@
+Version: "4.9"
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/adswill/OnAir/releases/download/v4.9/OnAir-4.9-windows-x64-setup.exe
+Locale:
+- Locale: en-GB
+  Key: ReleaseNotes
+  Value: |-
+    OnAir 4.9
+    OnAir 4.9 adds the MOBITEX mode, several remote-control and sensor decoders, and quality work on analogue TV, SSTV, P25 and the other voice modes. The interface is simpler: menus are regrouped, rarely used windows are removed or moved under More tools, and one Signal check card replaces the reception doctor. The Scan view gains a Hunt that proves a signal before it hands the catch to its decoder, and any mode's audio can go to a second output device. Read Known limits at the end.
+    New modes
+    - MOBITEX: frame hunting and error correction for MOBITEX data, with telemetry fields. Requested by a user.
+    - Security+ 2.0 garage remotes: fixed fields only, receive only.
+    - Somfy RTS blind and shutter remotes, receive only.
+    - KeeLoq remotes (HCS200, 66-bit frames), receive only.
+    - io-homecontrol: clear-header fields of the frames.
+    - Davis Vantage Pro2 / Vue ISS weather stations.
+    - Radiosonde CF-06-AH: the frame is decoded with its position and readings.
+    - AMSS: the AM signalling data on AM broadcasts, with the service ID and label shown on the AM line.
+    - V2X (802.11p and C-V2X): SPATEM (signal phase and timing) and MAPEM (intersection map), beside CAM and DENM. IVIM, CPM and VAM are decoded in part (see Known limits).
+    - Horus Binary v3: receive of the v3 telemetry frames.
+    New features
+    - Audio to a second device: send any mode's audio to a second output device.
+    - Signal check: one card under the mode row gives a verdict on the signal. Check signal is also in the Analyse menu. It replaces the reception doctor and the checkup window.
+    - Scan and Hunt: see the next section.
+    - General screen: band buttons (24 broadcast bands and 15 shortwave bands, 120 m to 10 m), tuning keys (/, L, B), a Scan bar, A and B frequency slots with recall and swap, a bookmark star in the top bar and a bookmarks list in the sidebar. You can listen to a memory from its row menu. The RIT offset shows beside Centre, and the waterfall readout names a nearby memory or known frequency.
+    - Start and switch without a stop: switch between General and a decoder without stopping the radio. OnAir can start as a receiver, with Open in and General on the FM band.
+    - FM stereo and RDS in WFM. Stereo needs an input of at least 500 kHz; below that the audio is mono.
+    - Web share: the browser player has a demodulator bar with bandwidth presets, the passband edges can be dragged on the spectrum, and a buffering badge shows while the stream fills. The listing is opt-in. The shared span always applies to visitors. Visitors cannot start or stop the radio.
+    - Nix binary cache: release builds of the Nix package push to a Cachix binary cache. It works once that cache is set up (docs/NIXOS.md).
+    - Save CSV or JSON on more mode result tables, and KML or GPX where a result has positions. This covers satellite results, Aero, Iridium, VDL4, Z-Wave, LoRa, LR-FHSS, Sigfox, Sidewalk, BLE, ESP-NOW, NFC tags, DPMR and UMTS, among others.
+    - Mouse and spectrum: the mouse wheel works on the spectrum Zoom, Max and Min bars. The RX, TX, Ham and Scan buttons have a size setting.
+    - Accessibility: screen reader support turns on when a screen reader runs.
+    Scan and Hunt
+    - Scan view: a Sweep tab and a Hunt tab, beside RX, TX and Ham. A segmented bar switches the view. The Hunt spectrum uses one floor-relative scale, and each range keeps its own sweep trace.
+    - Hunt proofs: a signal is listed only after its proof passes. Proofs exist for ACARS, VDL2, HFDL, LoRa and Meshtastic (by dechirping), Bluetooth LE, ADS-B, FLEX, TETRA, dPMR, M17, YSF, D-STAR, APRS and AIS.
+    - Hand-off: a catch goes to its decoder. With two radios, one sweeps while the main receiver plays the catch. Pre-roll is kept in the decoder.
+    - Found list and catch card: the Hunt tab keeps the found list and a card for the selected catch. Proven hits can be logged and recorded.
+    - Learning: a learned spur database, a comb detector, and auto lockout with ageing and a recheck. Each band has a noise guard. Unknown candidates are named only from repeated hits.
+    - Tabs: Channels (listening set and mix rules), Radios (role picker and Auto roles), Lists (tag lists, band ranges, lockouts, a priority channel), Log (search, mode filter, sort, frequency history) and alert rules that notify, play a sound or call a webhook. The hit log is a file with CSV export and rotation.
+    - Fast sweep on more radios: RTL-SDR scan mode, HackRF linear sweep in 20 MHz steps, RX-888 HF direct sampling (the HF band in one capture), bladeRF quick retune, and an SDRplay scan mode with a short settle.
+    - Airband auto scanner: a blacklist, filled from carriers that were seen, and a gain profile for AM bursts.
+    Per-mode improvements
+    - Analogue TV: a weak-signal FM sound PLL, a sound noise gate and click suppressor, adaptive sound IF bandwidth, and a sound gate that follows the level above a noise floor. The colour lock uses the field average. The NTSC comb adapts to the picture; the two-line PAL comb is there but off by default. A 3-D comb for still pictures is opt-in. Motion-compensated luma denoise and motion-adaptive deinterlace help weak pictures. An IIR echo canceller removes ghosts, and the sharpening follows the noise. BTSC, NICAM and A2 run only on the systems that carry them.
+    - SSTV: Robot 8, 12, 24 and 36 black-and-white modes, a Reduce noise switch, manual Start and Stop, slant and shift adjust, and a mode change that re-decodes the picture. A finished picture no longer restarts from its trailing lines.
+    - WEFAX: Start now and Stop buttons, for a picture without phasing lines.
+    - Voice modes (DMR, NXDN, Fusion, P25 phases 1 and 2): concealment on uncorrectable vocoder frames. The decoder repeats the last frame once, then mutes.
+    - P25: a demodulator choice, Auto, C4FM or Simulcast (LSM). The simulcast demodulator has an 11-tap LMS equaliser trained on the frame sync.
+    - DMR: a soft-decision slot type where the hard decode fails, an adaptive channel filter that follows the carrier offset, a trunked system view for Capacity Plus, Linked Capacity Plus, Connect Plus and Capacity Max, and the MBC and USBD fields.
+    - Fusion: soft-decision Viterbi decoding for the FICH and DCH.
+    - NXDN: learns the RAN and drops frames from another RAN. The emergency flag shows.
+    - GNSS: a NeQuick-G ionosphere model, NMEA GSV from the tracked sky, a GSA sentence, fractional early-late spacing for the code loop, and less weight for satellites whose C/N0 or residuals degrade. The fix card shows CEP50, 2DRMS and protection levels.
+    - Radar: the seven radar modes sit in their own RADAR group. X40 has a radar pulse analyser (PRI histogram, stagger spacings, beamwidth), GRAVES echo and Doppler plots, a side-lobe share plot, a MER constellation, a UVB-76 alert, SSB and occupied-bandwidth limits with PASS and FAIL, a custom ENR for the noise figure meter, and the frequency meter's reading as ppm correction. CODAR has great-circle geometry and a heard timeline. The Moon echo panel shows azimuth, elevation, rise and set, and echo Doppler.
+    - ADS-B and Mode S: roll, TAS, track rate, QNH, autopilot modes and integrity. An optional learner lists aircraft heard only from radar replies (off by default).
+    - Meshtastic and MeshCore: direct messages decrypt with your own imported node key. Other direct messages show their visible fields. A compact DM view shows threads and details. Environment sensors, MapReport and NodeInfo fields, reactions, return routes and the full neighbour list are shown. MeshCore adds discover, trace hops, advert features, multipart and raw payloads.
+    - Cell (LTE and UMTS): SIB1, SIB2, SIB4, SIB6, SIB7, SIB13 and SIB14 are decoded, including access barring on the tower.
+    - GSM-R: CBQ, reselection offsets, the SI2ter neighbour list, and SI3 access flags.
+    - TV and DVB: all DVB-T2 cells, the next title of other-transport EIT, PMT conditional access systems and software update signalling, a 7-day guide window in the recorder, and a DVB-C cable raster scan planner with a channel list that saves and loads.
+    - DAB: FM announcement and FIC re-direction data, with one warning line per panel.
+    - DRM: an optional xHE-AAC decoder (libxaac), loaded at run time.
+    - Pager: a FLEX hex view, and a Hebrew (Israel) POCSAG character set with right-to-left display.
+    - TETRA: SDS text in 7-bit and UCS-2 coding, D-RELEASE cause, D-ALERT and D-CALL-PROCEEDING.
+    - DMR and other ISM: a name for each CSBK opcode, and response packet classes.
+    - Mobile and sensors: Wireless M-Bus meter reading trends, ANT+ export as a TCX file, Wi-Fi scan logs with Wigle CSV export at the best-signal position, Zigbee and Thread frames saved as PCAP, and the Matter message header over Thread.
+    - APRS: named, scaled telemetry per station, Mic-E status, weather luminosity, snow and rain, and a trend series.
+    - Other receive and map modes: NDB station list import with heard beacons on a map; DGPS band scan with station list and CSV; GOES DCS platform names from a CSV; Crossfire link trend; PilotAware P3i proximity alert; propagation opening detector; a time-of-day occupancy heat map; KLW railway brake pressure trend; satcom hour-of-day activity; VLF MSK on, off and bit-rate alerts; KAIT pictures saved as PNG; CW keying quality trend; a CW zero-beat button; and a frequency-meter ppm correction.
+    Changes
+    - Interface: menus are split into Receive, Decode, Analyse and Advanced, with specialist tools under More tools. The mode header shows four fields and the rest on hover. Long help paragraphs are short labels with a (?) tooltip. Each panel shows one warning line, by priority.
+    - Removed: the reception doctor window, the checkup window, the concepts glossary, the RF fingerprint window, the experimental Scanner view, the margin Optimise buttons, and four menu helpers. Help keeps a Moved note for each removed item.
+    - Translations: all 13 interface languages gained thousands of new strings, so far fewer English words show in a translated interface.
+    - Performance: DTMB reuses its per-frame buffers in the LLR path. ATV runs only the sound systems that the signal carries.
+    - Hardware: the Airspy HF+ accepts the firmware 6.0 rates up to 1475 ksps. The Lime scan mode recalibrates only across the LNA crossover. The SDRplay scan hop sends only the frequency.
+    Fixes
+    - Hunt: the learned stage-1 threshold is off (see Known limits). Hunt reads learned spurs under the lock. A new trace point starts at its hop's noise level. BLE proof is a matched filter over the access address.
+    - ATSC 3.0: retired demuxer threads are joined before a service change returns (the oldest past two are joined).
+    - X40: SSR pulses need 18 dB over the floor, so noise groups no longer read as modes at 2 Msps. SSR P2 is paired at 2 Msps.
+    - Mode S: replies create no aircraft unless the address was heard cleanly. The learner ignores damage-shaped replies and needs replies at least 1 s apart.
+    - P25: the LSM matched-filter trim is clamped to the buffer.
+    - TETRA: the default channel width follows the 12.5 kHz standard.
+    - Horus: v3 strings and the time of day 86400 are accepted.
+    - Pluto USB note: shown only for a Pluto (#713). Separate RX2 gain for a Pluto with both inputs (#398).
+    - Perseus: the attenuator is a 0, 10, 20 or 30 dB setting, and Auto gain no longer moves it (#662).
+    - SDRplay: a plugged-in RSP that is not listed says why (#681).
+    - Shortwave RTTY: Auto keeps the narrow decoder's analysis on (#506).
+    - Mode Builder: modes play their own test signal (#666).
+    - Airband: a blacklist for the auto scanner, filled from seen carriers (#587).
+    - HDR2 and higher: these programmes play in Whole span.
+    Licence notice
+    OnAir's own code carries one attribution term under GPL section 7(b) (see ADDITIONAL-TERMS.md): keep the notices and the line "Based on OnAir by Kristijonas Adomaitis - https://on-air.dev" in a program built from it.
+    Known limits
+    Please read these before relying on a new feature.
+    - Hunt learned thresholds: the learned per-frequency threshold in stage 1 is off in 4.9, because it held back steady real signals. Learned spurs, comb lines and lockouts still work.
+    - P25 Adaptive Channel: re-centring on the carrier offset is an option, off by default. The silent Auto demodulator search is on.
+    - ADS-B Mode S learner: aircraft that are heard only from radar replies are an option, off by default.
+    - PAL comb: the two-line PAL comb filter for analogue TV is off by default. The 3-D comb is opt-in.
+    - Digital voice codecs are installed by you, as before. See docs/CODECS.md.
+    - Encrypted voice decodes only with keys that you import.
+    - MUSE picture and sound are tested on OnAir's test signals, not on a real broadcast capture.
+    - V2X: IVIM, CPM and VAM decode part of each message. Signs, speed limits and perceived objects are not decoded.
+    - Hebrew POCSAG: the character order follows the ISO 8859-8 table. It has not been checked against a real pager sample.
+    - Nix cache: the Cachix cache works once it is set up.
+- Locale: en-GB
+  Key: ReleaseNotesUrl
+  Value: https://github.com/adswill/OnAir/releases/tag/v4.9
+ReleaseTime: 2026-12-01T03:47:43.0000000Z
