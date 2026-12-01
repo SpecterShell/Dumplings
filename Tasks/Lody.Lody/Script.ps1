@@ -21,17 +21,25 @@ switch -Regex ($this.Check()) {
     }
 
     try {
-      $ReleaseNotesDocument = Invoke-WebRequest -Uri 'https://lody.ai/changelog' | ConvertFrom-Html
-      $ReleaseNotesNode = $ReleaseNotesDocument.SelectSingleNode("//*[contains(@class, 'cl-release') and contains(.//*[contains(@class, 'cl-version')], '$($this.CurrentState.Version)')]")
-      if ($ReleaseNotesNode) {
+      # The changelog page lags the release feed; the feed carries the changelog text for both languages.
+      $ReleaseNotesLocales = $Object1.vendor.lodyChangelog.locales
+      if (-not [string]::IsNullOrWhiteSpace($ReleaseNotesLocales.en)) {
         # ReleaseNotes (en-US)
         $this.CurrentState.Locale += [ordered]@{
           Locale = 'en-US'
           Key    = 'ReleaseNotes'
-          Value  = $ReleaseNotesNode.SelectSingleNode('.//*[contains(@class, "cl-prose")]') | Get-TextContent | Format-Text
+          Value  = [string]$ReleaseNotesLocales.en
         }
       } else {
         $this.Log("No ReleaseNotes (en-US) for version $($this.CurrentState.Version)", 'Warning')
+      }
+      if (-not [string]::IsNullOrWhiteSpace($ReleaseNotesLocales.zh_CN)) {
+        # ReleaseNotes (zh-CN)
+        $this.CurrentState.Locale += [ordered]@{
+          Locale = 'zh-CN'
+          Key    = 'ReleaseNotes'
+          Value  = [string]$ReleaseNotesLocales.zh_CN
+        }
       }
     } catch {
       $_ | Out-Host
