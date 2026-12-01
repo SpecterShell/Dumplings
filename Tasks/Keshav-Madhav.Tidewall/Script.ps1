@@ -3,21 +3,16 @@ $Object1 = Invoke-GitHubApi -Uri 'https://api.github.com/repos/Keshav-Madhav/tid
 # Version
 $this.CurrentState.Version = $Object1.tag_name -replace '^v'
 
-# Velopack cross-packs a Setup.exe per Windows RID. The same release also carries the full and delta
-# .nupkg payloads, per-version patch archives, the macOS disk image and the update feeds, so the name
-# prefix and the .exe extension are tested as separate predicates.
-$Asset = $Object1.assets.Where({ $_.name.StartsWith('Tidewall-win-x64-Setup') -and $_.name.EndsWith('.exe') }, 'First')[0]
+# Installer
 $this.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'exe'
-  InstallerUrl  = $Asset.browser_download_url | ConvertTo-UnescapedUri
+  InstallerUrl  = $Object1.assets.Where({ $_.name.EndsWith('.exe') -and $_.name.Contains('x64') -and $_.name -match 'win' -and $_.name -match 'Setup' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
 }
-
-$Asset = $Object1.assets.Where({ $_.name.StartsWith('Tidewall-win-arm64-Setup') -and $_.name.EndsWith('.exe') }, 'First')[0]
 $this.CurrentState.Installer += [ordered]@{
   Architecture  = 'arm64'
   InstallerType = 'exe'
-  InstallerUrl  = $Asset.browser_download_url | ConvertTo-UnescapedUri
+  InstallerUrl  = $Object1.assets.Where({ $_.name.EndsWith('.exe') -and $_.name.Contains('arm64') -and $_.name -match 'win' -and $_.name -match 'Setup' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
 }
 
 switch -Regex ($this.Check()) {
@@ -25,17 +20,9 @@ switch -Regex ($this.Check()) {
     try {
       # ReleaseTime
       $this.CurrentState.ReleaseTime = $Object1.published_at.ToUniversalTime()
-    } catch {
-      $_ | Out-Host
-      $this.Log($_, 'Warning')
-    }
 
-    try {
       if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
         $ReleaseNotesHtml = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-        # The body is split per platform. Only the Windows section describes this installer, so any
-        # other platform heading starts a skip that runs until a heading of the same or a shallower
-        # level appears.
         $Skip = $false
         $SkippedHeadingLevel = 0
         $ReleaseNotesNodes = for ($Node = $ReleaseNotesHtml.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
@@ -46,7 +33,7 @@ switch -Regex ($this.Check()) {
               if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
             }
           }
-          if (-not $Skip -and $Node.Name -ne '#text') { $Node }
+          if (-not $Skip) { $Node }
         }
 
         # ReleaseNotes (en-US)
@@ -58,12 +45,7 @@ switch -Regex ($this.Check()) {
       } else {
         $this.Log("No ReleaseNotes (en-US) for version $($this.CurrentState.Version)", 'Warning')
       }
-    } catch {
-      $_ | Out-Host
-      $this.Log($_, 'Warning')
-    }
 
-    try {
       # ReleaseNotesUrl (en-US)
       $this.CurrentState.Locale += [ordered]@{
         Locale = 'en-US'

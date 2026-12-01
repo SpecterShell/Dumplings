@@ -15,6 +15,10 @@ switch -Regex ($this.Check()) {
     try {
       # ReleaseTime
       $this.CurrentState.ReleaseTime = $Object1.published_at.ToUniversalTime()
+
+      if ([string]::IsNullOrWhiteSpace($Object1.body)) {
+        $this.Log("No GitHub release body for version $($this.CurrentState.Version)", 'Warning')
+      }
     } catch {
       $_ | Out-Host
       $this.Log($_, 'Warning')

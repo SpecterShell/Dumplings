@@ -1,14 +1,13 @@
 $Object1 = Invoke-GitHubApi -Uri 'https://api.github.com/repos/w01fb0ss/PiBot/releases/latest'
 
 # Version
-$this.CurrentState.Version = $Version = $Object1.tag_name -replace '^v'
+$this.CurrentState.Version = $Object1.tag_name -replace '^v'
 
-# electron-builder NSIS. The release also ships the PiBot-Runner component and the macOS, Linux and
-# Android artifacts; only the desktop app installer belongs to this package.
+# Installer
 $this.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'nullsoft'
-  InstallerUrl  = $Object1.assets.Where({ $_.name -eq "PiBot-${Version}-win-x64.exe" }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
+  InstallerUrl  = $Object1.assets.Where({ $_.name.EndsWith('.exe') -and $_.name.Contains('x64') -and $_.name -match 'PiBot' -and $_.name -notmatch 'Runner' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
 }
 
 switch -Regex ($this.Check()) {
@@ -16,36 +15,44 @@ switch -Regex ($this.Check()) {
     try {
       # ReleaseTime
       $this.CurrentState.ReleaseTime = $Object1.published_at.ToUniversalTime()
-    } catch {
-      $_ | Out-Host
-      $this.Log($_, 'Warning')
-    }
 
-    try {
-      $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-      # The body is bilingual: an English lead paragraph, its Chinese counterpart, a download table
-      # and then the two change lists. 更新内容 starts the Chinese one, so the English walk ends there
-      # and the Chinese walk starts there.
-      $ZhHeading = $ReleaseNotesObject.SelectSingleNode("./h2[contains(., '更新内容')]")
-      $ZhIntro = $ReleaseNotesObject.SelectNodes('./p').Where({ $_.InnerText -match "[${CJK}]" }, 'First')[0]
-      $Skip = $false
-      $SkippedHeadingLevel = 0
-      $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node -and $Node -ne $ZhHeading; $Node = $Node.NextSibling) {
-        if ($Node.Name -match '^h([1-6])$') {
-          $HeadingLevel = [int]$Matches[1]
-          if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-            $Skip = $Node.InnerText -match '^\s*(Download|Downloads|Checksum|Hash|SHA-256)'
-            if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
+      if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
+        $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+        $ZhHeading = $ReleaseNotesObject.SelectSingleNode('./h2[normalize-space(.)="中文" or normalize-space(.)="更新内容"]')
+        $EnHeading = $ReleaseNotesObject.SelectSingleNode('./h2[normalize-space(.)="English"]')
+
+        if ($ZhHeading) {
+          $ZhNodes = for ($Node = $ZhHeading.NextSibling; $Node -and $Node.Name -notmatch '^h[12]$'; $Node = $Node.NextSibling) { $Node }
+          # ReleaseNotes (zh-CN)
+          $this.CurrentState.Locale += [ordered]@{
+            Locale = 'zh-CN'
+            Key    = 'ReleaseNotes'
+            Value  = $ZhNodes | Get-TextContent | Format-Text
           }
+        } else {
+          $this.Log("No ReleaseNotes (zh-CN) for version $($this.CurrentState.Version)", 'Warning')
         }
-        if (-not $Skip -and $Node.Name -ne '#text' -and $Node -ne $ZhIntro) { $Node }
-      }
 
-      # ReleaseNotes (en-US)
-      $this.CurrentState.Locale += [ordered]@{
-        Locale = 'en-US'
-        Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+        if ($EnHeading) {
+          $EnNodes = for ($Node = $EnHeading.NextSibling; $Node -and $Node.Name -notmatch '^h[12]$'; $Node = $Node.NextSibling) { $Node }
+        } elseif ($ZhHeading) {
+          $EnNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node -and $Node -ne $ZhHeading; $Node = $Node.NextSibling) { $Node }
+        } else {
+          $EnNodes = @($ReleaseNotesObject.ChildNodes | Where-Object { $_.Name -ne '#text' })
+        }
+
+        if ($EnHeading) {
+          # ReleaseNotes (en-US)
+          $this.CurrentState.Locale += [ordered]@{
+            Locale = 'en-US'
+            Key    = 'ReleaseNotes'
+            Value  = $EnNodes | Get-TextContent | Format-Text
+          }
+        } else {
+          $this.Log("No ReleaseNotes (en-US) for version $($this.CurrentState.Version)", 'Warning')
+        }
+      } else {
+        $this.Log("No ReleaseNotes for version $($this.CurrentState.Version)", 'Warning')
       }
 
       # ReleaseNotesUrl (en-US)
@@ -54,14 +61,11 @@ switch -Regex ($this.Check()) {
         Key    = 'ReleaseNotesUrl'
         Value  = $Object1.html_url
       }
-
-      $ReleaseNotesCNNodes = @($ZhIntro, $ZhHeading) + @($ZhHeading.SelectNodes('./following-sibling::node()'))
-
-      # ReleaseNotes (zh-CN)
+      # ReleaseNotesUrl (zh-CN)
       $this.CurrentState.Locale += [ordered]@{
         Locale = 'zh-CN'
-        Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesCNNodes | Where-Object { $_.Name -ne '#text' } | Get-TextContent | Format-Text
+        Key    = 'ReleaseNotesUrl'
+        Value  = $Object1.html_url
       }
     } catch {
       $_ | Out-Host

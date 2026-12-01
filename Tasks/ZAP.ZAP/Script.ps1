@@ -1,4 +1,4 @@
-$Object1 = Invoke-GitHubApi -Uri "https://api.github.com/repos/zaproxy/zaproxy/releases/latest"
+$Object1 = Invoke-GitHubApi -Uri 'https://api.github.com/repos/zaproxy/zaproxy/releases/latest'
 
 # Version
 $this.CurrentState.Version = $Object1.tag_name -replace '^v'
@@ -31,9 +31,15 @@ switch -Regex ($this.Check()) {
     }
 
     try {
+      # ReleaseNotesUrl (en-US)
+      $this.CurrentState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotesUrl'
+        Value  = 'https://www.zaproxy.org/docs/desktop/releases/'
+      }
+
       $ReleaseNotesUrl = "https://www.zaproxy.org/docs/desktop/releases/$($this.CurrentState.Version)/"
       $Object2 = Invoke-WebRequest -Uri $ReleaseNotesUrl | ConvertFrom-Html
-
       # ReleaseNotesUrl (en-US)
       $this.CurrentState.Locale += [ordered]@{
         Locale = 'en-US'

@@ -1,30 +1,12 @@
-# Global
 $Object1 = Invoke-WebRequest -Uri 'https://www.seafile.com/en/download/'
-# China
-# $Object2 = Invoke-WebRequest -Uri 'https://www.seafile.com/download/'
 
 # Installer
 $this.CurrentState.Installer += [ordered]@{
-  # InstallerLocale = 'en-US'
-  InstallerUrl    = $InstallerUrl = [regex]::Match($Object1.Content, 'data-download-url="([^"]*seafile-\d+(?:\.\d+)+-en+\.msi)"').Groups[1].Value
+  InstallerUrl = [regex]::Match($Object1.Content, 'data-download-url="([^"]*seafile-\d+(?:\.\d+)+-en+\.msi)"').Groups[1].Value
 }
-if ([string]::IsNullOrWhiteSpace($InstallerUrl)) { throw 'Installer URL not found in page scripts' }
-$Version = [regex]::Match($InstallerUrl, '(\d+(\.\d+)+)').Groups[1].Value
-
-# $this.CurrentState.Installer += [ordered]@{
-#   InstallerLocale = 'zh-CN'
-#   InstallerUrl    = $InstallerUrlCN = $Object2.Links.Where({ try { $_.href -match 'seafile-\d+(?:\.\d+)+\.msi$' } catch {} }, 'First')[0].href
-# }
-# $VersionCN = [regex]::Match($InstallerUrlCN, '(\d+(\.\d+)+)').Groups[1].Value
-
-# if ($Version -ne $VersionCN) {
-#   $this.Log("Global version: ${Version}")
-#   $this.Log("China version: ${VersionCN}")
-#   throw 'Inconsistent versions detected'
-# }
 
 # Version
-$this.CurrentState.Version = $Version
+$this.CurrentState.Version = [regex]::Match($this.CurrentState.Installer[0].InstallerUrl, '(\d+(\.\d+)+)').Groups[1].Value
 
 switch -Regex ($this.Check()) {
   'New|Changed|Updated' {

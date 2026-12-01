@@ -19,8 +19,7 @@ switch -Regex ($this.Check()) {
       if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
         $Skip = $false
         $SkippedHeadingLevel = 0
-        $ReleaseNotesNodes = [System.Collections.Generic.List[object]]::new()
-        foreach ($Node in ($Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak').ChildNodes) {
+        $ReleaseNotesNodes = foreach ($Node in ($Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak').ChildNodes) {
           if ($Node.Name -eq '#text' -and [string]::IsNullOrWhiteSpace($Node.InnerText)) { continue }
           if ($Node.Name -match '^h([1-6])$') {
             $HeadingLevel = [int]$Matches[1]
@@ -29,7 +28,7 @@ switch -Regex ($this.Check()) {
               if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
             }
           }
-          if (-not $Skip) { $ReleaseNotesNodes.Add($Node) }
+          if (-not $Skip) { $Node }
         }
 
         # ReleaseNotes (en-US)

@@ -46,10 +46,9 @@ switch -Regex ($this.Check()) {
         # The release body is Chinese only, and its trailing sections describe packaging,
         # distribution limits, and CI gate counts rather than product changes.
         $ReleaseNotesObject = $Object2.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-        $ReleaseNotesNodes = [System.Collections.Generic.List[object]]::new()
         $Skip = $false
         $SkippedHeadingLevel = 0
-        foreach ($Node in $ReleaseNotesObject.ChildNodes) {
+        $ReleaseNotesNodes = foreach ($Node in $ReleaseNotesObject.ChildNodes) {
           if ($Node.Name -match '^h([1-6])$') {
             $HeadingLevel = [int]$Matches[1]
             if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
@@ -57,8 +56,7 @@ switch -Regex ($this.Check()) {
               if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
             }
           }
-          if ($Skip -or $Node.Name -eq 'h1') { continue }
-          $ReleaseNotesNodes.Add($Node)
+          if (-not $Skip) { $Node }
         }
 
         # ReleaseNotes (zh-CN)

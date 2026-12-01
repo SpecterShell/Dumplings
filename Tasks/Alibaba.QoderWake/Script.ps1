@@ -7,7 +7,6 @@ $this.CurrentState.Version = $Object1.latest
 $this.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'inno'
-  Scope         = 'machine'
   InstallerUrl  = $Object1.installers.Where({ $_.os -eq 'windows' -and $_.arch -eq 'amd64' }, 'First')[0].url
 }
 

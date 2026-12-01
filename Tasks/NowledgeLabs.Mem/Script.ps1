@@ -18,10 +18,7 @@ switch -Regex ($this.Check()) {
 
       if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
         $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-        # The body opens with an h1 release title; the rest is the changelog.
-        $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
-          if ($Node.Name -ne 'h1') { $Node }
-        }
+        $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node -and $Node.Name -ne 'h1'; $Node = $Node.NextSibling) { $Node }
 
         # ReleaseNotes (en-US)
         $this.CurrentState.Locale += [ordered]@{

@@ -31,11 +31,10 @@ switch -Regex ($this.Check()) {
       $Object2 = Invoke-RestMethod -Uri 'https://claude.com/docs/claude-science/changelog.md' | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis'
       $ReleaseNotesTitleNode = $Object2.SelectNodes('//p/strong') | Where-Object -FilterScript { $_.InnerText.Trim() -eq $this.CurrentState.Version } | Select-Object -First 1
       if ($ReleaseNotesTitleNode) {
-        $ReleaseNotesNodes = [System.Collections.Generic.List[object]]::new()
-        for ($Node = $ReleaseNotesTitleNode.ParentNode.NextSibling; $Node; $Node = $Node.NextSibling) {
+        $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.ParentNode.NextSibling; $Node; $Node = $Node.NextSibling) {
           if ($Node.Name -eq 'p' -and $Node.SelectSingleNode('./strong') -and $Node.SelectSingleNode('./strong').InnerText -match '^\d+\.\d+\.\d+$') { break }
           if ($Node.Name -eq 'p' -and $Node.InnerText -match '^\s*[A-Z][a-z]+ \d{1,2}, \d{4}\s*$') { continue }
-          $ReleaseNotesNodes.Add($Node)
+          $Node
         }
 
         # ReleaseNotes (en-US)

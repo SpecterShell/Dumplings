@@ -1,6 +1,3 @@
-# The electron-updater feed is the only official source that names the version and the matching
-# asset together. The marketing redirect https://capy.ai/download/windows always serves the newest
-# build, so the manifest keeps the versioned asset URL the feed resolves to.
 $Prefix = 'https://downloads.capy.ai/stable/'
 
 $Object1 = Invoke-RestMethod -Uri "${Prefix}latest.yml" | ConvertFrom-ElectronBuilderUpdateFeed
@@ -26,23 +23,31 @@ switch -Regex ($this.Check()) {
     }
 
     try {
-      # ReleaseNotes (en-US)
-      $ReleaseNotesPage = "https://capy.ai/changelog/$($this.CurrentState.Version)"
-      $ReleaseNotesDocument = Invoke-WebRequest -Uri $ReleaseNotesPage | ConvertFrom-Html
-      $ReleaseNotesNode = $ReleaseNotesDocument.SelectSingleNode('(//article/div)[last()]')
-      $ReleaseNotesNodes = for ($Node = $ReleaseNotesNode.FirstChild; $Node -and $Node.Name -ne 'h2'; $Node = $Node.NextSibling) { $Node }
-
+      # ReleaseNotesUrl (en-US)
       $this.CurrentState.Locale += [ordered]@{
         Locale = 'en-US'
-        Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+        Key    = 'ReleaseNotesUrl'
+        Value  = 'https://capy.ai/changelog'
       }
+
+      $ReleaseNotesPage = "https://capy.ai/changelog/$($this.CurrentState.Version)"
+      $ReleaseNotesDocument = Invoke-WebRequest -Uri $ReleaseNotesPage | ConvertFrom-Html
 
       # ReleaseNotesUrl (en-US)
       $this.CurrentState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotesUrl'
         Value  = $ReleaseNotesPage
+      }
+
+      $ReleaseNotesNode = $ReleaseNotesDocument.SelectSingleNode('(//article/div)[last()]')
+      $ReleaseNotesNodes = for ($Node = $ReleaseNotesNode.FirstChild; $Node -and $Node.Name -ne 'h2'; $Node = $Node.NextSibling) { $Node }
+
+      # ReleaseNotes (en-US)
+      $this.CurrentState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotes'
+        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
       }
     } catch {
       $_ | Out-Host

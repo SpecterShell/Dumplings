@@ -25,20 +25,16 @@ switch -Regex ($this.Check()) {
   'New|Changed|Updated' {
     try {
       # ReleaseNotes (en-US)
-      if (-not [string]::IsNullOrWhiteSpace($Object1.data.release.'en-US')) {
-        $this.CurrentState.Locale += [ordered]@{
-          Locale = 'en-US'
-          Key    = 'ReleaseNotes'
-          Value  = $Object1.data.release.'en-US' | Format-Text
-        }
+      $this.CurrentState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotes'
+        Value  = $Object1.data.release.'en-US' | Format-Text
       }
       # ReleaseNotes (zh-CN)
-      if (-not [string]::IsNullOrWhiteSpace($Object1.data.release.'zh-CN')) {
-        $this.CurrentState.Locale += [ordered]@{
-          Locale = 'zh-CN'
-          Key    = 'ReleaseNotes'
-          Value  = $Object1.data.release.'zh-CN' | Format-Text
-        }
+      $this.CurrentState.Locale += [ordered]@{
+        Locale = 'zh-CN'
+        Key    = 'ReleaseNotes'
+        Value  = $Object1.data.release.'zh-CN' | Format-Text
       }
     } catch {
       $_ | Out-Host

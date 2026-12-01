@@ -22,18 +22,8 @@ switch -Regex ($this.Check()) {
     try {
       # ReleaseTime
       $this.CurrentState.ReleaseTime = $Object1.published_at.ToUniversalTime()
-    } catch {
-      $_ | Out-Host
-      $this.Log($_, 'Warning')
-    }
 
-    try {
-      if ([string]::IsNullOrWhiteSpace($Object1.body)) {
-        $this.Log("No ReleaseNotes (en-US) for version $($this.CurrentState.Version)", 'Warning')
-      } else {
-        # The git-cliff body ends with a "View changes on GitHub" heading whose only content is
-        # the auto-generated compare link, so drop that section together with any download or
-        # checksum material before extracting the plain-text changes.
+      if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
         $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
         $Skip = $false
         $SkippedHeadingLevel = 0
@@ -45,22 +35,17 @@ switch -Regex ($this.Check()) {
               if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
             }
           }
-          if ($Skip) { continue }
-          $Text = $Node.InnerText
-          if ($Text -match '^\s*Full Changelog\s*:' -or $Text -match 'View changes on GitHub' -or $Text -match '^\s*https?://') { continue }
-          $Node
+          if ($Node.InnerText -match 'View changes on GitHub') { continue }
+          if (-not $Skip) { $Node }
         }
-        $ReleaseNotes = $ReleaseNotesNodes | Get-TextContent | Format-Text
-        if ([string]::IsNullOrWhiteSpace($ReleaseNotes)) {
-          $this.Log("No ReleaseNotes (en-US) for version $($this.CurrentState.Version)", 'Warning')
-        } else {
-          # ReleaseNotes (en-US)
-          $this.CurrentState.Locale += [ordered]@{
-            Locale = 'en-US'
-            Key    = 'ReleaseNotes'
-            Value  = $ReleaseNotes
-          }
+        # ReleaseNotes (en-US)
+        $this.CurrentState.Locale += [ordered]@{
+          Locale = 'en-US'
+          Key    = 'ReleaseNotes'
+          Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
         }
+      } else {
+        $this.Log("No ReleaseNotes (en-US) for version $($this.CurrentState.Version)", 'Warning')
       }
 
       # ReleaseNotesUrl (en-US)

@@ -1,9 +1,7 @@
-# The newest stable release can ship assets for one platform only, e.g. v1.13.11 carries macOS archives alone,
-# so walk the stable releases and keep those that publish Windows setup installers for both architectures.
 $Object1 = Invoke-GitHubApi -Uri 'https://api.github.com/repos/iebb/mithka/releases?per_page=100'
 $WindowsReleases = foreach ($Release in $Object1) {
-  $X64Asset = $Release.assets.Where({ $_.name.EndsWith('.exe') -and $_.name.Contains('windows') -and $_.name.Contains('x64') -and $_.name -match 'setup' }, 'First')
-  $Arm64Asset = $Release.assets.Where({ $_.name.EndsWith('.exe') -and $_.name.Contains('windows') -and $_.name.Contains('arm64') -and $_.name -match 'setup' }, 'First')
+  $X64Asset = $Release.assets.Where({ $_.name.EndsWith('.exe') -and $_.name.Contains('x64') -and $_.name -match 'windows' -and $_.name -match 'setup' }, 'First')
+  $Arm64Asset = $Release.assets.Where({ $_.name.EndsWith('.exe') -and $_.name.Contains('arm64') -and $_.name -match 'windows' -and $_.name -match 'setup' }, 'First')
   if (-not $Release.draft -and -not $Release.prerelease -and $X64Asset -and $Arm64Asset) {
     [pscustomobject]@{
       Release    = $Release
@@ -12,9 +10,6 @@ $WindowsReleases = foreach ($Release in $Object1) {
       Version    = $Release.tag_name -replace '^v'
     }
   }
-}
-if (-not $WindowsReleases) {
-  throw 'No Windows installer was found in the stable releases of iebb/mithka.'
 }
 
 $Object2 = $WindowsReleases | Sort-Object -Property { [ChunkVersion]$_.Version } -Bottom 1
@@ -40,32 +35,35 @@ switch -Regex ($this.Check()) {
       # ReleaseTime
       $this.CurrentState.ReleaseTime = $Object2.Release.published_at.ToUniversalTime()
 
-      # The release body writes every paragraph in English first and in Simplified Chinese afterwards,
-      # then appends a source commit trailer that is not a product change.
-      $Paragraphs = @($Object2.Release.body -split '\r?\n\r?\n' | ForEach-Object { $_.Trim() } | Where-Object { $_ -and $_ -notmatch '^Source:' })
-      $EnglishReleaseNotes = $Paragraphs.Where({ $_ -notmatch '[\u4e00-\u9fff]' }) -join "`n`n"
-      $ChineseReleaseNotes = $Paragraphs.Where({ $_ -match '[\u4e00-\u9fff]' }) -join "`n`n"
+      if (-not [string]::IsNullOrWhiteSpace($Object2.Release.body)) {
+        $ReleaseNotesObject = $Object2.Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+        $ReleaseNotesNodes = @($ReleaseNotesObject.ChildNodes | Where-Object { $_.Name -ne '#text' -and $_.InnerText -notmatch '^\s*Source:' })
+        $EnglishReleaseNotesNodes = $ReleaseNotesNodes | Where-Object { $_.InnerText -notmatch '[\u4e00-\u9fff]' }
+        $ChineseReleaseNotesNodes = $ReleaseNotesNodes | Where-Object { $_.InnerText -match '[\u4e00-\u9fff]' }
 
-      if ($EnglishReleaseNotes) {
-        # ReleaseNotes (en-US)
-        $this.CurrentState.Locale += [ordered]@{
-          Locale = 'en-US'
-          Key    = 'ReleaseNotes'
-          Value  = $EnglishReleaseNotes | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+        if ($EnglishReleaseNotesNodes) {
+          # ReleaseNotes (en-US)
+          $this.CurrentState.Locale += [ordered]@{
+            Locale = 'en-US'
+            Key    = 'ReleaseNotes'
+            Value  = $EnglishReleaseNotesNodes | Get-TextContent | Format-Text
+          }
+        } else {
+          $this.Log("No ReleaseNotes (en-US) for version $($this.CurrentState.Version)", 'Warning')
+        }
+
+        if ($ChineseReleaseNotesNodes) {
+          # ReleaseNotes (zh-CN)
+          $this.CurrentState.Locale += [ordered]@{
+            Locale = 'zh-CN'
+            Key    = 'ReleaseNotes'
+            Value  = $ChineseReleaseNotesNodes | Get-TextContent | Format-Text
+          }
+        } else {
+          $this.Log("No ReleaseNotes (zh-CN) for version $($this.CurrentState.Version)", 'Warning')
         }
       } else {
-        $this.Log("No ReleaseNotes (en-US) for version $($this.CurrentState.Version)", 'Warning')
-      }
-
-      if ($ChineseReleaseNotes) {
-        # ReleaseNotes (zh-CN)
-        $this.CurrentState.Locale += [ordered]@{
-          Locale = 'zh-CN'
-          Key    = 'ReleaseNotes'
-          Value  = $ChineseReleaseNotes | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
-        }
-      } else {
-        $this.Log("No ReleaseNotes (zh-CN) for version $($this.CurrentState.Version)", 'Warning')
+        $this.Log("No ReleaseNotes for version $($this.CurrentState.Version)", 'Warning')
       }
 
       # ReleaseNotesUrl

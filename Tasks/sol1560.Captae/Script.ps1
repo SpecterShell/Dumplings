@@ -7,7 +7,7 @@ $this.CurrentState.Version = $Object1.tag_name -replace '^v'
 $this.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'nullsoft'
-  InstallerUrl  = $Object1.assets.Where({ $_.name -match '^Captae_[0-9.]+_x64-setup\.exe$' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
+  InstallerUrl  = $Object1.assets.Where({ $_.name.EndsWith('.exe') -and $_.name.Contains('x64') -and $_.name -match 'setup' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
 }
 
 switch -Regex ($this.Check()) {
@@ -18,23 +18,37 @@ switch -Regex ($this.Check()) {
 
       if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
         $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-        $Skip = $false
-        $SkippedHeadingLevel = 0
-        $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
-          if ($Node.Name -match '^h([1-6])$') {
-            $HeadingLevel = [int]$Matches[1]
-            if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-              $Skip = $Node.InnerText -match '下载 / Downloads|许可证 / License'
-              if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
+        foreach ($Locale in 'zh-CN', 'en-US') {
+          $Document = $ReleaseNotesObject.CloneNode($true)
+          foreach ($Node in $Document.SelectNodes('./p|./ul/li')) {
+            if (($Node.InnerText -match '[\u4e00-\u9fff]') -ne ($Locale -eq 'zh-CN')) {
+              $Node.Remove()
             }
           }
-          if (-not $Skip -and -not ($Node.Name -eq 'table' -and $Node.InnerText -match 'SHA256|setup\.exe')) { $Node }
-        }
-        # ReleaseNotes (en-US)
-        $this.CurrentState.Locale += [ordered]@{
-          Locale = 'en-US'
-          Key    = 'ReleaseNotes'
-          Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+
+          $Skip = $false
+          $SkippedHeadingLevel = 0
+          $ReleaseNotesNodes = for ($Node = $Document.FirstChild; $Node; $Node = $Node.NextSibling) {
+            if ($Node.Name -match '^h([1-6])$') {
+              $HeadingLevel = [int]$Matches[1]
+              if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
+                $Skip = $Node.InnerText -match '从 .+ 升级 / Upgrading|下载 / Downloads|许可证 / License'
+                if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
+              }
+              $Labels = $Node.InnerText -split ' / ', 2
+              if ($Labels.Count -eq 2) {
+                $Node.InnerHtml = [System.Net.WebUtility]::HtmlEncode($Labels[$Locale -eq 'en-US' ? 1 : 0])
+              }
+            }
+            if (-not $Skip -and -not ($Node.Name -eq 'table' -and $Node.InnerText -match 'SHA256|setup\.exe')) { $Node }
+          }
+
+          # ReleaseNotes ($Locale)
+          $this.CurrentState.Locale += [ordered]@{
+            Locale = $Locale
+            Key    = 'ReleaseNotes'
+            Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+          }
         }
       } else {
         $this.Log("No ReleaseNotes (en-US) for version $($this.CurrentState.Version)", 'Warning')

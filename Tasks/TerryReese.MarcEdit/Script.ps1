@@ -9,7 +9,6 @@ $Object2 = Invoke-WebRequest -Uri 'https://marcedit.reeset.net/downloads'
 # Installer
 $this.CurrentState.Installer += [ordered]@{
   InstallerType          = 'exe'
-  Scope                  = 'user'
   InstallerUrl           = $Object2.Links.Where({ try { $_.href.EndsWith('.exe') -and $_.href.Contains('User_Install') } catch {} }, 'First')[0].href
   AppsAndFeaturesEntries = @(
     [ordered]@{
@@ -23,7 +22,6 @@ $Object3 = Invoke-WebRequest -Uri 'https://marcedit.reeset.net/managing-marcedit
 # Installer
 $this.CurrentState.Installer += [ordered]@{
   InstallerType = 'msi'
-  Scope         = 'machine'
   InstallerUrl  = $Object3.Links.Where({ try { $_.href.EndsWith('.msi') } catch {} }, 'First')[0].href
 }
 

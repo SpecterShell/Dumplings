@@ -31,12 +31,10 @@ switch -Regex ($this.Check()) {
                 $Skip = $Node.InnerText -match '^\s*(下载|Download)\s*$'
                 if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
               }
-              if ($Skip) { continue }
-              $Node
+              if (-not $Skip) { $Node }
               continue
             }
-            if ($Skip) { continue }
-            $Node
+            if (-not $Skip) { $Node }
           }
           # ReleaseNotes (en-US)
           $this.CurrentState.Locale += [ordered]@{
@@ -54,12 +52,10 @@ switch -Regex ($this.Check()) {
                 $Skip = $Node.InnerText -match '^\s*(下载|Download)\s*$'
                 if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
               }
-              if ($Skip) { continue }
-              $Node
+              if (-not $Skip) { $Node }
               continue
             }
-            if ($Skip) { continue }
-            $Node
+            if (-not $Skip) { $Node }
           }
           # ReleaseNotes (zh-CN)
           $this.CurrentState.Locale += [ordered]@{
@@ -70,15 +66,15 @@ switch -Regex ($this.Check()) {
         } else {
           $this.Log("No ReleaseNotes for version $($this.CurrentState.Version)", 'Warning')
         }
-
-        # ReleaseNotesUrl (en-US)
-        $this.CurrentState.Locale += [ordered]@{
-          Locale = 'en-US'
-          Key    = 'ReleaseNotesUrl'
-          Value  = $Object1.html_url
-        }
       } else {
         $this.Log("No ReleaseNotes for version $($this.CurrentState.Version)", 'Warning')
+      }
+
+      # ReleaseNotesUrl (en-US)
+      $this.CurrentState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotesUrl'
+        Value  = $Object1.html_url
       }
     } catch {
       $_ | Out-Host

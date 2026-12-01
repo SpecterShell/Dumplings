@@ -21,7 +21,6 @@ switch -Regex ($this.Check()) {
 
         $ReleaseNotesTitleNode = $ReleaseNotesObject.SelectSingleNode('./h2[contains(., "English")]')
         if ($ReleaseNotesTitleNode) {
-          # Each section opens with an h1 version heading and a link to the other language; neither is part of the notes.
           $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node; $Node = $Node.NextSibling) { $Node }
           $ReleaseNotesNodes = $ReleaseNotesNodes | Where-Object { $_.Name -ne 'h1' -and -not ($_.Name -eq 'p' -and $_.InnerText.Trim() -in @('English', '简体中文')) }
           # ReleaseNotes (en-US)

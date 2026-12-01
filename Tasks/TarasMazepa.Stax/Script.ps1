@@ -3,14 +3,11 @@ $Object1 = Invoke-GitHubApi -Uri 'https://api.github.com/repos/TarasMazepa/stax/
 # Version
 $this.CurrentState.Version = $Object1.tag_name -replace '^v'
 
-# The release names every archive after its target platform rather than after the version, so the
-# platform prefix and the archive extension are tested as separate predicates. The archive holds
-# stax.exe and the stax-daemon.exe helper; only stax.exe is a user-facing command.
-$Asset = $Object1.assets.Where({ $_.name.StartsWith('windows-') -and $_.name.EndsWith('.zip') }, 'First')[0]
+# Installer
 $this.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'zip'
-  InstallerUrl  = $Asset.browser_download_url | ConvertTo-UnescapedUri
+  InstallerUrl  = $Object1.assets.Where({ $_.name.EndsWith('.zip') -and $_.name -match '^windows-' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
 }
 
 switch -Regex ($this.Check()) {
@@ -18,16 +15,9 @@ switch -Regex ($this.Check()) {
     try {
       # ReleaseTime
       $this.CurrentState.ReleaseTime = $Object1.published_at.ToUniversalTime()
-    } catch {
-      $_ | Out-Host
-      $this.Log($_, 'Warning')
-    }
 
-    try {
       if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
         # ReleaseNotes (en-US)
-        # The body is the generated pull-request list for the tag and carries no download or
-        # checksum section, so the whole body converts without filtering.
         $this.CurrentState.Locale += [ordered]@{
           Locale = 'en-US'
           Key    = 'ReleaseNotes'
@@ -36,12 +26,7 @@ switch -Regex ($this.Check()) {
       } else {
         $this.Log("No ReleaseNotes (en-US) for version $($this.CurrentState.Version)", 'Warning')
       }
-    } catch {
-      $_ | Out-Host
-      $this.Log($_, 'Warning')
-    }
 
-    try {
       # ReleaseNotesUrl (en-US)
       $this.CurrentState.Locale += [ordered]@{
         Locale = 'en-US'
