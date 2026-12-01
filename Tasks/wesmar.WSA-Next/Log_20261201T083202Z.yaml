@@ -1,0 +1,33 @@
+Version: 0.1.6
+Installer:
+- Architecture: x64
+  InstallerType: msi
+  InstallerUrl: https://github.com/wesmar/wsa-next/releases/download/latest/WSA-Next.msi
+  InstallerSha256: 2EC6663E3E927B3F82CC80CE8032DD56B44252D9119B44330DD321808063BEC2
+Locale:
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/wesmar/wsa-next/releases/tag/latest
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Android 15 (AOSP android-15.0.0_r36, build BP1A.250505.005.D1, release 15.0.20261201) with Google Play and a Linux 6.18.64.1 LTS kernel for the Windows Subsystem for Android 2407 host on Windows 11, paired with WSA-Next 0.1.6.
+    Tip
+    The biggest Bluetooth step since the bridge itself. Until now Android saw only Bluetooth LE. 0.1.6 adds the whole classic side on top of Windows' own Bluetooth APIs: about 2,300 new lines of C++ for the inquiry, L2CAP signaling, an SDP server, an RFCOMM multiplexer with credit-based flow control, and Secure Simple Pairing mirrored to Android while Windows pairs for real. No driver, no USB dongle, nothing changed in Android's Bluetooth stack.
+    - Classic Bluetooth (#9). Android now finds classic devices too (headphones, phones, serial adapters) and pairs them through Windows, asking you for the same code Windows would. Headphones already paired with Windows bond in a few seconds, Android only asks you to confirm. Apps that talk over RFCOMM reach the device: serial port terminals, OBD-II adapters, the companion apps of headphones. Sound and hands-free stay with Windows. Thanks @SUPERCELLEX for the nudge!
+    - Developer mode (adb) without a restart (#7). Android › Developer mode (adb) turns adb on or off while Android keeps running, in a blink. WSA-Next's background host relays adb from this PC only (127.0.0.1:58526), so nothing else on your network sees it, and adb connect starts Android when it's off. WSA Settings' own switch keeps working next to it. 0.1.5 restarted Android for this. Thanks @SUPERCELLEX for pointing it out! From a terminal: developer-mode on|off, and developer-mode settings opens WSA's page.
+    - Android 15.0.20261201 carries the Android side of the adb switch. With an older Android release the switch takes effect at Android's next start.
+InstallerTracking:
+  SchemaVersion: 1
+  Artifacts:
+    auto:F2DD096E0E4C74E31B3246ABC6AB75F1DDE0DAB7EAAB7DAE63B6AE1563B94BD4:
+      RequestIdentity: 9E5858A6D12A09F05809974CA85DFA7F8E686692686784FA1A97257D20BCF13D
+      SourceIdentity: 30EE50609E0D68D2B8830196792D7212A6ECCB00CA3BA2A7960AE5AF0175B62C
+      VersionReaderIdentity: 062CFF72EB3C630DD5CDD2D028B6111BF538FBA80AFF4777B3AF068A5C83D863
+      ValidatorKind: Hash
+      ValidatorName: SHA256
+      AcceptedValues: []
+      Sha256: 2EC6663E3E927B3F82CC80CE8032DD56B44252D9119B44330DD321808063BEC2
+      Version: 0.1.6
+      RealVersion: ""
+ReleaseTime: 2026-12-01T08:26:40.0000000Z
