@@ -1,0 +1,33 @@
+Version: 1.2.11
+Installer:
+- InstallerType: inno
+  InstallerUrl: https://github.com/s0ng1v/Octans/releases/download/v1.2.11/Octans-Setup-v1.2.11.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Octans v1.2.11 — 华硕 ROG 龙鳞 Ace Mini 与 ROG OMNI 全系接收器修复
+
+    | 下载通道                | 文件                     | 说明                |
+    | ----------------------- | ------------------------ | ------------------- |
+    | 国内高速下载（AtomGit） | Octans-Setup-v1.2.11.exe | 国内 CDN 免登录直下 |
+    | GitHub 官方下载         | Octans-Setup-v1.2.11.exe | 全球官方发布        |
+
+    修复与新增
+    - 完整修复 ROG OMNI 接收器（0B05:1ACE）鼠键匹配与写入通道：
+      - 修正 OMNI 接收器鼠标通道（mi_02&col03, 0xFF01）与键盘通道（mi_02&col02, 0xFF00）原本错误限定 Usage=0x0003/0x0002（实际硬件为 Usage=0x0001）导致无法匹配的问题。
+      - 将 ROG 12 07 / 03 12 07 鼠标电量查询切换为 Interrupt OUT (WriteFile) 优先，并按设备 OutputReportByteLength 精准对齐包长、跳过非电量事件帧。
+      - 修正同个 OMNI 接收器同时配对鼠键时后一个外设被跳过的问题，支持单接收器鼠标 + 键盘同时独立显示。
+    - 新增 ROG 龙鳞 Ace Mini（Harpe Ace Mini）全模式支持 & OMNI 型号识别：
+      - 显式新增 ROG 龙鳞 Ace Mini 有线版（0B05:1B63） 支持，并在 OMNI 接收器下新增 01 A0 配对表型号解析，自动识别显示 ROG Harpe Ace Mini、Harpe Ace Aim Lab / Extreme、Keris II Ace / Origin、Gladius III Aimpoint、Strix Impact III Wireless、Falchion RX、Azoth / Extreme、Strix Scope II 96 等真实设备名称（有线与 OMNI 无线自动合并为同一设备卡片）。
+      - 修正 Harpe Ace Mini OMNI 帧中小端序电池电压解析（如实测 0x0EED = 3821 mV）。
+
+    质量与体量校验
+    - 单元测试：1090/1090 断言全部通过
+    - 主程序体积：Octans.exe 398.5 KB，octans-cli.exe 165.5 KB，零非系统 / 网络 / GPU 静态 DLL 导入
+    - 安装包：Octans-Setup-v1.2.11.exe (2,441,442 bytes)
+    - SHA-256：14B1FB2706FE38BAE30AFAA35F854E761AC1464C41DE36FF01A9698FC8C38E00
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/s0ng1v/Octans/releases/tag/v1.2.11
+ReleaseTime: 2026-12-01T01:59:19.0000000Z
