@@ -1,0 +1,34 @@
+Version: 1.2.14
+Installer:
+- InstallerType: inno
+  InstallerUrl: https://github.com/s0ng1v/Octans/releases/download/v1.2.14/Octans-Setup-v1.2.14.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Octans v1.2.14 — 雷柏 VT9 Air / 一代全系逆向协议 & VGN N75 Pro 2.4G 完整修复
+
+    | 下载通道                | 文件                     | 说明                |
+    | ----------------------- | ------------------------ | ------------------- |
+    | 国内高速下载（AtomGit） | Octans-Setup-v1.2.14.exe | 国内 CDN 免登录直下 |
+    | GitHub 官方下载         | Octans-Setup-v1.2.14.exe | 全球官方发布        |
+
+    核心更新与协议修复
+    - 雷柏 Rapoo 一代无线游戏鼠标 0xBA 协议完整打通（逆向自官方 RapooGameDev.exe V1.6.29）：
+      - 精准覆盖 VT9 Air（24AE:1200 2.4G / 24AE:4400 有线）以及 VT9 Pro / VT9 Pro 4K / VT1 Pro / VT1 Air MAX / VT3 Pro / VT2 Pro / VT0 Pro / V200/V300 Pro 等一代全系 24AE:12xx（2.4G）与 24AE:44xx（有线）鼠标。
+      - 在 0xFF00:0x0002 集合实现 BA FF AA 33B Output Report 发送 + HidD_GetInputReport(0xBA) 轮询读取（自动识别充电/放电状态，并根据 0x44xx PID 自动标注有线连接），同时保留二代 VT 鼠标（14xx/46xx）零写入 Report 0x07 优先。
+    - VGN N75 Pro 等 EVision / weisheng 键盘 2.4G 彻底修复（校验自官方 VGN Hub）：
+      - 修复 VAR_KB_ATK_EVISION（320F:5088 等 2.4G 接收器）查询报文缺少第 4 字节长度字段 0x06 且首包 req_id 非零导致 2.4G 无线模式被接收器丢弃的问题（现优先发送官方标准帧 [0x04, 0x00, 0x00, 0x1A, 0x06, ...]，兼顾旧固件与 START/END 会话回退）。
+      - 补齐 VGN N75 V2（391D:2A01） 与 VGN V108（391D:2A02） 2.4G 接收器条目（0xFF02:0x0002 20B Bytech 协议，置于有线通配条目之前）。
+    - 蓝牙耳机 PnP 长实例 ID 防截断加固：
+      - 将 core/bluetooth.c 中的设备实例 ID 缓冲区从 128 字符扩容至 256 字符（覆盖 Windows MAX_DEVICE_ID_LEN），配合 v1.2.12 已修复的 &<MAC>_C00000000 HFP 服务节点 MAC 提取逻辑，避免超长蓝牙耳机节点被静默跳过。
+
+    质量与体量校验
+    - 单元测试：1194/1194 断言全部通过
+    - 主程序体积：Octans.exe 395.5 KB，octans-cli.exe 163.5 KB，零非系统 / 网络 / GPU 静态 DLL 导入
+    - 安装包：Octans-Setup-v1.2.14.exe (2,443,262 bytes)
+    - SHA-256：BBEB8054BC965421F4B081B82E97AF66D8E0F544A5C4EA4BB6498911AF8B247F
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/s0ng1v/Octans/releases/tag/v1.2.14
+ReleaseTime: 2026-12-01T07:31:29.0000000Z
