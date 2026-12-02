@@ -13,7 +13,6 @@ $this.CurrentState.Installer += [ordered]@{
   NestedInstallerType  = 'portable'
   NestedInstallerFiles = @([ordered]@{
       RelativeFilePath     = "$($Asset.name | Split-Path -LeafBase)\gputaskman.exe"
-      PortableCommandAlias = 'gputaskman'
     })
   InstallerUrl         = $Asset.browser_download_url | ConvertTo-UnescapedUri
 }
@@ -24,7 +23,6 @@ $this.CurrentState.Installer += [ordered]@{
   NestedInstallerType  = 'portable'
   NestedInstallerFiles = @([ordered]@{
       RelativeFilePath     = "$($Asset.name | Split-Path -LeafBase)\gputaskman.exe"
-      PortableCommandAlias = 'gputaskman'
     })
   InstallerUrl         = $Asset.browser_download_url | ConvertTo-UnescapedUri
 }
