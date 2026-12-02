@@ -34,10 +34,12 @@ switch -Regex ($this.Check()) {
 
       # ReleaseNotes (en-US)
       if (-not [string]::IsNullOrWhiteSpace($Object2.body)) {
+        # The body ends with the installer links and the auto-generated PR list, which add nothing to the manifest and push the note past its 10,000-character limit.
+        $ReleaseNotesBody = $Object2.body -replace '(?ms)^##\s+(?:Download|What''s Changed|New Contributors)\b.*\z', ''
         $this.CurrentState.Locale += [ordered]@{
           Locale = 'en-US'
           Key    = 'ReleaseNotes'
-          Value  = $Object2.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+          Value  = $ReleaseNotesBody | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
         }
       } else {
         $this.Log("No ReleaseNotes (en-US) for version $($this.CurrentState.Version)", 'Warning')
