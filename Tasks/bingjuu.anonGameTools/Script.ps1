@@ -17,14 +17,22 @@ switch -Regex ($this.Check()) {
 
       if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
         $ReleaseNotesObject = $Object1.body.TrimStart([char]0xFEFF) | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-        if ($ReleaseNotesObject.SelectSingleNode('./hr')) {
-          foreach ($Locale in 'zh-CN', 'en-US') {
-            # ReleaseNotes ($Locale)
-            $this.CurrentState.Locale += [ordered]@{
-              Locale = $Locale
-              Key    = 'ReleaseNotes'
-              Value  = $ReleaseNotesObject.SelectNodes($Locale -eq 'zh-CN' ? './node()[following-sibling::hr]' : './node()[preceding-sibling::hr]') | Get-TextContent | Format-Text
-            }
+        $ChineseTitleNode = $ReleaseNotesObject.SelectSingleNode("./h3[contains(text(), '中文更新说明')]")
+        $EnglishTitleNode = $ReleaseNotesObject.SelectSingleNode("./h3[contains(text(), 'English Release Notes')]")
+        if ($ChineseTitleNode -and $EnglishTitleNode) {
+          $ChineseNodes = for ($Node = $ChineseTitleNode.NextSibling; $Node -and $Node.Name -ne 'h3'; $Node = $Node.NextSibling) { $Node }
+          # ReleaseNotes (zh-CN)
+          $this.CurrentState.Locale += [ordered]@{
+            Locale = 'zh-CN'
+            Key    = 'ReleaseNotes'
+            Value  = $ChineseNodes | Get-TextContent | Format-Text
+          }
+          $EnglishNodes = for ($Node = $EnglishTitleNode.NextSibling; $Node -and $Node.Name -ne 'h3'; $Node = $Node.NextSibling) { $Node }
+          # ReleaseNotes (en-US)
+          $this.CurrentState.Locale += [ordered]@{
+            Locale = 'en-US'
+            Key    = 'ReleaseNotes'
+            Value  = $EnglishNodes | Get-TextContent | Format-Text
           }
         } else {
           $this.Log("No bilingual release notes separator for version $($this.CurrentState.Version)", 'Warning')
