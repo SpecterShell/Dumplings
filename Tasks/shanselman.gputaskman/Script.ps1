@@ -4,17 +4,29 @@ $Object1 = Invoke-GitHubApi -Uri 'https://api.github.com/repos/shanselman/gputas
 $this.CurrentState.Version = $Object1.tag_name -replace '^v'
 
 # Installer
+# The archive keeps a version-stamped top-level directory, so the nested path has to be
+# derived from the asset name on every release instead of inherited from the previous manifest.
+$Asset = $Object1.assets.Where({ $_.name.EndsWith('.zip') -and $_.name -match 'windows' -and $_.name.Contains('x64') }, 'First')
 $this.CurrentState.Installer += [ordered]@{
-  Architecture        = 'x64'
-  InstallerType       = 'zip'
-  NestedInstallerType = 'portable'
-  InstallerUrl        = $Object1.assets.Where({ $_.name.EndsWith('.zip') -and $_.name -match 'windows' -and $_.name.Contains('x64') }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
+  Architecture         = 'x64'
+  InstallerType        = 'zip'
+  NestedInstallerType  = 'portable'
+  NestedInstallerFiles = @([ordered]@{
+      RelativeFilePath     = "$($Asset.name | Split-Path -LeafBase)\gputaskman.exe"
+      PortableCommandAlias = 'gputaskman'
+    })
+  InstallerUrl         = $Asset.browser_download_url | ConvertTo-UnescapedUri
 }
+$Asset = $Object1.assets.Where({ $_.name.EndsWith('.zip') -and $_.name -match 'windows' -and $_.name.Contains('arm64') }, 'First')
 $this.CurrentState.Installer += [ordered]@{
-  Architecture        = 'arm64'
-  InstallerType       = 'zip'
-  NestedInstallerType = 'portable'
-  InstallerUrl        = $Object1.assets.Where({ $_.name.EndsWith('.zip') -and $_.name -match 'windows' -and $_.name.Contains('arm64') }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
+  Architecture         = 'arm64'
+  InstallerType        = 'zip'
+  NestedInstallerType  = 'portable'
+  NestedInstallerFiles = @([ordered]@{
+      RelativeFilePath     = "$($Asset.name | Split-Path -LeafBase)\gputaskman.exe"
+      PortableCommandAlias = 'gputaskman'
+    })
+  InstallerUrl         = $Asset.browser_download_url | ConvertTo-UnescapedUri
 }
 
 switch -Regex ($this.Check()) {
