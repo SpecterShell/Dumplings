@@ -1,0 +1,21 @@
+Version: 0.39.1
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/Mouseww/Bambao/releases/download/v0.39.1/Bambao_0.39.1_x64-setup.exe
+- Architecture: x64
+  InstallerType: wix
+  InstallerUrl: https://github.com/Mouseww/Bambao/releases/download/v0.39.1/Bambao_0.39.1_x64_en-US.msi
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    0.39.1：修复 0.39.0 升级后启动很慢、提示「本地后端启动超时」
+    - 原因：0.39.0 升级时把旧的数据目录（~/.prometheus，装过插件和工作树的可以到几百 MB、几万个小文件）整个复制到 ~/.bambao，在 Windows 上要几十秒，窗口迟迟不出现，后端又超时。
+    - 现在改成改名：数据目录直接改名为 ~/.bambao，瞬间完成，旧路径留一个指向新目录的链接，所以工作树里记录的旧路径和回退到旧版本都仍然可用。桌面端的应用数据目录同样优先改名，被占用时才回退到复制。
+    - 改名被拒绝（旧程序还没完全退出）时，本次继续用旧目录，下次启动再试，不会卡住。
+    - 已经升级到 0.39.0 的用户：升级后如果之前留下了未完成的 ~/.bambao.migrating，启动时会自动清理；若 ~/.bambao 已经是完整的，数据不受影响。
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Mouseww/Bambao/releases/tag/v0.39.1
+ReleaseTime: 2026-12-02T05:11:11.0000000Z
