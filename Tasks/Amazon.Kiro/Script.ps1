@@ -55,33 +55,10 @@ switch -Regex ($this.Check()) {
         Value  = $ReleaseNotesUrl = 'https://kiro.dev/changelog/ide/'
       }
 
-      $BrowserResult = Use-PlaywrightPage -Stealth -Headless {
-        param($Page)
-
-        $null = Open-PlaywrightPage -Page $Page -Uri $ReleaseNotesUrl
-        $ReleaseNotesSelector = "xpath=//div[contains(./div[1]/div/div/span[2], 'IDE') and (contains(./div[1]/div/div/span[1], '$($this.CurrentState.Version -replace '(\.0+)+$')') or contains(./div[1]/div/div/span[1], '$('{0}.{1}' -f $this.CurrentState.Version.Split('.'))'))]"
-        $ReleaseNotesNode = $Page.Locator($ReleaseNotesSelector).First
-        $null = Wait-PlaywrightTask -Task $ReleaseNotesNode.WaitForAsync()
-        $MainHtml = [string](Wait-PlaywrightTask -Task $ReleaseNotesNode.InnerHTMLAsync())
-        $MainObject = $MainHtml | ConvertFrom-Html
-        $DetailUrl = if ($MainObject) { Join-Uri $ReleaseNotesUrl $MainObject.SelectSingleNode('.//a[./h2]').Attributes['href'].Value }
-
-        [pscustomobject]@{
-          DetailUrl = $DetailUrl
-          MainHtml  = $MainHtml
-          PatchHtml = $null
-        }
-      }
-      if ($BrowserResult.DetailUrl) {
-        # Re-enter the FIFO queue for the detail page so each browser lease stays
-        # inside the 30-second contention quantum.
-        $BrowserResult.PatchHtml = Use-PlaywrightPage -Stealth -Headless {
-          param($Page)
-          $null = Open-PlaywrightPage -Page $Page -Uri $BrowserResult.DetailUrl
-          Read-PlaywrightLocator -Page $Page -Selector "xpath=//*[contains(@id, 'patch-$($this.CurrentState.Version.Replace('.', '-'))')]/p/following-sibling::*[1]" -Optional -TimeoutMilliseconds 10000
-        }
-      }
-      $ReleaseNotesObject = $BrowserResult.MainHtml | ConvertFrom-Html
+      # Each release is a row on the changelog index with its notes rendered inline.
+      $Object5 = Invoke-WebRequest -Uri $ReleaseNotesUrl -UserAgent $DumplingsBrowserUserAgent | ConvertFrom-Html
+      $ReleaseNotesObject = $Object5.SelectSingleNode("//div[contains(@class,'grid') and contains(@class,'last:mb-0')][.//div[contains(@class,'inline-flex')][span[1][normalize-space()='$($this.CurrentState.Version)']]]//article")
+      $DetailUrl = if ($ReleaseNotesObject) { Join-Uri $ReleaseNotesUrl $ReleaseNotesObject.SelectSingleNode('.//a[h2]').Attributes['href'].Value }
 
       if ($ReleaseNotesObject) {
         # Remove "Learn more" links
@@ -107,19 +84,10 @@ switch -Regex ($this.Check()) {
         $this.CurrentState.Locale += [ordered]@{
           Locale = 'en-US'
           Key    = 'ReleaseNotesUrl'
-          Value  = $ReleaseNotesUrl = $BrowserResult.DetailUrl
-        }
-
-        # ReleaseNotes (en-US)
-        if ($BrowserResult.PatchHtml) {
-          $this.CurrentState.Locale += [ordered]@{
-            Locale = 'en-US'
-            Key    = 'ReleaseNotes'
-            Value  = $BrowserResult.PatchHtml | ConvertFrom-Html | Get-TextContent | Format-Text
-          }
+          Value  = $DetailUrl
         }
       } else {
-        $this.Log("No ReleaseTime and ReleaseNotes (en-US) for version $($this.CurrentState.Version)", 'Warning')
+        $this.Log("No ReleaseNotes (en-US) for version $($this.CurrentState.Version)", 'Warning')
       }
     } catch {
       $_ | Out-Host
