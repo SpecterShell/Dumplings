@@ -1,0 +1,17 @@
+Version: 0.2.66
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/margbug01/MyDouyin/releases/download/v0.2.66/mydouyin-setup-0.2.66-amd64.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    - 降低抖音直播延迟（感谢 @oo-Eric-oo，#41）：抖音直播默认改为拉取 HTTP-FLV 流，在本地代理切成 0.4 秒 fMP4 短分段播放并从最新关键帧起播；H.264 与 HEVC 直播间均支持，FLV 打开失败时自动回退到同一档清晰度的 HLS，断流重连自动衔接。同房间实测 macOS 画面比原来提前约 2 到 14 秒、Windows 提前约 0.5 到 19 秒且 0 卡顿，同时解决了 Windows 上 HEVC 直播间走 HLS 不出画的问题。
+    - 修复 Windows 上抖音视频从 0 起播、拖回 0 或循环播放时画面短暂静止约 0.5 秒而声音照常播放（感谢 @missdoriiss，#40）：Windows Media Foundation 从恰好 0 时刻播放带编辑列表（elst）的 MP4 时，会错误播放本应裁掉的 AAC 编码器延迟（抖音 HE-AAC v2 延迟约 0.161 秒），导致时钟停顿、画面停住等待时钟追上。已升级 MyGo 框架让 MP4 从 1 毫秒处起播、拖回和循环，其他封装格式不受影响；同时去掉 Windows 开播时多余的一次静音 Play，并新增 MYDOUYIN_VIDEO_DIAG=1 与 MYDOUYIN_NO_HEAD_CACHE=1 排查开关（默认关闭）。
+    - 支持抖音图文与实况图浏览、原生配乐播放与无水印保存（感谢 @INIAN914，#39）：刷到图文作品时自动按页轮播并循环播放原配乐，实况图自动播放动态画面并带「实况」角标，支持保存无水印原图与实况视频。
+    - 改进抖音身份验证流程（感谢 @3122135263-blip，#34）：验证码只在可见的完整验证页面中加载，不再挂在后台隐藏的 0×0 签名页上，避免页面宽高为 0 导致验证反复报 [5014][502]；验证失败或取消后会销毁页面，下次验证重新加载干净页面。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/margbug01/MyDouyin/releases/tag/v0.2.66
+ReleaseTime: 2026-12-02T19:33:14.0000000Z

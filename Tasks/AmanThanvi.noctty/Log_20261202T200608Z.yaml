@@ -1,0 +1,106 @@
+Version: 1.3.139
+Installer:
+- Architecture: x64
+  InstallerType: inno
+  InstallerUrl: https://github.com/amanthanvi/noctty/releases/download/v1.3.139/noctty-1.3.139-windows-x64-setup.exe
+- Architecture: arm64
+  InstallerType: inno
+  InstallerUrl: https://github.com/amanthanvi/noctty/releases/download/v1.3.139/noctty-1.3.139-windows-arm64-setup.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Compatibility line: Ghostty 1.3
+    Base upstream release: 1.3.2
+    Versioning: major.minor follow the Ghostty upstream line; patch is the noctty release number on that line.
+    This release contains the 28 pull requests merged since v1.3.138. Most of what changes for you comes from one of them, #748, which merges upstream Ghostty's changes up to a 1.3.2-dev "stepping stone" commit, the first of two steps toward Ghostty 1.4.0. It brings 104 more bundled themes, a new middle-click-action setting, more ways to write a color in the config, a noctty +toggle-quick-terminal command and a reworked noctty +ssh-cache. It also fixes numpad keys that typed stray characters such as 23u into Kitty-keyboard programs over older OpenSSH for Windows (#716), and a triple-click drag that stopped at a blank line. Most of the other pull requests are test, CI and release tooling.
+    Portable copies on 1.3.125 to 1.3.136: update to this release, or to any release from 1.3.137 on, before v1.4.100. v1.4.100 drops the placeholder ghostty-vt.dll, and a portable copy still on 1.3.125 to 1.3.136 then can't update itself any more. It has to be replaced by hand with the portable ZIP from the release page. Setup, WinGet, Chocolatey and Scoop installs aren't affected. Details are under Known limits.
+    Changes you may notice
+    Themes
+    - 104 new bundled themes, from upstream's newer iTerm2 theme set (2026-07-13, up from 2026-03-23): 590 themes, up from 486. None were removed, and 7 existing ones changed (Adwaita, Adwaita Dark, the four Catppuccin themes and Electron Highlighter). The new ones include Claude, Claude Dark and Claude Light, more Everforest, Karma and Modus variants (including Modus Operandi and Vivendi for deuteranopia and tritanopia), the Noctis, Patina and Sequoia families, and JetBrains Islands Dark. The portable ZIP gains 104 files under share/ghostty/themes/ (#748).
+    Config
+    - New middle-click-action: primary-paste (the default) or ignore. The default does what middle click did before: on Windows, which has no selection clipboard, it pastes from the clipboard. ignore turns off middle-click paste. A program that has turned on mouse reporting still gets the middle click. Set it in the config file; the All settings page lists it (#748).
+    - Color values in the config, such as background and palette entries, now also accept #RRRGGGBBB, #RRRRGGGGBBBB, rgb:R/G/B and rgbi:R/G/B (the X11 forms that OSC color sequences already took), besides #RGB, #RRGGBB, the same without #, and X11 color names (#748).
+    Command line
+    - New noctty +toggle-quick-terminal: it shows or hides the quick terminal of a running noctty through its local IPC pipe. --class=<class> picks an instance started with that class. With no instance listening, it prints "No matching noctty instance is listening for IPC." and exits 1 (#748).
+    - noctty +ssh-cache takes upstream's reworked interface:
+      - A destination queries the cache: noctty +ssh-cache user@example.com shows that entry, and a bare example.com shows every user on that host. A query that matches nothing exits 1. With no destination it lists the whole cache, as dest YYYY-MM-DDTHH:MM:SSZ (2w ago) lines, and prints nothing when the cache is empty.
+      - New --prune=<duration> removes entries older than it, as in --prune=30d.
+      - --add, --remove and --clear print nothing when they succeed. A --remove that removes nothing exits 1, and an invalid destination exits 2.
+      - --host=<dest> still works, as a deprecated spelling of the destination: it warns on stderr and prints the match.
+      - The shell integrations (PowerShell, bash, zsh, fish, elvish and Nushell) now ask the cache the new way. noctty updates its installed PowerShell integration script to match (#748).
+    - Upstream's new +ssh command is in the command list, but on Windows it only prints "+ssh is not supported on Windows. Use ssh directly from your shell." and exits 1 (#748).
+    Kept as before
+    - Upstream changed these and noctty did not take the change: a command that noctty doesn't start directly still starts through cmd.exe /C; scrollback-limit stays 10,000,000 bytes (upstream moved to 50 MB); Ctrl+Shift+PageUp and Ctrl+Shift+PageDown stay jump_to_prompt; and noctty keeps its own mouse selection code instead of upstream's new one, so a drag after a Ctrl+triple-click still extends the selection a line at a time (#748).
+    Fixed
+    Input
+    - With NumLock on, a numpad digit typed into a program that uses the Kitty keyboard protocol with alternate keys (CSI >7u, which herdr asks for) could arrive as the digit followed by 3u over ssh: numpad 2 typed 23u. noctty reported the keypad key with the main keyboard's digit as its base layout key. That was wrong, and it made the key's release 18 characters long. OpenSSH for Windows before 9.8.2 forwards console input 16 records at a time, so the release arrived in two pieces, and the program typed the second piece. A keypad key now reports no alternate keys, as kitty does, so the release is 14 characters (ESC[57401;129:3u). Every other key keeps its base layout key, so non-Latin layouts still report theirs (#716).
+    Selection
+    - After a triple-click, dragging onto a blank line now extends the selection through that line. Before, the selection stopped at the last line with text (from upstream, #748).
+    Command palette
+    - The palette now has room for 2048 rows and 1280 labels, up from 768 and 768. A window with very many tabs, panes and profiles could fill the palette before it reached the themes. In a test window of 64 tabs and 288 profiles, the old limits listed none of the 590 themes and 1 of the 22 Settings rows (#748).
+    Terminal
+    These come from upstream fixes that #748 ported. They were checked by unit tests.
+    - Text printed after a pending wrap from outside the right margin (with DECSLRM margins set) now lands on the margin, wide characters included (#748).
+    - If updating a frame runs out of memory, the rows it missed are drawn on a later frame. Before, they could stay stale until something else changed them (#748).
+    - When a resize rewraps a prompt line, the wrapped pieces are now marked as continuations of the prompt instead of as prompts of their own. Inferred from the code change, not tested live: prompt navigation such as jump_to_prompt no longer stops on such a piece (#748).
+    Known limits
+    - Kitty graphics images that a program in a WSL pane sends by file path (t=f) are still not drawn, as since 1.3.136. The Linux path (/tmp/...) is not a Windows drive path, and its Windows form (\\wsl.localhost\... or \\wsl$\...) is refused as a network path. Images sent within the escape sequence itself (t=d) are not affected (#772).
+    - Upstream's change that scrolls a screen without scrollback in place (the alternate screen, or the primary screen at scrollback-limit = 0) broke Ctrl+click on links in the top row while output streamed. noctty fixed that before release. In private-desktop runs every Ctrl+click opened its link: 300 of 300 at column 0, 300 of 300 at column 3 on the alternate screen, and 30 of 30 at column 3 on the primary screen with no scrollback. Four differences from 1.3.138 remain on that path, and the maintainer accepted them (#748):
+      - after a scroll clear on a screen without scrollback (CSI 22 J on either screen, or CSI 2 J at a marked prompt on the primary screen), a selection or search highlight in the top row starts on the row from before the clear, though a Ctrl+click there still opens the link under the pointer;
+      - in a scroll region that starts below the top of the screen, a Ctrl+click on a link while output with a background color scrolls that region opens nothing;
+      - two more change only where noctty tracks a press in a scroll region. For one, the click result is the same as 1.3.138's. For the other, the sources do not record the effect on a click.
+    - Upstream code that noctty carries but does not use on Windows: +ssh (see above), the glyph protocol (its APC commands are discarded with no reply), Kitty's drag-and-drop OSC 72 (parsed and ignored), and scrollback compression, which scrollback-compression cannot turn on here (#748).
+    - How #748 was tested. The Zig suites passed: Debug 7212 of 7289 tests (77 skipped) and ReleaseSafe 7209 of 7289, with 0 failures in each. Against a baseline build from before the merge, the working set after a fixed workload was 0.6% higher, and 15 of 16 throughput measurements were within 5% on the first run. The 16th, a lock-wait time in the search benchmark, passed one rerun, but it varies too much between sessions for that pass to rule out a 5% change. These were not exercised live: ConPTY's own buffer reflow after a live resize, the shell integrations' +ssh-cache call path, and a live ConPTY redraw and real mouse input for the ported upstream fixes. Typing latency and frame pacing were not measured. +toggle-quick-terminal --class and +ssh-cache passed checks on a private desktop. No visible-desktop or interactive run was required or made for this release (#747, #748).
+    - Memory under constant tab and split churn: in soaks that open and close tabs and splits every minute, memory grows on the OpenGL path, outside the heap, and its cause is not traced. In a 4-hour side-by-side run it grew at about the same rate in this release and in the code from just before the merge (+52.6 and +51.6 MB/h). In two 8-hour paired runs every copy levelled off by the end, at a level that varied from copy to copy: about 370, 290 and 179 MiB for this release's ReleaseFast copies (the kind that ships), and about 215, 290 and 258 MiB for the pre-merge copies. The first paired run failed its growth-rate rule for ReleaseFast; the second passed the ceiling and bounded-growth rules set for promoting this release. That the level varies with the copy rather than the build is inferred, and a smaller effect of the build is not ruled out (#748).
+    - Numpad fix: it was measured on a private desktop with posted keys, through a program that read 16 input records at a time behind the bundled ConPTY. It was not run with the real ssh.exe, a remote host, herdr or real keyboard input. A program that recognised a numpad digit by the old alternate key stops seeing it, and Shift with a keypad key no longer reports a shifted alternate, as in kitty. With OpenSSH for Windows before 9.8.2, a report can still split when a read starts partway into queued input, and so can reports noctty cannot shorten: a letter's release on a non-Latin layout, OSC 10 and 11 replies, and queued mouse reports. OpenSSH for Windows 9.8.2 or later reads more input at a time, and herdr 0.9.4 or later handles a split sequence; use those. Turning off ssh's keystroke-timing obfuscation (-o ObscureKeystrokeTiming=no) is not a reliable workaround: measured with OpenSSH for Windows 9.5p2 against a Windows sshd, most long replies then lost their first 16 bytes; a Linux far end was not measured (#722). A pane freeze under herdr over ssh (#715) is still open (#716).
+    - How the new config and command-line behavior was checked: the color forms by the color parser's unit tests (RGB.parse), not by a config-level test; middle-click-action by reading the code, with no test of its own; +toggle-quick-terminal and +ssh-cache by unit tests and a private-desktop check (#748).
+    - From 1.3.137: the placeholder ghostty-vt.dll is still in the portable ZIP, and v1.4.100 will drop it. A portable copy on 1.3.125 to 1.3.136 that has not installed 1.3.137 or later by then cannot update itself to v1.4.100 or later. It must be replaced by hand with the portable ZIP, and its update notice falls back to the release page. Copies installed with Setup, WinGet, Chocolatey or Scoop are not affected. Two real updates to this release have run on a private desktop with published binaries: a 1.3.136 x64 portable copy updated itself to 1.3.139, and so did a 1.3.138 x64 portable copy. No ARM64 update and no Setup update was run. The updater, the installer script and the packaging script are unchanged since 1.3.138.
+    - From 1.3.137: a reload that fails at a terminal applies none of the new config (a light/dark switch that fails there still switches). One that fails later keeps the new config, though the one window or scrollbar where it failed may not show it until the next successful reload. One light/dark case still applies a window twice: when Windows cannot create a drawing resource while noctty rebuilds the window (#685).
+    - From 1.3.137: no Windows 10 desktop pass was run, and a release does not require one. Windows 10 1809 and later stays supported but not tested; see docs/status.md (#687).
+    - The other known limits in the 1.3.138 notes, and the earlier ones those notes carry, still apply. None of the pull requests here sets out to resolve one.
+    Third-party notices
+    This release's packages carry only LICENSE (noctty and Ghostty, MIT) and LICENSE-conpty.txt (Microsoft's ConPTY, MIT). They do not include the notices for the other third-party code, fonts and data in noctty's Windows packages, which those licenses require with a binary. The full notices are here: THIRD-PARTY-NOTICES.txt (#771). They were taken from a later commit whose compiled code differs from this release's only in a test and comments, so they cover this release. From the next release, the portable ZIP and Setup carry them at share\doc\noctty\THIRD-PARTY-NOTICES.txt. Earlier releases have the same omission.
+    Thanks
+    - carreirodev reported that Kitty file images from WSL panes stopped rendering (#772). It is still open.
+    - Thanks to upstream Ghostty's contributors: #748 brings in 640 of their commits, by 75 authors (not counting bots).
+    - All 28 pull requests in this release were opened from the maintainer's account. On noctty's own commits, the only co-author trailers credit Claude Fable 5.2 and Claude Opus 5.5, on #716's commit.
+    Internal
+    Internal, the upstream merge: #748 resolves the stepping-stone merge's 202 conflicted paths, each one recorded. It adds page serials and generations, so that search and UI Automation never read a retired or reused terminal page as live. It audits the 244 upstream commits after the stone and ports the 17 that 1A needed, and it adds checks of which thread may take the renderer-state lock. Test builds no longer read the developer's own config and themes. It lands as a merge commit, keeping upstream's history. One test, win32 IPC server start and stop cycles leak no handles, failed once in a hosted run and passed on the rerun; it counts the whole test process's handles, and a fix that isolates it comes next. #737 updates the merge policy so the merge takes upstream's PageList node as written.
+    Internal, measurement and test tooling: a soak harness that fails a crash, hang or leak in a portable copy (#727), a working-set harness (#739), a frame-pacing benchmark and its follow-ups (#741, #744, #746), a differential VT baseline kept across the migration (#719), a measurement of which terminal replies reach a console program through ConPTY (#722), a record of which Zig tests ran, so that a later run that drops one fails (#726, #731), -Dtest-optimize to run the Zig suite in ReleaseSafe (#725, #732), and a lint that keeps new code ready for Zig 0.17 (#721).
+    Internal, GUI tests: a dispatch-only hosted GUI probe (#738), and a hidden-desktop GUI suite that runs on every pull request on a GitHub-hosted runner (#740).
+    Internal, release and update tooling: a release now promotes verified candidates without rebuilding them (#724), binds draft recovery to its own create attempt (#730), and rejects malformed tag and latest-release reads (#736). An acceptance harness updates published portable copies in isolation, with its follow-ups (#720, #728, #729, #734). The release evidence job raises no toast of its own before its last step (#723, #733, #735). No release, check or change now requires an interactive run (#747).
+    What's Changed
+    - fix(input): a numpad key reports no base layout key in the Kitty protocol by @amanthanvi in https://github.com/amanthanvi/noctty/pull/716
+    - build: -Dtest-optimize lets the Zig suite run in ReleaseSafe by @amanthanvi in https://github.com/amanthanvi/noctty/pull/725
+    - test(windows): measure which terminal replies reach a console program through ConPTY (kitty shortlist #0) by @amanthanvi in https://github.com/amanthanvi/noctty/pull/722
+    - test(update): exercise published portable updates in isolation by @amanthanvi in https://github.com/amanthanvi/noctty/pull/720
+    - fix(release): promote verified candidates without rebuilding by @amanthanvi in https://github.com/amanthanvi/noctty/pull/724
+    - test(ci): record which Zig tests ran, and fail a later run that drops one by @amanthanvi in https://github.com/amanthanvi/noctty/pull/726
+    - test(update): reject invalid journal bytes and pin failure handling by @amanthanvi in https://github.com/amanthanvi/noctty/pull/728
+    - test(update): require the driver wait to reach the exit check by @amanthanvi in https://github.com/amanthanvi/noctty/pull/729
+    - docs(agents): TEST-OPTIMIZE-01's compile claims hold for the full suite by @amanthanvi in https://github.com/amanthanvi/noctty/pull/732
+    - test(interactive): the release evidence job raises no toast before its last step by @amanthanvi in https://github.com/amanthanvi/noctty/pull/723
+    - ci: keep new code ready for Zig 0.17 by @amanthanvi in https://github.com/amanthanvi/noctty/pull/721
+    - test(interactive): quoted and .Invoke host exits fail the finally walk by @amanthanvi in https://github.com/amanthanvi/noctty/pull/733
+    - fix(release): bind draft recovery to its create attempt by @amanthanvi in https://github.com/amanthanvi/noctty/pull/730
+    - test(windows): reject early exits from the update driver wait by @amanthanvi in https://github.com/amanthanvi/noctty/pull/734
+    - test(interactive): a static Exit on any type fails the finally walk by @amanthanvi in https://github.com/amanthanvi/noctty/pull/735
+    - fix(release): reject malformed tag and latest reads by @amanthanvi in https://github.com/amanthanvi/noctty/pull/736
+    - test(soak): a Phase 0a soak harness that fails a crash, hang or leak in a portable copy (PLAN §3.5) by @amanthanvi in https://github.com/amanthanvi/noctty/pull/727
+    - test(vt): retain a differential baseline across migration by @amanthanvi in https://github.com/amanthanvi/noctty/pull/719
+    - fix(ci): ran-list follow-ups from #726's round-4 review and bot threads by @amanthanvi in https://github.com/amanthanvi/noctty/pull/731
+    - docs: the stepping-stone merge takes upstream's PageList node as written by @amanthanvi in https://github.com/amanthanvi/noctty/pull/737
+    - test(windows): a dispatch-only hosted GUI probe (PR 0 of the interactive offload) by @amanthanvi in https://github.com/amanthanvi/noctty/pull/738
+    - test(windows): a working-set harness for PLAN.md §3.5's Phase 0a baseline by @amanthanvi in https://github.com/amanthanvi/noctty/pull/739
+    - test(windows): bench-windows.ps1 -Metric frame-pacing measures frame_time_p95_ms under the per-copy rules by @amanthanvi in https://github.com/amanthanvi/noctty/pull/741
+    - test(windows): frame pacing's round-10 Lows, and the shared state guard calls a 0/0 clipboard reading unobservable by @amanthanvi in https://github.com/amanthanvi/noctty/pull/744
+    - test(windows): a hidden-desktop GUI suite on every PR (PR 1 of the interactive offload) by @amanthanvi in https://github.com/amanthanvi/noctty/pull/740
+    - test(windows): the visible frame-pacing unlock is an absolute move the mouse hook can see by @amanthanvi in https://github.com/amanthanvi/noctty/pull/746
+    - chore(release): no release, check or change requires an interactive run by @amanthanvi in https://github.com/amanthanvi/noctty/pull/747
+    - merge(1a): upstream Ghostty's stepping stone lands on Zig 0.15.2 (Phase 1A) by @amanthanvi in https://github.com/amanthanvi/noctty/pull/748
+    Full Changelog: https://github.com/amanthanvi/noctty/compare/v1.3.138...v1.3.139
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/amanthanvi/noctty/releases/tag/v1.3.139
+ReleaseTime: 2026-11-25T07:59:14.0000000Z

@@ -1,0 +1,26 @@
+Version: 1.14.14
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/dreamlonglll/mini-term/releases/download/v1.14.14/Mini-Term_1.14.14_x64-setup.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    更新内容
+    新功能
+    - 应用内在线更新（#113）：发现新版本时，在更新弹窗或「设置 → 关于」里点「下载更新」，直接在应用内下载对应平台的安装包，后台下载、随时可取消，下载进度在两处同步显示；安装包按 GitHub 官方校验和核对 SHA-256 与大小，通过后才允许安装
+      - Windows 装机版点「重启并更新」：先做与关闭窗口相同的确认（有 AI 会话或未保存文件时会提示），随后静默安装并自动重启到新版；便携 / 开发实例改为打开安装向导
+      - macOS / Linux 校验通过后可直接打开安装包或所在文件夹
+      - 下载地址沿用「设置 → 扩展」里的下载源，配了镜像的话更新包也走镜像
+      - 从 v1.14.14 起可用：这次升级到 v1.14.14 仍需手动下载，之后的版本就能在应用内直接更新
+    - 手机端发送图片与文件（#111）：手机指令输入框左侧新增回形针，可从相册、相机或文件选取图片与任意文件（可多选），选完即上传，卡片上显示缩略图与进度，可删除、失败可重试；发送时桌面端把附件路径和文字一起写进终端，Claude Code 与 Codex 会直接识别成图片附件
+      - 本机与 WSL 项目的附件存在项目内的 .mini-term/pasted/（已自动加进忽略），SSH 远程项目经 SFTP 传到远程服务器
+      - 大图在手机上先压缩到长边 2048，单个文件超过 20 MiB 会提醒但不拦截；附件经中转转发，中转不落盘
+      - 需要同时重新部署中转服务端（cd relay-server && docker compose up -d --build），手机端页面随中转一起更新；旧中转或旧桌面端不显示附件入口
+    修复
+    - 手机端：浏览器缓存写入失败时页面一直白屏，打不开
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/dreamlonglll/mini-term/releases/tag/v1.14.14
+ReleaseTime: 2026-12-02T16:31:14.0000000Z
