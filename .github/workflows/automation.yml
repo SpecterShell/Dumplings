@@ -14,7 +14,10 @@ jobs:
     runs-on: windows-2025
     # A worker burst can exhaust the runner, which kills the job before any post
     # step uploads the status page; the hourly cadence leaves room for a slower run.
-    timeout-minutes: 150
+    # Mozilla publishes over 100 Firefox locale packages every four weeks, and the
+    # task spaces their submissions by a minute to stay clear of the secondary rate
+    # limit; a full round needs a little over 160 minutes on top of the normal run.
+    timeout-minutes: 200
     concurrency:
       group: ${{ github.workflow }}
     steps:
