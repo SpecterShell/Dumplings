@@ -36,15 +36,20 @@ switch -Regex ($this.Check()) {
     Remove-Item -Path $InstallerFileExtracted -Recurse -Force -ErrorAction 'Continue' -ProgressAction 'SilentlyContinue'
 
     try {
-      $Object2 = Invoke-WebRequest -Uri 'https://www.foxit.com/pdf-editor/version-history.html' | ConvertFrom-Html
+      $Object2 = Invoke-WebRequest -Uri 'https://www.foxit.com/pdf-editor/version-history.html' | Read-ResponseContent
 
-      $ReleaseNotesNode = $Object2.SelectSingleNode("//div[@id='tab-editor-suite-windows']//div[@id='Version_$($this.CurrentState.RealVersion)_detail']")
-      if ($ReleaseNotesNode) {
+      $Object3 = Get-EmbeddedJson -Content ([regex]::Unescape($Object2)) -StartsFrom '{"data":{"items":' | ConvertFrom-Json
+      $Release = $Object3.Where({ $_.version -eq "Version $($this.CurrentState.RealVersion)" -and $_.releaseType -eq 'subscription' -and $_.platform -eq 'windows' }, 'First')[0]
+      if ($Release) {
+        $ReleaseNotes = foreach ($Section in $Release.sections) {
+          $Section.title
+          foreach ($Item in $Section.items) { "- $($Item.text)" }
+        }
         # ReleaseNotes (en-US)
         $this.CurrentState.Locale += [ordered]@{
           Locale = 'en-US'
           Key    = 'ReleaseNotes'
-          Value  = ($ReleaseNotesNode.SelectSingleNode('./p[.//a[@class="download"]]') ?? $ReleaseNotesNode.SelectSingleNode('./p[1]')).SelectNodes('./following-sibling::node()') | Get-TextContent | Format-Text
+          Value  = $ReleaseNotes -join "`n"
         }
       } else {
         $this.Log("No ReleaseNotes (en-US) for version $($this.CurrentState.Version)", 'Warning')

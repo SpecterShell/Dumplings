@@ -24,15 +24,20 @@ switch -Regex ($this.Check()) {
     $this.CurrentState.RealVersion = $InstallerFile | Read-ProductVersionFromExe
 
     try {
-      $Object2 = Invoke-WebRequest -Uri 'https://www.foxit.com/pdf-reader/version-history.html' | ConvertFrom-Html
+      $Object2 = Invoke-WebRequest -Uri 'https://www.foxit.com/pdf-reader/version-history.html' | Read-ResponseContent
 
-      $ReleaseNotesNode = $Object2.SelectSingleNode("//div[@id='Version_$($this.CurrentState.RealVersion)_detail']")
-      if ($ReleaseNotesNode) {
+      $Object3 = Get-EmbeddedJson -Content ([regex]::Unescape($Object2)) -StartsFrom '{"data":{"items":' | ConvertFrom-Json
+      $Release = $Object3.Where({ $_.version -eq "Version $($this.CurrentState.RealVersion)" -and $_.platform -eq 'windows' }, 'First')[0]
+      if ($Release) {
+        $ReleaseNotes = foreach ($Section in $Release.sections) {
+          $Section.title
+          foreach ($Item in $Section.items) { "- $($Item.text)" }
+        }
         # ReleaseNotes (en-US)
         $this.CurrentState.Locale += [ordered]@{
           Locale = 'en-US'
           Key    = 'ReleaseNotes'
-          Value  = $ReleaseNotesNode.SelectNodes('./*[position()>2]') | Get-TextContent | Format-Text
+          Value  = $ReleaseNotes -join "`n"
         }
       } else {
         $this.Log("No ReleaseNotes (en-US) for version $($this.CurrentState.Version)", 'Warning')
