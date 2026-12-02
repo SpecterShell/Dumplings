@@ -1,0 +1,53 @@
+Version: 0.1.44
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.1.44/Kettu-0.1.44-x64-setup.exe
+- Architecture: arm64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.1.44/Kettu-0.1.44-arm64-setup.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Desktop, Web, and Daemon improvements covering Bot extra authorized folders, per-host default step agent for workflows, deeper Git sub-repository discovery, Figma Desktop local MCP integration, and reliability fixes across CodeBuddy, Codex, Claude Code, and multi-device sync.
+    What changed
+    - Bot extra authorized folders: Authorize local or remote folders outside Kettu's project list for each Bot host with read-only default, per-folder read/write switching, sensitive-path protection, and sidebar isolation (#3609, fixes #3472, thanks @jintongxu).
+    - Workflow default step agent: Configure a host-level default agent for workflow steps in Settings › Agents › Workflows (Auto, Follow session, or a pinned agent and model) while preserving per-step pins and explicit roles (#3608, fixes #3466, thanks @xhbs).
+    - Deep Git sub-repository discovery: Search deeper nested repositories on demand (up to 6 levels / 500 folders with cancellation) or pick a sub-repository folder manually from the Git panel switcher and remember it per project (#3605, fixes #3434, thanks @Frank-whw).
+    - Token compact unit setting: Switch compact token figures between locale units and K / M / B notation in Settings › Usage › Display (#3607, fixes #3482, thanks @kcyu1010).
+    - Custom proxy for built-in browser: Add an opt-in "Apply to built-in browser" toggle under Settings › Advanced › Proxy while keeping local dev servers and loopback addresses bypassed (#3595, fixes #3546).
+    - Prevent idle sleep for remote access: Add a host-level prevent idle sleep setting (Off / While plugged in / Always) under Settings › Remote Access so macOS stays reachable for paired devices (#3576, fixes #3040, thanks @ShaoClean).
+    - Per-host session runtime settings: Move default agent and session runtime controls under the host-scoped Settings › Agents section so remote hosts configure and start with their own defaults (#3572, fixes #3028, thanks @xiaolfeng).
+    - Antigravity plan limits grouping: Order Antigravity plan limits by official model group (Gemini, then Claude and GPT) across the Usage page and composer popover (#3590, fixes #3556, thanks @matrixc7).
+    - Figma MCP local desktop server & OAuth DCR: Route the Marketplace Figma MCP entry to Figma Desktop's local MCP server (http://127.0.0.1:3845/mcp) with automatic migration for existing installs, negotiate token_endpoint_auth_method from server metadata, and show a clear error when a server rejects OAuth client registration with HTTP 403 (#3612, fixes #3464, thanks @wddclass).
+    - CodeBuddy 2.188+ ACP isolation & Windows stop: Run each CodeBuddy session in its own routed process to prevent concurrent session admission timeouts, normalize 2.188+ streaming tool updates, and deduplicate/extend Windows taskkill shutdown (#3613, fixes #3427, thanks @Luckyfengfeng).
+    - Claude Code custom gateway auto-detection: Detect custom model gateways (ANTHROPIC_AUTH_TOKEN / settings.json) immediately on first SSH/remote host connect without waiting for a manual plan usage check (#3611, fixes #3456, thanks @KirishimaRin).
+    - Codex context usage & MCP approvals: Align Codex context usage totals with internal compaction counts (#3579, fixes #3315, thanks @4xian), and support persistent approval options and Full access auto-approval for Codex MCP tool elicitations (#3588, fixes #3328, thanks @Michael-yeichen).
+    - Account device deduplication & LAN direct retry: Persist a stable installation device_id, sync upgraded app version metadata in place, and automatically retry EADDRINUSE direct-listener binds after restart (#3614, fixes #3368, thanks @maxmok0508).
+    - Workflow replies, Files workspace & Composer shortcuts: Report final workflow replies back to the originating session with sidebar child-session menus (#3584, fixes #3317, thanks @PowerDi), fix narrow Files panel overflow clipping (#3599, fixes #3555, thanks @matrixc7), keep nested repos under the file list limit (#3589), make Mod+P platform-aware and global in Files (#3591, fixes #3554, thanks @matrixc7), and wire Shift+Tab / Alt+E on New session and open approval menus (#3593, fixes #3553, thanks @matrixc7).
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    本次桌面端、Web 端与 Daemon 更新带来了 Bot 额外授权目录、工作流步骤默认智能体、Git 深层子仓库按需发现、Figma 桌面端本地 MCP 接入，以及 CodeBuddy、Codex、Claude Code 与多设备同步的多项稳定性修复。
+    - Bot 额外授权目录：支持在每台已授权主机下为 Bot 授权未导入 Kettu 项目的本地或远程目录，默认只读、支持行内切换可读写、拦截系统/凭据高危目录，且不会污染主侧边栏项目列表（#3609，修复 #3472，感谢 @jintongxu）。
+    - 工作流步骤默认智能体：在「设置 › 智能体 › 工作流」中新增主机级「步骤默认智能体」设置（自动 / 跟随发起会话 / 固定指定智能体与模型），同时保留节点级固定配置与显式角色优先权（#3608，修复 #3466，感谢 @xhbs）。
+    - Git 深层子仓库发现与手动指定：Git 面板仓库切换器与空态支持按需深度搜索（最多 6 层 / 500 目录，可随时取消）以及手动选择子仓库目录并按项目持久化记忆（#3605，修复 #3434，感谢 @Frank-whw）。
+    - Token 缩写计量单位切换：在「设置 › 用量 › 显示」新增单位切换，支持在跟随界面语言（万/亿）与国际 K / M / B 缩写之间即时切换（#3607，修复 #3482，感谢 @kcyu1010）。
+    - 自定义代理支持应用到内置浏览器：在「设置 › 高级 › 代理」选择自定义代理时新增可选的「应用到内置浏览器」开关，默认关闭且始终绕过本地 dev server 与 loopback 地址（#3595，修复 #3546）。
+    - 远程访问防系统空闲休眠：在「设置 › 远程访问」新增防止系统空闲休眠选项（关闭 / 仅插电时 / 始终），避免 macOS 空闲休眠导致手机端断连（#3576，修复 #3040，感谢 @ShaoClean）。
+    - 会话运行设置按主机作用域隔离：将默认智能体等与主机环境强相关的会话运行设置归入「设置对象」作用域下的「设置 › 智能体」，修复远端主机无法独立配置与跨机新建会话选错默认智能体的问题（#3572，修复 #3028，感谢 @xiaolfeng）。
+    - Antigravity 套餐限额按模型组归类：用量页与会话底栏的 Antigravity 套餐限额改为按官方模型组（Gemini、Claude and GPT）聚合排序，不再按周期打散倒置（#3590，修复 #3556，感谢 @matrixc7）。
+    - Figma MCP 改接桌面端本地服务与 OAuth DCR 改进：市场中的 Figma MCP 改为对接 Figma Desktop 内置本地 MCP 服务（http://127.0.0.1:3845/mcp），旧版已安装条目升级后自动平滑迁移；同时修复 OAuth DCR 认证方式协商，并对服务端拒绝注册返回的纯文本 403 提供清晰报错提示（#3612，修复 #3464，感谢 @wddclass）。
+    - CodeBuddy 2.188+ 会话隔离与 Windows 退出优化：为 CodeBuddy 启用每会话独立进程路由以解决并发请求导致 120 秒超时卡死的问题，规范化 2.188+ 工具更新载荷，并修复 Windows 退出时并发 taskkill 500ms 超时（#3613，修复 #3427，感谢 @Luckyfengfeng）。
+    - 首次 SSH 连接自动识别 Claude Code 自定义模型网关：连接远端服务器时直接从 settings.json 与环境自动识别自定义模型网关，无需再手动点击「检测套餐用量」触发（#3611，修复 #3456，感谢 @KirishimaRin）。
+    - Codex 上下文统计与 MCP 工具审批：对齐 Codex 内部压缩计数口径以修正上下文用量统计（#3579，修复 #3315，感谢 @4xian）；补全 Codex MCP 工具调用审批的持久化选项与完全访问自动放行（#3588，修复 #3328，感谢 @Michael-yeichen）。
+    - 账号设备去重与局域网直连自动重试：持久化安装级稳定 device_id 并在版本升级后原地更新设备版本号，避免重复占额；局域网直连端口重启瞬间遇到 EADDRINUSE 时自动退避重绑恢复（#3614，修复 #3368，感谢 @maxmok0508）。
+    - 工作流回传、文件工作区与快捷键修复：工作流完成后自动向发起会话回传最终结果并在侧栏为工作流子会话补全悬浮/右键菜单（#3584，修复 #3317，感谢 @PowerDi）；修复窄屏文件工作区溢出裁切（#3599，修复 #3555，感谢 @matrixc7）、嵌套仓库文件列表计数上限（#3589）、文件搜索 Mod+P 跨平台文案与全局唤起（#3591，修复 #3554，感谢 @matrixc7），以及新建会话页与权限菜单展开时的 Shift+Tab / Alt+E 快捷键（#3593，修复 #3553，感谢 @matrixc7）。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/KettuAI/Kettu/releases/tag/v0.1.44
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/KettuAI/Kettu/releases/tag/v0.1.44
+ReleaseTime: 2026-12-02T06:00:45.0000000Z
