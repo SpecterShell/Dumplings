@@ -28,25 +28,4 @@ $Result = $this.CheckInstallerUpdates(@{
     }
   })
 
-if ($Result.NeedsMetadata) {
-  try {
-    # ReleaseNotesUrl (en-US)
-    $this.CurrentState.Locale += [ordered]@{
-      Locale = 'en-US'
-      Key    = 'ReleaseNotesUrl'
-      Value  = 'https://vokeline.com/download'
-    }
-
-    # ReleaseNotesUrl (zh-CN)
-    $this.CurrentState.Locale += [ordered]@{
-      Locale = 'zh-CN'
-      Key    = 'ReleaseNotesUrl'
-      Value  = 'https://vokeline.com/zh-CN/download'
-    }
-  } catch {
-    $_ | Out-Host
-    $this.Log($_, 'Warning')
-  }
-}
-
 $this.CompleteInstallerUpdates($Result)
