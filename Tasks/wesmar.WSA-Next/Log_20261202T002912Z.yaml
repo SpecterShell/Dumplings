@@ -1,0 +1,38 @@
+Version: 0.1.7
+Installer:
+- Architecture: x64
+  InstallerType: msi
+  InstallerUrl: https://github.com/wesmar/wsa-next/releases/download/latest/WSA-Next.msi
+  InstallerSha256: 0C8AD5E1AD0800D8505AF1C26937DCA63063F931A48BA7CF4C536156C99EE6AD
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Android 15 (AOSP android-15.0.0_r36, build BP1A.250505.005.D1, release 15.0.20261202) with Google Play and a Linux 6.18.64.1 LTS kernel for the Windows Subsystem for Android 2407 host on Windows 11, paired with WSA-Next 0.1.7.
+    Tip
+    OpenGL ES 3.1 and Vulkan for Android apps. WSA 2407 stops at OpenGL ES 3.0, so games and benchmarks that need 3.1 refuse to start. Android › OpenGL ES 3.1 (experimental) switches Android's graphics to ANGLE's Vulkan backend on your GPU, and Android › Vulkan for Android apps (experimental) gives apps Vulkan 1.2; WSA-Next restarts Android for you. 3DMark's Sling Shot Extreme (OpenGL ES 3.1) and Wild Life (Vulkan) run. Both are off by default while more GPUs get tested, and one click turns each back off.
+    - OpenGL ES 3.1 (experimental) (#8). ANGLE M154, built from source and signed, with a new Vulkan path for the textures WSA's compositor shares with Direct3D 11. Android reports 3.1 to apps and Google Play only when it really runs. From a terminal: gles31 on|off. Thanks @KarenKastlana for asking!
+    - Vulkan for Android apps (experimental) (#8), a switch of its own for the games and benchmarks that need it: Mesa 26.3.1 Dozen (Vulkan on Direct3D 12), built from source and signed, in place of WSA 2407's own Dozen, which crashed in current apps. Android uses the GPU WSA picks (Windows' high performance GPU by default), and big Vulkan games are no longer capped at 2 GB of video memory. From a terminal: vulkan-apps on|off.
+    - Videos play in Chrome. YouTube and other sites in Chrome stopped at the first frame with a spinning circle: WSA's hardware video decoders ask Android for a single picture buffer, and Chrome keeps a few decoded frames before it shows them. Android now gives those decoders 8, so Chrome plays with hardware decoding (AV1, VP9, H.264, HEVC) like the YouTube app always did.
+    - Headphone apps find headphones that Windows has connected (#12). Companion apps like Sennheiser Smart Control look for their headphones among Android's connected audio devices before they talk to them. WSA-Next's Bluetooth bridge now tells Android which headphones Windows has connected right now, and Android counts the ones you have paired with it as connected, so the app can find them and open its own channel. The sound stays with Windows, nothing is routed to Android. Thanks @SUPERCELLEX for the logs, they made this one possible without the headphones on my desk!
+    - Windows Hello in Android's prompts (#13). When an app or Play Protect asked for your fingerprint, the Windows Hello dialog took the focus, and Android cancelled its own prompt behind it, so the PIN you typed went nowhere. Android now keeps its prompt open while Windows Hello asks, so your PIN, fingerprint or face goes through. Tip: you don't need Use password, just answer the Windows Hello dialog. Thanks @Gregh93 for the clear steps!
+    - No black squares with OpenGL ES 3.1 on laptops where an NVIDIA GPU renders and Intel graphics show the picture: Android's frames are handed back to Direct3D 11 the way Vulkan requires for shared textures, so no half-written tiles reach the screen.
+    Note
+    Both switches are experimental and off by default. OpenGL ES 3.1 alone runs cleanly on Intel and NVIDIA, Chrome included. Vulkan for Android apps is for Vulkan games and benchmarks: with it on, Chrome draws through Vulkan on every GPU but Intel's, and there its videos stay black and busy pages can flicker. So on NVIDIA and AMD turn Vulkan on for the game and off again for browsing; the fix is in the works. Anything else that looks wrong or slower: open an issue with your GPU and the app.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/wesmar/wsa-next/releases/tag/latest
+InstallerTracking:
+  SchemaVersion: 1
+  Artifacts:
+    auto:F2DD096E0E4C74E31B3246ABC6AB75F1DDE0DAB7EAAB7DAE63B6AE1563B94BD4:
+      RequestIdentity: 9E5858A6D12A09F05809974CA85DFA7F8E686692686784FA1A97257D20BCF13D
+      SourceIdentity: 30EE50609E0D68D2B8830196792D7212A6ECCB00CA3BA2A7960AE5AF0175B62C
+      VersionReaderIdentity: 062CFF72EB3C630DD5CDD2D028B6111BF538FBA80AFF4777B3AF068A5C83D863
+      ValidatorKind: Hash
+      ValidatorName: SHA256
+      AcceptedValues: []
+      Sha256: 0C8AD5E1AD0800D8505AF1C26937DCA63063F931A48BA7CF4C536156C99EE6AD
+      Version: 0.1.7
+      RealVersion: ""
+ReleaseTime: 2026-12-02T00:14:21.0000000Z

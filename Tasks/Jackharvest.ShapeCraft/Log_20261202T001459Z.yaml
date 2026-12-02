@@ -1,0 +1,81 @@
+Version: 0.13.14-alpha
+Installer:
+- Architecture: x64
+  InstallerType: inno
+  InstallerUrl: https://github.com/jackharvest/shapecraft/releases/download/v0.13.14-alpha/shapecraft-0.13.14-windows-x64-setup.exe
+- Architecture: x64
+  InstallerType: wix
+  InstallerUrl: https://github.com/jackharvest/shapecraft/releases/download/v0.13.14-alpha/shapecraft-0.13.14-windows-x64.msi
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    A Screenshot window with a live preview, History steps that open on the canvas (Extrude, Fillet, Chamfer, Shell),
+    Align to world planes and axes, decals that turn and scale by hand, OBJ colours from .mtl, Fillet and Chamfer that grow
+    by ⇧-click, Coincident and Midpoint on points, and a Section View that looks the part.
+    New
+    - Add edges to a fillet or chamfer while you pull it. ⇧-click another edge of the body and it joins the same step
+      (⇧-click one of its edges to take it out); the arrow moves to the edge you added. The picked edges stay drawn blue
+      where they were. (jon-daemon)
+    - A Chamfer card. Pick Chamfer again while it runs (or turn on Show on Tool Start) for Edge, Type (Equal Distance or
+      Two-Distance), Distance or Distance #1 and #2. (jon-daemon)
+    - Coincident and Midpoint take points. Pick two sketch points, or a point and a line, circle or arc: Coincident
+      (⇧N) puts them together or the point on the line or curve; Midpoint (⇧M) puts the point at the line's middle.
+      (jon-daemon)
+    - Plane and axis points snap to real points. Plane Through 3 Points, Axis Through 2 Points and the "at Point" planes
+      take a body corner, an edge's middle, a round edge's center or a sketch point when the pointer is near one, marked
+      with a ringed dot. (jon-daemon)
+    - Steps opened from History come up on the canvas: an Extrude's arrow on its profile, a Fillet's or Chamfer's on its
+      edges, a Shell's on its walls, as when you made them. Pull or type to change the step, Done keeps it, Cancel (or
+      Escape) takes it back. (jon-daemon)
+    - Screenshot is a window: the picture as it will be saved, with how the bodies are drawn, grid, see-through
+      background, edges and size in its header, and Generative Render, Copy and Save beside Done.
+    - Align to the world: once a face is picked to align, the XY, XZ and YZ planes are targets too; an edge can go onto
+      the X, Y or Z axis. Round edges align by their centre and axis (a hole onto a peg).
+    - Decals turn and scale on the canvas: drag the knob above a picked decal to turn it, the square at its corner to
+      size it.
+    - OBJ import takes colours from the .mtl file beside it (each material's diffuse colour).
+    - A Chamfer step's card has Type, Distance (or Distance #1 and #2) like the running tool's.
+    - Show on Tool Start opens Shell's card too.
+    - Backspace suppresses the History step you've opened.
+    - One chip per edge or profile on a step's card, each with its own × to take that one out. (jon-daemon)
+    - Extrude's card shows To Object: what it reaches, Select... or Edit... to pick another, × to let it go. (jon-daemon)
+    - Tips while a file imports.
+    Changed
+    - Pull an edge's arrow away from the body to round it, push it in to bevel it, the other way round from before.
+      Once made, the step stays a fillet or a chamfer.
+    - Hovering a History step that took material away (a fillet, a chamfer, a cut) tints only the faces it made, and
+      shows what it took as a dark ghost; other steps' results are tinted a clearer green. (jon-daemon)
+    - Section View's handles: a short blue arrow with its value along it, the flip button beyond, and two small double
+      arrows that tilt the cut; "Section View ON" stands over the view while you edit it.
+    - The bar under the view is plain words and values over the view; two faces at a right angle read "◺ 90°" and
+      touching picks no longer list a 0 mm distance.
+    - Offset Face on a whole body puts its arrow on the face turned towards you.
+    Fixed
+    - Construct ▸ Plane ▸ Midplane with nothing picked waits for two faces or planes instead of starting Extrude on the
+      first face. (jon-daemon)
+    - Tab while dragging a selection box changes its filter instead of moving the keyboard to a search field.
+      (jon-daemon)
+    - Extrude ▸ Through All draws its preview all the way through the model, not at the old distance. (jon-daemon)
+    - A negative draft angle (walls leaning out) keeps the corners sharp instead of rounding them. (jon-daemon)
+    - A see-through Screenshot in Modeling came out with the view's background; it's see-through again.
+
+    Alpha: keep copies of anything important. ShapeCraft updates itself from here on: it downloads new
+    versions in the background and installs them when you close it.
+    Mac: download the -macos-universal.dmg (Apple silicon and Intel). The two autoupdate-only
+    copies are the same file, there for copies of ShapeCraft up to 0.8.5 to update from.
+    First launch: macOS asks once: System Settings ▸ Privacy & Security ▸ Open Anyway.
+    Windows on Arm (Surface and other Snapdragon PCs): the -windows-arm64 MSI or portable zip, when present.
+    Windows SmartScreen: More info ▸ Run anyway. Linux: make the AppImage executable, then double-click it,
+    or install the .deb (Debian, Ubuntu) or .rpm (Fedora, openSUSE) package.
+    Android (test build, arm64, Android 8.0+): open the APK on the device and allow installs from that app.
+    A copy installed from an earlier test build (debug-signed) has to be uninstalled once first.
+    iPhone (test build, iOS 17+, iPhone Duo included): sideload the -ios-arm64.ipa with AltStore,
+    Sideloadly or a similar tool, signed with your own Apple account (a free one re-signs every 7 days).
+    Or build it from source: docs/ios.md.
+    Check a download against SHA256SUMS.txt: shasum -a 256 FILE (macOS, Linux) or Get-FileHash FILE (Windows).
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/jackharvest/shapecraft/releases/tag/v0.13.14-alpha
+ReleaseTime: 2026-12-01T23:43:53.0000000Z
+RealVersion: 0.13.14
