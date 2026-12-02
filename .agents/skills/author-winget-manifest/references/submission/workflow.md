@@ -27,6 +27,17 @@ winget install --manifest C:\Path\To\ManifestDirectory
 
 Do not run unknown installers on the host. Use Windows Sandbox, a Hyper-V VM, or the installer-analysis workflow for dynamic install validation.
 
+## VirusTotal preflight
+
+Run [`Test-VirusTotal.ps1`](../../scripts/Test-VirusTotal.ps1) against the exact installer the manifest points at before opening the PR. The script needs `DSH_SECRET_VT_API_KEY`, looks the SHA-256 up first, and only uploads when VirusTotal has no report yet: files up to 32 MB post to `/files`, larger files ask `/files/upload_url` for a dedicated endpoint, which the public API accepts up to 650 MB. Polling waits 20 seconds between requests so the free tier's four lookups per minute are not exceeded.
+
+```powershell
+pwsh -File .agents/skills/author-winget-manifest/scripts/Test-VirusTotal.ps1 -Path C:\Path\To\setup.exe
+pwsh -File .agents/skills/author-winget-manifest/scripts/Test-VirusTotal.ps1 -Sha256 <INSTALLER-SHA256> -NoUpload
+```
+
+Report the engine totals, for example `VirusTotal 0/68`, in the package report and in the PR body's validation section. Pass `-NoUpload` and look up the hash only when the file must not be shared publicly; say so when reporting. Any `malicious` or `suspicious` verdict stops the package and is reported to the user, following [Stop on malware alerts](../../../analyze-winget-installer/references/workflows/installer-analysis.md#stop-on-malware-alerts); when a host or VM scanner flags the file but VirusTotal is clean, report both results and let the user decide instead of submitting silently.
+
 ## Dumplings Parser Bypass
 
 When an existing package must retain its authored installer metadata without running Dumplings' static parser stage, use the global submission preference:
