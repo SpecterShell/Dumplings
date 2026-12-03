@@ -1,0 +1,384 @@
+Version: 19.4.2
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/can1357/oh-my-pi/releases/download/v19.4.2/omp-windows-x64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    @oh-my-pi/pi-agent-core
+    Breaking Changes
+    - Tool calls in the same assistant message now start concurrently. AgentTool.concurrency and resolveToolConcurrency have been removed. Tools that depend on earlier calls should replace ctx.toolCall.earlierEffectsSettled with ctx.toolCall.earlierSettled(matches). It waits for all matching earlier calls to finish, never rejects, and returns undefined if none match.
+    - Speculative execution now runs only through tool stream sessions. ToolSpeculationPolicy.finalized has been removed, and ToolSpeculationPolicy.stream is required. SpeculativeOperationCoordinator now takes only the config; close and discardForMessage no longer accept an outcome, and close replaces discardAll. Its admitFinalized, admit, claim, finalizeAdmissions, settleAdmissions, directExecutionArgsFor, discardChildren, ineligible, register, isRunning, onIdle, size, and maxInFlight members have been removed.
+    - SpeculativeExecutionHost and SpeculativeLaunchAuthorizer (formerly SpeculativeOperationSink) now require only authorizeLaunch. The host no longer exposes authorize, captureEvidence, validate, commit, discard, or close, and SpeculativeToolExecutionConfig no longer accepts maxInFlight or onTelemetry. ToolSpeculationAssessmentContext has been renamed to ToolSpeculationFinalizeContext.
+    - Removed speculation exports normalizeSpeculationEffect, createExecutionFingerprint, SPECULATIVE_STREAM_SESSION, SpeculativeRawOutcome, CoerceToolResult, SpeculativeResourceAccess, ToolSpeculationEffect, ToolSpeculationAssessment, ToolSpeculationExecutionContext, ToolSpeculationCommitContext, ToolSpeculationDiscardContext, SpeculativePhysicalOutcome, SpeculativeOperationContext, SpeculativeCommitContext, SpeculativeDiscardContext, SpeculativeCommitDecision, SpeculativeChildDefinition, SpeculativeChildHandle, and SpeculativeToolTelemetry. Also removed ToolCallContext.hasActiveSpeculation, ToolSpeculationStreamSession.contextIndependent, and SpeculativeAuthorization.deferBeforeToolCall.
+    Added
+    - Tools can declare a read, write, or exec effect through AgentTool.effect. Use resolveToolEffect(tool, args) to resolve the effect from that declaration or the approval tier for the supplied arguments. If neither provides an effect, it defaults to exec; if the approval check throws, it uses write. The earlierSettled predicate receives EarlierToolCall records with id, name, and effect, so tools can wait only for calls they depend on.
+    Fixed
+    - Queued peer IRC messages now raise ToolCallContext.steeringSignal for running tools even with interruptMode: "wait". The mode still controls when steering takes effect.
+    - Context estimates now include replayed GitHub Copilot reasoning summaries but exclude encrypted reasoning state (#19989 by @ashtacore).
+    @oh-my-pi/pi-ai
+    Breaking Changes
+    - Replace the MCP concurrency classifier in CursorExecHandlers with mcpEffect(call). Return the call’s ToolEffect, or undefined if the call does not execute anything.
+    - withThinkingLoopGuard now takes the request context, and its dispatch receives (context, options); guardThinkingLoopStream was removed.
+    - complete and completeSimple no longer re-sample a request that ends in a thinking-loop error, and completeSimple no longer takes onAttempt. Pass onAttempt to retryTransientCompletion to see every attempt, including failed ones it retries.
+    - OpenAI-compatible requests omit top_k unless the route advertises it or compat.samplingParameters explicitly includes it.
+    Added
+    - The chat-template thinking format now sends thinking and enable_thinking together in chat_template_kwargs (both false to turn thinking off), so DeepSeek- and Qwen-style templates on vLLM/SGLang read the same switch; the template reasoning_effort is skipped when the model omits effort.
+    - Thinking-off requests for chat-completions models marked thinking.dialectUnverified probe the off encodings concurrently: the resolved one, reasoning_effort: "none", chat_template_kwargs thinking/enable_thinking false, top-level enable_thinking: false, and reasoning: { enabled: false }. The first encoding that is accepted without reasoning is cached and sent. Effort requests probe the on format within the model's known levels. Requests with forceReasoningOff never probe and use only cached results.
+    - Export ToolEffect and effectWaitsFor so callers can determine which earlier tool calls in the same message must finish before a call can run.
+    - usage.reports() now estimates quota status for providers without a usage endpoint. Accounts that hit a usage limit are shown as exhausted until the provider’s stated reset time; other accounts are shown at 0% used while a sibling account is blocked.
+    Changed
+    - Cursor now schedules tool calls like local execution: reads can run alongside other reads, shell calls can run alongside other shell calls, reads wait for earlier shell calls, and file writes run exclusively in call order.
+    - A detected thinking loop no longer fails the request: the reasoning is cut where the repetition began and the turn continues from it in a follow-up request with the same options, so the prompt cache still applies. The request fails only if the follow-up loops too.
+    - A repetition stop reported by the provider is continued the same way, as a fresh follow-up with the same notice.
+    - Gemini reasoning that writes 64 consecutive planning headers without a tool call is cut and continued with a reminder to call a tool, keeping the reasoning. Turn this off with loopGuard.toolCallReminder: false.
+    Fixed
+    - Unverified models no longer repeat all reasoning-effort checks before every turn when one tier fails temporarily. Verified tiers are remembered for 30 minutes (#21457).
+    - Codex and OpenAI Responses now count cache-write tokens correctly when the provider reports them only in per-TTL breakdowns (#20952, #20955 by @koeria).
+    - Tool-call arguments now appear as they stream on OpenAI-compatible Chat Completions hosts, so tool cards update live and speculative subagent launches can start sooner (#17551, #19960 by @JamieJ5926).
+    - Claude usage polling now checks each account only once per cycle, regardless of API URL format. A rate-limit response pauses polling for all accounts on that endpoint across sessions for the server’s Retry-After interval (#16950).
+    - Fixed request validation errors when setting reasoning effort on Kiro GPT models (#21332).
+    - API-key sessions on providers that rank accounts by usage now keep their key until a usage limit or authentication failure, rather than switching as usage reports change. Subagents start with their parent’s key, and Anthropic sessions still re-rank accounts after an hour of inactivity (#12034, #19974 by @JamieJ5926).
+    - GitHub Copilot’s Gemini models now preserve reasoning state across tool calls (#19989 by @ashtacore).
+    - Responses requests routed through Bedrock gateways now recover from encrypted reasoning account or provider mismatches by retrying once without the rejected reasoning (#21372 by @nick-maderight).
+    - auth.accountPolicies[].reservePct now protects Extra Usage on usage-billed Anthropic Enterprise and Team seats. Sessions switch to a sibling account when the reserve threshold is reached and skip accounts with exhausted Extra Usage before sending a request (#21384 by @thiefjim).
+    - With an updated auth broker, a failed OAuth refresh no longer disables an account whose credentials another session has already rotated, even if the client hasn’t received the update. Older brokers still disable the account in this case (#21428 by @H4vC).
+    - Workers AI System One decision models such as Clef no longer require CLOUDFLARE_ACCOUNT_ID when the configured base URL has no <account> placeholder, and can read unwrapped System One responses from proxies (#21462 by @asuffield).
+    - Antigravity CLI sessions now keep the active conversation when stale or uneventful tool results are pruned, preventing history replay from truncating the latest prompt (#21491).
+    - Requests rejected by Google Vertex’s 30 MB size limit now trigger context compaction instead of ending the session, including when OpenRouter relays the error.
+    - A failed request whose error carries no message (an Anthropic error frame without a payload, an error with an empty message, a thrown undefined) now reports a cause, naming the provider, HTTP status and error code, instead of an empty error (#21436 by @Xytronix)
+    @oh-my-pi/browser-relay
+    Added
+    - Track Chrome downloads started in popups and new tabs, and wait for a specific file by name. The extension now requests Chrome’s contentSettings permission so a site can download multiple files without prompting.
+    Fixed
+    - Tabs that open a PDF or another extension’s page no longer stay hidden until their URL changes. Once the page loads, omp reports the tab’s destination to the agent.
+    @oh-my-pi/pi-catalog
+    Breaking Changes
+    - ThinkingCapability now holds both directions: { enable?, disable? }. The former shape is now ThinkingEnableCapability. ThinkingDisableCapability records a learned off switch and its probe evidence. writeThinkingCapability merges the given half into the stored row. Rows saved in the former shape still load as enable.
+    Added
+    - Added thinking.dialectUnverified for reasoning openai-completions models whose host dialect is not established by an endpoint type, catalog provider, known host, or a thinkingFormat/reasoningDisableMode rule or setting (loopback hosts included). applyThinkingCapability and withThinkingCapability now apply learned controls to these models too, narrowing a known ladder to the accepted levels and applying a learned off switch as reasoningDisableMode.
+    - Added sglang serving-engine rules: a custom provider with providerType: "sglang" (or "vllm") sends thinking and effort through chat_template_kwargs (thinking and enable_thinking together, plus reasoning_effort) instead of a top-level reasoning_effort, so thinking off actually turns thinking off. Qwen 3.8 effort tiers now apply on SGLang too; GPT-OSS keeps top-level reasoning_effort.
+    - Added serving-engine rules for TensorRT-LLM (tensorrt-llm), NVIDIA Dynamo (dynamo), LMDeploy (lmdeploy), MLX LM (mlx-lm), mistral.rs (mistral.rs), TabbyAPI (tabbyapi), KoboldCpp (koboldcpp), LocalAI (localai) and Xinference (xinference). Each sends thinking on/off and effort the way that engine reads them: template kwargs for Dynamo, LMDeploy, MLX LM, TabbyAPI and LocalAI; a top-level reasoning_effort (none to turn thinking off) for TensorRT-LLM, mistral.rs and KoboldCpp; and a top-level enable_thinking switch for Xinference. MLX LM requests omit tool_choice, which its server ignores, and mistral.rs requests do not ask for streamed usage.
+    - Added @oh-my-pi/pi-catalog/compat/endpoint-detection, which identifies the serving engine or gateway behind a provider endpoint from GET requests only (/models plus a few engine-specific routes; no inference requests). It uses the detect rules in each provider's rules file and caches the result per provider and base URL: 7 days when an engine was detected, 1 day otherwise.
+    - Added endpointTypes() to @oh-my-pi/pi-catalog/compat/providers: the engine and gateway ids a custom provider can name as its endpoint type, declared by endpoint-type in each provider's rules file, and endpointTypeAliases() for other engine names that serve the same wire (aphrodite → vllm).
+    - Added GitHub Copilot’s long-context (-1m) models with published per-token pricing. The corresponding base models now use Copilot’s default-tier prompt limits (#21320 by @eggpeat).
+    - Added GigaAM Multilingual v2 (local/gigaam-multilingual-v2), a local dictation model that supports 21 languages (#21425 by @CherkaSSH).
+    Changed
+    - Set gemini-4-neon as the default model for the google and google-vertex providers.
+    - Renamed the Google authentication option to “Gemini API key” and used the same label for connected accounts.
+    Fixed
+    - Muse Spark 1.3, Muse Wonder, and Muse Ember on OpenRouter now omit the oldest images as needed to stay within Google Vertex’s 30 MB request limit instead of failing.
+    - Fixed GitHub Copilot model discovery to honor cache-read and cache-write pricing, batch sizes, limited-time discounts, supported API endpoints, and reasoning capabilities and effort levels. Also corrected cache-write pricing, output limits, and reasoning effort levels for bundled models, including Kimi K3, MAI Code 1.1 Flash, MAI Code 2, and Gemini 4 (#21320 by @eggpeat).
+    - ai& models now display their upstream model names, with descriptions shown separately in model details.
+    - Fixed 400 unsupported_model errors for Command Code’s Tencent Hy4 Flash by routing requests to its chat completions endpoint (#21374).
+    - GLM-5.3 and GLM-5.4 on the Zhipu coding plan now stream tool calls and support the full 131,072-token output limit, matching GLM-5.2 (#21390 by @abilliontokens); Z.AI glm-5.3-flash also uses GLM-5.2's reasoning-effort dialect (#21500 by @JamieJ5926).
+    - Corrected long-context pricing for gpt-6.2-sol-healthcare, gpt-6.2-astra-healthcare, and gpt-6.1-sol-healthcare: above 272,000 input tokens, input and cache rates are doubled and output rates are 1.5×. Removed the unsupported long-context cache-write charge for gpt-6-astra-healthcare.
+    - Web searches from gpt-6.2-sol-healthcare, gpt-6.2-astra-healthcare, gpt-6.1-sol-healthcare, and gpt-6-astra-healthcare now use the healthcare models’ dedicated clinical index instead of searching the general web through gpt-6-luna.
+    @oh-my-pi/pi-coding-agent
+    Breaking Changes
+    - /slow now toggles slow mode without arguments and accepts on or off. Use /session info to check slow mode and the fast tier; /slow status was removed.
+    - Replace images.autoResize: false with images.noAutoResize: true to keep attachments at their original size. Images resize by default, and the old setting is not migrated (#18196, #20432 by @JamieJ5926).
+    - Browser select() now returns the selected option as {value, label, index}, null when none is selected, or an array of option objects for a multi-select, instead of an array of values.
+    - RPC switch_session now takes sessionId instead of sessionPath, using the same ID lookup as --resume <id>.
+    Added
+    - An opt-in input.confirmExit gate (off by default) for the exit chord on an empty editor: double asks for a second Ctrl+D within a short window (like double Ctrl+C), and confirm shows a yes/no dialog whose default keeps the session (#21378, #21465 by @koeria)
+    - Pasted credentials become lock chips before entering the draft. Save them by name for @s: autocomplete, or leave the name blank for a session-only secret. Manage saved IDs with /secrets or omp secrets. secrets.enabled: on also scans configured and credential-shaped values; off disables protection.
+    - Images, videos, pasted text, model tags, skills, mentions, and secrets keep their chips through the editor, queue, transcript, and RichText clipboard in omp and Tern. Numbered chips show the icon before #N and stay colored inside inline code.
+    - Replies can cite attachments, pasted blocks, and tagged models as $$IMG1$$, $$VID1$$, $$ATT1$$, or $$MDL1$$; they render as chips whose hover card previews the image, block, or model in Tern. Short pastes collapsed while drafting now send as plain text.
+    - Set a provider's type in models.yml to a serving engine (vllm, sglang, tensorrt-llm, dynamo, lmdeploy, mlx-lm, mistral.rs, tabbyapi, koboldcpp, localai, xinference, llama.cpp, lm-studio, or ollama) or gateway (litellm or openrouter) to give a custom-named endpoint that engine's or gateway's model rules, such as how thinking is turned off; api then defaults to openai-completions. Custom-named ollama and lm-studio discovery providers now get their engine's rules too, and a provider named after an engine (vllm-fast, acme-sglang) gets its rules without type. An unknown type or compat.reasoningDisableMode maps to the closest known value with a warning (vLLM → vllm, aphrodite → vllm, none → none-effort) instead of failing the file. compat.thinkingFormat now accepts kimi and chat-template.
+    - Custom OpenAI-compatible providers without a type now have their serving engine or gateway detected. Detection uses only GET requests with the provider's own credentials: /models, plus a few engine-specific routes when the model list doesn't identify the server. The provider then follows that engine's rules, as if type were set. Results are cached per provider and base URL for 7 days, or 1 day when nothing matched. Set type to skip detection or override its result.
+    - Reasoning models on custom OpenAI-compatible providers with no type, detected engine, or known host now learn their thinking controls from the server. The first request with thinking off sends 5 small probes at once (one per off encoding) and uses the first one that actually stops reasoning. The first request with a thinking level checks the model's own levels in the format the catalog resolved. Each direction is probed once per endpoint and model and cached in models.db for 30 days. To skip probing, set type, compat.thinkingFormat, or compat.reasoningDisableMode.
+    - Use /sampling temperature|top_p|top_k <value> to set a sampling override saved with the current session. /sampling shows all three values; use default to clear an override.
+    - omp wm-bench estimates models' reliable working-memory span by filtering and sorting progressively larger shuffled lists of up to 6,000 Korean and Chinese names, bisecting the cutoff and anchoring against measured open models.
+    - omp size-bench estimates model parameter count, dense/MoE equivalents, refusal deflation, and frequency-tier recall using incompressible Wikidata founding years and Project Gutenberg next-word memorization, calibrated on 30 open-weight models.
+    - Windows release executables and native addons now carry timestamped Authenticode signatures. GitHub release binaries can be verified against an attested checksum manifest with a detached signature (SHA256SUMS.txt.p7s).
+    - Eligible text changes made through Bash and eval now appear as Edit or Write cards and are preselected by /commit and commit.draft() in the destination Git worktree, including sibling worktrees and Git-backed ovnfs checkouts. This covers new files and writes by any program on Linux, and by Python, Node or Bun elsewhere. Ignored files, sensitive paths, binaries and files over 4 MiB are skipped. ovnfs apply, land and pull also record net text changes with a compatible ovnfs daemon.
+    - Use /model or /switch to change the session model, or --model to choose it at startup. All three accept service-tier suffixes such as opus:fast alongside thinking levels. The TUI commands share a picker with tier and thinking controls and still complete role aliases. @model and ^model mentions can set a subagent's tier, including :std to override /fast; unsupported tiers are rejected for startup and left as plain text in mentions.
+    - Browser tab.form(selector?) summarizes form fields, labels, current values, choices and submit buttons without raw HTML and masks passwords. Browser fill and type also verify submitted values for custom controls such as date pickers and warn when the values remain unchanged.
+    - Browser clicks and double-clicks can wait for overlays to clear with waitUnobscured, including frame and element-handle clicks. Blocked clicks and inputs identify the covering element or dialog when possible.
+    - Browser calls report in-page dialogs as they appear. Use tab.pageDialogs() to list open dialogs or tab.onDialog(fn) inside tab.run to handle new ones. On macOS, browser calls also report native Chrome prompts with their text and buttons; use browser.chromeDialogs() to list them and browser.answerChromeDialog() to answer or dismiss them.
+    - tab.act opens hover menus as needed and accepts parent-qualified targets. tab.observe() provides paths for menu items and duplicate names so you can target the right element.
+    - tab.waitForDownload() accepts a destination folder and filename, and tab.fetchFile() saves a URL using the page's session. Download results report filenames, final URLs, MIME types, and completion, interruption or blocking details. PDFs opened in Chrome's viewer are saved as downloads, and downloads without an active wait report where they were saved. In relay mode, browser.allowDownloads(origin) permits multiple downloads for a site; download waits request that permission automatically and report when Chrome still blocks it.
+    - omp stats --predictions reports how often you accepted composer alternatives in saved sessions.
+    - The usage status segment shows how many accounts for the active model are quota-limited and when they reset. /usage lists the affected accounts as exhausted until reset.
+    - completion(model="@<role>") runs a configured model role: the first available model it lists answers; retry.fallbackChains entries are tried on failure (#21263, #21497 by @JamieJ5926)
+    - SDK sessions using restrictToolNames can opt in to tools from their bound extensions with allowRestrictedExtensionTools: true, including same-name overrides and restricted subagents. These tools start active only when listed in toolNames (#20291).
+    - The prompt editor now supports redo outside Vim mode. The default shortcut is Ctrl+^, configurable with tui.editor.redo (#20587, #20712 by @softsock).
+    - Launchers can supply their own session UUID with --session-id or RPC open_session to open an existing session or create it if missing. The CLI also accepts the ID with --fork and --no-session, and RPC new_session accepts a caller-supplied sessionId.
+    - Set providers.openaiExternalWebAccess: false to limit OpenAI API web search to cached results without live page fetches. Healthcare models then search only their clinical index.
+    - MCP elicitation forms display server-provided choice labels and render Markdown emphasis and code in messages (#21195 by @akainth015).
+    - Added local/gigaam-multilingual-v2 for local dictation in 21 languages, including Russian, Kazakh, Uzbek and Tatar, with punctuation (#21425 by @CherkaSSH).
+    - /resume shows the provider and model of each session's last reply when available and lets you search by either (#20513 by @thekitaev).
+    - Native frontends distinguish queued steering messages from messages waiting for the turn to yield with send and clock icons (#21442 by @Xytronix).
+    - Native frontends preview images when you hover over their read rows, even when the image gallery is collapsed.
+    - ACP tool_call updates carry the call's intent label as _meta.intent (live and on session load), so clients can show it beside command and eval titles that otherwise hide it (#21517 by @aiguy110).
+    - prewalk.escalateTimeoutMs (default 1000) sets how long prewalk.auto: escalate waits for the judge, so a judge slower than a second can still move tasks to the planning model (#21432 by @akhosravian)
+    Changed
+    - A turn that loops in its reasoning is now recovered within the model request. If it still fails, the session retries the unchanged turn without adding a hidden redirect message.
+    - When Gemini plans for 64 headers without calling a tool, the reasoning is now kept and the turn continues within the same model request. It is no longer discarded and restarted, and no "Interrupted … planning headers" notice is shown.
+    - Independent tool calls in the same model reply now run in parallel. Calls that depend on earlier work still wait for it, so searches see earlier shell and file edits while unrelated tools can proceed.
+    - The shell's find walks large directory trees up to 1.8× faster.
+    - The eval commit helper can amend any commit that was HEAD when the draft was made, including your own commits. It refuses to amend if HEAD has since moved.
+    - The model switcher lists display names and shows exact provider/id identifiers in tooltips and in the highlighted model's thinking bar.
+    - Native frontends show filenames in multi-file read and edit headers instead of just a file count.
+    - Background Bash and eval jobs use readable IDs such as cargo-build and eval-py, with numeric suffixes for repeats.
+    - The all-projects /resume view ranks sessions by recency or search relevance rather than grouping them by folder. Each result still names its folder, and compatible Tern clients can scroll large session lists more quickly.
+    - Bash pgrep, pkill and pidwait treat unquoted pattern words as a single phrase rather than matching each word separately.
+    - Grouped providers in /login now show whether any of their sign-in methods is connected.
+    Fixed
+    - Edits now preview and apply the final patch even when the provider skips or revises streamed arguments, instead of failing with “Missing file target” or writing a stale edit.
+    - The TUI no longer crashes when read displays a semicolon-separated path list starting with a URL or a URL result with non-URL details (#21579).
+    - Mid-prompt skill autocomplete, including after /queue, now uses command history to break ties between equally good matches (#21578).
+    - The full-screen /btw history view keeps the keys when a question or approval opens behind it, so Esc still closes it and the prompt takes the keys afterwards instead of the TUI appearing frozen (#21573).
+    - The usage status-line segment shows the Claude subscription plan (e.g. Max 20x) when the plan is only in the report metadata (#21537, #21549 by @JamieJ5926)
+    - A skill:// read of a name no loaded skill owns no longer rebuilds the base system prompt, so rule and context file edits made on disk no longer invalidate the prompt cache (#21526, #21535 by @JamieJ5926).
+    - Thinking off now stops reasoning for models such as DeepSeek V4.1 Flash on a hosted SGLang app whose engine cannot be detected. These models no longer keep reasoning because they were sent reasoning_effort: "low".
+    - omp if-bench no longer aborts a turn solely because the model reuses reasoning vocabulary; exact repetition still trips the loop guard.
+    - /dirs shows the workspace directories in a "Workspace Directories" report that stays visible and can be copied, instead of a status toast that expired (#21536).
+    - Repeated /restart on Windows no longer leaves old OMP processes holding memory. The terminal stays attached until you quit (#21544).
+    - Esc closes /settings and returns input to the waiting prompt even if a question or selector opened behind it (#21522).
+    - Incoming IRC messages reach busy agents immediately in interruptMode: wait by moving running Bash or eval work to the background.
+    - fd --prune lists matching directories and skips only their contents.
+    - Chrome relay download helpers now find downloads started in popups or new tabs and report what they saw on timeout instead of hanging or returning an empty list.
+    - Printing browser tab, frame or element handles in JavaScript eval shows a short identifier instead of listing every helper method.
+    - Browser calls that exceed their time budget now raise a catchable eval error identifying the call and its time limit instead of hanging the cell.
+    - Interrupting JavaScript eval during a host call now preserves JavaScript globals. Eval reports which call was interrupted and whether state survived. On Windows, cancelling or timing out a Python cell now interrupts it without immediately discarding the kernel and its variables (#20716).
+    - Chrome relay tabs stay attached to the session when they visit PDF viewers, browser pages or other extension pages. Errors identify the current destination, navigation helpers still work, and normal browser control resumes on a supported page.
+    - Reopening a named browser tab reports its current URL and title, and browser.targets() lists each Chrome tab only once across relays.
+    - omp browser-relay install --profile <dir> installs into the requested profile even if the extension is already installed in another profile (#21456).
+    - Nerd Font symbols are restored after startup in Tern and after the icon handshake in Glyph Protocol terminals such as Rio.
+    - Stale hashline edits show where anchored lines moved or changed and reject edits aimed at an old line number that now points to unrelated text (#17874).
+    - Local multilingual Whisper detects the spoken language when stt.language is unset instead of defaulting to English (#17409).
+    - Approving a plan with too little context to compact now runs it on the intended execution model. Manual compaction and compact-first model switching report “Nothing to compact” as a warning rather than a failure (#21409).
+    - omp models and omp models find no longer execute !command credentials or headers while listing models. omp models refresh still executes them (#21217 by @dev-dami).
+    - Mounted tool output reaches pipes and redirects in full, and reading spilled logs preserves long single-line output without requiring :raw (#21396, #13947 by @pedropaulovc).
+    - Python installed through proto now works in omp setup python --check and Python eval (#21364, #21418 by @J4ck1e2000).
+    - ACP prompts return a JSON-RPC error when the final provider request fails instead of reporting a successful turn (#11644, #21417 by @J4ck1e2000).
+    - The Bash tool advertises its effective timeout ceiling so the model can request valid timeouts (#21328, #21381 by @koeria).
+    - Advisors paused by quota limits resume queued reviews without losing their conversation when credentials become available. Advisor configuration also warns about unavailable models and preserves the existing selection until you replace it (#20551, #21145 by @J4ck1e2000, #21144 by @J4ck1e2000).
+    - Background job notices show deadlines without implying jobs have stopped, and the transcript distinguishes failed and cancelled jobs from successful ones (#21227, #21250 by @Bensonluo, #21357).
+    - TTSR rules inspect the replacement text in batch edits, so removing blocked text no longer triggers a rule and multiline replacements are checked correctly (#21261 by @eggpeat).
+    - Automatic context compaction respects provider retry settings and quota reset waits on the final fallback without compounding retries (#21137 by @Maziar123).
+    - Typing in the /marketplace plugin picker filters the plugin list to the names you type, including plugins below the first page (#21395, #21494 by @JamieJ5926)
+    - ACP keeps plan mode active if the client cannot show approval forms. When the client supports them, approval waits as long as needed without opening duplicate dialogs (#11686, #20424 by @JamieJ5926, #21296).
+    - Hindsight no longer injects memories mid-session after a failed first-turn recall, and it retains unsaved turns when the session ends, including sessions shorter than the auto-retain interval (#21424, #21426 by @pedropaulovc, #21290 by @enieuwy).
+    - wait returns promptly when a background job finishes or the wait is cancelled, even if the background service is still connecting (#16303).
+    - ACP tool permission requests emit tool_approval_requested and tool_approval_resolved so extensions can track pending approvals (#18637).
+    - Steering a vibe worker as it yields no longer stops it, and /pause reports readiness when only paused workers remain (#16490, #17381, #21143 by @J4ck1e2000).
+    - Linux headless browsers configured to present as Windows now report x86 and Windows 11 consistently in client hints (#15979).
+    - Chromium input helpers report when a field or checkable control does not retain the requested value (#16356, #21141 by @J4ck1e2000).
+    - tab.run preserves the original error if cleanup fails, stops pending navigation that would stall cleanup, and reports meaningful messages for non-Error failures without killing the tab worker. A custom page.on("dialog") listener can handle a dialog before the default handler (#16617).
+    - find searches a single named file in full and reports an error if it is too large to search, rather than returning misleading partial results or no matches (#16027, #16114 by @yuzu-octopus).
+    - Prompt-cache warming no longer incurs unnecessary requests after context rewrites or after a resumed subagent finishes (#20898, #21385).
+    - When XDG directories are enabled, configuration migration and task caching respect them, preserving completed migration reviews (#21388 by @Parsifa1).
+    - The first snapcompact run no longer freezes the TUI, and switching a snapcompacted session to a text-only model preserves your recent instructions (#21366, #8792, #21146 by @JamieJ5926).
+    - Sessions without an agent ID no longer see other agents' evicted background-job records (#21268 by @eggpeat).
+    - Bash still refuses the broad pkill -f . pattern when zombie processes or empty command lines are present (#21318 by @sjawhar).
+    - Marketplace plugins load their dependencies after install or upgrade. omp plugin doctor reports missing marketplace dependencies, and --fix installs them (#16602, #19977 by @JamieJ5926).
+    - browser.open tolerates slow Chromium startup and reports when Chrome exits before it can connect (#21292).
+    - Extensions that preserve the base system prompt no longer cause the first request to repeat the full tool inventory (#21168).
+    - ACP clients receive progress and results on the original task call when a completed background agent is messaged and starts another run (#21169).
+    - Home and End in /resume jump to the first and last session.
+    - Skill descriptions reach the system prompt in full so truncation does not remove trigger phrases (#15598, #21105 by @JamieJ5926).
+    - Edits to files over 4 MB no longer stall on syntax analysis. The editor also accepts quoted Replace Block patches and handles CRLF patch payloads without writing stray carriage returns (#21323, #21251 by @eggpeat).
+    - Model selection hides Claude on Vertex models when the project or location needed to build their request URL is missing. Vertex Gemini models are unaffected (#21158 by @sjawhar).
+    - /restart and OSC 7577 session restore preserve the active working directory instead of reusing a stale startup path (#21257 by @eggpeat).
+    - With images.describeForTextModels enabled, new prompt images are described in the current turn instead of being replaced with omission placeholders (#21280).
+    - Reading an arxiv.org/pdf/<id> URL returns the full paper text again (#21297 by @Xytronix).
+    - The prompt composer keeps attachment chips, borders and the status line visible when space is tight. Spellcheck and autocorrect no longer affect skill, mention or attachment chips (#21288, #21377 by @aleister1102).
+    - ast_edit calls with a JSON-encoded paths value no longer crash the transcript or prevent sessions from resuming (#21343).
+    - New Hindsight seed mental models get a full refresh every Sunday at 03:00 UTC to limit growth from incremental updates. This requires Hindsight 1.1 or later; existing models keep their schedules (#21353 by @enieuwy).
+    - Clearing the artifact cache from /debug removes only artifact directories from sessions unused for 30 days and preserves session transcripts (#21361).
+    - Persistent headless and WebKit tabs can close when idle after you leave their session. Forks and branches retain them, and Chrome relay tabs stay open (#21359, #21386 by @joesphan).
+    - A subagent or /tan clone named after a session folder entry (local, mcp, …), a Windows device name, or another agent in different letter case now gets a numbered id such as local-2, so a failed /tan start no longer deletes the session's local:// files (#21518 by @sjawhar)
+    - Subagent ids are cleaned to letters, digits, - and _ (a task named my task gets the id mytask), and a nested subagent no longer reuses the id of an earlier child of its parent (#21518 by @sjawhar)
+    - The agent no longer re-reads an image file you attached just to look at it (#21458 by @koeria)
+    - models.yml discovery: providers and extension providers now refetch their model list once it is 2 hours old, like built-in providers, so a model they start serving reaches new sessions and the model picker within hours instead of staying hidden for up to a day (#21441 by @Xytronix)
+    - A failure to list the processes a session's bash calls left running no longer ends the run without its session_stop hooks and the other end-of-run steps; the leftover reminder and session-end cleanup are skipped with a warning instead (#21435 by @Xytronix)
+    - The push-to-talk microphone glyph shows again in the prompt while recording, also with the hardware cursor (showHardwareCursor, the default) and in Vim normal mode, and the hardware cursor stays hidden meanwhile (#21422 by @kml93)
+    - The plugin settings detail shortens a marketplace plugin's install path from the OS home directory, so native Windows shows ~/.omp/... instead of a full C:\Users\... path (#21397 by @jchanghong023)
+    - Python discovery on Windows skips the Microsoft Store python.exe/python3.exe execution aliases, so venv setup no longer fails and Eval no longer selects an interpreter that opens the Store (#21401 by @jchanghong023)
+    - On Windows, a redirected file's stream label no longer mixes \ and / in its path, showing the file with the host's separators (#21403 by @jchanghong023)
+    - /fast and /ultrafast TUI autocomplete again show whether Fast or Ultrafast is on, instead of only the static description (#21404 by @jchanghong023)
+    - omp mv no longer fails on a stale or partially written session draft marker left by a crashed session, and no longer reads dead sessions' markers (#21398 by @jchanghong023)
+    - The status line's active-time meter and spinner stop when the session reports idle, even if no agent_end reaches the UI, instead of counting up for the rest of the session (#21399 by @jchanghong023)
+    @oh-my-pi/pi-mnemopi
+    Fixed
+    - Fixed an issue where a single memory rejected by a hosted embedding provider could prevent other memories in the batch from being embedded and block switching embedding models. Rejected memories remain searchable by keyword and are retried only when their text or the embedding model changes (#21162).
+    @oh-my-pi/pi-natives
+    Breaking Changes
+    - TouchOwner now receives file reports directly from TouchSession. reportTouch() and the JSON touch socket protocol have been removed.
+    - TouchSession and ShellFilesystem.onFileChange now use the destination Git worktree’s ignore rules rather than the launch directory’s and skip writes outside Git worktrees. resolveTouchScope() and TouchScope have been removed; hosts can supply FileChangePrivacy to protect relocated state and session files.
+    - resolveSnapcompactFont() now returns a promise. Font lookup no longer blocks the caller, and the first lookup reads less font data (#21366).
+    Added
+    - Windows native addons for x64 and ARM64, including the addon embedded in standalone omp.exe, now carry timestamped Authenticode signatures from Stencil Labs, Inc.
+    - PI_DISABLE_TIMEOUT_BUILTIN makes the shell's timeout run the system binary instead of the built-in, like PI_DISABLE_NOHUP_BUILTIN does for nohup (#21503 by @koeria)
+    - Hosts can pass a ShellDeadline as the deadline option to Shell.run and pause or resume it without counting paused time against the run.
+    - ShellFilesystem.onFileChange now reports file changes made by programs launched from the shell: the entire process tree on Linux when seccomp tracking is available, and Python, Node.js, and Bun processes on other platforms via PI_TOUCH_SOCK. Hosts can use TouchSession to receive reports and hasSeccompTracking() to check availability.
+    Changed
+    - Unlabeled edges in Mermaid flowcharts and state diagrams now take a straighter route when one is available at the same length (#21131 by @loishi).
+    Fixed
+    - Fixed SIXEL table charts and other images with a transparent top edge appearing blank in Zellij (#21524).
+    - The commit helper now honors GIT_CONFIG_GLOBAL for commit identity and hook configuration and runs hooks with the same GIT_EXEC_PATH and Git executable search order as git commit. This prevents affected formatter hooks from staging unselected files during selective commits (#19819, #20214 by @JamieJ5926, #21464).
+    - Fixed crashes and corrupted superscripts or subscripts after emphasized punctuation in renderHtml and Reader (#21265 by @eggpeat).
+    - The built-in sed now treats escaped dollar signs and carets in regular expressions as literal characters rather than anchors (#21351).
+    - For background jobs launched as env VAR=… program &, $! now returns the program’s OS process ID so it can be passed to tools such as o2ctl services add. Other env forms and xargs or find -exec jobs still return virtual process IDs (#21161, #21235 by @koeria).
+    - On Windows, press() no longer incorrectly returns BackgroundUnavailable for items in open WPF context menus or submenus when the app is already in the foreground (#20177 by @will-bogusz).
+    - FileLock.release() frees the lock at once on Unix, also while a child process forked meanwhile has not started its program yet, instead of leaving it held until then (#21514 by @sjawhar)
+    @oh-my-pi/omptype
+    Changed
+    - JSON Schema exports group literals without descriptions into a single enum in both mixed and all-literal unions. Literals with descriptions retain their own const branches (#21311 by @Xytronix).
+    Fixed
+    - Draft-07 JSON Schema exports now preserve property names and default values that contain schema keywords (#21400 by @yyydddkkk).
+    @oh-my-pi/snapcompact
+    Breaking Changes
+    - scanRenderability(), resolveShapeAndScan(), and frames() now return promises because installed-font lookup no longer blocks the event loop. Update callers to await the results (#21366).
+    @oh-my-pi/pi-tui
+    Breaking Changes
+    - Moved TerminalIdentity.glyphs to TerminalCapabilities.glyphs. Glyph Protocol confirmations now notify onCapabilities listeners.
+    Changed
+    - Improved terminal rendering speed and responsiveness, especially when scrolling or displaying Markdown, diffs, and full-screen transcripts (#21365 by @asuffield).
+    Fixed
+    - Fixed multiline pastes in tmux with extended-keys enabled so they preserve line breaks without inserting stray characters or corrupting the display (#21159).
+    - Reactive values and effects now stop immediately if disposed during a refresh, such as when a For or Index list entry is removed (#21248 by @eggpeat).
+    - Rex now shows desktop notification text instead of ringing the terminal bell and marks typos with colored wavy underlines (#21313 by @paulodearaujo).
+    - Fixed inline images in Warp appearing as compressed strips by using the iTerm2 image protocol (#21109, #21238 by @koeria).
+    @oh-my-pi/pi-utils
+    Added
+    - Added getForeignConfigReviewedPath() and getTaskAgentsCachePath() to locate the migration review marker and task-agent cache, respectively, in their XDG directories (#21388 by @Parsifa1).
+    Fixed
+    - A rate limit stated as hours and minutes ("will reset in 9 hours 45 minutes", as Devin words its per-model limits) now blocks the model or login, and sets the retry wait, for the minutes too instead of only the whole hours (#21471 by @will-bogusz)
+    What's Changed
+    - feat(coding-agent): classified bash output with a hand-weighted model in the shell by @H4vC in https://github.com/can1357/oh-my-pi/pull/21299
+    - feat(coding-agent): highlighted file contents and records in user bash runs by @JustasMasiulis in https://github.com/can1357/oh-my-pi/pull/21067
+    - feat(coding-agent): highlighted bash tool output by the execution that wrote it by @JustasMasiulis in https://github.com/can1357/oh-my-pi/pull/21068
+    - fix(kiro): stopped sending reasoning.mode with gpt effort by @roboomp in https://github.com/can1357/oh-my-pi/pull/21333
+    - feat(natives): straightened Mermaid flowchart edge staircases by @loishi in https://github.com/can1357/oh-my-pi/pull/21131
+    - fix(tui): decoded tmux re-encoded control bytes in bracketed paste by @roboomp in https://github.com/can1357/oh-my-pi/pull/21160
+    - fix(mnemopi): isolated embedding inputs a hosted provider refuses by @roboomp in https://github.com/can1357/oh-my-pi/pull/21170
+    - fix(task): report revived agent runs on the task call that spawned them by @roboomp in https://github.com/can1357/oh-my-pi/pull/21181
+    - fix(session): kept mount notice deduped under appending prompt overrides by @roboomp in https://github.com/can1357/oh-my-pi/pull/21182
+    - fix(mcp): label elicited enum choices with enumNames, and draw the message's Markdown by @akainth015 in https://github.com/can1357/oh-my-pi/pull/21195
+    - fix(coding-agent): respect owner filters when reading evicted jobs by @eggpeat in https://github.com/can1357/oh-my-pi/pull/21268
+    - docs(provider-quirks): fixed "overrideable" spelling by @Rinai-R in https://github.com/can1357/oh-my-pi/pull/21275
+    - test(stats): cover dashboard queries against a pre-aiu_nano schema by @koeria in https://github.com/can1357/oh-my-pi/pull/21277
+    - fix(browser): waited for a fresh shared chromium devtools endpoint by @roboomp in https://github.com/can1357/oh-my-pi/pull/21295
+    - fix(bash): kept plan proposals in the foreground until the user answers by @roboomp in https://github.com/can1357/oh-my-pi/pull/21298
+    - test(shell): stopped three tests from depending on their host by @sjawhar in https://github.com/can1357/oh-my-pi/pull/21307
+    - test(natives): started the walk-drop test on a handshake, not a sleep by @sjawhar in https://github.com/can1357/oh-my-pi/pull/21308
+    - test(builtins): made rsync's ownership tests hold as root by @sjawhar in https://github.com/can1357/oh-my-pi/pull/21310
+    - feat(omptype): collapse a mixed union's literal members into one enum branch by @Xytronix in https://github.com/can1357/oh-my-pi/pull/21311
+    - test(builtins): made rsync's timing and port tests hold on a busy host by @sjawhar in https://github.com/can1357/oh-my-pi/pull/21316
+    - fix(builtins): stopped zombies and empty command lines from sparing pkill's guard by @sjawhar in https://github.com/can1357/oh-my-pi/pull/21318
+    - test(builtins): gave builtins_test the library's crate features by @sjawhar in https://github.com/can1357/oh-my-pi/pull/21321
+    - test(builtins): gave the unrelated-process test a child of its own by @sjawhar in https://github.com/can1357/oh-my-pi/pull/21324
+    - fix(coding-agent): route startup artifacts through XDG by @Parsifa1 in https://github.com/can1357/oh-my-pi/pull/21388
+    - fix(ai): keep API-key sessions on their pinned key by @JamieJ5926 in https://github.com/can1357/oh-my-pi/pull/19974
+    - fix(coding-agent): install marketplace plugin dependencies before publishing by @JamieJ5926 in https://github.com/can1357/oh-my-pi/pull/19977
+    - Fix/copilot reasoning opaque by @ashtacore in https://github.com/can1357/oh-my-pi/pull/19989
+    - fix(vcs): honor GIT_CONFIG_GLOBAL in the commit helper's identity and hooks by @JamieJ5926 in https://github.com/can1357/oh-my-pi/pull/20214
+    - fix(coding-agent): keep skill descriptions in the system prompt in full by @JamieJ5926 in https://github.com/can1357/oh-my-pi/pull/21105
+    - fix(browser): detect refused Chromium input actions by @J4ck1e2000 in https://github.com/can1357/oh-my-pi/pull/21141
+    - fix(coding-agent): settle pause while vibe waits on paused workers by @J4ck1e2000 in https://github.com/can1357/oh-my-pi/pull/21143
+    - fix(snapcompact): resolved installed fonts on a worker thread by @roboomp in https://github.com/can1357/oh-my-pi/pull/21367
+    - fix(find): verify a whole explicitly named file instead of its sketch by @yuzu-octopus in https://github.com/can1357/oh-my-pi/pull/16114
+    - fix(ai): publish streamed tool-call arguments on openai-completions by @JamieJ5926 in https://github.com/can1357/oh-my-pi/pull/19960
+    - feat(coding-agent): add redo to the prompt editor by @softsock in https://github.com/can1357/oh-my-pi/pull/20712
+    - fix(coding-agent): keep text-only prompt images for vision description by @koeria in https://github.com/can1357/oh-my-pi/pull/21285
+    - fix(tui): enable Rex notifications and styled underlines by @paulodearaujo in https://github.com/can1357/oh-my-pi/pull/21313
+    - fix(hindsight): gave seeded mental models a weekly full refresh by @enieuwy in https://github.com/can1357/oh-my-pi/pull/21353
+    - fix(builtins): sed reads escaped $ and ^ as literals in plain patterns by @roboomp in https://github.com/can1357/oh-my-pi/pull/21354
+    - fix(coding-agent): marked failed background jobs as failed in the transcript by @roboomp in https://github.com/can1357/oh-my-pi/pull/21360
+    - fix(coding-agent): kept transcripts when clearing the artifact cache by @roboomp in https://github.com/can1357/oh-my-pi/pull/21363
+    - fix(session): release compaction-count memo when clearing entries by @milkyway0308 in https://github.com/can1357/oh-my-pi/pull/21369
+    - fix(ai): retried the different-account encrypted reasoning refusal by @nick-maderight in https://github.com/can1357/oh-my-pi/pull/21372
+    - fix(catalog): routed command code hy4-flash to chat completions by @roboomp in https://github.com/can1357/oh-my-pi/pull/21375
+    - fix(tui): skip chips in composer spelling checks by @aleister1102 in https://github.com/can1357/oh-my-pi/pull/21377
+    - fix(ai): count Claude Extra Usage when it is an account's only quota by @thiefjim in https://github.com/can1357/oh-my-pi/pull/21384
+    - fix(catalog): give GLM-5.3/5.4 the Z.AI tool-streaming dialect and full output cap by @abilliontokens in https://github.com/can1357/oh-my-pi/pull/21390
+    - fix(coding-agent): guard unresolved advisor model selections by @J4ck1e2000 in https://github.com/can1357/oh-my-pi/pull/21144
+    - fix(coding-agent): keep the retained prompt beside a frameless snapcompact archive by @JamieJ5926 in https://github.com/can1357/oh-my-pi/pull/21146
+    - fix(agent-identity): keep no name-colour entry for a removed subagent by @sjawhar in https://github.com/can1357/oh-my-pi/pull/21154
+    - fix(coding-agent): a model whose address omp cannot form is not offered by @sjawhar in https://github.com/can1357/oh-my-pi/pull/21158
+    - fix(shell): env-wrapped background programs get their OS pid for $! by @koeria in https://github.com/can1357/oh-my-pi/pull/21235
+    - fix(tui): use iTerm2 image protocol in Warp by @koeria in https://github.com/can1357/oh-my-pi/pull/21238
+    - fix(tui): stop CHECK refreshes after computation disposal by @eggpeat in https://github.com/can1357/oh-my-pi/pull/21248
+    - fix(edit): normalize CRLF before parsing apply_patch and patch payloads by @eggpeat in https://github.com/can1357/oh-my-pi/pull/21251
+    - fix(coding-agent): forward active working directory on /restart by @eggpeat in https://github.com/can1357/oh-my-pi/pull/21257
+    - fix(web): render and after emphasized punctuation by @eggpeat in https://github.com/can1357/oh-my-pi/pull/21265
+    - fix(eval): interrupted windows python cells without killing the kernel by @roboomp in https://github.com/can1357/oh-my-pi/pull/21281
+    - fix(hindsight): retained the turns since the last auto-retain when a session ends by @enieuwy in https://github.com/can1357/oh-my-pi/pull/21290
+    - fix(web): read arxiv.org/pdf/ URLs as the paper's full text by @Xytronix in https://github.com/can1357/oh-my-pi/pull/21297
+    - fix(ui): guarded ast_edit presenter against non-array args by @roboomp in https://github.com/can1357/oh-my-pi/pull/21350
+    - fix(acp): refuse plan approval when the client has no elicitation form by @JamieJ5926 in https://github.com/can1357/oh-my-pi/pull/20424
+    - feat(coding-agent): show the last-used model on /resume rows by @thekitaev in https://github.com/can1357/oh-my-pi/pull/20513
+    - fix(ai): attribute codex cache writes from cache_write_tokens_details by @koeria in https://github.com/can1357/oh-my-pi/pull/20955
+    - fix(coding-agent): resume quota-paused advisors when credentials recover by @J4ck1e2000 in https://github.com/can1357/oh-my-pi/pull/21145
+    - fix(coding-agent): stop omp models listing from running !command credentials by @dev-dami in https://github.com/can1357/oh-my-pi/pull/21217
+    - fix(coding-agent): name the deadline in the background notice instead of a kill by @Bensonluo in https://github.com/can1357/oh-my-pi/pull/21250
+    - fix(edit): inspect batch replace edits for matcher text by @eggpeat in https://github.com/can1357/oh-my-pi/pull/21261
+    - fix(omptype): preserve user data in draft-07 schema exports by @yyydddkkk in https://github.com/can1357/oh-my-pi/pull/21400
+    - fix(coding-agent): name DCR clients omp, not Codex by @prasta1 in https://github.com/can1357/oh-my-pi/pull/21406
+    - fix(tools): kept mounted tool command stdout whole for pipes and redirects by @roboomp in https://github.com/can1357/oh-my-pi/pull/21408
+    - test(coding-agent): rejected pre-aborted signal in vision timeout stub by @roboomp in https://github.com/can1357/oh-my-pi/pull/21413
+    - fix(coding-agent): switched model after a no-op plan compaction by @roboomp in https://github.com/can1357/oh-my-pi/pull/21414
+    - fix(robomp): bound recovery of interrupted deliveries by @J4ck1e2000 in https://github.com/can1357/oh-my-pi/pull/21416
+    - fix(acp): report terminal provider failures by @J4ck1e2000 in https://github.com/can1357/oh-my-pi/pull/21417
+    - fix(eval): preserve PROTO_HOME for Python interpreters by @J4ck1e2000 in https://github.com/can1357/oh-my-pi/pull/21418
+    - fix(coding-agent): honour images.autoResize for attached images by @JamieJ5926 in https://github.com/can1357/oh-my-pi/pull/20432
+    - fix(compaction): recovered summaries across reconnects by @Maziar123 in https://github.com/can1357/oh-my-pi/pull/21137
+    - fix(ai): honor compare-and-set in remote store credential disable by @H4vC in https://github.com/can1357/oh-my-pi/pull/21428
+    - refactor(coding-agent): remove dead code and duplicate helpers by @H4vC in https://github.com/can1357/oh-my-pi/pull/21427
+    - perf(tui): eliminate blocking TTY writes, redundant row bytes, and O(N) transcript/diff/markdown hot paths by @asuffield in https://github.com/can1357/oh-my-pi/pull/21365
+    - feat(tui): showed distinct icons for steering and after-yield queued messages by @Xytronix in https://github.com/can1357/oh-my-pi/pull/21442
+    - fix(catalog): complete GitHub Copilot models, long-context tiers, and API pricing by @eggpeat in https://github.com/can1357/oh-my-pi/pull/21320
+    - feat(stt): add GigaAM Multilingual v2 local dictation model by @CherkaSSH in https://github.com/can1357/oh-my-pi/pull/21425
+    - fix(ai): cached partial thinking probes for a short retry window by @roboomp in https://github.com/can1357/oh-my-pi/pull/21459
+    - fix(vcs): exported git exec path to helper-run commit hooks by @roboomp in https://github.com/can1357/oh-my-pi/pull/21466
+    - docs: corrected cursor CURSOR_API_KEY alias claim by @roboomp in https://github.com/can1357/oh-my-pi/pull/21506
+    - fix(natives): gave an empty first sixel band an explicit width by @roboomp in https://github.com/can1357/oh-my-pi/pull/21527
+    - test(coding-agent): avoid stale parse from same-tick ctime in discovery cache test by @koeria in https://github.com/can1357/oh-my-pi/pull/21451
+    - test(builtins): gave rsync's foreign-owner tests their own Bazel target by @sjawhar in https://github.com/can1357/oh-my-pi/pull/21453
+    - fix(coding-agent): image-attachment notice no longer tells the model to read an already-attached image by @koeria in https://github.com/can1357/oh-my-pi/pull/21458
+    - fix(utils): count the minutes when a rate limit resets in hours and minutes by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/21471
+    - fix(coding-agent): filter the /marketplace plugin picker as you type by @JamieJ5926 in https://github.com/can1357/oh-my-pi/pull/21494
+    - feat(coding-agent): resolve @role model roles in completion() by @JamieJ5926 in https://github.com/can1357/oh-my-pi/pull/21497
+    - test(coding-agent): count only shared-quota rows, not the Gemini provider header by @JamieJ5926 in https://github.com/can1357/oh-my-pi/pull/21499
+    - test(ai): reset Copilot billing-mode state around the credits test by @JamieJ5926 in https://github.com/can1357/oh-my-pi/pull/21501
+    - feat(shell): let PI_DISABLE_TIMEOUT_BUILTIN hand timeout to the system binary by @koeria in https://github.com/can1357/oh-my-pi/pull/21503
+    - feat(acp): expose tool intents as _meta.intent on tool_call updates by @aiguy110 in https://github.com/can1357/oh-my-pi/pull/21517
+    - fix(coding-agent): reserved the session folder's entry names and folded the letter case of agent ids by @sjawhar in https://github.com/can1357/oh-my-pi/pull/21518
+    - fix(coding-agent): keep the base prompt when a skill miss finds no new skills by @JamieJ5926 in https://github.com/can1357/oh-my-pi/pull/21535
+    - fix(coding-agent): show Claude subscription plan in the usage status segment by @JamieJ5926 in https://github.com/can1357/oh-my-pi/pull/21549
+    - fix(tui): shorten the marketplace install path from the OS home directory by @jchanghong023 in https://github.com/can1357/oh-my-pi/pull/21397
+    - fix(session): skipped stale draft markers before reading them by @jchanghong023 in https://github.com/can1357/oh-my-pi/pull/21398
+    - fix(tui): stopped the status clock when a run settles without agent_end by @jchanghong023 in https://github.com/can1357/oh-my-pi/pull/21399
+    - fix(eval): skip Microsoft Store Python aliases during Python discovery by @jchanghong023 in https://github.com/can1357/oh-my-pi/pull/21401
+    - fix(shell): report a redirected file's path with the host's separators by @jchanghong023 in https://github.com/can1357/oh-my-pi/pull/21403
+    - fix(coding-agent): restore fast mode status in slash autocomplete by @jchanghong023 in https://github.com/can1357/oh-my-pi/pull/21404
+    - fix(coding-agent): show the push-to-talk mic glyph with the hardware cursor by @kml93 in https://github.com/can1357/oh-my-pi/pull/21422
+    - feat(coding-agent): add prewalk.escalateTimeoutMs for judges slower than a second by @akhosravian in https://github.com/can1357/oh-my-pi/pull/21432
+    - fix(coding-agent): ran end-of-run hooks when listing leftover processes fails by @Xytronix in https://github.com/can1357/oh-my-pi/pull/21435
+    - fix(ai): name the cause when a provider failure carries no message by @Xytronix in https://github.com/can1357/oh-my-pi/pull/21436
+    - fix(coding-agent): refetch configured and extension model catalogs after 2 hours by @Xytronix in https://github.com/can1357/oh-my-pi/pull/21441
+    - feat(input): opt-in confirmation before Ctrl+D exits omp by @koeria in https://github.com/can1357/oh-my-pi/pull/21465
+    - fix(catalog): re-bake Z.AI GLM-5.3+ compat values from the KDL rules by @JamieJ5926 in https://github.com/can1357/oh-my-pi/pull/21500
+    - fix(natives): unlocked FileLock before closing it on Unix by @sjawhar in https://github.com/can1357/oh-my-pi/pull/21514
+    - fix(tui): kept btw history keys while a prompt opens behind it by @roboomp in https://github.com/can1357/oh-my-pi/pull/21575
+    New Contributors
+    - @akainth015 made their first contribution in https://github.com/can1357/oh-my-pi/pull/21195
+    - @Rinai-R made their first contribution in https://github.com/can1357/oh-my-pi/pull/21275
+    - @ashtacore made their first contribution in https://github.com/can1357/oh-my-pi/pull/19989
+    - @paulodearaujo made their first contribution in https://github.com/can1357/oh-my-pi/pull/21313
+    - @milkyway0308 made their first contribution in https://github.com/can1357/oh-my-pi/pull/21369
+    - @thiefjim made their first contribution in https://github.com/can1357/oh-my-pi/pull/21384
+    - @dev-dami made their first contribution in https://github.com/can1357/oh-my-pi/pull/21217
+    - @prasta1 made their first contribution in https://github.com/can1357/oh-my-pi/pull/21406
+    - @aiguy110 made their first contribution in https://github.com/can1357/oh-my-pi/pull/21517
+    Full Changelog: https://github.com/can1357/oh-my-pi/compare/v19.4.1...v19.4.2
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/can1357/oh-my-pi/releases/tag/v19.4.2
+ReleaseTime: 2026-12-03T16:21:04.0000000Z
