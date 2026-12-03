@@ -1,0 +1,1006 @@
+Version: 0.5.14
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/devswha/ovis/releases/download/v0.5.14/ovis-launcher-windows-x64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    New features
+    - Agents can use the desktop app's built-in browser.
+    - Watch and take over an agent's browser on a PC from any device.
+    - Ask a side question with /btw and keep the chat going.
+    - The sidebar lists your other PCs, each folding open, on every device.
+    - Change an agent's model and effort from the message box.
+    Improvements
+    - Settings groups its pages by topic down the left.
+    - Build your own phone key bar, with an arrow pad and your keys.
+    - See and remove your account's sign-in devices in Settings.
+    - A lost Claude or Codex pane comes back on its conversation.
+    - Chat, interface and terminal fonts go down to 9px.
+    Bug fixes
+    - Antigravity file edits ask in Chat with an approval card.
+    - Typing with Chinese, Korean and phone keyboards is more reliable.
+    - The phone's lost-connection mark clears once the PC is back.
+    - Starting and stopping Ovis on Windows is more reliable.
+    - Many fixes across Chat, the key bar and Settings.
+    Full changelog
+    Added
+    - Prime Agent can be installed from Settings → Agents, and agents that may call other agents can start it on this
+      PC. Prime Agent never asks before it edits files or runs commands, so it is not selected by default and Settings says
+      so. Each one Ovis starts gets a background service of its own, stopped when it ends, and never uses yours.
+      (#4939)
+    - An agent may start another agent on another PC of yours (agent_open with on). A card on that agent's
+      chat asks you each time; choose Always allow to let that agent start there without asking, and take that
+      back in Settings > Agents at any time. On a PC that runs its own Ovis the session is driven there.
+      (#5050)
+    - Paired devices drive agent sessions through the same agent protocol (FAP) as agents do: the chat's Stop
+      and send go through it, with a receipt for each send.
+      (#5050)
+    - A nightly Android APK of main, Ovis Nightly, installs beside the store app: the daily beta
+      attaches it to the android-nightly prerelease with its SHA-256.
+      (#5065)
+    - A pane's menu offers Bring pane here…: it lists the panes of the PC's other tabs and moves the one
+      picked right of this pane, its terminal and running program kept. A tab it leaves empty closes; a
+      split tab keeps its other panes.
+      (#4870 by @fivetaku)
+    - Built-in desktop browser tabs now include a Pick element button beside the address bar: click
+      an element on the page to attach a cropped PNG screenshot and its safe element metadata (tag,
+      role, accessible label, visible text — never input or password values) directly to the chat
+      composer draft without sending it automatically.
+      (#4943)
+    - The model in the chat message box opens a menu where the agent can take a change from Ovis: an ACP
+      agent Ovis drives, a Codex Ovis started on its own server, or an OmO terminal. It lists the
+      agent's models, under a field that searches them, beside the reasoning efforts the agent reports,
+      with the effort a Codex model starts on marked Default, and shows what the agent runs after a
+      change. Any other agent's model stays display-only.
+      (#5048)
+    - An agent's message to its child while the child's turn runs no longer fails as busy: as the FAP
+      spec says for delivery: auto and follow_up, it waits behind that turn and goes when the turn
+      ends, oldest first, up to eight per child. An unkeyed auto send to an attached FAP agent that
+      can steer steers the running turn instead. Its receipt and watch name the queued turn from the
+      start.
+      (#5101)
+    - Agent tools take the FAP spec's json_schema on thread_create: each answer of the thread is
+      checked against it and returned as structured_output (or structured_error says why not). A
+      Codex child on its own server holds its answer to the schema itself; every other agent is asked
+      for a JSON block in its prompt.
+      (#5104)
+    - Settings > Agents has Lead agents (off by default, under Let agents call other agents): an agent
+      you start on this PC may open OmO agents that edit files and run commands as you in a git checkout,
+      give them their own workspace and TMPDIR/DORI_* variables, keep giving them work for up to a day,
+      read the reports they send back, and take them back after it restarts. Its agents keep running when
+      its own pane closes.
+      (#5069)
+    - Agent tools: agent_model reads the models and reasoning levels a child offers and picks one, and a
+      task for an OmO child may be several lines.
+      (#5069)
+    - Agent tools answer the FAP spec's models call with the models an agent's running child of that
+      harness offers, and thread_create takes fork_from: a Claude Code child can go on in a copy of
+      another of the caller's Claude Code children's session.
+      (#5101)
+    - A lead agent can open a Claude Code or OmO child in that agent's own accept-edits or auto
+      permission mode (the FAP spec's accept-edits and auto presets). The launch pins the mode, and
+      sends are held to it as they are for the ordinary mode. Each harness lists the presets it can hold.
+      (#5100)
+    - Agents that speak FAP over standard input and output can be attached with a JSON spec in
+      ~/.config/ovis/drivers. They run without a terminal and can resume their own session on the
+      next turn. A lead agent may open them while Lead agents is on; they start read-only unless the
+      lead asks for a wider preset.
+      (#5075)
+    - The PC name at the top of a phone's open drawer (and in a desktop header that names the PC, as in
+      split view) opens the list of your PCs: pick one and it opens at the pane you last viewed there.
+      In the phone apps and on a hosted PC page the list ends in Other PCs, the app's own list of PCs.
+      (#5028)
+    - Agent Inbox rows show the tab's title (an auto-title, a rename or the learned first line) small
+      beside the agent's name, and an open thread's header uses it as its name, so several agents in
+      one project tell apart.
+      (#4298 by @jimbb)
+    - Ask to join now reaches a phone of the account with Ovis closed: the phone app, signed in and with
+      notifications allowed, gets an "Ovis" notification, and tapping it opens the PC where the device waits, with
+      its approval card. Before, only a device with that PC open in Ovis heard the request.
+      (#4985)
+    - A Custom key bar can be drawn as Lean's rounded row floating over the keyboard or as the bar
+      across the screen: Edit key bar offers the two as Bar style on a touch screen. A bar edited out
+      of Lean keeps Lean's look.
+      (#5106)
+    - The phone key bar's History key lists what you sent to this PC's terminals from this device,
+      newest first; a tap puts a line back in the input line without sending it. It keeps 50 lines a
+      PC on this device only, only lines the terminal showed (never a password) and never a line
+      that looks like a key; Clear history forgets them. The Lean and Basic bars get the key on
+      update, and lines are kept only while a History key is on the bar.
+      (#5059)
+    - Edit key bar adds text keys of your own (a command typed in, with Enter after it or not) and a
+      name for a text key, a combination or a sequence; a bar holds up to 64 keys.
+      (#5059)
+    - Settings → Terminal → Key bar layout picks the phone key bar: Lean, one rounded row over the
+      keyboard (Ctrl, Esc, Tab, the arrow pad, quick replies, Paste, the mic when dictation is on and
+      the keyboard control), Basic (the row as before, still the default) or Custom, the bar Edit
+      key bar builds, which is kept while another layout is chosen.
+      (#5053)
+    - The key bar editor adds an Arrow pad key (arrows round Enter, with Backspace, Clear line and ^C)
+      and a Quick replies key (Chat's saved replies, sent as a terminal line), and chains up to four
+      keys into one key that sends them in order, such as Ctrl+B then T.
+      (#5053)
+    - Three touch-screen switches in the key bar editor, all off by default: keys over the keyboard in
+      Chat (Esc, Tab, arrows, Enter), double-tap the terminal to paste, and vibrate on key press
+      (Android).
+      (#5053)
+    - The composer's model pill now switches a Claude Code running in a terminal too: Ovis types Claude's own
+      /model or /effort only while it waits at an empty prompt, and shows the change once Claude confirms it.
+      Claude may keep what you pick as its default for new sessions, and the panel says so. omp and Copilot
+      stay display-only, and their pill now says why.
+      (#5089)
+    - pi's approval card and its own dialog offer Allow all for this session: later shell commands of
+      that pi run without asking until it is started again. Settings, Agents, pi has Ask before shell
+      commands to start pi without Ovis's approvals (on by default).
+      (#5029)
+    - On Linux, a Prime Agent started in a terminal shows its conversation in Chat. Ovis binds a pane only to the session
+      its Prime Agent window is connected to, so two panes in one folder each show their own, a switched session is
+      followed, and anything unproven stays in Terminal.
+      (#4946)
+    - Ovis starts its server again by itself when it crashes (waiting a little longer each time, and
+      giving up after five crashes in ten minutes), instead of staying down until the next start.
+      (#5038)
+    - Settings → Permissions keeps a permission for each agent Ovis starts whose command line takes
+      one (Copilot, OpenCode, Devin, Grok, Antigravity, Oh My Pi, OmO, Command Code), started with it
+      from New workspace, New tab and New worktree, which can change it for that launch. Ovis adds the
+      flag; the agents' own settings files are not touched.
+      (#5043)
+    - Settings → Models sets the model, and the effort where the CLI has an effort flag, for every
+      agent Ovis starts whose launch takes --model, not only Claude Code and Codex.
+      (#5043)
+    - Factory's Droid is one of the agents Settings → Agents lists and installs. Command Code wears
+      its own mark.
+      (#5043)
+    - On Windows, install.ps1 runs Ovis on herdr-core (the Herdr app's core) without herdr, as
+      install.sh does on Linux and macOS: on a PC where herdr-core answers and herdr is not installed,
+      or with OVIS_RUNTIME=herdr-core, it installs the release outside herdr's plugins, writes
+      OVIS_RUNTIME=herdr-core to ~\.config\ovis\env, and starts Ovis now and at every sign-in (the
+      value Ovis on herdr-core under HKCU's Run key), so herdr's TUI no longer has to run for it.
+      An Ovis herdr plugin already switched to herdr-core in Settings > About > Terminals is moved on the
+      next install: its server is stopped, its settings and token carried over, and the plugin removed.
+      (#5030)
+    - The desktop app opens your account's other PCs itself once you sign in, the way the phone app and
+      app.ovis.sh do: its sign-in registers a key of its own ("Ovis Desktop (Mac)"), and the sidebar lists
+      every PC that key opens, checked through the relay, each a click away with full control. A desktop
+      app signed in before this asks once to sign in again.
+      (#5138)
+    - The composer's model pill switches a plain pi's model and thinking level, among pi's scoped
+      models, through the web UI's pi extension: run bun scripts/install-pi-integration.ts again and
+      restart pi.
+      (#5160 by @ricardofelixb)
+    - From this release on, the older Mac app (Ovis.dmg) shows one line that the new desktop app is
+      out, with a link to its download. It says that the desktop app does not show this Mac's herdr
+      terminals, and to choose Keep Both when Finder asks, so both apps stay. Closing it keeps it
+      closed.
+      (#5155)
+    - A small warning beside a PC's name says when logging out will stop its programs and how to
+      keep them running.
+      (#5153)
+    - Side questions in Chat: type /btw <question> to ask about the conversation without entering it, even
+      while the agent works. The answer shows in a small card above the message box (copy it, add it to
+      your message, fold it into a chip), and the card takes follow-ups until you close it. Claude Code,
+      Codex and OmO answer in a copy of the conversation that is thrown away when the card closes or after
+      30 idle minutes; agy answers through its own /btw, or from a summary when its terminal cannot take
+      one. Other agents say they cannot take side questions; OMP keeps its own /btw.
+      (#5165)
+    - Claude Code, Codex, and GitHub Copilot launched from Ovis can use the desktop app's built-in
+      browser. Each launch keeps its sign-ins separate. Watch the agent's tabs or take control from
+      the Browser panel.
+      (#5144)
+    - With a supporting account service, manage registered devices in Settings → PCs & devices → Manage account, even when no PC is open. Removing a device ends its account sign-in; signing out also retires that sign-in's device key.
+      (#5167)
+    - A PC can require approval before a new account device connects. Allow it on that PC or on
+      an older device of the account. The switch is off by default.
+      (#5167)
+    - A Mac or Windows PC that runs Ovis without the desktop app runs its agents' Ovis browser too, with the
+      PC's own Chrome or Edge. A PC with neither offers to download Chrome for Testing once, in Settings →
+      Browser.
+      (#5146)
+    - A Linux PC that runs Ovis without the desktop app runs a built-in browser of its own for the agents
+      Ovis starts there, with the PC's Chrome, Chromium or Edge and no window: turn it on in Settings →
+      Browser → Built-in browser. The right panel lists the agents' tabs of that PC, each with a small
+      picture of the page.
+      (#5146)
+    - From your phone or another PC, watch an agent's tab of that browser live and take control of it:
+      clicks, typing (Korean and other composed input included), copy and paste, and files for the
+      page's file picker, and the pointer's hover. The agent waits while you hold the tab and goes on once
+      you stop. Only a device paired with that PC can take a tab: one let in by the open LAN or Portal
+      cannot.
+      (#5146, #5180)
+    - What an agent's tab downloads stays on that PC and is listed under Results in the right panel,
+      where any device that may read the PC's files can save it. A file too large to save through the
+      relay says so, to be saved on that PC instead.
+      (#5146, #5180)
+    - On herdr-core 0.1.23 or later, a Claude Code or Codex pane that herdr-core lost (out of memory,
+      a reboot, the core stopped) comes back on the same conversation instead of a bare shell, on Linux
+      and macOS.
+      (#5192)
+    - While the Built-in browser is on, agents can drive it through Ovis itself, with no browser tool
+      to download: the ovis_browser_* calls (open, snapshot, click, type, press, select, wait,
+      screenshot, tabs, back, evaluate) are listed in the ovis-agent tools of every agent Ovis
+      starts whose Browser tool is not None, Codex included, and an agent typed into an Ovis terminal
+      on Linux or macOS uses them from its shell with ovis browser. Its tabs show under its pane in the Browser panel, where you can take
+      control.
+      (#5204)
+    - Settings → Runtime has "Keep the last screen" on a PC whose terminals come from herdr-core 0.1.23 or
+      later (Linux, macOS): a terminal that comes back after a crash shows what it showed before, under its new
+      shell. It is the Herdr app's own restore_screen setting, so its terminals do the same. Off by default.
+      (#5191)
+    - An agent row's menu in the sidebar (its ⋯ or a right-click) now also offers the actions of the tab
+      the agent sits in: Move to workspace…, New tab with agent…, Rename tab and Close tab,
+      so an agent can be moved, renamed or closed without opening it first. A split tab's Close says how
+      many panes it closes, and a tab holding a locked agent still offers no Close. Rows listed under
+      their workspace (Settings → Appearance → Agents under workspaces) get the same menu, with the
+      agent's own Pin, Lock, group and Mute alerts items.
+      (#5125 by @bjonathan)
+    Changed
+    - Add a connection shows each thing in one place: the six-digit code under Pair with a code, made
+      when you ask for it, a PC's address in the SSH tab, and in the Tailscale tab the PCs of your
+      Tailscale login. The Tailscale tab no longer repeats the code with a second QR code, the address
+      field, or the reminder that the phone needs Tailscale on. The setup guide's Tailscale way still
+      shows this PC's Tailscale address as a QR code.
+      (#4998)
+    - On a phone or a tablet, Add a connection no longer draws a QR code for the device to scan off its
+      own screen. The PC's address to copy and the pairing code stay.
+      (#4998)
+    - When this PC's account no longer exists and its own window is signed in to another one, Add a
+      connection says in one line that the PC is moving to this account, instead of offering buttons for
+      a move that is already under way. If that move cannot be made, the buttons come back.
+      (#4998)
+    - Plan limits read Antigravity's quota from its own CLI (agy --print /usage) only. Ovis no longer
+      reads Antigravity's sign-in from the keyring or its token file, nor asks Google's quota service
+      with it, as Antigravity's terms let only its own CLI use that sign-in. Its limits are no longer
+      named by the account's email, Linux no longer needs secret-tool for them, and an Antigravity
+      meter you had hidden shows once more after the update: hide it again to keep it hidden. One
+      Antigravity meter stands for whichever Google account the CLI is signed in to.
+      (#5129)
+    - On a phone or tablet, a chat message's copy buttons (MD, TXT) and time no longer sit under every
+      message: tap the message to show them, tap it again to hide them.
+      (#4980)
+    - The FAP page now links the public FAP spec (github.com/sisyphuslabs/fap) and Ovis answers as it
+      says: thread_close of a child whose turn runs answers turn_running unless force: true
+      (graceful: true waits for the turn), a call Ovis does not offer is unsupported with its name,
+      an unknown parameter lists the ones the call takes, and a parameter sent as null counts as left
+      out.
+      (#5130)
+    - Agent tools follow Sisyphus Labs' FAP spec: the MCP tools and ovis agent call are now
+      thread_create, thread_send, thread_read, thread_interrupt, thread_close,
+      thread_rename, thread_set_model, thread_set_reasoning, thread_list, harnesses,
+      devices and events, answering {kind: "ok"} or {kind: "error"} with the spec's error
+      codes, and every create and send gives a watch_command that wakes the caller when the turn ends.
+      The earlier agent_* tools and ovis agent <verb> keep working for one release.
+      (#5075)
+    - A terminal open on a herdr-core PC no longer makes the server read the whole session several times a
+      second for a scroll position herdr-core does not keep: the scroll bar's poll is answered at once and
+      no longer reads every 250 ms while output scrolls, so Ovis and herdr-core use less CPU with terminals open.
+      (#5047)
+    - In the iPhone and iPad Home Screen app, a long press on a link in a chat or a Markdown file
+      opens Copy link, Open link and Share link, as on Android, instead of selecting its words.
+      (#5025 by @Danipulok)
+    - Setting up a new PC no longer sends you to make an invite, which no Ovis app makes any more: the
+      agent setup guide, the ovis-setup skill and INSTALL.md add the PC with your account id and a
+      sign-in on any device. ovis join and the installers' --join-file stay for an invite line you
+      already have, and their messages now point to ovis login (or --add --account <id>) instead of
+      asking for a new invite.
+      (#5084)
+    - The key bar layout "All keys" is now called "Basic". The choice you made is kept.
+      (#5106)
+    - In Edit key bar, a mouse drags the phone's bar sideways to see the keys past its end, as a
+      swipe does, and a wheel turns it too; a key of that bar is picked up by holding still or by
+      pulling it up out of the bar.
+      (#5106)
+    - Settings → Terminal → Edit key bar is now a palette of keys over a phone that shows the real key
+      bar. Hold a key and drag it onto the bar to add it where you drop it, drag along the bar to
+      reorder, and drag it off the bar to remove it. A tap adds or removes a key too, a picked key has
+      Move left, Move right and Remove buttons, and a keyboard moves keys with Shift and the arrow
+      keys. Undo steps back through your changes, and keys you made (text keys, combinations) stay in
+      My keys when they leave the bar.
+      (#5087)
+    - The key bar's mic and keyboard key stay at its right end on every layout while the other keys
+      scroll sideways under a finger; Lean no longer squeezes its keys to fit the row.
+      (#5059)
+    - The Basic bar, like Lean, shows the Input line switch only while the input line is on; its
+      Paste opens the input line with the clipboard's text. A Custom bar keeps the switch.
+      (#5059)
+    - A locked Ctrl, Alt or Shift on the key bar (two taps) shows a small lock on its key; one tap still
+      only lights it for the next key.
+      (#5087)
+    - The key bar's arrow pad opens at the right edge, and while the pad, Quick replies or History is open
+      the terminal moves up under it, so the cursor's row (an agent's prompt, the picked menu line) stays
+      in sight.
+      (#5087)
+    - A Korean letter typed while the key bar's Ctrl or Alt is on is no longer typed: nothing is sent,
+      the modifier stays on, and a note says to use the English keyboard or the key bar's ^C.
+      (#5087)
+    - The key bar's Show keyboard / Hide keyboard key now has the same keyboard icon on every layout
+      (crossed out when a tap hides the keyboard), and the Input line switch has the input line's own
+      icon, so the two no longer look alike.
+      (#5062)
+    - A link or a tapped alert that opens a pane while Settings is open now closes Settings, so the
+      pane is shown instead of changing behind it. Settings stays open while one of its fields still
+      holds text you typed, such as a memory note or a webhook address.
+      (#4986)
+    - The model panel is one tidy column: the models (with search only on long lists), then the reasoning levels as
+      one row. On a phone it opens as a bottom sheet. A failed first read offers Try again, and a change that gets no
+      answer within 15 seconds says so instead of spinning.
+      (#5089)
+    - Desktop taskbar, system tray, PWA and browser favicon icons now use a borderless monochrome
+      transparent Ovis sheep mark (following the Codex desktop icon style) instead of a sharp-cornered
+      navy square. On Windows and Linux, the running desktop app switches between light and dark ink to
+      match the system taskbar theme, macOS uses a native monochrome menu bar template icon while
+      keeping its rounded Dock icon, and browsers load an adaptive SVG favicon for light and dark tabs.
+      (#5098)
+    - A PC new in your account is now marked New PC only in Settings' list of the account's PCs. The
+      sidebar no longer shows a New PC row with I didn't add this, and the top of the screen no
+      longer shows the "New PC added to your account" notice. A new PC still never opens by itself.
+      (#4979)
+    - Each PC in the sidebar and in Settings → Devices and PCs says how it is reached, in a small word
+      beside its name: Relay, Tailscale, Same Wi-Fi, SSH or Address. A PC added through the relay shows
+      the way it is on right now, and its menu says "Tailscale, direct" or "Same Wi-Fi, direct" instead
+      of always "through the relay". An SSH PC the signed-in account does not list is marked "Outside
+      the account", and a press on that tag says how to bring it in.
+      (#5000)
+    - A PC's row in the sidebar has no buttons of its own any more: right-click its name (press and hold
+      on a phone, or Shift+F10) for its menu, which now starts with New workspace. A press on the name
+      still folds it. In Settings, removing a PC is in the same kind of menu on its row.
+      (#5000)
+    - An installed Ovis now runs as two processes instead of three: one small native launcher
+      (ovis-launcher) replaces the two Bun helpers that kept the server running, saving about 66 MB of
+      memory per PC. It starts the server, restarts it after a runtime switch, and puts in an update or
+      rolls it back, as before; the server itself checks for and builds updates. Releases ship it for
+      Linux, macOS and Windows with its own signed companion manifest, and install.sh, install.ps1
+      and the herdr plugin's server install put a verified copy beside the server. Where it is missing,
+      fails a check, or does not start, Ovis starts the way it did before.
+      (#5038)
+    - Settings groups its pages down the left, as T3 Code does, in a dialog a quarter larger. What
+      concerns every agent is set by topic, each page listing the agents with their marks:
+      Permissions, Models, Usage and Browser. Runtime shows this PC's herdr-core and herdr TUI and the
+      move to herdr-core. Devices and PCs is now PCs & devices, and its More settings drops the access
+      facts and the explanations. Usage draws each account's limits as bars.
+      (#5043)
+    - Settings opens with ⌘, in the Mac and desktop apps, as every Mac app's settings does, and Ovis for Mac
+      lists Ovis → Settings… with it. ⌘⇧, still works, a browser tab keeps ⌘, for the browser's own
+      settings, and Settings → Shortcuts changes or turns the key off as it does any other binding.
+      (#5033 by @jtoy)
+    - Settings on a phone no longer lists what a phone cannot use: Wheel scroll speed, Chat width,
+      Show the sidebar on hover and the Shortcuts page. A window too narrow to open a file beside the
+      pane no longer offers Open files.
+      (#4982)
+    - The Memory page and its waiting badge are hidden until agents get the notes; Settings →
+      Experimental → Memory turns the page on for this device.
+      (#4982)
+    - Settings → Agent calls is a page of its own under Agents, listed where agents can call others (this
+      PC on herdr-core). It used to sit at the top of Settings → Agents.
+      (#5071)
+    - Settings → Terminal shows the key bar layout on a phone-sized preview: choose Lean, Basic or
+      Custom and see the bar over the keyboard as the phone draws it, sliding to reach every key. Edit
+      key bar shows the same preview while you change the keys.
+      (#5071)
+    - Settings → Models lines the model and effort boxes up in two columns, names them, and offers the
+      models an agent lists as a choice, with Other model… to type one. The list comes from the
+      agent itself without opening a session: Codex's app server or the CLI's own model list (Grok,
+      Command Code, Devin, Oh My Pi, Letta); Claude Code offers its aliases. Not on Windows yet.
+      (#5071)
+    - Settings pages are shorter: the line under each page's title and the grey sentences under rows
+      that repeated the row's own description are gone. A row's description still shows when you rest
+      the mouse on it or tap its name. Agents no longer says Installed under every agent.
+      (#4989)
+    - Previous tab and Next tab have default keys, ⌘⇧[ and ⌘⇧] (Ctrl+Shift+[ and ] off a Mac). On a Mac
+      they are Chrome's, Brave's and Safari's own tab keys: a browser tab keeps them for its browser tabs,
+      and the installed app's page gets them, so they step Ovis's tab strip there; off a Mac they step it
+      in a browser tab too. A key another binding already has keeps working, and Settings → Shortcuts
+      changes or turns either off.
+      (#5032 by @jtoy)
+    - Ovis no longer follows a signed list of your account's devices: no account had one turned on, so
+      nothing changes for adding PCs or devices. ovis add --confirm is gone, ovis status --json no
+      longer has list, and ovis join refuses an invite line that names a signed list. A PC that an
+      Ovis from 0.5.10 to 0.5.13 pinned to such a list stays closed to its account's devices, and
+      ovis status --json says why as problem.
+      (#5023)
+    - The More menu opens with the pane's path alone (and an omo goal when there is one): it no longer
+      repeats the agent and title, the PC and workspace, the work time and transcript size, or how this
+      device reaches Ovis.
+      (#4981)
+    - How many sessions wait for you is said in one place per screen: the sidebar's Inbox badge while
+      the sidebar shows, otherwise the status bar or the dot on More. The folded Agents section no longer
+      adds "N need you".
+      (#4981)
+    - A tab of one pane no longer lists Close pane beside Close tab, nor Clear pane name (Rename pane saved
+      empty clears it), in its menu and in More.
+      (#4984)
+    - From 769px a lone pane under the header's tabs no longer draws its own ⋯ below the header's:
+      its actions (split, zoom, bring a pane, rename and close the tab) are in the header's More.
+      (#4984)
+    - The key bar's Input line switch, Paste and Attach files are keys of the bar: Edit key bar moves
+      them, takes them off and puts them back like any other key. Lean and Basic no longer show the
+      Input line switch: add it in Edit key bar to keep it on the bar, or switch between Direct typing
+      and Input line in Settings, Terminal, Terminal input mode. A custom bar saved before keeps it.
+      (#5137)
+    - A new device starts on the Lean key bar layout, and Restore defaults brings Lean back. A layout
+      chosen before stays.
+      (#5137)
+    - The beta page's Mac download gives the desktop app's beta (Apple silicon) instead of the older
+      Mac app.
+      (#5155)
+    - Agent state ages use the time herdr-core reports when available, including after an Ovis restart.
+      (#5153)
+    - The desktop app and Install herdr-core in Settings bring herdr-core 0.1.23 (was 0.1.17), with
+      its fixes since: the core recovers from a full disk, a second core with another state folder no
+      longer takes over the running one, PowerShell 7 and other programs under system PATH entries are
+      found on Windows, and the core starts on older Linux with systemd 239. On macOS the app still ships
+      the plain herdr-core, signed with the app, not the separate Herdr Core app. An app update moves
+      the running core to 0.1.23 and keeps its terminals.
+      (#5153)
+    - Desktop app: an agent given the built-in browser (Settings → Browser) works only on its own tabs,
+      through an endpoint on this computer that shows it nothing else. The agent also finds that endpoint in
+      OVIS_BROWSER_CDP_URL (its key in the file OVIS_BROWSER_TOKEN_FILE names), so a browser tool of its
+      own can use the same tabs. OmO can be given it too, and the Browser tool row says how many running
+      agents have it. Blocked sites, the right panel and taking control work as before.
+      (#5143)
+    - Your other devices now ask once when a new device signs in to your account, instead of asking
+      once per PC. An older device can block an unfamiliar sign-in even when no PC is open.
+      (#5167)
+    - Two PCs with the same name (two cloud VMs both called "cursor") are told apart in the sidebar and in
+      My PCs by the start of their relay ID ("cursor · 0105"); nothing is renamed or hidden.
+      (#5167)
+    - An agent Ovis starts with the Ovis browser no longer needs Node.js: it drives the browser through
+      Ovis's own ovis-agent tools (ovis_browser_*) instead of a Playwright MCP that npx downloads,
+      also while agent tools are off, and keeps them when agent tools are turned off as it runs. Where
+      Ovis has no way to tell an agent's terminal apart (Windows, Linux before 6.5, servers on the herdr
+      runtime), Playwright MCP stays, and a browser tool npx would start is left out, with a line in
+      Ovis's log, when neither the server nor the terminals find npx.
+      (#5211)
+    - Settings → Browser no longer shows a start command under an agent's browser tool: Ovis adds the
+      tool only to an agent it starts (the built-in browser's with an address and token it fills in
+      then), so a copied command did nothing. The row now says in one line who gets it: for the
+      built-in browser, agents Ovis starts get it as tools and one typed in a terminal uses
+      ovis browser; for Playwright MCP or Chrome DevTools MCP, only agents Ovis starts get it.
+      (#5202)
+    - Agent children Ovis starts (agent calls and ACP children) are kept by herdr-core: when the OS runs out of
+      memory and stops every terminal, their panes come back as shells in place instead of vanishing.
+      (#5191)
+    - When herdr-core loses every terminal at once, Ovis tells you once for the PC ("all terminals stopped,
+      likely out of memory") instead of a "terminal ended" alert for each pane.
+      (#5191)
+    - In the desktop app, the account's other PCs are listed in the sidebar like this PC: each folds
+      open to show its workspaces, several can be open at once, and picking one no longer moves the
+      whole window to that PC. PCs that are off gather in one small "N PCs off" row.
+      (#5193)
+    - A tab the selected pane's agent opens in the Ovis browser now shows itself in the right panel, as the
+      live page, when the panel shows only the agents' tab cards; before, it was a small card to find and
+      press. It never covers a file, a web page or another tab open there, and another pane's tab stays a
+      card. The same goes for the browser a PC runs for its agents, on a wide window.
+      (#5220)
+    - Plan limits use Antigravity's agy usage command on CLI 1.5.22 and later. Older versions still use the CLI's /usage command.
+      (#5217)
+    - In the phone apps and app.ovis.sh, the other PCs you are paired with are listed in the sidebar
+      like the PC you opened: each folds open to show its workspaces, up to three at once, and picking
+      one no longer moves the whole page to that PC. A folded PC disconnects after two minutes, and
+      every other PC disconnects while the app is in the background, to save data and battery.
+      (#5226)
+    Removed
+    - The choice to sign into an existing account or create a new one on a first GitHub or Google sign-in
+      whose email matches an Ovis account. The account service now joins such a sign-in to that account
+      by itself, so Ovis no longer asks.
+      (#4993)
+    - The folder and branch line under the chat message box on a desktop is gone: the status bar under
+      it and the sidebar already show the workspace and its branch.
+      (#4983)
+    - The key bar's More keys button and the second row it opened: the arrow pad covers the arrows,
+      and | ~ / - are on the phone keyboard or can be added in Edit key bar.
+      (#5053)
+    Fixed
+    - Leaving the account no longer counts a PC as reached when this device's link to it with the
+      account key was still unanswered: the PC is named among those to revoke it on, and its pairing
+      is kept.
+      (#4972)
+    - The web app's list of your account's PCs no longer shows the PCs of an earlier sign-in under a
+      new one when another tab signs in as someone else: returning to the front page reads the new
+      sign-in from an empty list, and an answer for the earlier sign-in that lands late clears its rows
+      at once. Reading the sign-in no longer writes it on every read.
+      (#4961)
+    - An agent you reach only through a zsh or bash alias of its name (an old Claude Code install's
+      alias claude=~/.claude/local/claude) is now offered and starts: Ovis reads where the alias points
+      without running it, and on herdr-core starts that file with the chosen options.
+      (#4974)
+    - On herdr-core, an agent started in a new terminal whose login shell is slow to load (conda, oh-my-zsh)
+      no longer fails with "MCP config file not found": the programs the shell runs while it loads are no
+      longer taken for the agent ending, so the start waits for the agent instead of giving up early.
+      (#5079)
+    - Antigravity CLI (agy) tool and command approvals now appear as structured approval cards in
+      Chat with one-tap choices, verbatim commands from its conversation database, and scope badges,
+      instead of falling back to ↑/↓/Enter/Esc key buttons.
+      (#4971 by @joaomoreno)
+    - Antigravity (agy): track background subagents (invoke_subagent) alongside background commands and timers, list running and recently ended tasks in the composer's Background tasks drawer, hold Waiting even when a turn rests between status reads, and render completed task/subagent notices as task-result cards in Chat.
+      (#5064 by @joaomoreno)
+    - Antigravity (agy) Chat no longer shows Working… forever after you deny a command or file edit, stop a
+      reply with Stop, Esc or Ctrl+C, or run /compact: the turn Agy ends there now ends in Chat too.
+      (#5009)
+    - Antigravity CLI (agy) 1.5.19 file creations and edits now ask in Chat with an approval card (the file, its diff and
+      agy's own choices) instead of showing no card while agy waits in the terminal. A command asked after a plan or other
+      artifact exists (its hint adds ctrl+r Review) gets its card too.
+      (#5013)
+    - Completed Antigravity replies in Chat now clear their unread finish state and fold intermediate
+      work blocks without switching to the terminal view.
+      (#5121 by @imurfutur3)
+    - Antigravity Chat no longer falls back to Terminal on macOS when the foreground process is named
+      antigravity instead of agy.
+      (#4945 by @flyingcrp)
+    - Antigravity (agy) tool calls in Chat now render clickable file links, edit diffs, line ranges,
+      and linked command paths for PascalCase tool arguments (Path, AbsolutePath, TargetFile,
+      CommandLine, Target/Replacement, Content, StartLine/EndLine), and display raster
+      media images attached to GENERIC tool-result steps as thumbnails backed by a session-scoped
+      image reader.
+      (#5016 by @osen77)
+    - Antigravity's question card is no longer offered once agy has exited or been suspended to a shell
+      that left its last question on screen, so an answer can no longer press Enter in that shell.
+      (#4967)
+    - Antigravity (agy) 1.5.19 questions: an answer typed in Chat's Or type your own answer box reaches agy again.
+      Agy 1.5.19 draws its write-in field without the > mark Ovis looked for, so the card typed nothing and left agy
+      waiting.
+      (#5010)
+    - On an Android phone, a keyboard that composes the word it already typed again (Samsung Keyboard checks
+      each word on space, and goes on from an English word into Korean) no longer shows that word a second time
+      after the cursor in the terminal.
+      (#5111)
+    - On Linux and macOS, an agent started before Ovis restarted is heard again after the restart: its
+      approval cards show and an agent's child in a terminal (OmO above all) ends its turns, where its
+      hook used to go unanswered until the agent itself was started again. Agents started by a build
+      before this one are not taken up.
+      (#5112)
+    - Desktop app: turning on the built-in browser now also opens web links in it, unless a browser
+      for links was already chosen in Settings. Before, links kept opening in the system browser until
+      "Browser for links" was changed as well.
+      (#4996)
+    - A chat link whose address is wrapped in angle brackets, as Codex writes a path with a space in it
+      ([report.md](</home/u/My Project/report.md>)), now opens that file instead of showing as text,
+      and [x](<a.md>) no longer opens a path with the brackets in it. A link to a Windows path that
+      starts with a drive (C:\work\a.md, C:/work/a.md) opens that file too, instead of showing only
+      its label.
+      (#5057 by @bonecool999)
+    - Chat: show Waiting for background tasks… at the bottom of the transcript while a pane is at rest awaiting background work (background_wait), so turns waiting on background commands or subagents no longer look finished in Chat view.
+      (#5066 by @joaomoreno)
+    - Chat: the browser's find (Ctrl+F) now reaches the hidden lines of a folded code block and unfolds
+      it, and Show less on a code block at the end of the chat keeps you at the end, as a folded tool
+      output already did.
+      (#4991)
+    - In a long chat on a slow device, text already on screen no longer jumps when a PageUp or fast
+      scroll up brings in rows the chat measures a moment later: the chat keeps a row you were already
+      reading in place, not the first newly drawn row.
+      (#4953)
+    - A chat message queued behind one whose agent then exits to the shell no longer stays
+      queued forever: once no new turn shows within the start timeout, it is held for you to review
+      and send.
+      (#4978)
+    - Recover unsent text keeps two held messages with the same words as two items when storage
+      refused them and herdr was then replaced, instead of folding them into one.
+      (#4978)
+    - A Chat message to Claude Code is no longer typed into a dialog the terminal shows (/model's list,
+      /add-dir's confirmation) also on a short pane whose older input box is still in view above it,
+      under a herdr-core launcher, in a claude attach client, and (on Linux) with a relative CLAUDE_CONFIG_DIR.
+      (#4954)
+    - A queued Chat message that waited because Claude Code had a dialog open is now sent within a few seconds of
+      the dialog closing, instead of waiting for the agent's next status change.
+      (#5007)
+    - The chat's model pill on a Claude Code pane no longer says "Could not read the agent's models:
+      internal error" when Claude Code does not list its models to Ovis (it fails to start or answers
+      too late): the pill says to pick the model in Claude's terminal with /model instead, and a pane
+      whose conversation cannot be read yet still lists Claude's models.
+      (#5134)
+    - Earlier Claude Code sessions longer than 64 KiB now keep their customTitle, aiTitle, and
+      summary titles by reading a bounded 64 KiB tail window, and an explicit customTitle is no
+      longer overwritten by a later aiTitle or compaction summary.
+      (#5123 by @osen77)
+    - With strict mode on, starting Ovis from its other state folder no longer signs out a phone that was
+      approved on this PC's screen, in either folder.
+      (#4987)
+    - The "a new device was added" notice for a device paired with a pairing code on a PC with no
+      Ovis account now goes away once seen, instead of coming back on every page load.
+      (#5041)
+    - Chat now shows a fresh Codex pane's conversation by its last turn in a folder with more than 32
+      Codex threads, when Codex holds that thread loaded. It also does so next to an older thread of the
+      folder whose last turn ended on a very long tool output. Before, both kept the pane on
+      "Conversation unavailable". When the thread still cannot be proven, the pane stays in the terminal.
+      (#4964)
+    - Chat now shows a new Codex conversation in a folder whose older conversations Codex has compressed
+      (.jsonl.zst), instead of it staying in the terminal.
+      (#5001)
+    - On phones connected to herdr-core, slow drags send wheel reports sooner to fullscreen Codex and Claude Code, one per row of finger travel. herdr and other remote apps keep their existing wheel step.
+      (#5063)
+    - Flings in fullscreen Codex and Claude Code stop before their last few one-row steps become isolated jumps. Flings on herdr's three-row step glide as before.
+      (#5063)
+    - On a phone or any touch screen, tapping the context ring beside the model in the message box now
+      shows how much context is left and the token counts (Context 44% left · 151k of 272k tokens).
+      It showed only on hover or keyboard focus before, which a touch screen has neither of. A tap
+      outside it, Escape or typing hides it again, and the tap does not close the keyboard.
+      (#5096)
+    - Typing in the composer no longer forces a layout on every keystroke: a burst of characters is
+      measured once per animation frame, so the box keeps up with fast typing and pasting.
+      (#4950 by @pt-act)
+    - herdr-core: when the core does not answer a terminal's detach within 10 seconds, Ovis drops its
+      connection to the core and reconnects. Before, it could attach again while the core still held the
+      old view, which kept that view's size until the next key press.
+      (#4969)
+    - Closing a reply comment's form no longer overwrites the draft being edited in another split of the same pane, and
+      closing it no longer brings back a comment just saved in the other split.
+      (#4988)
+    - A stored appearance with valid dark and light themes but no valid theme choice follows the system again, instead
+      of booting dark.
+      (#4988)
+    - On a touch screen, tapping a split pane's title picks the pane without raising the on-screen keyboard.
+      (#4988)
+    - Desktop app on Linux and Windows: pressing Alt by itself no longer shows the hidden menu bar and
+      sends the next keys to it, so a terminal's Alt keys reach the pane. The menu's commands keep
+      their shortcuts (Ctrl+R, Ctrl+Q, zoom, F11), and Open in Browser and Quit stay in the tray.
+      (#4938)
+    - An attached FAP agent's late frame (one naming another turn by turn_id, or one written before
+      it acknowledged the prompt) no longer ends or fills the turn after it.
+      (#5101)
+    - Typing into a pane over the HTTP input and keys routes now hands an agent's child session there to you, as
+      the chat and the terminal do, so its parent agent stops sending to it.
+      (#5051)
+    - A chat message sent from the queue once the agent is free now gets its turn and receipt, as a message
+      sent at once does.
+      (#5051)
+    - An attached FAP agent's turn no longer hangs when it ends with a status Ovis does not know or
+      answers a prompt or a steer with an odd ack: the turn ends as an error, the prompt is refused and
+      the steer declined, as the spec says.
+      (#5130)
+    - An agent's child in a terminal (OmO above all) no longer keeps a finished turn open while its own
+      background job runs: the turn ends as soon as the agent's hook tells it, so messages queued behind
+      it go at once. A turn whose hook says the child began it by itself (OmO woken by its background
+      work) is now told and ended as a turn of its own, and the queue waits for it.
+      (#5110)
+    - The folder trust Antigravity CLI (agy) and Devin ask for at start in a new folder now shows in
+      Chat as a trust card in your language, with the folder, Trust this folder and Cancel (exit),
+      the row under the agent's cursor highlighted, instead of ↑/↓/Enter/Esc key buttons.
+      (#5085)
+    - herdr-core discovery finds hc in a Linux folder whose ACL raises its mask (or that has a default
+      ACL) when nobody else can write it, instead of refusing it as group-writable.
+      (#4976)
+    - On macOS, looking for herdr-core no longer stalls the server every five minutes re-reading each
+      folder's ACL: an answer is kept until the folder changes.
+      (#4976)
+    - On Windows, the hc that discovery checked is the one that runs: a link on the way to it can no
+      longer be repointed after the check.
+      (#4976)
+    - On herdr-core, a new workspace started with the Directory field left empty, or a split of a pane that
+      reports no folder, opens in your home folder instead of Ovis's install folder (%LOCALAPPDATA%\ovis\bin
+      on Windows). Reported in #5074.
+      (#5076 by @theluckystrike)
+    - On a herdr-core server, a tab created with no folder given, in a workspace whose first pane's
+      folder was removed (a deleted worktree), starts its shell at home instead of failing to start,
+      as a split already did.
+      (#5026 by @Danipulok)
+    - A Hermes conversation shows each call of a batched tool_call (Hermes' bridge to the tools it
+      loads when called, such as todo_list) as its own tool row with its name, summary and result, where
+      it showed a stack of rows named tool_call.
+      (#5060 by @hs1662)
+    - A finished Hermes pane's done marker clears once you have read the chat: the conversation marks a
+      turn's answer, the reply Hermes recorded as ending on the model's stop, as the other agents' do.
+      (#5060 by @hs1662)
+    - On rounded-screen iPhones in portrait, the chat input card keeps an even gap from the screen's
+      side, corner and bottom edge, its corners rounded to follow the display's (back to the standard
+      card corner above the soft keyboard).
+      (#5105 by @joaomoreno)
+    - Direct terminal typing on iOS Safari with third-party keyboard extensions (such as Doubao, Sogou,
+      or Gboard) no longer drops characters or punctuation edits when beforeinput and input
+      arrive in a later IPC turn after keydown (keyCode: 229).
+      (#5017 by @osen77)
+    - The trial join (fleet preview) runs from a temporary folder whose path holds a backslash, where the
+      line and the kit's check refused it as a kit that is not the one the line is for.
+      (#4973)
+    - Running the trial join again says that the earlier install stays, stopped, when copying the kit's
+      programs or writing its files fails, and an undo that cannot stop two background servers gives a
+      command to look at each of them.
+      (#4973)
+    - On a short screen, such as a flip phone's cover screen with its keyboard up, the key bar's arrow
+      pad shrinks to fit above the bar instead of covering it.
+      (#5070)
+    - Key bar keys now work while the phone keyboard is still composing a word (a Korean syllable half
+      typed): the word goes to the terminal first, once, then the key, and the keyboard stays up. They
+      used to do nothing until the word was finished.
+      (#5087)
+    - A Ctrl or Alt held on the key bar now applies to letters from a phone keyboard that composes even
+      English words (predictive text), so a locked Ctrl and c, c, c sends Ctrl+C three times instead of
+      typing "ccc".
+      (#5087)
+    - With My keys full, removing a key of your own from the key bar or restoring the default bar no
+      longer silently deletes the oldest of your saved keys: the change is not made and the status line
+      says to delete one first. A key made in New key while the bar is full is now kept in My keys.
+      (#5106)
+    - A line picked from the key bar's History goes into the input line with the caret after it, so
+      typing continues the line instead of going in front of it.
+      (#5087)
+    - An Ovis updated in Settings from a version before the native launcher now runs as two processes
+      too: right after the update, and on every later start, the update's own launcher takes over from
+      the older Bun helpers, and the older version's Stop still stops it. Where that launcher cannot start, Ovis keeps running the way
+      it did before.
+      (#5044)
+    - maki's and kimi's "Waiting for input" card no longer ignores a menu selection marked with spinner
+      frames: only their recorded tool and status rows are read past a turning spinner, so an answer
+      never lands on a row the card did not show.
+      (#4966)
+    - A Mermaid diagram shown recently (the last 64) that is scrolled back into view in the chat is
+      drawn at once at its own height, instead of showing its code for about half a second while the
+      row jumps.
+      (#5115)
+    - The wheel and trackpad scroll a pi pane on a native Windows PC again. herdr keeps no history for
+      pi's full-screen view there, so the wheel now goes to pi itself (#5015).
+      (#5021 by @junyeong-nero)
+    - A PC whose account no longer exists (it was deleted, or joined into the account of the same email) now moves by
+      itself into the account you are signed in to on that PC, and shows up in your PC list. Move this PC to this
+      account no longer waits for ever in that case. A PC in another person's account is never moved this way.
+      (#4956)
+    - An OmO pane's Chat no longer shows not_found now and then on a Mac that has been up for days: the
+      small drift of its estimated boot time no longer makes Ovis take the pane's own session record for
+      another boot's.
+      (#5049 by @Noobear)
+    - omp questions answer from Chat again: a typed Other answer is accepted in omp 18, and omp 19 shows a
+      question asked in the older list form with its clean options and descriptions.
+      (#5113 by @pt-act)
+    - A password typed at a terminal's prompt right after the terminal was resized is no longer kept in
+      a draft when the connection is down: a screen still being redrawn can no longer make Ovis think the
+      prompt went away.
+      (#5095)
+    - When a PC install fails and Ovis starts the old server again (Settings → Experimental), it no
+      longer leaves that server running beside a new one that came up meanwhile, and it stops talking to
+      the PC once Ovis quits.
+      (#4959)
+    - Android app: a PC opened after an earlier address check ended while the app was in the background
+      now gets the full 20 seconds to answer, not 5.
+      (#4958)
+    - iPhone app: when nothing listens at a PC's address, the error page now says Ovis has to run on the
+      PC, as the Android app's does.
+      (#4958)
+    - On a phone, jumping back two steps at once (a long-press on Back) with a menu open over the
+      workspace drawer no longer writes the earlier pane's address onto the drawer's step, so a reload
+      or Back and Forward there shows the pane you were on.
+      (#4952)
+    - A shared setting changed right after another change was taken back now waits its own short moment before it is
+      saved, and a save waiting as the connection drops waits for it to come back instead of going once anyway.
+      (#4957)
+    - When the relay connection to a PC drops for more than ten seconds, the phone no longer puts a red
+      "Can't reach the PC" card over the workspace list: a small dot beside that PC's name says it,
+      and tapping it shows what the reconnect found (the relay answered but the PC did not, or this
+      device reached no relay) with when it was checked, and Retry.
+      (#5005)
+    - The lost-connection mark now goes away as soon as the PC's list arrives over the restored
+      connection, instead of lingering on a busy PC until a full read happened to finish first.
+      (#5005)
+    - A phone you removed in Settings → Devices and then paired again with a code connects again over
+      Tailscale: pairing it lets its Tailscale device back in (logged as an Allow), where before its
+      terminal was cut off on every reconnect. Another pairing of that phone made before the removal now
+      stays out on every request, and the PC's own screen asks whether to allow it.
+      (#5027)
+    - A setting's explanation that was already scrolled when it came to lie over a control no longer shows its covered part from the top.
+      (#4995)
+    - In Settings, a search or a click elsewhere while a page is still loading no longer has its focus taken away when that page arrives.
+      (#4999)
+    - Closing Settings opened from a link to one of its pages no longer leaves that page's address
+      behind, so a reload afterwards stays on the pane instead of opening Settings again.
+      (#5094)
+    - On a slow device, reloading the page with Settings open no longer leaves the address naming
+      Settings and stops it from following the chat you open.
+      (#5011)
+    - With Agents under workspaces on, a pinned or filtered repository row's menu now folds the agents the row folds, and
+      New tab with agent… there no longer leaves the new agent hidden. Folding a row's agents no longer starts loading a
+      conversation, and under a filter the row's expanded state and arrow keys follow its shown agents.
+      (#4962)
+    - On supported agents the sidebar shows work as soon as a send is confirmed, without waiting
+      for the terminal's first status report or changing which answers count as unread.
+      (#5086)
+    - With Agents order set to Waiting first, an agent that starts waiting for you while the pointer or the
+      keyboard focus is in the Agents list no longer stays hidden under the closed "+N resting" line: it
+      shows under the line at once, and moves up with the others once the pointer and the focus leave.
+      The line counts the rows it still holds.
+      (#5092)
+    - On a short phone, a long agent title or workspace path no longer pushes a row menu's actions and
+      Cancel off the screen: the top of the sheet scrolls instead of growing, by touch, wheel or
+      keyboard.
+      (#5092)
+    - Stop on a terminal agent that is waiting for an answer (a dialog or question open in its terminal)
+      no longer presses the Stop key over it, where Codex read Esc as "No": it says to answer it first.
+      (#5086)
+    - A new tab that reuses a closed tab's number no longer opens its rename with the closed tab's unfinished name.
+      (#4992)
+    - In the terminal, Alt with a letter (Alt+K and the like) now reaches a program that asked for
+      xterm's modifyOtherKeys level 2, such as Pi with gentle-shell, the way Ghostty and xterm send it,
+      so its Alt shortcuts work. Other programs still get ESC before the letter, and Option+Left/Right
+      on a Mac still move by word. Not covered yet: a mirrored pane (Windows, or a PC without the PTY
+      host) still sends ESC before the letter.
+      (#4937)
+    - A terminal swipe that turns back just before the finger lifts now glides the new way, not the
+      way it went before the turn.
+      (#4960)
+    - The tap that stops a terminal swipe's glide no longer clicks the terminal: it does not raise the
+      keyboard or send a mouse click to the program.
+      (#4960)
+    - A terminal swipe's glide no longer goes on scrolling when you come back to a page you put away
+      mid-glide.
+      (#4960)
+    - Typing straight into the terminal with a Chinese input method on a Mac no longer sends a half-width
+      character where the input method gave a full-width one (the closing ” of “” came out as ").
+      (#5124)
+    - Typing straight into the terminal with an input method that pairs symbols (WeType, Sogou) now
+      types between the （） it puts in, as the input method shows, instead of after it, and no longer
+      drops the word typed there.
+      (#5133)
+    - On herdr-core, a terminal's history now scrolls smoothly: a trackpad or a finger moves the text
+      pixel by pixel instead of a row (or three) at a time, a mouse wheel notch glides over a few
+      frames, and the view settles on a whole row a moment after the last move. A wheel notch goes as
+      far as before.
+      (#5031)
+    - The native TUI refreshes its terminal list after a temporary read failure without reconnecting.
+      (#5092)
+    - An agent's child session that a person closes in Ovis is recorded as that person's close, and the
+      agent that opened it stops tracking it at once, instead of keeping it until the agent closes it.
+      (#5086)
+    - A PC taken out of its account and added back to the same account without a restart no longer gets
+      its devices' old account links back from its other state folder at the next start.
+      (#4987)
+    - Screen readers announce a refused herdr update retry once, not again with the failed update's output, and no longer announce an update that needs a restart as an alert.
+      (#5006)
+    - A source install started from the folder of the update it runs (an ovis start pointed there)
+      updates again from Settings, instead of saying it runs from an update's folder: the start finds the
+      source checkout that update was built from and runs that.
+      (#5114)
+    - After an update to a beta, Settings and the page show the beta's version (v0.5.14-beta.5), not the
+      release before it.
+      (#5114)
+    - Checking for updates no longer fails with "git timed out" when the release tags take more than
+      30 s to download, as the first check of a shallow source checkout on a slow link does: the tag
+      fetch now has five minutes.
+      (#5092)
+    - Subscription usage: an account signed in on several PCs now shows its latest numbers on every PC's page, with a small "Read on " note, instead of each PC's own older reading.
+      (#4997)
+    - On Windows, the installer now moves a herdr plugin switched to herdr-core in Settings to herdr-core
+      also when the plugin's settings name their own OVIS_STATE_DIR or PORT. Before, it kept the
+      plugin and kept asking to switch in Settings.
+      (#5046)
+    - Starting herdr in a Windows desktop session uses a hidden launcher instead of leaving an empty
+      terminal window open for the lifetime of the server. Where Windows Script Host is turned off or
+      blocked, herdr still starts, with the window as before.
+      (#5034 by @Kinetic27)
+    - On Windows, Chat can now show an omp conversation without a session path from herdr when the pane's omp process holds the transcript open.
+      (#5126)
+    - Windows omp chat refreshes do less work when the pane stays on the same session.
+      (#5139)
+    - Ovis for Windows' Start no longer cuts off a server that is still coming up (started by herdr or a
+      terminal moments before): its stop asks the server again once it has its turn, and leaves one that
+      answers running.
+      (#4968)
+    - Ovis for Windows' Start also clears a recorded Ovis server that hangs while herdr is not running,
+      instead of ending on "Not running" with no error.
+      (#4968)
+    - On Windows, ovis stop tells a recorded pid that another program now holds ("Ovis is not running
+      (pid N now belongs to another process)", which Start goes on from) apart from a process it could
+      not identify, which is reported as a failed stop, and it ends the server only through a handle
+      whose creation time is the one it checked.
+      (#4968)
+    - A chat message to a pane on herdr-core 0.1.20 or newer no longer fails after 10 seconds while text
+      typed in that terminal is still unsent, only to be typed there later. After a few seconds Ovis asks
+      herdr-core to drop the message. Once herdr-core confirms it was dropped, the chat says to send or
+      clear the text in the terminal first, and nothing is typed later. A message herdr-core had already
+      begun typing is reported as sent.
+      (#5142)
+    - On herdr, Claude Code's input cursor and other reverse-video cells show again on a light theme:
+      they are drawn in the theme's colours instead of white.
+      (#5140)
+    - Terminals draw again on the regional copy of the hosted app (app-ap.ovis.sh): its web server sent
+      a policy from when it was set up, which did not let the terminal's WebAssembly start. It now
+      sends the policy of the release it serves, as app.ovis.sh does.
+      (#5176)
+    - Two PCs of one name in your account no longer look the same in Manage account and Settings →
+      PCs & devices: each shows the start of its relay ID after its name ("Desk · 29c6"), as the sidebar
+      does, and every Remove confirm names the PC with it, so the right one is removed.
+      (#5188)
+    - The new-agent list on a Mac (and Linux) desktop app no longer leaves out Claude Code or another agent
+      that only ~/.zshrc puts on the PATH (nvm's npm, for one) when that profile takes more than 2 s to
+      load: Ovis now waits up to 10 s for it, and reads it again later instead of keeping a slow first
+      read until Ovis restarts.
+      (#5199)
+    - An agent started from Ovis on Windows gets the Ovis browser it was given: the start no longer left it out, and
+      herdr listing the new pane before it sees the agent no longer takes the browser back.
+      (#5205)
+    - A FAP thread_create or thread_send with content blocks answers unsupported, as the spec asks.
+      (#5211)
+    - Chat font size and File text size now go down to 9px instead of stopping at 11px; the message
+      box with a mouse keeps its 11px minimum.
+      (#5179 by @odfalik)
+    - Interface and Terminal font size also accept 9px; defaults and maximums are unchanged.
+      (#5179 by @odfalik)
+    - While an answer streams into Chat, a half-written **bold**, ~~strike~~, *italic*, inline
+      code or link no longer flashes as raw **, backticks or [words]( until it closes: the last line
+      is drawn as it will read once whole. What is copied, and the finished answer, stay exactly as the
+      agent wrote them.
+      (#5200)
+    - With herdr-core on Linux and macOS, restarting Ovis (or the desktop app) no longer moves what you
+      were typing to "Recover unsent text" or switches every pane back to Terminal: the draft stays in the
+      message box and the chat stays open. Windows and another PC's terminals reached through herdr-core
+      keep the earlier behaviour.
+      (#5197)
+    - An agent that calls a new Codex now gets its question to that Codex; before, the new Codex started but never received it.
+      (#5186)
+    - A herdr-core someone else started with a stray NO_COLOR (an agent's hc server start) is restarted
+      once with colour on and the login shell's PATH when Ovis starts, where herdr-core 0.1.20 or later
+      allows it; its programs keep running.
+      (#5191)
+    - A Markdown task list's checkboxes in the chat are no longer cut off on the left.
+      (#5182 by @ricardofelixb)
+    - On Windows, Settings → Terminal runtime → Switch and restart restarts Ovis again: once Ovis had run for a few
+      seconds, its launcher no longer heard the switch (or an update to install), and Settings then said Ovis did not
+      answer although it did. Settings now tells a restart it could not confirm from Ovis not answering.
+      (#5205)
+    - On a phone or a narrow window, More → Browser now opens the agents' tabs of the PC's own browser:
+      watch a tab over the whole screen and take control of it, as a wide window does beside the pane.
+      (#5190)
+    - A file picked on Android for a page you control in the PC's browser now reaches the page: the
+      picker was opened a second time while it was up, which dropped the file.
+      (#5190)
+    - Scanning a PC's sign-in QR code with the Ovis app's scanner now says that the code signs a PC in
+      to an account and is for the phone's camera, instead of opening the sign-in page as if it were a
+      PC (iOS) or saying the address is not Ovis (Android).
+      (#5213)
+    - Double-clicking Chinese or Japanese in the terminal selects one word instead of the whole run up to
+      the next space. Korean, English, paths and links select as before.
+      (#5196)
+    - Double-clicking a word that wraps onto the next row after a wide character (Korean, Chinese,
+      Japanese) selects the whole word, not just the part on one row.
+      (#5196)
+    - On Windows, Chat shows a Codex conversation whose answers are short ("done", one word) too: it is found by the
+      rollout the pane's Codex holds open, not only by a long answer on screen.
+      (#5205)
+    - On Windows, restarting or updating Ovis no longer closes the terminals and agents in a
+      herdr-core session that Ovis started.
+      (#5205)
+    - The Windows installer stops the previous Ovis server when switching install modes and no longer
+      mistakes that server's response for the new install starting.
+      (#5205)
+    - Rerunning the Windows installer without a release ref no longer replaces a beta or a newer
+      installed release with an older stable release.
+      (#5205)
+    - The desktop app's tree of the account's PCs, and any device signed in to the account, now show the agents' tabs of
+      the browser a PC runs for them: their cards, the live view, Take control and the files a held tab asks for. The PC
+      refused those requests to an account-joined device, so the right panel stayed empty for that PC.
+      (#5221)
+    - After updating to a beta, /api/health, ovis --version and ovis status name the beta's own version, as
+      Settings → About does, instead of the release before it (and so do the version told over the relay, to telemetry,
+      and the check that another PC's offered release is not newer than this app).
+      (#5223)
+    - Switching models from chat confirms Claude Code's model-switch prompt when a conversation already has history.
+      (#5189)
+    - Codex 0.172 and 0.173 get approval cards and exact turn ends again: Ovis connected to Codex's own
+      server only up to 0.171 and read newer versions from the screen without a word. A Codex version
+      outside the measured ones is now named in the server's log.
+      (#5201)
+    - Chat shows a Stopped divider after an interrupted Codex turn.
+      (#5189)
+    - Codex approval cards show the whole wrapped command prefix, including the filename.
+      (#5189)
+    - Coming back to the desktop app after using another app no longer flashes an old screen and then
+      drops you on this PC with "That link's PC is not set up here": the account's PCs open in the
+      sidebar stay connected for 10 minutes while the window is hidden or covered, and after a longer
+      absence the pane you were on waits, marked as reconnecting, until its PC is back.
+      (#5225)
+    - A newly started OmO, gjc, DeepSeek Harness or Command Code takes chat messages right away on herdr-core, instead of refusing them for about a minute as text typed in its terminal.
+      (#5189)
+    - An agent typed in a terminal Ovis opens finds ovis (ovis browser, ovis agent call) even where
+      your shell profile sets PATH from scratch: zsh and bash put the command's folder back before their
+      first prompt, without any file of yours being changed, the terminal gets the command's full path in
+      OVIS_CLI, and the hints Ovis gives agents and the watch command of a FAP receipt run
+      "${OVIS_CLI:-ovis}". In the desktop app its own ovis now comes first on those terminals' PATH,
+      before an ovis of another install, and a one-line install's terminals name the installer's
+      ~/.local/bin/ovis.
+      (#5219)
+    - A PC that reaches other PCs' terminals through herdr-core (hc machine add) over a slow link (high
+      latency, lost packets) no longer floods it with refreshes and status checks and no longer keeps
+      reconnecting after timeouts: Ovis groups the refreshes, checks less often and waits longer for an answer.
+      (#5227 by @jstillwa)
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/devswha/ovis/releases/tag/v0.5.14
+ReleaseTime: 2026-12-03T06:48:59.0000000Z

@@ -1,0 +1,82 @@
+Version: 0.1.193
+Installer:
+- InstallerType: nullsoft
+  InstallerUrl: https://github.com/milind-soni/openmausbot-releases/releases/download/v0.1.193/OpenMausBot-0.1.193-setup.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    What's new in 0.1.193
+    Sign-ins that follow the providers' rules
+    - Gemini and Antigravity sign in only through Google's official CLIs. MausBot never reads or reuses Google sign-in tokens. Antigravity runs on Google's agy CLI (1.5.1 or newer). If you were on the older Classic runtime, update the CLI and sign in with Google once more. Antigravity no longer shows usage limits in Usage, because Google doesn't offer them to other apps.
+    - ChatGPT plan has its own sign-in again. Bots that were running on it through your Codex login move to Codex automatically. A ChatGPT plan's remaining usage shows as unavailable, with a link to ChatGPT's Usage page.
+    - Team Cloud: Kimi stays signed in. Kimi could stop answering a few minutes after each sign-in on a team Cloud; it now keeps its renewed sign-in. An expired sign-in says "Sign in again" instead of finishing without a reply. Teams that hit this need to sign in to Kimi once more after updating.
+    New
+    - Team departments decide who can see what. On a Team Cloud, the people you tick into a department see and chat with its bots and its group, including bots added later, and unticking someone takes that away at once. A department's Lead can manage its people and bots. The people list is one list of your Organization's members, with an optional role and a star for Leads.
+    - Departments can work together. Admins can let departments' bots (all of them, or only their Chiefs) coordinate, and open a shared room across departments; it stays off until an admin turns it on. The Team map draws the links between departments.
+    - Department defaults, mentions and thread owners. Admins and Leads set defaults for a department's new bots (model, approval level, tools and starting instructions). @person notifies a teammate without waking a bot, @department notifies everyone in it who can see the thread, and a room thread can have an owner.
+    - A cleaner Team sidebar. Each department's group is always in its place, with "Everyone" at the top, and a chat shared through a department says which department can see it.
+    - Composio: use the apps already connected in your own Composio project. With your own project key, MausBot finds them and uses them, and asks once which account to use when there are several. Removing one of those apps in MausBot leaves it connected in Composio.
+    - Self-hosted servers: the bots' sandbox is on by default. A server set up with the installer runs every bot's engine and commands in a sandbox, away from the server's settings, keys and database and from other bots' work folders; with it on, bots' commands reach only the public internet, not your local network or the Local VM. The installer checks the server first, bots never run outside the sandbox if it can't start, and Settings → Updates shows whether it's on and why not. Servers installed earlier keep running as before until you run the install command again.
+    - Desktop users without a Cloud plan see a one-time offer for MausBot Cloud. It appears once, only while nothing else is going on, and not at all with Promotional messages turned off in Settings → Features.
+    - Drafts you can edit: a bot can show text it wrote for you (a post, a bio, some copy) as a draft you edit in place, then save, copy or move into your message.
+    - Turn off automatic updates in Settings → This app → Updates (on by default).
+    - "Continue by itself when the limit resets" (Advanced, off by default). A Chief also hears when a teammate's work stopped on a usage limit, and when that limit resets.
+    - New Claude bots start on Claude Sonnet 5.5.
+    - Custom MCP servers can sign in with Microsoft Entra ID.
+    - When an MCP server asks for a few details mid-task, you answer them in a question card (or decline) instead of the request failing.
+    - Cite: Cmd/Ctrl+Enter in the Cite card adds the quote and sends your message, and you can cite text from a Page shown in a room.
+    - Simple mode: archive the open thread from the threads menu, and the thread picker shows folder names above threads in folders.
+    - Team map: a working bot's card says which site its browser is on, and opens it.
+    - Cloud: a check-back can ask to use your lent Mac with one card instead of being refused.
+    - A paired phone can change your profile photo.
+    - Automation reports go back to the thread they last posted in, and a run that posts into a room or another thread no longer repeats it in the bot's chat. A widget a run shows appears in the chat it reports to, and works there.
+    - Needs you and Today: a routine that ends on a question waits under Needs you until you answer, Today says when a webhook automation is refusing new events until you answer its question, and a watch's quiet run says what it checked and where its findings go.
+    - Files: the Library tab lists the files in a bot's conversation folders, and attachment chips show an icon for each file's type.
+    - Computer use runs on Cua Driver 0.63.3 on Mac, Windows and Linux, and 0.58.1 in the Local VM, whose image rebuilds the next time it's used.
+    Models and providers
+    - An API key at its spend limit counts as a usage limit, so backups take over, including a subscription sign-in of the same AI.
+    - Bots on a Claude API key are no longer held back by the Claude Code sign-in's 5-hour or weekly limit.
+    - Automatic recovery at startup tries the next backup AI when the first can't be used.
+    - Local models: long reply waits no longer fail with "UndiciAgent is not a constructor", and bots using local models through Claude Code keep their prompt cache between requests.
+    - Kimi: Spending and Usage show the tokens Kimi turns use, instead of 0.
+    - OpenRouter: text-only models no longer get screenshots, so their runs stop failing.
+    - llama.cpp: a single-model server's real context window is used even when the bot names the model differently.
+    - OpenAI Decisions works again as a custom decision endpoint.
+    - Model badges: on a connection that serves models from several makers, the sidebar badge shows the model's own maker, and the tooltip names the model and the connection separately.
+    - MCP: read-only tools that time out keep their server for the turn; Always allow sticks for tools some engines ask about generically; sign-in apps can return to a fixed local port; bots keep their Vault and connected-app entry tools when the tool list is cut down; results with many parts stay within one size limit; and a server left out because a busy computer slowed its start comes back on the next turn.
+    Fixes
+    - Live calls say a bot's update when its teammates finish. If you ask your bot for something on a Live call and it hands the work to teammates, it now tells you the result out loud instead of only posting it in the chat.
+    - Calls keep the mode you picked. A missing key no longer turns a Take turns call into a Live call; instead the call says what's missing, with one button to the place in Settings that fixes it. If you picked Live only to get calls working, pick Take turns once.
+    - Windows: Take turns calls work with no key. They hear and speak with Windows' own speech, and the built-in Windows voices are in voice settings.
+    - Smoother long chats: the first scroll up a long chat no longer stutters, code blocks are coloured ahead of time, new messages show right away while settings, routines and notifications are still loading, scrolling up a little no longer stops the chat following new messages, and a queued message shows as soon as it's delivered.
+    - The app does less in the background: more screens and panels redraw only when what they show changes, more background checks pause while the window is hidden, and the Data panel loads much lighter.
+    - Security: a secret that is still live stays masked when many secrets are held at once; a full workspace backup no longer carries the mailbox passwords or the key that opens them; and an MCP server you add to a chat-engine bot no longer inherits the workspace's provider keys or connected-apps token.
+    - Voice: Fish Audio Live calls start again, and a busy local Chatterbox voice server is retried instead of skipping the rest of the reply.
+    - Chiefs and teammates: a Chief woken by a teammate's result carries on instead of re-answering an earlier question, a teammate-only thread keeps its last exchange after an engine switch, and a bot's phone tools stay connected across teammate reports, webhooks and routines, so the bot isn't restarted each time (only your own turns can use the phone).
+    - Quoted messages no longer send their hidden source data to the AI, or crowd readable words out of recall.
+    - Rooms opened from a paired phone or another computer load their thread list.
+    - Team Clouds: recall finds both your notes and the team's when their topic names match.
+    - Memory topics get clear titles, one-off task updates stay out of memory, and removing a note's text no longer leaves an empty bullet.
+    - CLI: retrying send --task new or run with the same --send-id reuses the conversation, and openmausbot send tells wait where to start, so a fast turn's result isn't missed.
+    - In your language: sign-in and pairing refusals are translated, and the Italian translation is complete.
+    - Send to My Cloud tries again with a bot setting My Cloud couldn't take at that moment, instead of marking it as sent.
+    - Smaller fixes:
+      - a bot's picture shows a speech bubble for a new reply, instead of the "!" used for a failed action;
+      - a one-line code block too long for the bubble, such as a command to copy, starts wrapped, and reply quotes in coloured bubbles are easier to read;
+      - the message menu stays inside the chat beside a side panel, and sign-in cards stay above a table's sticky header;
+      - the browser panel no longer offers Close on a bot's only tab when it can't close it, and on macOS hiding the browser pane gives keyboard focus back to the chat;
+      - a question card left for over a week no longer keeps its bot marked as waiting on you, and a reconnected app with a two-word name clears from Today once it works again;
+      - a bot made from a preset file keeps its skills' companion files, and handed-off work gets a title from its brief;
+      - Stop reaches a bot on an ACP engine while it prepares an automatic retry, and a model that can't fit any Local VM tools now says so instead of running without them, and a reply in Chinese that announces an action is followed up;
+      - the tray says why your own server stopped borrowing this computer;
+      - Skill Burgers read event-stream app answers (fixes Google Calendar steps);
+      - Cloud sign-in keeps the email code when it can't be checked, and confirming a word in an input method no longer saves a half-typed voice key;
+      - a missing interface string shows its key instead of blanking part of the window, and the rail of places follows the page's theme when it loads late;
+      - a message that fails to save no longer leaves wrong attachment names behind, and a malformed table name in a Data address gets a clear "bad request" instead of a server error;
+      - no console window flashes on Windows for VPS checks;
+      - the self-hosted image includes jq, ripgrep, fd, sqlite3 and archive tools.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/milind-soni/openmausbot-releases/releases/tag/v0.1.193
+ReleaseTime: 2026-12-03T07:38:21.0000000Z
