@@ -1,21 +1,31 @@
+# Installer
+$InstallerUrl = 'https://assets.abus.com/dam/140683_originalFile.zip'
+$this.InstallerFiles[$InstallerUrl] = $ArchiveFile = Get-TempFile -Uri $InstallerUrl
+$Archive = [System.IO.Compression.ZipFile]::OpenRead($ArchiveFile)
+$InnerName = $Archive.Entries.Where({ $_.Name -eq 'ABUS_SKM_Install.exe' }, 'First')[0].FullName
+$Archive.Dispose()
+
 $this.CurrentState.Installer += [ordered]@{
-  Architecture        = 'x86'
-  InstallerType       = 'zip'
-  NestedInstallerType = 'burn'
-  InstallerUrl        = 'https://assets.abus.com/dam/140683_originalFile.zip'
+  Architecture         = 'x86'
+  InstallerType        = 'zip'
+  NestedInstallerType  = 'burn'
+  NestedInstallerFiles = @(
+    [ordered]@{
+      RelativeFilePath = $InnerName
+    }
+  )
+  InstallerUrl         = $InstallerUrl
 }
 
 $Result = $this.CheckInstallerUpdates(@{
   Validator   = 'ETag'
   ReadVersion = {
     param($Path)
-
-    $Extracted = Expand-TempArchive -Path $Path -Name '*/ABUS_SKM_Install.exe' -CollisionAction Error
+    $Extracted = Expand-TempArchive -Path $Path -Name $InnerName
     try {
-      $Bundle = Get-ChildItem -LiteralPath $Extracted -Recurse -File -Filter 'ABUS_SKM_Install.exe'
-      Read-ProductVersionFromExe -Path $Bundle[0].FullName
+      Read-ProductVersionFromExe -Path (Join-Path $Extracted $InnerName)
     } finally {
-      Remove-Item -LiteralPath $Extracted -Recurse -Force -ErrorAction SilentlyContinue
+      Remove-Item -LiteralPath $Extracted -Recurse -Force -ErrorAction 'Continue' -ProgressAction 'SilentlyContinue'
     }
   }
 })
