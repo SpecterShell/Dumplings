@@ -1,0 +1,37 @@
+Version: 0.1.2
+Installer:
+- Architecture: x86
+  InstallerType: zip
+  NestedInstallerType: portable
+  InstallerUrl: https://github.com/Henglie/Evihcra/releases/download/v0.1.2/Evihcra-0.1.2-windows-x86.zip
+- Architecture: x64
+  InstallerType: zip
+  NestedInstallerType: portable
+  InstallerUrl: https://github.com/Henglie/Evihcra/releases/download/v0.1.2/Evihcra-0.1.2-windows-x64.zip
+- Architecture: arm64
+  InstallerType: zip
+  NestedInstallerType: portable
+  InstallerUrl: https://github.com/Henglie/Evihcra/releases/download/v0.1.2/Evihcra-0.1.2-windows-arm64.zip
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Evihcra 0.1.2
+    世界第一烂的低效率压缩工具 —— 把文件编码得更大，普通解压软件仍能完整还原。
+    本版新增
+    - BZip2 最大化（感谢 @Hansen0223 / PR #6）：bz2、tar.bz2、ZIP Method 12、7z 04 02 02，每字节一块的最宽 domino-chain 哈夫曼表，原始流约 522300%。
+    - XZ 多 Stream 4 过滤器链：约 11200%；GZIP 多 Member：约 31000%。
+    - Bloatli 膨胀编码（感谢 @Sidler4Hare / PR #7）：.br / .tar.br，Brotli 0–11 级、默认 11 级，实测约 96156%（961.56 倍），标准 Brotli 解码器可还原。
+    - 系统语言自适配：启动检测系统语言，未知默认英文；已保存偏好优先。
+    以上均不填充无效数据：每个块/成员都装载真实输入字节，膨胀来自解码器实际解析的码表与标准封装。
+    兼容与边界
+    - 旧模板可达范围内的目标比例产物与 0.1.1 逐字节一致。
+    - 数学说明中的 33100% 上界只针对单层原始 DEFLATE 流；BZip2/Brotli 的更高倍率是不同格式与多流结构，不矛盾。
+    - 更多第三方解码器、实体设备与超大文件边界见 README。
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Henglie/Evihcra/releases/tag/v0.1.2
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Henglie/Evihcra/releases/tag/v0.1.2
+ReleaseTime: 2026-12-03T14:20:23.0000000Z

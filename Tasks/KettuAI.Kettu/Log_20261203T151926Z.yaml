@@ -1,0 +1,35 @@
+Version: 0.1.46
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.1.46/Kettu-0.1.46-x64-setup.exe
+- Architecture: arm64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.1.46/Kettu-0.1.46-arm64-setup.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Desktop, Web, and Daemon update completing the redesigned Artifacts experience (live agent writing cursor across all kinds, canvas page navigation, documents synced to project folders, in-place Office file editing with save-back, Sheet charts/filters, and manual Slides editing), together with per-session idle memory & process cleanup, child-session limits, and composer, Markdown, browser, Bot, and SSH daemon fixes.
+    What changed
+    - Live agent writing cursor, canvas navigation & calmer thread cards: Show where an agent is writing across documents, canvases, slides, and sheets with live streaming previews, a name flag, off-screen Follow chips, and a Stop bar (#3770, #3795, #3802, fixes #3715, #3782, #3783); land directly on changed paragraphs with section thumbnails on document update cards (#3795); add a canvas page chip, Pages card with frame previews, selected-frame action row, and one-time migration of legacy single-file canvases with Undo (#3760, fixes #3716); and calm down thread artifact cards with clean thumbnails and kind marks (#3755, fixes #2857).
+    - Save documents to projects & edit Office files in place: Add Save to project (Markdown + images) with optional ongoing sync from a document's Export menu, plus a Settings › Artifacts option to write new agent documents into the project's docs folder (#3769, fixes #3086, thanks @matrixc7); open Markdown files in the Files pane with the document reader and text-selection Comment / Ask actions (#3775, fixes #3325, thanks @Leochens); open Word (.docx), PowerPoint (.pptx), Excel (.xlsx), and CSV files from the Files pane as editable Artifacts that save back in their original format with external-change guards, conversion counts, .pptx read-only previews, and Word/PDF selection commenting (#3777, #3799, fixes #3720, #3786).
+    - Sheet charts & filters, manual Slides editing & viewer polish: Add Sheet charts (column, bar, line, area, pie), saved filters with .xlsx round-trip, computed formula values in PDF/XLSX/CSV exports, per-sheet CSV export, and cell change hover cards (#3792, #3813, #3826, fixes #3785, #3801, #3816); build and edit Slides by hand with text boxes, images, shapes, tables, a formatting bar, and slide-rail reordering (#3810, fixes #3784); refine full-bleed web page artifacts, the Slides rail, narrow change-bar spacing, and a distinct Board tab icon (#3788, #3826, fixes #3781, #3816); and fetch remote artifact files before planning part thumbnails while keeping remote host ownership accurate (#3839, fixes #3652, thanks @uzxz).
+    - Idle memory, process cleanup & child-session caps: Start per-session router control processes on demand and retire them after 10 s idle (#3772); include per-session adapters (antigravity, codebuddy) in idle process limits and tightened memory-pressure release, clean up full POSIX descendant trees when hung child processes exit, and bound per-session ACP caches (#3848, fixes #3828, thanks @BOBO1105); and cap unarchived child sessions at 8 per parent with idle summaries for reuse (#3833, fixes #3592, thanks @zenlingwong).
+    - Composer, Markdown, browser, Bot & remote SSH fixes: Keep the composer tray below writing-area popovers so queued messages no longer cover the model picker (#3837, fixes #3829, thanks @Az0809); render non-fenced plain-text command output verbatim inside shell blocks (#3836, fixes #3650, thanks @songxff); keep single-tilde (~) strikethrough disabled in minified production builds (#3854, fixes #3762, thanks @hsjgsjs); stop reloading built-in browser views and empty address bars from stealing composer focus (#3846, fixes #3610, thanks @huakaibanxia8); prevent passive session updates from reopening finished or archived Bot requests (#3834, fixes #3681, thanks @Elliotwu-7); align empty Bot chat composer width, keep empty Bot work panels collapsed by default, and vertically center mode-switch labels (#3787, #3774); and detect foreground SSH daemons before updating while rolling back failed staged daemon upgrades cleanly (#3835, fixes #3636, thanks @Frank-whw).
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    本次桌面端、Web 端与 Daemon 更新全面收口产物体验升级（全类型实时写入光标、画布页面导航、文档保存并同步至项目、Files 面板直接打开并回写 Office 文件、表格图表与筛选、幻灯片手动编辑），同步落地多会话空闲内存与子进程树清理、子会话数量上限以及输入框、Markdown、内置浏览器、Bot 与 SSH 远程更新等多项稳定性修复。
+    - 产物实时写入光标、画布导航与对话卡片精简：在文档、画布、幻灯片与表格中实时展示智能体正在写入的位置、姓名标牌、离屏「跟随」胶囊与「停止」条（#3770、#3795、#3802，修复 #3715、#3782、#3783）；文档更新卡片支持段落级定位与改动章节缩略图（#3795）；画布新增左上角页面胶囊、带画板预览的「页面」卡片、选中画板操作栏及旧版单文件画布一键转换与撤销（#3760，修复 #3716）；精简对话流中的产物卡片布局，取消缩略图浮层遮挡并展示类型标识（#3755，修复 #2857）。
+    - 文档同步进项目与 Office 文件原地编辑回写：文档「导出」菜单新增保存至项目（含图片 Markdown）与持续同步选项，并在「设置 › 产物」中新增「把文档写成项目里的文件」开关（#3769，修复 #3086，感谢 @matrixc7）；文件面板中的 Markdown 文件改用文档阅读器展示并支持一键切回源码及划词评论/提问（#3775，修复 #3325，感谢 @Leochens）；支持将项目中的 Word（.docx）、PowerPoint（.pptx）、Excel（.xlsx）与 CSV 文件直接打开为可编辑产物并按原格式写回或保持同步，打开前精确统计保留与略过内容，新增 .pptx 只读预览、外部修改冲突保护及 Word/PDF 划词评论（#3777、#3799，修复 #3720、#3786）。
+    - 表格图表筛选、幻灯片手动编排与查看器打磨：表格产物新增柱形/条形/折线/面积/饼图与筛选持久化（支持 .xlsx 双向保留）、PDF/XLSX/CSV 导出携带公式计算结果、按当前工作表导出 CSV 及改动单元格悬停卡片（#3792、#3813、#3826，修复 #3785、#3801、#3816）；幻灯片支持手动插入文本框、图片、形状与表格、元素格式栏调整及左侧列表增删复制与拖拽排序（#3810，修复 #3784）；优化网页产物满屏展示、窄侧栏改动条避让、幻灯片导航栏布局与「看板」标签图标区分（#3788、#3826，修复 #3781、#3816）；修复远程产物缩略图未拉取文件即规划导致的缺失错误及跨主机归属误判（#3839，修复 #3652，感谢 @uzxz）。
+    - 空闲内存回收、子进程树清理与子会话上限：按需启动会话路由控制子进程并在空闲 10 秒后自动回收（#3772）；将 antigravity、codebuddy 等按会话独立子进程的智能体纳入空闲进程上限回收，并在系统内存紧张时收紧回收超时，关闭挂起子进程时递归清理 POSIX 后代进程树并限制按会话 ACP 缓存上限（#3848，修复 #3828，感谢 @BOBO1105）；为每个父会话设置 8 个未归档子会话上限并在超限时返回空闲子会话摘要以便复用（#3833，修复 #3592，感谢 @zenlingwong）。
+    - 输入框、Markdown、内置浏览器、Bot 与 SSH 更新修复：修复输入框托盘层级过高导致排队消息条遮挡模型切换下拉菜单的问题（#3837，修复 #3829，感谢 @Az0809）；命令工具纯文本输出直接按原样渲染进终端代码块而非误解析为 Markdown（#3836，修复 #3650，感谢 @songxff）；修复生产压缩构建下单波浪线（~）误触发删除线的问题（#3854，修复 #3762，感谢 @hsjgsjs）；禁止内置浏览器标签刷新、弹窗与空地址栏抢夺输入框焦点（#3846，修复 #3610，感谢 @huakaibanxia8）；阻止被动会话同步重新激活已结束或已归档的 Bot 任务（#3834，修复 #3681，感谢 @Elliotwu-7）；对齐空白 Bot 对话输入框宽度、默认收起空工作面板并修正模式切换图标与文字居中（#3787、#3774）；SSH 远程更新前检测未安装服务的前台守护进程并在升级失败时自动回滚（#3835，修复 #3636，感谢 @Frank-whw）。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/KettuAI/Kettu/releases/tag/v0.1.46
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/KettuAI/Kettu/releases/tag/v0.1.46
+ReleaseTime: 2026-12-03T14:37:26.0000000Z
