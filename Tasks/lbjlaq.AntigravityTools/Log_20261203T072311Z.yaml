@@ -1,0 +1,195 @@
+Version: 5.0.5
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/lbjlaq/Antigravity-Manager/releases/download/v5.0.5/Antigravity.Tools_5.0.5_x64-setup.exe
+- Architecture: x64
+  InstallerType: wix
+  InstallerUrl: https://github.com/lbjlaq/Antigravity-Manager/releases/download/v5.0.5/Antigravity.Tools_5.0.5_x64_en-US.msi
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Evolving from v5.0.4 through 11 preview releases, v5.0.5 delivers proactive per-account concurrency & sliding-window RPM limiting for text requests, token-level model ACLs & model-account bindings, CLI/Headless hardening, and comprehensive UI polish:
+    - Scheduler & Rate Limiting: Added process-level TextScheduler with per-account concurrency caps and strict 60s sliding-window RPM limiting (hot-reloadable with ABV_TEXT_* env overrides), preserving CacheFirst bindings on saturation while spilling over under Balance; added model-account bindings (Exclusive/Priority), Google AI Plus tier recognition, and GET /v1/quota (Ref #4174, Fixes #4004, #470, PR #4161).
+    - Token ACLs & Stats Governance: Added per-token model allowlist/blocklist with wildcards, alias search, and multi-tag management; unified Token Stats monotonic time-range semantics and token_stats_hourly boundary splits with real today request counts (Fixes #1817, #3039, #4147, PR #4145, #4146, #4148, #4152, #4158, Thanks to @Lin-xun1113, @UnnamedPeople-Chin).
+    - CLI & Platform Hardening: Eliminated macOS passive Keychain UI prompts and changeAcl deadlocks with isolated ACP credentials; hardened CLI switch -c workspace resolution and Ctrl+Z / SIGTTOU lock cleanup; added standalone Headless artifacts and installers (Fixes #4043, PR #4062, #4091, #4097, #4114, #4167, Thanks to @zainulhasan, @r4p0).
+    - UI & Accessibility Polish: Added persistent Claude/GPT quota visibility toggle, adaptive progress fills, single-row toolbar alignment, persistent Hub update dismissal, accessible SelectionCheckbox, and 12-locale updates (Fixes #4166, #4171, PR #4100, #4101, #4172, Thanks to @UnnamedPeople-Chin).
+
+    从 v5.0.4 演进至 v5.0.5，历经 11 个预览版持续迭代，系统完成了文本请求按账号主动并发/RPM 限流、Token 级模型权限管控与账号绑定、CLI/Headless 生态加固及 UI 交互全面打磨：
+    - 调度内核与限流：新增进程级 TextScheduler 实现文本请求按账号主动并发上限与 60s 严格滑动窗口 RPM 限流（支持 ABV_TEXT_* 环境变量与热更新），CacheFirst 饱和原地等待不解绑、Balance 自动溢出；支持模型账号绑定（Exclusive/Priority）、Google AI Plus 订阅识别与 /v1/quota 编程接口 (Ref #4174, Fixes #4004, #470, PR #4161)。
+    - Token 权限与统计治理：支持 UserToken 按模型通配符白名单/黑名单、别名搜索与多标签管理；统一 Token 统计时间窗语义并复用 token_stats_hourly 边界切分，修复 0–59 分整点桶偏移与今日真实请求数统计 (Fixes #1817, #3039, #4147, PR #4145, #4146, #4148, #4152, #4158, Thanks to @Lin-xun1113, @UnnamedPeople-Chin)。
+    - CLI 与平台安全加固：修复 macOS 被动 Keychain 无弹窗与 changeAcl 死锁、隔离 ACP 凭据；CLI switch -c 基于 workspace_uris 精准续接会话并加固 Ctrl+Z / SIGTTOU 锁清理；支持 Headless 独立产物与双端安装脚本 (Fixes #4043, PR #4062, #4091, #4097, #4114, #4167, Thanks to @zainulhasan, @r4p0)。
+    - 前端体验与可访问性：账号列表新增持久化 Claude/GPT 配额显隐开关、自适应进度条与单行工具栏对齐；Hub 更新提示支持持久化关闭，新增无障碍 SelectionCheckbox 与 12 语种同步 (Fixes #4166, #4171, PR #4100, #4101, #4172, Thanks to @UnnamedPeople-Chin)。
+    What's Changed
+    - fix(docker): 修复 HEALTHCHECK 无超时泄露与缺少 tini init 导致容器假死 503 (Fixes #3850) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/3854
+    - fix(proxy): 上传预算只允许放宽不允许收紧，根治大请求体 15s 误杀 by @wakeupnotfound in https://github.com/lbjlaq/Antigravity-Manager/pull/3857
+    - fix(pipeline): stop billing base64 media embedded in text as text tokens (Ref #3830) by @mclinyeshi in https://github.com/lbjlaq/Antigravity-Manager/pull/3864
+    - fix(pipeline): fold commentary wedged between tool call and result to stop Claude prefill 400 on Responses by @mclinyeshi in https://github.com/lbjlaq/Antigravity-Manager/pull/3866
+    - fix(pipeline): apply commentary folding to Gemini targets to prevent cache invalidation (Ref #3866) by @mclinyeshi in https://github.com/lbjlaq/Antigravity-Manager/pull/3867
+    - fix(proxy,quota): 根治跨模型重置时间污染与零配额到期自愈，发布 5.0.4-beta.1 (Ref #3840, #3845) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/3852
+    - fix(proxy,probe): 统合 Web 端测活自动调度选号与凭据刷新 (Ref #3861, Follow-up to #3852) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/3868
+    - fix(account,probe): 测活成功按模型与受限原因安全自愈，拦截 TOS 封禁与跨模型误解限 (Ref #3861, Follow-up to #3852) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/3869
+    - fix(pedal): 提升蹬额度稳定性与多账号自愈，优化浅色主题与待蹬账号视觉标识 by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/3870
+    - feat(accounts): 启动后按账号上限异步刷新配额并新增工具栏入口 (Ref #3726) by @jeikl in https://github.com/lbjlaq/Antigravity-Manager/pull/3871
+    - fix(ui): 修复添加账号按钮 z-index 穿透更新弹窗缺陷 (Fixes #3853) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/3872
+    - fix(account,ui): 修复配额刷新冲掉 403 状态缺陷并新增异常封禁快捷筛选 (Fixes #3863, Ref #3865) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/3875
+    - chore(release): update changelog for 5.0.4-beta.1 release (Ref #3863, #3865, #3853, #3871) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/3877
+    - fix(proxy): merge object-only anyOf/oneOf unions instead of keeping one branch by @snailb1007 in https://github.com/lbjlaq/Antigravity-Manager/pull/3878
+    - fix(pedal): 消除蹬额度模式重入死循环与 Windows 文件锁风暴 (Fixes #3881) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/3882
+    - feat(scheduler): support independent Gemini / Claude model-family priorities per account by @vecyang1 in https://github.com/lbjlaq/Antigravity-Manager/pull/3879
+    - chore(release): bump version to 5.0.4-beta.3 and update changelog (Ref #3879, #3881) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/3884
+    - feat(integration,ui): support account switching and detection for Antigravity IDE Plugin (antigravity-acp) (Fixes #3842) by @Al-Taie in https://github.com/lbjlaq/Antigravity-Manager/pull/3844
+    - chore(release): bump version to 5.0.4-beta.4 and update changelog (Fixes #3842, Ref #3844) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/3890
+    - chore(governance): add @cubelikeplayDaniel to CODEOWNERS and project maintainers by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/3888
+    - fix(proxy): 锁定开场注入边界在首个 model 轮之前，根治跨轮次新提问时历史前缀回溯改写导致的 KV 缓存失效 (Ref #3764, #3769, #3867) by @mclinyeshi in https://github.com/lbjlaq/Antigravity-Manager/pull/3889
+    - chore(release): bump version to 5.0.4-beta.5 and update changelog (PR #3889, Ref #3764, #3769, #3867, #3842, #3844) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/3891
+    - fix(proxy): 修复缓存优先模式被配额均衡抢占解绑与流式 QoS 丢失估算 Token 导致的连环切号 (Ref #3639, #3889, #3891) by @mclinyeshi in https://github.com/lbjlaq/Antigravity-Manager/pull/3893
+    - fix(proxy): coordinate account rotation with upstream fallback and large payload limits (Ref #3763, #3821) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/3892
+    - fix(proxy): eliminate quota disparity unbinding to guarantee sticky session cache preservation (Ref #3639, #3893) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/3895
+    - fix(sanitizer): avoid doubled punctuation in identity continuation cause error 429 by @ThermalEng in https://github.com/lbjlaq/Antigravity-Manager/pull/3902
+    - fix(proxy): keep CacheFirst sticky account on transport reset and first-byte terminals (Ref #3821, #3893, #3639) by @mclinyeshi in https://github.com/lbjlaq/Antigravity-Manager/pull/3899
+    - test(sanitizer): harden identity continuation punctuation coverage (PR #3902, Ref #3508) by @jeikl in https://github.com/lbjlaq/Antigravity-Manager/pull/3905
+    - fix(proxy): 收敛上传超时策略并消除 504 重传放大 (Ref #3763, #3821, #3639, #3893, #3899) by @jeikl in https://github.com/lbjlaq/Antigravity-Manager/pull/3906
+    - fix(proxy,sanitizer): 修复 WAF 429 身份改写问题并新增风控提示词清理方案 by @jeikl in https://github.com/lbjlaq/Antigravity-Manager/pull/3913
+    - fix(quota,proxy): restore dynamic discovery and upstream limits for Gemini 4 models (Fixes #3932) by @jeikl in https://github.com/lbjlaq/Antigravity-Manager/pull/3933
+    - fix(proxy,ui): return 503 no available accounts at model gate for known models (Ref #3932) by @jeikl in https://github.com/lbjlaq/Antigravity-Manager/pull/3936
+    - fix(proxy): preserve AwaitFirstByte terminal markers across Daily and Sandbox endpoints (Ref #3639, #3763, #3821, #3893, #3899, #3906) by @mclinyeshi in https://github.com/lbjlaq/Antigravity-Manager/pull/3935
+    - fix(proxy,ui): strip -online suffix, hierarchical model catalog with default bare testing, Gemini icon & dropdown fix (Fixes #3937) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/3938
+    - ci(release): build Android ARM64 headless server and attach release assets (Fixes #3818) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/3946
+    - fix(proxy,thinking_store): tighten compaction boundary matching to prevent false cache resets by @mclinyeshi in https://github.com/lbjlaq/Antigravity-Manager/pull/3945
+    - fix(proxy): prevent identical plain-text ThinkingStore turns from overwriting thoughtSignature by @mclinyeshi in https://github.com/lbjlaq/Antigravity-Manager/pull/3944
+    - fix(proxy,pipeline): preserve CacheFirst bound account on transient 500/503/529 and protect sticky binding (Ref #3639, #3821, #3893, #3899, #3935) by @mclinyeshi in https://github.com/lbjlaq/Antigravity-Manager/pull/3943
+    - fix(qos,pipeline): reconcile QoS TTFT against upstream usageMetadata to avoid false strikes on cache misses by @mclinyeshi in https://github.com/lbjlaq/Antigravity-Manager/pull/3942
+    - feat(models,proxy,ui): upgrade Hub UA to 2.32.1 and integrate gemini-pro-orchestrator-g1-pro (Ref #3745, #3937) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/3949
+    - chore(release): bump version to 5.0.4-beta.10 and update changelog (Fixes #3818, #3937, Ref #3614, #3639, #3745, #3821, #3893, #3899, #3935, #3944, Thanks to @cubelikeplayDaniel, @mclinyeshi) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/3950
+    - refactor(proxy): purge obsolete placebo mechanisms, dead caches, and write-only estimators (Ref #3639, #3895, #3898) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/3898
+    - fix(proxy): 修复 Antigravity CLI 心跳崩溃、JSON 模式围栏剥离与厂牌清洗作用域 (Fixes #3940, Fixes #3951, Fixes #3952, Ref #3941) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/3954
+    - revert(proxy): revert 5bdc2678 to merge community PR #3953 by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/3955
+    - fix(proxy): 对 Gemini 流禁用注入式 ': ping' SSE 注释心跳，修复 Antigravity CLI (agy) 解析失败 (Fixes #3952) by @koeria in https://github.com/lbjlaq/Antigravity-Manager/pull/3953
+    - chore(release): bump version to 5.0.4-beta.11 and update changelog by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/3957
+    - fix(account): sink periodic quota auto-refresh into rust background worker (Fixes #3958) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/3964
+    - fix(proxy): enforce co-calibrated hub fingerprint and wrap flat envelope bodies to prevent upstream TOS bans (Fixes #3956) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/3959
+    - feat(token-stats): aggregate model variants by family with expandable tree drill-down and condensed pricing by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/3963
+    - chore(release): bump version to 5.0.4-beta.12 and update changelog by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/3966
+    - fix(proxy): neutralize agent tool directives against fake 429 and decouple model quota normalization (Fixes #3965, Release v5.0.4-beta.13) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/3967
+    - fix(proxy): restore MCP namespace fields for Codex Responses (Fixes #3979) / 修复 Codex Responses 的 MCP namespace 字段 by @Lucas-Qh-Lai in https://github.com/lbjlaq/Antigravity-Manager/pull/3980
+    - fix(oauth): request aicode scope for AGY CLI 1.5.x by @ThermalEng in https://github.com/lbjlaq/Antigravity-Manager/pull/3978
+    - fix(proxy): add full support for Antigravity GCP PAYGO tier and restore project ID commands (Fixes #3960) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/3970
+    - fix(proxy): fix OpenAI adapter sanitization timing and normalize Codex client persona (Fixes #3981, #3982, #3983, Ref #3984) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/3986
+    - fix(quota): 配额端点移除 Prod，与推理端点保持一致 (Fixes #3987) by @vecyang1 in https://github.com/lbjlaq/Antigravity-Manager/pull/3988
+    - fix(quota): quotaInfo 省略 remainingFraction 时按 0 处理，避免耗尽模型显示 100% (Ref #3987) by @vecyang1 in https://github.com/lbjlaq/Antigravity-Manager/pull/3989
+    - fix(proxy): 400 "Thinking level is unsupported" 时同账号钳制为 HIGH 重试 (Fixes #3991) by @vecyang1 in https://github.com/lbjlaq/Antigravity-Manager/pull/3992
+    - fix(app): avoid Windows RwLock deadlock when restoring main window from lightweight mode (Fixes #3993) by @koeria in https://github.com/lbjlaq/Antigravity-Manager/pull/3996
+    - fix(proxy): reject degraded empty-thought records & feat(quota): migrate quota UI to Neon (Fixes #3997, Fixes #3745) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/4005
+    - fix(proxy): preserve max_tokens stream truncation & guard high-capacity promotion (Fixes #4006) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/4007
+    - fix(account,ui): 非 403/停用账号不再误显清除 403 按钮并透出真实测活错误 (Ref #3995) by @vecyang1 in https://github.com/lbjlaq/Antigravity-Manager/pull/4010
+    - fix(proxy): Gemini thinkingBudget=-1 视为动态思考开启，不再误判为关闭思考 (Fixes #4012) by @vecyang1 in https://github.com/lbjlaq/Antigravity-Manager/pull/4014
+    - fix(stats): heal token cache hit rate overflow & cost deflation by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/4015
+    - chore(release): bump version to 5.0.4-beta.20 (Fixes #4012, PR #4014, PR #4015) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/4016
+    - feat(scheduler,ui): support per-model and series-level account priority overrides (Ref #3879) by @vecyang1 in https://github.com/lbjlaq/Antigravity-Manager/pull/4011
+    - fix(desktop,tray): resolve secondary monitor window coordinates drift and boundary clipping (Fixes #3985) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/4017
+    - fix(proxy): MAX_TOKENS semantic truncation no longer misreported as stream interruption by @koeria in https://github.com/lbjlaq/Antigravity-Manager/pull/4023
+    - fix(proxy): 修复结构化输出流式围栏残留、thinkingLevel 预算截断与下线模型门禁语义 (Fixes #4019) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/4035
+    - fix(proxy): demote responseSchema for models that reject forced tool choice by @koeria in https://github.com/lbjlaq/Antigravity-Manager/pull/4042
+    - feat(models): support Gemini 4 Carbon models for Google AI Pro tier by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/4050
+    - fix(proxy): 恢复 HTTP/2 保活，修复长思考流约 60 秒断开 by @chuanmu1314 in https://github.com/lbjlaq/Antigravity-Manager/pull/4045
+    - fix(security): close static-suffix auth bypass, harden OAuth callback, redact credentials in request logs by @zainulhasan in https://github.com/lbjlaq/Antigravity-Manager/pull/4039
+    - fix(macos): serialize Keychain passive reads with TTL cache and denial cooldown (Fixes #4043) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/4051
+    - feat(models): sync Gemini 4 Neon, Orchestrators, Hydrogen Tiered/Sonar & upstream tags by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/4052
+    - fix(quota): fix exhausted 3p/weekly buckets, stale Argon resurrection, and tray status bar (Fixes #4048) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/4053
+    - fix(accounts,ui): portal AccountSwitchMenu to fix sticky header and container occlusion by @hugo1120 in https://github.com/lbjlaq/Antigravity-Manager/pull/4056
+    - feat(user-token): 支持为用户 Token 限定可用的上游账号范围 (Fixes #4058) by @dandelion-promise520 in https://github.com/lbjlaq/Antigravity-Manager/pull/4059
+    - fix(memory): resolve Linux glibc RSS bloat, hot-path churn, and unbounded Rust caches (Fixes #4054) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/4060
+    - perf(process): avoid full-system refresh during client discovery by @fPip98 in https://github.com/lbjlaq/Antigravity-Manager/pull/4074
+    - fix(proxy): stop clamping post-TTFT stream timeouts to admission budget by @koeria in https://github.com/lbjlaq/Antigravity-Manager/pull/4076
+    - fix(admin): keep WebUI query params, fix whitelist clear id, persist preferred account by @koeria in https://github.com/lbjlaq/Antigravity-Manager/pull/4075
+    - fix(proxy): report empty Gemini STOP as a streaming error by @devsanthoshmk in https://github.com/lbjlaq/Antigravity-Manager/pull/4072
+    - fix(updater,ui): reject Beta Homebrew Cask upgrades and honor Cask on stable startup updates (Fixes #3973) by @zainulhasan in https://github.com/lbjlaq/Antigravity-Manager/pull/4070
+    - fix(desktop): deduplicate WSL UNC sync, replace killall with scoped pkill, and sync before IDE relaunch (Fixes #4032) by @zainulhasan in https://github.com/lbjlaq/Antigravity-Manager/pull/4069
+    - fix(web,api,security): wire missing WebUI admin routes and fix desktop clear_ip_blacklist ID deletion (Fixes #4064) by @zainulhasan in https://github.com/lbjlaq/Antigravity-Manager/pull/4079
+    - fix(proxy): port object-only anyOf/oneOf union schema merge from main to beta (Ref #3878, Ref #815) by @zainulhasan in https://github.com/lbjlaq/Antigravity-Manager/pull/4067
+    - fix(security): harden forwarded IP trust, /api IP filter, secret comparison, local media reads, and token cache (Ref #4039) by @zainulhasan in https://github.com/lbjlaq/Antigravity-Manager/pull/4065
+    - feat(proxy,ui): support configurable gateway_request_budget_secs and opt-in extended TTFT ceiling (Fixes #4061) by @zainulhasan in https://github.com/lbjlaq/Antigravity-Manager/pull/4081
+    - perf(process,patch): replace remaining full-process refreshes with targeted ProcessRefreshKind (Refs #4073) by @zainulhasan in https://github.com/lbjlaq/Antigravity-Manager/pull/4080
+    - fix(proxy): derive background task model from orchestrator metadata and map gemini-3.1-flash-lite-preview by @fPip98 in https://github.com/lbjlaq/Antigravity-Manager/pull/4085
+    - fix(security,cleanup): harden ciphertext auth, private file modes, loopback host-FS guards, and remove dead http_api (Ref #4039, Ref #4065) by @zainulhasan in https://github.com/lbjlaq/Antigravity-Manager/pull/4086
+    - fix(security,sync): harden CLI and Droid credential writes, shell quoting, and version probes (Ref #4039, Ref #4065) by @UnnamedPeople-Chin in https://github.com/lbjlaq/Antigravity-Manager/pull/4091
+    - fix(app): dispatch single-instance lightweight reopen onto main thread on all desktop platforms by @fPip98 in https://github.com/lbjlaq/Antigravity-Manager/pull/4094
+    - fix(integration,ui): suppress passive Keychain re-prompts, write macOS Keychain via Security.framework FFI, and cache positive cloudflared/client polling (Fixes #4043, Ref #3726, Ref #4073) by @zainulhasan in https://github.com/lbjlaq/Antigravity-Manager/pull/4087
+    - fix(ui): fix ProxyPoolSettings polling edit clobber, async Tauri listen() cleanup race, and App.tsx dead MiniView guard (Ref #3726) by @zainulhasan in https://github.com/lbjlaq/Antigravity-Manager/pull/4090
+    - fix(proxy,pool): honor exact --host binds, rebind listener on port/LAN change, and fix proxy pool split-brain & strategies (Ref #4064, Ref #4054, Ref #4039) by @zainulhasan in https://github.com/lbjlaq/Antigravity-Manager/pull/4088
+    - fix(integration,oauth,proxy): non-blocking account switch, resilient OAuth callback loop, and bounded WS tool cache (Fixes #931, Ref #1099, Ref #4054) by @zainulhasan in https://github.com/lbjlaq/Antigravity-Manager/pull/4089
+    - fix(quota,cli): propagate retrieveUserQuotaSummary 403 blocks and skip ineligible accounts in CLI switch (Ref #2050, #2362, #3630, #3632, #3737, #3989) by @zainulhasan in https://github.com/lbjlaq/Antigravity-Manager/pull/4092
+    - fix(scheduler): fix non-RFC3339 reset_time parsing, guard unparseable cold-start warmups, and persist history atomically (Refs #4048, Ref #3958) by @UnnamedPeople-Chin in https://github.com/lbjlaq/Antigravity-Manager/pull/4095
+    - feat(config,proxy): add silent mode and stop idle TokenManager outbound probes when proxy is off (Fixes #3910) by @UnnamedPeople-Chin in https://github.com/lbjlaq/Antigravity-Manager/pull/4096
+    - fix(models): avoid std RwLock write-read self-deadlock in build_cache_snapshot during quota refresh by @koeria in https://github.com/lbjlaq/Antigravity-Manager/pull/4105
+    - fix(integration): suppress legacy macOS Keychain prompts via SecKeychainSetUserInteractionAllowed and preserve apple-tool partition (Fixes #4043, Ref #4087) by @zainulhasan in https://github.com/lbjlaq/Antigravity-Manager/pull/4097
+    - fix(integration): eliminate Keychain modal popups, changeAcl deadlocks and isolate ACP credentials (Fixes #4043, Ref #4087, Ref #4097) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/4111
+    - fix(headless,health): handle Unix SIGTERM cleanly and add opt-in deep readiness probe (Ref #2200, Ref #4103, Ref #4104) by @d7do7e in https://github.com/lbjlaq/Antigravity-Manager/pull/4110
+    - fix(config,proxy,ui): serialize config writes, preserve dedicated fields, and sync headless hot-reload (Ref #4064, Ref #820) by @d7do7e in https://github.com/lbjlaq/Antigravity-Manager/pull/4109
+    - fix(dashboard,i18n): fix localized greeting, sync client target tabs, refresh full pool, and improve contrast by @UnnamedPeople-Chin in https://github.com/lbjlaq/Antigravity-Manager/pull/4099
+    - fix(ui,a11y): improve navbar, native dialog, toast, and quota card accessibility and contrast by @UnnamedPeople-Chin in https://github.com/lbjlaq/Antigravity-Manager/pull/4100
+    - fix(ui,a11y): honor prefers-reduced-motion, unify dark surface CSS, and add keyboard semantics by @UnnamedPeople-Chin in https://github.com/lbjlaq/Antigravity-Manager/pull/4101
+    - feat(proxy,accounts): 账号级别模型准入名单与全局模型定向绑定 (Fixes #4004) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/4021
+    - fix(proxy): sanitize clipboard images and ensure IDE log directory (Fixes #4106, Fixes #4057) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/4112
+    - fix(integration): restore deadlock-free macOS apple-tool Keychain interop with silent FFI preflight (Ref #4043, Ref #4097, Ref #4111) by @zainulhasan in https://github.com/lbjlaq/Antigravity-Manager/pull/4114
+    - fix(proxy,monitor,accounts): preserve Codex additional_tools & custom tools, classify HTTP 101 as success, and align abnormal account filter by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/4128
+    - fix(ci): decouple Rust lib test compilation from 5-minute regression execution timeout (Ref #4043, Ref #4103, Ref #4104, Ref #4114) by @zainulhasan in https://github.com/lbjlaq/Antigravity-Manager/pull/4116
+    - feat(release): 新增原生 Headless 服务端构建产物与一键安装脚本 by @r4p0 in https://github.com/lbjlaq/Antigravity-Manager/pull/4062
+    - fix(proxy): classify INSUFFICIENT_G1_CREDITS_BALANCE as hard QuotaExhausted for immediate rotation (Fixes #3204) by @UnnamedPeople-Chin in https://github.com/lbjlaq/Antigravity-Manager/pull/4124
+    - fix(oauth,web): preserve mapped port, broadcast callback completion, and support remote NAS flow (Fixes #3199) by @UnnamedPeople-Chin in https://github.com/lbjlaq/Antigravity-Manager/pull/4125
+    - fix(warmup): deduplicate model series, await single-account warmup, and honor proxy/validation guards (Fixes #3173) by @UnnamedPeople-Chin in https://github.com/lbjlaq/Antigravity-Manager/pull/4126
+    - fix(desktop): sync account credentials to WSL root-user home (Fixes #4121) by @koeria in https://github.com/lbjlaq/Antigravity-Manager/pull/4122
+    - feat(proxy,ui): add configurable cross-protocol thinking mode mapping and dynamic tier override (Ref #4019, Ref #3937) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/4129
+    - fix(proxy,claude): honor mid-conversation system output_config.effort over top-level fallback (Fixes #4137) by @charzhou in https://github.com/lbjlaq/Antigravity-Manager/pull/4138
+    - fix(pipeline): enforce single-channel turn rule and strip CUA ::browser-complete clauses (Ref #4130) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/4131
+    - fix(account,proxy): scope post-action quota refreshes, close silent-mode leaks, and jitter batch polling (Ref #3990, Ref #4120) by @zainulhasan in https://github.com/lbjlaq/Antigravity-Manager/pull/4132
+    - fix(proxy-pool): support loading and editing account proxy bindings when proxy service is stopped (Fixes #2183) by @UnnamedPeople-Chin in https://github.com/lbjlaq/Antigravity-Manager/pull/4133
+    - fix(proxy,monitor): record upstream account email on non-200 logs and tag Claude count_tokens as offline-estimate (Fixes #2355, Fixes #2338) by @UnnamedPeople-Chin in https://github.com/lbjlaq/Antigravity-Manager/pull/4134
+    - fix(proxy,audio): validate transcription models, rotate on capacity errors, and filter thought/refusal outputs (Fixes #2312) by @UnnamedPeople-Chin in https://github.com/lbjlaq/Antigravity-Manager/pull/4135
+    - fix(window,tray): preserve maximized and fullscreen state when restoring main window (Ref #3985, Ref #3993) by @UnnamedPeople-Chin in https://github.com/lbjlaq/Antigravity-Manager/pull/4136
+    - feat(accounts,ui): add granular model and window (5H/Weekly) quota sorting across pages by @UnnamedPeople-Chin in https://github.com/lbjlaq/Antigravity-Manager/pull/4139
+    - fix(proxy): unify cross-protocol client thinking parameter compatibility (Ref #4019, Ref #3937, Ref #4129) by @cubelikeplayDaniel in https://github.com/lbjlaq/Antigravity-Manager/pull/4140
+    - fix(device): resolve storage.json across dual Classic/IDE installs and fresh directories (Fixes #3115, Fixes #3258, Fixes #2340) by @UnnamedPeople-Chin in https://github.com/lbjlaq/Antigravity-Manager/pull/4142
+    - fix(proxy,ui): return 503 on public /health and /healthz when proxy service is stopped (Fixes #2235) by @UnnamedPeople-Chin in https://github.com/lbjlaq/Antigravity-Manager/pull/4143
+    - feat(proxy): add GET /v1/quota endpoint for programmatic quota inspection (Fixes #470) by @UnnamedPeople-Chin in https://github.com/lbjlaq/Antigravity-Manager/pull/4144
+    - feat(accounts): support alias search, multi-tag saving, quick tag editing, and dashboard tag display (Fixes #3039) by @UnnamedPeople-Chin in https://github.com/lbjlaq/Antigravity-Manager/pull/4145
+    - feat(user-token): add per-token model allowlist and blocklist with wildcard support (Fixes #1817) by @UnnamedPeople-Chin in https://github.com/lbjlaq/Antigravity-Manager/pull/4146
+    - fix(token-stats): unify time-range semantics, cutoff boundaries, and cross-module consistency (Fixes #4147) by @Lin-xun1113 in https://github.com/lbjlaq/Antigravity-Manager/pull/4148
+    - feat(user-token): query real today_requests count in get_user_token_summary by @UnnamedPeople-Chin in https://github.com/lbjlaq/Antigravity-Manager/pull/4152
+    - fix(auth): enforce final model ACL and scope adaptive routing by @DNAlec in https://github.com/lbjlaq/Antigravity-Manager/pull/4153
+    - fix(config): reject stale snapshots and serialize runtime publication by @DNAlec in https://github.com/lbjlaq/Antigravity-Manager/pull/4154
+    - perf(token-stats): reuse token_stats_hourly with boundary split on top of unified start_ts (Ref #4147, Ref #4148, Ref #4150) by @UnnamedPeople-Chin in https://github.com/lbjlaq/Antigravity-Manager/pull/4158
+    - fix(quota,tests): prevent older expired snapshots from clobbering newer buckets and align legacy model migration test by @UnnamedPeople-Chin in https://github.com/lbjlaq/Antigravity-Manager/pull/4159
+    - fix(proxy): apply prompt rewrites after final envelope construction by @DNAlec in https://github.com/lbjlaq/Antigravity-Manager/pull/4163
+    - feat(quota): recognize Google AI Plus (g1-plus-tier) subscription tier and UI badge by @45ACP in https://github.com/lbjlaq/Antigravity-Manager/pull/4161
+    - fix(desktop): 切号时同步写入 Hub 桌面端文件回退凭据 ~/.gemini/antigravity/antigravity-oauth-token (Fixes #4149) by @koeria in https://github.com/lbjlaq/Antigravity-Manager/pull/4169
+    - fix(cli): resolve workspace conversation for switch -c and harden CLI switch flow (Ref #3726, Ref #4092) by @zainulhasan in https://github.com/lbjlaq/Antigravity-Manager/pull/4167
+    - fix(proxy): make requestType configurable for non-networking requests (4x quota burn) by @koeria in https://github.com/lbjlaq/Antigravity-Manager/pull/4170
+    - fix(ui): add persistent dismiss to hub update toast and polish accounts toolbar and table (Fixes #4171) by @UnnamedPeople-Chin in https://github.com/lbjlaq/Antigravity-Manager/pull/4172
+    New Contributors
+    - @snailb1007 made their first contribution in https://github.com/lbjlaq/Antigravity-Manager/pull/3878
+    - @vecyang1 made their first contribution in https://github.com/lbjlaq/Antigravity-Manager/pull/3879
+    - @Al-Taie made their first contribution in https://github.com/lbjlaq/Antigravity-Manager/pull/3844
+    - @ThermalEng made their first contribution in https://github.com/lbjlaq/Antigravity-Manager/pull/3902
+    - @koeria made their first contribution in https://github.com/lbjlaq/Antigravity-Manager/pull/3953
+    - @Lucas-Qh-Lai made their first contribution in https://github.com/lbjlaq/Antigravity-Manager/pull/3980
+    - @chuanmu1314 made their first contribution in https://github.com/lbjlaq/Antigravity-Manager/pull/4045
+    - @zainulhasan made their first contribution in https://github.com/lbjlaq/Antigravity-Manager/pull/4039
+    - @hugo1120 made their first contribution in https://github.com/lbjlaq/Antigravity-Manager/pull/4056
+    - @dandelion-promise520 made their first contribution in https://github.com/lbjlaq/Antigravity-Manager/pull/4059
+    - @fPip98 made their first contribution in https://github.com/lbjlaq/Antigravity-Manager/pull/4074
+    - @devsanthoshmk made their first contribution in https://github.com/lbjlaq/Antigravity-Manager/pull/4072
+    - @UnnamedPeople-Chin made their first contribution in https://github.com/lbjlaq/Antigravity-Manager/pull/4091
+    - @d7do7e made their first contribution in https://github.com/lbjlaq/Antigravity-Manager/pull/4110
+    - @r4p0 made their first contribution in https://github.com/lbjlaq/Antigravity-Manager/pull/4062
+    - @charzhou made their first contribution in https://github.com/lbjlaq/Antigravity-Manager/pull/4138
+    - @Lin-xun1113 made their first contribution in https://github.com/lbjlaq/Antigravity-Manager/pull/4148
+    - @DNAlec made their first contribution in https://github.com/lbjlaq/Antigravity-Manager/pull/4153
+    - @45ACP made their first contribution in https://github.com/lbjlaq/Antigravity-Manager/pull/4161
+    Full Changelog: https://github.com/lbjlaq/Antigravity-Manager/compare/v5.0.3...v5.0.5
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/lbjlaq/Antigravity-Manager/releases/tag/v5.0.5
+ReleaseTime: 2026-12-03T06:59:59.0000000Z
