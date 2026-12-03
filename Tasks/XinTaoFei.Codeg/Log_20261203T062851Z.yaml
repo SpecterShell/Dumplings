@@ -1,0 +1,97 @@
+Version: 0.51.0
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/spacering-net/codeg/releases/download/v0.51.0/codeg_0.51.0_x64-setup.exe
+- Architecture: arm64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/spacering-net/codeg/releases/download/v0.51.0/codeg_0.51.0_arm64-setup.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Personal assistants are out of beta. When an assistant hands out work, it now passes your own words along unchanged, and each piece of handed-out work appears as one card that updates as it goes. This release also lets Codex's own follow-up turns stream live and updates every bundled agent. It fixes a Windows crash that could slow down the whole computer, along with several Antigravity, login and Windows display issues.
+    Before you upgrade
+    This release redesigns how assistants hand out and track work. The old records never saved the original messages that each piece of work was based on, so they can't be moved into the new flow. Rather than keep two flows side by side and carry that old design forward indefinitely, the upgrade starts the assistants' work records fresh:
+    - Cleared: the conversations on the assistant page, the assistants' own sessions, messages between assistants, handed-out work and its acceptance records, open items, plans, routine run history and the assistants' history search.
+    - Kept: your assistants and their settings, their working folders (persona, memory and so on), your profile and preferences, your routines, and the assistant cards you muted or dismissed.
+    - Board tasks and their sessions are kept but are no longer linked to an assistant, so they now belong to the board only.
+    - Routines triggered by board events are paused. Turn them back on in the routine settings if you still want them; they will only react to events from then on.
+    New
+    - Personal assistants are no longer marked Beta.
+    - When an assistant hands work to another assistant or to a board task, it now sends your original messages and attachments unchanged instead of its own rewrite, and the acceptance check judges the result against what you asked for.
+    - Handed-out work now shows as one card under the reply that updates as the work moves on. It shows the current status, your request, the work report and a button to view the work session.
+    - An Ignore button on a work card now also clears that work from "Waiting on you" and from the assistant roster, and the card's buttons fold away behind a line you can click to show them again.
+    - Documents in the assistant page's Output tab now have a right-click menu: open them in Codeg, with the default app, in Finder/Explorer or VS Code, copy the path or the file, or download them.
+    Improved
+    - Assistants now name work by its board task number or its title, so the same work no longer shows up under two different numbers.
+    - When Codeg updates its built-in assistant guide, assistants that are already running are told what changed and follow the new rules without being restarted.
+    - The session that does the work now gets the assistant's persona and lessons, not rules that only apply to the assistant's own conversation.
+    - Assistants now suggest turning a request into a routine based on how many different days you asked for it, not how many times you asked in one afternoon.
+    - Permission prompts for MCP tools now list each parameter on its own line instead of one block of escaped JSON, and Codeg's own read-only collaboration tools no longer ask for approval. (#1390 reported by @laiaman)
+    - Turns that Codex starts on its own, such as /goal continuations, now stream live, and stopping one also answers any question it was waiting on. (#1353, @xy3xy3)
+    - Updated to codex-acp 2.13.0: Codex MCP tool calls show the right tool name, and questions you decline or cancel show as declined.
+    - Updated to claude-agent-acp 0.114.0: if Claude Code refuses to reopen a session because settings.json is invalid or the configured CLI is too old, Codeg now shows the CLI's explanation instead of quietly starting a new session.
+    - When Antigravity edits several places in one file, they now appear together in one edit card, and the permission preview splits them into separate blocks.
+    - Updated bundled agents: Antigravity 1.5.22, OpenCode 2.4.3, Hermes 0.23.6, CodeBuddy 2.188.1, Grok 1.0.98, Cursor 2026.12.02, Qoder 1.1.104, ZCode 0.101.0 and Command Code 1.94.0.
+    Fixed
+    - Fixed Codeg on Windows sometimes slowing the whole computer down and then quitting without any error when an agent session ended. Codeg now stops only the processes that really belong to that agent. (#1397, @Adam-Dalloul)
+    - Fixed Antigravity session titles reverting to your first message after Antigravity had named the session. (#1375 reported by @1518751112)
+    - Fixed Antigravity's /compact showing as a failed turn even though it worked; it now shows as a compaction card. (#1382 reported by @1518751112)
+    - Fixed the assistant sidebar staying stuck on "Waiting for … to reply". Assistants must now say whether they are answering a message or asking a new question. (#1389 reported by @laiaman)
+    - Fixed assistants mistaking Codeg's own acceptance checks for newly handed-out work. (#1391 reported by @laiaman)
+    - Fixed blank windows on Windows when the WebView2 page process crashes; the window now reloads automatically. (#1393 reported by @qingyueyin)
+    - Fixed the "Session expired" dialog getting stuck over the web login page so you could not sign in, which also affected installed PWAs. (#1384, @rider159159)
+    - Fixed tool output next to a wide image (such as Figma design context) being squeezed to one character per line; it now shows in a scrollable block under the image. (#1392, @rider159159)
+    - Fixed image cards showing a long block of base64 text after you reload a conversation.
+    - Fixed a Codex turn that Codex started itself on a reviewed board task leaving the task's change counts and status out of date.
+    - Fixed Cursor dropping the skills field of each server in mcp.json when its settings are saved.
+    - Fixed Cursor using another API key from your environment instead of your Cursor subscription or custom key.
+    - Fixed Qoder error messages including internal quota data.
+    Thanks to @Adam-Dalloul, @xy3xy3, @rider159159, @laiaman, @1518751112 and @qingyueyin for contributing to this release.
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    个人助手正式结束测试，去掉了 Beta 标记。助手委托工作时会把你的原话原样带过去，每项委托出去的工作都显示为一张随进度更新的卡片。另外，Codex 自己发起的后续回合可以实时显示，内置智能体全部升级。这一版还修复了 Windows 上可能拖慢整台电脑的崩溃问题，以及 Antigravity、登录和 Windows 窗口显示的一些问题。
+    升级前请注意
+    这一版重新设计了助手委托和跟进工作的方式。旧记录从来没有保存每项工作所依据的原始消息，没法迁移到新流程里。与其让新旧两套流程长期并存、一直背着旧设计的历史包袱，这次升级会把助手的工作记录清空、重新开始：
+    - 会清除： 助手页的对话记录、助手自己的会话、助手之间的消息、委托出去的工作及验收记录、待办事项、计划、例行任务的执行记录，以及助手的历史检索索引。
+    - 会保留： 助手本身及其设置、助手的工作目录（人设、记忆等）、你的个人资料和偏好、例行任务，以及你已经静音或忽略的助手提醒卡片。
+    - 看板任务和对应的会话都会保留，但不再和助手关联，之后完全归看板管理。
+    - 由看板事件触发的例行任务会暂停。 如果还需要，请到例行任务设置里重新开启，开启后只会响应之后发生的事件。
+    新增
+    - 个人助手去掉了 Beta 标记。
+    - 助手把工作交给其他助手或看板任务时，会原样带上你的原始消息和附件，不再由助手自己改写，验收也以你的原话为准。
+    - 委托出去的工作在回复下方显示为一张卡片，并随进度更新。 卡片里能看到当前状态、你的要求、工作汇报，还有查看执行会话的按钮。
+    - 在工作卡片上点「忽略」，会同时把这项工作从「等你处理」和助手列表里移除，卡片按钮会收起到一行提示下面，点一下可以重新展开。
+    - 助手页「输出」标签里的文档支持右键菜单： 可以在 Codeg 里打开、用默认应用打开、在访达／资源管理器或 VS Code 中打开、复制路径或文件，也可以下载。
+    改进
+    - 助手统一用看板任务编号或标题称呼一项工作，同一项工作不会再显示成两个编号。
+    - Codeg 更新内置的助手指南后，已经在运行的助手会收到改动内容，不用重启就会按新规则工作。
+    - 执行工作的会话会带上助手的人设和经验，不再收到只适用于助手自己会话的规则。
+    - 助手建议把请求设为例行任务时，按你在多少个不同的日子里提过来判断，不再因为一个下午问了几次就提出建议。
+    - MCP 工具的权限请求改为逐行列出每个参数，不再显示一整块转义后的 JSON；Codeg 自己的只读协作工具也不再需要审批。（#1390，@laiaman 反馈）
+    - Codex 自己发起的回合（比如 /goal 的后续回合）现在会实时显示，停止这类回合时也会一并处理它正在等待回答的问题。（#1353，@xy3xy3）
+    - 升级到 codex-acp 2.13.0：Codex 的 MCP 工具调用会显示正确的工具名，你拒绝或取消的问题会显示为已拒绝。
+    - 升级到 claude-agent-acp 0.114.0：如果 Claude Code 因为 settings.json 无效或配置的 CLI 版本太旧而拒绝重新打开会话，Codeg 会显示 CLI 给出的说明，不会再悄悄新建一个会话。
+    - Antigravity 在同一个文件里改了好几处时，会合并显示在一张编辑卡片里，权限预览则会把各处分块显示。
+    - 内置智能体升级： Antigravity 1.5.22、OpenCode 2.4.3、Hermes 0.23.6、CodeBuddy 2.188.1、Grok 1.0.98、Cursor 2026.12.02、Qoder 1.1.104、ZCode 0.101.0、Command Code 1.94.0。
+    修复
+    - 修复 Windows 上智能体会话结束时，Codeg 偶尔把整台电脑拖慢、随后没有任何报错就退出的问题。 现在 Codeg 只会结束真正属于这个智能体的进程。（#1397，@Adam-Dalloul）
+    - 修复 Antigravity 给会话起好标题后，标题又变回你第一条消息的问题。（#1375，@1518751112 反馈）
+    - 修复 Antigravity 执行 /compact 实际已成功，却显示为本轮失败的问题，现在会显示为压缩卡片。（#1382，@1518751112 反馈）
+    - 修复助手侧边栏一直卡在「等待……回复」的问题。 现在助手发消息时必须说明是在回答对方，还是在提出新问题。（#1389，@laiaman 反馈）
+    - 修复助手把 Codeg 自己的验收检查误认为新委托工作的问题。（#1391，@laiaman 反馈）
+    - 修复 Windows 上 WebView2 页面进程崩溃后窗口变成空白的问题，现在窗口会自动重新加载。（#1393，@qingyueyin 反馈）
+    - 修复「会话已过期」对话框卡在网页版登录页上、导致无法登录的问题，已安装的 PWA 也会受影响。（#1384，@rider159159）
+    - 修复宽图片旁边的工具输出（比如 Figma 设计上下文）被挤成一个字一行的问题，现在这些文字会显示在图片下方可滚动的区域里。（#1392，@rider159159）
+    - 修复重新加载会话后，图片卡片下面出现一长串 base64 文本的问题。
+    - 修复 Codex 在待评审的看板任务上自己发起回合后，任务的改动统计和状态没有更新的问题。
+    - 修复 Cursor 保存设置时丢掉 mcp.json 里每个服务器 skills 字段的问题。
+    - 修复 Cursor 用了环境变量里的其他 API 密钥，而不是你的 Cursor 订阅或自定义密钥的问题。
+    - 修复 Qoder 的错误信息里带出内部额度数据的问题。
+    感谢 @Adam-Dalloul、@xy3xy3、@rider159159、@laiaman、@1518751112 和 @qingyueyin 为本次发布做出的贡献。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/spacering-net/codeg/releases/tag/v0.51.0
+ReleaseTime: 2026-12-03T06:03:55.0000000Z
