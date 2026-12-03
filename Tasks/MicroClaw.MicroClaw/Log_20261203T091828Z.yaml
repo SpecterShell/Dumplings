@@ -1,0 +1,26 @@
+Version: 1.4.1
+Installer:
+- Architecture: x64
+  InstallerType: zip
+  NestedInstallerType: portable
+  InstallerUrl: https://github.com/microclaw/microclaw/releases/download/v1.4.1/microclaw-1.4.1-x86_64-windows-msvc.zip
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Fixes from the 1.4.0 live tests on DeepSeek, Telegram and an external Claude Code agent:
+    Fixed
+    - Alerts: the token burn rate is measured over at least a minute. With alerts.interval_secs below 60, one model call was scaled up (a 17,600-token call was reported as about 106,000 tokens per minute).
+    - Reminders: the schedule_task result now also gives the next run in the task's local time with the weekday, so the model no longer misreads the UTC date late in the evening (it told a user "tomorrow (12/4)" for a follow-up on 12/3).
+    - Config self-check: the sandbox checks (docker info, a test bubblewrap run) are stopped after 5 seconds, the container check is cached, and both run off the web server's request threads; on a Linux CI runner the System page check never returned.
+    - Postgres memory store: pgvector is installed into public and checked before the embeddings table is created, so a store whose first connection used another schema still gets embeddings.
+    - arm64 Linux: the sqlite-vec loader uses c_char, so the Server builds on aarch64 Linux.
+    Docs
+    - ACP: the Claude Code adapter starts in Claude Code's auto mode and decides most actions itself; set permissions.defaultMode: default in the run's workspace to have every request come to the chat.
+    Tests
+    - The proactive eval pins each chat to a zone where it is morning, so a night-time run no longer reads "remind me tomorrow morning" as overdue.
+    Full changelog: https://github.com/microclaw/microclaw/compare/v1.4.0...v1.4.1
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/microclaw/microclaw/releases/tag/v1.4.1
+ReleaseTime: 2026-12-03T09:07:55.0000000Z
