@@ -1,0 +1,42 @@
+Version: 0.2.0
+Installer:
+- Architecture: x64
+  InstallerType: msi
+  InstallerUrl: https://github.com/wesmar/wsa-next/releases/download/latest/WSA-Next.msi
+  InstallerSha256: 85C96C3C728A3978A80B7F9D70E01E03D138681212F96965BACF9D71FBA6CC44
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Android 15 (AOSP android-15.0.0_r36, build BP1A.250505.005.D1, release 15.0.20261203.3) with Google Play and a Linux 6.18.64.1 LTS kernel for the Windows Subsystem for Android 2407 host on Windows 11, paired with WSA-Next 0.2.0.
+    Updating downloads the changed system disks and Windows files, about 1.1 GB.
+    - Local network access works (#26). With WSA Settings › Local network access on, the host mirrors its own network into Android, and Android had no connection at all: it kept the address it had been given in the default (NAT) mode. It now takes the host's own address in the mirrored network, so apps reach other devices on your LAN and the internet.
+    - Android Auto (#33). Android Auto crashed as soon as a head unit connected, because Android's companion device service never started. It does now, which also helps watch and headphone apps that pair through it.
+    - Smart App Control (#30). WSA-Next ships WSA's WsaClient.exe with WSAPatch applied, and Smart App Control blocked the patched file, which nobody had signed. It's signed now with the same certificate as WSA-Next itself, and WSA-Next says plainly when Smart App Control blocks a start instead of "no application is associated" (1155).
+    Tip
+    Stop WSA when the last Android window closes (#28). WSA's own "As needed" mode shuts Android down only after a long idle time, and until then the VM keeps its memory. Turn on Android › Stop WSA when the last Android window closes (or WSA-Next.exe auto-stop on, also in the tray icon's menu) and WSA goes down a few seconds after you close the last Android app, however you started it. Off by default, because music or Bluetooth audio from an app without a window would stop too.
+    - Windows Hello Face for Android apps (#27). The background host runs elevated, and Windows Hello Face can refuse an elevated caller. The host now asks Windows Hello through a small helper started with your own token, the way an ordinary program asks, for Android's fingerprint prompt and for root confirmations alike.
+    - Repair with Android running. Registering WSA again while it ran failed with 0x80070020 and left Android app links (wsa://) unanswered until the next registration. Repair now shuts WSA down first.
+    - Downloads pick up as soon as the network is back. WSA-Next follows Windows' network change notifications instead of waiting between attempts, continues the file where it stopped, and Cancel stops a download at once.
+    - WSAPatch shows as needed only when WsaClient.exe really lacks it. WSA-Next's package brings it patched, so on Windows 11 26H1 (build 28000) the status no longer asks for it.
+    - Uninstall keeps Virtual Machine Platform only for WSL 2 distributions. WSL 1 runs without it, so it no longer counts.
+    - Windows 10 updates itself from now on. The release lists WSA-Next for Windows 10's own Setup next to this one, so from 0.2.0 its tray icon offers the right update (from 0.1.9 for Windows 10, take the Setup from its release page once).
+    Note
+    Windows on ARM (arm64-preview, #24). Thanks to testers with Surface Pro 11 laptops the cause of the first stop is known: Snapdragon X runs no 32-bit ARM code, and a 32-bit self test at Android's start rebooted the VM. The preview's Android is 64-bit only now; whether it boots all the way, the testers will tell. Owners of Snapdragon PCs, please keep the reports coming in #24.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/wesmar/wsa-next/releases/tag/latest
+InstallerTracking:
+  SchemaVersion: 1
+  Artifacts:
+    auto:F2DD096E0E4C74E31B3246ABC6AB75F1DDE0DAB7EAAB7DAE63B6AE1563B94BD4:
+      RequestIdentity: 9E5858A6D12A09F05809974CA85DFA7F8E686692686784FA1A97257D20BCF13D
+      SourceIdentity: 30EE50609E0D68D2B8830196792D7212A6ECCB00CA3BA2A7960AE5AF0175B62C
+      VersionReaderIdentity: 062CFF72EB3C630DD5CDD2D028B6111BF538FBA80AFF4777B3AF068A5C83D863
+      ValidatorKind: Hash
+      ValidatorName: SHA256
+      AcceptedValues: []
+      Sha256: 85C96C3C728A3978A80B7F9D70E01E03D138681212F96965BACF9D71FBA6CC44
+      Version: 0.2.0
+      RealVersion: ""
+ReleaseTime: 2026-12-03T22:00:10.0000000Z
