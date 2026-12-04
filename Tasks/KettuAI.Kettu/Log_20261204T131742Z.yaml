@@ -1,0 +1,33 @@
+Version: 0.1.49
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.1.49/Kettu-0.1.49-x64-setup.exe
+- Architecture: arm64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.1.49/Kettu-0.1.49-arm64-setup.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Desktop, Web, and Daemon maintenance release adding prompt cache hit rate alongside 3-state TTL in the composer tray, fixing hidden Claude session settings forwarding, OpenCode model auto-refresh, Codex built-in image generation display, Antigravity permission mode localization, Bot session cleanup and cancellation handling, Markdown fence parsing, and Linux Daemon / Fleet update reliability.
+    What changed
+    - Composer, sessions & Markdown: Show prompt cache hit rate alongside 3-state cache TTL in the composer tray, including Pi and TTL-backed models (#3994, fixes #3560, thanks @matrixc7); clear submitted workflow drafts and scope new-session drafts per project (#4000, fixes #3962, thanks @novcky); keep the background work dock visible above the composer while a turn runs (#3988, fixes #3986); restore stacked tool group icon tiles in threads (#4003); keep the running indicator active on resumed workflow step rows (#4032, fixes #4029, thanks @novcky); and enforce CommonMark backtick fence info string rules so leading multi-backtick inline code no longer breaks subsequent SVG, math, or local images (#4017, fixes #4006, thanks @Yezh1i).
+    - Agents & model integrations: Forward user sign-in and custom model catalog settings to hidden Claude sessions used for title generation and translation (#4033, #3989, fixes #4028, #3916, thanks @KirishimaRin, @Elliotwu-7); automatically refresh custom OpenCode provider model lists when config files are edited (#4022, fixes #4012, thanks @love8868); display built-in Codex imageGeneration results directly in the session thread (#4007, fixes #3995, thanks @Yezh1i); and localize all native Antigravity permission mode labels (#3990, fixes #3937, thanks @songxff).
+    - Bots & session lifecycle: Prevent Bot sessions from automatically reopening the right side panel on incoming messages (#4019, fixes #4004, thanks @uzxz); establish a terminal cancelled state on stop_session and suppress late progress reports from stopped child sessions (#3998, fixes #3953, thanks @xhbs); and delete a Bot's owned main and work sessions when deleting the Bot (#3997).
+    - Daemon & Fleet updates: Prevent stale confirmation replay, silent conflicts, and "Restart now" bounce during remote Fleet updates (#4020, fixes #4008, thanks @novcky); and harden Linux / WSL2 Daemon updates by aligning systemctl --user restart timeout reporting with parallel worker shutdown and checking linger status while passing the username to loginctl enable-linger (#3991, #3996, fixes #3938, #3939, thanks @echogyf).
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    本次桌面端、Web 端与 Daemon 更新在输入框底栏新增提示词缓存命中率与三态 TTL 展示，并集中修复 Claude 隐藏会话设置透传、OpenCode 模型列表自动刷新、Codex 内置生图结果展示、Antigravity 权限模式本地化、Bot 会话清理与停止态处理、Markdown 代码围栏解析以及 Linux 守护进程与远程更新稳定性问题。
+    - 输入框、会话与 Markdown 体验：输入框底栏新增提示词缓存命中率与三态缓存 TTL 展示，补齐 Pi 与支持 TTL 模型的底栏缓存率显示（#3994，修复 #3560，感谢 @matrixc7）；提交工作流后自动清空草稿，并将新建会话草稿按项目隔离（#4000，修复 #3962，感谢 @novcky）；对话回合运行期间保持输入框上方的后台任务看板条可见（#3988，修复 #3986）；恢复会话中堆叠工具组的图标瓦片展示（#4003）；修复恢复后的工作流步骤行丢失运行态指示器的问题（#4032，修复 #4029，感谢 @novcky）；按 CommonMark 规范校验反引号围栏 info string，避免行首多反引号行内代码误判为代码围栏导致后文 SVG、数学公式与本地图片失效（#4017，修复 #4006，感谢 @Yezh1i）。
+    - 智能体与模型集成修复：将用户的登录设置与自定义模型目录透传至用于标题生成、翻译等任务的 Claude 隐藏会话（#4033、#3989，修复 #4028、#3916，感谢 @KirishimaRin、@Elliotwu-7）；编辑配置文件时自动刷新自定义 OpenCode Provider 的模型列表（#4022，修复 #4012，感谢 @love8868）；在对话线程中正确展示 Codex 内置 imageGeneration 生成的图片结果（#4007，修复 #3995，感谢 @Yezh1i）；补齐 Antigravity 原生权限模式的中文词条本地化，消除菜单中英混排（#3990，修复 #3937，感谢 @songxff）。
+    - Bot 与会话生命周期：修复 Bot 会话每次收到消息时自动重新展开右侧面板的问题（#4019，修复 #4004，感谢 @uzxz）；在 stop_session 时立即建立终态已取消并抑制已停止子会话的迟到进度汇报（#3998，修复 #3953，感谢 @xhbs）；删除 Bot 时一并永久清理其拥有的主会话与工作会话（#3997）。
+    - 守护进程与远程更新稳定性：修复远程批量更新中的旧确认重放、静默冲突以及“立即重启”弹回问题（#4020，修复 #4008，感谢 @novcky）；加固 Linux / WSL2 守护进程更新流程，对齐 systemctl --user restart 超时处理与报错、并行关闭线程 worker，并在调用 loginctl enable-linger 前检查 linger 状态且传入用户名（#3991、#3996，修复 #3938、#3939，感谢 @echogyf）。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/KettuAI/Kettu/releases/tag/v0.1.49
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/KettuAI/Kettu/releases/tag/v0.1.49
+ReleaseTime: 2026-12-04T13:10:58.0000000Z
