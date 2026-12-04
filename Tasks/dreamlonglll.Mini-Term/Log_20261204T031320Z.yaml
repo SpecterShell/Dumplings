@@ -1,0 +1,24 @@
+Version: 1.14.16
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/dreamlonglll/mini-term/releases/download/v1.14.16/Mini-Term_1.14.16_x64-setup.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    更新内容
+    新功能
+    - 手机端提问卡片整组提交：AI 一次问多道题、出多选题或让你自己填写时，在卡片里逐题选好、勾选或填入自定义回答，最后点底部按钮一次提交；选了「Other」必须填写内容才能提交
+      - 需要同时重新部署中转服务端（cd relay-server && docker compose up -d --build），手机端页面随中转一起更新；中转或桌面端是旧版时，纯单选题会自动退回逐题提交
+    - 原生移动端 App 系统通知（Android）：AI 完成一轮、或停下来等你批准 / 回答时，手机弹出系统通知（只含项目名、终端名与事件，不含对话内容），点通知直接进入该会话；正在看这个会话时不打扰，断线期间完成的任务会在重连后补报
+      - 需要原生 App mobile-v1.0.2 及以上，并同时重新部署中转服务端
+      - App 设置里可关闭通知；建议开启「后台保持连接」，否则 App 退到后台一段时间后会被系统暂停，之后就收不到通知
+    - AI 会话中快速填入 SSH 连接名：终端进入 AI 会话后，右键「选择 SSH 连接」列出当前项目已关联的 SSH 连接，选中后连接名直接填进 AI 的输入框（不会提交，也不占用剪贴板）；项目还没关联连接时可从这里直接打开「关联 SSH」
+    修复
+    - 会话记录：Claude Code 会话中途进入 git worktree 后，会话从会话记录列表里消失，续接或启动时自动恢复报「No conversation found」，手机端对话页显示「该会话暂无消息记录」
+    - 手机端：在 Claude Code 的提问里点「Other」会直接拒掉整次提问；多道题答完后停在确认页、没有真正提交
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/dreamlonglll/mini-term/releases/tag/v1.14.16
+ReleaseTime: 2026-12-04T03:11:59.0000000Z
