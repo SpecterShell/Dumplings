@@ -1,0 +1,41 @@
+Version: 2.5.13
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/Cookieboty/nomi/releases/download/v2.5.13/Nomi-Setup-2.5.13.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Nomi· 诺米 2.5.13
+    用量总览更清楚，顶栏能直接看今日消耗；同一目录下多个 Git 仓库时，右栏会按仓库分段，恢复也不会误删别的项目。
+    - 用量与分析改成扁平标签；总览会显示订阅额度条，并区分订阅账号与 API 计费工具。
+    - 顶栏个人菜单新增今日消耗卡片和详情抽屉；可按需静默刷新，多账号时折叠显示。
+    - 订阅额度与模型 / Agents 账号设置双向跳转，账号卡片内嵌实时额度进度条。
+    - 同一目录下有多个独立 Git 仓库时，右栏改动按仓库分段；父目录另有改动时多一段「主文件夹」，不再把子仓库目录列成未跟踪项。
+    - 恢复到此轮前的工作区状态时，跳过对嵌套仓库目录的删除，避免把其他项目整目录清掉。
+    - 电脑改或清空「对外公布的地址」时，会推给已配对且已鉴权的在线手机（含经中继）；手机记在连接记录里，不覆盖配对时的局域网地址。离开后的重连顺序是：保存地址 → 同指纹 mDNS → 已记下的通道地址 → 用户自己的中继。
+    - 新建 / 切换会话时，会等会话写队列落盘后再查运行时能力，避免未配置默认底座时把全部 CLI 误判成 no-project。
+    - 重启后若 Grok 账号引用还没绑好，已缓存的额度仍会先恢复，不会被空指纹清掉。
+    - macOS 全屏或对话被遮挡时，标题栏列宽计算更稳。
+    细节
+    - 配对仍不能走中继；中继二进制仍未进发布 CI，也未做 APNs / FCM。
+    - 这一版若仍产出 Android / iOS 包：Android 在没有正式签名密钥时使用 debug 签名，不能上架；iOS 包是无签名 IPA。不要把它们称为已签名。
+    English
+    Usage overview is clearer, with today's spend in the top menu. When one folder holds several Git repos, the right rail splits by repo and restore no longer wipes nested projects.
+    - Usage & analytics tabs are flattened. Overview shows subscription quota bars and separates subscription accounts from API-billed tools.
+    - The top user menu adds a today's-usage card and detail drawer, with on-demand silent refresh and foldable multi-account rows.
+    - Subscription quotas link both ways with Models / Agents account settings, and account cards embed a live quota bar.
+    - When one folder contains multiple independent Git repos, right-rail changes are segmented per repo. Extra parent-folder changes get a "main folder" section, and nested repo directories are no longer listed as untracked.
+    - Restoring the pre-turn workspace skips deleting nested-repo directories, so other projects are not wiped as a whole.
+    - Changing or clearing the advertised host pushes to paired, authenticated online phones (including via relay). Phones store it on the connection record without overwriting the LAN address from pairing. Reconnect order after leaving: saved address → same-fingerprint mDNS → remembered advertised address → the user's own relay.
+    - Creating or switching sessions waits for the conversation write queue to flush before querying runtime capabilities, so a missing default backend no longer marks every CLI as no-project.
+    - After restart, a delayed Grok account binding still keeps a restored quota cache instead of clearing it on an empty fingerprint.
+    - macOS title-bar column width is more stable in fullscreen or when the conversation is covered.
+    Details
+    - Pairing still never goes through the relay. The relay binary is still not in release CI, and there is no APNs / FCM yet.
+    - If this release still ships Android / iOS packages: Android falls back to the debug keystore without an official signing key and cannot be store-listed; the iOS package is an unsigned IPA. Do not describe either package as signed.
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Cookieboty/nomi/releases/tag/v2.5.13
+ReleaseTime: 2026-12-05T08:22:53.0000000Z
