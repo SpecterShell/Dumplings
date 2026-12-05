@@ -1,0 +1,100 @@
+Version: 0.7.6
+Installer:
+- Architecture: x64
+  InstallerType: exe
+  InstallerUrl: https://github.com/ysalitrynskyi/stedding-browser/releases/download/v0.7.6/Stedding-0.7.6-win-x64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Stedding 0.7.6
+    Stedding moves to Chromium 159. AI agents' tab groups get a place of their own, tab groups
+    stay in one Space, Translate's settings are back and it has a key, a double-click sends an
+    Essential back to its pinned page, a folder's rows take separators, and your keyboard shortcuts
+    travel with sync and the export file. A tab now keeps its id when it sleeps, which kept
+    Bitwarden's suggestions from stopping. Linux gains a tarball, an AppImage and a Flatpak. On
+    Chromium 159.0.8154.59.
+    New
+    - Double-click an Essential that has left its pinned page to go back there, as Reset to
+      Pinned Page does and as Arc's Favorites did (GitHub issue 154). Settings › Stedding › Tabs,
+      "Double-click an essential to return to its pinned page", turns it off.
+    - Separators between a folder's rows: Add Separator Above on a row's menu, as in the
+      Space's list (GitHub issue 149).
+    - Keyboard shortcuts travel. With Settings on in sync, your shortcuts reach your other
+      computers of the same kind: one set for Macs, one for Windows and Linux. Export Space… and
+      Export all Spaces… put them in the file, and Import sidebar… brings them into the commands
+      you have not changed (GitHub issues 150 and 130).
+    - Essentials up to 5 and 6 on a row (Settings › Stedding › Sidebar, "Essentials per row").
+    - Hide the playing card without stopping what plays: Hide Until Something Else Plays on
+      the card's menu, or Hide What's Playing in the command bar.
+    - A Linux tarball (stedding-0.7.6-linux-x86_64.tar.xz, signed), for Arch and any other
+      distribution without .deb or .rpm. It does not update itself.
+    - A Linux AppImage (stedding-0.7.6-x86_64.AppImage, signed), one file that runs where it is,
+      updated by AppImage's own updaters. It runs only with Chromium's sandbox, so on Ubuntu 23.10
+      and later, which deny it the user namespaces it needs, it says so and points to the .deb.
+    - A Flatpak (dev.stedding.Stedding), from Stedding's own repository at flatpak.stedding.dev,
+      not Flathub: flatpak install --user https://flatpak.stedding.dev/stedding.flatpakref, then
+      flatpak update brings each version. Its sandbox needs no setup on Ubuntu 23.10 and later. Its
+      profile is its own, apart from the other formats'.
+    - A place for AI agents' tabs. When an extension such as an AI agent opens tabs and groups
+      them, the group goes to the Agents place instead of your Spaces: a tray at the sidebar's foot
+      shows what each agent is doing (working, waiting for you, done), and a click, ⌃⌘A on the Mac or
+      Ctrl+Alt+Shift+A on Windows and Linux, or the Agents chip after your Spaces opens it. Drag a tab
+      into an agent's group, or out to a Space to keep it; an agent's tabs never sleep while it works.
+      Settings › Stedding › Spaces turns it off.
+    - Tab groups stay in one Space. A group an extension builds while you are in another
+      Space no longer shows up in every Space, and any group can move to another Space whole, from
+      Move to Space on its header's menu or by dropping its header on a Space chip.
+    - Translate's settings are back in Settings › Languages, worded for translation on your
+      computer: the languages downloaded for it, each with its size and Remove (GitHub issue 133).
+    - A shortcut for Translate: ⌃⌘T on the Mac, Ctrl+Shift+Y on Windows and Linux, translates
+      the page or shows its original; it is in Settings › Stedding › Shortcuts and the Mac's View
+      menu.
+    Changed
+    - Chromium 159.0.8154.59 (from 158.0.8127.89), with its security fixes (GitHub issue 141).
+    - Export Space… and Export all Spaces… ask where to save, starting in Downloads with
+      the same file name as before (GitHub issue 151).
+    Fixed
+    - A tab keeps its id. Every sleep (Sleep Tab, a Space's or an idle tab's sleep, a pin
+      closed, Chromium's own when memory runs short) now unloads the page in the same tab, and a tab
+      moving into a Space with its own session keeps its id too, so extensions see the same tab.
+      Before, each of these gave the tab a new id, and an extension that kept the old one could
+      stop: Bitwarden's inline suggestions stopped in every tab until a restart once the tab it last
+      filled slept.
+    - The Windows installer carries only its own version's manifest. 0.7.5's carried 62, back to
+      Chromium 153, and left them all in the version folder.
+    Known limits
+    - The Windows installer is unsigned (S-56).
+    - On Linux: the suites ran under Xvfb and the packages were checked on a GNOME VM (X11), not in
+      GNOME's own Wayland session; the AppImage does not start on Ubuntu 23.10 and later, which keep
+      it from the sandbox it needs (use the .deb or the Flatpak); Stedding is not on Flathub.
+    - ARM64 builds for Windows and Linux are test builds of their own, not tried on an ARM computer
+      yet, and they do not update themselves (S-404).
+    - AI agents' tab groups have a place of their own, but cannot yet be given a session of their
+      own while they work (S-601).
+    - A tab manager that restores your tab groups by opening their tabs itself (Tab Session
+      Manager, Workona and the like) may have them taken for an agent's and put in the Agents
+      place: drag them back to a Space, or turn the place off in Settings › Stedding › Spaces
+      (S-602).
+    - Translate: Cancel stops waiting for a language's download, but the download itself finishes
+      in the background and the language stays on your computer.
+    - Netflix, Disney+, Prime Video and Spotify's web player do not play yet (S-270).
+    - Spaces that share a session share their essentials; a Space's own essentials with shared
+      sign-ins are not offered (GitHub issue 87, S-445).
+    - In a window whose pinned run holds a split, that run keeps its order when another window
+      reorders it (S-94).
+    - A peek closed from outside, by its pinned tab closing, the pinned page going to another site,
+      the window closing or the browser quitting, does not ask "Leave site?", and what was typed in
+      it is lost.
+    - On the Mac, in full screen with the address row shown, a band of the title bar's grey can show
+      above the row (S-590), and the row beside the camera can sit under a titled title bar
+      (S-591).
+    - On the Mac, in a right-to-left language with the sidebar and the address row hidden, a band
+      stays above the page (S-558).
+    - Finished downloads missing from the Downloads list, or a Downloads panel that shows nothing
+      (GitHub issues 90 and 144), are not understood yet (S-450).
+- Locale: en-GB
+  Key: ReleaseNotesUrl
+  Value: https://github.com/ysalitrynskyi/stedding-browser/releases/tag/v0.7.6
+ReleaseTime: 2026-12-05T17:24:21.0000000Z
+RealVersion: 159.7.6.999
