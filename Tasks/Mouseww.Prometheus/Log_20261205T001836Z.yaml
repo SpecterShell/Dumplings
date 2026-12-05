@@ -1,0 +1,25 @@
+Version: 0.39.5
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/Mouseww/Bambao/releases/download/v0.39.5/Bambao_0.39.5_x64-setup.exe
+- Architecture: x64
+  InstallerType: wix
+  InstallerUrl: https://github.com/Mouseww/Bambao/releases/download/v0.39.5/Bambao_0.39.5_x64_en-US.msi
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    0.39.5：切换与费用统计更快，手机端调起系统文件应用，超大图片不再让请求失败
+    - 费用统计：按会话文件增量统计，只读新增部分并缓存到磁盘。首次建索引约 3 秒（后台执行），之后每次打开约 50ms（原先约 14 秒）。
+    - 打开带截图的会话：工具结果里的大图（超过 48KB）不再随会话一起传输，展开工具卡片时才加载。大会话的传输量从几十 MB 降到几十 KB。
+    - 切换、重发、fork：包和技能的扫描结果在 10 秒内共享，每次约 250ms 降到约 70ms。启动后在后台预加载扩展和费用索引。
+    - 手机端侧栏与工作区：侧栏顶部新增关闭按钮；工作区菜单的「在文件管理器中打开」会调起系统自带的文件应用并跳到该工作区，调不起来时退回应用内「浏览文件夹」；文件应用侧栏新增只读的「Bambao」入口，可浏览应用自己的存储。
+    - 文件夹面板：再次打开时目录跟随当前会话。
+    - 超大图片：任何一边超过 8000 像素的图片（截图、工具读到的文件）不再发给模型，改为一行说明，避免整次请求被服务商拒绝。
+    - 消息定位：删除、回退、重发时，如果客户端和服务端的消息序号对不上，按角色和时间戳查找，不再误报「消息已变化」。
+    已知情况：不同厂商的文件应用对跳转目录的支持不一样，有的只会打开首页。
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Mouseww/Bambao/releases/tag/v0.39.5
+ReleaseTime: 2026-12-04T23:27:02.0000000Z
