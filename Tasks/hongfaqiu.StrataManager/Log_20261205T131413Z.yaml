@@ -1,0 +1,22 @@
+Version: 0.2.59
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/hongfaqiu/strata-manager/releases/download/v0.2.59/Strata.Manager_0.2.59_x64-setup.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    - Manager can now read installed shape engine components (#267): for models such as upstream Qwen4, the runtime configuration holds a component reference like component:strata-q4-lite in exe, which Manager used to reject outright. It can now find and resolve that component in the installed engine folders. This is read-only resolution: Manager downloads and installs no engine, upstream Strata still does the installation, and starting such a model through Manager has not been verified on a real machine.
+    - The model download page now lists Ling-3.2-Air (experimental): it has a single SQ-96 quantization of about 87.84 GB to download (86.85 GB model plus 0.99 GB MTP) and needs about 133 GB of disk at peak. It needs upstream Strata 0.2.25 or newer, and when upstream is older the card stays but the download button is disabled. Images are not supported. It is hidden on Mac because Manager's Mac flow pins engine 0.1.47 and upstream recommends at least 120 GiB of unified memory. It is marked experimental: upstream Strata performs the installation, and the full install and start flow inside Manager has not been verified on a real machine.
+    - The Mac engine stays pinned at 0.1.47.
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    - Manager 现在能只读解析已安装的 shape 引擎组件（#267）：上游 Qwen4 这类模型写出的运行配置里，exe 是 component:strata-q4-lite 这样的组件引用，之前 Manager 会直接拒绝。现在能在已安装的引擎目录里找到并解析它。要注意这里只做解析，不会下载也不会安装任何引擎，安装仍由上游 Strata 完成；在真机上用 Manager 启动这类模型的完整流程尚未验证。
+    - 模型下载页新增 Ling-3.2-Air（实验性）：提供单个量化版本 SQ-96，下载约 87.84 GB（模型 86.85 GB 加 MTP 0.99 GB），磁盘峰值约需 133 GB，需要上游 Strata 0.2.25 或更新版本，低于时卡片保留但下载按钮禁用；不支持图像。Mac 上隐藏该模型，因为 Manager 的 Mac 流程固定引擎 0.1.47，而上游建议统一内存不少于 120 GiB。标注为实验性：安装由上游 Strata 完成，Manager 内的完整安装与启动尚未在真机上验证。
+    - Mac 引擎仍固定 0.1.47。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/hongfaqiu/strata-manager/releases/tag/v0.2.59
+ReleaseTime: 2026-12-05T12:16:50.0000000Z
