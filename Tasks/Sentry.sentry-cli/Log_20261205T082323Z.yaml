@@ -1,0 +1,25 @@
+Version: 3.8.3
+Installer:
+- Architecture: x86
+  InstallerType: portable
+  InstallerUrl: https://github.com/getsentry/sentry-cli/releases/download/3.8.3/sentry-cli-Windows-i686.exe
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/getsentry/sentry-cli/releases/download/3.8.3/sentry-cli-Windows-x86_64.exe
+- Architecture: arm64
+  InstallerType: portable
+  InstallerUrl: https://github.com/getsentry/sentry-cli/releases/download/3.8.3/sentry-cli-Windows-aarch64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Fixes
+    - (brew) Fix the Homebrew formula on Linux x86_64 and i686, which stopped with "Unsupported architecture" (#3529)
+    - (update) Fix sentry-cli update and the update check, which failed with "Could not get the latest release version" because the release registry's latest now points to the new Sentry CLI. They now check the latest 3.x release (#3530)
+    Internal Changes
+    - (docker) Bump the Docker image base from Alpine 3.22.0 to 3.22.7, whose ca-certificates already drops the distrusted eMudhra/emSign roots, and remove the ca-certificates version pin.
+    - (docker) Bump the Docker build image from rust:1.91.1-alpine3.20 (end of life) to rust:1.91.1-alpine3.22, bump the runtime base from Alpine 3.22.7 to 3.22.8, and upgrade base packages at build time so OpenSSL fixes such as CVE-2026-124709 ship without waiting for a new base image.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/getsentry/sentry-cli/releases/tag/3.8.3
+ReleaseTime: 2026-12-05T07:25:11.0000000Z
