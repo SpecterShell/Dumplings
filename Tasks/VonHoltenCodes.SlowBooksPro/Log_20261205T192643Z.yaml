@@ -1,0 +1,22 @@
+Version: 2.32.1
+Installer:
+- Architecture: x64
+  InstallerType: inno
+  InstallerUrl: https://github.com/VonHoltenCodes/SlowBooks-Pro-2026/releases/download/v2.32.1/SlowBooksPro-Setup-x64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    A fix release: no migration (the chain head stays c1128e5a7d0f).
+    - A backup opens on another computer (#1312). The first screen has Open a backup…: pick a backup file and SlowBooks Pro checks it, adds it to the list as a company of its own under the name stored in it, brings it up to this version and opens it at its sign-in screen. Nothing already on the list is replaced, and an encrypted backup asks for the recovery key it was made under. Settings → Backups → Backup / Restore has Restore from a file… for an administrator, on the desktop and on Server Edition: the chosen file is checked, joins this company's list of backups and restores as any listed backup does. A backup brought in from another computer shows the time stamp in its name, by the clock of the computer that made it; this company's own backups keep the moment they were made, after a restore too. The install guide has a section on moving your books to another computer.
+    - A restore signs everyone out. Restoring a backup ends every sign-in to that company, the administrator's who ran it included, so everyone signs in again against the users the backup holds. Another company on the same server keeps its sign-ins. On a server that keeps several companies, a person signed out by a restore lands on that company's sign-in screen, which says once that the books were restored.
+    - API tokens say they belong to one company (#1296). Settings → Users and security → API Tokens says a token works in this company only and, on a server that keeps several companies, shows the header to send (X-SlowBooks-Company: <file>.db). A token sent without it, or for another company, is answered with a sentence saying so instead of "Not authenticated".
+    - An inventory adjustment posts to the item's own cost of goods account. In a chart without 5900 Inventory Adjustments, an adjustment offsets the Cost of Goods Sold account the item names, as a sale does. A chart that has 5900 keeps posting there.
+    - The email send log opens when an old failure row holds unusual text.
+    - The update check is always on. The SLOWBOOKS_UPDATE_CHECK setting is gone; a .env that still sets it no longer turns the check off.
+    - Pickers on the setup and sign-in screen open their list. Legal entity on the first-run setup screen shows its list again, and the sign-in screen's long pickers open their list on top of the screen.
+    The full entry is in CHANGELOG.md. The update is offered on the app's next start; the Mac DMG and the Windows installer are below.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/VonHoltenCodes/SlowBooks-Pro-2026/releases/tag/v2.32.1
+ReleaseTime: 2026-12-05T18:24:10.0000000Z
