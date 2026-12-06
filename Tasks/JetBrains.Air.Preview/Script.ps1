@@ -1,0 +1,47 @@
+param($Context)
+
+$Object1 = $Global:DumplingsStorage.JetBrainsApps.AIR.preview
+
+# Version
+$Context.CurrentState.Version = $Object1.build
+
+# Installer
+$Context.CurrentState.Installer += $InstallerX64 = [ordered]@{
+  Architecture  = 'x64'
+  InstallerType = 'msix'
+  InstallerUrl  = $Object1.downloads.windows_msix_x64.link
+}
+$Context.CurrentState.Installer += $InstallerARM64 = [ordered]@{
+  Architecture  = 'arm64'
+  InstallerType = 'msix'
+  InstallerUrl  = $Object1.downloads.windows_msix_aarch64.link
+}
+
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+if ($TaskUpdate.NeedsMetadata) {
+  try {
+    # ReleaseTime
+    $Context.CurrentState.ReleaseTime = $Object1.date | Get-Date -Format 'yyyy-MM-dd'
+
+    if ($Object1.whatsnew) {
+      # ReleaseNotes (en-US)
+      $Context.CurrentState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotes'
+        Value  = $Object1.whatsnew | ConvertFrom-Html | Get-TextContent | Format-Text
+      }
+    } else {
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+    }
+
+    # ReleaseNotesUrl (en-US)
+    $Context.CurrentState.Locale += [ordered]@{
+      Locale = 'en-US'
+      Key    = 'ReleaseNotesUrl'
+      Value  = $Object1.notesLink
+    }
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
+  }
+}
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState

@@ -1,0 +1,45 @@
+param($Context)
+
+$Object1 = Invoke-RestMethod -Uri 'https://autoupdate.opera.com/' -Method Post -Body @"
+<?xml version="1.0"?>
+<autoupdate schema-version="2.2" type="manual">
+  <system>
+    <platform>
+      <opsys>Windows</opsys>
+      <opsys-arch>x86_64</opsys-arch>
+      <opsys-version>10</opsys-version>
+      <arch>x64</arch>
+      <package>EXE</package>
+    </platform>
+  </system>
+  <product>
+    <name>Opera beta</name>
+    <version>$($Context.Status.Contains('New') ? '119.0.5497.28' : $Context.LastState.Version)</version>
+  </product>
+</autoupdate>
+"@
+
+if ($Object1.GetElementsByTagName('product').Count -eq 0) {
+  Write-DumplingsTaskLog -Context $Context -Level Info -Message "The version $($Context.LastState.Version) from the last state is the latest, skip checking"
+  return
+}
+
+# Version
+$Context.CurrentState.Version = $Object1.autoupdate.product.files.file.version
+
+# Installer
+$Context.CurrentState.Installer += [ordered]@{
+  Architecture = 'x86'
+  InstallerUrl = "https://get.geo.opera.com/pub/opera-beta/$($Context.CurrentState.Version)/win/Opera_beta_$($Context.CurrentState.Version)_Setup.exe"
+}
+$Context.CurrentState.Installer += [ordered]@{
+  Architecture = 'x64'
+  InstallerUrl = "https://get.geo.opera.com/pub/opera-beta/$($Context.CurrentState.Version)/win/Opera_beta_$($Context.CurrentState.Version)_Setup_x64.exe"
+}
+$Context.CurrentState.Installer += [ordered]@{
+  Architecture = 'arm64'
+  InstallerUrl = "https://get.geo.opera.com/pub/opera-beta/$($Context.CurrentState.Version)/win/Opera_beta_$($Context.CurrentState.Version)_Setup_arm64.exe"
+}
+
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState

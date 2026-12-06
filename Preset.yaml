@@ -1,0 +1,43 @@
+- id: builtin
+  name: core:plugin-store
+  config:
+    path: Modules/Dumplings.Plugins
+- name: core:include
+  config:
+    path: Presets/core.yaml
+- name: core:include
+  config:
+    path: Presets/parsers.yaml
+- name: core:include
+  config:
+    path: Presets/gpl-parsers.yaml
+- id: Browser.Playwright
+  config:
+    LeaseDurationSeconds: 60
+- id: Browser.WebDriver
+  config:
+    LeaseDurationSeconds: 60
+- id: WinGet.Download
+  config:
+    OperationTimeoutSeconds: 60
+- id: WinGet.Submission
+  config:
+    # GitHub users whose matching PRs block a new submission. Leave unset to block on
+    # every author except the token owner. Set to [] to let all other PRs coexist.
+    OriginRepoOwner: SpecterShell
+    BlockingPullRequestUsers:
+    - SpecterShell
+    # Opt in only for packages missing from the reference repo. A task Config.yaml
+    # can override each setting with the WinGet-prefixed key.
+    PendingPackageFallback: true
+    PendingPackageAction: UpdatePullRequest
+    PendingPackageTrustedUsers:
+    - SpecterShell
+    - spectopo
+    PendingPackageSearchLimit: 30
+    # Existing packages keep new-PR submission unless UpdatePullRequest is selected.
+    ExistingPackageAction: NewPullRequest
+    ExistingPackageTrustedUsers:
+    - SpecterShell
+    - spectopo
+    ExistingPackageSearchLimit: 30

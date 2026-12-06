@@ -1,0 +1,225 @@
+Version: 6000.6.12f1
+Installer:
+- Architecture: x64
+  InstallerUrl: https://download.unity3d.com/download_unity/ab2f669eaf9f/Windows64EditorInstaller/UnitySetup64-6000.6.12f1.exe
+- Architecture: arm64
+  InstallerUrl: https://download.unity3d.com/download_unity/ab2f669eaf9f/WindowsArm64EditorInstaller/UnitySetupArm64-6000.6.12f1.exe
+Locale:
+- Key: ReleaseNotesUrl
+  Value: https://unity.com/releases/editor/whats-new/6000.6.12
+- Locale: en-US
+  Key: Documentations
+  Value:
+  - DocumentLabel: Unity User Manual
+    DocumentUrl: https://docs.unity3d.com/6000.6/Documentation/Manual/
+- Locale: zh-CN
+  Key: Documentations
+  Value:
+  - DocumentLabel: Unity 用户手册
+    DocumentUrl: https://docs.unity3d.com/6000.6/Documentation/Manual/
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Known Issues in 6000.6.12f1
+    - Burst (Trunk): Burst compilation is force-disabled in MPPM Virtual Players when entering Play Mode (UUM-163863)
+    - CoreCLR: The custom curves of an animation clip are lost when saved with ModelImporter.clipAnimations (UUM-164737)
+    - Editor Window Management: [macOS] Memory leaks when Editor window is maximised and restored (UUM-164727)
+    - Mecanim Animation: Crash on "MemoryManager::Reallocate" when switching clips in the Animation window after replacing the previewed FBX and changing its import settings (UUM-164074)
+    - Multiplayer FPS/Third Person Templates: Crash on memcpy when entering Play mode in a project with Multiplayer FPS template (UUM-151778)
+    - Multiplayer FPS/Third Person Templates: Multiplayer FPS Template has a continuous error loop when first opened on Linux (UUM-148119)
+    - Native Editor Application Lifecycle: [WinEditor] Play Mode framerate drops significantly when moving the mouse cursor with high polling rate (UUM-142550)
+    - Scene Management: Crash on Object::IsPersistent when applying an override on a Prefab in a specific project (UUM-161458)
+    - Scripting Runtime: Precompiled Editor DLLs that use UnityEditor.GUID throw exceptions when updated by the API Updater (UUM-164419)
+    - WebRequest: UnityWebRequest keeps failing with "Cannot resolve destination host" for around 20~30 seconds when the network is restored on Android (UUM-163141)
+    6000.6.12f1 Release Notes
+    Improvements
+    - Editor: WinEditor: sign managed Bee assemblies. (UUM-162390)
+    Changes
+    - Netcode for Entities: Ghost stats are now only collected while a Netcode for Entities Profiler module is active, instead of whenever the Profiler is enabled. The Server World and Client World module counters moved to the new Netcode for Entities (Server) and Netcode for Entities (Client) Profiler categories. (UUM-162026)
+    Fixes
+    - 2D: Fixed skinned sprites using different textures rendering with the same texture on WebGL when the SRP Batcher is enabled. (UUM-153147)
+    - Android: Fixed an intermittent crash on Adreno GPUs using OpenGL ES, caused by an out-of-bounds write while reading a shader's uniform block bindings. (UUM-147815)
+    - Android: Fixed an issue where the Player was letterboxed into a nearly square window instead of rotating on large-screen devices, such as unfolded foldables, running Android 17. (UUM-152861)
+    - Asset Pipeline: Fixed a crash after a domain reload when a native importer replaced a ScriptedImporter for an asset. (UUM-107764)
+    - Asset Pipeline: Fixed an issue where all asset imports failed when the Editor fell back from Direct3D 12 to Direct3D 11 on an unsupported graphics device. (UUM-146876)
+    - Asset Pipeline: Fixed an issue where the Editor could crash on every launch when a data file in the project's Library folder was damaged. (UUM-160491)
+    - Asset Pipeline: Fixed an issue where the Editor could crash on quit if an import worker message arrived during shutdown. (UUM-161371)
+    - Audio: Fixed the Audio Source Spatial Blend, Spread and Reverb Zone Mix fields disappearing from the Inspector and errors being logged repeatedly after entering a NaN value. NaN is now also rejected for the other Audio Source and Audio Low Pass Filter parameters. (UUM-140249)
+    - Bug Reporter: Upgraded from .NET 8.0.404 to .NET 10.0.14.
+    - Build Pipeline: Fixed a NullReferenceException thrown when comparing two default ObjectIdentifier values. (UUM-161110)
+    - Burst: Fixed "error: undefined symbol: strlen" linker error. (UUM-161029)
+    - Burst: Fixed an issue where Burst stayed disabled in player builds after adding Burst code to a project that was built without it. (UUM-162261)
+    - Burst: Fixed that when domain reloads were disabled, Bursted jobs wouldn't disable if Burst was disabled in the editor. (UUM-161724)
+    - DX12: Fixed an issue where constant buffers used by the SRP Batcher could be released while the GPU still used them, which caused a crash when the D3D12 debug layer was enabled. (UUM-159253)
+    - DX12: Fixed ArgumentOutOfRangeException errors and a malformed filter list in the Inspector when a D3D12 Device Filter asset open in multiple Inspector windows was edited in one of them. (UUM-153941)
+    - DX12: Fixed the D3D12 Device Filter Inspector so that the Performance & Capability Metrics header no longer extends past its section when the Inspector is narrow. (UUM-155240)
+    - Editor: Added "Add Scenes..." button to the Build Profiles scene list for easier multi-scene adding. (UUM-150909)
+    - Editor: Fixed an issue where dropping an item onto the selected item in the Hierarchy window started renaming it. (UUM-144245)
+    - Editor: Fixed incorrect line being selected when opening exception from console with a method using UnityEngine as a parameter. (UUM-136222)
+    - Editor: Fixed the Project Auditor Game Objects module failing with a NullReferenceException when a scene or prefab contains a Terrain without Terrain Data, or a Terrain mesh detail without a GameObject assigned. (UUM-161945)
+    - Editor: Hierarchy: Fixed an issue where a search typed into the Hierarchy window right after it opened or reloaded was cleared. (UUM-162065)
+    - Editor: Hierarchy: Fixed an issue where deleted GameObjects could leave ghost rows in the Hierarchy window, or remove the row of a newly created GameObject. (UUM-162065)
+    - Editor: Search: Fixed focus not returning to the Hierarchy search field after adding a query block with the keyboard. (UUM-153991)
+    - Engine Diagnostics: Fixed a crash on Android when an Engine Diagnostics crash report upload failed. (UUM-162109)
+    - Engine Diagnostics: Fixed exceptions thrown by jobs run on the main thread in the Editor being replaced by a "can only be called from the main thread" error when Engine Diagnostics was enabled. (UUM-162118)
+    - Graphics: APV: Fixed an IndexOutOfRangeException in UpdateCellStreaming when a script called SceneManager.SetActiveScene and then ProbeReferenceVolume.SetActiveScene in the same frame. (UUM-161251)
+    - Graphics: Fixed an issue on DirectX 12 and Metal where calling ClearRenderTarget inside a render pass replaced custom view and projection matrices set with SetGlobalMatrix, such as those set by RenderingUtils.SetViewAndProjectionMatrices in URP. (UUM-138530)
+    - Graphics: Fixed offscreen framebuffer resolution being updated late by one frame on device rotation with OpenGLES. (UUM-157974)
+    - Graphics: Fixed use-after-free of Vulkan scratch memory. (UUM-151539)
+    - IL2CPP: Fixed a crash on Windows x64 where the garbage collector could free objects that were referenced only from XMM registers of suspended threads. (UUM-153024)
+    - IL2CPP: Fixed incorrect values being returned when a generic class accessed fields of multiple instantiations of the same generic type, such as ValueTuple types, with IL2CPP Code Generation set to 'Optimize for code size and build time'. (UUM-160185)
+    - IL2CPP: Fixed rare C++ error that could cause compiler errors converting types at call sites. (UUM-154470)
+    - Linux: Fixed the Editor launch screen staying open behind the Editor window after the project finished loading. (UUM-162098)
+    - Mono: Fixed a crash on Windows x64 where the garbage collector could free objects that were referenced only from XMM registers of suspended threads. (UUM-153024)
+    - Mono: Fixed an issue where a native plugin version would not be loaded when the same plugin was bundled with the editor at a lower version. (UUM-150437)
+    - Netcode for Entities: Fixed the high CPU cost of ghost stats collection while the Profiler is enabled, which grew with the number of ghost types and CPU cores. (UUM-155982)
+    - Netcode for Entities: Fixed the Netcode Profiler Ghost Instances and Snapshot Size counters briefly doubling on the client when more than one snapshot arrived within a single client tick. (UUM-162028)
+    - Performance Test Framework: Editor performance test results now reported with correct ScriptingBackend.
+    - Performance Test Framework: Fixed DynamicMeasurementCount reordering recorded samples into ascending order when OutlierMode.Remove is used. (UUM-161755)
+    - Performance Test Framework: Fixed Measure.Method throwing ArgumentOutOfRangeException when a reused SampleGroup holds more samples than MeasurementCount. (UUM-161752)
+    - Performance Test Framework: Fixed performance test results parsing discarding every result in a file when a test or sample group name contains an unmatched brace. (UUM-161751)
+    - Performance Test Framework: Fixed the UnityGraphicsKernel metadata flag being false in performance test results on iOS and when UGK is selected in Player Settings. (UUM-158182)
+    - Performance Test Framework: M_DesiredFrameCount is now clamped to at least k_MinIterations while before it could be below that. Reported test timings might change due to this.
+    - Physics: Fixed the "Solver Velocity Iterations" label being cut off in the Info tab of the Physics Debugger window. (UUM-161716)
+    - Profiler: Fixed a memory leak of Profiler screenshot pixel buffers on scene load, domain reload and Profiler enable.
+    - Profiler: Fixed errors from Profiler screenshot capture when the player window was minimized or had a zero-sized screen.
+    - Profiler: Fixed Profiler samples sometimes displaying another sample's name after loading a capture.
+    - Profiler: Fixed Profiler screenshot capture keeping its memory allocated after capture was disabled.
+    - Scene/Game View: Fixed a crash when the Scene view draws more gizmos than the maximum gizmo vertex count, for example while visualizing Occlusion Culling in a large scene. (UUM-153365)
+    - Scene/Game View: Fixed an error being logged when using "Move To View" while a Scene was the active selection in the Hierarchy. (UUM-144589)
+    - Scene/Game View: Fixed the hidden Scene view Cameras overlay searching the Scene for cameras on every Editor update when the Scene contains no camera. (UUM-161353)
+    - Search: Fixed issue where SearchDatabase leaked on domain reload. (UUM-161715)
+    - Shaders: Fixed a crash when executing a command buffer whose compute or ray tracing shader was destroyed after commands such as CommandBuffer.SetKeyword or CommandBuffer.DispatchCompute were recorded. (UUM-161535)
+    - Shaders: Fixed an issue where a child Material Variant kept a shader keyword enabled after undoing a keyword property change on its parent variant. (UUM-161506)
+    - SRP Core: Fixed the Rendering Debugger Volume panel showing no volume data when the camera's Volume Trigger is a different GameObject than the camera. (UUM-160872)
+    - Terrain: Fixed the Edit Tree window keeping the "Tree has already been selected as a prototype" error and a disabled Apply button after the conflicting tree was removed. (UUM-158698)
+    - Terrain: Fixed the scene being marked as modified when the Edit Tree window was opened and closed without making changes. (UUM-158703)
+    - UI Toolkit: Fixed child elements with a Z translation disappearing inside an element that has a filter on a world-space panel. (UUM-158877)
+    - UI Toolkit: Fixed link tag pointer events not being sent for a UI Toolkit text element using the Advanced Text Generator when PostProcessTextVertices was set before the text. (UUM-160762)
+    - UI Toolkit: Fixed text shadow offset and blur radius changing after saving a UXML document in UI Builder when the OS region uses a decimal comma. (UUM-162467)
+    - UI Toolkit: Fixed the Translate UXML attribute importing a Z value of 0 when the Z value had a unit, such as 5px. (UUM-162499)
+    - Unity Physics: Fixed an error being logged when calling Collider.ToMesh() from OnValidate or rendering callbacks in Edit Mode. (UUM-160651)
+    - Unity Physics: Fixed compound collider children being baked in a different order between builds when a compound contains identical shapes, which made entity scene content non-deterministic. (UUM-161551)
+    - VFX Graph: Added issue where an open VFX Graph window could prevent that VFX from being built into MacOS Player builds. (UUM-160418)
+    - Web: In Web builds that use AudioMixers, some audio errors were previously firing, and have now been resolved. (UUM-154231)
+    - WebGL: Fixed issues with async GPU readback on WebGPU when source texture format was different to destination format. (UUM-161129)
+    - XR: Fixed UI Toolkit panels rendering incorrectly in the right eye with single-pass instancing when the current Quality settings uses a render pipeline asset but none is set in the default Graphics settings. (UUM-160570)
+    - XR: The XR app view could become locked to the tracking origin and frozen in place when the application regained focus after the headset went to sleep or a system menu was opened. (UUM-139700)
+    Package changes in 6000.6.12f1
+    Packages updated
+    - com.unity.collections: 6.5.0 to 6.6.0
+    - com.unity.entities: 6.5.0 to 6.6.0
+    - com.unity.charactercontroller: 1.4.1 to 1.4.5
+    - com.unity.physics: 6.5.0 to 6.6.0
+    - com.unity.entities.graphics: 6.5.0 to 6.6.0
+    - com.unity.2d.animation: 15.0.3 to 16.0.1
+    - com.unity.2d.common: 14.0.0 to 15.0.0
+    - com.unity.2d.psdimporter: 14.0.2 to 15.0.1
+    - com.unity.2d.spriteshape: 15.0.2 to 16.0.0
+    - com.unity.2d.tilemap.extras: 8.0.2 to 9.0.1
+    - com.unity.2d.aseprite: 5.0.2 to 6.0.0
+    - com.unity.2d.tooling: 3.0.0 to 4.0.1
+    - com.unity.addressables: 2.9.1 to 2.11.2
+    - com.unity.ads: 4.16.4 to 4.19.0
+    - com.unity.ads.ios-support: 1.0.1 to 1.3.0
+    - com.unity.animation.rigging: 1.4.1 to 6.6.0
+    - com.unity.burst: 1.8.29 to 2.0.0
+    - com.unity.cinemachine: 2.10.7 to 6.6.0
+    - com.unity.collab-proxy: 2.12.4 to 2.14.0
+    - com.unity.editorcoroutines: 1.1.0 to 6.6.0
+    - com.unity.formats.alembic: 2.4.4 to 2.5.0
+    - com.unity.ide.rider: 3.0.38 to 3.1.0
+    - com.unity.inputsystem: 1.19.0 to 1.20.1
+    - com.unity.localization: 1.5.11 to 1.5.14
+    - com.unity.ml-agents: 4.0.3 to 4.2.0
+    - com.unity.mobile.android-logcat: 1.4.7 to 1.5.0
+    - com.unity.mobile.notifications: 2.4.3 to 2.5.0
+    - com.unity.performance.profile-analyzer: 1.3.4 to 1.5.0
+    - com.unity.probuilder: 6.0.9 to 6.1.4
+    - com.unity.services.user-reporting: 2.0.14 to 2.0.15
+    - com.unity.recorder: 5.1.6 to 5.1.8
+    - com.unity.remote-config: 4.2.5 to 4.3.0
+    - com.unity.scriptablebuildpipeline: 2.6.1 to 3.0.3
+    - com.unity.searcher: 4.9.4 to 4.9.5
+    - com.unity.services.authentication: 3.6.1 to 3.9.0
+    - com.unity.services.cloudcode: 2.10.2 to 2.10.4
+    - com.unity.services.cloudsave: 3.4.0 to 3.4.2
+    - com.unity.services.cloud-build: 2.0.7 to 2.1.1
+    - com.unity.services.core: 1.16.0 to 1.19.0
+    - com.unity.services.economy: 3.5.3 to 3.5.4
+    - com.unity.services.friends: 1.1.1 to 1.4.1
+    - com.unity.services.leaderboards: 2.3.3 to 2.3.5
+    - com.unity.services.qos: 1.4.1 to 1.5.1
+    - com.unity.services.vivox: 16.10.0 to 16.13.0
+    - com.unity.services.wire: 1.4.2 to 1.7.0
+    - com.unity.settings-manager: 2.1.1 to 2.1.2
+    - com.unity.splines: 2.8.4 to 2.9.2
+    - com.unity.test-framework.performance: 3.4.0 to 6.6.0
+    - com.unity.timeline: 1.8.12 to 6.6.0
+    - com.unity.visualscripting: 1.9.11 to 1.9.13
+    - com.unity.xr.arcore: 6.5.0 to 6.6.2
+    - com.unity.xr.arfoundation: 6.5.0 to 6.6.2
+    - com.unity.xr.arkit: 6.5.0 to 6.6.2
+    - com.unity.xr.compositionlayers: 2.4.0 to 2.6.1
+    - com.unity.xr.core-utils: 2.6.0-pre.2 to 2.6.0
+    - com.unity.xr.hands: 1.8.0-pre.1 to 1.9.0
+    - com.unity.xr.interaction.toolkit: 3.5.0-pre.2 to 3.6.1
+    - com.unity.xr.management: 4.5.4 to 4.7.0
+    - com.unity.xr.meta-openxr: 2.5.0 to 2.6.1
+    - com.unity.xr.openxr: 1.17.0-pre.2 to 1.18.0
+    - com.unity.formats.fbx: 5.1.5 to 5.1.7
+    - com.autodesk.fbx: 5.1.3 to 5.1.5
+    - com.unity.learn.iet-framework: 6.0.2 to 6.0.8
+    - com.unity.learn.iet-framework.authoring: 2.0.2 to 2.0.8
+    - com.unity.terrain-tools: 5.3.2 to 5.3.3
+    - com.unity.profiling.systemmetrics.mali: 1.1.1 to 1.1.4
+    - com.unity.transport: 6.5.0 to 6.6.0
+    - com.unity.memoryprofiler: 1.1.12 to 1.2.1
+    - com.unity.netcode.gameobjects: 2.11.0 to 2.14.0
+    - com.unity.multiplayer.tools: 2.2.8 to 2.2.12
+    - com.unity.ai.navigation: 2.0.12 to 2.0.17
+    - com.unity.services.deployment: 1.7.2 to 1.8.0
+    - com.unity.dt.app-ui: 2.1.9 to 2.3.3
+    - com.unity.addressables.android: 1.0.10 to 1.1.1
+    - com.unity.microsoft.gdk: 1.6.0 to 1.7.0
+    - com.unity.microsoft.gdk.tools: 1.6.0 to 1.7.0
+    - com.unity.sharp-zip-lib: 1.4.1 to 1.4.2
+    - com.unity.services.levelplay: 9.3.0 to 9.6.0
+    - com.unity.multiplayer.center: 2.0.0 to 2.1.0
+    - com.unity.polyspatial: 3.1.4 to 3.4.1
+    - com.unity.polyspatial.visionos: 3.1.4 to 3.4.1
+    - com.unity.polyspatial.xr: 3.1.4 to 3.4.1
+    - com.unity.polyspatial.extensions: 3.1.4 to 3.4.1
+    - com.unity.xr.visionos: 3.1.4 to 3.4.1
+    - com.unity.ext.flatsharp: 1.1.4 to 2.0.3
+    - com.unity.services.multiplayer: 2.1.3 to 2.4.1
+    - com.unity.asset-manager-for-unity: 1.10.0 to 1.12.1
+    - com.unity.web.stripping-tool: 1.3.0 to 1.4.1
+    - com.unity.xr.androidxr-openxr: 1.3.0-pre.2 to 1.4.2
+    - com.unity.toolchain.win-x86_64-linux: 1.0.1 to 1.1.0
+    - com.unity.toolchain.win-arm64-linux: 1.0.1 to 1.1.0
+    - com.unity.toolchain.macos-x86_64-linux: 1.0.1 to 1.1.0
+    - com.unity.toolchain.macos-arm64-linux: 1.0.1 to 1.1.0
+    - com.unity.toolchain.linux-x86_64-linux: 1.0.1 to 1.1.0
+    - com.unity.sysroot.base: 1.0.1 to 1.1.0
+    - com.unity.sdk.linux-x86_64: 1.0.1 to 1.1.0
+    - com.unity.sdk.linux-arm64: 1.0.1 to 1.1.0
+    - com.unity.cloud.draco: 5.4.3 to 5.6.0
+    - com.unity.behavior: 1.0.13 to 1.0.17
+    - com.unity.cloud.gltfast: 6.14.1 to 6.21.0
+    - com.unity.cloud.ktx: 3.6.3 to 3.8.0
+    - com.unity.microsoft.gdk.intelligent-delivery: 1.0.0-pre.1 to 1.0.1
+    - com.unity.platformtoolkit.steam: 1.0.2 to 1.2.0
+    - com.unity.platformtoolkit.playgamesservices: 1.0.1 to 1.2.0
+    - com.unity.platformtoolkit.gdk: 1.0.1 to 1.2.0
+    - com.unity.platformtoolkit.gamekit: 1.0.1 to 1.2.0
+    - com.unity.platformtoolkit: 1.0.1 to 1.2.0
+    Packages added
+    - com.unity.graph-authoring@1.0.0
+    - com.unity.xr.spatialentities-openxr@6.6.2
+    - com.unity.steamworks-api@1.0.0
+    - com.unity.external-dependency-manager@2.2.0
+    Packages deprecated
+    - com.unity.analytics - "This package is deprecated and won't be compatible with future Unity versions. It will only receive critical updates, with no new features or bug fixes. Migrate to Unity Analytics: https://docs.unity.com/en-us/analytics"
+    - com.unity.serialization - "This package is no longer supported on this editor version."
+ReleaseTime: 2026-12-03T10:28:12.1280000Z

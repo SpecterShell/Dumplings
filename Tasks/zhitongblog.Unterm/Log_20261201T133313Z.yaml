@@ -1,0 +1,29 @@
+Version: 0.75.1
+Installer:
+- Architecture: x64
+  InstallerType: wix
+  InstallerUrl: https://github.com/zhitongblog/unterm/releases/download/v0.75.1/Unterm-0.75.1-x64.msi
+- Architecture: arm64
+  InstallerType: wix
+  InstallerUrl: https://github.com/zhitongblog/unterm/releases/download/v0.75.1/Unterm-0.75.1-arm64.msi
+Locale:
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/zhitongblog/unterm/releases/tag/v0.75.1
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/zhitongblog/unterm/blob/HEAD/CHANGELOG.md
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Fixed
+    - Unclickable Window After Minimize/Restore (unterm-app/src/window.rs).
+      - Subclassed macOS NSVisualEffectView (UntermBackdropView) with a hitTest: override returning nil so AppKit subview reordering on minimize/deminiaturize or Space switches can never intercept mouse clicks.
+      - Reset stale pointer drags, held mouse buttons, quick menus, and modifier keys on WindowEvent::Focused(false), and cleared occluded + synced swapchain size to inner_size() on WindowEvent::Focused(true).
+      - Accepted valid >= 200×80 WindowEvent::Resized restore events on Windows even if is_minimized() lags by a frame.
+    - Comfortable Default & Minimum Window Size (unterm-app/src/window.rs).
+      - Raised default initial window floor to 1120 × 700 logical pixels, added with_min_inner_size(560 × 360), and ignored corrupted < 560 × 360 saved restore geometries.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/zhitongblog/unterm/blob/HEAD/CHANGELOG.md#v0751--2026-12-01
+ReleaseTime: 2026-12-01T13:05:04.0000000Z

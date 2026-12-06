@@ -1,0 +1,107 @@
+Version: 19.4.4
+Installer:
+- InstallerLocale: en-US
+  Architecture: x86
+  InstallerUrl: https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x409
+- InstallerLocale: cs-CZ
+  Architecture: x86
+  InstallerUrl: https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x405
+- InstallerLocale: de-DE
+  Architecture: x86
+  InstallerUrl: https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x407
+- InstallerLocale: es-ES
+  Architecture: x86
+  InstallerUrl: https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x40A
+- InstallerLocale: fr-FR
+  Architecture: x86
+  InstallerUrl: https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x40C
+- InstallerLocale: it-IT
+  Architecture: x86
+  InstallerUrl: https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x410
+- InstallerLocale: ja-JP
+  Architecture: x86
+  InstallerUrl: https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x411
+- InstallerLocale: ko-KR
+  Architecture: x86
+  InstallerUrl: https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x412
+- InstallerLocale: pl-PL
+  Architecture: x86
+  InstallerUrl: https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x415
+- InstallerLocale: pt-BR
+  Architecture: x86
+  InstallerUrl: https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x416
+- InstallerLocale: ru-RU
+  Architecture: x86
+  InstallerUrl: https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x419
+- InstallerLocale: tr-TR
+  Architecture: x86
+  InstallerUrl: https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x41f
+- InstallerLocale: zh-CN
+  Architecture: x86
+  InstallerUrl: https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x804
+- InstallerLocale: zh-TW
+  Architecture: x86
+  InstallerUrl: https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x404
+- InstallerLocale: en-US
+  Architecture: x64
+  InstallerUrl: https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x409
+- InstallerLocale: cs-CZ
+  Architecture: x64
+  InstallerUrl: https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x405
+- InstallerLocale: de-DE
+  Architecture: x64
+  InstallerUrl: https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x407
+- InstallerLocale: es-ES
+  Architecture: x64
+  InstallerUrl: https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x40A
+- InstallerLocale: fr-FR
+  Architecture: x64
+  InstallerUrl: https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x40C
+- InstallerLocale: it-IT
+  Architecture: x64
+  InstallerUrl: https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x410
+- InstallerLocale: ja-JP
+  Architecture: x64
+  InstallerUrl: https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x411
+- InstallerLocale: ko-KR
+  Architecture: x64
+  InstallerUrl: https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x412
+- InstallerLocale: pl-PL
+  Architecture: x64
+  InstallerUrl: https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x415
+- InstallerLocale: pt-BR
+  Architecture: x64
+  InstallerUrl: https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x416
+- InstallerLocale: ru-RU
+  Architecture: x64
+  InstallerUrl: https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x419
+- InstallerLocale: tr-TR
+  Architecture: x64
+  InstallerUrl: https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x41f
+- InstallerLocale: zh-CN
+  Architecture: x64
+  InstallerUrl: https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x804
+- InstallerLocale: zh-TW
+  Architecture: x64
+  InstallerUrl: https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x404
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Bugs fixed
+
+    | Bug fixed                                                 | Details                                                                                                                                                                                                                       |
+    | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+    | Fixed login timeout coverage of the TLS handshake.        | The login timeout now includes the TLS handshake. If the handshake doesn't finish in time, the driver returns "Unable to complete login process due to delay in TLS handshake response." followed by "Login timeout expired." |
+    | Fixed connection recovery blocking other sessions.        | While one connection recovered, commands on other sessions of the same data source could stop responding or fail with a query timeout.                                                                                        |
+    | Fixed connection recovery for later connections.          | After one connection recovered, later connections from the same data source didn't request connection recovery from the server, so they couldn't recover if they broke.                                                       |
+    | Fixed a possible crash in rowset notifications.           | The driver could crash if IConnectionPoint::EnumConnections ran on a rowset while a consumer called IConnectionPoint::Unadvise.                                                                                               |
+    | Fixed the data source session count under concurrent use. | Sessions created and released on different threads could leave the session count wrong. A wrong count could block IDBInitialize::Uninitialize, make it fail, or let it release a connection that a session still used.        |
+    | Fixed DeleteRows status for duplicate row handles.        | IRowsetChange::DeleteRows now reports DBROWSTATUS_E_CANCELED instead of DBROWSTATUS_E_PERMISSIONDENIED for a duplicate row handle.                                                                                            |
+    | Fixed the reference count of row handles from InsertRow.  | IRowsetChange::InsertRow now returns row handles with the correct reference count.                                                                                                                                            |
+    | Fixed repeated conversion of cached strings.              | Reading the same string value from a rowset more than once no longer converts it a second time.                                                                                                                               |
+    | Fixed long Unicode column lengths.                        | ITableDefinition and table-valued parameter rowsets treated the length of long DBTYPE_WSTR columns as characters instead of bytes. Lengths larger than the ntext maximum now return DB_E_BADTYPE.                             |
+    | Fixed slow fetching of large values.                      | Fetching a whole varchar(max), nvarchar(max), or varbinary(max) value larger than 1 MB, or a large output parameter, was slow because the fetch buffer grew in small steps.                                                   |
+    | Security fixes                                            | Fixed security issues in parameter handling and in the processing of server responses.                                                                                                                                        |
+ReleaseTime: 2026-11-30
+RealVersion: 19.4.4.0

@@ -1,0 +1,89 @@
+Version: 0.2.0
+Installer:
+- Architecture: amd64
+  InstallerType: zip
+  NestedInstallerType: portable
+  InstallerUrl: https://github.com/code2rich/rigdepot/releases/download/v0.2.0/rgd_0.2.0_windows_amd64.zip
+- Architecture: arm64
+  InstallerType: zip
+  NestedInstallerType: portable
+  InstallerUrl: https://github.com/code2rich/rigdepot/releases/download/v0.2.0/rgd_0.2.0_windows_arm64.zip
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    This version adds environments: a resource repository can describe the team's development, test, staging and production environments with their servers and databases, rgd writes them into an environment map for the AI to read, and the MCP tools the AI can use are limited by the environment's tier. This version only describes and filters; there is no access yet: staging and production give the AI no tools, and there is no authorization and no handing out of shared credentials.
+    What is in it
+    - Three new resource kinds: environment, server, database (one YAML file each under envs/, servers/, databases/). An environment has a tier: dev, test, staging or prod, always these four. All three only describe: where it is, what it is for, how people connect, what must not be done; a password can only be a whole ${secret:NAME} reference. An MCP server can be bound to an environment and one of its databases with env and database, and tools[].statement names the argument that carries SQL; a secret in rigdepot.yaml can be marked shared: true. The repository format is still schema: 1, with new kinds and optional fields only. See docs/environments.md.
+    - The environment map. A sync writes every environment, server and database a person gets into one skill, rgd-environments: a table in SKILL.md and one page per environment. It goes into Claude Code and Codex; OpenCode reads Claude Code's. The map holds no password and no ${secret:…}. sync --plan shows where the map goes and which tools the AI does not get because of a tier. When an agent's binds names an environment, server or database, the instructions delivered with it point to the map.
+    - The AI's tools filtered by tier. For an MCP server bound to an environment, the single entry (rgd mcp serve) and rgd mcp call give: dev and unbound, every tool as before; test, only the tools marked statement and not writes (no write tools, nothing unmarked); staging and prod (and an unknown tier), none: the server is not started and its secrets are not read. A hidden tool cannot be called by name either; the answer says why. Where rgd does not stand in between (native-env, or a tool that cannot start a stdio entry), an MCP server bound to test is delivered as an on-demand skill that lists only the tools the AI gets.
+    - No connection details for staging and production. The environment map and GET /me/envmap share one rule: for what the AI must not connect to (all of staging and production, and anything at level none) they leave out shared accounts, login method, jump host, port, channels and per-call limits, and keep the host, the database name and the purpose.
+    - Twelve check rules instead of eight. New: envcreds (literal passwords, passwords in addresses and token-like strings in environment resources and MCP servers, and shared secrets used by an MCP server bound to no environment), envref (references point to existing resources of the right kind, jump hosts do not form a loop) and envtier (what each tier allows, for example only level none in production and no write tools on an MCP server bound to staging or production), all must-fix; frontmatter (an agent's AGENT.md starts with another tool's front matter), advisory. dangerous reports two more things: destructive_sql (DROP, TRUNCATE, DELETE / UPDATE without WHERE; advisory) and prod_target (a line in a skill, workflow or agent that names a production environment of the same repository and writes; must-fix). See docs/checks.md.
+    - rgd env list / rgd env show show your environment map on the command line: environments, servers and databases by tier, what the AI can do with each, which secrets are missing. The source is the same as for sync (--repo, the server or repo.url); --json prints rgd.envs/v1 and rgd.env/v1.
+    - Server. Environments, servers and databases are imported from resource repositories, and can be registered on the web: references only to published resources; personal (me) scope only for development environments; literal passwords are refused and never stored. The new GET /api/v1/me/envmap returns a person's environment map (no passwords, no secret references). rgd before 0.2.0 does not get the MCP servers bound to a test, staging or prod environment (see Needs attention). Migration 0019 adds shared to secret definitions.
+    - The console's Environments page. A tier bar, environment cards in one lane per tier, tables of servers and databases; a detail drawer with the overview, the map page and tools the AI sees, and the files in the repository; managers can register environments, servers and databases (passwords only as a secret name; there is no password field), either as files to add to the repository or as a draft registered on the web; a delivery preview shows the map and whether each channel tool goes to the AI. Creating a resource under Resources offers the three kinds too.
+    - The example repository has four environments (shop development, shop test, payments test, shop staging) with their servers and databases, and two optional database channels (MCP servers bound to the test and the staging database).
+    Fixes
+    - Signed in to a server with mcp.mode = direct, a sync wrote an rgd mcp run entry for an MCP server bound to a test environment, and rgd mcp run passes every message through without filtering, so the AI got the test database's write tools (only during 0.2 development; 0.1.0 had no environments). Such servers are now delivered in direct mode as an on-demand skill whose calls go through rgd mcp call, which filters; and rgd mcp run no longer starts an MCP server bound to test or above, or to an unknown tier, whoever wrote the entry: it lists no tools and every call says why and what to use instead.
+    - An agent whose AGENT.md starts with its own front matter (copied from Claude Code, for example) was delivered with two front matter blocks, the second one read as text. Delivery now drops the entry's own block and keeps the one made from meta.yaml; the new frontmatter rule tells the author to move name and description into meta.yaml.
+    - When the home directory (HOME, on Windows USERPROFILE) does not exist or is not a directory, status, sync, uninstall, enable and disable reported "Internal error"; they now name the directory and the variable to set (--json error codes home_missing, home_not_dir).
+    - After sync --repo with no repository configured, rgd status began with "No resource repository configured", as if nothing were installed; it now says which repository the last sync came from and how to compare with it.
+    - When a resource registered or uploaded on the web referred to an unpublished resource, errors[].field in the API error was empty; it now names the field holding the reference (the contract requires it to be non-empty).
+    - Tests: two intermittent failures. A freshly built program's first run on macOS waits for a system check (a dozen to several dozen seconds were measured), which counted against the end-to-end tests' wait for the server; programs are now run once before timing starts, and RGD_TEST_START_TIMEOUT raises the limit. A server test forged the sign-in state cookie in a way that left it unchanged one time in 64.
+    Needs attention
+    - The example repository requires rgd 0.2.0 or later (requires.rgd: ">=0.2.0" in rigdepot.yaml); rgd 0.1.x refuses the whole repository and says to upgrade. Your own repository must say the same when it has an MCP server bound to a staging or production environment (envtier reports it otherwise).
+    - rgd 0.1.x does not get MCP servers bound to a test, staging or prod environment. By default the server accepts rgd of its own version and the minor version before, so 0.1.x still syncs; but 0.1.x knows nothing of environment bindings and would install such a server like any other, with every tool. So the server leaves them out of what a command line before 0.2.0 gets (as its User-Agent says), together with what only they bring along and the secrets only they need, and its log names them ("withheld from a command line before 0.2.0"). MCP servers bound to dev or to no environment, and everything else, still go to 0.1.x. To give everyone the guarded servers, have them upgrade rgd; raising the minimum version to 0.2.0 under Tool adapters makes 0.1.x stop syncing and say to upgrade.
+    - The check rule set goes from version 1 to 2. Published versions keep the results they were checked with; imports, uploads and web registrations from now on are checked with the new rules, and content that could be published before may be stopped by a new must-fix finding, for example a password in an MCP server's connection address (even as a ${secret:…} reference). Run rgd check --repo on your repository first.
+    - Shared credentials are only recorded in this version. A secret marked shared: true is not handed to anyone: everyone who uses it sets it once with rgd secret set <NAME>.
+    - rgd mcp run refuses to start an MCP server bound to test or above (or to an unknown tier), also from entries an older sync wrote. After upgrading rgd, run rgd sync once to replace them with an on-demand skill or the single entry. dev and unbound MCP servers are not affected.
+    - The front matter at the top of an agent's AGENT.md is dropped on delivery, and with it settings meant for one tool (such as tools or model).
+    - Windows is still a preview, as in 0.1.0: this version has no Windows fixes, some tests still fail on GitHub Actions' Windows runner, and nothing was verified on a Windows machine. go run ./tools/dev check was run on macOS and in a Linux container (check-linux); the browser tests were run on macOS only; before publishing, the release workflow runs the full check again on GitHub Actions (Linux).
+    - The other known limitations of 0.1.0 remain: the binaries and checksums.txt are not signed, the single entry is not verified in OpenCode, there is no unattended server setup, and some server texts are English only. prod_target and envtier compare only with the environments checked together: a production environment registered only on the web is not used to check the skills in a repository.
+    Upgrading
+    - Server: replace the program or the image tag and restart; migration 0019 (one new column on secret definitions) runs at startup. Make a backup first and have the master key at hand. With SQLite the server writes a pre-migrate-… snapshot itself before migrating; with PostgreSQL run pg_dump first. After the migration the older program does not open the database; going back to 0.1.0 means restoring the snapshot from before the migration. See docs/deploy.md.
+    - rgd: run the install command again (or brew upgrade --cask rigdepot, scoop update rigdepot), then rgd sync. The local manifest and MCP records written by 0.1.0 are read as before, as bound to no environment.
+    - The repository format (schema: 1) and the API (/api/v1) only gain: new kinds, optional fields, GET /me/envmap and a few new error codes.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/code2rich/rigdepot/releases/tag/v0.2.0
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/code2rich/rigdepot/blob/HEAD/CHANGELOG.zh-CN.md
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    这一版加上了环境：资源仓库可以描述团队的开发、测试、预发、生产环境，以及其中的服务器和数据库，rgd 把它们写成一份给 AI 读的环境地图，并按环境的级别限制 AI 能用的 MCP 工具。这一版只有描述和按级别过滤，还没有访问能力：预发、生产不给 AI 任何工具，也没有授权和共享凭据的下发。
+    包含什么
+    - 三种新资源类型：环境、服务器、数据库（envs/、servers/、databases/ 下各一个 YAML）。环境有级别：dev、test、staging、prod，固定这四个。三种都只是描述：在哪、做什么用、人怎么连、什么不能做；口令只能是整值的 ${secret:名字} 引用。MCP 可以用 env、database 绑定一个环境和它的库，用 tools[].statement 标出装 SQL 的参数；rigdepot.yaml 的密钥可以标 shared: true。资源仓库格式仍是 schema: 1，只加了类型和可选字段。见 docs/environments.zh-CN.md。
+    - 环境地图。 同步时把一个人拿到的全部环境、服务器、数据库写成一个 Skill rgd-environments：SKILL.md 一张总表，每个环境一页。装进 Claude Code 和 Codex，OpenCode 读 Claude Code 的那一份。地图里没有任何口令，也没有 ${secret:…}。sync --plan 列出地图写到哪里，以及哪些工具因为级别不给 AI。Agent 的 binds 写了环境、服务器或数据库时，下发的说明指向这份地图。
+    - 按级别过滤 AI 能用的工具。 单一入口（rgd mcp serve）和 rgd mcp call 对绑定了环境的 MCP：dev 和没绑定的照旧全给；test 只给标了 statement、没标 writes 的工具，写工具和没标注的都不给；staging、prod（以及级别不明的）一个都不给，MCP 进程不启动，也不读它的密钥。被隐藏的工具按名字直接调也调不到，回答会说明原因。不经 rgd 代理的地方（native-env，或者工具不能启动 stdio 入口），绑定 test 的 MCP 改以按需 Skill 下发，只列给 AI 的工具。
+    - 预发、生产不给连接细节。 环境地图和 GET /me/envmap 用同一个判断：AI 不该连的条目（全部预发、生产，加上档位为 none 的）去掉共用账号、登录方式、跳板、端口、通道和单次限制，只留主机、库名和用途。
+    - 检查规则从八条增加到十二条。 新的 envcreds（环境类资源和 MCP 里的字面口令、地址里的口令、像令牌的串、被没绑定环境的 MCP 引用的共享密钥）、envref（引用指向存在且类型对的资源，跳板不成环）、envtier（每个级别允许什么，比如生产的档位只能是 none、绑定预发或生产的 MCP 不能有写工具），都是必须修复；frontmatter（Agent 的 AGENT.md 开头自带别的工具的 frontmatter）是建议修复。dangerous 多两项：destructive_sql（DROP、TRUNCATE、不带 WHERE 的 DELETE / UPDATE，建议修复）和 prod_target（Skill、工作流、Agent 里同一行既点到同一仓库的生产环境、又是写操作，必须修复）。见 docs/checks.zh-CN.md。
+    - rgd env list / rgd env show，在命令行里看自己的环境地图：按级别列出环境、服务器、数据库和「AI 能做什么」，缺哪个密钥。来源和 sync 一样（--repo、服务端或 repo.url），--json 输出 rgd.envs/v1 和 rgd.env/v1。
+    - 服务端。 从资源仓库导入环境、服务器、数据库，也能在网页上登记：只能引用已发布的资源；个人（me）范围只能是开发环境；字面口令直接拒收、不落库。新接口 GET /api/v1/me/envmap 给出本人的环境地图（不含口令和密钥引用）。0.2.0 之前的 rgd 拿不到绑定 test、staging、prod 环境的 MCP（见「需要注意」）。迁移 0019 给密钥定义加上 shared。
+    - 控制台的「环境」页。 级别条、按级别分泳道的环境卡片、服务器和数据库两张表；详情抽屉看概览、AI 看到的地图页和工具、仓库里的文件；管理者可以登记环境、服务器、数据库（口令只能选密钥名，没有口令输入框），生成要放进仓库的文件，或者只在网页登记成草稿；下发预览列出地图和每个通道工具给不给 AI。资源管理里新建资源也能选这三种类型。
+    - 示例仓库加了四个环境（商城开发、商城测试、支付测试、商城预发）和配套的服务器、数据库，以及两个可选的库通道 MCP（一个绑定测试库，一个绑定预发库）。
+    修复
+    - 登录服务端且 mcp.mode = direct 时，同步给绑定 test 环境的 MCP 写的是一条 rgd mcp run，而 rgd mcp run 原样转发、不按级别过滤，测试库的写工具因此会到 AI 手里（只在 0.2 开发期间存在，0.1.0 没有环境）。现在这类 MCP 在 direct 模式下改以按需 Skill 下发，调用经已过滤的 rgd mcp call；rgd mcp run 也不再启动绑定 test 及以上、或级别不明的 MCP，不管条目是谁写的：它不列任何工具，每次调用说明为什么、该用什么。
+    - Agent 的 AGENT.md 开头自带 frontmatter（比如从 Claude Code 抄来的）时，下发的文件里出现两段 frontmatter，第二段成了正文。现在下发时去掉入口自带的那段，只留 meta.yaml 生成的；新的检查规则 frontmatter 提醒作者把名称和描述写进 meta.yaml。
+    - 主目录（HOME，Windows 上是 USERPROFILE）不存在或不是目录时，status、sync、uninstall、enable、disable 报的是「Internal error」；现在说出是哪个目录、要设哪个环境变量（--json 的错误码 home_missing、home_not_dir）。
+    - 用 sync --repo 同步过、但没配置仓库时，rgd status 首行说「没有配置资源仓库」，像是什么都没装；现在说出上次从哪个仓库同步、怎么和它比较。
+    - 网页登记、上传的资源引用了没发布的资源时，接口错误里的 errors[].field 是空串；现在指出引用写在哪个字段（契约要求它非空）。
+    - 测试：两个偶发失败。端到端测试新构建的程序在 macOS 上第一次运行要等系统检查（实测十几到几十秒），计入了等服务端就绪的期限：现在先预热再计时，上限可用 RGD_TEST_START_TIMEOUT 放宽。服务端测试伪造登录状态 cookie 的方式有 1/64 的机会没改动 cookie。
+    需要注意
+    - 示例仓库要求 rgd 0.2.0 以上（rigdepot.yaml 写了 requires.rgd: ">=0.2.0"），0.1.x 的 rgd 读它会整个拒绝并提示升级。你自己的仓库里有绑定预发或生产环境的 MCP 时也必须这样写（envtier 会拦）。
+    - 0.1.x 的 rgd 拿不到绑定 test、staging、prod 环境的 MCP。 服务端默认接受同一版本和上一个小版本的 rgd，也就是 0.1.x 照样能同步；但 0.1.x 不认识环境绑定，会把这类 MCP 当普通 MCP 装上，工具全给。所以服务端对 0.2.0 之前的 rgd（看它的 User-Agent）不下发这类 MCP，连同只因它们才下发的资源和只有它们用到的密钥，并在日志里写明没给哪些（「withheld from a command line before 0.2.0」）。绑定 dev 或没绑定环境的 MCP，以及其他一切，0.1.x 照常拿到。要让大家拿到这些 MCP，请大家升级 rgd；在控制台「工具适配」里把最低版本调到 0.2.0，则 0.1.x 不再能同步、会提示升级。
+    - 检查规则集版本从 1 升到 2。 已发布的版本保留当时的检查结果；之后的导入、上传和网页登记按新规则检查，以前能发布的内容可能被新的必须修复项拦住，比如 MCP 的连接地址里带了口令（即使是 ${secret:…} 引用）。发布前可以先用 rgd check --repo 对仓库跑一遍。
+    - 共享凭据这一版只记下来。 shared: true 的密钥不会下发给别人：用到它的每个人都要自己 rgd secret set <名字> 填一遍。
+    - rgd mcp run 拒绝启动绑定 test 及以上（或级别不明）的 MCP，即使是旧版同步写下的条目。升级 rgd 之后运行一遍 rgd sync，换成按需 Skill 或单一入口。dev 和没绑定环境的 MCP 不受影响。
+    - Agent 的 AGENT.md 自带的 frontmatter 下发时被去掉，里面只对某个工具有效的设置（比如 tools、model）不会再带过去。
+    - Windows 仍是预览，和 0.1.0 一样：这一版没有 Windows 的修复，GitHub Actions 的 Windows 上还有测试失败，也没在 Windows 真机上验证过。go run ./tools/dev check 在 macOS 上和 Linux 容器里（check-linux）跑过，浏览器测试只在 macOS 上跑过；发版工作流发布前会在 GitHub Actions 的 Linux 上再跑一遍完整的 check。
+    - 0.1.0 的其他已知限制照旧：可执行文件和 checksums.txt 没有签名，单一入口在 OpenCode 上还没验证过，没有无人值守的服务端初始化，服务端有些文字只有英文。prod_target 和 envtier 只和同一批里看得到的环境比：只在网页上登记的生产环境，不会拿来检查仓库里的 Skill。
+    升级
+    - **服务端：**换程序或镜像标签再重启，启动时自动执行迁移 0019（给密钥定义加一列）。开始之前做一份备份、确认主密钥在手边。用 SQLite 时服务端在迁移前自己写一份 pre-migrate-… 快照；用 PostgreSQL 时请先自己 pg_dump。迁移后旧版程序不能再打开这个库，要退回 0.1.0 得恢复迁移前的快照。见 docs/deploy.zh-CN.md。
+    - **rgd：**重新运行安装命令（或 brew upgrade --cask rigdepot、scoop update rigdepot），然后 rgd sync。0.1.0 写下的本机清单和 MCP 记录照常读，绑定环境的字段读成没绑定。
+    - 资源仓库格式（schema: 1）和接口（/api/v1）都只有新增：新的类型、可选字段、GET /me/envmap 和几个新的错误码。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/code2rich/rigdepot/blob/HEAD/CHANGELOG.zh-CN.md#0202026-12-03
+ReleaseTime: 2026-12-03T06:19:10.0000000Z

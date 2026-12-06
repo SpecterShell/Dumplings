@@ -1,0 +1,116 @@
+#Requires -Version 7.4
+# SPDX-License-Identifier: MIT
+
+function Add-DryRunReplayHooks ($Replay, [string]$Owner) {
+  $directory = [IO.Directory]::CreateDirectory((Join-Path $Owner 'Hooks')).FullName
+  foreach ($source in "$PSScriptRoot/WorkerStarting.ps1", "$PSScriptRoot/AfterTask.ps1", "$($Replay.CasePath)/Configure.ps1") {
+    $destination = Join-Path $directory (Split-Path -Leaf $source)
+    if (Test-Path -LiteralPath $destination) { throw "Replay would replace a production hook: $destination" }
+    Copy-Item -LiteralPath $source -Destination $destination
+  }
+}
+
+function New-DryRunReplay ([string]$Root, [string]$CasePath, [string]$ReferencePath, [string]$HookOwner, [string[]]$Plugin = @()) {
+  Import-Module powershell-yaml -ErrorAction Stop
+  $repo = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../..'))
+  $built = (& "$repo/Utilities/Testing/New-DumplingsPluginStage.ps1" -Plugin (@('Task.Package') + $Plugin) -Destination "$Root/assembled").FullName
+  $replay = @{
+    Root = $Root; Repository = $repo; CasePath = $CasePath
+    Stage = Join-Path $Root 'relocated stage'; Plugins = @('Task.Package') + $Plugin
+    Reference = Join-Path $Root 'reference'
+  }
+  [IO.Directory]::Move($built, $replay.Stage)
+  Copy-Item -LiteralPath $ReferencePath -Destination $replay.Reference -Recurse
+  Add-DryRunReplayHooks $replay (Join-Path $replay.Stage "Modules/$HookOwner")
+  $replay
+}
+
+function Invoke-DryRunLayout ($Replay, [string]$Mode, [string]$Project, [hashtable]$Fixture, [string]$TaskSource) {
+  $name = $Fixture.task
+  $repo = $Replay.Repository
+  $task = [IO.Directory]::CreateDirectory((Join-Path $Project "Tasks/$name")).FullName
+  if (!$TaskSource) { $TaskSource = "$repo/Tasks/$name" }
+  Copy-Item -LiteralPath "$TaskSource/Script.ps1", "$TaskSource/Config.yaml" -Destination $task
+  $state = Join-Path $task 'State.yaml'
+  $Fixture.prior | ConvertTo-Yaml -OutFile $state
+  $initialState = (Get-FileHash -LiteralPath $state).Hash
+  $Fixture | ConvertTo-Json -Depth 30 | Set-Content -LiteralPath "$Project/fixture.json"
+  $pages = Join-Path $Replay.CasePath 'pages'
+  if (Test-Path -LiteralPath $pages -PathType Container) { Copy-Item -LiteralPath $pages -Destination $Project -Recurse }
+  $store = if ($Mode -eq 'checkout') { "$repo/Modules/Dumplings.Plugins" } else { $Replay.Stage }
+  $moduleRoot = Join-Path $store ($Mode -eq 'checkout' ? 'Plugins' : 'Modules')
+  @{
+    ReplayMode = $Mode; Dry = $true; EnableWrite = $false; EnableMessage = $false; EnableSubmit = $true
+    ReplayModuleRoot = $moduleRoot
+    SkipInstallerAnalysis = $true; WinGetOriginRepoOwner = 'offline'; LocalRepoPath = $Replay.Reference; Timeout = 90
+  } | ConvertTo-Yaml -OutFile "$Project/Preference.yaml"
+  $stores = [ordered]@{ package = $store }
+  $plugins = $Replay.Plugins
+  if ($Mode -eq 'checkout') {
+    $fixtureStore = Join-Path $Project 'Modules'
+    $owner = Join-Path $fixtureStore 'Z.Replay'
+    Add-DryRunReplayHooks $Replay $owner
+    [IO.File]::WriteAllText((Join-Path $owner 'Plugin.psd1'), "@{ Id = 'Z.Replay' }`r`n")
+    $stores.Add('fixture', $fixtureStore)
+    $plugins += 'Z.Replay'
+  } else {
+    $trap = [IO.Directory]::CreateDirectory((Join-Path $Project 'Modules/Forbidden')).FullName
+    Set-Content -LiteralPath "$trap/Index.ps1" -Value 'throw "The staged replay entered the checkout loader."'
+  }
+  $preset = & "$repo/Utilities/Testing/New-DumplingsTestPreset.ps1" -Path "$Project/Runner.yaml" -Store $stores -Plugin $plugins
+
+  $log = Join-Path $Project 'runner.log'
+  & (Join-Path $PSHOME 'pwsh.exe') -NoProfile -NonInteractive -WorkingDirectory $Project -Command {
+    param ($Runner, $Preset, $TaskName)
+    $ErrorActionPreference = 'Stop'
+    foreach ($name in 'DUMPLINGS_SECRET', 'GH_DUMPLINGS_TOKEN', 'GH_TOKEN', 'GITHUB_TOKEN', 'TG_BOT_TOKEN', 'TG_CHAT_ID', 'MT_BOT_TOKEN', 'MT_ROOM_ID', 'NO_PROXY') {
+      Remove-Item -LiteralPath "Env:$name" -ErrorAction Ignore
+    }
+    $env:HTTP_PROXY = $env:HTTPS_PROXY = $env:ALL_PROXY = 'http://127.0.0.1:1'
+    function global:Install-Module { throw 'Offline replay cannot install prerequisites.' }
+    $arguments = @{ Name = $TaskName; ThrottleLimit = 1; PassThru = $true; PresetPath = $Preset }
+    $tasks = @(& $Runner @arguments)
+    if ($tasks.Count -ne 1 -or $tasks[0].Name -cne $TaskName -or !$tasks[0].InvocationSucceeded -or $tasks[0].InvocationSkipped) {
+      throw "Core did not return one successful task for $TaskName."
+    }
+    if (Test-Path -LiteralPath $Global:DumplingsCache) { throw 'Core left its installer cache behind.' }
+  } -args "$repo/Core/Index.ps1", $preset, $name *> $log
+  $LASTEXITCODE | Should -Be 0 -Because (Get-Content -LiteralPath $log -Raw)
+  (Get-FileHash -LiteralPath $state).Hash | Should -BeExactly $initialState
+  @(Get-ChildItem -LiteralPath $task -Filter 'Log_*.yaml' -File) | Should -HaveCount 0
+  $report = Get-Content -LiteralPath "$Project/Outputs/Status/status.json" -Raw | ConvertFrom-Json
+  $report.stopReason | Should -BeExactly 'Completed'
+  $report.summary.succeeded | Should -Be 1
+  $report.tasks[0].state | Should -BeExactly 'Succeeded'
+  $report.tasks[0].name | Should -BeExactly $name
+  $report.tasks[0].error | Should -BeNullOrEmpty
+  return , ([Text.Json.Nodes.JsonNode]::Parse([IO.File]::ReadAllText("$Project/observed.json")))
+}
+
+function Invoke-DryRunParity ($Replay, [string]$CaseId, [hashtable]$Fixture) {
+  $checkout = Join-Path $Replay.Root "checkout-$CaseId"
+  $staged = Join-Path $Replay.Root "staged-$CaseId"
+  $before = Invoke-DryRunLayout $Replay checkout $checkout $Fixture
+  $after = Invoke-DryRunLayout $Replay staged $staged $Fixture
+  if (![Text.Json.Nodes.JsonNode]::DeepEquals($before, $after)) {
+    $fields = $before.AsObject().GetEnumerator() | Where-Object { ![Text.Json.Nodes.JsonNode]::DeepEquals($_.Value, $after[$_.Key]) } | ForEach-Object Key
+    throw "$CaseId observations differ: $($fields -join ', ')"
+  }
+  @{ Checkout = $checkout; Staged = $staged; Observed = $after.ToJsonString() | ConvertFrom-Json }
+}
+
+function Assert-DryRunManifestParity ($Run, [string[]]$RelativePaths = @()) {
+  foreach ($project in $Run.Checkout, $Run.Staged) {
+    $root = Join-Path $project 'Outputs/WinGet'
+    $actual = @(if (Test-Path -LiteralPath $root) {
+        Get-ChildItem -LiteralPath $root -Recurse -File |
+          ForEach-Object { [IO.Path]::GetRelativePath($root, $_.FullName).Replace('\', '/') } | Sort-Object
+      })
+    ($actual -join '|') | Should -BeExactly (($RelativePaths | Sort-Object) -join '|')
+  }
+  foreach ($file in $RelativePaths) {
+    $path = "Outputs/WinGet/$file"
+    [Linq.Enumerable]::SequenceEqual[byte]([IO.File]::ReadAllBytes((Join-Path $Run.Checkout $path)), [IO.File]::ReadAllBytes((Join-Path $Run.Staged $path))) |
+      Should -BeTrue -Because "$path must match byte for byte"
+  }
+}

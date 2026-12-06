@@ -1,0 +1,147 @@
+#Requires -Version 7.4
+# SPDX-License-Identifier: MIT
+
+[Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseDeclaredVarsMoreThanAssignments', '', Justification = 'Pester shares BeforeAll values with It blocks.')]
+param([string]$BaselineStage)
+
+Describe 'Functional task runner parity' -Tag Offline -Skip:(-not $IsWindows) {
+  BeforeAll {
+    $repo = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
+    $runner = Join-Path $repo 'Core/Index.ps1'
+    $build = Join-Path $repo 'Utilities/Testing/New-DumplingsPluginStage.ps1'
+    $fixture = Join-Path $repo 'Conformance/task-migrations/functional'
+    $missing = @('powershell-yaml', 'PowerHTML', 'Microsoft.PowerShell.ThreadJob' | Where-Object { -not (Get-Module -Name $_ -ListAvailable) })
+    if (!$missing.Count) {
+      $built = & $build -Destination (Join-Path $TestDrive 'package build') -Plugin Task.Package, Task.Simple
+      $stage = Join-Path $TestDrive 'relocated package stage'
+      [IO.Directory]::Move($built.FullName, $stage)
+    }
+    $runs = @{}
+
+    function Initialize-RunnerFixture ([string]$Root, [string]$Mode) {
+      $package = (New-Item -ItemType Directory -Path "$Root/Tasks/Offline.Package" -Force).FullName
+      $simple = (New-Item -ItemType Directory -Path "$Root/Tasks/Offline.Simple").FullName
+      Set-Content -LiteralPath "$Root/Preference.yaml" -Value @'
+Force: false
+Dry: true
+EnableWrite: false
+EnableMessage: false
+EnableSubmit: false
+Timeout: 90
+'@
+      Set-Content -LiteralPath "$package/Config.yaml" -Value @'
+Type: PackageTask
+WinGetIdentifier: Offline.Package
+CheckVersionOnly: false
+Notes: Offline runner fixture
+'@
+      Set-Content -LiteralPath "$simple/Config.yaml" -Value 'Type: SimpleTask'
+      Set-Content -LiteralPath "$package/State.yaml" -Value @'
+Version: '1.2.3'
+Installer:
+- Architecture: x64
+  InstallerUrl: https://example.invalid/previous-x64.exe
+- Architecture: arm64
+  InstallerUrl: https://example.invalid/previous-arm64.exe
+Locale: []
+'@
+      Copy-Item -LiteralPath "$fixture/Package.ps1" -Destination "$package/Script.ps1"
+      Copy-Item -LiteralPath "$fixture/Simple.ps1" -Destination "$simple/Script.ps1"
+      [IO.File]::WriteAllText("$package/owned [fixture].exe", '2.0.0:owned')
+      [IO.File]::WriteAllText("$package/borrowed [fixture].exe", '2.0.0:borrowed')
+      if ($Mode -ne 'checkout') {
+        $unexpected = (New-Item -ItemType Directory -Path "$Root/Modules/UnexpectedLegacy/Hooks" -Force).FullName
+        Set-Content -LiteralPath "$Root/Modules/UnexpectedLegacy/Index.ps1" -Value "throw 'The staged run loaded a legacy module.'"
+        Set-Content -LiteralPath "$unexpected/RunnerStarting.ps1" -Value "throw 'The staged run invoked a legacy hook.'"
+      }
+    }
+
+    function Invoke-RunnerFixture ([string]$Mode, [int]$Workers) {
+      $root = Join-Path $TestDrive "$Mode project $Workers"
+      Initialize-RunnerFixture -Root $root -Mode $Mode
+      $statePath = Join-Path $root 'Tasks/Offline.Package/State.yaml'
+      $initialHash = (Get-FileHash -LiteralPath $statePath).Hash
+      $runnerLog = Join-Path $root 'runner.log'
+      $selection = switch ($Mode) {
+        'checkout' { Join-Path $repo 'Modules/Dumplings.Plugins' }
+        'baseline' { $BaselineStage }
+        default { $stage }
+      }
+      $preset = & "$repo/Utilities/Testing/New-DumplingsTestPreset.ps1" -Path "$root/Runner.yaml" -Store @{ plugins = $selection } -Plugin Task.Package, Task.Simple
+      Push-Location -LiteralPath $root
+      try {
+        & (Join-Path $PSHOME 'pwsh.exe') -NoProfile -NonInteractive -File "$fixture/Invoke-RunnerProof.ps1" -Runner $runner -Root $root -Workers $Workers -Preset $preset *> $runnerLog
+        $exitCode = $LASTEXITCODE
+      } finally { Pop-Location }
+      if ($exitCode) { throw "$Mode/$Workers runner failed:`n$(Get-Content -LiteralPath $runnerLog -Raw)" }
+
+      (Get-FileHash -LiteralPath $statePath).Hash | Should -BeExactly $initialHash
+      @(Get-ChildItem -LiteralPath "$root/Tasks/Offline.Package" -Filter 'Log_*.yaml') | Should -HaveCount 0
+      Test-Path -LiteralPath "$root/Outputs/WinGet" | Should -BeFalse
+      Get-Content -LiteralPath $runnerLog -Raw | Should -Match 'Simple task received its context'
+      @{
+        Tasks  = Get-Content -LiteralPath "$root/result.json" -Raw | ConvertFrom-Json -AsHashtable
+        Report = Get-Content -LiteralPath "$root/Outputs/Status/status.json" -Raw | ConvertFrom-Json -AsHashtable
+      }
+    }
+
+    function Get-RunnerFixtureResult ([string]$Mode, [int]$Workers) {
+      $key = "$Mode/$Workers"
+      if (!$runs.ContainsKey($key)) { $runs[$key] = Invoke-RunnerFixture -Mode $Mode -Workers $Workers }
+      $runs[$key]
+    }
+  }
+
+  It 'returns detached results and cleans up owned resources in <Mode> with <Workers> worker(s)' -ForEach @(
+    @{ Mode = 'checkout'; Workers = 1 }
+    @{ Mode = 'checkout'; Workers = 2 }
+    @{ Mode = 'staged'; Workers = 1 }
+    @{ Mode = 'staged'; Workers = 2 }
+  ) {
+    if ($missing.Count) {
+      Set-ItResult -Skipped -Because "Offline runner prerequisites are missing: $($missing -join ', ')."
+      return
+    }
+    $run = Get-RunnerFixtureResult -Mode $Mode -Workers $Workers
+    $report = $run.Report
+    $report.stopReason | Should -BeExactly 'Completed'
+    $report.summary.total | Should -Be 2
+    $report.summary.succeeded | Should -Be 2
+    foreach ($entry in $report.tasks) { $entry.state | Should -BeExactly 'Succeeded' }
+    $packageStatus = $report.tasks | Where-Object name -CEQ 'Offline.Package'
+    $packageStatus.identifier | Should -BeExactly 'Offline.Package'
+    $packageStatus.version | Should -BeExactly '2.0.0'
+    $packageStatus.statuses | Should -Be @('Updated', 'Changed')
+
+    $package = $run.Tasks['Offline.Package']
+    $package.Type | Should -BeExactly 'PackageTask'
+    $package.LastState.Version | Should -BeExactly '1.2.3'
+    $package.CurrentState.Version | Should -BeExactly '2.0.0'
+    $package.Status | Should -Be @('Updated', 'Changed')
+    $package.CurrentState.Installer.InstallerUrl | Should -Be @('https://example.invalid/owned.exe', 'https://example.invalid/borrowed.exe')
+    $expectedHashes = foreach ($body in '2.0.0:owned', '2.0.0:borrowed') {
+      [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($body)))
+    }
+    $package.CurrentState.Installer.InstallerSha256 | Should -Be $expectedHashes
+    $package.CurrentState.Locale[0].Value | Should -BeExactly 'Offline notes'
+    $package.Logs | Should -Contain 'Offline runner fixture'
+    ($package.Logs -join "`n") | Should -Match '(?m)^Updated: 1\.2\.3 .* 2\.0\.0$'
+    $run.Tasks['Offline.Simple'].Type | Should -BeExactly 'SimpleTask'
+    if ($Mode -ne 'checkout' -or $Workers -ne 1) {
+      $references = @(@{ Mode = 'checkout'; Workers = 1 })
+      if ($Mode -eq 'staged' -and $BaselineStage) { $references += @{ Mode = 'baseline'; Workers = $Workers } }
+      foreach ($reference in $references) {
+        $baseline = Get-RunnerFixtureResult @reference
+        $expected = "$($reference.Mode)/$($reference.Workers)"
+        foreach ($field in 'summary', 'tasks') {
+          (ConvertTo-Json -InputObject $run.Report[$field] -Depth 30 -Compress) |
+            Should -BeExactly (ConvertTo-Json -InputObject $baseline.Report[$field] -Depth 30 -Compress) -Because "$Mode/$Workers report $field must match $expected"
+        }
+        [Text.Json.Nodes.JsonNode]::DeepEquals(
+          [Text.Json.Nodes.JsonNode]::Parse((ConvertTo-Json -InputObject $run.Tasks -Depth 30 -Compress)),
+          [Text.Json.Nodes.JsonNode]::Parse((ConvertTo-Json -InputObject $baseline.Tasks -Depth 30 -Compress))
+        ) | Should -BeTrue -Because "$Mode/$Workers detached task results must match $expected"
+      }
+    }
+  }
+}

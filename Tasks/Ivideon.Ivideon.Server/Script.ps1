@@ -1,0 +1,21 @@
+param($Context)
+
+$Object1 = Invoke-RestMethod -Uri 'https://updates.iv-cdn.com/bundles/bundles.json'
+
+# Installer
+$Context.CurrentState.Installer += [ordered]@{
+  Architecture  = 'x64'
+  InstallerType = 'nullsoft'
+  InstallerUrl  = $Object1.server.platforms.win64.url
+}
+
+# Version
+$Context.CurrentState.Version = [regex]::Match($Context.CurrentState.Installer[0].InstallerUrl, '(\d+(?:\.\d+)+)').Groups[1].Value
+
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+if ($TaskUpdate.NeedsMetadata) {
+  $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Context.CurrentState.Installer[0].InstallerUrl
+  # RealVersion
+  $Context.CurrentState.RealVersion = $InstallerFile | Read-ProductVersionFromNSIS
+}
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState

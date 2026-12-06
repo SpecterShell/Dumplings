@@ -1,0 +1,61 @@
+name: Worker memory profile
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  profile:
+    runs-on: windows-2025
+    timeout-minutes: 40
+    env:
+      DUMPLINGS_ASSEMBLY_CACHE: ${{ runner.temp }}\DumplingsAssemblyCache
+      DUMPLINGS_NUGET_CACHE: ${{ runner.temp }}\DumplingsNuGetCache
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: ./.github/actions/setup-powershell-modules
+        with:
+          cache-path: ${{ runner.temp }}\DumplingsPowerShellModules
+          cache-key: dumplings-pwsh-modules-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('PowerShellModules.psd1') }}
+      - name: Cache compiled C# assemblies
+        uses: actions/cache@v6
+        with:
+          path: ${{ runner.temp }}\DumplingsAssemblyCache
+          key: dumplings-asm-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Core/Assets/*.cs', 'Modules/Dumplings.Plugins/Plugins/**/Source/**/*.cs') }}
+          restore-keys: |
+            dumplings-asm-v1-${{ runner.os }}-${{ runner.arch }}-
+      - name: Cache external NuGet assemblies
+        uses: actions/cache@v6
+        with:
+          path: ${{ runner.temp }}\DumplingsNuGetCache
+          key: dumplings-nuget-v1-${{ runner.os }}-${{ hashFiles('Modules/Dumplings.Plugins/Plugins/Installer.Toolkit/Assets/NuGetPackages.psd1') }}
+          restore-keys: |
+            dumplings-nuget-v1-${{ runner.os }}-
+      - name: Measure checkout startup
+        run: |
+          $dir = New-Item -ItemType Directory -Path ./Sandbox/Evidence/hosted-profile -Force
+          [ordered]@{ Revision = $env:GITHUB_SHA; ImageVersion = $env:ImageVersion; Processors = [Environment]::ProcessorCount; VisibleMemoryKiB = (Get-CimInstance Win32_OperatingSystem).TotalVisibleMemorySize; PowerShell = $PSVersionTable.PSVersion.ToString() } | ConvertTo-Json | Set-Content "$dir/host.json"
+          ./Utilities/Testing/worker-profile/Measure-CheckoutImports.ps1 -Destination "$dir/imports" | Export-Csv "$dir/ranking.csv" -NoTypeInformation
+      - name: Run offline scheduler soak
+        run: ./Utilities/Testing/task-memory/Measure-TaskMemory.ps1 -Layout Checkout -TaskType PackageTask -TaskCount 4200 -Workers 2 -CollectAfterRun -TimeoutSeconds 1500 -OutputDirectory ./Sandbox/Evidence/hosted-profile/soak
+      - name: Retain measurements only
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: worker-memory-profile
+          if-no-files-found: warn
+          path: |
+            Sandbox/Evidence/hosted-profile/host.json
+            Sandbox/Evidence/hosted-profile/ranking.csv
+            Sandbox/Evidence/hosted-profile/imports/*.json
+            Sandbox/Evidence/hosted-profile/soak/settings.json
+            Sandbox/Evidence/hosted-profile/soak/samples.jsonl
+            Sandbox/Evidence/hosted-profile/soak/summary.json
+            Sandbox/Evidence/hosted-profile/soak/scheduler.json
+            Sandbox/Evidence/hosted-profile/soak/Outputs/performance.json

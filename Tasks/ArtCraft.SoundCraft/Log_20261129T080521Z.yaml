@@ -1,0 +1,157 @@
+Version: 0.21.0
+Installer:
+- Query:
+    Architecture: x64
+  InstallerUrl: https://github.com/storytold/soundcraft/releases/download/v0.21.0/soundcraft-0.21.0-windows-x64.msi
+- Query:
+    Architecture: arm64
+  InstallerUrl: https://github.com/storytold/soundcraft/releases/download/v0.21.0/soundcraft-0.21.0-windows-arm64.msi
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Highlights
+    - More reliable MIDI playback, including held notes after seeking and note releases at clip boundaries.
+    - Bus-send pan and mute automation, working default send preferences, and clearer playback-device status.
+    - Improved audio callback handling, with underrun and late-callback tracking and meters that return to silence when playback stops.
+    - macOS signing entitlements for third-party plugin loading in both the app and CLI.
+    - French, Spanish, and Simplified Chinese interface translations, plus a command API for the web app.
+    What's Changed
+    - Review fixes after the craft-audio switch; MIDI files from craft-midi by @dylanmtaylor in https://github.com/storytold/soundcraft/pull/1513
+    - Plugins: Alt-click returns a parameter to its default value by @dotCooCoo in https://github.com/storytold/soundcraft/pull/1081
+    - Control server: close the connection after a line that isn't a request by @oracola91 in https://github.com/storytold/soundcraft/pull/1414
+    - docs(engine): say a new mix.send starts at -144 dB (#1410) by @kahache in https://github.com/storytold/soundcraft/pull/1426
+    - test(cli): accept a connect timeout as an unreachable app (#1418) by @kahache in https://github.com/storytold/soundcraft/pull/1421
+    - Support the 1/4t grid in event.quantize by @Silvertree2010 in https://github.com/storytold/soundcraft/pull/1453
+    - vst3: Add missing scan paths by @gyatskov in https://github.com/storytold/soundcraft/pull/1450
+    - mix.volume: say what each track got and when a value was clamped by @JonRC in https://github.com/storytold/soundcraft/pull/1353
+    - Windows: include portable.txt in portable ZIP packages by @Lorie-Capella in https://github.com/storytold/soundcraft/pull/1341
+    - Dialogs: Enter presses the default button only when no button has the focus by @dotCooCoo in https://github.com/storytold/soundcraft/pull/1243
+    - Import Audio: Browse selects several files at once (#1089) by @MarekSpodBiedry in https://github.com/storytold/soundcraft/pull/1206
+    - Read send destinations only while the menu is open by @dotCooCoo in https://github.com/storytold/soundcraft/pull/1142
+    - io: check a MIDI file in full before the session changes (#911) by @ashokram-si in https://github.com/storytold/soundcraft/pull/1157
+    - io: a missing movie is offline with its checked path (#923) by @ashokram-si in https://github.com/storytold/soundcraft/pull/1156
+    - Hide the input selector on the Master strip (#1271) by @MarekSpodBiedry in https://github.com/storytold/soundcraft/pull/1356
+    - Draw the playback cursor neutral and keep red for recording by @lucasegen in https://github.com/storytold/soundcraft/pull/971
+    - Use shared H.264 and ProRes codecs in SoundCraft by @dylanmtaylor in https://github.com/storytold/soundcraft/pull/1525
+    - Give each edit mode its own colour when it is active by @lucasegen in https://github.com/storytold/soundcraft/pull/969
+    - Let the Edit window's I/O column set volume and pan by @lucasegen in https://github.com/storytold/soundcraft/pull/972
+    - Edit window: butted clips share one seam, and the clip name is a small pill by @lucasegen in https://github.com/storytold/soundcraft/pull/974
+    - Use craft-libs for SoundCraft session files by @dylanmtaylor in https://github.com/storytold/soundcraft/pull/1527
+    - CI: use the shared git-sources check by @FredApps in https://github.com/storytold/soundcraft/pull/1509
+    - Fix clip name pill text fit by @dylanmtaylor in https://github.com/storytold/soundcraft/pull/1533
+    - io: import a MIDI file with stray bytes after its last track (#1528) by @ZIDAN44 in https://github.com/storytold/soundcraft/pull/1540
+    - Use shared Base64 encoding for control responses by @dylanmtaylor in https://github.com/storytold/soundcraft/pull/1586
+    - Add Brazilian Portuguese UI localization by @johnpetersa19 in https://github.com/storytold/soundcraft/pull/1346
+    - Use shared XML escaping for MusicXML and SVG scores by @dylanmtaylor in https://github.com/storytold/soundcraft/pull/1585
+    - video: decode Motion JPEG with craft-video's shared mjpeg codec by @FredApps in https://github.com/storytold/soundcraft/pull/1589
+    - refactor(score): use shared MusicXML and SVG writers with contributor tie fixes by @dylanmtaylor in https://github.com/storytold/soundcraft/pull/1598
+    - docs: prefer craft-libs for reusable formats, codecs, protocols and UI by @dylanmtaylor in https://github.com/storytold/soundcraft/pull/1592
+    - chore(score): pin writers to merged shared revision by @dylanmtaylor in https://github.com/storytold/soundcraft/pull/1607
+    - Let a soloed VCA solo its members by @lucasegen in https://github.com/storytold/soundcraft/pull/800
+    - Plugin editor windows on Linux (VST3 and embedded CLAP, X11) by @ayozetr in https://github.com/storytold/soundcraft/pull/533
+    - Edit window: the Output fader button opens a floating Output window (#1392) by @ljkx in https://github.com/storytold/soundcraft/pull/1472
+    - Edit window: the Delete and Backspace keys clear the selection (#404) by @Silvertree2010 in https://github.com/storytold/soundcraft/pull/480
+    - Mark the selection in the ruler with a split arrow and keep the edit cursor drawn while playing by @lucasegen in https://github.com/storytold/soundcraft/pull/973
+    - Keep the crossfade when a clip of it is processed in place by @lucasegen in https://github.com/storytold/soundcraft/pull/1379
+    - Add automation points with Command-click by @MMexicann in https://github.com/storytold/soundcraft/pull/1395
+    - sonar: leave the locale catalogs out of duplication detection by @FredApps in https://github.com/storytold/soundcraft/pull/1631
+    - Add a built-in Frequency Shifter plugin by @ljkx in https://github.com/storytold/soundcraft/pull/1479
+    - fix(automation): Remote drops a connection whose reply is not its own (#894) by @kahache in https://github.com/storytold/soundcraft/pull/1538
+    - Keep locked clips whole when a range is cleared or a clip is placed over them by @ljkx in https://github.com/storytold/soundcraft/pull/1532
+    - MIDI input devices: live play-through and MIDI recording by @alexandrucaraus in https://github.com/storytold/soundcraft/pull/493
+    - Import external-WAV AAF as editable session data (pure Rust) by @vhhr7 in https://github.com/storytold/soundcraft/pull/799
+    - automation(mcp): delegate MCP framing to craft-mcp-server by @dylanmtaylor in https://github.com/storytold/soundcraft/pull/1656
+    - test(video): verify playback and seek parity on H.264, ProRes, and MJPEG routes by @dylanmtaylor in https://github.com/storytold/soundcraft/pull/1660
+    - Adopt the shared AGENTS.md (RFC-0072) by @aiongg in https://github.com/storytold/soundcraft/pull/1665
+    - Recording: a take too long for one file goes on in a new file and lands whole (#888) by @ashokram-si in https://github.com/storytold/soundcraft/pull/1205
+    - mcp: add stdio protocol transcript tests for initialize, cancel, and batch by @dylanmtaylor in https://github.com/storytold/soundcraft/pull/1673
+    - test(automation): wait until a write on the reset socket fails by @FredApps in https://github.com/storytold/soundcraft/pull/1709
+    - build: pin craft-libs to main 33be356 (craft-libs#778) by @FredApps in https://github.com/storytold/soundcraft/pull/1712
+    - interchange: frame AAF property streams through craft-aaf (craft-libs#778) by @FredApps in https://github.com/storytold/soundcraft/pull/1713
+    - fix(interchange): a rooted AAF locator is a full path on Windows too by @kahache in https://github.com/storytold/soundcraft/pull/1658
+    - ci(release): forward ARTCRAFT_SERVICES_DISPATCH_TOKEN to release workflow by @dylanmtaylor in https://github.com/storytold/soundcraft/pull/1721
+    - ci(release): publish scheduled nightly prereleases by @dylanmtaylor in https://github.com/storytold/soundcraft/pull/1725
+    - revert: restore scheduled release.yml dry-run on main by @dylanmtaylor in https://github.com/storytold/soundcraft/pull/1726
+    - build: pin craft-libs for shared AAF descriptors by @dylanmtaylor in https://github.com/storytold/soundcraft/pull/1722
+    - interchange: read AAF WAVE and PCM descriptors through craft-aaf (craft-libs#778) by @FredApps in https://github.com/storytold/soundcraft/pull/1733
+    - packaging(linux): support co-installable nightly packages by @dylanmtaylor in https://github.com/storytold/soundcraft/pull/1740
+    - Use the shared nightly launcher template by @skylartaylor in https://github.com/storytold/soundcraft/pull/1787
+    - Switch on supervised nightlies on the nightly-signer branch by @skylartaylor in https://github.com/storytold/soundcraft/pull/1800
+    - SoundCraft: move to craft-libs next (minimal port) by @aiongg in https://github.com/storytold/soundcraft/pull/1738
+    - Nightly: stop blocking a refused launch on macOS by @skylartaylor in https://github.com/storytold/soundcraft/pull/1803
+    - Reject invalid target playlist indexes before changing tracks by @MMexicann in https://github.com/storytold/soundcraft/pull/1692
+    - mix: a plugin failed twice stays failed — one reset retry per slot (#919) by @istefp in https://github.com/storytold/soundcraft/pull/1682
+    - clip: allow up to 1000 loops in Clip Looping by @gmrmad1 in https://github.com/storytold/soundcraft/pull/1578
+    - io: refuse a non-audio target track for audio import by @gmrmad1 in https://github.com/storytold/soundcraft/pull/1579
+    - markers: reject an unknown marker kind in markers.add by @gmrmad1 in https://github.com/storytold/soundcraft/pull/1581
+    - test(clap): make descriptor readiness portable to FreeBSD by @skylartaylor in https://github.com/storytold/soundcraft/pull/1795
+    - ci: notify artcraft-services on release state changes by @dylanmtaylor in https://github.com/storytold/soundcraft/pull/1854
+    - Parity report: headless column (RFC-0052) by @FredApps in https://github.com/storytold/soundcraft/pull/1871
+    - soundcraft-cli: --version on every subcommand (RFC-0018) by @FredApps in https://github.com/storytold/soundcraft/pull/1851
+    - Route CLI scroll and zoom to the UI handlers by @MMexicann in https://github.com/storytold/soundcraft/pull/1698
+    - fix(cli): accept UTF-8 BOM in script files by @MMexicann in https://github.com/storytold/soundcraft/pull/1696
+    - fix(cli): preserve existing conversion part files by @MMexicann in https://github.com/storytold/soundcraft/pull/1691
+    - docs: align SoundCraft downloads with published packages by @MMexicann in https://github.com/storytold/soundcraft/pull/1697
+    - docs: clarify video list availability and playback status by @MMexicann in https://github.com/storytold/soundcraft/pull/1693
+    - The Strip Silence button is its own localized string by @midasmatterhorn in https://github.com/storytold/soundcraft/pull/1695
+    - i18n: give the file path field its own label by @MMexicann in https://github.com/storytold/soundcraft/pull/1688
+    - fix(engine): clippy and the movie relink test pass on Windows (#1535) by @kahache in https://github.com/storytold/soundcraft/pull/1536
+    - fix(ui): ui.set keeps at most ten recent sessions (#924) by @kahache in https://github.com/storytold/soundcraft/pull/1537
+    - Pro Tools' Shift keys for Bypass Inserts and Mute Sends by @grovebit in https://github.com/storytold/soundcraft/pull/214
+    - mix.pan: a stereo track says which channel it pans by @JonRC in https://github.com/storytold/soundcraft/pull/1352
+    - Scale the To File Boundaries and To Fill Selection trims by clip stretch by @lucasegen in https://github.com/storytold/soundcraft/pull/1732
+    - fix(ui): punching out keeps playback running (#1265) by @rixpsed in https://github.com/storytold/soundcraft/pull/1591
+    - Tests: step bounce tests until the bounce ends, not until max_steps by @kahache in https://github.com/storytold/soundcraft/pull/1728
+    - log: escape control characters in log messages by @dylanmtaylor in https://github.com/storytold/soundcraft/pull/1335
+    - AudioSuite: process each listed clip once, within a total budget by @dylanmtaylor in https://github.com/storytold/soundcraft/pull/1310
+    - ASIO: close the old device before Apply or Reconnect opens the new one by @mtlcl410 in https://github.com/storytold/soundcraft/pull/1872
+    - "no input" records and monitors nothing; new audio tracks get In 1 / In 1-2 by @mtlcl410 in https://github.com/storytold/soundcraft/pull/1853
+    - fix(playback): say when the device does not run at the chosen buffer size by @mtlcl410 in https://github.com/storytold/soundcraft/pull/1762
+    - Shift+/ works from the keyboard: Shift chords match the key's position by @mtlcl410 in https://github.com/storytold/soundcraft/pull/1827
+    - Record a MIDI key held into the punch-in from the punch-in by @mtlcl410 in https://github.com/storytold/soundcraft/pull/1845
+    - packaging: private certificate folder, bounded Flatpak tarball by @dylanmtaylor in https://github.com/storytold/soundcraft/pull/1317
+    - feat(ui): make Preferences › Mixing › Sends Default to work (#1423) by @kahache in https://github.com/storytold/soundcraft/pull/1428
+    - Edit window: Delete clears when the MIDI Editor is open behind another tab by @Hamza0101 in https://github.com/storytold/soundcraft/pull/1629
+    - fix(ui): show the current device choice in the Playback Engine after a command changes it by @mtlcl410 in https://github.com/storytold/soundcraft/pull/1750
+    - Meters fall to silence when the audio device stops calling back by @mtlcl410 in https://github.com/storytold/soundcraft/pull/1826
+    - Automation roots: compare canonical components exactly by @dylanmtaylor in https://github.com/storytold/soundcraft/pull/1348
+    - Roll out nightly signing pin, macOS docs layout, and profile reopen fix by @dylanmtaylor in https://github.com/storytold/soundcraft/pull/1881
+    - Fail the build without panic! when SOUNDCRAFT_REQUIRE_WINRES is set by @FredApps in https://github.com/storytold/soundcraft/pull/1884
+    - ci(nightly): enable all signed Linux package formats by @dylanmtaylor in https://github.com/storytold/soundcraft/pull/1885
+    - ci: pin storytold/craft-common-actions to @main universally by @dylanmtaylor in https://github.com/storytold/soundcraft/pull/1886
+    - Add French and Spanish UI localization by @devfrp in https://github.com/storytold/soundcraft/pull/143
+    - soundcraft-web: window.soundcraft, the page command API from craft-web-api by @helenkwok in https://github.com/storytold/soundcraft/pull/1468
+    - Playback: strips render on the audio thread itself; count underruns and late callbacks by @forwardaudio in https://github.com/storytold/soundcraft/pull/1074
+    - Read bus-send pan and mute automation by @ProdByBuddha in https://github.com/storytold/soundcraft/pull/543
+    - macOS: plugin-loading entitlements for the signed app and CLI (combines #395 and #1119) by @FredApps in https://github.com/storytold/soundcraft/pull/1888
+    - Localization: Simplified Chinese catalogs on the shared localization module by @wayward-L in https://github.com/storytold/soundcraft/pull/783
+    - Release MIDI notes whose note-off lands on the clip end by @royale1223 in https://github.com/storytold/soundcraft/pull/1562
+    - Chase held MIDI notes after a seek by @royale1223 in https://github.com/storytold/soundcraft/pull/1563
+    - ci(nightly): omit arch format while fixing Arch side-by-side fixture by @dylanmtaylor in https://github.com/storytold/soundcraft/pull/1903
+    - fix(packaging): exclude embedded nightly icon from staged hicolor tree and re-enable arch by @dylanmtaylor in https://github.com/storytold/soundcraft/pull/1904
+    - fix(packaging): resize soundcraft-nightly.png to 256x256 for Flatpak export by @dylanmtaylor in https://github.com/storytold/soundcraft/pull/1905
+    - fix(nightly): enable Linux package_formats (including Flatpak) in signing policy by @dylanmtaylor in https://github.com/storytold/soundcraft/pull/1906
+    - fix(sonar): resolve 7 open SonarCloud new-code issues by @dylanmtaylor in https://github.com/storytold/soundcraft/pull/1907
+    - fix(web-tests): constrain page-api.mjs site folder root to cwd or tmpdir by @dylanmtaylor in https://github.com/storytold/soundcraft/pull/1908
+    - chore(sonar): classify apps/soundcraft-web/tests/** as test code by @dylanmtaylor in https://github.com/storytold/soundcraft/pull/1913
+    - ci: use the standard macOS runner for releases by @FredApps in https://github.com/storytold/soundcraft/pull/1915
+    - Release: SoundCraft v0.21.0 by @FredApps in https://github.com/storytold/soundcraft/pull/1914
+    New Contributors
+    - @kahache made their first contribution in https://github.com/storytold/soundcraft/pull/1426
+    - @gyatskov made their first contribution in https://github.com/storytold/soundcraft/pull/1450
+    - @Lorie-Capella made their first contribution in https://github.com/storytold/soundcraft/pull/1341
+    - @ashokram-si made their first contribution in https://github.com/storytold/soundcraft/pull/1157
+    - @johnpetersa19 made their first contribution in https://github.com/storytold/soundcraft/pull/1346
+    - @alexandrucaraus made their first contribution in https://github.com/storytold/soundcraft/pull/493
+    - @vhhr7 made their first contribution in https://github.com/storytold/soundcraft/pull/799
+    - @gmrmad1 made their first contribution in https://github.com/storytold/soundcraft/pull/1578
+    - @mtlcl410 made their first contribution in https://github.com/storytold/soundcraft/pull/1872
+    - @devfrp made their first contribution in https://github.com/storytold/soundcraft/pull/143
+    - @helenkwok made their first contribution in https://github.com/storytold/soundcraft/pull/1468
+    - @royale1223 made their first contribution in https://github.com/storytold/soundcraft/pull/1562
+    Full Changelog: https://github.com/storytold/soundcraft/compare/v0.20.1...v0.21.0
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/storytold/soundcraft/releases/tag/v0.21.0
+ReleaseTime: 2026-11-29T07:39:09.0000000Z

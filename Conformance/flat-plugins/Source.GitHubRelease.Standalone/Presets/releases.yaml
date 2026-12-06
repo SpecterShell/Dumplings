@@ -1,0 +1,12 @@
+- id: environment
+  name: Credentials.Token
+  config:
+    Backend: Environment
+    EnvironmentVariable: DUMPLINGS_RELEASE_TOKEN
+- id: http
+  name: Network.GitHubReleaseHttp
+- id: releases
+  name: Source.GitHubRelease.Standalone
+  bind:
+    credential.token: environment
+    github.release-http: http

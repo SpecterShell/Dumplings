@@ -1,0 +1,61 @@
+Version: 0.2.14
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/the-snowpear/omp-studio/releases/download/v0.2.14/OMP-Studio-Setup-0.2.14-windows-x64.exe
+- Architecture: arm64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/the-snowpear/omp-studio/releases/download/v0.2.14/OMP-Studio-Setup-0.2.14-windows-arm64.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    本版重新整理模型配置、诊断与维护界面，改善窄窗口布局和桌面启动过程，并修复 Plan 执行后 Worktree 弹窗无法继续的问题。
+    按用途配置模型
+    - 新建供应商可从对话、生图、语音合成、转写或 OpenRouter 视频入口开始，按「连接 → 模型 → 测试并保存」完成配置。
+    - 同一供应商可以包含不同用途的模型；每个模型可设置自己的协议和地址，界面展示请求路径、缺失配置和获取模型的禁用原因。
+    - 模型列表增加用途筛选与标记，点击供应商卡片标题即可展开；预设和角色配置同步整理，保留高级参数与 YAML 入口。
+
+    诊断、维护与小窗口
+    - 诊断中心分为「运行环境」和「会话与维护」，集中查看连接、Runtime、进程内存与维护状态。
+    - 会话导出、连接检查、清理预览和存储压缩采用更清楚的分区；更新面板突出版本、下载与重启进度。
+    - 模型、设置、能力、媒体、评测及其他二级页面适配窄窗口，工具栏和表单按可用宽度排列。
+
+    窄窗口效果
+
+    以上均为本版本实际界面，使用内置 QA 演示数据；未调用付费模型，也未执行用户数据清理。
+    修复与改进
+    - Worktree 启动选择：修复 Plan 审批或清理上下文改变供应商会话身份后，点击「创建并进入」或「留在当前工作区」报错 Worktree session changed、弹窗无法继续的问题。#91
+    - 启动体验：窗口与 Host 并行准备，延后完整 GPU 探测，复用 Runtime 校验及 Windows SID 查询；仅桌面使用时采用内嵌共享 Host，并加入启动过渡画面。具体耗时取决于机器与配置，本版不承诺固定提速比例。
+    - 关闭与重连：修复 Host 关闭竞态和过期释放错误；远端凭据流程复用 Runtime 安装服务。
+    - 无限画布：修复节点拖动出现阶梯跳动的问题。
+    - 内置 Runtime 为 19.2.1-studio.17；本版保留现有工作区与会话格式。
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    OMP Studio 0.2.14 reorganizes model configuration, diagnostics and maintenance, improves narrow-window layouts and desktop startup, and fixes the Worktree choice getting stuck after Plan approval.
+    Configure models by purpose
+    - Start a provider for chat, images, speech synthesis, transcription or OpenRouter video, then follow connection, models, and test/save steps.
+    - Mix model purposes within one provider. Individual models can use their own protocol and address; request paths, missing settings and model-discovery requirements are shown in context.
+    - Filter models by purpose, expand a provider by clicking its heading, and use the revised presets and role configuration with advanced parameters and YAML still available.
+
+    Diagnostics and maintenance
+    - Runtime environment and session maintenance have separate views, with clearer connection, Runtime, process-memory and maintenance status.
+    - Session export, connection checks, cleanup previews and storage compression are grouped by task. The update panel highlights version, download and restart progress.
+    - Secondary pages, including models, settings, capabilities, media and evaluation, adapt their toolbars and forms to narrower windows.
+
+    Screenshots show this version's UI with built-in QA demonstration data. No paid model calls or user-data cleanup were performed.
+    Fixes and startup improvements
+    - Fix Worktree session changed blocking both Create and enter and Stay in current workspace after Plan approval or context clearing changes the provider session identity. #91
+    - Prepare the window and Host concurrently, defer full GPU probing, reuse Runtime verification and Windows SID lookup, use an embedded shared Host for desktop-only profiles, and add a startup transition. Actual startup time depends on the machine and configuration.
+    - Fix Host shutdown races and stale release errors; reuse the Runtime installer for remote credential flows.
+    - Fix stepped node movement when dragging on the infinite canvas.
+    - Bundled Runtime: 19.2.1-studio.17.
+    Use the installer links above, or check Settings → Updates & Maintenance. Linux x64 requires AVX2 and glibc 2.39+. macOS packages use ad hoc signing. Standalone Web/SSH archives for all six platforms are linked above.
+    Scope
+    This release improves provider setup but does not claim complete CC Switch import/synchronization support (#41). The previously reported startup failure in #29 has not been reproduced and is not claimed fixed. No paid-model execution or physical macOS, Linux or Windows ARM64 installation was performed during local review; platform artifacts remain subject to workflow architecture, permission, smoke and signature checks.
+    完整变更 / Full diff · Changelog · 验证记录 / Verification
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/the-snowpear/omp-studio/releases/tag/v0.2.14
+ReleaseTime: 2026-12-03T17:36:29.0000000Z

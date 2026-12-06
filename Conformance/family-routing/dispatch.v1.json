@@ -1,0 +1,200 @@
+{
+  "contractVersion": 1,
+  "authority": "approved-contract",
+  "registrations": {
+    "outer": {
+      "capabilities": [
+        "probe",
+        "inspect"
+      ],
+      "probes": {
+        "wrapped": {
+          "applicability": "match",
+          "role": "outer",
+          "layoutToken": "catalog"
+        },
+        "unsupported-generation": {
+          "applicability": "match",
+          "role": "outer"
+        },
+        "unrelated": {
+          "applicability": "mismatch"
+        },
+        "unreadable": {
+          "applicability": "indeterminate"
+        }
+      },
+      "inspections": {
+        "wrapped": {
+          "requiresLayoutToken": "catalog",
+          "selectedChild": "child"
+        },
+        "unsupported-generation": {
+          "metadataComplete": false,
+          "unresolvedFields": [
+            "ProductCode"
+          ]
+        }
+      }
+    },
+    "embedded": {
+      "capabilities": [
+        "probe",
+        "inspect"
+      ],
+      "probes": {
+        "wrapped": {
+          "applicability": "match",
+          "role": "nested"
+        },
+        "child": {
+          "applicability": "match",
+          "role": "outer"
+        }
+      }
+    },
+    "peer": {
+      "capabilities": [
+        "probe"
+      ],
+      "probes": {
+        "wrapped": {
+          "applicability": "match",
+          "role": "outer",
+          "evidenceStrength": "same-as-outer"
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "named-only",
+      "loadOrders": [
+        [
+          "embedded",
+          "outer"
+        ],
+        [
+          "outer",
+          "embedded"
+        ]
+      ],
+      "request": {
+        "operation": "inspect",
+        "family": "outer",
+        "artifact": "unsupported-generation"
+      },
+      "expected": {
+        "outerFamily": "outer",
+        "applicability": "match",
+        "metadataComplete": false,
+        "unresolvedFields": [
+          "ProductCode"
+        ],
+        "unrelatedCalls": 0
+      }
+    },
+    {
+      "id": "wrong-declared-type",
+      "loadOrders": [
+        [
+          "outer",
+          "embedded"
+        ]
+      ],
+      "request": {
+        "operation": "inspect",
+        "family": "outer",
+        "artifact": "unrelated"
+      },
+      "expected": {
+        "applicability": "mismatch",
+        "inspectCalls": 0,
+        "unrelatedCalls": 0
+      }
+    },
+    {
+      "id": "inconclusive-declared-type",
+      "loadOrders": [
+        [
+          "outer",
+          "embedded"
+        ]
+      ],
+      "request": {
+        "operation": "inspect",
+        "family": "outer",
+        "artifact": "unreadable"
+      },
+      "expected": {
+        "applicability": "indeterminate",
+        "unrelatedCalls": 0
+      }
+    },
+    {
+      "id": "outer-and-child",
+      "loadOrders": [
+        [
+          "outer",
+          "embedded"
+        ],
+        [
+          "embedded",
+          "outer"
+        ]
+      ],
+      "request": {
+        "operation": "inspect",
+        "artifact": "wrapped"
+      },
+      "expected": {
+        "outerFamily": "outer",
+        "nestedFamily": "embedded",
+        "selectedChild": "child",
+        "outerLayoutDecodes": 1
+      }
+    },
+    {
+      "id": "equally-supported-outer-families",
+      "loadOrders": [
+        [
+          "outer",
+          "peer"
+        ],
+        [
+          "peer",
+          "outer"
+        ]
+      ],
+      "request": {
+        "operation": "detect",
+        "artifact": "wrapped"
+      },
+      "expected": {
+        "outerFamily": null,
+        "diagnosticKind": "Ambiguous",
+        "candidateSet": [
+          "outer",
+          "peer"
+        ]
+      }
+    },
+    {
+      "id": "probe-only-family",
+      "loadOrders": [
+        [
+          "peer"
+        ]
+      ],
+      "request": {
+        "operation": "expand",
+        "family": "peer",
+        "artifact": "wrapped"
+      },
+      "expected": {
+        "diagnosticKind": "Unsupported",
+        "outputFiles": []
+      }
+    }
+  ]
+}

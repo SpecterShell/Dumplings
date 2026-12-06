@@ -1,0 +1,31 @@
+Version: 0.23.1
+Installer:
+- Query:
+    Architecture: x64
+  InstallerUrl: https://github.com/storytold/pdfcraft/releases/download/v0.23.1/pdfcraft-0.23.1-windows-x64.msi
+- Query:
+    Architecture: arm64
+  InstallerUrl: https://github.com/storytold/pdfcraft/releases/download/v0.23.1/pdfcraft-0.23.1-windows-arm64.msi
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    PdfCraft 0.23.1 updates the Windows installer, restores floating page scrollbars and fixes edits that could disappear when you clicked away.
+    Windows installation and startup
+    - The x64 and Arm64 installers remove the PowerShell action that triggered Microsoft Defender alerts while refreshing PDF file associations. Upgrading from 0.23.0 can still run the old installer's cached uninstall action. If PdfCraft is missing from Explorer’s Open with list after installation, signing out and back in refreshes it. Installer fix
+    - Older GPUs that expose only OpenGL now use the native OpenGL renderer. On Windows 10, that renderer uses the system title bar to align clicks with the controls on screen. The startup log records progress through the first frame. Confirmation on the two machines that reported a startup freeze is still pending. Windows startup guide
+    - Restored windows keep their caption buttons on screen, and menus and dialogs open on the correct display across staggered or portrait monitors. Drag the empty part of the document tab strip to move the window, or double-click it to maximize.
+    Viewing and printing
+    - Floating scrollbars leave more room for the page. Zoom keeps the page anchored, fit-to-width preserves its left margin, and the scrollbar moves between pages or spreads when continuous scrolling is off. Text stays sharper at fractional display scales.
+    - Gradient patterns appear in the correct position, and Organize Pages updates thumbnails after rotation. The Print dialog keeps the whole page preview visible beside the settings, including in narrow windows with longer translated labels.
+    - The All tools panel fits its labels and remembers manual resizing. The toolbar’s gear works while docked, and top and bottom toolbars fit their wrapped controls.
+    Editing and preferences
+    - Clicking a blank part of the page commits the paragraph you were editing so the change survives saving. Add Text can use document, installed or loaded fonts. With a suitable font, Bengali text keeps its joined forms and combining marks when saved.
+    - Drawn signatures and initials retain their orientation and proportions on rotated pages. PdfCraft repairs matching signatures imported by 0.23.0 when their original profile is available. If that profile is gone and a saved signature appears distorted, redraw it once.
+    - Choosing Custom reading colours keeps the text and background controls editable, including when their colours match a preset. Portable upgrades look for their own previous settings in PdfCraftData. Recovering Windows preferences
+    - The Wayland Flatpak can copy selected PDF text to another application and paste text or images from the desktop clipboard.
+    Full changelog
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/storytold/pdfcraft/releases/tag/v0.23.1
+ReleaseTime: 2026-12-01T05:10:08.0000000Z

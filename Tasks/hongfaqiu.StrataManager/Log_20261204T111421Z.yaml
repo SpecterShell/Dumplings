@@ -1,0 +1,16 @@
+Version: 0.2.57
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/hongfaqiu/strata-manager/releases/download/v0.2.57/Strata.Manager_0.2.57_x64-setup.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: "- Fix saving an incomplete vision section that made the picture reader fail with KeyError: 'exe' (#259): the upstream picture reader needs exe, model and mmproj in the vision section, but changing only vision parameters such as the vision GPU or thread count could save a vision section holding just those parameters, and the next start crashed, leaving config.json to be fixed by hand. The vision section is now checked before saving: if any of the three fields is missing, the message names the missing ones in Chinese and English, points to 「启用图像支持」 to complete them, and nothing is written. A configuration that was already saved in a broken state can still be opened so you can fix it yourself; the Mac engine stays pinned at 0.1.47."
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: "- 修复保存配置时写入不完整的 vision 段，导致启动读图报 KeyError: 'exe'（#259）：上游读图服务要求 vision 段同时有 exe、model、mmproj 三个字段，但之前只改视觉 GPU、线程数这类参数时，Manager 也会把只含这些参数的 vision 段存进配置，之后启动就会崩溃，只能手改 config.json。现在保存配置前会检查 vision 段：三个字段缺任何一个，都会中英文提示缺了哪几项，并引导到「启用图像支持」补全，不会写入。已经存坏的旧配置仍然可以打开，方便你自行修复；Mac 引擎仍固定 0.1.47。"
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/hongfaqiu/strata-manager/releases/tag/v0.2.57
+ReleaseTime: 2026-12-04T10:19:26.0000000Z

@@ -1,0 +1,45 @@
+Version: 0.2.4
+Installer:
+- Architecture: x64
+  InstallerType: msi
+  InstallerUrl: https://github.com/wesmar/wsa-next/releases/download/latest/WSA-Next.msi
+  InstallerSha256: 17F3A64AB565F96E1C6FB3A86618CD52E88A094A92E23D4DA1DB7B0F0C710D00
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    WSA-Next 0.2.4 ships with Android 15 release 15.0.20261205.3.
+    What changed in 0.2.4 and 15.0.20261205.3
+    - Fixed-size games fill their window again - issue #65: apps that cannot be resized (most Unity games) run in Android's size compatibility mode. Android 14 and later scale them only down to their window, so a maximized 1280x720 game stayed 1280x720 in the middle of the screen. Every WSA app window is a freeform window, and those scale such apps up again, as Microsoft's Android 13 did.
+    - ByteHook games start under the ARM64 translator - issue #67: ByteHook reads the linker's section headers from /system/bin/linker64, which is the x86_64 linker on WSA, while the translated process runs the ARM64 one. Its init failed with INITERR_SYM and games built on it, like Blue Archive, quit at start. Translated code that opens the host linker now gets the ARM64 linker, the same way the translator already gives it its own /proc/cpuinfo.
+    - Downloads on networks with broken IPv6 or HTTP/2 - issue #66: WinHTTP now falls back from IPv6 to IPv4 at once when the IPv6 route leads nowhere, and after a network error the next attempt switches between HTTP/2 and HTTP/1.1. Some proxies and security programs break HTTP/2, and the manifest request only timed out with WinHTTP 12002.
+    Files
+
+    | File                   | Target                              | Status | SHA-256                                                          |
+    | ---------------------- | ----------------------------------- | ------ | ---------------------------------------------------------------- |
+    | WSA-Next.msi           | Windows 11 x64 - signed installer   |        | 17F3A64AB565F96E1C6FB3A86618CD52E88A094A92E23D4DA1DB7B0F0C710D00 |
+    | WSA-Next.zip           | Windows 11 x64 - portable           |        | 257ABFBE9D80759DE36D0B8C9D7D9B46D6411A8DB21BC6178E4B308A6029E27A |
+    | WSA-Next-Windows10.msi | Windows 10 x64 - signed installer   |        | E1ED1808CD84C587EECC24C23F4312227387BBE2CDB563AA6B78433D8E1E023A |
+    | WSA-Next-Windows10.zip | Windows 10 x64 - portable           |        | 249CFA759B39D43495913AC578745F30B0A6AB63889AEB28CFF59F0D5B5E04C1 |
+    | WSA-Next-arm64.msi     | Windows 11 ARM64 - signed installer |        | FB35E4CEC8BF86714CB4712E05FB4F4884CEC9DAF4FF1540E37458F83E1E5A36 |
+    | WSA-Next-arm64.zip     | Windows 11 ARM64 - portable         |        | 0610443379EC7748F50720B6277F5540DAEBDEFB93F4613C5ED3379F7A11069F |
+
+    Note
+    The ARM64 build is a preview tested by the community on Snapdragon X devices. It pulls signed Android 15 ARM64 images from arm64-preview automatically. Feedback and logs go in discussion #24.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/wesmar/wsa-next/releases/tag/latest
+InstallerTracking:
+  SchemaVersion: 1
+  Artifacts:
+    auto:F2DD096E0E4C74E31B3246ABC6AB75F1DDE0DAB7EAAB7DAE63B6AE1563B94BD4:
+      RequestIdentity: 9E5858A6D12A09F05809974CA85DFA7F8E686692686784FA1A97257D20BCF13D
+      SourceIdentity: 30EE50609E0D68D2B8830196792D7212A6ECCB00CA3BA2A7960AE5AF0175B62C
+      VersionReaderIdentity: 062CFF72EB3C630DD5CDD2D028B6111BF538FBA80AFF4777B3AF068A5C83D863
+      ValidatorKind: Hash
+      ValidatorName: SHA256
+      AcceptedValues: []
+      Sha256: 17F3A64AB565F96E1C6FB3A86618CD52E88A094A92E23D4DA1DB7B0F0C710D00
+      Version: 0.2.4
+      RealVersion: ""
+ReleaseTime: 2026-12-05T16:22:35.0000000Z

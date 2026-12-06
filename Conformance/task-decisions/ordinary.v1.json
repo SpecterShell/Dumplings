@@ -1,0 +1,215 @@
+{
+  "contractVersion": 1,
+  "authority": "legacy-parity",
+  "task": "qyzhg.Prism",
+  "release": {
+    "tag_name": "v2.0",
+    "published_at": "2026-01-15T12:00:00Z",
+    "body": "",
+    "html_url": "https://release.test/prism/v2",
+    "assets": [
+      {
+        "name": "setup-x64.exe",
+        "browser_download_url": "https://cdn.test/setup.exe"
+      },
+      {
+        "name": "prism-x64.msi",
+        "browser_download_url": "https://cdn.test/setup.msi"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "new",
+      "last": null,
+      "expected": {
+        "status": "New",
+        "effects": [
+          "Print",
+          "Write"
+        ],
+        "enriched": true
+      }
+    },
+    {
+      "id": "unchanged",
+      "last": {
+        "version": "2.0",
+        "urls": [
+          "https://cdn.test/setup.exe",
+          "https://cdn.test/setup.msi"
+        ]
+      },
+      "expected": {
+        "status": "",
+        "effects": [],
+        "enriched": false
+      }
+    },
+    {
+      "id": "url-only-source-change",
+      "last": {
+        "version": "2.0",
+        "urls": [
+          "https://old.test/setup.exe",
+          "https://old.test/setup.msi"
+        ]
+      },
+      "expected": {
+        "status": "Changed",
+        "effects": [
+          "Print",
+          "Write",
+          "Message"
+        ],
+        "enriched": true,
+        "sourceWarnings": [
+          "[Installer #1/2] The installer source identity 'old.test' changed to 'cdn.test'",
+          "[Installer #2/2] The installer source identity 'old.test' changed to 'cdn.test'"
+        ]
+      }
+    },
+    {
+      "id": "version-only",
+      "last": {
+        "version": "1.0",
+        "urls": [
+          "https://cdn.test/setup.exe",
+          "https://cdn.test/setup.msi"
+        ]
+      },
+      "expected": {
+        "status": "Updated",
+        "effects": [
+          "Print",
+          "Write",
+          "Message",
+          "Submit"
+        ],
+        "enriched": true
+      }
+    },
+    {
+      "id": "updated-and-changed",
+      "last": {
+        "version": "1.0",
+        "urls": [
+          "https://cdn.test/v1.exe",
+          "https://cdn.test/setup.msi"
+        ]
+      },
+      "expected": {
+        "status": "Updated|Changed",
+        "effects": [
+          "Print",
+          "Write",
+          "Message",
+          "Submit"
+        ],
+        "enriched": true
+      }
+    },
+    {
+      "id": "forced",
+      "force": true,
+      "last": {
+        "version": "2.0",
+        "urls": [
+          "https://cdn.test/setup.exe",
+          "https://cdn.test/setup.msi"
+        ]
+      },
+      "expected": {
+        "status": "Changed|Updated",
+        "effects": [
+          "Print",
+          "Write",
+          "Message",
+          "Submit"
+        ],
+        "enriched": true
+      }
+    },
+    {
+      "id": "forced-first-observation",
+      "force": true,
+      "last": null,
+      "expected": {
+        "status": "New|Changed|Updated",
+        "effects": [
+          "Print",
+          "Write",
+          "Message",
+          "Submit"
+        ],
+        "enriched": true
+      }
+    },
+    {
+      "id": "rollback-with-url-change",
+      "last": {
+        "version": "3.0",
+        "urls": [
+          "https://cdn.test/v3.exe",
+          "https://cdn.test/setup.msi"
+        ]
+      },
+      "expected": {
+        "status": "Rollbacked",
+        "effects": [],
+        "enriched": false
+      }
+    },
+    {
+      "id": "check-version-only",
+      "checkVersionOnly": true,
+      "last": {
+        "version": "2.0",
+        "urls": [
+          "https://old.test/setup.exe"
+        ]
+      },
+      "expected": {
+        "status": "",
+        "effects": [],
+        "enriched": false
+      }
+    }
+  ],
+  "validation": [
+    {
+      "id": "missing-version",
+      "candidate": {},
+      "errorMessage": "The current state does not contain Version"
+    },
+    {
+      "id": "blank-version",
+      "candidate": {
+        "Version": " "
+      },
+      "errorMessage": "The current state has an empty Version"
+    },
+    {
+      "id": "missing-url",
+      "candidate": {
+        "Version": "2.0",
+        "Installer": [
+          {}
+        ]
+      },
+      "errorMessage": "One of the installer entries in the current state does not contain InstallerUrl"
+    },
+    {
+      "id": "blank-url",
+      "candidate": {
+        "Version": "2.0",
+        "Installer": [
+          {
+            "InstallerUrl": ""
+          }
+        ]
+      },
+      "errorMessage": "One of the installer entries in the current state has an empty InstallerUrl"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+param($Context)
+
+$Object1 = Use-PlaywrightPage -Stealth -Headless {
+  param($Page)
+  $null = Open-PlaywrightPage -Page $Page -Uri 'https://service.prowise.com/hc/en-gb/articles/4403331598225-Touch-Service-Tool-with-NFC'
+  Read-PlaywrightPageContent -Page $Page
+} | Get-EmbeddedLinks
+
+# Installer
+$Context.CurrentState.Installer += [ordered]@{
+  InstallerUrl = $Object1.Where({ try { $_.href.EndsWith('.exe') } catch {} }, 'First')[0].href
+}
+
+$DirectETagUpdate = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
+  Validator     = 'ETag'
+  LegacyState   = @{ ValidatorField = 'ETag' }
+  ReadVersion   = { param($InstallerFile) $InstallerFile | Read-ProductVersionFromNSIS }
+  AllowRollback = $true
+}
+Complete-DumplingsTaskUpdate -Context $Context -Update $DirectETagUpdate

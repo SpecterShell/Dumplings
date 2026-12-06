@@ -1,0 +1,43 @@
+param($Context)
+
+$Object1 = Invoke-RestMethod -Uri 'https://omnitruck.chef.io/stable/chef-workstation/metadata/?p=windows&pv=10.0.22000&v=latest&m=x86_64&prerelease=false&nightlies=false' -Headers @{
+  Accept = 'application/json'
+}
+
+# Installer
+$Context.CurrentState.Installer += [ordered]@{
+  InstallerUrl = $Object1.url
+}
+
+# Version
+$Context.CurrentState.Version = [regex]::Match($Object1.url, '(\d+(?:\.\d+)+-\d+)').Groups[1].Value.Replace('-', '.')
+
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+if ($TaskUpdate.NeedsMetadata) {
+  try {
+    $Object2 = Invoke-WebRequest -Uri 'https://docs.chef.io/release_notes/workstation/' | ConvertFrom-Html
+
+    $ReleaseNotesTitleNode = $Object2.SelectSingleNode("//h2[contains(., '$($Context.CurrentState.Version.Split('.')[0..2] -join '.')')]")
+    if ($ReleaseNotesTitleNode) {
+      $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and $Node.Name -ne 'h2'; $Node = $Node.NextSibling) {
+        if ($Node.InnerText -match 'Release date: ([a-zA-Z]+\W+\d{1,2}\W+20\d{2})') {
+          # ReleaseTime
+          $Context.CurrentState.ReleaseTime = $Matches[1] | Get-Date -Format 'yyyy-MM-dd'
+        } else {
+          $Node
+        }
+      }
+      # ReleaseNotes (en-US)
+      $Context.CurrentState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotes'
+        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+      }
+    } else {
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+    }
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
+  }
+}
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState

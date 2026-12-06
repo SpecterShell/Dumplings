@@ -1,0 +1,51 @@
+param($Context)
+
+$Releases = (Invoke-GitHubApi -Uri "https://api.github.com/repos/brave/brave-browser/releases").Where({ $_.name.StartsWith('Beta') })
+
+# The latest release may not contain all the installers. Iterate through the releases to find the latest one with all installers.
+foreach ($Object1 in $Releases) {
+  try {
+    # Version
+    $Context.CurrentState.Version = "$([regex]::Match($Object1.name, 'Chromium (\d+)').Groups[1].Value).$([regex]::Match($Object1.name, 'v(\d+(?:\.\d+)+)').Groups[1].Value)"
+
+    # Installer
+    $Context.CurrentState.Installer = @(
+      [ordered]@{
+        Architecture = 'x86'
+        Scope        = 'user'
+        InstallerUrl = $Object1.assets.Where({ $_.name -match 'BraveBrowserStandalone' -and $_.name.EndsWith('Setup32.exe') -and $_.name -match 'Silent' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
+      }
+      [ordered]@{
+        Architecture = 'x86'
+        Scope        = 'machine'
+        InstallerUrl = $Object1.assets.Where({ $_.name -match 'BraveBrowserStandalone' -and $_.name.EndsWith('Setup32.exe') -and $_.name -notmatch 'Silent' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
+      }
+      [ordered]@{
+        Architecture = 'x64'
+        Scope        = 'user'
+        InstallerUrl = $Object1.assets.Where({ $_.name -match 'BraveBrowserStandalone' -and $_.name.EndsWith('Setup.exe') -and $_.name -match 'Silent' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
+      }
+      [ordered]@{
+        Architecture = 'x64'
+        Scope        = 'machine'
+        InstallerUrl = $Object1.assets.Where({ $_.name -match 'BraveBrowserStandalone' -and $_.name.EndsWith('Setup.exe') -and $_.name -notmatch 'Silent' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
+      }
+      [ordered]@{
+        Architecture = 'arm64'
+        Scope        = 'user'
+        InstallerUrl = $Object1.assets.Where({ $_.name -match 'BraveBrowserStandalone' -and $_.name.EndsWith('SetupArm64.exe') -and $_.name -match 'Silent' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
+      }
+      [ordered]@{
+        Architecture = 'arm64'
+        Scope        = 'machine'
+        InstallerUrl = $Object1.assets.Where({ $_.name -match 'BraveBrowserStandalone' -and $_.name.EndsWith('SetupArm64.exe') -and $_.name -notmatch 'Silent' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
+      }
+    )
+
+    # If the latest release contains all installers, break the loop and use this release.
+    break
+  } catch {}
+}
+
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState

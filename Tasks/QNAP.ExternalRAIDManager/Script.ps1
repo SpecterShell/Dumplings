@@ -1,0 +1,60 @@
+param($Context)
+
+$Object1 = $Global:DumplingsStorage.QNAPApps.docRoot.utility.application.Where({ $_.applicationName -eq 'com.qnap.raidmgr' }, 'First')[0].platform.Where({ $_.platformName -eq 'Windows' }, 'First')[0].software
+
+# Version
+$Context.CurrentState.Version = "$($Object1.version).$($Object1.buildNumber)"
+
+# Installer
+$Context.CurrentState.Installer += [ordered]@{
+  InstallerUrl = $Object1.downloadURL[0]
+}
+$Context.CurrentState.Installer += [ordered]@{
+  InstallerLocale = 'zh-CN'
+  InstallerUrl    = $Object1.downloadURL[0].Replace('//download.qnap.com/', '//download.qnap.com.cn/')
+}
+
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+if ($TaskUpdate.NeedsMetadata) {
+  try {
+    # ReleaseTime
+    $Context.CurrentState.ReleaseTime = $Object1.releaseDate | Get-Date -AsUTC
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
+  }
+
+  try {
+    $Object2 = (Invoke-RestMethod -Uri 'https://www.qnap.com/api/v1/release-notes/utility/QNAP%20External%20RAID%20Manager?locale=en').result.notes.Windows.Where({ $_.version -eq $Object1.version }, 'First')
+
+    if ($Object2) {
+      # ReleaseNotes (en-US)
+      $Context.CurrentState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotes'
+        Value  = $Object2[0].note | Format-Text
+      }
+    } else {
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+    }
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
+  }
+
+  try {
+    $Object3 = (Invoke-RestMethod -Uri 'https://www.qnap.com/api/v1/release-notes/utility/QNAP%20External%20RAID%20Manager?locale=zh-cn').result.notes.Windows.Where({ $_.version -eq $Object1.version }, 'First')
+
+    if ($Object3 -and $Object3[0].note -ne $Object2[0].note) {
+      # ReleaseNotes (zh-CN)
+      $Context.CurrentState.Locale += [ordered]@{
+        Locale = 'zh-CN'
+        Key    = 'ReleaseNotes'
+        Value  = $Object3[0].note | Format-Text
+      }
+    } else {
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($Context.CurrentState.Version)"
+    }
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
+  }
+}
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState

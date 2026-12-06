@@ -1,0 +1,113 @@
+{
+  "contractVersion": 1,
+  "documents": [
+    {
+      "PackageIdentifier": "Example.MixedTypes",
+      "PackageVersion": "1.0",
+      "PackageLocale": "fr-FR",
+      "ShortDescription": "Une collection statique.",
+      "ManifestType": "locale",
+      "ManifestVersion": "1.28.0"
+    },
+    {
+      "PackageIdentifier": "Example.MixedTypes",
+      "PackageVersion": "1.0",
+      "ProductCode": "{88D9AAF4-C37C-4F1D-A5BA-4B2CA769EEA1}",
+      "PackageFamilyName": "Example.MixedTypes_abcdefghijklm",
+      "AppsAndFeaturesEntries": [
+        {
+          "DisplayName": "Example Mixed Types",
+          "InstallerType": "wix"
+        }
+      ],
+      "NestedInstallerType": "msi",
+      "NestedInstallerFiles": [
+        {
+          "RelativeFilePath": "payload/default.msi"
+        }
+      ],
+      "InstallerSwitches": {
+        "Silent": "/qn",
+        "SilentWithProgress": "/qb",
+        "Custom": "ROOT=1"
+      },
+      "Dependencies": {
+        "PackageDependencies": [
+          {
+            "PackageIdentifier": "Example.Runtime"
+          }
+        ],
+        "WindowsLibraries": [
+          "ExampleLibrary"
+        ]
+      },
+      "Installers": [
+        {
+          "Architecture": "x64",
+          "InstallerType": "wix",
+          "InstallerUrl": "https://example.invalid/content.msi",
+          "InstallerSha256": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "Architecture": "x64",
+          "InstallerType": "msix",
+          "InstallerUrl": "https://example.invalid/content.msix",
+          "InstallerSha256": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+        },
+        {
+          "Architecture": "arm64",
+          "InstallerType": "zip",
+          "InstallerUrl": "https://example.invalid/content.zip",
+          "InstallerSha256": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+          "NestedInstallerFiles": [
+            {
+              "RelativeFilePath": "override/entry.msi"
+            }
+          ],
+          "Dependencies": {
+            "WindowsFeatures": [
+              "NetFx3"
+            ]
+          }
+        },
+        {
+          "Architecture": "x86",
+          "InstallerType": "exe",
+          "InstallerUrl": "https://example.invalid/content.exe",
+          "InstallerSha256": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+          "InstallerSwitches": {
+            "Silent": "/s",
+            "SilentWithProgress": "/s"
+          },
+          "AppsAndFeaturesEntries": [
+            {
+              "InstallerType": "msix",
+              "DisplayName": "Example AppX Identity"
+            }
+          ]
+        }
+      ],
+      "ManifestType": "installer",
+      "ManifestVersion": "1.28.0"
+    },
+    {
+      "PackageIdentifier": "Example.MixedTypes",
+      "PackageVersion": "1.0",
+      "PackageLocale": "en-US",
+      "Publisher": "Example",
+      "PackageName": "Example Mixed Types",
+      "Moniker": "example-mixed-types",
+      "License": "MIT",
+      "ShortDescription": "A static fixture with heterogeneous installers.",
+      "ManifestType": "defaultLocale",
+      "ManifestVersion": "1.28.0"
+    },
+    {
+      "PackageIdentifier": "Example.MixedTypes",
+      "PackageVersion": "1.0",
+      "DefaultLocale": "en-US",
+      "ManifestType": "version",
+      "ManifestVersion": "1.28.0"
+    }
+  ]
+}

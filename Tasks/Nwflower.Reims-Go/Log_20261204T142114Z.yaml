@@ -1,0 +1,118 @@
+Version: 0.2.13
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/Nwflower/Reims-Go/releases/download/v0.2.13/reims-go-v0.2.13-windows-amd64.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    中文 | English
+    重点更新
+    - 双向文件剪贴板。在 Windows 和 macOS 虚拟机之间复制粘贴文件与文件夹，可按虚拟机设置传输上限。已有虚拟机请在客体内重新安装 Guest Tools，升级到 v21。 #108 · #115 · #159
+    - macOS 独立应用窗口。在「插件」页启用「macOS 应用窗口」，即可从运行中的单屏虚拟机操作菜单，把前台应用打开为 Windows 无边框窗口，并在宿主和客体之间复制粘贴。 #118
+    - 挂起与恢复。修复残留文件、Windows 临时占用和长路径问题。已有有效挂起状态时，启动会提示先恢复或放弃该状态。切换到稳定运行时 6a1f03f 前，请先用原运行时恢复旧状态并正常关机。 #109 · 运行时更新
+    新增功能
+    - 支持在 Windows 与 macOS 虚拟机之间复制粘贴文件和文件夹。Windows 中剪切的文件可粘贴到 macOS，原文件和剪切状态会保留。可在插件页或虚拟机设置中调整文件同步和传输上限。已有虚拟机可更新至 Guest Tools v21，一并获得双向文件同步和最新拖放修复。 #108 — @YinLiaoCo, @staytomorrow, @yxc0915
+    - 可在设置中开启快捷键，在虚拟机窗口内切换无边框全屏。默认关闭，默认组合键为 Ctrl+Shift+F，可自行录制。 — @reiasu2, @Nwflower
+    - 支持由插件接入非 macOS 虚拟机，可在客户端查看其状态，并通过 SSH、WSL、远程桌面、Hyper-V 连接或 ADB 打开。插件契约升级为 pluginApi 1.2 和 uiApi 2.1，并公开 pkg/drivertest 契约测试套件（#74）。 — @icaruszezen, @Nwflower
+    - 启用内置的「macOS 应用窗口」插件后，可从运行中的虚拟机菜单把单屏 macOS 客体的前台应用打开为 Windows 无边框窗口，并在宿主与客体之间复制粘贴。 #118 — @yxc0915
+    - 沙箱页面插件新增四种视图位置、宿主表单与导航、虚拟机和设置访问、授权文件读写、任务进度、受控网络请求及事件订阅，并支持确认、复制、外链和私有存储。 — @Nwflower
+    - 「内核」页新增 QEMU ASLR 开关，默认关闭。启用后，虚拟机冷启动时可能恢复 Dock 图标。规则随运行时版本切换，关闭时仅移除自动添加的规则。 — @ELDment
+    - 「设置」页新增默认关闭的「Hyper-V 启动切换」选项，开启后可确认切换 Windows Hypervisor 下次启动状态以兼容独占模式的 VMware，并在「内核」页区分 Hypervisor 关闭与 BIOS 虚拟化未开启。 #122 — @Dnyo666
+    体验优化
+    - 运行时改从 reims-go/reims-vgpu 下载。REIMS_GO_RELEASES_REPO 现在只影响应用更新，运行时仓库改用 REIMS_GO_RUNTIME_RELEASES_REPO 指定。 — @Nwflower
+    问题修复
+    - 修复 macOS 剪贴板含有无法读取的格式时，无法粘贴从 Windows 复制的文件的问题。 — @YinLiaoCo
+    - 修复虚拟机交互期间的启停、挂起和截图输入竞争，清理桌面重启后遗留的 MCP 临时虚拟机，并确保 MCP 控制通道在长请求、输入结束和请求失败时正确传递响应。登录密码通过键盘输入，不再经过客体剪贴板。 — @bvzrays
+    - 文件拖放通过 WebDAV 挂载导入文件，而 Guest Tools 后台以 sh 运行。修复全新 macOS 虚拟机首次拖放时未弹出 sh「网络宗卷」授权提示导致失败的问题；若权限被拒，拖放会立即提示「文件拖放受限」并在连接卡显示开启路径。开启权限后，拖入访达窗口或照片时会自动重挂仍无法获取文件引用的陈旧挂载；其他挂载故障及文件剪贴板仍保留下载兜底。已有虚拟机需将 Guest Tools 更新至 v21。 — @YinLiaoCo
+    - Windows 文件复制到 macOS 时，挂载文件不可读会改用下载回退。诊断报告会记录客体确认写入文件剪贴板的次数。 — @yxc0915
+    - 修复 QEMU 的 Metal 精度提示误标为错误，避免这些提示增加未读错误计数。 — @yxc0915
+    - 修复放入默认共享文件夹的文件在虚拟机中不显示或同步过慢的问题，移动便携目录后共享文件夹也会使用新位置。升级后需在虚拟机内重新安装 Guest Tools。 — @reiasu2, @Nwflower
+    - 清理无法恢复的挂起残留，并在 Windows 短暂占用文件时重试封存和清理。挂起和恢复支持存放在长路径下的虚拟机。已有可恢复状态时，启动会提示先恢复或放弃该状态。 #109 — @reiasu2, @Nwflower
+    - 修复物理网卡绑定 Hyper-V 外部虚拟交换机后无法启用 Npcap 桥接的问题，自动使用关联管理虚拟网卡的地址转发宿客流量。 — @ssdsl0126
+    - 修复文件同步或 WebDAV 挂载耗时较长时，虚拟机中的 Win → ⌘ 快捷键意外打开 Windows 开始菜单的问题。 — @reiasu2
+    - 修复 MCP 创建临时 macOS 虚拟机时的名称校验错误，并开放已授权虚拟机的挂起和恢复操作。 — @Nwflower
+    - 在插件列表和设置中提示当前运行时不支持的插件设置。 — @cosimawei
+    - 修复插件设置中的已保存密钥在清空后仍显示旧掩码，以及连续修改同一设置时保存顺序错乱的问题。 — @bvzrays
+    - 修复分段选项在保存期间短暂禁用后，当前选项的高亮可能消失的问题。 — @Nwflower
+    - 从命令行启动虚拟机失败时，一并显示 Guest Tools 和网络相关的日志。 — @Nwflower
+    - 修复删除虚拟机后可能因文件句柄占用残留旧目录并在重建同名虚拟机时报错的问题。删除前先等待日志监控退出并关闭桥接通道，注销后目录仍被短暂占用时自动重试清理；同时在新建向导、命令行与克隆前提前校验目标目录是否非空，避免保留文件或残留目录拖到建机阶段才失败。删除和清理残留目录前检查其中是否有其他已注册虚拟机的数据。 — @icaruszezen, @Nwflower
+    - 修复只用名称指定虚拟机时读不到 SSH 端口等设置的问题。智能体工具此前会因此误报未启用 SSH 端口转发。 — @Nwflower
+    移除
+    - 主题清单不再支持从未生效的 sounds 字段。带交互脚本的主题可以自行播放提示音。 — @Nwflower
+    其他变更
+    - 新建 Issue 后自动提示补充信息、疑似重复和提交位置，并定期诊断代码、创建改进 Issue。 — @Nwflower
+    - PR 自动审查改用 OpenCodeReview，支持隔离的只读仓库分析、跨提交增量审查和即时 CI 状态。 — @Nwflower
+    - 提高 PR 自动审查的 token 预算，部分任务出错时仍发布已完成的审查结果。 — @Nwflower
+    - 自动审查要求说明缺陷触发条件、实际后果和代码证据，并在摘要中显示覆盖状态。 — @Nwflower
+    - 自动审查意见优先说明触发条件和实际后果，默认省略代码建议。 — @Nwflower
+    稳定版运行时 6a1f03f
+    以下是相较上一版稳定运行时 2df30ff 的更新。
+    新增功能
+    - reims-ctl 支持为已关机的虚拟机创建命名快照，并显示来宾关机、窗口关闭或异常退出等停止原因。Windows 包加入 ARM64 客机所需的 QEMU 和 reims-restore。 上游同步 #11
+    体验优化
+    - 同步 QEMU 的 WHPX 改进，降低部分 MMIO 写入、中断和 I/O 轮询开销。 QEMU #7
+    - 固定偏移绘制批次复用 Vulkan 管线和顶点绑定，减少 CPU 命令录制开销。多绘制间接提交默认关闭。 固定偏移绘制 #13 · MDI #12
+    问题修复
+    - 修复 Intel macOS 虚拟机的一类挂起保存卡死。重建 OpenCore 时保留已有虚拟机的 FileVault 鼠标和键盘配置。 挂起 #4 · FileVault #11
+    - 修复不同缩放比例显示器之间的鼠标定位，以及受支持配置下「关于本机」的处理器名称。Windows 磁盘读写失败会向客体报错，宿主盘满时特定写入可暂停并在恢复后重试。 HiDPI #9 · 处理器显示 #10 · Windows 磁盘 I/O
+    本版挂起兼容 ID 为 6a1f03f。请用创建旧挂起状态的运行时恢复并正常关机，再切换新版冷启动。首次冷启动可能下载 OpenCore 资源并重建部分图形缓存。
+    使用客户端 v0.2.12 在 Windows 11 与 RTX A5000 上验证了冷启动到桌面、同版本挂起恢复、恢复后输入和正常关机。运行时发布页附有对应源码、MSYS2 源码、调试符号和 SHA-256 校验。 运行时公告与下载
+    Highlights
+    - Bidirectional file clipboard. Copy and paste files and folders between Windows and macOS VMs, with transfer limits per VM. Reinstall Guest Tools in existing VMs to upgrade to v21. #108 · #115 · #159
+    - macOS App Windows. Enable the built-in plugin on the Plugins page. In a running single-display macOS VM, use the VM actions menu to open its foreground app in a borderless Windows window with copy and paste between host and guest. #118
+    - Suspend and resume. Handle leftover files, brief Windows file locks, and long paths. When saved state is recoverable, startup asks you to resume or discard it first. Resume with the original runtime and shut down the guest before switching to stable runtime 6a1f03f. #109 · Runtime fix
+    New Features
+    - Copy and paste files and folders between Windows and macOS VMs. Pasting files cut in Windows into macOS preserves the original files and the Windows cut state. Adjust file sync and transfer limits in the plugin or VM settings. Update Guest Tools to v21 in existing VMs for bidirectional file sync and the latest drag-and-drop fixes. #108 — @YinLiaoCo, @staytomorrow, @yxc0915
+    - Add an optional shortcut in Settings to toggle borderless full screen from the VM window. It is off by default, uses Ctrl+Shift+F, and can be customized. — @reiasu2, @Nwflower
+    - Let plugins add non-macOS VMs, with their state shown in the app and access through SSH, WSL, Remote Desktop, VMConnect, or ADB. The plugin contracts move to pluginApi 1.2 and uiApi 2.1, and the pkg/drivertest contract test suite is public (#74). — @icaruszezen, @Nwflower
+    - Enable the built-in macOS App Windows plugin to open the foreground app from a running, single-display macOS VM in a borderless Windows window, with copy and paste between host and guest. #118 — @yxc0915
+    - Add four view locations, host forms and navigation, VM and settings access, authorized file I/O, task progress, controlled HTTP requests, and event subscriptions to sandboxed plugins, alongside confirmations, clipboard copy, external links, and private storage. — @Nwflower
+    - Add an opt-in QEMU ASLR switch on the Engine page. It may restore missing Dock icons after a cold start. Rules follow the selected runtime. Turning it off removes only Reims-Go's rules. — @ELDment
+    - Add an opt-in Hyper-V boot switch in Settings to toggle Windows Hypervisor launch on next boot for exclusive-mode VMware coexistence, and distinguish hypervisor launch off from disabled BIOS virtualization on the Engine page. #122 — @Dnyo666
+    Improvements
+    - Runtimes are now downloaded from reims-go/reims-vgpu. REIMS_GO_RELEASES_REPO now only affects app updates; set the runtime repository with REIMS_GO_RUNTIME_RELEASES_REPO. — @Nwflower
+    Bug Fixes
+    - Fix pasting files copied from Windows when the macOS clipboard contains an unreadable format. — @YinLiaoCo
+    - Fix races between VM lifecycle and console operations, clean up orphaned MCP temporary VMs after desktop restarts, and preserve MCP control-channel responses during long requests, input shutdown, and request failures. Login passwords are entered as keystrokes without passing through the guest clipboard. — @bvzrays
+    - File drops transfer files over a WebDAV mount read by the Guest Tools background agent (sh). macOS now prompts for sh Network Volumes access when needed during a drop. If access is denied, drops fail immediately with a File drop limited toast and a Connection card notice showing where to enable it. After access is granted, drops into Finder windows or Photos automatically remount stale WebDAV mounts whose file references are unavailable. Other mount failures and file clipboard sync keep download fallback. Update Guest Tools to v21 in existing VMs. — @YinLiaoCo
+    - When Windows clipboard files cannot be read from the mounted share on macOS, Guest Tools uses the download fallback. Diagnostics count file clipboard writes confirmed by the guest. — @yxc0915
+    - Show QEMU Metal precision notes as informational logs so they do not increase the unread error count. — @yxc0915
+    - Fix files added to the default shared folder not appearing or syncing slowly in the VM, and use the new location after moving a portable directory. Reinstall Guest Tools in the VM after upgrading. — @reiasu2, @Nwflower
+    - Clean up orphaned suspend files and retry sealing or cleaning up state when Windows briefly holds the files open. Suspend and resume support VMs stored under long paths. Starting a VM with a recoverable state asks you to resume or discard it first. #109 — @reiasu2, @Nwflower
+    - Fix Npcap bridging when a physical adapter is bound to a Hyper-V external virtual switch by using its associated management adapter for host and guest traffic. — @ssdsl0126
+    - Fix Win → Command shortcuts opening the Windows Start menu during slow file sync or WebDAV mounting. — @reiasu2
+    - Fix name validation for temporary macOS VMs created by MCP and expose suspend and resume for authorized VMs. — @Nwflower
+    - Show which settings the active runtime does not support in the plugin list and settings dialog. — @cosimawei
+    - Fix saved plugin secrets remaining masked after being cleared and preserve save order when the same setting is edited repeatedly. — @bvzrays
+    - Keep the highlight on the current option of a segmented control after it was briefly disabled while saving. — @Nwflower
+    - Include Guest Tools and network log lines when a VM fails to start from the command line. — @Nwflower
+    - Fix deleted VMs leaving behind their directory on Windows due to transient file locks and breaking subsequent creation of a VM with the same name. Wait for the log monitor to exit and close bridge sockets before deletion, retry directory removal if the VM was already unregistered, and validate non-empty target directories upfront in the create wizard, CLI, and clone flows. Check whether another registered VM uses the directory before removing it. — @icaruszezen, @Nwflower
+    - Fixed missing settings such as the SSH port when a VM is identified by name only. Agent tools used to report that SSH port forwarding was off. — @Nwflower
+    Removals
+    - Theme manifests no longer accept the sounds field, which never took effect. Themes with an interactive script can play their own sounds. — @Nwflower
+    Chores
+    - Guide new issues with missing details, possible duplicates, and where to submit them, and regularly diagnose the code to open improvement issues. — @Nwflower
+    - Use OpenCodeReview for PR reviews with isolated read-only repository analysis, incremental commit ranges, and non-blocking CI status. — @Nwflower
+    - Raise the token budget for automated PR reviews and publish completed results when some review tasks fail. — @Nwflower
+    - Require automated review findings to include a trigger, impact, and code evidence, and report coverage in the summary. — @Nwflower
+    - Automated PR reviews lead with the trigger and impact and omit code suggestions by default. — @Nwflower
+    Stable runtime 6a1f03f
+    Changes since the previous stable runtime, 2df30ff.
+    New Features
+    - Create named snapshots for powered-off VMs in reims-ctl and see whether a VM stopped after guest shutdown, window close, or unexpected exit. The Windows package includes QEMU and reims-restore for ARM64 guests. Upstream sync #11
+    Improvements
+    - Pick up QEMU WHPX changes that reduce overhead for certain MMIO writes, interrupts, and I/O polling. QEMU #7
+    - Reuse Vulkan pipeline and vertex bindings for fixed-offset draw batches to reduce CPU recording work. Multi-draw indirect is off by default. Fixed-offset batching #13 · MDI #12
+    Bug Fixes
+    - Fix a suspend-save hang on Intel macOS VMs. Rebuilding OpenCore preserves the existing FileVault mouse and keyboard configuration. Suspend fix #4 · FileVault fix #11
+    - Fix pointer offsets between displays with different scaling and processor names in About This Mac on supported configurations. Windows disk read and write errors reach the guest, and certain writes can pause and retry when the host disk fills. HiDPI #9 · Processor display #10 · Windows disk I/O
+    The suspend compatibility ID is 6a1f03f. Resume older saved states using the runtime that created them, then shut down the guest before switching and cold-booting. The first cold boot may download OpenCore resources and rebuild some graphics caches.
+    Cold boot to the desktop, same-version suspend and resume, input after resume, and normal shutdown were verified with client v0.2.12 on Windows 11 with an RTX A5000. The runtime release includes corresponding sources, MSYS2 sources, debug symbols and SHA-256 checksums. Runtime release and downloads
+    已知限制
+    - 没有代码签名，第一次运行时 Windows SmartScreen 会拦截，需要点「更多信息」→「仍要运行」。
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Nwflower/Reims-Go/releases/tag/v0.2.13
+ReleaseTime: 2026-12-04T14:04:02.0000000Z

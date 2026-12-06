@@ -1,0 +1,21 @@
+Version: 5.1.0
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/efij/AgentDFIR/releases/download/v5.1.0/agentdfir-v5.1.0-windows-amd64.exe
+- Architecture: arm64
+  InstallerType: portable
+  InstallerUrl: https://github.com/efij/AgentDFIR/releases/download/v5.1.0/agentdfir-v5.1.0-windows-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/efij/AgentDFIR/releases/tag/v5.1.0
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Fixed
+    - Codex: a turn that ended on an error no longer looks like a clean finish (#71). An event_msg of type task_complete with a non-null error (for example unexpected status 402 Payment Required from the model gateway) now normalizes with result_status: "error" and the summary task failed: <message>, so timeline and the explorer show why the turn stopped. The message comes from error.message, a string error is kept as is, and any other shape is kept as raw JSON (trimmed to 200 characters). A null or absent error leaves the event unchanged; its absence does not mean the task succeeded. The source line reference is unchanged. The parse fingerprint changes, so cached normalized overlays are rebuilt once.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/efij/AgentDFIR/blob/HEAD/CHANGELOG.md#510--2026-11-30
+ReleaseTime: 2026-11-30T12:22:19.0000000Z

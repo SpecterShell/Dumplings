@@ -1,0 +1,60 @@
+param($Context)
+
+$Prefix = 'https://nuphos-releases.s3.amazonaws.com/desktop/'
+
+$Object1 = Invoke-RestMethod -Uri "${Prefix}latest.yml" | ConvertFrom-ElectronBuilderUpdateFeed
+
+# Version
+$Context.CurrentState.Version = $Object1.Version
+
+# Installer
+$Context.CurrentState.Installer += [ordered]@{
+  Architecture  = 'x64'
+  InstallerType = 'nullsoft'
+  InstallerUrl  = Join-Uri $Prefix $Object1.Files.Where({ $_.Url.Contains('-x64') }, 'First')[0].Url
+}
+$Context.CurrentState.Installer += [ordered]@{
+  Architecture  = 'arm64'
+  InstallerType = 'nullsoft'
+  InstallerUrl  = Join-Uri $Prefix $Object1.Files.Where({ $_.Url.Contains('-arm64') }, 'First')[0].Url
+}
+
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+if ($TaskUpdate.NeedsMetadata) {
+  try {
+    # ReleaseNotesUrl (en-US)
+    $Context.CurrentState.Locale += [ordered]@{
+      Locale = 'en-US'
+      Key    = 'ReleaseNotesUrl'
+      Value  = 'https://github.com/nuphos/nuphos/releases'
+    }
+
+    $Object2 = Invoke-GitHubApi -Uri "https://api.github.com/repos/nuphos/nuphos/releases/tags/v$($Context.CurrentState.Version)"
+
+    # ReleaseTime
+    $Context.CurrentState.ReleaseTime = $Object2.published_at.ToUniversalTime()
+
+    # ReleaseNotes (en-US)
+    if (-not [string]::IsNullOrWhiteSpace($Object2.body)) {
+      # The body ends with the installer links and the auto-generated PR list, which add nothing to the manifest and push the note past its 10,000-character limit.
+      $ReleaseNotesBody = $Object2.body -replace '(?ms)^##\s+(?:Download|What''s Changed|New Contributors)\b.*\z', ''
+      $Context.CurrentState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotes'
+        Value  = $ReleaseNotesBody | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+      }
+    } else {
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+    }
+
+    # ReleaseNotesUrl (en-US)
+    $Context.CurrentState.Locale += [ordered]@{
+      Locale = 'en-US'
+      Key    = 'ReleaseNotesUrl'
+      Value  = $Object2.html_url
+    }
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
+  }
+}
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState

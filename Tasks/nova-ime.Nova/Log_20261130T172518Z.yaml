@@ -1,0 +1,32 @@
+Version: 1.0.5.4
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/nova-ime/nova-windows/releases/download/v1.0.5.4/Nova-1.0.5.4-installer.exe
+  InstallationMetadata:
+    DefaultInstallLocation: '%ProgramFiles%\Nova\nova-1.0.5.4'
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Nova 星语 1.0.5.4（Windows）
+    新功能
+    - 改错的按键可以自己设：设置 → 选项 →「输入中改错的按键」，每个动作一个下拉框。默认：
+      - ← → 逐个字母移动光标
+      - Ctrl+← Ctrl+→ 按音节跳
+      - Tab / Shift+Tab 换焦点词
+      - [ ] 焦点词让出、并进一个字
+      两个动作不能用同一组键。
+    - 全拼也能逐个字母移动光标：在拼音中间退格、删除、补字母，整句按新的拼音重新算，光标停在改动的地方。比如 wobushi 把光标移到 i 前面退格，得到 wobusi（我不死），再补回 h 又是「我不是」。
+    - 单字组词：一个字一个字打过的词，下次可以整词打出来。比如先单独上屏「星」，紧接着上屏「鱼」，下次打 xingyu，「星鱼」排第 2 位；选过一次以后就排第 1。
+      - 中间夹了标点、回车，或者切换了窗口，就不算。
+      - 只认完整拼音，简拼不出。
+    修复
+    - 全拼纠错、模糊音被当成英文（nova-macos#22，@Ben-Daming）。
+    - 没有候选时，日志里会出现 nova_english.lua:382 的报错（#1 的日志里能看到）。这个报错和候选框不显示无关，现在不会再出现。候选框不显示的问题还在排查。
+    改动
+    - Shift+← Shift+→ 默认不再用来换焦点词。想继续用，可以在设置里把「换焦点词」改成 Shift+→ / Shift+←。
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/nova-ime/nova-windows/releases/tag/v1.0.5.4
+ReleaseTime: 2026-11-30T17:12:33.0000000Z

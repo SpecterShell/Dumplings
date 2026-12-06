@@ -1,0 +1,71 @@
+{
+  "packageIdentifier": "Example.AtomicCompaction",
+  "packageVersion": "1.0",
+  "manifestVersion": "1.28.0",
+  "installerDefaults": {
+    "InstallerType": "msi",
+    "Scope": "machine",
+    "InstallerSwitches": {
+      "Silent": "/qn",
+      "SilentWithProgress": "/qb"
+    }
+  },
+  "installers": [
+    {
+      "Architecture": "x64",
+      "InstallerType": "msi",
+      "Scope": "machine",
+      "InstallerUrl": "https://example.invalid/example-x64.msi",
+      "InstallerSha256": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "InstallerSwitches": {
+        "Silent": "/qn",
+        "SilentWithProgress": "/qb",
+        "Custom": "TARGET=One"
+      },
+      "Dependencies": {
+        "WindowsFeatures": [
+          "NetFx3"
+        ],
+        "WindowsLibraries": [
+          "ExampleLibrary"
+        ]
+      }
+    },
+    {
+      "Architecture": "arm64",
+      "InstallerType": "msi",
+      "Scope": "machine",
+      "InstallerUrl": "https://example.invalid/example-arm64.msi",
+      "InstallerSha256": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "InstallerSwitches": {
+        "Silent": "/qn",
+        "SilentWithProgress": "/qb",
+        "Custom": "TARGET=Two"
+      },
+      "Dependencies": {
+        "WindowsFeatures": [
+          "NetFx3"
+        ],
+        "PackageDependencies": [
+          {
+            "PackageIdentifier": "Example.Runtime"
+          }
+        ]
+      }
+    }
+  ],
+  "defaultLocalization": {
+    "PackageLocale": "en-US",
+    "Publisher": "Example",
+    "PackageName": "Example Atomic Compaction",
+    "License": "MIT",
+    "ShortDescription": "A static dependency and compaction fixture."
+  },
+  "localizations": [
+    {
+      "PackageLocale": "fr-FR",
+      "ShortDescription": "Un exemple statique."
+    }
+  ],
+  "sourceFormat": "MultiFile"
+}

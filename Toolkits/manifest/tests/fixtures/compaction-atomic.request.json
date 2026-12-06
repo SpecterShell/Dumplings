@@ -1,0 +1,79 @@
+{
+  "contractVersion": 1,
+  "documents": [
+    {
+      "PackageIdentifier": "Example.AtomicCompaction",
+      "PackageVersion": "1.0",
+      "InstallerType": "msi",
+      "Scope": "machine",
+      "InstallerSwitches": {
+        "Silent": "/qn",
+        "SilentWithProgress": "/qb"
+      },
+      "Installers": [
+        {
+          "Architecture": "x64",
+          "InstallerUrl": "https://example.invalid/example-x64.msi",
+          "InstallerSha256": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "InstallerSwitches": {
+            "Custom": "TARGET=One"
+          },
+          "Dependencies": {
+            "WindowsFeatures": [
+              "NetFx3"
+            ],
+            "WindowsLibraries": [
+              "ExampleLibrary"
+            ]
+          }
+        },
+        {
+          "Architecture": "arm64",
+          "InstallerUrl": "https://example.invalid/example-arm64.msi",
+          "InstallerSha256": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "InstallerSwitches": {
+            "Custom": "TARGET=Two"
+          },
+          "Dependencies": {
+            "WindowsFeatures": [
+              "NetFx3"
+            ],
+            "PackageDependencies": [
+              {
+                "PackageIdentifier": "Example.Runtime"
+              }
+            ]
+          }
+        }
+      ],
+      "ManifestType": "installer",
+      "ManifestVersion": "1.28.0"
+    },
+    {
+      "PackageIdentifier": "Example.AtomicCompaction",
+      "PackageVersion": "1.0",
+      "PackageLocale": "en-US",
+      "Publisher": "Example",
+      "PackageName": "Example Atomic Compaction",
+      "License": "MIT",
+      "ShortDescription": "A static dependency and compaction fixture.",
+      "ManifestType": "defaultLocale",
+      "ManifestVersion": "1.28.0"
+    },
+    {
+      "PackageIdentifier": "Example.AtomicCompaction",
+      "PackageVersion": "1.0",
+      "PackageLocale": "fr-FR",
+      "ShortDescription": "Un exemple statique.",
+      "ManifestType": "locale",
+      "ManifestVersion": "1.28.0"
+    },
+    {
+      "PackageIdentifier": "Example.AtomicCompaction",
+      "PackageVersion": "1.0",
+      "DefaultLocale": "en-US",
+      "ManifestType": "version",
+      "ManifestVersion": "1.28.0"
+    }
+  ]
+}

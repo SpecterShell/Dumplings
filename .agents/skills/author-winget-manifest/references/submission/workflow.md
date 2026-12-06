@@ -1,0 +1,124 @@
+# Submission workflow
+
+## Local validation
+
+Complete [offline validation](../manifest/formatting-and-validation.md#iterative-formatting-and-final-validation) on the final saved manifest set. Check the [fixed headers and file layout](../manifest/model-and-files.md#file-set). The offline result does not replace repository, catalog, security, or installer-content checks.
+
+Complete [VM validation](../../../analyze-winget-installer/references/workflows/vm-validation.md) for every distinct route before finalizing or submitting. Test the exact saved manifest through WinGet in the guest, including the default validation invocation and the family-specific switch and scope checks. Never run the unknown installer on the host.
+
+## VirusTotal preflight
+
+Run [`Test-VirusTotal.ps1`](../../scripts/Test-VirusTotal.ps1) against the exact installer the manifest points at before opening the PR. The script needs `DSH_SECRET_VT_API_KEY`, looks the SHA-256 up first, and only uploads when VirusTotal has no report yet: files up to 32 MB post to `/files`, larger files ask `/files/upload_url` for a dedicated endpoint, which the public API accepts up to 650 MB. Polling waits 20 seconds between requests so the free tier's four lookups per minute are not exceeded.
+
+```powershell
+pwsh -File .agents/skills/author-winget-manifest/scripts/Test-VirusTotal.ps1 -Path C:\Path\To\setup.exe
+pwsh -File .agents/skills/author-winget-manifest/scripts/Test-VirusTotal.ps1 -Sha256 $InstallerSha256 -NoUpload
+```
+
+Report the engine totals, for example `VirusTotal 0/68`, in the package report and in the PR body's validation section. Use `-NoUpload` when the artifact must not be shared publicly, and report that the check was hash-only. Stop the affected package immediately on any `malicious` or `suspicious` verdict or host or VM malware alert, and warn the user. A clean result from another scanner does not clear the stop. Follow [Stop on malware alerts](../../../analyze-winget-installer/references/workflows/installer-analysis.md#stop-on-malware-alerts).
+
+## Dumplings parser bypass
+
+When an existing package must retain its authored installer metadata without running Dumplings' static parser stage, use the global submission preference:
+
+```powershell
+.\Core\Index.ps1 -Name Vendor.Package -Params @('-Force', '-EnableSubmit', '-Dry', '-SkipInstallerAnalysis', '-EnableWrite', $false, '-EnableMessage', $false)
+```
+
+For one automation task, set the equivalent model-specific option in `Config.yaml`:
+
+```yaml
+SkipInstallerAnalysis: true
+```
+
+Either setting reaches the update projection's `-SkipInstallerAnalysis` switch. It skips static parsing and nested extraction while keeping hash requirements, release-date handling, formatting, and validation active. Acquisition still depends on the supplied hashes/files and acquisition policy. Dry mode can read remote metadata and write local review files. State writes and messages have separate gates, disabled explicitly in the example. Neither dry mode nor parser bypass waives authoring evidence or VM validation.
+
+## Repository and publication services
+
+The root `Preset.yaml` selects `WinGet.Repository` and `WinGet.Submission`. In the ordinary task path, `Send-WinGetManifest` uses the configured local checkout or GitHub reference and owns the pending-PR and existing-PR policies below. `Save-WinGetManifest` is a separate local authoring operation.
+
+For an explicitly configured composition, `WinGet.Repository.Local` supplies a read-only repository and `WinGet.Repository.GitHub` supplies read, write, and PR capabilities backed by its bound credential. `WinGet.Repository.ReadChain` merges version listings and reads exact versions in source order. Only configured typed absence permits fallback; authorization failures, invalid documents, or a failed pinned read are not absence.
+
+`WinGet.Publication` binds a reader, writer and, in PR mode, a PR target. It can plan a direct commit or a same-repository or fork PR. A dry invocation validates and returns the plan without remote writes, and writes local review content only when an output path is supplied. Package tasks use this route only with an explicit `publish` binding. An empty binding disables publication without falling back to legacy submission. Configure pending baselines, author blocking and version removal on the [publication instance](../../../../../Modules/Dumplings.Plugins/Plugins/WinGet.Publication/README.md#pr-policy). It does not read legacy task or preference policy keys.
+
+## Candidate comparison failures
+
+Dumplings retries the final branch comparison before creating a PR. A comparison failure emits a warning and continues submission without the empty-change and exact duplicate checks. A confirmed empty diff still stops submission, and a confirmed identical self-authored PR is preserved. Old PRs are closed only after the replacement PR is created successfully.
+
+## Packages awaiting merge
+
+If the package has no reference manifests yet, submission fails by default. The opt-in [pending-package workflow](pending-packages.md) can use a trusted open PR as the template, update that PR in place, or create a separate PR. Review its trust, permission, and concurrency rules before enabling it.
+
+For an existing package, [existing-package PR updates](existing-packages.md) provide `WinGetExistingPackageAction: UpdatePullRequest`. The selected PR may add one version and remove one older published version. The default remains `NewPullRequest`.
+
+## Concurrent automation
+
+Search current open PRs and linked package or update requests before treating a package or version as unclaimed. Account lists, title patterns, and branch names are only hints and do not prove the submitted manifests. Compare the exact identifier, version and changed files. Do not open a duplicate of a bot's submission for a changed versionless URL. In-place updates require the separate [existing-PR eligibility and trust checks](existing-packages.md); never add a bot to the trust list to bypass a conflict.
+
+## Packages that cannot pass upstream validation
+
+Stop the winget-pkgs route if the installer cannot complete unattended, including a blocking driver trust prompt. An alternate source such as [winget-extras](https://github.com/pl4nty/winget-extras) is a separate user-authorized option for non-security policy exclusions and never a validation bypass. A malware or suspicious verdict stops the affected package workflow entirely. Do not route that installer to another repository.
+
+## Common blocking issues
+
+Check for these before opening or updating a PR:
+
+- `Manifest-Validation-Error`: invalid YAML, missing required fields, wrong schema, singleton manifest, or path mismatch.
+- `Error-Hash-Mismatch`: `InstallerSha256` does not match the public `InstallerUrl`.
+- `Validation-HTTP-Error`: installer URL uses plain HTTP.
+- `Validation-Domain` or `Validation-Unapproved-URL`: URL is not clearly official or not discoverable from the publisher source.
+- `Validation-Indirect-URL`: manifest points to an avoidable redirect when a direct official URL is available.
+- `Error-Installer-Availability`: installer URL contains expired signed parameters, session-bound query values, or other dynamic data that WinGet cannot replay.
+- Unofficial mirror regression: an existing package changes from the publisher's official domain to a personal GitHub mirror, new CDN, or third-party host without publisher cross-link evidence.
+- `Validation-Unattended-Failed`: installer does not complete silently with declared type/switches.
+- `Manifest-Installer-Validation-Error`: installer type, MSIX metadata, or `AppsAndFeaturesEntries` is inconsistent.
+- `PullRequest-Error`: PR includes more than one package version or unrelated files.
+- `Binary-Validation-Error`: installer fails static scan. Verify the hash, accessibility, and reported security detection. A blocking ESRP detection cannot be waived by a moderator or administrator. Resolve the detection and obtain a new validation run.
+
+Red `Policy-*`, `Validation-Domain`, and `Validation-Executable-Error` labels require Windows Package Manager administrator review. Community moderator approval cannot waive them. `Internal-Error-*` labels can indicate service failures. Inspect the current checks and artifacts before changing evidence-backed manifest values or requesting a rerun.
+
+## PR scope
+
+Each PR may contain exactly one of these change shapes:
+
+- Add the manifests for one version of one package.
+- Remove the manifests for one version of one package.
+- Modify the manifests for one existing version of one package.
+- Add one version and remove one version of the same package, such as replacing an incorrect version directory.
+
+Do not combine different package identifiers, unrelated versions, documentation, tooling, spelling fixes, or other repository changes in the same PR.
+
+Compare the diff against the [package-version leaf layout](../manifest/model-and-files.md#file-set).
+
+## Validation and publishing lifecycle
+
+After submission, a GitHub App reports validation directly in the PR's **Checks** tab. The production app is `wingetvalidator-prod`. The current stages are PR structure, manifests, URLs, URL domains, manifest policy, catalog content, installer scans, installation, installer metadata, and `10. Validation Completed`. A historical `Azure-Pipeline-Passed` label can still appear. It does not mean that the current logs live in Azure DevOps.
+
+Follow [Validation logs and check results](validation-logs.md) to download the current operation's artifacts. Record each relevant check's status and conclusion alongside the completion check and labels. The catalog stage also checks ARP version-range overlaps, declared dependency availability and minimum versions, and removal safety. Local schema validation cannot reproduce the live catalog.
+
+Installation validation starts as a standard, non-elevated user. Reproduce the exact switches and elevation route in the [VM workflow](../../../analyze-winget-installer/references/workflows/vm-validation.md). For EXE routes, set `ElevationRequirement: elevationRequired` only when explicit pre-elevation is required. Omit that value for direct or ZIP-contained MSI/WiX routes under the current [elevation field policy](../manifest/defaults-and-return-codes.md#elevationrequirement). Machine scope alone does not prove an elevation requirement.
+
+For stalled PRs, consult the repository's [moderation guidance](https://github.com/microsoft/winget-pkgs/blob/master/doc/Moderation.md). Do not ask community moderators to waive administrator-only labels. Do not comment, request a rerun, or change a PR without user authorization.
+
+After merge, the publishing service applies the merged manifest changes to the WinGet source index. Check the publishing comment and labels before expecting clients to see the version. Merge alone does not establish publication.
+
+## Evidence to report
+
+When presenting a completed manifest update, report:
+
+- Package identifier and version.
+- Source type: homepage, support page, GitHub release, or other official source.
+- Installer URLs, architectures, redirect-chain decision, and query-parameter stability check.
+- Installer type and how it was detected.
+- ARP/version evidence and any `AppsAndFeaturesEntries` choices.
+- Release-note source selection, removed unrelated sections, conversion pipeline, and final `ReleaseNotesUrl`.
+- Validation commands run and results.
+- Any unresolved risks, such as official vanity URLs, dynamic signed URLs, blocked downloads, missing release notes, archived GitHub repositories, or suspicious source changes.
+
+## Primary references
+
+- [winget-pkgs authoring](https://github.com/microsoft/winget-pkgs/blob/master/doc/Authoring.md)
+- [winget-pkgs policies](https://github.com/microsoft/winget-pkgs/blob/master/doc/Policies.md)
+- [winget-pkgs validation stages](https://github.com/microsoft/winget-pkgs/blob/master/doc/Validation.md)
+- [winget-pkgs validation failure guide](https://github.com/microsoft/winget-pkgs/blob/master/doc/ValidationFailureGuide.md)
+- [WinGet manifest schema documentation](https://github.com/microsoft/winget-pkgs/tree/master/doc/manifest/schema)

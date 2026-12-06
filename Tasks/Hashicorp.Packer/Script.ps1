@@ -1,0 +1,71 @@
+param($Context)
+
+$Prefix = 'https://releases.hashicorp.com/packer/'
+$Object1 = Invoke-WebRequest -Uri $Prefix
+
+$FolderName = $Object1.Links.Where({ try { $_.href -match '^/packer/\d+(?:\.\d+)+/$' } catch {} }).href | Sort-Object -Property { [ChunkVersion]($_) } -Bottom 1
+
+# Version
+$Context.CurrentState.Version = [regex]::Match($FolderName, '(\d+(?:\.\d+)+)').Groups[1].Value
+
+$Prefix = Join-Uri $Prefix $FolderName
+$Object2 = Invoke-WebRequest -Uri $Prefix
+
+# Installer
+$Context.CurrentState.Installer += [ordered]@{
+  Architecture  = 'x86'
+  InstallerType = 'zip'
+  InstallerUrl  = Join-Uri $Prefix $Object2.Links.Where({ try { $_.href.EndsWith('.zip') -and $_.href -match 'windows' -and $_.href.Contains('_386') } catch {} }, 'First')[0].href
+}
+$Context.CurrentState.Installer += [ordered]@{
+  Architecture  = 'x64'
+  InstallerType = 'zip'
+  InstallerUrl  = Join-Uri $Prefix $Object2.Links.Where({ try { $_.href.EndsWith('.zip') -and $_.href -match 'windows' -and $_.href.Contains('amd64') } catch {} }, 'First')[0].href
+}
+
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+if ($TaskUpdate.NeedsMetadata) {
+  try {
+    # ReleaseNotesUrl
+    $Context.CurrentState.Locale += [ordered]@{
+      Key   = 'ReleaseNotesUrl'
+      Value = "https://github.com/hashicorp/packer/releases"
+    }
+
+    $Object2 = Invoke-GitHubApi -Uri "https://api.github.com/repos/hashicorp/packer/releases/tags/v$($Context.CurrentState.Version)"
+
+    # ReleaseTime
+    $Context.CurrentState.ReleaseTime = $Object2.published_at.ToUniversalTime()
+
+    if (-not [string]::IsNullOrWhiteSpace($Object2.body)) {
+      $ReleaseNotesObject = $Object2.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+      $ReleaseNotesTitleNode = $ReleaseNotesObject.SelectSingleNode("./h2[contains(text(), '$($Context.CurrentState.Version)')]")
+      if ($ReleaseNotesTitleNode) {
+        # ReleaseNotes (en-US)
+        $Context.CurrentState.Locale += [ordered]@{
+          Locale = 'en-US'
+          Key    = 'ReleaseNotes'
+          Value  = $ReleaseNotesTitleNode.SelectNodes('./following-sibling::node()') | Get-TextContent | Format-Text
+        }
+      } else {
+        # ReleaseNotes (en-US)
+        $Context.CurrentState.Locale += [ordered]@{
+          Locale = 'en-US'
+          Key    = 'ReleaseNotes'
+          Value  = $ReleaseNotesObject | Get-TextContent | Format-Text
+        }
+      }
+    } else {
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+    }
+
+    # ReleaseNotesUrl
+    $Context.CurrentState.Locale += [ordered]@{
+      Key   = 'ReleaseNotesUrl'
+      Value = $Object2.html_url
+    }
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
+  }
+}
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState

@@ -1,0 +1,50 @@
+Version: 0.2.13
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/the-snowpear/omp-studio/releases/download/v0.2.13/OMP-Studio-Setup-0.2.13-windows-x64.exe
+- Architecture: arm64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/the-snowpear/omp-studio/releases/download/v0.2.13/OMP-Studio-Setup-0.2.13-windows-arm64.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    把灵感、素材与生成结果放在同一张无限画布上。本版新增可保存的节点画布与专用生成会话，并修复 Windows Runtime 自检失败和远端 Host 重启提示无法关闭的问题。
+    无限画布
+    - 从左侧「无限画布」创建项目，放置文本、图片、视频与音频，连接图片生成、视频生成、语音合成或转写节点。
+    - 拖动节点、平移缩放、框选、复制、撤销与重做；节点、连线和视口自动保存。素材库支持当前项目与全部素材，媒体页已有结果也可以直接带入画布。
+    - 每张画布使用独立工作目录和 Runtime 会话。生成前展示模型、提示词与输入素材，确认后提交；结果自动回到画布和产物库，下游节点单独确认运行。
+    - 提交身份在 Host 中持久保存，切页、断线或回执丢失后恢复原任务。保存失败会阻止付费提交；部分成功的结果会保留，保存结果后再释放任务记录。
+
+    当前版本实际界面，使用内置演示素材展示节点连接与生成结果；截图未调用付费模型。
+    画布使用指南
+    修复与改进
+    - Windows Runtime 首次激活：修复自检 Daemon 生命周期和临时目录清理竞态导致的启动失败；记住已拒绝的相同安装载荷，避免每次启动重复解压和测试，并回收旧隔离副本。实际探针错误仍会阻止激活。 #87
+    - 远端 Host 重启提示：恢复连接后可以点击「我知道了」关闭实例变化提示，确认仅作用于当前工作区和当前实例代次，保留诊断状态，不改变连接或任务。 #88
+    - 画布任务恢复：跨视图共享任务归属，串行建立专用会话；删除画布前保存未查看的结果，保留失败时可重试；继续查询时清除旧错误，后续结果保持排列顺序。
+    - 内置 Runtime 更新为 19.2.1-studio.13，包含画布去重提交与自检修复。
+    使用边界
+    画布目前不支持 SSH 远端项目。每个打开过的项目可常驻一个 Runtime 进程，退出应用后释放。云模型可能计费；视频「停止等待」不会保证远端停止生成或计费。重启后能否继续查询取决于远端作业记录是否保留。删除画布默认保留素材，勾选同时删除素材会影响其他画布对这些文件的引用。
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    OMP Studio 0.2.13 brings ideas, source media and generated results together on an infinite canvas. It also fixes Windows Runtime activation failures and adds a way to dismiss remote Host restart notices.
+    Infinite canvas
+    - Create a project from Canvas, place text, images, video and audio, and connect image, video, speech or transcription generators.
+    - Move, pan, zoom, select, duplicate, undo and redo. Nodes, connections and the viewport save automatically. Browse project or shared assets, or bring existing results into Canvas from the media page.
+    - Each canvas has a dedicated workspace and Runtime session. Review the model, prompt and inputs before confirming a generation. Results return to the canvas and asset library; downstream nodes require their own confirmation.
+    - Durable submission identities recover the same job after navigation, disconnection or a lost receipt. Failed saves block paid submissions. Partial results are retained, and task records are released only after their result nodes are saved.
+
+    Captured from the current UI with built-in demonstration media. No paid model was called for this screenshot.
+    Fixes
+    - Windows Runtime activation: fix smoke-test Daemon lifecycle and temporary-directory cleanup races; remember rejected identical payloads to avoid repeated startup extraction and testing, and reclaim old quarantines. Genuine probe failures still block activation. #87
+    - Remote Host restart notices: acknowledge a restored connection with Got it. Acknowledgement belongs to that workspace and instance generation; diagnostics, the connection and tasks are unchanged. #88
+    - Canvas recovery: preserve job ownership across views, serialize session creation, save unseen results before deletion, allow failed cleanup to retry, clear stale errors when polling resumes and keep later outputs in order.
+    - Bundled Runtime: 19.2.1-studio.13.
+    Scope
+    Canvas does not yet support SSH remote projects. Each opened project may keep a Runtime process until the app exits. Cloud generations may incur charges; stopping a local video wait does not guarantee that remote generation or billing stops. Recovery after restart depends on retained remote job records. Deleting a canvas keeps its assets by default; explicitly deleting shared assets also affects other canvases that reference them.
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/the-snowpear/omp-studio/releases/tag/v0.2.13
+ReleaseTime: 2026-12-01T13:29:32.0000000Z

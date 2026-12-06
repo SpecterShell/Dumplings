@@ -1,0 +1,39 @@
+param($Context)
+
+$Object1 = (Invoke-WebRequest -Uri 'https://editor-api-sg.capcut.com/service/settings/v3/?device_platform=windows&os_version=10&aid=359289&iid=0&version_code=66304').Content | ConvertFrom-Json -AsHashtable
+
+if (-not $Object1.data.settings.Contains('update_reminder')) {
+  Write-DumplingsTaskLog -Context $Context -Level Info -Message "The version $($Context.LastState.Version) from the last state is the latest, skip checking"
+  return
+}
+
+# VersionCode
+$Context.CurrentState.VersionCode = $VersionCodeBase = $Object1.data.settings.update_reminder.lastest_stable_version
+
+# Version
+$Context.CurrentState.Version = @(
+  [math]::Floor($VersionCodeBase / 256 / 256).ToString()
+  [math]::Floor($VersionCodeBase / 256 % 256).ToString()
+  [math]::Floor($VersionCodeBase % 256).ToString()
+  $Object1.data.settings.update_reminder.lastest_stable_builder_number.ToString()
+) -join '.'
+
+# Installer
+$Context.CurrentState.Installer += [ordered]@{
+  InstallerUrl = $Object1.data.settings.update_reminder.lastest_stable_url.Trim()
+}
+
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+if ($TaskUpdate.NeedsMetadata) {
+  try {
+    # ReleaseNotes (en-US)
+    $Context.CurrentState.Locale += [ordered]@{
+      Locale = 'en-US'
+      Key    = 'ReleaseNotes'
+      Value  = $Object1.data.settings.update_reminder.lastest_stable_update_content | Format-Text
+    }
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
+  }
+}
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState

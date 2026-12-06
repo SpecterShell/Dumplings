@@ -1,0 +1,45 @@
+param($Context)
+
+$Object1 = Invoke-RestMethod -Uri 'https://api.trae.ai/icube/api/v1/native/version/trae/latest'
+# $Object1 = Invoke-RestMethod -Uri 'https://api.marscode.cn/icube/api/v1/native/version/trae/latest'
+
+# Installer
+$Context.CurrentState.Installer += [ordered]@{
+  InstallerUrl = $Object1.data.solo.win32.download.Where({ $_.region -eq 'va' }, 'First')[0].x64
+}
+# $Context.CurrentState.Installer += [ordered]@{
+#   InstallerUrl = $Object1.data.solo.win32.download.Where({ $_.region -eq 'sg' }, 'First')[0].x64
+# }
+$Context.CurrentState.Installer += [ordered]@{
+  InstallerLocale = 'zh-CN'
+  InstallerUrl    = $Object1.data.solo.win32.download.Where({ $_.region -eq 'cn' }, 'First')[0].x64
+}
+
+# Version
+$Context.CurrentState.Version = [regex]::Match($Context.CurrentState.Installer[0].InstallerUrl, '(\d+(?:\.\d+)+)').Groups[1].Value
+
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+if ($TaskUpdate.NeedsMetadata) {
+  $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Context.CurrentState.Installer[0].InstallerUrl
+  # RealVersion
+  $Context.CurrentState.RealVersion = $InstallerFile | Read-ProductVersionFromExe
+
+  try {
+    $ReleaseNotesNode = Use-PlaywrightPage -Stealth -Headless {
+      param($Page)
+
+      $null = Open-PlaywrightPage -Page $Page -Uri 'https://www.trae.ai/changelog'
+      Read-PlaywrightLocator -Page $Page -Selector "xpath=//section[contains(@class, 'versionEntry') and contains(.//div[contains(@class, 'metadataColumn')], '$($Context.CurrentState.RealVersion)') and contains(.//div[contains(@class, 'metadataColumn')], 'SOLO')]"
+    } | ConvertFrom-Html
+
+    # ReleaseNotes (en-US)
+    $Context.CurrentState.Locale += [ordered]@{
+      Locale = 'en-US'
+      Key    = 'ReleaseNotes'
+      Value  = $ReleaseNotesNode.SelectSingleNode('.//div[contains(@class, "contentColumn")]') | Get-TextContent | Format-Text
+    }
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
+  }
+}
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState

@@ -1,0 +1,178 @@
+name: Flat plugin conformance
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  managed-conformance:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet build Toolkits/manifest/Dumplings.ManifestSdk.Cli -c Release
+      - run: dotnet run --project Conformance/manifest-sdk -c Release -- Toolkits/manifest/Dumplings.ManifestSdk.Cli/bin/Release/net10.0/Dumplings.ManifestSdk.Cli.dll Conformance/manifest-sdk
+      - run: dotnet run --project Conformance/source-builder -c Release
+  replay:
+    runs-on: windows-2025
+    env:
+      DUMPLINGS_ASSEMBLY_CACHE: ${{ runner.temp }}\DumplingsAssemblyCache
+      DUMPLINGS_NUGET_CACHE: ${{ runner.temp }}\DumplingsNuGetCache
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: ./.github/actions/setup-powershell-modules
+        with:
+          cache-path: ${{ runner.temp }}\DumplingsPowerShellModules
+          cache-key: dumplings-pwsh-modules-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('PowerShellModules.psd1') }}
+      - uses: ./.github/actions/setup-powershell-modules
+        with:
+          lock-path: Utilities/Testing/Modules.psd1
+          cache-path: ${{ runner.temp }}\DumplingsTestModules
+          cache-key: dumplings-test-modules-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Utilities/Testing/Modules.psd1') }}
+      - name: Cache compiled C# assemblies
+        uses: actions/cache@v6
+        with:
+          path: ${{ runner.temp }}\DumplingsAssemblyCache
+          key: dumplings-asm-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Core/Assets/*.cs', 'Modules/Dumplings.Plugins/Plugins/**/Source/**/*.cs') }}
+          restore-keys: |
+            dumplings-asm-v1-${{ runner.os }}-${{ runner.arch }}-
+      - name: Cache external NuGet assemblies
+        uses: actions/cache@v6
+        with:
+          path: ${{ runner.temp }}\DumplingsNuGetCache
+          key: dumplings-nuget-v1-${{ runner.os }}-${{ hashFiles('Modules/Dumplings.Plugins/Plugins/Installer.Toolkit/Assets/NuGetPackages.psd1') }}
+          restore-keys: |
+            dumplings-nuget-v1-${{ runner.os }}-
+      - name: Check repository policy, source binding and task replays offline
+        run: |
+          $config = New-PesterConfiguration
+          $config.Run.Path = @(
+            './Utilities/GitHubActions/Tests/PowerShellModuleCache.Tests.ps1'
+            './Core/Tests/PluginDescriptor.Tests.ps1'
+            './Conformance/flat-plugins/PluginDescriptorStage.Tests.ps1'
+            './Modules/Dumplings.Plugins/Plugins/Data.Conversion/Tests'
+            './Modules/Dumplings.Plugins/Plugins/Network.GitHub/Tests'
+            './Conformance/repository-validation'
+            './Conformance/flat-plugins/ElectronBuilderSourceProvider.Tests.ps1'
+            './Conformance/flat-plugins/GitHubReleaseCredentialStage.Tests.ps1'
+            './Conformance/flat-plugins/CodebergReleaseSourceProvider.Tests.ps1'
+            './Conformance/flat-plugins/AtomGitReleaseSourceProvider.Tests.ps1'
+            './Conformance/flat-plugins/GiteeReleaseSourceProvider.Tests.ps1'
+            './Conformance/flat-plugins/WinGet.SubmissionStage.Tests.ps1'
+            './Conformance/task-migrations/abc-dry-run'
+            './Conformance/task-migrations/html-dry-run'
+            './Conformance/task-migrations/librewolf-codeberg-release'
+            './Conformance/task-migrations/atomcode-atomgit-release'
+            './Conformance/task-migrations/cterm-gitee-release'
+            './Conformance/task-migrations/postman'
+            './Conformance/task-migrations/cursor-batch1'
+            './Conformance/task-migrations/cursor-batch2'
+            './Conformance/task-migrations/ice-qoder'
+            './Conformance/task-migrations/ice-github'
+            './Conformance/task-migrations/ice-claude-code'
+            './Conformance/task-migrations/ice-adinstruments'
+            './Conformance/task-migrations/ice-cjwdev'
+            './Conformance/task-migrations/ice-redisant'
+            './Modules/Dumplings.Plugins/Tests/Tasks/TaskIce.Tests.ps1'
+            './Modules/Dumplings.Plugins/Tests/Tasks/TaskStateStore.Tests.ps1'
+            './Modules/Dumplings.Plugins/Tests/WinGet/WinGetIceMetadata.Tests.ps1'
+            './Modules/Dumplings.Plugins/Tests/WinGet/WinGetManifest.Hash.Tests.ps1'
+            './Utilities/Testing/http-range/Measure-MSIXRangeRead.Tests.ps1'
+          )
+          $config.Run.PassThru = $true
+          $config.TestResult.Enabled = $false
+          $result = Invoke-Pester -Configuration $config
+          if ($result.Result -ne 'Passed' -or $result.SkippedCount -or !$result.PassedCount) { throw 'The required offline rollout cases did not all pass.' }
+          & ./Conformance/task-migrations/postman-ice-runner/Replay.ps1
+          & ./Conformance/task-migrations/ice-publisher/Replay.ps1
+          & ./Conformance/task-migrations/ice-feed-batch/Replay.ps1
+          & ./Conformance/task-migrations/ice-krita/Replay.ps1
+          & ./Conformance/task-migrations/ice-crystaldew/Replay.ps1
+      - name: Replay GitHub release metadata migrations offline
+        run: |
+          $config = New-PesterConfiguration
+          $config.Run.Path = @('./Conformance/ice-github-bulk', './Conformance/ice-github-next', './Conformance/ice-github-quoted')
+          $config.Run.PassThru = $true
+          $config.TestResult.Enabled = $false
+          $result = Invoke-Pester -Configuration $config
+          if ($result.Result -ne 'Passed' -or $result.SkippedCount -or !$result.PassedCount) { throw 'GitHub release metadata replay failed.' }
+      - name: Cache the pinned installer used in the updater replay
+        uses: actions/cache@v6
+        with:
+          path: ${{ runner.temp }}/Dumplings-TestFixtures
+          key: dumplings-burn-replay-${{ hashFiles('Conformance/flat-plugins/WinGet.Update/ReplayFixture.psd1') }}
+      - name: Prepare and verify the updater replay fixture
+        env:
+          DUMPLINGS_TEST_FIXTURE_ROOT: ${{ runner.temp }}/Dumplings-TestFixtures
+        run: |
+          . ./Modules/Dumplings.Plugins/Tests/Support/TestFixture.ps1
+          $fixture = Import-PowerShellDataFile ./Conformance/flat-plugins/WinGet.Update/ReplayFixture.psd1
+          $null = Get-DumplingsTestFixture @fixture
+      - name: Verify preset binding against a relocated manifest repository
+        env:
+          DUMPLINGS_TEST_FIXTURE_ROOT: ${{ runner.temp }}/Dumplings-TestFixtures
+          DUMPLINGS_TEST_OFFLINE: '1'
+        run: |
+          $config = New-PesterConfiguration
+          $config.Run.Path = @('./Conformance/flat-plugins/WinGet.Repository.LocalStage.Tests.ps1', './Conformance/flat-plugins/ManifestPresetUpdate.Tests.ps1')
+          $config.Run.PassThru = $true
+          $config.TestResult.Enabled = $false
+          $result = Invoke-Pester -Configuration $config
+          if ($result.Result -ne 'Passed' -or $result.SkippedCount -or !$result.PassedCount) { throw 'The manifest repository preset replay did not pass.' }
+      - name: Verify the configured Adobe feed against frozen manifests
+        run: ./Conformance/task-migrations/ordinary-samples/adobe-feed/Replay.ps1 -Route Provider -EvidenceDirectory (Join-Path $env:RUNNER_TEMP 'adobe')
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - name: Compare document consistency with staged YAML validation
+        run: |
+          dotnet build Toolkits/manifest/Dumplings.ManifestSdk.Cli -c Release
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          ./Conformance/manifest-sdk/Invoke-StagedDifferential.ps1 -CliPath ./Toolkits/manifest/Dumplings.ManifestSdk.Cli/bin/Release/net10.0/Dumplings.ManifestSdk.Cli.dll
+      - name: Package and relocate the Prism plugin installation
+        run: |
+          $stage = ./Utilities/Testing/New-DumplingsPluginStage.ps1 -Destination (Join-Path $env:RUNNER_TEMP 'build') -Plugin Task.Package, Source.GitHubRelease, Content.Html, Content.Format
+          $zip = Join-Path $env:RUNNER_TEMP 'prism-runtime.zip'
+          [IO.Compression.ZipFile]::CreateFromDirectory($stage.FullName, $zip)
+          [IO.Compression.ZipFile]::ExtractToDirectory($zip, (Join-Path $env:RUNNER_TEMP 'installed'))
+          $pins = [ordered]@{}
+          foreach ($path in 'Core','Modules/Dumplings.Plugins') {
+            $expected = git rev-parse "HEAD:$path"
+            $actual = git -C $path rev-parse HEAD
+            if (!$expected -or !$actual -or $actual -cne $expected) { throw "Checkout does not match the gitlink for $path." }
+            $pins[$path] = $actual
+          }
+          [ordered]@{ revision = $env:GITHUB_SHA; components = $pins; archiveSha256 = (Get-FileHash -LiteralPath $zip).Hash } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $env:RUNNER_TEMP 'revision.json')
+      - name: Compare frozen and current tasks in serial and thread-job workers
+        run: |
+          ./Conformance/task-migrations/prism-source/Replay-Flat.ps1 -StageRoot (Join-Path $env:RUNNER_TEMP 'installed') -EvidenceDirectory (Join-Path $env:RUNNER_TEMP 'replay')
+      - name: Dry-submit LabChart tasks with the relocated shared metadata reader
+        run: |
+          $config = New-PesterConfiguration
+          $config.Run.Container = New-PesterContainer -Path './Conformance/task-migrations/ice-adinstruments/Offline.Tests.ps1' -Data @{ PluginStage = (Join-Path $env:RUNNER_TEMP 'installed') }
+          $config.TestResult.Enabled = $false
+          $config.Run.PassThru = $true
+          $result = Invoke-Pester -Configuration $config
+          if ($result.Result -ne 'Passed' -or $result.SkippedCount -or !$result.PassedCount) { throw 'The relocated task metadata replay failed.' }
+      - name: Retain the tested revisions and manifest comparison
+        uses: actions/upload-artifact@v7
+        with:
+          name: flat-plugin-conformance
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/revision.json
+            ${{ runner.temp }}/replay/parity.json

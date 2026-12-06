@@ -1,0 +1,100 @@
+{
+  "contractVersion": 1,
+  "id": "task.explicit-state",
+  "authority": "approved-contract",
+  "config": {
+    "WinGetIdentifier": "Example.Conformance"
+  },
+  "contextState": {
+    "Version": "1.1",
+    "RealVersion": "1.1.0",
+    "Installer": [
+      {
+        "Architecture": "x64",
+        "InstallerUrl": "https://example.invalid/ambient.exe",
+        "InstallerSha256": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "ReleaseDate": "2026-01-01"
+      }
+    ],
+    "Locale": [
+      {
+        "Locale": "en-US",
+        "Key": "ReleaseNotes",
+        "Value": "Ambient notes"
+      }
+    ]
+  },
+  "overrideState": {
+    "Version": "2.0",
+    "Installer": [
+      {
+        "Architecture": "x64",
+        "InstallerUrl": "https://example.invalid/override.exe",
+        "InstallerSha256": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "ReleaseDate": "2026-02-01"
+      }
+    ],
+    "Locale": [
+      {
+        "Locale": "en-US",
+        "Key": "ReleaseNotes",
+        "Value": "Override notes"
+      }
+    ]
+  },
+  "referenceManifest": {
+    "PackageIdentifier": "Example.Conformance",
+    "PackageVersion": "1.0",
+    "PackageLocale": "en-US",
+    "Publisher": "Example",
+    "PackageName": "Conformance",
+    "License": "MIT",
+    "ShortDescription": "Offline fixture.",
+    "InstallerType": "nullsoft",
+    "Installers": [
+      {
+        "Architecture": "x64",
+        "InstallerUrl": "https://example.invalid/reference.exe",
+        "InstallerSha256": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+      }
+    ],
+    "ManifestType": "singleton",
+    "ManifestVersion": "1.12.0"
+  },
+  "cases": [
+    {
+      "id": "state-omitted",
+      "currentStateArgument": "omitted",
+      "packageVersionExpected": "1.1.0",
+      "installerUrlExpected": "https://example.invalid/ambient.exe",
+      "notesExpected": "Ambient notes",
+      "messageContains": [
+        "*Version:* 1\\.1",
+        "*RealVersion:* 1\\.1\\.0",
+        "https://example\\.invalid/ambient\\.exe",
+        "Ambient notes"
+      ],
+      "messageExcludes": [
+        "Override notes",
+        "override\\.exe"
+      ]
+    },
+    {
+      "id": "state-supplied",
+      "currentStateArgument": "overrideState",
+      "packageVersionExpected": "2.0",
+      "installerUrlExpected": "https://example.invalid/override.exe",
+      "notesExpected": "Override notes",
+      "messageContains": [
+        "*Version:* 2\\.0",
+        "https://example\\.invalid/override\\.exe",
+        "Override notes"
+      ],
+      "messageExcludes": [
+        "RealVersion:",
+        "Ambient notes",
+        "ambient\\.exe"
+      ]
+    }
+  ]
+}

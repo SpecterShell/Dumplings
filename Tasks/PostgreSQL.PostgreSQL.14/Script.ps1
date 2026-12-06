@@ -1,0 +1,26 @@
+param($Context)
+
+$Object1 = $Global:DumplingsStorage.PostgreSQLDownloadPage
+
+# Installer
+$Context.CurrentState.Installer += [ordered]@{
+  InstallerUrl = $InstallerUrl = Get-RedirectedUrl -Uri $Object1.SelectSingleNode('//table/tbody/tr[starts-with(./td[1]/text(), "14")][1]/td[5]/a').Attributes['href'].Value
+}
+
+# Version
+$VersionMatches = [regex]::Match($InstallerUrl, '((14(\.\d+)+)-\d+)')
+$Context.CurrentState.Version = $VersionMatches.Groups[1].Value
+
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+if ($TaskUpdate.NeedsMetadata) {
+  try {
+    # ReleaseNotesUrl
+    $Context.CurrentState.Locale += [ordered]@{
+      Key   = 'ReleaseNotesUrl'
+      Value = "https://www.postgresql.org/docs/release/$($VersionMatches.Groups[2].Value)/"
+    }
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
+  }
+}
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState

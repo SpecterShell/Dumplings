@@ -1,0 +1,23 @@
+param($Context)
+
+$Object1 = Use-PlaywrightPage -Stealth -Headless {
+  param($Page)
+  $null = Open-PlaywrightPage -Page $Page -Uri 'https://www.webex.com/downloads/jabber.html'
+  Read-PlaywrightPageContent -Page $Page
+}
+
+# Installer
+$Context.CurrentState.Installer += [ordered]@{
+  InstallerUrl = [regex]::Match($Object1, "jabberAppUrl = '([^']+)'").Groups[1].Value
+}
+
+# Version
+$Context.CurrentState.Version = [regex]::Match($Context.CurrentState.Installer[0].InstallerUrl, '(\d{14})').Groups[1].Value
+
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+if ($TaskUpdate.NeedsMetadata) {
+  $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Context.CurrentState.Installer[0].InstallerUrl
+  # RealVersion
+  $Context.CurrentState.RealVersion = $InstallerFile | Read-ProductVersionFromMsi
+}
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState

@@ -1,0 +1,73 @@
+name: Repository CI
+on:
+  push:
+    paths-ignore:
+    - 'Tasks/**'
+  pull_request:
+    paths-ignore:
+    - 'Tasks/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  governance-and-core:
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+        - windows-2025
+        - ubuntu-24.04
+    runs-on: ${{ matrix.os }}
+    env:
+      DUMPLINGS_ASSEMBLY_CACHE: ${{ runner.temp }}/DumplingsAssemblyCache
+      DUMPLINGS_NUGET_CACHE: ${{ runner.temp }}/DumplingsNuGetCache
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        submodules: true
+        persist-credentials: false
+    - uses: ./.github/actions/setup-powershell-modules
+      with:
+        cache-path: ${{ runner.temp }}/DumplingsPowerShellModules
+        cache-key: dumplings-pwsh-modules-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('PowerShellModules.psd1') }}
+    - uses: ./.github/actions/setup-powershell-modules
+      with:
+        lock-path: Utilities/Testing/Modules.psd1
+        cache-path: ${{ runner.temp }}/DumplingsTestModules
+        cache-key: dumplings-test-modules-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Utilities/Testing/Modules.psd1') }}
+    - name: Cache compiled C# assemblies
+      uses: actions/cache@v6
+      with:
+        path: ${{ runner.temp }}/DumplingsAssemblyCache
+        key: dumplings-asm-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Core/Assets/*.cs', 'Modules/Dumplings.Plugins/Plugins/**/Source/**/*.cs') }}
+        restore-keys: |
+          dumplings-asm-v1-${{ runner.os }}-${{ runner.arch }}-
+    - name: Cache external NuGet assemblies
+      uses: actions/cache@v6
+      with:
+        path: ${{ runner.temp }}/DumplingsNuGetCache
+        key: dumplings-nuget-v1-${{ runner.os }}-${{ hashFiles('Modules/Dumplings.Plugins/Plugins/Installer.Toolkit/Assets/NuGetPackages.psd1') }}
+        restore-keys: |
+          dumplings-nuget-v1-${{ runner.os }}-
+    - name: Verify preset audit
+      run: ./Core/Host.ps1 -PresetPath ./Preset.yaml -DumpConfig | Out-Null
+    - name: Run repository governance and hygiene tests
+      run: |
+        Invoke-Pester -Path ./Utilities/Testing/Test-RepositoryGovernance.Tests.ps1, ./Utilities/Testing/Test-DocumentationHygiene.Tests.ps1, ./Utilities/Testing/Get-ComponentInventory.Tests.ps1 -Output Detailed -CI
+    - name: Run Core offline regression
+      run: ./Utilities/Testing/Invoke-Regression.ps1 -Component Core -Offline
+    - name: Check component inventory and whitespace
+      run: |
+        ./Utilities/Testing/Get-ComponentInventory.ps1 -Check
+        git diff --check
+        git -C Core diff --check
+        git -C Modules/Dumplings.Plugins diff --check

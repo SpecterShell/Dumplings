@@ -1,0 +1,260 @@
+{
+  "contractVersion": 1,
+  "authority": "legacy-parity",
+  "task": "ABC.PowerExtension",
+  "userAgent": "oracle-v1",
+  "completion": {
+    "repeatEffects": [],
+    "foreignError": "Installer update result belongs to another task or check."
+  },
+  "legacy": {
+    "Version": "2.0",
+    "ETag": "\"a\"",
+    "Installer": [
+      {
+        "InstallerUrl": "https://perbank.cdn-static.abchina.com/POBNew/ext/PowerExtensionABC.exe",
+        "InstallerSha256": "A17DF15C16984001C4317E740A21079ED3098A1DC6BD9EF1521E7CDA0B06FEDF",
+        "ProductCode": "keep-product"
+      }
+    ],
+    "Locale": [
+      {
+        "Locale": "en-US",
+        "Key": "ReleaseNotes",
+        "Value": "Keep these notes"
+      }
+    ]
+  },
+  "baseline": {
+    "Version": "2.0",
+    "Installer": [
+      {
+        "InstallerUrl": "https://perbank.cdn-static.abchina.com/POBNew/ext/PowerExtensionABC.exe",
+        "InstallerSha256": "A17DF15C16984001C4317E740A21079ED3098A1DC6BD9EF1521E7CDA0B06FEDF",
+        "ProductCode": "keep-product"
+      }
+    ],
+    "Locale": [
+      {
+        "Locale": "en-US",
+        "Key": "ReleaseNotes",
+        "Value": "Keep these notes"
+      }
+    ],
+    "InstallerTracking": {
+      "SchemaVersion": 1,
+      "Artifacts": {
+        "auto:44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A": {
+          "RequestIdentity": "A72B6476004B3FA3BF0CF343BC50FB8CAED78BC4569262AF8F015D1550AF4E80",
+          "SourceIdentity": "20BA1D9840B45C80AFA28DAEDD3A419C487D091BE8AC55667945A79AAD10877D",
+          "VersionReaderIdentity": "6BC859871F65500B6FABA8630051605497698C60556B3C3A74B80A4568E647FA",
+          "ValidatorKind": "ETag",
+          "ValidatorName": "ETag",
+          "AcceptedValues": [
+            "\"a\""
+          ],
+          "Sha256": "A17DF15C16984001C4317E740A21079ED3098A1DC6BD9EF1521E7CDA0B06FEDF",
+          "Version": "2.0",
+          "RealVersion": ""
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "new",
+      "last": null,
+      "body": "2.0:a",
+      "etag": "\"a\"",
+      "expected": {
+        "outcome": "New",
+        "status": [
+          "New"
+        ],
+        "accepted": true,
+        "effects": [
+          "Print",
+          "Write"
+        ],
+        "io": [
+          "Download",
+          "ReadVersion"
+        ],
+        "acceptedValues": [
+          "\"a\""
+        ]
+      }
+    },
+    {
+      "id": "migrate-legacy-etag",
+      "last": "legacy",
+      "body": "2.0:a",
+      "etag": "\"a\"",
+      "expected": {
+        "outcome": "EvidenceChanged",
+        "status": [],
+        "accepted": true,
+        "effects": [
+          "Write"
+        ],
+        "io": [
+          "Probe",
+          "Download",
+          "ReadVersion"
+        ],
+        "acceptedValues": [
+          "\"a\""
+        ],
+        "keepMetadata": true
+      }
+    },
+    {
+      "id": "validator-match",
+      "last": "baseline",
+      "body": "2.0:a",
+      "etag": "\"a\"",
+      "expected": {
+        "outcome": "Unchanged",
+        "status": [],
+        "accepted": true,
+        "effects": [],
+        "io": [
+          "Probe"
+        ],
+        "acceptedValues": [
+          "\"a\""
+        ],
+        "keepMetadata": true
+      }
+    },
+    {
+      "id": "etag-churn-identical-bytes",
+      "last": "baseline",
+      "body": "2.0:a",
+      "probeETag": "\"probe\"",
+      "etag": "\"b\"",
+      "expected": {
+        "outcome": "EvidenceChanged",
+        "status": [],
+        "accepted": true,
+        "effects": [
+          "Write"
+        ],
+        "io": [
+          "Probe",
+          "Download"
+        ],
+        "acceptedValues": [
+          "\"a\"",
+          "\"b\""
+        ],
+        "keepMetadata": true
+      }
+    },
+    {
+      "id": "same-version-new-bytes",
+      "last": "baseline",
+      "body": "2.0:b",
+      "etag": "\"b\"",
+      "expected": {
+        "outcome": "Rebuilt",
+        "status": [
+          "Rebuilt"
+        ],
+        "accepted": true,
+        "effects": [
+          "Print",
+          "Write",
+          "Message",
+          "Submit"
+        ],
+        "io": [
+          "Probe",
+          "Download",
+          "ReadVersion"
+        ],
+        "acceptedValues": [
+          "\"b\""
+        ]
+      }
+    },
+    {
+      "id": "higher-version",
+      "last": "baseline",
+      "body": "3.0:d",
+      "etag": "\"d\"",
+      "expected": {
+        "outcome": "Updated",
+        "status": [
+          "Updated"
+        ],
+        "accepted": true,
+        "effects": [
+          "Print",
+          "Write",
+          "Message",
+          "Submit"
+        ],
+        "io": [
+          "Probe",
+          "Download",
+          "ReadVersion"
+        ],
+        "acceptedValues": [
+          "\"d\""
+        ]
+      }
+    },
+    {
+      "id": "force-even-on-match",
+      "last": "baseline",
+      "force": true,
+      "body": "2.0:a",
+      "etag": "\"a\"",
+      "expected": {
+        "outcome": "Forced",
+        "status": [
+          "Changed",
+          "Updated"
+        ],
+        "accepted": true,
+        "effects": [
+          "Print",
+          "Write",
+          "Message",
+          "Submit"
+        ],
+        "io": [
+          "Download",
+          "ReadVersion"
+        ],
+        "acceptedValues": [
+          "\"a\""
+        ]
+      }
+    },
+    {
+      "id": "lower-version",
+      "last": "baseline",
+      "body": "1.0:c",
+      "etag": "\"c\"",
+      "expected": {
+        "outcome": "Rollbacked",
+        "status": [],
+        "accepted": false,
+        "effects": [],
+        "io": [
+          "Probe",
+          "Download",
+          "ReadVersion"
+        ],
+        "acceptedValues": [
+          "\"c\""
+        ],
+        "warnings": [
+          "Installer version regressed from '2.0' to '1.0'; accepted state is retained."
+        ]
+      }
+    }
+  ]
+}

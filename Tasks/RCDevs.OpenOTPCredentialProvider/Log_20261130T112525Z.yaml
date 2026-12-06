@@ -1,0 +1,17 @@
+Version: 4.0.10.0
+Installer:
+- Architecture: x64
+  InstallerUrl: https://repos.rcdevs.com/direct/Plugins/OpenOTP_CredentialProvider-4.0.10.0-x64.zip
+  NestedInstallerFiles:
+  - RelativeFilePath: OpenOTPCredentialProviderSetup-4.0.10.0-x64.msi
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    - Fix OTP offline state (QR Code) not working for Entra ID joined machines
+      - Fix offline login failing for an Entra ID account typed in the "Other user" tile
+      - Smart card login no longer wraps the native Windows smart card credential provider, but instead does its
+        own smartcard discovery and serialization.
+        The previous wrapping mode stays available with the new smartcard_wrapper regkey (0 by default, set 1 to wrap).
+      - Add verbose log level : debug_mode 5, and switch a lot of seldom used log lines to this level.
+        This should reduce log noise by a lot.

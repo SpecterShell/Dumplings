@@ -1,0 +1,26 @@
+param($Context)
+
+# Installer
+$Context.CurrentState.Installer += [ordered]@{
+  InstallerUrl         = Join-Uri 'https://pohlcon.com/fileadmin/crossbase/SOF/PRO/' $Global:DumplingsStorage.PohlConDownloadPage.SelectSingleNode('//a[@class="figure__cover-link"][contains(@href,"SOF_PRO_JTA-JXA-EXPERT")]').Attributes['href'].Value
+  NestedInstallerFiles = @(
+    [ordered]@{
+      RelativeFilePath = 'JTA.Setup.exe'
+    }
+  )
+}
+
+# The server re-stamps every file nightly while the bytes stay identical, so no fast validator is reliable here.
+$Result = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -InstallerTracking @{
+  Validator   = 'Hash'
+  ReadVersion = {
+    param($Path)
+    $Extracted = Expand-TempArchive -Path $Path -Name 'JTA.Setup.exe'
+    try {
+      Read-ProductVersionFromExe -Path (Join-Path $Extracted 'JTA.Setup.exe')
+    } finally {
+      Remove-Item -LiteralPath $Extracted -Recurse -Force -ErrorAction 'Continue' -ProgressAction 'SilentlyContinue'
+    }
+  }
+}
+Complete-DumplingsTaskUpdate -Context $Context -Update $Result

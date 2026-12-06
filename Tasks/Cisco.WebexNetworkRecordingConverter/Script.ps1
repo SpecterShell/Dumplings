@@ -1,0 +1,15 @@
+param($Context)
+
+# Installer
+$Context.CurrentState.Installer += [ordered]@{
+  InstallerUrl = $Global:DumplingsStorage.CiscoDownloadPage.Where({ try { $_.href.EndsWith('.msi') -and $_.href.Contains('NBRConverter') } catch {} }, 'First')[0].href
+}
+
+$Result = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
+  Validator             = 'LastModified'
+  LegacyState           = @{ ValidatorField = 'LastModified' }
+  AllowRollback         = $true
+  SkipOlderLastModified = $true
+  ReadVersion           = { param($Path) $Path | Read-ProductVersionFromMsi }
+}
+Complete-DumplingsTaskUpdate -Context $Context -Update $Result

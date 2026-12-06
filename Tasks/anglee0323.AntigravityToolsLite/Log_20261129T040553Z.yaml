@@ -1,0 +1,26 @@
+Version: 4.10.19
+Installer:
+- Architecture: x64
+  InstallerUrl: https://github.com/anglee0323/agy-switch/releases/download/v4.10.19/agy-switch-4.10.19-windows-x64-setup.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    - 重要：自动刷新额度改为默认关闭。 Google 已表示，第三方软件使用账号凭据调用 Antigravity 内部额度接口，可能导致账号被停用。为降低风险：
+      - 后台定时刷新额度默认关闭。
+      - 添加、导入或登录账号后不再自动查询额度；同步到新的当前账号后也不再自动查询。
+      - 低额度自动换号的监测同样随此开关暂停。
+      - 从旧版本升级时，自动刷新会被关闭一次，并在打开主窗口时说明原因。原来开启了自动刷新的用户，可以在弹窗中选择“保持关闭”或“恢复自动刷新”；之后的选择会保留。
+      - 手动刷新（账号页、菜单栏/托盘、终端 agy-switch refresh）和“立即检查”不受影响，但同样会调用该接口，请按需使用。
+      - 设置中的“自动刷新账号配额”改为标注封号风险，并附说明。
+    - 支持 Gemini 4 Neon：
+      - 计价：按官方标准价估算（每百万 Token 输入 $3、输出 $15、缓存 $0.15），High/XHigh 档位归并到同一模型，不再显示“未计价”。
+      - 内置兜底价补充 Neon，无法访问 Google 价格页时也能估算。
+      - 模型目录：Neon 可作为卡片与列表的展示模型；它暂按共享 Gemini 额度显示，目前尚未观察到 Neon 的独立额度桶。
+    - 修复终端界面在终端窗口关闭或 SSH 断开后不退出、持续占满一个 CPU 核心的问题。现在终端断开后，终端界面会在等待输入时自动退出；正在进行的账号操作不会被中断。
+    - 依赖更新：i18next 升级到 27。
+    - 新增可手动触发的 macOS Intel 构建工作流，供需要的用户自行构建测试；正式发布仍只提供 Apple Silicon 安装包。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/anglee0323/agy-switch/releases/tag/v4.10.19
+ReleaseTime: 2026-11-29T03:15:13.0000000Z

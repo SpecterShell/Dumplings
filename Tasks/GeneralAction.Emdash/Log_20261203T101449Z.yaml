@@ -1,0 +1,123 @@
+Version: 1.2.14
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/generalaction/emdash/releases/download/v1.2.14/emdash-x64.exe
+- Architecture: x64
+  InstallerType: wix
+  InstallerUrl: https://github.com/generalaction/emdash/releases/download/v1.2.14/emdash-x64.msi
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    This release shows subagents as their own chats, adds the IBM Bob agent and a per-project branch prefix, and makes startup, remote connections and Git work more reliable. It moves Emdash to Electron 45, which requires macOS 13 or later, and updates the Claude Code and Codex chat adapters.
+    Remote machines: Emdash 1.2.14 needs a newer workspace server on your SSH machines.
+    - To update: after updating the app, open Settings > Machines, select each machine and click Update in the "An update is available" box. You can also click Open Machines on the yellow "Update … workspace server" banner.
+    - What to expect: it takes a few seconds, and remote projects reconnect on their own. Updating restarts the workspace server on that machine. Agents running in tmux keep running, but plain terminals and any chat that is mid-reply are stopped, so let running work finish first. If the machine shows Stopped after the update finishes, click Start; the new workspace server is already running and the project reconnects within seconds.
+    - Shared machines: a machine updated to the new workspace server no longer accepts Emdash 1.2.13, so teams sharing a machine should update their apps together.
+    Highlights
+    - Subagents started by Claude Code or Codex appear as rows in the parent chat. Each opens in its own read-only tab with its transcript, model, thinking and run time. Claude background agents finish live: the row turns Completed, Send becomes available again, and queued prompts are sent.
+    - IBM Bob is available as an agent, in the terminal (bob chat) and in chat (bob acp). Emdash syncs your MCP servers to Bob and trusts task worktrees in Bob.
+    - Projects can override the app-wide branch prefix in their Settings tab. Leave it unset to inherit the app-wide prefix, or set it to empty for no prefix. The setting is stored on this machine, not in .emdash.json.
+    - The startup splash stays until the app is ready to use, so slow starts no longer show a blank window. If startup takes more than a minute, the splash offers Restart and Open recovery.
+    - Emdash starts on slow or heavily loaded machines that previously failed to start. When a start does fail, Recovery shows the cause and leads with Try again.
+    - The main window reopens at its previous position and size, including maximized and full screen.
+    - Remote connections survive stalls of up to about 20 seconds and show a "Connection to is slow" banner instead of reconnecting in a loop. Settings > Machines shows the full SSH connection error, which you can select and copy.
+    - The macOS folder picker has a New Folder button.
+    Changes in behaviour
+    - macOS 13 or later is now required. On macOS 12 the app stays on 1.2.13 and is not offered this update.
+    - SSH host keys are checked against your known_hosts files. Earlier versions accepted any host key.
+      - Which files: the ones your SSH configuration names (UserKnownHostsFile, GlobalKnownHostsFile, HostKeyAlias), or ~/.ssh/known_hosts.
+      - New hosts: as with StrictHostKeyChecking accept-new, a host seen for the first time is trusted and added to your known_hosts.
+      - Changed or revoked keys: the host is refused. The error in Settings > Machines shows the ssh-keygen -R command that removes the old entry. Run it in a terminal, then choose Retry.
+      - Recreated machines: Emdash does not apply StrictHostKeyChecking no. For cloud machines and containers that are recreated under the same name or address, set UserKnownHostsFile /dev/null in your SSH configuration.
+      - Unreadable files: a known_hosts file that can't be read, or UserKnownHostsFile none, now stops the connection.
+    - Claude chats refuse to start if a Claude settings file is invalid.
+      - Which files:
+        - ~/.claude/settings.json, or the one under CLAUDE_CONFIG_DIR;
+        - the task's .claude/settings.json and .claude/settings.local.json;
+        - managed settings.
+      - What counts as invalid: its JSON doesn't parse, its root isn't an object, it can't be read, or a known setting has the wrong type.
+      - Before: the chat started and ignored the file, including its permission rules, sandbox settings and hooks.
+      - Now: the error names the file. Fix it and start the chat again.
+      - New Claude chats still start in Manual mode.
+    - Agent environment variables now also apply to sign-in, hooks and MCP. Variables set in Settings > Agents or in Project Settings, such as CLAUDE_CONFIG_DIR, now apply to:
+      - auth status and sign-in;
+      - hook status;
+      - Settings > MCP, the agent's MCP list, and adding or removing MCP servers.
+      Previously these always used the default configuration directory. MCP servers added through Emdash could land in the wrong account's file, and chats could receive the default account's MCP servers. After upgrading, check the MCP servers you see for each agent. Changing these variables marks auth status as unknown until the next check; it does not start the agent.
+    - Each chat keeps the transcripts of its 256 most recent subagents. Older finished subagents are dropped first, and running subagents are always kept. A dropped subagent's tab says its history was dropped to save memory.
+    - A deleted pinned push remote is no longer replaced. If a project's pinned push remote no longer exists, Create Task and automations report it by name instead of pushing to another remote such as origin.
+    - New default worktree location for projects under ~/emdash. A project at or inside the built-in worktree folder ~/emdash/worktrees, such as a checkout at ~/emdash, now defaults to ~/emdash-worktrees.
+    - Minimum text contrast in terminals. Terminals enforce a minimum contrast of 4.5:1, so very low-contrast text is lightened.
+    - arm64 Linux AppImage. The Linux arm64 AppImage no longer needs zlib1g-dev or libfuse2. It uses a static launcher and starts on a stock Debian or Ubuntu install. The first auto-update from an older arm64 AppImage downloads almost the whole file. x86_64, .deb, .rpm, macOS and Windows packages are unchanged.
+    Fixes
+    - Git and remotes
+      - Emdash no longer reads and sends the contents of every untracked file on each Git change. On large repositories this used to cause very high traffic and memory use on remote machines.
+      - The file-search index no longer grows without limit on large projects, and search keeps working while the index rebuilds.
+      - A single failed Git read no longer leaves a project unusable until restart. Before, Fetch reported "No Git remote", Push stayed disabled and Create Task listed no branches. Retry now recovers.
+      - Add Remote and Link & Publish:
+        - Add Remote can be retried after a failed fetch or publish.
+        - Add Remote no longer fails after 30 seconds when listing remotes is slow.
+        - Link & Publish waits for the new remote before fetching.
+      - Create Task:
+        - Create Task no longer tries to push without a push remote.
+        - The "Push branch to remote" switch stays visible while remotes load.
+        - A failed task creation offers Retry and Dismiss.
+      - Changes and history:
+        - After a commit or revert, the Changes panel is up to date when the action finishes.
+        - Conflicted files, remotes and worktree paths with spaces or unusual characters, and tag names containing commas, are listed correctly.
+        - Commit messages containing control characters display correctly.
+      - Pull requests:
+        - The pull request file list no longer refetches in a loop, and no longer overwrites a local branch with the same name as the pull request branch.
+        - Hidden pull request refs are removed when the pull request is merged or closed, or when its task is removed.
+        - Pull request views refresh when integration accounts change.
+        - A provider that fails to list its accounts no longer breaks pull request routing for other remotes.
+        - A pull request's file list keeps its error and Retry button until the files load, instead of turning into an empty list.
+    - Terminals and agents
+      - Keys typed while a terminal starts or reconnects are delivered in full. A new terminal is selected as soon as you click +.
+      - On slow links, busy terminal or agent output no longer delays typing.
+      - Output in a reopened view is no longer stopped by leftover messages from the view that was closed.
+      - Restarting or reopening an agent or terminal quickly no longer lets the old process mark the new one as exited.
+      - Stopping or deleting a terminal agent no longer hangs during cleanup. Launches and lifecycle scripts queued at shutdown are cancelled instead of starting late.
+      - Hermes terminal tasks receive their initial prompt, including linked-issue context.
+      - Subagents:
+        - Closing a subagent tab no longer disables the chat's Send button.
+        - Claude background agents whose completion carries usage data no longer stay Running.
+        - A subagent's tab shows a turn that is streaming in, instead of hiding it behind "Loading subagent…" or "This subagent isn't available".
+      - Chat text is no longer cut off when the system font is wider than the default.
+    - Remote machines
+      - SSH connects to hosts with both IPv4 and IPv6 addresses over high-latency links.
+      - Browsing a disconnected remote machine for a new project offers Connect and Retry.
+      - After a reconnect, saving, renaming, staging and adding remotes complete promptly instead of after about 15 seconds.
+    - File watching (Linux)
+      - One very large project no longer stops file watching for every other project, and large projects start watching in seconds.
+      - Folders whose names differ only in Unicode normalization no longer share cached file state.
+    - Automations
+      - Opening an automation no longer saves it; changes are saved only when you edit them. Before, opening one could rewrite it, for example switching it to run in the repository directory.
+      - Switching an automation to another project gives it that project's default branch settings, as if it had been created there, and saves the branch and agent the form shows. This also fixes automations set to check out a branch that kept the old repository's branch after a switch.
+      - An edit that failed to save is saved again when you leave the field. New Automation on a folder that isn't a Git repository can be created right away.
+    - Projects and settings
+      - The integrations page isolates a broken saved connection to its own card, with Reconnect and Remove.
+      - Project Settings explains a missing workspace record and offers Remove project.
+      - The delete-project dialog states that worktrees Emdash created, including their untracked files, are deleted, and that the project folder is kept.
+      - Overlapping worktree locations get a clearer error, and Windows paths that differ only in case are rejected.
+    - Performance
+      - Opening a project or starting an agent no longer triggers unnecessary refreshes.
+      - Emdash does less work with hundreds of workspaces and with many subagents in one chat.
+    - Editor, window and telemetry
+      - HTML preview loads linked files up to 2 MiB. It warns about larger files and about module scripts with relative imports.
+      - Ctrl+= and Cmd+= zoom in, and the numeric keypad +, − and 0 keys zoom too.
+      - A clean quit is no longer reported as a crash in telemetry on the next launch. This only affects users who have telemetry enabled.
+    - Security hardening
+      - Log files redact private key blocks in more cases.
+      - Log redaction also covers credential headers for any authentication scheme, every IPv6 address form, and credential fields in structured log data.
+      - Credentials in a rejected Git remote URL are hidden in error messages.
+      - Hardened how Git remote names are handled.
+      - Issue and catalog text passed to agents or shown in the app is handled as literal text.
+      - Several parsing paths were made robust against crafted input.
+      - Dependencies were updated to versions that fix published security advisories.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/generalaction/emdash/releases/tag/v1.2.14
+ReleaseTime: 2026-12-03T09:32:58.0000000Z

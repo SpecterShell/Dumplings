@@ -1,0 +1,126 @@
+{
+  "contractVersion": 1,
+  "packageIdentifier": "Example.BuilderGate",
+  "artifactSha256": {
+    "1.02.0": "1111111111111111111111111111111111111111111111111111111111111111",
+    "2.0.0": "2222222222222222222222222222222222222222222222222222222222222222"
+  },
+  "installerIdentitySha256": {
+    "1.02.0": "3e1d3e2a5304f69a0d5f42e82eeb934ee41890b8e1a42b073dc4153b7071d36f",
+    "2.0.0": "eb6a8dd2efe33c545e5be71005ab6458dd92cc77f76757111af635604f65d2d1"
+  },
+  "phases": [
+    {
+      "id": "initial-add",
+      "write": {
+        "version": "1.02.0",
+        "fixture": "initial.yaml"
+      },
+      "diff": {
+        "added_versions": 1,
+        "updated_versions": 0,
+        "removed_versions": 0,
+        "installer_revalidations": 1
+      },
+      "versions": {
+        "1.02.0": "Builder Gate"
+      },
+      "latest": "1.02.0",
+      "queued": [
+        "1.02.0"
+      ]
+    },
+    {
+      "id": "no-op",
+      "diff": {
+        "added_versions": 0,
+        "updated_versions": 0,
+        "removed_versions": 0,
+        "installer_revalidations": 0
+      },
+      "versions": {
+        "1.02.0": "Builder Gate"
+      },
+      "latest": "1.02.0",
+      "queued": [],
+      "reusesStage": true
+    },
+    {
+      "id": "metadata-edit",
+      "write": {
+        "version": "1.02.0",
+        "fixture": "edited.yaml"
+      },
+      "diff": {
+        "added_versions": 0,
+        "updated_versions": 1,
+        "removed_versions": 0,
+        "installer_revalidations": 0
+      },
+      "versions": {
+        "1.02.0": "Builder Gate Renamed"
+      },
+      "latest": "1.02.0",
+      "queued": []
+    },
+    {
+      "id": "add-version",
+      "write": {
+        "version": "2.0.0",
+        "fixture": "next.yaml"
+      },
+      "diff": {
+        "added_versions": 1,
+        "updated_versions": 0,
+        "removed_versions": 0,
+        "installer_revalidations": 1
+      },
+      "versions": {
+        "1.02.0": "Builder Gate Renamed",
+        "2.0.0": "Builder Gate Next"
+      },
+      "latest": "2.0.0",
+      "queued": [
+        "2.0.0"
+      ]
+    },
+    {
+      "id": "remove-version",
+      "remove": "2.0.0",
+      "diff": {
+        "added_versions": 0,
+        "updated_versions": 0,
+        "removed_versions": 1,
+        "installer_revalidations": 0
+      },
+      "versions": {
+        "1.02.0": "Builder Gate Renamed"
+      },
+      "latest": "1.02.0",
+      "queued": []
+    },
+    {
+      "id": "installer-change",
+      "write": {
+        "version": "1.02.0",
+        "fixture": "installer-changed.yaml"
+      },
+      "diff": {
+        "added_versions": 0,
+        "updated_versions": 1,
+        "removed_versions": 0,
+        "installer_revalidations": 1
+      },
+      "versions": {
+        "1.02.0": "Builder Gate Renamed"
+      },
+      "latest": "1.02.0",
+      "queued": [
+        "1.02.0"
+      ],
+      "queueReason": "installer-changed",
+      "artifactSha256Override": "3333333333333333333333333333333333333333333333333333333333333333",
+      "installerIdentitySha256Override": "7636f72c042fd5a0edaca082e97368f2499dfbc2779e226cb5cdb2f6e04abe44"
+    }
+  ]
+}

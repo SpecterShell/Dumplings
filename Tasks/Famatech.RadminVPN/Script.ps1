@@ -1,0 +1,29 @@
+param($Context)
+
+$Object1 = Invoke-WebRequest -Uri 'https://www.radmin-vpn.com/' | ConvertFrom-Html
+
+# Installer
+$Context.CurrentState.Installer += [ordered]@{
+  InstallerUrl = $InstallerUrl = $Object1.SelectSingleNode('//a[@class="buttonDownload"]').Attributes['href'].Value
+}
+
+# Version
+$Context.CurrentState.Version = [regex]::Match($InstallerUrl, '(\d+(?:\.\d+){2,})').Groups[1].Value
+
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+if ($TaskUpdate.NeedsMetadata) {
+  $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Context.CurrentState.Installer[0].InstallerUrl
+  $InstallerFileExtracted = New-TempFolder
+  7z.exe e -aoa -ba -bd '-t#' -o"${InstallerFileExtracted}" $InstallerFile '2.msi' | Out-Host
+  $InstallerFile2 = Join-Path $InstallerFileExtracted '2.msi'
+  # AppsAndFeaturesEntries
+  $Context.CurrentState.Installer[0]['AppsAndFeaturesEntries'] = @(
+    [ordered]@{
+      ProductCode   = $Context.CurrentState.Installer[0]['ProductCode'] = $InstallerFile2 | Read-ProductCodeFromMsi
+      UpgradeCode   = $InstallerFile2 | Read-UpgradeCodeFromMsi
+      InstallerType = 'wix'
+    }
+  )
+  Remove-Item -Path $InstallerFileExtracted -Recurse -Force -ErrorAction 'Continue' -ProgressAction 'SilentlyContinue'
+}
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState

@@ -1,0 +1,17 @@
+param($Context)
+
+# Installer
+$Context.CurrentState.Installer += [ordered]@{
+  InstallerUrl = $Global:DumplingsStorage.WatchGuardDownloadPage.Links.Where({ try { $_.href.EndsWith('.msi') -and $_.href.Contains('WG-Authentication-Client') } catch {} }, 'First')[0].href
+}
+
+# Version
+$Context.CurrentState.Version = [regex]::Match($Context.CurrentState.Installer[0].InstallerUrl, '(\d+(?:_\d+)+)').Groups[1].Value.Replace('_', '.')
+
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+if ($TaskUpdate.NeedsMetadata) {
+  $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Context.CurrentState.Installer[0].InstallerUrl
+  # RealVersion
+  $Context.CurrentState.RealVersion = $InstallerFile | Read-ProductVersionFromMsi
+}
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState

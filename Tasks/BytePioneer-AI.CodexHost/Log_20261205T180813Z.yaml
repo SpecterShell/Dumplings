@@ -1,0 +1,95 @@
+Version: 0.36.0
+Installer:
+- Architecture: x64
+  InstallerType: inno
+  InstallerUrl: https://github.com/BytePioneer-AI/codex-host/releases/download/v0.36.0/codexhost-0.36.0-windows-x64.exe
+- Architecture: arm64
+  InstallerType: inno
+  InstallerUrl: https://github.com/BytePioneer-AI/codex-host/releases/download/v0.36.0/codexhost-0.36.0-windows-arm64.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    本次更新带来豆包（Doubao）内置 Harness、远程主机 SSH 一键互通拓扑、群聊右侧工作区与全新共享记忆体验，并大幅改进了会话切换速度、拖拽分屏与多端稳定性。
+    🫘 新增豆包（Doubao）内置 Harness
+    现已预装豆包 CLI Harness，安装本地豆包 CLI 后即可直接在 codexhost 中对话、切换 Model 与查看运行状态；同时统一了 Devin 与 Cursor CLI 的底层会话生命周期与取消处理，连接更稳。
+    — @iruriQ · @BytePioneer-AI
+    🌐 远程主机 SSH 一键互通与可视化拓扑
+    设置页新增交互式「一键互通」拓扑弹窗，支持通过 SSH 密钥自动双向配对多台远程主机、按节点选择广播地址或一键开启远端中转，超过 8 台主机时也可在下方直接勾选；添加 SSH 主机默认预填 root 用户名（输入 user@host 自动覆盖、清空回退系统用户），并修复远程节点遇短暂网络波动后流未及时恢复的问题。
+    — @BytePioneer-AI · @iruriQ
+    👥 群聊右侧工作区、宽版共享记忆与自动工作树
+    群聊现已支持直接展开右侧工作区侧边栏浏览目录与预览文件/媒体；共享记忆升级为宽版编辑与 Markdown 预览双标签并支持在群设置中自定义 1–256 KB 容量上限；在非 Git 目录开启群聊工作树时会自动初始化空根提交，免去手动建库。
+    — @lonehsigle · @BytePioneer-AI
+    ⚡ 会话秒切提速与更顺手的分屏及拖放体验
+    大幅压低切换 Thread 时的主线程卡顿与后台请求拥塞，连续快速切会话也能即时落位，向上翻阅历史消息不再闪烁回跳；优化 Web 拖拽分屏热区、快捷入口与右侧边栏滑入联动；支持直接把本地文件夹拖入 Composer 输入框引用。
+    — @iruriQ · @BytePioneer-AI · @yuanruoyu515
+    🎯 贴边额度悬浮球与更顺眼的界面细节
+    新增支持四边吸附收起、实时同步与柔和透明度的账号额度悬浮球，以及轻量 CLI 更新提示；设置页将「外观与显示」移至最前并统一了下拉选择控件样式。
+    — @BytePioneer-AI
+    🛠️ 桌面端 26.1123 Thinking 实时显示与多端稳定性修复
+    修复 Codex Desktop 26.1123 下外部 Harness 的 Thinking 思考过程无法实时流式展示的问题；修复手机端群聊入口不可见与老版本浏览器兼容、Windows 新版 WorkBuddy 无法被发现，以及插件精选过滤与角色点赞状态同步异常。
+    — @iruriQ · @BytePioneer-AI · @TimYuhong
+    📋 完整更新清单
+    展开查看全部新功能（8 项）与修复（8 项）
+    🚀 新功能
+    - 豆包（Doubao）：新增预装豆包 CLI Harness 与官方图标 (#1700)
+    - 远程主机：新增交互式「一键互通」拓扑弹窗，支持 SSH 自动双向配对、溢出节点选择与远端中转开关 (#1719)
+    - 群聊工作区：群聊支持原地展开右侧工作区侧边栏并预览文件与媒体 (#1705)
+    - 群聊共享记忆：支持在群设置自定义 1–256 KB 记忆上限 (#1704)，并升级宽版编辑/预览与 KB 容量条
+    - 群聊工作树：非 Git 目录创建群聊工作树时自动初始化空根提交仓库 (#1708)
+    - Composer：Web 与桌面壳支持直接拖入文件夹进行引用 (#1629)
+    - 分屏与侧栏：优化拖拽分屏热区、快捷分屏入口与右侧边栏联动 (#1703)
+    - 额度与外观：新增四边贴边实时额度悬浮球与轻量 CLI 更新提示 (#1670)，并将外观设置前置且统一选择控件
+    🐛 修复
+    - 会话切换：大幅消除切换 Thread 时的卡顿与后台请求拥塞，快速连续切换不再错位 (#1721)
+    - 聊天滚动：向上加载历史消息时不再出现画面闪烁、双倍回跳或连环翻页
+    - Codex Desktop：修复 26.1123 版本下外部 Harness 的 Thinking 思考过程无法实时输出的问题 (#1718)
+    - 远程主机：修复短暂探测波动导致健康节点断流及重连后连接状态未恢复的问题 (#1717)，添加 SSH 主机默认预填 root 用户名 (#1723)
+    - 移动端：修复手机 Web 群聊入口不可见、异常恢复及旧浏览器兼容问题 (#1711)
+    - WorkBuddy：修复 Windows 新版目录结构下无法自动发现 WorkBuddy 的问题 (#1707)
+    - 角色与扩展：修复角色点赞计数与挂载响应超时 (#1706)，以及扩展精选推荐被宿主误过滤的问题
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    This release brings the built-in Doubao Harness, SSH remote peer mesh pairing with an interactive topology view, and an upgraded Group Chat workspace and shared memory experience, alongside much faster Thread switching and multi-platform fixes.
+    🫘 Built-in Doubao CLI Harness
+    Doubao CLI is now preinstalled as a native Harness so you can chat, switch Models, and inspect status directly in codexhost; Devin and Cursor CLI also share unified lifecycle and cancellation handling for steadier sessions.
+    — @iruriQ · @BytePioneer-AI
+    🌐 SSH Remote Peer Mesh Pairing & Topology UI
+    Settings now includes an interactive Sync Mesh topology modal supporting SSH auto-authorized mutual pairing, per-node address and remote relay controls, and selectable overflow nodes beyond 8 peers; adding an SSH host now prefills root as the default username (overridden by user@host or cleared for the system user), and remote peer streams stay healthy across transient probe hiccups.
+    — @BytePioneer-AI · @iruriQ
+    👥 Group Chat Workspace Sidebar, Redesigned Memory & Auto Git Init
+    Group Chat now supports an in-place right workspace sidebar with file and media previews; Shared Memory gets a wider Edit/Preview modal with a configurable 1–256 KB limit; group worktrees automatically initialize a Git repository with an empty root commit when starting in non-Git folders.
+    — @lonehsigle · @BytePioneer-AI
+    ⚡ Faster Thread Switching, Refined Split Panes & Folder Drop
+    Thread switching is significantly snappier with fewer background request bursts and reliable rapid switching, while scrolling up to load earlier messages no longer flashes or jumps; drag-to-split zones and right-sidebar coordination are smoother, and you can now drop folders directly onto the Composer.
+    — @iruriQ · @BytePioneer-AI · @yuanruoyu515
+    🎯 Edge-Docked Quota Floating Orb & UI Polish
+    A new live-synced quota floating orb docks cleanly along all four screen edges alongside lightweight inline CLI update hints; Appearance now sits before General in Settings with unified selector controls across the UI.
+    — @BytePioneer-AI
+    🛠️ Desktop 26.1123 Live Thinking & Cross-Platform Fixes
+    External Harness live Thinking output now mirrors cleanly in Codex Desktop 26.1123; mobile group chat visibility, Windows versioned WorkBuddy discovery, featured extension visibility, and role likes persistence are all fixed.
+    — @iruriQ · @BytePioneer-AI · @TimYuhong
+    📋 Full Changelog
+    Show all features (8) and fixes (8)
+    🚀 Features
+    - Doubao: preinstalled Doubao CLI Harness with official icon (#1700)
+    - Remote Peers: interactive Sync Mesh topology modal with SSH mutual pairing, overflow peer selection, and remote relay toggle (#1719)
+    - Group Chat: in-place right workspace sidebar with file and media previews (#1705)
+    - Group Memory: configurable 1–256 KB limit in group settings (#1704) and redesigned Edit/Preview modal with KB progress meter
+    - Group Worktrees: auto-initialize Git with an empty root commit for non-Git directories (#1708)
+    - Composer: drag and drop folders onto the Composer in Web and Desktop Shell (#1629)
+    - Split Panes: refined drag-to-split zones, quick split entries, and right-sidebar coordination (#1703)
+    - Quota & UI: 4-edge docked live quota floating orb and inline CLI update hints (#1670), with Appearance placed first and unified select controls
+    🐛 Fixes
+    - Thread Switching: eliminated switching lag, background request bursts, and rapid-switch races (#1721)
+    - Chat Scroll: prevented upward load-earlier scroll flash, double-compensation jump, and cascade paging
+    - Codex Desktop: restored live Thinking output mirroring for external Harnesses on Desktop 26.1123 (#1718)
+    - Remote Peers: kept healthy peer streams alive across transient probe errors and restored connection state on reconnect (#1717), and prefilled root as the default SSH username (#1723)
+    - Mobile Web: fixed group chat visibility, recovery, and older browser compatibility (#1711)
+    - WorkBuddy: supported Windows versioned WorkBuddyAI-app.exe discovery layout (#1707)
+    - Roles & Extensions: fixed local role likes sync and attach budget (#1706) and stopped filtering explicit featured extensions by host
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/BytePioneer-AI/codex-host/releases/tag/v0.36.0
+ReleaseTime: 2026-12-05T17:21:39.0000000Z

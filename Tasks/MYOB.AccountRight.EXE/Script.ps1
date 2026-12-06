@@ -1,0 +1,22 @@
+param($Context)
+
+$Object1 = $Global:DumplingsStorage.MYOBApps.items.Where({ $_.fields.product -eq 'AccountRight PC Edition' }, 'First')[0]
+
+# Version
+$Context.CurrentState.Version = [regex]::Match($Object1.fields.version, '(\d+(?:\.\d+)+)').Groups[1].Value
+
+# Installer
+$Context.CurrentState.Installer += [ordered]@{
+  InstallerUrl = $Object1.fields.installerLink
+}
+
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+if ($TaskUpdate.NeedsMetadata) {
+  $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Context.CurrentState.Installer[0].InstallerUrl
+  $InstallerFileExtracted = New-TempFolder
+  7z.exe e -aoa -ba -bd -y -o"${InstallerFileExtracted}" $InstallerFile 'RELEASES' | Out-Host
+  $InstallerFile2 = Join-Path $InstallerFileExtracted 'RELEASES'
+  # RealVersion
+  $Context.CurrentState.RealVersion = Get-Content -Path $InstallerFile2 -Raw | ConvertFrom-SquirrelReleases | Where-Object -FilterScript { -not $_.IsDelta } | Sort-Object -Property { [ChunkVersion]$_.Version } -Bottom 1 | Select-Object -ExpandProperty Version
+}
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState

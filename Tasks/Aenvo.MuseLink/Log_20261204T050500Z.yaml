@@ -1,0 +1,47 @@
+Version: 0.5.1
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/Aenvo/MuseLink/releases/download/v0.5.1/MuseLink-0.5.1-windows-x64-setup.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    安全加固
+    - 最小化未认证审批台状态响应、强化「仅远程网页」边界并补齐公网无 PIN 告警：未登录调用 /approval/api/state 现仅返回 {"authenticated": false}，配对前不再暴露电脑名与模式；「仅远程网页」模式现真正禁止本机桌面端放行命令（本机仅可查看或拒绝），避免远程排障时误点放行；当远程审批开启、隧道为公网 HTTPS 且未设置高风险确认密码（PIN）时，在「连接」与「文件权限 → 远程审批」页面展示告警横幅，提供「开启 PIN」与「切换 Serve」直达操作。
+      - 配对连续失败触发锁定时在 HTTP 429 响应中返回精确 retry_after_sec，网页端同步展示剩余锁定秒数；POST /approval/api/approvals/{id}/decide 被 404 拒绝（重放、过期或未知审批 ID）以及审批卡片超时过期均写入完整审计日志（过期记录显式标注 actor = "expired" 并附创建与过期时间），对外仍统一返回 404 不泄露原因。
+      - 档位 3（高风险完全免审批）自定义时长超过 4 小时时，桌面端与网页端均需输入时长数字进行二次确认；四语 README 同步强化「Tailscale Serve 内网 + PIN」推荐组合说明；service.rs 与 approval-dialog.tsx 在 remote_only 激活时同步拦截本机 allow_once / allow_session（保留本机紧急拒绝）。
+    - 升级传递依赖 cookie 至 0.18.3 修复已知安全公告（#22，感谢 @ujjwalD16 反馈）：在 Cargo.lock 中将 Tauri 传递依赖 cookie 从 0.18.2 升级至 0.18.3，修复 GHSA-8wcq-xq25-7fhm / RUSTSEC-2026-0594。
+      - 同步评估了同报告中的 Linux GTK3 传递依赖 glib 0.18.5（RUSTSEC-2024-0429）：受 Tauri 2.x 上游 GTK3 绑定（gtk 0.18 / webkit2gtk 2.0）约束暂无法独立升级至 0.20；该依赖仅编入 Linux 构建，且 MuseLink 不直接调用受影响的 glib::VariantStrIter。
+    - 补充开源代码签名政策文档（#21）：新增 CODE_SIGNING_POLICY.md 并在四语 README 同步关联代码签名与发布验证说明。
+    问题修复与体验优化
+    - 修复新建令牌弹窗按钮与复制反馈、设备列表间距并完善会话分页与接入说明：将新建令牌弹窗主按钮调整为「复制接入说明」、次级按钮为「安全复制令牌」，修复弹窗内点击复制接入说明无反馈以及复制令牌后按钮仍残留「说明已复制」的问题；修复「我的远程设备」列表顶部内边距缺失；远程审批网页按浏览器语言自动适配四语（其余语种默认英文）；为 4 小时目录会话新增过期标记与双端分页，并优化多令牌防撞名与 Tailscale Serve 接入指引。
+      - agent-connection.tsx 为复制接入说明新增右下角 toast、适配 Dialog 焦点锁定的剪贴板兜底、2 秒自动复位，以及复制令牌或关闭弹窗时互斥清理瞬态复制反馈；agent-setup.ts 四语接入说明新增多令牌防覆盖规则（同名连接器已绑定另一枚令牌时先询问并用备注做后缀区分）及 Tailscale Serve 内网模式首次验证指引。
+      - remote-approval-panel.tsx 统一设备列表分割线与 py-4 间距；remote_approval_api.rs 非法决定值返回 400 {"error":"invalid_decision","allowed":["deny","allow_once","allow_session"]}；补齐 R7 关闭 404 / remote_only 禁止本机放行、R8 跨令牌紧急停用隔离与远程批准路径环境变量剥离回归测试。
+    完整变更见 CHANGELOG.md，使用说明见 中文使用指南。
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Security
+    - Minimize unauthenticated approval state, enforce Remote Web Only locally, & warn on public exposure without PIN: Unauthenticated GET /approval/api/state now returns only {"authenticated": false} without exposing host name or mode before pairing; Remote Web Only mode now strictly blocks local desktop approvals (view and deny only) to prevent accidental local clicks; when remote approval is enabled over a public HTTPS tunnel without a high-risk PIN, both Connection and File Access → Remote Approval show a warning banner with direct Set PIN and Switch to Serve actions.
+      - Pairing lockouts now return retry_after_sec in the HTTP 429 response so the web console shows exact remaining seconds; rejected decide calls (404 for replay/expired/unknown IDs) and expired approvals are now recorded in the audit log (actor = "expired" with creation and expiration timestamps), while external responses stay uniform 404.
+      - Custom Tier 3 (full auto-approve) durations over 4 hours now require typing the hour count for extra confirmation on both desktop and web; all 4 README locales highlight the recommended Tailscale Serve (Tailnet only) + PIN setup; service.rs and approval-dialog.tsx enforce blocking local allow_once/allow_session when remote_only is active while keeping local emergency deny available.
+    - Upgrade transitive cookie crate to 0.18.3 for security advisory (#22, reported by @ujjwalD16): Bumped Tauri's transitive cookie dependency in Cargo.lock from 0.18.2 to 0.18.3 to address GHSA-8wcq-xq25-7fhm / RUSTSEC-2026-0594.
+      - Reviewed the accompanying Linux-only glib 0.18.5 advisory (RUSTSEC-2024-0429): upgrading to glib 0.20 is currently blocked upstream by Tauri 2.x's GTK3 bindings (gtk 0.18 / webkit2gtk 2.0); Windows and macOS builds do not link glib, and MuseLink does not call the affected glib::VariantStrIter API.
+    - Add open-source code signing policy (#21): Added CODE_SIGNING_POLICY.md and linked it across all 4 README locales.
+    Fixed & Improved
+    - Fix new-token dialog buttons & copy feedback, device list spacing, session pagination, & setup briefs: Promoted Copy instructions to the primary button and Secure copy token to secondary in the new-token dialog, fixed missing copy feedback and stale "Instructions copied" state after copying a token, fixed missing top padding in My Remote Devices, auto-matched the remote web console language to the browser locale (defaulting unsupported locales to English), added Expired badges and pagination to 4-hour folder grants, and refined setup briefs for multi-token naming and Tailscale Serve onboarding.
+      - Updated agent-connection.tsx with copy-instructions toast notifications, Dialog-safe clipboard fallback, 2-second auto-reset, and clearing the copied state whenever a token is copied or the dialog closes; updated 4-locale setup briefs in agent-setup.ts to prevent overwriting an existing connector owned by another token (prompting to suffix the connector name with the token note) and to guide Tailscale Serve first-time verification checks.
+      - Unified separator grouping and py-4 spacing in remote-approval-panel.tsx; remote_approval_api.rs now returns 400 {"error":"invalid_decision","allowed":["deny","allow_once","allow_session"]}; added regression tests for R7 disabled 404 / remote_only local-allow blocking, R8 cross-token isolation on emergency disable, and sensitive env scrubbing on remote-approved executions.
+    ⚠️ Important note for macOS first launch: macOS packages are ad-hoc signed and not notarized with an Apple Developer ID. On first launch:
+    1. Try opening MuseLink.app once, then open System Settings → Privacy & Security → Security and click Open Anyway.
+    2. If macOS Sequoia (15+) still reports that the app "is damaged and can't be opened", run once in Terminal:
+       xattr -dr com.apple.quarantine /Applications/MuseLink.app
+    See CHANGELOG.en.md and the English quick start.
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Aenvo/MuseLink/releases/tag/v0.5.1
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Aenvo/MuseLink/releases/tag/v0.5.1
+ReleaseTime: 2026-12-04T04:04:55.0000000Z

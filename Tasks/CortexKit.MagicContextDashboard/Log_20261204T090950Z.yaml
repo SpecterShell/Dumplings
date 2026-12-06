@@ -1,0 +1,23 @@
+Version: 0.21.5
+Installer:
+- Architecture: x64
+  InstallerType: wix
+  InstallerUrl: https://github.com/cortexkit/magic-context/releases/download/dashboard-v0.21.5/magic-context-dashboard-windows-x64.msi
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/cortexkit/magic-context/releases/download/dashboard-v0.21.5/magic-context-dashboard-windows-x64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Fixed
+    - OpenCode 2: the config editor offers each model's variants again (issue 840). OpenCode 2 removed the --verbose option of opencode models, which is where the dashboard read the variants of a model, such as its reasoning levels. On OpenCode 2 the dashboard still showed the model list, but the variant field had nothing to offer. The dashboard now asks OpenCode 2's own model catalog for the variants. The model list appears as fast as before, and the variants are added when that second answer arrives; if it does not arrive, the list stays as it was. The lookup starts only after the plain listing has returned, and on Windows everything it starts is stopped together when it is cancelled. OpenCode 1 is unchanged. Thanks to @iceteaSA for the report and the fix (PR 1060).
+    - The model picker no longer breaks on an unusual provider name. A provider named like a built-in JavaScript property, for example constructor or toString, made the picker fail, because the list was grouped in a plain object. The same kind of lookup is fixed in the per-model table, the variant options, the provider-name mapping for Pi, the config file patcher and the session labels.
+    - The settings form no longer lists three dreamer settings that had no effect (issue 927): dreamer.prompt, dreamer.tools and dreamer.permission. The plugin never applied them, and plugin 0.49.96 removed them from the settings schema; the dashboard's form now matches.
+    Security
+    - The cookie crate in the dashboard's Rust dependencies is updated from 0.18.1 to 0.18.3, which closes a security advisory reported for the older version.
+    No settings change. The update arrives through the in-app updater.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/cortexkit/magic-context/releases/tag/dashboard-v0.21.5
+ReleaseTime: 2026-12-04T08:39:02.0000000Z

@@ -1,0 +1,35 @@
+param($Context)
+
+# Version
+$Context.CurrentState.Version = $Global:DumplingsStorage.SmartBearApps.customtableitem_org_ReReplacers[0].org_ReReplacer.Where({ $_.Search -eq '{{latest-virtserver-version-title-build}}' }, 'First')[0].Replace
+
+# Installer
+$Context.CurrentState.Installer += [ordered]@{
+  Architecture = 'x64'
+  InstallerUrl = "https://dl.eviware.com/virtserver/$($Context.CurrentState.Version)/VirtServer-x64-$($Context.CurrentState.Version).exe"
+}
+
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+if ($TaskUpdate.NeedsMetadata) {
+  try {
+    $Object3 = Invoke-WebRequest -Uri 'https://support.smartbear.com/virtserver/docs/en/release-notes.html' | ConvertFrom-Html
+
+    $ReleaseNotesTitleNode = $Object3.SelectSingleNode("//div[@class='titlepage' and contains(., '$($Context.CurrentState.Version)')]")
+    if ($ReleaseNotesTitleNode) {
+      # ReleaseTime
+      $Context.CurrentState.ReleaseTime = [regex]::Match($ReleaseNotesTitleNode.InnerText, '([a-zA-Z]+\W+\d{1,2}\W+20\d{2})').Value | Get-Date -Format 'yyyy-MM-dd'
+
+      # ReleaseNotes (en-US)
+      $Context.CurrentState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotes'
+        Value  = $ReleaseNotesTitleNode.SelectNodes('./following-sibling::node()') | Get-TextContent | Format-Text
+      }
+    } else {
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+    }
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
+  }
+}
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState

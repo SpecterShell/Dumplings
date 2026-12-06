@@ -1,0 +1,147 @@
+{
+  "contractVersion": 1,
+  "authority": "current-static-oracle",
+  "fixtures": [
+    {
+      "id": "ccflink",
+      "input": {
+        "cachePath": "Installers/NSIS/CCF.CCFLink/7.7.0.80131/CCFLink_v7.7.0.80131.exe",
+        "source": "https://exclusive-app-cdn.dingtalk.com/CCFLink_v7.7.0.80131.exe",
+        "length": 489070416,
+        "sha256": "A2DF48FDF0D1DA52A1AF7DF28A12892A5252011248D53E5649854D05643F5484"
+      },
+      "checks": [
+        {
+          "operation": "auto.detect",
+          "expected": {
+            "Family": "NSIS/Nullsoft",
+            "InstallerType": "nullsoft",
+            "ProductCode": "CCFLink"
+          }
+        },
+        {
+          "operation": "nsis.inspect",
+          "expected": {
+            "InstallerType": "nullsoft",
+            "DisplayName": "CCFLink",
+            "DisplayVersion": "7.7.0-Release.80131",
+            "ProductCode": "CCFLink",
+            "Scope": "machine",
+            "WritesAppsAndFeaturesEntry": true
+          }
+        },
+        {
+          "operation": "nsis.switches",
+          "expected": {
+            "AdditionalSwitches": []
+          },
+          "rejectedSwitch": "/IM"
+        }
+      ]
+    },
+    {
+      "id": "cjwdev",
+      "input": {
+        "cachePath": "Installers/AdvancedInstaller/Cjwdev.ADAccountResetTool/Current/AccountResetInstaller.zip",
+        "source": "https://cjwdev.com/Software/AccountReset/AccountResetInstaller.zip",
+        "length": 967638,
+        "sha256": "E1E2E1391F6EE398FDE9C1F9282EA1F97E2E51E26E5CACFF31FAFA1174DEAD27",
+        "zipMember": {
+          "name": "AccountResetInstaller.exe",
+          "length": 1766424,
+          "sha256": "D8FAC07217E5C2D0BFF3135C045D18DEE5483F10AE417CD9C909E084D3D7F2CE"
+        }
+      },
+      "checks": [
+        {
+          "operation": "auto.detect",
+          "expected": {
+            "Family": "Advanced Installer",
+            "InstallerType": "exe",
+            "MsiInfo": null
+          }
+        },
+        {
+          "operation": "advanced-installer.inspect",
+          "expected": {
+            "Family": "Advanced Installer",
+            "InstallerType": "exe",
+            "ConfigurationEntry": "AccountResetInstaller.ini",
+            "ProductCode": null,
+            "DisplayVersion": null,
+            "WritesAppsAndFeaturesEntry": null
+          },
+          "selection": {
+            "SourceKind": "EmbeddedMsi",
+            "SourceEntryName": "AccountResetInstaller.msi",
+            "SelectionMethod": "PayloadTable",
+            "ArchitectureSelectionMode": "Wow64Suffix",
+            "AllPlatforms": true,
+            "X86MsiPath": "AccountResetInstaller.msi",
+            "X64MsiPath": "AccountResetInstaller.x64.msi",
+            "Arm64MsiPath": "AccountResetInstaller.x64.msi"
+          }
+        },
+        {
+          "operation": "advanced-installer.selected-msi",
+          "architecture": "x86",
+          "expected": {
+            "SelectedMsiPath": "AccountResetInstaller.msi",
+            "SelectionMethod": "PayloadTable",
+            "PackageArchitecture": "x86",
+            "Template": ";2057"
+          },
+          "payload": {
+            "length": 565248,
+            "sha256": "DBAB4256C01F6C600749EBD502181DA62AD9D653668EADE714AF21041327D1C7"
+          }
+        },
+        {
+          "operation": "advanced-installer.selected-msi",
+          "architecture": "x64",
+          "expected": {
+            "SelectedMsiPath": "AccountResetInstaller.x64.msi",
+            "SelectionMethod": "PayloadTable",
+            "PackageArchitecture": "x64",
+            "Template": "x64;2057"
+          },
+          "payload": {
+            "length": 564736,
+            "sha256": "B91113D02CEB6C94CF7EF4059183D6923199EDA82885692B2C8A204E60BF1818"
+          }
+        },
+        {
+          "operation": "advanced-installer.selected-msi",
+          "architecture": "arm64",
+          "error": "Advanced Installer selected 'AccountResetInstaller.x64.msi' for 'arm64', but the MSI package architecture is 'x64'"
+        }
+      ],
+      "selectedMsiIdentity": {
+        "InstallerType": "msi",
+        "ProductCode": "{5FA85C90-BA1F-45C0-AE50-3A90C3C202C8}",
+        "UpgradeCode": "{39937D6A-4959-4404-881E-C31D0DB855CF}",
+        "DisplayName": "AD Account Reset Tool",
+        "DisplayVersion": "1.4.6",
+        "Publisher": "Cjwdev",
+        "Scope": "machine",
+        "WritesAppsAndFeaturesEntry": true
+      }
+    },
+    {
+      "id": "marker-without-catalog",
+      "input": {
+        "hex": "4D5A0000414456494E5354534658"
+      },
+      "checks": [
+        {
+          "operation": "advanced-installer.probe",
+          "expected": {
+            "IsAdvancedInstaller": false,
+            "IsSupported": false,
+            "FormatProfileId": null
+          }
+        }
+      ]
+    }
+  ]
+}

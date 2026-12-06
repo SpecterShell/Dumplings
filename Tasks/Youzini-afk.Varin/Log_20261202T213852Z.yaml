@@ -1,0 +1,54 @@
+Version: 0.9.58
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/Astrmira/Varin/releases/download/v0.9.58/Varin-0.9.58-win-x64.exe
+- Architecture: arm64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/Astrmira/Varin/releases/download/v0.9.58/Varin-0.9.58-win-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Office documents
+    - Open Word, Excel, and PowerPoint files from the workbench or a conversation attachment. The reader offers a structured view and can render pages through an available Office engine. Quote a Word passage across paragraphs or an Excel cell range in chat. The quote opens at that selection in the saved revision.
+    - Agents can create and edit documents from scratch or from a template, convert formats, and recalculate workbooks. Supported edits include Word comments and tracked changes, Excel formulas and tables, and PowerPoint charts. Conversion and macro support depend on the source format, the output format, and the installed engine.
+    - Office edits appear in the turn's changed files. Open the tool result to jump to a changed object or use Recovery to compare and restore document revisions.
+    Windows setup and desktop updates
+    - Windows has a redesigned installer with light and dark themes, separate first-install and upgrade screens, and a percentage bar driven by file removal and extraction. Expand the details to read or copy the installer log. If an old file is in use, setup shows its path and lets you retry after closing the program that holds it.
+    - Per-user updates started in Varin open directly to install progress and reopen the app when complete. Interrupted installer handoffs can be retried. Signed macOS builds prepare the update before quitting. Unsigned macOS builds offer a DMG for manual replacement.
+    Mobile pairing
+    - LAN pairing codes now include multiple local addresses. The phone tries them in parallel, checks the Host identity, and remembers the address that works. If every attempt fails, the phone lists the addresses and results, while the desktop shows whether LAN listening is active. Update both devices and create a new pairing code to use this flow. #450
+    - Android and iOS launcher icons now share the desktop icon's colors and proportions.
+    Conversations, files, and model settings
+    - Drag a folder into a native conversation. For local execution it becomes a path or directory reference. For remote execution, its files stream into the selected workspace when you send, preserving the directory structure.
+    - Agent edits to existing text files now compare file contents to detect conflicts. Changes to timestamps or attributes alone no longer require the Agent to reread a file. Ordinary text edits no longer add an attachment for every intermediate revision. Recovery still records the changes.
+    - Model configuration has a dedicated page with a separate model test. Fixed spurious conversation conflicts when changing the thinking level, stale Bot entries after deletion, and incorrect relative file paths in ACP sessions.
+    - Agent requests can reuse tools discovered during the conversation. When a provider rejects a repairable tool call, Varin can ask the model to correct it and proceed without replaying the rejected call.
+    Workbench and upgrades
+    - Editors, file recovery, terminals, and Git actions stay bound to the Host that opened them. Switching Hosts retires the old UI subscriptions. Document and recovery operations reuse the file owner's result to reduce redundant reads and writes.
+    - Kernel Storage upgrades to format 25 when opened. The semantic inference ledger migrates to SQLite on first use. Back up the data directory before upgrading and restore that backup if you need to roll back. For source deployments, upgrade the Host and kernel together. Backup and recovery
+    Full changelog
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Office 文档
+    - 在工作台或会话附件中打开 Word、Excel 和 PowerPoint 文件，可查看结构化内容，也可通过可用的 Office 引擎渲染页面。Word 可跨段引用，Excel 可引用选中的单元格范围。点开引用会回到当时的文件版本和位置。
+    - Agent 可以从空白文件或模板创建、编辑文档，也可以转换格式和重算工作簿。支持的编辑包括 Word 批注与修订、Excel 公式和表格、PowerPoint 图表。具体转换能力和宏保留取决于输入格式、输出格式和已安装的引擎。
+    - Office 编辑会进入该轮的变更文件。点工具结果可跳到改动的对象，也可以在「恢复」里对照和还原文档版本。
+    手机配对
+    - 局域网配对码包含多个本机地址，手机并行探测、核对 Host 身份并记住可用地址。如果都连不上，手机会列出探测过的地址和失败原因，桌面会显示局域网监听状态。更新两端后，请重新生成配对码。 #450
+    - Android 和 iOS 的启动图标与桌面端统一了配色和标志比例。
+    会话、文件与模型设置
+    - 支持把文件夹拖进原生会话。本机执行时插入路径或目录引用，远程执行时在发送时流式导入选定工作区，并保留原目录结构。
+    - Agent 编辑已有文本文件时按实际内容判断冲突。时间戳或属性变化不再单独触发冲突。普通文本编辑仍记录到「恢复」，聊天里省去了逐次编辑产生的中间附件。
+    - 模型配置改成独立详情页，模型测试移到单独入口。修复调节思考程度时误报会话冲突、Bot 已删除却仍留在列表，以及 ACP 会话中的相对文件路径解析错误。
+    - Agent 可以在后续请求中直接复用本次会话已发现的工具。遇到可修正的工具调用错误时，Varin 会让模型更正后继续，避免执行被拒绝的调用。
+    工作台与升级
+    - 编辑器、文件恢复、终端和 Git 操作跟随打开它们的 Host。切换 Host 会停止旧界面的订阅，文件保存和恢复复用文件服务返回的结果，减少重复读写。
+    - 内核 Storage 打开时会升级到格式 25，语义推理用量台账会在首次使用时迁移到 SQLite。升级前请备份数据目录，回退时使用升级前的备份。从源码部署请一起升级 Host 和配套内核。 备份与恢复
+    完整更新记录
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Astrmira/Varin/releases/tag/v0.9.58
+ReleaseTime: 2026-12-02T15:11:03.0000000Z

@@ -1,0 +1,66 @@
+Version: 0.5.0
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/sol1560/Captae/releases/download/v0.5.0/Captae_0.5.0_x64-setup.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Captae 0.5.0：订阅频道和播客、按台词搜素材并剪出那一句、桌面端下小红书和抖音图集（实况照片）、微信视频号、拖进来和复制出去、双语字幕、显卡加速；烧进画面的中日韩字幕不再是方框，更新前后都看得到这一版有什么。
+    新功能
+    - 订阅：侧栏多了「订阅」。订阅 YouTube、B 站的频道和播放列表或者播客的 RSS，Captae 开着时每 6 小时查一次，也可以点「现在查一遍」。默认只提醒，每个订阅可以单独打开自动下载、选清晰度或者只要声音。第一次订阅时已有的都算看过。
+    - 搜台词、剪出这一句：生成的字幕、网站自带的字幕按句存进素材库。素材库里搜到字幕里的话时，列出是哪一句、第几秒，点一下从那一秒开始播；「剪出这一句」前后各留 1 秒，选几句能拼成一段。AI 助手多了 search_cues、get_cues，命令行 captae cues search <词>、captae cues get <编号>。
+    - 小红书、抖音图集：桌面端粘图文笔记、图集的链接就能下原图（原来要用浏览器插件），每张一条放进素材库。实况图存成苹果的实况照片，拖进「照片」就会动。小红书要先在 Captae 里登录；抖音有时会要你先验证一次。
+    - 微信视频号（试验）：粘视频号的分享链接（weixin.qq.com/sph/…），Captae 借你在 Captae 里登录的腾讯元宝解析（视频是加密的话，下完在本机解开）。画质是预览档，不是原画。第一次用之前会说明清楚：会用你的元宝账号，元宝账号有被封的先例，建议用不常用的号。
+    - 拖进来、复制出去：本机的视频、声音、图片和文件夹拖进窗口就放进素材库（文件留在原处）；浏览器里的链接拖进来就开始下载。素材库里「复制文件」以后能粘贴到访达、资源管理器或剪辑软件里。
+    - 双语字幕：翻译字幕时可以选「原文 + 译文」，SRT 一句两行；烧进画面时译文在上、原文在下小一号。
+    - 显卡加速：转换、烧字幕要重新编码时先用显卡（macOS VideoToolbox，Windows、Linux 看附带的 ffmpeg 和显卡有哪个），用不了自动换回普通编码，不报失败。设置里可以关。
+    - 粘贴链接更顺手：从分享文案里找出链接（「复制打开抖音…」那种）；一次粘几条就一起下；下过的链接提示「素材库里已有」；链接带时间点（YouTube、B 站的 t=）时可以只下那一段；下完那一行多了「生成字幕」。
+    - AI 助手：MCP 多了几个看视频用的提示词模板（镜头和画面、结构和节奏、知识要点、能剪出来的片段），由你自己的 AI 来跑；发给 AI 时生成的材料可以当资源读。
+    - 浏览器插件：X 的「做成图片」放进帖子下面那一排按钮里，最多 20 张图（最多 3 列），可以选「填满」或「原比例」，浅色深色和这个选择都会记住（#8，感谢 @iF2007 的 #9）。
+    修复
+    - 烧进画面的中日韩字幕成了方框（#5）：现在有中日韩文字时直接用系统自带的字体（macOS 冬青黑体、Windows 微软雅黑、Linux Noto Sans CJK，日文、韩文各用各的）。Linux 上没装中日韩字体时先说清楚要装 fonts-noto-cjk，不再烧出满屏方框。
+    - B 站完整下载报 HTTP 567：有些地区的 B 站镜像不给不带字节范围的请求，现在完整下载按 8 MB 一块请求（感谢 @liuxiaoyusky 的 #7）。
+    - X「做成图片」在引用了别的帖子的帖子页上做成了被引用的那条：现在做的是这条帖子自己。
+    - 下到一半退出再继续，从头下：保存位置里已经有同名的文件时，重新打开 Captae 再点继续会另起新名字从头下，上次下的半截留在文件夹里。现在接着写原来的文件。同名的两个下载同时在列表里时也不会再写同一个文件。
+    - 下完写的大小偏大：YouTube 这类分段下载的，完成那一行写的是下载中途的预估（可能大好几倍），现在写文件的真实大小。
+    - 同一条链接再下一次「一下就完成」：文件已经在保存位置里时不会重新下载，现在下载记录里写清楚是直接用了已有的文件。
+    已知情况
+    - 微信视频号靠的是元宝的内部接口，随时可能变；变了会直接说「元宝的解析方式变了，暂时下不了」。同一时间只解析一条，两条之间至少隔 20 秒。
+    - 抖音图集有时被抖音拦下，任务上点「去验证」在打开的网页里过一次验证再试。
+    - Windows 上手动运行 0.5.0 安装程序覆盖 0.4.0 时，选默认的「先卸载旧版」会报「Unable to uninstall!」（0.4.0 的卸载程序把自己结束了）：回到那一页改选「不卸载」直接装就行，素材库和设置都在。用应用内更新不会碰到；0.5.0 往后修好了。
+    - B 站完整下载现在不走 aria2（settings.json 里手动打开的 ytdlpUseAria2），走 yt-dlp 自己的下载器。
+    - X「做成图片」超过接口给的张数时从网页上补，网页上还没显示出来的图补不到。
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Captae 0.5.0: subscribe to channels and podcasts, search your library by spoken lines and cut out that line, download RedNote and Douyin photo posts (with Live Photos) in the app, WeChat Channels, drag in and copy out, bilingual subtitles and graphics-card encoding. Burned-in Chinese, Japanese and Korean subtitles no longer show up as boxes, and you can see what's new before and after updating.
+    What's new
+    - Subscriptions: there's now a Subscriptions page in the sidebar. Subscribe to YouTube and Bilibili channels and playlists or to a podcast's RSS feed; while Captae is open it checks every 6 hours, or click “Check now”. By default it just lets you know; you can turn on automatic downloads per subscription and pick a quality or audio only. Everything already there when you subscribe counts as seen.
+    - Search spoken lines and cut out a line: subtitles you create and subtitles from the site are saved line by line in your library. When a search matches a line, the library shows which line and at what second; click it to play from there. “Cut out this line” keeps a second on each side, and you can join several lines into one clip. AI assistants get search_cues and get_cues; on the command line, captae cues search <words> and captae cues get <id>.
+    - RedNote and Douyin photo posts: paste a link to an image note or photo post in the app to download the original images (this used to need the browser extension); each image becomes a library item. Live Photos are saved as real Apple Live Photos that move when you drag them into Photos. RedNote needs you to sign in in Captae first; Douyin sometimes asks you to verify once.
+    - WeChat Channels (experimental): paste a Channels share link (weixin.qq.com/sph/…) and Captae reads it through the Tencent Yuanbao account you signed in to in Captae (if the video is encrypted, it's decrypted on your computer). It's preview quality, not the original. Before the first one, Captae explains that it uses your Yuanbao account and that Yuanbao accounts have been banned before, so a spare account is a good idea.
+    - Drag in, copy out: drag videos, audio, images or folders from your computer into the window to add them to your library (the files stay where they are), or drag a link from your browser to download it. “Copy files” in the library lets you paste items into Finder, File Explorer or your video editor.
+    - Bilingual subtitles: when translating subtitles you can keep “Original + translation”; SRT gets two lines per cue, and when burned in, the translation sits on top with the original below in a smaller size.
+    - Graphics-card encoding: converting and burning in subtitles use the graphics card first when they have to re-encode (VideoToolbox on macOS; on Windows and Linux whatever the bundled ffmpeg and your graphics card support), and switch back to regular encoding automatically if that doesn't work. You can turn it off in Settings.
+    - Pasting links: Captae finds the link in shared text (like Douyin's “copy and open” messages), downloads several links pasted at once, tells you when a link is “Already in your library”, offers to download just the part a timestamped link (YouTube or Bilibili t=) points to, and finished downloads now have “Create subtitles”.
+    - AI assistants: the MCP server has a few prompt templates for watching videos (shots and visuals, structure and pacing, key points, clips worth cutting) that your own AI runs, and the material made when you send a video to AI can be read as resources.
+    - Browser extension: X's “Make image” now sits in the row of buttons under a post, takes up to 20 images (up to 3 columns), and can fill the grid or keep the original ratio; it remembers that choice and light or dark (#8, thanks to @iF2007 for #9).
+    Fixes
+    - Burned-in Chinese, Japanese and Korean subtitles showed up as boxes (#5): Captae now uses a system font when the subtitles contain these scripts (Hiragino Sans GB on macOS, Microsoft YaHei on Windows, Noto Sans CJK on Linux, with the Japanese and Korean variants for those languages). On Linux without CJK fonts it now asks you to install fonts-noto-cjk instead of burning in a screen full of boxes.
+    - Full Bilibili downloads failed with HTTP 567: some Bilibili mirrors refuse requests without a byte range, so full downloads now request 8 MB at a time (thanks to @liuxiaoyusky for #7).
+    - X's “Make image” made the quoted post instead of the post itself on the page of a post that quotes another one. It now makes the post itself.
+    - Resuming after quitting started over: when the save folder already had a file with the same name, reopening Captae and resuming saved under a new name from the start and left the earlier part behind. It now continues the same file, and two downloads with the same name no longer write to the same file.
+    - Finished downloads showed too large a size: for downloads that come in segments (YouTube and others), the finished row kept the estimate from mid-download, sometimes several times too big. It now shows the real file size.
+    - Downloading the same link again “finished” instantly: when the file is already in the save folder it isn't downloaded again, and the download log now says the existing file was used.
+    Known issues
+    - WeChat Channels relies on Yuanbao's internal interface and may stop working at any time; if it does, Captae says so plainly. It reads one link at a time, at least 20 seconds apart.
+    - Douyin sometimes blocks photo posts; click “Verify” on the task, pass the check in the page that opens, and try again.
+    - On Windows, running the 0.5.0 installer over 0.4.0 by hand and keeping the default “Uninstall before installing” shows “Unable to uninstall!” (0.4.0's uninstaller stops itself). Go back to that page, pick “Do not uninstall” and install; your library and settings stay. In-app updates don't hit this, and it's fixed from 0.5.0 on.
+    - Full Bilibili downloads no longer use aria2 (the ytdlpUseAria2 setting you can turn on in settings.json); they use yt-dlp's own downloader.
+    - When X's interface returns fewer images than the post has, “Make image” fills in the rest from the page, so images the page hasn't shown yet can't be included.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/sol1560/Captae/releases/tag/v0.5.0
+ReleaseTime: 2026-12-02T18:21:56.0000000Z
