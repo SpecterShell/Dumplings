@@ -27,7 +27,7 @@ Describe 'GitHub Ice parity' -Tag Offline {
       $contexts.Add($task)
       if ($Fixture.DeclaredSource) {
         $binding = Resolve-DumplingsTaskSource -Registry $registry -TaskName $Package -Source $task.Config.Source
-        $binding.ScriptPath | Should -BeExactly (Join-Path $provider 'Read.ps1')
+        $binding.ScriptPath | Should -BeExactly (Join-Path $provider 'Libraries/Read-GitHubRelease.ps1')
         $binding.Services['github-api'] | Should -BeExactly $providerClient
         $binding.Services['github-api'] = $mockClient
         $scope = [Dumplings.Core.ResourceScope]::new($Package)
