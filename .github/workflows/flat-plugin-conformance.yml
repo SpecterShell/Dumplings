@@ -33,6 +33,10 @@ jobs:
           persist-credentials: false
       - name: Configure cache environment
         run: |
+          $tempDir = Join-Path $env:RUNNER_TEMP 'DumplingsTemp'
+          $null = New-Item -Path $tempDir -ItemType Directory -Force
+          "TEMP=$tempDir" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8NoBOM -Append
+          "TMP=$tempDir" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8NoBOM -Append
           "DUMPLINGS_ASSEMBLY_CACHE=$(Join-Path $env:RUNNER_TEMP 'DumplingsAssemblyCache')" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8NoBOM -Append
           "DUMPLINGS_NUGET_CACHE=$(Join-Path $env:RUNNER_TEMP 'DumplingsNuGetCache')" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8NoBOM -Append
       - uses: ./.github/actions/setup-powershell-modules
