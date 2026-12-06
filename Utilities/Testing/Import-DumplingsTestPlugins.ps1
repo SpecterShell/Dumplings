@@ -30,6 +30,15 @@ try {
   $DumplingsTestPreset = Join-Path $DumplingsTestPresetRoot 'Runner.yaml'
   $null = & (Join-Path $PSScriptRoot 'New-DumplingsTestPreset.ps1') -Path $DumplingsTestPreset -Store @{ checkout = $DumplingsTestStorePath } -Plugin $DumplingsTestPlugin
   $DumplingsTestPlan = Get-DumplingsPluginLoadPlan -Path $DumplingsTestPreset
+  foreach ($DumplingsTestEntry in $DumplingsTestPlan.Entries) {
+    foreach ($DumplingsTestModPath in $DumplingsTestEntry.Modules) {
+      $DumplingsTestModName = [IO.Path]::GetFileNameWithoutExtension($DumplingsTestModPath)
+      $DumplingsTestExpected = [IO.Path]::GetFullPath($DumplingsTestModPath)
+      Get-Module -Name $DumplingsTestModName -All | Where-Object {
+        $_.Path -and [IO.Path]::GetFullPath($_.Path) -ine $DumplingsTestExpected
+      } | Remove-Module -Force -ErrorAction Ignore
+    }
+  }
   $DumplingsTestResult = . Import-DumplingsPluginLoadPlan -Plan $DumplingsTestPlan -PassThru:$DumplingsTestPassThru
   if ($DumplingsTestResult -and $DumplingsTestResult.PSObject.Properties['Runtime'] -and $DumplingsTestResult.Runtime) {
     $Global:DumplingsTestPluginRuntime = $DumplingsTestResult.Runtime

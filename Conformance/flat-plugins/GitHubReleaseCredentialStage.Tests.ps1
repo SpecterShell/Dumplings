@@ -243,4 +243,12 @@ Describe 'Standalone GitHub Releases credential presets' -Tag Offline {
     } finally { $Runtime.Dispose() }
     $Runspace.RunspaceStateInfo.State.ToString() | Should -BeExactly 'Closed'
   }
+
+  AfterAll {
+    if ($Stage) {
+      $stagePrefix = [IO.Path]::GetFullPath($Stage).TrimEnd([IO.Path]::DirectorySeparatorChar) + [IO.Path]::DirectorySeparatorChar
+      Get-Module -All | Where-Object { $_.Path -and [IO.Path]::GetFullPath($_.Path).StartsWith($stagePrefix, [StringComparison]::OrdinalIgnoreCase) } |
+        Remove-Module -Force -ErrorAction Ignore
+    }
+  }
 }
