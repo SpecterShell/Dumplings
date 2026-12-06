@@ -126,14 +126,7 @@ Describe 'GitHub Ice parity' -Tag Offline {
         $provider = (Resolve-Path -LiteralPath "$root/Modules/Dumplings.Plugins/Plugins/Source.GitHubRelease").ProviderPath
         $providerClient = (Resolve-Path -LiteralPath "$provider/../Network.GitHub/Network.GitHub.psm1").ProviderPath
         $registry = [Dumplings.Core.ProviderRegistry]::new()
-        $sourceDef = & "$provider/Runtime.ps1"
-        $sourceDef.Id = 'Source.GitHubRelease'
-        $sourceRt = Start-DumplingsPluginRuntime -Plugin @($sourceDef)
-        try {
-          $null = Invoke-DumplingsPluginHook -Runtime $sourceRt -Name 'runner:starting' -Context @{ Registry = $registry }
-        } finally {
-          $sourceRt.Dispose()
-        }
+        $null = Invoke-DumplingsPluginHook -Runtime $Global:DumplingsTestPluginRuntime -Name 'runner:starting' -Context @{ Registry = $registry }
         $registry.Seal()
         $mockClient = Join-Path $work 'OfflineGitHubClient.psm1'
         [IO.File]::WriteAllText($mockClient, @'
