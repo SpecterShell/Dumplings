@@ -22,16 +22,24 @@ try {
   Import-Module (Join-Path $DumplingsTestCore 'PluginStore.psm1') -ErrorAction Stop
   Import-Module (Join-Path $DumplingsTestCore 'Logging.psm1') -Global -ErrorAction Stop
   Import-Module powershell-yaml -ErrorAction Stop
+  if ($Global:DumplingsTestPluginRuntime) {
+    try { $Global:DumplingsTestPluginRuntime.Dispose() } catch { $null = $_ }
+    $Global:DumplingsTestPluginRuntime = $null
+  }
   $DumplingsTestPresetRoot = [IO.Directory]::CreateTempSubdirectory('Dumplings-TestPreset-').FullName
   $DumplingsTestPreset = Join-Path $DumplingsTestPresetRoot 'Runner.yaml'
   $null = & (Join-Path $PSScriptRoot 'New-DumplingsTestPreset.ps1') -Path $DumplingsTestPreset -Store @{ checkout = $DumplingsTestStorePath } -Plugin $DumplingsTestPlugin
   $DumplingsTestPlan = Get-DumplingsPluginLoadPlan -Path $DumplingsTestPreset
-  . Import-DumplingsPluginLoadPlan -Plan $DumplingsTestPlan -PassThru:$DumplingsTestPassThru
+  $DumplingsTestResult = . Import-DumplingsPluginLoadPlan -Plan $DumplingsTestPlan -PassThru:$DumplingsTestPassThru
+  if ($DumplingsTestResult -and $DumplingsTestResult.PSObject.Properties['Runtime'] -and $DumplingsTestResult.Runtime) {
+    $Global:DumplingsTestPluginRuntime = $DumplingsTestResult.Runtime
+  }
+  if ($DumplingsTestPassThru) { $DumplingsTestResult }
 } finally {
   if ($DumplingsTestPresetRoot) {
     [IO.File]::Delete($DumplingsTestPreset)
     [IO.Directory]::Delete($DumplingsTestPresetRoot)
   }
   Remove-Variable -Name DumplingsTestPlugin, DumplingsTestStorePath, DumplingsTestPassThru, DumplingsTestCore,
-  DumplingsTestPresetRoot, DumplingsTestPreset, DumplingsTestPlan -Scope Local -ErrorAction Ignore
+  DumplingsTestPresetRoot, DumplingsTestPreset, DumplingsTestPlan, DumplingsTestResult -Scope Local -ErrorAction Ignore
 }

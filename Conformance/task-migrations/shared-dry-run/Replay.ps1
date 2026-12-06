@@ -1,6 +1,43 @@
 #Requires -Version 7.4
 # SPDX-License-Identifier: MIT
 
+function Update-DryRunReplayDescriptor ([string]$Owner) {
+  $validHooks = @('RunnerStarting', 'WorkerStarting', 'BeforeTask', 'AfterTask', 'TaskCompleted', 'WorkerStopping', 'BeforeForcedWorkerStop', 'RunnerStopping')
+  $hooksDir = Join-Path $Owner 'Hooks'
+  $hookNames = @(if (Test-Path -LiteralPath $hooksDir -PathType Container) {
+      Get-ChildItem -LiteralPath $hooksDir -File -Filter '*.ps1' |
+        ForEach-Object BaseName | Where-Object { $_ -cin $validHooks } | Sort-Object -Unique
+    })
+  $descriptorPath = Join-Path $Owner 'Plugin.psd1'
+  $hookLiteral = if ($hookNames.Count) { '@(' + (($hookNames | ForEach-Object { "'$_'" }) -join ', ') + ')' } else { '@()' }
+  if (-not (Test-Path -LiteralPath $descriptorPath -PathType Leaf)) {
+    $id = Split-Path -Leaf $Owner
+    $content = @"
+@{
+  Id                = '$id'
+  Version           = '0.1.0'
+  Description       = 'Offline dry-run replay hook owner.'
+  License           = 'MIT'
+  PowerShellVersion = '7.4'
+  Dependencies      = @()
+  Modules           = @()
+  Hooks             = $hookLiteral
+}
+"@
+    [IO.File]::WriteAllText($descriptorPath, ($content -replace "`r?`n", "`r`n") + "`r`n")
+    [IO.File]::WriteAllText((Join-Path $Owner 'README.md'), "# $id`r`n")
+    [IO.File]::WriteAllText((Join-Path $Owner 'LICENSE'), "MIT`r`n")
+    return
+  }
+  $text = [IO.File]::ReadAllText($descriptorPath)
+  if ($text -match '(?m)^\s*Hooks\s*=') {
+    $text = [regex]::Replace($text, '(?m)^(\s*Hooks\s*=\s*)@?\([^\)]*\)', "`$1$hookLiteral")
+  } else {
+    $text = [regex]::Replace($text, '\r?\n\}\s*$', "`r`n  Hooks             = $hookLiteral`r`n}`r`n")
+  }
+  [IO.File]::WriteAllText($descriptorPath, $text)
+}
+
 function Add-DryRunReplayHooks ($Replay, [string]$Owner) {
   $directory = [IO.Directory]::CreateDirectory((Join-Path $Owner 'Hooks')).FullName
   foreach ($source in "$PSScriptRoot/WorkerStarting.ps1", "$PSScriptRoot/AfterTask.ps1", "$($Replay.CasePath)/Configure.ps1") {
@@ -8,20 +45,22 @@ function Add-DryRunReplayHooks ($Replay, [string]$Owner) {
     if (Test-Path -LiteralPath $destination) { throw "Replay would replace a production hook: $destination" }
     Copy-Item -LiteralPath $source -Destination $destination
   }
+  Update-DryRunReplayDescriptor $Owner
 }
 
 function New-DryRunReplay ([string]$Root, [string]$CasePath, [string]$ReferencePath, [string]$HookOwner, [string[]]$Plugin = @()) {
   Import-Module powershell-yaml -ErrorAction Stop
   $repo = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../..'))
-  $built = (& "$repo/Utilities/Testing/New-DumplingsPluginStage.ps1" -Plugin (@('Task.Package') + $Plugin) -Destination "$Root/assembled").FullName
+  $basePlugins = @('Task.Package', 'Messaging.Core')
+  $built = (& "$repo/Utilities/Testing/New-DumplingsPluginStage.ps1" -Plugin ($basePlugins + $Plugin) -Destination "$Root/assembled").FullName
   $replay = @{
     Root = $Root; Repository = $repo; CasePath = $CasePath
-    Stage = Join-Path $Root 'relocated stage'; Plugins = @('Task.Package') + $Plugin
+    Stage = Join-Path $Root 'relocated stage'; Plugins = $basePlugins + $Plugin
     Reference = Join-Path $Root 'reference'
   }
   [IO.Directory]::Move($built, $replay.Stage)
   Copy-Item -LiteralPath $ReferencePath -Destination $replay.Reference -Recurse
-  Add-DryRunReplayHooks $replay (Join-Path $replay.Stage "Modules/$HookOwner")
+  Add-DryRunReplayHooks $replay (Join-Path $replay.Stage "Plugins/$HookOwner")
   $replay
 }
 
@@ -38,7 +77,7 @@ function Invoke-DryRunLayout ($Replay, [string]$Mode, [string]$Project, [hashtab
   $pages = Join-Path $Replay.CasePath 'pages'
   if (Test-Path -LiteralPath $pages -PathType Container) { Copy-Item -LiteralPath $pages -Destination $Project -Recurse }
   $store = if ($Mode -eq 'checkout') { "$repo/Modules/Dumplings.Plugins" } else { $Replay.Stage }
-  $moduleRoot = Join-Path $store ($Mode -eq 'checkout' ? 'Plugins' : 'Modules')
+  $moduleRoot = Join-Path $store 'Plugins'
   @{
     ReplayMode = $Mode; Dry = $true; EnableWrite = $false; EnableMessage = $false; EnableSubmit = $true
     ReplayModuleRoot = $moduleRoot
@@ -50,7 +89,6 @@ function Invoke-DryRunLayout ($Replay, [string]$Mode, [string]$Project, [hashtab
     $fixtureStore = Join-Path $Project 'Modules'
     $owner = Join-Path $fixtureStore 'Z.Replay'
     Add-DryRunReplayHooks $Replay $owner
-    [IO.File]::WriteAllText((Join-Path $owner 'Plugin.psd1'), "@{ Id = 'Z.Replay' }`r`n")
     $stores.Add('fixture', $fixtureStore)
     $plugins += 'Z.Replay'
   } else {

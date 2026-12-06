@@ -2,7 +2,9 @@
 # SPDX-License-Identifier: MIT
 
 # The persisted request fingerprint uses the fixture's user agent.
-& (Get-Module TaskProviders) { param($Value) $script:WinGetUserAgent = $Value } $Global:DryRunFixture.userAgent
+$Global:WinGetUserAgent = $Global:DryRunFixture.userAgent
+$winGetUpdateModule = (Get-Command -Name Update-WinGetManifest -ErrorAction Ignore).Module
+if ($winGetUpdateModule) { & $winGetUpdateModule { param($Value) $script:WinGetUserAgent = $Value } $Global:DryRunFixture.userAgent }
 function global:Read-ProductVersionFromExe ($Path) {
   $Global:DryRunIo.Add('ReadVersion')
   $body = [IO.File]::ReadAllText($Path)

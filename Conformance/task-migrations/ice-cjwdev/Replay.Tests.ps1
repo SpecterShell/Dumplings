@@ -28,6 +28,8 @@ Describe 'Cjwdev offline Ice manifests' -Tag Offline -Skip:(-not $IsWindows) {
     }
     # Keep the 7-Zip callback offline even on a host with a real 7z.exe on PATH.
     function 7z.exe { $global:LASTEXITCODE = 0 }
+    # Provide a local stub for the opt-in GPL Advanced Installer command so Pester can mock it offline.
+    function Get-AdvancedInstallerMsiInfo { param([string]$Path) $null }
   }
 
   AfterAll {
