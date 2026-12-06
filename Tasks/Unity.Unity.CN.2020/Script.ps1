@@ -10,6 +10,7 @@ $OriginalVersion = $Context.CurrentState.Version -replace 'c\d+$'
 $Context.CurrentState.Installer += [ordered]@{
   Architecture = 'x64'
   InstallerUrl = $Object1.downloadUrl
+  ProductCode  = "Unity $($Context.CurrentState.Version)"
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck

@@ -34,6 +34,7 @@ $Context.CurrentState.Version = $Version = $Object1.version
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
   InstallerUrl = $Object1.downloads[0].url
+  ProductCode  = "Unity $($Version)"
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck

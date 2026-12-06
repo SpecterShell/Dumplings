@@ -40,10 +40,12 @@ $Context.CurrentState.Version = $Version = $Object1.version
 $Context.CurrentState.Installer += [ordered]@{
   Architecture = 'x64'
   InstallerUrl = $Object1.downloads.Where({ $_.architecture -eq 'X86_64' }, 'First')[0].url
+  ProductCode  = "Unity $($Version)"
 }
 $Context.CurrentState.Installer += [ordered]@{
   Architecture = 'arm64'
   InstallerUrl = $Object1.downloads.Where({ $_.architecture -eq 'ARM64' }, 'First')[0].url
+  ProductCode  = "Unity $($Version)"
 }
 
 # # Modules
