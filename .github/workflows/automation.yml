@@ -72,7 +72,7 @@ jobs:
           working-directory: Dumplings
           mode: update
           throttle-limit: "2"
-        env: &dumplings-run-env
+        env:
           DUMPLINGS_ASSEMBLY_CACHE: ${{ runner.temp }}\DumplingsAssemblyCache
           DUMPLINGS_NUGET_CACHE: ${{ runner.temp }}\DumplingsNuGetCache
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -87,7 +87,16 @@ jobs:
         run: .\Core\Index.ps1 -ThrottleLimit 2 -EnableWrite -EnableMessage -EnableSubmit ${{ github.event.inputs.params }}
         working-directory: Dumplings
         shell: pwsh
-        env: *dumplings-run-env
+        env:
+          DUMPLINGS_ASSEMBLY_CACHE: ${{ runner.temp }}\DumplingsAssemblyCache
+          DUMPLINGS_NUGET_CACHE: ${{ runner.temp }}\DumplingsNuGetCache
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_DUMPLINGS_TOKEN: ${{ secrets.GH_DUMPLINGS_TOKEN }}
+          DUMPLINGS_SECRET: ${{ secrets.DUMPLINGS_SECRET }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          MT_BOT_TOKEN: ${{ secrets.MT_BOT_TOKEN }}
+          MT_ROOM_ID: ${{ secrets.MT_ROOM_ID }}
       # A failed task run must still record what it already submitted: without
       # this, the next run sees the old state and submits the same versions
       # again, and the duplicate pull request no longer changes any manifest.

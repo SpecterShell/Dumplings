@@ -23,9 +23,6 @@ jobs:
       - run: dotnet run --project Conformance/source-builder -c Release
   replay:
     runs-on: windows-2025
-    env:
-      DUMPLINGS_ASSEMBLY_CACHE: ${{ runner.temp }}\DumplingsAssemblyCache
-      DUMPLINGS_NUGET_CACHE: ${{ runner.temp }}\DumplingsNuGetCache
     defaults:
       run:
         shell: pwsh
@@ -34,6 +31,10 @@ jobs:
         with:
           submodules: true
           persist-credentials: false
+      - name: Configure cache environment
+        run: |
+          "DUMPLINGS_ASSEMBLY_CACHE=$(Join-Path $env:RUNNER_TEMP 'DumplingsAssemblyCache')" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8NoBOM -Append
+          "DUMPLINGS_NUGET_CACHE=$(Join-Path $env:RUNNER_TEMP 'DumplingsNuGetCache')" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8NoBOM -Append
       - uses: ./.github/actions/setup-powershell-modules
         with:
           cache-path: ${{ runner.temp }}\DumplingsPowerShellModules
