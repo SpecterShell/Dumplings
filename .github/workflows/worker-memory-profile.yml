@@ -44,7 +44,7 @@ jobs:
           [ordered]@{ Revision = $env:GITHUB_SHA; ImageVersion = $env:ImageVersion; Processors = [Environment]::ProcessorCount; VisibleMemoryKiB = (Get-CimInstance Win32_OperatingSystem).TotalVisibleMemorySize; PowerShell = $PSVersionTable.PSVersion.ToString() } | ConvertTo-Json | Set-Content "$dir/host.json"
           ./Utilities/Testing/worker-profile/Measure-CheckoutImports.ps1 -Destination "$dir/imports" | Export-Csv "$dir/ranking.csv" -NoTypeInformation
       - name: Run offline scheduler soak
-        run: ./Utilities/Testing/task-memory/Measure-TaskMemory.ps1 -Layout Checkout -TaskType PackageTask -TaskCount 4200 -Workers 2 -CollectAfterRun -TimeoutSeconds 1500 -OutputDirectory ./Sandbox/Evidence/hosted-profile/soak
+        run: ./Utilities/Testing/task-memory/Measure-TaskMemory.ps1 -Layout Checkout -TaskType PackageTask -TaskCount 4200 -Workers 4 -CollectAfterRun -TimeoutSeconds 1500 -OutputDirectory ./Sandbox/Evidence/hosted-profile/soak
       - name: Retain measurements only
         if: always()
         uses: actions/upload-artifact@v7
