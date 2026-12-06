@@ -342,6 +342,8 @@ if (oracle is not null)
 }
 
 Console.WriteLine($"{passed} authored model checks passed.");
+int yamlPassed = await YamlTests.RunAllAsync(cli);
+Console.WriteLine($"{yamlPassed} YAML parser and CLI checks passed.");
 
 async Task Invalid(Action<JsonArray> change, string code, string path)
 {

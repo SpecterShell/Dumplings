@@ -1,6 +1,6 @@
 # Manifest SDK
 
-This standalone .NET 10 library works on parsed WinGet manifest documents. It checks document-set consistency and can read and re-emit the authored model for manifest versions `1.12.0` and `1.28.0`. A separate library API validates parsed JSON against injected offline schemas. The SDK does not read or write YAML, validate file layout or installer semantics, or apply WinGet runtime defaults.
+This standalone .NET 10 library parses bounded WinGet manifest YAML documents with source spans, checks document-set consistency, and can read and re-emit the authored model for manifest versions `1.12.0` and `1.28.0`. A separate library API validates parsed JSON against injected offline schemas. YAML formatting/serialization, full installer semantics, and WinGet runtime defaults remain separate work.
 
 ## Run
 
@@ -77,6 +77,22 @@ dotnet run --project Conformance/manifest-sdk -c Release -- Toolkits/manifest/Du
 ```
 
 The standalone preflight suite uses the existing singleton in `Conformance/task-state/explicit-state.v1.json` and a multi-file fixture adapted from it. The failing fixture and generated cases pin the supported diagnostics and request limits. These preflight checks do not load schemas, download installers, or run WinGet.
+
+## Bounded YAML Parser (M1)
+
+`YamlParser` and `ManifestYamlLoader` parse single YAML documents and multi-file manifest directories directly in pure C# with no PowerShell or NuGet dependencies:
+
+- **Encodings**: UTF-8 (with or without BOM), UTF-16 LE/BE (with or without BOM), and UTF-32 LE/BE with strict invalid-byte, unpaired-surrogate, and control-character diagnostics.
+- **Source spans**: Every parsed node, key, value, and diagnostic carries a 1-based `SourceSpan` (`FilePath`, `StartLine`, `StartColumn`, `EndLine`, `EndColumn`), plus an RFC 6901 `YamlSourceMap` that enriches `DocumentSet` and `AuthoredManifest` diagnostics with exact `Span` and `RelatedSpan` locations.
+- **WinGet lexical & scalar rules**: Duplicate mapping keys are rejected with both the duplicate and original spans; YAML anchors (`&`) and aliases (`*`) are rejected with explicit diagnostics; quoted and block scalars always remain strings (`"1.0"`, `'0123'`, `"true"`); unquoted WinGet boolean (`InstallerAbortsTerminal`, `InstallLocationRequired`, `RequireExplicitUpgrade`, `DisplayInstallWarnings`, `DownloadCommandProhibited`, `ArchiveBinariesDependOnPath`) and integer (`InstallerSuccessCodes`, `InstallerReturnCode`) fields resolve to typed JSON values while other unquoted scalars (such as `PackageVersion: 1.0`, `0123`, `ReleaseDate: 2024-02-29`, and `NO`) preserve exact string text.
+- **Bounded limits**: Explicit `MaxBytes` (default 1 MiB), `MaxDepth` (default 32), `MaxNodes` (default 65,536), and `MaxDiagnostics` (default 128).
+
+CLI YAML commands accept either a file/directory path argument or raw YAML on stdin (with optional `--file <name>`):
+
+- `parse-yaml [path] [--file <name>] [--mode winget|core]` — parses YAML into detached JSON documents with file/header metadata (`status: "valid"` exit 0, `"invalid_yaml"` exit 1, `"invalid_request"` exit 2).
+- `validate-yaml [path] [--file <name>]` — parses YAML and runs `DocumentSet.Validate`, attaching YAML source spans (`span` / `relatedSpan`) to diagnostics.
+- `project-yaml-model [path] [--file <name>]` — parses YAML and projects `AuthoredManifest`.
+- `compact-yaml-document-set [path] [--file <name>]` — parses YAML, projects `AuthoredManifest`, and emits compacted multi-file documents.
 
 ## Offline Schema API
 

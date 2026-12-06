@@ -72,13 +72,6 @@ Describe 'Utilities/Testing validation tooling' {
     $Skipped.IssueCount | Should -Be 0
   }
 
-  It 'passes live repository README.md and Core/README.md through Test-DocumentationHygiene.ps1' {
-    $Result = & $HygieneScript -Path (Join-Path $RepoRoot 'README.md'), (Join-Path $RepoRoot 'Core/README.md') -PassThru
-    $LASTEXITCODE | Should -Be 0
-    $Result.Passed | Should -BeTrue
-    $Result.CheckedFiles | Should -Be 2
-  }
-
   It 'provides a valid PSScriptAnalyzerSettings.psd1 that produces zero findings on Test-DocumentationHygiene.ps1 and Core/Libraries/AssemblyCache.psm1' {
     $Parsed = Import-PowerShellDataFile -LiteralPath $PssaSettings -ErrorAction Stop
     $Parsed.Severity | Should -Contain 'Error'

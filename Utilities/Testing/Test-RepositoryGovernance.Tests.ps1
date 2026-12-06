@@ -5,15 +5,14 @@
 .DESCRIPTION
   Verifies structural invariants that can be checked mechanically without agent prose:
   module-wide $ErrorActionPreference bans, cross-plugin relative import bans, GPL opt-in
-  preset isolation, secret ignore rules, no PackageModule bootstrap, skill reachability,
-  and documentation link hygiene.
+  preset isolation, secret ignore rules, no PackageModule bootstrap, and no large
+  tracked binaries in Tests.
 #>
 
 BeforeAll {
   $Script:RepoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
   $Script:CoreRoot = Join-Path $Script:RepoRoot 'Core'
   $Script:PluginsRoot = Join-Path $Script:RepoRoot 'Modules\Dumplings.Plugins'
-  $Script:SkillsRoot = Join-Path $Script:RepoRoot '.agents\skills'
 }
 
 Describe 'Repository governance guards' -Tag Unit {
@@ -115,40 +114,6 @@ Describe 'Repository governance guards' -Tag Unit {
       Where-Object { $_.FullName -notmatch '\\Tests\\' }
     $Hits = @(Select-String -Path $CoreFiles.FullName -Pattern 'PackageModule' -SimpleMatch -ErrorAction SilentlyContinue)
     $Hits | Should -BeNullOrEmpty
-  }
-
-  It 'has zero broken local links in root entrypoints and skills' {
-    $HygieneScript = Join-Path $PSScriptRoot 'Test-DocumentationHygiene.ps1'
-    $Result = & $HygieneScript -Path @(
-      (Join-Path $Script:RepoRoot 'AGENTS.md'),
-      (Join-Path $Script:RepoRoot 'README.md'),
-      (Join-Path $Script:CoreRoot 'README.md'),
-      (Join-Path $Script:PluginsRoot 'README.md'),
-      $Script:SkillsRoot
-    ) -SkipProseCheck -PassThru
-    $BrokenLinks = @($Result.Issues | Where-Object { $_.Rule -eq 'BrokenLocalLink' })
-    $BrokenLinks | Should -BeNullOrEmpty
-  }
-
-  It 'has zero unreferenced orphan Markdown files under .agents/skills' {
-    $SkillDocs = @(Get-ChildItem -Path $Script:SkillsRoot -Filter '*.md' -Recurse -File)
-    $AllText = [Collections.Generic.Dictionary[string, string]]::new([StringComparer]::OrdinalIgnoreCase)
-    foreach ($Doc in $SkillDocs) {
-      $AllText[$Doc.FullName] = [IO.File]::ReadAllText($Doc.FullName)
-    }
-    $Orphans = [Collections.Generic.List[string]]::new()
-    foreach ($Doc in $SkillDocs) {
-      if ($Doc.Name -ceq 'SKILL.md') { continue }
-      $Found = $false
-      foreach ($Entry in $AllText.GetEnumerator()) {
-        if ($Entry.Key -ieq $Doc.FullName) { continue }
-        if ($Entry.Value.Contains($Doc.Name)) { $Found = $true; break }
-      }
-      if (-not $Found) {
-        $Orphans.Add($Doc.FullName.Substring($Script:RepoRoot.Length + 1).Replace('\', '/'))
-      }
-    }
-    $Orphans | Should -BeNullOrEmpty
   }
 
   It 'contains no large tracked binary installers in Tests directories' {

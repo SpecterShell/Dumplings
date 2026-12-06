@@ -1,6 +1,6 @@
 # Dumplings agent guide
 
-This guide applies to `Dumplings` and its submodules (`Core`, `Modules/Dumplings.Plugins`) unless a nearer `AGENTS.md` overrides it. Structural invariants (encoding, module-wide `$ErrorActionPreference`, cross-plugin relative imports, GPL opt-in isolation, secret ignores, and skill links) are enforced by [Test-RepositoryGovernance.Tests.ps1](Utilities/Testing/Test-RepositoryGovernance.Tests.ps1) and [Test-DocumentationHygiene.ps1](Utilities/Testing/Test-DocumentationHygiene.ps1).
+This guide applies to `Dumplings` and its submodules (`Core`, `Modules/Dumplings.Plugins`) unless a nearer `AGENTS.md` overrides it. Structural invariants (encoding, module-wide `$ErrorActionPreference`, cross-plugin relative imports, GPL opt-in isolation, and secret ignores) are enforced by [Test-RepositoryGovernance.Tests.ps1](Utilities/Testing/Test-RepositoryGovernance.Tests.ps1) and [Test-DocumentationHygiene.ps1](Utilities/Testing/Test-DocumentationHygiene.ps1).
 
 ## Skills
 
