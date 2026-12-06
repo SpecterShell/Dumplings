@@ -1,0 +1,387 @@
+Version: 5.1.100
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.100/omo-windows-x64-baseline.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    OpenCode goal continuation no longer fires after you abort a turn. Pressing Esc while a goal is active used to queue a goal:idle-continuation prompt about a second later, which could fail with FOREIGN KEY constraint failed. The goal hook now skips on the same signals the todo continuation already respected: an abort, an aborted last reply, an unanswered question, or a turn that is still open. It logs the reason and keeps the goal active, so your next message resumes it. get_goal and update_goal also work in a session resumed with -s without passing session_id. (#12977)
+    Fixed
+    - Thread tools now bound remote listing rounds, attached reads, and tool execution to the call budget, reuse late round-1 lookup answers so one slow device does not starve healthy devices, preserve lookup_fence_timeout and reopen keys in reopenParkedRow, and classify known socket/API/fence failures instead of returning opaque internal_error. (#16304)
+    - A thread call whose thread client sidecar loads without its refusal table now answers the fixed "thread client could not be loaded" text and loads again on the next call, instead of failing every later call. (#16294)
+    - Thread tools no longer report a busy shared host as an unproven one: when the
+      host refuses a connection because its engine is momentarily overloaded, the
+      client retries once after the wait the host names instead of failing with
+      host_identity_unproven and a key record from an older host generation. (#16236)
+    - On Windows, omo remote status and omo doctor now explicitly report when the \OmO\RelayDaemon scheduled task is disabled (with the schtasks /Change re-enable command) and surface any downloaded device-service update newer than the running version. (#16234)
+    - Stopping a managed host no longer starts a detached memory reflection while its sessions are closing. An ordinary CLI quit can still run an eligible shutdown dream. (#16227)
+    - An emergency release no longer fails its secret scan on generated bundles: files
+      the release stamp rebuilds keep the base's bytes when a fix is picked, and the
+      stamp rebuilds them, so the scan reads only the real change. (#16211)
+    - Thread message aliases now apply the same structured input boundary as prompt, and connector self reads return the same refusal for thread and thread_id. Deadline parity evidence now checks every declared delivery and wake effect. The build and disclosure owners retain their existing runtime limits, assertions, and source freshness. (#16200)
+    - Hotfix releases no longer stop right after admission: the tagged publication step now reads the full list of picked pull requests and their commits instead of only the first PR number. (#16185)
+    - Windows: the account custody log, the pending private keys of an invite sign-in and config.edit's private edit records are owner-only again (an exact protected DACL for you), as 5.1.91 shipped without them. The protection is applied and verified in-process in milliseconds, once per account home, instead of a PowerShell start on every command; where that is unavailable it falls back to one PowerShell pass, and a failed attempt is not repeated on every command. (#16159)
+    - On Windows, a device service that is running but slow to answer at startup is no longer reinstalled over itself, which failed on its locked program and looped through repair on every desktop launch. (#15969)
+    - A node script using omo-ai/sdk on macOS or Windows no longer crashes on account.credentials.handOver: the credential store opens only after the terminal is admitted, so the call answers its refusal instead of throwing. (#15938)
+    - The memory tool returns success for an unchanged edit without committing or
+      asking the model to retry. Invalid edits still return errors. (#15303)
+    Changed
+    - Browser skill: bumped bundled omowright from 0.3.19 to 0.3.20: an Aside session that hits Aside's 120 s evaluation limit or loses its CLI now reports repl_reset with stateLost and reconnects instead of staying closed, and aside.waitFor() waits for human steps across short calls (#16263).
+    - The thread refusal sentences now ship once, in the thread client sidecar, and load on a thread call's first use, so the omo-ai remote SDK and the thread SDK bundles no longer carry them; every sentence is unchanged. (#16252)
+    - The thread tools' address doc and the omo-relay skill no longer suggest a thread id prefix as an address: they name the thread value, an alias or a unique name, because threads opened within about a minute share their first characters. A prefix still resolves for people typing at the CLI (#16251).
+    - On senpi, a model's context window, max output and thinking levels now come from the provider registry first, with the bundled capability snapshot as the fallback, so a model the snapshot does not know yet is still sized and routed correctly (#16250).
+    - Browser skill: bumped bundled omowright from 0.3.18 to 0.3.19, so fillSecret fills split one-character code boxes without truncation (#16244).
+    - Fallback rungs and builtin category defaults that name the latest member of a model family (Opus, Sonnet, Fable, GPT Astra/Sol, GLM, Kimi, Gemini) now resolve to the newest GA member the provider actually lists, so a new release such as claude-opus-5-6 is picked up without an omo update; the shipped id stays the offline fallback and the floor, preview and dated ids are never chosen, and a model you pin or configure yourself is used exactly as written (#16242).
+    - Each application-topic subscriber reads independently from its own afterSeq (omo remote topic watch --after). omo keeps no subscriber state and neither counts nor limits subscribers. (#16230)
+    - Browser skill: bumped bundled omowright from 0.3.17 to 0.3.18, exposing context.cookies() in toolSchemas (#16225).
+    - Browser skill: bumped bundled omowright from 0.3.15 to 0.3.17, adding page.annotatedScreenshot() (ref-numbered overlay screenshots), explicit persistent standard subprofiles, and typed kernel tool schemas (#16219).
+    - omo setup, omo update and omo --version answer from the omo SDK's install calls (install.setup.detect, .plan and .apply, install.update, install.version). What each command prints and its exit code are unchanged. (#16201)
+    - Thread controls, the address ladder and the reply-sender check answer every refusal from one template table, so each refusal keeps its template and slots for the receipt record; the sentences are unchanged. (#15796)
+    Added
+    - The omo SDK serves application topics: deviceService.topics.send({ device, topic, body }) sends a JSON message to a topic on one of the account's devices, and deviceService.topics.subscribe({ topic, afterSeq? }) streams this device's messages on a topic in seq order, ending with the seq to resume after. A person or a script may call them; an agent session, a connector and a service are refused (sender_not_allowed). (#16204)
+    - omo remote topic send <device> <topic> <json|-> and omo remote topic watch <topic> [--after SEQ] [--count N] [--json] run the same calls from a terminal. (#16204)
+    - @oh-my-opencode/device-service-core: application topics over the existing device service. sendApplicationTopicMessage sends a named topic message through the service's mesh.message op, registerApplicationTopic takes one consumer's ordered, resumable delivery from the service-owned inbox, and readApplicationTopicInbox reads that inbox. No second relay process is needed (refs #16192). (#16199)
+    - List registered agent directories with omo remote endpoints or
+      sdk.deviceService.endpoints(). Withdraw one registration with
+      omo remote endpoints forget <agent-dir> or
+      sdk.deviceService.unregisterEndpoint({ agentDir }), preserving its files.
+      Withdrawing the current agent directory requires --force or force: true. (#16194)
+    - 1c6fdc1fb9 Merge pull request #16313 from code-yeongyu/fix/changelog-16211-filename
+    - 417a2566f4 chore(release): rename release-emergency-generated.md fragment to 16211.md
+    - 408e7e6352 Merge pull request #16307 from code-yeongyu/fix/6580-cmux-completion-notices
+    - 4be4d78d56 Merge pull request #16304 from code-yeongyu/fix/thread-tools-locate-timeout-error-deadline
+    - 9902e8d363 fix(thread): guard pre-dispatch and NOT_STARTED paths against budget expiry
+    - d0fc8a0070 Merge pull request #16302 from code-yeongyu/test-audit/omo-opencode-core-replays
+    - 684c7e6038 Merge origin/dev (ac81a581) and regenerate SDK/extension bundles
+    - 75dd2f7eaa fix(thread,device-service): remove non-null assertions and share withDeadline in timers
+    - ef27050f89 docs(shims): update re-export shim inventory count 229 → 228 (#16302)
+    - ac81a5814e Merge pull request #16251 from code-yeongyu/lane/15221-acceptance-matrix
+    - aafa386882 Merge origin/dev (e68c80044d, after #16294 and #16234) and regenerate all bundles (#16251)
+    - e68c80044d Merge pull request #16303 from code-yeongyu/test-audit/omo-near-dup-tables
+    - d1ee94c3af Merge pull request #16234 from code-yeongyu/fix/windows-device-service-diagnostics
+    - 62c91f1c2d Merge origin/dev (ecf135d858) and fix SDK runtime boundary + Windows doctor test (#16234)
+    - 2fd20cc325 docs(changes): fragment for #16304
+    - 757d35a190 build: regenerate SDK and extension bundles for thread-tool reliability fixes
+    - 3d5a985fcd fix(thread): bound remote listing/send deadlines, prevent slow-device lookup starvation, preserve locate/failure reasons
+    - 6320b9ff66 test(omo-opencode): consolidate model-transform and resource-indicator cases into tables
+    - 6854d1b8b1 Merge pull request #16301 from code-yeongyu/fix/16296-ps-exitcode
+    - c108a33f44 test(omo-opencode): drop 5 core-package replay tests and 2 dead shims (#13351)
+    - cfd9a88ab6 test(device-service-core): cache Process.Handle before WaitForExit in LA17d PowerShell runner (#16296)
+    - ecf135d858 Merge pull request #16294 from code-yeongyu/fix/15812-sidecar-table-guard
+    - b387dd464a build: regenerate SDK and extension bundles after merging dev (#16294)
+    - 633c8a83b5 Merge pull request #16270 from code-yeongyu/fix/10665-refresh-pr-add-paths
+    - f10e75a47a build: regenerate every generated bundle after merging dev (#16251)
+    - 988a228dbb Merge origin/dev 81ea7ab418 (with #15796) into fix/15812-sidecar-table-guard
+    - 81ea7ab418 Merge pull request #15796 from code-yeongyu/refactor/14951-control-refusal-templates
+    - f467dd93d1 Merge remote-tracking branch 'origin/dev' into lane/15221-acceptance-matrix
+    - 9d81d8a376 Merge pull request #11948 from code-yeongyu/fix/10075-packed-install-isolation
+    - d90c11cae9 fix(sdk-parity): sameSchema takes a whole schema object, so the typecheck admits required and allOf (#16251)
+    - 0f2a6e6f66 build: regenerate SDK and extension bundles after the review fixes (#15796)
+    - 3258eb88d3 Merge remote-tracking branch 'origin/dev' into c02-16234
+    - ede9bf5a2f refactor(thread): drop the two unused imports and format relay-session-host.ts (#15796 review)
+    - 77fd4da9cd fix(omo-native): read doctor device-service diagnostics from their own bundle so the standalone build resolves
+    - f20361383e refactor(thread): loadRefusalTexts resets its load in one catch for a failed import and a missing table (#16294 review nit)
+    - b682d6fcad Merge pull request #11345 from code-yeongyu/fix/10643-host-launch-spec
+    - 0c27c23dd1 Merge pull request #16263 from code-yeongyu/chore/bump-omowright-0.3.20
+    - 9253dbb9f2 build: regenerate SDK and extension bundles for the sidecar table guard (#16294)
+    - b01f5b8cc9 build: regenerate SDK and extension bundles for the control refusal templates (#15796)
+    - ac57e50275 docs(changes): fragment for #16294
+    - 69ad91b597 fix(thread): a thread client sidecar without the refusal table is a failed load, retried on the next call (#16252 review)
+    - aa3bd9fa5e Merge origin/dev ea06064c60 (with #16252) into refactor/14951-control-refusal-templates
+    - ea06064c60 Merge pull request #16252 from code-yeongyu/perf/15812-lazy-refusal-texts-dev
+    - 990a5aa2b2 fix(device-service): find updater-staged releases, keep the update outcome, query the task only on failure
+    - bdb7984946 build: regenerate the service-auth bundle for the refusal text (#16251 review)
+    - ce81123ef4 fix(device-service): read the real \OmO task, the service's state dir and only staged releases in remote status and doctor
+    - 84362a5fb2 Merge pull request #12977 from code-yeongyu/fix/12976-goal-abort-guard
+    - 6c796aaa3e build: format and regenerate bundles for the review fixes (#16251)
+    - e6074fe072 fix(thread): the ambiguous-prefix refusal names the exact thread value only; fold proofs refuse a deleted or emptied field doc (#16251 review)
+    - 0b2c33d6ed fix(remote): satisfy home-dir, shared-core, command-audit, and barrel export guardrails
+    - 1b21f266fa fix(device-service): satisfy S3 import guard, DiagnosticCheck type, and bundle-inputs for #16234
+    - 1acf44472e docs(changes): fragment for #16234
+    - 546ea0a5a8 fix(device-service): report disabled Windows RelayDaemon task and pending downloaded updates in omo remote status and doctor (omo#16122, omo#16139)
+    - f7071673f2 Merge pull request #10734 from code-yeongyu/docs/cost-status-partial-10733
+    - 8399fb9307 fix(ci): the model-capabilities refresh PR carries only the snapshot (#10665)
+    - 72bd975732 Merge pull request #16253 from code-yeongyu/fix/10665-merging-capability-refresh
+    - 9d91ffe9b1 build: regenerate SDK and extension bundles after merging dev (#16252)
+    - 40e94b8256 Merge dev into fix/10075-packed-install-isolation
+    - 9ca56de584 docs(changes): add changelog fragment for omowright 0.3.20 bump
+    - 25bbde2449 chore(deps): bump omowright to ^0.3.20
+    - a3f4b0470b build: regenerate bundles after merging dev (#16251)
+    - e2c706b02c Merge dev into fix/10643-host-launch-spec
+    - 0a87ee5f21 Merge origin/dev 80c8d2f780 into perf/15812-lazy-refusal-texts-dev
+    - 7ddbe3e878 Merge remote-tracking branch 'origin/dev' into lane/15221-acceptance-matrix
+    - df269adb5f test(sdk-parity): the fold proofs compare schemas exactly but leave field-doc prose to its owner (#15221)
+    - 46addffdd3 Merge origin/dev into fix/12976-goal-abort-guard
+    - b7984d1c4c Merge origin/dev into docs/cost-status-partial-10733
+    - 22dfc6af41 test(thread): the probe floor fits dev's template tables (#15812)
+    - 69f452bdaa build: regenerate SDK and extension bundles for the lazy refusal texts (#16252)
+    - 7e0e46b92e test(thread): the #15812 bundle and load tests use dev's templates (the control table fills with #14951's B1a)
+    - c4a173892a build: regenerate thread bundles for the address doc change (#16251)
+    - 34b1615eb8 build(remote-sdk): lower the ceiling to #16252's measured 382,306 B + 2 KB (#15812)
+    - be456bd033 fix(model-capabilities): the scheduled refresh merges into the snapshot and lands on its own (#10665)
+    - 06d05faeeb docs(changes): fragment for #16252
+    - 71cfe8f2a1 fix(thread): restore the host_unavailable branch of thrown() lost in the #15812 port; format (#15812)
+    - ec6a759a4d perf(thread): load the refusal and guidance texts from the thread client sidecar (#15812)
+    - 9a5194a868 test(thread): fail while bundles other than the thread client carry the refusal texts (#15812)
+    - bb00bf0fdf style(model-core): format get-model-capabilities (#16248)
+    - 84c048b9d9 Merge origin/dev 319f9ab0ef into refactor/14951-control-refusal-templates
+    - c31a46e4bf changes: fragment for #16251
+    - be2a892d9d fix(thread): model-facing thread text names the thread value, an alias or a name, never an id prefix (#15221)
+    - f859522798 test(thread): no model-facing thread text offers an id prefix as an address (#15221)
+    - 2cb26f7533 docs(changes): fragment for #16250
+    - 319f9ab0ef Merge pull request #16242 from code-yeongyu/feat/runtime-family-matchers
+    - 76f61f5dc8 fix(model-core): a registry with no thinking levels clears fallback variants (#16248)
+    - 7e8e37c74e feat(model-core): registry model facts are the first capability source (#16248)
+    - 5b7c943842 Merge remote-tracking branch 'origin/dev' into feat/runtime-family-matchers
+    - def0409980 Merge pull request #16236 from code-yeongyu/fix/16235-overloaded-refusal
+    - 808c3c9a7f docs(changes): fragment for #16236
+    - 3a3c5683e2 docs(changes): fragment for #16242
+    - a9696b9e2c Merge pull request #16246 from code-yeongyu/fix/16243-windows-sdk-parity-fakes-teardown
+    - 0df43d676d fix(categories): gates and chain candidates accept newer GA family members (#16240)
+    - f08f273fc9 fix(delegate-core): keep user pins literal; builtin category defaults follow their family (#16240)
+    - d2a351c56b Merge pull request #16247 from code-yeongyu/chore/omowright-0.3.19-changes
+    - 8a166fee7c Merge pull request #16245 from code-yeongyu/fix/16071-boot-claim-bootstrap-wait
+    - 65118082c3 build: regenerate SDK and extension bundles for the workspace-root change (#16243)
+    - 4dd6c82b6a docs(changes): note omowright 0.3.19 bump (#16244)
+    - 8fe3e84b3b Merge pull request #16244 from code-yeongyu/chore/bump-omowright-0.3.19
+    - 61aa745a1d fix(thread): ask git for a worktree root only inside a repository (#16243)
+    - 7e20ba26c3 test(omo-native): wait for the boot claim's bootstrap frame on events, not a 10 s clock (#16071)
+    - 5212681628 chore(deps): bump omowright to ^0.3.19
+    - 23793a78fd feat(model-core): resolve latest-family rungs to the newest GA member a provider lists (#16240)
+    - b6d10d4b48 Merge pull request #15969 from code-yeongyu/fix/15963-slow-windows-service-not-reinstalled
+    - 7269ab04a1 fix(device-service-core): classify each Windows bootstrap failure once
+    - 9fdc9ad33f fix(device-service-core): decouple deviceServiceAbsence and update signIn static modules
+    - 08eb639e32 fix(device-service-core): keep deviceServiceAbsence in device-service.ts so remote-local never pulls child_process
+    - 6ee2cea2f1 docs(changes): fragment for #15969
+    - 8f99ef09fc style(device-service-core): format the owner check test
+    - 710232d2f6 fix(device-service-core): a slow Windows device service is never reinstalled; relayd's owner.info decides (refs #15963)
+    - 5aa0815856 test(device-service-core): a Windows handshake timeout installs only when relayd no longer holds the state dir (refs #15963)
+    - 28b665f461 Merge pull request #16212 from code-yeongyu/fix/16211-full-matrix
+    - b723c07dd0 Merge commit 'e2b8350e07c3366d137dc691046714b28eab6eaf' into fix/16211-full-matrix
+    - e2b8350e07 Merge pull request #15303 from skygunner/fix/memory-noop-ok
+    - 0c3eda345c fix(memory): a no-op memory edit is a terminal ok the model does not retry
+    - a1026c2364 Merge commit 'c9edc9cc268c3e14823168f4c7377e40e4a80b32' into fix/16211-full-matrix
+    - 6ab01da96c fix(windows): avoid cold cmdlet discovery in the exact DACL pass
+    - c9edc9cc26 Merge pull request #16230 from code-yeongyu/fix/independent-topic-subscribers
+    - 41e469e14f fix(qa): await CLI close and verify the exact stalled child PID
+    - 91ded00035 build(sdk): ship the independent topic reader runtime
+    - d10c2fc9c7 Merge commit '5daf0a8ec142d696047cda1d8dad22bf53db21da' into fix/16211-full-matrix
+    - b0b76abc67 fix(device-service): read application topics from each caller’s afterSeq
+    - 111e2d26d2 fix(account): recognize custody lock handoffs and avoid staging on live polls
+    - 5daf0a8ec1 Merge pull request #16227 from code-yeongyu/fix/host-stop-reflection-rc3
+    - eedc0be5fc Merge remote-tracking branch 'origin/dev' into fix/host-stop-reflection-rc3
+    - 904a4bf8e1 Merge commit 'ee19249945532d145d5916daf770a57b7aa0d668' into fix/16211-full-matrix
+    - e00618fc5e test(sdk): prepare full-head evidence outside the closure assertions
+    - 93578570a8 docs(changes): note hosted memory teardown fix (#16227)
+    - 61c2a3770e fix(memory): refuse new reflection work while the host stops
+    - ee19249945 Merge pull request #16226 from code-yeongyu/land/v5.1.99
+    - 213df082f4 Merge pull request #16225 from code-yeongyu/chore/bump-omowright-0.3.18
+    - a933050896 build: refresh launch and plugin bundles for raw DACL verification
+    - 3a4bb4c3c4 fix(windows): read verified owner and DACL without cold C# compilation
+    - 4e307858e9 Merge commit 'cae24aec250604879740b5c32864bbd6f3838cf5' into fix/16211-full-matrix
+    - 823e0f8975 docs(changelog): add fragment for #16225
+    - 377dddaefa chore(deps): bump omowright to ^0.3.18
+    - cae24aec25 Merge pull request #16219 from code-yeongyu/chore/bump-omowright-0.3.17
+    - 36e3ca52ae docs(changes): note omowright 0.3.17 bump (#16219)
+    - 58800105d6 chore(deps): bump omowright to ^0.3.17
+    - 2fe3c028e7 build: regenerate relay and SDK artifacts with wait clock forwarding
+    - 4a51862ea3 fix(thread): forward the wait clock for live and reopened relay reads
+    - 961d875ca4 Merge dev release pick fix before platform validation
+    - 510ed44da0 test(sdk-parity): judge synthetic conformance and evidence controls on their fixture
+    - 5ba9129ed1 Merge pull request #16217 from code-yeongyu/docs/connector-grant-authority-o1
+    - 94fe7e71a3 Merge pull request #16185 from code-yeongyu/fix/release-child-picks
+    - 4186dca7ea build: refresh runtime stamps after removing private exports
+    - 36c192617c fix(types): keep internal owner-only helpers private
+    - eccfff97ec test(sdk): install one packed fixture and keep the Windows account context
+    - 44397c2b6e docs(sdk): define the trust boundary for local connector grants
+    - a6c20c1031 Merge branch 'dev' into fix/release-child-picks
+    - 3e188581b9 test(sdk-parity): isolate sequence and callback controls from unrelated live drivers
+    - 53858ed531 build: ship the tested SDK runtime bytes and matching recipe markers
+    - 21a6ceff17 Merge dev before final three-platform validation
+    - b260d74695 test(telemetry): spawn the PID fixture through the portable process API
+    - daecc62583 Integrate SDK size repair without changing payload budgets
+    - 8fa92202e4 build(sdk): consolidate duplicate external imports before minification
+    - 629659e8cc Merge pull request #16214 from code-yeongyu/fix/emergency-regenerated-base-side
+    - 3558479a6c Include generated declarations in the full-matrix repair
+    - 10a0363611 build(sdk): ship the new device service declaration dependencies
+    - 573434e846 fix(types): type the optional Windows FFI binding at its implementation
+    - 87cc6bf039 Integrate the macOS and Windows full-matrix repairs for #16211
+    - 43fb45c206 build: refresh SDK, recovery and extension artifacts for platform repairs
+    - 8a9477c819 fix(sdk): distinguish inaccessible native credentials and reject piped Darwin calls before FFI
+    - 09db2d8ffc test(sdk-parity): exercise mixed Windows spellings as one file
+    - c4bfc369f9 fix(telemetry): prepare owner identity before a cold opt-out purge
+    - 9a07a19883 style: format
+    - f71c36edfd fix(release): emergency picks leave generated files to the stamp at the base's bytes (#16211)
+    - 5fbc16c697 fix(sdk): dispose injected ports for restricted thread principals
+    - f1d3d980d6 Merge #16159: restore verified owner-only records, retaining current bundle ceilings
+    - 96403fcc82 Merge #15938: open the credential store only when the hand-over reads it
+    - 80cc53c832 test(thread): resolve source graph edges with repository separators
+    - 524816e803 test(sdk-parity): canonicalize fixture file identity and inspect native notice text
+    - 90bf815872 Merge pull request #16210 from code-yeongyu/release/v5.1.97-source-state
+    - 2f5e41177f Merge pull request #16196 from code-yeongyu/feat/install-receipt-contract
+    - 832b3de0e2 docs(changes): fragment for #16196
+    - beb0bb12f2 docs: the install contract for programs that ship omo
+    - 0179130f55 feat(omo-native): every compiled launcher start reconciles its install receipt
+    - 1ccd8d3f72 feat(omo-native): reconcile an install receipt with what runs at its launcher
+    - bd1a3d6030 feat(get-worker): the installer writes a schema-1 receipt beside the launcher, as valid JSON
+    - f626b59151 Merge pull request #16204 from code-yeongyu/feat/16192-application-topic-sdk
+    - 9edb66a631 fix(sdk-parity): a new row's three-word route attributes its two-word usage verb (#16192)
+    - 04c6930eba test(sdk-parity): goldens for omo remote topic's usage lines (#16192)
+    - 496e526dee fix(sdk): topic core inside the omo SDK and omo remote topic over the SDK rows (#16192)
+    - 7d832737a0 Merge remote-tracking branch 'origin/dev' into feat/16192-application-topic-sdk
+    - d0058f5e7f Merge pull request #16194 from code-yeongyu/feat/w0-d-omo-prereqs
+    - fd6eed8b77 chore(changes): fragment for #16204
+    - c4f4c4594d feat(sdk): load application topics from their own lazy runtime file (#16192)
+    - 40e06e02a5 fix(knip): remove consumed public SDK export exception
+    - 6776900fee fix(cli): share public SDK in packaged launcher
+    - 5e95895a3b Merge dev installation prerequisites and finish endpoint CI gates
+    - 54ea1964e4 Merge remote-tracking branch 'origin/dev' into feat/16192-application-topic-sdk
+    - 67530856de feat(sdk): application topics on the omo SDK and omo remote topic (#16192)
+    - a0317eff8e Merge pull request #16201 from code-yeongyu/feat/w0-d2-omo-install-14960
+    - 2b79dc887c Merge remote-tracking branch 'origin/dev' into feat/w0-d2-omo-install-14960
+    - 82a4e40b28 Merge dev d1ccc1f240 into the install namespace slice (#14960)
+    - 6d68fd691e Merge dev v5.1.96 into endpoint withdrawal
+    - 637727a4cb Merge pull request #16203 from code-yeongyu/fix/waiting-human-prompt-freeze-16191
+    - 6f52650602 fix(sdk): restore endpoint distribution and parity gates
+    - 5bb643cf17 Merge remote-tracking branch 'origin/dev' into fix/waiting-human-prompt-freeze-16191
+    - d1ccc1f240 Merge pull request #16200 from code-yeongyu/fix/lane4-thread-alias-proof-followup
+    - 4d10097bdf Merge remote-tracking branch 'origin/dev' into feat/w0-d2-omo-install-14960
+    - b884262e13 fix(sdk): capture shared aliases once and bind projection setup
+    - 776ad440cb Merge remote-tracking branch 'origin/dev' into fix/waiting-human-prompt-freeze-16191
+    - 5eb297a521 fix(telemetry): read process start times without spawning ps on the engine main thread (refs #16191)
+    - 968ca14f5f fix(install): keep the SDK sources out of the plain-JS install core, trim the shipped runtime, and satisfy the source audits (#14960)
+    - d30b4ad591 Merge dev application-topic support into thread alias follow-up
+    - 2cbf8ec6a8 Merge dev release v5.1.96 into thread alias follow-up
+    - 05a5e30e91 Merge pull request #16199 from code-yeongyu/feat/w0-d3-dori-link-topic-16192
+    - 02761ea714 Merge pull request #16202 from code-yeongyu/release/v5.1.96-source-state
+    - 312c45a4eb fix(device-service-core): keep the topic registration path module-local (knip, refs #16192)
+    - 984c6a50f8 Land release v5.1.96 on dev
+    - e9cac0cbb4 fix(test): use a portable module URL for disclosure rows
+    - ab30403951 style(device-service-core): format the application-topic inbox test import (refs #16192)
+    - 4032eaba05 fix(device-service-core): application topics ship as their own subpath export, so SDK runtimes keep their kept lists (refs #16192)
+    - e27f350207 fix(omo-ai): keep the install calls out of the omo-sdk bundle and format the merged tests (#14960)
+    - b844e33aaa Merge dev into fix/lane4-thread-alias-proof-followup
+    - b3ec9f2100 Merge dev 75a8da4365 into the install namespace slice (#14960); generated bundles rebuilt from the merged source
+    - bc96cd7998 docs(changes): name the install namespace fragment after its pull request (#16201)
+    - fadd7aa4ba Merge dev into the install namespace slice (#14960)
+    - 27072ebcea Merge remote-tracking branch 'origin/dev' into feat/w0-d3-dori-link-topic-16192
+    - 57b9cd0c61 fix(thread): align alias boundaries and verify declared projection effects
+    - 012a7c4870 refactor(sdk): split disclosure fixtures by responsibility
+    - a9a0e073ad docs(changes): fragment for #16199
+    - 585ee0e027 feat(device-service-core): application topics over the device service's mesh.message inbox (refs #16192)
+    - 5e2ffa872a Merge dev release v5.1.95 into endpoint withdrawal
+    - 0ae9cdcedb fix(build): keep endpoint SDK lazy across distribution bundles
+    - bbe3f35d1d docs(changelog): record endpoint registration commands
+    - 49ddbf8d19 feat(sdk): list and withdraw registered device endpoints
+    - b8ee73ae16 style: format the picks read test
+    - bc49bf1ab6 docs: note emergency picks read fix
+    - 8c1c3b2dd2 fix(release): read emergency picks from GITHUB_OUTPUT whole
+    - 5a4b70ca83 fix(device-service-core): the PowerShell pass echoes each entry index and a row out of place fails closed; ceilings +85 B (refs #15784)
+    - a823a4ec14 build: SDK runtime kept lists add the owner-only SDDL and in-process pass modules; LA17d reports the standard-user run output (refs #15784)
+    - fea087507a build: ceilings re-measured after the position-matched read-back (+77/+79 B, no margin) (refs #15784)
+    - 43db54de9e fix(device-service-core): the PowerShell read-back is matched by position (non-ASCII paths); LA17d reads the standard-user result as that user; custody lock asserts no record (refs #15784)
+    - a78ff8915e build: measured SDK ceilings for #16159 (LEAD-approved, no margin); the published owner-only types import nothing from bun: (refs #15784)
+    - a6381bd0a0 fix(device-service-core): the in-process pass declares its Win32 entry points itself, so published types need no bun:ffi (refs #15784)
+    - 50cb4d7cbd docs(changes): one fragment for #16159 (folds #15834, #15853, #15950)
+    - 7c59d1cd42 docs(changes): fragment for #16159
+    - 08d0d99074 feat(device-service-core): the owner-only pass runs in-process through bun:ffi, falling back to PowerShell (refs #15784)
+    - d82896f315 fix(device-service-core): one owner-only SDDL for every pass; the PowerShell pass sets it (refs #15784)
+    - d39275393a style(device-service-core): format LA17c
+    - 21a89aa0e9 fix: drop submodule pointers swept into ade8d966; the new-home test expects the pass over the directory and the new log (refs #15784)
+    - 9110b65945 docs(changes): fragment for #15983
+    - d8193dfbc3 fix(account-core): the owner-only pass runs before the custody lock and covers the log (created empty first) (refs #15784)
+    - 15d19a6576 fix: the owner-only pass loops over each entry on Windows PowerShell 5.1, and a failed pass is recorded once (refs #15784)
+    - edd6378a0c Revert "Merge pull request #15989 from code-yeongyu/train/20261201/t24d"
+    - 25207b326b docs(changes): fragment for #15938
+    - d2fc6602e1 fix(omo-sdk): type the lazy hand-over store as the core's read port (refs #15784)
+    - 6e183a0d36 fix(omo-sdk): the root hand-over opens the credential store only when the core reads it at step 5 (refs #15784)
+    - 41f7658619 test(omo-sdk): the hand-over answers a terminal refusal and never throws when the store cannot open (refs #15784)
+    - b68d62148d Merge dev into this branch: keep expectSuccess (this PR) and dev's removal of the rpc-mode assertion
+    - 0929a063bf Merge dev after train 20 (a10043b638) into the control refusal templates (#15796)
+    - 1ff7726f59 Merge train 19 (t19r 2bdf103bef) into the control refusal templates (#15796)
+    - 7bdc7a2e52 docs(changes): fragment for #15796
+    - 0aee1dd2b1 refactor(thread): the ambiguous reply sender refusal comes from refusal() (#14951)
+    - 3f3132cbd2 refactor(thread): the thread controls' refusals come from refusal(), keeping their provenance (#14951)
+    - 2977ef10f5 feat(thread): the control.* refusal templates and their goldens (#14951)
+    - 70e3a74bcc fix(omo-native): install calls stop or publish, never both; 6.7 shows each install row alone (#14960)
+    - 265bef8fbc feat(sdk): clear the install rows: setup.detect, .plan, .apply, update and version are built (#14960)
+    - 2866b8af38 Merge P1b CLEAR head 17a5459fe4 (#14983) into C1c
+    - d3269e634a perf(sdk-parity): each edition gap's entry graph is walked once (#14960)
+    - 433f9440c3 refactor(sdk-parity): the before-calls' run records are beforeCalls; install-runs judges only C1c's rows (#14960)
+    - ef0299da92 feat(sdk-parity): an opencode edition gap for install.version, read by the cells check, added only with its row's clearing (#14960)
+    - f51fb7a5a0 feat(sdk-parity): drive install.sdkRoot's scenario on the real root (#14960)
+    - a1cf2d99fb feat(omo-native): install.setup.detect, .plan, .apply and install.update honour signal and deadline_ms (#14960)
+    - 7f3e9410af feat(sdk-parity): call_options.deadline_ms and pending callbacks in the scenario table (#14960)
+    - 2a7b56c754 refactor(omo-native): the Windows held-file handling of install.update in its own module (#14960)
+    - 45222f2b0a refactor(omo-native): the setup calls in their own module (#14960)
+    - b1c79e4eed test(omo-native): the read-only guards record every disallowed attempt (#14960 review)
+    - 5587d0b72a test(omo-native): pin setup with a file it cannot read, in both editions (#14960 review)
+    - 752e603641 fix(omo-native): a setup read that fails through the port stays that file's notice (#14960 review)
+    - 8ca14b6115 feat(sdk-parity): the install namespace's scenario drivers (#14960)
+    - 5941c409d8 fix(sdk-parity): the install scenarios name paths as the drivers record them (#14960)
+    - 5178a3eed4 feat(omo-native): setup's reads of OpenCode's files go through the file port (#14960)
+    - ed31934662 Merge P1b head f97c3da2b8 (#14983) into C1c: the scenario drivers and fake ports
+    - 2b1c415ec5 Merge P1b head dae3c77a94 (#14983) into C1c
+    - 3cdfd61b07 fix(omo-native): install.setup.apply forwards its file port to the stage writers (#14960 review)
+    - a71eb4609f fix(sdk-parity): a $answer marker exempts only its own value; the rest of the input is still checked (#14960 review)
+    - f865b65517 feat(sdk-parity): an edition-gap record; the compiled omo update is its first entry (#14960, #15010)
+    - f6e055b278 feat(sdk-parity): the install scenarios as the code and the rulings have them (#14960)
+    - 917b4e6759 test(omo-native): pin the npm launcher's fatal report under OMO_DEBUG (#15001 review)
+    - 3e13150ea4 feat(sdk-parity): before-calls and $answer: in the scenario table (#14960)
+    - 40b9b3d676 feat(sdk): omo update and omo setup as exit surfaces; decide typed ahead of its row (#14960)
+    - ed5e3332e6 Merge P1b head 745d3ca2ad (#14983) into C1c
+    - fa65476ab2 style(sdk): format the install contract types (#14960)
+    - f136592d00 feat(sdk-parity): callbacks and refusal_details in the scenario table (#14960)
+    - 7df771c099 test(omo-native): the compiled fault pins name macOS's trust-stage warning explicitly (#15001 review)
+    - 87eba91229 refactor(omo-native): setup's file effects go through one port, the real file system by default (#14960)
+    - 24f20697b0 fix(omo-native): the compiled entry ends a failed command the way the npm launcher does (#15001)
+    - dd94ed1cb4 test(omo-native): the compiled entry ends a failing setup write as the npm launcher does (#15001, failing first)
+    - 651e6755e7 refactor(omo-native): omo update's exits as an exit surface; decide leaves the setup.apply row (#14960)
+    - eccca3c203 Merge P1b head 28d76f23dc (#14983) into C1c
+    - 624d2f11ad fix(sdk): a setup plan belongs to the root that answered it; a partial apply names its stages (#14960 review)
+    - fdf62fed8a feat(sdk): install.setup, install.update and install.version on the root; install_failed with closed reasons (#14960)
+    - 3a5afa0d79 Merge P1b head 8945ebe542 (#14983) into C1c
+    - f3261cda87 fix(omo-native): review findings and an engine-boot regression (#14960)
+    - 2765decb96 Merge P1b head d3a3212b02 (#14983) into C1c to stack on the SDK root
+    - e0788e1c77 docs(changes): fragment for #14985
+    - 896aa28db7 refactor(omo-native): drop the dead updateVersionedInstall wrapper and keep the install calls knip-clean (#14960)
+    - 8b15ab60f8 refactor(omo-native): install.setup.detect, .plan and .apply as typed calls; omo setup renders them (#14960)
+    - c2065129c1 test(omo-native): normalize the pty echo of the typed answer in the setup pins (#14960)
+    - cfaa96d47f refactor(omo-native): compiled install.update as a typed call; the compiled omo update renders it (#14960)
+    - 0ceb63aa59 refactor(omo-native): install.version and install.update as typed calls; omo --version and omo update render them (#14960)
+    - e010eae161 refactor(omo-native): drop the launcher's unreachable setup branch (bin/omo.js answers setup first) (#14960)
+    - e23b978ed6 test(omo-native): pin omo setup, omo update and omo --version output before the install calls move (#14960)
+    - bc70bc7f8c Merge remote-tracking branch 'origin/dev' into adopt-11345
+    - e9c4e9f09a Merge remote-tracking branch 'origin/dev' into adopt-10075
+    - 4a220194c5 test(goal): assert abort skips by dispatch, not a logger spy
+    - 72d0c388cd Merge origin/dev into fix/12976-goal-abort-guard
+    - c2e61c4bdf docs(changes): fragment for #12977
+    - e11f05aabd fix(goal): skip idle continuation after user abort with the todo enforcer's guards
+    - 40570ad96f test(omo-native): surface packed install subprocess failures
+    - 43131c3dd5 docs(changes): fragment for #11345
+    - edb4bef61b fix(omo-native): start omo hosts with the launcher's own plugin spec
+    - 7eb25fbbc7 docs(telemetry): count cost_status=partial as a lower-bound cost, not a dropped row
+    Thank you to 1 community contributor:
+    - @skygunner:
+      - fix(memory): a no-op memory edit is a terminal ok the model does not retry
+    bun add -g omo-ai
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.100
+ReleaseTime: 2026-12-06T09:27:38.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-06T13:28:33.2619023+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-06T13:28:33.2619023+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

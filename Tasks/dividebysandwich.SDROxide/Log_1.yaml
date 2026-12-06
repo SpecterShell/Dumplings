@@ -1,0 +1,110 @@
+StateFormat: 2
+State:
+  Version: 1.8.1
+  Installer:
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/dividebysandwich/sdroxide/releases/download/v1.8.1/sdroxide-v1.8.1-windows-x86_64.msi
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/dividebysandwich/sdroxide/releases/tag/v1.8.1
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Highlights
+      - Icom LAN fixed: the IC-705, IC-7610 and other network Icoms connect again, also from standby, after 1.8.0's X6100 workaround broke them (#1014, #1022, #1024)
+      - NR VOICE downloads again: the model download no longer fails with "status: 400" (#1009)
+      - ISM receive ledger: every burst in the window is found, decoded or not, and filed under the device that sent it
+      - THOR works with fldigi: all fifteen submodes, decoded and sent the way fldigi does it
+      - CW peak filter (APF): a narrow peak on the CW pitch, also switchable over Hamlib's rigctl
+      - SAM-MRC: a mode chip of its own beside SAM, with steadier phase and noise estimates in fading
+      - Cleaner skimmers: the PSK and RTTY skimmers no longer read carriers and noise as text
+      - Security fixes, please update: the server serves only this machine unless a password is set, stored passwords and keys never leave the station, and remote clients can no longer change settings that run programs or read files on it. See Security below
+      Security
+      In 1.8.0 and earlier, a server left at its defaults (every interface, no password) let anyone who could reach its port take over the station: operate the transmitter, read the passwords and API keys stored in its settings, and set the T/R switch's external command lines, which run programs on the station's computer. With a password set, every signed-in client could still do the last two.
+      While we recommend against exposing sdroxide to the public internet without VPN or other security measures, it is still highly recommended to upgrade as soon as possible.
+      - Server: listens on this machine only (127.0.0.1) by default, and will not start on a network address without a remote-access password. If the password is removed while it runs, new connections are turned away until one is set again
+      - Server: a bind address that does not parse or resolve (localhost, ::1) is refused instead of falling back to every interface by @terry-reinert in https://github.com/dividebysandwich/sdroxide/pull/1035
+      - Remote clients: passwords and API keys stay on the station. The logbook and callbook logins, the LoTW and Winlink passwords, the Club Log, QRZ logbook, World Radio League and Wavelog keys, the picture-upload FTP password and an Icom's or KiwiSDR's password are never sent to a client. The field shows a row of dots; leave it to keep the station's own, type a new one to replace it, or empty it to clear it
+      - Remote clients: settings that act on the station's own computer can be seen but not changed: the T/R switch's external command lines, the SSTV and weather-fax picture folders, the RX-888 firmware file, and AtCHAT's send file, which read a file on the station
+      - Dependencies: rustls 0.23.48 fixes four advisories (TLS 1.3 handshake messages accepted across encryption levels, TLS secrets in debug output, unbounded memory from Brotli certificate decompression, and a ServerHello that downgrades later key exchanges). tract 0.22, through the vendored DeepFilterNet, fixes a path traversal and an out-of-bounds read when loading a crafted model file
+      - Release pipeline: see Build below; the release workflows run with a read-only token and pinned, hash-checked tools
+      What's Changed
+      - ISM: a receive ledger - every burst in the window is found, cut to its own width and decoded, and filed under a source: a device a decoder named, or a putative one grouped by frequency, level, width and keying. Includes cadence, co-transmission links, timing hints and a flex spec read off an unknown sender's bursts by @HDZucht in https://github.com/dividebysandwich/sdroxide/pull/1039
+      - ISM ledger: a client that connects late gets the whole book, the window keeps at most 2000 sources like the engine, and a flex spec is one line and is not added twice
+      - THOR: decodes and sends like fldigi, with all fifteen of fldigi's submodes; the last characters of an over are no longer dropped by @prof7bit in https://github.com/dividebysandwich/sdroxide/pull/1020
+      - THOR: at least fldigi's number of idle characters after an over, so its receiver gets the end of the text
+      - CW peak filter (APF): a narrow audio peak on the CW pitch with width and lift, remembered per mode, and Hamlib's APF function and level over rigctl by @AJ6CU in https://github.com/dividebysandwich/sdroxide/pull/1019
+      - APF: no chip on the receive strip for a rig whose own audio is heard, where the filter has nothing to work on
+      - SAM-MRC: a mode chip of its own behind SAM; the pattern memory (MRC+MEM and its Grad rail) is removed, and saved profiles that used it open as SAM-MRC by @HDZucht in https://github.com/dividebysandwich/sdroxide/pull/1012
+      - SAM-MRC: each sideband's noise is measured from an identity that holds in fading by @HDZucht in https://github.com/dividebysandwich/sdroxide/pull/1008
+      - SAM-MRC: the sidebands' common phase holds still where they stand opposite, which removes a metallic sound by @HDZucht in https://github.com/dividebysandwich/sdroxide/pull/1028
+      - Panorama: a settle time of its own and a set number of frames summed per slice, and both Doppelblick looks in one sweep by @HDZucht in https://github.com/dividebysandwich/sdroxide/pull/1007
+      - CAT: Mode control "CAT, SSB via DATA (DIG-U/L)" - USB and LSB are sent as the rig's DATA positions, for radios that take sound-card audio only there by @prof7bit in https://github.com/dividebysandwich/sdroxide/pull/998
+      - Band stack: each entry keeps its repeater shift and tone, so an SSB place no longer inherits a repeater's tone (#1002)
+      - NAVTEX: channel chips in the panel, with the 486 and 424 kHz national channels added (#994)
+      - T/R switch: amplifier and T/R contacts can be routed by band through the band table by @K7MDL2 in https://github.com/dividebysandwich/sdroxide/pull/1005
+      - Flat maps: an optional Natural Earth shaded relief by @K7MDL2 in https://github.com/dividebysandwich/sdroxide/pull/1003
+      - Hermes Lite 2: compact antenna and PA chips, and the J9 input selector whenever an IO board is detected by @K7MDL2 in https://github.com/dividebysandwich/sdroxide/pull/999
+      - S-meter: the S/N face is a row of green LEDs, one per dB by @HDZucht in https://github.com/dividebysandwich/sdroxide/pull/1017
+      - Labels: only LABELS, BY S/N and the S/N MIN rail; under BY S/N the peak and flank checks always apply by @HDZucht in https://github.com/dividebysandwich/sdroxide/pull/1023
+      - Band / Mode column: two buttons in its header, and the title is cut short instead of covered by @HDZucht in https://github.com/dividebysandwich/sdroxide/pull/1029
+      - Data tab: DIGL left of DIGU, as LSB and USB are on the Voice tab by @prof7bit in https://github.com/dividebysandwich/sdroxide/pull/1031
+      - Band plan strip: the SSTV bar sits below the dial on 160, 80 and 40 m, where SSTV is sent on LSB by @prof7bit in https://github.com/dividebysandwich/sdroxide/pull/1033
+      - RTTY skimmer: also looks in the FT2 windows by @prof7bit in https://github.com/dividebysandwich/sdroxide/pull/1030
+      - HFDL: the decoder's status reaches remote and browser clients, so the panel no longer shows DECODING OFF in front of a running decoder by @dielectric-coder in https://github.com/dividebysandwich/sdroxide/pull/993
+      - Server: a session whose client stops reading is ended, and dropped reliable-lane messages are tallied in the log instead of one line each by @k0gwl in https://github.com/dividebysandwich/sdroxide/pull/1034
+      Bug Fixes
+      - Icom LAN: the 1.8.0 X6100 workaround is reverted. Its "no audio for 2 s" reconnect fired right after connecting, so an IC-705 in standby and IC-7610 reconnects never got going (#1014, #1022, #1024)
+      - NR VOICE: the model download no longer fails with "status: 400". Every piece was taken for failed once complete, and the retry asked the server for an impossible range (#1009)
+      - Skimmer: PSK checks the symbol clock, so a carrier is not decoded as PSK, and RTTY checks its framing, so noise is not read as RTTY by @prof7bit in https://github.com/dividebysandwich/sdroxide/pull/1027
+      - Skimmer: the RTTY drop-out level allows for both tone bins, and the PSK symbol-clock check applies to BPSK only
+      - Skimmer: line breaks in decoded text become a space in the box by @prof7bit in https://github.com/dividebysandwich/sdroxide/pull/1026
+      - CI-V: frequencies of 10 GHz and up (IC-905) are read and set with their sixth digit by @terry-reinert in https://github.com/dividebysandwich/sdroxide/pull/1035
+      - APRS: a non-ASCII byte in a position field is a parse error instead of a crash of the decoder by @terry-reinert in https://github.com/dividebysandwich/sdroxide/pull/1035
+      - AX.25: modulo-8 REJ and SREJ frames carry N(R) by @terry-reinert in https://github.com/dividebysandwich/sdroxide/pull/1035
+      - LRPT: each finished row is handed out once on long passes, instead of memory growing for the rest of the pass by @terry-reinert in https://github.com/dividebysandwich/sdroxide/pull/1035
+      - T/R switch (Windows): the HID calls read their result correctly, so a failed relay switch is no longer taken for success by @terry-reinert in https://github.com/dividebysandwich/sdroxide/pull/1035
+      - T/R switch: the SDR protection contact always switches on every band and cannot be limited to the band table
+      - Spectrum: a reassigned line keeps its brightness across zoom steps, and a deep zoom draws no undimmed rows by @HDZucht in https://github.com/dividebysandwich/sdroxide/pull/1015
+      - Panorama: a sum the analyzer lost to a client's zoom is restarted, and a two-look sweep is flattened by one look's slices
+      - SAM-MRC: the fallback and a change of pick reset the held phase
+      - Hermes Lite 2: a receive input is reported only once the IO board has answered
+      - Map relief: left out of the web client and decoded only when switched on
+      - HD Radio: choosing it no longer crashes sdroxide with an SDRplay build of nrsc5, which started a device sdroxide never asked it to open (#1044)
+      Documentation
+      - User manual: the ISM receive ledger, THOR's submodes, the CW peak filter, SAM-MRC, the panorama's settle time and frames, Mode control "SSB via DATA", band routing for T/R contacts, the map relief, NAVTEX channels, band stack repeater setup, the X6100 over the network, the server's 127.0.0.1 default and password requirement, and the passwords and settings that stay on the station
+      - SECURITY.md: how to report a vulnerability and what happens next by @terry-reinert in https://github.com/dividebysandwich/sdroxide/pull/1038
+      Build
+      - CI: the release workflows run with a read-only token, with write access only for publishing the release; actions are pinned by commit SHA, and trunk, appimagetool, the AppImage runtime and PothosSDR are checked against pinned hashes by @terry-reinert in https://github.com/dividebysandwich/sdroxide/pull/1036
+      Notes
+      - The network protocol version changed (now 240), so remote clients and servers both need 1.8.1.
+      - The X6100's built-in network (wfview) server is no longer worked around: its receive audio stops after seconds and only a new connection brings it back (#904). Use USB, or TCI on OpenX6X00 firmware.
+      - The ISM receive ledger is on by default. It costs more CPU and opens the ISM window up to 2 MHz wide; switch EVERY BURST off in the ISM window to go back to the 1.8.0 behaviour.
+      - The SAM pattern memory (MRC+MEM) is gone. Saved settings that used it open as SAM-MRC.
+      - The server now refuses to serve the network without a password. A config.toml saved by an earlier version holds the old default, server_bind = "0.0.0.0", unless you changed it: with a remote-access password set nothing changes, without one the server stops at startup with a message saying so. Set a password (Settings → General, or [remote_access] in config.toml), or set server_bind = "127.0.0.1" to serve this machine only.
+      - A server_bind that does not resolve now stops the server from starting, with a message naming the value, where 1.8.0 listened on every interface.
+  ReleaseTime: 2026-12-06T10:57:15.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: dividebysandwich.SDROxide
+    PackageVersion: 1.8.1
+    SourceVersion: 1.8.1
+    PackageLocale: en-US
+    Repository:
+      UpstreamOwner: microsoft
+      UpstreamName: winget-pkgs
+      UpstreamBranch: master
+      OriginOwner: spectershell
+      OriginName: winget-pkgs
+      OriginBranch: master
+      RootPath: manifests
+  Lookup:
+    Repository: dividebysandwich/sdroxide
+    Tag: v1.8.1
+    ReleaseId: "470729495"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []
