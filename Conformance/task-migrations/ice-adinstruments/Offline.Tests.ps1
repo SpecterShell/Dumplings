@@ -9,7 +9,7 @@ Describe 'ADInstruments exact-release metadata' -Tag Offline {
     Import-Module "$root/Core/Libraries/Logging.psm1" -Global
     if ($PluginStage) {
       $null = & "$PluginStage/Import-Plugins.ps1"
-      (Get-Command Register-DumplingsTaskIce).Module.Path | Should -BeExactly (Join-Path $PluginStage 'Modules/Task.Commands/Libraries/Tasks/TaskIce.psm1')
+      (Get-Command Register-DumplingsTaskIce).Module.Path | Should -BeExactly (Join-Path $PluginStage 'Plugins/Task.Commands/Libraries/Tasks/TaskIce.psm1')
       Get-Module PackageModule, InstallerParsers | Should -BeNullOrEmpty
     } else {
       . "$root/Utilities/Testing/Import-DumplingsTestPlugins.ps1" -Plugin Task.Package

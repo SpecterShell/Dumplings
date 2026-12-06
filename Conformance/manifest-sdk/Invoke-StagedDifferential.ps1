@@ -106,7 +106,7 @@ try {
     throw 'The stage did not load the selected YAML module.'
   }
 
-  $ManifestLibraries = Join-Path $Stage 'Modules/WinGet.Manifest/Libraries/WinGet'
+  $ManifestLibraries = Join-Path $Stage 'Plugins/WinGet.Manifest/Libraries/WinGet'
   foreach ($Command in @{
       'Get-WinGetManifestValidationResult' = 'WinGetManifestValidation.psm1'
       'Get-WinGetManifestDocumentSet'      = 'WinGetManifestSerialization.psm1'
