@@ -1,0 +1,77 @@
+Version: 0.5.4
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/Aenvo/MuseLink/releases/download/v0.5.4/MuseLink-0.5.4-windows-x64-setup.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    新增功能
+    - Tailscale HTTPS 端口冲突自动重定位（#34，感谢 @andyvandaric）：启动 Tailscale Funnel / Serve 时若配置的 HTTPS 端口已被其他服务占用，自动探测并切换到可用候选端口运行，同时在连接页、引导页与 /agent/v1/connection 清晰展示实际生效端口与原端口提示，不静默篡改用户持久化的端口配置。
+      - Funnel 按已配置端口优先、随后依次回退 8443 / 443 / 10000；Serve 从已配置端口起连续探测最多 10 个候选端口（自由配置的 443 正常保留，回退探测自动避开 443）；经 POST /agent/v1/connection/switch-request 本机确认的切换严格锁定已确认端口，冲突时直接报错不漂移。
+      - 仅在运行时 TunnelStatus / TunnelObservation 发布 effective_https_port 与 relocated_from（不改写 desktop-state.json），并经 reconcile_tunnel 在后台巡检周期持续保留，前端统一按四语渲染单条提示。
+    - 支持本机配置命令执行并发上限（#30，关联 #28，感谢 @andyvandaric）：exec 全局并发上限由硬编码 4 调整为可在本地 config.json 配置的有界参数（默认 8、有效范围 1–32），并将短等待移出文件读写槽位，提升多 Agent 并行场景下的吞吐且不阻塞文件接口。
+      - 在 core/config.rs 的 BridgeConfig 新增 exec_concurrency_limit 字段（仅限本机配置文件读写，绝不经 /agent/v1/* 或远程审批修改，越界值钳位至 1..=32、无不限并发模式）；core/exec_runtime.rs 维持跨令牌全局计数，超限时仍返回 HTTP 429。
+      - 将 agent_exec_submit 中的 wait_ms 短等待移至 file_jobs 信号量外且仅在 ExecJobStatus::Running && wait_ms != Some(0) 时触发，确保 AwaitingApproval 立即返回 202 且不阻塞 /read、/write 与 /list。
+    问题修复与体验优化
+    - 优化 Tailscale 首次接入引导、前置就绪检测与状态分类：修正未开启 HTTPS Certificates 或未登录 Tailscale 时被误标为「端口冲突 / 本地端口冲突」的问题；在连接页与首次引导中提前异步检测 Tailscale 登录状态与 HTTPS Certificates 开关，并提供一键跳转 Tailscale DNS 管理页与「重新检测」入口；明确点名缺失工具（Tailscale / cloudflared）并在切回窗口时自动刷新依赖，消除先装 MuseLink 后装 Tailscale 需等待缓存过期或重启的卡顿。
+      - src/lib/connection-presentation.ts 与 src/App.tsx 仅在 !api_up && health === "Conflict" 时标注为「端口冲突 / 本地端口冲突」，隧道配置或前提未就绪统一归为「连接需要处理」并在涉及 HTTPS Certificates 时附带直达 open_tool_setup("tailscale_dns") 的快捷按钮。
+      - src-tauri/src/tunnel.rs、service.rs 与 lib.rs 新增非阻塞缓存命令 check_tailscale_preflight（复用 tailscale status --json 解析 BackendState 与 CertDomains），同时在 Windows 补全 %ProgramFiles%\Tailscale\tailscale.exe 与 %ProgramFiles(x86)% 探测路径；src/lib/use-bridge.ts 在所需工具缺失或预检未就绪时随窗口恢复可见自动刷新依赖与预检结果。
+      - src/pages/connection.tsx、src/components/setup-guide.tsx、src/components/connection-switch-dialog.tsx 与四语 README*.md 将 MagicDNS / HTTPS Certificates 说明卡片与直达入口同步覆盖至默认 Tailscale Funnel 及首次引导步骤 2，并统一以「Muse 云电脑」口径明确 Tailscale Serve 与 Funnel 的适用条件。
+    - 日志与排障能力 P2 升级：审计错误原因透出、红黄风险分层、排障包导出增强与 Everything 降级诊断：请求失败时审计记录与 GET /agent/v1/logs 现附带脱敏后的具体错误摘要；日志页按红黄风险分层着色并展示运行日志分类标签；导出日志自动附带环境快照头并提供默认开启的「脱敏本机路径与域名」开关；Windows Everything 启动或 NTFS 模式异常不再静默吞错。
+      - core/audit.rs / core/api.rs 为 AuditEntry 增加可选 error 字段（code >= 400 时提取并脱敏响应 error，截断 ≤ 160 字符，同时透出至 GET /agent/v1/logs 与前端列表/详情弹窗）。
+      - src/pages/logs.tsx 复用 Badge 的 danger（error / 5xx / 401 / 403）与 warning（warning / 其余 4xx）变体，将常规 info 与 HTTP 2xx 统一呈现为温和的「正常」结果，合并单行分类标签与独立「操作 → 详情」列，并在日志详情弹窗顶部提供结构化关键信息（类型、结果、来源、接口、路径、大小与失败原因）配合展开式 JSON 与细滚动条；src/components/log-export-dialog.tsx 与 src-tauri/src/lib.rs 在 JSONL/CSV 导出首部自动写入环境快照（版本/OS/架构/安装形态/通道/端口/依赖/索引状态），支持按需脱敏本机路径、URL、*.ts.net、自定义域名与隧道 ID。
+      - core/everything.rs 接入 RuntimeLogCategory::Index 节流告警（60 秒去重），在目录准备失败、托管实例/NTFS 进程异常退出或启动失败、卷索引校验未就绪时记录脱敏 OS 错误码而非静默 .ok() 降级。
+    - 修复用户主目录为 Junction / 符号链接时无法保存 Agent 令牌及首次启动日志写入失败的问题（#40，感谢 @applemoremore 反馈）：当 Windows 用户主目录经 Directory Junction 迁移（或 Unix 主目录经符号链接挂载）时，不再误拦新建/保存 Agent 令牌、远程审批配置、索引缓存清理以及主目录下的常规授权目录与桌面路径识别，同时修复首次启动尚未创建数据目录时运行日志报错 entity not found 的问题。
+      - 在 core/config.rs、profile.rs、service.rs 与 core/access_runtime.rs 中仅对操作系统返回的主目录/本地数据目录基准（dirs::home_dir()、dirs::data_local_dir()）做规范化并剥离常规 Windows 盘符 \\?\ 前缀，且保存/加载主目录下的授权目录及识别桌面路径时仅改写匹配的主目录前缀，绝不跟随 .muse-bridge 自身、其内凭证文件或主目录下任意子文件夹的 Junction/符号链接（仍由 reject_reparse_ancestors 与底层句柄检查严格拦截）。
+      - 在 core/audit.rs 的 Audit::append 写入前自动确保父目录存在（与 storage::atomic_write 一致），消除 Windows 首次安装启动时 server.log 报 entity not found 的现象，并补齐 Windows Junction 与目录自动创建的单元测试。
+    完整变更见 CHANGELOG.md，使用说明见 中文使用指南。
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Added
+    - Automatic Tailscale HTTPS port relocation on conflict (#34 by @andyvandaric): When a configured Tailscale Funnel/Serve HTTPS port is already occupied by another service on startup, MuseLink now probes and relocates to the next available candidate port, surfacing the effective runtime port and original port notice across Connection, Setup Guide, and /agent/v1/connection without overwriting persisted settings.
+      - Funnel tries the configured port first then falls back through 8443 / 443 / 10000; Serve walks up to 10 candidates upward (honoring a free configured 443 while skipping 443 during fallback); locally confirmed POST /agent/v1/connection/switch-request switches pin the confirmed port and surface conflicts instead of drifting.
+      - Publishes runtime-only effective_https_port and relocated_from on TunnelStatus / TunnelObservation (leaving desktop-state.json untouched), preserves them across supervisor ticks in reconcile_tunnel, and renders a single 4-locale banner in the UI.
+    - Configurable local exec concurrency ceiling (#30, closes #28 by @andyvandaric): Replaced the hardcoded 4-job exec concurrency cap with a local-only bounded setting in config.json (default 8, clamped to 1–32) and moved the short-wait outside the file-job semaphore so multi-agent workloads scale without stalling file endpoints.
+      - Added exec_concurrency_limit to BridgeConfig in core/config.rs (local config only, never exposed via /agent/v1/* or remote approval, clamped to 1..=32 with no unbounded mode); core/exec_runtime.rs keeps global cross-token accounting and returns HTTP 429 when busy.
+      - Moved the wait_ms short-wait in agent_exec_submit outside the file_jobs permit and gated it on ExecJobStatus::Running && wait_ms != Some(0), so AwaitingApproval requests return 202 promptly without queuing /read, /write, or /list.
+    Fixed & Improved
+    - Improved Tailscale onboarding, preflight readiness checks, & status labeling: Fixed false "Port conflict / Local port conflict" banners when Tailscale is signed out or HTTPS Certificates is disabled; added proactive async preflight checks on the Connection page and Setup Guide with direct links to the Tailscale DNS admin page and one-click re-check; named missing tools explicitly (Tailscale / cloudflared) and refreshed dependency detection automatically when returning to the window.
+      - Updated src/lib/connection-presentation.ts and src/App.tsx so "Port conflict / Local port conflict" is shown only when !api_up && health === "Conflict", while tunnel configuration/prerequisite errors surface as "Connection needs attention" with a quick button to open_tool_setup("tailscale_dns") whenever HTTPS Certificates is referenced.
+      - Added cached async command check_tailscale_preflight in src-tauri/src/tunnel.rs, service.rs, and lib.rs (parsing BackendState and CertDomains from tailscale status --json) and added %ProgramFiles%\Tailscale\tailscale.exe and %ProgramFiles(x86)% fallback paths on Windows; updated src/lib/use-bridge.ts to auto-refresh dependencies and preflight state on window focus when tools are missing or unready.
+      - Extended the MagicDNS / HTTPS Certificates setup card and direct DNS link in src/pages/connection.tsx, src/components/setup-guide.tsx, src/components/connection-switch-dialog.tsx, and all four README*.md files to cover default Tailscale Funnel alongside Tailscale Serve, clarifying Tailscale Serve vs. Funnel conditions around the Muse cloud computer.
+    - Logging & diagnostics P2 upgrade: audit error reasons, risk-tiered badges, troubleshooting export bundle, & Everything degradation logs: Failed audit entries and GET /agent/v1/logs now include sanitized error summaries; the Logs page adds red/amber risk badges and runtime category tags; exported logs prepend an environment snapshot header with a default-on toggle to redact local paths and domains; and Windows Everything startup/NTFS failures are now logged rather than silently swallowed.
+      - Added optional sanitized error field to AuditEntry in core/audit.rs and core/api.rs (populated for code >= 400, capped at 160 chars, surfaced in GET /agent/v1/logs, table summaries, and detail modals).
+      - Updated src/pages/logs.tsx to reuse Badge danger (error / 5xx / 401 / 403) and warning (warning / other 4xx) variants, present info and HTTP 2xx uniformly as calm OK results, unify single-tag category badges with a dedicated Actions → Details column, and show a structured summary (type, result, source, endpoint, path, size, and failure reason) above the expanded JSON view; updated src/components/log-export-dialog.tsx and src-tauri/src/lib.rs to prepend a diagnostic environment snapshot (version/OS/arch/install kind/provider/port/dependencies/index state) to JSONL/CSV exports with optional redaction of local paths, URLs, *.ts.net, custom hostnames, and tunnel IDs.
+      - Wired core/everything.rs into RuntimeLogCategory::Index with 60s duplicate throttling to log sanitized OS errors when managed or NTFS Everything instances fail to start, exit unexpectedly, or fail volume verification.
+    - Fix Agent token save failure when user home directory is a Junction / symlink & first-launch runtime log error (#40, reported by @applemoremore): Users whose Windows profile folder is migrated via a Directory Junction (or Unix symlinked home) can now create/save Agent tokens, remote approval stores, index caches, and normal authorized folders / desktop lookup under their home without false reparse rejections, and fresh Windows installs no longer fail first-boot runtime log writes with entity not found.
+      - Canonicalized only the OS-provided base directory (dirs::home_dir() / dirs::data_local_dir()) in core/config.rs, profile.rs, service.rs, and core/access_runtime.rs (stripping standard Windows \\?\ verbatim disk prefixes), rewriting only the leading home-directory prefix for authorized folders and desktop discovery without ever following links on .muse-bridge, credential files, or any subfolder beneath home (still strictly rejected by reject_reparse_ancestors and handle checks).
+      - Ensured Audit::append in core/audit.rs creates missing parent directories before opening log files (matching storage::atomic_write), eliminating fresh-install server.log entity not found errors on Windows, backed by junction/symlink and missing-parent unit tests.
+    ⚠️ Important note for macOS first launch: macOS packages are ad-hoc signed and not notarized with an Apple Developer ID. On first launch:
+    1. Try opening MuseLink.app once, then open System Settings → Privacy & Security → Security and click Open Anyway.
+    2. If macOS Sequoia (15+) still reports that the app "is damaged and can't be opened", run once in Terminal:
+       xattr -dr com.apple.quarantine /Applications/MuseLink.app
+    See CHANGELOG.en.md and the English quick start.
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Aenvo/MuseLink/releases/tag/v0.5.4
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Aenvo/MuseLink/releases/tag/v0.5.4
+ReleaseTime: 2026-12-06T14:32:54.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-06T17:03:27.4559530+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-06T17:03:27.4559530+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

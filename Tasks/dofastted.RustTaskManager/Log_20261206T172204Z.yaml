@@ -1,0 +1,44 @@
+Version: 0.7.1
+Installer:
+- Architecture: x64
+  InstallerUrl: https://github.com/dofastted/rtm/releases/download/v0.7.1/rtm-0.7.1-windows-x64-setup.exe
+- Architecture: arm64
+  InstallerUrl: https://github.com/dofastted/rtm/releases/download/v0.7.1/rtm-0.7.1-windows-arm64-setup.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Fixed
+    - Fixed Restart as administrator keeping the existing non-elevated instance alive in the system tray when Close to tray is enabled (Action::RestartElevated now marks the app as quitting cleanly and widens single-instance handoff to 8 s so the elevated process always takes over).
+    - Fixed mixed-DPI multi-monitor freezes, Win+Shift+Arrow straddling the monitor seam, and egui-wgpu staging buffer panics when dragging across displays with different scaling factors (e.g. 4K + 1080p) by subclassing the root Win32 window to honor Windows' WM_DPICHANGED suggested rect, block re-entrant DPI loops, and clamp runaway swapchain dimensions.
+    - Aligned total CPU and Disk percentages with Windows Task Manager: CPU usage now reads PDH % Processor Utility / % Privileged Utility (decoupled from GPU monitoring, with seamless NtQuerySystemInformation fallback) so Turbo Boost and dynamic clock scaling match Task Manager, and overall Disk percentage averages all physical disks with performance counters consistently across the Processes header, navigation rail, and taskbar meter.
+    - Bundled the UTF-8 BOM Simplified Chinese translation (ChineseSimplified.isl) in the Inno Setup installer and added UTF-8 BOM to rtm.iss so Simplified Chinese is always available alongside English and Japanese during installation.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/dofastted/rtm/releases/tag/v0.7.1
+ReleaseTime: 2026-12-06T13:46:23.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    6B94F9413A7220889011CA7D7797077088D4D6AEED71D63426175E25CC24E25B:
+      Observation:
+        ObservedAt: 2026-12-06T17:22:17.8135468+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-06T17:22:17.8135468+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    468B5F50FACF8800D7982A10D2357B2548AE4882EE4FA85F9C32F5CEFE9427C0:
+      Observation:
+        ObservedAt: 2026-12-06T17:22:18.9860856+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-06T17:22:18.9860856+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
