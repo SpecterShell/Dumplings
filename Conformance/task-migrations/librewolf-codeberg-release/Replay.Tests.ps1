@@ -14,12 +14,8 @@ Describe 'LibreWolf Codeberg release migration under Core' -Tag Offline -Skip:(-
       $hooks = Join-Path $Owner 'Hooks'
       Move-Item -LiteralPath "$hooks/AfterTask.ps1" -Destination "$hooks/CaptureAfterTask.ps1"
       Copy-Item -LiteralPath "$PSScriptRoot/BeforeTask.ps1", "$PSScriptRoot/AfterTask.ps1" -Destination $hooks
-      $startup = $hooks
-      if ((Split-Path -Leaf $Owner) -eq 'Z.Replay') {
-        $startup = Join-Path (Split-Path -Parent $Owner) 'Dumplings.Plugins/Plugins/Source.CodebergRelease/Hooks'
-      }
-      Move-Item -LiteralPath "$startup/RunnerStarting.ps1" -Destination "$startup/OriginalRunnerStarting.ps1"
-      Copy-Item -LiteralPath "$PSScriptRoot/RunnerStarting.ps1", $handler -Destination $startup
+      Update-DryRunReplayDescriptor $Owner
+      Install-DryRunSourceStartupWrapper -Owner $Owner -ProviderId 'Source.CodebergRelease' -InjectScript "$PSScriptRoot/RunnerStarting.ps1" -ExtraFiles @($handler)
     }
 
     $root = if ($EvidencePath) {

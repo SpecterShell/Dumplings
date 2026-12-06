@@ -122,10 +122,18 @@ Describe 'GitHub Ice parity' -Tag Offline {
       $probe = @{ Latest = $frozen; Retry = $null; Results = [Collections.Generic.List[object]]::new() }
       if ($Fixture.DeclaredSource) {
         Import-Module "$root/Core/Libraries/Framework.psm1" -Global -ErrorAction Stop
+        Import-Module "$root/Core/Libraries/PluginRuntime.psm1" -Global -ErrorAction Stop
         $provider = (Resolve-Path -LiteralPath "$root/Modules/Dumplings.Plugins/Plugins/Source.GitHubRelease").ProviderPath
         $providerClient = (Resolve-Path -LiteralPath "$provider/../Network.GitHub/Network.GitHub.psm1").ProviderPath
         $registry = [Dumplings.Core.ProviderRegistry]::new()
-        & "$provider/Hooks/RunnerStarting.ps1" -Context @{ Registry = $registry }
+        $sourceDef = & "$provider/Runtime.ps1"
+        $sourceDef.Id = 'Source.GitHubRelease'
+        $sourceRt = Start-DumplingsPluginRuntime -Plugin @($sourceDef)
+        try {
+          $null = Invoke-DumplingsPluginHook -Runtime $sourceRt -Name 'runner:starting' -Context @{ Registry = $registry }
+        } finally {
+          $sourceRt.Dispose()
+        }
         $registry.Seal()
         $mockClient = Join-Path $work 'OfflineGitHubClient.psm1'
         [IO.File]::WriteAllText($mockClient, @'
@@ -142,7 +150,7 @@ function Invoke-GitHubApi {
 Export-ModuleMember -Function Invoke-GitHubApi
 '@)
         $Global:GitHubIceProviderReplay = @{
-          Endpoint = "$releases/latest"; Reader = Join-Path $provider 'ReadRelease.ps1'; Probe = $probe; Calls = 0
+          Endpoint = "$releases/latest"; Reader = [IO.Path]::GetFullPath((Join-Path $provider 'Libraries/Read-GitHubRelease.ps1')); Probe = $probe; Calls = 0
         }
       }
       Mock Invoke-GitHubApi {

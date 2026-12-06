@@ -20,11 +20,11 @@ $ErrorActionPreference = 'Stop'
 Import-Module powershell-yaml -ErrorAction Stop
 $repo = (Resolve-Path -LiteralPath "$PSScriptRoot/../../..").ProviderPath
 $sourceStage = (Resolve-Path -LiteralPath $StageRoot).ProviderPath
-$layout = Import-PowerShellDataFile -LiteralPath (Join-Path $sourceStage 'Plugins.psd1')
+$stagedPlugins = @(Get-ChildItem -LiteralPath (Join-Path $sourceStage 'Plugins') -Directory | ForEach-Object Name)
 foreach ($id in 'Task.Package', 'Source.GitHubRelease', 'Network.GitHub', 'Content.Html', 'Content.Format') {
-  if ($id -notin $layout.Order) { throw "The flat Prism replay requires $id in the assembled stage." }
+  if ($id -notin $stagedPlugins) { throw "The flat Prism replay requires $id in the assembled stage." }
 }
-if ('PackageModule' -in $layout.Order -or (Test-Path -LiteralPath (Join-Path $sourceStage 'Modules/PackageModule'))) {
+if ('PackageModule' -in $stagedPlugins -or (Test-Path -LiteralPath (Join-Path $sourceStage 'Modules/PackageModule')) -or (Test-Path -LiteralPath (Join-Path $sourceStage 'Plugins/PackageModule'))) {
   throw 'The flat Prism replay cannot use a stage containing the PackageModule umbrella.'
 }
 $fixture = Get-Content -LiteralPath "$PSScriptRoot/../../task-decisions/ordinary.v1.json" -Raw | ConvertFrom-Json -AsHashtable
@@ -46,13 +46,20 @@ $stage = Join-Path $run 'stage'
 Copy-Item -LiteralPath $sourceStage -Destination $stage -Recurse
 
 # Attach only to unused hook slots in the private stage copy.
-$hookDir = Join-Path $stage 'Modules/Content.Html/Hooks'
+$contentHtmlDir = Join-Path $stage 'Plugins/Content.Html'
+$hookDir = Join-Path $contentHtmlDir 'Hooks'
 $null = New-Item -ItemType Directory -Path $hookDir -Force
 foreach ($hook in 'WorkerStarting.ps1', 'AfterTask.ps1') {
   if (Test-Path -LiteralPath (Join-Path $hookDir $hook)) { throw "The installed Content.Html already supplies $hook." }
   Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Flat' $hook) -Destination $hookDir
 }
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'ReleaseObservation.ps1') -Destination $hookDir
+$contentHtmlDescriptor = Join-Path $contentHtmlDir 'Plugin.psd1'
+$descriptorText = [IO.File]::ReadAllText($contentHtmlDescriptor)
+if ($descriptorText -notmatch '(?m)^\s*Hooks\s*=') {
+  $descriptorText = [regex]::Replace($descriptorText, '\r?\n\}\s*$', "`r`n  Hooks             = @('WorkerStarting', 'AfterTask')`r`n}`r`n")
+  [IO.File]::WriteAllText($contentHtmlDescriptor, $descriptorText)
+}
 Copy-Item -LiteralPath "$PSScriptRoot/../reference" -Destination (Join-Path $run 'reference') -Recurse
 foreach ($variant in 'Frozen', 'Provider') {
   $source = if ($variant -eq 'Frozen') { "$PSScriptRoot/baseline" } else { "$repo/Tasks/qyzhg.Prism" }
@@ -130,7 +137,7 @@ foreach ($item in $cases) {
 }
 [ordered]@{
   cases = @($cases.id); modes = @('serial', 'thread-job'); identicalManifestFiles = $manifestCount
-  stageLayoutSha256    = (Get-FileHash -LiteralPath (Join-Path $stage 'Plugins.psd1')).Hash
+  stageLayoutSha256    = (Get-FileHash -LiteralPath (Join-Path $stage 'Import-Plugins.ps1')).Hash
   frozenScriptSha256   = (Get-FileHash -LiteralPath (Join-Path $run 'scripts/Frozen/Script.ps1')).Hash
   providerScriptSha256 = (Get-FileHash -LiteralPath (Join-Path $run 'scripts/Provider/Script.ps1')).Hash
 } |

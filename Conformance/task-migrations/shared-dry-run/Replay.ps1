@@ -9,9 +9,11 @@ function Update-DryRunReplayDescriptor ([string]$Owner) {
         ForEach-Object BaseName | Where-Object { $_ -cin $validHooks } | Sort-Object -Unique
     })
   $descriptorPath = Join-Path $Owner 'Plugin.psd1'
+  $hasRuntime = Test-Path -LiteralPath (Join-Path $Owner 'Runtime.ps1') -PathType Leaf
   $hookLiteral = if ($hookNames.Count) { '@(' + (($hookNames | ForEach-Object { "'$_'" }) -join ', ') + ')' } else { '@()' }
   if (-not (Test-Path -LiteralPath $descriptorPath -PathType Leaf)) {
     $id = Split-Path -Leaf $Owner
+    $runtimeLine = if ($hasRuntime) { "`r`n  Runtime           = 'Runtime.ps1'" } else { '' }
     $content = @"
 @{
   Id                = '$id'
@@ -20,7 +22,7 @@ function Update-DryRunReplayDescriptor ([string]$Owner) {
   License           = 'MIT'
   PowerShellVersion = '7.4'
   Dependencies      = @()
-  Modules           = @()
+  Modules           = @()$runtimeLine
   Hooks             = $hookLiteral
 }
 "@
@@ -30,12 +32,65 @@ function Update-DryRunReplayDescriptor ([string]$Owner) {
     return
   }
   $text = [IO.File]::ReadAllText($descriptorPath)
+  if ($hasRuntime -and $text -notmatch '(?m)^\s*Runtime\s*=') {
+    $text = [regex]::Replace($text, '\r?\n\}\s*$', "`r`n  Runtime           = 'Runtime.ps1'`r`n}`r`n")
+  }
   if ($text -match '(?m)^\s*Hooks\s*=') {
     $text = [regex]::Replace($text, '(?m)^(\s*Hooks\s*=\s*)@?\([^\)]*\)', "`$1$hookLiteral")
   } else {
     $text = [regex]::Replace($text, '\r?\n\}\s*$', "`r`n  Hooks             = $hookLiteral`r`n}`r`n")
   }
   [IO.File]::WriteAllText($descriptorPath, $text)
+}
+
+function Install-DryRunSourceStartupWrapper ([string]$Owner, [string]$ProviderId, [string]$InjectScript, [string[]]$ExtraFiles = @()) {
+  $isCheckout = (Split-Path -Leaf $Owner) -eq 'A.Replay'
+  $targetDir = if ($isCheckout) { $Owner } else { Join-Path (Split-Path -Parent $Owner) $ProviderId }
+  Copy-Item -LiteralPath $InjectScript -Destination (Join-Path $targetDir 'InjectRunnerStarting.ps1') -Force
+  foreach ($extra in $ExtraFiles) {
+    Copy-Item -LiteralPath $extra -Destination $targetDir -Force
+  }
+  $runtimePath = Join-Path $targetDir 'Runtime.ps1'
+  if ($isCheckout) {
+    $wrapper = @'
+#Requires -Version 7.4
+$HookDir = $PSScriptRoot
+@{
+  Apply = {
+    param($Context, $Config)
+    $Dir = $HookDir
+    $Context.On('runner:starting', {
+      param($EventContext)
+      & (Join-Path $Dir 'InjectRunnerStarting.ps1') -Context $EventContext
+    }.GetNewClosure())
+  }.GetNewClosure()
+}
+'@
+    [IO.File]::WriteAllText($runtimePath, ($wrapper -replace "`r?`n", "`r`n") + "`r`n")
+    Update-DryRunReplayDescriptor $Owner
+  } else {
+    $origPath = Join-Path $targetDir 'OriginalRuntime.ps1'
+    if (-not (Test-Path -LiteralPath $origPath -PathType Leaf)) {
+      Move-Item -LiteralPath $runtimePath -Destination $origPath
+    }
+    $wrapper = @'
+#Requires -Version 7.4
+$Orig = & (Join-Path $PSScriptRoot 'OriginalRuntime.ps1')
+$OrigApply = $Orig.Apply
+$HookDir = $PSScriptRoot
+$Orig.Apply = {
+  param($Context, $Config)
+  $Dir = $HookDir
+  $Context.On('runner:starting', {
+    param($EventContext)
+    & (Join-Path $Dir 'InjectRunnerStarting.ps1') -Context $EventContext
+  }.GetNewClosure())
+  & $OrigApply $Context $Config
+}.GetNewClosure()
+$Orig
+'@
+    [IO.File]::WriteAllText($runtimePath, ($wrapper -replace "`r?`n", "`r`n") + "`r`n")
+  }
 }
 
 function Add-DryRunReplayHooks ($Replay, [string]$Owner) {
@@ -87,10 +142,10 @@ function Invoke-DryRunLayout ($Replay, [string]$Mode, [string]$Project, [hashtab
   $plugins = $Replay.Plugins
   if ($Mode -eq 'checkout') {
     $fixtureStore = Join-Path $Project 'Modules'
-    $owner = Join-Path $fixtureStore 'Z.Replay'
+    $owner = Join-Path $fixtureStore 'A.Replay'
     Add-DryRunReplayHooks $Replay $owner
     $stores.Add('fixture', $fixtureStore)
-    $plugins += 'Z.Replay'
+    $plugins = @('A.Replay') + @($plugins)
   } else {
     $trap = [IO.Directory]::CreateDirectory((Join-Path $Project 'Modules/Forbidden')).FullName
     Set-Content -LiteralPath "$trap/Index.ps1" -Value 'throw "The staged replay entered the checkout loader."'

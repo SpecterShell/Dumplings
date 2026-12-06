@@ -33,9 +33,9 @@ $global:PrismFlatReplay = @{
   Messages       = [Collections.Generic.List[object]]::new()
   Variant        = $Context.Preference['PrismVariant']
   ExpectedCaller = if ($Context.Preference['PrismVariant'] -eq 'Frozen') {
-    Join-Path $Context.RootPath 'Tasks/qyzhg.Prism/Frozen.ps1'
+    [IO.Path]::GetFullPath((Join-Path $Context.RootPath 'Tasks/qyzhg.Prism/Frozen.ps1'))
   } else {
-    Join-Path $stageModules 'Source.GitHubRelease/ReadRelease.ps1'
+    [IO.Path]::GetFullPath((Join-Path $stageModules 'Source.GitHubRelease/Libraries/Read-GitHubRelease.ps1'))
   }
 }
 

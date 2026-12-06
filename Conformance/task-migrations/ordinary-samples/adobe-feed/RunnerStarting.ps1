@@ -3,7 +3,8 @@
 param ([Parameter(Mandatory)][Collections.IDictionary]$Context)
 
 $fixture = Get-Content -LiteralPath (Join-Path $Context.RootPath 'fixture.json') -Raw | ConvertFrom-Json
-Add-Type -TypeDefinition @'
+if (-not ('AdobeFeedReplayHandler' -as [type])) {
+  Add-Type -TypeDefinition @'
 using System;
 using System.Net;
 using System.Net.Http;
@@ -27,6 +28,6 @@ public sealed class AdobeFeedReplayHandler : HttpMessageHandler {
   }
 }
 '@
+}
 
-$client = [Net.Http.HttpClient]::new([AdobeFeedReplayHandler]::new($fixture.source, $fixture.feed))
-& (Join-Path $PSScriptRoot 'OriginalRunnerStarting.ps1') -Context $Context -HttpClient $client
+$Context['HttpClient'] = [Net.Http.HttpClient]::new([AdobeFeedReplayHandler]::new($fixture.source, $fixture.feed))

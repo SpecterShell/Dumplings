@@ -3,10 +3,11 @@
 param ([Parameter(Mandatory)][Collections.IDictionary]$Context)
 
 $fixture = Get-Content -LiteralPath (Join-Path $Context.RootPath 'fixture.json') -Raw | ConvertFrom-Json
-$original = Join-Path $PSScriptRoot 'OriginalRunnerStarting.ps1'
-if (!$fixture.provider) { return & $original -Context $Context }
+if (!$fixture.provider) { return }
 
-Add-Type -Path (Join-Path $PSScriptRoot 'GitLabReleaseFixtureHandler.cs')
+if (-not ('GitLabReleaseFixtureHandler' -as [type])) {
+  Add-Type -Path (Join-Path $PSScriptRoot 'GitLabReleaseFixtureHandler.cs')
+}
 $handler = [GitLabReleaseFixtureHandler]::new($fixture.source, $fixture.feed)
 $Context.Storage['AtomGitReleaseFixtureHandler'] = $handler
-& $original -Context $Context -HttpClient ([Net.Http.HttpClient]::new($handler))
+$Context['HttpClient'] = [Net.Http.HttpClient]::new($handler)

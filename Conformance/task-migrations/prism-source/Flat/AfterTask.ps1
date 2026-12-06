@@ -10,9 +10,9 @@ foreach ($module in Get-Module -All) {
   }
 }
 if ($global:PrismFlatReplay.Variant -ceq 'Provider') {
-  $expectedReader = Join-Path $Context.Preference['PrismStageModules'] 'Source.GitHubRelease/Read.ps1'
-  $expectedClient = Join-Path $Context.Preference['PrismStageModules'] 'Network.GitHub/Network.GitHub.psm1'
-  if ($Context.SourceBinding.ScriptPath -ine $expectedReader -or $Context.SourceBinding.Services['github-api'] -ine $expectedClient) {
+  $expectedReader = [IO.Path]::GetFullPath((Join-Path $Context.Preference['PrismStageModules'] 'Source.GitHubRelease/Libraries/Read-GitHubRelease.ps1'))
+  $expectedClient = [IO.Path]::GetFullPath((Join-Path $Context.Preference['PrismStageModules'] 'Network.GitHub/Network.GitHub.psm1'))
+  if ([IO.Path]::GetFullPath($Context.SourceBinding.ScriptPath) -ine $expectedReader -or [IO.Path]::GetFullPath($Context.SourceBinding.Services['github-api']) -ine $expectedClient) {
     throw 'Core did not bind the installed Prism reader and client.'
   }
 }

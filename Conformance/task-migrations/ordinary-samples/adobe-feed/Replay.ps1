@@ -42,13 +42,15 @@ if ('Direct' -in $Route) {
 if ('Provider' -in $Route) {
   . "$samples/../shared-dry-run/Replay.ps1"
   Import-Module powershell-yaml -ErrorAction Stop
-  $stage = & "$repo/Utilities/Testing/New-DumplingsPluginStage.ps1" -Destination "$run/provider-stage" -Plugin Task.Package, Source.ElectronBuilder
-  $replay = @{ Repository = $repo; CasePath = $PSScriptRoot; Stage = $stage.FullName; Reference = "$samples/reference" }
-  Add-DryRunReplayHooks $replay (Join-Path $replay.Stage 'Modules/Content.ElectronBuilderFeed')
-  $hooks = Join-Path $replay.Stage 'Modules/Source.ElectronBuilder/Hooks'
-  Rename-Item -LiteralPath "$hooks/RunnerStarting.ps1" -NewName 'OriginalRunnerStarting.ps1'
-  [IO.File]::Copy("$PSScriptRoot/RunnerStarting.ps1", "$hooks/RunnerStarting.ps1")
+  $stage = & "$repo/Utilities/Testing/New-DumplingsPluginStage.ps1" -Destination "$run/provider-stage" -Plugin Task.Package, Messaging.Core, Source.ElectronBuilder
+  $replay = @{ Repository = $repo; CasePath = $PSScriptRoot; Stage = $stage.FullName; Reference = "$samples/reference"; Plugins = @('Task.Package', 'Messaging.Core', 'Source.ElectronBuilder') }
+  $hookOwner = Join-Path $replay.Stage 'Plugins/Content.ElectronBuilderFeed'
+  Add-DryRunReplayHooks $replay $hookOwner
+  $sourceOwner = Join-Path $replay.Stage 'Plugins/Source.ElectronBuilder'
+  $hooks = [IO.Directory]::CreateDirectory((Join-Path $sourceOwner 'Hooks')).FullName
   [IO.File]::Copy("$PSScriptRoot/BeforeTask.ps1", "$hooks/BeforeTask.ps1")
+  Update-DryRunReplayDescriptor $sourceOwner
+  Install-DryRunSourceStartupWrapper -Owner $hookOwner -ProviderId 'Source.ElectronBuilder' -InjectScript "$PSScriptRoot/RunnerStarting.ps1"
 
   $fixture = (Get-Content -LiteralPath "$samples/sources.json" -Raw | ConvertFrom-Json -AsHashtable)[$name]
   $fixture.task = $name
