@@ -12,7 +12,7 @@ Use PowerShell 7.6 LTS for routine runs. For changes that could affect the compa
 
 Use [`New-DumplingsPluginStage.ps1`](New-DumplingsPluginStage.ps1) to export a store to a new destination outside the checkout store. It copies the selected owners and their dependencies under `Plugins/`. Use `-IncludeDevelopment` for owner tests and tools, or `-IncludeCore` for clients that need the host. [`New-DumplingsGitHubReleaseStage.ps1`](New-DumplingsGitHubReleaseStage.ps1) selects `Source.GitHubRelease` through the same builder for the [Prism replay](../../Conformance/task-migrations/prism-source/Replay-Staged.ps1).
 
-For parser packaging, use the [preset and MSI relocation suites](../../../Dumplings-Plans/component-refactor/flat-plugins.md#rollout-gates). Set `DUMPLINGS_TEST_OFFLINE=1` and point at a provisioned fixture cache. Report real-fixture skips separately from the stage and import results.
+For parser packaging, run the preset and MSI relocation conformance suites under `Conformance/flat-plugins/`. Set `DUMPLINGS_TEST_OFFLINE=1` and point at a provisioned fixture cache. Report real-fixture skips separately from the stage and import results.
 
 ## Installer module exports
 
@@ -72,4 +72,4 @@ $Installer = '../Dumplings-TestFixtures/Installers/NSIS/Unity.Unity.2022/2022.3.
 pwsh -NoProfile -File ./Utilities/Testing/Measure-UnityEditorExtraction.ps1 -InstallerPath $Installer -OutputDirectory ./Sandbox/Evidence/unity-selection/trial-1
 ```
 
-Pass `-ParserRoot` to compare a separate store containing the NSIS and Toolkit owners under `Plugins/`. Alternate checkouts across trials. Each output directory contains the selected member and a JSON report with elapsed time and cumulative managed allocations per phase. Fixture verification, module import and the final output hash are outside the timers. The [experiment results](../../../Dumplings-Plans/component-refactor/nsis-simulation-experiments.md) explain which cost changed.
+Pass `-ParserRoot` to compare a separate store containing the NSIS and Toolkit owners under `Plugins/`. Alternate checkouts across trials. Each output directory contains the selected member and a JSON report with elapsed time and cumulative managed allocations per phase. Fixture verification, module import and the final output hash are outside the timers.

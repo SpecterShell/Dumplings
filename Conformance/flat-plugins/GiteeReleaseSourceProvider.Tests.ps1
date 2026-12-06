@@ -4,7 +4,7 @@
 Describe 'Standalone Gitee release source' -Tag Offline {
   BeforeAll {
     $Repo = (Get-Item -LiteralPath (Join-Path $PSScriptRoot '../..')).FullName
-    Import-Module (Join-Path $Repo 'Core/Libraries/Framework.psm1') -ErrorAction Stop
+    Import-Module (Join-Path $Repo 'Core/Libraries/Framework.psm1') -Force -ErrorAction Stop
     Import-Module (Join-Path $Repo 'Core/Libraries/PluginRuntime.psm1') -ErrorAction Stop
     if (-not ('GiteeReleaseFixtureHandler' -as [type])) {
       Add-Type -Path (Join-Path $PSScriptRoot 'Source.GiteeRelease/GiteeReleaseFixtureHandler.cs') -ErrorAction Stop
@@ -150,7 +150,7 @@ Describe 'Standalone Gitee release source' -Tag Offline {
       $Global:DumplingsSecret.GiteeToken = 'offline-conflicting-global'
       $fixture = New-GiteeFixtureBinding -Body $Feed -CredentialProviderId $definition.Id
       $fixture.Binding.Services['credential.token'] | Should -Be $credential
-      $framework = (Get-Module Framework).Path
+      $framework = Join-Path $Repo 'Core/Libraries/Framework.psm1'
       $invoke = {
         param ($Framework, $Binding, $Scope)
         $ErrorActionPreference = 'Stop'

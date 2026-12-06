@@ -1,6 +1,6 @@
 # Dumplings conformance fixtures
 
-These cases exercise the [component refactor](../../Dumplings-Plans/component-refactor/README.md) across plugin loading, task execution, installer inspection and WinGet data processing. Run a replacement against the recorded inputs and expected outputs without regenerating its own expectations.
+These cases exercise component conformance across plugin loading, task execution, installer inspection and WinGet data processing. Run a replacement against the recorded inputs and expected outputs without regenerating its own expectations.
 
 | Directory | What to compare |
 | --- | --- |
@@ -17,7 +17,7 @@ These cases exercise the [component refactor](../../Dumplings-Plans/component-re
 From the project root, with the recorded submodules checked out and the project's PowerShell dependencies installed:
 
 ```powershell
-$result = Invoke-Pester -Path ./conformance -Output Detailed -PassThru
+$result = Invoke-Pester -Path ./Conformance -Output Detailed -PassThru
 if ($result.Result -ne 'Passed') { throw 'Conformance replay failed.' }
 ```
 

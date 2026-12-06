@@ -1,6 +1,6 @@
 # Incremental source-builder gate
 
-[The validation and publication plan](../../../Dumplings-Plans/component-refactor/validation-and-publication.md#source-builder) calls for an incremental oracle before replacing the source builder. [The golden fixture](incremental.v1.json) keeps the original five phases and adds a same-version installer replacement. Metadata edits do not queue validation; changing the declared artifact hash at the same URL does. Queue digests cover the effective installer identity as compact, key-sorted UTF-8 JSON, separate from the artifact hashes in the synthetic YAML.
+This conformance gate defines an incremental oracle for the source builder. [The golden fixture](incremental.v1.json) keeps the original five phases and adds a same-version installer replacement. Metadata edits do not queue validation; changing the declared artifact hash at the same URL does. Queue digests cover the effective installer identity as compact, key-sorted UTF-8 JSON, separate from the artifact hashes in the synthetic YAML.
 
 ## C# planner
 

@@ -54,7 +54,7 @@ Never execute an unknown installer on the host. Complete the documented VM valid
 
 ## Development
 
-Core and the plugin store are independently versioned submodules. Review their diffs separately from this repository. See [AGENTS.md](AGENTS.md) for contribution constraints and the [component plan](../Dumplings-Plans/component-refactor/README.md) for unfinished refactoring work.
+Core and the plugin store are independently versioned submodules. Review their diffs separately from this repository. See [AGENTS.md](AGENTS.md) for contribution constraints.
 
 Run offline plugin regressions without task execution or fixture downloads:
 
