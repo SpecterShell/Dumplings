@@ -1,0 +1,58 @@
+Version: 0.2.5
+Installer:
+- Architecture: x64
+  InstallerType: msi
+  InstallerUrl: https://github.com/wesmar/wsa-next/releases/download/latest/WSA-Next.msi
+  InstallerSha256: D1C4AE982D74EB0FB3F0A12673F4AC93AD9773D383F0DB18FF4392F03BC21269
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    WSA-Next 0.2.5 ships with Android 15 release 15.0.20261206.
+    What changed in 0.2.5
+    - No more long stall on "Checking Windows" - discussion #24: the window read the state of Virtual Machine Platform through WMI, which goes through every optional Windows feature first. That takes a second or two, minutes on some Insider builds, and nothing could interrupt it. WSA-Next now reads the state from the registry, where Windows servicing keeps it, and Cancel pressed during the check ends the install right after it.
+    - Why WSA's VM ended, in the log - discussion #58: when Android's VM ends, bluetooth.log in %LOCALAPPDATA%\WSA-Next now has the exit status Windows reports for it (a clean shutdown, a guest power-off, a crashed VM worker). That helps with Android that never finishes booting.
+    - Google Play row follows the device ID - issue #70: "registered from this PC" stayed once any ID had been registered, also after Android's data was reset and it got a new ID the old registration doesn't cover. The row now compares the registered ID with the one Android hands over.
+    - APK installs and adb while WSA is "Partially running": with that choice for the subsystem's resources in WSA Settings, Windows starts Android ahead (at sign-in, and again after Android ends) and holds its boot until an app opens. WSA-Next waited for Android in that state, so an APK install failed after a minute with "Android did not take the app", and adb reached an Android that never finished booting. WSA-Next now lets that boot continue itself, which takes about a second.
+    - ARM64 preview: video and 32-bit apps - discussion #24: the ARM64 Android image 15.0.20261206 lists Android's software video decoders, which a setting in Microsoft's vendor image hid from apps. The ARM64 installer picks arm64-v8a splits and says so when a package has only 32-bit ARM code. Details in the arm64-preview release.
+    What changed in 15.0.20261206
+    - Zero-argument JNI calls under the ARM64 translator - issue #29, pull request #61 by zoutao212: a JNI call on a method without arguments passed a va_list the translator checked too early, and apps like Doubao aborted. Regions the optimizing translator rejects now run in the lite translator or the interpreter instead of aborting the app.
+    - Alipay starts - pull request #62 by zoutao212: apps that bundle their own arm64 Chromium WebView load the platform's libwebviewchromium_plat_support, which Google's translator stubs out completely. WSA-Next's proxy forwards it to the x86_64 library. The translator also returns JNI_ERR for a null JNIEnv** as ART does, where Alipay crashed right after its privacy dialog.
+    - Microsoft Edge and other ARM-only Chromium browsers load pages at the first try: their tab processes shared one translated-code cache and broke each other's code, so a tab looked offline until a reload. Each tab process now translates on its own.
+    - Games at the monitor's refresh rate - issue #76 by SaigyoujiChief: on a 144 Hz monitor Android rendered at 48 Hz and 30 fps games got 24, because of Android 15's 60 Hz defaults. Those are off now.
+    - F11 full screen scales fixed-size games - issue #76: the game filled a maximized window (#65) but went back to its own size in full screen.
+    - WsaClient no longer closes when Android restarts with GPU apps open: during such a restart gfxstream asks the Vulkan driver (Dozen) about an image that is already gone, and Dozen read it anyway. ANGLE's Vulkan backend, used with OpenGL ES 3.1, also handed out contexts it could not set up once GPU memory ran short. Both ended WsaClient and every Android window with it. Dozen now answers that the image needs no memory, and ANGLE refuses such a context. WsaClient still keeps some GPU memory for every app window that closes, with Microsoft's own graphics libraries too, and I am looking into that next.
+    What changed in 0.2.4 and 15.0.20261205.3
+    - Fixed-size games fill their window again - issue #65: apps that cannot be resized (most Unity games) run in Android's size compatibility mode. Android 14 and later scale them only down to their window, so a maximized 1280x720 game stayed 1280x720 in the middle of the screen. Every WSA app window is a freeform window, and those scale such apps up again, as Microsoft's Android 13 did.
+    - ByteHook games start under the ARM64 translator - issue #67: ByteHook reads the linker's section headers from /system/bin/linker64, which is the x86_64 linker on WSA, while the translated process runs the ARM64 one. Its init failed with INITERR_SYM and games built on it, like Blue Archive, quit at start. Translated code that opens the host linker now gets the ARM64 linker, the same way the translator already gives it its own /proc/cpuinfo.
+    - Downloads on networks with broken IPv6 or HTTP/2 - issue #66: WinHTTP now falls back from IPv6 to IPv4 at once when the IPv6 route leads nowhere, and after a network error the next attempt switches between HTTP/2 and HTTP/1.1. Some proxies and security programs break HTTP/2, and the manifest request only timed out with WinHTTP 12002.
+    Files
+
+    | File                   | Target                              | Status | SHA-256                                                          |
+    | ---------------------- | ----------------------------------- | ------ | ---------------------------------------------------------------- |
+    | WSA-Next.msi           | Windows 11 x64 - signed installer   |        | D1C4AE982D74EB0FB3F0A12673F4AC93AD9773D383F0DB18FF4392F03BC21269 |
+    | WSA-Next.zip           | Windows 11 x64 - portable           |        | 10247E686606784F0790788809101D52841A1F6DA60F9C33A31B4395FAEA6B75 |
+    | WSA-Next-Windows10.msi | Windows 10 x64 - signed installer   |        | BD3B8F2737B9C707DC3F8DF8A27B4A8B3089B400044AB8878397311ED33DC121 |
+    | WSA-Next-Windows10.zip | Windows 10 x64 - portable           |        | E9F39FCBA6A1699B5A482B1112CB779E07D07091E1BDFD6D4096FB6221D520E5 |
+    | WSA-Next-arm64.msi     | Windows 11 ARM64 - signed installer |        | 41536F19F1A744375C79030F988ED742CBDD78DE56741F9F3533FA9434927C0B |
+    | WSA-Next-arm64.zip     | Windows 11 ARM64 - portable         |        | DA943FB49F49CE97D7572450E1122CB37F268868606D896582E58B0CFF8340D9 |
+
+    Note
+    The ARM64 build is a preview tested by the community on Snapdragon X devices. It pulls signed Android 15 ARM64 images from arm64-preview automatically. Feedback and logs go in discussion #24.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/wesmar/wsa-next/releases/tag/latest
+InstallerTracking:
+  SchemaVersion: 1
+  Artifacts:
+    auto:F2DD096E0E4C74E31B3246ABC6AB75F1DDE0DAB7EAAB7DAE63B6AE1563B94BD4:
+      RequestIdentity: 9E5858A6D12A09F05809974CA85DFA7F8E686692686784FA1A97257D20BCF13D
+      SourceIdentity: 30EE50609E0D68D2B8830196792D7212A6ECCB00CA3BA2A7960AE5AF0175B62C
+      VersionReaderIdentity: 062CFF72EB3C630DD5CDD2D028B6111BF538FBA80AFF4777B3AF068A5C83D863
+      ValidatorKind: Hash
+      ValidatorName: SHA256
+      AcceptedValues: []
+      Sha256: D1C4AE982D74EB0FB3F0A12673F4AC93AD9773D383F0DB18FF4392F03BC21269
+      Version: 0.2.5
+      RealVersion: ""
+ReleaseTime: 2026-12-06T03:10:15.0000000Z
