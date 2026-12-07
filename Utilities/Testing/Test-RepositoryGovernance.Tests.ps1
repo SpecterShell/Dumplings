@@ -120,4 +120,89 @@ Describe 'Repository governance guards' -Tag Unit {
     $Forbidden = @(& git -C $Script:PluginsRoot ls-files -- 'Tests/*.exe' 'Tests/*.msi' 'Tests/*.msix' 'Tests/*.cab' 2>$null)
     $Forbidden | Should -BeNullOrEmpty
   }
+
+  It 'keeps plugin declared dependencies acyclic' {
+    $Manifests = Get-ChildItem -Path (Join-Path $Script:PluginsRoot 'Plugins') -Filter 'Plugin.psd1' -Recurse -File
+    $Deps = @{}
+    foreach ($Manifest in $Manifests) {
+      $Data = Import-PowerShellDataFile -LiteralPath $Manifest.FullName
+      $Id = $Data.Id ?? $Data.Name ?? $Manifest.Directory.Name
+      $Deps[$Id] = @($Data.Dependencies)
+    }
+
+    $VisitState = @{}
+    $Cycles = [Collections.Generic.List[string]]::new()
+    $Visit = $null
+    $Visit = {
+      param ([string]$Node, [string[]]$Path)
+      $VisitState[$Node] = 1
+      foreach ($Next in $Deps[$Node]) {
+        if (-not $Deps.ContainsKey($Next)) { continue }
+        if ($VisitState[$Next] -eq 1) {
+          $Cycles.Add(($Path + $Next) -join ' -> ')
+        } elseif (-not $VisitState[$Next]) {
+          & $Visit $Next ($Path + $Next)
+        }
+      }
+      $VisitState[$Node] = 2
+    }
+    foreach ($Node in @($Deps.Keys | Sort-Object)) {
+      if (-not $VisitState[$Node]) { & $Visit $Node @($Node) }
+    }
+    $Cycles | Should -BeNullOrEmpty
+  }
+
+  It 'bans undeclared static cross-plugin function calls' {
+    $PluginsDir = Join-Path $Script:PluginsRoot 'Plugins'
+    $Manifests = Get-ChildItem -Path $PluginsDir -Filter 'Plugin.psd1' -Recurse -File
+    $FuncOwner = @{}
+    $Deps = @{}
+    foreach ($Manifest in $Manifests) {
+      $Data = Import-PowerShellDataFile -LiteralPath $Manifest.FullName
+      $Id = $Data.Id ?? $Data.Name ?? $Manifest.Directory.Name
+      $Deps[$Id] = @($Data.Dependencies)
+      foreach ($File in (Get-ChildItem -Path $Manifest.Directory.FullName -Include '*.ps1', '*.psm1' -Recurse -File)) {
+        if ($File.FullName -match '\\Tests\\') { continue }
+        $Text = [IO.File]::ReadAllText($File.FullName)
+        foreach ($Match in [regex]::Matches($Text, '(?m)^\s*function\s+([A-Za-z0-9_-]+)')) {
+          $Fn = $Match.Groups[1].Value
+          if (-not $FuncOwner.ContainsKey($Fn)) { $FuncOwner[$Fn] = $Id }
+        }
+      }
+    }
+
+    $Violations = [Collections.Generic.List[string]]::new()
+    foreach ($Manifest in $Manifests) {
+      $Data = Import-PowerShellDataFile -LiteralPath $Manifest.FullName
+      $Id = $Data.Id ?? $Data.Name ?? $Manifest.Directory.Name
+      $Allowed = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+      $null = $Allowed.Add($Id)
+      $Queue = [Collections.Generic.Queue[string]]::new()
+      foreach ($Dep in $Deps[$Id]) { if ($Allowed.Add($Dep)) { $Queue.Enqueue($Dep) } }
+      while ($Queue.Count -gt 0) {
+        $Current = $Queue.Dequeue()
+        if ($Deps.ContainsKey($Current)) {
+          foreach ($Dep in $Deps[$Current]) { if ($Allowed.Add($Dep)) { $Queue.Enqueue($Dep) } }
+        }
+      }
+
+      foreach ($File in (Get-ChildItem -Path $Manifest.Directory.FullName -Include '*.ps1', '*.psm1' -Recurse -File)) {
+        if ($File.FullName -match '\\Tests\\') { continue }
+        $Tokens = $null
+        $Errors = $null
+        $Ast = [Management.Automation.Language.Parser]::ParseFile($File.FullName, [ref]$Tokens, [ref]$Errors)
+        foreach ($CmdAst in $Ast.FindAll({ param($Node) $Node -is [Management.Automation.Language.CommandAst] }, $true)) {
+          $CmdName = $CmdAst.GetCommandName()
+          if ($CmdName -and $FuncOwner.ContainsKey($CmdName)) {
+            $Owner = $FuncOwner[$CmdName]
+            if (-not $Allowed.Contains($Owner)) {
+              $Rel = $File.FullName.Substring($PluginsDir.Length + 1).Replace('\', '/')
+              $Violations.Add("${Rel}:$($CmdAst.Extent.StartLineNumber) -> ${Owner}::${CmdName}")
+            }
+          }
+        }
+      }
+    }
+    $Violations | Should -BeNullOrEmpty
+  }
 }
