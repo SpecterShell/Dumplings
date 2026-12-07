@@ -12,7 +12,7 @@ Set-Location Dumplings
 .\Core\Index.ps1 -Name Adobe.WorkfrontProof -Dry -PassThru -EnableWrite $false -EnableMessage $false -EnableSubmit $false
 ```
 
-`.\Core\Host.ps1` is the primary Cordis plugin host entrypoint (supporting `-PatchPath` overlays, `-DumpConfig` composition audits, and cold `[ArgumentCompleter]` tab completion), and `.\Core\Index.ps1` boots it with the `Runner.TaskLoop` task-runner arguments. The root `Preset.yaml` also wires the six `Host.*` Cordis plugins (`Host.Environment`, `Host.Preferences`, `Host.Secrets`, `Host.Logging`, `Host.MemoryProfiler`, `Host.Telemetry`).
+`.\Core\Host.ps1` is the primary Cordis plugin host entrypoint (supporting `-PatchPath` overlays, `-DumpConfig` composition audits, and cold `[ArgumentCompleter]` tab completion), and `.\Core\Index.ps1` boots it with the `Runner.TaskLoop` task-runner arguments. The root `Preset.yaml` also wires the five `Host.*` Cordis plugins (`Host.Environment`, `Host.Preferences`, `Host.Secrets`, `Host.Logging`, `Host.Telemetry`).
 
 For an existing clone, run `git submodule update --init --recursive`. Core installs missing external modules listed in [Preference.yaml](Preference.yaml). [PowerShellModules.psd1](PowerShellModules.psd1) records the versions used by the dependency cache and standalone examples.
 
