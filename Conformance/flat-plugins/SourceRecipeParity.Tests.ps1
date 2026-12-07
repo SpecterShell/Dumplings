@@ -20,6 +20,7 @@ Describe 'Source owner store parity' -Tag Offline {
     $Layout = Read-DumplingsPluginStore -Path $Relocated
 
     Import-Module "$Root/Core/Libraries/Framework.psm1" -ErrorAction Stop
+    Import-Module "$Root/Modules/Dumplings.Plugins/Plugins/Source.Core/Libraries/Source/SourceProvider.psm1" -ErrorAction Stop
     Import-Module "$Root/Core/Libraries/PluginRuntime.psm1" -ErrorAction Stop
     foreach ($Family in 'Codeberg', 'Gitee', 'GitLab') {
       if (-not ("${Family}ReleaseFixtureHandler" -as [type])) {
@@ -29,12 +30,14 @@ Describe 'Source owner store parity' -Tag Offline {
   }
 
   It 'includes each source once and preserves its owner-relative paths and content' {
-    $ExpectedOrder = @('Content.ElectronBuilderFeed', 'Credentials.Token', 'Network.GitHub') + $Sources
-    [array]::Sort($ExpectedOrder, [StringComparer]::Ordinal)
+    $SortedSources = @($Sources)
+    [array]::Sort($SortedSources, [StringComparer]::Ordinal)
+    # Source.Core is a dependency of every Source.* plugin, so it precedes all Source.* entries.
+    $ExpectedOrder = @('Content.ElectronBuilderFeed', 'Credentials.Token', 'Network.GitHub', 'Source.Core') + $SortedSources
     $Layout.Order | Should -Be $ExpectedOrder
-    $Layout.Plugins['Source.GitHubRelease'].Requires | Should -Be @('Credentials.Token', 'Network.GitHub')
-    $Layout.Plugins['Source.GiteeRelease'].Requires | Should -BeExactly 'Credentials.Token'
-    $Layout.Plugins['Source.ElectronBuilder'].Requires | Should -BeExactly 'Content.ElectronBuilderFeed'
+    $Layout.Plugins['Source.GitHubRelease'].Requires | Should -Be @('Source.Core', 'Credentials.Token', 'Network.GitHub')
+    $Layout.Plugins['Source.GiteeRelease'].Requires | Should -Be @('Source.Core', 'Credentials.Token')
+    $Layout.Plugins['Source.ElectronBuilder'].Requires | Should -Be @('Source.Core', 'Content.ElectronBuilderFeed')
     foreach ($Id in $Layout.Order) {
       (& $FileMap "$Modules/$Id" -IncludeDevelopment) | Should -BeExactly (& $FileMap "$CheckoutPlugins/$Id")
     }

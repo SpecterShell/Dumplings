@@ -122,6 +122,7 @@ Describe 'GitHub Ice parity' -Tag Offline {
       $probe = @{ Latest = $frozen; Retry = $null; Results = [Collections.Generic.List[object]]::new() }
       if ($Fixture.DeclaredSource) {
         Import-Module "$root/Core/Libraries/Framework.psm1" -Global -ErrorAction Stop
+    Import-Module "$root/Modules/Dumplings.Plugins/Plugins/Source.Core/Libraries/Source/SourceProvider.psm1" -Global -ErrorAction Stop
         Import-Module "$root/Core/Libraries/PluginRuntime.psm1" -Global -ErrorAction Stop
         $provider = (Resolve-Path -LiteralPath "$root/Modules/Dumplings.Plugins/Plugins/Source.GitHubRelease").ProviderPath
         $providerClient = (Resolve-Path -LiteralPath "$provider/../Network.GitHub/Network.GitHub.psm1").ProviderPath

@@ -11,7 +11,7 @@ Describe 'Standalone GitHub release source owner' -Tag Unit {
   }
 
   It 'installs only the source closure and leaves its upstream implementations byte-identical' {
-    (Get-ChildItem -Directory -LiteralPath $Modules).Name | Sort-Object | Should -Be @('Credentials.Token', 'Network.GitHub', 'Source.GitHubRelease')
+    (Get-ChildItem -Directory -LiteralPath $Modules).Name | Sort-Object | Should -Be @('Credentials.Token', 'Network.GitHub', 'Source.Core', 'Source.GitHubRelease')
     $Files = @{
       'Network.GitHub/Network.GitHub.psm1'                           = 'Plugins/Network.GitHub/Network.GitHub.psm1'
       'Source.GitHubRelease/Runtime.ps1'                             = 'Plugins/Source.GitHubRelease/Runtime.ps1'
@@ -45,6 +45,7 @@ Describe 'Standalone GitHub release source owner' -Tag Unit {
       $env:GH_DUMPLINGS_TOKEN = ' '
       function global:Invoke-GitHubApi { throw 'Reader used the ambient command.' }
       Import-Module $Framework
+      Import-Module (Join-Path $PluginRoot 'Source.Core/Libraries/Source/SourceProvider.psm1')
       Import-Module $PluginRuntimeModule
       $Registry = [Dumplings.Core.ProviderRegistry]::new()
       $Scope = [Dumplings.Core.ResourceScope]::new('standalone source')

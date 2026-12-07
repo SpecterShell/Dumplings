@@ -5,6 +5,7 @@ Describe 'Standalone Tauri updater source' -Tag Offline {
   BeforeAll {
     $Repo = (Get-Item -LiteralPath (Join-Path $PSScriptRoot '../..')).FullName
     Import-Module (Join-Path $Repo 'Core/Libraries/Framework.psm1') -ErrorAction Stop
+    Import-Module (Join-Path $Repo 'Modules/Dumplings.Plugins/Plugins/Source.Core/Libraries/Source/SourceProvider.psm1') -ErrorAction Stop
     Import-Module (Join-Path $Repo 'Core/Libraries/PluginRuntime.psm1') -ErrorAction Stop
     . (Join-Path $PSScriptRoot 'Support/Assert-FeedSourceReplayParity.ps1')
     if (-not ('TauriUpdaterFixtureHandler' -as [type])) {
@@ -53,7 +54,7 @@ Describe 'Standalone Tauri updater source' -Tag Offline {
 
   It 'stages only the source, declares one HTTP service, and owns the default bounded client' {
     $StageOutput | Should -BeNullOrEmpty
-    (Get-ChildItem -LiteralPath $Modules -Directory).Name | Should -BeExactly 'Source.TauriUpdater'
+    (Get-ChildItem -LiteralPath $Modules -Directory).Name | Sort-Object | Should -Be @('Source.Core', 'Source.TauriUpdater')
     $PluginRuntime.Realm.GetSyncHookSteps('runner:starting').Length | Should -Be 1
     $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'runner:starting' -Context $Context
     $Registry.Seal()

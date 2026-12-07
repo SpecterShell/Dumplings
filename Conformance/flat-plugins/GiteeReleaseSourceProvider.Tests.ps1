@@ -5,6 +5,7 @@ Describe 'Standalone Gitee release source' -Tag Offline {
   BeforeAll {
     $Repo = (Get-Item -LiteralPath (Join-Path $PSScriptRoot '../..')).FullName
     Import-Module (Join-Path $Repo 'Core/Libraries/Framework.psm1') -Force -ErrorAction Stop
+    Import-Module (Join-Path $Repo 'Modules/Dumplings.Plugins/Plugins/Source.Core/Libraries/Source/SourceProvider.psm1') -Force -ErrorAction Stop
     Import-Module (Join-Path $Repo 'Core/Libraries/PluginRuntime.psm1') -ErrorAction Stop
     if (-not ('GiteeReleaseFixtureHandler' -as [type])) {
       Add-Type -Path (Join-Path $PSScriptRoot 'Source.GiteeRelease/GiteeReleaseFixtureHandler.cs') -ErrorAction Stop
@@ -60,7 +61,7 @@ Describe 'Standalone Gitee release source' -Tag Offline {
 
   It 'stages only the source and credential dependencies, and owns the default services' {
     $StageOutput | Should -BeNullOrEmpty
-    @((Get-ChildItem -LiteralPath $Modules -Directory).Name | Sort-Object) | Should -Be @('Credentials.Token', 'Source.GiteeRelease')
+    @((Get-ChildItem -LiteralPath $Modules -Directory).Name | Sort-Object) | Should -Be @('Credentials.Token', 'Source.Core', 'Source.GiteeRelease')
     $PluginRuntime.Realm.GetSyncHookSteps('runner:starting').Length | Should -Be 1
     $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'runner:starting' -Context $Context
     $Registry.Seal()
@@ -151,14 +152,16 @@ Describe 'Standalone Gitee release source' -Tag Offline {
       $fixture = New-GiteeFixtureBinding -Body $Feed -CredentialProviderId $definition.Id
       $fixture.Binding.Services['credential.token'] | Should -Be $credential
       $framework = Join-Path $Repo 'Core/Libraries/Framework.psm1'
+      $sourceProvider = Join-Path $Repo 'Modules/Dumplings.Plugins/Plugins/Source.Core/Libraries/Source/SourceProvider.psm1'
       $invoke = {
-        param ($Framework, $Binding, $Scope)
+        param ($Framework, $SourceProvider, $Binding, $Scope)
         $ErrorActionPreference = 'Stop'
         Import-Module $Framework
+        Import-Module $SourceProvider
         $Global:DumplingsSecret = @{ GiteeToken = 'offline-conflicting-global' }
         Invoke-DumplingsTaskSource -Binding $Binding -Scope $Scope
       }
-      $null = $worker.AddScript($invoke.ToString()).AddArgument($framework).AddArgument($fixture.Binding).AddArgument($RunScope)
+      $null = $worker.AddScript($invoke.ToString()).AddArgument($framework).AddArgument($sourceProvider).AddArgument($fixture.Binding).AddArgument($RunScope)
       $release = $worker.Invoke()
       $worker.HadErrors | Should -BeFalse
       $release.Count | Should -Be 1

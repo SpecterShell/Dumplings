@@ -23,6 +23,7 @@ Describe 'Actual task scripts in dry submission mode' {
     $root = (Resolve-Path "$PSScriptRoot/../..").Path
     if ($UseTaskProvider) {
       Import-Module "$root/Core/Libraries/Framework.psm1", "$root/Core/Libraries/TaskProviders.psm1" -ErrorAction Stop
+      Import-Module "$root/Modules/Dumplings.Plugins/Plugins/Source.Core/Libraries/Source/SourceProvider.psm1" -ErrorAction Stop
       Initialize-DumplingsTaskProviders
       $runScope = [Dumplings.Core.ResourceScope]::new('task migration replay')
     }

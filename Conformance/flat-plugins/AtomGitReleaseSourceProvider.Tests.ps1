@@ -5,6 +5,7 @@ Describe 'Standalone AtomGit release source' -Tag Offline {
   BeforeAll {
     $repo = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
     Import-Module "$repo/Core/Libraries/Framework.psm1" -ErrorAction Stop
+    Import-Module "$repo/Modules/Dumplings.Plugins/Plugins/Source.Core/Libraries/Source/SourceProvider.psm1" -ErrorAction Stop
     Import-Module "$repo/Core/Libraries/PluginRuntime.psm1" -ErrorAction Stop
     if (-not ('GitLabReleaseFixtureHandler' -as [type])) {
       Add-Type -Path "$PSScriptRoot/Source.GitLabRelease/GitLabReleaseFixtureHandler.cs" -ErrorAction Stop
@@ -47,7 +48,7 @@ Describe 'Standalone AtomGit release source' -Tag Offline {
 
   It 'stages one plugin and owns the default bounded HTTP client' {
     $loaded | Should -BeNullOrEmpty
-    (Get-ChildItem -LiteralPath $modules -Directory).Name | Should -BeExactly 'Source.AtomGitRelease'
+    (Get-ChildItem -LiteralPath $modules -Directory).Name | Sort-Object | Should -Be @('Source.AtomGitRelease', 'Source.Core')
     $null = Invoke-DumplingsPluginHook -Runtime $pluginRuntime -Name 'runner:starting' -Context $context
     $registry.Seal()
     $binding = Resolve-DumplingsTaskSource -Registry $registry -TaskName 'AtomGit.AtomCode' -Source $source

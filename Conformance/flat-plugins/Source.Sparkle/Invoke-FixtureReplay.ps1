@@ -8,13 +8,15 @@ param (
 
 $ErrorActionPreference = 'Stop'
 Import-Module (Join-Path $Repo 'Core/Libraries/Framework.psm1')
+    Import-Module (Join-Path $Repo 'Modules/Dumplings.Plugins/Plugins/Source.Core/Libraries/Source/SourceProvider.psm1')
 Import-Module (Join-Path $Repo 'Core/Libraries/PluginRuntime.psm1')
 
 if ($Stage) {
   $Modules = Join-Path $Stage 'Plugins'
   $PluginRoot = Join-Path $Modules 'Source.Sparkle'
   if (@(. (Join-Path $Stage 'Import-Plugins.ps1')).Count -ne 0) { throw 'Stage import emitted output.' }
-  if ((Get-ChildItem -LiteralPath $Modules -Directory).Name -cne 'Source.Sparkle') { throw 'Unexpected staged plugins.' }
+  $stagedNames = @((Get-ChildItem -LiteralPath $Modules -Directory).Name | Sort-Object)
+  if (($stagedNames -join ',') -cne 'Source.Core,Source.Sparkle') { throw 'Unexpected staged plugins.' }
 } else {
   $Modules = Join-Path $Repo 'Modules'
   $PluginRoot = Join-Path $Modules 'Dumplings.Plugins/Plugins/Source.Sparkle'

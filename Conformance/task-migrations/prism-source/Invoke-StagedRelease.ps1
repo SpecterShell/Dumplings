@@ -11,6 +11,7 @@ $env:GH_DUMPLINGS_TOKEN = ''
 $root = (Resolve-Path "$PSScriptRoot/../../..").ProviderPath
 . "$PSScriptRoot/ReleaseObservation.ps1"
 $framework = Import-Module "$root/Core/Libraries/Framework.psm1" -PassThru
+$null = Import-Module "$root/Modules/Dumplings.Plugins/Plugins/Source.Core/Libraries/Source/SourceProvider.psm1" -ErrorAction Stop
 $provider = Join-Path $StageRoot 'Modules/Source.GitHubRelease'
 $hook = Join-Path $provider 'Hooks/RunnerStarting.ps1'
 $clientSource = Join-Path $StageRoot 'Modules/Network.GitHub/Network.GitHub.psm1'

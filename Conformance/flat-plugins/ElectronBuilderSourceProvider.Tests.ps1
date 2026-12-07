@@ -5,6 +5,7 @@ Describe 'Staged electron-builder source provider' {
   BeforeAll {
     $Repo = (Get-Item -LiteralPath (Join-Path $PSScriptRoot '../..')).FullName
     Import-Module (Join-Path $Repo 'Core/Libraries/Framework.psm1') -ErrorAction Stop
+    Import-Module (Join-Path $Repo 'Modules/Dumplings.Plugins/Plugins/Source.Core/Libraries/Source/SourceProvider.psm1') -ErrorAction Stop
     Import-Module (Join-Path $Repo 'Core/Libraries/PluginRuntime.psm1') -ErrorAction Stop
     . (Join-Path $PSScriptRoot 'Support/Assert-FeedSourceReplayParity.ps1')
 
@@ -70,7 +71,7 @@ namespace Dumplings.Conformance {
 
   It 'registers just the selected staged provider and owns the default typed HTTP service' {
     $StageOutput.Count | Should -Be 0
-    (Get-ChildItem -LiteralPath $Modules -Directory).Name | Sort-Object | Should -Be @('Content.ElectronBuilderFeed', 'Source.ElectronBuilder')
+    (Get-ChildItem -LiteralPath $Modules -Directory).Name | Sort-Object | Should -Be @('Content.ElectronBuilderFeed', 'Source.Core', 'Source.ElectronBuilder')
     Get-ChildItem -LiteralPath $Modules -Recurse -File -Filter 'NSIS.psm1' | Should -BeNullOrEmpty
     foreach ($Name in 'ConvertFrom-ElectronBuilderUpdateFeed', 'ConvertFrom-ElectronBuilderLatestYaml') {
       (Get-Command $Name).Module.Path | Should -Be (Join-Path $Modules 'Content.ElectronBuilderFeed/Libraries/Data/ElectronBuilderFeed.psm1')
