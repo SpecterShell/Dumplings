@@ -138,6 +138,16 @@ jobs:
           path: Dumplings/Outputs/Status
           retention-days: 7
           if-no-files-found: error
+      - name: Upload telemetry
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: automation-telemetry
+          path: |
+            Dumplings/Outputs/performance.json
+            Dumplings/Outputs/telemetry-samples.jsonl
+          retention-days: 7
+          if-no-files-found: ignore
   deploy:
     name: Deploy status page
     needs: build
