@@ -1,0 +1,58 @@
+Version: 0.1.56
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.1.56/Kettu-0.1.56-x64-setup.exe
+- Architecture: arm64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.1.56/Kettu-0.1.56-arm64-setup.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Desktop, Web, and Daemon release fixing a Workflow engine reentrant lock deadlock when reopening stuck rounds, unlocking free session switching while new sessions are starting, sending large remote text attachments as file links with a 20 MB message inline limit, and stabilizing the macOS sidebar top-left controls during hover peek and expand transitions.
+    What changed
+    - Workflow engine deadlock fix: Fix a deterministic reentrant lock deadlock in TaskEngine.reopenRound() when recovering stuck rounds by delegating to an unlocked retry path inside the existing mutex, preventing a stuck-round recovery from permanently freezing the host's Workflow engine (#4368, closes #4331, thanks @mikezhuo1022).
+    - Non-blocking session switching during startup: Track concurrent pending sessions by unique ID so you can freely switch to existing sessions or open New session while another session is starting; switching away lets startup finish silently in the background without stealing focus, restores the draft with a notice on background failure, and releases pre-warmed handles before creation to avoid concurrency conflicts (#4363).
+    - Large remote text attachments & 20 MB inline limit: Convert text files over 256 KB and non-UTF-8 text uploads from mobile, Web, and remote clients into file links (resource_link) instead of inlining them or rejecting them, raise the message inline payload limit with attachments from 10 MB to 20 MB, and fall back gracefully for oversized legacy drafts (#4364).
+    - macOS sidebar top-left control stability: Anchor the macOS top-left window control strip so buttons never jump or shrink when hovering to peek, expanding, collapsing, or resizing the sidebar, while adapting the right-side action buttons independently and wrapping search and activity controls cleanly on ultra-narrow sidebars instead of hiding the forward button (#4354, part of #4353, thanks @yepyeel).
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    本次桌面端、Web 端与 Daemon 更新修复了工作流引擎恢复卡住回合时的重入锁死锁，解除了新会话启动期间的界面切换阻塞，优化了远端大文本附件的文件链接发送并将消息内联上限提升至 20 MB，同时修复了 macOS 侧边栏悬停浮出与展开时左上角控件区的边距跳动问题。
+    - 工作流引擎死锁修复：修复 TaskEngine.reopenRound() 在恢复 stuck 回合时重入调用 this.retry() 触发非重入锁自死锁的问题，改为在已有锁内调用无锁重试路径，彻底避免恢复卡住回合后永久冻结整台主机工作流引擎（#4368，关闭 #4331，感谢 @mikezhuo1022）。
+    - 会话启动期间自由切换：改为按唯一 ID 管理并发待创建会话，解决新建会话处于启动状态时无法切换已有会话或重新进入「新建会话」的问题；切走后转为后台静默完成而不抢占当前视图，后台启动失败时自动恢复草稿并给出提示，同时在发起创建前释放预热句柄避免并发冲突（#4363）。
+    - 远端大文本附件与 20 MB 消息上限：手机端、Web 端及跨主机通过字节流上传超过 256 KB 的文本文件或非 UTF-8 文本文件时，自动转为文件链接发送而不再全文内联撑爆上下文或报错拒收；同步将单条消息连同附件的内联上限从 10 MB 提升至 20 MB，并对历史超大草稿提供自动兜底转换（#4364）。
+    - macOS 侧边栏左上角控件稳定：固定 macOS 左上角控件区锚点布局，消除侧边栏在收起、悬停浮出、展开及拖拽宽度时的按钮位移与间距跳动；右侧操作区改为独立自适应，极窄侧边栏下将搜索与活动按钮平滑换行，不再隐藏前进按钮（#4354，部分回应 #4353，感谢 @yepyeel）。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/KettuAI/Kettu/releases/tag/v0.1.56
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/KettuAI/Kettu/releases/tag/v0.1.56
+ReleaseTime: 2026-12-07T11:48:43.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-07T13:12:45.4296071+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-07T13:12:45.4296071+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    4DAE7A32D02995296B478E88FFC3530EB30CC9AB06EE1D8CBE55513121FCDBD3:
+      Observation:
+        ObservedAt: 2026-12-07T13:12:55.3669604+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-07T13:12:55.3669604+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
