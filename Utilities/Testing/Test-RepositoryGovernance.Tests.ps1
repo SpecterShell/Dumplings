@@ -154,19 +154,22 @@ Describe 'Repository governance guards' -Tag Unit {
 
   It 'bans undeclared static cross-plugin function calls' {
     $PluginsDir = Join-Path $Script:PluginsRoot 'Plugins'
-    $Manifests = Get-ChildItem -Path $PluginsDir -Filter 'Plugin.psd1' -Recurse -File
-    $FuncOwner = @{}
+    $Manifests = @(Get-ChildItem -Path $PluginsDir -Filter 'Plugin.psd1' -Recurse -File | Sort-Object FullName)
+    $FuncOwners = @{}
     $Deps = @{}
     foreach ($Manifest in $Manifests) {
       $Data = Import-PowerShellDataFile -LiteralPath $Manifest.FullName
       $Id = $Data.Id ?? $Data.Name ?? $Manifest.Directory.Name
       $Deps[$Id] = @($Data.Dependencies)
-      foreach ($File in (Get-ChildItem -Path $Manifest.Directory.FullName -Include '*.ps1', '*.psm1' -Recurse -File)) {
-        if ($File.FullName -match '\\Tests\\') { continue }
+      foreach ($File in (Get-ChildItem -Path $Manifest.Directory.FullName -Include '*.ps1', '*.psm1' -Recurse -File | Sort-Object FullName)) {
+        if ($File.FullName -match '[\\/]Tests[\\/]') { continue }
         $Text = [IO.File]::ReadAllText($File.FullName)
         foreach ($Match in [regex]::Matches($Text, '(?m)^\s*function\s+([A-Za-z0-9_-]+)')) {
           $Fn = $Match.Groups[1].Value
-          if (-not $FuncOwner.ContainsKey($Fn)) { $FuncOwner[$Fn] = $Id }
+          if (-not $FuncOwners.ContainsKey($Fn)) {
+            $FuncOwners[$Fn] = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+          }
+          $null = $FuncOwners[$Fn].Add($Id)
         }
       }
     }
@@ -186,18 +189,23 @@ Describe 'Repository governance guards' -Tag Unit {
         }
       }
 
-      foreach ($File in (Get-ChildItem -Path $Manifest.Directory.FullName -Include '*.ps1', '*.psm1' -Recurse -File)) {
-        if ($File.FullName -match '\\Tests\\') { continue }
+      foreach ($File in (Get-ChildItem -Path $Manifest.Directory.FullName -Include '*.ps1', '*.psm1' -Recurse -File | Sort-Object FullName)) {
+        if ($File.FullName -match '[\\/]Tests[\\/]') { continue }
         $Tokens = $null
         $Errors = $null
         $Ast = [Management.Automation.Language.Parser]::ParseFile($File.FullName, [ref]$Tokens, [ref]$Errors)
         foreach ($CmdAst in $Ast.FindAll({ param($Node) $Node -is [Management.Automation.Language.CommandAst] }, $true)) {
           $CmdName = $CmdAst.GetCommandName()
-          if ($CmdName -and $FuncOwner.ContainsKey($CmdName)) {
-            $Owner = $FuncOwner[$CmdName]
-            if (-not $Allowed.Contains($Owner)) {
+          if ($CmdName -and $FuncOwners.ContainsKey($CmdName)) {
+            $Owners = $FuncOwners[$CmdName]
+            $Satisfied = $false
+            foreach ($Owner in $Owners) {
+              if ($Allowed.Contains($Owner)) { $Satisfied = $true; break }
+            }
+            if (-not $Satisfied) {
               $Rel = $File.FullName.Substring($PluginsDir.Length + 1).Replace('\', '/')
-              $Violations.Add("${Rel}:$($CmdAst.Extent.StartLineNumber) -> ${Owner}::${CmdName}")
+              $OwnerList = ($Owners | Sort-Object) -join ','
+              $Violations.Add("${Rel}:$($CmdAst.Extent.StartLineNumber) -> ${OwnerList}::${CmdName}")
             }
           }
         }
