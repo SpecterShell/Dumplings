@@ -1,0 +1,175 @@
+Version: 0.18.2
+Installer:
+- Architecture: x64
+  InstallerType: wix
+  InstallerUrl: https://github.com/kortix-ai/CompanyOS/releases/download/v0.18.2/KortixCapture-v0.18.2-x64.msi
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    New
+    - Allow, Ask or Block every agent API call. Every Kortix API route is now one named operation. Workspace admins set Allow, Ask (a person approves, then it runs once) or Block per operation on the Kortix connector's rules page. With no rule, reads and ordinary work run, and workspace administration asks a person. The SDK, MCP and the CLI call any operation by id (kortix ops). Kortix Toolbox, the paid data and generation tools billed to credits, is a platform connector in every workspace. (#13854)
+    - One Preview shows everything live in a session: the session's artifact, a page on a dev server port, the Agent browser and the Agent desktop, one click each. (#13951)
+    - Decks, sheets, PDFs and Word files open as real files. Artifacts open in the same viewers as Files and download in one click: the original, a PDF copy or a ZIP of the folder. HTML decks scale to fit the window. (#13973)
+    - Sessions use your computer's paths, clipboard and ports. With your computer connected, the session's shell reads your files by their own paths, sees your clipboard, and a dev server it starts answers on your localhost. kortix sessions shell reconnects without losing lines. (#13837)
+    - Text a Bot over iMessage. Pair your number once with a 6-character code, then message the Bot like a person. A task the Bot runs in the background shows a live checklist of its steps. Bots stay behind the kortix_bot flag. (#13971)
+    - kortix config pull and kortix config push change a workspace's config on every workspace; push opens the change request itself. Workspaces in the config volume early access keep every config change as a version, listed in Settings › Versions with restore and revert. (#13954, #13974, #13975)
+    - The agent moves files in and out of its browser: it uploads a workspace file to a page and brings a page's download, up to 40 MB, back to the workspace. (#13901, #13957)
+    - Stories at /stories: short scroll stories for different teams. (#13925, #13955, #13986)
+    Improved
+    - The Agent browser finishes web tasks in fewer steps. Agents chain predictable steps into one command, wait and close inside the read command, read only the element that holds the answer, and print at most 12,000 characters of a page. Browser calls go to the API of the browser's own region. (#13880, #13882, #13883, #13884, #13892, #13921, #13931, #13947, #13956, #13962, #13963, #13967, #13968)
+    - Captchas: with captcha set to auto the agent leaves the captcha alone and carries on, waits for the solve before it submits (wait_captcha), and remembers a refusal for at most a minute. (#13958, #13959, #13979)
+    - Sessions start sooner. A composer's first prompt runs as soon as its box is ready (1.5 s sooner), the first sessions after a deploy skip the config mirror build, and a My Kortix session skips repeat image checks. (#13894, #13904, #13916)
+    - Connector calls are faster: a call reads the workspace manifest without git processes when the commit has not changed. (#13982, #13985)
+    - Large Composio toolkits connect and load. (#13914)
+    - Config import conflicts say what to change. (#13913)
+    - Terminal app: sign in with the browser, turn headers stop ticking, typing works while the computer offer shows, and scrolling up stays put. (#13912, #13918, #13922)
+    - Workspace Git account setup has no dead ends. (#13939)
+    - Long loop details stay inside the window. (#13949)
+    Fixed
+    - A first prompt from the CLI, a trigger or a boot claim runs as one turn, never twice, and a box that missed its boot claim gets its first prompt at once. (#13899, #13917, #13960)
+    - A session whose runtime was removed recovers before it is marked lost. (#13952)
+    - Browser hand-offs: the person sees and drives the browser the agent hands over, through the hand-off's own link. A sign-in page gets a Browser account instead of a hand-off. A stopped session stays stopped. After a hand-off the agent says only what the person must do. (#13871, #13875, #13878, #13888, #13890, #13891, #13935, #13942, #13944, #13945)
+    - The browser people see is named Agent browser everywhere, with an activity line like a browser infobar. (#13895, #13903, #13926, #13932)
+    - The browser connection URL no longer appears in transcripts. (#13907)
+    - A tool that a release adds to a Kortix agent connector works on its first call. (#13983)
+    - Browser compute is charged from its hand-out; a browser that was never handed out is not charged. (#13919)
+    - Agent session links use the real web address. (#13905)
+    - An agent waiting on a change request no longer sets a loop: the merge wakes the session. (#13981)
+    - A refused push shows every ref as rejected, even hundreds. (#13920)
+    - Computer Use runs only the driver the Kortix app ships. (#13900)
+    - The API reports ready only after its database pool opened, and a failed database listener no longer holds pooler connections. (#13965, #13966)
+    - API web servers send their logs to Better Stack again. (#13908)
+    - SDK: response types include every field the API returns, and event polling releases its abort listeners. (#13840, #13877)
+    Security
+    - Platform-admin actions need a TOTP-verified session, including the admin override on sandbox previews. A platform admin without TOTP enrols at the next visit to /admin. (#13938, #13948)
+    - The session cookie is HttpOnly; page scripts never see the refresh token. (#13941)
+    - Session tokens stay out of WebSocket and hand-off URLs. (#13874)
+    - Connector sign-in is bound to the browser that started it. (#13873)
+    - Database connections check the Supabase server certificate. (#13868)
+    - Branch reads over REST serve only branches the caller may open. (#13859)
+    - Members see only the files of agents and skills they may use. (#13792)
+    Removed
+    - Daytona is removed. Platinum is the only sandbox provider. An old Daytona session opens on a fresh Platinum box. (#13923)
+    What's Changed
+    - feat(browser): the Platinum browser panel says what the browser does now by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13866
+    - fix(security): database connections check the Supabase server certificate by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/13868
+    - fix(browser): a person's open, visit or fill uses the browser even for a text answer by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13871
+    - fix(browser): agents close the browser when a simple page task is done by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13875
+    - fix(sdk): release event polling abort listeners (KRTX-5456) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/13877
+    - fix(browser): a stopped session stays stopped; approved Browser calls resume without connection details by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13878
+    - test(contracts): clear stale browser and auth checks (KRTX-5458) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/13879
+    - perf(browser): agents chain predictable browser steps into one command by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13880
+    - perf(browser): a code, captcha or payment step needs no browser skill read by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13882
+    - perf(browser): agents read the captcha mode from the connector status before they wait or ask by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13883
+    - perf(browser): an agent's browser close answers before Platinum deletes the browser by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13884
+    - refactor(gateway): share breaker attempt lifecycle (KRTX-5416) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/13885
+    - refactor(sdk): remove retired sync effects and unify React runtime helpers (KRTX-5464) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/13886
+    - docs(learnings): never run a mutation check where an agent edits by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/13887
+    - fix(browser): the agent tells its person what to do on a handoff, never how it resumes by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13888
+    - fix(follow-through): a browser handoff reports back by itself, so it gets no wake-up note by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13890
+    - fix(browser): after a handoff the agent says only what the person must do by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13891
+    - perf(browser): agents wait and close inside the read command, not in turns of their own by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13892
+    - perf(sessions): a composer's first prompt runs when its box is ready, 1.5 s sooner by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13894
+    - chore(release): VERSION → 0.18.1 [skip ci] by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/13897
+    - fix(browser): the browser people see is named Agent browser everywhere by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13895
+    - fix(computer): Computer Use runs only the driver the Kortix app ships by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/13900
+    - fix(browser): a walled page the task only reads goes to scrape_webpage first; a page wait never skips the read by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13893
+    - fix(sessions): a boot-claimed first prompt is one turn, never adopted twice by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13899
+    - fix(security): the master key can be rotated without losing stored credentials by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/13898
+    - style(release): add emoji to Slack section headings (KRTX-5468) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/13902
+    - fix(files): members see only the files of agents and skills they may use by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/13792
+    - fix(browser): the connector page lists the open tool as the Agent browser by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13903
+    - perf(api): the first sessions after a deploy skip the config mirror build by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13904
+    - fix(kortixd): agent session links use the real web origin (KRTX-5467) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/13905
+    - fix(security): session tokens stay out of WebSocket and hand-off URLs by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/13874
+    - fix(security): connector sign-in is bound to the browser that started it by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/13873
+    - fix(browser): the browser connection URL no longer appears in transcripts by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13907
+    - fix(api): web servers ship their log lines to Better Stack again by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/13908
+    - docs(learnings): import environment-secret first in every API entry by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/13909
+    - chore(security): mirror the rotated dev and staging master keys by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/13910
+    - feat(computer): sessions use your computer's paths, clipboard and ports by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/13837
+    - fix(tui): sign in with the browser, and turn headers stop ticking by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/13912
+    - test(api): the ingress attribution test allows timer jitter by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/13915
+    - feat(api): every agent API call is one operation under Allow/Ask/Block by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/13854
+    - perf(sessions): a My Kortix session start skips repeat image checks by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13916
+    - fix(sessions): a CLI or trigger first prompt is one turn, never adopted twice by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13917
+    - fix(tui): typing works while the computer offer shows by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/13918
+    - perf(browser): one browser recipe and one wall ladder, without the rules said twice by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13921
+    - fix(projects): REST branch reads serve only branches the caller may open by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/13859
+    - fix(git-proxy): a refused push shows every ref as rejected, even hundreds by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/13920
+    - fix(tui): another agent opens a new session, and scrolling up stays put by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/13922
+    - feat(web): scroll stories at /stories, first story /stories/go-home by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/13925
+    - fix(browser): the Agent browser's activity line looks like a browser infobar by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13926
+    - fix(api): return actionable manifest import conflicts (KRTX-5470) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/13913
+    - chore(release): VERSION → 0.18.2 [skip ci] by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/13927
+    - chore(release): staging VERSION → 0.18.2 [skip ci] by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/13928
+    - docs(security): record the prod master-key rotation and the database password rule by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/13930
+    - fix(connectors): support large Composio toolkits (KRTX-5469) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/13914
+    - perf(browser): one agent-browser command prints at most 12,000 characters of a page, and says so by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13931
+    - fix(connectors): a workspace's Browser connector shows as the Agent browser by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13932
+    - fix(browser): a sign-in page gets a Browser account from the agent, never a hand-off by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13935
+    - feat(ci): flag added classical public-key crypto (KRTX-5474) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/13933
+    - fix(security): platform-admin actions need a TOTP-verified session by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/13938
+    - feat: remove Daytona; old Daytona sessions open on a fresh Platinum box by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/13923
+    - fix(security): HttpOnly session cookie; no refresh token in page scripts by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/13941
+    - fix(browser): the person sees and drives the browser the agent hands over by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13942
+    - fix(browser): the agent knows headful only lets the person watch by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13944
+    - feat(browser): the agent passes files to and from its Platinum browser by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13901
+    - fix(browser): the person who takes over gets the hand-off's own link and drives the page by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13945
+    - perf(browser): the agent closes the browser only on the command that answers by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13947
+    - fix(security): the sandbox proxy's platform-admin override needs TOTP by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/13948
+    - fix(git): remove dead ends in workspace Git account setup (KRTX-5472) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/13939
+    - feat(web): one Preview shows everything live in a session by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/13951
+    - refactor(sdk): remove redundant cleanup paths (KRTX-5457) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/13946
+    - feat(web): four new scroll stories for four audiences, and a /stories index by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/13955
+    - fix(ui): keep long loop details within the viewport (KRTX-5491) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/13949
+    - perf(browser): one table says which tool fits a web task; uploads attach from /workspace/artifacts by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13956
+    - fix(browser): a browser download comes back up to 40 MB, carried once by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13957
+    - fix(browser): a captcha refusal is remembered a minute at most, and only one Platinum repeats by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13958
+    - fix(browser): with captcha auto the agent leaves the captcha alone and carries on by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13959
+    - feat(infra): qualify dev API hybrid TLS policy (KRTX-5475) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/13950
+    - fix(sessions): a box that missed its boot claim answer gets its first prompt at once by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13960
+    - fix(api): recover removed runtimes before declaring loss (KRTX-5492) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/13952
+    - Promote dev 3ff51d9c33 to staging by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/13961
+    - perf(browser): read the answer from the element that holds it, not the whole page by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13962
+    - perf(browser): a browser's calls go to its region's Platinum API by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13963
+    - fix(api): a new task reports ready only after its database pool opened and a logged-in read went through by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13965
+    - fix(api): a failed LISTEN no longer leaks pooler slots, dev fits its pooler, readiness and auth report a database fault by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13966
+    - perf(browser): status reads the browser and its captcha report at once by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13967
+    - fix(browser): a browser in a region with no API host of its own stays on Platinum's global API by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13968
+    - fix(kortixd): update the adopted CLI fallback (KRTX-5502) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/13969
+    - refactor(kortixd): separate schedule run testing (KRTX-5503) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/13970
+    - feat(artifacts): decks, sheets, PDFs and docs open as real files with one-click download by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/13973
+    - refactor(connectors): unify execution and CDP ownership (KRTX-5507) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/13972
+    - feat(config): config changes become versions on the config volume by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/13954
+    - feat(web): Settings › Versions lists every config change, with restore and revert by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/13974
+    - docs(learnings): run the migration lint after a dev merge into a branch cut before its migrations were re-dated by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/13976
+    - feat(config): agents change the config with kortix config pull and push on every workspace by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/13975
+    - fix(ci): the prod security scan runs again on Platinum runners by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/13977
+    - feat(analytics): dev and staging report to a separate PostHog organization by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/13978
+    - fix(browser): the agent waits for the browser's captcha solve before it submits (wait_captcha) by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13979
+    - fix(connectors): charge a browser's compute from its hand-out; a create that never handed it out is not charged by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13919
+    - fix(kortixd): the session notice says a change request's merge wakes the session, so an agent sets no loop for it by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/13981
+    - perf(api): Server-Timing marks place a connector call's time (principal, grant, manifest, tool) by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13982
+    - feat(bot): text a Bot over iMessage, and its tasks show live steps by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/13971
+    - fix(connectors): a tool a release adds to a Kortix agent connector works on its first call by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13983
+    - feat(web): House recipes story, story events and a plainer stories index by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/13986
+    - fix(tests): restore nightly lane contracts and module boundaries (KRTX-5504) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/13980
+    - fix(sdk): response types include fields the API already returns by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/13840
+    - perf(api): a connector call reads the workspace manifest at an unchanged commit without git processes or a re-validation by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13985
+    - refactor(api): consolidate browser handoff ownership (KRTX-5510) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/13984
+    - fix(platinum): list sandboxes with no total, one state and one region; preview CI reads only running boxes by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13987
+    - fix(ci): the hourly preview reconcile reads running and stopped boxes; archived once a day by @kubet in https://github.com/kortix-ai/CompanyOS/pull/13988
+    - docs(learnings): copy a Better Stack source's extracted metrics when you replace it by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/13991
+    - docs(learnings): run a production database probe only with its error stream captured by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/13992
+    - fix(release): clear the v0.18.2 release checks; agents get the session browser and Bot refusal codes again by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/13993
+    - Promote dev e4180cea90 to staging by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/13994
+    - fix(release): v0.18.2 suite passes on an SSL-only staging DB; CLI config writes have no check-then-use race — stage-fix by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14000
+    - fix(release): v0.18.2 packages lanes pass; kortix-ui skill names the artifact download exports — stage-fix by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14015
+    - Release v0.18.2 — Allow, Ask or Block for agent calls, one live Preview, real files for decks and sheets, and Daytona removed by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/13964
+    Full Changelog: https://github.com/kortix-ai/CompanyOS/compare/v0.18.1...v0.18.2
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/kortix-ai/CompanyOS/releases/tag/v0.18.2
+ReleaseTime: 2026-12-07T19:49:21.0000000Z
