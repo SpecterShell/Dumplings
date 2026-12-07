@@ -71,7 +71,7 @@ jobs:
         with:
           working-directory: Dumplings
           mode: update
-          throttle-limit: "4"
+          throttle-limit: "6"
         env:
           DUMPLINGS_ASSEMBLY_CACHE: ${{ runner.temp }}\DumplingsAssemblyCache
           DUMPLINGS_NUGET_CACHE: ${{ runner.temp }}\DumplingsNuGetCache
@@ -84,7 +84,7 @@ jobs:
           MT_ROOM_ID: ${{ secrets.MT_ROOM_ID }}
       - name: Run dispatched tasks
         if: github.event_name == 'workflow_dispatch'
-        run: .\Core\Index.ps1 -ThrottleLimit 4 -EnableWrite -EnableMessage -EnableSubmit ${{ github.event.inputs.params }}
+        run: .\Core\Index.ps1 -ThrottleLimit 6 -EnableWrite -EnableMessage -EnableSubmit ${{ github.event.inputs.params }}
         working-directory: Dumplings
         shell: pwsh
         env:
