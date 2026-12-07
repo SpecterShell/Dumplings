@@ -1,6 +1,6 @@
 # Dumplings
 
-Dumplings checks Windows software releases and prepares updates for [winget-pkgs](https://github.com/microsoft/winget-pkgs). This repository contains the package tasks and application preset. [Core](Core/README.md) runs the tasks, while [Dumplings.Plugins](Modules/Dumplings.Plugins/README.md) supplies task providers, source readers, installer parsers, and WinGet services.
+Dumplings checks Windows software releases and prepares updates for [winget-pkgs](https://github.com/microsoft/winget-pkgs). This repository contains the package tasks and application preset. [Core](https://github.com/SpecterShell/Dumplings.Core) runs the tasks, while [Dumplings.Plugins](https://github.com/SpecterShell/Dumplings.Plugins) supplies task providers, source readers, installer parsers, and WinGet services.
 
 ## Getting started
 
@@ -24,7 +24,7 @@ Generate review manifests without submitting a pull request:
 
 The ordinary submission path writes to `Outputs/WinGet`. Explicitly bound publication services can use a different output layout. Each runner start clears `Outputs`, including in dry mode, so retain needed artifacts elsewhere before another run. `-Dry` does not disable legacy state writes or messaging. Keep the overrides above during initial checks. They do not sandbox arbitrary task code.
 
-Omit `-Name` to select all tasks. Use `-ThrottleLimit` to control concurrency. Enable persistence, notifications, or real submission only after reviewing the [runner options](Core/README.md#usage) and the task output.
+Omit `-Name` to select all tasks. Use `-ThrottleLimit` to control concurrency. Enable persistence, notifications, or real submission only after reviewing the [runner options](https://github.com/SpecterShell/Dumplings.Core#usage) and the task output.
 
 ## Configuration
 
@@ -39,7 +39,7 @@ Run from the repository root.
 
 Adding a directory under `Modules` does not load its code. Register stores and select owners through the [plugin loading workflow](.agents/skills/use-dumplings-functions/references/plugin-loading.md). A command-only standalone import does not activate configured services or runner hooks.
 
-GitHub API calls use `GH_DUMPLINGS_TOKEN` unless a token is passed explicitly. Keep tokens in the environment or an ignored `.env`, never in the preset or task state. The [Core guide](Core/README.md#usage) covers preference, secret, `DUMPLINGS_ASSEMBLY_CACHE`, `DUMPLINGS_NUGET_CACHE`, and `-WorkerIsolation` options. Each transport plugin documents its own credentials.
+GitHub API calls use `GH_DUMPLINGS_TOKEN` unless a token is passed explicitly. Keep tokens in the environment or an ignored `.env`, never in the preset or task state. The [Core guide](https://github.com/SpecterShell/Dumplings.Core#usage) covers preference, secret, `DUMPLINGS_ASSEMBLY_CACHE`, `DUMPLINGS_NUGET_CACHE`, and `-WorkerIsolation` options. Each transport plugin documents its own credentials.
 
 ## Writing tasks
 
@@ -66,4 +66,4 @@ See [Testing](Utilities/Testing/README.md) for Core tests, owner suites, conform
 
 ## License
 
-The root project is [MIT licensed](LICENSE). [Core](Core/LICENSE) and [Dumplings.Plugins](Modules/Dumplings.Plugins/LICENSE) have their own licenses. Redistributed plugins and dependencies retain their [file-specific terms](Modules/Dumplings.Plugins/THIRD-PARTY-NOTICES.md).
+The root project is [MIT licensed](LICENSE). [Core](https://github.com/SpecterShell/Dumplings.Core/blob/main/LICENSE) and [Dumplings.Plugins](https://github.com/SpecterShell/Dumplings.Plugins/blob/main/LICENSE) have their own licenses. Redistributed plugins and dependencies retain their [file-specific terms](https://github.com/SpecterShell/Dumplings.Plugins/blob/main/THIRD-PARTY-NOTICES.md).
