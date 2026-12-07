@@ -1,0 +1,87 @@
+Version: 0.2.9
+Installer:
+- Architecture: x64
+  InstallerType: msi
+  InstallerUrl: https://github.com/wesmar/wsa-next/releases/download/latest/WSA-Next.msi
+  InstallerSha256: 6DF3305926B1DC4452803CCCF4A264E9250B64CDD354BC52BD634D33BCBA2A1A
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    WSA-Next 0.2.9 ships with Android 15 release 15.0.20261207 for x64 and ARM64.
+    What changed in 0.2.9 and 15.0.20261207
+    - Android's storage as a drive in Windows - discussion #90: turn on Android > Android's storage as a drive in Windows, the tray menu item or WSA-Next.exe android-drive on, and Android's /sdcard shows up in Explorer as a drive while WSA runs, Z: unless that letter is taken. It is Android's own SMB server in the kernel, reached only from this PC through a relay over vsock, with a password nobody has to type. Programs run as administrator, like a file manager, see the drive too. Off by default, it needs Windows 11 24H2 or newer. How it works and the tricks it took are in the discussion.
+    - Send files to Android apps - discussion #93: select files in Explorer, Send to > Android app, pick the app from the menu, and it gets the files the way Android shares files. On Windows 11 the Send to menu is under Show more options. WSA-Next.exe share --package <package> <file> does the same from scripts.
+    - Every installation has its own Android serial number: ro.serialno used to be empty everywhere. It comes from a seed Windows keeps with DPAPI for your account, stays the same through updates and reinstalls that keep your data, and status shows it.
+    - uninstall from the command line waits for WSA-Next Setup when it removes the MSI, so uninstall and install in one script no longer race.
+    What changed in 0.2.8 and 15.0.20261206.7
+    - The key mapper keeps your layout - issue #89: positions are saved exactly again and every save keeps the previous profile as .json.bak.
+    - 32-bit ARM apps see an ARM CPU - issue #87, and ARM64 Mono games no longer abort on FPSIMD_MAGIC - issue #88.
+    - Virtualization turned off in BIOS/UEFI is reported in This PC and status.
+    Files
+
+    | File                   | Target                              | Status | SHA-256                                                          |
+    | ---------------------- | ----------------------------------- | ------ | ---------------------------------------------------------------- |
+    | WSA-Next.msi           | Windows 11 x64 - signed installer   |        | 6DF3305926B1DC4452803CCCF4A264E9250B64CDD354BC52BD634D33BCBA2A1A |
+    | WSA-Next.zip           | Windows 11 x64 - portable           |        | 5F61A30943325369772F76B1528C16661AA228AE44A726868B655E42B741FC19 |
+    | WSA-Next-Windows10.msi | Windows 10 x64 - signed installer   |        | 34DE2081403BEC96CED763FD94EAC921C64CC3DBB5566F551AF46ABB53FA75E3 |
+    | WSA-Next-Windows10.zip | Windows 10 x64 - portable           |        | 3580A0AE3361EAC18D551683069CF5094D1D7DD211B670F7DD04B504EF30CA97 |
+    | WSA-Next-arm64.msi     | Windows 11 ARM64 - signed installer |        | 8B5D07140174C74774AA797D11F769D9CB7E76D16A47F64F36045C84D3F8A919 |
+    | WSA-Next-arm64.zip     | Windows 11 ARM64 - portable         |        | 5631EA5D785FAD96525203028CFFCABB3A099EFEDBB58020360D0E28A34A4F7C |
+
+    Note
+    The ARM64 build is a preview tested by the community on Snapdragon X devices. It pulls signed Android 15 ARM64 images from arm64-preview automatically. Feedback and logs go in discussion #24.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/wesmar/wsa-next/releases/tag/latest
+InstallerTracking:
+  SchemaVersion: 1
+  Artifacts:
+    auto:F2DD096E0E4C74E31B3246ABC6AB75F1DDE0DAB7EAAB7DAE63B6AE1563B94BD4:
+      RequestIdentity: 9E5858A6D12A09F05809974CA85DFA7F8E686692686784FA1A97257D20BCF13D
+      SourceIdentity: 30EE50609E0D68D2B8830196792D7212A6ECCB00CA3BA2A7960AE5AF0175B62C
+      VersionReaderIdentity: 062CFF72EB3C630DD5CDD2D028B6111BF538FBA80AFF4777B3AF068A5C83D863
+      ValidatorKind: Hash
+      ValidatorName: SHA256
+      AcceptedValues: []
+      Sha256: 6DF3305926B1DC4452803CCCF4A264E9250B64CDD354BC52BD634D33BCBA2A1A
+      Version: 0.2.9
+      RealVersion: ""
+ReleaseTime: 2026-12-07T02:17:30.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    3344870E0CB5DB2C339A855640D8D704CC0A420229AE63A11853E1561C249EDE:
+      Observation:
+        ObservedAt: 2026-12-07T02:21:02.5145204+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 628628C25399FACFFAFBE1D0F25DCC946F2327AEEDFACABC8A3DD24A22A66DA8
+        Subject: CN=Open Source Developer Marek Wesołowski, O=Open Source Developer, L=Warszawa, S=mazowieckie, C=PL
+        Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL
+      Baseline:
+        ObservedAt: 2026-12-07T02:21:02.5145204+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 628628C25399FACFFAFBE1D0F25DCC946F2327AEEDFACABC8A3DD24A22A66DA8
+        Subject: CN=Open Source Developer Marek Wesołowski, O=Open Source Developer, L=Warszawa, S=mazowieckie, C=PL
+        Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL
+    8C49D41142E8C00F2DB28EFD2964D8BEC87282323D80F54B3A1EE98E825825BB:
+      Observation:
+        ObservedAt: 2026-12-07T02:21:02.5145204+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 628628C25399FACFFAFBE1D0F25DCC946F2327AEEDFACABC8A3DD24A22A66DA8
+        Subject: CN=Open Source Developer Marek Wesołowski, O=Open Source Developer, L=Warszawa, S=mazowieckie, C=PL
+        Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL
+      Baseline:
+        ObservedAt: 2026-12-07T02:21:02.5145204+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 628628C25399FACFFAFBE1D0F25DCC946F2327AEEDFACABC8A3DD24A22A66DA8
+        Subject: CN=Open Source Developer Marek Wesołowski, O=Open Source Developer, L=Warszawa, S=mazowieckie, C=PL
+        Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL
