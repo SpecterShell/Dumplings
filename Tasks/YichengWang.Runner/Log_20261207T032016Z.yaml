@@ -1,0 +1,62 @@
+Version: 0.21.2.20261207.0159
+Installer:
+- Architecture: x64
+  InstallerType: inno
+  InstallerUrl: https://github.com/yicheng47/runner/releases/download/v0.21.2/Runner-Setup-0.21.2.20261207.0159-x64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Runner 0.21.2 is a feature release for macOS, Windows and Linux on top of 0.21.1. It introduces a views-first left sidebar with Settings → Sidebar customization, lightweight inline projects with optional directories and a searchable launcher picker, unified theme-agnostic banners, toasts, and inline alerts, new right sidebar, Pin tab, Remote access, and Windows/Linux Search palette shortcuts, scrollable launcher lists, stalled disk/git deadlines, and macOS remote sleep/liveness hardening.
+    New
+    - Views-first left sidebar and Settings → Sidebar. Replaced the stacked header rows with a single view-switcher header (minimum width 220 px, aligned across Projects, Active, Crews, and Roles) featuring a local update hint, Command search, and New tab button. Switch between Projects and Active or jump to Crews and Roles sidebar lists from the header menu or cycle enabled views with ⌘. / Ctrl+.. Added Settings → Sidebar to reorder or toggle views, configure per-view Pinned section and Status filters (always keeping unresolved errors and pending approvals visible), and preview changes live, migrating legacy sidebarActiveOnly automatically. (#1330, #1582)
+    - Lightweight inline projects and searchable project picker. Projects no longer require a default directory: create and edit projects inline in the left sidebar (PROJECTS +, New project command, or ⋯ → Edit project) with an optional directory browser and clear button, or manage them from runner project create / update / delete --keep-members. Deleting an empty project removes it immediately; deleting a non-empty project offers Keep in Recents (reparenting chats and linked groups without stopping running sessions) or Archive tabs. In the New tab launcher, replaced the project dropdown with a searchable project picker that filters by name or bound path and preserves your current directory when choosing an unbound project. (#1590, #1417)
+    - Unified theme-agnostic banners, bottom-right toasts, and inline alerts. Replaced legacy dark-only notice slabs, bottom-docked remote error bars, and split toast anchors with a theme-agnostic feedback system that adapts cleanly across dark and light themes. Transient errors (such as split refusals and remote action failures) now surface as bottom-right toasts with hover-to-pause timers and inline actions so split terminal panes never resize; persistent states such as daemon disconnect (Open log / Try again) and missing-worktree restore fallback (Restore in main checkout) use tinted inset workspace banners; modal, form, launcher, and Settings notices use inline alerts; and remote take-back and deleted-file warnings share compact pane strips. (#1529)
+    - Right sidebar, Pin tab, and Remote access shortcuts. Added rebindable shortcuts and Settings → Keyboard shortcuts sections for Right sidebar (⌘/ / Ctrl+/ Toggle right sidebar, ⇧⌘E / Ctrl+Shift+E Show Files, ⇧⌘G / Ctrl+Shift+G Show Changes, ⇧⌘S / Ctrl+Shift+S Show Sessions), Pin tab (⌥⌘P / Ctrl+Alt+P), and Remote access (⇧⌘H / Ctrl+Shift+H to open the new Switch computer pill scope in the command palette, plus Return to this computer and Reconnect commands). Renamed "side panel" to right sidebar and clarified left sidebar across the app and guides. (#1482)
+    - Windows / Linux: Ctrl+Shift+K shortcut for Search palette. Mapped Command palette (Search pill) to Ctrl+Shift+K on Windows and Linux so bare Ctrl+K stays available to terminal readline, alongside Ctrl+Shift+P for root Commands on Windows and Linux (⌘K and ⇧⌘P on macOS). Existing explicit overrides saved in 0.21.1 take precedence cleanly on upgrade. (#1576)
+    Bug fixes
+    - Scroll launcher lists past six rows and extend shortcuts to 1–9. Removed the four-row truncation cap on agents, roles, and crews in the New tab launcher. Lists longer than six rows now scroll in place with hover scrollbars and top/bottom fades while keeping Terminal, Mission, and Empty mission pinned below the divider, and empty-search quick-pick shortcuts extend from 1–4 to 1–9 (adapting down to a single scrolling row inside short split panes). (#1555)
+    - Add deadlines for stalled disk and git calls. Bounded local daemon request slots, git subprocesses (8 s, terminating the timed-out process group or Windows job object), per-path filesystem probes (4 s, deduplicated per path so repeat requests fast-fail instead of wedging threads), and remote overview scans (10 s, with watch setup decoupled from overview replies). A stalled volume or repository now fails quickly with an error naming the stalled path while healthy projects and tabs stay responsive, and recovers automatically once the path responds again without restarting runnerd. (#1511, #1507)
+    - macOS: disconnect remote access on sleep and suppress DarkWake reconnects. On macOS system sleep (WillSleep), runnerd now cleanly closes active hosted-relay host, client, and pairing sockets before acknowledging sleep, suppresses reconnect attempts across sleep and transient DarkWake / Power Nap wakes, keeps awake headless Macs, display-only sleep, and active clamshell mode connected, and reconnects automatically on FullWake. (#1518)
+    - macOS / Remote: filter background network noise, probe routes on refresh, and log redacted drops. Filtered noisy macOS SCDynamicStore interface notifications (awdl*, llw*, ap*, anpi*, lo*, bridge*, non-IPv4 utun*, etc.) while keeping Wi-Fi/Ethernet, cellular, VPN IPv4, and global network/proxy updates; actively ping connected client routes on network, proxy, or wake refresh with a 3 s timeout so dead sockets reconnect in ~3 s instead of 15 s; and added redacted client-route drop, sleep-suspension, and wake-recovery logs to runnerd.log. (#1592)
+    - Windows 10: draw the missing top window border. Added a 1-device-pixel top frame border along the caption bar on Windows 10 (builds below 22000) when normal (unmaximized and not fullscreen) so the top edge matches the native left, right, and bottom window borders without affecting Windows 11. (#1577)
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Runner 0.21.2 是 macOS、Windows 和 Linux 上基于 0.21.1 的功能版本。本版本推出视图优先的左侧边栏与 Settings → Sidebar 自定义、支持可选目录的轻量内联项目与可搜索项目选择器、主题无关的统一横幅/右下角浮窗提示/内联告警、右侧边栏/置顶标签页/远程访问及 Windows/Linux 搜索面板快捷键、启动器列表滚动、磁盘与 git 卡顿超时隔离，以及 macOS 远程访问休眠与网络监听加固。
+    新功能
+    - 视图优先的左侧边栏与 Settings → Sidebar。 将原多行顶部栏精简为单行视图切换栏（最小宽度 220 px，统一对齐 Projects、Active、Crews 和 Roles），集成仅本机显示的更新提示、命令搜索和新建标签页按钮。可通过顶部菜单在 Projects 与 Active 视图间切换或直达 Crews 和 Roles 侧边栏列表，也可按 ⌘. / Ctrl+. 循环切换已启用视图。新增 Settings → Sidebar，支持拖拽排序与开关视图、按视图配置 置顶区 与 状态 筛选（未解决的错误和待审批项始终保持可见）并实时预览，同时自动迁移旧版 sidebarActiveOnly 设置。 (#1330, #1582)
+    - 轻量内联项目与可搜索项目选择器。 项目不再强制绑定默认目录：可直接在左侧边栏内联新建和编辑项目（点击 PROJECTS +、执行 New project 命令或 ⋯ → Edit project），按需选择或清除目录，也可通过 runner project create / update / delete --keep-members CLI 管理。删除空项目会立即移除；删除非空项目时可选择 Keep in Recents（保留运行中的会话并将标签页与关联任务组移回最近列表）或 Archive tabs。新建标签页启动器中的项目下拉框升级为可搜索项目选择器，支持按名称和绑定路径筛选，并在选择未绑定目录的项目时保留当前工作目录。 (#1590, #1417)
+    - 主题无关的统一横幅、右下角浮窗提示与内联告警。 以适配所有深浅主题的反馈体系取代原有的暗色固定提示条、底部远程错误栏与分散的浮窗位置。瞬态错误（如分屏空间不足、远程操作失败等）改为在右下角以浮窗提示显示，支持悬停暂停计时与行内操作按钮，避免挤压或重排分屏终端；守护进程断开（Open log / Try again）和缺失 worktree 恢复回退（Restore in main checkout）等持续状态使用带色内嵌工作区横幅；弹窗、表单、启动器和设置页提示统一改为内联告警；远程接管与文件已删除提示使用紧凑面板条。 (#1529)
+    - 右侧边栏、置顶标签页与远程访问快捷键。 在 Settings → Keyboard shortcuts 中新增可改键快捷键及分组：Right sidebar（⌘/ / Ctrl+/ 切换右侧边栏、⇧⌘E / Ctrl+Shift+E 显示文件、⇧⌘G / Ctrl+Shift+G 显示更改、⇧⌘S / Ctrl+Shift+S 显示会话）、Pin tab（⌥⌘P / Ctrl+Alt+P）以及 Remote access（⇧⌘H / Ctrl+Shift+H 直接打开命令面板中的 Switch computer 胶囊作用域，另有 Return to this computer 和 Reconnect 命令）。同时在应用与文档中统一将“侧面板”更名为 右侧边栏 并明确区分 左侧边栏。 (#1482)
+    - Windows / Linux：新增 Ctrl+Shift+K 搜索面板快捷键。 在 Windows 和 Linux 上将 Command palette（Search 胶囊）默认绑定为 Ctrl+Shift+K，保留裸 Ctrl+K 给终端 readline 使用，并与 Ctrl+Shift+P 根 Commands 快捷键并存（macOS 仍为 ⌘K 与 ⇧⌘P）。升级后若用户在 0.21.1 中配置过冲突的显式改键，原有自定义绑定会优先保留。 (#1576)
+    问题修复
+    - 启动器列表超过六行时支持滚动，数字快捷键扩展至 1–9。 移除新建标签页启动器中对代理、角色和小队列表最多显示 4 行的截断限制。超过 6 行的列表现支持就地滚动，带悬停滚动条和上下渐隐遮罩，同时将 Terminal、Mission 和 Empty mission 固定在分隔线下方；空搜索时的数字快选快捷键由 1–4 扩展至 1–9，较矮分屏内也可缩减至单行滚动区继续操作。 (#1555)
+    - 为卡住的磁盘与 git 调用增加超时与隔离。 为本地守护进程请求槽位、git 子进程（8 秒超时并清理子进程组或 Windows 作业对象）、按路径去重的单路径文件系统探测（4 秒超时，同一卡顿路径的后续请求快速失败而不阻塞线程）以及远程概览扫描（10 秒总预算，并将监听注册从概览响应路径解耦）增加截止时间。当某个卷或仓库卡顿时会快速返回包含路径信息的错误，不影响其他正常项目与标签页，待路径恢复后无需重启 runnerd 即可自动恢复。 (#1511, #1507)
+    - macOS：系统休眠时主动断开远程访问并抑制 DarkWake 重连。 macOS 进入系统休眠（WillSleep）时，runnerd 现会在确认休眠前干净关闭中继宿主、客户端及配对连接，在休眠与短暂 DarkWake / Power Nap 唤醒期间抑制重连，同时保持无头 Mac、仅息屏和合盖外接显示器模式在线，并在 FullWake 后自动重连。 (#1518)
+    - macOS / 远程访问：过滤后台网络噪声、刷新时主动探测路由并记录脱敏掉线日志。 过滤 macOS SCDynamicStore 中非路由或后台接口（awdl*、llw*、ap*、anpi*、lo*、bridge*、非 IPv4 utun* 等）的无效通知，保留 Wi-Fi/以太网、蜂窝、VPN IPv4 及全局网络/代理变更；网络、代理或唤醒刷新时立即向已连客户端路由发送 Ping 探测并设置 3 秒超时，死连接约 3 秒即可重连而非等待 15 秒；同时在 runnerd.log 中记录脱敏后的客户端路由掉线、休眠挂起与唤醒恢复日志。 (#1592)
+    - Windows 10：补绘缺失的顶部窗口边框。 在 Windows 10（版本号低于 22000）的常规非最大化、非全屏窗口标题栏顶部绘制 1 设备像素边框，使顶边与原生左、右、底边框一致，不影响 Windows 11。 (#1577)
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/yicheng47/runner/releases/tag/v0.21.2
+ReleaseTime: 2026-12-07T02:34:19.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    4E07E116803647E1A03DAE96CCD54DF58BF6C378BBF3074E20D25FC9762D8798:
+      Observation:
+        ObservedAt: 2026-12-07T03:20:19.7880384+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 33038855FFACC2C64FBD755C17321FD7D1E95AB83FC6AD56FD0134B38A327911
+        Subject: CN=Open Source Developer Yicheng Wang, O=Open Source Developer, L=Shanghai, S=Shanghai, C=CN
+        Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL
+      Baseline:
+        ObservedAt: 2026-12-07T03:20:19.7880384+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 33038855FFACC2C64FBD755C17321FD7D1E95AB83FC6AD56FD0134B38A327911
+        Subject: CN=Open Source Developer Yicheng Wang, O=Open Source Developer, L=Shanghai, S=Shanghai, C=CN
+        Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL

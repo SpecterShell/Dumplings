@@ -1,0 +1,69 @@
+Version: 0.37.2
+Installer:
+- Architecture: x64
+  InstallerType: inno
+  InstallerUrl: https://github.com/BytePioneer-AI/codex-host/releases/download/v0.37.2/codexhost-0.37.2-windows-x64.exe
+- Architecture: arm64
+  InstallerType: inno
+  InstallerUrl: https://github.com/BytePioneer-AI/codex-host/releases/download/v0.37.2/codexhost-0.37.2-windows-arm64.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    本次更新修复 Windows 商店版 Codex Desktop 在部分环境下的启动权限报错，同时包含 MiniMax Code 子代理修复、群聊缓存优化与远程节点连接错误提示改进。
+    修复部分 Windows 环境下自动直启被系统权限拦截（os error 5）的问题：自动直启启动失败时现在会自动回退至原有的 AppX 激活路径，兼顾直启防死锁与常规 Windows 环境的正常启动。
+    — @iruriQ
+    修复 MiniMax Code 子代理轮次误用子会话 ID 导致 -32076 失败的问题；规范化群聊缓存记录中的可选字段并避免写入异常值；远程节点探测失败时透出具体网络错误原因并在 macOS 上给出「本地网络」权限排查提示。
+    — @ump45nose · @xsk-code · @koeria
+    展开查看全部修复（4 项）
+    - Windows：自动直启 WindowsDirect 启动失败时自动回退至 AppX 激活，修复部分商店版环境 os error 5 报错 (#1764)
+    - MiniMax Code：子代理轮次改用父原生会话 ID，修复 -32076 报错 (#1767)
+    - 群聊：省略未定义的 sourceTurnId 并规范化群聊缓存记录 (#1763)
+    - 远程节点：探测失败时透出底层传输错误码，并在 macOS 上提示检查「本地网络」权限 (#1453)
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    This release fixes a Windows Microsoft Store Codex Desktop launch permission error on some machines, along with fixes for MiniMax Code subagent turns, group chat cache canonicalization, and remote peer failure diagnostics.
+    Fixes an issue where automatic WindowsDirect launch could hit WindowsApps permission errors (os error 5) on some Windows setups: startup failures during automatic direct launch now automatically fall back to standard AppX activation, keeping both deadlock avoidance and standard Store launches working.
+    — @iruriQ
+    Fixes MiniMax Code subagent turns failing with -32076 by addressing them through the parent native session; omits undefined sourceTurnId values and canonicalizes cached group records; surfaces concrete transport error codes on remote peer manifest probe failures with a macOS Local Network permission hint.
+    — @ump45nose · @xsk-code · @koeria
+    Show all fixes (4)
+    - Windows: fall back to AppX activation when automatic WindowsDirect startup fails (#1764)
+    - MiniMax Code: address subagent turns by the parent native session (#1767)
+    - Group Chat: omit undefined sourceTurnId and canonicalize cached group records (#1763)
+    - Remote Peers: surface underlying transport failure cause codes with macOS Local Network permission hint (#1453)
+    - New install: npm install -g @codexhost/cli, or download the installer for your platform from Assets below.
+    - Upgrade: codexhost update. For npm installs, run codexhost stop before reinstalling.
+    - macOS "cannot verify this app": xattr -dr com.apple.quarantine /Applications/codexhost.app
+    - More: README
+    @ump45nose (#1767) · @xsk-code (#1763) · @koeria (#1453) · @iruriQ (#1764)
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/BytePioneer-AI/codex-host/releases/tag/v0.37.2
+ReleaseTime: 2026-12-07T02:14:59.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    4E07E116803647E1A03DAE96CCD54DF58BF6C378BBF3074E20D25FC9762D8798:
+      Observation:
+        ObservedAt: 2026-12-07T03:07:24.1411699+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-07T03:07:24.1411699+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    6DAC87FB5EB7441ED9D151B14BE31014B1AA787E7C52CF3422A176D8AFE8E5E1:
+      Observation:
+        ObservedAt: 2026-12-07T03:07:28.3054824+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-07T03:07:28.3054824+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
