@@ -15,7 +15,7 @@ $Yaml = (Import-PowerShellDataFile -LiteralPath ./PowerShellModules.psd1).Module
 Import-Module -Name $Yaml.Name -RequiredVersion $Yaml.Version -ErrorAction Stop
 Import-Module ./Core/Libraries/PluginStore.psm1 -ErrorAction Stop
 $Plan = Get-DumplingsPluginLoadPlan -Path ./Preset.yaml
-$Loaded = . ./Core/Libraries/Import-DumplingsPluginLoadPlan.ps1 -Plan $Plan -PassThru
+$Loaded = . ./Core/Libraries/Import-DumplingsPluginLoadPlan.ps1 -Plan $Plan -AllowLazy $false -PassThru
 try {
   Get-Command Get-MsiManagedInstallerInfo -Syntax
 } finally {
@@ -23,7 +23,7 @@ try {
 }
 ```
 
-Replace the example command with one owned by your selection. Planning checks paths and dependency order without running plugin code. Dot-source the load script to keep initializers in the caller's scope. It activates runtime instances without starting a runner, workers, or task hooks. Dispose the runtime in the creating runspace. Disposal does not unload command modules, so use a fresh session when switching stores or comparing compositions.
+Replace the example command with one owned by your selection. Passing `-AllowLazy $false` imports commands from `Activation = 'Lazy'` plugins (such as `Installer.Inno` and `Installer.NSIS`) immediately in an interactive shell; without it, demand-load a lazy owner via `$Loaded.Runtime.LoadPlugin('Installer.Inno')` (or run `Modules/Dumplings.Plugins/Utilities/Import-CheckoutPlugins.ps1`, which defaults `-AllowLazy` to `$false`). Planning checks paths and dependency order without running plugin code. Dot-source the load script to keep initializers in the caller's scope. It activates runtime instances without starting a runner, workers, or task hooks. Dispose the runtime in the creating runspace. Disposal does not unload command modules, so use a fresh session when switching stores or comparing compositions.
 
 To inspect a smaller selection or layer overrides, pass `-PatchPath` (one or more YAML row-sequence overlay files) to `Get-DumplingsPluginLoadPlan` or `Core/Host.ps1`. Run `Core/Host.ps1 -DumpConfig` (or `Format-DumplingsPresetAudit`) to print the composed, secret-redacted configuration without importing plugins. Planning and loading are separate operations, so inspect `$Plan.Entries` before importing an unfamiliar selection.
 
