@@ -1,0 +1,171 @@
+Version: 0.2.719
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  Scope: user
+  InstallerUrl: https://github.com/DEEIX-AI/Winc/releases/download/v0.2.719/Winc-0.2.719-windows-x64-setup.exe
+- Architecture: x64
+  InstallerType: wix
+  Scope: machine
+  InstallerUrl: https://github.com/DEEIX-AI/Winc/releases/download/v0.2.719/Winc-0.2.719-windows-x64.msi
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    ✨ Feature
+    - Compare branches from the point where they forked: Compare with Current Branch lists the changes the current branch made since the fork, the log details name both sides, and the sides can be swapped (#1257)
+    - Add syntax highlighting for Cangjie source files, recognizing .cj files and applying in code blocks too (#1260)
+    - Add Homebrew installation with brew install --cask winc (#438)
+    - Support opening files outside the folder from Quick Open by typing an absolute or ~/ path, with an optional line and column, also when no folder is open (#1223)
+    - Add remote web links: the commit and branch menus open the matching page in the browser or copy its link, for GitHub, GitLab, Bitbucket, Gitea and Forgejo; git.forges sets the platform of a self-hosted domain (#1226)
+    - Add a statement mode to Run Selected Text in the terminal: with no selection, it sends the statement at the caret and moves the caret to the next statement; an indented Python block is sent as a whole (#1207)
+    - Support sending Python code to an interactive interpreter, which ends the input without an extra Enter (#1206)
+    - Add the files.trimTrailingWhitespace and files.insertFinalNewline settings, which trim trailing whitespace and end files with a line break on save; both are off by default, and .editorconfig takes precedence (#1237)
+    - Support status reports from terminal programs (OSC 7501, protocol revision 0.4): tab dots show waiting, error, finished and running states, the tooltip shows the message and progress, and a background tab that needs attention raises a notice (#1234)
+    - Add the Save Without Formatting command, which skips fixing, formatting and tidying for one save without changing any setting (#1204)
+    - Add download and install to the Software Update button on the About page: it installs a found update (AppImage and Windows installers), then changes to Restart (#1204)
+    - Support Pull and Push in the branch context menu, also for local branches that are not checked out; Pull is hidden when the repository has no remote (#1184)
+    - Support placing aux tabs (the outline and pinned results) in either panel, dragging them between panels, and remembering the panel layout for each project (#1191)
+    - Add a command that toggles Markdown task checkboxes with Alt+X (⌥⌘X on macOS), on the current line or the selected lines, undone in one step (#1193)
+    - Add the markdown.strictLineBreaks setting, which joins single line breaks in paragraphs and list items; two trailing spaces or a backslash still break the line (#1228)
+    - Support paired vertical bar delimiters |...| in Markdown math (#1025)
+    - Support previewing and highlighting Mermaid diagrams in .mmd and .mermaid files (#1148, #1151, #1153, #1157)
+    - Support several language servers for one language, Vue language server 3 with a paired TypeScript server, and language servers in WSL and SSH remote projects (#975, #1117, #1121)
+    - Support language server inlay hints in the editor (#975, #1117, #1121)
+    - Support configuring language servers in the settings file (#1174)
+    - Support auto pairing quotes after Python string prefixes and brackets inside strings, and closing brackets before a closing quote (#1163, #1164)
+    - Add Discard Checked Changes to the commit panel (#1010)
+    - Show a file's size and modified time on hover in the file tree (#865)
+    - Support Vim normal mode in the Find in Files dialog (#1170)
+    - Support forwarding remote ports automatically when opening localhost links in SSH terminals (#976)
+    - Support squashing a selected range of commits in the log (#1068)
+    - Support closing a window without a folder together with its last tab (#1089)
+    - Support restoring terminal output when a folder is reopened (#792)
+    - Support showing ahead and behind counts beside branch names in the Git log (#1134)
+    - Support listing and running each folder's own run configurations, and pushing commits to code review refs such as refs/for/<branch> (#781, #916, #958)
+    - Support filtering the file tree by name; add Compare with Current Tab to the tab menu; add the Eclipse keymap; and support binding shortcuts to the middle and side mouse buttons (#863, #878, #929, #996, #1049, #1063)
+    - Add command menus with shortcuts to the macOS menu bar (#1063)
+    - Open files at their project location at launch and in added folders (#996)
+    - Add a split view that shows the preview above or below the source (#978)
+    - Support fixing problems before committing (#984)
+    - Add a status bar button to reopen the other terminal panel (#1044)
+    - Add scrollbars to pickers and search results (#1082)
+    - Support saving an untitled tab by dropping it on a folder in the file tree (#1023)
+    - Support pinning bookmarks, usages and definitions to the bottom panel (#818)
+    - Support faster mouse-wheel scrolling while holding Alt (#1057)
+    - Support placing the outline to the right of the editor, and turning off the Markdown preview outline to show more content (#704, #954)
+    - Support running shell code blocks in the terminal from the Markdown preview (#777)
+    - Add a setting for where pasted Markdown images are saved (#970)
+    - Show the number of lines a selection spans in the status bar (#1011)
+    - Support searching recent projects and folders by name, and open the recent panel from More on the start page (#1061)
+    - Support an animated caret in the Markdown preview (#1053)
+    - Support reviewing merge commits in a three-pane view (#1051)
+    - Add Focus Mode for LaTeX editing (latex.focusMode) (#1030)
+    - Support adding local folders to a project from the command line (#999)
+    - Support request headers, skipping certificate checks, and a proxy address for the model service (#985, #989, #1002)
+    - Add a command to keep the window on top (#943)
+    - Support naming recent folders, showing recent files on the start page, and clearing or removing recent entries (#662, #663, #721)
+    - Add a branch search to the Git log, and split its header into two parts (#1009)
+    - Support expanding and collapsing all folders in the Git log file trees at once (#980)
+    - Support prefilling Quick Open with the selected text (#962)
+    - Add syntax highlighting with limn, including Verilog, GDScript, Nushell and Device Tree (#899)
+    ⚡ Optimization
+    - Improve the speed of Vim's / opening the find bar, which no longer searches the word under the caret (#1266)
+    - Reduce stutter when typing in the find bar of large files, with one search per key (#1266)
+    - Improve text shaping by updating CPUI to 0.1.4: text is shaped by the full OpenType rules, and on Linux follows fontconfig, including subpixel antialiasing (#737)
+    - Improve jumps to later positions in long files by resuming syntax highlighting from line checkpoints (#899)
+    - Improve minimap rendering and scrolling by caching wrapped rows (#905)
+    - Improve the split diff gutter so that it matches the layout of IDEA (#1107)
+    - Reduce the package size by downloading remote servers on demand (#1003)
+    🐛 Fixed
+    - Fix a window opened from the Dock staying behind other windows (#1239)
+    - Fix terminal tabs restoring twice and adding an empty editor terminal when reopening a project (#1258)
+    - Fix files in ignored nested repositories disappearing from Quick Open after a file change (#1262)
+    - Fix the caret stopping short of the line end after consecutive fullwidth punctuation or emoji (#927)
+    - Fix a crash in table previews with mixed-language content (#953)
+    - Fix pulling and pushing other branches with the wrong source branch or remote (#1184)
+    - Fix restored tabs scrolling to the caret instead of keeping their saved position (#1197)
+    - Fix diff views not scrolling horizontally when a drag passes the pane edge (#1198)
+    - Fix Enter not starting a new paragraph after a typed divider in the editable preview (#1216)
+    - Fix pipes in inline formulas splitting table cells (#1214)
+    - Fix math not rendering arrows such as \rightleftarrows and extensible labeled arrows such as \xrightarrow (#1217, #1232)
+    - Fix Cmd+B not toggling the sidebar in Markdown without a selection, and a crash on list items in narrow previews (#1148, #1153)
+    - Fix floating cards not being centered in the window (#1157)
+    - Fix shortcuts on non-Latin keyboard layouts, which now match by key position, and make Ctrl shortcuts work there (#1149)
+    - Fix status bar menus opening behind the status bar, and the standard edit keys in native text fields on macOS (#1145)
+    - Fix lines inside display math being treated as the start of a Markdown block (#1118)
+    - Fix function keys not running and stopping run configurations from the terminal (#1127)
+    - Fix the proxy scheme not being removed on macOS, and match SOCKS in any letter case (#1167)
+    - Fix discarding unchecked changes in partly checked files (#1010)
+    - Fix terminal scrollback being lost when the window is resized on Windows (#1130)
+    - Fix C functions not being found when the return type is on the line above (#852)
+    - Fix terminal file links not opening at the reported position (#1119)
+    - Fix the double-click behavior of the native title bar (#1102)
+    - Fix Markdown files with configuration name prefixes not being recognized (#1091)
+    - Fix the Windows installer failing to replace a running Winc; the installer now waits for it to quit (#1097)
+    - Fix standalone file tabs not being restored on launch (#879)
+    - Fix scripts not being recognized by their shebang when opened (#1076)
+    - Fix Windows file URIs not opening in Markdown previews (#1077)
+    - Fix Windows file links not opening from the terminal (#1069)
+    - Fix Mermaid diagrams scaling beyond a sensible range in narrow previews (#1066)
+    - Fix Mermaid flowchart edge labels without spaces not being parsed (#1031)
+    - Fix formatters not being looked up where they run (#1022)
+    - Fix settings buttons not sizing to their labels, and settings text not refreshing after a language change (#1006)
+    - Fix pages not opening in the default browser (#1004)
+    - Fix the feedback and drop positions when dragging Markdown blocks and list items (#1036, #1037)
+    - Fix a crash when navigating to LSP definitions (#1035)
+    - Fix SyncTeX not decoding non-UTF-8 local codepage paths (#1029)
+    - Fix Makefile highlighting to match the VS Code grammar, and recognize .mak files as Makefiles (#1027)
+    - Fix $ after CJK punctuation or a word being swallowed by the LaTeX word rule (#990)
+    - Fix the caret not advancing after a space in an empty list item (#1016)
+    - Fix the terminal maximize shortcut not working outside terminal focus (#1014)
+    - Fix Enter and Backspace in lists in the Markdown preview (#992)
+    - Fix list numbering in the Markdown preview not following CommonMark when a list breaks on blank lines (#992)
+    - Fix settings categories not scrolling in short windows (#974)
+    - Fix pasting Markdown images in SSH workspaces (#956)
+    - Fix the window frame not being kept before maximizing on Windows (#1000)
+    - Fix Git Bash not being found through the Windows registry (#944)
+    - Fix Quick Open not being centered in the window (#867)
+    - Fix minimap rendering and click navigation (#905)
+    - Fix the opened file not staying selected in the Git log (#983)
+    - Fix quoted HTML attributes being broken in Markdown previews (#952)
+    - Fix large files not honoring their detected encoding, and the encoding being lost on reload (#925)
+    - Fix jagged scaled image previews by using bilinear interpolation (#921)
+    - Fix count pill heights differing across picker groups (#931)
+    - Fix diff panes not wrapping at their own widths (#948)
+    - Fix left and right arrows in a diff moving the view vertically (#1041)
+    - Fix find, diff commands and wrap notices not working in the combined tab (#1040)
+    - Fix absolute Markdown links not opening on SSH hosts (#1060)
+    - Fix the Git log return button not being clickable on Windows (#950)
+    - Fix clicking a minimap row not navigating to it (#866)
+    - Fix Git copy and reveal commands not using the selected file (#935)
+    - Fix input being lost when uploading the server to Windows hosts (#981)
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/DEEIX-AI/Winc/releases/tag/v0.2.719
+ReleaseTime: 2026-12-07T09:35:46.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-07T11:05:51.0567614+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-07T11:05:51.0567614+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    8F3BAEBD4DAEA2030853E64A8539AA6596D81F0DE128F21D268FE7F0E82F8D0C:
+      Observation:
+        ObservedAt: 2026-12-07T11:05:56.7012949+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-07T11:05:56.7012949+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
