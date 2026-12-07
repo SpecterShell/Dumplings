@@ -17,25 +17,25 @@ if ($TaskUpdate.NeedsMetadata) {
     $Uri3 = 'https://support.smartbear.com/readyapi/docs/en/what-s-new/version-history.html'
     $Object3 = Invoke-WebRequest -Uri $Uri3 | ConvertFrom-Html
 
-    if ($ReleaseNotesUrlNode = $Object3.SelectSingleNode("//a[contains(text(), 'ReadyAPI $($Context.CurrentState.Version)')]")) {
+    if ($ReleaseNotesUrlNode = $Object3.SelectSingleNode("//a[contains(text(), 'ReadyAPI $($TaskUpdate.CandidateState.Version)')]")) {
       # ReleaseTime
-      $Context.CurrentState.ReleaseTime = [regex]::Match($ReleaseNotesUrlNode.InnerText, '([a-zA-Z]+\W+\d{1,2}\W+20\d{2})').Value | Get-Date -Format 'yyyy-MM-dd'
+      $TaskUpdate.CandidateState.ReleaseTime = [regex]::Match($ReleaseNotesUrlNode.InnerText, '([a-zA-Z]+\W+\d{1,2}\W+20\d{2})').Value | Get-Date -Format 'yyyy-MM-dd'
 
       # Don't add this ReleaseNotesUrl as the content may change when a new version is released
       $Object4 = Invoke-WebRequest -Uri (Join-Uri $Uri3 $ReleaseNotesUrlNode.Attributes['href'].Value) | ConvertFrom-Html
 
       $ReleaseNotesNodes = for ($Node = $Object4.SelectSingleNode('//section[contains(@class, "original-topic")]/div[@class="titlepage"]').NextSibling; $Node -and -not $Node.SelectSingleNode('.//div[@class="titlepage" and contains(., "See Also")]'); $Node = $Node.NextSibling) { $Node }
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

@@ -15,7 +15,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object1.published_at.ToUniversalTime()
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.published_at.ToUniversalTime()
 
     if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
       $ReleaseNotesObject = $Object1.body.TrimStart([char]65279) | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
@@ -25,7 +25,7 @@ if ($TaskUpdate.NeedsMetadata) {
       if ($ReleaseNotesTitleNode -and $ReleaseNotesCNTitleNode) {
         $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode[0].NextSibling; $Node -and $Node.Name -notin @('h1', 'h2', $ReleaseNotesTitleNode.Name, 'hr') -and -not ($Node.Name -eq 'h4' -and $Node.InnerText -match 'Downloads'); $Node = $Node.NextSibling) { $Node }
         # ReleaseNotes (en-US)
-        $Context.CurrentState.Locale += [ordered]@{
+        $TaskUpdate.CandidateState.Locale += [ordered]@{
           Locale = 'en-US'
           Key    = 'ReleaseNotes'
           Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
@@ -33,26 +33,26 @@ if ($TaskUpdate.NeedsMetadata) {
 
         $ReleaseNotesCNNodes = for ($Node = $ReleaseNotesCNTitleNode[0].NextSibling; $Node -and $Node.Name -notin @('h1', 'h2', $ReleaseNotesCNTitleNode.Name, 'hr') -and -not ($Node.Name -eq 'h4' -and $Node.InnerText -match '下载'); $Node = $Node.NextSibling) { $Node }
         # ReleaseNotes (zh-CN)
-        $Context.CurrentState.Locale += [ordered]@{
+        $TaskUpdate.CandidateState.Locale += [ordered]@{
           Locale = 'zh-CN'
           Key    = 'ReleaseNotes'
           Value  = $ReleaseNotesCNNodes | Get-TextContent | Format-Text
         }
       } else {
-        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
         # ReleaseNotes (zh-CN)
-        $Context.CurrentState.Locale += [ordered]@{
+        $TaskUpdate.CandidateState.Locale += [ordered]@{
           Locale = 'zh-CN'
           Key    = 'ReleaseNotes'
           Value  = $ReleaseNotesObject | Get-TextContent | Format-Text
         }
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes for version $($TaskUpdate.CandidateState.Version)"
     }
 
     # ReleaseNotesUrl (zh-CN)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
       Key    = 'ReleaseNotesUrl'
       Value  = $Object1.html_url
@@ -61,4 +61,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

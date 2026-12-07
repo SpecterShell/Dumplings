@@ -86,10 +86,9 @@ switch -Regex ($CustomSingleUpdate.StatusFlags -join '|') {
   }
   default {
     Write-DumplingsTaskLog -Context $Context -Level Info -Message 'The ETag and the SHA256 have changed, but the version is not'
-    $Context.Config.IgnorePRCheck = $true
     Show-DumplingsTaskState -Context $Context
     Write-DumplingsTaskState -Context $Context
     Send-DumplingsTaskMessage -Context $Context -FollowLog
-    Submit-DumplingsTaskManifest -Context $Context
+    Submit-DumplingsTaskManifest -Context $Context -SubmissionOptions @{ IgnorePRCheck = $true }
   }
 }

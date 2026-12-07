@@ -29,7 +29,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object1.published_at.ToUniversalTime()
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.published_at.ToUniversalTime()
 
     if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
       $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
@@ -50,7 +50,7 @@ if ($TaskUpdate.NeedsMetadata) {
       }
 
       # ReleaseNotes (zh-CN)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
         Value  = $ZhNodes | Get-TextContent | Format-Text
@@ -60,7 +60,7 @@ if ($TaskUpdate.NeedsMetadata) {
         $EnNodes = @($EnglishHeading.SelectNodes('./following-sibling::node()')) | Where-Object { $_.Name -ne '#text' }
 
         # ReleaseNotes (en-US)
-        $Context.CurrentState.Locale += [ordered]@{
+        $TaskUpdate.CandidateState.Locale += [ordered]@{
           Locale = 'en-US'
           Key    = 'ReleaseNotes'
           Value  = $EnNodes | Get-TextContent | Format-Text
@@ -71,14 +71,14 @@ if ($TaskUpdate.NeedsMetadata) {
     }
 
     # ReleaseNotesUrl (zh-CN)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
       Key    = 'ReleaseNotesUrl'
       Value  = $Object1.html_url
     }
 
     # ReleaseNotesUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = $Object1.html_url
@@ -87,4 +87,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

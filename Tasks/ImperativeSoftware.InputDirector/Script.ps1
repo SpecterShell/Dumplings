@@ -15,10 +15,10 @@ $Context.CurrentState.Version = [regex]::Match($Context.CurrentState.Installer[0
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
-  $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Context.CurrentState.Installer[0].InstallerUrl
+  $Context.InstallerFiles[$TaskUpdate.CandidateState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $TaskUpdate.CandidateState.Installer[0].InstallerUrl
   $ZipFile = [System.IO.Compression.ZipFile]::OpenRead($InstallerFile)
   # NestedInstallerFiles
-  $Context.CurrentState.Installer[0]['NestedInstallerFiles'] = @(
+  $TaskUpdate.CandidateState.Installer[0]['NestedInstallerFiles'] = @(
     [ordered]@{
       RelativeFilePath = $ZipFile.Entries.Where({ $_.FullName.EndsWith('.exe') }, 'First')[0].FullName.Replace('/', '\')
     }
@@ -28,10 +28,10 @@ if ($TaskUpdate.NeedsMetadata) {
   try {
     $Object2 = Invoke-WebRequest -Uri 'https://inputdirector.com/latestnews.html' | ConvertFrom-Html
 
-    $ReleaseNotesNode = $Object2.SelectSingleNode("//node()[contains(text(), 'Input Director v$($Context.CurrentState.Version)')]")
+    $ReleaseNotesNode = $Object2.SelectSingleNode("//node()[contains(text(), 'Input Director v$($TaskUpdate.CandidateState.Version)')]")
     if ($ReleaseNotesNode) {
       # ReleaseTime
-      $Context.CurrentState.ReleaseTime = [datetime]::ParseExact(
+      $TaskUpdate.CandidateState.ReleaseTime = [datetime]::ParseExact(
         [regex]::Match($ReleaseNotesNode.SelectSingleNode('./preceding::h3').InnerText, '(\d{1,2}[a-zA-Z]+\W+[a-zA-Z]+\W+20\d{2})').Groups[1].Value,
         [string[]]@(
           "d'st' MMMM yyyy",
@@ -45,16 +45,16 @@ if ($TaskUpdate.NeedsMetadata) {
 
       # ReleaseNotes (en-US)
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesNode; $Node -and $Node.Name -ne 'h3'; $Node = $Node.NextSibling) { $Node }
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

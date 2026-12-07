@@ -10,4 +10,4 @@ $VersionMatches = [regex]::Match($Context.CurrentState.Installer[0].InstallerUrl
 $Context.CurrentState.Version = "$($VersionMatches.Groups[1].Value).$($VersionMatches.Groups[2].Value)"
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

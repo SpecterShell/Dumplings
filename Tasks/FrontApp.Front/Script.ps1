@@ -17,9 +17,9 @@ if ($TaskUpdate.NeedsMetadata) {
   # The release date is quite lagging behind, so we don't use it.
   # try {
   #   # ReleaseTime
-  #   $Context.CurrentState.ReleaseTime = $Object1.releaseDate | Get-Date -AsUTC
+  #   $TaskUpdate.CandidateState.ReleaseTime = $Object1.releaseDate | Get-Date -AsUTC
   # } catch {
   #   Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   # }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

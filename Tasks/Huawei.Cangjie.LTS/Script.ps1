@@ -17,21 +17,21 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = [regex]::Match($Global:DumplingsStorage.CangjieSTSPage.SelectSingleNode('//div[@class="subpage-content-time"]').InnerText, '(20\d{2}/\d{1,2}/\d{1,2})').Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
+    $TaskUpdate.CandidateState.ReleaseTime = [regex]::Match($Global:DumplingsStorage.CangjieSTSPage.SelectSingleNode('//div[@class="subpage-content-time"]').InnerText, '(20\d{2}/\d{1,2}/\d{1,2})').Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 
   try {
     # ReleaseNotesUrl (zh-CN)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
       Key    = 'ReleaseNotesUrl'
       Value  = $null
     }
 
     # ReleaseNotesUrl (zh-CN)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
       Key    = 'ReleaseNotesUrl'
       Value  = $ReleaseNotesUrl = Join-Uri $Prefix $Object1.SelectSingleNode('//a[contains(., "版本说明")]').Attributes['href'].Value
@@ -40,7 +40,7 @@ if ($TaskUpdate.NeedsMetadata) {
     $Object4 = Invoke-WebRequest -Uri ('https://docs.cangjie-lang.cn/docs' + [System.Web.HttpUtility]::ParseQueryString(([uri]$ReleaseNotesUrl).Query)['url']) | ConvertFrom-Html
 
     # ReleaseNotes (zh-CN)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
       Key    = 'ReleaseNotes'
       Value  = $Object4.SelectSingleNode('//main') | Get-TextContent | Format-Text
@@ -49,4 +49,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

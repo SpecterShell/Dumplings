@@ -18,7 +18,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = [datetime]::ParseExact([regex]::Match($InstallerName, 'gnupg-w32-[\d\.]+_(\d+)\.exe').Groups[1].Value, 'yyyyMMdd', $null).ToString('yyyy-MM-dd')
+    $TaskUpdate.CandidateState.ReleaseTime = [datetime]::ParseExact([regex]::Match($InstallerName, 'gnupg-w32-[\d\.]+_(\d+)\.exe').Groups[1].Value, 'yyyyMMdd', $null).ToString('yyyy-MM-dd')
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
@@ -28,9 +28,9 @@ if ($TaskUpdate.NeedsMetadata) {
 
     while (-not $Object2.EndOfStream) {
       $String = $Object2.ReadLine()
-      if ($String.Contains("Changes also found in $($Context.CurrentState.Version)")) {
+      if ($String.Contains("Changes also found in $($TaskUpdate.CandidateState.Version)")) {
         break
-      } elseif ($String.Contains("Noteworthy changes in version $($Context.CurrentState.Version)")) {
+      } elseif ($String.Contains("Noteworthy changes in version $($TaskUpdate.CandidateState.Version)")) {
         $Object2.ReadLine() | Out-Null
         break
       }
@@ -46,16 +46,16 @@ if ($TaskUpdate.NeedsMetadata) {
         }
       }
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesObjects | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

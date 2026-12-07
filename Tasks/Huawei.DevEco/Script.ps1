@@ -23,9 +23,9 @@ $Context.CurrentState.Installer += [ordered]@{
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   # RealVersion
-  $Object2 = Get-TempFile -Uri $Context.CurrentState.Installer[0].InstallerUrl | Expand-TempArchive -CollisionAction Rename |
-    Join-Path -ChildPath $Context.CurrentState.Installer[0].NestedInstallerFiles[0].RelativeFilePath |
+  $Object2 = Get-TempFile -Uri $TaskUpdate.CandidateState.Installer[0].InstallerUrl | Expand-TempArchive -CollisionAction Rename |
+    Join-Path -ChildPath $TaskUpdate.CandidateState.Installer[0].NestedInstallerFiles[0].RelativeFilePath |
     ForEach-Object -Process { 7z.exe e -y -so $_ 'product-info.json' } | ConvertFrom-Json
-  $Context.CurrentState.RealVersion = $Object2.buildNumber
+  $TaskUpdate.CandidateState.RealVersion = $Object2.buildNumber
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

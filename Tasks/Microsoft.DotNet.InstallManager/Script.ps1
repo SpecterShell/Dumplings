@@ -34,21 +34,21 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object4.datePublished | Get-Date | ConvertTo-UtcDateTime -Id 'UTC'
+    $TaskUpdate.CandidateState.ReleaseTime = $Object4.datePublished | Get-Date | ConvertTo-UtcDateTime -Id 'UTC'
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 
   try {
     # ReleaseNotesUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = $null
     }
 
     # ReleaseNotesUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = $ReleaseNotesUrl = $Object2.Where({ $_.name -eq 'RELEASE_NOTES.md' }, 'First')[0].url
@@ -59,14 +59,14 @@ if ($TaskUpdate.NeedsMetadata) {
     if ($ReleaseNotesTitleNode) {
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and $Node.Name -ne 'h2'; $Node = $Node.NextSibling) { $Node }
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
       }
     } else {
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesObject | Get-TextContent | Format-Text
@@ -76,4 +76,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

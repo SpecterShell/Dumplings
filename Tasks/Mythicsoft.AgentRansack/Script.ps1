@@ -41,30 +41,30 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
-  $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Context.CurrentState.Installer[0].InstallerUrl
+  $Context.InstallerFiles[$TaskUpdate.CandidateState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $TaskUpdate.CandidateState.Installer[0].InstallerUrl
   $InstallerFileExtracted = New-TempFolder
-  7z.exe e -aoa -ba -bd -y -o"${InstallerFileExtracted}" $InstallerFile $Context.CurrentState.Installer[0].NestedInstallerFiles[0].RelativeFilePath | Out-Host
-  $InstallerFile2 = Join-Path $InstallerFileExtracted $Context.CurrentState.Installer[0].NestedInstallerFiles[0].RelativeFilePath
+  7z.exe e -aoa -ba -bd -y -o"${InstallerFileExtracted}" $InstallerFile $TaskUpdate.CandidateState.Installer[0].NestedInstallerFiles[0].RelativeFilePath | Out-Host
+  $InstallerFile2 = Join-Path $InstallerFileExtracted $TaskUpdate.CandidateState.Installer[0].NestedInstallerFiles[0].RelativeFilePath
   # RealVersion
-  $Context.CurrentState.RealVersion = $InstallerFile2 | Read-ProductVersionFromMsi
+  $TaskUpdate.CandidateState.RealVersion = $InstallerFile2 | Read-ProductVersionFromMsi
   Remove-Item -Path $InstallerFileExtracted -Recurse -Force -ErrorAction 'Continue' -ProgressAction 'SilentlyContinue'
 
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Global:DumplingsStorage.AgentRansack[$Context.CurrentState.Version].ReleaseTime | Get-Date -AsUTC
+    $TaskUpdate.CandidateState.ReleaseTime = $Global:DumplingsStorage.AgentRansack[$TaskUpdate.CandidateState.Version].ReleaseTime | Get-Date -AsUTC
 
-    if ($Global:DumplingsStorage.Contains('AgentRansack') -and $Global:DumplingsStorage.AgentRansack.Contains($Context.CurrentState.Version)) {
+    if ($Global:DumplingsStorage.Contains('AgentRansack') -and $Global:DumplingsStorage.AgentRansack.Contains($TaskUpdate.CandidateState.Version)) {
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.AgentRansack[$Context.CurrentState.Version].ReleaseNotes
+        Value  = $Global:DumplingsStorage.AgentRansack[$TaskUpdate.CandidateState.Version].ReleaseNotes
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

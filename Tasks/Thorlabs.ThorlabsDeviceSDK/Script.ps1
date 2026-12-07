@@ -12,15 +12,15 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
-  foreach ($Installer in $Context.CurrentState.Installer) {
+  foreach ($Installer in $TaskUpdate.CandidateState.Installer) {
     $Context.InstallerFiles[$Installer.InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Installer.InstallerUrl
     $InstallerFileExtracted = New-TempFolder
     7z.exe e -aoa -ba -bd -y -o"${InstallerFileExtracted}" $InstallerFile 'SC30_Software_Package\Components\TL_DeviceSDK\TL_DeviceSDK_Setup.exe' | Out-Host
     $InstallerFile2 = Join-Path $InstallerFileExtracted 'TL_DeviceSDK_Setup.exe'
     $InstallerInfo = Get-InstallShieldMsiInfo -Path $InstallerFile2 -Name 'TL_DeviceSDK.msi'
     # RealVersion
-    $Context.CurrentState.RealVersion = $InstallerInfo.DisplayVersion
+    $TaskUpdate.CandidateState.RealVersion = $InstallerInfo.DisplayVersion
     Remove-Item -Path $InstallerFileExtracted -Recurse -Force -ErrorAction 'Continue' -ProgressAction 'SilentlyContinue'
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

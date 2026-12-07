@@ -18,22 +18,22 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     $Object2 = Invoke-WebRequest -Uri 'https://www.revouninstaller.com/version-history/' | ConvertFrom-Html
-    $ReleaseNotesObject = $Object2.SelectSingleNode("//article[@class='version' and contains(./h4, '$($Context.CurrentState.RealVersion)')]")
+    $ReleaseNotesObject = $Object2.SelectSingleNode("//article[@class='version' and contains(./h4, '$($TaskUpdate.CandidateState.RealVersion)')]")
     if ($ReleaseNotesObject) {
       # ReleaseTime
-      $Context.CurrentState.ReleaseTime = $ReleaseNotesObject.SelectSingleNode('.//time').Attributes['datetime'].Value | Get-Date -Format 'yyyy-MM-dd'
+      $TaskUpdate.CandidateState.ReleaseTime = $ReleaseNotesObject.SelectSingleNode('.//time').Attributes['datetime'].Value | Get-Date -Format 'yyyy-MM-dd'
 
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesObject.SelectNodes('.//ul[@class="dlist"]') | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

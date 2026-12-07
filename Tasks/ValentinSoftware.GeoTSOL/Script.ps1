@@ -51,14 +51,15 @@ switch -Regex (Get-DumplingsTaskStatus -Context $Context) {
     Send-DumplingsTaskMessage -Context $Context -FollowLog
   }
   'Updated' {
+    $SubmissionOptions = [ordered]@{}
     if ($Context.CurrentState.Version.Split('.')[0] -ne $Context.Config.WinGetIdentifier.Split('.')[-1]) {
-      $Context.Config.WinGetNewPackageIdentifier = $Context.Config.WinGetIdentifier -replace '20\d{2}', $Context.CurrentState.Version.Split('.')[0]
+      $SubmissionOptions['WinGetNewPackageIdentifier'] = $Context.Config.WinGetIdentifier -replace '20\d{2}', $Context.CurrentState.Version.Split('.')[0]
       $Context.CurrentState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'PackageName'
         Value  = { $_ -replace '20\d{2}', $Context.CurrentState.Version.Split('.')[0] }
       }
     }
-    Submit-DumplingsTaskManifest -Context $Context
+    Submit-DumplingsTaskManifest -Context $Context -SubmissionOptions $SubmissionOptions
   }
 }

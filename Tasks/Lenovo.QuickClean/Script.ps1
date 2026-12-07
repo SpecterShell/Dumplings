@@ -20,14 +20,14 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object3.Date.Unix | ConvertFrom-UnixTimeMilliseconds
+    $TaskUpdate.CandidateState.ReleaseTime = $Object3.Date.Unix | ConvertFrom-UnixTimeMilliseconds
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 
   try {
     # ReleaseNotesUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = $null
@@ -36,7 +36,7 @@ if ($TaskUpdate.NeedsMetadata) {
     $Object4 = $Object2.driver.body.DriverDetails.Files.Where({ $_.URL.EndsWith('.txt') })[0]
 
     # ReleaseNotesUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = $ReleaseNotesUrl = $Object4.URL
@@ -60,16 +60,16 @@ if ($TaskUpdate.NeedsMetadata) {
         }
       }
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesObjects | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

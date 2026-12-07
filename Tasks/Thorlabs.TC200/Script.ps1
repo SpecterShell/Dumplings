@@ -14,13 +14,13 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # LicenseUrl (en-US)
-    # $Context.CurrentState.Locale += [ordered]@{
+    # $TaskUpdate.CandidateState.Locale += [ordered]@{
     #   Locale = 'en-US'
     #   Key    = 'LicenseUrl'
-    #   Value  = "https://www.thorlabs.com/software/TC200/Software/License_$($Context.CurrentState.Version).zip"
+    #   Value  = "https://www.thorlabs.com/software/TC200/Software/License_$($TaskUpdate.CandidateState.Version).zip"
     # }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

@@ -31,7 +31,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object1.published_at.ToUniversalTime()
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.published_at.ToUniversalTime()
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
@@ -39,16 +39,16 @@ if ($TaskUpdate.NeedsMetadata) {
   # Every release body only describes the platforms and the published files, so link to it
   # instead of publishing the same text as ReleaseNotes for each version.
   # ReleaseNotesUrl (en-US)
-  $Context.CurrentState.Locale += [ordered]@{
+  $TaskUpdate.CandidateState.Locale += [ordered]@{
     Locale = 'en-US'
     Key    = 'ReleaseNotesUrl'
     Value  = [string]$Object1.html_url
   }
   # ReleaseNotesUrl (zh-CN)
-  $Context.CurrentState.Locale += [ordered]@{
+  $TaskUpdate.CandidateState.Locale += [ordered]@{
     Locale = 'zh-CN'
     Key    = 'ReleaseNotesUrl'
     Value  = [string]$Object1.html_url
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

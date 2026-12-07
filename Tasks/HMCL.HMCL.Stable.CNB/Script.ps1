@@ -14,26 +14,26 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object1.published_at.ToUniversalTime()
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.published_at.ToUniversalTime()
 
     # ReleaseNotesUrl (zh-CN)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
       Key    = 'ReleaseNotesUrl'
-      Value  = "https://docs.hmcl.net/changelog/stable.html#HMCL-$($Context.CurrentState.Version)"
+      Value  = "https://docs.hmcl.net/changelog/stable.html#HMCL-$($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 
   try {
-    $Object2 = Invoke-RestMethod -Uri "https://raw.githubusercontent.com/HMCL-dev/HMCL-docs/HEAD/_changelogs/stable/$($Context.CurrentState.Version.Split('.')[0..1] -join '.')/$($Context.CurrentState.Version).md" | Convert-MarkdownToHtml
+    $Object2 = Invoke-RestMethod -Uri "https://raw.githubusercontent.com/HMCL-dev/HMCL-docs/HEAD/_changelogs/stable/$($TaskUpdate.CandidateState.Version.Split('.')[0..1] -join '.')/$($TaskUpdate.CandidateState.Version).md" | Convert-MarkdownToHtml
 
     # Remove the "详细版本介绍" link
     $Object2.SelectNodes('//a[contains(text(), "详细版本介绍")]').ForEach({ $_.Remove() })
 
     # ReleaseNotes (zh-CN)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
       Key    = 'ReleaseNotes'
       Value  = $Object2 | Get-TextContent | Format-Text
@@ -42,4 +42,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

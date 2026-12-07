@@ -20,12 +20,12 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object1.data.UpdatedAt.ToUniversalTime()
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.data.UpdatedAt.ToUniversalTime()
 
     $Object2 = $Object1.data.release_note | ConvertFrom-Json
 
     # ReleaseNotes (en-US)
-    $Context.CurrentState.Locale += @{
+    $TaskUpdate.CandidateState.Locale += @{
       Locale = 'en-US'
       Key    = 'ReleaseNotes'
       Value  = $Object2.updateContent | Format-Text
@@ -34,4 +34,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

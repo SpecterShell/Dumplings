@@ -104,11 +104,10 @@ switch -Regex ($CustomSingleUpdate.StatusFlags -join '|') {
   # Case 5: The Last Modified and the SHA256 have changed, but the version is not
   Default {
     Write-DumplingsTaskLog -Context $Context -Level Info -Message 'The Last Modified and the SHA256 have changed, but the version is not'
-    $Context.Config.IgnorePRCheck = $true
     Show-DumplingsTaskState -Context $Context
     Write-DumplingsTaskState -Context $Context
     $Context.CurrentState.Installer | ForEach-Object -Process { $_.InstallerUrl += "?t=$(Get-Date -Format 'yyyyMMdd')" }
     Send-DumplingsTaskMessage -Context $Context -FollowLog
-    Submit-DumplingsTaskManifest -Context $Context
+    Submit-DumplingsTaskManifest -Context $Context -SubmissionOptions @{ IgnorePRCheck = $true }
   }
 }

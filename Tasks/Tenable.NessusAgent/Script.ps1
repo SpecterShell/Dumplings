@@ -28,27 +28,27 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
-  $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Context.CurrentState.Installer[0].InstallerUrl
+  $Context.InstallerFiles[$TaskUpdate.CandidateState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $TaskUpdate.CandidateState.Installer[0].InstallerUrl
   # RealVersion
-  $Context.CurrentState.RealVersion = $InstallerFile | Read-ProductVersionFromMsi
+  $TaskUpdate.CandidateState.RealVersion = $InstallerFile | Read-ProductVersionFromMsi
 
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object4.product_release_date.ToUniversalTime()
+    $TaskUpdate.CandidateState.ReleaseTime = $Object4.product_release_date.ToUniversalTime()
 
     # ReleaseNotesUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = 'https://docs.tenable.com/release-notes/Content/agent/agent.htm'
     }
 
-    $ReleaseNotesUrl = "https://docs.tenable.com/release-notes/Content/agent/$($Context.CurrentState.ReleaseTime.Year).htm"
+    $ReleaseNotesUrl = "https://docs.tenable.com/release-notes/Content/agent/$($TaskUpdate.CandidateState.ReleaseTime.Year).htm"
     $Object5 = Invoke-WebRequest -Uri $ReleaseNotesUrl | ConvertFrom-Html
-    $ReleaseNotesTitleNode = $Object5.SelectSingleNode("//h2[contains(., 'Tenable Agent $($Context.CurrentState.Version)')]")
+    $ReleaseNotesTitleNode = $Object5.SelectSingleNode("//h2[contains(., 'Tenable Agent $($TaskUpdate.CandidateState.Version)')]")
     if ($ReleaseNotesTitleNode) {
       # ReleaseNotesUrl (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotesUrl'
         Value  = $ReleaseNotesUrl
@@ -56,16 +56,16 @@ if ($TaskUpdate.NeedsMetadata) {
 
       # ReleaseNotes (en-US)
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and $Node.Name -ne 'h2'; $Node = $Node.NextSibling) { $Node }
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

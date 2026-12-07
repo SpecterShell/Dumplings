@@ -108,7 +108,7 @@ switch -Regex ($FanoutUpdate.StatusFlags -join '|') {
         $Context.CurrentState.Installer = @()
 
         if ($Locale -eq 'multi') {
-          $Context.Config.WinGetIdentifier = "${WinGetIdentifierPrefix}.MSIX"
+          $TargetIdentifier = "${WinGetIdentifierPrefix}.MSIX"
 
           foreach ($Arch in @('x86', 'x64')) {
             # Installer
@@ -120,9 +120,9 @@ switch -Regex ($FanoutUpdate.StatusFlags -join '|') {
           }
         } else {
           if ($Locale -eq 'en-US') {
-            $Context.Config.WinGetIdentifier = $WinGetIdentifierPrefix
+            $TargetIdentifier = $WinGetIdentifierPrefix
           } else {
-            $Context.Config.WinGetIdentifier = "${WinGetIdentifierPrefix}.${Locale}"
+            $TargetIdentifier = "${WinGetIdentifierPrefix}.${Locale}"
           }
 
           foreach ($Arch in @('x86', 'x64')) {
@@ -143,7 +143,7 @@ switch -Regex ($FanoutUpdate.StatusFlags -join '|') {
         }
 
         try {
-          Submit-DumplingsTaskManifest -Context $Context
+          Submit-DumplingsTaskManifest -Context $Context -SubmissionOptions @{ WinGetIdentifier = $TargetIdentifier }
         } catch {
           Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
         }

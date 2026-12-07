@@ -24,7 +24,7 @@ if ($TaskUpdate.NeedsMetadata) {
       $ReleaseNotes = $ReleaseNotes.AppendLine('功能修复：')
       $ReleaseNotes = $ReleaseNotes.AppendLine(($Object1.bugfixs.'en-US' | ConvertTo-UnorderedList))
     }
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotes'
       Value  = $ReleaseNotes.ToString() | Format-Text
@@ -44,7 +44,7 @@ if ($TaskUpdate.NeedsMetadata) {
       $ReleaseNotesCN = $ReleaseNotesCN.AppendLine('功能修复：')
       $ReleaseNotesCN = $ReleaseNotesCN.AppendLine(($Object1.bugfixs.'zh-CN' | ConvertTo-UnorderedList))
     }
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
       Key    = 'ReleaseNotes'
       Value  = $ReleaseNotesCN.ToString() | Format-Text
@@ -53,4 +53,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

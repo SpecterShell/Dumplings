@@ -18,22 +18,22 @@ if ($TaskUpdate.NeedsMetadata) {
   try {
     $Object2 = Invoke-WebRequest -Uri 'https://www.silhouetteamerica.com/software/release-notes/id/3' -UserAgent $DumplingsBrowserUserAgent | ConvertFrom-Html
 
-    $ReleaseNotesNode = $Object2.SelectSingleNode("//div[@id='$($Context.CurrentState.RealVersion)']")
+    $ReleaseNotesNode = $Object2.SelectSingleNode("//div[@id='$($TaskUpdate.CandidateState.RealVersion)']")
     if ($ReleaseNotesNode) {
       # ReleaseTime
-      $Context.CurrentState.ReleaseTime = [regex]::Match($ReleaseNotesNode.SelectSingleNode('./div[@class="left-section"]').InnerText, '(\d{1,2}\W+[a-zA-Z]+\W+20\d{2})').Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
+      $TaskUpdate.CandidateState.ReleaseTime = [regex]::Match($ReleaseNotesNode.SelectSingleNode('./div[@class="left-section"]').InnerText, '(\d{1,2}\W+[a-zA-Z]+\W+20\d{2})').Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
 
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesNode.SelectSingleNode('./div[@class="right-section"]') | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

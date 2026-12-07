@@ -16,10 +16,10 @@ if ($TaskUpdate.NeedsMetadata) {
   try {
     $Object2 = Invoke-WebRequest -Uri 'https://www.drumlinsecurity.com/releasenotes.php' | ConvertFrom-Html
 
-    $ReleaseNotesTitleNode = $Object2.SelectSingleNode("//h4[contains(text(), 'Drumlin Publisher') and (contains(text(), '$($Context.CurrentState.Version)') or contains(text(), '$('{0}.{1}.{2}{3}' -f $Context.CurrentState.Version.Split('.'))'))]")
+    $ReleaseNotesTitleNode = $Object2.SelectSingleNode("//h4[contains(text(), 'Drumlin Publisher') and (contains(text(), '$($TaskUpdate.CandidateState.Version)') or contains(text(), '$('{0}.{1}.{2}{3}' -f $TaskUpdate.CandidateState.Version.Split('.'))'))]")
     if ($ReleaseNotesTitleNode) {
       # ReleaseTime
-      $Context.CurrentState.ReleaseTime = [datetime]::ParseExact(
+      $TaskUpdate.CandidateState.ReleaseTime = [datetime]::ParseExact(
         [regex]::Matches($ReleaseNotesTitleNode.InnerText, '([a-zA-Z]+\W+\d{1,2}[a-zA-Z]+\W+20\d{2})')[-1].Groups[1].Value,
         [string[]]@(
           "MMMM d'st' yyyy", "MMM d'st' yyyy",
@@ -33,16 +33,16 @@ if ($TaskUpdate.NeedsMetadata) {
 
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and $Node.Name -ne 'h4'; $Node = $Node.NextSibling) { $Node }
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

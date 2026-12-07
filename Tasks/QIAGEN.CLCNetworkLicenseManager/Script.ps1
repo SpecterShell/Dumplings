@@ -16,27 +16,27 @@ if ($TaskUpdate.NeedsMetadata) {
   try {
     $Object2 = Invoke-WebRequest -Uri 'https://digitalinsights.qiagen.com/products/clc-network-license-manager/latest-improvements/' | ConvertFrom-Html
 
-    $ReleaseNotesTitleNode = $Object2.SelectSingleNode("//h1[contains(text(), '$($Context.CurrentState.Version)')]")
+    $ReleaseNotesTitleNode = $Object2.SelectSingleNode("//h1[contains(text(), '$($TaskUpdate.CandidateState.Version)')]")
     if ($ReleaseNotesTitleNode) {
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and $Node.Name -ne 'h1'; $Node = $Node.NextSibling) {
         if ($Node.InnerText -match 'Release date: (20\d{2}-?\d{1,2}-?\d{1,2})') {
           # ReleaseTime
-          $Context.CurrentState.ReleaseTime = [datetime]::ParseExact($Matches[1], [string[]]@('yyyy-MM-dd', 'yyyyMMdd'), $null)
+          $TaskUpdate.CandidateState.ReleaseTime = [datetime]::ParseExact($Matches[1], [string[]]@('yyyy-MM-dd', 'yyyyMMdd'), $null)
         } else {
           $Node
         }
       }
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

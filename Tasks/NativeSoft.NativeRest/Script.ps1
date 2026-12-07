@@ -23,19 +23,19 @@ if ($TaskUpdate.NeedsMetadata) {
     $Object2 = Invoke-WebRequest -Uri 'https://nativesoft.com/changelog' | ConvertFrom-Html
 
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = [regex]::Match(
-      $Object2.SelectSingleNode("//h2[@id='release$($Context.CurrentState.Version.Replace('.', ''))header']").InnerText,
+    $TaskUpdate.CandidateState.ReleaseTime = [regex]::Match(
+      $Object2.SelectSingleNode("//h2[@id='release$($TaskUpdate.CandidateState.Version.Replace('.', ''))header']").InnerText,
       '([a-zA-Z]+\W+\d{1,2}\W+\d{4})'
     ).Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
 
     # ReleaseNotes (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotes'
-      Value  = $Object2.SelectSingleNode("//*[@id='release$($Context.CurrentState.Version.Replace('.', ''))features']") | Get-TextContent | Format-Text
+      Value  = $Object2.SelectSingleNode("//*[@id='release$($TaskUpdate.CandidateState.Version.Replace('.', ''))features']") | Get-TextContent | Format-Text
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

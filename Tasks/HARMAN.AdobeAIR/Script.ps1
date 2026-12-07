@@ -19,23 +19,23 @@ $Context.CurrentState.Installer += [ordered]@{
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
-    $Object3 = (Invoke-RestMethod -Uri 'https://airsdk.wxlift.com/api/versions/release-notes').Where({ $_.versionName -eq $Context.CurrentState.Version })
+    $Object3 = (Invoke-RestMethod -Uri 'https://airsdk.wxlift.com/api/versions/release-notes').Where({ $_.versionName -eq $TaskUpdate.CandidateState.Version })
 
     if ($Object3) {
       # ReleaseTime
-      $Context.CurrentState.ReleaseTime = $Object3[0].releasedDate | ConvertFrom-UnixTimeMilliseconds
+      $TaskUpdate.CandidateState.ReleaseTime = $Object3[0].releasedDate | ConvertFrom-UnixTimeMilliseconds
 
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $Object3[0].releaseNotes | ForEach-Object -Process { "$($_.title): $($_.description)" } | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

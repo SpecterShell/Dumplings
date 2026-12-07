@@ -23,14 +23,14 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object1.buildDate.ToUniversalTime()
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.buildDate.ToUniversalTime()
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 
   try {
     $Object2 = Invoke-RestMethod -Uri 'https://claude.com/docs/claude-science/changelog.md' | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis'
-    $ReleaseNotesTitleNode = $Object2.SelectNodes('//p/strong') | Where-Object -FilterScript { $_.InnerText.Trim() -eq $Context.CurrentState.Version } | Select-Object -First 1
+    $ReleaseNotesTitleNode = $Object2.SelectNodes('//p/strong') | Where-Object -FilterScript { $_.InnerText.Trim() -eq $TaskUpdate.CandidateState.Version } | Select-Object -First 1
     if ($ReleaseNotesTitleNode) {
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.ParentNode.NextSibling; $Node; $Node = $Node.NextSibling) {
         if ($Node.Name -eq 'p' -and $Node.SelectSingleNode('./strong') -and $Node.SelectSingleNode('./strong').InnerText -match '^\d+\.\d+\.\d+$') { break }
@@ -39,16 +39,16 @@ if ($TaskUpdate.NeedsMetadata) {
       }
 
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

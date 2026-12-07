@@ -29,41 +29,41 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
-  $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Context.CurrentState.Installer[0].InstallerUrl
+  $Context.InstallerFiles[$TaskUpdate.CandidateState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $TaskUpdate.CandidateState.Installer[0].InstallerUrl
   # RealVersion
-  $Context.CurrentState.RealVersion = $InstallerFile | Read-ProductVersionFromExe
+  $TaskUpdate.CandidateState.RealVersion = $InstallerFile | Read-ProductVersionFromExe
 
   try {
     if ([ChunkVersion]$Version1 -lt [ChunkVersion]$Version2) {
       # ReleaseNotes (zh-CN)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
         Value  = $Object2.Desp.Replace("`r`r", "`r") | Split-LineEndings | Select-Object -Skip 1 | Format-Text
       }
     } else {
       # ReleaseTime
-      $Context.CurrentState.ReleaseTime = [regex]::Match(
+      $TaskUpdate.CandidateState.ReleaseTime = [regex]::Match(
         $Object1.SelectSingleNode('//*[@id="banner_box_pinyin"]/div[2]/div[2]/p[2]').InnerText,
         '(\d{4}\.\d{1,2}\.\d{1,2})'
       ).Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
 
       $Object3 = Invoke-RestMethod -Uri 'https://qq.pinyin.cn/js/history_info_pc.js' | Get-EmbeddedJson -StartsFrom 'var pcinfo = ' | ConvertFrom-Json
 
-      $ReleaseNotesObject = $Object3.vHistory.Where({ $_.version.Contains($Context.CurrentState.Version) }, 'First')
+      $ReleaseNotesObject = $Object3.vHistory.Where({ $_.version.Contains($TaskUpdate.CandidateState.Version) }, 'First')
       if ($ReleaseNotesObject) {
         # ReleaseNotes (zh-CN)
-        $Context.CurrentState.Locale += [ordered]@{
+        $TaskUpdate.CandidateState.Locale += [ordered]@{
           Locale = 'zh-CN'
           Key    = 'ReleaseNotes'
           Value  = $ReleaseNotesObject[0].version_features | Format-Text
         }
       } else {
-        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($Context.CurrentState.Version)"
+        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
       }
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

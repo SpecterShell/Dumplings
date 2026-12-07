@@ -27,20 +27,20 @@ if ($TaskUpdate.NeedsMetadata) {
     $Object5 = $Object4 | Get-EmbeddedJson -StartsFrom 'window.__PRELOADED_STATE__ = ' | ConvertFrom-Json
     $Object6 = $Object5.caasData.response.caasContent | ConvertFrom-Html
 
-    $ReleaseNotesTitleNode = $Object6.SelectSingleNode("//p[contains(text(), '$($Context.CurrentState.Version)') or contains(span, '$($Context.CurrentState.Version)') or contains(strong, '$($Context.CurrentState.Version)')]")
+    $ReleaseNotesTitleNode = $Object6.SelectSingleNode("//p[contains(text(), '$($TaskUpdate.CandidateState.Version)') or contains(span, '$($TaskUpdate.CandidateState.Version)') or contains(strong, '$($TaskUpdate.CandidateState.Version)')]")
     if ($ReleaseNotesTitleNode) {
       # ReleaseNotes (en-US)
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode; $Node -and $Node.Name -ne 'hr'; $Node = $Node.NextSibling) { $Node }
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

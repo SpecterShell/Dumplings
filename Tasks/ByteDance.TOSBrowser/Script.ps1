@@ -29,7 +29,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object1.data.manifest.win32.extra.uploadDate | ConvertFrom-UnixTimeMilliseconds
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.data.manifest.win32.extra.uploadDate | ConvertFrom-UnixTimeMilliseconds
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
@@ -39,20 +39,20 @@ if ($TaskUpdate.NeedsMetadata) {
       param($Page)
 
       $null = Open-PlaywrightPage -Page $Page -Uri 'https://www.volcengine.com/docs/6349/148777'
-      Read-PlaywrightLocator -Page $Page -Selector "xpath=//table/tbody/tr[contains(./td[1], '$($Context.CurrentState.Version)')]"
+      Read-PlaywrightLocator -Page $Page -Selector "xpath=//table/tbody/tr[contains(./td[1], '$($TaskUpdate.CandidateState.Version)')]"
     } | ConvertFrom-Html
     if ($ReleaseNotesNode) {
       # ReleaseNotes (zh-CN)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesNode.SelectSingleNode('./td[4]') | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

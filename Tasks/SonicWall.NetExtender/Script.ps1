@@ -52,4 +52,4 @@ if (@(@($VersionX86MSI, $VersionX64MSI, $VersionARM64MSI, $VersionX86EXE, $Versi
 $Context.CurrentState.Version = $VersionX64MSI
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

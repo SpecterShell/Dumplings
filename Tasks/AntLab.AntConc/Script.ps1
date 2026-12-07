@@ -15,29 +15,29 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseNotesUrl
-    # $Context.CurrentState.Locale += [ordered]@{
+    # $TaskUpdate.CandidateState.Locale += [ordered]@{
     #   Key   = 'ReleaseNotesUrl'
-    #   Value = Join-Uri $Context.CurrentState.Installer[0].InstallerUrl 'version_history.pdf'
+    #   Value = Join-Uri $TaskUpdate.CandidateState.Installer[0].InstallerUrl 'version_history.pdf'
     # }
 
     # LicenseUrl
-    # $Context.CurrentState.Locale += [ordered]@{
+    # $TaskUpdate.CandidateState.Locale += [ordered]@{
     #   Key   = 'LicenseUrl'
-    #   Value = Join-Uri $Context.CurrentState.Installer[0].InstallerUrl 'license.pdf'
+    #   Value = Join-Uri $TaskUpdate.CandidateState.Installer[0].InstallerUrl 'license.pdf'
     # }
     # CopyrightUrl
-    # $Context.CurrentState.Locale += [ordered]@{
+    # $TaskUpdate.CandidateState.Locale += [ordered]@{
     #   Key   = 'CopyrightUrl'
-    #   Value = Join-Uri $Context.CurrentState.Installer[0].InstallerUrl 'license.pdf'
+    #   Value = Join-Uri $TaskUpdate.CandidateState.Installer[0].InstallerUrl 'license.pdf'
     # }
 
     # Documentations
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Key   = 'Documentations'
       Value = @(
         # [ordered]@{
         #   DocumentLabel = 'Help'
-        #   DocumentUrl   = Join-Uri $Context.CurrentState.Installer[0].InstallerUrl 'help.pdf'
+        #   DocumentUrl   = Join-Uri $TaskUpdate.CandidateState.Installer[0].InstallerUrl 'help.pdf'
         # }
         [ordered]@{
           DocumentLabel = 'Downloadable Guides'
@@ -54,13 +54,13 @@ if ($TaskUpdate.NeedsMetadata) {
       )
     }
     # Documentations (zh-CN)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
       Key    = 'Documentations'
       Value  = @(
         # [ordered]@{
         #   DocumentLabel = '帮助'
-        #   DocumentUrl   = Join-Uri $Context.CurrentState.Installer[0].InstallerUrl 'help.pdf'
+        #   DocumentUrl   = Join-Uri $TaskUpdate.CandidateState.Installer[0].InstallerUrl 'help.pdf'
         # }
         [ordered]@{
           DocumentLabel = '可下载指南'
@@ -80,4 +80,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

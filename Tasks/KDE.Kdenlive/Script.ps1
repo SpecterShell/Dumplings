@@ -14,13 +14,13 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseNotesUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = 'https://docs.kdenlive.org/more_information/whats_new.html'
     }
     # ReleaseNotesUrl (zh-CN)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
       Key    = 'ReleaseNotesUrl'
       Value  = 'https://docs.kdenlive.org/zh_CN/more_information/whats_new.html'
@@ -28,27 +28,27 @@ if ($TaskUpdate.NeedsMetadata) {
 
     $Object2 = Invoke-WebRequest -Uri 'https://docs.kdenlive.org/en/more_information/whats_new.html' | ConvertFrom-Html
 
-    $ReleaseNotesNode = $Object2.SelectSingleNode("//div[@class='versionadded' and contains(./p, '$($Context.CurrentState.Version -replace '(\.0)+$')')]")
+    $ReleaseNotesNode = $Object2.SelectSingleNode("//div[@class='versionadded' and contains(./p, '$($TaskUpdate.CandidateState.Version -replace '(\.0)+$')')]")
     if ($ReleaseNotesNode) {
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesNode.SelectNodes('./p[1]/following-sibling::node()') | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 
   try {
-    $Object3 = (Invoke-RestMethod -Uri 'https://kdenlive.org/news/index.xml').Where({ $_.link.Contains($Context.CurrentState.Version) }, 'First')
+    $Object3 = (Invoke-RestMethod -Uri 'https://kdenlive.org/news/index.xml').Where({ $_.link.Contains($TaskUpdate.CandidateState.Version) }, 'First')
 
     if ($Object3) {
       # ReleaseNotesUrl (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotesUrl'
         Value  = $ReleaseNotesUrl = $Object3[0].link
@@ -57,20 +57,20 @@ if ($TaskUpdate.NeedsMetadata) {
       $Object3 = Invoke-WebRequest -Uri $ReleaseNotesUrl | ConvertFrom-Html
       $ReleaseNotesNodes = for ($Node = $Object3.SelectSingleNode('//article/div[@class="content-width"]').ChildNodes[0]; $Node -and -not ($Node.Attributes.Contains('id') -and $Node.Attributes['id'].Value -eq 'comments'); $Node = $Node.NextSibling) { $Node }
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotesUrl and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotesUrl and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 
   try {
-    foreach ($Installer in $Context.CurrentState.Installer) {
+    foreach ($Installer in $TaskUpdate.CandidateState.Installer) {
       # InstallerSha256
       $Installer['InstallerSha256'] = (Invoke-RestMethod -Uri "$($Installer.InstallerUrl).sha256").Split()[0].ToUpper()
     }
@@ -78,4 +78,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

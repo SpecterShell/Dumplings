@@ -14,10 +14,10 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object1.data.assets.Where({ $_.packageType -eq 'nsis' }, 'First')[0].createTime.ToUniversalTime()
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.data.assets.Where({ $_.packageType -eq 'nsis' }, 'First')[0].createTime.ToUniversalTime()
 
     # ReleaseNotes (zh-CN)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
       Key    = 'ReleaseNotes'
       Value  = $Object1.data.releaseNotes | Format-Text
@@ -26,4 +26,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

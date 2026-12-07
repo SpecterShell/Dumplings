@@ -28,14 +28,14 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object1.dateTime | Get-Date -AsUTC
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.dateTime | Get-Date -AsUTC
 
     # # PackageName
-    # $Context.CurrentState.Locale += [ordered]@{
+    # $TaskUpdate.CandidateState.Locale += [ordered]@{
     #   Key   = 'PackageUrl'
     #   Value = "https://www.dell.com/support/home/drivers/DriversDetails?driverId=$($Object1.releaseID)"
     # }
-    # $Context.CurrentState.Locale += [ordered]@{
+    # $TaskUpdate.CandidateState.Locale += [ordered]@{
     #   Locale = 'zh-CN'
     #   Key    = 'PackageUrl'
     #   Value  = "https://www.dell.com/support/home/zh-cn/drivers/DriversDetails?driverId=$($Object1.releaseID)"
@@ -62,7 +62,7 @@ if ($TaskUpdate.NeedsMetadata) {
     $Object4 = Join-Path $InstallerX64FileExtracted 'package.xml' | Get-Item | Get-Content -Raw -Encoding unicode | ConvertFrom-Xml
 
     # ReleaseNotes (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotes'
       Value  = $Object4.SoftwareComponent.RevisionHistory.Display.'#cdata-section' | Format-Text
@@ -73,4 +73,4 @@ if ($TaskUpdate.NeedsMetadata) {
 
   Remove-Item -Path $InstallerX64FileExtracted -Recurse -Force -ErrorAction 'Continue' -ProgressAction 'SilentlyContinue'
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

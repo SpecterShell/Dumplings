@@ -24,4 +24,4 @@ if ($VersionEXE -ne $VersionMSIX) {
 $Context.CurrentState.Version = $VersionMatches.Groups[2..3].Value -join '.'
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

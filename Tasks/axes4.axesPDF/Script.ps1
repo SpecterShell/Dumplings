@@ -12,7 +12,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseNotesUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = 'https://support.axes4.com/hc/sections/7371445994770'
@@ -20,12 +20,12 @@ if ($TaskUpdate.NeedsMetadata) {
 
     $ReleaseNotesUrl = 'https://support.axes4.com/hc/en-us/sections/7371445994770-Release-Notes'
     $Object1 = Invoke-WebRequest -Uri $ReleaseNotesUrl | ConvertFrom-Html
-    $ReleaseNotesUrlNode = $Object1.SelectSingleNode("//ul[contains(@class, 'article-list')]//a[contains(., '$($Context.CurrentState.Version -replace '(\.0+)+$')')]")
+    $ReleaseNotesUrlNode = $Object1.SelectSingleNode("//ul[contains(@class, 'article-list')]//a[contains(., '$($TaskUpdate.CandidateState.Version -replace '(\.0+)+$')')]")
 
     if ($ReleaseNotesUrlNode) {
       $ReleaseNotesUrl = Join-Uri $ReleaseNotesUrl $ReleaseNotesUrlNode.Attributes['href'].Value
       # ReleaseNotesUrl (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotesUrl'
         Value  = $ReleaseNotesUrl -replace '/en-us/', '/' -replace '(?<=articles/\d+)-.+'
@@ -42,20 +42,20 @@ if ($TaskUpdate.NeedsMetadata) {
         }
       }
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotesUrl (en-US) and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotesUrl (en-US) and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 
-  $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Context.CurrentState.Installer[0].InstallerUrl
+  $Context.InstallerFiles[$TaskUpdate.CandidateState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $TaskUpdate.CandidateState.Installer[0].InstallerUrl
   # RealVersion
-  $Context.CurrentState.RealVersion = $InstallerFile | Read-ProductVersionFromExe
+  $TaskUpdate.CandidateState.RealVersion = $InstallerFile | Read-ProductVersionFromExe
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

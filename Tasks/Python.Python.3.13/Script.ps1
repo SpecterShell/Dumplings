@@ -33,10 +33,10 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseNotesUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
-      Value  = $ReleaseNotesUrl = "https://docs.python.org/release/$($Context.CurrentState.Version)/whatsnew/changelog.html"
+      Value  = $ReleaseNotesUrl = "https://docs.python.org/release/$($TaskUpdate.CandidateState.Version)/whatsnew/changelog.html"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
@@ -45,16 +45,16 @@ if ($TaskUpdate.NeedsMetadata) {
   try {
     $Object2 = Invoke-WebRequest -Uri $ReleaseNotesUrl | ConvertFrom-Html
 
-    $ReleaseNotesNode = $Object2.SelectSingleNode("//*[@id='python-$($Context.CurrentState.Version.Replace('.', '-'))-final']")
+    $ReleaseNotesNode = $Object2.SelectSingleNode("//*[@id='python-$($TaskUpdate.CandidateState.Version.Replace('.', '-'))-final']")
 
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = [regex]::Match(
+    $TaskUpdate.CandidateState.ReleaseTime = [regex]::Match(
       $ReleaseNotesNode.SelectSingleNode('./p[1]//text()').InnerText,
       '(\d{4}-\d{1,2}-\d{1,2})'
     ).Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
 
     # ReleaseNotes (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotes'
       Value  = ($ReleaseNotesNode.SelectNodes('./p[1]/following-sibling::node()') | Get-TextContent | Format-Text).Replace('¶', '')
@@ -63,4 +63,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

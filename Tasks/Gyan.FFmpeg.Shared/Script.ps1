@@ -29,12 +29,12 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object1.published_at.ToUniversalTime()
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.published_at.ToUniversalTime()
 
     # ReleaseNotesUrl
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Key   = 'ReleaseNotesUrl'
-      Value = $ReleaseNotesUrl = "https://raw.githubusercontent.com/FFmpeg/FFmpeg/release/$($Context.CurrentState.Version.Split('.')[0..1] -join '.')/Changelog"
+      Value = $ReleaseNotesUrl = "https://raw.githubusercontent.com/FFmpeg/FFmpeg/release/$($TaskUpdate.CandidateState.Version.Split('.')[0..1] -join '.')/Changelog"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
@@ -43,19 +43,19 @@ if ($TaskUpdate.NeedsMetadata) {
   try {
     $Object2 = Invoke-RestMethod -Uri $ReleaseNotesUrl
 
-    $ReleaseNotesObject = ($Object2 -split '(?m)(?=^version [\d\.]+:?\n)').Where({ $_.Contains($Context.CurrentState.Version) }, 'First')[0]
+    $ReleaseNotesObject = ($Object2 -split '(?m)(?=^version [\d\.]+:?\n)').Where({ $_.Contains($TaskUpdate.CandidateState.Version) }, 'First')[0]
     if ($ReleaseNotesObject) {
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesObject -replace '^version [\d\.]+:?\n' | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

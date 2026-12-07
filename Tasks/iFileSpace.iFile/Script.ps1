@@ -19,21 +19,21 @@ if ($TaskUpdate.NeedsMetadata) {
         action = 'serve'
       } | ConvertTo-Json -Compress
     ) -ContentType 'application/json; charset=utf-8'
-    $Object3 = $Object2.data.list.Where({ $_.title -eq $Context.CurrentState.Version }, 'First')
+    $Object3 = $Object2.data.list.Where({ $_.title -eq $TaskUpdate.CandidateState.Version }, 'First')
 
     if ($Object3) {
       if ($Object3[0].addtime -match '^(\d{8})$') {
         # ReleaseTime
-        $Context.CurrentState.ReleaseTime = [datetime]::ParseExact($Object3[0].addtime.ToString(), 'yyyyMMdd', $null).ToString('yyyy-MM-dd')
+        $TaskUpdate.CandidateState.ReleaseTime = [datetime]::ParseExact($Object3[0].addtime.ToString(), 'yyyyMMdd', $null).ToString('yyyy-MM-dd')
       } elseif ($Object3[0].addtime -match '^\d+$') {
         # ReleaseTime
-        $Context.CurrentState.ReleaseTime = $Object3[0].addtime | ConvertFrom-UnixTimeSeconds
+        $TaskUpdate.CandidateState.ReleaseTime = $Object3[0].addtime | ConvertFrom-UnixTimeSeconds
       } else {
-        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime for version $($Context.CurrentState.Version)"
+        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime for version $($TaskUpdate.CandidateState.Version)"
       }
 
       # ReleaseNotes (zh-CN)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
         Value  = $Object3[0].contentfmt | ForEach-Object -Process {
@@ -47,10 +47,10 @@ if ($TaskUpdate.NeedsMetadata) {
         } | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (zh-CN) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

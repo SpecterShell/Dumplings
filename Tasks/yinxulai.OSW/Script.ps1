@@ -21,17 +21,17 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object1.published_at.ToUniversalTime()
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.published_at.ToUniversalTime()
 
     $null = Register-DumplingsTaskIce -Context $Context -Target @{
       PackageIdentifier = $Context.Config.WinGetIdentifier
-      PackageVersion    = $Context.CurrentState.Version
-      SourceVersion     = $Context.CurrentState.Version
+      PackageVersion    = $TaskUpdate.CandidateState.Version
+      SourceVersion     = $TaskUpdate.CandidateState.Version
       PackageLocale     = $Context.Config.Ice.Locale
     } -Lookup @{ Tag = $Object1.tag_name; ReleaseId = [string]$Object1.id } -Response $Object1
 
     # ReleaseNotesUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = $Object1.html_url
@@ -40,4 +40,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

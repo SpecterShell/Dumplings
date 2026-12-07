@@ -141,12 +141,13 @@ Get-ReleaseNotes
 
 # Case 5: The hash and the version have changed
 $CustomSingleUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+$SubmissionOptions = [ordered]@{}
 if (($CustomSingleUpdate.StatusFlags -join '|') -notmatch 'Updated|Rollbacked') {
   # Case 4: The hash has changed, but the version is not
   Write-DumplingsTaskLog -Context $Context -Level Info -Message 'The hash has changed, but the version is not'
-  $Context.Config.IgnorePRCheck = $true
+  $SubmissionOptions['IgnorePRCheck'] = $true
 }
 Show-DumplingsTaskState -Context $Context
 Write-DumplingsTaskState -Context $Context
 Send-DumplingsTaskMessage -Context $Context -FollowLog
-Submit-DumplingsTaskManifest -Context $Context
+Submit-DumplingsTaskManifest -Context $Context -SubmissionOptions $SubmissionOptions

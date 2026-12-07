@@ -14,8 +14,8 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
-  foreach ($Installer in $Context.CurrentState.Installer) {
-    $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Context.CurrentState.Installer[0].InstallerUrl
+  foreach ($Installer in $TaskUpdate.CandidateState.Installer) {
+    $Context.InstallerFiles[$TaskUpdate.CandidateState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $TaskUpdate.CandidateState.Installer[0].InstallerUrl
     $ExtractedPath = New-TempFolder
 
     try {
@@ -23,7 +23,7 @@ if ($TaskUpdate.NeedsMetadata) {
       $MsiPath = Join-Path $ExtractedPath '2.msi'
       $MsiInfo = Get-MsiInstallerInfo -Path $MsiPath
       # RealVersion
-      $Context.CurrentState.RealVersion = $MsiInfo.DisplayVersion
+      $TaskUpdate.CandidateState.RealVersion = $MsiInfo.DisplayVersion
       # ProductCode
       $Installer.ProductCode = $MsiInfo.ProductCode
       # AppsAndFeaturesEntries
@@ -38,4 +38,4 @@ if ($TaskUpdate.NeedsMetadata) {
     }
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

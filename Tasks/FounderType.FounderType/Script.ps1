@@ -29,7 +29,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseNotes (zh-CN)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
       Key    = 'ReleaseNotes'
       Value  = $Object1.founder_data.content | Format-Text
@@ -42,9 +42,9 @@ if ($TaskUpdate.NeedsMetadata) {
     $Object2 = Invoke-RestMethod -Uri (Join-Uri $Object1.founder_data.upgrade_url 'latest.yml') | ConvertFrom-Yaml
 
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object2.releaseDate | Get-Date -AsUTC
+    $TaskUpdate.CandidateState.ReleaseTime = $Object2.releaseDate | Get-Date -AsUTC
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

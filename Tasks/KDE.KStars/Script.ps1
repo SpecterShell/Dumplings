@@ -14,17 +14,17 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = [regex]::Match($Object1.Content, 'released on (\d{1,2}\W+[a-zA-Z]+\W+20\d{2})').Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
+    $TaskUpdate.CandidateState.ReleaseTime = [regex]::Match($Object1.Content, 'released on (\d{1,2}\W+[a-zA-Z]+\W+20\d{2})').Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
 
     # ReleaseNotesUrl
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Key   = 'ReleaseNotesUrl'
       Value = $ReleaseNotesUrl = $Object1.Links.Where({ try { $_.outerHTML.Contains('Release Notes') } catch {} }, 'First')[0].href
     }
 
     $Object2 = Invoke-WebRequest -Uri $ReleaseNotesUrl | ConvertFrom-Html
     # ReleaseNotes (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotes'
       Value  = $Object2.SelectSingleNode('//div[starts-with(@id, "post-body")]') | Get-TextContent | Format-Text
@@ -34,7 +34,7 @@ if ($TaskUpdate.NeedsMetadata) {
   }
 
   try {
-    foreach ($Installer in $Context.CurrentState.Installer) {
+    foreach ($Installer in $TaskUpdate.CandidateState.Installer) {
       # InstallerSha256
       $Installer['InstallerSha256'] = (Invoke-RestMethod -Uri "$($Installer.InstallerUrl).sha256").Split()[0].ToUpper()
     }
@@ -42,4 +42,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

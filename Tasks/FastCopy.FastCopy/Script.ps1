@@ -14,7 +14,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = [datetime]::ParseExact($Object1[$Object1.IndexOf('time') + 2], 'yyyyMMddHHmmss', $null) | ConvertTo-UtcDatetime -Id 'Tokyo Standard Time'
+    $TaskUpdate.CandidateState.ReleaseTime = [datetime]::ParseExact($Object1[$Object1.IndexOf('time') + 2], 'yyyyMMddHHmmss', $null) | ConvertTo-UtcDatetime -Id 'Tokyo Standard Time'
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
@@ -22,16 +22,16 @@ if ($TaskUpdate.NeedsMetadata) {
   try {
     $Object2 = Invoke-WebRequest -Uri 'https://fastcopy.jp/help/fastcopy_eng.htm' | ConvertFrom-Html
 
-    $ReleaseNotesNode = $Object2.SelectSingleNode("//h2[@id='history']/following-sibling::div[@class='help_section'][1]/table/tr[./td[1]/text()='v$($Context.CurrentState.Version)'][1]/td[2]")
+    $ReleaseNotesNode = $Object2.SelectSingleNode("//h2[@id='history']/following-sibling::div[@class='help_section'][1]/table/tr[./td[1]/text()='v$($TaskUpdate.CandidateState.Version)'][1]/td[2]")
     if ($ReleaseNotesNode) {
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesNode | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
@@ -40,16 +40,16 @@ if ($TaskUpdate.NeedsMetadata) {
   try {
     $Object3 = Invoke-WebRequest -Uri 'https://fastcopy.jp/help/fastcopy_cn.htm' | ConvertFrom-Html
 
-    $ReleaseNotesNode = $Object3.SelectSingleNode("//h2[@id='history']/following-sibling::div[@class='help_section'][1]/table/tr[./td[1]/text()='v$($Context.CurrentState.Version)'][1]/td[2]")
+    $ReleaseNotesNode = $Object3.SelectSingleNode("//h2[@id='history']/following-sibling::div[@class='help_section'][1]/table/tr[./td[1]/text()='v$($TaskUpdate.CandidateState.Version)'][1]/td[2]")
     if ($ReleaseNotesNode) {
       # ReleaseNotes (zh-CN)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesNode | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
@@ -58,19 +58,19 @@ if ($TaskUpdate.NeedsMetadata) {
   try {
     $Object4 = Invoke-WebRequest -Uri 'https://fastcopy.jp/help/fastcopy.htm' | ConvertFrom-Html
 
-    $ReleaseNotesNode = $Object4.SelectSingleNode("//h2[@id='history']/following-sibling::div[@class='help_section'][1]/table/tr[./td[1]/text()='v$($Context.CurrentState.Version)'][1]/td[2]")
+    $ReleaseNotesNode = $Object4.SelectSingleNode("//h2[@id='history']/following-sibling::div[@class='help_section'][1]/table/tr[./td[1]/text()='v$($TaskUpdate.CandidateState.Version)'][1]/td[2]")
     if ($ReleaseNotesNode) {
       # ReleaseNotes (ja-JP)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'ja-JP'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesNode | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (ja-JP) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (ja-JP) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

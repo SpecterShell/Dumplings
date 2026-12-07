@@ -35,60 +35,60 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # PrivacyUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'PrivacyUrl'
-      Value  = "https://help.eset.com/ees/$($Context.CurrentState.Version.Split('.')[0])/en-US/privacy_policy.html"
+      Value  = "https://help.eset.com/ees/$($TaskUpdate.CandidateState.Version.Split('.')[0])/en-US/privacy_policy.html"
     }
     # LicenseUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'LicenseUrl'
-      Value  = "https://help.eset.com/ees/$($Context.CurrentState.Version.Split('.')[0])/en-US/eula.html"
+      Value  = "https://help.eset.com/ees/$($TaskUpdate.CandidateState.Version.Split('.')[0])/en-US/eula.html"
     }
     # CopyrightUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'CopyrightUrl'
-      Value  = "https://help.eset.com/ees/$($Context.CurrentState.Version.Split('.')[0])/en-US/eula.html"
+      Value  = "https://help.eset.com/ees/$($TaskUpdate.CandidateState.Version.Split('.')[0])/en-US/eula.html"
     }
     # Documentations (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'Documentations'
       Value  = @(
         [ordered]@{
           DocumentLabel = 'Documentation'
-          DocumentUrl   = "https://help.eset.com/ees/$($Context.CurrentState.Version.Split('.')[0])/en-US/"
+          DocumentUrl   = "https://help.eset.com/ees/$($TaskUpdate.CandidateState.Version.Split('.')[0])/en-US/"
         }
       )
     }
     # PrivacyUrl (zh-CN)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
       Key    = 'PrivacyUrl'
-      Value  = "https://help.eset.com/ees/$($Context.CurrentState.Version.Split('.')[0])/zh-CN/privacy_policy.html"
+      Value  = "https://help.eset.com/ees/$($TaskUpdate.CandidateState.Version.Split('.')[0])/zh-CN/privacy_policy.html"
     }
     # LicenseUrl (zh-CN)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
       Key    = 'LicenseUrl'
-      Value  = "https://help.eset.com/ees/$($Context.CurrentState.Version.Split('.')[0])/zh-CN/eula.html"
+      Value  = "https://help.eset.com/ees/$($TaskUpdate.CandidateState.Version.Split('.')[0])/zh-CN/eula.html"
     }
     # CopyrightUrl (zh-CN)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
       Key    = 'CopyrightUrl'
-      Value  = "https://help.eset.com/ees/$($Context.CurrentState.Version.Split('.')[0])/zh-CN/eula.html"
+      Value  = "https://help.eset.com/ees/$($TaskUpdate.CandidateState.Version.Split('.')[0])/zh-CN/eula.html"
     }
     # Documentations (zh-CN)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
       Key    = 'Documentations'
       Value  = @(
         [ordered]@{
           DocumentLabel = 'Documentation'
-          DocumentUrl   = "https://help.eset.com/ees/$($Context.CurrentState.Version.Split('.')[0])/zh-CN/"
+          DocumentUrl   = "https://help.eset.com/ees/$($TaskUpdate.CandidateState.Version.Split('.')[0])/zh-CN/"
         }
       )
     }
@@ -98,20 +98,20 @@ if ($TaskUpdate.NeedsMetadata) {
 
   try {
     $ReleaseNotesObject = $Object1.changelogs.Where({ $_.product_id -eq 22 }, 'First')[0].changelogs.'en_US' | ConvertFrom-Html
-    $ReleaseNotesTitleNode = $ReleaseNotesObject.SelectSingleNode("//h3[contains(text(), '$($Context.CurrentState.Version)')]")
+    $ReleaseNotesTitleNode = $ReleaseNotesObject.SelectSingleNode("//h3[contains(text(), '$($TaskUpdate.CandidateState.Version)')]")
     if ($ReleaseNotesTitleNode) {
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and $Node.Name -ne 'h3'; $Node = $Node.NextSibling) { $Node }
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

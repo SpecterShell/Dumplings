@@ -19,22 +19,22 @@ if ($TaskUpdate.NeedsMetadata) {
   try {
     $Object2 = Invoke-WebRequest -Uri 'https://www.binaryfortress.com/WindowInspector/ChangeLog/' | ConvertFrom-Html
 
-    $ReleaseNotesNode = $Object2.SelectSingleNode("//div[@class='row']/div[contains(.//div[@class='TableTitleText'], 'v$($Context.CurrentState.Version -replace '(\.0+)+$')')]")
+    $ReleaseNotesNode = $Object2.SelectSingleNode("//div[@class='row']/div[contains(.//div[@class='TableTitleText'], 'v$($TaskUpdate.CandidateState.Version -replace '(\.0+)+$')')]")
     if ($ReleaseNotesNode) {
       # ReleaseTime
-      $Context.CurrentState.ReleaseTime = [regex]::Match($ReleaseNotesNode.SelectSingleNode('.//div[@class="TableTitleText"]').InnerText, '([a-zA-Z]+\W+\d+\W+\d+)').Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
+      $TaskUpdate.CandidateState.ReleaseTime = [regex]::Match($ReleaseNotesNode.SelectSingleNode('.//div[@class="TableTitleText"]').InnerText, '([a-zA-Z]+\W+\d+\W+\d+)').Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
 
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesNode.SelectSingleNode('.//div[contains(@class, "TableTitleContent")]') | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

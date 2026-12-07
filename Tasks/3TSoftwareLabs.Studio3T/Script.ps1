@@ -14,16 +14,16 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseNotesUrl
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Key   = 'ReleaseNotesUrl'
       Value = 'https://files.studio3t.com/changelog/changelog.txt'
     }
 
-    $ReleaseNotesUrl = "https://studio3t.com/whats-new/release-$($Context.CurrentState.Version.Split('.')[0..1] -join '-')/"
+    $ReleaseNotesUrl = "https://studio3t.com/whats-new/release-$($TaskUpdate.CandidateState.Version.Split('.')[0..1] -join '-')/"
     Invoke-WebRequest -Uri $ReleaseNotesUrl -Method Head | Out-Null
 
     # ReleaseNotesUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = $ReleaseNotesUrl
@@ -37,12 +37,12 @@ if ($TaskUpdate.NeedsMetadata) {
 
     while (-not $Object2.EndOfStream) {
       $String = $Object2.ReadLine()
-      if ($String -match "^$([regex]::Escape($Context.CurrentState.Version))") {
+      if ($String -match "^$([regex]::Escape($TaskUpdate.CandidateState.Version))") {
         try {
           # ReleaseTime
-          $Context.CurrentState.ReleaseTime = [regex]::Match($String, '(\d{1,2}-[a-zA-Z]+-20\d{2})').Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
+          $TaskUpdate.CandidateState.ReleaseTime = [regex]::Match($String, '(\d{1,2}-[a-zA-Z]+-20\d{2})').Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
         } catch {
-          Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime for version $($Context.CurrentState.Version)"
+          Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime for version $($TaskUpdate.CandidateState.Version)"
         }
         $null = $Object2.ReadLine()
         break
@@ -59,16 +59,16 @@ if ($TaskUpdate.NeedsMetadata) {
         }
       }
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesObjects | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

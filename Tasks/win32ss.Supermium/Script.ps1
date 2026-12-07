@@ -19,20 +19,20 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object1.published_at.ToUniversalTime()
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.published_at.ToUniversalTime()
 
     if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
       $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
       # Remove hashes
       $ReleaseNotesObject.SelectNodes('//details[contains(./summary, "Hashes")]').ForEach({ $_.Remove() })
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesObject | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
@@ -51,8 +51,8 @@ if ($TaskUpdate.NeedsMetadata) {
     $EndOffset = $Offset
     while ($EndOffset + 1 -lt $SetupBytes.Length -and ($SetupBytes[$EndOffset] -ne 0 -or $SetupBytes[$EndOffset + 1] -ne 0)) { $EndOffset += 2 }
     $Candidate = [System.Text.Encoding]::Unicode.GetString($SetupBytes, $Offset, $EndOffset - $Offset)
-    if ($Candidate -match '^\d+\.\d+\.\d+\.\d+( \S+)?$') { $Context.CurrentState.RealVersion = $Candidate }
+    if ($Candidate -match '^\d+\.\d+\.\d+\.\d+( \S+)?$') { $TaskUpdate.CandidateState.RealVersion = $Candidate }
   }
-  if ([string]::IsNullOrWhiteSpace($Context.CurrentState.RealVersion)) { throw 'Failed to extract the real version from the installer' }
+  if ([string]::IsNullOrWhiteSpace($TaskUpdate.CandidateState.RealVersion)) { throw 'Failed to extract the real version from the installer' }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

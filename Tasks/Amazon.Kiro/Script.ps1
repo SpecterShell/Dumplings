@@ -43,14 +43,14 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object2.updateTo.pub_date | Get-Date -Format 'yyyy-MM-dd'
+    $TaskUpdate.CandidateState.ReleaseTime = $Object2.updateTo.pub_date | Get-Date -Format 'yyyy-MM-dd'
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 
   try {
     # ReleaseNotesUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = $ReleaseNotesUrl = 'https://kiro.dev/changelog/ide/'
@@ -58,7 +58,7 @@ if ($TaskUpdate.NeedsMetadata) {
 
     # Each release is a row on the changelog index with its notes rendered inline.
     $Object5 = Invoke-WebRequest -Uri $ReleaseNotesUrl -UserAgent $DumplingsBrowserUserAgent | ConvertFrom-Html
-    $ReleaseNotesObject = $Object5.SelectSingleNode("//div[contains(@class,'grid') and contains(@class,'last:mb-0')][.//div[contains(@class,'inline-flex')][span[1][normalize-space()='$($Context.CurrentState.Version)']]]//article")
+    $ReleaseNotesObject = $Object5.SelectSingleNode("//div[contains(@class,'grid') and contains(@class,'last:mb-0')][.//div[contains(@class,'inline-flex')][span[1][normalize-space()='$($TaskUpdate.CandidateState.Version)']]]//article")
     $DetailUrl = if ($ReleaseNotesObject) { Join-Uri $ReleaseNotesUrl $ReleaseNotesObject.SelectSingleNode('.//a[h2]').Attributes['href'].Value }
 
     if ($ReleaseNotesObject) {
@@ -76,22 +76,22 @@ if ($TaskUpdate.NeedsMetadata) {
       # Remove empty p
       $ReleaseNotesObject.SelectNodes('.//p[not(*) and not(normalize-space())]').ForEach({ $_.Remove() })
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesObject.SelectNodes('./div[1]/following-sibling::node()') | Get-TextContent | Format-Text
       }
       # ReleaseNotesUrl (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotesUrl'
         Value  = $DetailUrl
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

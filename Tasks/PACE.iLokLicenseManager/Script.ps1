@@ -16,10 +16,10 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object1.pubDate | Get-Date -AsUTC
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.pubDate | Get-Date -AsUTC
 
     # ReleaseNotesUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = $ReleaseNotesUrl = $Object1.releaseNotesLink
@@ -27,7 +27,7 @@ if ($TaskUpdate.NeedsMetadata) {
 
     $Object2 = Invoke-WebRequest -Uri $ReleaseNotesUrl | ConvertFrom-Html
 
-    $ReleaseNotesTitleNode = $Object2.SelectSingleNode("//strong[contains(text(), '$($Context.CurrentState.Version.Split('.')[0..2] -join '.')')]")
+    $ReleaseNotesTitleNode = $Object2.SelectSingleNode("//strong[contains(text(), '$($TaskUpdate.CandidateState.Version.Split('.')[0..2] -join '.')')]")
     if ($ReleaseNotesTitleNode) {
       # Add brackets around labels
       $Object2.SelectNodes('//div[contains(@class, "tag-cell")]').ForEach({ $_.Name = 'span'; $_.InnerHtml = "[$($_.InnerText.Trim())]" })
@@ -35,16 +35,16 @@ if ($TaskUpdate.NeedsMetadata) {
 
       # ReleaseNotes (en-US)
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and $Node.Name -ne 'strong'; $Node = $Node.NextSibling) { $Node }
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

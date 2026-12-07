@@ -13,18 +13,18 @@ $Context.CurrentState.Version = [regex]::Match($InstallerUrl, '(\d+(?:\.\d+){2,}
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
-  $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Context.CurrentState.Installer[0].InstallerUrl
+  $Context.InstallerFiles[$TaskUpdate.CandidateState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $TaskUpdate.CandidateState.Installer[0].InstallerUrl
   $InstallerFileExtracted = New-TempFolder
   7z.exe e -aoa -ba -bd '-t#' -o"${InstallerFileExtracted}" $InstallerFile '2.msi' | Out-Host
   $InstallerFile2 = Join-Path $InstallerFileExtracted '2.msi'
   # AppsAndFeaturesEntries
-  $Context.CurrentState.Installer[0]['AppsAndFeaturesEntries'] = @(
+  $TaskUpdate.CandidateState.Installer[0]['AppsAndFeaturesEntries'] = @(
     [ordered]@{
-      ProductCode   = $Context.CurrentState.Installer[0]['ProductCode'] = $InstallerFile2 | Read-ProductCodeFromMsi
+      ProductCode   = $TaskUpdate.CandidateState.Installer[0]['ProductCode'] = $InstallerFile2 | Read-ProductCodeFromMsi
       UpgradeCode   = $InstallerFile2 | Read-UpgradeCodeFromMsi
       InstallerType = 'wix'
     }
   )
   Remove-Item -Path $InstallerFileExtracted -Recurse -Force -ErrorAction 'Continue' -ProgressAction 'SilentlyContinue'
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

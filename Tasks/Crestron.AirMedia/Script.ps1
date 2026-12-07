@@ -23,12 +23,12 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseNotesUrl
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Key   = 'ReleaseNotesUrl'
-      Value = "https://www.crestron.com/release_notes/airmedia_windows_installer_$($Context.CurrentState.Version)_release_notes.pdf"
+      Value = "https://www.crestron.com/release_notes/airmedia_windows_installer_$($TaskUpdate.CandidateState.Version)_release_notes.pdf"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

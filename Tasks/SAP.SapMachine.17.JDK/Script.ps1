@@ -17,10 +17,10 @@ if ($TaskUpdate.NeedsMetadata) {
     $Object2 = Invoke-GitHubApi -Uri "https://api.github.com/repos/SAP/SapMachine/releases/tags/$($Object1.tag)"
 
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object2.published_at.ToUniversalTime()
+    $TaskUpdate.CandidateState.ReleaseTime = $Object2.published_at.ToUniversalTime()
 
     # ReleaseNotesUrl
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Key   = 'ReleaseNotesUrl'
       Value = $Object2.html_url
     }
@@ -28,4 +28,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

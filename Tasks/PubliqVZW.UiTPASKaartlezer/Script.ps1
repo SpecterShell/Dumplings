@@ -16,32 +16,32 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     $Object2 = Invoke-WebRequest -Uri 'https://files.uitpas.be/uitpas_balie_plugin_update.xml' | Read-ResponseContent | ConvertFrom-Xml
-    $Object3 = $Object2.rss.channel.item.Where({ try { $_.title -match "(?<![\d.])v$([regex]::Escape($Context.CurrentState.Version))(?![\d.])" } catch {} }, 'First')
+    $Object3 = $Object2.rss.channel.item.Where({ try { $_.title -match "(?<![\d.])v$([regex]::Escape($TaskUpdate.CandidateState.Version))(?![\d.])" } catch {} }, 'First')
 
     if ($Object3) {
       $Description = $Object3[0].description | ConvertFrom-Html
 
       # ReleaseTime
-      $Context.CurrentState.ReleaseTime = $Object3[0].pubDate | Get-Date -AsUTC
+      $TaskUpdate.CandidateState.ReleaseTime = $Object3[0].pubDate | Get-Date -AsUTC
 
       # ReleaseNotes (nl-BE)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'nl-BE'
         Key    = 'ReleaseNotes'
         Value  = $Description.SelectNodes('//p') | Get-TextContent | Format-Text
       }
 
       # ReleaseNotesUrl (nl-BE)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'nl-BE'
         Key    = 'ReleaseNotesUrl'
         Value  = $Object3[0].link
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (nl-BE) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (nl-BE) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

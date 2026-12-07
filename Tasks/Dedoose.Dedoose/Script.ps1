@@ -15,18 +15,18 @@ $Context.CurrentState.Version = [regex]::Match($Object2.Headers.'Content-Disposi
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
-    if ($Global:DumplingsStorage.Contains('Dedoose') -and $Global:DumplingsStorage.Dedoose.Contains($Context.CurrentState.Version)) {
+    if ($Global:DumplingsStorage.Contains('Dedoose') -and $Global:DumplingsStorage.Dedoose.Contains($TaskUpdate.CandidateState.Version)) {
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.Dedoose[$Context.CurrentState.Version].ReleaseNotes
+        Value  = $Global:DumplingsStorage.Dedoose[$TaskUpdate.CandidateState.Version].ReleaseNotes
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

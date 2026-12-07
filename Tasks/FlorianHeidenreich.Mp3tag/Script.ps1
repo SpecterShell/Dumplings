@@ -20,7 +20,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Release.Published | Get-Date -AsUTC
+    $TaskUpdate.CandidateState.ReleaseTime = $Release.Published | Get-Date -AsUTC
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
@@ -31,12 +31,12 @@ if ($TaskUpdate.NeedsMetadata) {
 
     while ($Object3.Peek() -ne -1) {
       $String = $Object3.ReadLine()
-      if ($String.Contains("REL: VERSION $($Context.CurrentState.Version)")) {
+      if ($String.Contains("REL: VERSION $($TaskUpdate.CandidateState.Version)")) {
         try {
           # ReleaseTime
-          $Context.CurrentState.ReleaseTime ??= [regex]::Match($String, '(\d{4}-\d{1,2}-\d{1,2})').Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
+          $TaskUpdate.CandidateState.ReleaseTime ??= [regex]::Match($String, '(\d{4}-\d{1,2}-\d{1,2})').Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
         } catch {
-          Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime for version $($Context.CurrentState.Version)"
+          Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime for version $($TaskUpdate.CandidateState.Version)"
         }
         $null = $Object3.ReadLine()
         break
@@ -53,13 +53,13 @@ if ($TaskUpdate.NeedsMetadata) {
         }
       }
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = ($ReleaseNotesObjects | ForEach-Object -Process { $_.Substring(14) } | Format-Text) -replace '\n +', ' '
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
 
     $Object3.Close()
@@ -67,4 +67,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

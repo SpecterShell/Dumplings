@@ -14,7 +14,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object1.published_date.ToUniversalTime()
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.published_date.ToUniversalTime()
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
@@ -22,7 +22,7 @@ if ($TaskUpdate.NeedsMetadata) {
   try {
     <#
     # ReleaseNotesUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = $Prefix = 'https://www.kensington.com/software/kensington-konnect/'
@@ -37,17 +37,17 @@ if ($TaskUpdate.NeedsMetadata) {
     $ReleaseNotesUrlLink = $Object2.Where({ try { $_.href.EndsWith('.pdf') -and $_.href.Contains('truehue') -and $_.href.Contains('release-note') } catch {} }, 'First')
     if ($ReleaseNotesUrlLink) {
       # ReleaseNotesUrl (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotesUrl'
         Value  = Join-Uri $Prefix $ReleaseNotesUrlLink[0].href
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotesUrl (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotesUrl (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
     #>
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

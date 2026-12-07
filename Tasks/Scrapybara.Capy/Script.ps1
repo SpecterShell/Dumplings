@@ -18,24 +18,24 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object1.ReleaseDate | Get-Date -AsUTC
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.ReleaseDate | Get-Date -AsUTC
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 
   try {
     # ReleaseNotesUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = 'https://capy.ai/changelog'
     }
 
-    $ReleaseNotesPage = "https://capy.ai/changelog/$($Context.CurrentState.Version)"
+    $ReleaseNotesPage = "https://capy.ai/changelog/$($TaskUpdate.CandidateState.Version)"
     $ReleaseNotesDocument = Invoke-WebRequest -Uri $ReleaseNotesPage | ConvertFrom-Html
 
     # ReleaseNotesUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = $ReleaseNotesPage
@@ -45,7 +45,7 @@ if ($TaskUpdate.NeedsMetadata) {
     $ReleaseNotesNodes = for ($Node = $ReleaseNotesNode.FirstChild; $Node -and $Node.Name -ne 'h2'; $Node = $Node.NextSibling) { $Node }
 
     # ReleaseNotes (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotes'
       Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
@@ -54,4 +54,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

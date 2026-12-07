@@ -17,10 +17,10 @@ $Context.CurrentState.Version = [regex]::Match($Context.CurrentState.Installer[0
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
-    $Object2 = (Invoke-RestMethod -Uri 'https://hub.deepcool.com/official/software/official/software-info-list?name=deep-creative').data.content.Where({ $_.version -eq $Context.CurrentState.Version }, 'First')[0]
+    $Object2 = (Invoke-RestMethod -Uri 'https://hub.deepcool.com/official/software/official/software-info-list?name=deep-creative').data.content.Where({ $_.version -eq $TaskUpdate.CandidateState.Version }, 'First')[0]
 
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object2.buildTime | Get-Date -Format 'yyyy-MM-dd'
+    $TaskUpdate.CandidateState.ReleaseTime = $Object2.buildTime | Get-Date -Format 'yyyy-MM-dd'
 
     $ReleaseNotes = [System.Text.StringBuilder]::new()
     if ($Object2.updateLog.en_us.fix.Count -gt 0) {
@@ -30,7 +30,7 @@ if ($TaskUpdate.NeedsMetadata) {
       $null = $ReleaseNotes.AppendLine('feat:').AppendLine(($Object2.updateLog.en_us.feat | ConvertTo-UnorderedList))
     }
     # ReleaseNotes (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotes'
       Value  = $ReleaseNotes.ToString() | Format-Text
@@ -44,7 +44,7 @@ if ($TaskUpdate.NeedsMetadata) {
       $null = $ReleaseNotesCN.AppendLine('feat:').AppendLine(($Object2.updateLog.zh_cn.feat | ConvertTo-UnorderedList))
     }
     # ReleaseNotes (zh-CN)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
       Key    = 'ReleaseNotes'
       Value  = $ReleaseNotesCN.ToString() | Format-Text
@@ -53,4 +53,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

@@ -14,7 +14,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseNotesUrl (zh-CN)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
       Key    = 'ReleaseNotesUrl'
       Value  = "https://gitee.com/vo-soft/vic-diary-release/releases/tag/$($Object1.tag_name)"
@@ -24,24 +24,24 @@ if ($TaskUpdate.NeedsMetadata) {
   }
 
   try {
-    $Object2 = Invoke-RestMethod -Uri "https://gitee.com/api/v5/repos/vo-soft/vic-diary-release/releases/tags/v$($Context.CurrentState.Version)" -Authentication Bearer -Token (ConvertTo-SecureString -String $Global:DumplingsSecret.GiteeToken -AsPlainText)
+    $Object2 = Invoke-RestMethod -Uri "https://gitee.com/api/v5/repos/vo-soft/vic-diary-release/releases/tags/v$($TaskUpdate.CandidateState.Version)" -Authentication Bearer -Token (ConvertTo-SecureString -String $Global:DumplingsSecret.GiteeToken -AsPlainText)
 
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object2.created_at.ToUniversalTime()
+    $TaskUpdate.CandidateState.ReleaseTime = $Object2.created_at.ToUniversalTime()
 
     if (-not [string]::IsNullOrWhiteSpace($Object2.body)) {
       # ReleaseNotes (zh-CN)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
         Value  = $Object2.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
     }
 
     # ReleaseNotesUrl (zh-CN)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
       Key    = 'ReleaseNotesUrl'
       Value  = "https://gitee.com/vo-soft/vic-diary-release/releases/tag/$($Object2.tag_name)"
@@ -50,4 +50,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

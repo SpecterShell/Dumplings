@@ -26,21 +26,21 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseNotes (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotes'
       Value  = $Object2.wnew.item | Format-Text
     }
 
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object2.timestamp | Get-Date -Format 'yyyy-MM-dd'
+    $TaskUpdate.CandidateState.ReleaseTime = $Object2.timestamp | Get-Date -Format 'yyyy-MM-dd'
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 
   try {
     # ReleaseNotesUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = $ReleaseNotesUrl = 'https://www.aida64.com/news'
@@ -48,17 +48,17 @@ if ($TaskUpdate.NeedsMetadata) {
 
     $Object2 = Invoke-WebRequest -Uri $ReleaseNotesUrl
 
-    if ($ReleaseNotesUrlLink = $Object2.Links.Where({ try { $_.outerHTML.Contains("v$($Context.CurrentState.Version.Split('.')[0..1] -join '.')") } catch {} }, 'First')) {
-      $Context.CurrentState.Locale += [ordered]@{
+    if ($ReleaseNotesUrlLink = $Object2.Links.Where({ try { $_.outerHTML.Contains("v$($TaskUpdate.CandidateState.Version.Split('.')[0..1] -join '.')") } catch {} }, 'First')) {
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotesUrl'
         Value  = Join-Uri $ReleaseNotesUrl $ReleaseNotesUrlLink[0].href
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotesUrl for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotesUrl for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

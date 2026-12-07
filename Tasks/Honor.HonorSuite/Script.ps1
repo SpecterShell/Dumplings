@@ -22,44 +22,44 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = [regex]::Match(
+    $TaskUpdate.CandidateState.ReleaseTime = [regex]::Match(
       $Object1.SelectSingleNode('//*[@class="section1"]/div[1]/div[2]/p[1]/span[1]').InnerText,
       '(\d{4}\.\d{1,2}\.\d{1,2})'
     ).Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
 
-    if ($Global:DumplingsStorage.Contains('HonorSuite') -and $Global:DumplingsStorage.HonorSuite.Contains($Context.CurrentState.Version)) {
+    if ($Global:DumplingsStorage.Contains('HonorSuite') -and $Global:DumplingsStorage.HonorSuite.Contains($TaskUpdate.CandidateState.Version)) {
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.HonorSuite[$Context.CurrentState.Version].ReleaseNotes
+        Value  = $Global:DumplingsStorage.HonorSuite[$TaskUpdate.CandidateState.Version].ReleaseNotes
       }
 
       # ReleaseNotes (zh-CN)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.HonorSuite[$Context.CurrentState.Version].ReleaseNotesCN
+        Value  = $Global:DumplingsStorage.HonorSuite[$TaskUpdate.CandidateState.Version].ReleaseNotesCN
       }
-    } elseif ($Global:DumplingsStorage.Contains('HonorSuiteCN') -and $Global:DumplingsStorage.HonorSuiteCN.Contains($Context.CurrentState.Version)) {
+    } elseif ($Global:DumplingsStorage.Contains('HonorSuiteCN') -and $Global:DumplingsStorage.HonorSuiteCN.Contains($TaskUpdate.CandidateState.Version)) {
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.HonorSuiteCN[$Context.CurrentState.Version].ReleaseNotes
+        Value  = $Global:DumplingsStorage.HonorSuiteCN[$TaskUpdate.CandidateState.Version].ReleaseNotes
       }
 
       # ReleaseNotes (zh-CN)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.HonorSuiteCN[$Context.CurrentState.Version].ReleaseNotesCN
+        Value  = $Global:DumplingsStorage.HonorSuiteCN[$TaskUpdate.CandidateState.Version].ReleaseNotesCN
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) and ReleaseNotes (zh-CN) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) and ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

@@ -22,109 +22,108 @@ $Context.CurrentState.Installer += [ordered]@{
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-switch -Regex ($TaskUpdate.StatusFlags -join '|') {
-  'New|Changed|Updated' {
-    $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Context.CurrentState.Installer[0].InstallerUrl
-    # RealVersion
-    $Context.CurrentState.RealVersion = $InstallerFile | Read-ProductVersionFromMsi
+if ($TaskUpdate.NeedsMetadata) {
+  $Context.InstallerFiles[$TaskUpdate.CandidateState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $TaskUpdate.CandidateState.Installer[0].InstallerUrl
+  # RealVersion
+  $TaskUpdate.CandidateState.RealVersion = $InstallerFile | Read-ProductVersionFromMsi
 
-    # ReleaseNotesUrl
-    # $Context.CurrentState.Locale += [ordered]@{
+  # ReleaseNotesUrl
+  # $TaskUpdate.CandidateState.Locale += [ordered]@{
+  #   Key   = 'ReleaseNotesUrl'
+  #   Value = 'https://wiki.documentfoundation.org/ReleaseNotes'
+  # }
+
+  try {
+    # $TaskUpdate.CandidateState.Locale += [ordered]@{
     #   Key   = 'ReleaseNotesUrl'
-    #   Value = 'https://wiki.documentfoundation.org/ReleaseNotes'
+    #   Value = $ReleaseNotesUrl = Get-RedirectedUrl -Uri "https://hub.libreoffice.org/ReleaseNotes/?LOvers=$($TaskUpdate.CandidateState.Version.Split('.')[0..1] -join '.')&LOlocale=en-US"
     # }
 
-    try {
-      # $Context.CurrentState.Locale += [ordered]@{
-      #   Key   = 'ReleaseNotesUrl'
-      #   Value = $ReleaseNotesUrl = Get-RedirectedUrl -Uri "https://hub.libreoffice.org/ReleaseNotes/?LOvers=$($Context.CurrentState.Version.Split('.')[0..1] -join '.')&LOlocale=en-US"
-      # }
+    # The release notes part has been disabled, as it always has a length over 10000 characters
+    # if ($ReleaseNotesUrl.Contains(($TaskUpdate.CandidateState.Version.Split('.')[0..1] -join '.'))) {
+    #   $Object2 = Invoke-WebRequest -Uri $ReleaseNotesUrl | ConvertFrom-Html
 
-      # The release notes part has been disabled, as it always has a length over 10000 characters
-      # if ($ReleaseNotesUrl.Contains(($Context.CurrentState.Version.Split('.')[0..1] -join '.'))) {
-      #   $Object2 = Invoke-WebRequest -Uri $ReleaseNotesUrl | ConvertFrom-Html
+    #   # Remove images and footnotes
+    #   $Object2.SelectNodes('.//*[contains(@class, "gallery")]').ForEach({ $_.Remove() })
+    #   # ReleaseNotes (en-US)
+    #   $TaskUpdate.CandidateState.Locale += [ordered]@{
+    #     Locale = 'en-US'
+    #     Key    = 'ReleaseNotes'
+    #     Value  = $Object2.SelectNodes('//*[name()="mw:tocplace"]/following-sibling::*') | Get-TextContent | Format-Text
+    #   }
+    # } else {
+    #   Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
+    # }
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
+  }
 
-      #   # Remove images and footnotes
-      #   $Object2.SelectNodes('.//*[contains(@class, "gallery")]').ForEach({ $_.Remove() })
-      #   # ReleaseNotes (en-US)
-      #   $Context.CurrentState.Locale += [ordered]@{
-      #     Locale = 'en-US'
-      #     Key    = 'ReleaseNotes'
-      #     Value  = $Object2.SelectNodes('//*[name()="mw:tocplace"]/following-sibling::*') | Get-TextContent | Format-Text
-      #   }
-      # } else {
-      #   Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
-      # }
-    } catch {
-      Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
-    }
+  # ReleaseNotesUrl
+  # $TaskUpdate.CandidateState.Locale += [ordered]@{
+  #   Locale = 'zh-CN'
+  #   Key    = 'ReleaseNotesUrl'
+  #   Value  = 'https://wiki.documentfoundation.org/ReleaseNotes'
+  # }
 
-    # ReleaseNotesUrl
-    # $Context.CurrentState.Locale += [ordered]@{
+  try {
+    # $TaskUpdate.CandidateState.Locale += [ordered]@{
     #   Locale = 'zh-CN'
     #   Key    = 'ReleaseNotesUrl'
-    #   Value  = 'https://wiki.documentfoundation.org/ReleaseNotes'
+    #   Value  = $ReleaseNotesUrlCN = Get-RedirectedUrl -Uri "https://hub.libreoffice.org/ReleaseNotes/?LOvers=$($TaskUpdate.CandidateState.Version.Split('.')[0..1] -join '.')&LOlocale=zh-CN"
     # }
 
-    try {
-      # $Context.CurrentState.Locale += [ordered]@{
-      #   Locale = 'zh-CN'
-      #   Key    = 'ReleaseNotesUrl'
-      #   Value  = $ReleaseNotesUrlCN = Get-RedirectedUrl -Uri "https://hub.libreoffice.org/ReleaseNotes/?LOvers=$($Context.CurrentState.Version.Split('.')[0..1] -join '.')&LOlocale=zh-CN"
-      # }
+    # if ($ReleaseNotesUrlCN.Contains(($TaskUpdate.CandidateState.Version.Split('.')[0..1] -join '.'))) {
+    #   $Object3 = Invoke-WebRequest -Uri $ReleaseNotesUrlCN | ConvertFrom-Html
 
-      # if ($ReleaseNotesUrlCN.Contains(($Context.CurrentState.Version.Split('.')[0..1] -join '.'))) {
-      #   $Object3 = Invoke-WebRequest -Uri $ReleaseNotesUrlCN | ConvertFrom-Html
+    #   # Remove images and footnotes
+    #   $Object3.SelectNodes('.//*[contains(@class, "gallery")]').ForEach({ $_.Remove() })
+    #   # ReleaseNotes (zh-CN)
+    #   $TaskUpdate.CandidateState.Locale += [ordered]@{
+    #     Locale = 'zh-CN'
+    #     Key    = 'ReleaseNotes'
+    #     Value  = $Object3.SelectNodes('//*[name()="mw:tocplace"]/following-sibling::*') | Get-TextContent | Format-Text
+    #   }
+    # } else {
+    #   Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
+    # }
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
+  }
+}
 
-      #   # Remove images and footnotes
-      #   $Object3.SelectNodes('.//*[contains(@class, "gallery")]').ForEach({ $_.Remove() })
-      #   # ReleaseNotes (zh-CN)
-      #   $Context.CurrentState.Locale += [ordered]@{
-      #     Locale = 'zh-CN'
-      #     Key    = 'ReleaseNotes'
-      #     Value  = $Object3.SelectNodes('//*[name()="mw:tocplace"]/following-sibling::*') | Get-TextContent | Format-Text
-      #   }
-      # } else {
-      #   Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($Context.CurrentState.Version)"
-      # }
-    } catch {
-      Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate
+
+if ($TaskUpdate.ShouldSubmit -and $TaskUpdate.LastState -and $TaskUpdate.LastState.Version) {
+  $ArchiveState = Copy-DumplingsTaskConfiguration $TaskUpdate.LastState
+
+  $Prefix2 = 'https://downloadarchive.documentfoundation.org/libreoffice/old/'
+  $ArchiveState.Installer = @(
+    [ordered]@{
+      Architecture = 'x86'
+      InstallerUrl = "${Prefix2}$($TaskUpdate.LastState.RealVersion)/win/x86/LibreOffice_$($TaskUpdate.LastState.RealVersion)_Win_x86.msi"
     }
-
-    Show-DumplingsTaskState -Context $Context
-    Write-DumplingsTaskState -Context $Context
-  }
-  'Changed|Updated' {
-    Send-DumplingsTaskMessage -Context $Context -FollowLog
-  }
-  'Updated' {
-    Submit-DumplingsTaskManifest -Context $Context
-
-    if (-not $Context.Status.Contains('New')) {
-      $Context.CurrentState = $Context.LastState
-
-      $Prefix2 = 'https://downloadarchive.documentfoundation.org/libreoffice/old/'
-      $Context.CurrentState.Installer = @(
-        [ordered]@{
-          Architecture = 'x86'
-          InstallerUrl = "${Prefix2}$($Context.LastState.RealVersion)/win/x86/LibreOffice_$($Context.LastState.RealVersion)_Win_x86.msi"
-        }
-        [ordered]@{
-          Architecture = 'x64'
-          InstallerUrl = "${Prefix2}$($Context.LastState.RealVersion)/win/x86_64/LibreOffice_$($Context.LastState.RealVersion)_Win_x86-64.msi"
-        }
-        [ordered]@{
-          Architecture = 'arm64'
-          InstallerUrl = "${Prefix2}$($Context.LastState.RealVersion)/win/aarch64/LibreOffice_$($Context.LastState.RealVersion)_Win_aarch64.msi"
-        }
-      )
-      Reset-DumplingsTaskMessage -Context $Context
-      $Context.Config.IgnorePRCheck = $true
+    [ordered]@{
+      Architecture = 'x64'
+      InstallerUrl = "${Prefix2}$($TaskUpdate.LastState.RealVersion)/win/x86_64/LibreOffice_$($TaskUpdate.LastState.RealVersion)_Win_x86-64.msi"
+    }
+    [ordered]@{
+      Architecture = 'arm64'
+      InstallerUrl = "${Prefix2}$($TaskUpdate.LastState.RealVersion)/win/aarch64/LibreOffice_$($TaskUpdate.LastState.RealVersion)_Win_aarch64.msi"
+    }
+  )
+  Add-DumplingsTask `
+    -Name "$($Context.Name)#archive-$($TaskUpdate.LastState.Version)" `
+    -Type 'PackageTask' `
+    -Config $Context.Config `
+    -InitialState $ArchiveState `
+    -LastState $TaskUpdate.LastState `
+    -DependsOn @($Context.Name) `
+    -ScriptBlock {
+      param($Context)
       try {
-        Submit-DumplingsTaskManifest -Context $Context
+        Submit-DumplingsTaskManifest -Context $Context -SubmissionOptions @{ IgnorePRCheck = $true }
       } catch {
         Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
       }
     }
-  }
 }

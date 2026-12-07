@@ -43,12 +43,12 @@ if ($TaskUpdate.NeedsMetadata) {
   try {
     $Object4 = Invoke-WebRequest -Uri 'https://www.xmedia-recode.de/en/version.php' | ConvertFrom-Html
 
-    $ReleaseNotesTitleNode = $Object4.SelectSingleNode("//h2[contains(., '$($Context.CurrentState.Version)')]")
+    $ReleaseNotesTitleNode = $Object4.SelectSingleNode("//h2[contains(., '$($TaskUpdate.CandidateState.Version)')]")
     if ($ReleaseNotesTitleNode) {
       $ReleaseTimeNode = $ReleaseNotesTitleNode.SelectSingleNode('./following-sibling::p[1]')
       try {
         # ReleaseTime
-        $Context.CurrentState.ReleaseTime = [datetime]::ParseExact(
+        $TaskUpdate.CandidateState.ReleaseTime = [datetime]::ParseExact(
           [regex]::Match($ReleaseTimeNode.InnerText, '(\d{1,2}\.\d{1,2}\.\d{4})').Groups[1].Value,
           'dd.MM.yyyy',
           $null
@@ -56,22 +56,22 @@ if ($TaskUpdate.NeedsMetadata) {
 
         $ReleaseNotesNodes = for ($Node = $ReleaseTimeNode.NextSibling; $Node -and -not ($Node.Name -eq 'a' -and $Node.InnerText.Contains('Download')); $Node = $Node.NextSibling) { $Node }
       } catch {
-        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime for version $($Context.CurrentState.Version)"
+        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime for version $($TaskUpdate.CandidateState.Version)"
 
         $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and -not ($Node.Name -eq 'a' -and $Node.InnerText.Contains('Download')); $Node = $Node.NextSibling) { $Node }
       }
 
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

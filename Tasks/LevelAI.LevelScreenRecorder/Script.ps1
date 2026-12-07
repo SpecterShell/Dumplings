@@ -16,9 +16,9 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object1.items[0].assets.Where({ $_.filetype -eq '.msi' -and $_.platform -eq 'windows_64' -and $_.name -match 'SystemWide' }, 'First')[0].updatedAt.ToUniversalTime()
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.items[0].assets.Where({ $_.filetype -eq '.msi' -and $_.platform -eq 'windows_64' -and $_.name -match 'SystemWide' }, 'First')[0].updatedAt.ToUniversalTime()
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

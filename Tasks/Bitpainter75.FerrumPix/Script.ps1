@@ -32,61 +32,60 @@ $Context.CurrentState.Installer += [ordered]@{
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-switch -Regex ($TaskUpdate.StatusFlags -join '|') {
-  'New|Changed|Updated' {
-    try {
-      # ReleaseTime
-      $Context.CurrentState.ReleaseTime = $Object2.Release.published_at.ToUniversalTime()
+if ($TaskUpdate.NeedsMetadata) {
+  try {
+    # ReleaseTime
+    $TaskUpdate.CandidateState.ReleaseTime = $Object2.Release.published_at.ToUniversalTime()
 
-      if (-not [string]::IsNullOrWhiteSpace($Object2.Release.body)) {
-        # ReleaseNotes (en-US)
-        $Context.CurrentState.Locale += [ordered]@{
-          Locale = 'en-US'
-          Key    = 'ReleaseNotes'
-          Value  = $Object2.Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis' | Get-TextContent | Format-Text
-        }
-      } else {
-        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
-      }
-
-      # ReleaseNotesUrl (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+    if (-not [string]::IsNullOrWhiteSpace($Object2.Release.body)) {
+      # ReleaseNotes (en-US)
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
-        Key    = 'ReleaseNotesUrl'
-        Value  = $Object2.Release.html_url
+        Key    = 'ReleaseNotes'
+        Value  = $Object2.Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis' | Get-TextContent | Format-Text
       }
-    } catch {
-      Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
+    } else {
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
 
-    Show-DumplingsTaskState -Context $Context
-    Write-DumplingsTaskState -Context $Context
+    # ReleaseNotesUrl (en-US)
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
+      Locale = 'en-US'
+      Key    = 'ReleaseNotesUrl'
+      Value  = $Object2.Release.html_url
+    }
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
-  'Changed|Updated' {
-    Send-DumplingsTaskMessage -Context $Context -FollowLog
-  }
-  'Updated' {
-    Submit-DumplingsTaskManifest -Context $Context
+}
 
-    if (-not $Context.Status.Contains('New')) {
-      # The newest build is only reachable through the moving "latest" tag, so the previous
-      # version's manifest keeps a URL that dies as soon as the tag moves on. Once the release
-      # has been archived under its version tag, rewrite that manifest to the stable address.
-      $Context.CurrentState = $Context.LastState
-      $Context.CurrentState.Installer = @(
-        [ordered]@{
-          Architecture  = 'x64'
-          InstallerType = 'nullsoft'
-          InstallerUrl  = "https://github.com/Bitpainter75/FerrumPix/releases/download/$($Context.CurrentState.Version)/FerrumPix-$($Context.CurrentState.Version)-win-x64-Setup.exe"
-        }
-      )
-      Reset-DumplingsTaskMessage -Context $Context
-      $Context.Config.IgnorePRCheck = $true
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate
+
+if ($TaskUpdate.ShouldSubmit -and $TaskUpdate.LastState -and $TaskUpdate.LastState.Version) {
+  # The newest build is only reachable through the moving "latest" tag, so the previous
+  # version's manifest keeps a URL that dies as soon as the tag moves on. Once the release
+  # has been archived under its version tag, rewrite that manifest to the stable address.
+  $ArchiveState = Copy-DumplingsTaskConfiguration $TaskUpdate.LastState
+  $ArchiveState.Installer = @(
+    [ordered]@{
+      Architecture  = 'x64'
+      InstallerType = 'nullsoft'
+      InstallerUrl  = "https://github.com/Bitpainter75/FerrumPix/releases/download/$($TaskUpdate.LastState.Version)/FerrumPix-$($TaskUpdate.LastState.Version)-win-x64-Setup.exe"
+    }
+  )
+  Add-DumplingsTask `
+    -Name "$($Context.Name)#archive-$($TaskUpdate.LastState.Version)" `
+    -Type 'PackageTask' `
+    -Config $Context.Config `
+    -InitialState $ArchiveState `
+    -LastState $TaskUpdate.LastState `
+    -DependsOn @($Context.Name) `
+    -ScriptBlock {
+      param($Context)
       try {
-        Submit-DumplingsTaskManifest -Context $Context
+        Submit-DumplingsTaskManifest -Context $Context -SubmissionOptions @{ IgnorePRCheck = $true }
       } catch {
         Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
       }
     }
-  }
 }

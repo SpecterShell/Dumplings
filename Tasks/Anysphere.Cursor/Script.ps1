@@ -68,7 +68,7 @@ if ($TaskUpdate.NeedsMetadata) {
   #     param($Page)
 
   #     $null = Open-PlaywrightPage -Page $Page -Uri 'https://www.cursor.com/changelog'
-  #     $ArticleSelector = "xpath=//main//article[contains(.//span[@class='label'], '$($Context.CurrentState.Version.Split('.')[0..1] -join '.')')]"
+  #     $ArticleSelector = "xpath=//main//article[contains(.//span[@class='label'], '$($TaskUpdate.CandidateState.Version.Split('.')[0..1] -join '.')')]"
   #     $Article = $Page.Locator($ArticleSelector).First
   #     $null = Wait-PlaywrightTask -Task $Article.WaitForAsync()
   #     [string](Wait-PlaywrightTask -Task $Article.InnerHTMLAsync())
@@ -76,7 +76,7 @@ if ($TaskUpdate.NeedsMetadata) {
 
   #   if ($ReleaseNotesObject) {
   #     # # ReleaseTime
-  #     $Context.CurrentState.ReleaseTime = $ReleaseNotesObject.SelectSingleNode('.//time').Attributes['datetime'].Value | Get-Date -AsUTC
+  #     $TaskUpdate.CandidateState.ReleaseTime = $ReleaseNotesObject.SelectSingleNode('.//time').Attributes['datetime'].Value | Get-Date -AsUTC
 
   #     # Remove video players
   #     $ReleaseNotesObject.SelectNodes('.//*[contains(@aria-label, "Video player container")]').ForEach({ $_.Remove() })
@@ -85,16 +85,16 @@ if ($TaskUpdate.NeedsMetadata) {
   #     # Remove anchor icons
   #     $ReleaseNotesObject.SelectNodes('.//*[contains(@class, "anchor-icon")]').ForEach({ $_.Remove() })
   #     # ReleaseNotes (en-US)
-  #     $Context.CurrentState.Locale += [ordered]@{
+  #     $TaskUpdate.CandidateState.Locale += [ordered]@{
   #       Locale = 'en-US'
   #       Key    = 'ReleaseNotes'
   #       Value  = $ReleaseNotesObject.SelectNodes('.//div[contains(@class, "prose")]') | Get-TextContent | Format-Text
   #     }
   #   } else {
-  #     Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+  #     Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
   #   }
   # } catch {
   #   Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   # }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

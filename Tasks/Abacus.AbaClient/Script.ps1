@@ -27,28 +27,28 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseNotes (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotes'
       Value  = $Object1.releaseNotes.en | Format-Text
     }
 
     # ReleaseNotes (de-DE)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'de-DE'
       Key    = 'ReleaseNotes'
       Value  = $Object1.releaseNotes.de | Format-Text
     }
 
     # ReleaseNotes (fr-FR)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'fr-FR'
       Key    = 'ReleaseNotes'
       Value  = $Object1.releaseNotes.fr | Format-Text
     }
 
     # ReleaseNotes (it-IT)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'it-IT'
       Key    = 'ReleaseNotes'
       Value  = $Object1.releaseNotes.it | Format-Text
@@ -57,4 +57,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

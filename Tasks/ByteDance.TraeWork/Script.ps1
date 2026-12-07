@@ -20,20 +20,20 @@ $Context.CurrentState.Version = [regex]::Match($Context.CurrentState.Installer[0
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
-  $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Context.CurrentState.Installer[0].InstallerUrl
+  $Context.InstallerFiles[$TaskUpdate.CandidateState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $TaskUpdate.CandidateState.Installer[0].InstallerUrl
   # RealVersion
-  $Context.CurrentState.RealVersion = $InstallerFile | Read-ProductVersionFromExe
+  $TaskUpdate.CandidateState.RealVersion = $InstallerFile | Read-ProductVersionFromExe
 
   try {
     $ReleaseNotesNode = Use-PlaywrightPage -Stealth -Headless {
       param($Page)
 
       $null = Open-PlaywrightPage -Page $Page -Uri 'https://www.trae.ai/changelog'
-      Read-PlaywrightLocator -Page $Page -Selector "xpath=//section[contains(@class, 'versionEntry') and contains(.//div[contains(@class, 'metadataColumn')], '$($Context.CurrentState.RealVersion)') and contains(.//div[contains(@class, 'metadataColumn')], 'SOLO')]"
+      Read-PlaywrightLocator -Page $Page -Selector "xpath=//section[contains(@class, 'versionEntry') and contains(.//div[contains(@class, 'metadataColumn')], '$($TaskUpdate.CandidateState.RealVersion)') and contains(.//div[contains(@class, 'metadataColumn')], 'SOLO')]"
     } | ConvertFrom-Html
 
     # ReleaseNotes (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotes'
       Value  = $ReleaseNotesNode.SelectSingleNode('.//div[contains(@class, "contentColumn")]') | Get-TextContent | Format-Text
@@ -42,4 +42,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

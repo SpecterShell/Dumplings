@@ -36,7 +36,7 @@ if ($TaskUpdate.NeedsMetadata) {
 
       while ($Object3.Peek() -ne -1) {
         $String = $Object3.ReadLine()
-        if ($String.StartsWith('Version') -and $String.Contains($Context.CurrentState.Version)) {
+        if ($String.StartsWith('Version') -and $String.Contains($TaskUpdate.CandidateState.Version)) {
           break
         }
       }
@@ -51,14 +51,14 @@ if ($TaskUpdate.NeedsMetadata) {
           }
         }
         # ReleaseNotes (en-US)
-        $Context.CurrentState.Locale += [ordered]@{
+        $TaskUpdate.CandidateState.Locale += [ordered]@{
           Locale = 'en-US'
           Key    = 'ReleaseNotes'
           Value  = $ReleaseNotesObjects | Format-Text
         }
       } else {
         # ReleaseNotes (en-US)
-        $Context.CurrentState.Locale += [ordered]@{
+        $TaskUpdate.CandidateState.Locale += [ordered]@{
           Locale = 'en-US'
           Key    = 'ReleaseNotes'
           Value  = $Object2.Split('|')[2] | Format-Text
@@ -73,4 +73,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

@@ -40,4 +40,4 @@ if (@(@($VersionX64EXE, $VersionArm64EXE, $VersionX64MSIX, $VersionArm64MSIX) | 
 $Context.CurrentState.Version = $VersionX64EXE
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

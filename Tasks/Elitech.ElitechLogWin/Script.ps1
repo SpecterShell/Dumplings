@@ -14,24 +14,24 @@ $Context.CurrentState.Installer += [ordered]@{
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
-    if ($Global:DumplingsStorage.Contains('ElitechLogWin') -and $Global:DumplingsStorage['ElitechLogWin'].Contains($Context.CurrentState.Version)) {
+    if ($Global:DumplingsStorage.Contains('ElitechLogWin') -and $Global:DumplingsStorage['ElitechLogWin'].Contains($TaskUpdate.CandidateState.Version)) {
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage['ElitechLogWin'][$Context.CurrentState.Version].ReleaseNotesEN
+        Value  = $Global:DumplingsStorage['ElitechLogWin'][$TaskUpdate.CandidateState.Version].ReleaseNotesEN
       }
       # ReleaseNotes (zh-CN)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage['ElitechLogWin'][$Context.CurrentState.Version].ReleaseNotesCN
+        Value  = $Global:DumplingsStorage['ElitechLogWin'][$TaskUpdate.CandidateState.Version].ReleaseNotesCN
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) and ReleaseNotes (zh-CN) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) and ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

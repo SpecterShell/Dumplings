@@ -33,36 +33,36 @@ if ($TaskUpdate.NeedsMetadata) {
 
   try {
     # ReleaseNotesUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = 'https://support.biosilico.com/portal/kb/ideamapper/release-notes'
     }
 
     $Object2 = Invoke-RestMethod -Uri 'https://support.biosilico.com/portal/api/kbArticles?portalId=edbsn50c65f988ca4437840400b8dcfac069b5190e5a2a1bb325e871ce212bb92e126&categoryId=125023000000188440&includeChildCategoryArticles=false&locale=en'
-    if ($ReleaseNotesUrlObject = $Object2.data.Where({ $_.title.Contains($Context.CurrentState.RealVersion) }, 'First')) {
+    if ($ReleaseNotesUrlObject = $Object2.data.Where({ $_.title.Contains($TaskUpdate.CandidateState.RealVersion) }, 'First')) {
       # ReleaseNotesUrl (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotesUrl'
         Value  = $ReleaseNotesUrlObject[0].webUrl.Replace('/en/', '/')
       }
 
       # ReleaseTime
-      $Context.CurrentState.ReleaseTime = $ReleaseNotesUrlObject[0].modifiedTime.ToUniversalTime()
+      $TaskUpdate.CandidateState.ReleaseTime = $ReleaseNotesUrlObject[0].modifiedTime.ToUniversalTime()
 
       $Object3 = Invoke-RestMethod -Uri "https://support.biosilico.com/portal/api/kbArticles/articleByPermalink?portalId=edbsn50c65f988ca4437840400b8dcfac069b5190e5a2a1bb325e871ce212bb92e126&permalink=$($ReleaseNotesUrlObject[0].permalink)"
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $Object3.answer | ConvertFrom-Html | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotesUrl (en-US) and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotesUrl (en-US) and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

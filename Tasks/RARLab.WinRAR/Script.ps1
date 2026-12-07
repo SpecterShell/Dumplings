@@ -51,13 +51,14 @@ if ($TaskUpdate.NeedsMetadata) {
   Show-DumplingsTaskState -Context $Context
   Write-DumplingsTaskState -Context $Context
 }
+$SubmissionOptions = [ordered]@{}
 if ('Changed' -in $TaskUpdate.StatusFlags -and 'Updated' -notin $TaskUpdate.StatusFlags) {
-  $Context.Config.IgnorePRCheck = $true
+  $SubmissionOptions['IgnorePRCheck'] = $true
 }
 if ($TaskUpdate.ShouldMessage) {
   Send-DumplingsTaskMessage -Context $Context -FollowLog
   if ($Context.CurrentState.Installer.Count -ge 15) {
-    Submit-DumplingsTaskManifest -Context $Context
+    Submit-DumplingsTaskManifest -Context $Context -SubmissionOptions $SubmissionOptions
   } else {
     Write-DumplingsTaskLog -Context $Context -Level Warning -Message "Only $($Context.CurrentState.Installer.Count) installer(s) found, waiting for more before submitting."
   }

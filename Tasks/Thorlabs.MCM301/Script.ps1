@@ -14,19 +14,19 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object1.ItemID.SoftwarePkg.ReleaseDate | Get-Date -Format 'yyyy-MM-dd'
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.ItemID.SoftwarePkg.ReleaseDate | Get-Date -Format 'yyyy-MM-dd'
 
     # LicenseUrl (en-US)
-    # $Context.CurrentState.Locale += [ordered]@{
+    # $TaskUpdate.CandidateState.Locale += [ordered]@{
     #   Locale = 'en-US'
     #   Key    = 'LicenseUrl'
-    #   Value  = "https://www.thorlabs.com/Software/THO/MCM301/software/v$($Context.CurrentState.Version)/License.zip"
+    #   Value  = "https://www.thorlabs.com/Software/THO/MCM301/software/v$($TaskUpdate.CandidateState.Version)/License.zip"
     # }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 
-  foreach ($Installer in $Context.CurrentState.Installer) {
+  foreach ($Installer in $TaskUpdate.CandidateState.Installer) {
     $Context.InstallerFiles[$Installer.InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Installer.InstallerUrl
     $ZipFile = [System.IO.Compression.ZipFile]::OpenRead($InstallerFile)
     $Installer['NestedInstallerFiles'] = @(
@@ -39,7 +39,7 @@ if ($TaskUpdate.NeedsMetadata) {
 
   try {
     # ReleaseNotesUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = $null
@@ -49,7 +49,7 @@ if ($TaskUpdate.NeedsMetadata) {
     $Object2 = [System.IO.StreamReader]::new((Invoke-WebRequest -Uri $ReleaseNotesUrl).RawContentStream)
 
     # ReleaseNotesUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = $ReleaseNotesUrl
@@ -57,7 +57,7 @@ if ($TaskUpdate.NeedsMetadata) {
 
     while (-not $Object2.EndOfStream) {
       $String = $Object2.ReadLine()
-      if ($String.Contains("Release V$($Context.CurrentState.Version)")) {
+      if ($String.Contains("Release V$($TaskUpdate.CandidateState.Version)")) {
         break
       }
     }
@@ -72,16 +72,16 @@ if ($TaskUpdate.NeedsMetadata) {
         }
       }
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesObjects | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

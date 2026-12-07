@@ -12,30 +12,30 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
-  $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Context.CurrentState.Installer[0].InstallerUrl
+  $Context.InstallerFiles[$TaskUpdate.CandidateState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $TaskUpdate.CandidateState.Installer[0].InstallerUrl
   $InstallerFileExtracted = New-TempFolder
   7z.exe e -aoa -ba -bd -y -o"${InstallerFileExtracted}" $InstallerFile 'LoxoneConfigSetup.exe' | Out-Host
   $InstallerFile2 = Join-Path $InstallerFileExtracted 'LoxoneConfigSetup.exe'
   # RealVersion
-  $Context.CurrentState.RealVersion = $InstallerFile2 | Read-ProductVersionFromExe
+  $TaskUpdate.CandidateState.RealVersion = $InstallerFile2 | Read-ProductVersionFromExe
   Remove-Item -Path $InstallerFileExtracted -Recurse -Force -ErrorAction 'Continue' -ProgressAction 'SilentlyContinue'
 
   try {
     $Object2 = curl -fsSLA $DumplingsInternetExplorerUserAgent 'https://www.loxone.com/enen/support/changelog-config/' | Join-String -Separator "`n" | ConvertFrom-Html
 
-    $ReleaseNotesTitleNode = $Object2.SelectSingleNode("//*[contains(@class, 'et_pb_toggle_title') and contains(text(), '$($Context.CurrentState.Version -replace '0+(?!\.|$)')')]")
+    $ReleaseNotesTitleNode = $Object2.SelectSingleNode("//*[contains(@class, 'et_pb_toggle_title') and contains(text(), '$($TaskUpdate.CandidateState.Version -replace '0+(?!\.|$)')')]")
     if ($ReleaseNotesTitleNode) {
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesTitleNode.SelectNodes('./following-sibling::*[contains(@class, "et_pb_toggle_content")]') | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

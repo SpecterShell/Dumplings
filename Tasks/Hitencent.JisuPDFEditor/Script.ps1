@@ -20,7 +20,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = [regex]::Match(
+    $TaskUpdate.CandidateState.ReleaseTime = [regex]::Match(
       $Object1.SelectSingleNode('//*[@id="banner"]/div/div[2]/ul/li[2]').InnerText,
       '(\d{4}-\d{1,2}-\d{1,2})'
     ).Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
@@ -28,4 +28,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

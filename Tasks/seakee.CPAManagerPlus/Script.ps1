@@ -27,16 +27,16 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object1.published_at.ToUniversalTime()
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.published_at.ToUniversalTime()
 
     # ReleaseNotesUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = $Object1.html_url
     }
     # ReleaseNotesUrl (zh-CN)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
       Key    = 'ReleaseNotesUrl'
       Value  = $Object1.html_url
@@ -46,18 +46,18 @@ if ($TaskUpdate.NeedsMetadata) {
   }
 
   try {
-    $ReleaseNotesMarkdown = Invoke-RestMethod -Uri "https://raw.githubusercontent.com/seakee/CPA-Manager-Plus/HEAD/docs/release-notes/v$($Context.CurrentState.Version)-en.md" | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+    $ReleaseNotesMarkdown = Invoke-RestMethod -Uri "https://raw.githubusercontent.com/seakee/CPA-Manager-Plus/HEAD/docs/release-notes/v$($TaskUpdate.CandidateState.Version)-en.md" | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
     $ReleaseNotesTitleNode = $ReleaseNotesMarkdown.SelectSingleNode('./h2[1]')
     if ($ReleaseNotesTitleNode) {
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesTitleNode.SelectNodes('.|./following-sibling::node()') | Get-TextContent | Format-Text
       }
     } else {
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesMarkdown | Get-TextContent | Format-Text
@@ -65,28 +65,28 @@ if ($TaskUpdate.NeedsMetadata) {
     }
 
     # ReleaseNotesUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
-      Value  = "https://github.com/seakee/CPA-Manager-Plus/blob/HEAD/docs/release-notes/v$($Context.CurrentState.Version)-en.md"
+      Value  = "https://github.com/seakee/CPA-Manager-Plus/blob/HEAD/docs/release-notes/v$($TaskUpdate.CandidateState.Version)-en.md"
     }
   } catch {
-    Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+    Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
   }
 
   try {
-    $ReleaseNotesCNMarkdown = Invoke-RestMethod -Uri "https://raw.githubusercontent.com/seakee/CPA-Manager-Plus/HEAD/docs/release-notes/v$($Context.CurrentState.Version)-zh.md" | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+    $ReleaseNotesCNMarkdown = Invoke-RestMethod -Uri "https://raw.githubusercontent.com/seakee/CPA-Manager-Plus/HEAD/docs/release-notes/v$($TaskUpdate.CandidateState.Version)-zh.md" | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
     $ReleaseNotesCNTitleNode = $ReleaseNotesCNMarkdown.SelectSingleNode('./h2[1]')
     if ($ReleaseNotesCNTitleNode) {
       # ReleaseNotes (zh-CN)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesCNTitleNode.SelectNodes('.|./following-sibling::node()') | Get-TextContent | Format-Text
       }
     } else {
       # ReleaseNotes (zh-CN)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesCNMarkdown | Get-TextContent | Format-Text
@@ -94,13 +94,13 @@ if ($TaskUpdate.NeedsMetadata) {
     }
 
     # ReleaseNotesUrl (zh-CN)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
       Key    = 'ReleaseNotesUrl'
-      Value  = "https://github.com/seakee/CPA-Manager-Plus/blob/HEAD/docs/release-notes/v$($Context.CurrentState.Version)-zh.md"
+      Value  = "https://github.com/seakee/CPA-Manager-Plus/blob/HEAD/docs/release-notes/v$($TaskUpdate.CandidateState.Version)-zh.md"
     }
   } catch {
-    Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($Context.CurrentState.Version)"
+    Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

@@ -22,18 +22,18 @@ $Context.CurrentState.Installer += [ordered]@{
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
-    $ReleaseNotesUrl = "https://docs.flowjo.com/flowjo/getting-acquainted/$($Context.CurrentState.Version.Split('.')[0..1] -join '-')-release-notes/$($Context.CurrentState.Version.Split('.')[0..1] -join '-')-exhaustive-release-notes/"
+    $ReleaseNotesUrl = "https://docs.flowjo.com/flowjo/getting-acquainted/$($TaskUpdate.CandidateState.Version.Split('.')[0..1] -join '-')-release-notes/$($TaskUpdate.CandidateState.Version.Split('.')[0..1] -join '-')-exhaustive-release-notes/"
     $Object2 = Invoke-WebRequest -Uri $ReleaseNotesUrl | ConvertFrom-Html
 
     # ReleaseNotes (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotes'
       Value  = $Object2.SelectSingleNode('//section[@class="post_content"]') | Get-TextContent | Format-Text
     }
 
     # ReleaseNotesUrl
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Key   = 'ReleaseNotesUrl'
       Value = $ReleaseNotesUrl
     }
@@ -41,4 +41,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

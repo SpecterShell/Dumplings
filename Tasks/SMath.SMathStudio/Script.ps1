@@ -19,31 +19,31 @@ if ($TaskUpdate.NeedsMetadata) {
   try {
     $Object2 = Invoke-WebRequest -Uri 'https://smath.com/en-US/view/SMathStudio/history' | ConvertFrom-Html
 
-    $ReleaseNotesTitleNode = $Object2.SelectSingleNode("//*[@id='ver_$($Context.CurrentState.Version -replace '[_.]', '_')']")
+    $ReleaseNotesTitleNode = $Object2.SelectSingleNode("//*[@id='ver_$($TaskUpdate.CandidateState.Version -replace '[_.]', '_')']")
     if ($ReleaseNotesTitleNode) {
       # ReleaseNotesUrl (en-US)
       # Unlike other packages, only the ReleaseNotesUrl in the en-US locale manfiest will be changed as the ReleaseNotes is empty in other locales
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotesUrl'
         Value  = 'https://smath.com/view/SMathStudio/history' + '#' + $ReleaseNotesTitleNode.Attributes['id'].Value
       }
 
       # ReleaseTime
-      $Context.CurrentState.ReleaseTime = [datetime]::ParseExact($ReleaseNotesTitleNode.SelectSingleNode('.//*[@itemprop="datePublished"]').InnerText, 'M/d/yyyy', $null).ToString('yyyy-MM-dd')
+      $TaskUpdate.CandidateState.ReleaseTime = [datetime]::ParseExact($ReleaseNotesTitleNode.SelectSingleNode('.//*[@itemprop="datePublished"]').InnerText, 'M/d/yyyy', $null).ToString('yyyy-MM-dd')
 
       # ReleaseNotes (en-US)
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and -not $Node.Attributes.Contains('id'); $Node = $Node.NextSibling) { $Node }
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotesUrl, ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotesUrl, ReleaseTime and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

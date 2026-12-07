@@ -16,7 +16,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object.published_at.ToUniversalTime()
+    $TaskUpdate.CandidateState.ReleaseTime = $Object.published_at.ToUniversalTime()
 
     if (-not [string]::IsNullOrWhiteSpace($Object.body)) {
       $ReleaseNotesObject = $Object.body | Convert-MarkdownToHtml -Extensions 'advanced', 'gfm-pipetables', 'emojis', 'hardlinebreak'
@@ -34,17 +34,17 @@ if ($TaskUpdate.NeedsMetadata) {
       }
 
       # ReleaseNotes (en-GB)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-GB'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-GB) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-GB) for version $($TaskUpdate.CandidateState.Version)"
     }
 
     # ReleaseNotesUrl (en-GB)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-GB'
       Key    = 'ReleaseNotesUrl'
       Value  = $Object.html_url
@@ -53,4 +53,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

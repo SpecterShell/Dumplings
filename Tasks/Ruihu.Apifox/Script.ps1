@@ -38,14 +38,14 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object2.releaseDate | Get-Date -AsUTC
+    $TaskUpdate.CandidateState.ReleaseTime = $Object2.releaseDate | Get-Date -AsUTC
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 
   try {
     # # ReleaseNotesUrl (zh-CN)
-    # $Context.CurrentState.Locale += [ordered]@{
+    # $TaskUpdate.CandidateState.Locale += [ordered]@{
     #   Locale = 'zh-CN'
     #   Key    = 'ReleaseNotesUrl'
     #   Value  = $ReleaseNotesUrl = 'https://docs.apifox.com/doc-5807637'
@@ -57,27 +57,27 @@ if ($TaskUpdate.NeedsMetadata) {
       Read-PlaywrightPageContent -Page $Page
     } | ConvertFrom-Html
 
-    $ReleaseNotesTitleNode = $Object3.SelectSingleNode("//*[@id='$($Context.CurrentState.Version.Replace('.', ''))']")
+    $ReleaseNotesTitleNode = $Object3.SelectSingleNode("//*[@id='$($TaskUpdate.CandidateState.Version.Replace('.', ''))']")
     if ($ReleaseNotesTitleNode) {
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and $Node.Name -ne 'h2'; $Node = $Node.NextSibling) { $Node }
       # ReleaseNotes (zh-CN)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
         Value  = ($ReleaseNotesNodes | Get-TextContent) -replace '(?s)\s*20\d{2}-\d{1,2}-\d{1,2}' | Format-Text
       }
 
       # # ReleaseNotesUrl (zh-CN)
-      # $Context.CurrentState.Locale += [ordered]@{
+      # $TaskUpdate.CandidateState.Locale += [ordered]@{
       #   Locale = 'zh-CN'
       #   Key    = 'ReleaseNotesUrl'
-      #   Value  = $ReleaseNotesUrl + '#' + $Context.CurrentState.Version.Replace('.', '')
+      #   Value  = $ReleaseNotesUrl + '#' + $TaskUpdate.CandidateState.Version.Replace('.', '')
       # }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

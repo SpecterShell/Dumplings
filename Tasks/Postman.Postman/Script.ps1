@@ -61,4 +61,4 @@ if ($Update.NeedsMetadata) {
     PackageLocale     = $Context.Config.Ice.Locale
   } -Lookup $Lookup -Response $Response
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $Update -CurrentState $Context.CurrentState -RecoverableSubmission
+Complete-DumplingsTaskUpdate -Context $Context -Update $Update -RecoverableSubmission

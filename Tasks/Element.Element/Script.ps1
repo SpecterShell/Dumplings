@@ -29,30 +29,30 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseNotesUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = "https://github.com/element-hq/element-web/releases"
     }
 
-    $Object2 = Invoke-GitHubApi -Uri "https://api.github.com/repos/element-hq/element-web/releases/tags/v$($Context.CurrentState.Version)"
+    $Object2 = Invoke-GitHubApi -Uri "https://api.github.com/repos/element-hq/element-web/releases/tags/v$($TaskUpdate.CandidateState.Version)"
 
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object2.published_at.ToUniversalTime()
+    $TaskUpdate.CandidateState.ReleaseTime = $Object2.published_at.ToUniversalTime()
 
     if (-not [string]::IsNullOrWhiteSpace($Object2.body)) {
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $Object2.body | Convert-MarkdownToHtml | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
 
     # ReleaseNotesUrl
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Key   = 'ReleaseNotesUrl'
       Value = $Object2.html_url
     }
@@ -60,4 +60,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

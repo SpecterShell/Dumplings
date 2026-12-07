@@ -45,22 +45,22 @@ if ($TaskUpdate.NeedsMetadata) {
   try {
     $Object1 = Invoke-RestMethod -Uri 'https://central.github.com/deployments/desktop/desktop/changelog.json'
 
-    $ReleaseNotesObject = $Object1.Where({ $_.version -eq $Context.CurrentState.Version }, 'First')
+    $ReleaseNotesObject = $Object1.Where({ $_.version -eq $TaskUpdate.CandidateState.Version }, 'First')
     if ($ReleaseNotesObject) {
       # ReleaseTime
-      $Context.CurrentState.ReleaseTime = $ReleaseNotesObject.pub_date | Get-Date -AsUTC
+      $TaskUpdate.CandidateState.ReleaseTime = $ReleaseNotesObject.pub_date | Get-Date -AsUTC
 
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesObject.notes | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

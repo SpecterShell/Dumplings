@@ -16,7 +16,7 @@ if ($TaskUpdate.NeedsMetadata) {
     $Object2 = Invoke-WebRequest -Uri 'https://infekt.ws/' | ConvertFrom-Html
 
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = [datetime]::ParseExact(
+    $TaskUpdate.CandidateState.ReleaseTime = [datetime]::ParseExact(
       [regex]::Match(
         $Object2.SelectSingleNode('/html/body/div/header/p[2]/text()[2]').InnerText,
         '\((.+)\)'
@@ -35,4 +35,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

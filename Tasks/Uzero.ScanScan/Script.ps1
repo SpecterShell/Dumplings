@@ -36,10 +36,10 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object1.pub_date.ToUniversalTime()
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.pub_date.ToUniversalTime()
 
     # ReleaseNotes (zh-CN)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
       Key    = 'ReleaseNotes'
       Value  = $Object1.notes | Format-Text
@@ -48,7 +48,7 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 
-  foreach ($Installer in $Context.CurrentState.Installer) {
+  foreach ($Installer in $TaskUpdate.CandidateState.Installer) {
     $Context.InstallerFiles[$Installer.InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Installer.InstallerUrl
     $ZipFile = [System.IO.Compression.ZipFile]::OpenRead($InstallerFile)
     $Installer['NestedInstallerFiles'] = @(
@@ -59,4 +59,4 @@ if ($TaskUpdate.NeedsMetadata) {
     $ZipFile.Dispose()
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

@@ -15,20 +15,20 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = [datetime]::ParseExact(
+    $TaskUpdate.CandidateState.ReleaseTime = [datetime]::ParseExact(
       [regex]::Match($Object1, '(?m)^subtitle=(\d{1,2}/\d{1,2}/\d{4})').Groups[1].Value,
       'M/d/yyyy',
       $null
     ).ToString('yyyy-MM-dd')
 
     # ReleaseNotes (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotes'
-      Value  = [regex]::Match($Object1, '(?s)message=(.+)').Groups[1].Value.Split('<title>').Where({ $_.Contains($Context.CurrentState.Version) }, 'First')[0] | Split-LineEndings | Select-Object -Skip 2 | Format-Text
+      Value  = [regex]::Match($Object1, '(?s)message=(.+)').Groups[1].Value.Split('<title>').Where({ $_.Contains($TaskUpdate.CandidateState.Version) }, 'First')[0] | Split-LineEndings | Select-Object -Skip 2 | Format-Text
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

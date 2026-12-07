@@ -17,23 +17,23 @@ $Context.CurrentState.Installer += $InstallerX64 = [ordered]@{
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
-  $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = New-TempFile
-  curl -fsSLA $DumplingsInternetExplorerUserAgent -o $InstallerFile $Context.CurrentState.Installer[0].InstallerUrl | Out-Host
+  $Context.InstallerFiles[$TaskUpdate.CandidateState.Installer[0].InstallerUrl] = $InstallerFile = New-TempFile
+  curl -fsSLA $DumplingsInternetExplorerUserAgent -o $InstallerFile $TaskUpdate.CandidateState.Installer[0].InstallerUrl | Out-Host
   $InstallerFileExtracted = New-TempFolder
   7z.exe x -aoa -ba -bd -y -o"${InstallerFileExtracted}" $InstallerFile 'kuandoHUBSetup.msi' 'kuandoHUBSetup_64bit.msi' | Out-Host
   # x86
   $InstallerFile2 = Join-Path $InstallerFileExtracted 'kuandoHUBSetup.msi'
   # RealVersion
-  $Context.CurrentState.RealVersion = $InstallerFile2 | Read-ProductVersionFromMsi
+  $TaskUpdate.CandidateState.RealVersion = $InstallerFile2 | Read-ProductVersionFromMsi
   # x64
   $InstallerFile3 = Join-Path $InstallerFileExtracted 'kuandoHUBSetup_64bit.msi'
   Remove-Item -Path $InstallerFileExtracted -Recurse -Force -ErrorAction 'Continue' -ProgressAction 'SilentlyContinue'
 
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = [regex]::Match($Object1.innerText, 'Date: (\d{1,2}\W+[a-zA-Z]+\W+20\d{2})').Groups[1].Value | Get-Date -Format 'yyyy-MM-dd' -AsUTC
+    $TaskUpdate.CandidateState.ReleaseTime = [regex]::Match($Object1.innerText, 'Date: (\d{1,2}\W+[a-zA-Z]+\W+20\d{2})').Groups[1].Value | Get-Date -Format 'yyyy-MM-dd' -AsUTC
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

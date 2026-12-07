@@ -28,16 +28,16 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseNotesUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
-      Value  = "https://vulkan.lunarg.com/doc/sdk/$($Context.CurrentState.Version)/windows/release_notes.html"
+      Value  = "https://vulkan.lunarg.com/doc/sdk/$($TaskUpdate.CandidateState.Version)/windows/release_notes.html"
     }
 
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object1.windows.Values[0].release_date | Get-Date -Format 'yyyy-MM-dd'
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.windows.Values[0].release_date | Get-Date -Format 'yyyy-MM-dd'
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

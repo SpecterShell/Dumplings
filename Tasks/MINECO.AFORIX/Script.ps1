@@ -18,12 +18,12 @@ if ($TaskUpdate.NeedsMetadata) {
   try {
     if ($Object1.Content -match 'Versión\s+[\d.]+\s+\((\d{1,2}\s+de\s+\S+\s+de\s+\d{4})\)') {
       # ReleaseTime
-      $Context.CurrentState.ReleaseTime = [datetime]::Parse($Matches[1], [System.Globalization.CultureInfo]::GetCultureInfo('es-ES')).ToString('yyyy-MM-dd')
+      $TaskUpdate.CandidateState.ReleaseTime = [datetime]::Parse($Matches[1], [System.Globalization.CultureInfo]::GetCultureInfo('es-ES')).ToString('yyyy-MM-dd')
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

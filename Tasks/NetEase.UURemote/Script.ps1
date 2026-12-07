@@ -13,4 +13,4 @@ $Context.CurrentState.Installer += [ordered]@{
 $Context.CurrentState.Version = [regex]::Match($RedirectedUrl, '(\d+(?:\.\d+){3})').Groups[1].Value
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

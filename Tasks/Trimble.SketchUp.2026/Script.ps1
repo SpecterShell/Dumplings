@@ -12,35 +12,35 @@ $Context.CurrentState.Version = [regex]::Match($Context.CurrentState.Installer[0
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
-  $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Context.CurrentState.Installer[0].InstallerUrl
+  $Context.InstallerFiles[$TaskUpdate.CandidateState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $TaskUpdate.CandidateState.Installer[0].InstallerUrl
   # RealVersion
-  $Context.CurrentState.RealVersion = $InstallerFile | Read-ProductVersionFromExe
+  $TaskUpdate.CandidateState.RealVersion = $InstallerFile | Read-ProductVersionFromExe
 
   # try {
   #   # ReleaseNotesUrl
-  #   $Context.CurrentState.Locale += [ordered]@{
+  #   $TaskUpdate.CandidateState.Locale += [ordered]@{
   #     Key   = 'ReleaseNotesUrl'
   #     Value = 'https://help.sketchup.com/release-notes'
   #   }
 
   #   $ReleaseNotesUrl = $Object1.Links.Where({ try { $_.href.Contains('release-notes') -and $_.href.Contains('2026') } catch {} }, 'First')[0].href
   #   $Object2 = Invoke-WebRequest -Uri $ReleaseNotesUrl -UserAgent $DumplingsBrowserUserAgent
-  #   if ($Object2.Content.Contains("$($Context.CurrentState.RealVersion) Win 64-bit")) {
+  #   if ($Object2.Content.Contains("$($TaskUpdate.CandidateState.RealVersion) Win 64-bit")) {
   #     $Object3 = $Object2 | ConvertFrom-Html
-  #     $ReleaseNotesTitleNode = $Object3.SelectSingleNode("//p[contains(text(), '$($Context.CurrentState.RealVersion) Win 64-bit')]")
+  #     $ReleaseNotesTitleNode = $Object3.SelectSingleNode("//p[contains(text(), '$($TaskUpdate.CandidateState.RealVersion) Win 64-bit')]")
 
   #     # ReleaseTime
-  #     $Context.CurrentState.ReleaseTime = [regex]::Match($ReleaseNotesTitleNode.InnerText, '([a-zA-Z]+\W+\d{1,2}\W+20\d{2})').Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
+  #     $TaskUpdate.CandidateState.ReleaseTime = [regex]::Match($ReleaseNotesTitleNode.InnerText, '([a-zA-Z]+\W+\d{1,2}\W+20\d{2})').Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
 
   #     # ReleaseNotes (en-US)
-  #     $Context.CurrentState.Locale += [ordered]@{
+  #     $TaskUpdate.CandidateState.Locale += [ordered]@{
   #       Locale = 'en-US'
   #       Key    = 'ReleaseNotes'
   #       Value  = $ReleaseNotesTitleNode.SelectNodes('./following-sibling::node()') | Get-TextContent | Format-Text
   #     }
 
   #     # ReleaseNotesUrl
-  #     $Context.CurrentState.Locale += [ordered]@{
+  #     $TaskUpdate.CandidateState.Locale += [ordered]@{
   #       Key   = 'ReleaseNotesUrl'
   #       Value = $ReleaseNotesUrl.Replace('/en/', '/')
   #     }
@@ -50,22 +50,22 @@ if ($TaskUpdate.NeedsMetadata) {
   #     foreach ($PossibleReleaseNotesUrl in $PossibleReleaseNotesUrls) {
   #       $PossibleReleaseNotesUrl = Join-Uri $ReleaseNotesUrl $PossibleReleaseNotesUrl.href
   #       $Object2 = Invoke-WebRequest -Uri $PossibleReleaseNotesUrl -UserAgent $DumplingsBrowserUserAgent
-  #       if ($Object2.Content.Contains("$($Context.CurrentState.RealVersion) Win 64-bit")) {
+  #       if ($Object2.Content.Contains("$($TaskUpdate.CandidateState.RealVersion) Win 64-bit")) {
   #         $Object3 = $Object2 | ConvertFrom-Html
-  #         $ReleaseNotesTitleNode = $Object3.SelectSingleNode("//p[contains(text(), '$($Context.CurrentState.RealVersion) Win 64-bit')]")
+  #         $ReleaseNotesTitleNode = $Object3.SelectSingleNode("//p[contains(text(), '$($TaskUpdate.CandidateState.RealVersion) Win 64-bit')]")
 
   #         # ReleaseTime
-  #         $Context.CurrentState.ReleaseTime = [regex]::Match($ReleaseNotesTitleNode.InnerText, '([a-zA-Z]+\W+\d{1,2}\W+20\d{2})').Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
+  #         $TaskUpdate.CandidateState.ReleaseTime = [regex]::Match($ReleaseNotesTitleNode.InnerText, '([a-zA-Z]+\W+\d{1,2}\W+20\d{2})').Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
 
   #         # ReleaseNotes (en-US)
-  #         $Context.CurrentState.Locale += [ordered]@{
+  #         $TaskUpdate.CandidateState.Locale += [ordered]@{
   #           Locale = 'en-US'
   #           Key    = 'ReleaseNotes'
   #           Value  = $ReleaseNotesTitleNode.SelectNodes('./following-sibling::node()') | Get-TextContent | Format-Text
   #         }
 
   #         # ReleaseNotesUrl
-  #         $Context.CurrentState.Locale += [ordered]@{
+  #         $TaskUpdate.CandidateState.Locale += [ordered]@{
   #           Key   = 'ReleaseNotesUrl'
   #           Value = $PossibleReleaseNotesUrl.Replace('/en/', '/')
   #         }
@@ -75,11 +75,11 @@ if ($TaskUpdate.NeedsMetadata) {
   #       }
   #     }
   #     if (-not $ReleaseNotesFound) {
-  #       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+  #       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
   #     }
   #   }
   # } catch {
   #   Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   # }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

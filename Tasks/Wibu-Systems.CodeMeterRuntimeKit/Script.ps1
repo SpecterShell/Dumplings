@@ -21,12 +21,12 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = [regex]::Match($Object3.InnerText, '(20\d{2}-\d{1,2}-\d{1,2})').Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
+    $TaskUpdate.CandidateState.ReleaseTime = [regex]::Match($Object3.InnerText, '(20\d{2}-\d{1,2}-\d{1,2})').Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 
-  $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Context.CurrentState.Installer[0].InstallerUrl | Rename-Item -NewName { "${_}.exe" } -PassThru | Select-Object -ExpandProperty 'FullName'
+  $Context.InstallerFiles[$TaskUpdate.CandidateState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $TaskUpdate.CandidateState.Installer[0].InstallerUrl | Rename-Item -NewName { "${_}.exe" } -PassThru | Select-Object -ExpandProperty 'FullName'
   $DotNetInstallerInfo = Get-DotNetInstallerInfo -Path $InstallerFile
   $MsiPayloads = @($DotNetInstallerInfo.ExecutedPayloads | Where-Object { [System.IO.Path]::GetExtension($_) -ieq '.msi' })
   if ($MsiPayloads.Count -ne 1) { throw "Expected one dotNetInstaller MSI payload, but found $($MsiPayloads.Count)" }
@@ -36,11 +36,11 @@ if ($TaskUpdate.NeedsMetadata) {
     if ($ExtractedMsiFiles.Count -ne 1) { throw "Expected one extracted dotNetInstaller MSI, but found $($ExtractedMsiFiles.Count)" }
     $MsiInfo = Get-MsiInstallerInfo -Path $ExtractedMsiFiles[0]
     # RealVersion
-    $Context.CurrentState.RealVersion = $MsiInfo.DisplayVersion
+    $TaskUpdate.CandidateState.RealVersion = $MsiInfo.DisplayVersion
     # ProductCode
-    $Context.CurrentState.Installer[0]['ProductCode'] = $MsiInfo.ProductCode
+    $TaskUpdate.CandidateState.Installer[0]['ProductCode'] = $MsiInfo.ProductCode
     # AppsAndFeaturesEntries
-    $Context.CurrentState.Installer[0]['AppsAndFeaturesEntries'] = @(
+    $TaskUpdate.CandidateState.Installer[0]['AppsAndFeaturesEntries'] = @(
       [ordered]@{
         UpgradeCode   = $MsiInfo.UpgradeCode
         InstallerType = 'msi'
@@ -50,4 +50,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Remove-Item -LiteralPath $InstallerFileExtracted -Recurse -Force -ErrorAction 'Continue' -ProgressAction 'SilentlyContinue'
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

@@ -13,26 +13,26 @@ $Context.CurrentState.Version = [regex]::Match($Context.CurrentState.Installer[0
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
-    if ($Global:DumplingsStorage.Contains('YealinkUSBConnect') -and $Global:DumplingsStorage.YealinkUSBConnect.Contains($Context.CurrentState.Version)) {
+    if ($Global:DumplingsStorage.Contains('YealinkUSBConnect') -and $Global:DumplingsStorage.YealinkUSBConnect.Contains($TaskUpdate.CandidateState.Version)) {
       # ReleaseTime
-      $Context.CurrentState.ReleaseTime = $Global:DumplingsStorage.YealinkUSBConnect[$Context.CurrentState.Version].ReleaseTime | Get-Date -AsUTC
+      $TaskUpdate.CandidateState.ReleaseTime = $Global:DumplingsStorage.YealinkUSBConnect[$TaskUpdate.CandidateState.Version].ReleaseTime | Get-Date -AsUTC
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.YealinkUSBConnect[$Context.CurrentState.Version].ReleaseNotes
+        Value  = $Global:DumplingsStorage.YealinkUSBConnect[$TaskUpdate.CandidateState.Version].ReleaseNotes
       }
       # ReleaseNotes (zh-CN)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.YealinkUSBConnect[$Context.CurrentState.Version].ReleaseNotesCN
+        Value  = $Global:DumplingsStorage.YealinkUSBConnect[$TaskUpdate.CandidateState.Version].ReleaseNotesCN
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime, ReleaseTime (en-US) and ReleaseNotes (zh-CN) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime, ReleaseTime (en-US) and ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

@@ -13,14 +13,14 @@ $Context.CurrentState.Installer += [ordered]@{
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
-    if ($Global:DumplingsStorage.Contains('Teambition') -and $Global:DumplingsStorage.Teambition.Contains($Context.CurrentState.Version)) {
+    if ($Global:DumplingsStorage.Contains('Teambition') -and $Global:DumplingsStorage.Teambition.Contains($TaskUpdate.CandidateState.Version)) {
       # ReleaseTime
-      $Context.CurrentState.ReleaseTime = $Global:DumplingsStorage.Teambition[$Context.CurrentState.Version].ReleaseTime | Get-Date -AsUTC
+      $TaskUpdate.CandidateState.ReleaseTime = $Global:DumplingsStorage.Teambition[$TaskUpdate.CandidateState.Version].ReleaseTime | Get-Date -AsUTC
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

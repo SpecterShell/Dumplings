@@ -17,7 +17,7 @@ $Context.CurrentState.Installer += [ordered]@{
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
-    $ReleaseNotesObjects = $Object1.changelog.Where({ $_.build_number -eq $Context.CurrentState.Version }, 'First')
+    $ReleaseNotesObjects = $Object1.changelog.Where({ $_.build_number -eq $TaskUpdate.CandidateState.Version }, 'First')
     if ($ReleaseNotesObjects) {
       $ReleaseNotes = [System.Collections.Generic.List[string]]::new()
       if ($ReleaseNotesObjects[0].features) {
@@ -30,13 +30,13 @@ if ($TaskUpdate.NeedsMetadata) {
         $ReleaseNotes.Add("🐞 Bugs`n$($ReleaseNotesObjects[0].bugs | ConvertTo-UnorderedList)")
       }
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotes -join "`n`n" | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
@@ -44,9 +44,9 @@ if ($TaskUpdate.NeedsMetadata) {
 
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object2.releaseDate | Get-Date -AsUTC
+    $TaskUpdate.CandidateState.ReleaseTime = $Object2.releaseDate | Get-Date -AsUTC
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

@@ -23,31 +23,31 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseNotesUrl
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Key   = 'ReleaseNotesUrl'
       Value = 'https://www.mono-project.com/docs/about-mono/releases/'
     }
 
-    $Object3 = Invoke-RestMethod -Uri "https://raw.githubusercontent.com/mono/website/gh-pages/docs/about-mono/releases/$($Context.CurrentState.Version).md" | Convert-MarkdownToHtml
+    $Object3 = Invoke-RestMethod -Uri "https://raw.githubusercontent.com/mono/website/gh-pages/docs/about-mono/releases/$($TaskUpdate.CandidateState.Version).md" | Convert-MarkdownToHtml
     $Object4 = $Object3.SelectSingleNode('/h2[1]').InnerText | ConvertFrom-Yaml
 
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object4.releasedate | Get-Date -Format 'yyyy-MM-dd'
+    $TaskUpdate.CandidateState.ReleaseTime = $Object4.releasedate | Get-Date -Format 'yyyy-MM-dd'
 
     # ReleaseNotes (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotes'
       Value  = $Object3.SelectNodes('/h2[1]/following-sibling::node()') | Get-TextContent | Format-Text
     }
 
     # ReleaseNotesUrl
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Key   = 'ReleaseNotesUrl'
-      Value = "https://www.mono-project.com/docs/about-mono/releases/$($Context.CurrentState.Version)/"
+      Value = "https://www.mono-project.com/docs/about-mono/releases/$($TaskUpdate.CandidateState.Version)/"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

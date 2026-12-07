@@ -14,10 +14,10 @@ if ($TaskUpdate.NeedsMetadata) {
   try {
     $Object1 = $Global:DumplingsStorage.CPUZDownloadPage | ConvertFrom-Html
 
-    $ReleaseNotesTitleNode = $Object1.SelectSingleNode("//div[@id='version-history']/div[contains(.//div[@class='version'], '$($Context.CurrentState.Version)')]")
+    $ReleaseNotesTitleNode = $Object1.SelectSingleNode("//div[@id='version-history']/div[contains(.//div[@class='version'], '$($TaskUpdate.CandidateState.Version)')]")
     if ($ReleaseNotesTitleNode) {
       # ReleaseTime
-      $Context.CurrentState.ReleaseTime = [datetime]::ParseExact(
+      $TaskUpdate.CandidateState.ReleaseTime = [datetime]::ParseExact(
         $ReleaseNotesTitleNode.SelectSingleNode('.//div[@class="date"]').InnerText,
         [string[]]@(
           "MMM dd'st', yyyy", "MMMM dd'st', yyyy",
@@ -34,16 +34,16 @@ if ($TaskUpdate.NeedsMetadata) {
 
       # ReleaseNotes (en-US)
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.SelectSingleNode('.//div[@class="release-content"]').ChildNodes[0]; $Node -and -not $Node.HasClass('links'); $Node = $Node.NextSibling) { $Node }
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

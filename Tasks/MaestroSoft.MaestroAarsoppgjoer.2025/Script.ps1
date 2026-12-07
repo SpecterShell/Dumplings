@@ -28,14 +28,14 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object1.Envelope.Body.GetMUpdatesResponse.return.Dato.'#text' | Get-Date -AsUTC
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.Envelope.Body.GetMUpdatesResponse.return.Dato.'#text' | Get-Date -AsUTC
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 
   try {
     # ReleaseNotesUrl (nb-NO)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'nb-NO'
       Key    = 'ReleaseNotesUrl'
       Value  = 'https://maestro.no/hjelpesenter/?path=/category/versjonsnotater-arsoppgjor'
@@ -43,18 +43,18 @@ if ($TaskUpdate.NeedsMetadata) {
 
     $Prefix = 'https://maestro.kb.kundo.se/category/versjonsnotater-arsoppgjor'
     $Object2 = Invoke-WebRequest -Uri $Prefix
-    $Prefix = Join-Uri $Prefix $Object2.Links.Where({ $_.OuterHTML.Contains($Context.CurrentState.Version) }, 'First')[0].href | ConvertTo-UnescapedUri
+    $Prefix = Join-Uri $Prefix $Object2.Links.Where({ $_.OuterHTML.Contains($TaskUpdate.CandidateState.Version) }, 'First')[0].href | ConvertTo-UnescapedUri
     $Object3 = Invoke-WebRequest -Uri $Prefix | ConvertFrom-Html
 
     # ReleaseNotesUrl (nb-NO)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'nb-NO'
       Key    = 'ReleaseNotesUrl'
       Value  = "https://maestro.no/hjelpesenter/?path=$([uri]::new($Prefix).AbsolutePath)"
     }
 
     # ReleaseNotes (nb-NO)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'nb-NO'
       Key    = 'ReleaseNotes'
       Value  = $Object3.SelectSingleNode('//div[@class="guide__text"]') | Get-TextContent | Format-Text
@@ -63,4 +63,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

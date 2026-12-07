@@ -16,7 +16,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object1.releaseDate | Get-Date -AsUTC
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.releaseDate | Get-Date -AsUTC
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
@@ -28,7 +28,7 @@ if ($TaskUpdate.NeedsMetadata) {
       $null = Open-PlaywrightPage -Page $Page -Uri 'https://docs.brightsign.biz/releases/latest'
       Read-PlaywrightLocator -Page $Page -Selector 'xpath=//div[contains(@class, "slate-editor")]'
     } | ConvertFrom-Html
-    $ReleaseNotesTitleNode = $ReleaseNotesObject.SelectSingleNode("./div[contains(.//div/@class, 'slate-h1') and contains(.//h1, '$($Context.CurrentState.Version)')]")
+    $ReleaseNotesTitleNode = $ReleaseNotesObject.SelectSingleNode("./div[contains(.//div/@class, 'slate-h1') and contains(.//h1, '$($TaskUpdate.CandidateState.Version)')]")
     if ($ReleaseNotesTitleNode) {
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and -not $Node.SelectSingleNode(".//div[contains(@class, 'slate-h1')]"); $Node = $Node.NextSibling) {
         if (-not $Node.InnerText.Contains('Download:')) {
@@ -36,16 +36,16 @@ if ($TaskUpdate.NeedsMetadata) {
         }
       }
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

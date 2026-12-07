@@ -44,17 +44,19 @@ switch -Regex (Get-DumplingsTaskStatus -Context $Context) {
     try {
       # Also submit manifests for sub module
       Write-DumplingsTaskLog -Context $Context -Level Info -Message "Handling $($Context.Config.WinGetIdentifierModule)..."
-      $Context.Config.WinGetIdentifier = $Context.Config.WinGetIdentifierModule
-      $Context.CurrentState.Locale = @()
-      $Context.Config.IgnorePRCheck = $true
+      $ModuleState = Copy-DumplingsTaskConfiguration $Context.CurrentState
+      $ModuleState.Locale = @()
 
       $InstallerFileExtracted = New-TempFolder
       7z.exe e -aoa -ba -bd -y -o"${InstallerFileExtracted}" $InstallerFile 'BluebeamOCR x64 21.msi' | Out-Host
       $InstallerFile2 = Join-Path $InstallerFileExtracted 'BluebeamOCR x64 21.msi'
       # Version
-      $Context.CurrentState.Version = $InstallerFile2 | Read-ProductVersionFromMsi
+      $ModuleState.Version = $InstallerFile2 | Read-ProductVersionFromMsi
 
-      Submit-DumplingsTaskManifest -Context $Context
+      Submit-DumplingsTaskManifest -Context $Context -CurrentState $ModuleState -SubmissionOptions @{
+        WinGetIdentifier = $Context.Config.WinGetIdentifierModule
+        IgnorePRCheck    = $true
+      }
     } catch {
       Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
     }

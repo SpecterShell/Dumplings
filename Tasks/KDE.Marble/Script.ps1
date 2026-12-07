@@ -17,4 +17,4 @@ $Context.CurrentState.Version = $VersionMatches.Groups[1].Value
 $Context.CurrentState.RealVersion = $VersionMatches.Groups[2].Value
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

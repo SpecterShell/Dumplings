@@ -19,14 +19,14 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseNotes (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotes'
       Value  = $Object1.updates[0].description | Format-Text
     }
 
     # ReleaseNotesUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = $ReleaseNotesUrl = $Object1.updates[0].releaseNotesUrl
@@ -39,7 +39,7 @@ if ($TaskUpdate.NeedsMetadata) {
     $Object2 = Invoke-WebRequest -Uri $ReleaseNotesUrl | ConvertFrom-Html
 
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = [datetime]::ParseExact(
+    $TaskUpdate.CandidateState.ReleaseTime = [datetime]::ParseExact(
       $Object2.SelectSingleNode('//*[@id="PostAdditionalInfo"]').InnerText.Trim(),
       "dddd, d MMMM yyyy 'at' HH:mm 'UTC'",
       (Get-Culture -Name 'en-US')
@@ -48,4 +48,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

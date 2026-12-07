@@ -15,31 +15,31 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object1.createdAt.ToUniversalTime()
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.createdAt.ToUniversalTime()
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 
   # ReleaseNotesUrl
-  $Context.CurrentState.Locale += [ordered]@{
+  $TaskUpdate.CandidateState.Locale += [ordered]@{
     Key   = 'ReleaseNotesUrl'
     Value = 'https://www.todesktop.com/changelog'
   }
 
   try {
-    $ReleaseNotesUrl = "https://www.todesktop.com/changelog/builder/v$($Context.CurrentState.Version)"
+    $ReleaseNotesUrl = "https://www.todesktop.com/changelog/builder/v$($TaskUpdate.CandidateState.Version)"
 
     $Object1 = Invoke-WebRequest -Uri $ReleaseNotesUrl | ConvertFrom-Html
 
     # ReleaseNotes (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotes'
       Value  = $Object1.SelectSingleNode('.//div[@class="prose"]') | Get-TextContent | Format-Text
     }
 
     # ReleaseNotesUrl
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Key   = 'ReleaseNotesUrl'
       Value = $ReleaseNotesUrl
     }
@@ -47,4 +47,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

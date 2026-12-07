@@ -16,9 +16,9 @@ $Context.CurrentState.Installer += [ordered]@{
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   # RealVersion
-  $Context.CurrentState.RealVersion = [regex]::Match(
+  $TaskUpdate.CandidateState.RealVersion = [regex]::Match(
     (Invoke-WebRequest -Uri $InstallerUrl -Method Head).Headers.'Content-Disposition',
     '([\d\.]+\(.+?\))\.exe'
   ).Groups[1].Value
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

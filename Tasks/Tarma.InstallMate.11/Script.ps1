@@ -16,22 +16,22 @@ if ($TaskUpdate.NeedsMetadata) {
   try {
     $Object2 = Invoke-WebRequest -Uri 'https://tarma.com/support/im11/whatsnew.htm' | ConvertFrom-Html
 
-    $ReleaseNotesNode = $Object2.SelectSingleNode("//table/tr[contains(./td[1], '$($Context.CurrentState.Version.Split('.')[0..2] -join '.')') and contains(./td[2], '$($Context.CurrentState.Version.Split('.')[3])')]")
+    $ReleaseNotesNode = $Object2.SelectSingleNode("//table/tr[contains(./td[1], '$($TaskUpdate.CandidateState.Version.Split('.')[0..2] -join '.')') and contains(./td[2], '$($TaskUpdate.CandidateState.Version.Split('.')[3])')]")
     if ($ReleaseNotesNode) {
       $i = $ReleaseNotesNode.SelectSingleNode('./td[1]').Attributes.Contains('rowspan') ? [int]$ReleaseNotesNode.SelectSingleNode('./td[1]').Attributes['rowspan'].Value : 1
       $LineBreak = '<br/>' | ConvertFrom-Html
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesNode; $Node -and $i -gt 0; $Node = $Node.SelectSingleNode('./following-sibling::tr[1]')) { $Node.SelectSingleNode('./td[last()]'); $LineBreak; $i -= 1 }
       # ReleaseNotes (en-GB)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-GB'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-GB) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-GB) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

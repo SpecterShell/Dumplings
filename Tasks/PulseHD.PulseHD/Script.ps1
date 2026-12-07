@@ -181,11 +181,10 @@ if ($Context.CurrentState.Hash -eq $Context.LastState.Hash) {
     # Case 4: The hash has changed, but the version is not
     Default {
       Write-DumplingsTaskLog -Context $Context -Level Info -Message 'The hash has changed, but the version is not'
-      $Context.Config.IgnorePRCheck = $true
       Show-DumplingsTaskState -Context $Context
       Write-DumplingsTaskState -Context $Context
       Send-DumplingsTaskMessage -Context $Context -FollowLog
-      Submit-DumplingsTaskManifest -Context $Context
+      Submit-DumplingsTaskManifest -Context $Context -SubmissionOptions @{ IgnorePRCheck = $true }
     }
   }
 }

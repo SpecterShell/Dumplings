@@ -25,13 +25,13 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = [datetime]::ParseExact([regex]::Match($Context.CurrentState.Installer[0].InstallerUrl, '(20\d{6})').Groups[1].Value, 'yyyyMMdd', $null).ToString('yyyy-MM-dd')
+    $TaskUpdate.CandidateState.ReleaseTime = [datetime]::ParseExact([regex]::Match($TaskUpdate.CandidateState.Installer[0].InstallerUrl, '(20\d{6})').Groups[1].Value, 'yyyyMMdd', $null).ToString('yyyy-MM-dd')
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 
-  $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = New-TempFile
-  curl -fsSLA $DumplingsInternetExplorerUserAgent -o $InstallerFile $Context.CurrentState.Installer[0].InstallerUrl | Out-Host
+  $Context.InstallerFiles[$TaskUpdate.CandidateState.Installer[0].InstallerUrl] = $InstallerFile = New-TempFile
+  curl -fsSLA $DumplingsInternetExplorerUserAgent -o $InstallerFile $TaskUpdate.CandidateState.Installer[0].InstallerUrl | Out-Host
   $ZipFile = [System.IO.Compression.ZipFile]::OpenRead($InstallerFile)
   $InstallerX86['NestedInstallerFiles'] = @(
     [ordered]@{
@@ -50,4 +50,4 @@ if ($TaskUpdate.NeedsMetadata) {
   )
   $ZipFile.Dispose()
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

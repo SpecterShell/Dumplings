@@ -17,17 +17,17 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseNotesUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = $null
     }
 
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = [datetime]::ParseExact([regex]::Match($Object1.Content, '(\d{1,2}/\d{1,2}/20\d{2})').Groups[1].Value, 'dd/MM/yyyy', $null).ToString('yyyy-MM-dd')
+    $TaskUpdate.CandidateState.ReleaseTime = [datetime]::ParseExact([regex]::Match($Object1.Content, '(\d{1,2}/\d{1,2}/20\d{2})').Groups[1].Value, 'dd/MM/yyyy', $null).ToString('yyyy-MM-dd')
 
     # ReleaseNotesUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = $ReleaseNotesUrl = Join-Uri $Prefix $Object1.Links.Where({ try { $_.outerHTML.Contains('What`s new') } catch {} }, 'First')[0].href
@@ -35,20 +35,20 @@ if ($TaskUpdate.NeedsMetadata) {
 
     $Object3 = Invoke-WebRequest -Uri $ReleaseNotesUrl | ConvertFrom-Html
 
-    if ($ReleaseNotesTitleNode = $Object3.SelectSingleNode("//*[@id='page-content']/*[contains(., 'Version: $($Context.CurrentState.Version)')]")) {
+    if ($ReleaseNotesTitleNode = $Object3.SelectSingleNode("//*[@id='page-content']/*[contains(., 'Version: $($TaskUpdate.CandidateState.Version)')]")) {
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and $Node.InnerText -notmatch 'Version: \d+(?:\.\d+)+'; $Node = $Node.NextSibling) { $Node }
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
     # ReleaseNotes (en-US)
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

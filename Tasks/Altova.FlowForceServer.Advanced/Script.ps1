@@ -66,15 +66,16 @@ if ($Global:DumplingsPreference.Contains('Force')) {
   Show-DumplingsTaskState -Context $Context
   Write-DumplingsTaskState -Context $Context
   Send-DumplingsTaskMessage -Context $Context -FollowLog
+  $SubmissionOptions = [ordered]@{}
   if ($Context.CurrentState.Version.Split('.')[0] -ne ($Context.Config.WinGetIdentifier.Split('.') -match '20\d{2}')) {
-    $Context.Config.WinGetNewPackageIdentifier = $Context.Config.WinGetIdentifier -replace '20\d{2}', $Context.CurrentState.Version.Split('.')[0]
+    $SubmissionOptions['WinGetNewPackageIdentifier'] = $Context.Config.WinGetIdentifier -replace '20\d{2}', $Context.CurrentState.Version.Split('.')[0]
     $Context.CurrentState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'PackageName'
       Value  = { $_ -replace '20\d{2}', $Context.CurrentState.Version.Split('.')[0] }
     }
   }
-  Submit-DumplingsTaskManifest -Context $Context
+  Submit-DumplingsTaskManifest -Context $Context -SubmissionOptions $SubmissionOptions
   return
 }
 
@@ -106,21 +107,22 @@ if ([string]::IsNullOrWhiteSpace($Context.CurrentState.Version)) {
 Get-ReleaseNotes
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+$SubmissionOptions = [ordered]@{}
 if (($TaskUpdate.StatusFlags -join '|') -notmatch 'Updated|Rollbacked') {
   # The hash changed without a version change
   Write-DumplingsTaskLog -Context $Context -Level Info -Message 'The hash has changed, but the version is not'
-  $Context.Config.IgnorePRCheck = $true
+  $SubmissionOptions['IgnorePRCheck'] = $true
 }
 
 Show-DumplingsTaskState -Context $Context
 Write-DumplingsTaskState -Context $Context
 Send-DumplingsTaskMessage -Context $Context -FollowLog
 if ($Context.CurrentState.Version.Split('.')[0] -ne ($Context.Config.WinGetIdentifier.Split('.') -match '20\d{2}')) {
-  $Context.Config.WinGetNewPackageIdentifier = $Context.Config.WinGetIdentifier -replace '20\d{2}', $Context.CurrentState.Version.Split('.')[0]
+  $SubmissionOptions['WinGetNewPackageIdentifier'] = $Context.Config.WinGetIdentifier -replace '20\d{2}', $Context.CurrentState.Version.Split('.')[0]
   $Context.CurrentState.Locale += [ordered]@{
     Locale = 'en-US'
     Key    = 'PackageName'
     Value  = { $_ -replace '20\d{2}', $Context.CurrentState.Version.Split('.')[0] }
   }
 }
-Submit-DumplingsTaskManifest -Context $Context
+Submit-DumplingsTaskManifest -Context $Context -SubmissionOptions $SubmissionOptions

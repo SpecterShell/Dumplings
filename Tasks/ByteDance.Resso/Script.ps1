@@ -18,4 +18,4 @@ if ($Object1.data.manifest.win32.extra.installers.ia32 -ne $Object1.data.manifes
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

@@ -15,30 +15,30 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object1.pub_date.ToUniversalTime()
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.pub_date.ToUniversalTime()
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 
   try {
-    $Object2 = Invoke-GitHubApi -Uri "https://api.github.com/repos/aptakube/aptakube/releases/tags/$($Context.CurrentState.Version)"
+    $Object2 = Invoke-GitHubApi -Uri "https://api.github.com/repos/aptakube/aptakube/releases/tags/$($TaskUpdate.CandidateState.Version)"
 
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object2.published_at.ToUniversalTime()
+    $TaskUpdate.CandidateState.ReleaseTime = $Object2.published_at.ToUniversalTime()
 
     if (-not [string]::IsNullOrWhiteSpace($Object2.body)) {
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $Object2.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
 
     # ReleaseNotesUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = $Object2.html_url
@@ -47,4 +47,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

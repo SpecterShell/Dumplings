@@ -13,9 +13,9 @@ $Context.CurrentState.Installer += [ordered]@{
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   # ReleaseNotesUrl
-  $Context.CurrentState.Locale += [ordered]@{
+  $TaskUpdate.CandidateState.Locale += [ordered]@{
     Key   = 'ReleaseNotesUrl'
     Value = 'https://github.com/mthom/scryer-prolog/releases'
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

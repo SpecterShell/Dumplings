@@ -66,10 +66,9 @@ switch -Regex ($CustomSingleUpdate.StatusFlags -join '|') {
   # Force submit the manifest even if neither the version nor the installer has changed
   Default {
     Write-DumplingsTaskLog -Context $Context -Level Info -Message 'The hash has changed, but the version is not'
-    $Context.Config.IgnorePRCheck = $true
     Show-DumplingsTaskState -Context $Context
     Write-DumplingsTaskState -Context $Context
     Send-DumplingsTaskMessage -Context $Context -FollowLog
-    Submit-DumplingsTaskManifest -Context $Context
+    Submit-DumplingsTaskManifest -Context $Context -SubmissionOptions @{ IgnorePRCheck = $true }
   }
 }

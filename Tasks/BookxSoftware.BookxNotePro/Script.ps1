@@ -32,7 +32,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = [regex]::Match(
+    $TaskUpdate.CandidateState.ReleaseTime = [regex]::Match(
       $Object1.SelectSingleNode('//*[@class="carousel-centered"]/div/p[2]').InnerText,
       '(\d{4}年\d{1,2}月\d{1,2}日)'
     ).Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
@@ -41,17 +41,17 @@ if ($TaskUpdate.NeedsMetadata) {
   }
 
   try {
-    $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Context.CurrentState.Installer[0].InstallerUrl
-    $InstallerFile2 = $InstallerFile | Expand-TempArchive -CollisionAction Rename | Join-Path -ChildPath $Context.CurrentState.Installer[0].NestedInstallerFiles[0].RelativeFilePath
+    $Context.InstallerFiles[$TaskUpdate.CandidateState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $TaskUpdate.CandidateState.Installer[0].InstallerUrl
+    $InstallerFile2 = $InstallerFile | Expand-TempArchive -CollisionAction Rename | Join-Path -ChildPath $TaskUpdate.CandidateState.Installer[0].NestedInstallerFiles[0].RelativeFilePath
     $InstallerFile2Extracted = New-TempFolder
     7z.exe e -aoa -ba -bd -y -o"${InstallerFile2Extracted}" $InstallerFile2 'readme.txt' | Out-Host
     $ReleaseNotesFile = Join-Path $InstallerFile2Extracted 'readme.txt'
     $ReleaseNotesObject = [System.IO.StreamReader]::new($ReleaseNotesFile, [System.Text.Encoding]::GetEncoding('gb18030'))
 
     while (-not $ReleaseNotesObject.EndOfStream) {
-      if ($ReleaseNotesObject.ReadLine().StartsWith("V$($Context.CurrentState.Version)")) {
+      if ($ReleaseNotesObject.ReadLine().StartsWith("V$($TaskUpdate.CandidateState.Version)")) {
         # ReleaseTime
-        $Context.CurrentState.ReleaseTime = [datetime]::ParseExact(
+        $TaskUpdate.CandidateState.ReleaseTime = [datetime]::ParseExact(
           $ReleaseNotesObject.ReadLine(),
           [string[]]@(
             'yyyyMMdd',
@@ -74,13 +74,13 @@ if ($TaskUpdate.NeedsMetadata) {
         }
       }
       # ReleaseNotes (zh-CN)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesObjects | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (zh-CN) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
@@ -95,4 +95,4 @@ if ($TaskUpdate.NeedsMetadata) {
     }
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

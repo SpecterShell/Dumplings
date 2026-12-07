@@ -20,7 +20,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseNotesUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = 'https://support.lenovo.com/downloads/ladm'
@@ -31,7 +31,7 @@ if ($TaskUpdate.NeedsMetadata) {
 
     $HeaderIndex = -1
     for ($Index = 0; $Index -lt $Lines.Count; $Index++) {
-      if ($Lines[$Index] -eq "Win Version: $($Context.CurrentState.Version)") {
+      if ($Lines[$Index] -eq "Win Version: $($TaskUpdate.CandidateState.Version)") {
         $HeaderIndex = $Index
         break
       }
@@ -40,7 +40,7 @@ if ($TaskUpdate.NeedsMetadata) {
       for ($Index = $HeaderIndex; $Index -ge 0; $Index--) {
         if ($Lines[$Index] -match '^Date:\s*(\d{1,2}/\d{1,2}/\d{4})') {
           # ReleaseTime
-          $Context.CurrentState.ReleaseTime = [datetime]::ParseExact($Matches[1], 'M/d/yyyy', [System.Globalization.CultureInfo]::InvariantCulture).ToString('yyyy-MM-dd')
+          $TaskUpdate.CandidateState.ReleaseTime = [datetime]::ParseExact($Matches[1], 'M/d/yyyy', [System.Globalization.CultureInfo]::InvariantCulture).ToString('yyyy-MM-dd')
           break
         }
       }
@@ -52,19 +52,19 @@ if ($TaskUpdate.NeedsMetadata) {
       }
       if ($Body) {
         # ReleaseNotes (en-US)
-        $Context.CurrentState.Locale += [ordered]@{
+        $TaskUpdate.CandidateState.Locale += [ordered]@{
           Locale = 'en-US'
           Key    = 'ReleaseNotes'
           Value  = $Body -join "`n"
         }
       } else {
-        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No release notes section for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No release notes section for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

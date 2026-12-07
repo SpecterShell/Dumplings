@@ -19,7 +19,7 @@ if ($TaskUpdate.NeedsMetadata) {
     if ($Object1.Contains('Feature')) { $ReleaseNotes = $ReleaseNotes.AppendLine('New Features').AppendLine(($Object1.GetEnumerator().Where({ $_.Name -match '^Feature\d*$' }).Value | ConvertTo-UnorderedList)).AppendLine() }
     if ($Object1.Contains('Enhancement')) { $ReleaseNotes = $ReleaseNotes.AppendLine('Enhancements').AppendLine(($Object1.GetEnumerator().Where({ $_.Name -match '^Enhancement\d*$' }).Value | ConvertTo-UnorderedList)).AppendLine() }
     if ($Object1.Contains('BugFix')) { $ReleaseNotes = $ReleaseNotes.AppendLine('Fixed Bugs').AppendLine(($Object1.GetEnumerator().Where({ $_.Name -match '^BugFix\d*$' }).Value | ConvertTo-UnorderedList)).AppendLine() }
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotes'
       Value  = $ReleaseNotes.ToString() | Format-Text
@@ -28,4 +28,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

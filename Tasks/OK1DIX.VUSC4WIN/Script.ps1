@@ -27,7 +27,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseNotesUrl
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Key   = 'ReleaseNotesUrl'
       Value = $Object1.Links.Where({ try { $_.href.Contains('news') } catch {} }, 'First')[0].href
     }
@@ -35,11 +35,11 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 
-  $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Context.CurrentState.Installer[0].InstallerUrl | Rename-Item -NewName { "${_}.zip" } -PassThru | Select-Object -ExpandProperty 'FullName'
+  $Context.InstallerFiles[$TaskUpdate.CandidateState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $TaskUpdate.CandidateState.Installer[0].InstallerUrl | Rename-Item -NewName { "${_}.zip" } -PassThru | Select-Object -ExpandProperty 'FullName'
   $InstallerFileExtracted = New-TempFolder
   Expand-Archive -Path $InstallerFile -DestinationPath $InstallerFileExtracted -Force
   $InstallerFile2 = Get-ChildItem -Path $InstallerFileExtracted -Filter '*.exe' -Recurse | Select-Object -First 1 -ExpandProperty 'FullName'
-  $Context.CurrentState.Installer[0]['NestedInstallerFiles'] = @(
+  $TaskUpdate.CandidateState.Installer[0]['NestedInstallerFiles'] = @(
     [ordered]@{
       RelativeFilePath = [System.IO.Path]::GetRelativePath($InstallerFileExtracted, $InstallerFile2)
     }
@@ -48,8 +48,8 @@ if ($TaskUpdate.NeedsMetadata) {
   # InstallationMetadata > Files > FileSha256
   $InstallerFile3 = Expand-InnoInstaller -Path $InstallerFile2 -DestinationPath $InstallerFile2Extracted -Name 'VUSC.exe' -Language 'en' -CollisionAction Rename | Select-Object -First 1 -ExpandProperty 'FullName'
   $FileSha256 = (Get-FileHash -Path $InstallerFile3 -Algorithm SHA256).Hash
-  $Context.CurrentState.Installer | ForEach-Object -Process { $_.InstallationMetadata.Files[0]['FileSha256'] = $FileSha256 }
+  $TaskUpdate.CandidateState.Installer | ForEach-Object -Process { $_.InstallationMetadata.Files[0]['FileSha256'] = $FileSha256 }
   Remove-Item -Path $InstallerFile2Extracted -Recurse -Force -ErrorAction 'Continue' -ProgressAction 'SilentlyContinue'
   Remove-Item -Path $InstallerFileExtracted -Recurse -Force -ErrorAction 'Continue' -ProgressAction 'SilentlyContinue'
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

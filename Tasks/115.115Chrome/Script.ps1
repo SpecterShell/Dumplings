@@ -24,7 +24,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object1.data.win.created_time | ConvertFrom-UnixTimeSeconds
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.data.win.created_time | ConvertFrom-UnixTimeSeconds
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
@@ -32,10 +32,10 @@ if ($TaskUpdate.NeedsMetadata) {
   try {
     $Object2 = Invoke-WebRequest -Uri 'https://115.com/115/T504444.html' | ConvertFrom-Html
 
-    $ReleaseNotesUrlNode = $Object2.SelectSingleNode("//*[@id='js_content_box']/table/tbody/tr[contains(./td[@rowspan='1'][1]/p//text(), '115浏览器')]/td[@rowspan='1'][2]/p//a[contains(.//text(),'$($Context.CurrentState.Version)')]")
+    $ReleaseNotesUrlNode = $Object2.SelectSingleNode("//*[@id='js_content_box']/table/tbody/tr[contains(./td[@rowspan='1'][1]/p//text(), '115浏览器')]/td[@rowspan='1'][2]/p//a[contains(.//text(),'$($TaskUpdate.CandidateState.Version)')]")
     if ($ReleaseNotesUrlNode) {
       # ReleaseNotesUrl
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Key   = 'ReleaseNotesUrl'
         Value = $ReleaseNotesUrl = $ReleaseNotesUrlNode.Attributes['href'].Value
       }
@@ -45,27 +45,27 @@ if ($TaskUpdate.NeedsMetadata) {
       $ReleaseNotesNode = $Object3.SelectSingleNode('//div[contains(@class, "esta-contents")]/div/div[last()]')
       if ($ReleaseNotesNode) {
         # ReleaseNotes (zh-CN)
-        $Context.CurrentState.Locale += [ordered]@{
+        $TaskUpdate.CandidateState.Locale += [ordered]@{
           Locale = 'zh-CN'
           Key    = 'ReleaseNotes'
           Value  = (($ReleaseNotesNode | Get-TextContent) -csplit '(?m)^-+$')[0] | Format-Text
         }
       } else {
-        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($Context.CurrentState.Version)"
+        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotesUrl and ReleaseNotes (zh-CN) for version $($Context.CurrentState.Version)"
-      $Context.CurrentState.Locale += [ordered]@{
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotesUrl and ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Key   = 'ReleaseNotesUrl'
         Value = 'https://115.com/115/T504444.html'
       }
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Key   = 'ReleaseNotesUrl'
       Value = 'https://115.com/115/T504444.html'
     }
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

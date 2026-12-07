@@ -31,22 +31,22 @@ if ($TaskUpdate.NeedsMetadata) {
   try {
     $Object2 = Invoke-WebRequest -Uri 'https://www.catsxp.com/history?lang=en' | ConvertFrom-Html
 
-    $ReleaseNotesNode = $Object2.SelectSingleNode("//*[@class='accordion-item' and contains(./*[@id='heading0'], '$([regex]::Match($Context.CurrentState.Version, '\d+\.(\d+\.\d+\.\d+)').Groups[1].Value)')]")
+    $ReleaseNotesNode = $Object2.SelectSingleNode("//*[@class='accordion-item' and contains(./*[@id='heading0'], '$([regex]::Match($TaskUpdate.CandidateState.Version, '\d+\.(\d+\.\d+\.\d+)').Groups[1].Value)')]")
     if ($ReleaseNotesNode) {
       # ReleaseTime
-      $Context.CurrentState.ReleaseTime = [regex]::Match(
+      $TaskUpdate.CandidateState.ReleaseTime = [regex]::Match(
         $ReleaseNotesNode.SelectSingleNode('./*[@id="heading0"]').InnerText,
         '(\d{4}-\d{1,2}-\d{1,2} \d{2}:\d{2}:\d{2})'
       ).Groups[1].Value | Get-Date | ConvertTo-UtcDateTime -Id 'China Standard Time'
 
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesNode.SelectNodes('./*[@id="heading0"][1]/following-sibling::node()') | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
@@ -55,25 +55,25 @@ if ($TaskUpdate.NeedsMetadata) {
   try {
     $Object3 = Invoke-WebRequest -Uri 'https://www.catsxp.com/history?lang=zh-CN' | ConvertFrom-Html
 
-    $ReleaseNotesCNNode = $Object3.SelectSingleNode("//*[@class='accordion-item' and contains(./*[@id='heading0'], '$([regex]::Match($Context.CurrentState.Version, '\d+\.(\d+\.\d+\.\d+)').Groups[1].Value)')]")
+    $ReleaseNotesCNNode = $Object3.SelectSingleNode("//*[@class='accordion-item' and contains(./*[@id='heading0'], '$([regex]::Match($TaskUpdate.CandidateState.Version, '\d+\.(\d+\.\d+\.\d+)').Groups[1].Value)')]")
     if ($ReleaseNotesCNNode) {
       # ReleaseTime
-      $Context.CurrentState.ReleaseTime ??= [regex]::Match(
+      $TaskUpdate.CandidateState.ReleaseTime ??= [regex]::Match(
         $ReleaseNotesNode.SelectSingleNode('./*[@id="heading0"]').InnerText,
         '(\d{4}-\d{1,2}-\d{1,2} \d{2}:\d{2}:\d{2})'
       ).Groups[1].Value | Get-Date | ConvertTo-UtcDateTime -Id 'China Standard Time'
 
       # ReleaseNotes (zh-CN)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesCNNode.SelectNodes('./*[@id="heading0"][1]/following-sibling::node()') | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

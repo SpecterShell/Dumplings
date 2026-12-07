@@ -108,14 +108,13 @@ switch -Regex (Get-DumplingsTaskStatus -Context $Context) {
   # Case 5: The Last Modified and the SHA256 have changed, but the version is not
   Default {
     Write-DumplingsTaskLog -Context $Context -Level Info -Message 'The Last Modified and the SHA256 have changed, but the version is not'
-    $Context.Config.IgnorePRCheck = $true
     Show-DumplingsTaskState -Context $Context
     Write-DumplingsTaskState -Context $Context
     Send-DumplingsTaskMessage -Context $Context -FollowLog
     if ($Context.CurrentState.Version.Split('.')[0] -ne $Context.Config.WinGetIdentifier.Split('.')[-1]) {
       Write-DumplingsTaskLog -Context $Context -Level Error -Message 'Major version update. The WinGet package needs to be updated'
     } else {
-      Submit-DumplingsTaskManifest -Context $Context
+      Submit-DumplingsTaskManifest -Context $Context -SubmissionOptions @{ IgnorePRCheck = $true }
     }
   }
 }

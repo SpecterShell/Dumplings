@@ -11,12 +11,12 @@ $Context.CurrentState.Version = [regex]::Match($Context.CurrentState.Installer[0
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
-    $Object2 = Invoke-RestMethod -Uri (Join-Uri $Context.CurrentState.Installer[0].InstallerUrl 'latest.yml') | ConvertFrom-Yaml
+    $Object2 = Invoke-RestMethod -Uri (Join-Uri $TaskUpdate.CandidateState.Installer[0].InstallerUrl 'latest.yml') | ConvertFrom-Yaml
 
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object2.releaseDate | Get-Date -AsUTC
+    $TaskUpdate.CandidateState.ReleaseTime = $Object2.releaseDate | Get-Date -AsUTC
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

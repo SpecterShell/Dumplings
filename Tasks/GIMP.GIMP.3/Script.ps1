@@ -13,10 +13,10 @@ $Context.CurrentState.Installer += [ordered]@{
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
-    $ReleaseNotesUrl = "https://www.gimp.org/release-notes/gimp-$($Context.CurrentState.Version.Split('.')[0..1] -join '.').html"
+    $ReleaseNotesUrl = "https://www.gimp.org/release-notes/gimp-$($TaskUpdate.CandidateState.Version.Split('.')[0..1] -join '.').html"
     $Object2 = Invoke-WebRequest -Uri $ReleaseNotesUrl | ConvertFrom-Html
     # ReleaseNotesUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = $ReleaseNotesUrl
@@ -25,7 +25,7 @@ if ($TaskUpdate.NeedsMetadata) {
     # Remove header links
     $Object2.SelectNodes('//a[@class="headerlink"]').ForEach({ $_.Remove() })
     # ReleaseNotes (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotes'
       Value  = $Object2.SelectSingleNode('//section[@class="page_content"]') | Get-TextContent | Format-Text
@@ -36,20 +36,20 @@ if ($TaskUpdate.NeedsMetadata) {
 
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object1.windows[0].date | Get-Date -Format 'yyyy-MM-dd'
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.windows[0].date | Get-Date -Format 'yyyy-MM-dd'
 
     if ($Object1.windows[0].Contains('comment')) {
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $Object1.windows[0].comment | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

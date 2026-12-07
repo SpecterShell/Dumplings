@@ -30,32 +30,32 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseNotesUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = 'https://gcompris.net/news-en.html'
     }
 
-    $Object2 = (Invoke-RestMethod -Uri 'https://www.gcompris.net/feed-en.xml').Where({ $_.title.Contains($Context.CurrentState.Version) }, 'First')
+    $Object2 = (Invoke-RestMethod -Uri 'https://www.gcompris.net/feed-en.xml').Where({ $_.title.Contains($TaskUpdate.CandidateState.Version) }, 'First')
 
     if ($Object2) {
       # ReleaseTime
-      $Context.CurrentState.ReleaseTime = $Object2[0].pubDate | Get-Date -AsUTC
+      $TaskUpdate.CandidateState.ReleaseTime = $Object2[0].pubDate | Get-Date -AsUTC
 
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $Object2[0].description | ConvertFrom-Html | Get-TextContent | Format-Text
       }
       # ReleaseNotesUrl (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotesUrl'
         Value  = $Object2[0].link
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime, ReleaseNotes (en-US) and ReleaseNotesUrl (zh-CN) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime, ReleaseNotes (en-US) and ReleaseNotesUrl (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
@@ -63,35 +63,35 @@ if ($TaskUpdate.NeedsMetadata) {
 
   try {
     # ReleaseNotesUrl (zh-CN)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
       Key    = 'ReleaseNotesUrl'
       Value  = 'https://gcompris.net/news-zh_CN.html'
     }
 
-    $Object3 = (Invoke-RestMethod -Uri 'https://www.gcompris.net/feed-zh_CN.xml').Where({ $_.title.Contains($Context.CurrentState.Version) }, 'First')
+    $Object3 = (Invoke-RestMethod -Uri 'https://www.gcompris.net/feed-zh_CN.xml').Where({ $_.title.Contains($TaskUpdate.CandidateState.Version) }, 'First')
 
     if ($Object3) {
       # ReleaseTime
-      $Context.CurrentState.ReleaseTime ??= $Object3[0].pubDate | Get-Date -AsUTC
+      $TaskUpdate.CandidateState.ReleaseTime ??= $Object3[0].pubDate | Get-Date -AsUTC
 
       # ReleaseNotes (zh-CN)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
         Value  = $Object3[0].description | ConvertFrom-Html | Get-TextContent | Format-Text
       }
       # ReleaseNotesUrl (zh-CN)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotesUrl'
         Value  = $Object3[0].link
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime, ReleaseNotes (zh-CN) and ReleaseNotesUrl (zh-CN) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime, ReleaseNotes (zh-CN) and ReleaseNotesUrl (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

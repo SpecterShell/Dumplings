@@ -74,7 +74,7 @@ if ($TaskUpdate.NeedsMetadata) {
 
     while (-not $Object2.EndOfStream) {
       $String = $Object2.ReadLine()
-      if ($String -match "^AutoFirma v$([regex]::Escape($Context.CurrentState.Version))") {
+      if ($String -match "^AutoFirma v$([regex]::Escape($TaskUpdate.CandidateState.Version))") {
         $null = $Object2.ReadLine()
         break
       }
@@ -90,16 +90,16 @@ if ($TaskUpdate.NeedsMetadata) {
         }
       }
       # ReleaseNotes (es-ES)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'es-ES'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesObjects | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (es-ES) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (es-ES) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

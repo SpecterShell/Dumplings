@@ -14,7 +14,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseNotes (zh-CN)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
       Key    = 'ReleaseNotes'
       Value  = $Object1.data.releaseNote | Format-Text
@@ -28,9 +28,9 @@ if ($TaskUpdate.NeedsMetadata) {
     $Object3 = [Newtonsoft.Json.Linq.JObject]::Parse($Object2.data.content)
 
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = [regex]::Match($Object3.SelectToken("$..[?(@.insert =~ /^$($Context.CurrentState.Version)/)]"), '(\d{4}-\d{1,2}-\d{1,2})').Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
+    $TaskUpdate.CandidateState.ReleaseTime = [regex]::Match($Object3.SelectToken("$..[?(@.insert =~ /^$($TaskUpdate.CandidateState.Version)/)]"), '(\d{4}-\d{1,2}-\d{1,2})').Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

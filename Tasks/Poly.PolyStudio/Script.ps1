@@ -49,7 +49,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object1.data.availableProductSoftwareByPid.publishDate.ToUniversalTime()
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.data.availableProductSoftwareByPid.publishDate.ToUniversalTime()
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
@@ -57,19 +57,19 @@ if ($TaskUpdate.NeedsMetadata) {
   try {
     $Object2 = Invoke-RestMethod -Uri 'https://info.lens.poly.com/lens-dt-rn/atom.xml'
 
-    $ReleaseNotesObject = $Object2.Where({ $_.title.'#cdata-section'.Contains($Context.CurrentState.Version.Split('.')[0..2] -join '.') }, 'First')
+    $ReleaseNotesObject = $Object2.Where({ $_.title.'#cdata-section'.Contains($TaskUpdate.CandidateState.Version.Split('.')[0..2] -join '.') }, 'First')
     if ($ReleaseNotesObject) {
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesObject[0].content.'#cdata-section' | ConvertFrom-Html | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

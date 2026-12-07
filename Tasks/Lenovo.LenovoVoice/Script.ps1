@@ -18,18 +18,18 @@ $Context.CurrentState.Version = [regex]::Match($InstallerUrl, '([\d\.]+)\.exe').
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
-    if ($Global:DumplingsStorage.Contains('LenovoVoice') -and $Global:DumplingsStorage.LenovoVoice.Contains($Context.CurrentState.Version)) {
+    if ($Global:DumplingsStorage.Contains('LenovoVoice') -and $Global:DumplingsStorage.LenovoVoice.Contains($TaskUpdate.CandidateState.Version)) {
       # ReleaseNotes (zh-CN)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.LenovoVoice[$Context.CurrentState.Version].ReleaseNotesCN
+        Value  = $Global:DumplingsStorage.LenovoVoice[$TaskUpdate.CandidateState.Version].ReleaseNotesCN
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

@@ -48,10 +48,10 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object1.date | Get-Date -Format 'yyyy-MM-dd'
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.date | Get-Date -Format 'yyyy-MM-dd'
 
     # Documentations (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'Documentations'
       Value  = @(
@@ -61,7 +61,7 @@ if ($TaskUpdate.NeedsMetadata) {
         }
         [ordered]@{
           DocumentLabel = 'Documentation'
-          DocumentUrl   = "https://nodejs.org/docs/v$($Context.CurrentState.Version)/api/"
+          DocumentUrl   = "https://nodejs.org/docs/v$($TaskUpdate.CandidateState.Version)/api/"
         }
         [ordered]@{
           DocumentLabel = 'About'
@@ -71,7 +71,7 @@ if ($TaskUpdate.NeedsMetadata) {
     }
 
     # Documentations (zh-CN)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
       Key    = 'Documentations'
       Value  = @(
@@ -81,7 +81,7 @@ if ($TaskUpdate.NeedsMetadata) {
         }
         [ordered]@{
           DocumentLabel = '文档'
-          DocumentUrl   = "https://nodejs.org/docs/v$($Context.CurrentState.Version)/api/"
+          DocumentUrl   = "https://nodejs.org/docs/v$($TaskUpdate.CandidateState.Version)/api/"
         }
         [ordered]@{
           DocumentLabel = '关于'
@@ -91,17 +91,17 @@ if ($TaskUpdate.NeedsMetadata) {
     }
 
     # LicenseUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'LicenseUrl'
-      Value  = "https://github.com/nodejs/node/blob/v$($Context.CurrentState.Version)/LICENSE"
+      Value  = "https://github.com/nodejs/node/blob/v$($TaskUpdate.CandidateState.Version)/LICENSE"
     }
 
     # PublisherSupportUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'PublisherSupportUrl'
-      Value  = "https://github.com/nodejs/node/blob/v$($Context.CurrentState.Version)/.github/SUPPORT.md"
+      Value  = "https://github.com/nodejs/node/blob/v$($TaskUpdate.CandidateState.Version)/.github/SUPPORT.md"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
@@ -109,33 +109,33 @@ if ($TaskUpdate.NeedsMetadata) {
 
   try {
     # ReleaseNotesUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = 'https://github.com/nodejs/node/releases'
     }
 
-    $Object2 = Invoke-GitHubApi -Uri "https://api.github.com/repos/nodejs/node/releases/tags/v$($Context.CurrentState.Version)"
+    $Object2 = Invoke-GitHubApi -Uri "https://api.github.com/repos/nodejs/node/releases/tags/v$($TaskUpdate.CandidateState.Version)"
 
     if (-not [string]::IsNullOrWhiteSpace($Object2.body)) {
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $Object2.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
 
     # ReleaseNotesUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
-      Value  = "https://github.com/nodejs/node/releases/tag/v$($Context.CurrentState.Version)"
+      Value  = "https://github.com/nodejs/node/releases/tag/v$($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

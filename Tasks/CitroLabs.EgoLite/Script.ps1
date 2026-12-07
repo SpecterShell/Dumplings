@@ -114,8 +114,7 @@ $Context.CurrentState.ETag = @($ETag)
 
 # Case 6: Both the ETag and the hash have changed
 Write-DumplingsTaskLog -Context $Context -Level Info -Message 'The ETag and the hash have changed'
-$Context.Config.IgnorePRCheck = $true
 Show-DumplingsTaskState -Context $Context
 Write-DumplingsTaskState -Context $Context
 Send-DumplingsTaskMessage -Context $Context -FollowLog
-Submit-DumplingsTaskManifest -Context $Context
+Submit-DumplingsTaskManifest -Context $Context -SubmissionOptions @{ IgnorePRCheck = $true }

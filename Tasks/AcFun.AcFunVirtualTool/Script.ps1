@@ -14,7 +14,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseNotes (zh-CN)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
       Key    = 'ReleaseNotes'
       Value  = $Object1.releaseInfo.message | Format-Text
@@ -24,7 +24,7 @@ if ($TaskUpdate.NeedsMetadata) {
   }
 
   # ReleaseNotesUrl
-  $Context.CurrentState.Locale += [ordered]@{
+  $TaskUpdate.CandidateState.Locale += [ordered]@{
     Key   = 'ReleaseNotesUrl'
     Value = $null
   }
@@ -34,18 +34,18 @@ if ($TaskUpdate.NeedsMetadata) {
     $Key = (Invoke-RestMethod -Uri 'https://ytech-ai.kuaishou.cn/ytech/api/register' -Headers $Headers -SkipHeaderValidation).Split(':')[0]
     $Object2 = Invoke-RestMethod -Uri "https://ytech-ai.kuaishou.cn/ytech/api/virtual/reconstruct/record?api_key=${Key}&timestamp=$([System.DateTimeOffset]::Now.ToUnixTimeMilliseconds())" -Headers $Headers -SkipHeaderValidation
 
-    $ReleaseNotesUrlNode = $Object2.data.data.Where({ $_.iconText.Contains($Context.CurrentState.Version.Split('.')[0..1] -join '.') }, 'First')
+    $ReleaseNotesUrlNode = $Object2.data.data.Where({ $_.iconText.Contains($TaskUpdate.CandidateState.Version.Split('.')[0..1] -join '.') }, 'First')
     if ($ReleaseNotesUrlNode) {
       # ReleaseNotesUrl
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Key   = 'ReleaseNotesUrl'
         Value = $ReleaseNotesUrlNode[0].link
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotesUrl for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotesUrl for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

@@ -13,17 +13,17 @@ $Context.CurrentState.Installer += [ordered]@{
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   # ReleaseNotesUrl
-  $Context.CurrentState.Locale += [ordered]@{
+  $TaskUpdate.CandidateState.Locale += [ordered]@{
     Key   = 'ReleaseNotesUrl'
-    Value = "https://www.telerik.com/support/whats-new/fiddler/release-history/fiddler-v$($Context.CurrentState.Version.Split('.')[0..2] -join '.')"
+    Value = "https://www.telerik.com/support/whats-new/fiddler/release-history/fiddler-v$($TaskUpdate.CandidateState.Version.Split('.')[0..2] -join '.')"
   }
 
   try {
     while (-not $Object1.EndOfStream) {
       $String = $Object1.ReadLine()
-      if ($String.StartsWith($Context.CurrentState.Version)) {
+      if ($String.StartsWith($TaskUpdate.CandidateState.Version)) {
         # ReleaseTime
-        $Context.CurrentState.ReleaseTime = [datetime]::ParseExact(
+        $TaskUpdate.CandidateState.ReleaseTime = [datetime]::ParseExact(
           [regex]::Match($String, '\[(\d{1,2}/\d{1,2}/\d{4})\]').Groups[1].Value,
           'dd/MM/yyyy',
           $null
@@ -43,16 +43,16 @@ if ($TaskUpdate.NeedsMetadata) {
         }
       }
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesObjects | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

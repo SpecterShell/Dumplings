@@ -16,10 +16,10 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = [datetimeoffset]::Parse($Feed.Published, [Globalization.CultureInfo]::InvariantCulture).UtcDateTime
+    $TaskUpdate.CandidateState.ReleaseTime = [datetimeoffset]::Parse($Feed.Published, [Globalization.CultureInfo]::InvariantCulture).UtcDateTime
 
     # ReleaseNotes (zh-CN)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
       Key    = 'ReleaseNotes'
       Value  = $Feed.Notes | Convert-MarkdownToHtml | Get-TextContent | Format-Text
@@ -28,4 +28,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

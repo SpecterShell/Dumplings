@@ -12,4 +12,4 @@ $Context.CurrentState.Installer += [ordered]@{
 $Context.CurrentState.Version = $Matches[1] -replace '_', '.'
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

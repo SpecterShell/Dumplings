@@ -14,30 +14,30 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseNotesUrl
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Key   = 'ReleaseNotesUrl'
-      Value = "https://docs.pcon-solutions.com/EGR/BatchRenderingService/$($Context.CurrentState.Version)/EGR-BRS_Changelog_EN.pdf"
+      Value = "https://docs.pcon-solutions.com/EGR/BatchRenderingService/$($TaskUpdate.CandidateState.Version)/EGR-BRS_Changelog_EN.pdf"
     }
 
     # Documentations
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Key   = 'Documentations'
       Value = @(
         [ordered]@{
           DocumentLabel = 'User Guide'
-          DocumentUrl   = "https://docs.pcon-solutions.com/EGR/BatchRenderingService/$($Context.CurrentState.Version)/EGR-BRS_QuickManual_EN.pdf"
+          DocumentUrl   = "https://docs.pcon-solutions.com/EGR/BatchRenderingService/$($TaskUpdate.CandidateState.Version)/EGR-BRS_QuickManual_EN.pdf"
         }
       )
     }
 
     # Documentations (zh-CN)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
       Key    = 'Documentations'
       Value  = @(
         [ordered]@{
           DocumentLabel = '用户指南'
-          DocumentUrl   = "https://docs.pcon-solutions.com/EGR/BatchRenderingService/$($Context.CurrentState.Version)/EGR-BRS_QuickManual_EN.pdf"
+          DocumentUrl   = "https://docs.pcon-solutions.com/EGR/BatchRenderingService/$($TaskUpdate.CandidateState.Version)/EGR-BRS_QuickManual_EN.pdf"
         }
       )
     }
@@ -45,15 +45,15 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 
-  foreach ($Installer in $Context.CurrentState.Installer) {
+  foreach ($Installer in $TaskUpdate.CandidateState.Installer) {
     $Context.InstallerFiles[$Installer.InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Installer.InstallerUrl
     $InstallerFileExtracted = New-TempFolder
     7z.exe e -aoa -ba -bd -y -o"${InstallerFileExtracted}" $InstallerFile 'pCon.planner-BatchRenderingService_setup.exe' | Out-Host
     $InstallerFile2 = Join-Path $InstallerFileExtracted 'pCon.planner-BatchRenderingService_setup.exe'
     $InstallerInfo = Get-InstallShieldMsiInfo -Path $InstallerFile2 -Name 'pCon.planner - Batch Rendering Service.msi'
     # RealVersion
-    $Context.CurrentState.RealVersion = $InstallerInfo.DisplayVersion
+    $TaskUpdate.CandidateState.RealVersion = $InstallerInfo.DisplayVersion
     Remove-Item -Path $InstallerFileExtracted -Recurse -Force -ErrorAction 'Continue' -ProgressAction 'SilentlyContinue'
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

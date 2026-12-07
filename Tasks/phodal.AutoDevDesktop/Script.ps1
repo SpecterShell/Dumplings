@@ -22,10 +22,10 @@ if ($TaskUpdate.NeedsMetadata) {
     $Release = $Object1.Where({ $_.assets.Where({ $_.id -ceq $Asset.id }, 'First').Count -gt 0 }, 'First')[0]
 
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Release.published_at.ToUniversalTime()
+    $TaskUpdate.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
     # ReleaseNotesUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = $Release.html_url
@@ -34,4 +34,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

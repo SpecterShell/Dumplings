@@ -14,23 +14,23 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseNotesUrl
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Key   = 'ReleaseNotesUrl'
-      Value = "https://docs.pcon-solutions.com/pCon/plannerPlugins/Acoustics/$($Context.CurrentState.Version)/X3G-Acoustics_Sales-Features_$($Context.CurrentState.Version.Split('.')[0..1] -join '.')_en.pdf"
+      Value = "https://docs.pcon-solutions.com/pCon/plannerPlugins/Acoustics/$($TaskUpdate.CandidateState.Version)/X3G-Acoustics_Sales-Features_$($TaskUpdate.CandidateState.Version.Split('.')[0..1] -join '.')_en.pdf"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 
-  foreach ($Installer in $Context.CurrentState.Installer) {
+  foreach ($Installer in $TaskUpdate.CandidateState.Installer) {
     $Context.InstallerFiles[$Installer.InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Installer.InstallerUrl
     $InstallerFileExtracted = New-TempFolder
     7z.exe e -aoa -ba -bd -y -o"${InstallerFileExtracted}" $InstallerFile 'pCon.planner_Plugin_Acoustics.exe' | Out-Host
     $InstallerFile2 = Join-Path $InstallerFileExtracted 'pCon.planner_Plugin_Acoustics.exe'
     $InstallerInfo = Get-InstallShieldMsiInfo -Path $InstallerFile2 -Name 'pCon.planner Plugin - Acoustics.msi'
     # RealVersion
-    $Context.CurrentState.RealVersion = $InstallerInfo.DisplayVersion
+    $TaskUpdate.CandidateState.RealVersion = $InstallerInfo.DisplayVersion
     Remove-Item -Path $InstallerFileExtracted -Recurse -Force -ErrorAction 'Continue' -ProgressAction 'SilentlyContinue'
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

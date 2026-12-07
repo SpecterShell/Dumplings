@@ -33,13 +33,13 @@ if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseNotesUrl (en-US)
     $ReleaseNotesLinks = ($Object1.result.pageContext.page.spots.Where({ $_.__dataType -eq 'downloadSection' }, 'First')[0].appReleaseNotes | ConvertFrom-Markdown).Html | Get-EmbeddedLinks
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
-      Value  = $ReleaseNotesLinks.Where({ $_.outerHTML.Contains($Context.CurrentState.Version) }, 'First')[0].href
+      Value  = $ReleaseNotesLinks.Where({ $_.outerHTML.Contains($TaskUpdate.CandidateState.Version) }, 'First')[0].href
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

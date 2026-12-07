@@ -13,23 +13,23 @@ $Context.CurrentState.Version = [regex]::Match($Context.CurrentState.Installer[0
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
-    $Object2 = (Invoke-RestMethod -Uri 'https://www.ectdviewer.com/data/windows_versions.json').versions.Where({ $_.version -eq "R$($Context.CurrentState.Version.Split('.')[0..2] -join '.')" }, 'First')
+    $Object2 = (Invoke-RestMethod -Uri 'https://www.ectdviewer.com/data/windows_versions.json').versions.Where({ $_.version -eq "R$($TaskUpdate.CandidateState.Version.Split('.')[0..2] -join '.')" }, 'First')
 
     if ($Object2) {
       # ReleaseTime
-      $Context.CurrentState.ReleaseTime = $Object2[0].date | Get-Date -Format 'yyyy-MM-dd'
+      $TaskUpdate.CandidateState.ReleaseTime = $Object2[0].date | Get-Date -Format 'yyyy-MM-dd'
 
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $Object2[0].updates | ConvertTo-UnorderedList | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

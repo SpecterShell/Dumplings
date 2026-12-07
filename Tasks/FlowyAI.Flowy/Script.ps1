@@ -16,7 +16,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object1.releaseDate | Get-Date -AsUTC
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.releaseDate | Get-Date -AsUTC
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
@@ -29,27 +29,27 @@ if ($TaskUpdate.NeedsMetadata) {
 
       $null = Wait-PlaywrightTask -Task $Page.Locator('xpath=/html/body/div[2]/div/button').ClickAsync()
       $null = Wait-PlaywrightTask -Task $Page.Locator('xpath=/html/body/div[2]/div/div/button[1]').ClickAsync()
-      $null = Wait-PlaywrightTask -Task $Page.Locator("xpath=//h3[contains(., '$($Context.CurrentState.Version)')]").ClickAsync()
-      $English = Read-PlaywrightLocator -Page $Page -Selector "xpath=//h3[contains(., '$($Context.CurrentState.Version)')]/following-sibling::*[1]"
+      $null = Wait-PlaywrightTask -Task $Page.Locator("xpath=//h3[contains(., '$($TaskUpdate.CandidateState.Version)')]").ClickAsync()
+      $English = Read-PlaywrightLocator -Page $Page -Selector "xpath=//h3[contains(., '$($TaskUpdate.CandidateState.Version)')]/following-sibling::*[1]"
 
       $null = Wait-PlaywrightTask -Task $Page.Locator('xpath=/html/body/div[2]/div/button').ClickAsync()
       $null = Wait-PlaywrightTask -Task $Page.Locator('xpath=/html/body/div[2]/div/div/button[2]').ClickAsync()
-      $null = Wait-PlaywrightTask -Task $Page.Locator("xpath=//h3[contains(., '$($Context.CurrentState.Version)')]").ClickAsync()
+      $null = Wait-PlaywrightTask -Task $Page.Locator("xpath=//h3[contains(., '$($TaskUpdate.CandidateState.Version)')]").ClickAsync()
       [pscustomobject]@{
         English = $English
-        Chinese = Read-PlaywrightLocator -Page $Page -Selector "xpath=//h3[contains(., '$($Context.CurrentState.Version)')]/following-sibling::*[1]"
+        Chinese = Read-PlaywrightLocator -Page $Page -Selector "xpath=//h3[contains(., '$($TaskUpdate.CandidateState.Version)')]/following-sibling::*[1]"
       }
     }
 
     # ReleaseNotes (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotes'
       Value  = $ReleaseNotes.English | ConvertFrom-Html | Get-TextContent | Format-Text
     }
 
     # ReleaseNotes (zh-CN)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
       Key    = 'ReleaseNotes'
       Value  = $ReleaseNotes.Chinese | ConvertFrom-Html | Get-TextContent | Format-Text
@@ -58,4 +58,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

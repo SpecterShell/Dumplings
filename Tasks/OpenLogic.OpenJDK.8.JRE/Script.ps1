@@ -14,4 +14,4 @@ foreach ($Object2 in $Object1.Where({ $_.Version -eq $Object1[0].Version })) {
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

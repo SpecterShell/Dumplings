@@ -18,22 +18,22 @@ if ($TaskUpdate.NeedsMetadata) {
       param($Page)
 
       $null = Open-PlaywrightPage -Page $Page -Uri 'https://www.izarc.org/news'
-      Read-PlaywrightLocator -Page $Page -Selector "xpath=//article[contains(.//h2, '$($Context.CurrentState.Version)')]"
+      Read-PlaywrightLocator -Page $Page -Selector "xpath=//article[contains(.//h2, '$($TaskUpdate.CandidateState.Version)')]"
     } | ConvertFrom-Html
     if ($ReleaseNotesNode) {
       # Remove unnecessary list prefixes
       $ReleaseNotesNode.SelectNodes('.//span[@class="text-primary"]').ForEach({ $_.Remove() })
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesNode.SelectSingleNode('.//ul') | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

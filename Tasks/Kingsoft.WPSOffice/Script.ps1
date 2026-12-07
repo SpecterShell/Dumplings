@@ -14,36 +14,36 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseNotesUrl
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Key   = 'ReleaseNotesUrl'
       Value = 'https://www.wps.com/whatsnew/pc/'
     }
 
     $Object2 = Invoke-RestMethod -Uri 'https://api-academy.wps.com/official/whatsnew?platform=pc'
 
-    $ReleaseNotesListObject = $Object2.data.Where({ $_.post_excerpt.Contains($Context.CurrentState.Version) }, 'First')
+    $ReleaseNotesListObject = $Object2.data.Where({ $_.post_excerpt.Contains($TaskUpdate.CandidateState.Version) }, 'First')
     if ($ReleaseNotesListObject) {
       $Object3 = Invoke-RestMethod -Uri "https://api-academy.wps.com/official/post/detail?slug=$($ReleaseNotesListObject[0].more.slug)"
       # ReleaseTime
-      $Context.CurrentState.ReleaseTime = $Object3.data.published_time | ConvertFrom-UnixTimeSeconds
+      $TaskUpdate.CandidateState.ReleaseTime = $Object3.data.published_time | ConvertFrom-UnixTimeSeconds
 
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $Object3.data.post_content | ConvertFrom-Html | Get-TextContent | Format-Text
       }
 
       # ReleaseNotesUrl
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Key   = 'ReleaseNotesUrl'
         Value = "https://www.wps.com/whatsnew$($ReleaseNotesListObject[0].more.slug)/"
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime, ReleaseNotes (en-US) and ReleaseNotesUrl for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime, ReleaseNotes (en-US) and ReleaseNotesUrl for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

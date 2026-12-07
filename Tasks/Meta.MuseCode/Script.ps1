@@ -22,22 +22,22 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     $ReleaseNotesDocument = Invoke-WebRequest -Uri 'https://dev.meta.ai/docs/muse-code/changelog' | ConvertFrom-Html
-    $ReleaseNotesTitleNode = $ReleaseNotesDocument.SelectSingleNode("//article//h2[normalize-space(.)='$($Context.CurrentState.Version -replace '-.*$')']")
+    $ReleaseNotesTitleNode = $ReleaseNotesDocument.SelectSingleNode("//article//h2[normalize-space(.)='$($TaskUpdate.CandidateState.Version -replace '-.*$')']")
     if ($ReleaseNotesTitleNode) {
       # Remove prefice of <li> elements
       $ReleaseNotesDocument.SelectNodes('//article//li/span[2]/preceding-sibling::span[1]').ForEach({ $_.Remove() })
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and $Node.Name -ne 'h2'; $Node = $Node.NextSibling) { $Node }
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

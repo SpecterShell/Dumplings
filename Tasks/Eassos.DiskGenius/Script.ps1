@@ -17,20 +17,20 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = [regex]::Match(
+    $TaskUpdate.CandidateState.ReleaseTime = [regex]::Match(
       $Object1.SelectSingleNode('//div[@class="fz1"]').InnerText,
       '([a-zA-Z]+\W+\d{1,2}\W+20\d{2})'
     ).Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
 
-    if ($Object1.SelectSingleNode('//div[@class="ver"]').InnerText.Contains($Context.CurrentState.Version)) {
+    if ($Object1.SelectSingleNode('//div[@class="ver"]').InnerText.Contains($TaskUpdate.CandidateState.Version)) {
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $Object1.SelectSingleNode('//ul[@class="list"]') | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
@@ -39,18 +39,18 @@ if ($TaskUpdate.NeedsMetadata) {
   try {
     $Object2 = curl -fsSLA $DumplingsInternetExplorerUserAgent 'https://www.diskgenius.cn/download.php' | Join-String -Separator "`n" | ConvertFrom-Html
 
-    if ($Object2.SelectSingleNode('//ul[contains(@class, "logmenu")]/li[contains(@class, "cur")]').InnerText.Contains($Context.CurrentState.Version.Split('.')[0..2] -join '.')) {
+    if ($Object2.SelectSingleNode('//ul[contains(@class, "logmenu")]/li[contains(@class, "cur")]').InnerText.Contains($TaskUpdate.CandidateState.Version.Split('.')[0..2] -join '.')) {
       # ReleaseNotes (zh-CN)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
         Value  = $Object2.SelectSingleNode('//div[@class="descrip"]') | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

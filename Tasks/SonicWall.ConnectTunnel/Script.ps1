@@ -28,4 +28,4 @@ if (@(@($VersionX86, $VersionX64, $VersionARM64) | Sort-Object -Unique).Count -n
 $Context.CurrentState.Version = $VersionX64
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

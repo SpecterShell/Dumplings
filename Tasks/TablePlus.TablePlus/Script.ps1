@@ -11,21 +11,21 @@ $Context.CurrentState.Version = [regex]::Match($InstallerUrl, '/(\d+\.\d+\.\d+)/
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
-    if ($Global:DumplingsStorage.Contains('TablePlus') -and $Global:DumplingsStorage.TablePlus.Contains($Context.CurrentState.Version)) {
+    if ($Global:DumplingsStorage.Contains('TablePlus') -and $Global:DumplingsStorage.TablePlus.Contains($TaskUpdate.CandidateState.Version)) {
       # ReleaseTime
-      $Context.CurrentState.ReleaseTime = $Global:DumplingsStorage.TablePlus[$Context.CurrentState.Version].ReleaseTime | Get-Date -AsUTC
+      $TaskUpdate.CandidateState.ReleaseTime = $Global:DumplingsStorage.TablePlus[$TaskUpdate.CandidateState.Version].ReleaseTime | Get-Date -AsUTC
 
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.TablePlus[$Context.CurrentState.Version].ReleaseNotes
+        Value  = $Global:DumplingsStorage.TablePlus[$TaskUpdate.CandidateState.Version].ReleaseNotes
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

@@ -16,20 +16,20 @@ if ($TaskUpdate.NeedsMetadata) {
     $ReleaseNotesObject = $null
 
     $Object2 = (Invoke-RestMethod -Uri 'https://www.hellofont.cn/api/system/client-version').Where({ $_.PlatformId -eq 0 }, 'First')[0]
-    if ($Object2.Version -eq $Context.CurrentState.Version) {
+    if ($Object2.Version -eq $TaskUpdate.CandidateState.Version) {
       $ReleaseNotesObject = $Object2
     } else {
-      $Object3 = (Invoke-RestMethod -Uri 'https://back2.hellofont.cn/ziyou/ClientManagement/api/ClientVersion/HistoryClientVersionList' -Method Post -Body @{ PlatformId = '0' }).List.Where({ $_.Version -eq $Context.CurrentState.Version }, 'First')
+      $Object3 = (Invoke-RestMethod -Uri 'https://back2.hellofont.cn/ziyou/ClientManagement/api/ClientVersion/HistoryClientVersionList' -Method Post -Body @{ PlatformId = '0' }).List.Where({ $_.Version -eq $TaskUpdate.CandidateState.Version }, 'First')
       if ($Object3) {
         $ReleaseNotesObject = $Object3[0]
       } else {
-        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No release notes for version $($Context.CurrentState.Version)"
+        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No release notes for version $($TaskUpdate.CandidateState.Version)"
       }
     }
 
     if ($ReleaseNotesObject) {
       # ReleaseTime
-      $Context.CurrentState.ReleaseTime = [datetime]::ParseExact(
+      $TaskUpdate.CandidateState.ReleaseTime = [datetime]::ParseExact(
         $ReleaseNotesObject.TimeStamp,
         'yyyyMMddHHmmssfff',
         $null
@@ -45,7 +45,7 @@ if ($TaskUpdate.NeedsMetadata) {
         $ReleaseNotesList += $ReleaseNotesObject.Bugs | ConvertTo-UnorderedList | Format-Text
       }
       # ReleaseNotes (zh-CN)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesList | Format-Text
@@ -55,4 +55,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

@@ -27,17 +27,17 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseNotesUrl
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Key   = 'ReleaseNotesUrl'
       Value = $null
     }
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Key   = 'ReleaseNotesUrl'
       Value = $ReleaseNotesUrl = $Object1.Links.Where({ try { $_.href.EndsWith('.txt') -and $_.href.Contains('release-notes') } catch {} }, 'First')[0].href
     }
 
     # Documentations
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Key   = 'Documentations'
       Value = @(
         [ordered]@{
@@ -47,7 +47,7 @@ if ($TaskUpdate.NeedsMetadata) {
       )
     }
     # Documentations (zh-CN)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
       Key    = 'Documentations'
       Value  = @(
@@ -60,7 +60,7 @@ if ($TaskUpdate.NeedsMetadata) {
 
     $Object2 = [System.IO.StreamReader]::new((Invoke-WebRequest -Uri $ReleaseNotesUrl).RawContentStream)
     while (-not $Object2.EndOfStream) {
-      if ($Object2.ReadLine() -match "^$([regex]::Escape($Context.CurrentState.Version.Split('.')[0..2] -join '.'))") {
+      if ($Object2.ReadLine() -match "^$([regex]::Escape($TaskUpdate.CandidateState.Version.Split('.')[0..2] -join '.'))") {
         break
       }
     }
@@ -70,7 +70,7 @@ if ($TaskUpdate.NeedsMetadata) {
         $String = $Object2.ReadLine()
         if ($String -match '^Released (20\d{2}-\d{1,2}-\d{1,2})') {
           # ReleaseTime
-          $Context.CurrentState.ReleaseTime = $Matches[1] | Get-Date -Format 'yyyy-MM-dd'
+          $TaskUpdate.CandidateState.ReleaseTime = $Matches[1] | Get-Date -Format 'yyyy-MM-dd'
         } elseif ($String -notmatch '(-|=){3,}$') {
           $ReleaseNotesObjects.Add($String)
         } else {
@@ -78,16 +78,16 @@ if ($TaskUpdate.NeedsMetadata) {
         }
       }
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesObjects | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

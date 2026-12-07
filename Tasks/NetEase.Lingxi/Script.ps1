@@ -9,4 +9,4 @@ $Context.CurrentState.Installer += [ordered]@{
 $Context.CurrentState.Version = [regex]::Matches($InstallerUrlX64, '([\d\.]+)\.exe').Groups[-1].Value
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

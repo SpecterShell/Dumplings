@@ -75,7 +75,7 @@ switch -Regex ($FanoutUpdate.StatusFlags -join '|') {
     foreach ($License in @('GPL', 'LGPL')) {
       foreach ($Shared in @($false, $true)) {
         foreach ($Branch in @('master', '8.1', '9.1')) {
-          $Context.Config.WinGetIdentifier = "BtbN.FFmpeg.${License}$($Shared ? '.Shared' : '')$($Branch -eq 'master' ? '' : ".${Branch}")"
+          $TargetIdentifier = "BtbN.FFmpeg.${License}$($Shared ? '.Shared' : '')$($Branch -eq 'master' ? '' : ".${Branch}")"
 
           $Asset = $Object1.assets.Where({ $_.name.EndsWith('.zip') -and $_.name.Contains('win64') -and $_.name.Contains("-$($License.ToLower())") -and ($Shared -eq $_.name.Contains('shared')) -and ($Branch -eq 'master' ? $_.name.Contains('N-') : $_.name.Contains("n${Branch}")) }, 'First')
           $Context.CurrentState.RealVersion = $Branch -eq 'master' ? "$([regex]::Match($Asset.name, '(N-\d+-[a-zA-Z0-9]+)').Groups[1].Value)-$($TargetDate.ToString('yyyyMMdd'))" : "$([regex]::Match($Asset.name, '-n(\d+(?:\.\d+)+)').Groups[1].Value)-$($TargetDate.ToString('yyyyMMdd'))"
@@ -122,7 +122,7 @@ switch -Regex ($FanoutUpdate.StatusFlags -join '|') {
 
           try {
             Show-DumplingsTaskState -Context $Context
-            Submit-DumplingsTaskManifest -Context $Context
+            Submit-DumplingsTaskManifest -Context $Context -SubmissionOptions @{ WinGetIdentifier = $TargetIdentifier }
           } catch {
             Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
           }

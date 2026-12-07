@@ -15,6 +15,6 @@ if ($TaskUpdate.NeedsMetadata) {
   $Object2 = Invoke-RestMethod -Uri "${InstallerUrl}.sha256"
 
   # InstallerSha256
-  $Context.CurrentState.Installer[0]['InstallerSha256'] = $Object2.Split()[0].ToUpper()
+  $TaskUpdate.CandidateState.Installer[0]['InstallerSha256'] = $Object2.Split()[0].ToUpper()
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

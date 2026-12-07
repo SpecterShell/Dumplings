@@ -25,14 +25,15 @@ switch -Regex (Get-DumplingsTaskStatus -Context $Context) {
     Send-DumplingsTaskMessage -Context $Context -FollowLog
   }
   'Updated' {
+    $SubmissionOptions = [ordered]@{}
     if ($MainVersion -ne ($Context.Config.WinGetIdentifier.Split('.')[-2..-1] -join '.')) {
-      $Context.Config.WinGetNewPackageIdentifier = "Coninfer.ECLiPSeCLP.${MainVersion}"
+      $SubmissionOptions['WinGetNewPackageIdentifier'] = "Coninfer.ECLiPSeCLP.${MainVersion}"
       $Context.CurrentState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'PackageName'
         Value  = { $_ -replace '(\d+(?:\.\d+)+)', $MainVersion }
       }
     }
-    Submit-DumplingsTaskManifest -Context $Context
+    Submit-DumplingsTaskManifest -Context $Context -SubmissionOptions $SubmissionOptions
   }
 }

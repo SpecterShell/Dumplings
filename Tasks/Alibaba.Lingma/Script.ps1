@@ -100,9 +100,10 @@ if ($TaskUpdate.NeedsMetadata) {
 if ($TaskUpdate.ShouldMessage) {
   Send-DumplingsTaskMessage -Context $Context -FollowLog
 }
+$SubmissionOptions = [ordered]@{}
 if ('Changed' -in $TaskUpdate.StatusFlags -and 'Updated' -notin $TaskUpdate.StatusFlags) {
-  $Context.Config.IgnorePRCheck = $true
+  $SubmissionOptions['IgnorePRCheck'] = $true
 }
 if ($TaskUpdate.ShouldSubmit) {
-  Submit-DumplingsTaskManifest -Context $Context
+  Submit-DumplingsTaskManifest -Context $Context -SubmissionOptions $SubmissionOptions
 }

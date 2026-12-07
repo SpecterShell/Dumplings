@@ -15,7 +15,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object1.release.releaseDate.ToUniversalTime()
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.release.releaseDate.ToUniversalTime()
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
@@ -24,9 +24,9 @@ if ($TaskUpdate.NeedsMetadata) {
     # Upstream stopped tagging releases after 0.19.x, so the version tag is optional.
     $Object2 = $null
     try {
-      $Object2 = Invoke-GitHubApi -Uri "https://api.github.com/repos/proma-ai/Proma/releases/tags/v$($Context.CurrentState.Version)"
+      $Object2 = Invoke-GitHubApi -Uri "https://api.github.com/repos/proma-ai/Proma/releases/tags/v$($TaskUpdate.CandidateState.Version)"
     } catch {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No GitHub release for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No GitHub release for version $($TaskUpdate.CandidateState.Version)"
     }
 
     if ($Object2 -and -not [string]::IsNullOrWhiteSpace($Object2.body)) {
@@ -34,20 +34,20 @@ if ($TaskUpdate.NeedsMetadata) {
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node -and -not ($Node.Name -eq 'h2' -and $Node.InnerText.Contains('下载')); $Node = $Node.NextSibling) { $Node }
       if ($ReleaseNotesNodes) {
         # ReleaseNotes (zh-CN)
-        $Context.CurrentState.Locale += [ordered]@{
+        $TaskUpdate.CandidateState.Locale += [ordered]@{
           Locale = 'zh-CN'
           Key    = 'ReleaseNotes'
           Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
         }
       } else {
-        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($Context.CurrentState.Version)"
+        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
     }
 
     # ReleaseNotesUrl (zh-CN)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
       Key    = 'ReleaseNotesUrl'
       Value  = $Object2 ? $Object2.html_url : 'https://github.com/proma-ai/Proma/releases'
@@ -56,4 +56,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

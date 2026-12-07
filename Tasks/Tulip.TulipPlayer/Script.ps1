@@ -21,37 +21,37 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseNotesUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = 'https://support.tulip.co/docs/tulip-player-releases'
     }
 
     $Object2 = Invoke-RestMethod -Uri 'https://support.tulip.co/api/document/get-article-data?is-category=true&articleId=73ae0d94-f47d-457a-b59b-85f17ac1a291&x-versiontype=Knowledgebase'
-    if ($ReleaseNotesUrlObject = $Object2.result.articleData.articleIndex.children.Where({ $_.title.Contains($Context.CurrentState.Version) }, 'First')) {
+    if ($ReleaseNotesUrlObject = $Object2.result.articleData.articleIndex.children.Where({ $_.title.Contains($TaskUpdate.CandidateState.Version) }, 'First')) {
       # ReleaseNotesUrl (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotesUrl'
         Value  = "https://support.tulip.co/docs/$($ReleaseNotesUrlObject[0].slug)"
       }
 
       # ReleaseTime
-      $Context.CurrentState.ReleaseTime = $ReleaseNotesUrlObject[0].lastPublishedDate.ToUniversalTime()
+      $TaskUpdate.CandidateState.ReleaseTime = $ReleaseNotesUrlObject[0].lastPublishedDate.ToUniversalTime()
 
       $Object3 = Invoke-RestMethod -Uri "https://support.tulip.co/api/document/get-article-data?articleId=$($ReleaseNotesUrlObject[0].id)&x-versiontype=Knowledgebase"
 
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $Object3.result.articleData.articleContentForSsr | ConvertFrom-Html | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotesUrl (en-US) and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotesUrl (en-US) and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

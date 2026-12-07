@@ -23,28 +23,28 @@ if ($TaskUpdate.NeedsMetadata) {
     # ReleaseNotes (zh-CN)
     $ReleaseNotesNode = $Object1.changelogs.Where({ $_.language -eq 'zh' }, 'First')
     if ($ReleaseNotesNode.changelog) {
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesNode.changelog -split '\|' | ForEach-Object { $_.Trim() } | Where-Object { $_ } | ConvertTo-UnorderedList | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
     }
 
     # ReleaseNotes (en-US)
     $ReleaseNotesNode = $Object1.changelogs.Where({ $_.language -eq 'en' }, 'First')
     if ($ReleaseNotesNode.changelog) {
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesNode.changelog -split '\|' | ForEach-Object { $_.Trim() } | Where-Object { $_ } | ConvertTo-UnorderedList | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

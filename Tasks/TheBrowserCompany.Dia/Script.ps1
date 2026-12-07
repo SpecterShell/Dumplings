@@ -32,9 +32,9 @@ if ($TaskUpdate.NeedsMetadata) {
     $Object3 = Invoke-WebRequest -Uri 'https://www.diabrowser.com/changelog/windows' | ConvertFrom-Html
     $Object4 = $Object3.SelectSingleNode('//script[@id="__NEXT_DATA__"]').InnerHtml | ConvertFrom-Json
     $Object5 = $Object4.props.pageProps.releases[0]
-    if (($Object5.platforms.windows.version.Split('.')[0..1] -join '.') -eq ($Context.CurrentState.Version.Split('.')[0..1] -join '.')) {
+    if (($Object5.platforms.windows.version.Split('.')[0..1] -join '.') -eq ($TaskUpdate.CandidateState.Version.Split('.')[0..1] -join '.')) {
       # ReleaseTime
-      $Context.CurrentState.ReleaseTime = $Object5.date | Get-Date -Format 'yyyy-MM-dd'
+      $TaskUpdate.CandidateState.ReleaseTime = $Object5.date | Get-Date -Format 'yyyy-MM-dd'
 
       # ReleaseNotes (en-US)
       $Task.CurrentState.Locale += [ordered]@{
@@ -43,10 +43,10 @@ if ($TaskUpdate.NeedsMetadata) {
         Value  = @($Object5.platforms.windows.intro.text, $Object5.platforms.windows.items.ForEach({ "$($_.title)`n$($_.body.text)" })) | Join-String -Separator "`n`n" | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "The changelog entry (v$($Object5.version)) does not match version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "The changelog entry (v$($Object5.version)) does not match version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

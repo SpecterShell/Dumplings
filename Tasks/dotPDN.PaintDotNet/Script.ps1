@@ -45,7 +45,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object1.published_at.ToUniversalTime()
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.published_at.ToUniversalTime()
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
@@ -85,10 +85,10 @@ if ($TaskUpdate.NeedsMetadata) {
 
     while ($Object2.Peek() -ne -1) {
       $String = $Object2.ReadLine()
-      if ($String -match "^Paint\.NET $([regex]::Escape($Context.CurrentState.Version))") {
+      if ($String -match "^Paint\.NET $([regex]::Escape($TaskUpdate.CandidateState.Version))") {
         try {
           # ReleaseTime
-          $Context.CurrentState.ReleaseTime ??= [datetime]::ParseExact(
+          $TaskUpdate.CandidateState.ReleaseTime ??= [datetime]::ParseExact(
             [regex]::Match($String, '([a-zA-Z]+\W+\d{1,2}(st|nd|rd|th)\W+20\d{2})').Groups[1].Value,
             # "[string[]]" is needed here to convert "array" object to string array
             [string[]]@(
@@ -101,7 +101,7 @@ if ($TaskUpdate.NeedsMetadata) {
             [System.Globalization.DateTimeStyles]::None
           ).ToString('yyyy-MM-dd')
         } catch {
-          Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime for version $($Context.CurrentState.Version)"
+          Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime for version $($TaskUpdate.CandidateState.Version)"
         }
         break
       }
@@ -117,13 +117,13 @@ if ($TaskUpdate.NeedsMetadata) {
         }
       }
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesObjects | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
 
     $Object2.Close()
@@ -131,4 +131,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

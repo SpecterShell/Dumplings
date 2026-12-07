@@ -18,26 +18,26 @@ if ($TaskUpdate.NeedsMetadata) {
   try {
     $Object2 = Invoke-WebRequest -Uri 'https://updates.mirillis.com/liveupdate/news/0804/news.html' | ConvertFrom-Html
 
-    $ReleaseNotesNode = $Object2.SelectSingleNode("//table[@class='news_table']/tr[contains(.//div[@class='itemHeader'], 'Action! $($Context.CurrentState.RealVersion)')]")
+    $ReleaseNotesNode = $Object2.SelectSingleNode("//table[@class='news_table']/tr[contains(.//div[@class='itemHeader'], 'Action! $($TaskUpdate.CandidateState.RealVersion)')]")
     if ($ReleaseNotesNode) {
       # ReleaseTime
-      $Context.CurrentState.ReleaseTime = [datetime]::ParseExact(
+      $TaskUpdate.CandidateState.ReleaseTime = [datetime]::ParseExact(
         [regex]::Match($ReleaseNotesNode.SelectSingleNode('./td[1]//div[@class="itemDate2"]').InnerText, '(\d{1,2}/\d{1,2}/\d{4})').Groups[1].Value,
         'MM/dd/yyyy',
         $null
       ).ToString('yyyy-MM-dd')
 
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesNode.SelectNodes('.//div[@class="itemText"]') | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

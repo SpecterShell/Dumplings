@@ -36,12 +36,12 @@ if ($TaskUpdate.NeedsMetadata) {
 
     while (-not $Object3.EndOfStream) {
       $String = $Object3.ReadLine()
-      if ($String -match "^$([regex]::Escape($Context.CurrentState.Version))") {
+      if ($String -match "^$([regex]::Escape($TaskUpdate.CandidateState.Version))") {
         if ($String -match '(20\d{2}-\d{1,2}-\d{1,2})') {
           # ReleaseTime
-          $Context.CurrentState.ReleaseTime = $Matches[1] | Get-Date -Format 'yyyy-MM-dd'
+          $TaskUpdate.CandidateState.ReleaseTime = $Matches[1] | Get-Date -Format 'yyyy-MM-dd'
         } else {
-          Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime for version $($Context.CurrentState.Version)"
+          Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime for version $($TaskUpdate.CandidateState.Version)"
         }
         break
       }
@@ -57,13 +57,13 @@ if ($TaskUpdate.NeedsMetadata) {
         }
       }
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesObjects | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
@@ -71,7 +71,7 @@ if ($TaskUpdate.NeedsMetadata) {
 
   try {
     # ReleaseNotesUrl (cs-CZ)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'cs-CZ'
       Key    = 'ReleaseNotesUrl'
       Value  = $null
@@ -79,9 +79,9 @@ if ($TaskUpdate.NeedsMetadata) {
 
     $Prefix = 'https://www.datovka.cz/cs/'
     $Object4 = Invoke-WebRequest -Uri $Prefix
-    if ($ReleaseNotesUrlLink = $Object4.Links.Where({ try { $_.href.Contains('datovka') -and $_.href.Contains($Context.CurrentState.Version) } catch {} }, 'First')) {
+    if ($ReleaseNotesUrlLink = $Object4.Links.Where({ try { $_.href.Contains('datovka') -and $_.href.Contains($TaskUpdate.CandidateState.Version) } catch {} }, 'First')) {
       # ReleaseNotesUrl (cs-CZ)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'cs-CZ'
         Key    = 'ReleaseNotesUrl'
         Value  = $ReleaseNotesUrl = Join-Uri $Prefix $ReleaseNotesUrlLink[0].href
@@ -89,16 +89,16 @@ if ($TaskUpdate.NeedsMetadata) {
 
       $Object5 = Invoke-WebRequest -Uri $ReleaseNotesUrl | ConvertFrom-Html
       # ReleaseNotes (cs-CZ)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'cs-CZ'
         Key    = 'ReleaseNotes'
         Value  = $Object5.SelectNodes('.//div[@role="main"]/p[@class="article-meta"]/following-sibling::node()') | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (cs-CZ) and ReleaseNotesUrl (cs-CZ) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (cs-CZ) and ReleaseNotesUrl (cs-CZ) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

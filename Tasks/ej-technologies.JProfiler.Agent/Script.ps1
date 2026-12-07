@@ -2,8 +2,9 @@ param($Context)
 
 $Prefix = 'https://download.ej-technologies.com/jprofiler/'
 $MajorVersion = [int]$Context.Config.WinGetIdentifier.Split('.')[2]
+$SubmissionOptions = [ordered]@{}
 if ((Invoke-WebRequest -Uri "${Prefix}updates${MajorVersion}.xml.nextAvailable" -MaximumRetryCount 0 -SkipHttpErrorCheck).StatusCode -eq 200) {
-  $Context.Config.WinGetIdentifier = $Context.Config.WinGetIdentifier -replace $MajorVersion, (++$MajorVersion)
+  $SubmissionOptions['WinGetIdentifier'] = $Context.Config.WinGetIdentifier -replace $MajorVersion, (++$MajorVersion)
   Write-DumplingsTaskLog -Context $Context -Level Warning -Message "Next major version ${MajorVersion} available"
 }
 $Object1 = Invoke-RestMethod -Uri "${Prefix}updates${MajorVersion}.xml"
@@ -34,4 +35,4 @@ $Context.CurrentState.Installer += [ordered]@{
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -SubmissionOptions $SubmissionOptions

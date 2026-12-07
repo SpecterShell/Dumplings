@@ -15,16 +15,16 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseNotes (zh-CN)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
       Key    = 'ReleaseNotes'
       Value  = $Object1.ServerConfigs.ZWCADViewer_X64.'zh-CN'.content.Replace('^', "`n") | Format-Text
     }
 
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = [regex]::Match($Object1.ServerConfigs.ZWCADViewer_X64.'zh-CN'.vernum, '(20\d{2}\.\d{2}\.\d{2})').Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
+    $TaskUpdate.CandidateState.ReleaseTime = [regex]::Match($Object1.ServerConfigs.ZWCADViewer_X64.'zh-CN'.vernum, '(20\d{2}\.\d{2}\.\d{2})').Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

@@ -21,15 +21,15 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object3.ToString('yyyy-MM-dd')
+    $TaskUpdate.CandidateState.ReleaseTime = $Object3.ToString('yyyy-MM-dd')
 
     # ReleaseNotesUrl
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Key   = 'ReleaseNotesUrl'
-      Value = "https://wiki.qemu.org/ChangeLog/$($Context.CurrentState.Version.Split('.')[0..1] -join '.')"
+      Value = "https://wiki.qemu.org/ChangeLog/$($TaskUpdate.CandidateState.Version.Split('.')[0..1] -join '.')"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

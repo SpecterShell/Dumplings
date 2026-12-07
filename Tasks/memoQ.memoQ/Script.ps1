@@ -35,39 +35,39 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = [datetime]::ParseExact($Item.SelectSingleNode(".//div[@class='date']").InnerText.Trim(), 'yyyy\.MM\.dd\.', [cultureinfo]::InvariantCulture).ToString('yyyy-MM-dd')
+    $TaskUpdate.CandidateState.ReleaseTime = [datetime]::ParseExact($Item.SelectSingleNode(".//div[@class='date']").InnerText.Trim(), 'yyyy\.MM\.dd\.', [cultureinfo]::InvariantCulture).ToString('yyyy-MM-dd')
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 
   try {
     # ReleaseNotesUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = 'https://www.memoq.com/release-notes/'
     }
 
-    $ReleaseNotesCard = $Document.SelectSingleNode("//div[contains(concat(' ', normalize-space(@class), ' '), ' releases-accordion__item ')][.//p[contains(@class, 'js-accordion-title')][normalize-space(text()) = '$($Context.CurrentState.Version)']]")
+    $ReleaseNotesCard = $Document.SelectSingleNode("//div[contains(concat(' ', normalize-space(@class), ' '), ' releases-accordion__item ')][.//p[contains(@class, 'js-accordion-title')][normalize-space(text()) = '$($TaskUpdate.CandidateState.Version)']]")
     if ($ReleaseNotesCard) {
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesCard.SelectSingleNode(".//div[contains(@class, 'release-card__body')]") | Get-TextContent | Format-Text
       }
 
       # ReleaseNotesUrl (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotesUrl'
         Value  = 'https://www.memoq.com/release-notes/#' + $Item.Attributes['id'].Value
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

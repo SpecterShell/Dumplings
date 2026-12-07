@@ -40,10 +40,10 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object1.'Release Date' | Get-Date -Format 'yyyy-MM-dd'
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.'Release Date' | Get-Date -Format 'yyyy-MM-dd'
 
     # ReleaseNotes (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotes'
       Value  = $Object1.Info | ConvertFrom-Html | Get-TextContent | Format-Text
@@ -52,26 +52,26 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 
-  $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Context.CurrentState.Installer[0].InstallerUrl
+  $Context.InstallerFiles[$TaskUpdate.CandidateState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $TaskUpdate.CandidateState.Installer[0].InstallerUrl
   # RealVersion
-  $Context.CurrentState.RealVersion = $InstallerFile | Read-ProductVersionFromMsi
+  $TaskUpdate.CandidateState.RealVersion = $InstallerFile | Read-ProductVersionFromMsi
 
   # try {
   #   $Object4 = Invoke-WebRequest -Uri 'https://www.adinstruments.com/support/labchart' | ConvertFrom-Html
 
-  #   $ReleaseNotesTitleNode = $Object4.SelectSingleNode("//div[contains(./h2/text(), 'LabChart $($Context.CurrentState.Version) (Win)')]")
+  #   $ReleaseNotesTitleNode = $Object4.SelectSingleNode("//div[contains(./h2/text(), 'LabChart $($TaskUpdate.CandidateState.Version) (Win)')]")
   #   if ($ReleaseNotesTitleNode) {
   #     # ReleaseNotes (en-US)
-  #     $Context.CurrentState.Locale += [ordered]@{
+  #     $TaskUpdate.CandidateState.Locale += [ordered]@{
   #       Locale = 'en-US'
   #       Key    = 'ReleaseNotes'
   #       Value  = $ReleaseNotesTitleNode.SelectNodes('./following-sibling::node()') | Get-TextContent | Format-Text
   #     }
   #   } else {
-  #     Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+  #     Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
   #   }
   # } catch {
   #   Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   # }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

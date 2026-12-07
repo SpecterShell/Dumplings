@@ -29,39 +29,39 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseNotesUrl
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Key   = 'ReleaseNotesUrl'
       Value = $null
     }
 
     $Object4 = Use-PlaywrightPage -Stealth -Headless {
       param($Page)
-      $null = Open-PlaywrightPage -Page $Page -Uri "https://inkscape.org/release/inkscape-$($Context.CurrentState.Version)/"
+      $null = Open-PlaywrightPage -Page $Page -Uri "https://inkscape.org/release/inkscape-$($TaskUpdate.CandidateState.Version)/"
       Read-PlaywrightPageContent -Page $Page
     } | ConvertFrom-Html
 
     # Remove release date
     $Object4.SelectNodes('//div[@class="notes"]//*[contains(text(), "Released on")]').ForEach({ $_.Remove() })
     # ReleaseNotes (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotes'
       Value  = $Object4.SelectNodes('//div[@class="notes"]/h1[1]/following-sibling::node()') | Get-TextContent | Format-Text
     }
 
     # ReleaseNotesUrl
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Key   = 'ReleaseNotesUrl'
-      Value = "https://inkscape.org/release/inkscape-$($Context.CurrentState.Version)/"
+      Value = "https://inkscape.org/release/inkscape-$($TaskUpdate.CandidateState.Version)/"
     }
     # ReleaseNotesUrl (zh-CN)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
       Key    = 'ReleaseNotesUrl'
-      Value  = "https://inkscape.org/zh-hans/release/inkscape-$($Context.CurrentState.Version)/"
+      Value  = "https://inkscape.org/zh-hans/release/inkscape-$($TaskUpdate.CandidateState.Version)/"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

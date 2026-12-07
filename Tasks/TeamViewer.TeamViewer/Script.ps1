@@ -38,7 +38,7 @@ $Context.CurrentState.Installer += [ordered]@{
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
-    $Object2 = curl -fsSLA $DumplingsInternetExplorerUserAgent "https://whatsnew.teamviewer.com/en/whatsnew/teamviewer-client/$($Context.CurrentState.Version.Replace('.', '-'))/full.json" | Join-String -Separator "`n" | ConvertFrom-Json
+    $Object2 = curl -fsSLA $DumplingsInternetExplorerUserAgent "https://whatsnew.teamviewer.com/en/whatsnew/teamviewer-client/$($TaskUpdate.CandidateState.Version.Replace('.', '-'))/full.json" | Join-String -Separator "`n" | ConvertFrom-Json
 
     $ReleaseNotes = @()
     if ($Object2.changelog.features.html) { $ReleaseNotes += "New Features`n$($Object2.changelog.features.html | ConvertFrom-Html | Get-TextContent)" }
@@ -55,7 +55,7 @@ if ($TaskUpdate.NeedsMetadata) {
   }
 
   try {
-    $Object3 = curl -fsSLA $DumplingsInternetExplorerUserAgent "https://whatsnew.teamviewer.com/de/whatsnew/teamviewer-client/$($Context.CurrentState.Version.Replace('.', '-'))/full.json" | Join-String -Separator "`n" | ConvertFrom-Json
+    $Object3 = curl -fsSLA $DumplingsInternetExplorerUserAgent "https://whatsnew.teamviewer.com/de/whatsnew/teamviewer-client/$($TaskUpdate.CandidateState.Version.Replace('.', '-'))/full.json" | Join-String -Separator "`n" | ConvertFrom-Json
 
     $ReleaseNotesDE = @()
     if ($Object3.changelog.features.html) { $ReleaseNotesDE += "Neue Funktionen`n$($Object3.changelog.features.html | ConvertFrom-Html | Get-TextContent)" }
@@ -71,4 +71,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

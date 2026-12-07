@@ -30,10 +30,10 @@ if ($TaskUpdate.NeedsMetadata) {
   try {
     $Object3 = Invoke-RestMethod -Uri 'https://www.wmvideo.com/download/update_history?page=1&pagesize=5'
 
-    $ReleaseNotesObject = $Object3.data.Where({ $_.version -eq $Context.CurrentState.Version }, 'First')
+    $ReleaseNotesObject = $Object3.data.Where({ $_.version -eq $TaskUpdate.CandidateState.Version }, 'First')
     if ($ReleaseNotesObject) {
       # ReleaseTime
-      $Context.CurrentState.ReleaseTime = $ReleaseNotesObject[0].date | Get-Date -Format 'yyyy-MM-dd'
+      $TaskUpdate.CandidateState.ReleaseTime = $ReleaseNotesObject[0].date | Get-Date -Format 'yyyy-MM-dd'
 
       $ReleaseNotes = [System.Text.StringBuilder]::new()
       if ($ReleaseNotesObject[0].new) {
@@ -45,16 +45,16 @@ if ($TaskUpdate.NeedsMetadata) {
         $ReleaseNotes = $ReleaseNotes.AppendLine(($ReleaseNotesObject.fix.Split('##') | ConvertTo-OrderedList))
       }
       # ReleaseNotes (zh-CN)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotes.ToString() | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (zh-CN) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

@@ -28,7 +28,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = [datetime]::Parse(
+    $TaskUpdate.CandidateState.ReleaseTime = [datetime]::Parse(
       [regex]::Match($Object3.InnerText, '(\d{1,2}\W+\w+\W+20\d{2})').Groups[1].Value,
       (Get-Culture -Name 'pl-PL')
     ).ToString('yyyy-MM-dd')
@@ -36,4 +36,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

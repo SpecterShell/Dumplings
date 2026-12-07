@@ -80,9 +80,10 @@ switch -Regex (Get-DumplingsTaskStatus -Context $Context) {
     Send-DumplingsTaskMessage -Context $Context -FollowLog
   }
   'Updated' {
+    $SubmissionOptions = [ordered]@{}
     if ($Context.Status.Contains('New') -and ($Context.LastState.Version.Split('.')[0..1] -join '.') -eq $MainVersion) {
-      $Context.Config.RemoveLastVersion = $true
+      $SubmissionOptions['RemoveLastVersion'] = $true
     }
-    Submit-DumplingsTaskManifest -Context $Context
+    Submit-DumplingsTaskManifest -Context $Context -SubmissionOptions $SubmissionOptions
   }
 }

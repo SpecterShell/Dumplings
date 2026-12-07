@@ -16,70 +16,69 @@ $Context.CurrentState.Installer += [ordered]@{
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-switch -Regex ($TaskUpdate.StatusFlags -join '|') {
-  'New|Changed|Updated' {
-    try {
-      # ReleaseTime
-      $Context.CurrentState.ReleaseTime = [regex]::Match($Object1.main.DisplayVersion, '(20\d{2}-\d{1,2}-\d{1,2})').Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
-    } catch {
-      Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
+if ($TaskUpdate.NeedsMetadata) {
+  try {
+    # ReleaseTime
+    $TaskUpdate.CandidateState.ReleaseTime = [regex]::Match($Object1.main.DisplayVersion, '(20\d{2}-\d{1,2}-\d{1,2})').Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
+  }
+
+  try {
+    # ReleaseNotesUrl (en-US)
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
+      Locale = 'en-US'
+      Key    = 'ReleaseNotesUrl'
+      Value  = $ReleaseNotesUrl = 'https://www.wavemetrics.com/news'
     }
 
-    try {
+    $Object3 = Invoke-WebRequest -Uri $ReleaseNotesUrl | ConvertFrom-Html
+    if ($ReleaseNotesUrlObject = $Object3.SelectSingleNode("//a[contains(./h2, 'Igor Pro $('{0}.{1:d2}' -f @([int[]]$TaskUpdate.CandidateState.Version.Split('.'))) Released')]")) {
       # ReleaseNotesUrl (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotesUrl'
-        Value  = $ReleaseNotesUrl = 'https://www.wavemetrics.com/news'
+        Value  = $ReleaseNotesUrl = Join-Uri $ReleaseNotesUrl $ReleaseNotesUrlObject.Attributes['href'].Value
       }
 
-      $Object3 = Invoke-WebRequest -Uri $ReleaseNotesUrl | ConvertFrom-Html
-      if ($ReleaseNotesUrlObject = $Object3.SelectSingleNode("//a[contains(./h2, 'Igor Pro $('{0}.{1:d2}' -f @([int[]]$Context.CurrentState.Version.Split('.'))) Released')]")) {
-        # ReleaseNotesUrl (en-US)
-        $Context.CurrentState.Locale += [ordered]@{
-          Locale = 'en-US'
-          Key    = 'ReleaseNotesUrl'
-          Value  = $ReleaseNotesUrl = Join-Uri $ReleaseNotesUrl $ReleaseNotesUrlObject.Attributes['href'].Value
-        }
+      $Object4 = Invoke-WebRequest -Uri $ReleaseNotesUrl | ConvertFrom-Html
 
-        $Object4 = Invoke-WebRequest -Uri $ReleaseNotesUrl | ConvertFrom-Html
-
-        # ReleaseNotes (en-US)
-        $Context.CurrentState.Locale += [ordered]@{
-          Locale = 'en-US'
-          Key    = 'ReleaseNotes'
-          Value  = $Object4.SelectSingleNode("//span[@class='body']") | Get-TextContent | Format-Text
-        }
-      } else {
-        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotesUrl (en-US) and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      # ReleaseNotes (en-US)
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotes'
+        Value  = $Object4.SelectSingleNode("//span[@class='body']") | Get-TextContent | Format-Text
       }
-    } catch {
-      Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
+    } else {
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotesUrl (en-US) and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
-
-    Show-DumplingsTaskState -Context $Context
-    Write-DumplingsTaskState -Context $Context
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
-  'Changed|Updated' {
-    Send-DumplingsTaskMessage -Context $Context -FollowLog
-  }
-  'Updated' {
-    Submit-DumplingsTaskManifest -Context $Context
+}
 
-    if (-not $Context.Status.Contains('New')) {
-      $Context.CurrentState = $Context.LastState
-      $Context.CurrentState.Installer = @(
-        [ordered]@{
-          InstallerUrl = "https://www.wavemetrics.net/Downloads/Win/setupIgor$('{0}.{1:d2}' -f @([int[]]$Context.CurrentState.Version.Split('.'))).exe"
-        }
-      )
-      Reset-DumplingsTaskMessage -Context $Context
-      $Context.Config.IgnorePRCheck = $true
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate
+
+if ($TaskUpdate.ShouldSubmit -and $TaskUpdate.LastState -and $TaskUpdate.LastState.Version) {
+  $ArchiveState = Copy-DumplingsTaskConfiguration $TaskUpdate.LastState
+  $ArchiveState.Installer = @(
+    [ordered]@{
+      InstallerUrl = "https://www.wavemetrics.net/Downloads/Win/setupIgor$('{0}.{1:d2}' -f @([int[]]$TaskUpdate.LastState.Version.Split('.'))).exe"
+    }
+  )
+  Add-DumplingsTask `
+    -Name "$($Context.Name)#archive-$($TaskUpdate.LastState.Version)" `
+    -Type 'PackageTask' `
+    -Config $Context.Config `
+    -InitialState $ArchiveState `
+    -LastState $TaskUpdate.LastState `
+    -DependsOn @($Context.Name) `
+    -ScriptBlock {
+      param($Context)
       try {
-        Submit-DumplingsTaskManifest -Context $Context
+        Submit-DumplingsTaskManifest -Context $Context -SubmissionOptions @{ IgnorePRCheck = $true }
       } catch {
         Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
       }
     }
-  }
 }

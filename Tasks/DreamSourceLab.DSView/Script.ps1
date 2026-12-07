@@ -50,16 +50,16 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     $Object3 = $Object1 | ConvertFrom-Html
-    $Object4 = [System.IO.StringReader]::new(($Object3.SelectSingleNode("//h4[contains(text(), 'DSView Changelogs')]/following::text()[contains(., 'v$($Context.CurrentState.Version)')][1]/ancestor::div[@class='wpb_wrapper']") | Get-TextContent))
+    $Object4 = [System.IO.StringReader]::new(($Object3.SelectSingleNode("//h4[contains(text(), 'DSView Changelogs')]/following::text()[contains(., 'v$($TaskUpdate.CandidateState.Version)')][1]/ancestor::div[@class='wpb_wrapper']") | Get-TextContent))
 
     while ($Object4.Peek() -ne -1) {
       $String = $Object4.ReadLine()
-      if ($String.Contains("v$($Context.CurrentState.Version)")) {
+      if ($String.Contains("v$($TaskUpdate.CandidateState.Version)")) {
         if ($String -match '(20\d{2}-\d{1,2}-\d{1,2})') {
           # ReleaseTime
-          $Context.CurrentState.ReleaseTime = $Matches[1] | Get-Date -Format 'yyyy-MM-dd'
+          $TaskUpdate.CandidateState.ReleaseTime = $Matches[1] | Get-Date -Format 'yyyy-MM-dd'
         } else {
-          Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime for version $($Context.CurrentState.Version)"
+          Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime for version $($TaskUpdate.CandidateState.Version)"
         }
         $null = $Object4.ReadLine()
         break
@@ -76,13 +76,13 @@ if ($TaskUpdate.NeedsMetadata) {
         }
       }
       # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesObjects | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
 
     $Object4.Close()
@@ -92,19 +92,19 @@ if ($TaskUpdate.NeedsMetadata) {
 
   try {
     $Object5 = $Object2 | ConvertFrom-Html
-    $ReleaseNotesTitleNode = $Object5.SelectSingleNode("//h2[contains(., 'DSView') and contains(., '$($Context.CurrentState.Version)')]")
+    $ReleaseNotesTitleNode = $Object5.SelectSingleNode("//h2[contains(., 'DSView') and contains(., '$($TaskUpdate.CandidateState.Version)')]")
     if ($ReleaseNotesTitleNode) {
       # ReleaseNotes (zh-CN)
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
         Value  = ($ReleaseNotesTitleNode.SelectSingleNode('./following-sibling::div[contains(@class, "vc_separator")][1]') ?? $ReleaseNotesTitleNode).SelectNodes('./following-sibling::node()') | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (zh-CN) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

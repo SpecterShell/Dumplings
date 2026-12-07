@@ -53,13 +53,13 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
-  $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Context.CurrentState.Installer[0].InstallerUrl
+  $Context.InstallerFiles[$TaskUpdate.CandidateState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $TaskUpdate.CandidateState.Installer[0].InstallerUrl
   # RealVersion
-  $Context.CurrentState.RealVersion = $InstallerFile | Read-ProductVersionFromMsi
+  $TaskUpdate.CandidateState.RealVersion = $InstallerFile | Read-ProductVersionFromMsi
 
   try {
     # ReleaseNotesUrl (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = $ReleaseNotesUrl = 'http://www.graphmatica.com/whatsnew.html'
@@ -67,32 +67,32 @@ if ($TaskUpdate.NeedsMetadata) {
 
     $Object2 = Invoke-WebRequest -Uri $ReleaseNotesUrl | ConvertFrom-Html
 
-    $ReleaseNotesNode = $Object2.SelectSingleNode("//tr[contains(./td[2], '$($Context.CurrentState.Version)')]")
+    $ReleaseNotesNode = $Object2.SelectSingleNode("//tr[contains(./td[2], '$($TaskUpdate.CandidateState.Version)')]")
     if ($ReleaseNotesNode) {
       # ReleaseTime
-      $Context.CurrentState.ReleaseTime = [datetime]::ParseExact($ReleaseNotesNode.SelectSingleNode('./td[1]').InnerText, 'M/d/yy', $null).ToString('yyyy-MM-dd')
+      $TaskUpdate.CandidateState.ReleaseTime = [datetime]::ParseExact($ReleaseNotesNode.SelectSingleNode('./td[1]').InnerText, 'M/d/yy', $null).ToString('yyyy-MM-dd')
 
       $ReleaseNotesUrlNode = $ReleaseNotesNode.SelectSingleNode('./td[3]//a')
       if ($ReleaseNotesUrlNode) {
         # ReleaseNotesUrl (en-US)
-        $Context.CurrentState.Locale += [ordered]@{
+        $TaskUpdate.CandidateState.Locale += [ordered]@{
           Locale = 'en-US'
           Key    = 'ReleaseNotesUrl'
           Value  = $ReleaseNotesUrl = Join-Uri $ReleaseNotesUrl = $ReleaseNotesUrlNode.Attributes['href'].Value
         }
 
         $Object3 = Invoke-WebRequest -Uri $ReleaseNotesUrl | ConvertFrom-Html
-        $ReleaseNotesTitleNode = $Object3.SelectSingleNode("//h2[contains(text(), `"What's new`") and contains(text(), '$($Context.CurrentState.Version)')]")
+        $ReleaseNotesTitleNode = $Object3.SelectSingleNode("//h2[contains(text(), `"What's new`") and contains(text(), '$($TaskUpdate.CandidateState.Version)')]")
         if ($ReleaseNotesTitleNode) {
           # ReleaseNotes (en-US)
-          $Context.CurrentState.Locale += [ordered]@{
+          $TaskUpdate.CandidateState.Locale += [ordered]@{
             Locale = 'en-US'
             Key    = 'ReleaseNotes'
             Value  = $ReleaseNotesTitleNode.SelectSingleNode('./following-sibling::div[@class="boxed"]') | Get-TextContent | Format-Text
           }
         } else {
           # ReleaseNotes (en-US)
-          $Context.CurrentState.Locale += [ordered]@{
+          $TaskUpdate.CandidateState.Locale += [ordered]@{
             Locale = 'en-US'
             Key    = 'ReleaseNotes'
             Value  = $ReleaseNotesNode.SelectSingleNode('./td[3]') | Get-TextContent | Format-Text
@@ -100,17 +100,17 @@ if ($TaskUpdate.NeedsMetadata) {
         }
       } else {
         # ReleaseNotes (en-US)
-        $Context.CurrentState.Locale += [ordered]@{
+        $TaskUpdate.CandidateState.Locale += [ordered]@{
           Locale = 'en-US'
           Key    = 'ReleaseNotes'
           Value  = $ReleaseNotesNode.SelectSingleNode('./td[3]') | Get-TextContent | Format-Text
         }
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

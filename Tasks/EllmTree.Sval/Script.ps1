@@ -26,7 +26,7 @@ if ($TaskUpdate.NeedsMetadata) {
     if ($Article) {
       # ReleaseTime
       $NoteDate = $Article.SelectSingleNode('.//div[contains(@class,"note-date")]').InnerText.Trim()
-      $Context.CurrentState.ReleaseTime = [DateTime]::Parse($NoteDate, [System.Globalization.CultureInfo]::GetCultureInfo('en-US'))
+      $TaskUpdate.CandidateState.ReleaseTime = [DateTime]::Parse($NoteDate, [System.Globalization.CultureInfo]::GetCultureInfo('en-US'))
 
       # ReleaseNotes (en-US): the What's-new items are badge spans followed by text spans.
       $Groups = [ordered]@{
@@ -52,16 +52,16 @@ if ($TaskUpdate.NeedsMetadata) {
         }
       }
       while ($Lines.Count -gt 0 -and -not $Lines[$Lines.Count - 1]) { $Lines.RemoveAt($Lines.Count - 1) }
-      $Context.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = ($Lines -join "`n") | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

@@ -29,7 +29,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = [regex]::Match($Object1.Content, 'Release date: ([a-zA-Z]+\W+\d{1,2}\W+20\d{2})').Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
+    $TaskUpdate.CandidateState.ReleaseTime = [regex]::Match($Object1.Content, 'Release date: ([a-zA-Z]+\W+\d{1,2}\W+20\d{2})').Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
@@ -42,7 +42,7 @@ if ($TaskUpdate.NeedsMetadata) {
   7z.exe e -aoa -ba -bd -y '-t#' -o"${InstallerFile2Extracted}" $InstallerFile2 '2.msi' | Out-Host
   $InstallerFile3 = Join-Path $InstallerFile2Extracted '2.msi'
   # RealVersion
-  $Context.CurrentState.RealVersion = $InstallerFile3 | Read-ProductVersionFromMsi
+  $TaskUpdate.CandidateState.RealVersion = $InstallerFile3 | Read-ProductVersionFromMsi
   # AppsAndFeaturesEntries + ProductCode
   $InstallerX86['AppsAndFeaturesEntries'] = @(
     [ordered]@{
@@ -63,7 +63,7 @@ if ($TaskUpdate.NeedsMetadata) {
   7z.exe e -aoa -ba -bd -y '-t#' -o"${InstallerFile2Extracted}" $InstallerFile2 '2.msi' | Out-Host
   $InstallerFile3 = Join-Path $InstallerFile2Extracted '2.msi'
   # RealVersion
-  $Context.CurrentState.RealVersion = $InstallerFile3 | Read-ProductVersionFromMsi
+  $TaskUpdate.CandidateState.RealVersion = $InstallerFile3 | Read-ProductVersionFromMsi
   # AppsAndFeaturesEntries + ProductCode
   $InstallerX64['AppsAndFeaturesEntries'] = @(
     [ordered]@{
@@ -76,4 +76,4 @@ if ($TaskUpdate.NeedsMetadata) {
   Remove-Item -Path $InstallerFile2Extracted -Recurse -Force -ErrorAction 'Continue' -ProgressAction 'SilentlyContinue'
   Remove-Item -Path $InstallerFileExtracted -Recurse -Force -ErrorAction 'Continue' -ProgressAction 'SilentlyContinue'
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate
