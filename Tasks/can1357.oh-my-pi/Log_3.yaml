@@ -1,0 +1,201 @@
+StateFormat: 2
+State:
+  Version: 19.4.8
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/can1357/oh-my-pi/releases/download/v19.4.8/omp-windows-x64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/can1357/oh-my-pi/releases/tag/v19.4.8
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      @oh-my-pi/pi-agent-core
+      Fixed
+      - Fixed an issue where background job completion notifications and other updates could be lost if a queued follow-up failed to load or was canceled as the agent was stopping (#22050 by @jorgoose).
+      @oh-my-pi/pi-ai
+      Added
+      - Native judgments expose gatewayRoute, the provider and model that Bifrost reports actually serving the request (#21542 by @Xytronix).
+      Fixed
+      - Antigravity CLI preserves live conversations when older images are omitted to fit the provider’s image budget and reclaims idle processes to prevent runaway memory usage. Idle conversations resume on the next turn (#21940 by @y0usaf, #21757, #21784 by @koeria).
+      - Switching from Cursor Agent to Claude no longer sends unsigned reasoning blocks or exposes them as assistant text (#21933, #21936 by @ElNeMeR70).
+      - Judgment requests and answers now preserve question IDs such as __proto__ (#21502 by @JamieJ5926).
+      - Codex and OpenAI Responses now report cache-write token counts correctly when providers report them only by cache lifetime (#20952, #20955 by @koeria).
+      - OpenAI-compatible Chat Completions now show tool arguments as they stream, so tool cards update immediately and subagents can start sooner (#17551, #19960 by @JamieJ5926).
+      - Claude usage polling checks each account once per cycle regardless of API URL format. When the endpoint returns a rate limit, all accounts and sessions using it honor the server’s Retry-After delay (#16950).
+      - Kiro GPT models now accept requests with reasoning effort without returning a schema validation error (#21332).
+      - Sessions on usage-ranked providers keep their API key until it hits a usage limit or fails authentication, and subagents start with their parent’s key. Anthropic also re-ranks keys after an hour of inactivity (#12034, #19974 by @JamieJ5926).
+      - GitHub Copilot’s Gemini models now retain reasoning context across tool calls (#19989 by @ashtacore).
+      - Responses requests through Bedrock gateways now recover when the gateway rejects encrypted reasoning from a different account or provider (#21372 by @nick-maderight).
+      - auth.accountPolicies[].reservePct now applies to Extra Usage on usage-billed Anthropic Enterprise and Team seats. Sessions switch to another account when the reserve is reached and skip accounts with no Extra Usage remaining (#21384 by @thiefjim).
+      - Amazon Ergo on Bedrock now displays reasoning summaries as thinking and preserves reasoning context for later turns (#21439 by @Giardi77).
+      - With an updated auth broker, a failed OAuth refresh no longer disables an account whose credentials another session has already rotated. Older brokers still exhibit the previous behavior (#21428 by @H4vC).
+      @oh-my-pi/browser-relay
+      Changed
+      - The side panel’s . and c shortcuts for continuing now respect omp’s input.continueShortcuts setting (#22034).
+      @oh-my-pi/pi-catalog
+      Fixed
+      - Fixed the thinking levels offered for local Qwen4 models on llama.cpp, LM Studio, and vLLM-compatible engines: low, high, and xhigh are now available instead of the previous options that included the unsupported medium level (#22030).
+      @oh-my-pi/pi-coding-agent
+      Added
+      - Added input.continueShortcuts to control which of . and c continue the session. Set it to [] to send both as normal messages. RPC get_state reports the active shortcuts in continueShortcuts (#22034).
+      - Added omp browser-relay chill to restart Chrome, restore its tabs, and hide the debugging banner while omp controls tabs.
+      - Home and End now jump to the first and last sessions in /resume.
+      Fixed
+      - On Windows, omp browser-relay install now registers the extension in Chrome instead of falling back to manual setup.
+      - On Linux, omp browser-relay now finds Chrome, Chromium, and Brave started through their launcher scripts, such as /usr/bin/google-chrome.
+      - Apple Universal Clipboard now pastes plain text into the composer instead of a staged RTFD file path (#21382 by @SenCha930511).
+      - Sessions without an agent ID no longer see other agents’ evicted background-job records (#21268 by @eggpeat).
+      - Bash pgrep -f, pkill -f, and pidwait -f now match processes without a command line by name, consistent with system tools. The guard against broad pkill -f . commands also works when those processes are present (#21318 by @sjawhar, #21335 by @sjawhar).
+      - browser.open now handles slow Chromium startup and reports when Chrome exits before its DevTools endpoint is ready (#21292).
+      - Extensions that preserve the base system prompt in before_agent_start no longer trigger a spurious tool inventory notice on the first request (#21168).
+      - In ACP, messaging a background task agent after its first run ends now reports the new run’s progress and result on the original task call (#21169).
+      - In ACP plan mode, propose waits for approval without timing out after 60 seconds or opening duplicate approval dialogs (#21296).
+      - edit no longer stalls when writing files over 4 MB. It skips syntax checks and syntax-aware diff context for those files (#21323).
+      - The Tern composer bar stays visually stable during session loading and applies clicks on model, context, and thinking-effort controls once the session is ready.
+      - Word completion continues to offer n-gram suggestions while the SmolLM worker is unavailable (#22091).
+      - Fixed Bash rm failing with permission errors on read-only files on Windows, including in AppContainers (#22084).
+      - Fixed typing freezes while Mnemopi processes large memory stores (#22061).
+      - tab.id(n) and tab.ref(id) now return elements with methods such as .click() inside tab.run (#22073).
+      - Fixed the status line’s usage display staying blank after switching models or accounts during a usage refresh (#22039 by @jorgoose).
+      - Errors from asynchronous extension shortcuts are now reported as extension errors instead of crashing omp (#22052 by @jorgoose).
+      - JSON mode, RPC, and ACP now escape Unicode line separators in tool output so line-based readers don’t split a single record (#22062 by @abilliontokens).
+      - Quitting immediately after an idle goal-mode prompt no longer sends an unseen continuation turn into the closing session (#22040 by @jorgoose).
+      - Fixed a composer crash when a pasted-text preview contains Indic conjuncts (#22037).
+      - Bash traces now show the latest value for repeated assignments, and background job cards no longer flicker between the command and its live trace (#22057 by @JustasMasiulis, #22055 by @JustasMasiulis).
+      - Tern now shows startup “What’s New” notes as a card with collapsible categories.
+      - Fixed quitting immediately after cancelling an eval sh() or /loop condition leaving behind a process that ignores SIGTERM (#22048 by @jorgoose).
+      - Esc and cell timeouts no longer interrupt a concurrent Python agent() call while it merges isolated changes (#22051 by @jorgoose).
+      - Pressing Esc while a user_bash hook is running now cancels the pending ! command before it starts (#22049 by @jorgoose).
+      - The leftover-process reminder no longer flags processes started by still-running background Bash jobs (#21942 by @itskaism).
+      - An invalid models.yml entry is now reported and skipped without discarding valid settings such as provider URLs, keys, and headers (#21837 by @sjawhar).
+      - Multiple conflict:// writes to the same file in one message now preserve all resolutions, and writes that resolve nothing report an error (#22018 by @STRML).
+      - When GitLab OAuth expires or returns invalid_grant, mr:// and the gitlab tool now show the host-specific glab auth login --hostname <host> command (#21798 by @asuffield).
+      - A slow response to a wait card’s job listing no longer crashes the subagent worker and fails its running agents (#21680, #21833 by @itskaism).
+      - Deleting a SQL- or Redis-backed session now removes its local history and stats once the transcript is gone, even if a later cleanup step fails. The error is still reported (#21804 by @sjawhar).
+      - In ask forms with one radio button or checkbox per table row, options now use their own labels and row text instead of repeating the column header (#21849 by @tuschla).
+      - Reloading a session or failing to switch sessions no longer lets another omp process take over the active session (#21811 by @sjawhar).
+      - Changing tool-gating settings no longer invalidates the prompt cache when the active tools stay the same (#21793 by @pedropaulovc).
+      - Terminal prompt navigation (OSC 133) now preserves earlier prompts across display resets. VS Code behavior is unchanged (#21752 by @rafi).
+      - Fixed model requests failing when another agent runs browser code in the same process (#21736 by @joswha).
+      - A subagent’s final yield no longer cancels writes or other tool calls made earlier in the same message (#21685 by @Epiphany-Leave).
+      - Hashline edits based on stale reads now report that the file changed rather than incorrectly claiming the tag came from another session (#21848 by @tuschla).
+      - RPC prompts now receive their own prompt_result when aborted or removed from the queue, rather than receiving a later run’s result or none at all. Prompts rejected by the cost cap report error with code cost_cap (#21801 by @sjawhar, #21681 by @sjawhar).
+      - RPC waitForSettled() now waits for session changes to finish and resolves when the session becomes idle even if no prompt ran. RPC clients receive session_settled after an unsettled state becomes settled (#21770 by @sjawhar).
+      - Restored subagents now enforce task.maxEffort and task.maxEffortByModel on effort changes and fallback retries, and refuse to resume on models with no supported effort at or below the limit (#21688 by @sjawhar).
+      - In RPC mode, a refused session change no longer prevents a goal continuation that makes no progress from stopping the goal loop (#21760 by @sjawhar).
+      - Saved sessions now preserve large OpenAI remote-compaction state, preventing invalid_encrypted_content errors after reload (#21619 by @sjawhar).
+      - When Bifrost routes a native judgment to a different model and returns no cost, pricing uses the serving model’s catalog rates. The result is no longer cached under the configured judge (#21542 by @Xytronix).
+      - Subagent task cards now preserve actual command output that resembles runner notices (#21405 by @jchanghong023).
+      - Collaboration guests no longer lose entries in the Agent Hub transcript viewer when a subagent transcript is pruned (#21460 by @sjawhar).
+      - SDK sessions with a custom agentDir now save, read, and delete idle recaps in that directory’s journal. This also applies to archive recaps() and recap display on resume (#20743 by @sjawhar).
+      - Codex quota errors and other provider failures during a background compaction handoff now trigger automatic retries and model fallback (#22023).
+      @oh-my-pi/pi-mnemopi
+      Fixed
+      - Fixed terminal freezes of up to a minute when recalling or saving memories. The memory graph now limits links per memory and gradually trims excess links from existing memories during normal use (#22061).
+      @oh-my-pi/pi-natives
+      Fixed
+      - Fixed terminal text measurement, slicing, and wrapping to treat ESC 7, ESC 8, ESC =, and ESC > as zero-width control sequences.
+      - Fixed built-in touch, mkdir, and rm to report the operating system’s actual error message (#21917 by @sjawhar).
+      - Fixed built-in grep, sed, and nl to reject backreferences to capture groups in a different branch of a regular expression, matching GNU behavior (#21905 by @sjawhar).
+      - Fixed background scrolling in iPhone Mirroring so it works after a takeover tap and honors requested distances up to 6,000 pixels instead of stopping after one wheel event (#21928 by @will-bogusz, #21923 by @will-bogusz).
+      - Fixed a crash that could affect Cinnamon or GTK 3 apps on the first X11 background click or keypress of a session (#21941 by @will-bogusz).
+      - Fixed Process.children, Process.killTree, and Process.terminate missing child processes on gVisor (GKE Sandbox) when a thread exited during lookup or the main thread had already exited (#21346 by @sjawhar).
+      - Fixed sloppy-mode edit matching so rules see only the edit text when *** Find headers are used.
+      - Fixed highlightCode freezing the JavaScript thread on deeply nested JavaScript (#21133).
+      - Fixed the embedded shell occasionally dropping the end of a command’s output on busy systems (#21230 by @sjawhar).
+      - Fixed process substitution and large here-documents failing with “File exists” after an earlier shell process left temporary files behind (#21225 by @sjawhar).
+      - Fixed an embedded shell issue that could drop output written to a named pipe and hang the next reader (#21224 by @sjawhar).
+      - Fixed omp worktree clear removing registrations for worktrees that were locked or still pointed to an existing checkout through a relative path (#21191 by @sjawhar).
+      - Shell reads now fail with a clear error if input exceeds 256 MiB, rather than consuming memory indefinitely on an endless stream (#21136 by @itskaism).
+      - Fixed shell commands such as cp -R failing on paths with doubled slashes inside a Git worktree (#21255).
+      - Fixed built-in lsof on OverlayFS, including Docker filesystems, to list only processes holding the specified file open or, for a mount root, open files beneath that mount (#21325 by @sjawhar).
+      - Fixed built-in rsync error reporting to match rsync 3.5.1 when --keep-dirlinks encounters a destination directory symlink with mismatched permissions or when a local receiver is stopped with SIGUSR1 before transfer begins (#21304 by @sjawhar, #21303 by @sjawhar).
+      @oh-my-pi/pi-tui
+      Fixed
+      - Fixed visibleWidth to measure Indic conjuncts and other complex-script clusters consistently with text slicing and truncation, preventing terminal rows from misaligning or overflowing (#22037).
+      @oh-my-pi/pi-utils
+      Added
+      - Added stringifyJsonLine and escapeJsonLineBreakers to @oh-my-pi/pi-utils/json to keep each JSON Lines record on a single line, even for readers that recognize extra line separators, such as Python’s str.splitlines() (#22062 by @abilliontokens).
+      @oh-my-pi/pi-wire
+      Added
+      - Added continueShortcuts to the collaboration SessionState API (#22034).
+      - Added icon and meta to TspCardProps so cards can show a named icon in the header and muted text after it.
+      Fixed
+      - Collaboration clients can now restart an incremental transcript read if a transcript rewrite invalidates their cursor (#21460 by @sjawhar).
+      What's Changed
+      - fix(catalog): gave local qwen4 templates their low/high/xhigh effort ladder by @roboomp in https://github.com/can1357/oh-my-pi/pull/22031
+      - fix(coding-agent): kept a backgrounded bash card on its trace view between frames by @JustasMasiulis in https://github.com/can1357/oh-my-pi/pull/22055
+      - fix(shell): annotated a setter's row once per variable with its latest value by @JustasMasiulis in https://github.com/can1357/oh-my-pi/pull/22057
+      - fix(session): kept an SDK session's idle recaps in its own agent dir and dropped them on delete by @sjawhar in https://github.com/can1357/oh-my-pi/pull/20743
+      - fix(builtins): reported SIGUSR1 for an rsync local half stopped in setup by @sjawhar in https://github.com/can1357/oh-my-pi/pull/21303
+      - fix(builtins): refused rsync -K chmod through a dir symlink with ELOOP by @sjawhar in https://github.com/can1357/oh-my-pi/pull/21304
+      - fix(builtins): matched lsof's file-system operands on overlayfs by mount by @sjawhar in https://github.com/can1357/oh-my-pi/pull/21325
+      - fix(builtins): match by name with -f when the command line is empty by @sjawhar in https://github.com/can1357/oh-my-pi/pull/21335
+      - fix(input-controller): recover RTFD clipboard text by @SenCha930511 in https://github.com/can1357/oh-my-pi/pull/21382
+      - fix(task): keep real exit-code and wall-time lines in the task card by @jchanghong023 in https://github.com/can1357/oh-my-pi/pull/21405
+      - fix(ai): showed Ergo reasoning summaries on Bedrock by @Giardi77 in https://github.com/can1357/oh-my-pi/pull/21439
+      - fix(collab): restart a transcript read that a rewrite invalidated by @sjawhar in https://github.com/can1357/oh-my-pi/pull/21460
+      - fix(ai): keep proto question ids in judgment answer maps by @JamieJ5926 in https://github.com/can1357/oh-my-pi/pull/21502
+      - fix(judgment): price Bifrost-routed native judgments at the served model by @Xytronix in https://github.com/can1357/oh-my-pi/pull/21542
+      - fix(coding-agent): kept encrypted OpenAI compaction items whole across save and reload by @sjawhar in https://github.com/can1357/oh-my-pi/pull/21619
+      - fix(coding-agent): reported an RPC prompt dropped before dispatch as its own drop by @sjawhar in https://github.com/can1357/oh-my-pi/pull/21681
+      - fix(coding-agent): wait for earlier same-batch tool calls before terminal yield by @Epiphany-Leave in https://github.com/can1357/oh-my-pi/pull/21685
+      - fix(coding-agent): keep task.maxEffort on an effort-hint subagent revived from its stored session by @sjawhar in https://github.com/can1357/oh-my-pi/pull/21688
+      - fix(browser): isolate promise tracking from concurrent model requests by @joswha in https://github.com/can1357/oh-my-pi/pull/21736
+      - fix(tui): mark prompts again after history replay by @rafi in https://github.com/can1357/oh-my-pi/pull/21752
+      - fix(coding-agent): kept a goal continuation turn counted when an RPC session change is refused by @sjawhar in https://github.com/can1357/oh-my-pi/pull/21760
+      - fix(coding-agent): closed each RPC busy report with session_settled, also when no run starts by @sjawhar in https://github.com/can1357/oh-my-pi/pull/21770
+      - fix(antigravity): recycle idle ACP subprocesses and evict stale session hosts by @koeria in https://github.com/can1357/oh-my-pi/pull/21784
+      - fix(coding-agent): map glab OAuth invalid_grant errors to host-specific login guidance by @asuffield in https://github.com/can1357/oh-my-pi/pull/21798
+      - fix(coding-agent): reported each owed RPC prompt_result with its own outcome while input stays queued by @sjawhar in https://github.com/can1357/oh-my-pi/pull/21801
+      - fix(session): purge history and stats rows after a partial indexed delete by @sjawhar in https://github.com/can1357/oh-my-pi/pull/21804
+      - fix(coding-agent): keep the current session's lease when a switch fails or is refused by @sjawhar in https://github.com/can1357/oh-my-pi/pull/21811
+      - fix(coding-agent): kept a late sync reply in the wait listing from ending its worker by @itskaism in https://github.com/can1357/oh-my-pi/pull/21833
+      - fix(coding-agent): skip only the invalid entry of models.yml, not the whole file by @sjawhar in https://github.com/can1357/oh-my-pi/pull/21837
+      - fix(edit): kept evicted tags from this session out of the unknown-tag reply by @tuschla in https://github.com/can1357/oh-my-pi/pull/21848
+      - fix(coding-agent): labeled one-per-row ask table options by their row, not the column header by @tuschla in https://github.com/can1357/oh-my-pi/pull/21849
+      - fix(builtins): grep and sed refuse a back-reference to a group of another alternative by @sjawhar in https://github.com/can1357/oh-my-pi/pull/21905
+      - fix(builtins): printed the OS's text, not a fixed one, for raw errnos in touch, mkdir and rm by @sjawhar in https://github.com/can1357/oh-my-pi/pull/21917
+      - fix(natives): scroll iPhone Mirroring the whole distance asked for in the background by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/21923
+      - fix(natives): keep iPhone Mirroring background scrolls moving after a takeover by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/21928
+      - fix(ai,catalog): drop unsigned cross-wire Claude thinking and honor signingEndpoint override by @ElNeMeR70 in https://github.com/can1357/oh-my-pi/pull/21936
+      - fix(ai): keep antigravity-cli conversations live across provider image-budget clamping by @y0usaf in https://github.com/can1357/oh-my-pi/pull/21940
+      - fix(natives): stop the first X11 background click or key from crashing Cinnamon by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/21941
+      - fix(coding-agent): kept a running async job's new children out of the leftover-process reminder by @itskaism in https://github.com/can1357/oh-my-pi/pull/21942
+      - fix(coding-agent): order same-file conflict:// writes and fail no-op resolves by @STRML in https://github.com/can1357/oh-my-pi/pull/22018
+      - fix(coding-agent): refetched usage after a model switch during an in-flight fetch by @jorgoose in https://github.com/can1357/oh-my-pi/pull/22039
+      - fix(coding-agent): stopped goal continuations from firing into a closing session by @jorgoose in https://github.com/can1357/oh-my-pi/pull/22040
+      - fix(coding-agent): escape U+0085/U+2028/U+2029 in JSON-lines output by @abilliontokens in https://github.com/can1357/oh-my-pi/pull/22062
+      - fix(shell): found children by parent pid when /proc lost a thread list by @sjawhar in https://github.com/can1357/oh-my-pi/pull/21346
+      - fix(builtins): cleared read-only attribute for files in windows rm by @roboomp in https://github.com/can1357/oh-my-pi/pull/22086
+      New Contributors
+      - @Epiphany-Leave made their first contribution in https://github.com/can1357/oh-my-pi/pull/21685
+      - @rafi made their first contribution in https://github.com/can1357/oh-my-pi/pull/21752
+      - @ElNeMeR70 made their first contribution in https://github.com/can1357/oh-my-pi/pull/21936
+      Full Changelog: https://github.com/can1357/oh-my-pi/compare/v19.4.7...v19.4.8
+  ReleaseTime: 2026-12-07T05:56:19.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: can1357.oh-my-pi
+    PackageVersion: 19.4.8
+    SourceVersion: 19.4.8
+    PackageLocale: en-US
+    Repository:
+      UpstreamOwner: microsoft
+      UpstreamName: winget-pkgs
+      UpstreamBranch: master
+      OriginOwner: spectershell
+      OriginName: winget-pkgs
+      OriginBranch: master
+      RootPath: manifests
+  Lookup:
+    Repository: can1357/oh-my-pi
+    Tag: v19.4.8
+    ReleaseId: "471868995"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []

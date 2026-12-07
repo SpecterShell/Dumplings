@@ -1,0 +1,47 @@
+Version: 0.5.6
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/Aenvo/MuseLink/releases/download/v0.5.6/MuseLink-0.5.6-windows-x64-setup.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    问题修复与体验优化
+    - 修复 Windows 命令执行在重型内存场景（如 PyTorch / CUDA / 大型构建）下触发内存分配失败崩溃及崩溃弹窗阻塞任务的问题（#42，感谢 @teddyztd 反馈）：放宽并动态适配 Windows 沙箱 JobObject 内存提交与进程数上限，对显式批准的 unsandboxed 命令取消人为内存/进程数硬天花板，并为受控子进程继承静默错误模式，避免原生崩溃弹出系统对话框将任务挂死至超时。
+      - Windows 沙箱默认内存提交上限由硬编码 2 GiB 调整为按主机物理内存自动推导（总物理内存 / 2，钳位至 4–16 GiB），默认进程数上限由 64 提升至 256；本地 config.json 新增仅本机可读写的 exec_memory_limit_mb 可选字段（0 表示不设提交上限，正数钳位至 512 MiB–256 GiB）。
+      - 显式批准的 unsandboxed 命令改为仅保留 JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE（确保取消、超时或退出时仍能清理整棵子进程树），不再施加 JOB_OBJECT_LIMIT_JOB_MEMORY 或 JOB_OBJECT_LIMIT_ACTIVE_PROCESS；在 core/sandbox.rs 启动受控子进程前启用 SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX，防止原生访问违规弹窗阻塞作业。
+    完整变更见 CHANGELOG.md，使用说明见 中文使用指南。
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Fixed & Improved
+    - Fix Windows exec memory-limit crashes (e.g., PyTorch / CUDA / large builds) and crash-dialog hangs (#42, reported by @teddyztd): Raised and dynamically scaled the Windows sandbox JobObject commit-memory and process limits, removed artificial memory/process caps for explicitly approved unsandboxed commands, and enabled SEM_NOGPFAULTERRORBOX inheritance so native child crashes exit immediately instead of stalling jobs behind modal Windows error dialogs.
+      - Replaced the hardcoded 2 GiB Windows sandbox JOB_OBJECT_LIMIT_JOB_MEMORY cap with a host-RAM-scaled default (total_phys / 2, clamped to 4–16 GiB), raised the default sandbox process limit from 64 to 256, and added a local-only exec_memory_limit_mb setting in config.json (0 disables the commit cap; positive values clamp to 512 MiB–256 GiB).
+      - Explicitly approved unsandboxed jobs now attach only JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE (preserving clean process-tree teardown on cancel/timeout/exit without imposing JOB_MEMORY or ACTIVE_PROCESS caps), and core/sandbox.rs enables SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX before spawning child processes.
+    ⚠️ Important note for macOS first launch: macOS packages are ad-hoc signed and not notarized with an Apple Developer ID. On first launch:
+    1. Try opening MuseLink.app once, then open System Settings → Privacy & Security → Security and click Open Anyway.
+    2. If macOS Sequoia (15+) still reports that the app "is damaged and can't be opened", run once in Terminal:
+       xattr -dr com.apple.quarantine /Applications/MuseLink.app
+    See CHANGELOG.en.md and the English quick start.
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Aenvo/MuseLink/releases/tag/v0.5.6
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Aenvo/MuseLink/releases/tag/v0.5.6
+ReleaseTime: 2026-12-07T07:43:56.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-07T08:29:31.0734870+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-07T08:29:31.0734870+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

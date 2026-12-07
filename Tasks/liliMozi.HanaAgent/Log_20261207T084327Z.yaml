@@ -1,0 +1,81 @@
+Version: 1.6.31
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/liliMozi/openhanako/releases/download/v1.6.31/HanaAgent-1.6.31-Windows-x64.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    本正式版发布在 Latest 稳定版通道，累计包含自 v1.6.13 稳定版以来经 Beta 验证的全部桌面端与通用服务端更新，并涵盖 v1.6.30-beta 之后的最新改进与修复。
+    自 v1.6.13 稳定版以来累计重点
+    - Evergarden 深色主题与桌面视觉打磨：桌面端与扩展组件深色主题全面对齐 Evergarden，并优化侧栏、排版、图标与头像中点回复显现。
+    - 桌面闲聊实时语音通话、灵动胶囊与统一听写：新增低延迟双向流实时语音通话、语音通话灵动胶囊与悬停实时转写，统一桌面端聊天与闲聊的语音听写交互。
+    - 记忆与上下文增强：新增固定预算 session_digest 会话摘要层、统一记忆关闭门禁，以及文本/图片 token 拆分统计与桌面端内存、预览异步 IO 优化。
+    - 安装与数据目录能力：新增 Windows 自定义安装目录与桌面「实验功能」本机数据目录迁移。
+    新功能（相比 v1.6.30-beta）
+    - 全 Studio 三阶段渐进分页搜索（桌面端与服务端）：会话搜索支持分阶段渐进返回与分页加载——依次覆盖跨设备标题/预览索引（含离线设备）、本机全文 FTS5 检索与在线远端设备并行内容搜索（6 秒单设备超时与离线/超时提示），支持直接打开远端会话并定位查找。
+    - 语音通话会话内存保活：在 55 分钟空闲窗口内复拨保持语音通话会话热态，延续闲聊时间线增量游标并复用提示词前缀缓存，减少复拨首响预填充耗时。
+    - SuperAgent 入口重命名与引导体验完善：桌面端闲聊设置页与侧栏右键菜单统一更名为 SuperAgent（补充页头说明并对齐本地化助手设置标签）；自定义账号发行版引导流程新增密码登录与登录后安全导入旧本地数据步骤。
+    体验优化与配置更新
+    - 桌面端侧栏会话列表按需分页加载：首屏与常规刷新按页拉取（每栏 200 条、置顶栏完整保留），接入「加载更多」并在达到上限时自动收起，降低大列表刷新开销。
+    - 火山引擎 Seedream 模型、中继传输与账号网关解耦：更新内置活跃 Seedream 4.0 / 5.0 / 5.5 图像模型（默认 doubao-seedream-5-0-pro-260628、5.x 默认 2K 分辨率），放行已通过 ProviderRegistry 校验的自定义火山模型；新增编译期可选中继传输模式（默认保持 noise-e2ee 端到端加密）；将平台账号模型网关持久化键收敛为中性 account（兼容读取旧配置）并按网关声明分发媒体能力。
+    问题修复
+    - 会话拖拽置顶、排序竞态与自身重复广播修复：修复拖拽置顶松手回弹、排序竞态与跨栏丢失；服务端等待在途本机索引刷新并消除自身公告触发的重复列表重载。
+    - Windows 会话路径规范化与发送失败气泡状态（#3009）：统一 Windows 路径分隔符与大小写比较，历史消息拉取后自动刷新过期本地定位，并在主窗口乐观发送失败时在用户气泡上显示明确的失败提示。
+    - 显式 /skill 展开与过程记录清理弹窗修复（#3004、#3006）：显式通过 /skill 调用标记 disable-model-invocation: true 的技能时，展开技能正文注入提示词并保持界面消息简洁；修复设置页过程记录清理弹窗被容器层级裁切的问题。
+    升级说明
+    - 通道与最小更新阶梯：本版本发布在 Latest 正式版通道（非预发布），同步提供全量安装包与增量热更新（OTA），并同步向落后于 1.6.31 的 Beta 通道扇出推送。已安装兼容桌面版本（包括 v1.6.13 正式版及 v1.6.30-beta 等测试版）的用户可在应用内直接通过热更新升级；旧壳版本或首次安装用户可直接下载本页安装包。
+    - 系统要求：macOS 需 macOS 13 或更高版本（仅提供 Apple Silicon arm64 安装包）；Windows 安装包未签名，安装时可能提示“未知发布者”。
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Published on the Latest (stable) channel, rolling up all desktop and shared server/cloud updates validated across Beta since v1.6.13, plus the latest improvements and fixes after v1.6.30-beta.
+    Highlights Rolled Up Since v1.6.13
+    - Evergarden Dark Theme & Desktop Polish: Aligns desktop and extension components to the Evergarden dark theme, alongside sidebar, typography, icon, and avatar-midpoint reply reveal polish.
+    - Desktop Casual Chat Voice Calls, Dynamic Capsule & Unified Dictation: Adds low-latency bidirectional voice calls with the dynamic capsule and hover live transcript, plus unified voice dictation across Home and Casual Chat.
+    - Memory & Performance Enhancements: Adds the fixed-budget session_digest layer, uniform memory-off gating, separated text/image token accounting, reduced desktop GPU/renderer memory, and async preview IO.
+    - Install & Data Management: Adds custom Windows installation directory selection and local data-home relocation under desktop Experimental settings.
+    New Features (Since v1.6.30-beta)
+    - Whole-Studio 3-Stage Progressive Paginated Search (Desktop & Server): Supports paginated search across Studio index titles/previews (including offline devices), local FTS5 full-text content, and parallel online remote device content (with 6s per-device timeout and explicit offline/timeout hints), plus direct remote session open and post-open find.
+    - In-Memory Warm Voice-Call Sessions: Keeps voice-call sessions warm across redials within the 55-minute idle window, carrying forward the timeline delta cursor to reuse prompt prefix caches and reduce first-response prefill latency.
+    - SuperAgent Entry Rename & Onboarding Improvements: Renames the desktop Casual Chat settings tab and sidebar menu entry to SuperAgent (with an introductory header and aligned assistant settings labels), and adds password login plus post-login local data import for custom account editions.
+    Improvements & Configuration Updates
+    - On-Demand Cursor Pagination for Desktop Session Sidebar: Fetches initial and steady-state recent/scheduled lanes one page at a time (200 rows per page, keeping pinned sessions intact) and wires Load More buttons to hide cleanly at the cap.
+    - Volcengine Seedream Models, Relay Transport Mode & Neutral Account Gateway Persistence: Updates active Volcengine Seedream 4.0 / 5.0 / 5.5 image models (defaulting to doubao-seedream-5-0-pro-260628 with 2K defaults for 5.x) and allows registry-verified custom models; adds compile-time opt-in relay transport mode (defaulting to noise-e2ee); and neutralizes platform account provider persistence to account (with backward-compatible reading of legacy config) while dispatching media capabilities from gateway specs.
+    Fixes
+    - Session Drag-to-Pin, Reorder Races & Self Double-Broadcast Fixes: Eliminates drag-to-pin snap-back, reorder races, and cross-lane drops; awaits in-flight local index refreshes on the server and suppresses redundant self-announced session list reloads.
+    - Windows Session Path Normalization & Failed-Send Bubble State (#3009): Normalizes Windows path separators and casing across server and renderer, refreshes stale local locators on history hydration, and renders a clear failed-send indicator on optimistic user bubbles in the main window.
+    - Explicit /skill Expansion & Process Cleanup Dialog Layering (#3004, #3006): Expands disable-model-invocation: true skill instructions on explicit /skill invocation while keeping displayed messages clean, and portals process cleanup dialogs to the window overlay root so they are not clipped.
+    Upgrade Notes
+    - Channel & Minimal Upgrade Ladder: Published on the Latest (stable) channel (non-prerelease) with both full installers and incremental OTA updates, and fanned out to lagging Beta clients. Compatible desktop installations (including v1.6.13 and v1.6.30-beta) upgrade in-app via OTA without redownloading the full installer; older shells and fresh installs can use the full installers attached here.
+    - System requirements: Requires macOS 13 or later (Apple Silicon arm64 only). Windows installers are unsigned and may display an unknown-publisher warning.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/liliMozi/openhanako/releases/tag/v1.6.31
+ReleaseTime: 2026-12-07T06:43:01.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-07T08:43:35.3576833+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-07T08:43:35.3576833+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    A687A9AC483B7130D5D4615CD2CA5EFE51A380F21C20EBC95F436D025A4B95B9:
+      Observation:
+        ObservedAt: 2026-12-07T08:43:35.3576833+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-07T08:43:35.3576833+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
