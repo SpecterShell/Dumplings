@@ -1,0 +1,70 @@
+Version: 1.3.2
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/FortoGraphy/prism-download-manager/releases/download/v1.3.2/Prism_1.3.2_x64-setup.exe
+- Architecture: x64
+  InstallerType: wix
+  InstallerUrl: https://github.com/FortoGraphy/prism-download-manager/releases/download/v1.3.2/Prism_1.3.2_x64_en-US.msi
+Locale:
+- Locale: en-GB
+  Key: ReleaseNotes
+  Value: |-
+    Prism 1.3.2 — One beam. Many rays.
+    A fast, open-source download manager for Windows, Linux and macOS, with browser integration
+    and video downloads.
+    What's new in 1.3.2
+    - Arrange the columns (#224). Drag a column header to put the column where you want it.
+      The order is kept, and a column you show again comes back next to its neighbours. Thanks to
+      JlassiRafet (PR #255)!
+    - Narrow sidebar (#239). The button next to the Prism logo narrows the sidebar to its
+      icons, and the list gets the room. Prism remembers it. Thanks to JlassiRafet (PR #252)!
+    - Move to category. Right-click one download or several → Move to category. Thanks to
+      limburatorul (PR #275)!
+    - Fewer details in a download's window: the button at the bottom hides the file map and the
+      connections, and the window shrinks to fit. Each window remembers it. Thanks to Abosmra
+      (PR #286)!
+    - Auto-generated subtitles (#257). When a video has no subtitles in your languages, Prism
+      can save the ones the site made automatically (YouTube's automatic captions, for example).
+      Turn it on in Settings → Video & streams or in the video window. Off by default.
+    - Greek, for the app, thanks to Camthalion77 (PR #285)! The browser extension gets Greek
+      with its next update.
+    - Split archives (#277). Parts named .001, .002 and so on are captured from the
+      browser on a new installation. If Prism was already installed, add 0?? to Settings → File
+      types & capture → File extensions.
+    - Settings → Browser integration shows the extension's status live, and says when Prism last
+      heard from it (2 min ago). The extension checks in about once a minute while the browser is
+      open, also when nothing is downloading (#291, thanks to abid112).
+    Fixes
+    - Files a server sends compressed come out right (#290, #250). Prism asks servers
+      for the file as it is, but some send it gzipped anyway, and the saved file was the compressed
+      one: an installer then wouldn't start (Unsupported 16-Bit Application). Prism now unpacks
+      such a file when it's complete, the way a browser does. A .gz or .tgz stays as it is, and
+      one that arrived damaged and won't unpack ends with an error instead of a broken file.
+      Thanks to UltimaX101 for finding the cause, and to RammahXD for the report!
+    - Dragging files out of the list works for files on network drives and mapped drives, with
+      long paths and with names like CON.mp4 (Windows, #245). When a file can't be dragged,
+      Prism now says so instead of doing nothing. The fix comes from drag-rs (pull request #101),
+      which Prism uses until it is released. Thanks to Yasine8710 for tracking it down, and to
+      gameceo for the tests!
+    - Proxy: a SOCKS5 or HTTP proxy with a user name and password now works for videos too; it
+      only did for files (#262). Bypass for is no longer ignored: the hosts listed there
+      connect directly, for files and videos alike.
+    - Links pasted together take the file name the server gives, as single downloads do,
+      instead of a name made up from the link (#264).
+    - Torrents: a torrent still downloading when Prism was closed without pausing it (by an
+      installer, for example) comes back paused, and resuming it works; it used to run unseen and
+      then fail with torrent is already live. Thanks to limburatorul (PR #279)!
+    - Torrents on Windows: the DHT keeps finding peers after a network error. It could stop for
+      the rest of the session, which can slow torrents down or stall them (#287). librqbit
+      9.1.0, thanks to limburatorul (PR #278)!
+    - Portable version for Windows: File Explorer showed the zip as empty; it now shows
+      prism.exe and the rest (#266, #284).
+    - Linux: an AppImage that was extracted (--appimage-extract) no longer crashes when it
+      starts at login (#256).
+    - The progress bar's shine stays inside the filled part. Thanks to limburatorul (PR #276)!
+    Earlier versions: all release notes.
+- Locale: en-GB
+  Key: ReleaseNotesUrl
+  Value: https://github.com/FortoGraphy/prism-download-manager/releases/tag/v1.3.2
+ReleaseTime: 2026-12-07T14:38:06.0000000Z

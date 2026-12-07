@@ -1,0 +1,142 @@
+Version: 0.38.0
+Installer:
+- Architecture: x64
+  InstallerType: inno
+  InstallerUrl: https://github.com/BytePioneer-AI/codex-host/releases/download/v0.38.0/codexhost-0.38.0-windows-x64.exe
+- Architecture: arm64
+  InstallerType: inno
+  InstallerUrl: https://github.com/BytePioneer-AI/codex-host/releases/download/v0.38.0/codexhost-0.38.0-windows-arm64.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    本次更新大幅升级了群聊成员管理与远程群聊文件传输，新增角色 CLI 与目录实时刷新，显著加快了启动和冷会话切换速度，并修复了 macOS 显存持续增长、手机语音输入法吞字及多端交互问题。
+    💬 群聊更好管、远程群聊支持发文件图片
+    在群聊设置里可以直接为每个成员切换 Model、Thinking 深度和权限模式，新建群聊也支持逐个选权限；共享记忆移入右侧边栏标签页并支持实时同步，远程群聊现已支持收发和预览文件图片；委派子会话收纳进群头和成员角标不再刷屏侧边栏，后台回复自动回到原群聊，通知跳转和侧栏拖动闪动也已修复。
+    — @iruriQ · @starsalwaysineyes · @BytePioneer-AI · @xsk-code · @zxd-666
+    🧩 插件中心双端体验统一
+    Codex Desktop 与 Web 统一为同一套插件中心，浏览、安装和配置体验保持一致；扩展活跃状态在启动时立即同步进行中的会话。
+    — @BytePioneer-AI · @dooublemai-boop
+    🎭 角色 CLI、文件热刷新与 AI 提示词
+    新增 codexhost role list 与 codexhost role check 命令，直接编辑本地角色文件会自动实时刷新；角色页面和编辑抽屉提供一键复制的 AI 创建与优化提示词。
+    — @BytePioneer-AI
+    ⚡ 启动更快、切换更顺、显存更省
+    重启后直接复用 Harness 可用性缓存，冷 Thread 切换、空队列加载和后台轮询大幅提速；侧边栏多子会话树支持分页展开更流畅；修复 macOS Apple WebKit 长滚动页面显存持续增长的问题。
+    — @XiangZheng2283 · @BytePioneer-AI
+    🤖 MiniMax Code、Kimi 与 Antigravity 修复
+    MiniMax Code 支持原生全放行无人值守委派，并修复 Windows 安装识别与失败原因丢失；Kimi 后台通知回复实时显示、不再出现空白已结束；修复 macOS 通过 SSH 启动共享 Host 时找不到 Antigravity 模型的问题。
+    — @BreezeDoo · @zxd-666 · @BytePioneer-AI · @mouzhi
+    🖥️ 桌面端、手机输入法与远程节点优化
+    Codex Desktop 模型子菜单底部对齐不再滚漏文字，中英文切换实时同步「思考强度」标题；修复手机语音输入和输入法替换吞字，发消息自动滚底不再打断翻看历史；macOS 桌面壳改用系统启动方式，手机和远端可直接管理远程节点、弱网刷新不再误掉线，分栏拖拽文件落点更精准。
+    — @liuxxxu · @Qiu30 · @yuanruoyu515 · @dooublemai-boop · @BytePioneer-AI
+    📋 完整更新清单
+    展开查看全部新功能（10 项）与修复（16 项）
+    🚀 新功能
+    - 群聊：成员管理升级，可在群聊设置中直接切换成员 Model、Thinking 深度与权限模式 (#1808)
+    - 群聊：共享记忆移入右侧边栏标签页支持实时同步 (#1813)，远程节点群聊支持收发和预览文件与图片
+    - 群聊：新建群聊时支持为每个新成员单独选择权限模式 (#1799)
+    - 群聊：委派子会话不再刷屏侧边栏，收敛至群聊头部菜单与成员角标展示 (#1802)
+    - 群聊：成员后台自发回合的结果自动回到最近唤醒它的群聊 (#1806)
+    - 插件中心：Codex Desktop 与 Web 统一为同一套插件中心界面 (#1803)
+    - 插件中心：新增社区插件匿名点赞与「最多点赞」排序 (#1805)
+    - 角色：新增 codexhost role list / check 命令、角色目录实时刷新与 AI 提示词浮窗 (#1800)
+    - Web 侧栏：展开会话树子节点支持分页加载，多子会话浏览更流畅
+    - 远程主机：手机端与已认证远端会话支持直接管理远程节点，目标频道选择更清晰 (#1750)
+    🐛 修复
+    - 启动与切换：重启后复用 Harness 可用性缓存，大幅加速冷 Thread 切换、空队列加载与后台轮询 (#1753, #1797)
+    - Apple WebKit：修复长对话和滚动面板显存持续泄漏与取消信号累积 (#1801)
+    - 手机端输入：修复语音输入和输入法替换时单聊与群聊输入框吞字的问题
+    - 对话滚动：发消息仅在靠近底部时自动滚底，上翻看历史时不再被拉回底部
+    - MiniMax Code：支持通过原生全放行权限执行无人值守委派 (#1812)
+    - MiniMax Code：修复 Windows 官方安装识别与首输出前失败原因丢失、避免重复回合 (#1779, #1786)
+    - Kimi：修复后台通知回复需刷新才能看到及空白已结束的问题 (#1804)
+    - Antigravity：修复 macOS 通过 SSH 启动共享 Host 时无法发现模型列表的问题 (#1789)
+    - 群聊：群聊通知点击后回到原群聊，成员回合失败时在群内展示系统提示 (#1749, #1781)
+    - 群聊：对齐群聊顶部栏高度与间距，修复拖动侧边栏宽度时滚动跳动与短暂白屏 (#1776, #1783)
+    - Codex Desktop：模型子菜单底部对齐消除滚动漏字，中英文切换实时同步「思考强度」标题 (#1809, #1810)
+    - Codex Desktop：修复左侧栏提示层级与焦点问题，启动时等待 Host 就绪后再加载群聊 (#1769, #1792)
+    - macOS 桌面壳：改用系统 LaunchServices 启动方式，拉起更稳定 (#1774)
+    - 远程主机：远端目录刷新瞬时失败时保持已连接节点在线不误掉线 (#1794)
+    - Web 界面：分栏拖拽文件精准投递到悬停面板 (#1778)，统一顶栏图标对比度并修正角色页按钮与卡片圆角
+    - CLI 与扩展：修复 npm 环境下 codexhost web pair 参数识别，扩展活跃状态启动时自动同步进行中的会话 (#1782, #1691)
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    This release upgrades group chat member management and remote group file transfers, adds role CLI and live folder refresh, speeds up startup and cold Thread switching, and fixes macOS memory growth, mobile voice/IME input loss, and cross-platform polish.
+    💬 Better Group Management & Remote File Transfers
+    Switch each member's Model, Thinking effort, and permission mode directly from group settings, and choose per-member permissions when creating a group; group shared memory moves into a native right-sidebar tab with live sync, and remote group chats now support sending and previewing files and images; delegated subsessions move from the sidebar into the group header and member badges, background replies return to the originating group, and notification routing and resize flicker are fixed.
+    — @iruriQ · @starsalwaysineyes · @BytePioneer-AI · @xsk-code · @zxd-666
+    🧩 Unified Plugin Center Across Desktop & Web
+    Codex Desktop and Web now share one consistent Plugin Center for browsing, installing, and configuring extensions; extension activity now seeds running sessions right on startup.
+    — @BytePioneer-AI · @dooublemai-boop
+    🎭 Role CLI, Live Refresh & AI Prompts
+    Adds codexhost role list and codexhost role check commands, refreshes local role edits automatically on disk, and offers one-click AI create/optimize prompts in the Roles page and editor drawer.
+    — @BytePioneer-AI
+    ⚡ Faster Startup, Smoother Switching & Lower Memory
+    Reuses Harness availability results across restarts for much faster startup, cold Thread switching, and empty queue reads; paginates large sidebar thread trees smoothly; stops Apple WebKit scrolled-layer memory leaks on macOS.
+    — @XiangZheng2283 · @BytePioneer-AI
+    🤖 MiniMax Code, Kimi & Antigravity Fixes
+    MiniMax Code now supports unattended delegation via native full-access permissions while fixing Windows install detection and missing failure reasons; Kimi background replies appear live without blank ended turns; macOS SSH-started shared Hosts now discover Antigravity models reliably.
+    — @BreezeDoo · @zxd-666 · @BytePioneer-AI · @mouzhi
+    🖥️ Desktop, Mobile Input & Remote Peers Polish
+    Bottom-aligns the Codex Desktop model submenu to stop scroll bleed and keeps the Thinking heading localized across language switches; fixes dropped text during mobile voice and IME input and keeps auto-scroll from snapping back while reading history; starts the macOS desktop shell via LaunchServices, lets mobile and remote sessions manage Remote Peers without dropping on brief catalog errors, and routes split-pane file drops accurately.
+    — @liuxxxu · @Qiu30 · @yuanruoyu515 · @dooublemai-boop · @BytePioneer-AI
+    📋 Full Changelog
+    Show all features (10) and fixes (16)
+    🚀 Features
+    - Group chat: switch member Model, Thinking effort, and permission modes directly from group settings (#1808)
+    - Group chat: native right-sidebar Shared Memory tab with live sync (#1813) and end-to-end file/image transfer in remote group chats
+    - Group chat: choose permission modes per member when creating a group chat (#1799)
+    - Group chat: hide delegated subsessions in the sidebar and surface them in the group header and member badges (#1802)
+    - Group chat: automatically relay background member replies back to the last group room that woke them (#1806)
+    - Plugin Center: unified Plugin Center UI across Codex Desktop and Web (#1803)
+    - Plugin Center: anonymous plugin likes and Most Liked sorting (#1805)
+    - Roles: codexhost role list / check CLI, live directory refresh, and AI prompt popovers (#1800)
+    - Web sidebar: paginate expanded thread tree children for smoother browsing of large subsession trees
+    - Remote Peers: manage remote peers from mobile and authenticated remote sessions with a clearer target channel selector (#1750)
+    🐛 Fixes
+    - Startup & switching: reuse Harness availability across restarts and speed up cold Thread switching, empty queues, and background polling (#1753, #1797)
+    - Apple WebKit: eliminate scrolled-contents memory leaks and AbortSignal listener buildup (#1801)
+    - Mobile input: stop dropping text during voice dictation and IME replacements in chat and group composers
+    - Chat scrolling: auto-scroll on send only when near the bottom so reading history is not interrupted
+    - MiniMax Code: support unattended delegation via native full-access permissions (#1812)
+    - MiniMax Code: fix Windows official install detection and preserve pre-first-output failure reasons without duplicate turns (#1779, #1786)
+    - Kimi: show background notification replies live without manual refresh or blank ended turns (#1804)
+    - Antigravity: restore model discovery when SSH starts the shared Host on macOS (#1789)
+    - Group chat: route group notifications back to the group room and show system notices when member turns fail (#1749, #1781)
+    - Group chat: align header height and spacing and avoid scroll jumps or blank flashes during sidebar resize (#1776, #1783)
+    - Codex Desktop: bottom-align the model submenu without scroll bleed and sync the localized Thinking heading on language switches (#1809, #1810)
+    - Codex Desktop: align rail tooltip layering and focus and wait for Host readiness before loading group chats (#1769, #1792)
+    - macOS desktop shell: start via LaunchServices for more reliable launch (#1774)
+    - Remote Peers: keep connected peers online across transient catalog refresh failures (#1794)
+    - Web UI: route file drops to the hovered split pane (#1778), align header icon contrast, and refine Roles button and card corners
+    - CLI & extensions: recognize codexhost web pair after npm runtime options and seed active sessions when extension activity starts (#1782, #1691)
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/BytePioneer-AI/codex-host/releases/tag/v0.38.0
+ReleaseTime: 2026-12-07T17:04:49.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    4E07E116803647E1A03DAE96CCD54DF58BF6C378BBF3074E20D25FC9762D8798:
+      Observation:
+        ObservedAt: 2026-12-07T03:07:24.1411699+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-07T03:07:24.1411699+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    6DAC87FB5EB7441ED9D151B14BE31014B1AA787E7C52CF3422A176D8AFE8E5E1:
+      Observation:
+        ObservedAt: 2026-12-07T03:07:28.3054824+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-07T03:07:28.3054824+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

@@ -1,0 +1,85 @@
+Version: 0.3.0
+Installer:
+- Architecture: x64
+  InstallerType: msi
+  InstallerUrl: https://github.com/wesmar/wsa-next/releases/download/latest/WSA-Next.msi
+  InstallerSha256: 7EE1D4D43338100D889BE4B51ECCEAB2326EFD4031A2C84B07221FF5DEF845AE
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    WSA-Next 0.3.0 ships with Android 15 release 15.0.20261207.3 for x64 and ARM64.
+    What changed in 15.0.20261207.3
+    - Fixed AV1 video playback leak and freeze during long scrolling - issue #101: Microsoft's OMX.android.latte.av1.decoder runs software dav1d inside WsaClient.exe via WSACodecs.dll and av1decodermft_store.dll, and leaks sample queues and worker threads until decodeFrame fails with E_OUTOFMEMORY - stopping all video playback until WSA is restarted. OmxInfoBuilder now skips OMX.android.latte.av1.decoder so apps use their own dav1d or Android 15's built-in c2.android.av1-dav1d.decoder with zero host leak, while H.264, HEVC, VP8 and VP9 stay hardware-accelerated. This is an Android-only update; WSA-Next.exe stays at 0.3.0.
+    What changed in 0.3.0 and 15.0.20261207.2
+    - Windows drives and folders inside Android - discussion #90: open Android > Windows drives and folders in Android, or run WSA-Next.exe windows-folders, to pick any local Windows drive or folder. Everything you choose appears read-write inside Android under /sdcard/PC/<name>, served over Hyper-V vsock by a separate process running with your standard user token - never elevated, so Windows still enforces your normal file permissions. Off by default, and works on Windows 10 as well as Windows 11.
+    - Files copied to Z: appear in Android apps right away: when Android's storage is mounted as a drive in Windows, wsa-smbd watches /sdcard for files added, changed or removed over SMB and asks Android's MediaStore to scan them immediately, so Photos, Gallery, music players and file pickers see new files without a reboot. Both PC and Windows are hidden from Z: so mounting both directions never creates a loop.
+    - More reliable Z: reconnect after cold boot: mapping the Android drive now retries briefly when Android's SMB daemon is still coming up.
+    - One linker entry in /proc/self/maps for translated ARM64 apps - issue #94: ndk_translation now collapses duplicate /system/bin/linker64 mappings on x64 so apps that inspect /proc/self/maps for a single linker region, such as HoYoLAB CN, start cleanly.
+    Files
+
+    | File                   | Target                              | Status | SHA-256                                                          |
+    | ---------------------- | ----------------------------------- | ------ | ---------------------------------------------------------------- |
+    | WSA-Next.msi           | Windows 11 x64 - signed installer   |        | 7EE1D4D43338100D889BE4B51ECCEAB2326EFD4031A2C84B07221FF5DEF845AE |
+    | WSA-Next.zip           | Windows 11 x64 - portable           |        | C009DD90B5493367C4BB7AD09754244AFC5AA4487E9D4812AA26CAC9FBFCFD43 |
+    | WSA-Next-Windows10.msi | Windows 10 x64 - signed installer   |        | 19CCEC77A322CA51A1617B033EBE45CB46289B579D0122F2E4BEF0EDC5E02563 |
+    | WSA-Next-Windows10.zip | Windows 10 x64 - portable           |        | 7BEA6A6B1A7144ABF8E68318B782B68C6D5D83E202523B9758C29E31DB5AC032 |
+    | WSA-Next-arm64.msi     | Windows 11 ARM64 - signed installer |        | 31C78AC5F3AA2C224481A88D99954C8EE5D7F53C66C8ED1C1AADBE9AC4E9E98E |
+    | WSA-Next-arm64.zip     | Windows 11 ARM64 - portable         |        | 38B358990E70D76658D40DE6F4E0965C81CC25A6150A40C1E32AFA99074C42E1 |
+
+    Note
+    The ARM64 build is a preview tested by the community on Snapdragon X devices. It pulls signed Android 15 ARM64 images from arm64-preview automatically. Feedback and logs go in discussion #24.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/wesmar/wsa-next/releases/tag/latest
+InstallerTracking:
+  SchemaVersion: 1
+  Artifacts:
+    auto:F2DD096E0E4C74E31B3246ABC6AB75F1DDE0DAB7EAAB7DAE63B6AE1563B94BD4:
+      RequestIdentity: 9E5858A6D12A09F05809974CA85DFA7F8E686692686784FA1A97257D20BCF13D
+      SourceIdentity: 30EE50609E0D68D2B8830196792D7212A6ECCB00CA3BA2A7960AE5AF0175B62C
+      VersionReaderIdentity: 062CFF72EB3C630DD5CDD2D028B6111BF538FBA80AFF4777B3AF068A5C83D863
+      ValidatorKind: Hash
+      ValidatorName: SHA256
+      AcceptedValues: []
+      Sha256: 7EE1D4D43338100D889BE4B51ECCEAB2326EFD4031A2C84B07221FF5DEF845AE
+      Version: 0.3.0
+      RealVersion: ""
+ReleaseTime: 2026-12-07T14:52:15.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    3344870E0CB5DB2C339A855640D8D704CC0A420229AE63A11853E1561C249EDE:
+      Observation:
+        ObservedAt: 2026-12-07T18:14:02.5386633+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 628628C25399FACFFAFBE1D0F25DCC946F2327AEEDFACABC8A3DD24A22A66DA8
+        Subject: CN=Open Source Developer Marek Wesołowski, O=Open Source Developer, L=Warszawa, S=mazowieckie, C=PL
+        Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL
+      Baseline:
+        ObservedAt: 2026-12-07T18:14:02.5386633+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 628628C25399FACFFAFBE1D0F25DCC946F2327AEEDFACABC8A3DD24A22A66DA8
+        Subject: CN=Open Source Developer Marek Wesołowski, O=Open Source Developer, L=Warszawa, S=mazowieckie, C=PL
+        Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL
+    8C49D41142E8C00F2DB28EFD2964D8BEC87282323D80F54B3A1EE98E825825BB:
+      Observation:
+        ObservedAt: 2026-12-07T02:21:02.5145204+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 628628C25399FACFFAFBE1D0F25DCC946F2327AEEDFACABC8A3DD24A22A66DA8
+        Subject: CN=Open Source Developer Marek Wesołowski, O=Open Source Developer, L=Warszawa, S=mazowieckie, C=PL
+        Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL
+      Baseline:
+        ObservedAt: 2026-12-07T02:21:02.5145204+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 628628C25399FACFFAFBE1D0F25DCC946F2327AEEDFACABC8A3DD24A22A66DA8
+        Subject: CN=Open Source Developer Marek Wesołowski, O=Open Source Developer, L=Warszawa, S=mazowieckie, C=PL
+        Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL

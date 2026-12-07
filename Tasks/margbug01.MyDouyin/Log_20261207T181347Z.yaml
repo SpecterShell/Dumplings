@@ -1,0 +1,40 @@
+Version: 0.2.95
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/margbug01/MyDouyin/releases/download/v0.2.95/mydouyin-setup-0.2.95-amd64.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    - Windows 长时间播放资源泄漏修复与外部播放器增强（感谢 @zhangfulin2019，#342；感谢 @2269347446，#334；感谢 @HMwancheng，#332；感谢 @Liuph1979，#319）：
+      - Windows 视频解码共享 D3D11 设备与进程资源诊断：升级 mygo，Windows 视频解码改为全进程共享单个 ID3D11Device 与 IMFDXGIDeviceManager（切集不再反复创建显卡驱动线程池与非托管堆），IMFMediaEngineNotify 回调改为原子 COM 引用计数等待异步拆解安全释放，空闲时及时回收已释放表面的跨设备共享纹理；「复制诊断信息」新增 进程资源 行（私有内存、系统线程、句柄、Go 堆、协程与播放器活跃/累计打开数）；
+      - Windows 下 MyBili 外部播放器直出真彩 HDR：内置播放器继续保持 SDR 防止 8-bit BGRA 渲染画面偏暗；当已登录大会员且画质为自动或 4K 时，点击「外部播放」会自动补拉 qn=125 真彩 HDR（10-bit PQ / BT.2020）流经本地代理原样转交（无 HDR、非大会员或超时 5 秒时无缝回退当前流）；
+      - 外部播放器管理、统一同步与 Windows 安装路径发现：「设置 → 通用 → 外部播放器」在手动指定程序后新增「清空」按钮以恢复自动检测；移除 MyTV 独立的外部播放器状态副本，统一读取「设置 → 通用」配置与启动参数并自动迁移旧配置；Windows 外部播放器检测新增读取系统卸载注册表 DisplayIcon，支持自动发现 winget 默认目录或非系统盘安装的 mpv 与 PotPlayer。
+    - 分屏体验、番茄小说副栏阅读与导入提示优化（感谢 @aiwenhan2012-star，#338 #339；感谢 @Zk543，#341）：
+      - macOS 分屏黑屏与弹窗透出视频修复：副栏播放原生视频且未被遮挡时清空容器底色使底层视频正常透出；主栏任一模式打开登录或验证弹窗（含 YouTube 验证页）时同步隐藏副栏与主栏原生视频层；
+      - 分屏副栏支持番茄小说（MyFanqie）：副栏模式菜单与拖拽分屏新增 MyFanqie，支持边刷视频边看小说、交换主副栏、副栏全屏与上下/左右分屏；副栏采用紧凑搜索框与「书架 / 书城 / 榜单 / 历史」标签栏，列表列数、详情封面与阅读器正文栏宽按副栏实际宽度自适应，副栏搜索独立且输入时屏蔽播放快捷键；
+      - MyFanqie 书架备份导入报错提示优化：修复误选超限文件或书源/小说正文 JSON 时报 fq: response body exceeds limit 或静默提示「导入 0 本」的问题，改为明确区分 8 MiB 上限与文件类型的中文引导，并为「导入 / 导出」补充备份悬停说明。
+    - 抖音章节预览与红果短剧追剧/预约升级（感谢 @aiwenhan2012-star，#340；感谢 @Baibais，#337；感谢 @y1834257499，#343 #344）：
+      - 抖音进度条章节白点与画面预览：解析 chapter_list 与 video.big_thumbs，在进度条绘制章节白点，鼠标悬停显示「时间 · 章节名」与对应拼图帧画面预览（按原图尺寸解码并做像素越界与 4096px 上限保护，小窗模式自动隐藏）；
+      - 红果播放页与详情页显示追剧收藏量：透传详情接口 followed_cnt，在播放页顶栏与详情页「追剧」按钮旁显示紧凑追剧人数（从刷剧、卡片或换季进入时优先复用缓存或后台补查）；
+      - 红果「我的预约」全量分页与分类筛选：云端预约按 next_offset 与 session_id 自动分页拉取完整列表（单类上限 1000 部），顶部显示完整总数并提供「全部 / 待上线 / 已上线」分类切换；
+      - 红果「我的追剧」与「最近观看」完播筛选：新增「全部 / 未看完 / 已看完」筛选与「已看完」标签，结合末集完播标记 Finished 与已知总集数/末集播放尾部综合判定（避免单集漫剧刚点开即误判看完），并在末集播完时同步上报云端完播位置。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/margbug01/MyDouyin/releases/tag/v0.2.95
+ReleaseTime: 2026-12-07T17:54:23.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-07T08:43:46.4004518+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-07T08:43:46.4004518+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

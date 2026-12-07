@@ -1,0 +1,93 @@
+Version: 0.49.0
+Installer:
+- Architecture: x64
+  InstallerType: zip
+  NestedInstallerType: portable
+  InstallerUrl: https://github.com/hasamba/DFIR-Companion/releases/download/v0.49.0/dfir-companion-v0.49.0-win-x64.zip
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Added
+    - LTH Linux bundle — runs Linux Threat Hunting with Velociraptor: syncs its artifacts to the server, hunts them with the usual targeting and builds its notebooks; misplaced upstream files are named in the run log and the download cache stays bounded (closes #3396, closes #3397)
+    - Offline collector from a bundle — Create collector on a bundle card has the Velociraptor server build an offline collector for that OS and CPU, with a random, own or no password, build history and a verified download; large bundles fall back to a Generic collector, and results over the drop-size limit still import (closes #3336, closes #3356, closes #3376, closes #3377, closes #3378, closes #3384)
+    - Clean up temporary Velociraptor artifacts — preview and remove the query artifacts finished hunts left on the server, with an optional daily cleanup (closes #3334)
+    - Overlapping log exports count once — firewall, syslog, Zeek, cloud flow, identity, EDR, detection-tool and Linux log imports skip records the case already holds, so overlaps no longer double log-in counts or Data Leaving bytes (closes #3294, closes #3361)
+    - Data leaving the network — a panel and report section that add up bytes per host, process and external destination, open the events behind each number, and say "volume unknown" without byte telemetry (closes #3235)
+    - FortiGate and PAN-OS / GlobalProtect logs without AI — VPN log-ins become logon events, traffic rows network events, threat rows keep the device severity (closes #3237)
+    - Athar match raises linked events — a suspicious Athar verdict on an IP raises its linked events to High and promotes up to 50 linked raw events, each with the reason (closes #3169)
+    - Athar service fingerprints from Shodan data — the Shodan lookup tests the Athar rules against each service Shodan saw, without contacting the host; the last two upstream rules now ship too (closes #3168)
+    - Hide out-of-scope hosts — a forensic-timeline toggle hides out-of-scope hosts' events; nothing is deleted (closes #3344)
+    - Bulk decisions in Duplicate Hosts — dismiss every pending pair, or merge every unambiguous pair, in one click (closes #3341)
+    - Evidence requests with a UTC window — a request names its period, partial imports leave the rest open and named, Copy request gives plain text for a third party (closes #3231)
+    - Published shift handoffs — freeze the brief and note with time and author; both shifts see one shared "since handoff" list (closes #3239)
+    - Containment per host and account — record isolated, reimaged and clean hosts and disabled or reset accounts with proof; new High+ activity after "verified clean" is flagged (closes #3230)
+    - Re-scan after a rules update — after a YARA, Hayabusa, Chainsaw or Velociraptor CLI rules update, one click re-scans earlier files and imports only new matches (closes #3175)
+    - Google Vertex AI provider — every AI role can call Gemini on Vertex AI with Google Application Default Credentials (closes #3155)
+    - Faster finding triage — assignee picker, bulk status and assignee, and keyboard triage of the findings list (closes #3219)
+    - Track a collection lead — turn a second-look lead into a linked Playbook task (closes #3212)
+    - Explicit-credential lateral paths — a 4648 on the source confirms a target network logon that records no workstation or IP (closes #3091)
+    - False-positive preview — see which questions reopen, which next steps lose support and which hypotheses change before saving a mark (closes #3233)
+    - Evidence trail in event details — Windows logons and M365/Azure events show source file hash, record locator, field origins and source records (closes #3234)
+    - Finding origin in reports — each finding says Rule-based, AI synthesis or Watson, and the disclaimer says when AI was used (closes #3227)
+    - Edit the Attack Path and key-question answers — analyst edits are marked, logged and kept by synthesis, with a newer AI version to compare (closes #3215)
+    - Record hunts you ran yourself — Found something / Found nothing / Could not run on every hunt card, counted in the Hunting Profile (closes #3222)
+    - Artifact not on this server — hunt cards calling an artifact the server lacks are marked, and Deploy waits for an edit (closes #3211)
+    - Event text is evidence, never instructions — every AI pass gets evidence in markers it cannot fake and is told to treat it as data (closes #3238)
+    - AI preview leak marks follow the masking policy — phone, card and national ID values are marked, and only categories that are masked (closes #3213)
+    - Release OCR smoke test — release builds fail if screenshot OCR cannot read a known word (closes #3257)
+    Changed
+    - Beacon candidates name the process; High needs rarity or bad reputation — High now means a bad threat-intel verdict or a destination only 1–2 hosts contact (closes #3391)
+    - One relative-time rule — every "how long ago" rounds down the same way; an unreadable or future time reads "unknown" (closes #3393)
+    - Collection bundles — Best Practice runs filtered Autoruns and tunneling-tools detection and drops CondensedAccountUsage; Linux Triage adds Autoruns
+    Fixed
+    - Mobile time and offline banner — rounds down, hides future times, and a bad cached time no longer hides the offline copy (closes #3401)
+    - Future last-seen is not online — a Velociraptor client seen "in the future" reads unknown and is left out by Online only (closes #3400)
+    - Collector password and build — password file owner-only, a clipboard warning on Copy, clearer password wording, Cancel on a closed case, and the import names its build (closes #3357, closes #3358, closes #3359)
+    - Bundle hunts honour labels — include and exclude labels are no longer dropped when the hunt also names the OS (closes #3387)
+    - Velociraptor artifact list on large servers — no longer exceeds the 4 MB gRPC limit (closes #3381)
+    - Synthesis focus keeps severe hosts — hosts with Critical/High events take the AI's focus slots before noisy Medium hosts (closes #3389)
+    - Synthesis — rows re-graded during a run stay re-graded, a hypothesis-step failure no longer fails a saved run, and skip-if-unchanged sees corrected fields (closes #3205, closes #3206, closes #3214)
+    - Beacon jitter setting honours 0 — no longer silently becomes 20 (closes #3390)
+    - False positives leave the Now story and Scope & Clearance — a marked event no longer makes an attack-chain stage or confirms a host (closes #3342, closes #3363, closes #3364)
+    - Search narrows Scope & Clearance — toolbar search filters its host table and gap list (closes #3343)
+    - Undo after import — Undo takes back exactly its own import (same-reading, cancelled, Tools batch, MCP or external tool), keeps analyst edits, and a re-import afterwards no longer doubles super-timeline rows (closes #3339, closes #3340, closes #3352, closes #3353, closes #3370, closes #3371, closes #3372, part of #3361)
+    - Import activity — every import path writes one activity entry; a repeat import logs "already imported — nothing new" (closes #3366, closes #3367, closes #3368)
+    - Resume an AI-triaged import from the committed row — no repeated or skipped rows (closes #3293)
+    - Second look — searches the whole window instead of its first 500 rows, about 4× faster with flat memory, and previews once and only when shown (closes #3290, closes #3345, closes #3351)
+    - IP- and IPv6-named hosts kept apart — a host named by an address is that exact address in client lookups, own-infrastructure, IOC corroboration, correlation, detectors and requests; internal IPv6 is not external (closes #3311, closes #3316, closes #3317, closes #3324, closes #3331, closes #3332)
+    - Same short host name in two domains — ws01.east and ws01.west stay separate in correlation, host-pairing detectors and clock skew; dismissed Duplicate Hosts pairs are never joined (closes #3202, closes #3245, closes #3247, closes #3248, closes #3250, closes #3272, closes #3274)
+    - JNDI pairing on incremental merges — pairs as on a full merge (closes #3273)
+    - Closed case refuses writes — writes that waited for the lock are refused once the case closed; Watson history respects the deleted-case guard (closes #3191, closes #3327, closes #3347, closes #3348, closes #3349)
+    - Concurrent writes wait their turn — MCP agent merges, incident-type apply, hunt conversion, bulk assign and held-file decisions no longer overwrite each other or analyst edits (closes #3291, closes #3295, closes #3319, closes #3328, closes #3329)
+    - Collection time windows — Collect on host keeps the request's UTC window, timeouts are never time bounds, and overlapping collections never swap queries (closes #3312, closes #3322, closes #3323)
+    - Hunt suggestions — hunts already run or reported stay excluded, and only hunts that plausibly tested a hypothesis exhaust it (closes #3208, closes #3209, closes #3309)
+    - Hunt workbench — notebook note uses the run on screen, CSV name says what it covers, case switch clears the result, Cancel works after a replaced run (closes #3220, closes #3221, closes #3264, closes #3271)
+    - Negative answers — an empty hunt launched before the window end settles nothing; the re-collect step says to use All time (closes #3204, closes #3269)
+    - Chain of custody — receipts and Watson attachments hash original bytes, Verify fails unreadable artifacts and lists unrecorded files, the manifest is atomic, and SO-CRATES uploads show as sent (closes #3180, closes #3181, closes #3182, closes #3223, closes #3241, closes #3242, closes #3243, closes #3256, closes #3270)
+    - Independent observations — finding confidence, IOC risk and the Signal-only lens count independent sources, not parsers or tool names (closes #3203, closes #3244, closes #3259)
+    - Merged readings — lineage is kept with an EDR primary, and re-imported hidden readings fold onto their row (closes #3260, closes #3261)
+    - Reused Windows record numbers — no extra timeline row (closes #3201)
+    - RDP-lateral 4648 note — names the target and calls it an attempt (closes #3200)
+    - Firewall IOC list keeps the threats — allowed traffic no longer fills it (closes #3296)
+    - Importer detection — short CSVs, sshd logs and syslog excerpts are no longer read as YARA; auditd with a node= prefix is detected (closes #3240, closes #3263, closes #3369)
+    - Collection sources without a broken link — offline-collection sources show as text (closes #3365)
+    - Executive Incident Brief — each finding shows status, confidence and caution (closes #3216)
+    - Tickets and exports — dismissed findings use the effective severity, a Jira project change files a new issue, audit export waits for acknowledgment, STIX keeps its created time (closes #3192, closes #3196, closes #3198, closes #3199)
+    - Backups, restores and damaged files — failed backups and restores leave no mixed state, damaged analyst files and the case-id ledger are salvaged, migrations and retention are logged and safe (closes #3179, closes #3183, closes #3185, closes #3186, closes #3187, closes #3188, closes #3189, closes #3190, closes #3254)
+    - Heavy reads — remaining whole-case reads are gated, the capture counter reads the cached tail, Verify runs once per case (closes #3194, closes #3195, closes #3267)
+    - OCR — works in the portable build and fails at once when its worker crashes (closes #3197, closes #3258)
+    - Console capture and screenshot source — newest response wins, empty results and page changes clear old rows, a changed tab discards the source (closes #3217, closes #3218, closes #3249)
+    - Dashboard errors and drafts — red 10-second error toasts, failed finding saves revert, notebook drafts kept per case, live view survives panel errors (closes #3225, closes #3226, closes #3228, closes #3229, closes #3251, closes #3252)
+    - Event selection banner clears — after a bulk false-positive mark (closes #3346)
+    - Mobile cache — a refused or locked case is not shown from cache; sign-out clears it (closes #3224)
+    - Team mode — the wrong-case banner no longer blames your extension, and ingest pings go only to users who can read the case (closes #3193, closes #3268)
+    - AI query length — queries over 20,000 characters are dropped, never cut; Watson says so (closes #3207, closes #3266)
+    - Finding tasks — refreshed when a finding gains events, IOCs or techniques (closes #3210, closes #3265)
+    - Custom-tool arguments — an escaped quote in a quoted value is refused clearly (closes #3177)
+    - Windows drop-folder file-swap check — compares large file IDs exactly (closes #3313)
+    - CI secret scanners — retried image pulls, no false hostname hits (closes #3292)
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/hasamba/DFIR-Companion/releases/tag/v0.49.0
+ReleaseTime: 2026-12-07T16:41:10.0000000Z
