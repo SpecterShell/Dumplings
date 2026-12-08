@@ -1,9 +1,9 @@
 param($Context)
 
 # Download
-$Object1 = Invoke-RestMethod -Uri 'https://static-xl.a.88cdn.com/json/xunlei_video_version_pc.json'
+$Object1 = Invoke-RestMethod -Uri 'https://static-xl.a.88cdn.com/json/xunlei_video_version_pc.json' -TimeoutSec 30
 # Upgrade
-$Object2 = Invoke-RestMethod -Uri 'http://upgrade.xl9.xunlei.com/pc?pid=2&cid=100039&v=6.2.3.580&os=10&t=2&lng=0804'
+$Object2 = Invoke-RestMethod -Uri 'http://upgrade.xl9.xunlei.com/pc?pid=2&cid=100039&v=6.2.3.580&os=10&t=2&lng=0804' -TimeoutSec 30
 
 if ($Object2.code -eq 0 -and [ChunkVersion]$Object1.version -lt [ChunkVersion]$Object2.data.v) {
   # Version
