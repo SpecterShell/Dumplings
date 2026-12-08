@@ -1,0 +1,429 @@
+Version: 3.15.3
+Installer:
+- Architecture: x86
+  InstallerType: burn
+  InstallerUrl: https://www.python.org/ftp/python/3.15.3/python-3.15.3.exe
+- Architecture: x64
+  InstallerType: burn
+  InstallerUrl: https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.exe
+- Architecture: arm64
+  InstallerType: burn
+  InstallerUrl: https://www.python.org/ftp/python/3.15.3/python-3.15.3-arm64.exe
+- Architecture: x86
+  InstallerType: zip
+  NestedInstallerType: portable
+  InstallerUrl: https://www.python.org/ftp/python/3.15.3/python-3.15.3-win32.zip
+- Architecture: x64
+  InstallerType: zip
+  NestedInstallerType: portable
+  InstallerUrl: https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.zip
+- Architecture: arm64
+  InstallerType: zip
+  NestedInstallerType: portable
+  InstallerUrl: https://www.python.org/ftp/python/3.15.3/python-3.15.3-arm64.zip
+Locale:
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://docs.python.org/release/3.15.3/whatsnew/changelog.html
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Security
+    - gh-162577: Update zstd to v1.6.0 in Android, iOS, and Windows builds to address
+
+      CVE 2026-124851.
+    - gh-162493: Update bundled libexpat to version 2.11.0 for the fixes to
+
+      CVE 2026-124317,
+
+      CVE 2026-128241, and
+
+      CVE 2026-134703.
+    - 
+      CVE 2026-16052, gh-161707: http.cookies now raises CookieError on any attempt to set a value string that contains the reserved separator character ; to any attribute except comment.
+    - 
+      CVE 2026-115791, gh-161705: Remove sys.path[0] in gzip, tarfile and zipfile command line interface to prevent shadowing standard library modules from extracted files. Issue reported by Jelle Zijlstra, patch by Gregory P. Smith and Victor Stinner.
+    - 
+      CVE 2026-124249, gh-161569: Fix http.cookiejar.CookieJar deleting a stored cookie when a response from an unrelated host sets an already expired cookie with a Domain or Path attribute pointing at that cookie. The cookie policy is now consulted before an expired cookie is allowed to delete an existing one.
+    - gh-161192: Update bundled libexpat to version 2.10.0 for the fixes to
+
+      CVE 2026-113351,
+
+      CVE 2026-115506,
+
+      CVE 2026-117610 and
+
+      CVE 2026-118370.
+    - 
+      CVE 2026-116566, gh-160898: socket.getaddrinfo() now rejects null bytes within host and port parameters as this previously caused the values to be silently truncated.
+    - 
+      CVE 2026-115559, gh-160369: imaplib.IMAP4.starttls() now rejects unexpected plaintext buffered after the STARTTLS response, preventing it from being processed as TLS-protected data.
+    - gh-160499: Fix unbounded memory growth in asyncio TLS connections when a peer stops reading but keeps sending records that make OpenSSL generate its own replies (such as TLS 1.2 renegotiation alerts). Reading from the peer is now paused when this output accumulates, instead of only when application data does.
+    - gh-160506: Fix os.path.realpath() on Windows returning the wrong path for a broken relative symbolic link reached through a symbolic link to a directory. This allowed tarfile extraction with the 'data' or 'tar' filter to create a file outside the destination directory.
+    - gh-161323: On Windows, the 'tar' and 'data' tarfile extraction filters now refuse member names and link targets that have a drive but are not absolute, such as C:foo, with AbsolutePathError or AbsoluteLinkError. Such members could be extracted outside the destination directory. Fixes
+
+      CVE 2026-107784.
+    - gh-160420: Fix zoneinfo.ZoneInfo on Windows accepting keys in which a component after a / starts with a drive letter, such as America/C:\file. Such a key could open a file outside the tzdata package; it now raises ValueError.
+    - gh-158907: ProxyBasicAuthHandler and ProxyDigestAuthHandler no longer send credentials in response to 407 from a direct origin. A scheme-less lookup against the origin host could match passwords stored for an HTTPS URL and retry the cleartext request with Proxy-Authorization.
+    - gh-158928: Fix a buffer overflow when initializing a bytearray from an iterator.
+    Core and Builtins
+    - gh-163121: Fix a SyntaxError when _ is used as a keyword name in a class pattern right after a positional pattern, as in case C(p, _=x):.
+    - gh-162678: Fix truth testing using the truth value of the __len__() result without checking that it is a non-negative integer, when __bool__() is defined but accessing it raises AttributeError.
+    - gh-162711: Fix a performance regression in the free-threaded build where a thread ran slower while the main thread was executing the same function concurrently.
+    - gh-162752: Fix a performance regression in the free-threaded build when assigning a special method to a class, such as C.__getitem__ = f, while other threads are running. Replacing a Python function with another can now avoid stopping the world when the type slots are already up to date.
+    - gh-162764: Reduce the latency of stop-the-world pauses in the free-threaded build. Threads that detach (for example, to block on a lock or around a blocking call) while a pause is pending now notify the requesting thread, and threads waiting to re-attach after a previous pause are asked to stop. Previously, such pauses could be delayed by about one millisecond.
+    - gh-152276: For the free-threaded build, avoid an assertion failure when an object becomes immortal while queued for biased reference counting (BRC) merging.
+    - gh-161751: Fix race in mimalloc abandoned segment visit in free-threaded GC. Patch by Donghee Na.
+    - gh-161849: Fix a crash and a SystemError when compiling a class whose body binds __classdict__ (for example __classdict__ = 1 or global __classdict__) and also contains an annotated function, a generic class or function, or a generic type alias.
+    - gh-161968: Fix x *= seq raising TypeError when x is an instance of an int subclass or of a class defining __index__().
+    - gh-161827: Keep _PyEval_EvalFrameDefault as a separate frame in the C call stack when Python is built with the tail-calling interpreter (--with-tail-call-interp), so that stack unwinders, profilers and other tools that walk the stack can find the interpreter loop.
+    - gh-160267: Fix a crash when profiling.sampling profiles a process that creates and destroys threads or subinterpreters quickly. Memory of deleted thread and interpreter states is now reused for new states instead of being freed until the runtime is finalized.
+    - gh-161693: Fix a crash in dict.setdefault() when called on an instance dictionary with a str subclass key equal to an attribute name that is not set on that instance.
+    - gh-161420: Restore mimalloc’s previous behavior of processing delayed frees from other threads on every generic malloc call, reverting the change introduced in v2.2.2.
+    - gh-161366: Fix a deadlock in the garbage collector of the free-threaded build when gc.DEBUG_COLLECTABLE is set and another thread is writing to sys.stderr. The debug output is now written after the other threads are resumed.
+    - gh-161419: Fix a crash in the free-threaded build where a weak reference could revive an object whose finalizer had already run during deallocation, causing it to be deallocated twice.
+    - gh-161288: Fix a crash in the perf trampoline (-X perf) on builds with clang’s -fsanitize=function, which -fsanitize=undefined enables since clang 17.
+    - gh-159184: Fix a leak of NaN constants in code objects created by marshal.loads() on the free-threaded build.
+    - gh-161229: __lazy_import__() now treats None for globals and locals the same as omitting them, matching its signature.
+    - gh-160773: Fix a crash in str() of an OSError when formatting one of its attributes modifies the others.
+    - gh-160682: Fix a bug in the free-threaded build where garbage collection could prematurely collect the function object of a running method.
+    - gh-160697: Fix crashes and hangs in the free-threaded build when a destructor ran in the middle of a dict resize, a list resize or a type cache update. The thread’s queue of delayed frees is now processed only from the eval breaker, instead of synchronously when the queue fills up.
+    - gh-112564: Fix a crash in the garbage collector when gc.DEBUG_COLLECTABLE or gc.DEBUG_UNCOLLECTABLE is set and writing the debug output to sys.stderr frees one of the objects being reported. Object addresses in this output now use the same 0x-prefixed lowercase format on all platforms, including Windows.
+    - gh-160303: Fix bytearray reading and writing memory outside of its buffer after del b[:n] or b[:n] = shorter failed with MemoryError. The bytes are now removed even if shrinking the memory block fails; MemoryError is still raised. Also fix the missing null byte after the data when shrinking fails for a slice which is not at the front.
+    - gh-159101: Fix use-after-free when __del__() changes the base class. Patch by Sergey Miryanov.
+    - gh-158195: Fix a deadlock in the free-threaded build between a thread that stops the world while running Python code under the type lock (for example a custom metaclass mro() or the __eq__ of a str subclass used as a class __dict__ key) and a thread that assigns to a special method or to __bases__ of a class. The type lock is no longer held while waiting for a stop-the-world; the prepared slot, MRO and bases updates are validated with the world stopped and recomputed if they went stale.
+    - gh-159652: Fix a hang when an import fails with RecursionError because the C stack is nearly exhausted: releasing the import locks could itself fail and leave the global import lock or a module lock held forever, so that later imports in other threads blocked indefinitely. The import system now raises RecursionError before taking an import lock when there is not enough stack left to release it.
+    - gh-159449: Fix a free-threaded asyncio race leading to segfaults.
+    - gh-159434: Fix reading a function’s __annotations__ using borrowed references to __annotate__ and the internal annotations tuple while running code that can replace them. If __annotations__ is set while __annotate__ runs, the newly set value is now kept.
+    - gh-159320: Enable stack size limit detection on musl and other non-glibc Linux platforms (like Android), instead of relying on a fixed stack size limit.
+    - gh-159136: Setting __name__, __qualname__, __doc__ or __module__ on a function no longer stops all threads in the free-threaded build. This fixes a large slowdown in multi-threaded code using functools.wraps() since 3.14.7.
+    - gh-159054: Fixed a crash when an allocation failure occurred while compiling code containing cold blocks.
+    - gh-158529: Fixed crash on Android x86_64, API levels 27-28, caused by mimalloc calling system calls directly.
+    - gh-156310: Fix memory safety issues in the iter() fallback for objects that implement __getitem__() without __iter__() (PySeqIter_Type). Sharing an iterator between threads in the free-threaded build could use the underlying sequence after it was freed, and re-entrant exhaustion in the default build could decrement the sequence’s reference count twice. Concurrent iteration may still see duplicate or missing items, but it no longer corrupts the interpreter state.
+    - gh-151126: Fix a crash when allocation failure occurs during “Sharing” Objects.
+    - gh-155247: Fix importing an extension module whose path contains characters unencodable in UTF-8, e.g. undecodable bytes of a file name. Previously it failed with UnicodeEncodeError, which made it impossible to build or run Python in a directory with such name.
+    - gh-152125: Fix a crash in the free-threaded build where PyList_New() could leave a newly allocated list’s item buffer pointer uninitialized when the backing array allocation failed under low memory, leading to an invalid free.
+    - gh-152631: Fix ast.parse() ability to parse lazy imports with feature_version older than 3.15, now it properly raises SyntaxError.
+    - gh-152254: Fix a crash during the clean up of managed dict objects under a memory pressure in PyObject_ClearManagedDict().
+    - gh-151060: Fix a crash or memory corruption in sum() when summing a float subclass instance into a complex running total.
+    - gh-148891: Fix a crash in contextvars.Context.run() where a GC invocation could free the current HAMT during traverse.
+    Library
+    - gh-163231: Fix AttributeError when concurrently importing ctypes from multiple interpreters or on the free-threaded build.
+    - gh-162724: Fix a leak of per-thread Tcl resources (an event handle on Windows) in tkinter when a thread which made calls to a Tcl interpreter in other thread, or which created a Tcl interpreter, exits.
+    - gh-162698: Fix the asyncio call graph to show the task waiting for the next result from asyncio.as_completed(). Patch by Timofei Ivankov.
+    - gh-161384: Fix ipaddress.IPv6Network.exploded for networks with a scope ID and avoid redundant string round-tripping in _BaseV6._explode_shorthand_ip_string().
+    - gh-162650: Fix tkinter calls from other threads failing with RuntimeError after a nested mainloop() exited, for example after SimpleDialog.go() returned.
+    - gh-162647: Fix tkinter when Tcl interpreters run mainloop() in different threads. quit() no longer stops the main loop of other interpreter, and stops the main loop even if it waits for events. An exception raised in a callback is no longer raised by the main loop in other thread.
+    - gh-162622: Preserve literal braces in f-string and t-string format specifiers when using ast.unparse().
+    - gh-153020: Fix a crash in tkinter at the interactive prompt if the first Tcl interpreter was created in a thread which has since exited. The event hook which runs Tcl events while waiting for input is also no longer removed when an interpreter is deleted in other thread while other interpreters still exist, and its state no longer has data races in the free-threaded build.
+    - gh-140488: The tkinter event loop running at the interactive prompt no longer polls on Unix if Tcl is threaded. It now waits for events or input, so the process does not wake up every few milliseconds while idle.
+    - gh-84256: Fix a crash in tkinter on Windows when a Tk event handler, such as a <Configure> binding, is called while another event loop is running, for example when the window is resized while a native dialog is shown.
+    - gh-159865: Fix profiling.sampling dropping exception-mode samples when a thread blocks inside an exception handler.
+    - gh-162525: Fix the C json encoder writing the __str__() result of str subclasses used as separators, which produced invalid JSON. It now writes their characters, like the pure Python encoder.
+    - gh-162282: Fix quadratic-time cost in urllib.robotparser when many groups share a User-agent:, and when a group with many user agents is checked for a user agent that is not listed explicitly.
+    - gh-162395: Fix the asyncio call graph to show which task awaits the future returned by asyncio.shield(). Patch by Timofei Ivankov.
+    - gh-162061: Fix the asyncio call graph to show which task awaits asyncio.gather(). Patch by Timofei Ivankov.
+    - gh-162246: Fix a reference leak in io.BufferedRWPair when __init__() is called more than once: the previous reader and writer are now released.
+    - gh-154997: Fix a crash in io.BufferedIOBase.detach().
+    - gh-162306: Fix datetime.datetime.fromisoformat() to raise ValueError for a day of 0 combined with a 24:00 time, instead of returning the following date.
+    - gh-162217: Fix asyncio.InvalidStateError being logged when the standard input of an asyncio subprocess is closed after a task waiting in proc.stdin.wait_closed() was cancelled.
+    - gh-162246: Fix io.BufferedRWPair losing buffered writes on deallocation when the reader and writer share a raw stream.
+    - gh-162282: Fix quadratic-time cost in urllib.robotparser.RobotFileParser.parse() when a single group contains many identical User-agent: lines.
+    - gh-149584: Read stack chunks directly in profiling.sampling, without the page cache. This removes a redundant retry on macOS that can read a replacement chunk after the target process reuses the same address.
+    - gh-161805: Fix sysconfig.get_config_vars() so that it adjusts -arch options on macOS even when they appear at the very end of CFLAGS et al.
+    - gh-157579: The error handler TemporaryDirectory uses to clean up unreadable and inaccessible files no longer fails for temporary directories created using bytes paths.
+    - gh-162016: Fix subprocess.Popen.communicate() hanging or blocking past its timeout while writing to the child’s stdin on macOS and FreeBSD. This works around a kernel bug most likely seen on loaded hosts with many pipes in active use at once.
+    - gh-162028: Fix the position reported by the pure Python json decoder for an invalid escape. It now points to the backslash, like the C decoder.
+    - gh-161996: Fix a crash in concurrent.interpreters.Interpreter.exec() when the uncaught exception’s __str__ raises.
+    - gh-161945: zipfile.ZipFile.open() now raises BadZipFile when a member’s compression method differs between the central directory and the local file header.
+    - gh-152845: Fix zipfile dropping the UTF-8 (EFS) flag for existing entries when rewriting an archive in append mode, and honor an explicitly set flag on new entries. Patch by Kasra Ghodsi.
+    - gh-161966: Fix UnboundLocalError in email header parsing when a domain literal in a Message-ID, References or In-Reply-To header starts with whitespace, such as <a@[ x]>.
+    - gh-161840: Propagate exceptions raised while getting the length of the assigned value in ctypes array slice assignment instead of replacing them with a ValueError.
+    - gh-156812: Serializing a document type declaration, a comment or a processing instruction in xml.dom.minidom now checks the structural rules of XML. A system literal is now quoted with the quote which it does not contain, and ValueError is raised for an invalid public identifier, for a literal containing both quotes, for a public identifier without a system identifier, for a comment ending with -, and for a processing instruction containing ?> in the data or using the reserved target xml. The characters are still not checked.
+    - gh-135893: Fix a regression where importing ctypes could leave an extra file descriptor open on some Linux systems, or hang in x86-64 macOS applications signed with the hardened runtime.
+    - gh-161712: Fix threading.Thread.join() with a timeout blocking forever when the deadline passed between the two reads of the clock used to compute the time left.
+    - gh-161571: Fix a crash in curses.tparm() for capabilities with parameters that they format as strings, such as Ms of xterm. Non-zero integers for these parameters now raise TypeError.
+    - gh-161502: Fix missing tasks in python -m asyncio pstree output when tasks are connected through an intermediate asyncio.Future. Patch by Timofei Ivankov
+    - gh-160978: Fix ctypes handing out distinct array types for the same item type and length when the array type is created concurrently from several threads.
+    - gh-161475: Fix ctypes structures containing arrays of floating-point type returned by value on 64-bit Linux SPARC.
+    - gh-142782: Fix a use-after-free in zoneinfo.ZoneInfo when a key’s __eq__ clears the cache during a lookup. Strong cache keys are now compared by string contents.
+    - gh-161452: Fix the random command-line interface printing a random float for a zero or negative integer input instead of failing like --integer does.
+    - gh-161415: Remove FILES and unicode from the related help topics listed by help() for the TYPES and UNICODE topics. Neither exists in Python 3, so asking for help on them failed.
+    - gh-161414: Remove the backquote from the symbols listed by help(), asking for help on it reported that no documentation was found.
+    - gh-161389: Fixes a crash in decimal.Context when passing invalid signaling dicts as flags and traps.
+    - gh-161387: Fix a crash in decimal when the internal decimal_context contextvars.ContextVar holds a value that is not a context.
+    - gh-93821: Fix asyncio.ProactorEventLoop servers that stopped accepting new connections on Windows when a client reset its connection before it was accepted (WinError 64, ERROR_NETNAME_DELETED). The listening socket is now kept open and the server continues to accept connections.
+    - gh-161076: Fix asyncio leaving a half-created transport registered with the event loop and the server when setting TCP_NODELAY on a socket fails. Such a failure could make asyncio.Server.wait_closed() hang and prevent new connections from being served. Errors from setsockopt(TCP_NODELAY) are now ignored.
+    - gh-161233: Fix unraisable TypeError when None was passed as a timer to cProfile.Profile.
+    - gh-161212: Bump the version of pip bundled in ensurepip to version 26.3.
+    - gh-161179: Fix the function names in the error messages of os.spawnve(), os.preadv() and tkinter.Wm.wm_attributes().
+    - gh-161166: Fix asyncio.Task.print_stack() displaying an incorrect exception line after a finally block. Patch by Timofei Ivankov.
+    - gh-161124: Fix asyncio.print_call_graph() reporting event loop frames when depth exceeds the task stack. Patch by Timofei Ivankov.
+    - gh-161083: Fix stale task nodes left by asyncio.gather() when argument validation fails. Patch by Timofei Ivankov
+    - gh-161060: Fix a crash in xml.parsers.expat when a handler raises an exception, or the DefaultHandler() or DefaultHandlerExpand() handler is unset, while a token longer than 1024 bytes, such as a comment, is being reported to the default handler from a document that is not encoded in UTF-8.
+    - gh-161039: Fix the pydoc pager not detecting less 706 and newer.
+    - gh-160976: Fix the Gecko reporter (--gecko) in profiling.sampling to record full source file paths.
+    - gh-137549: asyncio.timeout() now inserts TimeoutError into the context chain of sub-exceptions of a BaseExceptionGroup, as it already did for ExceptionGroup.
+    - gh-160429: Fix asyncio.ProactorEventLoop socket transports leaving the socket open, and asyncio.Server.wait_closed() hanging, when the peer resets the connection while the transport is being closed.
+    - gh-53089: urllib.request.HTTPDigestAuthHandler now sends uri="/" in the Digest Authorization header for URLs with an empty path, such as http://example.com, matching the request-target sent by http.client. Previously it sent uri="", which servers could reject. Patch by Senthil Kumaran.
+    - gh-109564: Fix a race in asyncio where closing a server after it accepted a connection, but before the connection’s transport was created, reported an AssertionError to the exception handler. Such connections are now closed quietly.
+    - gh-59515: urllib.request.HTTPDigestAuthHandler and urllib.request.ProxyDigestAuthHandler now parse all WWW-Authenticate (or Proxy-Authenticate) headers and accept multiple challenges per header: the first Digest challenge is used.
+    - gh-53852: urllib.request.ProxyDigestAuthHandler now raises HTTPError with status code 407 (Proxy Authentication Required) instead of 401 when proxy authentication fails.
+    - gh-160811: Fix io.TextIOWrapper.tell() reading past the end of the buffer after seek().
+    - gh-160806: Fix the pure-Python implementation of datetime.timedelta losing sub-second precision with large float arguments. It now gives the same results as the C implementation.
+    - gh-160781: Fix io.BytesIO implementation of io.IOBase.truncate() rejecting sizes larger than 2**31 - 1 on Windows.
+    - gh-160781: Fix io.StringIO implementation of io.IOBase.truncate() rejecting sizes larger than 2**31 - 1 on Windows.
+    - gh-160781: Fix io.BytesIO raising SystemError instead of OverflowError when writing at a position close to sys.maxsize.
+    - gh-158500: datetime.date.fromisoformat() now rejects strings with trailing characters after a basic-format date, such as '2020010112'. The pure-Python datetime.datetime.fromisoformat() now rejects a date followed by a bare separator, such as '2020-01-01T', matching the C implementation.
+    - gh-160735: Fix Tachyon’s Gecko export closing open markers too early when replaying a binary profile whose thread samples arrive out of time order.
+    - gh-160708: Fix out-of-bounds memory access in bool() on ctypes simple objects enlarged by ctypes.resize(), and when passing such objects to a foreign function.
+    - gh-160427: Fix buffer of a detached io.TextIOWrapper raising ValueError instead of returning None.
+    - gh-160596: Fix the error message for invalid data passed to asyncio.proactor_events.sendto().
+    - gh-160601: Fix a UnicodeEncodeError in profiling.sampling binary mode when a sampled filename or function name contains surrogate characters. These characters are now written as backslash escapes in the binary file.
+    - gh-160561: Fix a descriptor leak in socket.fromfd() when the socket constructor rejects its arguments. The duplicated descriptor was never closed.
+    - gh-160433: Fix incorrect backup names around daylight saving time changes in logging.handlers.TimedRotatingFileHandler, including delayed rollovers.
+    - gh-60299: Fix urllib.request.ProxyDigestAuthHandler failing to authenticate. It looked up credentials using the target request URL instead of the proxy’s authority, so passwords registered via add_password() against the proxy never matched. Patch by Senthil Kumaran.
+    - gh-160314: Raise an error in lzma.LZMAFile, lzma.decompress(), bz2.BZ2File and bz2.decompress() for a damaged .xz or bzip2 stream that follows another stream, instead of silently ignoring it and everything after it as trailing data.
+    - gh-159739: Fix the hz codec sometimes encoding ~ as a single ~ in text that mixes ASCII and Chinese characters, and the incremental iso2022_* codecs mishandling an escape sequence split across calls or keeping the previous character set after reset(). Also fix possible crashes in the CJK incremental and stream codecs when their errors attribute or their class’s codec attribute is replaced while they are in use.
+    - gh-159739: Fix crashes in io.TextIOWrapper and io.IncrementalNewlineDecoder when a callback changes the active codec or decoded buffer. io.StringIO now raises ValueError if converting the size passed to truncate() closes the stream.
+    - gh-160310: Fix quadratic time complexity of gzip.decompress(), bz2.decompress(), lzma.decompress() and compression.zstd.decompress() on data consisting of many concatenated members.
+    - gh-160522: Fix the incremental encoders and stream writers of the stateful CJK codecs (iso2022_* and hz) keeping a changed shift state after an encode() or write() call failed. The next call could omit the escape sequence, writing multibyte characters in ASCII mode.
+    - gh-160316: Fix re.Pattern.match(), re.Pattern.prefixmatch(), re.Pattern.fullmatch() and the match() and prefixmatch() methods of scanner objects returning an empty match, or reading past the end of the string, when pos is greater than endpos. They now return None, as documented.
+    - gh-160324: Fix a crash or garbage data when an io.StringIO object is used again after one of its methods failed with MemoryError. The object now keeps its contents.
+    - gh-160513: Fix asyncio.loop.start_tls() and asyncio.StreamWriter.start_tls() not calling the protocol’s connection_lost() when the connection is lost, the handshake times out or the call is cancelled during the TLS handshake. asyncio.StreamWriter.wait_closed() no longer waits forever after such a failure.
+    - gh-160297: Fix tarfile.TarFile.extractall() and tarfile.TarFile.extract() changing the mode, modification time and owner of a file outside the destination directory when a hard link member is extracted as a copy of a symbolic link member, for example with the 'tar' filter.
+    - gh-161086: Fix the gzip command-line interface ignoring gzip --fast and gzip --best when compressing files given as arguments.
+    - gh-161112: Fix shutil.make_archive() adding the zip archive being created to itself when it is written inside the directory being archived or a symbolic link in that directory refers to it.
+    - gh-161104: Fix http.client.HTTPConnection.set_tunnel() accepting a tunnel host containing a non-ASCII character that IDNA encoding maps to a space, such as U+00A0 NO-BREAK SPACE. Connecting now raises ValueError, as it already does for an ASCII space.
+    - gh-161094: Fix zipfile.is_zipfile() raising ValueError instead of returning False for a file-like object, such as io.BytesIO, whose end of central directory record places the central directory before the start of the file.
+    - gh-161096: Fix zoneinfo.ZoneInfo.from_file() accepting TZif data with a negative or oversized abbreviation block, which could use hundreds of times the file size in memory; it now raises ValueError. Abbreviation indexes above 127 now also give the correct time zone abbreviation.
+    - gh-161106: Fix plistlib.dump() and plistlib.dumps() with FMT_BINARY holding on to memory proportional to the size of large arrays and dictionaries after the call returns.
+    - gh-161098: Fix multiprocessing.shared_memory.ShareableList leaving its newly created shared memory block behind when a value cannot be stored, such as an integer outside the signed 64-bit range.
+    - gh-161108: Fix quadratic time complexity of clear() and popitem() on configparser.ConfigParser objects and their section proxies. Clearing a section no longer fails part way with InterpolationError on a value it removes.
+    - gh-161100: Fix ipaddress.IPv6Interface.is_unspecified returning False for the IPv4-mapped address ::ffff:0.0.0.0. It now gives the same result as ipaddress.IPv6Address.is_unspecified.
+    - gh-161102: Fix the incremental decoder of the idna codec decoding some dots twice when its input starts with empty labels, for example b".example.com". Reading a run of dots through io.TextIOWrapper no longer produces quadratically more text than the input holds.
+    - gh-160187: Fix the ISO-2022 decoders (iso2022_jp, iso2022_kr and related) accepting escape sequences that designate a character set to the wrong code element (G0, G1 or G2). Such sequences now raise UnicodeDecodeError instead of producing wrong text or RuntimeError.
+    - gh-160185: Fix codecs.StreamWriter.reset() of the stateful CJK codecs (hz and the iso2022_* family) not writing the sequence that returns the output to ASCII. seek(0) of codecs.StreamWriter, codecs.StreamReaderWriter and codecs.StreamRecoder now resets the writer before moving the stream position.
+    - gh-160176: Fix a crash in tkinter when a deeply nested or recursive list or tuple is passed to Tcl, or a deeply nested Tcl list is converted to Python. These now raise ValueError (beyond 1000 levels) and RecursionError respectively.
+    - gh-159875: Fix AttributeError from the methods of an asyncio SSL transport, such as write() and set_protocol(), when the transport is closed after its connection was lost. This also affected the fallback of loop.sendfile() over SSL when the peer went away mid-transfer. The SSL context is still released once the connection is lost.
+    - gh-159973: Fix soft keyword highlighting after blank lines, comment-only lines, and dedents in the interactive shell. Patch by Bartosz Sławecki.
+    - gh-159645: Fix profiling.sampling --async-aware profiles showing event loop frames under tasks. Patch by Timofei Ivankov.
+    - gh-159643: Fix EOFError raised by tarfile in stream mode with bz2, xz or zstd compression when reading past the end of the compressed data, for example with ignore_zeros or an archive without end-of-archive blocks.
+    - gh-159387: Fix ssl reporting TLS 1.0, 1.1, and 1.2 as unavailable when built with OpenSSL 4.0, despite support for these protocol versions.
+    - gh-159398: Fix the sampling profiler crashing when a string read from the target process contains code points above U+10FFFF.
+    - gh-159168: Fix RecursionError in python -m asyncio pstree on a deep chain of awaiting tasks. Patch by Timofei Ivankov.
+    - gh-150751: http.client now ignores optional whitespace around the Content-Length header value when validating it, as required by
+
+      RFC 9112. Previously a value with trailing whitespace (for example Content-Length: 5 followed by a space) was treated as missing and the response body was read until the connection was closed.
+    - gh-159130: Fix _remote_debugging returning a different thread when the selected thread does not match the profiling mode with only_active_thread=True.
+    - gh-149584: Improve the performance of the Tachyon profiler by avoiding unnecessary remote reads of the base frame sentinel. Patch by Maurycy Pawłowski-Wieroński.
+    - gh-158998: Fix os.statx() ignoring the follow_symlinks argument.
+    - gh-158986: Fix profiling.sampling reporting modules in a site-packages directory located inside the standard library directory as standard library modules. The heatmap now lists them under “Site Packages” and flamegraph labels no longer start with site-packages..
+    - gh-158955: Fixed PyREPL rendering on WSL by avoiding the unnecessary INS terminal sequence when appending a character at the end of a line. INS remains used for true mid-line insertions, with regression coverage added.
+    - gh-155233: Fix asyncio.Barrier.wait() returning duplicate indices when a waiting task is cancelled before the barrier is released.```
+    - gh-158313: Fix ssl leaving a system error on the OpenSSL error queue of the thread after raising OSError, which made later I/O on other SSL sockets in the same thread fail with the same error.
+    - gh-158166: Fix the type of the msg attribute of xml.etree.ElementTree.ParseError in the pure Python implementation: it is now a string, as in the C implementation.
+    - gh-158159: Fix a use-after-free in asyncio.Task.get_name() when formatting the default task name triggers a garbage collection whose finalizers call get_name() on the same task.
+    - gh-158095: Fix a memory leak in re.finditer() and regular expression scanners when their input participates in a reference cycle.
+    - gh-158032: Fix a crash in xml.etree.ElementTree.Element.iter() when a tag’s equality comparison replaces that tag.
+    - gh-157928: Correctly detect and handle OSC sequences in PyREPL.
+    - gh-157856: Fix asyncio.as_completed() raising RuntimeError (“no running event loop”) when the iterator is created outside of a running event loop and driven with loop.run_until_complete().
+    - gh-157605: Fix profiling.sampling failing when a native thread has an empty Python stack.
+    - gh-154923: Fix a crash when creating Tcl interpreters concurrently in different threads in the free-threaded build.
+    - gh-151126: Fix a crash caused by failing to set MemoryError on allocation failure when first using a Chinese, Japanese or Korean codec.
+    - gh-155935: Fix importlib.machinery.FileFinder.discover() looping forever when the underlying directory scan keeps failing with OSError. A failing scan now ends the listing instead of being retried.
+    - gh-155419: Ensure that hashlib.file_digest() honors the current position of the file object when given an io.BytesIO object. Patch by Bénédikt Tran.
+    - gh-155003: Fix multiprocessing.shared_memory.SharedMemory leaking its file descriptor and printing an ignored BufferError when garbage collected while its buf was still in use, for example by a NumPy array. buf now also stays usable after the SharedMemory object is garbage collected.
+    - gh-155031: Propagate to user any permission errors from subprocess attach commands in Tachyon
+    - gh-127172: Creating a virtual environment with venv now writes the activation scripts using permissions derived from the process umask (and any default ACL), consistent with the other files it creates, instead of a fixed mode copied from the packaged templates. Patch by tonghuaroot.
+    - gh-154874: Fix curses.termattrs() returning a negative value on a terminal that supports curses.A_ITALIC, which left its result unusable as an attribute mask.
+    - gh-153840: Escape special characters in profiling.sampling flamegraph function names to prevent markup injection in the generated HTML report. Patch by tonghuaroot.
+    - gh-150751: http.client now validates the Content-Length header and the chunked chunk-size against the RFC 9112 grammar (1*DIGIT and 1*HEXDIG) before parsing them, rejecting values such as +5, 5_0 or a 0x-prefixed or negative chunk size that int() would otherwise accept. This avoids framing a response differently from a strict peer.
+    - gh-139105: Correct the EOF key shown in the sqlite3 CLI .help text on Windows.
+    - gh-110941: Fix json.dump and json.dumps encoding certain dict subclasses as empty.
+    - bpo-44170: Fix UnicodeDecodeError with multibyte utf8 characters in ShareableList.
+    Documentation
+    - gh-138277: Rearranged documentation search results to emphasize built-in types and functions. Patch by Adam Hartz.
+    Tests
+    - gh-162300: test_pdb now saves/restores SIGINT signal handler. Previously, test_signal failed when run after test_pdb in the same process. Patch by Victor Stinner.
+    - gh-162144: Skip @support.nomemtest tests when using a thread sanitizer (TSan). set_nomemory() and call_with_nomemory() functions of the _testcapi extension are not thread safe. Patch by Victor Stinner.
+    - gh-162034: Fix the Apple testbed’s extension module processing for an XCframework or package path with a space, or a build path with brackets or a backslash.
+    - gh-162034: The Apple testbed projects now build when the path of the project contains a space.
+    - gh-161739: test_hashlibtest_pbkdf2_hmac_c from test_haslib no longer fails with ValueError: [Provider routines] invalid salt length with FIPS enabled.
+    - gh-160334: Fix the sampling profiler integration test for special frames without file and line information.
+    - gh-161517: Fix test_gdb when Python is built out-of-tree and Python is run from a virtual environment. Previously, test_gdb was just skipped. Patch by Victor Stinner.
+    - gh-161430: No longer list tests expected to be skipped in the final report. Patch by Victor Stinner.
+    - gh-161263: Skip tests which use MD5 algorithm for WWW-Authenticate challenges when libssl is in FIPS mode.
+    - gh-158975: Replace fixed sleeps used for synchronization in multiprocessing tests with bounded waits to avoid failures on slow or overloaded systems.
+    - gh-126253: Fix test_os.test_attributes() on Windows NTFS: ignore unknown file attributes.
+    - gh-108828: Add support of labels in tests. The @test.support.mark('label') decorator adds a label to a test method or class. test.support.mark_module('label') adds a label to the whole module. Many test.support decorators like requires_resource(), cpython_only() or bigmemtest() add labels automatically. A label can have a value (True by default). Tests which have or have not the specified label can be filtered by options --label and --no-label; --label name=value matches a specific value, while --label name matches any value.
+    Build
+    - gh-162936: Update Android and iOS build scripts to use OpenSSL 3.5.10.
+    - gh-162531: Remove obsolete references to .pyo files from the build, install and clean scripts. Python has not created .pyo files since 3.5 (
+
+      PEP 488).
+    - gh-162308: Use the newly built interpreter to check extension modules in native builds configured with --with-build-python. This also applies when generating missing standard library module information. Cross builds continue to use the build interpreter without importing target extension modules.
+    - gh-153668: Disable unicodectype.c optimization in regular Windows ARM64 Release builds due to a compiler bug in MSVC 14.50, 14.51, and 14.52. PGO builds are not affected.
+    - gh-162170: make install now depends on the all target, so running it directly after ./configure --enable-optimizations installs the PGO-optimized interpreter rather than an unoptimized build.
+    - gh-161821: When building with --with-lto and Clang, configure now checks that the linker can link LTO objects and falls back to lld (-fuse-ld=lld) if it cannot. This fixes LTO builds on systems where the default GNU linker lacks the LLVMgold.so plugin, such as Debian 13.
+    - gh-136267: build-details.json now takes language.version_info, implementation.version and implementation.hexversion from Include/patchlevel.h instead of the interpreter running the generator, which can be a different patch release under --with-build-python.
+    - gh-136267: build-details.json now describes the interpreter being built rather than the interpreter running generate-build-details.py: abi.flags, suffixes.extensions, abi.stable_abi_suffix and implementation.supports_isolated_interpreters are derived from the target’s configuration, which fixes cross builds and builds that use --with-build-python. abi.extension_suffix and abi.stable_abi_suffix are now also present when libpython is only built as a static library.
+    - gh-140266: Fix "platform": "" in build-details.json for native builds configured with --with-build-python: _PYTHON_HOST_PLATFORM is now only passed to the build interpreter when cross compiling.
+    - gh-160924: Fix cross-compilation failures with --enable-shared caused by the build Python loading the target’s libpython through the shared-library search path (such as musl from glibc).
+    - gh-75929: Fix a configure probe that could omit functions such as os.fchdir() from builds using -Wall -Werror.
+    - gh-160704: Fix C11-C17 builds with old C library headers that do not define static_assert, including glibc versions older than 2.16.
+    - gh-159452: Tools/build/regen-configure.sh no longer leaves root-owned files in the source tree.
+    - gh-153285: Fix incorrect executable linking on macOS with --with-lto caused by premature expansion of Make’s $@ target variable.
+    Windows
+    - gh-163181: Updated Windows builds to use Tcl/Tk 9.0.5. Patch by Hugo van Kemenade.
+    - gh-162936: Update Windows builds to use OpenSSL 3.5.10.
+    - gh-161735: Updated bundled version of zlib-ng to v2.2.5.
+    - gh-159118: Fix a crash (RPC_NT_INTERNAL_ERROR) and intermittent window class failures in _wmi under high concurrency and load by initializing COM as multi-threaded (MTA) instead of apartment-threaded (STA).
+    - gh-159237: Fix the _winapi.CreateProcess audit event passing garbage instead of the command_line argument to audit hooks.
+    - gh-158414: Fix a hang when writing an incomplete UTF-8 sequence to the Windows console.
+    - gh-157917: Fix sys.prefix, sys.exec_prefix and sys.executable retaining the \\?\ extended-length path prefix in a virtual environment when the interpreter is invoked through such a path on Windows. The venv launcher reports its own path through GetModuleFileNameW, which preserves the prefix, and that value was used verbatim. Windows does not resolve relative path components in extended-length paths, so the leaked prefix made tools that join .. components onto sysconfig paths fail with OSError: [Errno 22]. The prefix is now stripped again, except for paths that are still too long to be used without it.
+    - gh-140774: Fix os.chmod() with follow_symlinks=True, os.fchmod() and pathlib.Path.chmod() on Windows: clearing the read-only attribute of a file which has no other attribute set is no longer silently ignored.
+    macOS
+    - gh-163181: Update macOS installer to use Tcl/Tk 9.0.5. Patch by Hugo van Kemenade.
+    - gh-162936: Update macOS installer to use OpenSSL 3.5.10.
+    - gh-162362: Fix a bug where importing ctypes.util on macOS could load libc.dylib from the current working directory. Patch by Maurycy Pawłowski-Wieroński.
+    iOS
+    - gh-162115: The iOS build utility script now contains better support for integrating third-party code into a project’s site-packages folder. The testbed has been modified to use this script, ensuring that sub-interpreters can find all installed third-party dependencies.
+    IDLE
+    - gh-161477: Fix repr() of idlelib.redirector.WidgetRedirector and idlelib.redirector.OriginalCommand, which displayed a spurious one-element tuple.
+    Tools/Demos
+    - gh-163039: Add support for float numbers to python-gdb.py. Patch by Victor Stinner.
+    C API
+    - gh-160840: When a type’s internal method resolution order data is cleared as the type is being torn down during garbage collection, PyType_GetModuleByToken() and PyType_GetModuleByDef() can now still retrieve its module.
+    - gh-158401: Py_INCREF(), Py_XINCREF(), Py_DECREF() and Py_XDECREF() are now implemented as function calls on all limited C API versions. Previously, they were only implemented as function calls on the limited C API version 3.12 or newer. Patch by Victor Stinner:
+    - gh-161407: Fix a crash at exit when an audit hook was added with PySys_AddAuditHook() before Py_Initialize() and the raw memory allocator changed during startup, for example with PYTHONMALLOC=mimalloc or in the Python Development Mode.
+    - gh-160962: Fix PyInitConfig_SetStr() when setting an optional string option to NULL. Previously, the function crashed. Patch by Victor Stinner.
+    - gh-161185: Fix a strict aliasing issue in the memcpy() implementation of Py_SETREF, Py_XSETREF and Py_CLEAR macros. Patch by Nathan Goldbaum and Victor Stinner.
+    - gh-154643: In pyport.h and pyatomic.h don’t use _Py_STDC_VERSION when it is not defined, fixing build errors for C or C++ code built with -Werror=undef.
+ReleaseTime: 2026-12-08
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    02E2C568BF3066E205C7F6A8BC0CBE5531FD05EF2C1B5ACC67CF2D9E08D7688B:
+      Observation:
+        ObservedAt: 2026-12-08T17:18:41.9474520+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: B27620C1D3A7FAB3F27F68DA0FC79816BF2CE37DB1B000EBF4CD5DB4507DE68D
+        Subject: CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US
+        Issuer: CN=Microsoft ID Verified CS EOC CA 04, O=Microsoft Corporation, C=US
+      Baseline:
+        ObservedAt: 2026-12-08T17:18:41.9474520+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: B27620C1D3A7FAB3F27F68DA0FC79816BF2CE37DB1B000EBF4CD5DB4507DE68D
+        Subject: CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US
+        Issuer: CN=Microsoft ID Verified CS EOC CA 04, O=Microsoft Corporation, C=US
+    F293B013466642A240D1046937434E61005F057BA3DAB693F062230557899E6C:
+      Observation:
+        ObservedAt: 2026-12-08T17:18:41.9474520+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: B27620C1D3A7FAB3F27F68DA0FC79816BF2CE37DB1B000EBF4CD5DB4507DE68D
+        Subject: CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US
+        Issuer: CN=Microsoft ID Verified CS EOC CA 04, O=Microsoft Corporation, C=US
+      Baseline:
+        ObservedAt: 2026-12-08T17:18:41.9474520+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: B27620C1D3A7FAB3F27F68DA0FC79816BF2CE37DB1B000EBF4CD5DB4507DE68D
+        Subject: CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US
+        Issuer: CN=Microsoft ID Verified CS EOC CA 04, O=Microsoft Corporation, C=US
+    EB8509F5530E5DFF6D8ECB36FB5D0B187D408182C191D8018B3D4035E3BD7760:
+      Observation:
+        ObservedAt: 2026-12-08T17:18:44.8833294+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: B27620C1D3A7FAB3F27F68DA0FC79816BF2CE37DB1B000EBF4CD5DB4507DE68D
+        Subject: CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US
+        Issuer: CN=Microsoft ID Verified CS EOC CA 04, O=Microsoft Corporation, C=US
+      Baseline:
+        ObservedAt: 2026-12-08T17:18:44.8833294+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: B27620C1D3A7FAB3F27F68DA0FC79816BF2CE37DB1B000EBF4CD5DB4507DE68D
+        Subject: CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US
+        Issuer: CN=Microsoft ID Verified CS EOC CA 04, O=Microsoft Corporation, C=US
+    2C469BBB469C4C8593B393194D4D2D8C0D14C9B6C0D419ADB5C3405741F245D0:
+      Observation:
+        ObservedAt: 2026-12-08T17:18:44.8833294+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: B27620C1D3A7FAB3F27F68DA0FC79816BF2CE37DB1B000EBF4CD5DB4507DE68D
+        Subject: CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US
+        Issuer: CN=Microsoft ID Verified CS EOC CA 04, O=Microsoft Corporation, C=US
+      Baseline:
+        ObservedAt: 2026-12-08T17:18:44.8833294+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: B27620C1D3A7FAB3F27F68DA0FC79816BF2CE37DB1B000EBF4CD5DB4507DE68D
+        Subject: CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US
+        Issuer: CN=Microsoft ID Verified CS EOC CA 04, O=Microsoft Corporation, C=US
+    185DA89878DFD9ED5A732AAB28B8E2A6B4561ED153A83516022E030654152B16:
+      Observation:
+        ObservedAt: 2026-12-08T17:18:46.7860153+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: B27620C1D3A7FAB3F27F68DA0FC79816BF2CE37DB1B000EBF4CD5DB4507DE68D
+        Subject: CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US
+        Issuer: CN=Microsoft ID Verified CS EOC CA 04, O=Microsoft Corporation, C=US
+      Baseline:
+        ObservedAt: 2026-12-08T17:18:46.7860153+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: B27620C1D3A7FAB3F27F68DA0FC79816BF2CE37DB1B000EBF4CD5DB4507DE68D
+        Subject: CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US
+        Issuer: CN=Microsoft ID Verified CS EOC CA 04, O=Microsoft Corporation, C=US
+    7636A1A8BD1B4E28C2B103B9C8A1D5F2C81DE59D5B53C04839405199D80F25B2:
+      Observation:
+        ObservedAt: 2026-12-08T17:18:46.7860153+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: B27620C1D3A7FAB3F27F68DA0FC79816BF2CE37DB1B000EBF4CD5DB4507DE68D
+        Subject: CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US
+        Issuer: CN=Microsoft ID Verified CS EOC CA 04, O=Microsoft Corporation, C=US
+      Baseline:
+        ObservedAt: 2026-12-08T17:18:46.7860153+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: B27620C1D3A7FAB3F27F68DA0FC79816BF2CE37DB1B000EBF4CD5DB4507DE68D
+        Subject: CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US
+        Issuer: CN=Microsoft ID Verified CS EOC CA 04, O=Microsoft Corporation, C=US
+    7ED6E7A43EA84325C262DF7DE2F691C3B192EA6314F1B953A2897B1902048EEE:
+      Observation:
+        ObservedAt: 2026-12-08T17:18:48.4040629+00:00
+        Presence: Unknown
+        VerificationStatus: UnknownError
+        SignatureType: None
+      Baseline: 
+    ED1E23FB0B8871B8FE90D32AA21D527834A8D9B046F244D0DA609CB98A8A22C7:
+      Observation:
+        ObservedAt: 2026-12-08T17:18:49.4875240+00:00
+        Presence: Unknown
+        VerificationStatus: UnknownError
+        SignatureType: None
+      Baseline: 
+    0A30FF1559AD2394FC99767B5655373F4FA561CC50B136A83EFB500AA6471ED9:
+      Observation:
+        ObservedAt: 2026-12-08T17:18:50.6489315+00:00
+        Presence: Unknown
+        VerificationStatus: UnknownError
+        SignatureType: None
+      Baseline: 
