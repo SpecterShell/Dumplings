@@ -7,7 +7,7 @@ $Context.CurrentState.Version = $Version = $Object1.tag_name -replace '^v'
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture        = 'amd64'
+  Architecture        = 'x64'
   InstallerType       = 'zip'
   NestedInstallerType = 'portable'
   InstallerUrl        = $Object1.assets.Where({ $_.name.StartsWith('rgd_') -and $_.name.Contains('amd64') -and $_.name -match 'windows' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
