@@ -20,10 +20,10 @@ if ($Result.NeedsMetadata) {
 
     if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
       $ReleaseNotesObject = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-      $Skip = $false
+      $Skip = $true
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.FirstChild; $Node; $Node = $Node.NextSibling) {
-        if ($Node.Name -eq 'h2') {
-          $Skip = $Node.InnerText -notmatch '(?i)^\s*(what.?s\s+is\s+new|what\s+is\s+new|new\s+in|changes)'
+        if ($Node.Name -match '^h[1-6]$') {
+          $Skip = $Node.InnerText -notmatch '(?i)^\s*(what\s+changed|what.?s\s+new|what\s+is\s+new|new\s+in|changes)\b'
           continue
         }
         if ($Node.InnerText -match '(?i)^\s*(Watch|Video)\s*:') { continue }
