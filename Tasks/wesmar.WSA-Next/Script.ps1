@@ -6,6 +6,11 @@ $Context.CurrentState.Installer += [ordered]@{
   InstallerType = 'msi'
   InstallerUrl  = 'https://github.com/wesmar/wsa-next/releases/download/latest/WSA-Next.msi'
 }
+$Context.CurrentState.Installer += [ordered]@{
+  Architecture  = 'arm64'
+  InstallerType = 'msi'
+  InstallerUrl  = 'https://github.com/wesmar/wsa-next/releases/download/latest/WSA-Next-arm64.msi'
+}
 
 $Result = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -InstallerTracking @{
   Validator   = 'Hash'
