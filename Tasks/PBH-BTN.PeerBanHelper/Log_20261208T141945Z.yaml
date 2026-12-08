@@ -1,0 +1,88 @@
+Version: 9.7.0
+Installer:
+- Architecture: x64
+  InstallerUrl: https://github.com/PBH-BTN/PeerBanHelper/releases/download/v9.7.0/PeerBanHelper_windows-x64_9.7.0.exe
+- Architecture: arm64
+  InstallerUrl: https://github.com/PBH-BTN/PeerBanHelper/releases/download/v9.7.0/PeerBanHelper_windows-arm64_9.7.0.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Note
+    v9.7.0 是一次大型更新，请用户注意与下载器兼容性、BTN 网络和插件系统的有关更改。
+    下载器兼容性
+    - 因技术问题移除了 Tranmission 下载器的支持，详见 https://github.com/PBH-BTN/PeerBanHelper/issues/2097#issuecomment-7438003836 @Ghost-chu
+    - BiglyBT 适配器已更新，升级 PeerBanHelper 时请同时升级 BiglyBT 的 PeerBanHelper 适配器插件 @Ghost-chu
+    - BitComet 支持验证现在兼容 v2.24 Beta2 [20261126] 版本
+    新功能
+    - 冷启动反吸血检测 - 新的反吸血模块，专用于检测在大型种子上 0% 进度的 Peer。对于大于指定大小的任务将优先使用冷启动反吸血检测，以加速吸血 Peer 的检测速度，新的检测机制解决了在大型任务上可能需要上传大量数据才能检测到吸血行为的问题 @Ghost-chu
+    - 规则模块调试 - 现在 PeerBanHelper WebUI 将显示已连接的 Peers/封禁列表记录的规则执行信息。点击即可详细查看每个规则模块执行的内部数据和上下文信息，用于排查故障和调整设置。 @Ghost-chu
+    - 新增 Windows aarch64, macOS aarch64, Linux(Desktop) x86_64, aarch64 的窗口内嵌 WebUI 标签卡支持 @Ghost-chu
+    - 新的 BiglyBT 适配器协议，现在 BiglyBT 支持增量封禁，有效减少网络传输数据量和 CPU 时间 @Ghost-chu
+    - 支持 Server 酱 Max 与 Server 酱 ³ SendKey 路由 @easychen
+    更改
+    - 重构插件系统 (请见 examples/rule-plugin 获取新插件系统示例插件) @Ghost-chu
+    - BTN 网络新增 downloadType 字段，指示下载器类型。更新 BTN 协议版本号至 22 @Ghost-chu
+    - PeerBanHelper API 文档现在随 PeerBanHelper 本体提供，请查看内建的 OpenAPI 和 Swagger UI @Ghost-chu
+    - 优化部分数据库查询的查询性能 @Ghost-chu
+    - Docker 镜像现在支持 ghcr 源 @Gaojianli
+    - WebView 现在通过 FFM 技术由 Native API 提供，不再依赖 Eclipse Standard Widget Toolkit (SWT) 组件库 @Ghost-chu
+    错误修复
+    - 修复 WebView 的一大堆奇怪小毛病和诡异行为 @Ghost-chu
+    - 修复 ProgressChatBlocker 错误的线程安全声明导致并发 Peer 检查时数据可能被另一线程覆盖，导致反吸血准确性下降 @Ghost-chu
+    - [WebUI] 修复 ProgressCheatBlocker 的某些参数通过 WebUI 调整时，7% 被错误映射为 7，导致向后端传入 700% 值的问题 @Ghost-chu
+    - [WebUI] 修复在特定日/夜模式切换时部分组件的调色板同步问题 @Ghost-chu
+    Docker
+    DockerHub: ghostchu/peerbanhelper:v9.7.0
+    阿里云国内镜像加速：registry.cn-hangzhou.aliyuncs.com/ghostchu/peerbanhelper:v9.7.0
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/PBH-BTN/PeerBanHelper/releases/tag/v9.7.0
+ReleaseTime: 2026-12-08T10:48:40.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    8FF078509DFBD3D1F87418FD92E8F30080A816A9E85D4392C047A91CB6530C72:
+      Observation:
+        ObservedAt: 2026-12-08T14:19:52.1170076+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-08T14:19:52.1170076+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    A82F5657C0B0504170C667B73AD1B9937BDA7FB63958505CCB67175676B27275:
+      Observation:
+        ObservedAt: 2026-12-08T14:19:52.1170076+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-08T14:19:52.1170076+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    8A08998B75B97EC1169A0FD8A5A41B1A7138F86EBE987BF506DA1A5D5C05FC70:
+      Observation:
+        ObservedAt: 2026-12-08T14:20:08.7158958+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-08T14:20:08.7158958+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    D7D89A0CF1EBAFA7DE994E5878DBBAB3EFD060622DB1B833678DEA948B2D90B2:
+      Observation:
+        ObservedAt: 2026-12-08T14:20:08.7158958+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-08T14:20:08.7158958+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
