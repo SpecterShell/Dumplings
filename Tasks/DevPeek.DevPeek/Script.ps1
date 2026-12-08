@@ -18,31 +18,15 @@ if ($TaskUpdate.NeedsMetadata) {
     # ReleaseTime
     $TaskUpdate.CandidateState.ReleaseTime = $Object1.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
-      $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-      $ReleaseNotesTitleNode = $ReleaseNotesObject.SelectSingleNode('./h1[1] | ./h2[1]')
-      $Skip = $false
-      $SkippedHeadingLevel = 0
-      $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode; $Node; $Node = $Node.NextSibling) {
-        if ($Node.Name -match '^h([1-6])$') {
-          $HeadingLevel = [int]$Matches[1]
-          if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-            $Skip = $Node.InnerText -match '下载|安装包|校验和|^\s*(Downloads?\b|Hash(es)?\b|Checksums?\b|SHA-256\b)'
-            if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
-          }
-        }
-        if (-not $Skip -and $Node -ne $ReleaseNotesTitleNode) { $Node }
-      }
-
-      if (@($ReleaseNotesNodes).Count) {
-        # ReleaseNotes (zh-CN)
-        $TaskUpdate.CandidateState.Locale += [ordered]@{
-          Locale = 'zh-CN'
-          Key    = 'ReleaseNotes'
-          Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
-        }
-      } else {
-        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
+    # ReleaseNotes (zh-CN) from the official changelog page
+    $ReleaseNotesObject = Invoke-WebRequest -Uri "https://devpeek.ypgao.com/changelog/$($TaskUpdate.CandidateState.Version)/" | ConvertFrom-Html
+    $ReleaseNotesNode = $ReleaseNotesObject.SelectSingleNode('//article/div')
+    if ($ReleaseNotesNode) {
+      # ReleaseNotes (zh-CN)
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
+        Locale = 'zh-CN'
+        Key    = 'ReleaseNotes'
+        Value  = $ReleaseNotesNode | Get-TextContent | Format-Text
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
