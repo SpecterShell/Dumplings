@@ -58,7 +58,7 @@ if ($TaskUpdate.NeedsMetadata) {
     $ReleaseNotesNode = $Object2.SelectSingleNode("//div[contains(@id, '$($TaskUpdate.CandidateState.Version.Replace('.', '-'))')]")
     if ($ReleaseNotesNode) {
       # Remove "Download" accordion
-      $Object2.SelectNodes('//summary[contains(., "Download ")]').ForEach({ $_.Remove() })
+      foreach ($Node in @($Object2.SelectNodes('//summary[contains(., "Download ")]'))) { $Node.Remove() }
 
       # ReleaseNotes (en-US)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
