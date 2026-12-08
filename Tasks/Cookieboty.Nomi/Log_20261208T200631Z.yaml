@@ -1,0 +1,47 @@
+Version: 2.5.19
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/Cookieboty/nomi/releases/download/v2.5.19/Nomi-Setup-2.5.19.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Nomi· 诺米 2.5.19
+    修好 Windows 应用内「更新并重启」无效：安装器不再被自己杀掉，更新后能真正换上新版本。
+    - Windows 应用内更新时，安装器不再用 taskkill /T 误杀自身进程树；未在运行时也不再显示「正在关闭」。
+    - 启动 Setup 时脱离 Nomi 进程组，避免父进程退出连带带走安装器。
+    - 用户侧若仍卡住：可先完全退出 Nomi，再手动运行下载到的 Setup；过 SmartScreen 提示后即可装上。
+    - 本版以安装器 / 进程树修复为主。仓库若尚未配置 WIN_CSC_*，Windows 安装包仍可能未 Authenticode 签名；建议后续接回代码签名证书。
+    细节
+    - installer.nsi 的 KillApp 只按进程名结束 Nomi.exe，去掉 /T；仅当 taskkill 成功时才 DetailPrint「正在关闭」并短暂等待。
+    - 桌面端用 CREATE_NO_WINDOW | CREATE_NEW_PROCESS_GROUP 拉起 Setup，使安装器不在 Nomi 的进程树内。
+    - Android 包在没有正式签名密钥时使用 debug 签名，不能上架；iOS 包是未签名 IPA。不要把它们称为已签名。
+    English
+    Windows in-app “Update and restart” is fixed so the installer no longer kills itself and the new build actually lands.
+    - The Windows installer no longer uses taskkill /T, which could kill its own process tree; it also skips the “Closing…” message when Nomi was not running.
+    - Setup is started detached from Nomi’s process group so quitting the app does not take the installer down with it.
+    - If an update still stalls: fully quit Nomi, run the downloaded Setup by hand, and continue past SmartScreen if prompted.
+    - This release focuses on the installer / process-tree fix. Without WIN_CSC_* secrets, Windows packages may still lack Authenticode signing; reconnecting a code-signing certificate remains recommended.
+    Details
+    - installer.nsi KillApp ends Nomi.exe by image name only (no /T); DetailPrint “Closing…” and the short sleep run only when taskkill succeeds.
+    - The desktop app launches Setup with CREATE_NO_WINDOW | CREATE_NEW_PROCESS_GROUP so the installer is outside Nomi’s process tree.
+    - The Android package falls back to the debug keystore when no official signing key is present, so it cannot be listed in a store. The iOS package is an unsigned IPA. Do not describe either package as signed.
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Cookieboty/nomi/releases/tag/v2.5.19
+ReleaseTime: 2026-12-08T19:21:45.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-08T20:06:36.8048352+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-08T20:06:36.8048352+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

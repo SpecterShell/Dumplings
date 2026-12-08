@@ -1,0 +1,885 @@
+Version: 0.7.0
+Installer:
+- Query:
+    Architecture: x64
+  InstallerUrl: https://github.com/storytold/craft-anything/releases/download/v0.7.0/craft-anything-0.7.0-windows-x64.msi
+- Query:
+    Architecture: arm64
+  InstallerUrl: https://github.com/storytold/craft-anything/releases/download/v0.7.0/craft-anything-0.7.0-windows-arm64.msi
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Craft Anything 0.7.0
+    The biggest release since 0.6.1: more than 1,100 changes, with fixes for over 50 problems people
+    reported. Builds are steadier and cheaper, more coding agents and AI servers are found, Deep mode
+    with Ghidra is faster and can be stopped, and each platform has its own fixes.
+    Changes you'll notice
+    - Builder commands have a time limit. A shell command a build runs (a search of the whole disk,
+      a video encoder that never ends) is now stopped instead of holding the build for an hour (#2429).
+    - Rate limits retry by themselves. A build that hits a 429 from its AI waits and tries again
+      without you pressing Retry (#2379). When a plan's 5-hour or weekly limit is reached, the build
+      stops and says so (#1919).
+    - Claude Code builds use fewer tokens (#2452), and Claude Code's own model setting is respected
+      instead of being overridden (#922).
+    - A question doesn't change your app. With "Change it" on, asking the builder a question now
+      gets an answer, not an edit (#2777).
+    - Esc in the chat box no longer leaves the project (#2434), and the Approvals link has moved
+      away from the Send button (#2435).
+    Building with AI
+    - Builds no longer loop on "Stopped after 400 steps without a final answer" (#2251).
+    - Claude Code builds no longer fail with "Prompt is too long" (#2042) or, through the API, with
+      "Invalid signature in thinking block" after a long conversation is summarised (#1585).
+    - Background subagents keep running after the builder's turn ends (#2428).
+    - A Gemini 503 no longer leaves the builder stuck (#2502).
+    - Codex: you can change the model (#2109); a third-party API no longer reads as "not signed in"
+      (#2490); picture tools that cost money can be approved (#1464); a refused build command no
+      longer floods the build log on Windows (#1867).
+    - OpenCode: models are listed again with OpenCode 2.4 (#2372); the real reason is shown instead of
+      "model is no longer available" (#2499); OpenCode 1.x stops with a plain message instead of
+      hanging (#1693). The docs now say how to remove an npm-installed OpenCode 1 first (#1282).
+    - New coding agents found: Kimi Code CLI (#1963), ZCode (#1781), DeepSeek Harness on Windows
+      (#2348) and Hermes (#460).
+    - Local and custom AI servers: Lemonade is found on its usual port (#2462), a Rapid-MLX server is
+      named correctly (#2350), and a new Custom endpoint tab can test an address before you save it.
+    - OpenRouter: a key from the model's maker no longer gives a bare "API Error" (#1506); free and
+      no-tool models are marked.
+    - You no longer have to use an API key when a signed-in agent will do, and each provider says how
+      it is billed (#186, #170).
+    - Attach pictures and videos to a message; see each agent's raw output in the console and CLI;
+      choose a builder from the CLI and MCP.
+    - Requests you queue are kept across a restart, and the last run's usage is shown next to Try
+      again.
+    - A ready project says so when it has no tests that ran (#2421).
+    - After a restart, the coding agent found during setup is found again (#2846).
+    - While a command waits on its approval card, the activity line says it is waiting, not running
+      (#2847).
+    Websites
+    - Study a website behind a login: the sign-in is saved for that site, can be forgotten, or you can
+      use your own browser.
+    - Opening a site no longer times out when the page shows an alert (#2010), or on Linux outside a
+      desktop session (#2264).
+    - Website rebuilds check accessibility and the language you asked for.
+    - A website can be pinned as a frozen copy.
+    Deep mode and engines
+    - Ghidra's analysis can be stopped from the app (#948), no longer runs away on Rust async code
+      (#1715), and the feed shows what it is doing (#1714). When Ghidra's import fails, Deep mode says
+      so instead of quietly using the built-in engine (#2209).
+    - The Ghidra folder and memory you set in Settings are used (#2524, #2425). Ghidra 12.2 has guided
+      setup.
+    - A macOS .app is studied as an app, so Deep mode decompiles and pictures it (#1757).
+    - Engine downloads work behind a VPN and use the Windows manual proxy (#1827, #1787); an
+      interrupted download says so and resumes.
+    - Godot installed through Steam (#2265) and the Tuanjie editor (#2788) are found.
+    - Windows: Craft Anything checks for Cargo before a Rust rebuild and says how to install it
+      (#1837).
+    The app
+    - Text boxes have a right-click menu (#2488); pasting a picture works on KDE Wayland (#2292).
+    - The Start rebuild dialog, the Start Guide and Settings scroll and fit on small screens and at
+      200% scale (#2470).
+    - Long conversations no longer slow the app down (#2448), and the app no longer freezes about 30
+      minutes into a long job (#1907).
+    - The Approvals menu shows what each row is set to (#2314).
+    - Projects named in Thai (and other non-Latin scripts) keep their names (#2538).
+    - "Just look inside" chats no longer save into the last build (#2341), and "Stop listing" a folder
+      sticks (#2340).
+    - The app version is shown on Windows and Linux (#1300); System theme, keyboard UI scaling and a
+      macOS Edit menu are new.
+    - If your settings can't be loaded, the app says so at startup instead of starting with defaults.
+    Windows
+    - The MSI installs per user without error 1406 (#2455).
+    - The window moves between screens again (#1814).
+    - Drawing in software (WARP) is faster; the CLI is registered so it can be started by name.
+    - Claude Code that reports itself signed in is no longer called "not signed in" (#1830; one case,
+      signing in with CLAUDE_CODE_OAUTH_TOKEN, is still being fixed).
+    macOS
+    - The app no longer quits at startup on a display wider than the graphics card's texture limit
+      (#1639).
+    - The app can send Apple Events to an app it controls.
+    Linux
+    - The Flatpak no longer exits a few seconds after it is opened from the GNOME icon (#1929), and
+      ships its licences and AppStream data.
+    - Fedora shows the right icons after an AppImage install (#1877).
+    - Claude Code is found from the Flatpak (#1993).
+    - Program windows can be pictured through X.
+    Under the hood
+    About 300 changes make the file readers sturdier and more honest: firmware and filesystem images
+    (SquashFS, cramfs, JFFS2, ext), archives (ZIP64, TAR, XZ, PyInstaller), signatures and
+    certificates, Swift, .NET, Java, Python 3.15 bytecode, Unity and Unreal textures, source maps and
+    JavaScript bundles. When a result is cut short, it now says so instead of looking complete.
+    What's Changed
+    - Report sources of unreadable source maps as uncertain, not missing (R3.12) by @NicolasBohn in https://github.com/storytold/craft-anything/pull/1708
+    - Keep the sources of a source map refused for bad mappings or section offsets (R3.12) by @NicolasBohn in https://github.com/storytold/craft-anything/pull/1717
+    - Start a run from the project as it is on disk, not the copy it was handed (R2.9) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/1718
+    - Build the Unix-only test helper one_turn only on Unix, so clippy passes on Windows (R5.2) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/1719
+    - Decide whether a queued run must build alone from the project on disk (R2.9) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/1720
+    - Refuse Clean room for native Aider runs (R2.2) by @hasnain607 in https://github.com/storytold/craft-anything/pull/1110
+    - Say in the feed while a decompile waits on Ghidra, and for how long (R1.5) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/1722
+    - Normalize XML plist line endings before decoding text (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1726
+    - Move the source, not the zero register, in AArch64 move aliases (R3.11) by @htcom-code in https://github.com/storytold/craft-anything/pull/1727
+    - Keep the value of AArch64 MOVK and MOVN immediates (R3.11) by @htcom-code in https://github.com/storytold/craft-anything/pull/1728
+    - Keep the shift on AArch64 shifted and extended register operands (R3.11) by @htcom-code in https://github.com/storytold/craft-anything/pull/1729
+    - Keep CRLF when adding the first JSONC object (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1730
+    - Read source map annotations with optional marker spacing (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1731
+    - Keep ordinary EVM metadata arrays typed (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1732
+    - Stop CArchive listings at unterminated member names (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1733
+    - Keep showing what a tool waits on while it holds the session (R1.5) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/1734
+    - Never save defaults over a config.toml that couldn't be read (R2.9) by @hichang4u in https://github.com/storytold/craft-anything/pull/1735
+    - Fail a build that requires craft-fonts when CRAFT_FONTS_DIR is missing (R2.9) by @hichang4u in https://github.com/storytold/craft-anything/pull/1736
+    - Bound folder walks by the entries examined, not only the files kept (R3.11) by @hichang4u in https://github.com/storytold/craft-anything/pull/1737
+    - Keep quoted delimiters inside XML plist tags (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1738
+    - Stop TAR listings at invalid local PAX sizes (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1739
+    - Separate SQLite column names at SQL line breaks (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1740
+    - Recognize HTTP extension methods in packet captures (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1741
+    - Bound Ghidra's jump tables that have no bounds check before decompiling (R1.5) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/1743
+    - Keep the extension on AArch64 memory index operands (R3.11) by @Jensen-Yao in https://github.com/storytold/craft-anything/pull/1745
+    - Match a jump table's registers and guard to its own index (R1.5) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/1748
+    - Fall back to app/ for relative build tool paths (R5.4) by @d7do7e in https://github.com/storytold/craft-anything/pull/1752
+    - Read the context window from the server (R5.4) by @youkaicountry in https://github.com/storytold/craft-anything/pull/1754
+    - Stop a launched program without an unlimited wait under its lock (R5.3) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/1756
+    - Reject required WASM font builds when filtering leaves no fonts (R2.9) by @Butler12345 in https://github.com/storytold/craft-anything/pull/1755
+    - Study a macOS app bundle through the program its Info.plist names (R2.4) by @htcom-code in https://github.com/storytold/craft-anything/pull/1759
+    - Keep Clean room's run check from reading inside an app bundle (R2.4) by @htcom-code in https://github.com/storytold/craft-anything/pull/1760
+    - Fold an AArch64 MOVZ/MOVK pair into one constant (R3.11) by @Jensen-Yao in https://github.com/storytold/craft-anything/pull/1761
+    - Normalize leading dot-slash before app/ prefix check in build tools (R5.4) by @d7do7e in https://github.com/storytold/craft-anything/pull/1763
+    - Drop the constants a skipped AArch64 page load overwrites (R3.11) by @Jensen-Yao in https://github.com/storytold/craft-anything/pull/1764
+    - Mark sources of unread external source-map sections uncertain (R3.12) by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/1767
+    - Bound the JavaScript lexer fallback's endpoint and exposed lists (R3.12) by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/1769
+    - Keep engine downloads on HTTPS across redirects (R2.9) by @Butler12345 in https://github.com/storytold/craft-anything/pull/1771
+    - Use one sourceMappingURL reader in the JS analyzer (R3.12) by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/1772
+    - Probe a port no other test can take in the JEB refused-connection test (R5.2) by @FuryNocturn in https://github.com/storytold/craft-anything/pull/1773
+    - Keep source-bundle comparison totals honest under the row cap (R3.12) by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/1778
+    - Disclose application-graph edges dropped at the cap (R3.12) by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/1780
+    - Send OpenCode its message on stdin, off the command line (R2.2) by @FuryNocturn in https://github.com/storytold/craft-anything/pull/1775
+    - Mark archive comparison rows capped (R3.11) by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/1782
+    - Cap and disclose .gitignore reads (R3.11) by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/1786
+    - Report complete comparison row totals (R3.12) by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/1792
+    - Resolve and disclose application graph import facts (R3.12) by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/1795
+    - Say how many report limitations were omitted (R5.6) by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/1796
+    - Find the CLI from Cargo's newer test binary folder, so main's CI passes on Rust 1.100 (R5.2) by @bflatastic in https://github.com/storytold/craft-anything/pull/1802
+    - Use the ASAR reader's check to pick a target's kind (R3.12) by @NicolasBohn in https://github.com/storytold/craft-anything/pull/1826
+    - Read config.toml again for up to 2 s at startup before using defaults (R2.9) by @NicolasBohn in https://github.com/storytold/craft-anything/pull/1828
+    - Tell a llama.cpp router not to load a model it's asked about (R5.4) by @youkaicountry in https://github.com/storytold/craft-anything/pull/1800
+    - Let each AI's builder tool list be Auto, Lean or Full (R5.4) by @youkaicountry in https://github.com/storytold/craft-anything/pull/1801
+    - Say what to do when a builder overwrites the build's progress record (R5.3) by @youkaicountry in https://github.com/storytold/craft-anything/pull/1810
+    - Say at startup when the settings file couldn't be loaded by @muraa-p in https://github.com/storytold/craft-anything/pull/1834
+    - Write a failure log when an API backend's model turn stops by @muraa-p in https://github.com/storytold/craft-anything/pull/1835
+    - Say in a new website's README how to build and serve it outside the app (R2.9) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/1816
+    - Say before a Just ask question is sent when the project's builder can't answer it (R2.2) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/1815
+    - Record reading the roadmap from main, not the checked-out branch by @muraa-p in https://github.com/storytold/craft-anything/pull/1836
+    - Give a heading a script's bold face instead of its regular one by @muraa-p in https://github.com/storytold/craft-anything/pull/1839
+    - Let OpenAI-style AIs be set to think harder, sent only once chosen (R2.9) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/1818
+    - Stop a new Rust build before its first turn when Cargo isn't installed (R2.9) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/1846
+    - Check the browser exit diagnostic without timing the whole tool call (R5.2) by @rudycelekli in https://github.com/storytold/craft-anything/pull/1840
+    - Verify Mac call observation with a real debugger (R2.4) by @rudycelekli in https://github.com/storytold/craft-anything/pull/1844
+    - Show ACP token counts as unknown when the agent does not report them (R2.2) by @rudycelekli in https://github.com/storytold/craft-anything/pull/1843
+    - Take the Ghidra sweep's next function without a loop that always breaks (R1.5) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/1851
+    - Keep an OpenCode builder's edits off Craft Anything's records (R2.2) by @youkaicountry in https://github.com/storytold/craft-anything/pull/1853
+    - Retire a session OpenCode says is already gone without a failure by @muraa-p in https://github.com/storytold/craft-anything/pull/1854
+    - Read the sign-in status from the first JSON object, not all of stdout by @muraa-p in https://github.com/storytold/craft-anything/pull/1855
+    - Count JSON responses, not all requests, for body outlines by @muraa-p in https://github.com/storytold/craft-anything/pull/1845
+    - Tell the builder about a stand-in backend when a site capture kept a recording by @muraa-p in https://github.com/storytold/craft-anything/pull/1838
+    - Let a project's builder be chosen from the CLI and MCP by @muraa-p in https://github.com/storytold/craft-anything/pull/1833
+    - Say when a light pin had to copy what it meant to share by @muraa-p in https://github.com/storytold/craft-anything/pull/220
+    - Record the site's start page the way the walkthrough takes it by @muraa-p in https://github.com/storytold/craft-anything/pull/1857
+    - One design system for the desktop app: a shared scale and one set of controls on every screen (R2.9) by @bflatastic in https://github.com/storytold/craft-anything/pull/1862
+    - Read a Go binary's version from its build info, not the first go1. in the file by @muraa-p in https://github.com/storytold/craft-anything/pull/1858
+    - Count call chains and label runs in the JavaScript nesting estimate (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1863
+    - Bound the text JavaScript facts read through constants (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1864
+    - Report complete native string reference counts (R3.12) by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/1797
+    - Count a program reached through a symlinked PATH folder once in doctor by @muraa-p in https://github.com/storytold/craft-anything/pull/1866
+    - Keep comparison analysis limitations (R3.12) by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/1817
+    - Count the remaining JavaScript nesting shapes (R3.12) by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/1870
+    - Write config.toml owner-only in a private folder by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/1873
+    - Redact header-style credential names in the journal by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/1874
+    - Fix the private config folder helper path by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/1875
+    - Resume Codex conversations across builder turns (R2.2) by @stevie1mat in https://github.com/storytold/craft-anything/pull/1872
+    - engine: contain agent reads and stop auto-running generated programs by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/1878
+    - Save Unity sounds: a WAV for 16-bit PCM, else the FMOD bank (R3.9) by @NicolasBohn in https://github.com/storytold/craft-anything/pull/1879
+    - Say how to approve a tool Codex refused when setup doesn't approve it (R2.2) by @FuryNocturn in https://github.com/storytold/craft-anything/pull/1881
+    - Ask OpenCode for its models once more when its plugins are still starting (R2.2) by @FuryNocturn in https://github.com/storytold/craft-anything/pull/1882
+    - Give Aider its message in a file, so a long one starts on Windows (R2.2) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/1883
+    - Let people set an AI backend’s request rate in Settings by @rudycelekli in https://github.com/storytold/craft-anything/pull/1841
+    - Show how to retry when project approvals refuse a builder action (R2.9) by @rudycelekli in https://github.com/storytold/craft-anything/pull/1848
+    - Read .cts files as CommonJS and .mts files as ES modules (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1886
+    - Match export lists to function bindings, wherever the list is (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1887
+    - Read a one-module webpack chunk only with a factory and webpack evidence (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1888
+    - Keep a saved Aider --message from replacing the request in its file (R2.2) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/1884
+    - Add numbers and read number literals by value in JavaScript constant text (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1889
+    - Read GraphQL and tRPC endpoints only from a URL's path (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1890
+    - Stop Ghidra's analysis when the project that started it is deleted (R1.5) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/1893
+    - Check a stack's program for an API builder over SSH too (R2.9) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/1896
+    - Drop a grouped -m from Aider's saved arguments too (R2.2) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/1895
+    - Bound the .NET PE reader by the optional header (R3.12) by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/1897
+    - Check the section-by-section signature hash against the test kit's own (R3.11) by @scks1 in https://github.com/storytold/craft-anything/pull/1051
+    - Bound the firmware PE carve by the optional header (R3.12) by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/1898
+    - Accept only string or number MCP progress tokens (R2.2) by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/1899
+    - Bound managed PE detection to the optional header (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1821
+    - Preserve CR-only JSONC configuration formatting (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1823
+    - Detect ZIP members through the archive directory (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1822
+    - Drop a saved -v=m from Aider's arguments too (R2.2) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/1900
+    - Add a Turkish README by @lprvy in https://github.com/storytold/craft-anything/pull/1902
+    - Stop the lock watchdog freezing the whole app when it logs a problem by @scottconverse in https://github.com/storytold/craft-anything/pull/1908
+    - Say at startup when --allow-run removes the approval step by @gmrmad1 in https://github.com/storytold/craft-anything/pull/1909
+    - Study websites behind a login: save a sign-in you make in a browser window and reuse it (R2.9) by @execsumo in https://github.com/storytold/craft-anything/pull/1459
+    - Write inbox requests and answers owner-only by @gmrmad1 in https://github.com/storytold/craft-anything/pull/1911
+    - Preserve webpack factory parameters used by direct eval (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1913
+    - Give xtask the workspace lints every member uses by @gmrmad1 in https://github.com/storytold/craft-anything/pull/1917
+    - Preserve scoped package names in JavaScript banners (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1916
+    - Keep side-effect imports in JavaScript lexer fallback (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1915
+    - Fix Codex's approval guidance for the inline tools table (R2.2) by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/1918
+    - Read Aider's settings on the SSH host (R2.2) by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/1912
+    - Keep a failure log when an MCP plugin doesn't start, and say what it printed (R5.5) by @FuryNocturn in https://github.com/storytold/craft-anything/pull/1921
+    - Hide keys in a plugin's arguments in its log, and keep what a server that stopped answering printed (R5.5) by @FuryNocturn in https://github.com/storytold/craft-anything/pull/1928
+    - Say how many response bodies a walkthrough left out, and why (R3.13) by @htcom-code in https://github.com/storytold/craft-anything/pull/1812
+    - Use the Windows manual proxy for engine downloads when no proxy variable is set (R2.9) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/1930
+    - Use the shared XML property-list reader by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/1922
+    - Stop the build at a used-up Claude Code plan limit instead of retrying it (R5.3) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/1931
+    - Keep the plan-limit advice on the turn's closing error (R5.3) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/1933
+    - Count all JavaScript line terminators in fact locations (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1914
+    - Let Claude Code use the model its own settings name by default by @quangdang46 in https://github.com/storytold/craft-anything/pull/921
+    - Add build-essential to the Linux quick start and record it checked on clean Ubuntu and Debian (R5.7) by @Fadlalla-ai in https://github.com/storytold/craft-anything/pull/1936
+    - Add libxkbcommon-x11-0 to the Linux quick start and record the window and rebuild checked (R5.7) by @Fadlalla-ai in https://github.com/storytold/craft-anything/pull/1937
+    - Leave the service's words out of an API backend's failure log (R5.5) by @scks1 in https://github.com/storytold/craft-anything/pull/1940
+    - Check complete Rust items in source policy gates (R0.5) by @oliver-mee in https://github.com/storytold/craft-anything/pull/367
+    - Find a Rust build's program under Cargo's target directory (R5.7) by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/1941
+    - Tell a builder why a build refused a tool that needs consent, instead of "the user said no" (R5.5) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/1944
+    - Record Ghidra setup tried on Linux, and a Ghidra setting that names a file by @Fadlalla-ai in https://github.com/storytold/craft-anything/pull/1945
+    - Choose each AI's builder tool list in Settings → AI and with ai tools (R5.4) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/1946
+    - Ask Cargo where a Rust build went when its program starts by @Fadlalla-ai in https://github.com/storytold/craft-anything/pull/1947
+    - Follow a Ghidra setting that names a file to its Ghidra folder, and never run anything else as Ghidra by @Fadlalla-ai in https://github.com/storytold/craft-anything/pull/1949
+    - Take target file signatures from the shared craft-sniff table (R3.12) by @FredApps in https://github.com/storytold/craft-anything/pull/1948
+    - Keep Settings → AI's tool list from showing an older choice (R5.4) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/1950
+    - Find the Java that Ghidra's setup brings as the Java runtime, where Vineflower and the listing look by @Fadlalla-ai in https://github.com/storytold/craft-anything/pull/1951
+    - Reject unsupported HTML script type suffixes (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1952
+    - Skip comments in GraphQL operation headers (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1953
+    - Decode JavaScript legacy escapes and line continuations (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1954
+    - Require a call before reporting a fallback tRPC operation (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1955
+    - Preserve void expressions around dynamic with scopes (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1956
+    - Keep a wrapper in Ghidra's folder, and follow a link a start script names by @Fadlalla-ai in https://github.com/storytold/craft-anything/pull/1957
+    - Look Ghidra up once for Settings → Engines, not on every frame by @Fadlalla-ai in https://github.com/storytold/craft-anything/pull/1959
+    - Run JADX on the Java runtime engine, so it works with the Java Ghidra's setup brings by @Fadlalla-ai in https://github.com/storytold/craft-anything/pull/1960
+    - Look for an engine's program in a folder set as its path, instead of running the folder by @Fadlalla-ai in https://github.com/storytold/craft-anything/pull/1961
+    - Start a newly opened project from its own evidence (R2.9) by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/1962
+    - Take a program from a shared Cargo target directory only when it was built from the project, and start an older pin from its own copy by @Fadlalla-ai in https://github.com/storytold/craft-anything/pull/1964
+    - Refuse a project file over 16 MB in the builder's read tool (R2.9) by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/1965
+    - Keep a pin size estimate in its own project's dialog (R2.10) by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/1966
+    - Find a Windows game's program in its folder on Linux and macOS (R2.4) by @youkaicountry in https://github.com/storytold/craft-anything/pull/1809
+    - Reject '+' signs in hex of EVM metadata solc and ipfs values by @Silvertree2010 in https://github.com/storytold/craft-anything/pull/1971
+    - Keep listing TAR members after old GNU sparse files (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1973
+    - Read rowids when SQLite quotes the INTEGER type (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1974
+    - Keep escaped triple quotes inside GraphQL block strings (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1975
+    - Find source map annotations after JavaScript line endings (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1976
+    - Keep scripts after an HTML comment closed by the browser (R3.13) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1977
+    - Use the full SQLite type to decide rowid aliases (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1978
+    - Report top-level WebAssembly component sections (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1979
+    - Keep bogus HTML comments out of script inventories (R3.13) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1980
+    - Show classic ECN flags in TCP packet reports (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1981
+    - Refuse raw line breaks in quoted GraphQL strings (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1982
+    - Accept GNU cpio CRC symlinks without a checksum (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1984
+    - Require complete block source map annotations (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1983
+    - Reject signed values after 0x in CLI integer options by @Silvertree2010 in https://github.com/storytold/craft-anything/pull/1988
+    - Use shared binary plist reader with existing limits and version policy by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/1986
+    - docs: prefer craft-libs for reusable formats, codecs, protocols and UI by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/1943
+    - ci: let Dependabot maintain GitHub Actions dependencies by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/1790
+    - Read OpenCode's typed error from stdout, so its 503 is retried and its reason shown (#1859) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/1990
+    - Ignore incomplete start tags in HTML page inventories (R3.13) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1991
+    - Include legacy SDK-M permissions in Android manifest inventories (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1995
+    - Keep dynamic import specifiers with options in lexer fallback (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1992
+    - Keep the request content type in recorded HAR bodies (R3.13) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1996
+    - Use the minimum SDK for omitted Android target defaults (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1994
+    - Keep distinct primary-key collations in SQLite row layouts (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1998
+    - Read the legacy Zstandard method in ZIP archives (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2000
+    - Reject non-hex characters in website #rrggbb colours by @Silvertree2010 in https://github.com/storytold/craft-anything/pull/1999
+    - Share Base64 encoding for plist and Go format output by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/1997
+    - Keep all declared HTML meta security policies (R3.13) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2002
+    - Honor the exact HTML module script keyword (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2003
+    - Require terminated paths in Mach-O load commands (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2001
+    - List sources from the section maps of an indexed source map (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2006
+    - Stop IPv6 packet decoding at No Next Header (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2004
+    - Use PAX sizes before reading TAR member size fields (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2007
+    - Let a saved Live pin find the project's build outside the app, as Play does by @Fadlalla-ai in https://github.com/storytold/craft-anything/pull/2008
+    - Report truncated Java class attribute tables (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2009
+    - Require the complete PE signature in DOS header reports (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2005
+    - Read parenthesized SQLite primary-key columns (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2014
+    - Answer a page's JavaScript dialogs so web_site_open doesn't time out (R3.13) by @htcom-code in https://github.com/storytold/craft-anything/pull/2011
+    - Honor legacy HTML script language when type is absent (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2015
+    - Capture console programs on FreeBSD through pipes instead of refusing by @FredApps in https://github.com/storytold/craft-anything/pull/2012
+    - Say what's wrong with an engine path set for adb, Frida, GDB, Rizin, lldb, JADX, Apktool or tshark by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2021
+    - Run Vineflower and JADX on the Java folder set for Ghidra (R5.7) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2023
+    - Use shared ELF program headers and bounded dynamic entries by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2022
+    - Use shared Mach-O universal and thread-state primitives by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2024
+    - Use shared PE headers and bounded Rich header reader by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2025
+    - Use shared Source Map v3 parser and lookup core by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2027
+    - Complete the French UI catalog (27 strings) by @GeraldBro in https://github.com/storytold/craft-anything/pull/2034
+    - Refuse a project file over 16 MB in the builder's edit tool (R2.9) by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/2036
+    - Use shared TAR/CPIO walkers with current compatibility and limits by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2017
+    - Use shared span-preserving JSONC editor by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2026
+    - Answer a page's dialogs in the inspection and walkthrough tools (R3.13) by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/2037
+    - Keep a Game files look with the folder or archive it was for (R3.9) by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/2039
+    - Answer a page's dialogs in the remaining inspection tools (R3.13) by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/2040
+    - Use shared HAR capture reader preserving app policy by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2028
+    - Use shared WebAssembly inspection and validation reports by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2029
+    - Use shared lenient ZIP inspection and bounded seekable reads by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2020
+    - Use shared PCAP and per-frame protocol inspection by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2031
+    - Use shared Java class reader and JVM opcode decoder by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2033
+    - Read section source content and ignore lists when tracing indexed source maps (R3.13) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2052
+    - Respect YAML mapping key boundaries in setup edits (R2.2) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2044
+    - Resolve versioned and stubbed import arity in disassembler (R3.11) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2045
+    - Slice UTF-8 and UTF-16LE string literals by byte offset in lifter (R3.11) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2046
+    - Keep GraphQL operations after braceless SDL definitions and descriptions (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2047
+    - Decode integer-typed booleans and unnamespaced manifest package in AXML (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2048
+    - Treat C# verbatim @identifiers as names instead of keywords (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2049
+    - Bound SquashFS inode and directory tables across all superblock layouts (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2050
+    - Resolve indirect NS.bytes and integer NS.time in keyed archives (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2051
+    - Check kw flag before stripping checked in C# conversion operators (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2054
+    - Skip GraphQL trivia after @ before directive names (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2055
+    - Redact form-encoded and mixed-case percent-escaped secrets in HAR views (R3.13) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2053
+    - Support inline mcp_servers TOML tables in setup edits (R2.2) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2058
+    - Match comparison modules across exclusive priority passes (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2059
+    - Lift AArch64 cmn conditions and skip zero-register writes in pseudo-C (R3.11) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2061
+    - Count indexed source map content across sections and strip literal map suffix (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2063
+    - Read SQLite primary keys across adjacent table constraints (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2062
+    - Record full register-list and base-pointer effects in ARM32/Thumb decoding (R3.11) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2064
+    - Ask which model to use when a server added by address lists several (R5.4) by @jgt87 in https://github.com/storytold/craft-anything/pull/1436
+    - Add a System theme that follows the system's light or dark appearance (R2.9) by @jgt87 in https://github.com/storytold/craft-anything/pull/1234
+    - Update or invalidate tracked JavaScript constants and module aliases on reassignment (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2057
+    - Strip single scheme prefix and preserve extensions in recovered JS module paths (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2065
+    - Don't save over a config.toml link whose target is missing (R2.9) by @hichang4u in https://github.com/storytold/craft-anything/pull/2070
+    - Say a refused settings save in the UI's language, with what to do (R2.9) by @hichang4u in https://github.com/storytold/craft-anything/pull/2071
+    - Keep a folder inventory's entries in path order before the cut (R3.11) by @hichang4u in https://github.com/storytold/craft-anything/pull/2072
+    - Drop stale cross-references from re-scanned overran functions (R3.11) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2066
+    - Invalidate pseudo-C call argument expressions when source registers change (R3.11) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2073
+    - Redact form-encoded and mixed-case secrets in web_common::Secrets (R3.13) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2060
+    - Preserve non-empty vendor versions across duplicate markers in compare_versions (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2068
+    - Avoid case collisions, double extensions, and chained suffixes in web_scripts::plan_layout (R3.13) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2077
+    - Normalize C# nested, ref, built-in-named, and array types in reconciliation (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2076
+    - Use shared read-only EVM bytecode and metadata inspection by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2038
+    - Share span-merging secret redaction helpers across HAR, stand-in, and engine (R3.13) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2078
+    - Deduplicate recovered JS module paths case-insensitively (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2074
+    - Accept YAML { } / Null on mcp_servers and refuse multi-line flow entries (R2.2) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2067
+    - Select Thumb mode for entryless ARM libraries and normalize Thumb target addresses (R3.11) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2079
+    - Decode sBPF ja32 (0x06) as a 32-bit jump and reject invalid BPF_X jump/exit opcodes (R3.11) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2081
+    - Resolve unshadowed CLR built-in aliases in C# conversion targets (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2080
+    - Share full case-folded path and parent-directory collision keys across JS recovery and web script layout (R3.13) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2082
+    - Record ARM32 and Thumb PC-relative literal references and GOT jump slots (R3.11) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2084
+    - Read cooked template-literal values across JavaScript fact and bundle extraction (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2083
+    - Format nested generic CLI signatures per segment arity (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2085
+    - Honour gitignore backslash escapes, quoted trailing spaces, globstar segments, and excluded parent directories in Ignore (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2087
+    - Follow QODER_CONFIG_DIR for Qoder skills and expand Windows ~\ paths in setup (R2.2) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2086
+    - Align JavaScript lexer-fallback list caps, URL deduplication, and truncation reporting with syntax-tree pass (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2089
+    - Escape GDB/MI C-strings, clamp malformed tuple delimiters, and isolate command tokens (R1.5) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2088
+    - Propagate generic context to CLI events and method-body tokens (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2092
+    - Filter ARM32/Thumb SP and PC in value flow and canonicalize x86 call clobbers (R3.11) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2090
+    - Resolve C# contextual type keywords and scope-first generic fallback (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2093
+    - Strip trailing dots from recovered module and web-script segments and match known module extensions case-insensitively (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2094
+    - Preserve indirect-call target and base registers during pseudo-C argument folding (R3.11) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2096
+    - Preserve module identity for awaited sequence dynamic imports (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2095
+    - Exclude .d.mts/.d.cts declarations and resolve TypeScript source specifiers in js_app (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2097
+    - Read a folder only as far as the walk's limits, and report entries that couldn't be read (R3.11) by @hichang4u in https://github.com/storytold/craft-anything/pull/2069
+    - Offer Simple / Advanced on the Make screen, and always show Clean room / Deep there (R2.9) by @jgt87 in https://github.com/storytold/craft-anything/pull/1286
+    - Check exact tails before TypeScript fallbacks and skip external HTML references in js_app (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2100
+    - Report dedicated uninstall blocking diagnostics and UTF-8 remediations in setup (R2.2) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2104
+    - Keep alias-expanded nint and nuint generic arguments exact-match-only in C# reconciliation (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2102
+    - Recognize an escaped slash after a gitignore globstar (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2103
+    - Fix js_ledger expectation source_node IDs, candidate deduplication, and same-owner binding aggregation (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2105
+    - Count only lists that result names reach toward the result_lists cap, shallow levels first (R5.7) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2107
+    - Tokenize tight SQLite CREATE TABLE types, defaults, and table options (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2108
+    - Keep config read errors' own advice and show uninstall blockers' fixes (R2.2) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2111
+    - Keep base-register call arguments, A32 PC store addresses and import tail-call arguments in pseudo-C (R3.11) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2114
+    - Check ledger evidence once per build and break verifier ties by strength and status (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2112
+    - Show the app's version in Settings → About on every system (R2.9) by @jgt87 in https://github.com/storytold/craft-anything/pull/1301
+    - Treat any URL scheme as external and index normalised exact tails in js_app (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2113
+    - fix(disasm): keep spilled base arguments, loads before overlapping stores and A32 store sources in pseudo-C (R3.11) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2119
+    - perf(evidence): find what every result name reaches in one walk (R5.7) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2116
+    - fix(formats): read plus-prefixed blob and non-ASCII bare SQLite defaults (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2117
+    - fix(disasm): keep pseudo-C argument loads and Win64 stack arguments before writes that may change them (R3.11) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2124
+    - perf(evidence): stop listing root arrays at the summary cap (R5.7) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2125
+    - fix(analysis): read file://localhost as this computer and keep js_app refs ending in a dot segment off files (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2123
+    - fix(disasm): preserve call arguments across overlapping memory writes (R3.11) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2128
+    - Let Settings → AI choose Codex's model by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2129
+    - Use shared DEX reader and Dalvik opcode decoder by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2032
+    - Gate the modified-UTF-8 helper to test builds by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2131
+    - Name the folders a walk couldn't list in every tool that walks one (R3.11) by @hichang4u in https://github.com/storytold/craft-anything/pull/2106
+    - Keep the legacy MUTF-8 helper available only to parity tests by @FredApps in https://github.com/storytold/craft-anything/pull/2132
+    - Keep a Game files look with the job that asked for it (R3.9) by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/2133
+    - Use merged DEX bounds and completeness repairs by @FredApps in https://github.com/storytold/craft-anything/pull/2130
+    - Mark the managed reconstruction check partial when it leaves source files unread (R3.11) by @mansur-akhmadi in https://github.com/storytold/craft-anything/pull/2136
+    - Localize saved-builder replacement notices in the desktop UI (R5.5) by @MacallanTheRoot in https://github.com/storytold/craft-anything/pull/2140
+    - Bound managed reconstruction source reads to the remaining budget (R3.11) by @MacallanTheRoot in https://github.com/storytold/craft-anything/pull/2144
+    - Keep inserted values literal when filling UI placeholders (R2.9) by @mansur-akhmadi in https://github.com/storytold/craft-anything/pull/2143
+    - Localize saved-builder replacement notices after Just ask (R5.5) by @MacallanTheRoot in https://github.com/storytold/craft-anything/pull/2142
+    - Fill the engine build steps' placeholders in one pass (R2.9) by @mansur-akhmadi in https://github.com/storytold/craft-anything/pull/2147
+    - Update craft-tar to storytold/craft-libs main by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2151
+    - Report a squashfs 2.x or 3.x image's real block size in the firmware scan (R3.12) by @mansur-akhmadi in https://github.com/storytold/craft-anything/pull/2155
+    - Walk a folder tree in path order, so a cut inventory is a prefix of the tree (R3.11) by @hichang4u in https://github.com/storytold/craft-anything/pull/2101
+    - Say when a SQLite schema couldn't be read whole (R3.12) by @mansur-akhmadi in https://github.com/storytold/craft-anything/pull/2156
+    - Say in the feed when a request waits for its rate limit (#668) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2158
+    - formats: reuse shared definite TLV reader (partial PKCS#7 cutover) by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2149
+    - Hand notes to an API-backend builder between tool calls (R2.2) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2162
+    - Validate legacy SquashFS block sizes before identifying filesystems (R3.12) by @Afloat16 in https://github.com/storytold/craft-anything/pull/2163
+    - formats: use shared DER inspection length metadata by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2166
+    - formats: use shared CMS inspection for certificate listings by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2167
+    - Disclose partial SQLite schema records (R3.12) by @Afloat16 in https://github.com/storytold/craft-anything/pull/2165
+    - Correct what Arch's Ghidra package installs, and what a Ghidra file setting accepts by @Fadlalla-ai in https://github.com/storytold/craft-anything/pull/2174
+    - Ask the GPU for its own texture limit so very wide displays don't abort the app by @bflatastic in https://github.com/storytold/craft-anything/pull/1641
+    - Drop Claude's stale thinking blocks after a summary instead of failing the build by @bflatastic in https://github.com/storytold/craft-anything/pull/1586
+    - Start a new Claude Code conversation when the saved one has grown too long (R2.9) by @bflatastic in https://github.com/storytold/craft-anything/pull/2043
+    - Report unreadable folder names without merging file identities (R3.11) by @Afloat16 in https://github.com/storytold/craft-anything/pull/2176
+    - Format in batches that fit Windows' command line: cargo xtask fmt (R5.2) by @FuryNocturn in https://github.com/storytold/craft-anything/pull/1779
+    - Drop an AI list read before the one already shown, so a save isn't undone by @bflatastic in https://github.com/storytold/craft-anything/pull/1721
+    - Take a pasted JSON array as a plugin's arguments (R2.9) by @bflatastic in https://github.com/storytold/craft-anything/pull/2154
+    - Verify existing Go projects with real build and test checks (R2.7) by @rudycelekli in https://github.com/storytold/craft-anything/pull/1849
+    - Build development code with line tables only and dependencies without debug information (R5.2) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/1622
+    - Find a Rust build only Cargo places (workspace member, CARGO_BUILD_TARGET_DIR, Cargo's home config) by reading files by @Fadlalla-ai in https://github.com/storytold/craft-anything/pull/2180
+    - Say that OpenRouter takes its own key when it rejects one from the model's maker by @bflatastic in https://github.com/storytold/craft-anything/pull/1507
+    - Say to remove npm's OpenCode 1.x before installing 2.x by @bflatastic in https://github.com/storytold/craft-anything/pull/1283
+    - Let a Codex builder call the paid asset tools within the project's budget (#1464) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2016
+    - test(evidence): check when list summaries build nested lookup tables (R5.7) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2127
+    - Check both comparison backends before building either (R2.9) by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/1009
+    - Validate MCP HTTP URLs, refuse HTTPS downgrades, and keep loopback redirects on this computer (R1.5) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2098
+    - Plan honest usage counts and a cost-limit design in the roadmap (R5.3) by @scks1 in https://github.com/storytold/craft-anything/pull/1162
+    - formats: cut over CMS SignedData/SignerInfo framing to craft-pkcs7 by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2189
+    - formats: cut over SQLite varint and serial-type length decoding to craft-sqlite by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2190
+    - Cut over MCP line and JSON-RPC envelope framing to craft-libs by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2188
+    - docs(formats): classify single-app inspector formats (craft-libs#778) by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2192
+    - formats: cut over GPU texture and pixel decoding to craft-dds (#778) by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2191
+    - Record the gaps found in this week's reviews (R2.9, R5.2, R1.5, R2.7) by @tanish2k09 in https://github.com/storytold/craft-anything/pull/2187
+    - Keep GGUF names that aren't UTF-8 as escaped, flagged entries (R3.12) by @Plastic-time in https://github.com/storytold/craft-anything/pull/1742
+    - Sign in to a website from Make (R2.9) by @mansur-akhmadi in https://github.com/storytold/craft-anything/pull/2182
+    - Let a message to an API model carry pictures by @youkaicountry in https://github.com/storytold/craft-anything/pull/1175
+    - Use one text size in Simple and Advanced, so switching modes doesn't zoom (R2.9) by @jgt87 in https://github.com/storytold/craft-anything/pull/1236
+    - Say a project's usage is unknown when its record can't be read (R5.3) by @tanish2k09 in https://github.com/storytold/craft-anything/pull/2195
+    - List craft-anything-cli in AppStream metainfo provides by @ilijachrchev in https://github.com/storytold/craft-anything/pull/2120
+    - Add X-Content-Type-Options: nosniff to Apache .htaccess by @ilijachrchev in https://github.com/storytold/craft-anything/pull/2122
+    - Add Apple Events entitlement and usage description for macOS Automati… by @ilijachrchev in https://github.com/storytold/craft-anything/pull/2121
+    - Refresh user icon cache after AppImage desktop integration (#1877) by @ilijachrchev in https://github.com/storytold/craft-anything/pull/2115
+    - Keep an https plugin's headers and session on its own address when it redirects (R1.5) by @tanish2k09 in https://github.com/storytold/craft-anything/pull/2197
+    - Check the Node runtimes used by the release workflow (R5.2) by @Afloat16 in https://github.com/storytold/craft-anything/pull/1116
+    - Add an accessibility floor (R2.5) and a requested-language check (R2.7) by @scks1 in https://github.com/storytold/craft-anything/pull/1164
+    - Plan moving your own site off a hosted platform (R2.14) by @scks1 in https://github.com/storytold/craft-anything/pull/1165
+    - Plan carrying a project's stated purpose to its approval card (R2.9) by @scks1 in https://github.com/storytold/craft-anything/pull/1166
+    - Point AGENTS.md and the release page at craft-contrib instead of the retired craftrules (R5.2) by @Fadlalla-ai in https://github.com/storytold/craft-anything/pull/1934
+    - Say when a plugin's bracketed arguments aren't a list of quoted words (R2.9) by @tanish2k09 in https://github.com/storytold/craft-anything/pull/2196
+    - Offer Requesty by name when its key is set by @Thibaultjaigu in https://github.com/storytold/craft-anything/pull/808
+    - Call a loopback session again when the call is interrupted, instead of saying nothing answered (R5.2) by @tanish2k09 in https://github.com/storytold/craft-anything/pull/2198
+    - formats: add CMS SignedData/SignerInfo framing parity tests by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2200
+    - Adopt the shared AGENTS.md (RFC-0072) by @aiongg in https://github.com/storytold/craft-anything/pull/2199
+    - formats, mcp: add SQLite, GPU texture, and MCP transcript parity tests by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2233
+    - mcp: test cancellation of an already-started running job by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2253
+    - formats: adopt shared craft-sqlite page/record helpers and cross-app parity tests by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2260
+    - formats: keep SQLite serial types within the record header by @Terra854 in https://github.com/storytold/craft-anything/pull/2270
+    - Put all craft-libs crates at one revision on main by @FredApps in https://github.com/storytold/craft-anything/pull/2344
+    - Pin craft-libs at b9c7b697 for the shared Android resource readers by @FredApps in https://github.com/storytold/craft-anything/pull/2345
+    - Read Android XML and resource tables through craft-android-res by @FredApps in https://github.com/storytold/craft-anything/pull/2346
+    - Pin craft-libs at cdee9b8a for partial resource table reporting by @FredApps in https://github.com/storytold/craft-anything/pull/2349
+    - ci(release): forward ARTCRAFT_SERVICES_DISPATCH_TOKEN to release workflow by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2358
+    - Ask one private OpenCode server for its models until they have loaded (#2372) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2376
+    - Keep a newer pin's file when it is renamed, and read only a missing version as version 1 (#2225) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2352
+    - Find DeepSeek Harness's desktop install on Windows (#2348) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2351
+    - Find npm on Windows when PATH has unexpanded entries or doesn't name Node's folder (#2178) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2201
+    - Keep every Linux browser launch away from the desktop's keyring (#2264) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2328
+    - Stop calling a program packed because its own strings name a packer (#2226) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2248
+    - Count Go's build-info marker only where a block decodes there (#2249) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2330
+    - Let a Deep-mode game that uses none of the original's files say so (#2266) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2268
+    - Let an API-key builder search its project's text (R2.2) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2263
+    - Give each language a folder of catalog files, joined at build time (R5.2) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/1860
+    - Hand a note taken by a lost conversation on to the new one (R2.9) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2205
+    - Refresh the investigation when a stopped check ends the builder's turn (R1.5) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/1746
+    - Check a build moved to another language in that language by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2099
+    - Let the window cross to a screen with different scaling on Windows 11 (R2.9) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/1935
+    - Put three comments back on what they describe by @bflatastic in https://github.com/storytold/craft-anything/pull/2386
+    - Stop Ghidra's analysis from the project and keep it off until a new request (R1.5) (#1903) by @bflatastic in https://github.com/storytold/craft-anything/pull/2384
+    - Stop Ghidra's analysis from the project and keep it off until a new request (R1.5) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/1903
+    - Give each API-key build an engine of its own, so builds can run side by side (R5.5) (#943) by @bflatastic in https://github.com/storytold/craft-anything/pull/2385
+    - Give each API-key build an engine of its own, so builds can run side by side (R5.5) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/943
+    - Add missing keywords to AppStream metainfo by @ilijachrchev in https://github.com/storytold/craft-anything/pull/2219
+    - Add Content-Type for .js in Netlify/Cloudflare _headers by @ilijachrchev in https://github.com/storytold/craft-anything/pull/2220
+    - Add Windows App Paths registry entry for CLI by @ilijachrchev in https://github.com/storytold/craft-anything/pull/2221
+    - Install license files in Flatpak from-source manifest by @ilijachrchev in https://github.com/storytold/craft-anything/pull/2222
+    - Bump wasmtime 49.0.4 to 49.0.7 by @ilijachrchev in https://github.com/storytold/craft-anything/pull/2223
+    - Disable StartupNotify in the Linux .desktop file (R5.1, #1929) by @ilijachrchev in https://github.com/storytold/craft-anything/pull/2056
+    - Close a project's targets when another project opens (R2.9) by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/2172
+    - Fit Settings inside small windows at high zoom (R2.9) by @MacallanTheRoot in https://github.com/storytold/craft-anything/pull/2148
+    - Read a number a model wrote as text as the number the tool asks for by @muraa-p in https://github.com/storytold/craft-anything/pull/1842
+    - Give the build details box a height you can drag, wrapping and a window of its own (R2.9) by @tanish2k09 in https://github.com/storytold/craft-anything/pull/1484
+    - Inspect Python 3.15 bytecode and frozen constants (R3.12) by @Afloat16 in https://github.com/storytold/craft-anything/pull/2370
+    - Check cancellation while searching byte patterns (R3.11) by @Afloat16 in https://github.com/storytold/craft-anything/pull/2359
+    - Detect WebAssembly memory and table type changes (R3.12) (#2356) by @bflatastic in https://github.com/storytold/craft-anything/pull/2392
+    - Detect WebAssembly memory and table type changes (R3.12) by @Afloat16 in https://github.com/storytold/craft-anything/pull/2356
+    - Keep model and option saves ordered with Settings refreshes (R5.2) (#2207) by @bflatastic in https://github.com/storytold/craft-anything/pull/2393
+    - Keep model and option saves ordered with Settings refreshes (R5.2) by @Afloat16 in https://github.com/storytold/craft-anything/pull/2207
+    - Recover a turned-off chat AI without losing the question (R2.9) (#2210) by @bflatastic in https://github.com/storytold/craft-anything/pull/2394
+    - Recover a turned-off chat AI without losing the question (R2.9) by @Afloat16 in https://github.com/storytold/craft-anything/pull/2210
+    - Match gitignore globstars without rescanning path suffixes (R3.12) (#2368) by @bflatastic in https://github.com/storytold/craft-anything/pull/2395
+    - Match gitignore globstars without rescanning path suffixes (R3.12) by @Afloat16 in https://github.com/storytold/craft-anything/pull/2368
+    - Inspect keyed archives without copying their object tables (R3.12) (#2369) by @bflatastic in https://github.com/storytold/craft-anything/pull/2396
+    - Inspect keyed archives without copying their object tables (R3.12) by @Afloat16 in https://github.com/storytold/craft-anything/pull/2369
+    - Send Maki its message on stdin, off the command line (R2.2) by @FuryNocturn in https://github.com/storytold/craft-anything/pull/1920
+    - Stop blaming the build when a check's build or test tool is missing by @Plastic-time in https://github.com/storytold/craft-anything/pull/2378
+    - Find OpenCode 2 when OpenCode 1.x comes first on PATH by @Plastic-time in https://github.com/storytold/craft-anything/pull/2380
+    - Keep a project folder unlisted after a restart when its project was open by @Plastic-time in https://github.com/storytold/craft-anything/pull/2383
+    - Identify Flutter desktop programs in triage and point at their Dart code by @ilijachrchev in https://github.com/storytold/craft-anything/pull/2375
+    - Add Kimi Code CLI as a coding agent over ACP (R2.2) by @ilijachrchev in https://github.com/storytold/craft-anything/pull/2230
+    - Give the pin and Project screen tests their own Cargo environment (R2.9) by @rmsff in https://github.com/storytold/craft-anything/pull/2214
+    - Check that a plugin's program is there, and test a plugin before adding it (R2.9) by @rmsff in https://github.com/storytold/craft-anything/pull/2217
+    - Say on Make when a site's sign-in is saved, offer to forget it, and offer sign-in for an address in the request (R2.9) by @rmsff in https://github.com/storytold/craft-anything/pull/2235
+    - Show what the last run used next to Try again (R5.3) (#2236) by @bflatastic in https://github.com/storytold/craft-anything/pull/2397
+    - Show what the last run used next to Try again (R5.3) by @rmsff in https://github.com/storytold/craft-anything/pull/2236
+    - Export Unreal sounds as the WAV or Ogg file they are stored in (R3.9) (#2238) by @bflatastic in https://github.com/storytold/craft-anything/pull/2398
+    - Export Unreal sounds as the WAV or Ogg file they are stored in (R3.9) by @rmsff in https://github.com/storytold/craft-anything/pull/2238
+    - List what a website build can't carry over and which pictures the owner supplies (R2.9) (#2243) by @bflatastic in https://github.com/storytold/craft-anything/pull/2399
+    - List what a website build can't carry over and which pictures the owner supplies (R2.9) by @rmsff in https://github.com/storytold/craft-anything/pull/2243
+    - Let the person hold a website build to an accessibility floor of its own (R2.5) (#2246) by @bflatastic in https://github.com/storytold/craft-anything/pull/2400
+    - Let the person hold a website build to an accessibility floor of its own (R2.5) by @rmsff in https://github.com/storytold/craft-anything/pull/2246
+    - Picture a program's window on Linux through the X display (R2.4) by @rmsff in https://github.com/storytold/craft-anything/pull/2241
+    - Keep one Websites as targets row in STATUS by @bflatastic in https://github.com/storytold/craft-anything/pull/2401
+    - Print the Swift (extension in Module): prefix where swift-demangle prints it (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2320
+    - Decode Swift protocol requirements base descriptor symbols (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2287
+    - Decode Swift opaque type descriptors (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2293
+    - Decode Swift associated type descriptors (R3.12) (#2289) by @bflatastic in https://github.com/storytold/craft-anything/pull/2402
+    - Decode Swift associated type descriptors (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2289
+    - Decode Swift generic parameters at depth greater than zero (R3.12) (#2322) by @bflatastic in https://github.com/storytold/craft-anything/pull/2403
+    - Decode Swift generic parameters at depth greater than zero (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2322
+    - Decode Swift variadic parameter types (R3.12) (#2312) by @bflatastic in https://github.com/storytold/craft-anything/pull/2405
+    - Decode Swift variadic parameter types (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2312
+    - Decode Swift __shared parameter ownership (R3.12) (#2311) by @bflatastic in https://github.com/storytold/craft-anything/pull/2406
+    - Decode Swift __shared parameter ownership (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2311
+    - Decode Swift builtin types (R3.12) (#2308) by @bflatastic in https://github.com/storytold/craft-anything/pull/2407
+    - Decode Swift builtin types (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2308
+    - Decode Swift __owned parameter ownership symbols (R3.12) (#2310) by @bflatastic in https://github.com/storytold/craft-anything/pull/2408
+    - Decode Swift __owned parameter ownership symbols (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2310
+    - Decode Swift property-wrapper backing initializer and projected-value initializer symbols (R3.12) (#2294) by @bflatastic in https://github.com/storytold/craft-anything/pull/2409
+    - Decode Swift property-wrapper backing initializer and projected-value initializer symbols (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2294
+    - Decode Swift distributed thunk and accessor symbols (R3.12) (#2295) by @bflatastic in https://github.com/storytold/craft-anything/pull/2410
+    - Decode Swift distributed thunk and accessor symbols (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2295
+    - Decode Swift _const and isolated parameter attributes (R3.12) (#2309) by @bflatastic in https://github.com/storytold/craft-anything/pull/2411
+    - Decode Swift _const and isolated parameter attributes (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2309
+    - Decode Swift protocol metatypes (pm) as .Protocol (R3.12) (#2316) by @bflatastic in https://github.com/storytold/craft-anything/pull/2412
+    - Decode Swift protocol metatypes (pm) as .Protocol (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2316
+    - Decode Swift punycode-encoded identifiers (R3.12) (#2315) by @bflatastic in https://github.com/storytold/craft-anything/pull/2413
+    - Decode Swift punycode-encoded identifiers (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2315
+    - Decode Swift generic parameter names past Z as AB, BB (R3.12) (#2317) by @bflatastic in https://github.com/storytold/craft-anything/pull/2414
+    - Decode Swift generic parameter names past Z as AB, BB (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2317
+    - Count 309 engine tools in docs/tools.md by @bflatastic in https://github.com/storytold/craft-anything/pull/2415
+    - Study a site through the person's own running browser (R2.9) (#2242) by @bflatastic in https://github.com/storytold/craft-anything/pull/2416
+    - Study a site through the person's own running browser (R2.9) by @rmsff in https://github.com/storytold/craft-anything/pull/2242
+    - Decode Swift associated conformance descriptor symbols (R3.12) (#2291) by @bflatastic in https://github.com/storytold/craft-anything/pull/2417
+    - Decode Swift associated conformance descriptor symbols (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2291
+    - Decode Swift generic specialization symbols (R3.12) (#2297) by @bflatastic in https://github.com/storytold/craft-anything/pull/2418
+    - Decode Swift generic specialization symbols (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2297
+    - Decode dynamically replaceable Swift key, variable and thunk symbols (R3.12) (#2296) by @bflatastic in https://github.com/storytold/craft-anything/pull/2419
+    - Decode dynamically replaceable Swift key, variable and thunk symbols (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2296
+    - Let people paste a different key for an AI provider found in the environment (#2381) by @bflatastic in https://github.com/storytold/craft-anything/pull/2420
+    - Let people paste a different key for an AI provider found in the environment by @Plastic-time in https://github.com/storytold/craft-anything/pull/2381
+    - Check an SSH host for the agent before adding it (R2.2) by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/2135
+    - Let a replayed write move a stand-in's later reads on to what was recorded after it (R3.11) by @mansur-akhmadi in https://github.com/storytold/craft-anything/pull/2161
+    - Keep the opt-in Go test's build cache and module folder in its temp folder (R2.7) by @rmsff in https://github.com/storytold/craft-anything/pull/2213
+    - Close a pictured program politely before killing it (R2.4) by @rmsff in https://github.com/storytold/craft-anything/pull/2244
+    - Reuse unchanged investigation records after checking their bytes (R2.2) by @Afloat16 in https://github.com/storytold/craft-anything/pull/2211
+    - Read IL2CPP metadata version 39 (R3.11) by @MarkusHalle in https://github.com/storytold/craft-anything/pull/2282
+    - Identify Rapid-MLX when scanning the vLLM port (R5.4) by @ViktorBystrov72 in https://github.com/storytold/craft-anything/pull/2362
+    - Strip a form's action query string and the page's element ids from a Clean room capture (#2332) by @zt2misay2 in https://github.com/storytold/craft-anything/pull/2333
+    - docs: align the download table with published packages by @MMexicann in https://github.com/storytold/craft-anything/pull/2276
+    - docs: clarify how newer transcript versions are handled by @MMexicann in https://github.com/storytold/craft-anything/pull/2279
+    - fix(setup): ignore Godot installs without an editor file by @MMexicann in https://github.com/storytold/craft-anything/pull/2277
+    - fix(cli): accept UTF-8 BOM in JSON parameters by @MMexicann in https://github.com/storytold/craft-anything/pull/2281
+    - Read pictures pasted from the native Wayland clipboard (R2.9) by @rgoza1996 in https://github.com/storytold/craft-anything/pull/2335
+    - Keep each Approvals highlight on its own selected choice (R2.9) by @rgoza1996 in https://github.com/storytold/craft-anything/pull/2339
+    - Read a Claude API conversation so far from the prompt cache on each step (R5.5) by @thejesh23 in https://github.com/storytold/craft-anything/pull/2342
+    - Count the tokens a Claude Code turn writes to the prompt cache as input (R5.4) by @thejesh23 in https://github.com/storytold/craft-anything/pull/2343
+    - Add roadmap lines for gaps found in review: records refreshed under the session lock, OpenCode session leftovers, the UI tests' session by @tanish2k09 in https://github.com/storytold/craft-anything/pull/2437
+    - fix(cli): list CSV and TSV output formats by @MMexicann in https://github.com/storytold/craft-anything/pull/2284
+    - End a run paused during its last check as Paused, not Ready (#2430) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2440
+    - Wait out a rate limit for longer before a build stops (#2379) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2391
+    - Recognize games with an Axmol engine library (R2.7) by @ViktorBystrov72 in https://github.com/storytold/craft-anything/pull/2363
+    - Distinguish the chat AI from the project builder (R2.9) by @ViktorBystrov72 in https://github.com/storytold/craft-anything/pull/2367
+    - Keep Esc in a project's prompt box on the project (R2.9, #2434) by @ilijachrchev in https://github.com/storytold/craft-anything/pull/2446
+    - Use the memory set for Ghidra below 4 GB too (R1.5, #2425) by @ilijachrchev in https://github.com/storytold/craft-anything/pull/2443
+    - Move the Approvals link away from Send under the prompt box (R2.9, #2435) (#2447) by @bflatastic in https://github.com/storytold/craft-anything/pull/2450
+    - Move the Approvals link away from Send under the prompt box (R2.9, #2435) by @ilijachrchev in https://github.com/storytold/craft-anything/pull/2447
+    - Say when Deep mode fell back to the built-in decompiler because Ghidra failed (#2228) by @bflatastic in https://github.com/storytold/craft-anything/pull/2451
+    - Say when Deep mode fell back to the built-in decompiler because Ghidra failed by @ilijachrchev in https://github.com/storytold/craft-anything/pull/2228
+    - Validate cooked Unreal texture strings with the shared reader (R3.9) by @rgoza1996 in https://github.com/storytold/craft-anything/pull/2336
+    - Find Godot editors installed through Steam on Windows (R2.9) by @rgoza1996 in https://github.com/storytold/craft-anything/pull/2337
+    - Report interrupted MCP calls without replaying their POSTs (R5.2) by @Afloat16 in https://github.com/storytold/craft-anything/pull/2206
+    - Cover the Linux and macOS Flutter runners with real samples (#2227) by @zt2misay2 in https://github.com/storytold/craft-anything/pull/2334
+    - Guide Windows Flutter triage to the installed app folder (R3.12) by @rgoza1996 in https://github.com/storytold/craft-anything/pull/2338
+    - Decode Swift protocol self-conformance symbols (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2299
+    - Decode Swift non-class type deinitializers as deinit instead of __deallocating_deinit (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2319
+    - Use Ghidra for resumable pseudo-C exports (R3.11) by @Afloat16 in https://github.com/storytold/craft-anything/pull/2202
+    - Keep queued build requests across restarts (R2.9) by @Afloat16 in https://github.com/storytold/craft-anything/pull/2216
+    - Draw only the part of a project's conversation that is in view (R2.9) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2449
+    - Report an interrupted AI call as interrupted, not unreachable (R5.5) by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/2424
+    - Report a timed-out or cut fal.ai generation as possibly billed (R5.5) by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/2426
+    - Keep two test helpers off SonarCloud's security list by @bflatastic in https://github.com/storytold/craft-anything/pull/2468
+    - Let a Claude Code builder's background subagents finish, and wait for them without sleeping (R5.3) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2477
+    - Load stored target annotations when opening the first project (R2.9) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2471
+    - Keep an unfinished SSH session record when its host cannot be reached (R2.2) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2467
+    - Build the demo and UI test engine from an isolated session (R2.9) by @Plastic-time in https://github.com/storytold/craft-anything/pull/2469
+    - Keep the project row under the prompt box reachable at 200% zoom by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/2474
+    - Reject per-user MSI installs before writing machine-wide files and re… by @Martin-Aziz in https://github.com/storytold/craft-anything/pull/2473
+    - Box the model context a worker hands back by @bflatastic in https://github.com/storytold/craft-anything/pull/2487
+    - ci: notify artcraft-services on release state changes by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2483
+    - Headless parity: map the action table onto RFC-0052 by @FredApps in https://github.com/storytold/craft-anything/pull/2495
+    - Offer to set an unreadable usage record aside and count a project's usage again (R5.3) by @rmsff in https://github.com/storytold/craft-anything/pull/2212
+    - Pin a website as a frozen copy served on its own port (R2.10) by @rmsff in https://github.com/storytold/craft-anything/pull/2239
+    - Show when no tests ran in the Ready summary by @NashEQify in https://github.com/storytold/craft-anything/pull/2423
+    - Add Italian README translation by @arloo in https://github.com/storytold/craft-anything/pull/2173
+    - Let the Cutter tests' stand-in session take a call made again by @tanish2k09 in https://github.com/storytold/craft-anything/pull/2496
+    - ai: give DeepSeek Harness a model choice from the desktop profile (R2.2) by @Walker-HK in https://github.com/storytold/craft-anything/pull/2353
+    - Let long prompts grow in the editor (R2.9) by @bimgeek in https://github.com/storytold/craft-anything/pull/2152
+    - feat(nightly): onboard craft-anything to signed two-stage nightly pipeline by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2506
+    - chore(nightly): pin producer_workflow_id to 434269888 by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2507
+    - fix(nightly): enable Linux package_formats (including Flatpak) in signing policy by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2508
+    - fix(nightly): support -Nightly/-BuildOnly in Windows package.ps1 and sanitize Flatpak ID by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2509
+    - Say a model couldn't be checked when the agent lists none, not that it's gone (#2499) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2501
+    - Start a Codex set up with another provider without a ChatGPT sign-in (#2490) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2497
+    - Search Homebrew's rustup keg bin folders too by @kaovilai in https://github.com/storytold/craft-anything/pull/2441
+    - Hash opened targets in chunks when rechecking whether they changed by @Plastic-time in https://github.com/storytold/craft-anything/pull/2466
+    - Return an over-limit error when a capped read cannot reserve its buffer by @Plastic-time in https://github.com/storytold/craft-anything/pull/2465
+    - Decode Swift base conformance descriptors (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2290
+    - Decode Swift generic pre-specialization symbols (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2298
+    - Decode Swift concrete protocol conformances, the 'H' operator (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2318
+    - Decode constrained Swift extension signatures (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2326
+    - Offer Cut, Copy and Paste on a right-click in any text box (R2.9) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2489
+    - Scroll dialogs that are taller than the window by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/2476
+    - Keep a restarted usage record marked and make resetting usage.json safe to retry and race (R5.3) by @rmsff in https://github.com/storytold/craft-anything/pull/2494
+    - Keep damaged project conversations before saving over them (R2.9) by @Afloat16 in https://github.com/storytold/craft-anything/pull/2500
+    - Name a builder step that runs unusually long in the feed (R5.3, #2429) by @ilijachrchev in https://github.com/storytold/craft-anything/pull/2444
+    - fix(nightly): add macOS nightly-sign.sh and nightly-verify.sh adapters by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2511
+    - Send a builder turn that did nothing once more, then say so (R5.3, #2431) by @ilijachrchev in https://github.com/storytold/craft-anything/pull/2445
+    - Fail the catalog build on a stray .tsv beside the language folders (R5.2) by @javapriyan in https://github.com/storytold/craft-anything/pull/2247
+    - Let a project's pins share the files they have in common (R2.10) by @rmsff in https://github.com/storytold/craft-anything/pull/2240
+    - Fix Start Guide scrolling and prevent harness card overlap by @FredApps in https://github.com/storytold/craft-anything/pull/2510
+    - Add an Edit menu on macOS that works on the text box being typed in (R2.9) by @rmsff in https://github.com/storytold/craft-anything/pull/2245
+    - Bring a running pin's window to the front when it's opened again (R2.10) by @rmsff in https://github.com/storytold/craft-anything/pull/2215
+    - Decode Unity crunched textures (R3.9) by @rmsff in https://github.com/storytold/craft-anything/pull/2237
+    - Open a project's own target when it's opened in the workbench (R2.9) by @Agapenordev in https://github.com/storytold/craft-anything/pull/1152
+    - Stop WARP pegging every core on each frame: filter textures by hand (R5.2) by @Altair47 in https://github.com/storytold/craft-anything/pull/1926
+    - Let Claude Code load tool schemas when needed, so builds and chats send far less context by @pumasight in https://github.com/storytold/craft-anything/pull/2453
+    - Decode Swift protocol conformance descriptors with generic requirements and function-typed property accessors (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2321
+    - Decode Swift same-type generic requirements (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2324
+    - Decode Swift parameter and value pack symbols (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2325
+    - Decode Swift local declarations (L_, Ll, Le) (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2327
+    - Add a custom endpoint tab with model lists, custom models and Test buttons by @ghzgod in https://github.com/storytold/craft-anything/pull/845
+    - Decode Swift associated type paths (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2323
+    - Keep a check's recovery guidance after retrying (R2.9) by @Afloat16 in https://github.com/storytold/craft-anything/pull/2512
+    - Make pictures on your own ComfyUI server, with no key by @ghzgod in https://github.com/storytold/craft-anything/pull/848
+    - Recognize seven additional GGUF weight layouts (R3.12) by @Afloat16 in https://github.com/storytold/craft-anything/pull/2361
+    - Report unreadable website study inventories (R2.7) by @Afloat16 in https://github.com/storytold/craft-anything/pull/2218
+    - Respect requested website language in rebuild checks by @Afloat16 in https://github.com/storytold/craft-anything/pull/2224
+    - Reject oversized conversation saves before making recovery copies (R2.9) by @Afloat16 in https://github.com/storytold/craft-anything/pull/2513
+    - Start a new investigation for Just look inside after a build by @Plastic-time in https://github.com/storytold/craft-anything/pull/2382
+    - Keep sibling tiles, fields and buttons the same size and on one line by @ghzgod in https://github.com/storytold/craft-anything/pull/853
+    - Keep inbox replies saved until delivery is confirmed (R2.9) by @Afloat16 in https://github.com/storytold/craft-anything/pull/2516
+    - Give every control one height and one font, and line Settings titles up with them by @ghzgod in https://github.com/storytold/craft-anything/pull/862
+    - Show the wait time for builder retries by @istaari in https://github.com/storytold/craft-anything/pull/2518
+    - Add a keyboard-accessible UI scale setting (R2.9) by @FredApps in https://github.com/storytold/craft-anything/pull/2517
+    - Keep AI setup controls in the redesigned Start Guide by @FredApps in https://github.com/storytold/craft-anything/pull/2521
+    - Keep the Language menu reachable after adding UI scale by @FredApps in https://github.com/storytold/craft-anything/pull/2522
+    - Install Ghidra 12.2 and keep a working 12.1.4 beside it by @cainiao1992 in https://github.com/storytold/craft-anything/pull/2261
+    - Choose the AI that takes a game's files out on the Make screen (R2.9) by @jgt87 in https://github.com/storytold/craft-anything/pull/1290
+    - Keep inbox replies consistent during retries and refreshes (R2.9) by @Afloat16 in https://github.com/storytold/craft-anything/pull/2520
+    - End a builder's turn when it runs out of steps, so the build goes on to its checks (#2251) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2527
+    - Add ZCode as a coding agent (R2.2) by @ilijachrchev in https://github.com/storytold/craft-anything/pull/2231
+    - Keep the Ghidra folder set in Settings when it already holds this release by @cainiao1992 in https://github.com/storytold/craft-anything/pull/2528
+    - Say Ghidra's Settings tooltip in the person's language by @cainiao1992 in https://github.com/storytold/craft-anything/pull/2529
+    - Pick the newest patch among managed JDKs on the same major version by @cainiao1992 in https://github.com/storytold/craft-anything/pull/2530
+    - feat(packaging): add dedicated dark-navy nightly app icons by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2537
+    - Browse saved findings by kind in the workbench and ask about one (#57) by @ilijachrchev in https://github.com/storytold/craft-anything/pull/2533
+    - Show how each AI is billed and which account it uses (R2.2) by @ilijachrchev in https://github.com/storytold/craft-anything/pull/2229
+    - Offer signed-in coding agents first and say they need no API key (R2.2) by @ilijachrchev in https://github.com/storytold/craft-anything/pull/2232
+    - test(ai): use 0o700 mode for stand-in script in empty_turn_tests (rust:S2612) by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2540
+    - Mark OpenRouter's free models and the ones that can't call tools (#2504) by @ilijachrchev in https://github.com/storytold/craft-anything/pull/2536
+    - Show each agent's raw stream in the console and from the CLI (#547) by @ilijachrchev in https://github.com/storytold/craft-anything/pull/2532
+    - Decode WebAssembly function bodies in the native engine (R3.11, #175) by @ilijachrchev in https://github.com/storytold/craft-anything/pull/2531
+    - Attach videos to a project's messages beside pictures (#1788) by @ilijachrchev in https://github.com/storytold/craft-anything/pull/2534
+    - Let Auto mode run shell commands that only read the project's records (#2484) by @ilijachrchev in https://github.com/storytold/craft-anything/pull/2535
+    - Stop a builder's shell command after 20 minutes unless it asks for longer (#2429) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2541
+    - fix(workspace): keep Thai and other scripts in project folder names by @mastel2 in https://github.com/storytold/craft-anything/pull/2539
+    - Improve the web file viewer layout by @istaari in https://github.com/storytold/craft-anything/pull/2542
+    - Let clippy pass on Windows again: build ZCode's error helper only where its tests run (R2.2) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2547
+    - Keep auto-mode deletes after a leading cd inside the project by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/2492
+    - Find coding agents on a long PATH by listing each folder once, not checking every name in it by @KenRylo-One in https://github.com/storytold/craft-anything/pull/2262
+    - feat: use craft-nightly for nightly profile self-isolation by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2543
+    - Decode Swift function signature specializations (Tf) (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2548
+    - Decode certificate serial numbers as signed integers (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2551
+    - Round binary plist date microseconds half to even (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2554
+    - Return Java exception type names as dotted names (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2555
+    - Decode Swift generic specializations that use the TB kind letter (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2549
+    - Decode DER OBJECT IDENTIFIER arcs above u64 (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2553
+    - Resolve CMS signer certificates across issuer Name re-encodings (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2552
+    - test(nightly): preserve saved state and refuse invalid profile startup by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2566
+    - Restore the roadmap and status entries that #2551 removed by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2559
+    - Read the Python marshal integer -2**63 as Value::Int (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2557
+    - Keep declared SquashFS entry sizes when file bytes are not recovered (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2562
+    - Report ROMFS hard-link entries (type 0) as the target file (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2563
+    - Resynchronise the JFFS2 node scan past unrecognised bytes (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2564
+    - Decode Swift generic specializations with multiple type arguments (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2567
+    - Read nested-depth generic parameters in Swift associated-type references (Qy) (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2569
+    - Decode generic requirements on Swift protocol conformances (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2570
+    - Demangle Swift metadata instantiation caches for nested generic types (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2571
+    - ci(sonarcloud): prevent queued main SonarCloud runs from cancelling each other by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2573
+    - Attach a trailing generic signature to its base type in Swift demangling (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2572
+    - Decode Swift generic specializations with serialized q flag (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2568
+    - nightly: enable 07:30 UTC schedule and automatic signer dispatch by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2575
+    - workspace: keep project folder names inside the byte limit by @mastel2 in https://github.com/storytold/craft-anything/pull/2580
+    - Stop exposing Python 3.14 TYPE_SLICE (':') marshal values as 3-element sequences (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2558
+    - Decode marshal TYPE_UNICODE with UTF-8 surrogatepass (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2560
+    - Read Swift conformance requirements whose protocol is spelled out as a module and name (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2550
+    - Keep an empty builder turn's output in a failure log (R5.3, #2431) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2583
+    - Validate text-form Python marshal floats and complex numbers (f/x) (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2565
+    - Decode Python marshal ASCII/short-ASCII strings as Latin-1 (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2561
+    - Decode Swift member conformance requirements (Rp, RP) (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2584
+    - Decode protocol-qualified associated types in Swift Qz shortcuts (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2585
+    - Keep the integer result of a signed quoted SQLite default (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2586
+    - Coerce a bare signed SQLite blob DEFAULT as a number (-X'41' is 0) (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2587
+    - Decode Swift generic not re-abstracted specializations (TG) (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2588
+    - Preserve a numeric DEFAULT literal's spelling on pre-ALTER TEXT SQLite rows (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2589
+    - Do not wrap a signed quoted SQLite default of magnitude 2^63 back into an INTEGER (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2590
+    - Serialize non-finite REAL cell values as SQLite text instead of JSON null (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2591
+    - Decode invalid-UTF8 ASAR header JSON bytes lossily (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2592
+    - Carry ASAR directory nodes' unpacked flag from the header (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2596
+    - Keep the project's controls in sight when a tall plan is pinned in the smallest window (R2.9) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2597
+    - Parse ASAR header JSON with serde_json's recursion limit disabled (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2593
+    - Start the plan's divider from the height shown when a small window caps it (R2.9) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2598
+    - Accept ASAR file sizes written as integral JSON numbers (5.0, 5e0, -0) (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2594
+    - Keep the saved plan height when growing a capped plan (R2.9) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2599
+    - Fix URL for Google AI Studio API key by @leggiero in https://github.com/storytold/craft-anything/pull/2600
+    - Record a Rust build under the library it used (#1398) by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/2602
+    - Keep recorded Bevy builds classified as games (R2.7) by @STiFLeR7 in https://github.com/storytold/craft-anything/pull/2605
+    - Read the active target's Cargo dependencies for the stack by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/2604
+    - Make the role-save smoke fixture keep its AIs in the hub (#2556) by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/2606
+    - Say beside the list when Detect leaves a search out, in the app and the CLI by @KenRylo-One in https://github.com/storytold/craft-anything/pull/2607
+    - Honor empty Cargo target_env predicates when recording Rust stacks by @STiFLeR7 in https://github.com/storytold/craft-anything/pull/2611
+    - Read Cargo's target ABI when recording a Rust stack by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/2613
+    - Compare app modules without rescanning the right-hand list (R3.12) by @bflatastic in https://github.com/storytold/craft-anything/pull/2614
+    - Look for Lemonade on its usual port by @bflatastic in https://github.com/storytold/craft-anything/pull/2615
+    - Prepare Craft Anything 0.7.0 by @FredApps in https://github.com/storytold/craft-anything/pull/2546
+    - Read every Cargo target_env and target_vendor value when recording a Rust stack by @Agapenordev in https://github.com/storytold/craft-anything/pull/2714
+    - Check Ghidra retry text for the host installation mode by @STiFLeR7 in https://github.com/storytold/craft-anything/pull/2582
+    - Read SQLite defaults wrapped in redundant parentheses as the literal (R3.12) by @Chr0mium24 in https://github.com/storytold/craft-anything/pull/2574
+    - Fix snapshot selectors for non-English UI languages by @arloo in https://github.com/storytold/craft-anything/pull/2608
+    - Say when an engine download was interrupted, and read again a read cut short (R5.5) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2712
+    - Read a number sent as text for a field whose schema is only anyOf alternatives by @Agapenordev in https://github.com/storytold/craft-anything/pull/2723
+    - Suggest the firmware scan when triage can't name a file by @Agapenordev in https://github.com/storytold/craft-anything/pull/2724
+    - Count a fal.ai generation that was or may have been billed against the asset budget by @Agapenordev in https://github.com/storytold/craft-anything/pull/2725
+    - Look for the study file the way Windows writes its path in the inventory tests (#2753) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2755
+    - Catch a delete the agent's Bash spells with a Windows executable suffix by @FredApps in https://github.com/storytold/craft-anything/pull/2757
+    - Keep a check's windows behind other windows on Windows, for any build (R2.9) by @tanish2k09 in https://github.com/storytold/craft-anything/pull/1451
+    - Catch a delete the guard could not see in the command text by @FredApps in https://github.com/storytold/craft-anything/pull/2763
+    - Use the standard macOS runner for releases by @FredApps in https://github.com/storytold/craft-anything/pull/2544
+    - Document FreeBSD 15.1+ binary requirement by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2768
+    - Box the keep-behind helper in its start result so clippy passes on Windows (#2765) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2766
+    - Take the goals of two wide PRs into the roadmap, and say how wide PRs are handled (R5.2) by @tanish2k09 in https://github.com/storytold/craft-anything/pull/2772
+    - Catch a backslash-escaped delete from the agent's Bash on Windows (#2746) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2747
+    - Find a Tuanjie editor on Windows for Unity rebuilds (#2788) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2792
+    - Say in the Flatpak that a missing build toolchain needs another package (#2783) by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2793
+    - Read Cargo's src/bin programs when picking a program by @AlexJoaquimPereira in https://github.com/storytold/craft-anything/pull/2717
+    - Show the request rate of an API backend and where the time of each request goes (R5.4) by @KenRylo-One in https://github.com/storytold/craft-anything/pull/2769
+    - Keep headless app tests reading English on a computer set to another language (#2780) by @wbaha in https://github.com/storytold/craft-anything/pull/2781
+    - Answer question-only build follow-ups without changing files by @ashsajal1 in https://github.com/storytold/craft-anything/pull/2779
+    - Export the observed backend API as an OpenAPI document by @lcasarin-maker in https://github.com/storytold/craft-anything/pull/2706
+    - Decide the build spending and command time limits, and how people choose them (R5.3) by @tanish2k09 in https://github.com/storytold/craft-anything/pull/2774
+    - i18n: list the OpenAPI export title as awaiting translation by @FredApps in https://github.com/storytold/craft-anything/pull/2816
+    - Only the person answers approvals and loosens asset spending (R2.8) by @tanish2k09 in https://github.com/storytold/craft-anything/pull/2773
+    - An agent's own CLI stays in the run's Clean room, and can't turn on generated assets (R2.8) by @tanish2k09 in https://github.com/storytold/craft-anything/pull/2830
+    - Add notes on changes people will notice and a check for changed defaults (R5.3) by @tanish2k09 in https://github.com/storytold/craft-anything/pull/2831
+    - Integration batch integration-craft-anything-20261207-1 by @autocraft-bot[bot] in https://github.com/storytold/craft-anything/pull/2834
+    - Pin every craft-libs crate at main 3276492 by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2786
+    - Integration batch integration-craft-anything-20261207-2 by @autocraft-bot[bot] in https://github.com/storytold/craft-anything/pull/2835
+    - Decode screenshots and reference pictures with shared craft-image-codecs by @dylanmtaylor in https://github.com/storytold/craft-anything/pull/2819
+    - ROADMAP: point R5.1 at the next release by @FredApps in https://github.com/storytold/craft-anything/pull/2817
+    - Park the managed tier and point to its discussion (R4.2, #2837) by @tanish2k09 in https://github.com/storytold/craft-anything/pull/2838
+    - Integration batch integration-craft-anything-20261208-1 by @autocraft-bot[bot] in https://github.com/storytold/craft-anything/pull/2845
+    - test(disasm): fail the sweep tests when analysis reports cancellation by @Silvertree2010 in https://github.com/storytold/craft-anything/pull/2800
+    - Look for coding agents again after a restart when nothing set up can build by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2848
+    - Say a command is waiting for an answer, not running, while its approval card is open by @justinjohn0306 in https://github.com/storytold/craft-anything/pull/2849
+    New Contributors
+    - @htcom-code made their first contribution in https://github.com/storytold/craft-anything/pull/1727
+    - @hichang4u made their first contribution in https://github.com/storytold/craft-anything/pull/1735
+    - @Jensen-Yao made their first contribution in https://github.com/storytold/craft-anything/pull/1745
+    - @d7do7e made their first contribution in https://github.com/storytold/craft-anything/pull/1752
+    - @Butler12345 made their first contribution in https://github.com/storytold/craft-anything/pull/1755
+    - @rudycelekli made their first contribution in https://github.com/storytold/craft-anything/pull/1840
+    - @stevie1mat made their first contribution in https://github.com/storytold/craft-anything/pull/1872
+    - @scks1 made their first contribution in https://github.com/storytold/craft-anything/pull/1051
+    - @lprvy made their first contribution in https://github.com/storytold/craft-anything/pull/1902
+    - @scottconverse made their first contribution in https://github.com/storytold/craft-anything/pull/1908
+    - @gmrmad1 made their first contribution in https://github.com/storytold/craft-anything/pull/1909
+    - @execsumo made their first contribution in https://github.com/storytold/craft-anything/pull/1459
+    - @quangdang46 made their first contribution in https://github.com/storytold/craft-anything/pull/921
+    - @Fadlalla-ai made their first contribution in https://github.com/storytold/craft-anything/pull/1936
+    - @GeraldBro made their first contribution in https://github.com/storytold/craft-anything/pull/2034
+    - @mansur-akhmadi made their first contribution in https://github.com/storytold/craft-anything/pull/2136
+    - @MacallanTheRoot made their first contribution in https://github.com/storytold/craft-anything/pull/2140
+    - @ilijachrchev made their first contribution in https://github.com/storytold/craft-anything/pull/2120
+    - @Thibaultjaigu made their first contribution in https://github.com/storytold/craft-anything/pull/808
+    - @aiongg made their first contribution in https://github.com/storytold/craft-anything/pull/2199
+    - @Terra854 made their first contribution in https://github.com/storytold/craft-anything/pull/2270
+    - @MarkusHalle made their first contribution in https://github.com/storytold/craft-anything/pull/2282
+    - @ViktorBystrov72 made their first contribution in https://github.com/storytold/craft-anything/pull/2362
+    - @zt2misay2 made their first contribution in https://github.com/storytold/craft-anything/pull/2333
+    - @MMexicann made their first contribution in https://github.com/storytold/craft-anything/pull/2276
+    - @rgoza1996 made their first contribution in https://github.com/storytold/craft-anything/pull/2335
+    - @thejesh23 made their first contribution in https://github.com/storytold/craft-anything/pull/2342
+    - @NashEQify made their first contribution in https://github.com/storytold/craft-anything/pull/2423
+    - @arloo made their first contribution in https://github.com/storytold/craft-anything/pull/2173
+    - @Walker-HK made their first contribution in https://github.com/storytold/craft-anything/pull/2353
+    - @bimgeek made their first contribution in https://github.com/storytold/craft-anything/pull/2152
+    - @kaovilai made their first contribution in https://github.com/storytold/craft-anything/pull/2441
+    - @javapriyan made their first contribution in https://github.com/storytold/craft-anything/pull/2247
+    - @Altair47 made their first contribution in https://github.com/storytold/craft-anything/pull/1926
+    - @pumasight made their first contribution in https://github.com/storytold/craft-anything/pull/2453
+    - @cainiao1992 made their first contribution in https://github.com/storytold/craft-anything/pull/2261
+    - @mastel2 made their first contribution in https://github.com/storytold/craft-anything/pull/2539
+    - @KenRylo-One made their first contribution in https://github.com/storytold/craft-anything/pull/2262
+    - @leggiero made their first contribution in https://github.com/storytold/craft-anything/pull/2600
+    - @STiFLeR7 made their first contribution in https://github.com/storytold/craft-anything/pull/2605
+    - @wbaha made their first contribution in https://github.com/storytold/craft-anything/pull/2781
+    - @ashsajal1 made their first contribution in https://github.com/storytold/craft-anything/pull/2779
+    - @lcasarin-maker made their first contribution in https://github.com/storytold/craft-anything/pull/2706
+    - @autocraft-bot[bot] made their first contribution in https://github.com/storytold/craft-anything/pull/2834
+    Full Changelog: https://github.com/storytold/craft-anything/compare/v0.6.1...v0.7.0
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/storytold/craft-anything/releases/tag/v0.7.0
+ReleaseTime: 2026-12-08T17:40:00.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    8F3BAEBD4DAEA2030853E64A8539AA6596D81F0DE128F21D268FE7F0E82F8D0C:
+      Observation:
+        ObservedAt: 2026-12-08T20:04:21.8905107+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 040FF0DFCBE8F70C1203D57A18504B4110CE9AB95A75E75E382131B033EFCC27
+        Subject: CN=Learning Machines Inc, O=Learning Machines Inc, L=Atlanta, S=Georgia, C=US
+        Issuer: CN=Microsoft ID Verified CS EOC CA 03, O=Microsoft Corporation, C=US
+      Baseline:
+        ObservedAt: 2026-12-08T20:04:21.8905107+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 040FF0DFCBE8F70C1203D57A18504B4110CE9AB95A75E75E382131B033EFCC27
+        Subject: CN=Learning Machines Inc, O=Learning Machines Inc, L=Atlanta, S=Georgia, C=US
+        Issuer: CN=Microsoft ID Verified CS EOC CA 03, O=Microsoft Corporation, C=US
+    533577D75AFB1F99DADAC34F408E64C4E5351F43F0B96C09F6D3213EA993654E:
+      Observation:
+        ObservedAt: 2026-12-08T20:04:25.3773338+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 040FF0DFCBE8F70C1203D57A18504B4110CE9AB95A75E75E382131B033EFCC27
+        Subject: CN=Learning Machines Inc, O=Learning Machines Inc, L=Atlanta, S=Georgia, C=US
+        Issuer: CN=Microsoft ID Verified CS EOC CA 03, O=Microsoft Corporation, C=US
+      Baseline:
+        ObservedAt: 2026-12-08T20:04:25.3773338+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 040FF0DFCBE8F70C1203D57A18504B4110CE9AB95A75E75E382131B033EFCC27
+        Subject: CN=Learning Machines Inc, O=Learning Machines Inc, L=Atlanta, S=Georgia, C=US
+        Issuer: CN=Microsoft ID Verified CS EOC CA 03, O=Microsoft Corporation, C=US

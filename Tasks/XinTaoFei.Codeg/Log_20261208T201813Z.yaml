@@ -1,0 +1,104 @@
+Version: 0.53.0
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/spacering-net/codeg/releases/download/v0.53.0/codeg_0.53.0_x64-setup.exe
+- Architecture: arm64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/spacering-net/codeg/releases/download/v0.53.0/codeg_0.53.0_arm64-setup.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    This release gives subscription limits a page of their own, so you can see how much of each agent's plan you have left and when it resets. Agents can now steer work they handed out while it is still running, and live feedback is on by default. Antigravity CLI and Devin can take your guidance in the middle of a turn, and Antigravity now carries on by itself after brief upstream errors. File trees, tables and the assistant's cards look better. This release also brings fixes for Windows, background tasks and Claude Code installs, and updates eleven bundled agents.
+    New
+    - A new "Subscription limits" page shows each agent's plan limits, reset times and balances for Claude, Codex, Antigravity, DeepSeek and other providers, Kimi Code, Grok, Cursor, Gemini CLI, OpenCode Go and Pi. You can also see a summary in the status bar and in the input box's context popover, and turn each agent on or off in the limit settings.
+    - An agent can now steer a task it handed to another agent while that task is running, and the message is clearly marked as coming from the agent that handed the task out, not from you.
+    - Live feedback is now on by default and is named "Live Feedback (Steering)", so agents pick up what you add while they work without any setup.
+    - Antigravity CLI and Devin now take your guidance in the middle of a turn. (#1438, @Adam-Dalloul, building on #1287 by @moncha3)
+    - ZCode now shows context compaction cards, and they are still there after you reopen the conversation. (#1445, @jackie-cqz)
+    - OpenCode's /goal now shows as goal cards, both live and in history.
+    - DeepSeek now supports "edit and resend" and guidance in the middle of a turn.
+    Improved
+    - When an Antigravity turn stops on a brief upstream error, Codeg now asks it to continue automatically (up to three times), so you no longer have to send another message by hand. (#1451, @Adam-Dalloul)
+    - Background work such as a dev server or a long test run now stays alive as long as it keeps writing output, instead of being stopped an hour after it started.
+    - File trees now draw guide lines under expanded folders, and names line up at every level; in changed-file lists the status letter moves to the right end of the row.
+    - Tables in replies and Markdown previews now show at their full height instead of being cut off at a fixed height, and in full screen you can scroll the whole table.
+    - Card headers in the assistant's conversation are now coloured by card type, and the main buttons and the input box use the assistant's own colour.
+    - A work card's actions have moved from its header to the buttons at the bottom of the card.
+    - The running message in the Session Details navigator now shows sub-agent and file counts like every other row, instead of a live clock.
+    - Updated dependencies that had security advisories.
+    - Updated to claude-agent-acp 0.115.1 and deepseek-acp 0.14.0.
+    - Updated bundled agents: Antigravity 1.5.26, OpenCode 2.4.6, CodeBuddy 2.190.0, Kimi Code 2.9.1, Grok 1.0.106, Cursor 2026.12.04-3564be9, Qoder 1.1.107, ZCode 0.109.1 and Command Code 1.96.0.
+    Fixed
+    - Fixed the agent settings page on Windows sometimes failing with "Connection pool timed out".
+    - Fixed Claude Code installs or upgrades that finished without the native binary being reported as successful. Codeg now checks for the binary after installing and repairs the install if it is missing. (#1447, @ana52070, #1446 reported by @ana52070)
+    - Fixed Codeg on Windows still running at full speed when the window was minimised or hidden to the tray. (#1433, @gitsatra)
+    - Fixed mouse selections in the editor landing in the wrong place after web fonts finished loading. (#1454, @Cuinnchen)
+    - Fixed the end of a stopped turn sometimes showing up inside the next turn when the window was hidden.
+    - Fixed a message to the assistant being stuck in the queue while the assistant was waiting for your answer to its own question.
+    - Fixed "View session" on a running board task sometimes showing only the last few steps.
+    - Fixed Grok failing to start, and Kimi Code tool results showing incorrectly after you reopen a conversation.
+    Thanks to @Adam-Dalloul, @gitsatra, @jackie-cqz, @ana52070, @Cuinnchen and @moncha3 for contributing to this release.
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    这一版把订阅额度做成了单独的页面，可以看到每个智能体的套餐还剩多少、什么时候重置。智能体可以在委托出去的任务运行途中给它补充指示，实时反馈也默认开启了。Antigravity CLI 和 Devin 支持在回合进行中接收你的指示，Antigravity 遇到短暂的上游错误后会自动继续。文件树、表格和助手卡片的外观都有改进。这一版还修复了 Windows、后台任务和 Claude Code 安装方面的问题，并升级了十一个内置智能体。
+    新增
+    - 新增「订阅额度」页面，显示各智能体套餐的额度、重置时间和余额，支持 Claude、Codex、Antigravity、DeepSeek 等模型服务商、Kimi Code、Grok、Cursor、Gemini CLI、OpenCode Go 和 Pi。状态栏和输入框的上下文弹窗里也能看到摘要，在额度设置里可以按智能体分别开关。
+    - 智能体可以在委托出去的任务运行途中给它补充指示，这些消息会标明来自委托方智能体，而不是你。
+    - 实时反馈改为默认开启，名称改为「实时反馈（引导）」，智能体工作时会收到你的补充，不用另外设置。
+    - Antigravity CLI 和 Devin 支持在回合进行中接收你的指示。（#1438，@Adam-Dalloul，基于 @moncha3 的 #1287）
+    - ZCode 会显示上下文压缩卡片，重新打开会话后也还在。（#1445，@jackie-cqz）
+    - OpenCode 的 /goal 会显示为目标卡片，实时和历史记录里都能看到。
+    - DeepSeek 支持「编辑后重发」，也支持在回合进行中接收指示。
+    改进
+    - Antigravity 的回合因短暂的上游错误中断时，Codeg 会自动让它继续（最多三次），不用你再手动发消息。（#1451，@Adam-Dalloul）
+    - 开发服务器、长时间测试等后台任务只要还在输出就会一直保持运行，不会在启动一小时后被停掉。
+    - 文件树展开的文件夹下会画出引导线，各层级的名称也对齐了；改动文件列表里的状态字母移到了行的最右边。
+    - 回复和 Markdown 预览里的表格按完整高度显示，不再被截在固定高度，全屏时可以滚动查看整张表格。
+    - 助手对话里的卡片标题栏按卡片类型着色，主按钮和输入框使用助手自己的颜色。
+    - 工作卡片的操作从标题栏移到了卡片底部的按钮里。
+    - 会话详情导航中正在运行的那条消息改为和其他行一样显示子智能体和文件数，不再显示实时计时。
+    - 升级了有安全公告的依赖。
+    - 升级到 claude-agent-acp 0.115.1 和 deepseek-acp 0.14.0。
+    - 内置智能体升级： Antigravity 1.5.26、OpenCode 2.4.6、CodeBuddy 2.190.0、Kimi Code 2.9.1、Grok 1.0.106、Cursor 2026.12.04-3564be9、Qoder 1.1.107、ZCode 0.109.1、Command Code 1.96.0。
+    修复
+    - 修复 Windows 上智能体设置页有时报「Connection pool timed out」的问题。
+    - 修复 Claude Code 安装或升级时缺少原生可执行文件却仍显示成功的问题，现在安装后会检查该文件，缺失时会自动修复。（#1447，@ana52070；#1446 由 @ana52070 报告）
+    - 修复 Windows 上窗口最小化或隐藏到托盘后 Codeg 仍全速运行的问题。（#1433，@gitsatra）
+    - 修复网页字体加载完成后编辑器里鼠标选区位置不对的问题。（#1454，@Cuinnchen）
+    - 修复窗口隐藏时，已停止回合的结尾有时出现在下一回合里的问题。
+    - 修复助手等待你回答它自己的提问时，发给助手的消息一直卡在队列里的问题。
+    - 修复看板上运行中任务的「查看会话」有时只显示最后几步的问题。
+    - 修复 Grok 无法启动，以及重新打开 Kimi Code 会话后工具结果显示不对的问题。
+    感谢 @Adam-Dalloul、@gitsatra、@jackie-cqz、@ana52070、@Cuinnchen 和 @moncha3 对本版本的贡献。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/spacering-net/codeg/releases/tag/v0.53.0
+ReleaseTime: 2026-12-08T17:27:45.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-08T20:18:17.6293370+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-08T20:18:17.6293370+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    4DAE7A32D02995296B478E88FFC3530EB30CC9AB06EE1D8CBE55513121FCDBD3:
+      Observation:
+        ObservedAt: 2026-12-08T20:18:20.4571342+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-08T20:18:20.4571342+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

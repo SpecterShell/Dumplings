@@ -1,0 +1,68 @@
+Version: 0.1.5968
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.5968/magpie-cli-windows-amd64.exe
+- Architecture: arm64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.5968/magpie-cli-windows-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Improvements
+    - Updated text hashing to process data in place, avoiding an unnecessary copy.
+    Performance
+    With local masking on, magpie checks every text of a request against what the masking model has already read, by each text's fingerprint. A request carries the whole conversation each time, and taking each fingerprint used to copy the text first. It is now taken from the text where it is. Measured on a Mac mini, a 40-message, 800 KB conversation already read:
+
+    | Each request's check | Before     | After                                         | Change           |
+    | -------------------- | ---------- | --------------------------------------------- | ---------------- |
+    | Memory               | 871 KB     | 1 KB                                          | −99.9%           |
+    | Allocations          | 41         | 1                                             | −98%             |
+    | Time                 | 445–461 µs | 315–340 µs (one run 526 µs on a busy machine) | about 25% faster |
+
+    In a real magpie's first 10 hours, these copies had allocated 2.9 GB, the third largest single source of memory churn.
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    改进
+    - 更新了文本哈希处理，使其就地处理数据，避免不必要的复制。
+    性能
+    开启本地脱敏后，magpie 会用每段文本的指纹，逐一核对请求里的文本有没有被脱敏模型读过。每个请求都带着整个对话，以前算每段文本的指纹前都要先把它复制一份；现在直接在原文上算。在 Mac mini 上实测，一个 40 条消息、800 KB、已读过的对话：
+
+    | 每个请求的核对 | 优化前     | 优化后                                | 变化     |
+    | -------------- | ---------- | ------------------------------------- | -------- |
+    | 内存           | 871 KB     | 1 KB                                  | −99.9%   |
+    | 分配次数       | 41         | 1                                     | −98%     |
+    | 耗时           | 445–461 µs | 315–340 µs（机器繁忙时有一次 526 µs） | 快约 25% |
+
+    一个真实运行的 magpie，开机后 10 小时里这些复制一共分配了 2.9 GB，是内存反复分配的第三大单一来源。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/yetone/magpie/releases/tag/v0.1.5968
+ReleaseTime: 2026-12-08T19:54:00.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-08T20:20:39.3118867+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-08T20:20:39.3118867+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    3D1E851FD5140A44363D315A160089D00A4C204827F53CE56518C32222345023:
+      Observation:
+        ObservedAt: 2026-12-08T20:20:42.9877436+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-08T20:20:42.9877436+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
