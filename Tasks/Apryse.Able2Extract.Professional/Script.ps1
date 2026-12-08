@@ -19,5 +19,12 @@ $Result = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
   AllowRollback         = $true
   SkipOlderLastModified = $true
   ReadVersion           = { param($Path) $Path | Read-ProductVersionFromExe }
+  # The MSI carries the full three-part version while the EXE carries the two-part one; align the MSI with the EXE
+  Installers            = @(
+    @{
+      InstallerIndex = 0
+      ReadVersion    = { param($Path) ($Path | Read-ProductVersionFromMsi) -replace '\.\d+$', '' }
+    }
+  )
 }
 Complete-DumplingsTaskUpdate -Context $Context -Update $Result
