@@ -21,6 +21,8 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     $Object2 = Invoke-WebRequest -Uri 'https://cli.devin.ai/docs/changelog/stable' | ConvertFrom-Html
+    # Remove "Download" accordion
+    foreach ($Node in @($Object2.SelectNodes('//summary[contains(., "Download ")]'))) { $Node.Remove() }
 
     $ReleaseNotesNode = $Object2.SelectSingleNode("//div[contains(@id, '$($TaskUpdate.CandidateState.Version.Replace('.', '-'))')]")
     if ($ReleaseNotesNode) {
