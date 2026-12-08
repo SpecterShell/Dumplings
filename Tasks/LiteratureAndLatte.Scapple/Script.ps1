@@ -24,7 +24,11 @@ if ($TaskUpdate.NeedsMetadata) {
           "d'st' MMMM yyyy",
           "d'nd' MMMM yyyy",
           "d'rd' MMMM yyyy",
-          "d'th' MMMM yyyy"
+          "d'th' MMMM yyyy",
+          "d'st' MMMM, yyyy",
+          "d'nd' MMMM, yyyy",
+          "d'rd' MMMM, yyyy",
+          "d'th' MMMM, yyyy"
         ),
         (Get-Culture -Name 'en-US'),
         [System.Globalization.DateTimeStyles]::None
