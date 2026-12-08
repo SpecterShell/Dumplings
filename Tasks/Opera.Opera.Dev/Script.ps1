@@ -36,9 +36,14 @@ $Context.CurrentState.Installer += [ordered]@{
   Architecture = 'x64'
   InstallerUrl = "https://get.geo.opera.com/pub/opera-developer/$($Context.CurrentState.Version)/win/Opera_Developer_$($Context.CurrentState.Version)_Setup_x64.exe"
 }
+$Arm64Url = "https://get.geo.opera.com/pub/opera-developer/$($Context.CurrentState.Version)/win/Opera_Developer_$($Context.CurrentState.Version)_Setup_arm64.exe"
+if ((Invoke-WebRequest -Uri $Arm64Url -Method Head -MaximumRetryCount 0 -SkipHttpErrorCheck).StatusCode -ne 200) {
+  Write-DumplingsTaskLog -Context $Context -Level Warning -Message "The arm64 installer for version $($Context.CurrentState.Version) is not available yet, skip checking"
+  return
+}
 $Context.CurrentState.Installer += [ordered]@{
   Architecture = 'arm64'
-  InstallerUrl = "https://get.geo.opera.com/pub/opera-developer/$($Context.CurrentState.Version)/win/Opera_Developer_$($Context.CurrentState.Version)_Setup_arm64.exe"
+  InstallerUrl = $Arm64Url
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
