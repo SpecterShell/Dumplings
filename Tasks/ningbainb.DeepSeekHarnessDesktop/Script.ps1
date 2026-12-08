@@ -23,7 +23,11 @@ if ($TaskUpdate.NeedsMetadata) {
       $ReleaseNotesCNTitleNode = $ReleaseNotesObject.SelectNodes('./h2').Where({ $_.InnerText -match "[${CJK}]" }, 'First')
       $ReleaseNotesTitleNode = $ReleaseNotesObject.SelectNodes('./h2').Where({ $_.InnerText -notmatch "[${CJK}]" }, 'First')
       if ($ReleaseNotesCNTitleNode -and $ReleaseNotesTitleNode) {
-        $ReleaseNotesCNNodes = for ($Node = $ReleaseNotesCNTitleNode.NextSibling; $Node -and $Node.Name -notin @('h1', 'h2'); $Node = $Node.NextSibling) { $Node }
+        $Stop = $false
+        $ReleaseNotesCNNodes = for ($Node = $ReleaseNotesCNTitleNode[0].NextSibling; $Node -and $Node.Name -notin @('h1', 'h2'); $Node = $Node.NextSibling) {
+          if (-not $Stop -and $Node.Name -eq 'h3' -and $Node.InnerText -match '^\s*(验证|Verification)\s*$') { $Stop = $true }
+          if (-not $Stop) { $Node }
+        }
         # ReleaseNotes (zh-CN)
         $TaskUpdate.CandidateState.Locale += [ordered]@{
           Locale = 'zh-CN'
@@ -31,7 +35,11 @@ if ($TaskUpdate.NeedsMetadata) {
           Value  = $ReleaseNotesCNNodes | Get-TextContent | Format-Text
         }
 
-        $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and $Node.Name -notin @('h1', 'h2'); $Node = $Node.NextSibling) { $Node }
+        $Stop = $false
+        $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode[0].NextSibling; $Node -and $Node.Name -notin @('h1', 'h2'); $Node = $Node.NextSibling) {
+          if (-not $Stop -and $Node.Name -eq 'h3' -and $Node.InnerText -match '^\s*(验证|Verification)\s*$') { $Stop = $true }
+          if (-not $Stop) { $Node }
+        }
         # ReleaseNotes (en-US)
         $TaskUpdate.CandidateState.Locale += [ordered]@{
           Locale = 'en-US'
@@ -61,3 +69,4 @@ if ($TaskUpdate.NeedsMetadata) {
   }
 }
 Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate
+
