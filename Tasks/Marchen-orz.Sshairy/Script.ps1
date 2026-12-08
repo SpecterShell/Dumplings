@@ -18,16 +18,40 @@ if ($TaskUpdate.NeedsMetadata) {
     # ReleaseTime
     $TaskUpdate.CandidateState.ReleaseTime = $Object1.published_at.ToUniversalTime()
 
+    # ReleaseNotes
+    if ($Object1.body -match '(?s)<!-- zh -->(.*?)<!-- /zh -->') {
+      # ReleaseNotes (zh-CN)
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
+        Locale = 'zh-CN'
+        Key    = 'ReleaseNotes'
+        Value  = $Matches[1] | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+      }
+    }
+    if ($Object1.body -match '(?s)<!-- en -->(.*?)<!-- /en -->') {
+      # ReleaseNotes (en-US)
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotes'
+        Value  = $Matches[1] | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+      }
+    } else {
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
+    }
+
     # ReleaseNotesUrl (en-US)
     $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = $Object1.html_url
     }
+    # ReleaseNotesUrl (zh-CN)
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
+      Locale = 'zh-CN'
+      Key    = 'ReleaseNotesUrl'
+      Value  = $Object1.html_url
+    }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
-
-  $null = Register-DumplingsTaskIce -Context $Context -GitHubRelease $Object1
 }
 Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate
