@@ -1,0 +1,68 @@
+Version: 0.1.5973
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.5973/magpie-cli-windows-amd64.exe
+- Architecture: arm64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.5973/magpie-cli-windows-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Improvements
+    - Plugins now process request data directly instead of making a copy, which can improve performance and reduce memory usage.
+    Performance
+    Every request a plugin serves (Cursor, Kiro, Factory, Zed and every other plugin subscription) used to have its whole body copied once more before it went to the plugin. magpie now hands over the bytes the gateway already holds, checking them piece by piece through one reused 32 KB buffer instead of copying (a ~1 MB request, measured on a Mac mini):
+
+    | Each plugin request | Before     | After        | Change          |
+    | ------------------- | ---------- | ------------ | --------------- |
+    | Memory allocated    | 983 KB     | about 0.2 KB | −99.98%         |
+    | Allocations         | 2          | 1            | −50%            |
+    | Time                | 105–183 µs | 44–124 µs    | about 2× faster |
+
+    In a real magpie's 10 hours (108.7 GB allocated in all), this copy alone was 1.53 GB. It is gone.
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    改进
+    - 插件现在直接处理请求数据，而不是先进行复制，这可以提高性能并减少内存使用。
+    性能
+    经插件发出的每个请求（Cursor、Kiro、Factory、Zed 等所有插件订阅），magpie 以前都要把整个请求体再复制一份交给插件。现在直接用 gateway 手里已有的那份字节，只用一块 32 KB 的复用缓冲逐段核对内容一致，不再复制（约 1 MB 的请求，在 Mac mini 上实测）：
+
+    | 每个插件请求 | 优化前     | 优化后    | 变化      |
+    | ------------ | ---------- | --------- | --------- |
+    | 内存分配     | 983 KB     | 约 0.2 KB | −99.98%   |
+    | 分配次数     | 2          | 1         | −50%      |
+    | 耗时         | 105–183 µs | 44–124 µs | 约快 2 倍 |
+
+    一个真实运行 10 小时的 magpie（共分配 108.7 GB）里，这一份复制就占了 1.53 GB，现在全部省掉。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/yetone/magpie/releases/tag/v0.1.5973
+ReleaseTime: 2026-12-08T21:48:20.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-08T21:57:31.3245411+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-08T21:57:31.3245411+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    3D1E851FD5140A44363D315A160089D00A4C204827F53CE56518C32222345023:
+      Observation:
+        ObservedAt: 2026-12-08T21:57:35.9959146+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-08T21:57:35.9959146+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
