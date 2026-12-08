@@ -5,6 +5,12 @@ $Context.CurrentState.Version = [regex]::Match($Global:DumplingsStorage.CPUZDown
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
+  Architecture    = 'x86'
+  InstallerLocale = 'en-US'
+  InstallerUrl    = "https://download.cpuid.com/cpu-z/cpu-z_$($Context.CurrentState.Version)-rog-en.exe"
+}
+$Context.CurrentState.Installer += [ordered]@{
+  Architecture    = 'x64'
   InstallerLocale = 'en-US'
   InstallerUrl    = "https://download.cpuid.com/cpu-z/cpu-z_$($Context.CurrentState.Version)-rog-en.exe"
 }
