@@ -123,11 +123,30 @@ jobs:
         if: always()
         run: |
           $StatusPath = Join-Path $PWD 'Dumplings' 'Outputs' 'Status'
+          $null = New-Item -Path $StatusPath -ItemType Directory -Force
+          $RunUrl = "${env:GITHUB_SERVER_URL}/${env:GITHUB_REPOSITORY}/actions/runs/${env:GITHUB_RUN_ID}"
           if (-not (Test-Path -LiteralPath (Join-Path $StatusPath 'index.html') -PathType Leaf)) {
-            $null = New-Item -Path $StatusPath -ItemType Directory -Force
-            $RunUrl = "${env:GITHUB_SERVER_URL}/${env:GITHUB_REPOSITORY}/actions/runs/${env:GITHUB_RUN_ID}"
             $Html = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Dumplings task status</title></head><body><h1>Dumplings task status</h1><p>The automation run ended before the task status report was generated. See the <a href="' + $RunUrl + '">workflow run</a> for details.</p></body></html>'
             Set-Content -LiteralPath (Join-Path $StatusPath 'index.html') -Value $Html -Encoding utf8NoBOM
+          }
+          if (-not (Test-Path -LiteralPath (Join-Path $StatusPath 'status.json') -PathType Leaf)) {
+            $FallbackPayload = [ordered]@{
+              generatedAt = (Get-Date -AsUTC).ToString('yyyy-MM-ddTHH:mm:ssZ')
+              stopReason  = 'Incomplete'
+              run         = [ordered]@{
+                workflow      = [string]$env:GITHUB_WORKFLOW
+                runNumber     = [string]$env:GITHUB_RUN_NUMBER
+                runId         = [string]$env:GITHUB_RUN_ID
+                repository    = [string]$env:GITHUB_REPOSITORY
+                commit        = [string]$env:GITHUB_SHA
+                url           = $RunUrl
+                repositoryUrl = "${env:GITHUB_SERVER_URL}/${env:GITHUB_REPOSITORY}"
+              }
+              summary     = [ordered]@{ total = 0; succeeded = 0; failed = 0; skipped = 0; blocked = 0; running = 0; pending = 0; failureCategories = [ordered]@{} }
+              telemetry   = $null
+              tasks       = @()
+            }
+            ConvertTo-Json -InputObject $FallbackPayload -Depth 6 -Compress | Set-Content -LiteralPath (Join-Path $StatusPath 'status.json') -Encoding utf8NoBOM
           }
         shell: pwsh
       - name: Upload status page
@@ -151,8 +170,8 @@ jobs:
   deploy:
     name: Deploy status page
     needs: build
-    # Deploy the status page even when the task run failed; skip only on cancellation
-    if: ${{ !cancelled() }}
+    # Deploy the status page even when the task run failed; skip on cancellation/timeout so live status.json is preserved
+    if: ${{ always() && needs.build.result != 'cancelled' && !cancelled() }}
     runs-on: ubuntu-latest
     permissions:
       actions: read
