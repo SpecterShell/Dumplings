@@ -1,0 +1,69 @@
+Version: 0.10.0
+Installer:
+- Architecture: x64
+  InstallerType: inno
+  InstallerUrl: https://github.com/igor-alexandrov/tabletist/releases/download/v0.10.0/tabletist-v0.10.0-x86_64-pc-windows-msvc-setup.exe
+- Architecture: arm64
+  InstallerType: inno
+  InstallerUrl: https://github.com/igor-alexandrov/tabletist/releases/download/v0.10.0/tabletist-v0.10.0-aarch64-pc-windows-msvc-setup.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    A release about new ways in: Redis connections, a password a command prints (for Cloud SQL, RDS and Azure IAM tokens), Linux following the desktop's light or dark, and installs from winget and Fedora COPR. The website is rebuilt, and shows each look's keys and pictures.
+    Redis connections
+    - A read-only key browser for a standalone Redis server, or one that speaks its protocol (Valkey, KeyDB, Dragonfly), with TLS and an SSH tunnel as for the others. Sentinel, Cluster and Unix sockets are not supported. (#288)
+    - The sidebar lists the keys grouped by prefix (book: › reviews:), each with its type. Keys are listed with SCAN, never KEYS, so a large database never blocks the server; on production Tabletist waits 20 ms between steps. Past 100,000 keys the scan stops and Scan all goes on. Filter keys… (⌘F, / on Omarchy) scans again with a pattern.
+    - A key opens in a tab with its type, size, encoding and expiry, and its value: a string as text (JSON pretty-printed, binary as hex), a hash, list, set, sorted set or stream as a table read a page at a time, a RedisJSON value as JSON. Copy value and Copy key (y and Y on Omarchy).
+    - Switch database from the connection's chip or with ⇧⌘D (Ctrl+Shift+D on Windows, Linux and Omarchy), listed with their keys.
+    - Read-only by Tabletist's own list: every command is checked before it is sent, and anything off the list is refused before it reaches the server. For the server itself to refuse writes, sign in as an ACL user without write permission. Agents cannot reach a Redis connection yet.
+    - The dialog's URL tab reads redis://, rediss:// and redis-cli … lines, and Test names what it reached or why it failed (WRONGPASS, NOAUTH, NOPERM, no TLS).
+    - connections.toml is written as version 12 once it holds a Redis connection, so an older Tabletist refuses the file rather than losing the connection.
+    A password from a command
+    - Tick Password from a command under a PostgreSQL or MySQL connection's password and write a command: gcloud sql generate-login-token, aws rds generate-db-auth-token …, az account get-access-token …. Tabletist runs it before each new connection (open, Reconnect, an idle session woken, Test, a Files connection attaching it, and each agent session) and uses the line it prints. It is never cached, so a reconnect after the token expired gets a new one, and agents on the MCP server can connect where "ask every time" left them out. (#420, #423)
+    - A failed command shows "The password command failed" with its reason and its last stderr line, never its output. In connections.toml: password = "command" and password_command = [...]. Thanks to @jeremy-albinet for asking.
+    Linux follows the desktop's light or dark
+    - Theme System now follows the desktop on Linux, and so does the Omarchy look on a desktop other than Omarchy. Before, both always drew dark. Tabletist reads the desktop portal's color scheme, which GNOME, KDE and Hyprland desktops serve, and changes with it while it runs. Where the desktop names neither, it stays dark. (#431)
+    Installing
+    - Windows: winget. winget install Tabletist.Tabletist installs the same setup program as the release page, and winget upgrade Tabletist.Tabletist updates it, once winget's moderators have taken the package in. (#434)
+    - Fedora: COPR. sudo dnf copr enable aleksandrov/tabletist, then sudo dnf install tabletist. Each stable release is built there with Fedora's Rust, and sudo dnf upgrade brings it. Settings › Updates says the package manager updates it. (#435)
+    Smaller changes
+    - Linux: text you select goes to the PRIMARY selection, so a middle-click pastes it in another app, as in other Linux apps. (#437)
+    - SQL editor: the text shares a baseline with the line numbers. It sat 2.5 pt above them. (#437)
+    - fastframe is 0.20.0 and egui 0.38, with today's look and scrolling kept: Inter at its text size, and no coasting or rubber-banding. The sidebar's saved width resets once after updating. serde_json is 1.0.157, for RUSTSEC-2026-0649 and RUSTSEC-2026-0650. (#437)
+    On the site
+    - Rebuilt with Starlight: a sidebar with every page, search, "On this page" lists and code frames with a copy button. Every page keeps its URL and its anchors. (#419)
+    - A look switch in the header: macOS, Windows, Linux (Classic) or Omarchy. Keys are drawn as that look's keycaps, the text is that look's, and the pictures are its windows. The first visit guesses from the system. (#425, #426, #427, #428, #429, #432)
+    - Your look is one page for the four looks, with new parts for Windows and Linux's classic look. The Omarchy keys are in Keyboard shortcuts. (#430)
+    - Easier to read: option tables as lists with an anchor each, keys as keycaps, screenshots in the reader's light or dark and larger on a click, warnings boxed. Settings and files is split into five pages, and old links land where they pointed. (#422, #424)
+    - The connections pages cover Redis and a password from a command; the Download page covers winget and Fedora.
+    Full Changelog: https://github.com/igor-alexandrov/tabletist/compare/v0.9.0...v0.10.0
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/igor-alexandrov/tabletist/releases/tag/v0.10.0
+ReleaseTime: 2026-12-08T00:10:54.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    4E07E116803647E1A03DAE96CCD54DF58BF6C378BBF3074E20D25FC9762D8798:
+      Observation:
+        ObservedAt: 2026-12-08T04:35:38.0302315+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-08T04:35:38.0302315+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    6DAC87FB5EB7441ED9D151B14BE31014B1AA787E7C52CF3422A176D8AFE8E5E1:
+      Observation:
+        ObservedAt: 2026-12-08T04:35:43.3985645+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-08T04:35:43.3985645+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

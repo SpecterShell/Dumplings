@@ -1,0 +1,188 @@
+Version: 0.8.0
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/Ray-lea/Argus/releases/download/v0.8.0/Argus_0.8.0_x64-setup.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    v0.8.0 introduces AI access, disabled by default. When enabled, local AI clients can use MCP to query the process, performance, history, service and startup data collected by Argus. This read-only access can help identify the causes of slowdowns, high resource usage and heat. In-app updates now use a post-quantum ML-DSA-65 signature alongside Ed25519 to verify the origin and integrity of installers and release notes. In this release, the Ed25519 signature still determines whether an update is installed. Argus writes the post-quantum verification result to the diagnostic log. Future versions will require both signatures to pass, so even a quantum computer capable of breaking Ed25519 could not forge an update with that signature alone.
+    This release also adds a choice of identities for new tasks, process multiselection and bulk actions, scheduled tasks on Startup, thresholds for readings, reading cards in the monitors, taskbar number formats, custom fonts and a Korean interface. After a rework of data collection and the interface, each sample takes about half as long, and dedicated GPU memory usage while the main window is hidden in the system tray has also roughly halved. Read “Upgrading” first if using the privileged service or upgrading from 0.5.0 or earlier.
+    The user guide (in Chinese) explains how to configure AI access and which data clients can query. See the documentation site (in Chinese) for details on other features.
+    Breaking changes
+    - Privileged service protocol: The communications protocol changes from version 12 to 13. Argus and the service must use the same protocol to read service data and perform privileged operations. Update any service installed by 0.7.0 or earlier before using these features. The updated service no longer handles these requests from older Argus versions.
+    - Data from versions before 0.5: Argus still reads settings written before 0.5, with two changes to older formats. A global shortcut disabled solely by an empty value becomes active with its default key combination. If only “Interface animations” was set, “Window transitions” now follows Windows. WebView2 caches and registry entries left by the Task Manager replacement self-test are no longer cleaned up and do not affect use. Logon startup entries pointing to old program copies are no longer rewritten automatically. See “Upgrading” for instructions.
+    Features
+    - AI access: Settings adds an “AI access” section with “Allow AI clients” off by default. When enabled, AI clients running as the same Windows user launch argus.exe --mcp over stdio. A set of 10 read-only tools provides a system overview, processes, historical readings and events, services and startup items. Process and performance readings come from the latest sample, so queries do not trigger extra sampling. Responses exclude process command lines, window titles, accounts running the processes, network connections, IP and MAC addresses, and hardware serial numbers. Environment variables or placeholders replace user folders in paths, and placeholders also replace server names in network share paths. Copy the configuration from “Client setup”, or copy the instructions from “Let the AI client set it up” into an AI client that can edit its own configuration. (#233)
+    - Post-quantum signatures: Installers for x64 and ARM64 and the release notes now carry an ML-DSA-65 (FIPS 204) signature alongside their Minisign (Ed25519) signature. The signature covers the file type (an installer for a specific architecture or release notes), version number and SHA-512 digest. It cannot be reused for another version, architecture or file type. In this release, the in-app updater verifies the signature and logs the result. An absent or invalid post-quantum signature does not yet block an update.
+    - Run new task: Under “Run as”, select “Current user (standard)”, “Current user (administrator)”, “Other user…”, SYSTEM or TrustedInstaller. The “Enable all privileges” checkbox is also available. Running as SYSTEM or TrustedInstaller, or enabling all privileges, requires confirmation in a warning dialog after clicking “Run”. Documents and links open using the file associations of the selected identity. If opening fails, Argus reports the reason. When Argus runs with standard privileges, “Other user…” can also open documents and links. (#207)
+    - Process multiselection and bulk actions: Ctrl-click to add or remove individual items, Shift-click or press Shift and an arrow key to select a range, or press Ctrl+A to select all items shown in the current list. Right-click the selection to end, suspend or resume processes, set priority, I/O priority, memory priority or efficiency mode, or copy the selected rows. The details pane shows the selected process count and their combined resource usage. (#90)
+    - Window actions and process selection: Right-click a foreground process with a taskbar window to open the “Window” submenu and bring its window to the foreground, restore, minimize, maximize or close it. Press and hold “Find window’s process” on the page toolbar, drag to the target window and release to select its process on the Processes page. (#110)
+    - Scheduled tasks on Startup: Startup lists non-system scheduled tasks that run a program at logon or boot. Use the “Location” column header to filter by registry, startup folder, app package or scheduled task. The current user can enable, disable or delete their own standard-privilege logon tasks directly. Run Argus as administrator to change tasks that run with highest privileges or belong to another account, all users or SYSTEM. (#132)
+    - Reading thresholds: Under “Components → Thresholds”, set thresholds for CPU and GPU usage and temperature, memory and GPU memory usage percentages, disk active time and temperature, battery level, and network receive and send rates. “High” appears in amber and “Critical” in red. Set “Hold” to “At once” or to 3, 5 or 10 seconds. The desktop and taskbar monitors share these settings. The “Trend”, “Share” and “Number” tray icon styles change color at the CPU usage thresholds.
+    - Reading cards: Hover over a CPU, memory, GPU, disk or network reading in either monitor to see device information and a chart of the last 60 samples. Adjacent readings for the same taskbar device share a card. Each card lists the five apps using the device most. GPU cards count only that GPU’s engines, while app rates on disk and network adapter cards are totals across all disks or adapters, respectively. Click an app to find its process, or right-click to open its file location or end it. Links at the bottom open Performance or History.
+    - Taskbar monitor appearance: Adjust font size and opacity under “Components → Taskbar monitor”. On horizontal taskbars, the label style supports one or two lines. Set “Value color” to “Plain” or “Colored”. (@hansugao #195, #170)
+    - Taskbar number format: Set “Number format” to “Standard” (the default), “Compact” or “Steady”. Expand “Show options” to adjust rate notation, the smallest rate unit, decimal places, the percent sign and value smoothing individually.
+    - Taskbar reading names and order: Under “Readings shown”, give each reading a name of up to 12 characters. Swap the order of disk reads and writes or network receives and sends in both one- and two-line layouts. When space is limited, only complete readings appear. “+N” counts the rest. Hover over it to see them. (#174)
+    - Animated runner tray icon: The new “Runner” style for “Tray icon” under “Components → System tray” shows a cat whose running speed varies with CPU usage and whose color varies with memory usage. (@hansugao #196, #170)
+    - Fonts: Under “Settings → Language and appearance”, choose the “Interface font” and “Monospaced font”. The latter is used for paths, command lines, network addresses and ports. Choose a separate font under “Components → Taskbar monitor”. (#242)
+    - Rendering GPU: “Settings → Animations” adds “Rendering GPU”, set to “Automatic” by default. On hybrid graphics laptops, select the GPU for hardware acceleration. Argus continues to prefer it after waking from hibernation or connecting a monitor and automatically uses another available GPU if the selected one is unavailable. Reopening the GPU list shows newly connected GPUs and marks a selected GPU that was removed as unavailable. (#201)
+    - Small windows: The window’s client area can shrink to 309 × 312 logical pixels to fit a narrow column in Windows snap layouts. When width is limited, navigation narrows or moves to the top. Use “Switch device” on Performance to select a collapsed device. When the Processes page lacks vertical space, some toolbar controls move to “More actions”. (@shteudguy #225)
+    - Welcome guide: The first step now also offers theme selection. The new “Tray and monitors” step offers a choice of tray icon style and switches for the taskbar and desktop monitors. The “Stay up to date” step can turn “Notify me when an update is available” on or off. The final step lists common actions such as switching pages with Ctrl+1–9.
+    - Korean: The interface, installer and changelog are now available in Korean. (@jinhyeok694 #181, #117)
+    - Copy network addresses: On Performance, each IPv4 address, IPv6 address and physical address of a network adapter has a copy button. Addresses revealed by expanding the list can also be copied. (#208)
+    - Privileged service status: When Argus reads kernel sensors through the privileged service and Windows Service Control Manager confirms that the service stopped unexpectedly, Argus displays a notice once per session. Click “View” to open the service card in Settings. If the selected period has no readings from kernel sensors such as CPU core voltage, the History track indicates that the sensors are off or unavailable and provides a link to Settings.
+    Performance
+    - Sampling and data refresh: Process queries and hardware sampling run in parallel, and the interface reads the sample results directly. In a comparison of release builds with about 610 processes, median sampling time fell from 27.3 ms to 12.4 ms. Private committed memory on Processes and Performance fell by about 10%–14%.
+    - List scrolling and history charts: On a 165 Hz display, draw time per frame fell by about 38% when scrolling rapidly through services, and by about 34% when panning history charts or scrolling the historical process table. Moving the pointer over history charts or scrolling process details also uses less GPU time.
+    - Chart animations and software rendering: With “Chart animations” set to “Balanced” or “Power saving”, the window wakes less often when there is nothing to redraw. With “Hardware acceleration” off, panning history charts and scrolling the historical process table use about 73% fewer CPU cycles per frame.
+    - Background usage: In a comparison of release builds with the main window hidden in the tray, dedicated GPU memory fell from about 90–99 MiB to 47–48 MiB, and private committed memory fell by about 15%–27%. Argus reclaims unused sampling memory after many processes exit at once.
+    - GPU and resident memory: Monochrome charts, high-resolution process overview charts and charts in 4K windows use less GPU memory. In chart refresh comparisons with a 1720 × 1063 client area, dedicated GPU memory fell by about 6 MiB on Processes and 13 MiB in the CPU multicore view. The interface loads text only for the active language. Reading NVIDIA sensors now leaves about 20 MiB less resident memory in use (measured on an RTX 4060 Laptop).
+    - Process observation: When opening a process observation file with 131,072 records, heap memory for observation data fell from about 29 MiB to about 17 MiB.
+    - List scrolling at high scaling: In release builds at 150% effective scaling, scrolling the Startup page with 62 long commands rose from about 29–30 to 100 frames per second. UI thread CPU time per second fell by about 57%–58%, while utilization of the busiest GPU engine rose from about 1.0% to 1.6%.
+    Fixes
+    - CPU temperature and frequency caps: Argus no longer queries ACPI thermal zone temperatures, which could cause firmware on some laptops to limit CPU frequency. CPU temperature comes from the processor’s internal sensors, using package temperature first and the hottest core when package temperature is unavailable. (#218, #226)
+    - Startup and refresh: On some computers, Windows energy or processor counters take several seconds to read. Argus now reads them in the background so startup and refresh can proceed while the query runs. If the energy counters become ready only after Argus starts, CPU power readings resume instead of staying missing until Argus restarts. If a GPU cannot initialize the renderer when opening a window, Argus tries another GPU or software rendering. (#246, #253, #266)
+    - Task Manager replacement: When Explorer restarts with restricted privileges after a crash, the Task Manager entry point still opens Argus and replacement can be enabled again. On Windows 10, Argus requests elevation as needed when the system Task Manager is opened with standard privileges. If security software briefly locks the launcher when enabling replacement, Argus waits up to 10 seconds and retries. (#257, #253)
+    - Privileged service and security software: When Windows refuses to start the privileged service, Argus retries for up to 30 seconds. If Windows still refuses, a message suggests adding the service directory to the security software’s trusted list. When writing the administrator launcher and authorization record, Argus also waits for short-lived file locks to clear. If a protected directory fails validation, the message identifies the directory and the reason. (#217)
+    - Privileged service maintenance: If another program has taken over the Task Manager entry point, Argus can still update or repair the privileged service while preserving that entry point and the recovery files. Once Argus detects an older protocol in the running service, it remembers the result and skips repeated service checks when reading sensor, disk or network data. Connections from low-integrity processes leave request slots available for sensor reads and service operations.
+    - Uninstalling the privileged service: When the Task Manager replacement has been restored and no other program has taken over the entry point, uninstalling the service also deletes the replacement’s launcher, recovery tool and recovery record instead of leaving them in the Argus Privileged folder. The confirmation dialog explains whether uninstalling will restore Windows Task Manager or preserve another program’s configuration.
+    - Installation: Fixed an “Entry point not found” message on some computers during installation or update when the version checker could not find the GetWindowSubclass system function. When reinstalling in a protected installation folder, the existing executable remains usable if copying is interrupted. During cleanup, Argus preserves files at the destination if a writable folder becomes a junction. Setup offers a retry if it can neither move the old installation folder aside nor remove the old files. If the old files are in use, close the program using them and retry, or cancel the upgrade to keep the original program and uninstaller.
+    - In-app updates: Update checks and downloads accept only HTTPS redirects. Direct GitHub downloads request installers only from GitHub and installers are limited to 512 MiB. The stable channel filters out misrouted prereleases. On either channel, Argus stops offering a download as soon as a check finds it has been withdrawn, even if its replacement fails to download. Argus uses the verified installer even if a junction in the cache path changes, then removes the tray icon and closes the taskbar monitor after launching it.
+    - AMD Ryzen sensors: Argus supports sensor table 0x00540104 on single-CCD Raphael processors such as the Ryzen 5 7500F. The CPU overview shows “Temperature limit” on supported Ryzen APUs and Raphael processors. When the PCI bus is briefly busy, package and CCD temperatures each retain their last valid value for up to 3 seconds. Argus retries once when a sensor on certain APUs temporarily refuses a read. (#219, #234, #235)
+    - CPU and GPU readings: Argus prefers the base speed reported by Windows for Intel hybrid and mobile processors. On dual-GPU laptops, GPU numbering follows Task Manager order and Argus attempts to read sensors as soon as the discrete GPU wakes. Unconnected fans no longer show 65,535 RPM, and “Max temperature” on some AMD GPUs again gives the correct Celsius value. If a discrete GPU briefly ran between samples and has already gone back to sleep, Argus skips driver queries that could wake it. (#219)
+    - Multi-GPU history: For data recorded per GPU, tooltips on each GPU usage track in History rank processes by usage on that GPU. If the selected period includes records without a GPU breakdown, the tooltip explains that the ranking uses usage across all GPUs. (#213)
+    - NVMe health log: Changing the base for raw values keeps readings such as read and write command counts and power-on hours in decimal.
+    - Historical process table: Click column headers such as “Disk”, “Power usage” and “Time recorded” to sort by that column. When following the latest readings, resource counts not yet available for a new process stay blank. If the selected time, period or trend metric changes before a read finishes, the table shows the latest selection. Dates, times and time ranges in History follow the interface language.
+    - Saving settings: The interface stays responsive while writing changes to the theme, language or keyboard shortcuts to disk. When settings change in quick succession or Argus exits during a save, Argus saves the later changes. If saving fails after the theme or language changes, a notification explains that the previous setting may return on the next launch. If a preference migration fails to save, a history range chosen and saved afterwards survives the next restart.
+    - Locked settings file: If another program keeps the settings file locked at startup, Argus runs this session with default settings and does not overwrite the file. History recording, keyboard shortcuts and update checks pause for the session, and Settings shows why. Close the program using the file and restart Argus to restore the saved settings.
+    - Times in Settings and History: The “Last checked” time and the “records since” date in history settings use the daylight saving offset applicable at the time, fixing a one-hour discrepancy. For historical intervals that span a daylight saving change, the process table title and tooltip show the UTC offset at each end.
+    - Process action targets: Argus verifies process identity before actions such as ending a process. Even if the target record has a creation time of zero, Argus checks the current process to avoid acting on a different process that reused the PID. If a new process reuses the PID of one that just exited, the old row no longer shows the new process’s path, description or icon.
+    - Process list: When hovering pauses sorting, opening the context menu keeps the row order. If Explorer has multiple processes, the desktop shell can be restarted again from the menu after a restart. Navigating to a process from the parent process in the details pane, History or a file usage check scrolls to its row. While sorting is paused, new processes stay in their own app or process tree branch. If a process changes category or the list switches to grouping by user, each row stays under the correct heading. (#228, #248)
+    - Keyboard navigation in empty lists: Pressing ↑, Page Up or End no longer crashes Argus when a search or filter leaves a list empty.
+    - Process view and sorting: When a saved process view name is unrecognized, Processes opens in the default “Apps” view. If the saved sort column is unrecognized, the page sorts by CPU and retains the saved ascending or descending order.
+    - Go to service: When Services shows only stopped services, navigating from a process to a running service clears the filter and selects that service. When a search or filter hides the selected service, the page bar disables the start, stop and restart buttons.
+    - Startup page: Sorting by “Location” uses the names shown in the interface. Startup now finds executables when arguments are separated by tabs or when only a program name is provided and must be looked up in PATH, avoiding an incorrect “File missing” label.
+    - What's using the file: If a second group of files is dropped before the previous query completes, the dialog shows the programs using the second group.
+    - Open file location: When a file manager such as Directory Opus is the default for opening folders, “Open file location” uses it. If the file manager has registered a window with Windows, it also selects the target file. (#210)
+    - StartAllBack classic taskbar: The taskbar monitor fits its readings into the space the button area can spare, keeping task buttons visible. Closing the monitor returns that space. (@youxiaohou #224)
+    - Monitor placement and text: After switching projection modes with Win+P, restoring the extended desktop moves the taskbar monitor back to the selected display. At scaling levels such as 125%, the desktop monitor’s list panel shows full names such as “Memory” and “Battery”. When the taskbar monitor uses “Two rows” labels and runs out of space, it shows the first readings in the configured order. (#241)
+    - Rounding in monitors: Temperatures displayed in whole degrees round half degrees away from zero, matching the color change at whole-degree thresholds. CPU and memory percentages in the tray tooltip follow the same rule.
+    - Charts and dialogs: Chart fills have smoother light-to-dark gradients. Hovering over the process overview strip no longer produces flickering stripes. The background overlay changes brightness smoothly when switching dialogs.
+    - Time range and setup layout: The “Custom time range” dialog stacks its calendar and events when space is limited. At fractional scaling, all dates in a week stay on one row. The buttons in first-run setup wrap and remain accessible when the interface is enlarged.
+    - Chart refresh: With hardware acceleration enabled, charts no longer occasionally reuse an old image and omit a new sample. When the pointer stays over a CPU core card, its tooltip updates temperature, frequency, utilization and kernel time with each sample.
+    - Drop-down lists: As the keyboard highlight moves, the list scrolls to keep it in view. Opening a list scrolls to the current selection.
+    - Mouse wheel scrolling: Reversing direction during a fast scroll moves the list back from the last position shown. With Windows set to scroll one screen at a time, one notch scrolls a list by one page. With windowed variable refresh rate enabled, static pages scroll without pausing and then jumping. (#256, #269)
+    - Memory and GPU memory: Fixed memory growth with some NVIDIA drivers while charts scroll continuously. After process list scrolling, Argus promptly releases GPU memory held by inactive chart layers. Closing the last dialog immediately releases the GPU memory for its layer. The Performance page releases its preview charts when a disk, network adapter or battery is removed, so repeated device changes no longer accumulate chart memory.
+    - Error messages: When ending a process, setting priority, operating a service or disconnecting fails, the notification identifies the target, action and reason. System errors prefer the interface language and display hexadecimal error codes. Common update, file read/write and selection dialog errors also have specific explanations. If Windows denies a process action despite administrator privileges or execution through the privileged service, the message explains that the process may be protected.
+    - Translations: The Traditional Chinese History page and action messages now use the same term for the privileged service. Spanish process and service action messages consistently use the formal form of address. The Simplified and Traditional Chinese installers use consistent wording when asking to close a running copy of Argus.
+    Other
+    - Interface framework: GPUI Kit is updated to 0.12.0 and GPUI to 0.3.15. Windows on other virtual desktops pause drawing and redraw on the next screen refresh upon return. Moving a selection in a table with the keyboard scrolls the target row or column into view. In release builds compared before and after the framework upgrade alone, CPU time fell by about 20% when rapidly panning and scrolling History.
+    - Dependencies: The windows interface library is updated to 0.101.0. heapless is updated to 0.9.4, addressing nine memory safety advisories from RUSTSEC-2026-0574 through RUSTSEC-2026-0582. The JSON parser serde_json is updated to 1.0.157, addressing the security advisories RUSTSEC-2026-0649 and RUSTSEC-2026-0650. These updates are installed with Argus and require no separate action.
+    Upgrading
+    - Privileged service: Upgrading the installed edition attempts to update an already installed privileged service. If the portable edition still uses an older service or the installer could not update it, click “Update service” under “Settings → Permissions → Privileged service” and approve elevation. Until the service is updated, readings that depend on it are unavailable, and manual actions and rules run with Argus’s own privileges.
+    - CPU temperature: Starting with this release, no new CPU temperatures are collected when kernel sensors are off. Previously recorded history remains available. On supported x64 computers, enable “Kernel sensors” under “Settings → Permissions” to continue displaying and recording CPU temperature.
+    - Upgrading from 0.5.0: History files written by v0.5.0 cannot be viewed. Continuing to record on the day of the upgrade also overwrites that day’s old file. To keep these files, exit Argus and back up the history folder before upgrading. See Upgrading older versions and preserving data (in Chinese).
+    - Upgrading from 0.4.x or earlier: A global shortcut disabled solely by an empty value is re-enabled with its default combination, Ctrl+Alt+Esc. Disable it again under “Settings → Keyboard shortcuts”. If only “Interface animations” was set, “Window transitions” now follows Windows. Select it again under “Settings → Animations”. If Argus fails to start at Windows logon, turn “Start when signing in to Windows” off and back on under “Settings → Startup and tray”.
+    - Viewing multi-GPU history in an older version: 0.8.0 can read 0.7.0 history. After reverting to 0.7.0, sample frames or aggregated periods containing the new per-GPU data omit the process list. System readings remain available.
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    v0.8.0 新增 AI 访问，默认关闭。开启后，本机的 AI 客户端可通过 MCP 只读查询 Argus 采集的进程、性能、历史记录、服务与启动项，协助分析卡顿、高占用与发热的原因。应用内更新在 Ed25519 签名之外新增 ML-DSA-65 后量子签名，用于核验安装包与更新说明的来源和完整性。本版是否安装更新仍取决于 Ed25519 签名，后量子签名的校验结果写入诊断日志。后续版本将要求两种签名都通过，届时即使量子计算机攻破 Ed25519，也无法单凭它伪造更新。
+    本版还新增运行新任务的多种身份、进程多选与批量操作、启动页的计划任务、读数阈值、监控的读数卡片、任务栏监控的数值格式、自定义字体与韩语界面。采集层与界面经过重构，单次采样耗时约减半，隐藏到托盘后的专用显存约减半。使用特权服务或从 0.5.0 及更早版本升级时，请先阅读“升级提示”。
+    AI 访问的配置方法与可查询的数据见使用指南，其他功能的详细用法可前往文档站查看。
+    破坏性变更
+    - 特权服务协议：通信协议由第 12 版升至第 13 版。读取服务数据和执行特权操作须双方使用同一版本：本版须先更新 0.7.0 及更早版本安装的特权服务，更新后的服务也不再为旧版 Argus 执行这些请求。
+    - 0.5 以前版本的数据：本版仍可读取 0.5 以前的版本写下的设置，但不再转换其中两种旧写法：仅以空值停用的全局快捷键改按默认组合启用；只设置过“界面动画”时，“窗口过渡动画”改为跟随 Windows。这些版本留下的 WebView2 缓存与任务管理器替换自检的注册表项不再清理，但不影响使用；指向旧程序副本的登录启动项也不再自动改写，处理方法见“升级提示”。
+    新功能
+    - AI 访问：设置新增“AI 访问”分组，“允许 AI 客户端访问”默认关闭。开启后，同一 Windows 用户的 AI 客户端以 stdio 方式启动 argus.exe --mcp，通过 10 个只读工具查询系统概况、进程、历史读数与事件、服务与启动项；进程与性能读数取自最近一次采样，查询不会让 Argus 额外采样。回答不含进程的命令行、窗口标题与运行账户，也不含网络连接、IP 与 MAC 地址和硬件序列号，路径中的用户文件夹以环境变量或占位符代替，网络共享路径中的服务器名称也以占位符代替。可从“客户端配置”复制配置，也可复制“交给 AI 配置”中的指令，交给能修改自身配置的 AI 客户端完成添加。（#233）
+    - 后量子签名：x64 与 ARM64 安装包及更新说明在 Minisign（Ed25519）签名之外另附 ML-DSA-65（FIPS 204）签名。签名的对象是文件种类（某一架构的安装包或更新说明）、版本号与 SHA-512 摘要，同一签名不能用于其他版本、架构或种类的文件。本版的应用内更新校验这一签名并将结果写入诊断日志，签名缺失或校验失败暂不阻止更新。
+    - 运行新任务：“运行身份”可选“当前用户（普通权限）”“当前用户（管理员）”“其他用户…”、SYSTEM 或 TrustedInstaller，并可勾选“启用全部特权”。以 SYSTEM、TrustedInstaller 运行或启用全部特权时，单击“运行”后须在风险提示中确认。文档与链接按所选身份的文件关联打开，启动失败时显示原因。以普通权限运行 Argus 时，也可选择“其他用户…”打开文档与链接。（#207）
+    - 进程多选与批量操作：按住 Ctrl 单击可增减选中项，按住 Shift 单击或按 Shift 加方向键可连续选择，按 Ctrl+A 选择当前列表中显示的全部项。在选中项上单击右键，可批量结束、暂停或恢复进程，设置优先级、I/O 优先级、内存优先级或效率模式，也可复制所选的行。详细信息面板显示所选进程的数量与资源占用合计。（#90）
+    - 窗口操作与进程定位：在拥有任务栏窗口的前台进程上单击右键，菜单提供“窗口”子菜单，可将其窗口置于前台、还原、最小化、最大化或关闭。按住页面栏的“拾取窗口定位进程”按钮，拖到目标窗口上后松开，即可在进程页选中该窗口所属的进程。（#110）
+    - 启动页的计划任务：启动页列出由登录或开机触发、执行程序的非系统计划任务，“位置”列表头可按注册表、启动文件夹、应用包或计划任务筛选。当前用户可直接启用、禁用或删除自己的普通权限登录任务；修改以最高权限运行或属于其他账户、所有用户或 SYSTEM 的任务，须以管理员身份运行 Argus。（#132）
+    - 读数阈值：“组件 → 阈值”可为 CPU 与 GPU 的利用率和温度、内存占比、显存占比、磁盘活动时间与温度、电池电量和网络收发速率设置阈值：“偏高”显示琥珀色，“严重”显示红色，“持续”可选立即或 3、5、10 秒。桌面监控与任务栏监控共用这些设置，托盘图标的“走势”“占比”“数字”样式按 CPU 利用率的阈值变色。
+    - 读数卡片：指针停在任务栏监控或桌面监控的 CPU、内存、GPU、磁盘或网络读数上时，卡片显示设备信息与最近 60 次采样的曲线，任务栏上同一设备的相邻读数共用一张卡片。卡片列出占用该设备最多的 5 个应用：GPU 卡片只统计该 GPU 的引擎，磁盘与网卡卡片的应用速率按全部磁盘或网卡合计。单击应用可定位进程，右键菜单可打开文件位置或结束进程，卡片底部可转到性能页或历史页。
+    - 任务栏监控外观：在“组件 → 任务栏监控”中可调整字号与不透明度。水平任务栏的标签样式可选一行或两行，标签的“数值颜色”可选“单色”或“彩色”。（@hansugao #195、#170）
+    - 任务栏数值格式：“数值格式”可选“标准”“紧凑”或“平稳”，默认为“标准”。展开“调整各项”可分别设置速率写法、速率的最小单位、小数位、百分号与数值平滑。
+    - 任务栏读数名称与顺序：“显示的读数”可为每项读数设置最多 12 个字符的名称，磁盘读取与写入、网络接收与发送均可交换顺序，一行与两行布局同时生效。空间不足时只显示完整的读数，其余项以“+N”注明数量，指针停在“+N”上可查看这些读数。（#174）
+    - 托盘奔跑动画：“组件 → 托盘”的“托盘图标”新增“奔跑”样式，猫的跑动速度随 CPU 占用变化，颜色随内存占用变化。（@hansugao #196、#170）
+    - 字体：“设置 → 语言与外观”可选择“界面字体”与“等宽字体”，后者用于路径、命令行、网络地址与端口；“组件 → 任务栏监控”可单独选择字体。（#242）
+    - 渲染 GPU：“设置 → 动画”新增“渲染 GPU”，默认为“自动”。在混合显卡笔记本上可指定硬件加速使用的显卡，休眠唤醒或连接显示器后仍优先使用所选显卡；所选显卡不可用时，自动改用其他可用的显卡。重新打开显卡列表时，可选择运行中接入的显卡，已移除的所选显卡标为不可用。（#201）
+    - 窄小窗口：窗口客户区最小可缩至 309 × 312 逻辑像素，可放入 Windows 贴靠布局的窄栏。宽度不足时导航收窄或移至顶部，性能页可通过“切换设备”选择收起的设备；进程页高度不足时，部分页面栏控件移入“更多操作”。（@shteudguy #225）
+    - 首次启动引导：第一步新增主题选择，新增的“托盘与监控”一步可选择托盘图标样式，并开启任务栏监控与桌面监控。“保持最新”一步可开启或关闭“有新版本时发送通知”，最后一步列出 Ctrl+1–9 切换页面等常用操作。
+    - 韩语：界面、安装程序与更新日志新增韩语。（@jinhyeok694 #181、#117）
+    - 复制网络地址：性能页在网络适配器的每个 IPv4 地址、IPv6 地址与物理地址旁提供复制按钮，展开列表后显示的地址同样可以复制。（#208）
+    - 特权服务状态：内核传感器经特权服务读取时，若 Windows 服务管理器确认服务意外停止，Argus 在本次运行中提示一次，单击“查看”可打开设置中的特权服务卡片。所选时段没有 CPU 核心电压等内核传感器读数时，历史页的轨道注明传感器已关闭或不可用，并提供设置入口。
+    性能
+    - 采样与数据刷新：进程查询与硬件采集并行执行，界面直接读取采样结果。在约 610 个进程的发布构建对照中，单次采样的中位耗时由 27.3 毫秒降至 12.4 毫秒，进程页与性能页的私有提交内存下降约 10%–14%。
+    - 列表滚动与历史图表：在 165 Hz 显示器上高速滚动服务列表时，单帧绘制耗时下降约 38%；平移历史曲线与滚动历史进程表时，单帧绘制耗时下降约 34%。在历史曲线上移动指针或滚动进程详情时，GPU 开销也有所降低。
+    - 曲线动画与软件渲染：“曲线动画”设为“均衡”或“省电”时，减少画面无需更新时的窗口唤醒。关闭“硬件加速”后，平移历史曲线与滚动历史进程表的每帧 CPU 周期数减少约 73%。
+    - 后台常驻：在发布构建对照中，主窗口隐藏到托盘后的专用显存由约 90–99 MiB 降至 47–48 MiB，私有提交内存下降约 15%–27%。大量进程集中退出后，Argus 回收空闲的采样内存。
+    - 显存与常驻内存：单色曲线、高分辨率进程概况图与 4K 窗口中的图表占用更少的显存。在 1720 × 1063 客户区的曲线刷新对照中，进程页的专用显存减少约 6 MiB，CPU 多核视图减少约 13 MiB。界面文案只加载正在使用的语言；使用 NVIDIA 显卡时，读取传感器后的常驻内存另减少约 20 MiB（RTX 4060 Laptop 实测）。
+    - 进程观察：打开存有 131,072 条记录的进程观察文件时，观察数据占用的堆内存由约 29 MiB 降至约 17 MiB。
+    - 高缩放下的列表滚动：在 150% 有效缩放、含 62 个长命令启动项的发布构建对照中，滚动帧率由每秒约 29–30 帧升至 100 帧，界面线程每秒占用的 CPU 时间减少约 57%–58%。同期最忙 GPU 引擎的占用由约 1.0% 升至 1.6%。
+    修复
+    - CPU 温度与锁频：Argus 停止读取 ACPI 热区温度，避免这项查询触发部分笔记本的固件限制 CPU 频率。CPU 温度取自处理器内部的传感器，优先使用封装温度，缺失时使用最高核心温度。（#218、#226）
+    - 启动与刷新：部分电脑读取 Windows 能耗或处理器计数器时会等待数秒。Argus 现在在后台读取这些计数器，启动与刷新不再等待慢查询完成。能耗计数器在 Argus 启动后才就绪时，CPU 功耗随后恢复显示，不再缺测到重启 Argus。创建窗口时，如果显卡无法初始化渲染器，Argus 会尝试其他显卡或软件渲染以打开窗口。（#246、#253、#266）
+    - 任务管理器替换：资源管理器崩溃后以受限权限重新启动时，任务管理器入口仍可打开 Argus，也可重新开启替换。Windows 10 上以标准权限打开系统任务管理器时，Argus 按需请求管理员授权。开启替换时若安全软件短暂占用启动器，Argus 最多等待 10 秒并重试。（#257、#253）
+    - 特权服务与安全软件：Windows 拒绝启动特权服务时，Argus 在 30 秒内重试，仍被拒绝时提示可将服务目录加入安全软件的信任列表。写入管理员启动器和授权记录时，Argus 同样等待短暂的文件占用结束。受保护目录未通过检查时，提示指明目录与原因。（#217）
+    - 特权服务维护：其他程序已接管任务管理器入口时，Argus 仍可更新或修复特权服务，并保留现有入口和恢复文件。检测到正在运行的服务协议较旧后，Argus 记住结果，不再在每次读取传感器、磁盘或网络数据时重新检查服务。低完整性进程的连接不再占用处理请求的名额，传感器读取与服务操作可继续进行。
+    - 卸载特权服务：任务管理器替换已恢复、且入口未被其他程序接管时，卸载服务会一并删除替换的启动器、恢复程序与恢复记录，不再将这些文件留在 Argus Privileged 目录中。卸载确认框说明是否会恢复 Windows 任务管理器，或保留其他程序的配置。
+    - 安装：修复部分电脑安装或更新时，版本检查程序因找不到系统函数 GetWindowSubclass 而弹出“无法找到入口”的问题。在已受保护的安装文件夹中覆盖安装时，即使复制中断，原程序仍可启动。清理旧文件时，若可写文件夹中途变成目录联接，Argus 会保留联接目标中的文件。旧安装文件夹无法移开且其中的文件无法删除时，安装程序提示重试。旧文件被占用时，可解除占用后重试，也可取消升级并保留原程序和卸载器。
+    - 应用内更新：更新检查与下载仅接受 HTTPS 重定向，直连 GitHub 时只向 GitHub 请求安装包，下载上限为 512 MiB。稳定版通道会滤除误送的预发布版。Argus 检查发现已下载的版本被撤回时立即停止提供，即使替代版本下载失败也不会再提供。安装时使用已验签的文件，缓存路径中的目录联接无法将它替换。启动安装程序后，Argus 移除托盘图标并关闭任务栏监控。
+    - AMD 锐龙传感器：支持 Ryzen 5 7500F 等单 CCD Raphael 处理器的传感器表 0x00540104，受支持的锐龙 APU 与 Raphael 处理器可在 CPU 概览中查看“温度上限”。PCI 总线短暂繁忙时，封装与 CCD 温度分别沿用最近 3 秒内的有效值；部分 APU 的传感器暂时拒绝读取时重试一次。（#219、#234、#235）
+    - CPU 与 GPU 读数：Intel 混合架构与移动处理器优先采用 Windows 报告的基准速度。双显卡笔记本的 GPU 编号按系统任务管理器的顺序排列，独立显卡唤醒后立即尝试读取传感器。未接线的风扇不再显示 65,535 RPM，部分 AMD 显卡的“最高温度”恢复为正确的摄氏度数值。独立显卡在两次采样之间短暂工作后已休眠时，Argus 跳过可能将其唤醒的驱动查询。（#219）
+    - 多显卡的历史记录：对于已按显卡记录的数据，历史页各显卡使用率轨道的悬停提示按进程在该显卡上的占用排列。所选时段含有未区分显卡的记录时，提示注明排行使用所有 GPU 上的占用。（#213）
+    - NVMe 健康日志：切换原始值的进制时，读写命令数、通电时间等项目的数值仍按十进制显示。
+    - 历史进程表：单击“磁盘”“电源使用情况”“记录时长”等列表头可按该列排序。跟随最新读数时，新进程尚未取得的资源计数留空。上一次读取完成前更改所选时刻、时段或趋势读数时，进程表显示最后一次选择的结果，不再停在之前的结果。历史页的日期、时间和时间范围按界面语言的习惯显示。
+    - 设置的保存：切换主题、语言或快捷键时，界面在设置写入磁盘期间继续响应。连续更改多项设置或在保存期间退出时，Argus 会保存后续的改动。主题或语言已切换但保存失败时，通知说明下次启动可能恢复原设置。偏好迁移保存失败后，重新选择并保存的历史时间范围在下次启动时仍然有效。
+    - 设置文件被占用：启动时设置文件持续被其他程序占用，Argus 本次以默认设置运行，不覆盖原文件。本次运行暂停历史记录、快捷键与更新检查，设置页注明原因；关闭占用该文件的程序后重新启动 Argus，即可恢复原有设置。
+    - 设置与历史中的时间：“上次检查”与历史记录的“最早记录于”按该时刻所在的夏令时偏移显示，不再相差一小时。历史区间跨越夏令时切换时，进程表标题与提示分别标注起止时刻的 UTC 偏移。
+    - 进程操作的目标：Argus 在结束进程等操作前核对进程身份。即使目标记录的创建时间为零，也会核对当前进程，避免对复用同一 PID 的其他进程执行操作。进程退出后，即使新进程复用了它的 PID，旧行也不会显示新进程的路径、描述或图标。
+    - 进程列表：指针悬停暂停排序时，打开右键菜单会保持行序。资源管理器含有多个进程时，重新启动过桌面外壳后仍可从菜单再次重新启动。从详细信息面板中的父进程、历史页或文件占用检查转到进程时，列表滚动到目标行。暂停排序期间，新进程按所属应用或进程树分支插入。进程改换分类或列表改按用户分组时，各行仍显示在所属标题下。（#228、#248）
+    - 空列表的键盘导航：列表的搜索或筛选结果为空时，按 ↑、Page Up 或 End 键不再导致 Argus 崩溃。
+    - 进程页的视图与排序：保存的进程视图名称无法识别时，进程页按默认的“按应用”视图打开；保存的排序列无法识别时改按 CPU 排序，已保存的升序或降序仍有效。
+    - 转到服务：服务页只显示已停止的服务时，从进程转到正在运行的服务，会清除筛选并选中该服务。搜索或筛选隐藏了所选服务时，页面栏中的启动、停止与重新启动按钮随即停用。
+    - 启动页：按“位置”排序时按界面显示的名称排列。命令以制表符分隔参数，或只写程序名、须在 PATH 中查找时，启动页可找到对应的程序文件，不再误标“文件不存在”。
+    - 谁在占用文件：上一次查询完成前拖入另一组文件时，对话框显示后一组文件的占用程序。
+    - 打开文件位置：将 Directory Opus 等文件管理器设为打开文件夹的默认程序后，“打开文件位置”使用该程序；文件管理器已向 Windows 登记窗口时，还会选中目标文件。（#210）
+    - StartAllBack 经典任务栏：任务栏监控按按钮区可让出的空间排列读数，避免遮挡任务按钮，关闭监控时归还占用的空间。（@youxiaohou #224）
+    - 监控的显示位置与文字：使用 Win+P 切换投影模式后，恢复扩展显示时，任务栏监控移回所选的显示器。在 125% 等缩放下，桌面监控的列表面板可完整显示“内存”“电池”等名称。任务栏监控使用两行标签、放不下全部读数时，按设定顺序显示排在前面的读数。（#241）
+    - 监控读数取整：温度显示为整数时，半度按远离零的方向取整，与整数阈值的变色判定一致。托盘提示中的 CPU 和内存百分比也按同一规则取整。
+    - 图表与对话框：图表填充的明暗渐变更平滑，指针悬停在进程概况带上时不再出现闪烁条纹。切换对话框时，背景遮罩的亮度平滑过渡。
+    - 时间范围与引导的排版：宽度不足时，“自定义时间范围”将日历与事件上下排列，日期和事件均可见。分数缩放下同一周的日期保持同一行。首次启动引导的按钮会换行，放大界面后仍可单击。
+    - 曲线刷新：启用硬件加速时，曲线不再偶尔沿用旧的图像而漏显新的采样。指针停在 CPU 核心卡片上时，提示中的温度、频率、利用率与内核时间随采样更新。
+    - 下拉列表：用键盘移动高亮项时，列表随之滚动，高亮项保持可见；打开时滚动到当前选项。
+    - 滚轮滚动：快速滚动列表时反向拨动滚轮，列表从上一帧显示的位置折返。Windows 设为每格滚动一屏时，列表每格翻一页。启用窗口化可变刷新率时，静态页面上的滚动不再先停顿再跳动。（#256、#269）
+    - 内存与显存：修复部分 NVIDIA 驱动在曲线持续滚动时造成的内存增长。滚动进程列表后，Argus 及时释放已停用的曲线图层所占的显存；关闭最后一个对话框后，对话框图层占用的显存也立即释放。移除磁盘、网络适配器或电池后，性能页释放对应的预览曲线，反复插拔设备不再积累这些曲线的内存。
+    - 错误提示：结束进程、调整优先级、操作服务或断开连接失败时，通知说明目标、操作和原因。系统错误消息优先使用界面语言，错误码以十六进制显示，更新、文件读写与选择对话框的常见错误也有对应说明。Windows 拒绝已有管理员权限或已通过特权服务执行的进程操作时，提示说明进程可能受保护。
+    - 译文：繁体中文的历史页与操作提示统一使用“特殊權限服務”，西班牙文的进程与服务操作提示统一使用敬称。简体中文与繁体中文安装程序统一了提示关闭正在运行的 Argus 时的用词。
+    其他
+    - 界面框架：GPUI Kit 升级至 0.12.0，GPUI 升级至 0.3.15。窗口在其他虚拟桌面上时暂停绘制，切回后在下一次屏幕刷新时重绘；在表格中用键盘移动选择时，目标行或列滚入可见范围。单独对照框架升级前后的发布构建，快速平移和滚动历史页时的 CPU 时间减少约 20%。
+    - 依赖：Windows 接口库 windows 升级至 0.101.0。heapless 升级至 0.9.4，修复 RUSTSEC-2026-0574 至 RUSTSEC-2026-0582 共九项内存安全公告。JSON 解析库 serde_json 升级至 1.0.157，修复 RUSTSEC-2026-0649 与 RUSTSEC-2026-0650 两项安全公告。这些更新随 Argus 安装，无需另行操作。
+    升级提示
+    - 特权服务：安装版升级时会尝试更新已安装的特权服务。免安装版仍在使用旧服务，或安装程序未能更新服务时，在“设置 → 权限 → 特权服务”中单击“更新服务”并完成管理员授权。服务更新前，依赖它的读数暂缺，手动操作与规则按 Argus 自身的权限执行。
+    - CPU 温度：从本版起，关闭内核传感器时不再采集新的 CPU 温度，已记录的历史仍可查看。在支持的 x64 电脑上，可在“设置 → 权限”中开启“内核传感器”，继续显示与记录 CPU 温度。
+    - 从 0.5.0 升级：v0.5.0 写下的历史文件无法查看，升级后当天继续记录还会覆盖当天的旧文件。需要保留这些文件时，升级前退出 Argus 并备份历史文件夹，见旧版升级与数据。
+    - 从 0.4.x 或更早版本升级：仅以空值停用的全局快捷键会按默认组合 Ctrl+Alt+Esc 重新启用，可在“设置 → 快捷键”中重新关闭；只设置过“界面动画”时，“窗口过渡动画”改为跟随 Windows，可在“设置 → 动画”中重新选择。登录 Windows 后未能启动 Argus 时，在“设置 → 启动与后台”中关闭并重新开启“登录 Windows 时启动”。
+    - 用旧版查看多显卡历史：0.8.0 可读取 0.7.0 的历史记录。退回 0.7.0 后，含新增分显卡数据的采样帧或汇总时段不显示进程列表，系统读数仍可查看。
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Ray-lea/Argus/releases/tag/v0.8.0
+ReleaseTime: 2026-12-07T14:16:39.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A687A9AC483B7130D5D4615CD2CA5EFE51A380F21C20EBC95F436D025A4B95B9:
+      Observation:
+        ObservedAt: 2026-12-08T04:36:16.2229682+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-08T04:36:16.2229682+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

@@ -1,0 +1,231 @@
+Version: 1.1.31
+Installer:
+- Architecture: x64
+  InstallerType: zip
+  NestedInstallerType: portable
+  NestedInstallerFiles:
+  - RelativeFilePath: moli-v1.1.31-x86_64-pc-windows-msvc/moli.exe
+  InstallerUrl: https://github.com/lexmount/moli/releases/download/v1.1.31/moli-x86_64-pc-windows-msvc.zip
+- Architecture: arm64
+  InstallerType: zip
+  NestedInstallerType: portable
+  NestedInstallerFiles:
+  - RelativeFilePath: moli-v1.1.31-aarch64-pc-windows-msvc/moli.exe
+  InstallerUrl: https://github.com/lexmount/moli/releases/download/v1.1.31/moli-aarch64-pc-windows-msvc.zip
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    What's Changed
+    Native SVG Layout & Geometry
+    - Use native SVG layout for inline SVG and images #4361
+    - Resolve inline SVG hits through their layout box #4552
+    - fix(svg): preserve iframe layout reads during text measurement #4592
+    - Report addressable SVG text characters #4355
+    - refactor(svg): share native list item removal #4420
+    CDP, BiDi, Fetch Interception & Target Ownership
+    - fix(cdp): keep navigation alive after session disconnect #4460
+    - refactor(cdp): route navigation interception through target handlers #4488
+    - refactor(cdp): make navigation target ownership explicit #4489
+    - fix(cdp): hand accepted Fetch requests to the navigation target #4498
+    - fix(cdp): resolve main document Fetch pauses when the handler leaves #4512
+    - fix(cdp): keep accepted navigation auth retries on the target #4520
+    - refactor(cdp): centralize main document Fetch continuations #4541
+    - Share target navigation completion authority #4542
+    - Keep document body reads and auth settlement target-owned #4543
+    - Chain main-document response interception across Fetch handlers #4544
+    - Retain the failure of a truncated intercepted document body #4545
+    - Honor each Fetch handler's document response interception request #4547
+    - Keep admitted Target creation and activation running after Session detach #4549
+    - Keep admitted Browser permission updates independent of Session lifetime #4550
+    - Use a stable Page Target identity for browser-owned work #4551
+    - Preserve every Fetch handler’s subresource response interception decision #4554
+    - Share Fetch response handoff across resource types #4576
+    - Share Fetch response chain state #4582
+    - Align Fetch response decisions and document redirect interception #4587
+    - fix(cdp): preserve method and body when following redirects #4461
+    - Acknowledge blocked download settings in hosted CDP and BiDi #4364
+    - refactor(devtools): share script options and page command handling #4391
+    - refactor(devtools): share context resolution and worker console replay #4418
+    Realtime Layout, Paint & PDF
+    - refactor(renderer): simplify realtime document layout #4325
+    - perf(layout): generalize single-subtree relayout #4214
+    - perf(layout): reuse clean branches with display contents #4100
+    - perf(layout): use overlay scrollbars without gutters #4347
+    - Keep overlay scrollbars below higher stacking contexts #4357
+    - Read image dimensions from the rendered content box #4356
+    - fix(layout): apply HTML image dimension hints #4362
+    - fix(layout): keep generated content inside inline buttons #4365
+    - fix(layout): expose list box option geometry by @ktwu1997 in #4298
+    - refactor(renderer): unify frame viewport placement #4349
+    - perf(pdf): cull off-page primitives before encoding #4322
+    - perf(paint): cache nine-patch box shadow masks #4561
+    - fix(paint): honor box shadow spread and sharp corners #4584
+    Molio, Input & Scrolling
+    - fix(molio): keep tabs responsive during background navigation #4591
+    - refactor(molio): tighten popup and IME feature boundaries #4593
+    - fix(renderer): refresh nested frame coordinates for touch taps #4348
+    - Chain wheel scrolling across iframe boundaries #4346
+    - fix(input): report active buttons during native drag events #4444
+    - fix(input): preserve pending clicks when canceling an idle drag #4456
+    Scheduling, Runtime & Workers
+    - feat(scheduling): add a Web Scheduling API facade #4146
+    - fix(scheduling): preserve yield cancellation across await #4358
+    - refactor(service-worker): introduce ordered native shadow objects #4259
+    - refactor(runtime): share owner task producer readiness transitions #4410
+    - refactor(runtime): share script execution and module task handling #4411
+    - refactor(timers): share source timer registration #4414
+    - fix(workers): preserve promise rejection notification order #4469
+    - fix(worker): publish SharedWorker console on its target #4499
+    Fetch, Networking & Resource Timing
+    - fix(fetch): disable the default HTTP transfer timeout #4351
+    - perf(network): avoid repeated document resource CORS checks #4324
+    - fix(xhr): preserve current progress state on stale completion #4331
+    - refactor(headers): share header entry conversion #4419
+    - fix(performance): publish stylesheet image resource timing #4569
+    Navigation, Windows & Document Parsing
+    - fix(parser): foster parent into a moved table’s template contents #4310
+    - Keep binary navigation responses out of the markup parser #4352
+    - Treat invalid XML response encodings as fatal #4353
+    - Stop executable XML parsing at the first fatal error #4354
+    - refactor(navigation): share document loading and parser setup #4395
+    - refactor(html): share window feature token parsing #4408
+    - refactor(navigation): share scheduled result promise setup #4421
+    - refactor(window): carry parsed opening geometry as a value #4481
+    - fix(navigation): encode Location queries using the entry document #4492
+    - fix(window): preserve iframe insertion order during Window lookups #4575
+    - fix(navigation): expose carried state during fragment navigation #4560
+    - fix(navigation): clear retained entry values after detach #4566
+    - fix(parser): use the parsing context document for HTML fragment scripting #4571
+    CSS, CSSOM, Fonts & Animation
+    - Fix lock ownership for cloned CSS nested declarations #4363
+    - fix(animation): initialize KeyframeEffect copies from native slots #4340
+    - refactor(fonts): keep dictionary mapping with each FontFace descriptor #4387
+    - refactor(css): validate custom properties in their registration owner #4388
+    - refactor(cssom): share value serialization and rule change handling #4398
+    - feat(fonts): load native FontFace resources in workers #4451
+    - fix(css): decode data stylesheet imports with CSS encoding rules #4510
+    - fix(css): share the data stylesheet import decoder #4518
+    - fix(cssom): build inline stylesheets from direct text children #4523
+    - fix(cssom): expose CSS property accessors on the prototype #4557
+    - fix(cssom): implement observable adopted stylesheet arrays #4568
+    Canvas, Images, Media, WebGL & WebCodecs
+    - feat(canvas): snapshot HTMLCanvasElement sources in createImageBitmap #4343
+    - feat(canvas): accept existing ImageBitmap sources #4342
+    - fix(canvas): snapshot pixels from OffscreenCanvas in createImageBitmap #4570
+    - feat(webcodecs): expose native AudioData PCM resources #4500
+    - perf(webcodecs): copy only the AudioData sample range #4519
+    - feat(webaudio): render offline oscillator graphs as PCM #4581
+    - fix(webgl): support typed state queries and three.js startup #4583
+    - refactor(canvas): share image resampling coordinates #4415
+    - refactor(media): share media and text track resource admission #4416
+    - fix(webaudio): preserve the Gain backend processing guard #4435
+    - fix(images): honor EXIF density in image presentation #4447
+    - feat(media): construct native OverconstrainedError values #4534
+    - fix(images): reject decodes when the owning document retires #4567
+    - refactor(webaudio): share native node constructor context #4427
+    DOM, HTML, Forms & Accessibility
+    - refactor(dom): share read-only DOM list index handlers #4382
+    - refactor(dom): share AbortSignal source traversal #4399
+    - refactor(dom): share attribute and node mutation paths #4392
+    - refactor(dom): consolidate native tree and indexed control operations #4413
+    - fix(forms): unify option disabledness #4433
+    - fix(html): enumerate document named properties #4434
+    - fix(html): preserve custom-element reactions around details toggles #4445
+    - fix(forms): honor placeholder options in required selects #4438
+    - refactor(dom): record native clone sources for registry retargeting #4458
+    - fix(xpath): return the first element for duplicate IDs #4464
+    - fix(xpath): support attribute contexts and expanded names #4466
+    - fix(ranges): support Attr nodes as range boundaries #4468
+    - fix(forms): retain select option when display size changes #4472
+    - fix(dom): preserve Attr identity during import and adoption #4478
+    - fix(forms): submit empty formaction to the owning document #4493
+    - fix(dom): retain the copied base URL in Document clones #4491
+    - fix(dom): resolve named properties in detached documents #4494
+    - fix(forms): route native text control selectionchange consistently #4497
+    - fix(dialog): expose the computed closedBy property #4562
+    - fix(html): compute spellcheck defaults and inheritance #4556
+    - fix(dom): reflect the custom element registry marker on HTMLElement #4559
+    - fix(accessibility): complete ARIA string reflection #4585
+    WebIDL & Native Bindings
+    - refactor(visual-viewport): use the declared receiver check #4371
+    - refactor(url): centralize prototype receiver validation #4372
+    - refactor(headers): centralize method receiver validation #4373
+    - refactor(screen): use declared native receiver checks #4374
+    - refactor(webgl): use the WebGL2 color-space declarations for receiver checks #4375
+    - refactor(url-search-params): centralize receiver validation #4376
+    - refactor(form-data): centralize method receiver validation #4377
+    - refactor(close-watcher): centralize receiver validation #4378
+    - refactor(geometry): derive DOMQuad dictionary arguments #4379
+    - refactor(media): declare native MediaError object state #4380
+    - refactor(geometry): centralize DOMMatrix receiver validation #4381
+    - refactor(media-devices): centralize prototype receiver validation #4383
+    - refactor(geolocation): derive clamped position options #4384
+    - refactor(webaudio): share native BaseAudioContext factory declarations #4385
+    - refactor(webidl): share live pair iterator allocation helpers #4386
+    - refactor(performance): name the fields of the MemoryInfo sample #4389
+    - refactor(performance): share native entry fields for JSON snapshots #4390
+    - refactor(webidl): share callback context roots #4417
+    - perf(collections): reuse generated receiver validation for length #4555
+    File API, Streams, Encoding & Storage
+    - refactor(streams): share reader lock checks for async operations #4407
+    - refactor(storage): share live Window context updates #4412
+    - refactor(streams): share WebSocketStream error delivery #4429
+    - fix(encoding): reset TextDecoder state after fatal errors #4457
+    - feat(file-api): expose native Blob text streams #4462
+    - fix(streams): require object inputs for ReadableStream.from #4463
+    - fix(file-api): decode FileReader text with standard encoding labels #4467
+    - fix(encoding): serialize TextDecoder BOM after decoding #4524
+    Build & Release
+    - perf(release): omit optional Rust unwind tables on Linux #4459
+    - build(release): load Rust unwind flags from Cargo #4486
+    WPT, Testing & CI
+    - refactor(wpt-cross): replace the legacy runners with upstream wptrunner #4261
+    - refactor(wpt): share JavaScript constructor reference scanning #4403
+    - Fix main CDP smoke and Nextest failures #4432
+    - fix(wpt): discover EventSource and XHR network fixtures #4436
+    - fix(ci): gate scrollbar drag checks on DevTools #4359
+    - fix(ci): gate stacked scrollbar input checks on DevTools #4360
+    - test(dom): extend the cross-realm Document fixture to Location #4345
+    - test(fonts): verify rejection notification task boundaries #4443
+    - test(workers): cover capture order in worker onerror dispatch #4448
+    - test(events): check cross-realm modifier state methods #4439
+    - test(events): cover lenient Document readiness handlers #4440
+    - test(window): cover numeric named properties and prototype shadowing #4454
+    - test(performance): cover stable navigation timestamps #4452
+    - test(fonts): cover FontFaceSet bindings in both worker kinds #4453
+    - test(media): cover volume state and owned events #4455
+    - test(protocol): reserve the navigation recovery fixture address #4470
+    - test(xhr): cover streamed response document modification times #4473
+    - test(performance): cover Worker observer modes and disconnect #4474
+    - test(forms): cover native events through checkable control mutations #4476
+    - test(fetch): cover native RequestInit conversion exceptions #4475
+    - test(protocol): wait for Renderer predecessors in the navigation fixture #4477
+    - test(service-worker): observe initial activation before checking updates #4490
+    - test(events): cover capture stopPropagation on standalone EventTarget #4496
+    - test(webapi): consolidate native regression coverage #4514
+    - test(webapi): wait for asynchronous fixture completion #4536
+    New Contributors
+    - @ktwu1997 made their first contribution in #4298
+    Full Changelog: https://github.com/lexmount/moli/compare/v1.1.30...v1.1.31
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/lexmount/moli/releases/tag/v1.1.31
+ReleaseTime: 2026-12-07T18:33:50.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    ED1E23FB0B8871B8FE90D32AA21D527834A8D9B046F244D0DA609CB98A8A22C7:
+      Observation:
+        ObservedAt: 2026-12-08T04:36:39.3516250+00:00
+        Presence: Unknown
+        VerificationStatus: UnknownError
+        SignatureType: None
+      Baseline: 
+    0A30FF1559AD2394FC99767B5655373F4FA561CC50B136A83EFB500AA6471ED9:
+      Observation:
+        ObservedAt: 2026-12-08T04:36:41.6614712+00:00
+        Presence: Unknown
+        VerificationStatus: UnknownError
+        SignatureType: None
+      Baseline: 
