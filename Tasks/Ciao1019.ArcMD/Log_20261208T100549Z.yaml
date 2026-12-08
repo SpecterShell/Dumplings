@@ -1,0 +1,38 @@
+Version: 0.8.1
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/Ciao1019/ArcMD/releases/download/v0.8.1/arcmd-setup-0.8.1-amd64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    本次版本重点修复文档滚动掉帧与卡顿问题，并将应用内自动更新升级为「发现新版本先提示、点击后再下载」，同时修复更新检查初始化时序与后台下载失败静默吞错问题。
+    重点更新
+    滚动流畅度与 120 Hz 满帧修复
+    - 解除小海狸动画对整窗刷新率的限制：将小海狸玩耍/睡眠状态下的帧率控制从整窗 AnimationFrameRate 改为局部画布定时重绘（RepaintAfter），文档滚动时不再被拖累至 12/24 FPS，全程跑满显示器原生刷新率。
+    - 首帧同步绘制与虚拟化长文档滚轮平滑：绘制期直接使用滚动容器已生效的偏移量（documentScroll）并标记视口可见重绘，消除滚屏首帧滞后与冗余整画布重绘；为虚拟化大文档鼠标滚轮新增抗重排平滑滑动（scrollVirtualPage），在公式或长段落动态重排修正锚点时保持滚轮距离连贯不卡顿；延迟加载图片仅在外观真实变化时才触发局部重绘。
+    应用内更新体验升级：发现即提示，不再静默失联
+    - 默认先提示、确认后再下载：发现新版本后不再先在后台静默拉取大安装包，而是立即在侧边栏左下角展示「ArcMD 有新版本」卡片（正文右上角不重复弹窗；仅在侧边栏收起或专注模式时以右上角提示条兜底），点击卡片弹出更新日志与下载进度窗，下载失败可一键跳转手动下载。
+    - 设置可切换后台自动下载：在「设置 › 通用 › 自动在后台下载更新」中保留可选开关（默认关闭）；开启后若后台下载失败，也会记录错误并自动降级回侧栏卡片提示，不再静默吞错或误报「已是最新版本」。
+    - 修复更新检查时序与重试策略：修复更新服务在主窗口首次挂载后才注册导致启动 10 秒检查被跳过的时序 Bug；常规检查周期缩短为 2 小时，网络或代理未就绪导致的失败改为 15 分钟短退避重试，窗口从后台或休眠唤醒切回前台时自动补查，并补齐更新交互按钮的响应式刷新。
+    下载与安装说明
+    提供 macOS（Apple Silicon / Intel）、Windows x64 与 Linux（x64 .deb / .tar.gz / Arch Linux .pkg.tar.zst，ARM64 .deb / .tar.gz）原生安装包，可使用 SHA256SUMS.txt 校验完整性。macOS .dmg、Windows .exe/.zip 与 Linux .tar.gz 便携安装支持应用内签名自动更新；Linux .deb 与 Arch Linux .pkg.tar.zst 由系统包管理器管理，请通过 dpkg/apt 或 pacman 升级。官方插件可在应用「设置 › 插件」按需从 Ciao1019/arcmd-plugins 下载或更新。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Ciao1019/ArcMD/releases/tag/v0.8.1
+ReleaseTime: 2026-12-08T09:52:36.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-08T10:06:04.4310214+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-08T10:06:04.4310214+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
