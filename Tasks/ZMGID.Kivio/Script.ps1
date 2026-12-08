@@ -40,18 +40,19 @@ if ($TaskUpdate.NeedsMetadata) {
           Value  = $ReleaseNotesCNNodes | Get-TextContent | Format-Text
         }
       } else {
-        # ReleaseNotes (en-US)
-        $TaskUpdate.CandidateState.Locale += [ordered]@{
-          Locale = 'en-US'
-          Key    = 'ReleaseNotes'
-          Value  = $ReleaseNotesObject | Get-TextContent | Format-Text
+        $ReleaseNotesTitleNode = $ReleaseNotesObject.SelectSingleNode("./h2[contains(text(), `"What's New`")]")
+        $ReleaseNotesNodes = if ($ReleaseNotesTitleNode) {
+          for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and $Node.Name -notin @('hr', 'h1', 'h2'); $Node = $Node.NextSibling) { $Node }
+        } else {
+          $ReleaseNotesObject.ChildNodes
         }
         # ReleaseNotes (zh-CN)
         $TaskUpdate.CandidateState.Locale += [ordered]@{
           Locale = 'zh-CN'
           Key    = 'ReleaseNotes'
-          Value  = $ReleaseNotesObject | Get-TextContent | Format-Text
+          Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
         }
+        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes for version $($TaskUpdate.CandidateState.Version)"
