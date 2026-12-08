@@ -1,0 +1,59 @@
+Version: 0.6.0
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/Aenvo/MuseLink/releases/download/v0.6.0/MuseLink-0.6.0-windows-x64-setup.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    新增功能
+    - Linux 与 macOS 写受限沙箱命令执行及跨设备远程审批适配（#45）：Linux 与 macOS 现已与 Windows 一样完整支持受控命令执行（Linux 支持 direct/sh/bash，macOS 支持 direct/zsh/bash/sh）、本地审批弹窗、4 小时项目会话授权、分档限时免审批及 /approval 跨设备远程审批台。
+      - 将 core/sandbox 拆分为统一抽象层与三平台后端（windows.rs / unix_process.rs / linux.rs / macos.rs）：Linux 优先使用 bubblewrap（只读根文件系统、工作区与隔离临时目录可写、--unshare-pid --die-with-parent、锁定 .git/hooks 只读并 --tmpfs 遮蔽敏感目录），不可用时自动回退至内核原生 Landlock LSM（Kernel ≥ 5.13）；macOS 使用内置 /usr/bin/sandbox-exec（Seatbelt）动态生成写受限规则，启动前轻探针核实可用性，默认拒绝全盘写入并放行当前工作区与单任务临时目录，锁死 .git/hooks 不可写且禁止重命名/删除 .git 目录，拦截 LaunchAgents/LaunchDaemons 写入，遮蔽 ~/.muse-bridge、~/.ssh、~/Library/Keychains 等敏感目录并对 TMPDIR 中间祖先目录仅放行 file-read-metadata；任一平台沙箱不可用时严格 fail-closed 拒绝执行。
+      - 在 unix_process.rs 通过独立进程组（setsid/setpgid + killpg SIGTERM → SIGKILL + RLIMIT_CORE=0）回收整棵孙进程树，并自动为从访达/Dock 启动的 macOS 桌面应用补全 Homebrew（/opt/homebrew/bin）、/usr/local/bin、~/.cargo/bin 等标准开发工具 PATH；在 exec_policy.rs 扩展 POSIX Shell（sh/bash/zsh）及 Unix/macOS 提权与系统管理（含 launchctl/security/spctl/sandbox-exec/osascript）、下载摇篮、混淆、递归强删及敏感路径（含 Library/Keychains/LaunchAgents/.git/hooks）风险规则；在 lib.rs 为 macOS 审批与通道切换弹窗补充跨 Space 临时可见、未聚焦时（含全屏应用）系统通知横幅提醒与点击直达、自动收起后交还前台焦点及 Dock 点击恢复；同步更新前端、远程审批台与四语接入说明及文档。
+    问题修复与体验优化
+    - 加固 Windows 写受限沙箱 .git/hooks 与 .git 保护，并优化远程审批非零退出展示与 Windows 命令中文输出解码（#45）：Windows 沙箱现与 Linux / macOS 统一拦截对工作区 .git/hooks 与 .git/config 的写入、删除及重命名绕过；远程审批页不再将非零退出码显示为绿色「成功」，中文 Windows 下 PowerShell/cmd 输出也不再出现乱码。
+      - 在 core/sandbox/windows.rs 为 <cwd>/.git/hooks（可继承及既有子项）与 <cwd>/.git/config 施加针对工作区专属合成 SID 的 DENY_ACCESS 写保护（快速路径同样无条件校验），并在子进程存活期间对 .git、.git/config、.git/hooks 及既有 hook 文件持有不可继承的无 FILE_SHARE_DELETE 数据/目录读守卫句柄，退出后自动释放且对普通宿主机进程零副作用。
+      - 在 core/remote_approval_assets/app.js 为四语新增非零退出状态（异常退出 / Exited / 異常終了 / 비정상 종료）并以失败警示样式区分；在 core/exec_runtime.rs 新增 decode_process_output，优先 UTF-8 解码并在 Windows 上对非合法 UTF-8 字节回退按系统 OEM/ANSI 代码页（MultiByteToWideChar）转换。
+    - 修复 macOS 窗口向下滚动或聚焦输入框后顶部标题栏与导航栏被顶出视口且无法回滚的问题（#45）：锁定根文档与滚动容器的 overflow 与 overscroll-behavior 边界，确保长页面回滑时顶部栏始终固定可见。
+      - 在 src/index.css、src/App.tsx 与 src/components/ui/scroll-area.tsx 为 html/body/#root、<main>、<Tabs> 及 ScrollArea 统一设置 overflow: hidden 与 overscroll-behavior，阻断 WKWebView 惯性回弹及 scrollIntoView 触发外层文档滚动。
+    完整变更见 CHANGELOG.md，使用说明见 中文使用指南。
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Added
+    - Linux & macOS write-restricted command sandboxing and cross-device remote approval (#45): Linux and macOS now join Windows with full support for controlled command execution (direct/sh/bash on Linux; direct/zsh/bash/sh on macOS), local approval dialogs, 4-hour per-project sessions, tiered timed auto-approve, and the /approval cross-device remote approval console.
+      - Refactored core/sandbox into a unified abstraction with platform backends (windows.rs, unix_process.rs, linux.rs, macos.rs). Linux prefers bubblewrap (read-only rootfs, writable workspace + isolated job temp dir only, --unshare-pid --die-with-parent, read-only .git/hooks lock, and --tmpfs masking of sensitive directories) with automatic fallback to native kernel Landlock LSM (Kernel ≥ 5.13). macOS dynamically generates Seatbelt (/usr/bin/sandbox-exec) write-restricted profiles after a startup availability probe, denies writes by default outside the workspace and job temp dir, locks .git/hooks read-only and blocks .git directory unlink/rename bypasses, blocks LaunchAgents/LaunchDaemons writes, masks ~/.muse-bridge, ~/.ssh, ~/Library/Keychains, etc., and grants file-read-metadata only on intermediate TMPDIR ancestors; all platforms fail closed when no sandbox backend is available.
+      - Added POSIX process-group teardown (setsid/setpgid + killpg SIGTERM → SIGKILL + RLIMIT_CORE=0) and macOS GUI PATH augmentation (/opt/homebrew/bin, /usr/local/bin, ~/.cargo/bin, etc.) in unix_process.rs; extended exec_policy.rs with sh/bash/zsh modes and Unix/macOS privilege-escalation, system-admin (launchctl, security, spctl, sandbox-exec, osascript), download-cradle, obfuscation, destructive-delete, and sensitive-path (Library/Keychains, LaunchAgents, .git/hooks) rules; added temporary all-Spaces visibility, native macOS notification banners with click-to-focus when unfocused (including over fullscreen apps), focus handback on auto-hide, and Dock reopen handling for macOS approval/switch prompts in lib.rs; updated UI, remote approval console, setup briefs, and documentation across all four locales.
+    Fixed & Improved
+    - Harden Windows sandbox .git/hooks & .git protection, distinguish nonzero exits in /approval, and decode Windows codepage output (#45): The Windows write-restricted sandbox now matches Linux and macOS in blocking creates, overwrites, deletes, and rename bypasses on .git/hooks, .git/config, and .git; the remote approval console no longer displays nonzero exit codes as green "Success", and non-UTF-8 PowerShell/cmd stderr/stdout on localized Windows systems renders cleanly without mojibake.
+      - Applied workspace-scoped DENY_ACCESS write ACEs for <cwd>/.git/hooks (inheritable and existing entries) and <cwd>/.git/config in core/sandbox/windows.rs (enforced even on the ACL fast path), paired with non-inheritable FILE_READ_DATA guard handles without FILE_SHARE_DELETE on .git, .git/config, .git/hooks, and existing hooks for the lifetime of the sandboxed process—automatically released on exit with zero impact on normal host processes.
+      - Added four-locale nonzero-exit badges (Exited / 异常退出 / 異常終了 / 비정상 종료) with danger styling in core/remote_approval_assets/app.js; added decode_process_output in core/exec_runtime.rs to prefer UTF-8 and fall back to Windows OEM/ANSI codepages (MultiByteToWideChar) for non-UTF-8 child output.
+    - Fix macOS header and navigation bar scrolling out of view when scrolling back up or focusing inputs (#45): Locked root document and scroll-container overflow / overscroll-behavior boundaries so the top header and tabs stay pinned across long pages.
+      - Applied overflow: hidden and overscroll-behavior containment across html/body/#root, <main>, <Tabs>, and ScrollArea in src/index.css, src/App.tsx, and src/components/ui/scroll-area.tsx to prevent WKWebView rubber-band scroll chaining and scrollIntoView from shifting the outer document.
+    ⚠️ Important note for macOS first launch: macOS packages are ad-hoc signed and not notarized with an Apple Developer ID. On first launch:
+    1. Try opening MuseLink.app once, then open System Settings → Privacy & Security → Security and click Open Anyway.
+    2. If macOS Sequoia (15+) still reports that the app "is damaged and can't be opened", run once in Terminal:
+       xattr -dr com.apple.quarantine /Applications/MuseLink.app
+    See CHANGELOG.en.md and the English quick start.
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Aenvo/MuseLink/releases/tag/v0.6.0
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Aenvo/MuseLink/releases/tag/v0.6.0
+ReleaseTime: 2026-12-08T03:19:29.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-08T04:02:29.7122619+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-08T04:02:29.7122619+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
