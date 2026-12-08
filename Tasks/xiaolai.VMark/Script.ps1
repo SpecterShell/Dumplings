@@ -23,18 +23,7 @@ if ($TaskUpdate.NeedsMetadata) {
     # The release body is the CHANGELOG section for the version, followed by the generated pull-request list.
     if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
       $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-      $Skip = $false
-      $SkippedHeadingLevel = 0
-      $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
-        if ($Node.Name -match '^h([1-6])$') {
-          $HeadingLevel = [int]$Matches[1]
-          if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-            $Skip = $Node.InnerText -match "^What's Changed$"
-            if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
-          }
-        }
-        if (-not $Skip) { $Node }
-      }
+      $ReleaseNotesNodes = $ReleaseNotesObject.ChildNodes
 
       # ReleaseNotes (en-US)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
