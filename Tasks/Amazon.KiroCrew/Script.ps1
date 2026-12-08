@@ -33,9 +33,8 @@ if ($TaskUpdate.NeedsMetadata) {
 
     if (-not [string]::IsNullOrWhiteSpace($Object2.body)) {
       $ReleaseNotesObject = $Object2.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-      # Stop at the auto-generated pull request list; the body is capped at 10000 characters by the manifest schema.
+      # Keep the generated pull-request list unless the body exceeds the 10000-character manifest cap.
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.FirstChild; $Node; $Node = $Node.NextSibling) {
-        if ($Node.Name -match '^h[1-6]$' -and $Node.InnerText -match "^What's Changed$") { break }
         $Node
       }
 
