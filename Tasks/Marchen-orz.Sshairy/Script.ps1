@@ -20,19 +20,31 @@ if ($TaskUpdate.NeedsMetadata) {
 
     # ReleaseNotes
     if ($Object1.body -match '(?s)<!-- zh -->(.*?)<!-- /zh -->') {
+      $ReleaseNotesObject = $Matches[1] | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+      $DownloadTitleNode = $ReleaseNotesObject.SelectNodes('./h2').Where({ $_.InnerText -match '^(下载|Downloads)$' }, 'First')
+      if ($DownloadTitleNode) {
+        $Node = $DownloadTitleNode[0]
+        while ($Node) { $NextNode = $Node.NextSibling; $Node.Remove(); $Node = $NextNode }
+      }
       # ReleaseNotes (zh-CN)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
-        Value  = $Matches[1] | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+        Value  = $ReleaseNotesObject | Get-TextContent | Format-Text
       }
     }
     if ($Object1.body -match '(?s)<!-- en -->(.*?)<!-- /en -->') {
+      $ReleaseNotesObject = $Matches[1] | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+      $DownloadTitleNode = $ReleaseNotesObject.SelectNodes('./h2').Where({ $_.InnerText -match '^(下载|Downloads)$' }, 'First')
+      if ($DownloadTitleNode) {
+        $Node = $DownloadTitleNode[0]
+        while ($Node) { $NextNode = $Node.NextSibling; $Node.Remove(); $Node = $NextNode }
+      }
       # ReleaseNotes (en-US)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $Matches[1] | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+        Value  = $ReleaseNotesObject | Get-TextContent | Format-Text
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
@@ -55,3 +67,5 @@ if ($TaskUpdate.NeedsMetadata) {
   }
 }
 Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate
+
+
