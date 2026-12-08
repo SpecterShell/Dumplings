@@ -36,8 +36,9 @@ if ($TaskUpdate.NeedsMetadata) {
 
     # ReleaseNotes (en-US)
     if (-not [string]::IsNullOrWhiteSpace($Object2.body)) {
-      # The body ends with the installer links and the auto-generated PR list, which add nothing to the manifest and push the note past its 10,000-character limit.
-      $ReleaseNotesBody = $Object2.body -replace '(?ms)^##\s+(?:Download|What''s Changed|New Contributors)\b.*\z', ''
+      # The body ends with installer links and the auto-generated contributor list, which add nothing to the manifest.
+      $ReleaseNotesBody = $Object2.body -replace '(?ms)^##\s+Download\b.*?(?=^##\s|\z)', ''
+      $ReleaseNotesBody = $ReleaseNotesBody -replace '(?ms)^##\s+New Contributors\b.*\z', ''
       # Drop the leading signed/installer build list
       $ReleaseNotesBody = $ReleaseNotesBody -replace '(?m)^macOS builds are signed and notarized\.[^\r\n]*\r?\n?', ''
       $ReleaseNotesBody = ($ReleaseNotesBody -split "\r?\n" | Where-Object { $_ -notmatch '^\s*-\s*(macOS Apple Silicon|macOS Intel|Windows x64|Windows arm64|Linux x64|Linux arm64)\s*$' }) -join "`n"
