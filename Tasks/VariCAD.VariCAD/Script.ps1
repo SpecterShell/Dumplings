@@ -20,21 +20,27 @@ if ($TaskUpdate.NeedsMetadata) {
       Value  = 'https://www.varicad.com/en/home/products/news/'
     }
 
-    $Object2 = Invoke-WebRequest -Uri 'https://www.varicad.com/en/home/products/news/' | ConvertFrom-Html
+    $Object2 = Use-PlaywrightPage -Stealth -Headless {
+      param($Page)
+      $null = Open-PlaywrightPage -Page $Page -Uri 'https://www.varicad.com/en/home/products/news/'
+      Read-PlaywrightPageContent -Page $Page
+    } | ConvertFrom-Html
 
-    $ReleaseNotesTitleNode = $Object2.SelectSingleNode("//h2[contains(., '$($TaskUpdate.CandidateState.Version -replace '0+$', '0')')]")
+    $ShortVersion = $TaskUpdate.CandidateState.Version -replace '\.\d+$', '.0'
+    $ReleaseNotesTitleNode = $Object2.SelectSingleNode("//h2[contains(., '$($TaskUpdate.CandidateState.Version)')]") ?? $Object2.SelectSingleNode("//h2[contains(., '$ShortVersion')]")
     if ($ReleaseNotesTitleNode) {
       # ReleaseTime
       $TaskUpdate.CandidateState.ReleaseTime = [regex]::Match($ReleaseNotesTitleNode.InnerText, '([a-zA-Z]+\W+\d{1,2}\W+20\d{2})').Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
 
-      $ReleaseNotesUrlNode = $ReleaseNotesTitleNode.SelectSingleNode('./following-sibling::div[@class="box3"]//a[@class="sipka"]')
-      # ReleaseNotesUrl (en-US)
-      $TaskUpdate.CandidateState.Locale += [ordered]@{
-        Locale = 'en-US'
-        Key    = 'ReleaseNotesUrl'
-        Value  = [regex]::Match($ReleaseNotesUrlNode.Attributes['href'].Value, "(https?://[^'`"]+)").Groups[1].Value | ConvertTo-HtmlDecodedText
+      if ($ReleaseNotesUrlNode = $ReleaseNotesTitleNode.SelectSingleNode('./following-sibling::div[@class="box3"]//a[@class="sipka"]')) {
+        # ReleaseNotesUrl (en-US)
+        $TaskUpdate.CandidateState.Locale += [ordered]@{
+          Locale = 'en-US'
+          Key    = 'ReleaseNotesUrl'
+          Value  = [regex]::Match($ReleaseNotesUrlNode.Attributes['href'].Value, "(https?://[^'`"]+)").Groups[1].Value | ConvertTo-HtmlDecodedText
+        }
+        $ReleaseNotesUrlNode.Remove()
       }
-      $ReleaseNotesUrlNode.Remove()
 
       # ReleaseNotes (en-US)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
