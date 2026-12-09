@@ -43,7 +43,20 @@ if ($TaskUpdate.NeedsMetadata) {
     $Object2 = Invoke-WebRequest -Uri $ReleaseNotesUrl | ConvertFrom-Html
     $ReleaseNotesTitleNode = $Object2.SelectSingleNode("//div[contains(./h2, '$($TaskUpdate.CandidateState.Version)')]")
     if ($ReleaseNotesTitleNode) {
-      $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and -not $Node.SelectSingleNode('./h2'); $Node = $Node.NextSibling) { $Node }
+      # Keep only the sections of this product plus the shared "All" and "Libbeat" sections
+      $Product = $Context.Config.WinGetIdentifier.Split('.')[1]
+      $GroupNames = @('All', 'Libbeat', 'Auditbeat', 'Filebeat', 'Heartbeat', 'Metricbeat', 'Osquerybeat', 'Packetbeat', 'Winlogbeat')
+      $Include = $true
+      $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and -not $Node.SelectSingleNode('./h2'); $Node = $Node.NextSibling) {
+        $StrongNode = $Node.SelectSingleNode('./strong[1]')
+        if ($Node.Name -eq 'p' -and $StrongNode -and $Node.InnerText.Trim() -ceq $StrongNode.InnerText.Trim()) {
+          $Label = $StrongNode.InnerText.Trim()
+          if (@($Label -split ', ' | Where-Object { $_ -cin $GroupNames }).Count -eq @($Label -split ', ').Count) {
+            $Include = $Label -eq 'All' -or $Label -eq 'Libbeat' -or $Label -match "\b$Product\b"
+          }
+        }
+        if ($Include) { $Node }
+      }
       # ReleaseNotes (en-US)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
