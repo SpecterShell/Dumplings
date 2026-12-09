@@ -41,8 +41,11 @@ if ($TaskUpdate.NeedsMetadata) {
   }
 
   try {
-    $Context.InstallerFiles[$TaskUpdate.CandidateState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $TaskUpdate.CandidateState.Installer[0].InstallerUrl
-    $InstallerFile2 = $InstallerFile | Expand-TempArchive -CollisionAction Rename | Join-Path -ChildPath $TaskUpdate.CandidateState.Installer[0].NestedInstallerFiles[0].RelativeFilePath
+    # The x86 build may lag behind, so read the readme from the installer that carries this version
+    $Installer = $TaskUpdate.CandidateState.Installer.Where({ $_.InstallerUrl.Contains($TaskUpdate.CandidateState.Version) }, 'First')[0]
+    if (-not $Installer) { $Installer = $TaskUpdate.CandidateState.Installer[-1] }
+    $Context.InstallerFiles[$Installer.InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Installer.InstallerUrl
+    $InstallerFile2 = $InstallerFile | Expand-TempArchive -CollisionAction Rename | Join-Path -ChildPath $Installer.NestedInstallerFiles[0].RelativeFilePath
     $InstallerFile2Extracted = New-TempFolder
     7z.exe e -aoa -ba -bd -y -o"${InstallerFile2Extracted}" $InstallerFile2 'readme.txt' | Out-Host
     $ReleaseNotesFile = Join-Path $InstallerFile2Extracted 'readme.txt'

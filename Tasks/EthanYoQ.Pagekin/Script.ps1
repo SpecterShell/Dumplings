@@ -23,7 +23,10 @@ if ($TaskUpdate.NeedsMetadata) {
       $ReleaseNotesCNTitleNode = $ReleaseNotesObject.SelectNodes('./h2').Where({ $_.InnerText -match '^\s*中文\s*$' }, 'First')
       $ReleaseNotesTitleNode = $ReleaseNotesObject.SelectNodes('./h2').Where({ $_.InnerText -match '^\s*English\s*$' }, 'First')
       if ($ReleaseNotesCNTitleNode -and $ReleaseNotesTitleNode) {
-        $ReleaseNotesCNNodes = for ($Node = $ReleaseNotesCNTitleNode[0].NextSibling; $Node -and $Node.Name -notin @('h1', 'h2'); $Node = $Node.NextSibling) { $Node }
+        # The download instructions and the verified-assets/signing disclosure are not release notes
+        $ReleaseNotesCNNodes = for ($Node = $ReleaseNotesCNTitleNode[0].NextSibling; $Node -and $Node.Name -notin @('h1', 'h2', 'hr'); $Node = $Node.NextSibling) {
+          if ($Node.InnerText -notmatch '请从本页下载|安装包未签名|ad-hoc 签名') { $Node }
+        }
         # ReleaseNotes (zh-CN)
         $TaskUpdate.CandidateState.Locale += [ordered]@{
           Locale = 'zh-CN'
@@ -31,7 +34,9 @@ if ($TaskUpdate.NeedsMetadata) {
           Value  = $ReleaseNotesCNNodes | Get-TextContent | Format-Text
         }
 
-        $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode[0].NextSibling; $Node -and $Node.Name -notin @('h1', 'h2'); $Node = $Node.NextSibling) { $Node }
+        $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode[0].NextSibling; $Node -and $Node.Name -notin @('h1', 'h2', 'hr'); $Node = $Node.NextSibling) {
+          if ($Node.InnerText -notmatch '^Download a Windows|installers are unsigned|ad-hoc signed') { $Node }
+        }
         # ReleaseNotes (en-US)
         $TaskUpdate.CandidateState.Locale += [ordered]@{
           Locale = 'en-US'

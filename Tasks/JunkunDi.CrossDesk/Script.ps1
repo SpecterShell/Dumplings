@@ -17,11 +17,47 @@ if ($TaskUpdate.NeedsMetadata) {
     $TaskUpdate.CandidateState.ReleaseTime = $Object1.published_at.ToUniversalTime()
 
     if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
-      # ReleaseNotes (zh-CN)
-      $TaskUpdate.CandidateState.Locale += [ordered]@{
-        Locale = 'zh-CN'
-        Key    = 'ReleaseNotes'
-        Value  = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+      $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+      # The English section starts at the "New Features and Improvements" heading
+      $ReleaseNotesTitleNode = $ReleaseNotesObject.SelectSingleNode('./h2[contains(text(), "New Features and Improvements")]')
+      if ($ReleaseNotesTitleNode) {
+        # ReleaseNotes (zh-CN)
+        $ChineseNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node -and $Node -ne $ReleaseNotesTitleNode; $Node = $Node.NextSibling) { $Node }
+        $TaskUpdate.CandidateState.Locale += [ordered]@{
+          Locale = 'zh-CN'
+          Key    = 'ReleaseNotes'
+          Value  = $ChineseNodes | Get-TextContent | Format-Text
+        }
+
+        # The source and packaging sections at the end are not release notes
+        $EnglishEndNode = $ReleaseNotesObject.SelectSingleNode('./h2[contains(text(), "Corresponding source")]')
+        $EnglishNodes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and $Node -ne $EnglishEndNode; $Node = $Node.NextSibling) { $Node }
+        $EnglishNotes = $EnglishNodes | Get-TextContent | Format-Text
+        if ($EnglishNotes.Length -gt 10000) {
+          # Release notes exceed the 10,000 character limit and are discarded
+          Write-DumplingsTaskLog -Context $Context -Level Warning -Message "ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version) exceed the length limit and thus discarded"
+        } else {
+          # ReleaseNotes (en-US)
+          $TaskUpdate.CandidateState.Locale += [ordered]@{
+            Locale = 'en-US'
+            Key    = 'ReleaseNotes'
+            Value  = $EnglishNotes
+          }
+        }
+
+        # ReleaseNotesUrl (en-US)
+        $TaskUpdate.CandidateState.Locale += [ordered]@{
+          Locale = 'en-US'
+          Key    = 'ReleaseNotesUrl'
+          Value  = $Object1.html_url
+        }
+      } else {
+        # ReleaseNotes (zh-CN)
+        $TaskUpdate.CandidateState.Locale += [ordered]@{
+          Locale = 'zh-CN'
+          Key    = 'ReleaseNotes'
+          Value  = $ReleaseNotesObject | Get-TextContent | Format-Text
+        }
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"

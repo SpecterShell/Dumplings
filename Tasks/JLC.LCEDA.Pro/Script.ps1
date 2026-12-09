@@ -18,7 +18,12 @@ $Context.CurrentState.Version = [regex]::Match($InstallerUrl, '-(\d+\.\d+\.\d+(?
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
-    $Object2 = Invoke-WebRequest -Uri 'https://pro.lceda.cn/page/update-record' | ConvertFrom-Html
+    # The update-record page is behind a WAF that rejects plain HTTP requests
+    $Object2 = Use-PlaywrightPage -Stealth -Headless {
+      param($Page)
+      $null = Open-PlaywrightPage -Page $Page -Uri 'https://pro.lceda.cn/page/update-record'
+      Read-PlaywrightPageContent -Page $Page
+    } | ConvertFrom-Html
     $Object3 = [System.IO.StringReader]::new(($Object2.SelectSingleNode('//*[contains(@class, "doc-body-left")]') | Get-TextContent))
 
     while ($Object3.Peek() -ne -1) {

@@ -18,7 +18,8 @@ if ($TaskUpdate.NeedsMetadata) {
     # ReleaseTime
     $TaskUpdate.CandidateState.ReleaseTime = $Object1.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
+    # A body holding only the version string is treated as no release notes
+    if (-not [string]::IsNullOrWhiteSpace($Object1.body) -and $Object1.body.Trim() -cne $Context.CurrentState.Version) {
       $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
       $ReleaseNotesCNTitleNode = $ReleaseNotesObject.ChildNodes[0]
       $ReleaseNotesTitleNode = $ReleaseNotesObject.SelectNodes('./hr')

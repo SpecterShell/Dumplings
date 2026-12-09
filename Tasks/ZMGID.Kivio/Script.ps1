@@ -21,38 +21,54 @@ if ($TaskUpdate.NeedsMetadata) {
     if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
       $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
 
-      $ReleaseNotesTitleNode = $ReleaseNotesObject.SelectNodes('./h2').Where({ $_.InnerText -notmatch "[${CJK}]" }, 'First')
-      $ReleaseNotesCNTitleNode = $ReleaseNotesObject.SelectNodes('./h2').Where({ $_.InnerText -match "[${CJK}]" }, 'First')
-      if ($ReleaseNotesTitleNode -and $ReleaseNotesCNTitleNode) {
-        $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode[0].NextSibling; $Node -and $Node.Name -notin @('hr', 'h1', 'h2'); $Node = $Node.NextSibling) { $Node }
+      # The What's New section carries Chinese and English text inline in every bullet; the
+      # Downloads section and the installer links/hashes are excluded
+      $ReleaseNotesTitleNode = $ReleaseNotesObject.SelectSingleNode("./h2[contains(text(), `"What's New`")]")
+      if ($ReleaseNotesTitleNode) {
+        $ChineseLines = @()
+        $EnglishLines = @()
+        $SectionNodes = for ($N = $ReleaseNotesTitleNode.NextSibling; $N -and $N.Name -notin @('hr', 'h1', 'h2'); $N = $N.NextSibling) { $N }
+        foreach ($Node in $SectionNodes) {
+          foreach ($Line in ($Node | Get-TextContent) -split "`n") {
+            $Clean = ($Line -replace '\*\*', '' -replace '`', '').TrimStart('-', ' ').Trim()
+            if (-not $Clean) { continue }
+            if ($Clean -match '^(?<zt>.+?)\s+/\s+(?<et>.+?)\.\s+(?<rest>.+)$') {
+              $TitleCN = $Matches['zt']
+              $TitleEN = $Matches['et']
+              $Rest = $Matches['rest']
+              if ($Rest -match '^(?<zb>.+。)\s*(?<eb>[^一-鿿].*)$') {
+                $ChineseLines += "- ${TitleCN}. $($Matches['zb'])"
+                $EnglishLines += "- ${TitleEN}. $($Matches['eb'])"
+              } else {
+                $ChineseLines += "- ${TitleCN}. $Rest"
+                $EnglishLines += "- ${TitleEN}. $Rest"
+              }
+            } else {
+              $ChineseLines += $Clean
+              $EnglishLines += $Clean
+            }
+          }
+        }
+        # ReleaseNotes (zh-CN)
+        $TaskUpdate.CandidateState.Locale += [ordered]@{
+          Locale = 'zh-CN'
+          Key    = 'ReleaseNotes'
+          Value  = $ChineseLines | Format-Text
+        }
         # ReleaseNotes (en-US)
         $TaskUpdate.CandidateState.Locale += [ordered]@{
           Locale = 'en-US'
           Key    = 'ReleaseNotes'
-          Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
-        }
-
-        $ReleaseNotesCNNodes = for ($Node = $ReleaseNotesCNTitleNode[0].NextSibling; $Node -and $Node.Name -notin @('hr', 'h1', 'h2'); $Node = $Node.NextSibling) { $Node }
-        # ReleaseNotes (zh-CN)
-        $TaskUpdate.CandidateState.Locale += [ordered]@{
-          Locale = 'zh-CN'
-          Key    = 'ReleaseNotes'
-          Value  = $ReleaseNotesCNNodes | Get-TextContent | Format-Text
+          Value  = $EnglishLines | Format-Text
         }
       } else {
-        $ReleaseNotesTitleNode = $ReleaseNotesObject.SelectSingleNode("./h2[contains(text(), `"What's New`")]")
-        $ReleaseNotesNodes = if ($ReleaseNotesTitleNode) {
-          for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and $Node.Name -notin @('hr', 'h1', 'h2'); $Node = $Node.NextSibling) { $Node }
-        } else {
-          $ReleaseNotesObject.ChildNodes
-        }
+        # Older releases are Chinese only
         # ReleaseNotes (zh-CN)
         $TaskUpdate.CandidateState.Locale += [ordered]@{
           Locale = 'zh-CN'
           Key    = 'ReleaseNotes'
-          Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+          Value  = $ReleaseNotesObject | Get-TextContent | Format-Text
         }
-        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes for version $($TaskUpdate.CandidateState.Version)"
