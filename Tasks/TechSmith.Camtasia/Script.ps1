@@ -30,8 +30,10 @@ $Context.CurrentState.Installer += $Installer = [ordered]@{
   InstallerUrl  = $Object1.Envelope.Body.CheckForUpdatesResponse.CheckForUpdatesResult.DownloadLink
   Dependencies  = [ordered]@{
     PackageDependencies = @(
+      # The MSI LaunchCondition requires 10.0.12 or later; without a MinimumVersion the dependency check passes on a preinstalled older .NET 10 and the runtime is not upgraded
       [ordered]@{
         PackageIdentifier = 'Microsoft.DotNet.DesktopRuntime.10'
+        MinimumVersion    = '10.0.12'
       }
     )
   }
@@ -39,6 +41,21 @@ $Context.CurrentState.Installer += $Installer = [ordered]@{
 $Context.CurrentState.Installer += [ordered]@{
   InstallerType = 'wix'
   InstallerUrl  = $Object1.Envelope.Body.CheckForUpdatesResponse.CheckForUpdatesResult.DownloadLink -replace '\.exe$', '.msi'
+  # The MSI is not self-contained, unlike the burn bundle
+  Dependencies  = [ordered]@{
+    PackageDependencies = @(
+      [ordered]@{
+        PackageIdentifier = 'Microsoft.DotNet.DesktopRuntime.10'
+        MinimumVersion    = '10.0.12'
+      }
+      [ordered]@{
+        PackageIdentifier = 'Microsoft.EdgeWebView2Runtime'
+      }
+      [ordered]@{
+        PackageIdentifier = 'Microsoft.VCRedist.2015+.x64'
+      }
+    )
+  }
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
