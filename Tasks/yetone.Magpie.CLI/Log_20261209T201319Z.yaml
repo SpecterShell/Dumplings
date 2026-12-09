@@ -1,0 +1,92 @@
+Version: 0.1.6059
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6059/magpie-cli-windows-amd64.exe
+- Architecture: arm64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6059/magpie-cli-windows-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Improvements
+    - The Codex app now builds the Codex agent only when it is actually needed, reducing unnecessary processing.
+    - On Windows, environment data is now hashed in place instead of being decoded every time, improving performance.
+    Performance
+    Performance: Codex's 3-second background check allocates about 1/7 as often; Windows environment hashing allocates nothing
+    While magpie runs, it checks every 3 seconds where the Codex app should be routed and whether its model list needs naming again. Each check used to build the whole Codex agent (some 200 closures and fields) twice, just to read a few values. Now it is built only when the answer can change: magpie is Codex's provider and the takeover is marked, or a model list has been written for the Codex app. On Windows, every read of provider state hashed the environment by decoding each variable from UTF-16 into a new string; the hash is now taken over the system's environment block in place, with no allocation.
+
+    | Codex background check (every 3 s)                        | Before                                     | After         | Change |
+    | --------------------------------------------------------- | ------------------------------------------ | ------------- | ------ |
+    | Route check, allocations                                  | 195–202                                    | 30–37         | −83%   |
+    | Model-list check, allocations                             | 172–175                                    | 9–14          | −93%   |
+    | Allocations per tick, both                                | ~375                                       | ~51           | −86%   |
+    | Route check time (Windows)                                | 140 µs                                     | 106 µs        | −24%   |
+    | Route check memory (Windows)                              | 17.6 KB                                    | 4.8 KB        | −73%   |
+    | Allocations a day (28,800 ticks)                          | ~10.8 million                              | ~1.47 million | −86%   |
+    | Memory spent rebuilding the Codex agent in 5 idle minutes | 3.07 MB (26% of all the process allocated) | ~0            | ~−100% |
+
+    | Windows environment hash (each provider-state read) | Before  | After  | Change |
+    | --------------------------------------------------- | ------- | ------ | ------ |
+    | Time                                                | 7.0 µs  | 1.8 µs | −74%   |
+    | Memory                                              | 6,168 B | 0 B    | −100%  |
+    | Allocations                                         | 58      | 0      | −100%  |
+
+    Allocation counts measured on an Apple M5 Pro Mac (mote); time, memory and the environment hash on a Windows 11 machine (xiaomi-gpu, AMD Ryzen AI Max+ 395). The idle comparison is a heap profile of two sandboxed magpies, old and new, idling side by side on mote for 5 minutes; "~0" and the per-day figures are estimates at one check every 3 seconds.
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Improvements
+    - Codex 应用现在仅在实际需要时才构建 Codex agent，从而减少不必要的处理。
+    - 在 Windows 上，环境数据现在会就地进行哈希处理，而不是每次解码，从而提升性能。
+    性能
+    性能：Codex 每 3 秒的后台检查，分配次数降到原来的 1/7；Windows 上环境变量哈希零分配
+    magpie 运行期间每 3 秒检查一次 Codex 应用该走哪条路由、模型列表是否需要重新告诉它。以前每次检查都要把整个 Codex agent（约 200 个闭包和字段）重新构建两遍，只为读几个值。现在只在结果真的可能变化时才构建（magpie 是 Codex 的 provider 且已标记接管；或者已为 Codex 应用写过模型列表）。在 Windows 上，每次读取 provider 状态都要算一遍环境变量的哈希，以前每次都把每个环境变量从 UTF-16 解码成新字符串，现在直接在系统的环境块上计算，不再分配内存。
+
+    | Codex 后台检查（每 3 秒一次）        | 优化前                          | 优化后    | 变化     |
+    | ------------------------------------ | ------------------------------- | --------- | -------- |
+    | 路由检查的分配次数                   | 195–202                         | 30–37     | −83%     |
+    | 模型列表检查的分配次数               | 172–175                         | 9–14      | −93%     |
+    | 每次检查合计分配次数                 | 约 375                          | 约 51     | −86%     |
+    | 路由检查耗时（Windows）              | 140 µs                          | 106 µs    | −24%     |
+    | 路由检查内存（Windows）              | 17.6 KB                         | 4.8 KB    | −73%     |
+    | 一天累计分配次数（28,800 次）        | 约 1,080 万                     | 约 147 万 | −86%     |
+    | 空闲 5 分钟内重建 Codex agent 的内存 | 3.07 MB（占进程全部分配的 26%） | 约 0      | 约 −100% |
+
+    | Windows 环境变量哈希（每次读取 provider 状态） | 优化前  | 优化后 | 变化  |
+    | ---------------------------------------------- | ------- | ------ | ----- |
+    | 耗时                                           | 7.0 µs  | 1.8 µs | −74%  |
+    | 内存                                           | 6,168 B | 0 B    | −100% |
+    | 分配次数                                       | 58      | 0      | −100% |
+
+    分配次数测于 Apple M5 Pro Mac（mote）；耗时、内存和环境变量哈希测于 Windows 11 机器（xiaomi-gpu，AMD Ryzen AI Max+ 395）。空闲对比为 mote 上新旧两个沙箱 magpie 并排空闲 5 分钟的堆分析；“约 0”与一天累计为按每 3 秒一次估算。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/yetone/magpie/releases/tag/v0.1.6059
+ReleaseTime: 2026-12-09T19:50:36.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-09T20:13:25.7644980+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-09T20:13:25.7644980+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    3D1E851FD5140A44363D315A160089D00A4C204827F53CE56518C32222345023:
+      Observation:
+        ObservedAt: 2026-12-09T20:13:29.2983341+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-09T20:13:29.2983341+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
