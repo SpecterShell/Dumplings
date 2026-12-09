@@ -1,6 +1,6 @@
 param($Context)
 
-$Object1 = Invoke-GitHubApi -Uri 'https://api.github.com/repos/seakee/CPA-Manager-Plus/releases/latest'
+$Object1 = Invoke-GitHubApi -Uri 'https://api.github.com/repos/cpamp-hq/cpamp/releases/latest'
 
 # Version
 $Context.CurrentState.Version = $Object1.tag_name -replace '^v'
@@ -46,7 +46,7 @@ if ($TaskUpdate.NeedsMetadata) {
   }
 
   try {
-    $ReleaseNotesMarkdown = Invoke-RestMethod -Uri "https://raw.githubusercontent.com/seakee/CPA-Manager-Plus/HEAD/docs/release-notes/v$($TaskUpdate.CandidateState.Version)-en.md" | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+    $ReleaseNotesMarkdown = Invoke-RestMethod -Uri "https://raw.githubusercontent.com/cpamp-hq/cpamp/HEAD/docs/release-notes/v$($TaskUpdate.CandidateState.Version)-en.md" | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
     $ReleaseNotesTitleNode = $ReleaseNotesMarkdown.SelectSingleNode('./h2[1]')
     if ($ReleaseNotesTitleNode) {
       # ReleaseNotes (en-US)
@@ -68,14 +68,14 @@ if ($TaskUpdate.NeedsMetadata) {
     $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
-      Value  = "https://github.com/seakee/CPA-Manager-Plus/blob/HEAD/docs/release-notes/v$($TaskUpdate.CandidateState.Version)-en.md"
+      Value  = "https://github.com/cpamp-hq/cpamp/blob/HEAD/docs/release-notes/v$($TaskUpdate.CandidateState.Version)-en.md"
     }
   } catch {
     Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
   }
 
   try {
-    $ReleaseNotesCNMarkdown = Invoke-RestMethod -Uri "https://raw.githubusercontent.com/seakee/CPA-Manager-Plus/HEAD/docs/release-notes/v$($TaskUpdate.CandidateState.Version)-zh.md" | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+    $ReleaseNotesCNMarkdown = Invoke-RestMethod -Uri "https://raw.githubusercontent.com/cpamp-hq/cpamp/HEAD/docs/release-notes/v$($TaskUpdate.CandidateState.Version)-zh.md" | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
     $ReleaseNotesCNTitleNode = $ReleaseNotesCNMarkdown.SelectSingleNode('./h2[1]')
     if ($ReleaseNotesCNTitleNode) {
       # ReleaseNotes (zh-CN)
@@ -97,7 +97,7 @@ if ($TaskUpdate.NeedsMetadata) {
     $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
       Key    = 'ReleaseNotesUrl'
-      Value  = "https://github.com/seakee/CPA-Manager-Plus/blob/HEAD/docs/release-notes/v$($TaskUpdate.CandidateState.Version)-zh.md"
+      Value  = "https://github.com/cpamp-hq/cpamp/blob/HEAD/docs/release-notes/v$($TaskUpdate.CandidateState.Version)-zh.md"
     }
   } catch {
     Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"

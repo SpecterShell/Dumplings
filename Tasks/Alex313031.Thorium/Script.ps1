@@ -21,7 +21,8 @@ $Context.CurrentState.Installer += [ordered]@{
 $Context.CurrentState.Installer += [ordered]@{
   InstallerType       = 'zip'
   NestedInstallerType = 'portable'
-  InstallerUrl        = $Object1.assets.Where({ $_.name.EndsWith('.zip') -and $_.name -match 'SSE3' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
+  # The release also carries Linux builds as thorium-browser_*_SSE3.zip; only Thorium_SSE3_*.zip is the Windows one
+  InstallerUrl        = $Object1.assets.Where({ $_.name -match '^Thorium_SSE3_[\d.]+\.zip$' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
 }
 # $Context.CurrentState.Installer += [ordered]@{
 #   Architecture = 'arm64'

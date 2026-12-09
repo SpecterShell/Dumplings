@@ -1,6 +1,6 @@
 param($Context)
 
-$Object1 = Invoke-GitHubApi -Uri 'https://api.github.com/repos/Cookieboty/nomi-ai/releases/latest'
+$Object1 = Invoke-GitHubApi -Uri 'https://api.github.com/repos/Cookieboty/nomi/releases/latest'
 
 # Version
 $Context.CurrentState.Version = $Object1.tag_name -replace '^v'

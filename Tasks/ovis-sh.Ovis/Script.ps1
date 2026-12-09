@@ -1,6 +1,6 @@
 param($Context)
 
-$Object1 = Invoke-GitHubApi -Uri 'https://api.github.com/repos/devswha/ovis/releases/latest'
+$Object1 = Invoke-GitHubApi -Uri 'https://api.github.com/repos/ovis-sh/ovis/releases/latest'
 
 # Version
 $Context.CurrentState.Version = $Object1.tag_name -replace '^v'
