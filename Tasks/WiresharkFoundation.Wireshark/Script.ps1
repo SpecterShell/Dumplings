@@ -20,10 +20,18 @@ $Context.CurrentState.Installer += [ordered]@{
   InstallerType = 'nullsoft'
   InstallerUrl  = $Object1[0].enclosure.url
 }
+# The MSI aborts in LaunchConditions when the Visual C++ Redistributable is missing
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'wix'
   InstallerUrl  = $Object1[0].enclosure.url -replace '\.exe$', '.msi'
+  Dependencies  = [ordered]@{
+    PackageDependencies = @(
+      [ordered]@{
+        PackageIdentifier = 'Microsoft.VCRedist.2015+.x64'
+      }
+    )
+  }
 }
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'arm64'

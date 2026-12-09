@@ -24,9 +24,17 @@ if ($Object1.Envelope.Body.CheckForUpdatesResponse.CheckForUpdatesResult -is [st
 $Context.CurrentState.Version = $Object1.Envelope.Body.CheckForUpdatesResponse.CheckForUpdatesResult.NextVersion
 
 # Installer
+# Since 27.x the bundled MSI aborts in LaunchConditions when the .NET 10 Desktop Runtime is missing
 $Context.CurrentState.Installer += $Installer = [ordered]@{
   InstallerType = 'burn'
   InstallerUrl  = $Object1.Envelope.Body.CheckForUpdatesResponse.CheckForUpdatesResult.DownloadLink
+  Dependencies  = [ordered]@{
+    PackageDependencies = @(
+      [ordered]@{
+        PackageIdentifier = 'Microsoft.DotNet.DesktopRuntime.10'
+      }
+    )
+  }
 }
 $Context.CurrentState.Installer += [ordered]@{
   InstallerType = 'wix'
