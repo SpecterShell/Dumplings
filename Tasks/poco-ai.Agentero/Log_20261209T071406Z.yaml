@@ -1,0 +1,83 @@
+Version: 0.20.1
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/poco-ai/Agentero/releases/download/v0.20.1/Agentero_0.20.1_x64-setup.exe
+- Architecture: x64
+  InstallerType: wix
+  InstallerUrl: https://github.com/poco-ai/Agentero/releases/download/v0.20.1/Agentero_0.20.1_x64_en-US.msi
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    This release brings a terminal, system notifications, and Plaza shortcuts into the daily workspace, while refining GitHub sync and compilation for writing projects, TeX editing, and cross-platform reading performance. It also fixes several issues in paper notes, Markdown formulas, and bibliography parsing.
+    Features
+    - Terminal in the right rail: an embedded terminal runs commands at the vault root, with focus, fast typing, and shell exit handled as expected. (6f3a58e by @Phil-Fan)
+    - System notifications: with notifications enabled, background tasks, Agent replies, permission requests, and update checks alert you while the window is unfocused. (62e5b0c by @Phil-Fan)
+    - Pinned Plaza shortcuts: the Agent window keeps Plaza shortcuts in its conversation rail and opens panels such as CCF deadlines as separate tabs without leaving the conversation. (c42778b, 7eb33a5 by @Phil-Fan)
+    - MCP citation export: with online access granted, MCP can export papers as BibTeX, BibLaTeX, or RIS for external agents writing LaTeX. (#1348 by @Shallow-dusty)
+    Improvements
+    - Writing project settings: GitHub sync settings are stored with each writing project and can be edited in project settings; projects can switch compile engines after creation, and LaTeX compiles only on an explicit save. (34e874b, f527f1a, 7b0a538 by @Phil-Fan)
+    - Cloud sync: sync shows transferred bytes and live speed, streams uploads and downloads, and can restore a cloud vault without a local vault. (6ab51a7, 88a1d73 by @qychen2001)
+    - TeX editing: the editor continues lists and comments on Enter, toggles comments with ⌘/ (Ctrl+/ on Windows/Linux), and keeps large documents responsive through project-index caching and preview scheduling. (9d19a51, e655031, cf359f6 by @Phil-Fan)
+    - Account and teams: the redesigned account page brings cloud sync usage, cloud quotas, and team memberships together. (f8546d2 by @Phil-Fan)
+    - Shortcut peek: hold ⌘ (Ctrl on Windows/Linux) to preview the available window shortcuts, then release to dismiss them. (b4750ec by @Phil-Fan)
+    - Lab workbench: result tables now live in the Experiments view, and compute-machine management opens in a dialog there instead of a separate Settings page. (b6ceb8b by @qychen2001, b78ed995 by @Phil-Fan)
+    Fixes
+    - Windows reading performance: long Agent conversations and bilingual PDFs no longer freeze for extended periods when scrolling or switching windows on Windows; the library adds a Re-analyze Layout action and long-title PDFs resolve to the right file. (#1329 by @Mrzsz1)
+    - Markdown formulas and code: formulas inside lists and across lines stay intact, and \newcommand definitions in code blocks are no longer expanded as macros. (#1363, #1355 by @pinjun99)
+    - Bibliography parsing: multilingual text, escaped quotes, and unclosed groups no longer garble or truncate entries, and % inside BibTeX field values is preserved. (#1358 by @Shallow-dusty, #1357 by @goul4rt)
+    - Paper notes: right-rail paper notes now keep titles, inline rename, cross-pane sync, and the last-opened note consistent with the main workspace, and multiple notes switch in place. (#1353 by @NginxL, #1364 by @Shallow-dusty, cda16fa by @Phil-Fan)
+    - Writing sync and PDF: GitHub sync honors the configured proxy and keeps PDFs under image folders; double-clicking a PDF for reverse sync no longer clears the selection, and hover no longer marks table rows. (46c3de3, 8b65964, 2abedba by @Phil-Fan)
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    本次更新把终端、系统通知和广场入口带进日常工作区，并集中打磨写作项目的 GitHub 同步与编译流程、TeX 编辑体验和跨平台阅读性能；同时修复了论文笔记、Markdown 公式和参考文献解析中的多处问题。
+    新功能
+    - 右栏终端：右栏新增内嵌终端，直接在资料库根目录运行命令；切换标签、快速输入和 shell 退出时都有对应处理。（6f3a58e by @Phil-Fan）
+    - 系统通知：开启系统通知后，窗口未聚焦时会收到后台任务、Agent 回复、授权请求和更新检查提醒。（62e5b0c by @Phil-Fan）
+    - 广场固定入口：Agent 窗口的会话栏固定显示广场入口，CCF 截稿等面板以独立标签打开，不再离开当前对话。（c42778b、7eb33a5 by @Phil-Fan）
+    - MCP 引文导出：获得联网授权后，MCP 可把论文导出为 BibTeX、BibLaTeX 或 RIS，外部 Agent 写 LaTeX 时可直接取用。（#1348 by @Shallow-dusty）
+    改进
+    - 写作项目设置：写作项目的 GitHub 同步配置改为随项目保存，并可在项目设置中修改；编译引擎可在创建后切换，LaTeX 只在手动保存时编译。（34e874b、f527f1a、7b0a538 by @Phil-Fan）
+    - TeX 编辑：TeX 编辑器支持回车延续列表和注释，⌘/（Windows / Linux 为 Ctrl+/）切换注释；项目索引缓存和实时预览调度减少大文档输入卡顿。（9d19a51、e655031、cf359f6 by @Phil-Fan）
+    - 快捷键速览：按住 ⌘（Windows / Linux 为 Ctrl）可在窗口命令旁预览当前快捷键，松开后消失。（b4750ec by @Phil-Fan）
+    - 实验工作台：数据表并入实验视图，算力机器管理改为在实验内弹窗完成，设置里不再单独占用服务器页面。（b6ceb8b by @qychen2001、b78ed995 by @Phil-Fan）
+    修复
+    - Windows 阅读性能：Windows 上长 Agent 会话和双语对照 PDF 在滚动、切换窗口时不再长时间卡死；论文库新增“重新解析版面”入口，长标题 PDF 也能找到正确文件。（#1329 by @Mrzsz1）
+    - Markdown 公式与代码：列表内和跨行的公式保持原样，代码块里的 \newcommand 不再被当成宏展开。（#1363、#1355 by @pinjun99）
+    - 参考文献解析：多语言文本、转义引号和未闭合分组不再乱码或截断，BibTeX 字段里的 % 也会保留。（#1358 by @Shallow-dusty、#1357 by @goul4rt）
+    - 论文笔记：右栏论文笔记的标题、原地重命名、跨栏同步和上次打开位置与主区一致，多篇笔记可直接切换。（#1353 by @NginxL、#1364 by @Shallow-dusty、cda16fa by @Phil-Fan）
+    - 写作同步与 PDF: GitHub 同步会沿用代理设置并保留图片目录下的 PDF；双击 PDF 反向定位不再清除当前选区，悬停也不再误标表格行。（46c3de3、8b65964、2abedba by @Phil-Fan）
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/poco-ai/Agentero/releases/tag/v0.20.1
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/poco-ai/Agentero/releases/tag/v0.20.1
+ReleaseTime: 2026-12-09T06:45:01.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-09T07:14:09.8145867+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-09T07:14:09.8145867+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    8F3BAEBD4DAEA2030853E64A8539AA6596D81F0DE128F21D268FE7F0E82F8D0C:
+      Observation:
+        ObservedAt: 2026-12-09T07:14:15.0109420+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-09T07:14:15.0109420+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

@@ -1,0 +1,56 @@
+Version: 2.5.20
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/Cookieboty/nomi/releases/download/v2.5.20/Nomi-Setup-2.5.20.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Nomi· 诺米 2.5.20
+    冷启动更稳，安装与更新进度看得见：侧栏不再容易卡死，Windows/macOS 安装器换成现代进度卡片。
+    - 修好冷启动托管会话索引超时、侧栏并发运行时查询锁竞争，以及超大工具轨迹把渲染进程拖死的问题。
+    - 重做 Windows/macOS 安装器视觉；应用内下载与安装会显示实时进度（标题栏与关于页）。
+    - Windows 应用内更新改为展示紧凑进度窗（不再黑盒 /S）；安装器仍不用 taskkill /T，Setup 仍脱离 Nomi 进程组。
+    - 修好 MCP 工具 inputSchema 在确认包装后丢失、Ollama 工具调用兼容，以及 Skills 多行 frontmatter / 符号链接目录加载。
+    - 写入托管会话后不再把摘要留在缓存里，避免同体积覆盖写把损坏状态藏进侧栏。
+    细节
+    - conversations.state / runtimeState / runtimeChanged 走生产轻校验；展示用轨迹会截断巨型字段，不改持久化原文。
+    - 侧栏 managedCache：冷启动仍可并行扫描；写入路径恢复删除缓存，防止同 size/mtime/ino 指纹碰撞藏住权威损坏。
+    - Android 包在没有正式签名密钥时使用 debug 签名，不能上架；iOS 包是未签名 IPA。不要把它们称为已签名。
+    - 仓库若尚未配置 WIN_CSC_*，Windows 安装包仍可能未 Authenticode 签名。
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Cold start is steadier, and install/update progress is visible: the sidebar is less likely to freeze, and Windows/macOS installers use a modern progress card.
+    - Fixes cold-start managed-session index timeouts, sidebar runtime lock contention, and renderer freezes from oversized tool traces.
+    - Redesigns the Windows/macOS installer UI; in-app download and install show live progress in the title bar and About page.
+    - Windows in-app updates now show a compact progress window (no silent /S black box); Setup still avoids taskkill /T and stays outside Nomi’s process group.
+    - Preserves MCP tool inputSchema through confirm wrapping, improves Ollama tool-call compatibility, and loads Skills with multiline frontmatter / symlinked dirs.
+    - Clears the managed summary cache after writes so same-size overwrites cannot hide corrupted authority in the sidebar.
+    Details
+    - conversations.state / runtimeState / runtimeChanged use lean production validation; display traces truncate huge fields without changing persisted data.
+    - Sidebar managedCache still warms via parallel cold-start scans; write paths delete cache entries again so identical size/mtime/ino fingerprints cannot hide corruption.
+    - The Android package falls back to the debug keystore when no official signing key is present, so it cannot be listed in a store. The iOS package is an unsigned IPA. Do not describe either package as signed.
+    - Without WIN_CSC_* secrets, Windows packages may still lack Authenticode signing.
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Cookieboty/nomi/releases/tag/v2.5.20
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Cookieboty/nomi/releases/tag/v2.5.20
+ReleaseTime: 2026-12-09T07:04:15.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-09T07:05:47.8812831+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-09T07:05:47.8812831+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
