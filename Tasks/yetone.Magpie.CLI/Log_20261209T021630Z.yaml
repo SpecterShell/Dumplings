@@ -1,0 +1,78 @@
+Version: 0.1.5988
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.5988/magpie-cli-windows-amd64.exe
+- Architecture: arm64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.5988/magpie-cli-windows-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Bug Fixes
+    - Fixed session file matching so a relisted session is matched against kept calls only once.
+    Improvements
+    - Adjusted gateway request body allocation bounds to align with pooled chunk sizes.
+    Performance
+    Performance
+    Each time the Requests page lists its sources, magpie used to read again every session file whose session also had calls kept from an older file (a Codex rollout moved to another day's folder, a file put back), copying all of its calls to compare them with the kept ones. The rows it read also stayed in memory next to the Requests page's own copy; on a real gateway's heap profile that was 14.1 MB. Now each such file is compared once, and again only when it or the kept calls change, and rows read just for that comparison are let go.
+    Measured with a 2,000-call Codex session, listing the sources repeatedly (Windows PC, 5 runs each):
+
+    | Measure                      | Before     | After      | Change                 |
+    | ---------------------------- | ---------- | ---------- | ---------------------- |
+    | Time per listing             | 7.2–7.9 ms | 3.4–4.0 ms | about 2× faster (−52%) |
+    | Memory allocated per listing | 3.41 MB    | 0.17 MB    | −95%                   |
+    | Allocations per listing      | 27,721     | 1,670      | −94%                   |
+    | Memory still held afterwards | 0.93 MB    | 0.003 MB   | −99.7%                 |
+
+    The more long sessions you have with kept calls, the bigger the saving.
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    错误修复
+    - 修复了会话文件匹配问题，使重新列出的会话仅与保留的调用匹配一次。
+    改进
+    - 调整了网关请求体分配边界，以与池化块大小对齐。
+    性能
+    性能
+    以前 Requests 页每次列出调用来源时，只要某个会话还有从旧文件保留下来的调用（比如 Codex 的 rollout 被移到了另一天的文件夹、文件被放回来），magpie 就会把这个会话的文件整份重读一遍，复制出所有调用去和保留的调用逐条比对；读出来的数据还一直留在内存里，和 Requests 页自己的那份并存。在一台真实网关的堆快照里，这部分占了 14.1 MB。现在每个这样的文件只比对一次，只有文件本身或保留的调用变了才会重新比对，为比对而读出的数据用完就释放。
+    测试：一个 2,000 次调用的 Codex 会话，反复列出调用来源（Windows 电脑，各跑 5 轮）：
+
+    | 指标               | 优化前     | 优化后     | 变化              |
+    | ------------------ | ---------- | ---------- | ----------------- |
+    | 每次列出耗时       | 7.2–7.9 ms | 3.4–4.0 ms | 快约 1 倍（−52%） |
+    | 每次分配内存       | 3.41 MB    | 0.17 MB    | −95%              |
+    | 每次分配次数       | 27,721     | 1,670      | −94%              |
+    | 列出后仍占用的内存 | 0.93 MB    | 0.003 MB   | −99.7%            |
+
+    长会话越多、保留的调用越多，省得越多。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/yetone/magpie/releases/tag/v0.1.5988
+ReleaseTime: 2026-12-09T02:15:43.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-09T02:16:35.2987236+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-09T02:16:35.2987236+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    3D1E851FD5140A44363D315A160089D00A4C204827F53CE56518C32222345023:
+      Observation:
+        ObservedAt: 2026-12-09T02:16:38.7472448+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-09T02:16:38.7472448+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
