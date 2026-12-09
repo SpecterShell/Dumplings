@@ -1,0 +1,72 @@
+Version: 0.1.5978
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.5978/magpie-cli-windows-amd64.exe
+- Architecture: arm64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.5978/magpie-cli-windows-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Improvements
+    - The tool-loop guard now keeps only the newest items it reads, preventing unnecessary build-up.
+    Performance
+    On every turn of an agent that is calling tools, magpie checks whether the agent is stuck calling the same tool with the same result again and again. For that it reads only the newest 144 messages, but to find them it first listed every message of the conversation. It now keeps just the newest 144 as it goes (a 1.5 MB, 400-turn Codex conversation, and a ~1 MB conversation through the whole gateway):
+
+    | Each request                    | Before                     | After                      | Change      |
+    | ------------------------------- | -------------------------- | -------------------------- | ----------- |
+    | Cutting out the newest messages | 401 KB, 13 allocations     | 98 KB, 1 allocation        | −75% memory |
+    | The whole tool-loop check       | 1.05 MB, 1,215 allocations | 0.74 MB, 1,203 allocations | −29% memory |
+    | Whole request, Claude Messages  | 12.70 MB                   | 12.40 MB                   | −0.31 MB    |
+    | Whole request, Chat Completions | 13.55 MB                   | 13.26 MB                   | −0.29 MB    |
+    | Whole request, Responses        | 17.33 MB                   | 16.81 MB                   | −0.52 MB    |
+
+    Together with v0.1.5977, a long Responses request now allocates 17.79 → 16.81 MB (−0.98 MB) and a Claude Messages one 13.03 → 12.40 MB (−0.63 MB).
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Improvements
+    - 工具循环防护现在只保留其读取的最新条目，防止不必要的累积。
+    性能
+    智能体每调用一轮工具，magpie 都会检查它是不是卡住了，一直用同样的参数调用同一个工具、拿到同样的结果。这个检查只看最新的 144 条消息，可为了找到它们，以前要先把整段对话的每条消息都列一遍。现在边走边只留最新的 144 条（一段 1.5 MB、400 轮的 Codex 对话；整请求为一段约 1 MB 的对话）：
+
+    | 每个请求                   | 优化前                | 优化后                | 变化      |
+    | -------------------------- | --------------------- | --------------------- | --------- |
+    | 截取最新的消息             | 401 KB，13 次分配     | 98 KB，1 次分配       | 内存 −75% |
+    | 整个工具循环检查           | 1.05 MB，1,215 次分配 | 0.74 MB，1,203 次分配 | 内存 −29% |
+    | 整个请求，Claude Messages  | 12.70 MB              | 12.40 MB              | −0.31 MB  |
+    | 整个请求，Chat Completions | 13.55 MB              | 13.26 MB              | −0.29 MB  |
+    | 整个请求，Responses        | 17.33 MB              | 16.81 MB              | −0.52 MB  |
+
+    加上 v0.1.5977，一个长的 Responses 请求的分配从 17.79 MB 降到 16.81 MB（−0.98 MB），Claude Messages 请求从 13.03 MB 降到 12.40 MB（−0.63 MB）。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/yetone/magpie/releases/tag/v0.1.5978
+ReleaseTime: 2026-12-08T23:56:16.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-09T00:15:32.0996883+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-09T00:15:32.0996883+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    3D1E851FD5140A44363D315A160089D00A4C204827F53CE56518C32222345023:
+      Observation:
+        ObservedAt: 2026-12-09T00:15:36.7805689+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-09T00:15:36.7805689+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
