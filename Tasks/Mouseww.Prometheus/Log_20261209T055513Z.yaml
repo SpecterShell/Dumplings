@@ -1,0 +1,49 @@
+Version: 0.43.6
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/Mouseww/Bambao/releases/download/v0.43.6/Bambao_0.43.6_x64-setup.exe
+- Architecture: x64
+  InstallerType: wix
+  InstallerUrl: https://github.com/Mouseww/Bambao/releases/download/v0.43.6/Bambao_0.43.6_x64_en-US.msi
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    0.43.6：八宝的提醒能直接点，回复接得上上下文
+    - 提醒带按钮：磁盘快满、CPU 长时间满载时，八宝的提醒下面直接给「扫一下」「看看」和「先不用」。点了就让八宝去查，只列清单，不会删任何东西。
+    - 回复末尾的提问也有按钮：八宝问「要我下一步做哪一步？」时，会附上几个可点的回答，点一下等于你回复了这句话。选项由模型给出，不是每次都有。
+    - 回复接得上上下文：之前在八宝的输入框里回复，每次都是一个全新的对话，它读不到刚才说了什么。现在 30 分钟内的回复会接着上次的会话；它主动说过的话（比如巡检提醒）也会一并带上，所以直接说「好，清吧」它能懂。
+    - 宠物状态恢复正常：宠物依赖的几个 Agent 事件（开始、调用工具、结束）在这个宿主里收不到，启动日志里有 4 条 pi.on(...) is not supported outside PI 警告，宠物也不会跟着 Agent 切换状态。现在改用宿主自己的会话事件（插件新增 ctx.sessions.onActivity），所有智能体运行时通用。
+    - 修复巡检时页面报错：巡检提醒出现时，宠物卡片会因变量先用后声明而崩溃，已修。
+    - 英文界面：输入框提示不再显示 Tell 八宝 something...，默认名字在英文界面下显示为 Bambao（你自己改过的名字不受影响）。
+    - 已知问题：veil 插件的 message_end 钩子（把别名还原成真实值）在非 PI 运行时下仍不生效；启动时还有一条 Node 的 DEP0190 弃用警告，不影响使用。
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Mouseww/Bambao/releases/tag/v0.43.6
+ReleaseTime: 2026-12-09T05:40:34.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-09T05:55:15.8336693+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-09T05:55:15.8336693+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    8F3BAEBD4DAEA2030853E64A8539AA6596D81F0DE128F21D268FE7F0E82F8D0C:
+      Observation:
+        ObservedAt: 2026-12-09T05:55:18.7423162+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-09T05:55:18.7423162+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
