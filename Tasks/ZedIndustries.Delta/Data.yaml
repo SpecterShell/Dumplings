@@ -35,13 +35,101 @@ PendingMetadata:
       OriginBranch: master
       RootPath: manifests
   Lookup: {}
-  PendingFields:
-  - ReleaseNotes
-  - ReleaseNotesUrl
-  RemainingRuns: 3
-  Values: {}
-  LastRunId: 
+  PendingFields: []
+  RemainingRuns: 2
+  Values:
+    ReleaseNotes: |-
+      ✨ New this release
+      - Steer a running agent without interrupting it. By default, cmd-opt-enter on macOS or ctrl-alt-enter on Windows and Linux steers. If you make steering the default in Send While Agent Is Working, that shortcut interrupts instead. When you stop the agent or its turn fails, your queued messages return to the composer as unsent drafts.
+      - Desktop agents can now move long-running commands to the background automatically and schedule check-ins to monitor ongoing work across turns, with pending check-ins visible and cancellable from the background terminals menu.
+      - Delta’s agent can now use skills from connected MCP servers, and you can select those skills directly from the desktop / picker.
+      - You can now ask the agent to start a subthread that runs Claude Agent.
+      - You can now comment on elements or dragged regions of a page in a browser tab with Comment Mode (cmd-opt-c), and the agent receives each comment with the page context it points at.
+      - On macOS, agents can include interactive HTML directly in their replies, and you can scroll past an inline widget without it capturing trackpad scrolling. On desktop and web, you can view a widget’s source or open it in a side-pane tab.
+      - Choose Past Turns in the Changes comparison menu to see what a single earlier turn changed, without including edits from later turns.
+      - Thread search can now find threads by when they were created, as in created:october or created:before last week.
+      - Links to specific messages now open the thread and highlight the cited message or range.
+      - Numbered links in agent replies, such as [1](https://…) or a link to another thread, now show as small citation badges.
+      - Select multiple threads in the desktop sidebar and right-click to add or remove bookmarks, or to unpin them when all are pinned.
+      - Use Group Threads By and Sort Threads By in the desktop Command Palette to change how threads are grouped and sorted in the sidebar.
+      - You can drag tag and owner group headers to reorder them in the desktop sidebar.
+      - You can open Delta’s local clone folder directly from Clone Git Project.
+      - Hover over a link in a Delta browser tab on macOS to see its destination in the bottom-left corner before you click.
+      ⚡ Better than before
+      - Search Threads combines local and organization matches in one list and lets you include other organizations from Search Scope.
+      - Large shared threads now open much faster.
+      - The organization selected in the sidebar now determines which hosted models you can use and which organization is billed for Cloud Runners.
+      - enter now sends messages by default for new users, with shift-enter for a newline; existing users keep their current shortcut, and the Send With Modifier setting switches between the two.
+      - Delta now keeps thread titles and summaries up to date as conversations evolve, using fewer model requests.
+      - Threads now show an inline status when the agent is idle but its background commands are still running.
+      - Delta now shows when a Cloud Runner or another computer is still installing or starting the agent.
+      - Type @ followed by a teammate’s full name to find and mention them without knowing their username.
+      - In Review Changes, use Compare Against in the Branch Diff menu to change each project’s base branch without changing which projects are shown.
+      - LLM Providers settings now show a collapsible list with a Connected filter to find the providers and agents you’ve set up.
+      - The desktop Waiting for Input menu groups pending requests by thread and labels each request when a thread has more than one.
+      - The desktop sidebar now shows subthread activity on the parent even when filters or the row limit keep the subthread out of view.
+      - Closing a thread with cmd-w now removes it from the ctrl-tab recent-threads switcher.
+      - The inbox opens on Unread the first time you open it after launching Delta.
+      - On macOS, Delta now opens faster when it restarts to install an update.
+      🔧 Fixes and reliability
+      - When one thread’s earlier history hadn’t been downloaded to a computer yet, every thread on that computer could slow down and the server could reject their changes. Threads now keep running normally in that case.
+      - A fork made from changes that had not synced yet, including one made with Fork & Restore, now syncs instead of leaving the thread stuck.
+      - Sending a message in a shared thread no longer hangs when one of its subthreads has just created a worktree on another machine.
+      - When Claude Agent continues on its own on another of your computers, such as after background work finishes, the thread no longer stays stuck showing it is running with no reply.
+      - A thread no longer gets stuck on “Context window exceeded” when a Delta model takes over from Claude Code or another external agent; Delta now compacts the conversation and retries.
+      - Stopping a turn, or switching a subthread to Local, while its Cloud Runner is starting no longer lets the Cloud Runner run the turn anyway.
+      - Forked threads no longer fail to reopen after the thread they were forked from keeps running.
+      - A thread whose failed turn you retried successfully is no longer listed as failed. Retry works again on a failed turn that wrote nothing, after you switch the thread to another agent. A thread’s failures now show only as cards in the transcript, so a failure no longer also appears as a banner, including while a turn retries.
+      - A retried turn that finishes without writing anything no longer leaves the thread stopped on the failure it retried.
+      - Turns that fail with a provider error Delta doesn’t recognize now offer Retry.
+      - Delta now retries interrupted ChatGPT Subscription replies that previously stopped with an invalid response error.
+      - When ChatGPT, Grok, or Copilot subscription models fail to load, sending a message or opening the model picker now loads them again, and a message sent while a model is unavailable shows an error instead of silently stopping.
+      - Subthreads with a custom agent profile now resume after Delta restarts instead of failing while settings load.
+      - Subthreads started by an agent on a Personal Runner now resume when Delta restarts on that machine, instead of getting stuck.
+      - A subthread that picks up a follow-up from its parent at the start of a turn now reports back to the parent when it finishes.
+      - A subthread that a collaborator edited while you were away no longer stays on “Loading Thread” when you open it from the sidebar.
+      - A desktop that doesn’t run a thread no longer downloads it or shows a “Couldn’t wake thread” error when an agent message wakes that thread on another of your computers.
+      - An agent’s message to another thread no longer shows as failed when that thread’s computer can’t be woken; the thread reads it the next time it runs.
+      - Starting an agent now reports project preparation failures promptly and stops waiting for projects you remove.
+      - On desktop, when a thread an agent created fails to set up, the failure and its Retry button now appear in that thread’s transcript instead of in a banner. Retry still works after Delta restarts.
+      - On Windows, projects containing a file named nul or another name Windows reserves for devices no longer fail to prepare their worktree.
+      - Worktrees with long commit histories sync more reliably on macOS when using older Git versions.
+      - Delta can recover missing worktree history when checking whether a subthread has changes to merge.
+      - Reopening a thread’s worktree folder no longer fails after the thread was updated from another computer.
+      - Terminals waiting for a Cloud Runner now show why startup failed instead of staying stuck on “Opening terminal…”.
+      - Claude Agent now uses the updated workspace on its next turn when you attach or detach a worktree mid-conversation.
+      - An open Claude Agent thread can now pick up newly connected MCP servers without starting a new thread.
+      - On desktop, agents and delta thread show can read archived or synced conversations without you having to open them first.
+      - Forked threads that start from an older point now open without downloading their history piece by piece.
+      - Large diffs stay more responsive while syntax highlighting loads.
+      - Cloud Runners can show Ready sooner in conversations with many subthreads.
+      - Reverting or editing a message no longer hides the status of a Cloud Runner that is still starting.
+      - Switching away from a Cloud Runner that is still starting no longer leaves a “Stopped” line.
+      - On desktop, switching back to an organization returns you to the thread you were viewing there.
+      - Switching the inbox between Unread and All now shows your newest notifications instead of hiding the ones above the first unread notification.
+      - The sidebar now shows generated subagent titles without needing you to open each subagent.
+      - Clicking an attachment link in a subthread tab now opens that subthread as primary and shows the attachment, instead of failing when only the subthread has it.
+      - Comment counts no longer disappear and reappear while someone edits a sent message in a shared thread.
+      - Emptied drafts in shared threads no longer leave blank rows behind.
+      - Comments on collapsed sections or on a forked thread’s earlier messages now show the quoted line with its formatting instead of raw Markdown.
+      - Chinese, Japanese, and Korean text in threads now wraps naturally around punctuation and inline code instead of leaving large gaps at the ends of lines.
+      - On Linux with Wayland, your input method editor (IME) now handles the first keystroke when you type to start a comment on an agent reply.
+      - While editing a sent message, moving the caret by word or character at the end of the message no longer jumps into the agent’s reply.
+      - A thread running on another of your desktops no longer shows a “Couldn’t reach the terminals” banner when its terminal connection briefly drops.
+      - Patch previews no longer briefly disappear while the agent streams the next hunk.
+      - The typing indicator stays visible while the agent writes a Markdown table.
+      - A failure card in the transcript now shows its recovery buttons on their own row, so its title no longer wraps every word or two.
+      - A single one-line comment now stays expanded by default.
+      - Older replies from recognizable hosted models keep their provider icon even when the model is no longer available.
+      - You can close Settings with cmd-w on macOS or ctrl-w on Linux and Windows without clicking the search field first.
+      - On macOS, the Settings window buttons no longer cover the search field.
+      - Sending a test notification from Settings on macOS now shows a banner every time, not only an entry in Notification Center.
+      - Horizontal trackpad swipes in the editor and diff view now travel the full distance, even in macOS Low Power Mode.
+      - The scrollbar in Keymap no longer shrinks as you scroll through keyboard shortcuts.
+    ReleaseNotesUrl: https://delta.dev/docs/whats-in-the-latest#0.32.0
+  LastRunId: d82b24916128421d9725fad727ad08c5
   PullRequestNumber: 501946
+  DeliveryStatus: Conflict
 LastScannedSnapshotId: 2
 InstallerSignatures:
   SchemaVersion: 1
