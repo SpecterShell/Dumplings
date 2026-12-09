@@ -1,0 +1,109 @@
+Version: 5.0.5
+Installer:
+- Architecture: x64
+  InstallerUrl: https://github.com/liquibase/liquibase/releases/download/v5.0.5/liquibase-windows-x64-installer-5.0.5.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Liquibase Community 5.0.5 release notes
+    What's new
+    Liquibase Community 5.0.5 gives you more control over changelog locking and change history, with new opt-in settings for PostgreSQL session locks, transactional history updates and tag reuse. This release also restores fast runs when there is nothing to deploy, speeds up Oracle snapshots, supports startValue and incrementBy on Firebird sequences, and fixes issues with loadData, Docker, and several supported databases.
+    Download Liquibase Community 5.0.5.
+    Nightly builds: Updated automatically after each successful test run on main: https://github.com/liquibase/liquibase/releases/tag/nightly
+    Roadmap: https://github.com/orgs/liquibase/projects/3/views/9?layout=board
+    Security
+    The Alpine Docker image no longer trusts the emSign Root CA - G1 certificate, which current OpenJDK releases distrust (CVE-2026-114820). Both Docker images now pick up the latest operating system security updates when they are built, which fixes the openssl vulnerabilities in the 5.0.4 images. Both images also include version 0.3.9 of the Liquibase package manager (lpm), which fixes the Go vulnerabilities that image scanners reported in 5.0.4.
+    Fixed a security issue where reading a changelog or snapshot file could make Liquibase create an instance of any class on its classpath, even with the allow* settings turned off. A value written with the !{...} type notation can now only be one of a built-in set of types, such as numbers, dates, strings and Liquibase enums. Any other class stops the command with an error. If your files use an enum, number or date class from an extension you trust, list it in the new trusted-value-classes setting.
+    Note: This fix has a security advisory, GHSA-gwgq-2w5j-4vrf, but no CVE number yet. We will add the CVE number here as soon as it is assigned.
+    Changelog locks that clear themselves on PostgreSQL
+    On PostgreSQL 9.1 and later, you can set liquibase.useSessionLock to true to hold the changelog lock as a database session lock. The database releases it when the connection ends, so a process that is killed mid-update no longer leaves every later run waiting on the lock until you run release-locks. Two other lock fixes apply to every database: concurrent updates in one JVM no longer leave each other's locks set, and update-count and update-sql no longer wait for the lock when there is nothing to deploy.
+    History that stays in step with your database
+    You can set liquibase.atomicHistoryUpdates to true so that a changeset's changes and its DATABASECHANGELOG row are committed together during update and rollback. On PostgreSQL this covers every changeset. On MySQL, MariaDB and Oracle, which commit DDL automatically, it covers changesets with no DDL. It is off by default. You can also set liquibase.clearDuplicateTags to true so that reusing a tag name moves the tag to the latest changeset instead of leaving it on two rows. You can also see more of what Liquibase does to your history: with --log-level and liquibase.sql.logLevel both set to INFO, the log now includes the queries Liquibase runs to read DATABASECHANGELOG and DATABASECHANGELOGLOCK and to set and clear the changelog lock.
+    Faster runs
+    A run with nothing to deploy is fast again on databases with a long DATABASECHANGELOG history, a slowdown present since Liquibase Community 4.30.0. On Oracle, snapshot, diff, generate-changelog and preconditions run much faster when you connect as the owner of the schema Liquibase inspects.
+    After you upgrade
+    Three changes can stop a changelog that ran before:
+    - A changeset with no author now fails validate and update with ChangeSet Author is missing before anything runs. Add an author to the changeset. Previously its changes ran and then failed to be recorded in DATABASECHANGELOG.
+    - On PostgreSQL, a sql or sqlFile statement that contains ? is no longer passed through JDBC escape processing, so jsonb operators such as ?| now work. If that statement also uses a JDBC escape such as {fn ...} or {d ...}, rewrite it as native PostgreSQL SQL.
+    - A changelog or snapshot file that uses a !{...} type Liquibase no longer accepts now fails before anything runs, even if its changesets already ran. Remove the !{...} suffix from the value, which does not change the changeset's checksum. If the type is an enum, number or date class from an extension you trust, you can list it in trusted-value-classes instead.
+    New contributors
+    - @anjeongkyun made their first contribution in #7982
+    - @Destrolaric made their first contribution in #8039
+    - @houssain-barouni made their first contribution in #7957
+    - @kalayciburak made their first contribution in #8024
+    - @marco-quintella made their first contribution in #8089
+    - @mhjalmarson made their first contribution in #8043
+    - @nishanksogani made their first contribution in #8021
+    - @rafael-infante-liquibase made their first contribution in #8069
+    - @sharanggupta made their first contribution in #8072
+    - @ymajoros made their first contribution in #7795
+    Full list of changes
+    - SECURE-1306: Fixed a bug where a loadData changeset with failOnError="false" and a missing file would abort the entire update or update-sql command (and block every later changeset) instead of being skipped as configured. (#8040 by @om7057)
+    - SECURE-1049: Running two Liquibase updates at the same time in one JVM, each against its own database, no longer leaves a changelog lock behind. Previously, the update that finished first could stop the other from releasing its lock. That database's next update then waited out the full changelog lock wait time and failed. (#7957 by @houssain-barouni)
+    - SECURE-1089: On Snowflake, setColumnRemarks now works on a table that shares its name with a view in another schema or database, where it used to fail with a message that remarks aren't supported on a view. (#7982 by @anjeongkyun)
+    - SECURE-1090: Fixed snapshot and diff failing with a NumberFormatException on PostgreSQL real columns whose default is an expression, such as random(), and the expression default is now kept. (#8039 by @Destrolaric)
+    - SECURE-1091: You can now set liquibase.atomicHistoryUpdates (--atomic-history-updates) to true so that a changeset's changes and its DATABASECHANGELOG update are committed together during update and rollback, and a lost connection can no longer leave them out of step. On PostgreSQL this covers every changeset. On MySQL, MariaDB and Oracle, which commit DDL automatically, it covers changesets with no DDL. It is off by default. (#8021 by @nishanksogani)
+    - SECURE-1119: On PostgreSQL 9.1 and later, you can now set liquibase.useSessionLock to true to hold the changelog lock as a session lock, which the database releases when the connection ends, so a killed process no longer leaves the lock set for every later run. (#7795 by @ymajoros)
+    - SECURE-1120: Validation no longer fails with a NullPointerException when a DATABASECHANGELOG row has no Liquibase version, such as a row inserted by hand or written by an extension that doesn't record one. (#8053 by @rursprung)
+    - SECURE-1121: When you set both --log-level and liquibase.sql.logLevel to INFO, the log now also shows the queries Liquibase runs to read DATABASECHANGELOG and DATABASECHANGELOGLOCK and to set and clear the changelog lock, alongside the SQL of your changesets. (#8049 by @seonwooj0810)
+    - SECURE-1122: A run with nothing to deploy is fast again on databases with a long DATABASECHANGELOG history. This issue was present in Liquibase Community 4.30.0-5.0.4. (#8043 by @mhjalmarson)
+    - SECURE-1398: Extensions that store their own changelog history can now build a complete RanChangeSet, with the same information as the DATABASECHANGELOG row, using the new RanChangeSet(ChangeSet, ExecType, Integer) constructor. (#8055 by @rursprung)
+    - SECURE-1401: Extension authors for databases that are not accessed through SQL can now report that through Database#supportsSqlOutput(), so update-sql, rollback-sql and the other *-sql commands fail straight away instead of printing an empty script and recording the changesets as run. (#8054 by @rursprung)
+    - SECURE-1402: You can now set liquibase.clearDuplicateTags to true so that running tag with a name you already used moves the tag to the latest changeset instead of leaving it on both rows. (#7960 by @om7057)
+    - SECURE-1403: On a PostgreSQL database whose name has uppercase letters, the tableExists, indexExists and primaryKeyExists preconditions now find existing objects when you use objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS" with pgjdbc 42.7.5 or later, where they used to return false and could mark a changeset as ran without running it. (#8070 by @arturobernalg)
+    - SECURE-1458: On PostgreSQL, sql and sqlFile changes that use the jsonb ?, ?|, ?& or @? operators now run, where they used to fail with syntax error at or near "$1". A statement that contains ? anywhere is no longer passed through JDBC escape processing, so if it also uses a JDBC escape such as {fn ...} or {d ...}, write the native PostgreSQL SQL instead. (#8063 by @seonwooj0810)
+    - SECURE-1459: Liquibase now logs the number of rows affected by an INSERT, UPDATE, DELETE or MERGE statement written across several lines, not only by single-line statements. (#8074 by @arturobernalg)
+    - SECURE-1460: A customChange parameter whose name starts with an uppercase letter, such as <param name="SchemaName">, is accepted again instead of failing validation with Property [SchemaName] was not found. This issue was present in Liquibase Community 4.29.0-5.0.4. (#8075 by @arturobernalg)
+    - SECURE-1461: Columns of type TIMESTAMPTZ or TIMESTAMP_WITH_TIMEZONE now keep their time zone when Liquibase runs under a Turkish default locale. (#8072 by @sharanggupta)
+    - SECURE-1462: On SQL Server, a tablespace value that is already in brackets or double quotes, such as [PRIMARY], is no longer quoted a second time, which made SQL Server reject the statement with Invalid filegroup. (#8076 by @arturobernalg)
+    - SECURE-1464: On H2, a columnExists precondition that sets catalogName now finds a column that already exists, instead of reporting it missing and letting a guarded addColumn fail. (#8024 by @kalayciburak)
+    - SECURE-1465: createSequence now accepts startValue and incrementBy on Firebird 4.0 and later, where it used to fail validation on every Firebird version. (#7922 by @makssent)
+    - SECURE-1466: update-count and update-sql no longer wait for the changelog lock when there is nothing to deploy, so a lock left held no longer blocks them when no changeset would run. (#7905 by @om7057)
+    - SECURE-1467: loadData now reads a CSV file that starts with a comment line or a blank line, where that line used to be read as the header and every row after it failed with a column-count mismatch. (#7919 by @om7057)
+    - SECURE-1469: Fixed an issue where the Docker image ignored the LIQUIBASE_DEFAULTS_FILE environment variable and used its own defaults file instead. Set the variable the same way you would outside Docker. No other change is needed. (#8094 by @filipelautert)
+    - SECURE-1599: On Oracle, snapshot, diff, generate-changelog and preconditions now run much faster when you connect as the owner of the schema Liquibase inspects. (#8068 by @ponziani)
+    - SECURE-1600: A changeset with no author, which YAML and JSON changelogs allow, now fails validate and update with ChangeSet Author is missing before anything runs, where its changes used to run and then fail to be recorded in DATABASECHANGELOG, leaving the objects created with no record of the changeset. (#8080 by @arturobernalg)
+    - SECURE-1601: On DB2 and Derby, loadData now loads a CSV row with a NULL value in a string column, where it used to fail with Unrecognized JDBC type: 0 on DB2 or The data type '0' is not supported on Derby. (#8082 by @seonwooj0810)
+    - SECURE-1155: If you run more than one diff in the same long-running process, such as the Maven plugin or an application that calls Liquibase through the Java API, each diff and snapshot now checks every object type it should. Previously, a diff that compared only some object types, such as only tables, caused every later diff and snapshot in that process to check only those types as well, without any warning. (#8069 by @rafael-infante-liquibase)
+    - SECURE-1435: Liquibase now reads a value written with the !{...} type notation in a changelog or snapshot file only as a JDK number or date type, String, Boolean, a Liquibase database function or a Liquibase enum, and a snapshot file can name only Liquibase database object types. Any other class stops the command before anything runs. Previously, these files could make Liquibase create an instance of any class on its classpath, even with the allow* settings turned off. To accept an enum, number or date class from an extension you trust, list it in the new liquibase.trustedValueClasses setting (--trusted-value-classes). (GHSA-gwgq-2w5j-4vrf, #8257 by @filipelautert)
+    - SECURE-1603: The Windows installer now bundles Java 21.0.13.1 (Eclipse Temurin), replacing Java 21.0.7. (#8115 by @filipelautert)
+    - SECURE-1636: Updating several schemas over the same connection now applies changesets to every schema, fixing a regression in Liquibase Community 5.0.4 where only the first schema was updated, reported in #8243. (#8244 by @filipelautert)
+    - SECURE-1666: When you update several schemas over the same connection, each schema now uses its own DATABASECHANGELOGLOCK table. Previously, an update on one schema could take the changelog lock in another schema's lock table and could release a lock held there, reported in #8245. (#8246 by @filipelautert)
+    - SECURE-1668: On SQL Server, Liquibase now escapes schema, table, column and view names that contain a quote when it writes them into the SQL for table, column and view remarks, for createView with replaceIfExists, and for the query that reads identity columns. It does the same in the PostgreSQL identity column query. Previously, a name containing a quote produced invalid or unintended SQL, including in a changelog that generate-changelog wrote from a snapshot. (#8252 by @filipelautert)
+    - #8089: The Alpine Docker image (liquibase/liquibase:5.0.5-alpine) no longer trusts the emSign Root CA - G1 certificate, which current OpenJDK releases distrust (CVE-2026-114820). (#8089 by @marco-quintella)
+    - #8007: The standard Docker image now includes the latest Ubuntu security updates when it is built, including fixes for openssl and perl vulnerabilities in the 5.0.4 image. (#8007 by @sayaliM0412)
+    - #7999: The Alpine Docker image now includes the latest Alpine security updates when it is built, including fixes for openssl vulnerabilities in the 5.0.4 image. (#7999 by @jnewton03)
+    - #7998: Both Docker images now include version 0.3.9 of the Liquibase package manager (lpm), replacing 0.3.6, which image scanners flagged for vulnerabilities in the Go release it was built with. (#7998, #8066 and #8090 by @liquibase-workflows)
+    - #7967: Updates the bundled SnakeYAML library, which Liquibase uses to read YAML changelogs, to 2.7. (#7967 by @dependabot)
+    Docker Images
+    The following Docker images were published for this release:
+    - liquibase/liquibase:5.0.5
+    - liquibase/liquibase:5.0
+    - liquibase/liquibase:latest
+    - liquibase/liquibase:5.0.5-alpine
+    - liquibase/liquibase:5.0-alpine
+    - liquibase/liquibase:alpine
+- Key: ReleaseNotesUrl
+  Value: https://github.com/liquibase/liquibase/releases/tag/v5.0.5
+ReleaseTime: 2026-12-09T16:15:54.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A82F5657C0B0504170C667B73AD1B9937BDA7FB63958505CCB67175676B27275:
+      Observation:
+        ObservedAt: 2026-12-09T17:08:47.6195188+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: CFAB232C1E8A7FF98D9E9292DC3AAB94E89DF660A3A6C5D61C2041EA0752F358
+        Subject: CN=Liquibase Inc., O=Liquibase Inc., L=Austin, S=Texas, C=US
+        Issuer: CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O="DigiCert, Inc.", C=US
+      Baseline:
+        ObservedAt: 2026-12-09T17:08:47.6195188+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: CFAB232C1E8A7FF98D9E9292DC3AAB94E89DF660A3A6C5D61C2041EA0752F358
+        Subject: CN=Liquibase Inc., O=Liquibase Inc., L=Austin, S=Texas, C=US
+        Issuer: CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O="DigiCert, Inc.", C=US

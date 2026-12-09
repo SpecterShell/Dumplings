@@ -1,0 +1,72 @@
+Version: 0.1.6050
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6050/magpie-cli-windows-amd64.exe
+- Architecture: arm64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6050/magpie-cli-windows-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Improvements
+    - The hub's Version now reads library.json again only when the file has changed.
+    Performance
+    Performance: the MCP hub stops re-reading your Library file every 2 seconds
+    While an agent is connected to magpie's MCP hub, magpie checks every 2 seconds whether the hub's tools changed. Each check read and hashed the whole of library.json. It now reads the file again only when the file actually changed. On a live idle gateway this was 1.5 MB of allocations every 5 minutes.
+
+    | Metric (7.7 KB library.json)    | Before   | After      | Change      |
+    | ------------------------------- | -------- | ---------- | ----------- |
+    | Memory allocated per check      | 8,873 B  | 496 B      | −94%        |
+    | Allocations per check           | 9        | 3          | −67%        |
+    | Time per check                  | 49–56 µs | 3.8–5.7 µs | ~11× faster |
+    | Allocated per 5 minutes at idle | 1.5 MB   | ~0.07 MB   | ~−95%       |
+
+    "Before" per 5 minutes is from a heap diff of a live idle magpie (v0.1.6026); the per-check figures are a benchmark on an Apple M5 Pro (3 runs each), and the 5-minute "after" is derived from it.
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Improvements
+    - hub 的 Version 现在仅在文件发生更改时再次读取 library.json。
+    性能
+    性能：MCP hub 不再每 2 秒重读一遍 Library 文件
+    有 agent 连着 magpie 的 MCP hub 时，magpie 每 2 秒检查一次 hub 的工具有没有变化，每次都要整份读取并哈希 library.json。现在只有文件真的变了才重新读取。在线上空闲的网关里，这项检查每 5 分钟分配 1.5 MB 内存。
+
+    | 指标（library.json 7.7 KB） | 优化前   | 优化后     | 变化       |
+    | --------------------------- | -------- | ---------- | ---------- |
+    | 每次检查的内存分配          | 8,873 B  | 496 B      | −94%       |
+    | 每次检查的分配次数          | 9        | 3          | −67%       |
+    | 每次检查耗时                | 49–56 µs | 3.8–5.7 µs | 快约 11 倍 |
+    | 空闲时每 5 分钟的内存分配   | 1.5 MB   | 约 0.07 MB | 约 −95%    |
+
+    “优化前”每 5 分钟的数字来自线上空闲 magpie（v0.1.6026）的堆快照对比。每次检查的数字来自 Apple M5 Pro 上的基准测试（各跑 3 次），“优化后”每 5 分钟的数字由此推算。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/yetone/magpie/releases/tag/v0.1.6050
+ReleaseTime: 2026-12-09T17:12:53.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-09T17:15:23.0696691+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-09T17:15:23.0696691+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    3D1E851FD5140A44363D315A160089D00A4C204827F53CE56518C32222345023:
+      Observation:
+        ObservedAt: 2026-12-09T17:15:27.1835434+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-09T17:15:27.1835434+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
