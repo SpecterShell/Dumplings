@@ -1,0 +1,112 @@
+Version: 3.104.0
+Installer:
+- InstallerUrl: https://logtalk.org/files/logtalk-3.104.0.exe
+Locale:
+- Key: ReleaseNotesUrl
+  Value: https://github.com/LogtalkDotOrg/logtalk3/blob/master/RELEASE_NOTES.md
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Logtalk compiler and runtime
+    - FIXED: Compiler bug where a non-tail-recursive predicate clause would not be reported when another clause of the same predicate is tail-recursive.
+    Prolog adapter and integration files
+    - UPDATED: The Shumway Prolog adapter to require version 0.9.4 or later.
+    - UPDATED: The Trealla Prolog adapter to use when available the built-in predicate prolog_to_os_filename/2 added in version 3.15.21.
+    - FIXED: The Shumway Prolog adapter definition of the '$lgt_expand_path'/2 internal predicate to also expand paths that are just an environment variable.
+    Library
+    - CHANGED: The smtp::open/8 library predicate to throw an error instead of simply failing when the OpenSSL executable is not found.
+    - REMOVED: The quote/3 public predicate from the asp, linear_programming, minizinc, problog, sat, smt, and souffle libraries (moved to the process library).
+    - ADDED: New dempster_shafer_protocols and dempster_shafer libraries providing sparse mass functions, core belief and plausibility measures, multiple combination and decision rules, uncertainty measures, approximation, ground-term hypothesis frames, protocol contracts for local valuations/join trees/evidence distances/partial decisions, fast bounded belief/commonality lattice transforms, and contextual and weighted combination policies.
+    - ADDED: New dempster_shafer_symbolic_adapters and dempster_shafer_classifiers libraries separating evidential classification and symbolic-reasoning dependencies from the core library.
+    - ADDED: New dempster_shafer_valuation_networks library providing compact multi-variable valuations, deterministic triangulation and join trees, collect/distribute evidence messages, exact local marginals, and diagnostics.
+    - ADDED: New max_sat library providing weighted partial MaxSAT solving by interfacing with external solver command-line tools.
+    - ADDED: New wmc library providing weighted model counting (WMC) and plain model counting (#SAT) using either external model counter command-line tools or a portable reference counter written in Logtalk.
+    - ADDED: New jtms library implementing a single-context Justification-based Truth Maintenance System with IN/OUT justifications, grounded supports, assumption control, retraction, and option-driven minimal dependency-directed contradiction resolution.
+    - ADDED: New tptp library providing a parser and generator for the TPTP format plus Vampire and E prover integration using their command-line tools.
+    - ADDED: New iri library providing RFC 3987 IRI validation, parsing, generation, RFC 3986 reference resolution without normalization, relativization, opt-in syntax-based normalization, and IRI/URI conversion.
+    - ADDED: New xsd_datatypes library providing XSD 1.1 lexical validation, lexical-to-value mapping, and canonical mapping for the datatypes commonly used with RDF (strings, booleans, decimals, integers, floating-point numbers, durations, dates and times, binary data, and URIs).
+    - ADDED: New rdf_protocols library defining the protocols for RDF 1.1 and RDF 1.2 terms, immutable graphs and datasets, parsing event handlers, parsers, and serializers.
+    - ADDED: New rdf library implementing RDF 1.1 and RDF 1.2 terms, triples, and quads (including triple terms and directional language-tagged strings) with validating constructors, type-checking predicates, accessors, and comparison, plus objects for the RDF, RDF Schema, XML Schema datatypes, and OWL 2 vocabularies and a category adding RDF types to the type library object.
+    - ADDED: New rdf_graph library implementing immutable RDF graphs using three nested dictionary indexes (SPO, POS, and OSP) parameterized by the dictionary implementation, with pattern matching that selects the index from the ground positions of the pattern, union, RDF merge (renaming blank nodes apart), and difference.
+    - ADDED: New rdf_isomorphism library for checking RDF graph and dataset isomorphism (equality modulo blank node renaming) using iterated color refinement and backtracking search, returning the blank node bijection.
+    - ADDED: New rdf_canonicalization library implementing the RDFC-1.0 RDF Dataset Canonicalization algorithm (canonical blank node labels, canonical N-Quads, and issued identifiers) using SHA-256 or SHA-384 (requires a backend with unbounded integers).
+    - ADDED: New rdf_dataset library implementing immutable RDF datasets (a default graph plus named graphs) parameterized by the dictionary implementation.
+    - ADDED: New rdf_store library implementing mutable RDF stores whose quads are kept in the dynamic predicates of the importing object, with a storage protocol that allows other storage options, update predicates declared synchronized, and a handler interface that allows the RDF parsers to stream documents into a store (renaming blank nodes as needed).
+    - ADDED: New rdf_syntax library with the common code of the RDF syntax parsers and serializers (lexical grammar rules, source and sink handling, options, handler events, and syntax errors with line and column).
+    - ADDED: New n_triples and n_quads libraries implementing parsers and serializers for the RDF 1.1 and RDF 1.2 N-Triples and N-Quads syntaxes (including the VERSION directive, triple terms, and directional language-tagged strings).
+    - ADDED: New turtle library implementing a parser and serializers (plain and pretty) for the RDF 1.1 and RDF 1.2 Turtle syntax (including the VERSION directive, triple terms, reifying triples, annotations, and directional language-tagged strings).
+    - ADDED: New trig library implementing a parser and serializer for the RDF 1.1 and RDF 1.2 TriG syntax (graph blocks, including the VERSION directive, triple terms, reifying triples, annotations, and directional language-tagged strings) with support for named graphs with no triples when parsing and serializing.
+    - ADDED: New rdf_xml library implementing a parser for the RDF 1.1 and RDF 1.2 RDF/XML syntax (including triple terms, annotations, directional language-tagged strings, and version announcements) using a namespace-aware reader for the subset of XML required by RDF/XML.
+    - ADDED: New rdf_json_ld library implementing the JSON-LD 1.1 "Deserialize JSON-LD to RDF" and "Serialize RDF as JSON-LD" algorithms as a parser and a serializer for RDF statements (triples and quads) on top of the json_ld library.
+    - ADDED: Support for generating canonical JSON as specified in RFC 8785 (JSON Canonicalization Scheme) to the json library with the new generate_canonical/2 predicate.
+    - ADDED: New rdf_tests library implementing a runner for the W3C RDF test suites driven by their manifests, bundling a pinned copy of the RDF 1.1 and RDF 1.2 N-Triples, N-Quads, Turtle, TriG, and RDF/XML test suites.
+    - ADDED: Support for the MCP Events extension to the mcp_server library 2026-07-28 spec via a new mcp_event_protocol protocol.
+    - ADDED: Support for the MCP Skills extension to the mcp_server library 2026-07-28 spec via a new mcp_skill_protocol protocol.
+    - ADDED: Support for the MCP Tasks extension to the mcp_server library 2026-07-28 spec allowing tools/call requests to run as durable, pollable tasks via a new mcp_task_protocol protocol.
+    - ADDED: Support to the linear_programming library to use the CBC, GLPK, HiGHS, and SCIP solvers via their CLI interface.
+    - ADDED: New process::quote/3 library predicate for quoting a process argument for safe use.
+    - ADDED: New numberlist::log_sum_exp/2 and numberlist::log_add_exp/3 library predicates for numerically stable log-domain sums. The gaussian_mixture_clusterer and multivariate_distributions libraries now use them instead of private implementations.
+    - ADDED: New autocovariance/3, autocorrelation/3, and autocorrelations/3 predicates to the statistics library.
+    - ADDED: New ranks/2 predicate to the statistics library computing average ranks in O(n log n) time. The rank_correlation/3 predicate now uses it.
+    - ADDED: New cholesky_update/3 and cholesky_downdate/3 predicates to the linear_algebra library for quadratic-time rank-one updates and downdates of a lower-triangular Cholesky factor.
+    - ADDED: New multivariate_normal_factorization/2-3, multivariate_normal_from_factorization/3, and multivariate_normal_log_density_from_factorization/4 predicates to the multivariate_distributions library for reusing a covariance factorization when repeatedly sampling from or evaluating the same multivariate normal.
+    - ADDED: New categorical/2 predicate to the sampling_protocol protocol implemented by the random, fast_random, and backend_random objects for sampling a 1-based index from a list of non-negative weights.
+    - ADDED: New sampling_protocols library providing protocols, shared code, chain diagnostics (effective sample size, pooled multiple-chain effective sample size, Monte Carlo standard error, and classic, split, and rank-normalized split R-hat), and test targets for Markov chain Monte Carlo (MCMC) samplers.
+    - ADDED: New metropolis_hastings_sampler library implementing the Metropolis-Hastings family of MCMC samplers: random walk, independent, and Metropolis-adjusted Langevin (MALA) kernels plus custom proposals.
+    - ADDED: New gibbs_sampler library implementing Gibbs sampling with coordinate-wise and blocked updates, systematic and random scans, exact conditionals, and Metropolis-within-Gibbs updates.
+    - ADDED: New adaptive_metropolis_sampler library implementing the Haario adaptive Metropolis, robust adaptive Metropolis (RAM), and global scale adaptation MCMC samplers.
+    - ADDED: New slice_sampler library implementing slice sampling with coordinate-wise (stepping-out and shrinkage) and multivariate hyperrectangle updates.
+    - ADDED: New hamiltonian_monte_carlo_sampler library implementing Hamiltonian Monte Carlo with leapfrog integration, identity, diagonal, and dense metrics, step size jitter, divergence detection, an initial step size heuristic, and Stan-style burn-in adaptation of the step size (dual averaging) and of the diagonal or dense mass matrix.
+    - IMPROVED: The mcp_server library now uses tool predicate declarations with an info directive arguments key to set the argument descriptions that are advertised by tools/list responses.
+    - IMPROVED: The error-checking of the asp, minizinc, omt, otp, problog, sat, smt, and souffle libraries.
+    - UPDATED: The json_ld library to fully implement JSON-LD 1.1.
+    - FIXED: The dictionaries library two3tree object insert/4 predicate failing when the key already exists (instead of updating its value) and delete/4 predicate returning invalid trees after deleting keys.
+    - FIXED: The csv, format, hook_objects, http_directory_listing, listing, and reader library tests for Trealla Prolog running on Windows.
+    - FIXED: The json and json_lines libraries parser and generator accepting unescaped Unicode surrogate code points (U+D800 through U+DFFF) as strings.
+    - FIXED: The jwt library corrupting non-ASCII characters when encoding and decoding UTF-8 JSON payloads.
+    - FIXED: The json_rpc library Content-Length framing to count UTF-8 bytes instead of Unicode code points.
+    - FIXED: Bug in the linear_programming library portable simplex solver where it would return wrong optimal results when there's more than one finite upper bound.
+    - FIXED: Bugs in the linear_programming library milp_branch_and_bound object that could accept infeasible snapped integer candidates and discard a validated incumbent when the search stopped early.
+    - FIXED: The process library when run using XVM 12.2.1 or a later version.
+    - FIXED: Workaround recent versions of SWI-Prolog defining tcp_connect/3 as a meta-predicate using an ambiguous template causing a compilation error in the sockets library when using this backend.
+    Tools
+    - ADDED: Support to the diagrams tool for displaying entity and predicate comments as node tooltips when exporting diagrams in D2, Cytoscape, Graphviz, and Mermaid formats.
+    - ADDED: Support to the diagrams tool for highlighting edges on hovering when exporting diagrams in D2 and Graphviz formats.
+    - IMPROVED: The diagrams tool support for generating D2 and Mermaid diagrams. Edge tooltips are now also show in D2 diagrams. D2 0.9.0 or a later version is now required.
+    - UPDATED: The logtalk_http_server.sh and logtalk_http_server.ps1 scripts to also support Shumway Prolog.
+    - UPDATED: The logtalk_tester.sh and logtalk_tester.ps1 testing automation scripts to print the git short SHA when printing the Logtalk version iff the $LOGTALKHOME directory is a git repo, git is available, and the current commit SHA can be retrieved. Assumes that the $LOGTALKUSER directory is up-to-date.
+    - FIXED: The diagrams tool Graphviz support for generating large SVG diagrams.
+    - FIXED: The debug_messages tool tests for Trealla Prolog running on Windows.
+    - FIXED: The issue_creator tool tests when running on Windows.
+    Examples
+    - ADDED: New mcmc example illustrating the Markov chain Monte Carlo sampling libraries.
+    - ADDED: New eggs_mcp example illustrating the mcp_server library support for serving skills.
+    - ADDED: New diagrams_mcp example illustrating the mcp_server library support for tasks.
+    - ADDED: New multiple_dispatch example illustrating how to implement multiple dispatch using protocols and the reflection API.
+    - FIXED: The around_methods, books, hailstone, hello_world, localizations, patches, and slides example tests for Trealla Prolog running on Windows.
+    Tests
+    - FIXED: Prolog conformance tests that check end-of-lines for Trealla Prolog running on Windows.
+    Contributions
+    - FIXED: Portability issue with the format/2 predicate in the flags contribution.
+    Installers and installation scripts
+    - UPDATED: The Shumway Prolog embedding scripts to also support creating WebAssembly bundles.
+    - UPDATED: The portable Docker image to provide some of the dependencies required by new libraries.
+    - FIXED: Building of the latest Shumway Prolog git version in the portable Docker image.
+    - FIXED: Build script for the RPM installer to set LC_ALL=C.
+- Key: ReleaseNotesUrl
+  Value: https://github.com/LogtalkDotOrg/logtalk3/blob/master/RELEASE_NOTES.md#31040---december-9-2026
+ReleaseTime: 2026-12-09
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    72556A6409736AC18EB2481FAC44E54D9396017EDB2823FF0980B0939C509421:
+      Observation:
+        ObservedAt: 2026-12-09T22:07:54.3894327+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-09T22:07:54.3894327+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
