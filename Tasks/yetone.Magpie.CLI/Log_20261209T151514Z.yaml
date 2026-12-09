@@ -1,0 +1,68 @@
+Version: 0.1.6041
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6041/magpie-cli-windows-amd64.exe
+- Architecture: arm64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6041/magpie-cli-windows-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Improvements
+    - Improved session file detection to identify changed files from bulk folder listings.
+    Performance
+    Performance: Codex session syncing no longer reads every file of the history
+    Every ten minutes magpie looks through Codex's session history for rollouts that changed, to keep them portable. It used to list and stat every file one by one (about 16,500 on a heavy history) and match each name. On a live idle gateway that was 14.5 MB of allocations in five minutes and about 8% of idle CPU samples. On macOS it now reads each folder's file times in bulk and only looks closer at files that actually changed. Windows and Linux keep the old walk.
+    Measured on a 16,500-file history with nothing changed (Apple M5 Pro, 3 runs):
+
+    | Metric                    | Before   | After    | Change     |
+    | ------------------------- | -------- | -------- | ---------- |
+    | Memory allocated per pass | 16.7 MB  | 38 KB    | −99.8%     |
+    | Allocations per pass      | 118,008  | 330      | −99.7%     |
+    | Time per pass             | 83–85 ms | 20–23 ms | ~4× faster |
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    改进
+    - 改进了会话文件检测，以识别批量文件夹列表中的更改文件。
+    性能
+    性能：同步 Codex 会话记录时不再逐个读取历史文件
+    magpie 每 10 分钟检查一次 Codex 会话历史里有哪些记录变了，以保证它们可以迁移。以前要逐个列出并读取每个文件的属性（历史多的用户约 16,500 个），还要逐个匹配文件名。在线上空闲的网关里，这一项 5 分钟分配 14.5 MB 内存，约占空闲 CPU 采样的 8%。现在在 macOS 上按文件夹批量读取文件时间，只对真正变过的文件做进一步检查。Windows 和 Linux 仍按原来的方式遍历。
+    实测（16,500 个文件、没有任何变化的历史，Apple M5 Pro，跑 3 次）：
+
+    | 指标         | 优化前   | 优化后   | 变化      |
+    | ------------ | -------- | -------- | --------- |
+    | 每轮内存分配 | 16.7 MB  | 38 KB    | −99.8%    |
+    | 每轮分配次数 | 118,008  | 330      | −99.7%    |
+    | 每轮耗时     | 83–85 ms | 20–23 ms | 快约 4 倍 |
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/yetone/magpie/releases/tag/v0.1.6041
+ReleaseTime: 2026-12-09T15:09:33.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-09T15:15:21.5001108+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-09T15:15:21.5001108+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    3D1E851FD5140A44363D315A160089D00A4C204827F53CE56518C32222345023:
+      Observation:
+        ObservedAt: 2026-12-09T15:15:26.0344813+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-09T15:15:26.0344813+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

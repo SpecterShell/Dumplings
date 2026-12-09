@@ -1,0 +1,81 @@
+StateFormat: 2
+State:
+  Version: 0.2.5
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/s1dashu/quiet-md/releases/download/v0.2.5/quiet-md-0.2.5-windows-x64-setup.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      这个版本把「设置 › 同步」重新整理了一遍，开同步不再问来问去，冲突能集中找到、集中处理；同步过的页面和文件夹有了带作者的版本历史，可以撤回某个 Agent 的一整轮改动；一处的修改更快出现在另一台设备上。
+      - 设置 › 同步更简单：
+        - 同步首页只留需要你处理的事、账号和云端空间，下面是文件夹列表；每个文件夹名字下面写着状态（同步中、已同步、已暂停、离线、有冲突、出错），右边是「同步」或「取消同步」按钮，不再是开关。取消同步前会先说明：这台电脑上的文件和云端的副本都保留；
+        - 打开同步不再弹窗问：本机文件夹如果就是云端的某个文件夹（以前同步过、同名且是空的、或文件大多一样），直接接上并合并，弹一句提示说明接上了哪个；对不上的就新建一个，云端已有同名时叫「名字 (2)」。接错了可以在「⋯ › 和云端那个分开…」里分开；
+        - 云端有、本机还没同步的同一个文件夹只显示一次，标「云端有，未同步」，点「同步」就接上；
+        - 「云端空间」重新做了：按图片、附件、文档、表格等类型看用量，看每个文件夹和最大的文件，清理历史和回收站。
+      - 冲突能找到、能集中处理：文件夹显示「有冲突 · N 处改动待确认」，点它（或「⋯ › 查看冲突」）：只有一篇就直接打开到冲突提示，多篇就进「待确认的改动」页面，按文件夹列出每篇是哪台设备什么时候改的，不用打开就能选「知道了」「恢复我的」「都保留」。侧栏里有冲突的文档行尾有提示点。在 Quiet 外面挪过位置的文件也能跟上。命令行：quiet sync conflicts、quiet sync resolve。
+      - 版本历史（同步的文件夹）：
+        - 页面的「版本历史」列出云端的每个版本和是谁改的（你、命令行、某个 Agent，以及哪台设备）；Agent 一轮里存了几次合成一行；预览时标出和上一版的不同；可以「撤回这次改动」或「撤回这一轮」，之后的修改保留，⌘Z 能撤销这次撤回；
+        - 顶层文件夹的「…」菜单新增「版本历史」：按时间列出整个文件夹的每次改动、谁改的、动了哪些文件，可以撤回一轮，或把文件夹「恢复到此版本」；
+        - 设置 › 同步 › 文件夹的「⋯ › 镜像到 Git 仓库…」：把文件夹的云端历史推到 GitHub、Gitea 等 https 仓库，一个版本一个提交，同步后自动再推；
+        - 命令行对齐 Git：quiet log、show、diff、blame、revert（--batch 撤回 Agent 的一整轮）、restore --at、export --git、sync mirror。
+      - 同步更快：在 Quiet 里保存后立即上传，不再等 1.5 秒；另一台设备开着同一个文件夹时保存得更勤；对方推送的改动随实时通知一起送到，少一次请求；小文件（大多数笔记）存取更快。
+      - 其他：
+        - 深色模式下的文字高亮改成飞书深色的配色，每种颜色都鲜明可辨，不再发灰；
+        - 表格单元格里可以直接输入公式（「/ 公式」，Markdown 文档也行），刚插入的公式马上能打字；
+        - 「云空间」旁边的问号说明：空间在 Quiet 自己的服务器上，不占 Google Drive 或 iCloud，Google、Apple 账号只用来登录，以及哪些内容算空间、免费额度多少；
+        - 修复删除未写完的评论时应用崩溃退出（#622）；
+        - 以上界面都有九种语言。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      This version reorganizes Settings › Sync: turning sync on no longer asks questions, and conflicts can be found and settled in one place. Synced pages and folders get a version history that says who made each change, so an agent's whole round can be undone, and an edit reaches your other devices sooner.
+      - A simpler Settings › Sync:
+        - the home keeps only what needs you, your account and cloud storage, then your folders; each folder shows its status under its name (Syncing, Synced, Paused, Offline, Conflicts, Needs attention) and a Sync or Stop Syncing button instead of a switch. Stop Syncing says first what happens: the files on this computer and the cloud's copy both stay;
+        - turning sync on asks nothing: a folder that already is one of the cloud's (synced before, empty with the same name, or mostly the same files) joins it and the two are merged, with a note saying which; otherwise it goes up as a new folder, named "Name (2)" when the cloud has the name. ⋯ › Separate from the Cloud One… undoes a wrong match;
+        - a cloud folder that is one of yours shows once, as "In the cloud, not syncing here", and Sync joins it;
+        - Cloud storage is redone: usage by kind (pictures, attachments, documents, tables…), each folder and its largest files, and clearing history and trash.
+      - Conflicts you can find and settle: a folder says "Conflicts · N edits to review"; click it (or ⋯ › Review Conflicts) to open the one document at its notice or, with several, the new Edits to review page, by folder, with which device changed each and when, and Got it / Restore mine / Keep both without opening them. The sidebar marks documents with edits to review. Files moved outside Quiet are followed. Command line: quiet sync conflicts, quiet sync resolve.
+      - Version history (synced folders):
+        - a page's Version history lists its cloud versions with who made each (you, the command line, an agent, and the device); an agent's round saved several times is one row; a preview marks what changed from the version before; Undo this change or Undo this round keeps later edits, and ⌘Z takes the undo back;
+        - a top-level folder's … menu has Version history: every change to the folder, newest first, with who made it and the files it touched; undo a round, or Restore this version for the whole folder;
+        - Settings › Sync › a folder's ⋯ › Mirror to Git… pushes the folder's cloud history to GitHub, Gitea or any https repository, one commit per version, and again after each sync;
+        - the command line follows Git: quiet log, show, diff, blame, revert (--batch undoes an agent's whole round), restore --at, export --git, sync mirror.
+      - Faster sync: a save in Quiet goes up at once instead of after 1.5 seconds; while another device has the folder open, saves go out sooner; another device's push arrives with the live notice, saving a request; small files (most notes) are stored and fetched faster.
+      - Also:
+        - text highlights in the dark look use Feishu's dark palette: each colour vivid and easy to tell apart, no longer greyish;
+        - equations can be typed straight into table cells (from the / menu, in Markdown pages too), and a just-inserted equation takes keys at once;
+        - the ? beside Cloud storage explains that the space is on Quiet's own servers, not Google Drive's or iCloud's, that your Google or Apple account only signs you in, what counts toward it and the free quota;
+        - deleting a comment you hadn't finished no longer crashes the app (#622);
+        - all of the above in nine languages.
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/s1dashu/quiet-md/releases/tag/v0.2.5
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/s1dashu/quiet-md/releases/tag/v0.2.5
+  ReleaseTime: 2026-12-09T14:51:37.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: s1dashu.QuietMd
+    PackageVersion: 0.2.5
+    SourceVersion: 0.2.5
+    PackageLocale: zh-CN
+    Repository:
+      UpstreamOwner: microsoft
+      UpstreamName: winget-pkgs
+      UpstreamBranch: master
+      OriginOwner: spectershell
+      OriginName: winget-pkgs
+      OriginBranch: master
+      RootPath: manifests
+  Lookup:
+    Repository: s1dashu/quiet-md
+    Tag: v0.2.5
+    ReleaseId: "475346728"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []
