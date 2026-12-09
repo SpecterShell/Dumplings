@@ -6,9 +6,10 @@ $Object1 = Invoke-GitHubApi -Uri 'https://api.github.com/repos/SpaceSharpApp/Spa
 $Context.CurrentState.Version = $Object1.tag_name -replace '^v'
 
 # Installer
+# The setup.exe is a Velopack (Squirrel) installer, resolved as exe with user scope by the installer pipeline
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x86'
-  InstallerType = 'nullsoft'
+  InstallerType = 'exe'
   InstallerUrl  = $Object1.assets.Where({ $_.name.EndsWith('.exe') -and $_.name.Contains('x86') -and $_.name -match 'setup' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
 }
 $Context.CurrentState.Installer += [ordered]@{
@@ -18,7 +19,7 @@ $Context.CurrentState.Installer += [ordered]@{
 }
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
-  InstallerType = 'nullsoft'
+  InstallerType = 'exe'
   InstallerUrl  = $Object1.assets.Where({ $_.name.EndsWith('.exe') -and $_.name.Contains('x64') -and $_.name -match 'setup' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
 }
 $Context.CurrentState.Installer += [ordered]@{
