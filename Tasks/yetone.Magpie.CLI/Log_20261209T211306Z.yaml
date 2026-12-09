@@ -1,0 +1,72 @@
+Version: 0.1.6060
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6060/magpie-cli-windows-amd64.exe
+- Architecture: arm64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6060/magpie-cli-windows-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Improvements
+    - Reduced unnecessary background network activity when no Claude account is configured.
+    Performance
+    Performance: no Claude account, no system-proxy check every 20 seconds
+    magpie checks how Claude requests leave this computer (the way out through each Claude account's proxy). It polled every 20 seconds, and each poll read the system proxy first, which on macOS starts a scutil --proxy process, even when there was no Claude account and nothing was then looked up. With no Claude account magpie now skips the whole poll: no process is started. With a Claude account nothing changes, so a proxy or network change is still noticed within 20 seconds.
+    Measured on mote (Apple M5 Pro), an idle magpie with no Claude account, 5 minutes each, the same sandbox:
+
+    | Idle, no Claude account        | Before                          | After            | Change |
+    | ------------------------------ | ------------------------------- | ---------------- | ------ |
+    | scutil processes started       | 15 per 5 min (180 an hour)      | 0                | −100%  |
+    | magpie's own CPU time          | 0.20 s per 5 min                | 0.15 s per 5 min | −25%   |
+    | CPU spent in those scutil runs | ~0.10 s per 5 min (6.7 ms each) | 0                | −100%  |
+
+    The scutil cost is 100 runs timed on the same machine (0.67 s CPU). The CPU times are from ps over one window each, so treat them as approximate.
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    改进
+    - 减少了未配置 Claude 账户时不必要的后台网络活动。
+    性能
+    性能：没有 Claude 账号时，不再每 20 秒查一次系统代理
+    magpie 会检查 Claude 请求从这台电脑出去的路线（每个 Claude 账号的代理）。它每 20 秒轮询一次，每次都先读系统代理；在 macOS 上这会启动一个 scutil --proxy 进程。即使没有 Claude 账号、后面根本不查，也照样启动。现在没有 Claude 账号时整轮跳过，不启动任何进程。有 Claude 账号时不变，代理或网络变化仍在 20 秒内发现。
+    在 mote（Apple M5 Pro）上实测：同一个沙盒，空闲、没有 Claude 账号，各测 5 分钟：
+
+    | 空闲，无 Claude 账号   | 优化前                               | 优化后            | 变化  |
+    | ---------------------- | ------------------------------------ | ----------------- | ----- |
+    | 启动的 scutil 进程     | 每 5 分钟 15 个（每小时 180 个）     | 0                 | −100% |
+    | magpie 自身 CPU 时间   | 每 5 分钟 0.20 秒                    | 每 5 分钟 0.15 秒 | −25%  |
+    | 这些 scutil 消耗的 CPU | 每 5 分钟约 0.10 秒（每个 6.7 毫秒） | 0                 | −100% |
+
+    scutil 的开销是在同一台机器上计时 100 次得出的（共 0.67 秒 CPU）。CPU 时间来自 ps，每边一个窗口，属近似值。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/yetone/magpie/releases/tag/v0.1.6060
+ReleaseTime: 2026-12-09T20:23:50.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-09T21:13:12.1643847+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-09T21:13:12.1643847+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    3D1E851FD5140A44363D315A160089D00A4C204827F53CE56518C32222345023:
+      Observation:
+        ObservedAt: 2026-12-09T21:13:15.6152530+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-09T21:13:15.6152530+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
