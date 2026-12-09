@@ -1,0 +1,74 @@
+Version: 0.1.6044
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6044/magpie-cli-windows-amd64.exe
+- Architecture: arm64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6044/magpie-cli-windows-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Improvements
+    - Improved how changes to shared folders are detected, making the process more efficient by using a single bulk listing.
+    Bug Fixes
+    - Fixed an internal test fixture for the window-fields guard so it correctly sets the balance text and marker.
+    Performance
+    Performance: checking your memories for changes takes one folder listing instead of an lstat per file
+    Every memory search, digest and publish check first asks whether anything in your memory folder changed. On macOS that used to mean reading the folder and stat-ing every memory file one by one. Now it is answered from a single bulk listing of the folder. On a live idle gateway with 430 memories, these checks were about 4.5 MB of allocations every 5 minutes.
+
+    | Metric (430 memories)      | Before       | After        | Change       |
+    | -------------------------- | ------------ | ------------ | ------------ |
+    | Memory allocated per check | 240,930 B    | 96 B         | −99.96%      |
+    | Allocations per check      | 2,173        | 1            | −99.95%      |
+    | Time per check             | 1.61–1.76 ms | 0.33–0.45 ms | ~4.5× faster |
+
+    Measured with a benchmark on an Apple M5 Pro (3 runs each). Windows and Linux behave as before.
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Improvements
+    - 改进了对共享文件夹更改的检测方式，通过单次批量列出使流程更高效。
+    Bug Fixes
+    - 修复了 window-fields guard 的一个内部测试夹具，使其能够正确设置余额文本和标记。
+    性能
+    性能：检查记忆有没有变化，从逐个文件 lstat 改为一次列出整个文件夹
+    每次搜索记忆、生成摘要、检查是否需要发布之前，magpie 都要先确认记忆文件夹有没有变化。以前在 macOS 上要读一遍文件夹，再对每个记忆文件逐个 lstat；现在一次批量列出文件夹就能判断。在线上空闲的网关里（430 条记忆），这项检查每 5 分钟分配约 4.5 MB 内存。
+
+    | 指标（430 条记忆） | 优化前       | 优化后       | 变化        |
+    | ------------------ | ------------ | ------------ | ----------- |
+    | 每次检查的内存分配 | 240,930 B    | 96 B         | −99.96%     |
+    | 每次检查的分配次数 | 2,173        | 1            | −99.95%     |
+    | 每次检查耗时       | 1.61–1.76 ms | 0.33–0.45 ms | 快约 4.5 倍 |
+
+    数据来自 Apple M5 Pro 上的基准测试（各跑 3 次）。Windows 和 Linux 上的行为不变。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/yetone/magpie/releases/tag/v0.1.6044
+ReleaseTime: 2026-12-09T15:59:16.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-09T16:16:13.3101763+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-09T16:16:13.3101763+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    3D1E851FD5140A44363D315A160089D00A4C204827F53CE56518C32222345023:
+      Observation:
+        ObservedAt: 2026-12-09T16:16:17.3812607+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-09T16:16:17.3812607+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
