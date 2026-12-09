@@ -10,6 +10,12 @@ $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'nullsoft'
   InstallerUrl  = $Object1.assets.Where({ $_.name.EndsWith('.exe') -and $_.name.Contains('win64') -and $_.name -match 'installer' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
+  # default-browser-agent.exe aborts with "MSVCP140.dll was not found" without the Visual C++ 2015 Runtime
+  Dependencies  = [ordered]@{
+    PackageDependencies = @(
+      [ordered]@{ PackageIdentifier = 'Microsoft.VCRedist.2015+.x64' }
+    )
+  }
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck

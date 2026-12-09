@@ -36,6 +36,12 @@ $Context.CurrentState.Installer += [ordered]@{
   InstallerType = 'msi'
   Scope         = 'machine'
   InstallerUrl  = $Prefix + $Object2.files[0].url.Replace('_Electron', '_Offline').Replace('.exe', '.msi')
+  # The bundled Electron installer requires the Visual C++ 2015 Runtime of matching architecture, otherwise it aborts with a setup dialog
+  Dependencies  = [ordered]@{
+    PackageDependencies = @(
+      [ordered]@{ PackageIdentifier = 'Microsoft.VCRedist.2015+.x86' }
+    )
+  }
 }
 $Context.CurrentState.Installer += $Installer = [ordered]@{
   Architecture  = 'x64'
@@ -54,6 +60,11 @@ $Context.CurrentState.Installer += [ordered]@{
   InstallerType = 'msi'
   Scope         = 'machine'
   InstallerUrl  = $Prefix + $Object4.files[0].url.Replace('_Electron', '_Offline').Replace('.exe', '.msi')
+  Dependencies  = [ordered]@{
+    PackageDependencies = @(
+      [ordered]@{ PackageIdentifier = 'Microsoft.VCRedist.2015+.x64' }
+    )
+  }
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
