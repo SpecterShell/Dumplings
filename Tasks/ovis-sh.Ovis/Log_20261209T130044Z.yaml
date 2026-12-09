@@ -1,0 +1,1174 @@
+Version: 0.5.16
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/ovis-sh/ovis/releases/download/v0.5.16/ovis-launcher-windows-x64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    New features
+    - The connection map lists the same PCs and devices on every device.
+    - An SSH PC that Tailscale holds for approval shows its approve link.
+    - Chat shows replies as they are written for Codex, OpenCode and Pi.
+    - A device you trust can approve a new device's pairing from anywhere.
+    - The browser tab's title counts the agents waiting for you.
+    Improvements
+    - A device signed in to your account opens a new PC at once, no wait.
+    - A phone that joins the PC's Wi-Fi leaves the relay within seconds.
+    - A dropped connection that was up a while comes back at once.
+    - Terminals, chat and the first page load are faster and lighter.
+    - Agent states read with one word and one mark on every screen.
+    Bug fixes
+    - A PC that fails to open says Could not reach, with Check again.
+    - A PC that removed this phone stays listed as Removed, not gone.
+    - On Android, scrolling a terminal no longer brings back the keyboard.
+    - A sent message no longer jumps up when the agent records it.
+    - Korean and other IME text no longer blinks in the terminal.
+    Full changelog
+    Added
+    - Stream live replies from ACP, the Codex app server, and OpenCode into chat as they arrive. If live updates are missed or unavailable, chat catches up from the conversation snapshot.
+      (#5464)
+    - The Agents list picks several agents with Cmd-click (Ctrl-click off a Mac) and Shift-click, or
+      Cmd/Ctrl+Enter and Shift+Enter on a focused row, and a right-click on a picked row closes them
+      together after one question that says how many are still working or waiting and which workspaces
+      close with them. Esc drops the pick, and with a pick the Close pane shortcut closes the picked agents.
+      (#5551 by @fivetaku)
+    - Ovis Nightly for Android updates itself: when it opens, it checks the android-nightly
+      prerelease, downloads a newer Nightly and offers to install it in one tap. Settings → About →
+      Get beta updates (Nightly only, on by default) turns that check off. The store app is unchanged.
+      (#5549)
+    - A device you already trust can approve a new device's pairing from wherever it is: pick the number
+      the new device shows. It's optional; signing in to your account still needs no approval.
+      (#5689)
+    - The number of agents waiting for you now shows in the browser tab's title, as "(2) name · Ovis", and on the
+      installed app's icon where the browser supports a badge, so a tab that is not in front still says so.
+      (#5356)
+    - Chat mode now summarizes files modified in each turn as a collapsible one-line bar with status
+      badges (M, A, D), compact diff stats, and click-to-open file links.
+      (#5358)
+    - Markdown messages now render GitHub and GitLab PR, issue, and commit URLs as compact chips with
+      host icons (preserving raw URLs on copy), support GitHub alert callouts ([!NOTE] through
+      [!CAUTION]), add a per-block line-wrap toggle and title/line-count header on code blocks, and
+      offer one-click Markdown and CSV copy buttons on tables.
+      (#5358)
+    - Chat minimap dots now show a hover/focus turn preview popover.
+      (#5358)
+    - New chat content fades in softly as it arrives: each block of a reply while it streams, and an
+      answer, background task result, notice or teammate message that lands whole on an open chat.
+      Nothing moves or changes size, what you have already read never fades again, and there is no
+      fade under reduced motion.
+      (#5477)
+    - Preview images attached to a draft and switch between them in a thumbnail strip before sending.
+      (#5462)
+    - Attach long pastes in Settings → Chat → Composer attaches long clipboard text as a file, and Paste as text puts the text back in the message box.
+      (#5462)
+    - Opt-in OVIS_FRAME_ANCESTORS server setting to allow embedding Ovis inside trusted https://
+      origins (such as a self-hosted dashboard on the same tailnet or LAN) while keeping
+      frame-ancestors 'none' by default.
+      (#5403)
+    - Settings → PCs & devices opens on a connection map, above the list: this PC at the center and its
+      paired devices and other PCs around it, each PC and device in the state its row shows. A node can be dragged, and picking one marks
+      its row in the list and brings it into view. Open map shows the map over the whole app.
+      The map is always there and keeps its place while the devices load, so the list under it does not move.
+      With no device paired
+      and no other PC yet it shows this PC alone and says so in the list's own words, on a fresh
+      install too, where the list says it of this device in a row of its own.
+      (#5448)
+    - Settings → About → Get beta updates in beta builds of the desktop app (Mac and Linux): turn the
+      beta builds on or off from the app, and it checks at once. Turning it off keeps the version you have
+      until the next stable release. A stable build does not show it: install a beta build from the
+      desktop-beta release to get the betas.
+      (#5537)
+    - Copy this device's response timings from Settings → About or the app's crash details to include
+      them in a bug report. The timings stay on this device unless you share them.
+      (#5371)
+    - Hide test files in Changes and mark files as Viewed from the list or the diff viewer. Viewed marks clear when the diff changes.
+      (#5463)
+    - Native iOS (UIPasteboard) and Android (ClipboardManager) clipboard bridge (OvisClipboard)
+      so copying, pasting text or images, and OSC 52 writes work reliably across origins without
+      WebView gesture-timeout limits.
+      (#5561)
+    - Browser-style draggable start/end selection handles with edge auto-scroll for mobile terminal
+      touch selections, plus a frozen Select text overlay that enables native phone browser text
+      selection (OS handles, loupe, and Copy/Share callout menu).
+      (#5561)
+    - Stream live assistant text and thinking tokens over WebSocket (conversation-delta) for Pi,
+      OmP, and OmO through their launch extensions and the sealed ApprovalHub socket, without
+      waiting for a message to finish writing to disk. Multi-step turns with tool calls hand off cleanly
+      to the transcript snapshot without duplicate text, and subagent/worker sessions remain isolated
+      from the main pane.
+      (#5547)
+    - Self-hosted Bun relays now accept opt-in --trusted-proxy (RELAY_TRUSTED_PROXY) to extract real
+      client IPs behind reverse proxies such as Caddy/nginx (walking X-Forwarded-For right-to-left
+      while staying fail-closed by default) and --public-origin (RELAY_PUBLIC_ORIGIN) to reject
+      mismatched Host headers on WebSocket endpoints with 421 Misdirected Request.
+      (#5388)
+    - Pairing QR offers now embed ranked direct carrier hints (Tailscale first, then private RFC 1918
+      LAN, excluding link-local 169.254.*) and can be minted while the relay is offline as long as a
+      direct carrier is listening; direct carriers accept six-digit code pairing while keeping codeless
+      SAS digit comparison relay-only.
+      (#5366)
+    - PCs with direct connections enabled advertise _ovis._tcp.local. over LAN mDNS so other Ovis PCs
+      on the same local network can rediscover a peer whose IP address changed.
+      (#5366)
+    - Self-hosted Bun relays now enforce outbound backpressure and queued-byte budgets (256 KiB per
+      socket, 64 MiB total, 8 MiB per address, closing stalled peers with 1013) and support
+      optional per-PC monthly byte metering (--max-bytes-per-pc, --meter-state, ?channel=control
+      control bucket, and close code 4430).
+      (#5366)
+    - Added an in-process network simulation regression suite (relay/netsim.ts, relay/netsim.test.ts)
+      covering LAN, good 5G, lossy 4G, silent blackhole handoff and CGNAT relay-only profiles.
+      (#5366)
+    - Reopen recently closed file, diff, and web panels from the command palette or the Files header.
+      There is no default shortcut; you can assign one in Settings.
+      (#5461)
+    - app.ovis.sh asks the browser to keep what Ovis saved there. When a browser clears that storage
+      but keeps its cookies (an iPhone Safari tab after a week away), Connect a PC says so: your PCs and
+      sessions are untouched, so sign in or pair again, instead of greeting the phone as a new device.
+      (#5367)
+    - A sort button at the head of the Agents list opens the choices of Settings → Agents order, plus
+      Name, and runs Name (A to Z or Z to A) and Activity (newest or oldest change first) either way.
+      (#5553 by @fivetaku)
+    - Sort workspaces by name, in a PC's menu and the command palette, rewrites herdr's own workspace
+      order once, so herdr's sidebar shows it too; pinned workspaces stay on top and a repository's
+      worktrees stay under it.
+      (#5553 by @fivetaku)
+    - An agent whose last turn ended in an error (an API error, a usage limit, a crash its own records
+      name) now shows a red warning triangle on its sidebar row, its workspace's row and its tab, and
+      reads Failed in the command palette, until it works again. It stays above the Agents list's "+N
+      ready" line. Before, it looked like an agent that was simply ready. Claude Code, Codex, OmO, GJC
+      and Letta report it; other agents do not record a failure and show as before.
+      (#5340)
+    - The optional daily usage counts now support how a PC was opened: by account key, saved pairing,
+      saved pairing after the key was refused, or a new pairing, with no extra identifiers.
+      (#5584)
+    - Added per-device Working indicator presets under Settings → Appearance → More → Chat
+      (workingStyle stored in ovis:working-style): Wool (default solid cloud-like billowing
+      fleece puff), Spark (turning 10-ray sunburst), Minimal (the text alone, nothing moving),
+      and Dot (the blinking dot of before), with a live inline preview and stepped motion that
+      disables cleanly under prefers-reduced-motion: reduce. Every preset keeps the live counts.
+      (#5481)
+    Changed
+    - Reduce rendering work when scrolling chat, typing in the composer, and updating agent status. Hidden panes and sidebar indicators pause their animations, and common overlays start loading on hover or focus.
+      (#5458)
+    - A device that joined through your account can do on a PC everything a device paired by QR or code
+      can do there, such as reaching that PC's SSH machines.
+      (#5689)
+    - Any device of your account can remove another one, older or newer.
+      (#5689)
+    - Your account's key now opens your account's PCs first in the sidebar, even when this device also has a pairing with
+      them; that pairing opens a PC that does not take your account's key (an older Ovis). A pairing on this device that
+      never finished no longer stops your account from opening its PC. A PC's own page still opens at once by a finished
+      pairing, and tries your account's key once when the PC turns that pairing down.
+      (#5583)
+    - A device signed in to your account opens a PC new in the account right away: no 24-hour wait and no
+      Ask to join press. The PC's own copy of the account's device list is the only check.
+      (#5689)
+    - A PC signed in to an account asks the account service less than half as often while nothing in
+      the account changes: it reads the account's device list again only when the service says it
+      changed, and at least once an hour.
+      (#5473)
+    - The Agents list's state groups and named groups now keep every row where it stands while the
+      pointer or a finger is on the list, as the plain list already did: a row whose state changes
+      shows its new mark at once and moves to its new place when the pointer leaves.
+      (#5363)
+    - An agent whose turn failed counts among the agents waiting for you, in that number and in the "waiting for
+      you" button, which now leads to it too.
+      (#5356)
+    - Background task status is now unified in the composer's background tasks pill (data-state distinguishes working, blocked, quiet background, and idle) instead of repeating a blocking "Waiting for background tasks…" row above the composer. A chat with no composer under it (a pane you only watch) keeps that row, since no pill is there to say the turn goes on.
+      (#5476)
+    - Work blocks stay folded when Collapse work is enabled even while waiting on user approval, since the docked approval card above the composer already surfaces the prompt.
+      (#5476)
+    - Completed background task result sections visually recede (is-settled) once all tasks succeed and remain collapsed, restoring full contrast on hover, focus, or expansion.
+      (#5476)
+    - Removed inner horizontal divider borders inside the chat composer (.composer-status and
+      control rows) and softened chat Markdown dividers (removed editorial ## heading underlines,
+      centered subtle <hr> rules, and replaced four-sided table cell borders with bottom rules).
+      (#5472)
+    - Folded chat work blocks now surface tool-returned images in an inline media strip below the
+      header instead of cramped inline header thumbnails, and user/work multi-image galleries arrange
+      into responsive 1 / 2 / 3 / many grids with bounded inline Markdown image heights.
+      (#5474)
+    - Multi-image chat and composer lightbox views now show the bottom thumbnail filmstrip by default
+      over a blurred backdrop that closes cleanly when clicking outside the image.
+      (#5474)
+    - Show elapsed time while chat and background work are running without announcing every tick.
+      (#5467)
+    - Pause chat and background-work animations when they are off screen or the page is hidden.
+      (#5467)
+    - Chat mode starts live work blocks folded to one quiet, borderless line showing the active tool
+      step and elapsed time (with Collapse work on by default), expanding into a lightweight vertical
+      timeline rail with unified command/output console cards and structured diff cards on click.
+      (#5358)
+    - Assistant turns, user bubbles, approval cards, and the composer toolbar adopt a cleaner visual
+      hierarchy, and the composer's background-tasks chip now pulses while tasks are running (with the
+      waiting-for-background-tasks footer line clickable to open the tasks drawer).
+      (#5358)
+    - Restyle completed chat work as compact rows with outcome previews, command exit codes, and
+      batch summaries.
+      (#5466)
+    - A herdr-core terminal's output reaches the browser in a few large frames instead of thousands of
+      small ones: output that follows within 8 ms goes out together, while typing echo still goes out
+      at once. seq 1 200000 shows its last line in about 0.2 s instead of 1.2 s on a desktop, and in
+      about 0.8 s instead of 5 s or more on a slow phone through the relay, where such bursts no longer
+      end the terminal with a Reconnect button.
+      (#5281)
+    - The desktop app takes a new release in stages: a quarter of installs get it first and every install a
+      day later, so a bad release can be paused before it reaches everyone. Settings → About says when a
+      newer version is still on its way to this PC.
+      (#5365)
+    - Dictation takes now run for up to 10 minutes (up from 2 minutes), stopping automatically before
+      reaching the 10 MiB audio upload cap.
+      (#5400)
+    - Direct connection is on by default again: the iPhone and Android apps connect straight to a PC
+      they reach on the same Wi-Fi or over Tailscale instead of going through the relay. A PC whose
+      owner turned the switch off keeps it off (Settings → PCs & devices → More settings → Devices and
+      access). Only devices paired with the PC sign in there, and a new phone pairs there only with the
+      one-use code of the PC's QR code, with the same end-to-end encryption as over the relay.
+      (#5509)
+    - A device signed in to your account again (a reinstall, a beta, cleared app data) no longer piles up as
+      rows of the same name on a PC's PCs & devices list: its older sign-ins fold under the newest row,
+      and Remove older sign-ins removes them from your account in one press.
+      (#5519)
+    - On the foldable iPhone, the header controls move into the status bar's band. The open display
+      puts them in the side column in landscape and in the top band in portrait, where the title row
+      goes because the tab row says the same. The closed cover display puts the menu at the head of the
+      tab row and search, Chat and Terminal and More in its side column. The connection shows as its dot
+      alone there. The top band of the open display needs an iOS app built from this release; Safari and
+      a home-screen app use the side column only. No other device changes.
+      (#4271 by @hrudek)
+    - The key bar's Paste pastes straight into the terminal when typing goes to it directly, instead of
+      only asking to open the input line first, bracketed when the program asked for it. With the input
+      line open it still pastes there.
+      (#5273 by @fivetaku)
+      (#5273 by @fivetaku)
+    - The app starts with about 1 MB less JavaScript: a page fetches only the dictionary of the language
+      it shows, before its first frame, and another one when the language is changed in Settings.
+      (#5308)
+    - On Linux, closing the last desktop window quits Ovis and stops its local server. Running
+      terminals and agents stay alive and are available when you reopen Ovis.
+      (#5475)
+    - Long clipboard text now attaches as a file by default. Turn Attach long pastes off in Settings → Chat → Composer to paste long text inline; a device that already turned it off keeps it off.
+      (#5480)
+    - Mobile terminal history scrolling now uses browser-native compositor scrolling on touch devices
+      for smooth native momentum flinging while keeping long-press text selection and mid-fling
+      jump-to-bottom taps responsive.
+      (#5418)
+    - The "A new device signed in" card, and a PC's own prompt for a new account sign-in, show only on
+      the desktop app and in a desktop browser. The iOS and Android apps and a phone-size browser no
+      longer show them, so their one-tap "Not me" cannot be pressed by accident there. The new device
+      still appears under My devices in Settings, where those apps remove it.
+      (#5296)
+    - Settings → PCs & devices' connection map now separates Direct (Tailscale and Same Wi-Fi), Relay
+      and SSH connections visually: relay links route through a shared 1-hop relay gateway hub, SSH
+      links draw a double-rail tunnel, and live connections show transport-specific packet flow while
+      the page is visible and reduced motion is off. Decorative orbit guide rings, the dot grid and
+      edges to offline nodes are removed so only active paths stand out.
+      (#5713)
+    - A PC in the sidebar that does not answer, with Check again under it, now also says when Ovis tries
+      it again on its own ("Trying again in 40 s"), so there is no need to press it only to wait.
+      (#5368)
+    - Chat Markdown rendering, syntax highlighting, and streaming updates are faster: completed
+      Markdown blocks and short code highlights are served from bounded immutable caches, unchanged
+      conversation turns preserve memoized references across polls, elapsed timers isolate their
+      per-second ticks, and inline Markdown avoids subscribing to unrelated setting changes.
+      (#5322)
+    - Initial page load is faster and lighter: heavy secondary surfaces (Settings, Diff viewer, File
+      viewer/reader, Files browser, and Setup guide) now load on demand behind isolated error
+      boundaries, startup health checks run in parallel, and roster updates compare structured records
+      directly without JSON re-serialization.
+      (#5323)
+    - Repository diff metadata lookups resolve the root first and parallelize branch/HEAD checks,
+      file search deduplicates in-flight inventories with lazy search indexing and top-K ranking, and
+      directory listings reuse a shared locale collator.
+      (#5325)
+    - Server PTY framing, HTTP compression, and static asset serving are faster: responses of 64 KiB
+      or larger compress asynchronously off the main event loop under bounded concurrency, output
+      window accounting counts short chunks without JSON serialization, and frame/reply parsing
+      removes quadratic re-scans and per-chunk allocations.
+      (#5324)
+    - Terminal rendering and output processing are substantially faster: row DOM nodes recycle in place
+      during full-screen and scroll-region scrolling, contrast and colour conversions use precomputed
+      tables, Ghostty frames decode styles once per style ID, and unhooked CSI/plain-text streams
+      fast-skip through the parser hooks and picture scanner.
+      (#5321)
+    - A dropped connection that had been up for a while connects again at once instead of after a
+      quarter second, in the browser and over the relay; one that keeps dropping still backs off.
+      (#5320)
+    - Opening a PC now goes through the relay the PC is connected to, rather than whichever relay answers
+      first, and gives up on a PC that is off after about 15 s instead of 30 s.
+      (#5572)
+    - A terminal opened through the Ovis relay is back about 0.75 seconds sooner after its connection
+      drops: the app tries again after a quarter second instead of a full second, as it already did on a
+      direct connection, and only spreads its tries out further when several fail in a row.
+      (#5283)
+    - The relay now says in its first frame whether the PC is connected to it, so checking a PC that is
+      off ends within about 2 s instead of waiting 8 s on each relay. Older relays and apps work as before.
+      (#5567)
+    - PC-to-PC relay sign-ins now race Tailscale and LAN direct carriers in parallel (two-lane, up to
+      2 concurrent dials) and overlap with the relay after a 100 ms head start instead of waiting out
+      blackholed LAN or direct budgets sequentially for up to 1.5 s.
+      (#5391)
+    - A PC that is on both relay.ovis.sh and a regional relay (relay-ap.ovis.sh) is opened through
+      whichever answers this device first: the app pings both at once and keeps the quicker one, before
+      anything is sent to the PC, so from Korea typing echoes in about 12 ms instead of about 300 ms, and
+      from far away the app stays on relay.ovis.sh. It races again when it reconnects, when it is shown
+      or the network comes back, and moves an open connection only once nothing is under way.
+      (#5279)
+    - Shortened the direct-carrier head start before opening the relay from 300 ms to 100 ms, and race
+      direct and relay simultaneously (0 ms head start) for PCs where the relay won the previous open
+      (resetting on direct win, direct probe success, online or OS wake).
+      (#5366)
+    - PC relay links and relay clients now detect OS sleep/wake clock jumps and immediately drop
+      half-open sockets to redial instead of waiting for keepalive timeouts or backoff delays.
+      (#5366)
+    - Ovis now lives at github.com/ovis-sh/ovis. Old links still work.
+      (#5377)
+    - The sidebar no longer links account PCs automatically. Choose Add to this PC on a reachable
+      PC to link it. Existing links stay connected.
+      (#5581)
+    - English names an agent's state with one word everywhere: Needs you, Working, Done, Ready and
+      Background on the badges, the command palette's chips and the screen reader labels, where they read
+      INPUT, RUN, DONE, READY and BG. The Agents list's Idle group is Ready, and its folded line reads
+      "+N ready" instead of "+N resting". The translations already said one word each.
+      (#5341)
+    - An agent's state is drawn with one mark everywhere: a tab now shows the sidebar's "?" for an agent
+      that asks, its check for a finish you have not opened, and its breathing dot while the agent works
+      (the tab turned a small ring before), and the alert at the top of the page shows the same "?" or
+      check.
+      (#5336)
+    - Korean, Japanese and Chinese now name an agent's state with one word everywhere: a working agent
+      reads 작업 중 (作業中，工作中) on its badge, its group heading, the count and in the chat, and a resting
+      one reads 준비됨 (準備完了，就绪) on its badge, its group heading and the folded "+N" line of the Agents
+      list, where the sidebar said 실행, 대기 and 쉬는 중 before.
+      (#5278)
+    - A terminal keeps up with a flood of output on herdr-core: a 4 MB cat of Korean and emoji text is
+      on screen in about a third of the time on a desktop and a little over half on a slow phone, as the
+      app now draws a few frames a second while output pours in instead of every frame, and checks for a
+      password prompt a few times a second instead of after every chunk. Typing still echoes at once.
+      (#5284)
+    - Terminal output reaches the app compressed (zstd), on direct and relay connections alike, so a
+      large burst arrives many times faster on a slow link. Typing echo is sent as before, and older
+      apps and PCs keep working uncompressed.
+      (#5297)
+    Removed
+    - Removed new-device sign-in alerts, account device approvals, and strict mode controls from the
+      app. You can still remove a device in Settings → Manage account → My devices.
+      (#5317)
+    - PCs no longer keep requests from older apps to lift an account freeze.
+      (#5327)
+    - A PC no longer asks for separate approval when your account lists a new device. Local pairing
+      and revoking a device on the PC are still available.
+      (#5313)
+    - The terminal commands ovis recover and ovis confirm have been removed. ovis logout still
+      signs the PC out of its account.
+      (#5313)
+    - Account devices no longer need a sign-in approval or an unlock on the PC. Local pairing still
+      asks you to confirm the device key.
+      (#5327)
+    - The sidebar's PC header no longer shows how many agents run on that PC.
+      (#5554)
+    - Agent inbox mode, its sidebar and menu entries, and the phone "Start in the agent inbox on a
+      phone" setting. Use the sidebar's Agents list instead.
+      (#5271)
+    Fixed
+    - Keep the newest lines in view while following a growing reply, without scrolling readers who moved away from the end.
+      (#5464)
+    - A Not me no longer locks your own devices out of your PCs. A PC ignores blocks and freezes,
+      ones it already holds included, so a device your account lists gets in again, a new sign-in
+      included. To keep a device out, remove it in Manage account → My devices or revoke it on the PC.
+      (#5306)
+    - Opening a PC through your Ovis account right after signing in on this device no longer jumps straight to pairing
+      when that PC may not have read your sign-in yet: the page says so, counts down about a minute while the PC catches
+      up, and tries again (on its own once per sign-in and PC).
+      (#5578)
+    - A device your account let in is shown on every PC's PCs & devices list as last seen on the day
+      any PC of the account last used it, instead of "last seen never" on a PC it never opened, even when
+      no window on that PC is signed in to the account.
+      (#5513)
+    - An account PC in the sidebar that does not open from your account now says why on its row (no account key on this
+      sign-in, your account could not be read, not approved for this device, never checked in with your account, a PC new
+      in your account). Rows kept from a failed read of your account no longer open by your account's key.
+      (#5575)
+    - A device signed in to the account no longer asks a PC with a big list over and over for a live
+      stream the PC refuses it: the PC now says to read its list instead, and the device does so at once.
+      (#5568)
+    - A PC opened from your account in another PC's sidebar no longer stays on Connecting… on a slow
+      network when it has many workspaces: when that PC stops streaming its list, the row reads the
+      list every few seconds instead.
+      (#5566)
+    - Two devices signing in to your account within a minute both get into a PC: the PC reads the account
+      again for each new sign-in instead of refusing the second one.
+      (#5689)
+    - A device listed in your account can open its PC without waiting for a new-device notice. If the
+      device list is temporarily unavailable, the PC can use its saved list while its own account
+      membership is confirmed.
+      (#5327)
+    - A PC that was locked or holding a device in an older version lets that device in when its
+      account lists it again. A device revoked on this PC still needs to be paired here again.
+      (#5327)
+    - A device you just signed in on no longer dead-ends on "cannot take this device yet · Show a new
+      QR code" when a PC of your account has not read its sign-in yet. The app says the PC may not have
+      seen the sign-in, reads your account again and tries the account sign-in by itself for a few
+      minutes. If the PC still has not added the device, the app says so, and Try again signs in
+      with your account again, using this sign-in's key, without a QR code.
+      (#5671)
+    - On a phone, an agent list (New workspace, a new worktree, a session's history) no longer shuts
+      right after it opens when the tap that opened it also scrolled the dialog; it closes only once
+      the dialog moves the picker away.
+      (#5674)
+    - A message queued in an Agy chat while Agy works with background work running says what it waits for: Agy holds
+      queued messages until it is ready, its background task is named, and Send now delivers it at once.
+      (#5657)
+    - A Send now Agy did not show taking at once no longer reads as sent: Agy still works and drew no queued row of it,
+      so the row stays, not sent again, and says that Agy sends it when it is ready if it queued it.
+      (#5657)
+    - An Agy file creation or edit approval taller than the pane, its title pushed off the top (a phone-sized pane,
+      a long diff), shows as an approval card again while the file's path still shows, and as one to answer in the
+      terminal once that is cut off too. Before, Ovis showed nothing to answer.
+      (#5360 by @Yoonwoo-Ha)
+    - An Agy approval or question asked while a background task runs shows as waiting for an answer again, and
+      the chat reads the model again: Agy 1.5.24 appends · N task(s) · /tasks to its status row then.
+      (#5286 by @Yoonwoo-Ha)
+    - An Agy question shows its own card from the first frame: while Agy reports the question before its dialog is
+      drawn whole, Chat waits a moment for it instead of showing the generic keys card first. A question Chat cannot read
+      whole still gets the generic card after that moment.
+      (#5656)
+    - When a pane stops waiting for input, dismiss its stale browser notification and in-app droplet
+      without clearing a new Done alert for the same pane. Starting another turn also clears the pane's
+      previous Done notification.
+      (#5459)
+    - A notification now says what happened in the language the app is shown in, on the phone app and in a
+      browser, where it always read English ("waiting for your input", "work finished"): 응답 필요 and 작업 완료
+      in Korean, with Japanese and Chinese the same way. A device picks it up the next time the app opens.
+      (#5355)
+    - Push notification translation now looks up only the table's own keys, so free-text alert bodies
+      matching Object.prototype property names such as constructor or __proto__ are kept as-is.
+      (#5402)
+    - Changing the browser or OS language while Ovis is set to System language now updates the push
+      notification language immediately without reopening the app.
+      (#5402)
+    - Opening a new Ovis window no longer clears the installed app's icon badge set by another window
+      before the new window receives its first connected roster snapshot.
+      (#5402)
+    - A Claude approval shown in Chat as the pane opens no longer greys out its choices for a moment:
+      opening the pane is no longer taken for a terminal resize.
+      (#5691)
+    - Back from the PC the web app opened by itself now shows your PC list, instead of leaving that PC's
+      page on screen at the list's address. Forward and reload show the page their address names.
+      (#5611)
+    - Opening the web app's address again in the same tab no longer opens a PC by itself when that PC
+      opens by your account; as with a PC paired on this device, only the tab's first visit does. Its row
+      in the PC list still opens it.
+      (#5611)
+    - Desktop beta builds now stamp the beta's own version into the client bundle and embedded server,
+      so Settings → About, /api/health, the relay hello and telemetry name the beta instead of the
+      stable release before it.
+      (#5404)
+    - A built-in browser keeps its grant when its pane moves and the pane list arrives before the move event, so the
+      browser no longer detaches after a layout change.
+      (#5276 by @PHLIH)
+    - An agent's first call to your own browser no longer fails while you press Allow in it: the call tells
+      the agent the browser is waiting for you, and the next call goes through once you allowed Ovis. The
+      right panel and the Browser tool setting name your browser while agents use it, not the built-in one.
+      (#5270)
+    - A chat message sent right after answering an agent's menu from its card (Copilot's approval, for
+      one) goes in at once again, instead of being refused as text typed in the terminal.
+      (#5523)
+    - On a herdr-core server, card waits now carry the prompt route's per-asking identity across
+      waitingCard, onPromptAnswering, and CardWaits, so a periodic card read arriving after or
+      overlapping an answer delivered before first sighting recognizes that exact asking as already
+      answered without raising a spurious blocked alert, while a later asking in the exact same words
+      receives a distinct identity and is never suppressed or ended by the earlier answer.
+      (#5488)
+    - Compact GitHub and GitLab link chips now copy their full URL when selected whole (with or without
+      math, in chat and Markdown previews), and turn changed-files summary buttons are preserved on
+      clipboard copies that include rendered math.
+      (#5408)
+    - The turn changed-files summary header now keeps the 44px touch target on coarse pointers, and
+      turnChangedFiles avoids running lineDiff on live turns or turns without an answer.
+      (#5408)
+    - Chat minimap ticks now expose their turn preview text as an accessible description
+      (aria-description), and prompt option labels mixing inline code and text no longer gain an
+      unintended flex gap between fragments.
+      (#5408)
+    - apply_patch moves (*** Move to:) now list the destination path in the turn file summary,
+      patch body lines starting with +++ or --- are counted in diff stats, code fence titles
+      (ts title="x.ts") now reach code block headers, and "Copy table as Markdown" escapes
+      backslashes and Markdown-active characters.
+      (#5408)
+    - On a phone, starting to scroll a chat up just as its newest message grew (a reply streaming in)
+      no longer snaps the view back to the end and undoes the scroll.
+      (#5530)
+    - Settings → PCs & devices: Check now sits at the end of this PC's own row again, level with its
+      name, instead of alone on a line under it. A self-hosted relay's Your PCs list has it on the
+      title's line the same way.
+      (#5508)
+    - A Claude Code pane launched behind a non-dumpable sandbox supervisor (such as nono) no longer
+      falls back to the terminal on Linux: the supervisor is passed over when /proc/<pid>/status
+      shows all four of its UIDs belong to the current user and its parent is a hinted wrapper process.
+      (#5399)
+    - A Claude Code session started with CLAUDE_CODE_PROJECT_DIR_NAME (beside its own CLAUDE_CONFIG_DIR)
+      shows in the chat, the agent list and the session history: its transcript is looked for in the
+      project folder that variable names, not only the one its working folder gives.
+      (#5275 by @edwinhu)
+    - Answering several Claude Code 2.1.336 questions from the cards no longer stops at the review: it
+      shows as a Submit answers / Cancel card instead of falling back to Open terminal.
+      (#5291 by @Noobear)
+    - Codex Chat can match a finished turn when the terminal draws borders around its input or shows a
+      local Markdown link as its label alone.
+      (#5548 by @yunsupark1120)
+    - Codex Chat can match a complete progress message above a collapsed tool-call summary,
+      instead of losing the conversation while tools run.
+      (#5496 by @dniminenn)
+    - A Codex turn that ends on an error (for example once its stream retries run out) no longer leaves the
+      agent shown as unknown on herdr-core: it reads as ready with the failed mark, the failure alert comes,
+      and a message queued during the turn is sent after it.
+      (#5444)
+    - A Codex chat started from Ovis comes back after Ovis restarts on Linux systems whose kernel
+      cannot report which process is on the other end of a local socket, instead of falling back to
+      the terminal view.
+      (#5522)
+    - Codex 0.174 gets approval cards and exact turn ends: Ovis connected to Codex's own server only up
+      to 0.173 and read 0.174 from the screen. The server's log line for a version outside the measured
+      ones now says the window ends below its last bound, not up to it.
+      (#5444)
+    - Codex Chat keeps a conversation whose title wraps the model row under the input box, so a short
+      reply no longer leaves Chat saying the conversation is unavailable.
+      (#5560)
+    - Clicking PC load in the desktop status bar now opens a details popover showing memory bytes,
+      1/5/15-minute load averages, CPU core count, uptime and per-mount disks.
+      (#5434)
+    - The desktop command palette button now stays visible in the header when two-line sidebar rows omit
+      the New workspace + button.
+      (#5434)
+    - Tab close confirmation dialogs now place the pane title or pane count inside the translated
+      sentence across English, Korean, Japanese and Simplified Chinese.
+      (#5434)
+    - The "choose one of the options above" warning above the composer goes away once the question card is
+      answered.
+      (#5268)
+    - The composer keeps showing the model's name beside the plan chip on a phone: the chip drops its current
+      step first, then, on the narrowest screens, its background task count, keeping the plan's icon and count,
+      instead of the model's name disappearing.
+      (#5632)
+    - Chat reads a Copilot started with --ui-server again when Copilot runs through its npm launcher
+      (1.0.121), whose native child holds the local UI server.
+      (#5441)
+    - Copilot's question form gets its card again when the question has a description under its title,
+      and the card can decline the question as well as cancel it.
+      (#5441)
+    - Chat, live processing state, and peer session checks now read an npm-installed Copilot started
+      with --ui-server on classic herdr, where both the launcher and its native child appear in the
+      pane's foreground processes.
+      (#5482)
+    - Saving a reply comment now closes another comment form on the same quote that only holds a copy
+      of it, in the other half of a split or in another browser window, and clears that copy, so the
+      comment is not saved twice. Each form keeps the words typed in it.
+      (#5416)
+    - High-contrast mode (prefers-contrast: more) now strengthens borders across all built-in themes
+      and palettes instead of only Amber.
+      (#5416)
+    - Hovering or pressing an inactive Chat/Terminal switch option on narrow viewports (768px and
+      below) now stays inside the switch track while keeping its 44px touch target.
+      (#5416)
+    - A split pane title's keyboard focus ring is no longer clipped by its container while long titles
+      still truncate on a single line with an ellipsis.
+      (#5416)
+    - The desktop app no longer shows a checking spinner among the PCs that are on for an account PC
+      the account has not heard from in 15 minutes: such a PC starts in the folded n PCs off row
+      and moves up only if its check answers.
+      (#5503)
+    - A beta build of the desktop app is offered the next beta: it followed only the stable releases
+      unless an update-channel file said otherwise, so Check for updates found nothing.
+      (#5537)
+    - A beta build of the desktop app keeps following the betas after it updates to a release, unless Get
+      beta updates was turned off.
+      (#5537)
+    - The desktop window now closes an account PC's sidebar tree as soon as the PC leaves the account,
+      instead of keeping its stale workspaces open until the next admission refusal or stream
+      disconnect.
+      (#5426)
+    - The desktop app and the web app open an account PC that was added before this device joined, as they open any other account PC, instead of never offering it.
+      (#5334 by @syrac88)
+    - After a saved desktop pairing is refused, a failed account lookup can retry when the PC list refreshes, without waiting for the window to restart.
+      (#5602)
+    - If a PC refuses its saved relay pairing, the desktop app can now open it with the signed-in
+      account's key without removing or replacing the pairing.
+      (#5589)
+    - Desktop now waits for an opened PC's own roster before reporting a connection failure. A hung PC
+      keeps Check again. A desktop tunnel still waiting to register after a timeout says Connecting.
+      (#5676)
+    - On desktop and web, a PC confirmed off keeps its explanation through an inconclusive check. A
+      current relay outage instead names this device's connection, and a fresh answer replaces Off.
+      (#5676)
+    - Failed links no longer show a separator before their button. Settings keeps the name suffix that
+      distinguishes two PCs after one is removed.
+      (#5676)
+    - After a desktop window reload, an account PC whose herdr is hung or away now reads "Could not reach
+      this machine" with Check again in the sidebar, Settings and the PC switch, as it does on a fresh
+      start, instead of "Reconnecting…" for minutes; Check again there asks the app to try it now.
+      (#5624)
+    - Another PC's page of the hosted app opens on that PC, not on a pane kept from the page you were on.
+      (#5624)
+    - The off and slow-to-connect PC messages say "check again", the button beside them.
+      (#5624)
+    - The desktop app's window no longer stays black when its page stops (out of memory, a crash): it loads
+      the page again, at most once every 30 seconds, and says so in the app's log.
+      (#5269)
+    - Settings > Terminal runtime in the desktop app no longer says to change OVIS_RUNTIME, which the
+      app always sets to its own herdr-core; it says to run Ovis as a herdr plugin for herdr TUI.
+      (#5563)
+    - Removing a device your account let in from a PC's PCs & devices list now removes it from your
+      account, so every PC of the account lets it go instead of only the PC you removed it on. A device
+      you paired with a code is still removed from that PC only, and says so.
+      (#5512)
+    - A device your account let in no longer reads "Offline · last seen never" on a PC it never opened:
+      the list says whether it is connected to this PC and when any PC of your account last saw it.
+      (#5512)
+    - An Android phone that joins the PC's Wi-Fi with the app open moves from the relay to a direct
+      connection within seconds, instead of at the next check up to five minutes later: the app checks
+      the PC's direct addresses again whenever the network type changes (at most every 10 s).
+      (#5510)
+    - Disconnect asks reachable PCs to read the account right away. They close the removed device's
+      account sessions on that read. Other online PCs check within five minutes; offline PCs check on return.
+      (#5695)
+    - A device you just paired with a PC that has no account can approve the next device right away,
+      without reconnecting.
+      (#5701)
+    - Opening a PC list, the switcher, or the connection map can check other PCs immediately after a
+      reload. Tabs share the remaining checks instead of losing a whole minute to an interrupted list.
+      Your PCs shows a phone’s current connection before its first check and can recheck a single PC.
+      (#5645)
+    - A declined pairing can ask the PC again. The instructions for a typed code now give the PC’s
+      actual approval time instead of telling you to reopen a link.
+      (#5645)
+    - On a herdr-core server, card-wait handling no longer lets an empty repaint sampled before an answer end the wait early (scheduling a follow-up read when an answer lands behind a read in flight), skips the immediate delivery-triggered read when no wait was active yet, accepts held and queued sends as waiting rows over a drawn waiting card without typing into it and holds automatic delivery while a card wait is active, preserves the last reported agent session across snapshots that omit agent_session, measures long-turn push alert duration from the agent's reported status instead of a card-derived blocked status, and stops Claude's resting-box exception from overriding a card-derived blocked state in the composer.
+      (#5450)
+    - A herdr-core terminal you alone are watching no longer ends with "output stalled" and a Reconnect
+      button merely because the device stopped answering for a few seconds during a burst of output (a
+      link that froze, a phone put away mid-burst): the PC waits for the device for up to a minute, and
+      herdr-core paints the current screen again when it reads on. Output that fills the connection's
+      own 1 MiB budget meanwhile still ends it as before. A device that holds back another device watching the same pane is
+      still disconnected as before.
+      (#5282)
+    - app.ovis.sh and the Play store app no longer keep showing "App updated. Save unsent drafts before
+      reloading" on a PC that runs another Ovis release: reloading there could never clear it.
+      (#5558)
+    - The "App updated" line does not come back after its reload for the same app and PC versions; a
+      PC that updates later is offered once again.
+      (#5558)
+    - After a reload, or on another page or tab, the hosted app's lists say at once what this browser last
+      found of each PC (Off with Check again, On) instead of "Connecting…" or "Unknown" for up to a minute,
+      while its own checks keep the relay's one-a-minute pace.
+      (#5625)
+    - A folded PC whose open failed on another page reads "Could not reach this machine" with Check again
+      in the sidebar, the PC switch and My PCs, not On; Check again opens it.
+      (#5625)
+    - My PCs no longer says "Seen recently" for a PC another page has open.
+      (#5625)
+    - POST /api/pane/input and POST /api/pane/keys now record person-typed input through the pane
+      input lane's counter, so pending's omp start guard holds queued messages instead of appending them
+      behind text or keys sent over HTTP.
+      (#5485)
+    - Korean (and other input-method) text typed in a terminal no longer blinks: a finished syllable
+      stays drawn where it was typed until the program's echo of it is on the screen, and the next one
+      is composed after it, over a remote or relayed connection too (up to 400 ms a syllable). Nothing
+      is held at a password prompt Ovis recognises, and other typed text is never drawn early.
+      (#5392)
+    - Switching key bar layouts in Settings now keeps custom keys from both the active bar and any
+      replaced set-aside custom bar in My keys, refusing the switch with a status message when My keys
+      is full.
+      (#5413)
+    - Key bar editor Undo now tracks a persisted key-bar revision across tabs so it does not undo over
+      another tab's edits that end on the same key values, and adding a new key now counts bar-only
+      custom keys toward the 64-key My keys limit.
+      (#5413)
+    - A paste can no longer end a bracketed paste early with an end marker inside the pasted text.
+      (#5273 by @fivetaku)
+      (#5273 by @fivetaku)
+    - The macOS desktop app can find agents and their adapters installed on the login shell's PATH
+      when launched from Finder or the Dock.
+      (#5435 by @49hubris)
+    - A code block indented under a nested list item, as Agy writes its steps, is drawn as code in that item and
+      the list goes on after it, instead of the fence and its lines running together as text.
+      (#5352 by @Yoonwoo-Ha)
+    - Streaming Markdown no longer mutates characters inside a code block indented under a nested list
+      item while it arrives, and a closing backtick fence at least as long as its opener closes both
+      top-level and nested-item code blocks.
+      (#5428)
+    - Copying rendered formulas from a Markdown file preview now gives clean LaTeX with math delimiters.
+      (#5328 by @ITCJ)
+    - A word a keyboard commits, a paste or a dictation that lands in the terminal's input line or
+      the composer just as a password prompt appears is no longer kept in the draft.
+      (#5289)
+    - A Mermaid diagram in chat no longer draws form fields, images or media an agent wrote into a
+      label, and no longer loads an address such a label names while the diagram is drawn.
+      (#5559)
+    - My devices in Manage account no longer keeps a device that was removed on another device until
+      the window is focused or reloaded: an open list reads the account again every minute while it is
+      shown, and at once when the page shows again. On a PC's page, a list whose own device was removed
+      from the account turns into the signed-out view.
+      (#5534)
+    - In My PCs, Check again takes the next free check slot even when other tabs have
+      automatic checks waiting. A failed PC that answers opens in the tab where you
+      pressed, even if another tab's connection recovers in the meantime.
+      (#5694)
+    - In My PCs, Check again now reopens the selected PC if its last open failed and it answers the
+      new check. It takes the next free slot ahead of automatic checks.
+      (#5673)
+    - My PCs no longer spends an automatic check on a PC that just answered this tab through its session.
+      (#5673)
+    - A row of Your PCs keeps its way tag and its state word apart at every width (a long word such as Could not reach this machine goes under the tag instead of over it), and a same-named PC's relay-ID tail stays whole: the name before it is what a narrow row cuts.
+      (#5700)
+    - Opening Change PC in a narrow desktop window now checks the listed PCs even when the sidebar is
+      closed. A PC that cannot connect shows the same failure and Check again action in both places.
+      (#5698)
+    - A PC that goes off while its workspaces are open in the sidebar now reads Off with Check again within one check,
+      instead of Reconnecting for minutes. Every off PC's row offers Check again, and a pressed Check again no longer
+      shows On for a moment before the PC answers.
+      (#5604)
+    - Manage account → My devices no longer says a device could not be removed when the account already removed it and only the follow-up step found this sign-in ended.
+      (#5639)
+    - Removing a device that was added to a PC before the one you are using no longer offers Remove from this PC and then fails with an English error: the dialog says to remove it on that PC, or from a device added before it. A PC's refusals of a removal are shown in your language.
+      (#5630)
+    - A device added to your account before the one you are using can be removed from it again: Settings → PCs & devices and Manage account → My devices offer Sign in again to remove, which signs you in again on this device and then removes the older device from your account and every PC.
+      (#5631)
+    - Verify and answer omp 19 one-question legacy ask forms (which render without a progress count)
+      as well as legacy textareas whose field label comes from the question id, legacy options whose
+      label starts with Other:, and long unbroken option labels that wrap mid-word in narrow panes.
+      (#5407)
+    - Restore exact unbroken question text (both open and folded on Submit) when verifying omp 19 legacy
+      ask forms whose question wraps mid-word in a narrow pane.
+      (#5487)
+    - On Windows, Chat finds an OMP 19.4.2 session's transcript again: OMP runs the session in a
+      supervised child process that holds the transcript, also when that child runs from another folder
+      than the pane.
+      (#5329 by @Ericsii)
+    - A PC whose list is read every few seconds no longer flickers to Reconnecting… each time its connection
+      comes back: once the PC has said to read its list, the app keeps reading it instead of asking for it to
+      be pushed again.
+      (#5577)
+    - The page of a PC that turns its live list away no longer says the connection failed while the list is
+      read in its place.
+      (#5577)
+    - On herdr-core, Chat shows an OpenCode 2.4.5 pane's conversation again, and its permission requests
+      get the Allow once, Always allow or Deny card: OpenCode 2.4.5 gives its sessions no title, which
+      Ovis needed to tell which session a pane shows. Since nothing says which untitled session the
+      terminal shows, Chat says between turns that it shows the one last seen in the pane, and commands
+      Chat sends go to the terminal.
+      (#5442)
+    - The generic waiting card for an OpenCode prompt Ovis cannot read can be answered while the tool
+      call above it is still spinning; it was refused as changed.
+      (#5442)
+    - OpenCode 2.4.5 replies appear as they are written in chat instead of arriving all at once.
+      (#5527)
+    - Another PC in the sidebar whose herdr is down or stuck no longer sits on Connection error or
+      Reconnecting… for good: it gets the same wait as a PC that sends no list, then goes back to its link,
+      which says Could not reach this machine, with Check again. This holds on app.ovis.sh, in the phone
+      apps and in the desktop app.
+      (#5592)
+    - Another PC in the sidebar that answers but never sends its list no longer stays on Connecting… for
+      good: after three tries that wait 10, 20 and 30 seconds it goes back to its link, which says why, with
+      Check again.
+      (#5574)
+    - A PC whose list is read every few seconds, rather than pushed live, now shows a ring beside its name.
+      (#5574)
+    - The terminal output overload banner is now rendered only on visible panes, instead of also
+      mounting duplicate hidden banners inside cached off-tab panes and zoomed-out split siblings.
+      (#5406)
+    - A PC's own page no longer tries to sign in automatically using an old account list after a failed refresh, or before the PC confirms it joined the account.
+      (#5595)
+    - A code pairing the PC asked its person to allow now says "No answer from " when that approval
+      runs out on the PC, and that the PC did not approve the device when its person declines, instead of
+      "That pairing code no longer works".
+      (#5634)
+    - A code pairing whose session ends while the PC still waits for its person to allow this device
+      now says "No answer from ", instead of "Off" with Check again while that PC is running.
+      (#5629)
+    - POST /api/pane/input and POST /api/pane/keys now share the per-pane input serialization
+      lane with WebSocket and prompt-answer input, preventing concurrent HTTP and WebSocket input
+      from interleaving on the same pane.
+      (#5415)
+    - HTTP error responses for HerdrError now return accurate status codes (400 for invalid
+      parameters/requests, 409 for blocked/cancelled/stale conflicts, 502 for closed sockets
+      and bad frames, and 503 for unavailable/stopped backends) instead of mapping them to 404.
+      (#5415)
+    - /api/machines/events now emits a named SSE heartbeat event (event: heartbeat with
+      data: {}) so EventSource clients can monitor stream liveness without affecting onmessage
+      handlers.
+      (#5415)
+    - Recover unsent text keeps held messages with identical wording from separate herdr restarts as
+      separate items instead of folding the later message into the earlier record when a pane ID is
+      reused.
+      (#5427)
+    - On the hosted app, a folded PC no longer reads "Disconnected" right after the page is reloaded while its first check
+      runs: it reads "Checking…" or "Unknown", as its row does before a check, and then what the check found.
+      (#5619)
+    - Adding a PC to your account asks for a name of its own when another PC of the account already has
+      its name, so two Ovis servers on one host no longer show as one name. A PC listed beside a QR code
+      gets the start of its ID instead.
+      (#5573)
+    - A PC of your account is called off, and offered for removal, by the account service's clock, so a
+      device whose clock is minutes off no longer calls a live PC off.
+      (#5573)
+    - A hosted PC page uses the PC's pairing name (or its account label when unpaired) in its sidebar and header, just like the PC list.
+      (#5598)
+    - Reloading the desktop window keeps connected account PCs in the sidebar while the account list refreshes, without opening their tunnels again.
+      (#5598)
+    - A PC that is off or could not be reached now offers Check again on its own page too, as every list does.
+      Settings → PCs & devices shows each PC's state, with its runtime and version on a second line, and the header's
+      PC switch lists every PC the sidebar does, with the same words and the ID tails that tell same-named PCs apart.
+      (#5606)
+    - Clearing the browser's caches no longer changes which PC opens at launch, renews an account
+      sign-in's spent retry, or makes the sidebar ask again for a PC link you declined.
+      (#5600)
+    - An interrupted pairing keeps the account you confirmed (or the device's own key) even after Back
+      and another sign-in. On upgrading an already-open tab, the first reload may launch your last PC;
+      a retry spent under the old tab format may be offered once more. Neither grants access.
+      (#5600)
+    - Your PCs no longer calls a PC On just because the account heard from it in the last 15 minutes:
+      it says "Seen recently" until this device's own check answers, and says nothing of a PC the account
+      never heard from. The sidebar goes by the same rule, so the two no longer disagree about a PC that
+      just turned off.
+      (#5511)
+    - The sidebar's account PCs and the desktop app's account PCs are read and checked again every minute
+      while the list is shown, so a PC that turned off or came back is shown within about a minute.
+      (#5511)
+    - A late answer no longer puts an older PC state back over a newer one: a PC that moved to another relay, or that
+      answered a Check again on its new route, no longer shows offline from a check of its old route; a sidebar PC that was
+      refused keeps its reason instead of being reopened by an account read that started before the refusal; a view-only
+      session keeps its view-only mark; the account's clock never steps back to an older PC list's; and a signed-out desktop
+      window no longer lists the account's PCs from a read that began before the sign-out.
+      (#5587)
+    - The PC lists, sidebar, and connection screen now use the same words for the same state. My PCs
+      distinguishes equally named PCs and labels a new account PC even when it answers a check.
+      (#5596)
+    - On the hosted app, a PC whose herdr is away or stuck now reads "Could not reach this machine" with Check again from
+      the start, instead of cycling through Disconnected and Connecting for about a minute, and Check again opens it at
+      once. A folded PC that answers its check reads On, as it does in the desktop app.
+      (#5614)
+    - On a phone or tablet the file viewer draws every page of a PDF itself, so it scrolls past the first page
+      (Android showed no page of a framed PDF, iOS only page 1), and the PDF's links open from the page. A
+      desktop browser keeps its own PDF viewer, with zoom, find and print.
+      (#5346 by @sskys18)
+    - On a phone, a message you just sent no longer drops and jumps back when the agent's answer
+      arrives: every agent's turn stays at work until its answer is read, not only Claude's.
+      (#5502 by @ricardofelixb)
+    - On a phone, a message the agent takes more than 5 s to record no longer jumps up when its waiting
+      clock appears and drops again once it is recorded: the clock sits beside the message.
+      (#5528)
+    - On phones, a swipe that starts on a theme card's preview or name scrolls the theme picker sideways and the page up and down, in Settings and in the setup guide.
+      (#5515 by @ricardofelixb)
+    - The herdr plugin's start command now checks which HERDR_SOCKET an already-running Ovis on the
+      same port is bound to and warns with both sockets and session names instead of silently reporting
+      "Ovis already running" for the wrong herdr session.
+      (#5417)
+    - ovis status (and the plugin's status action) now prints the bound herdr socket and session
+      name when known from the running server or plugin config, and flags when the running server serves
+      a different session than expected.
+      (#5417)
+    - Theme file imports that finish reading after the theme picker unmounts no longer write to local
+      storage or update unmounted state.
+      (#5430)
+    - Shared settings sync now flushes and carries an edit made immediately before the page hides or
+      unloads, even before React renders the change.
+      (#5430)
+    - An open tab now adopts a replacement preferences store with a new state_id at an equal or lower
+      revision instead of ignoring it and repeating identical saves.
+      (#5430)
+    - After the event stream reconnects, a refused setting waits for the reopened stream's opening
+      preferences document before it is retried, so it no longer overwrites a newer save made elsewhere.
+      (#5430)
+    - A quick reply longer than 200 characters is cut between characters, as a pane's last words in
+      the list are, so it no longer ends in half of an emoji.
+      (#5310)
+    - A finished turn you already opened no longer keeps its green dot on its tab, or DONE in the command
+      palette: the tab strip and the palette now show the same state as the sidebar, also for an agent
+      the sidebar shows as working.
+      (#5274)
+    - Relay clients evicted with resource_exhausted now back off with jitter instead of retrying at
+      0 ms, preventing multi-tab eviction loops, and report a capacity refusal rather than a network
+      error.
+      (#5387)
+    - A relay 1013 close after assigned (before the PC answers, such as pending-queue eviction or
+      MAX_CLIENTS overflow) is now treated as a relay refusal so multi-relay fallback tries the next
+      relay instead of reporting the PC offline.
+      (#5387)
+    - Pending client handshake eviction (MAX_PENDING) is now source-fair using ephemeral per-process
+      HMAC tags of normalized IPv4 or IPv6 /64 source buckets, so a single flooding IP displaces only
+      its own waiting sockets instead of evicting honest devices mid-handshake.
+      (#5388)
+    - Eliminated O(N) hot-path scans in relay/bun.ts and relay/bun-limits.ts (lazy rate-limiter
+      pruning, O(1) room-type counters, and drain-tracked backpressure sets for O(1) common-case
+      frame forwarding).
+      (#5388)
+    - A phone that joins the PC's Wi-Fi with the app open no longer stays on the relay for five minutes
+      when the switch ended its direct connection: the app checks the PC's direct addresses again several
+      times over the next two minutes and moves back to one once nothing is under way.
+      (#5670)
+    - After a network switch, the app moves off the relay within about ten seconds of the PC's direct
+      address answering again, also when it answers only a minute later or the page was reloaded while
+      it was away; it no longer waits up to half a minute, or five minutes after a reload.
+      (#5685)
+    - Relay clients now probe an open carrier on online, visibilitychange, and unanswered
+      terminal WebSocket liveness probes, tearing down half-open carriers after 3 s and redialing
+      immediately instead of reopening streams onto a dead carrier until TCP times out.
+      (#5386)
+    - A PC with many workspaces, opened over the relay, no longer drops the connection a moment after the page loads
+      and flips to "Reconnecting…" every few seconds: the app now opens its requests at a pace every PC accepts,
+      instead of so many at once that the PC ended the session.
+      (#5593)
+    - Stay online and keep minting regional QR pairing offers when a PC's regional relay is online
+      during a transient global relay outage, while continuing to reject typed pairing codes
+      (POST /api/relay/code) as relay_offline until the global relay recovers.
+      (#5389)
+    - Expire cached regional relay measurements (relay/region.json) after 24 hours so traveling
+      laptops re-probe relays on startup and switch to a closer regional relay or remove the stale cache
+      when the global relay is closer.
+      (#5389)
+    - Relay status checks now probe Ovis relay hints (including regional relays alongside the global
+      relay), re-check when returning to the foreground, sweep joined account PCs on the front page, and
+      re-check offline account PCs on focus refresh instead of keeping them stuck offline.
+      (#5540)
+    - Removing an offline PC in Manage account now shows the fresh-sign-in prompt inline on that PC's
+      row, preserves the device's registered sign-in key after in-place re-authentication, and forgetting
+      a local pairing on the front page immediately redraws the account PC list instead of temporarily
+      hiding the PC until the next refresh.
+      (#5540)
+    - Failed or aborted relay handshakes and direct-carrier races no longer leave background retry or wait
+      timers running, and server shutdown now cancels pending pairing expiry timers and stops in-flight
+      status-tracker refresh chains.
+      (#5411)
+    - Reopening the app on a connection that died while it was away (a Wi-Fi/cellular handoff, an
+      expired NAT entry, a short trip to the background) reconnects in about a second instead of
+      over three: the liveness check now waits four round trips of that connection (at least 1 s,
+      at most 3 s) for its answer.
+      (#5506)
+    - Update notes now show the Full changelog link when a single release's changelog section is cut
+      for length, instead of ending with … and offering no link to the rest.
+      (#5401)
+    - A device waiting to pair by number now says it can be approved on the PC or from a device you
+      already use, and its declined page no longer claims the PC declined it when a wrong number
+      picked on another device did.
+      (#5703)
+    - Picking the wrong number for a new device on a trusted device closes the card and leaves a line
+      saying that device was turned away because the number did not match, instead of closing silently.
+      (#5703)
+    - Every screen that sends you to the PC to let a device in now says Approve, the word on the PC's
+      button. Some said Allow.
+      (#5703)
+    - A PC that removed this phone no longer disappears from Your PCs, the drawer, the PC switch and the map after it is opened once: it stays a row that says Removed, after a restart too, with Add back to ask to join it again.
+      (#5642)
+    - A PC removed with "Remove PC…" in the desktop app stays removed after the app restarts or updates: its rows read
+      "Removed" (sidebar, map, Settings) and Add back brings it back. A PC that removed this device reads "Removed" on every surface, folded or
+      not, after a reload or an update too, and is not opened again by itself. A PC removed on 0.5.15 must be removed once
+      more, because 0.5.15 did not keep the removal.
+      (#5623)
+    - Running the installer again repairs a missing terminal host for the installed release,
+      so terminals can attach live after the server restarts.
+      (#5546 by @yunsupark1120)
+    - The sidebar asks a PC with hundreds of workspaces which of them are repositories in a few batched reads instead of
+      one request per workspace, and asks nothing again when that PC reconnects with the same herdr.
+      (#5591)
+    - A terminal open on two devices (a phone and a PC) no longer freezes for about a second after you
+      switch to one of them while an agent is printing: typed keys showed up late (over half a second)
+      and scrolling stood still. The redraw hold after a resize now ends as soon as you type or scroll,
+      and output that keeps streaming is held at most once, for 200 ms.
+      (#5471)
+    - A terminal open on two devices or windows of different sizes no longer flashes an almost empty
+      screen when you switch back to one of them: after a resize that viewer sent, the program's redraw
+      is shown once it is whole (Antigravity's agy clears its screen and redraws about 150 ms later),
+      holding the old picture for at most 200 ms. Other viewers draw as before.
+      (#5397)
+    - Check again keeps working if herdr restarts while a PC's terminal is reopening.
+      (#5706)
+    - If a PC answers but its terminal times out while opening, the terminal now shows the PC's state
+      and a Check again button. Once herdr responds, the same tab can open the terminal again.
+      (#5704)
+    - Another PC with a long list of workspaces no longer drops to reading its list every few seconds on a
+      slow connection: the PC now says only that its list changed, and the app reads it then.
+      (#5580)
+    - Without an account, Your PCs remembers a PC's reported connection failure and offers Check again. A new tab no longer visits unresponsive saved PCs one by one while their checks are still running.
+      (#5672)
+    - PCs removed before an upgrade remain listed as Removed, with Add back. An unanswered pairing request now uses the same Try again wording as its button.
+      (#5672)
+    - The answer above a sent message no longer moves up when the agent records the message and its
+      dimmed copy is replaced. Two messages waiting at once keep the spacing recorded messages have.
+      (#5536)
+    - A sent message no longer moves up when the agent records it and its dimmed copy is replaced.
+      (#5535)
+    - New PCs that appear on the connection map also appear in the list below it. Picking one on
+      the map takes you to its row and shows the connection time when measured.
+      (#5707)
+    - Settings → PCs & devices keeps failed and removed PCs listed when only a sidebar link represents
+      them, with Check again or Add back as appropriate.
+      (#5662)
+    - Settings search results now land on the matched group instead of the page tab or an unrelated
+      hidden group, match only a setting's label, description and keywords rather than transient
+      conditions or control children, and fold Unicode characters consistently when ranking groups.
+      (#5421)
+    - Navigating by keyboard (such as Tab from the Settings tab list into the page body) now cancels a
+      pending focus landing for a late-loading Settings group so focus is no longer stolen when the
+      group arrives.
+      (#5421)
+    - Clarified in Settings → Chat → Panes open in that Auto opens agent panes in Chat on a touch
+      screen and in Terminal otherwise, while shell panes always open in Terminal.
+      (#5421)
+    - Setup guide and the Setup: N left checklist no longer count another paired computer as a
+      connected phone: devices now record whether they are a phone or computer at pairing time, with a
+      label fallback for existing records.
+      (#5449)
+    - A chat message sent right after an agent was started by typing its command into a shell pane
+      through the input API, or by a Claude sign-in, goes in at once instead of being refused for about a
+      minute as text typed in the terminal.
+      (#5529)
+    - Folding a workspace row that holds the selected pane under Agents under workspaces (or the
+      sidebar switch's Workspaces view) now keeps the selection highlight on the folded workspace
+      header instead of clearing its background.
+      (#5414)
+    - Non-agent shell panes in a workspace that also has agents are now listed beside those agents under
+      the foldable workspace row, so they remain directly reachable while Agents under workspaces or
+      the sidebar switch's Workspaces view is active.
+      (#5414)
+    - On app.ovis.sh and in the phone apps, the sidebar now checks the account's PCs this device has no
+      pairing for, as the desktop app does: a PC that answers shows as on even when the account has not
+      heard from it for 15 minutes, and each of those rows offers Check again.
+      (#5571)
+    - Sidebar filtering now matches non-agent shell rows by their shown title and tab name when the
+      workspace tree is shown (Agents under workspaces or the sidebar switch's Workspaces view),
+      keeps matched shell rows visible under foldable workspaces, and offers their titles as filter
+      suggestions while leaving shell-only workspaces and tree-off filtering unchanged.
+      (#5483)
+    - Non-SSH timeout, permission, authentication, DNS, and connection errors on an SSH PC are no longer
+      misclassified as SSH transport failures in the sidebar; they now show their actual error text.
+      (#5425)
+    - Account-only PCs now disappear from the PC list and connection map as soon as you sign out.
+      PCs paired by code stay connected to this device.
+      (#5718)
+    - A link in the Add PC dialog's SSH output keeps a trailing _ (or *, ~) that is part of the address, so the
+      clickable link no longer stops one character early.
+      (#5337 by @Robotcell)
+    - An SSH PC whose login Tailscale holds for an approval (Tailscale SSH in check mode) now says
+      "Approve this SSH login in Tailscale" with the link to approve it, and waits for you, instead of
+      "answered but did not finish connecting in time" and a retry countdown.
+      (#5724)
+    - A tab you open while the open tab is still closing stays open: the close's late answer no longer
+      switches you to the tab beside the closed one.
+      (#5687)
+    - Long messages stay above the composer when the dimmed bubble becomes the recorded message.
+      (#5532 by @ricardofelixb)
+    - Typing, pasting, submitting from the input line, or starting an IME composition after scrolling
+      up on an adopted, folded, or native-scrolled terminal now re-engages vertical cursor following
+      and returns the viewport to the cursor row while preserving manual horizontal pan. Mouse reports,
+      focus events, and automatic terminal replies leave the scrolled viewport untouched.
+      (#5484)
+    - In a phone browser, a clipboard read the browser refuses no longer covers the terminal with a banner
+      you must dismiss: a short note says to use the keyboard's own paste, or names the site's settings
+      when the browser blocks the clipboard for the page.
+      (#5655)
+    - A picture in the terminal is drawn at its own size on a HiDPI screen (a Retina Mac) instead of
+      twice as large, so each row of it is no longer covered by the next.
+      (#5562)
+    - On a phone, every swipe of a quick series scrolls the terminal's history again: a swipe begun while
+      the last one still glided only stopped the glide, so every other swipe did nothing.
+      (#5493)
+    - On a phone, dragging a terminal selection's handle to the right moves the selection instead of
+      pulling the workspace drawer open.
+      (#5653)
+    - On Android, scrolling a terminal no longer brings back a keyboard you put away with Back: a
+      swipe that starts while the text still glides, or a tap that stops it, only scrolls or stops.
+      (#5353)
+    - A tap or click in a terminal program that reads the mouse now lands on the cell under the finger on
+      phones and high-resolution screens: programs that ask for pixel positions (Textual apps) were
+      sent page pixels against a cell size told in screen pixels, so taps hit the top-left rows.
+      (#5351)
+    - A click in a program that turns on the mouse without SGR reporting (mode 1000 alone) now reaches
+      it on herdr-core within its first 94 columns and rows, the cells those reports can name as text;
+      it was dropped before leaving the browser.
+      (#5351)
+    - A swipe through a terminal's history on a slow phone is no longer dropped when new output arrives
+      just before it and the next scroll read starts late.
+      (#5380)
+    - Imported theme files now hold --status-working, --status-blocked and --status-done to
+      WCAG AA 4.5:1 text contrast (up from 3:1) and --status-idle to 3:1 across every row surface,
+      and built-in themes with low-contrast idle status dots (Tokyo Night, Black, Tokyo Night Day, One
+      Dark, Solarized, Kanagawa Lotus, Dracula and Nord) now use an idle color that meets 3:1 against
+      every row surface.
+      (#5412)
+    - Aligned subscription usage meters in the sidebar and Settings, and kept reset captions from
+      crowding limit names on narrow screens.
+      (#5460)
+    - Centered agent marks and sidebar status indicators, and aligned the Settings Markdown sample
+      heading with its prose.
+      (#5460)
+    - An agent that finished and was not opened yet stays in the Agents list with its check, instead of
+      being folded under the "+N resting" line with the agents that have nothing new; it folds once you
+      open it.
+      (#5280)
+    - Subscription usage now prefers a live Claude API reading over an older local status-line capture, lets explicit refreshes query the live endpoint, tracks supplemental status-line window timestamps separately from live reads, preserves fresh Kimi usage numbers when /me fails transiently for the same credential holder, preserves the last known account and reading across a temporarily locked macOS Keychain, and keeps ID-less Grok slots, workspace-only Codex credentials, and org/row-only OpenCode credentials place-keyed while honoring pre-upgrade hidden/removed exclusions.
+      (#5539)
+    - Connected PCs now exchange newer numeric usage observations and fresher individual windows for shared accounts via POST /api/usage/peer using opaque hashed high-entropy account keys (intersection only, respecting explicit bilateral Plan limits opt-in and window-PC isolation, with stable observation IDs and boot-aware eviction), keeping usage aligned across machines even across separate browsers, devices, or one-way connections.
+      (#5539)
+    - Subscription usage now updates live across same-PC and cross-PC browser tabs on storage events without caching server-borrowed peer readings in browser storage, merges fresher individual windows across clock skew, clears reset limits consistently in the composer (including across live reset boundaries) and Agents settings, ticks live in Settings → Usage, and formats recorded timestamps free of PC clock skew.
+      (#5539)
+    - Settings → Usage now carries the same state note as the sidebar's usage popover, such as an
+      expired sign-in or a locked keychain, where it showed an account's last numbers with no word of it.
+      (#5339)
+    - A limit whose reset time has passed since it was last read shows a dash and "Reset since last
+      read" instead of its old percentage. Long model names in a limit's label wrap instead of being
+      cut off, and hovering a reset shows its date and time.
+      (#5339)
+    - The plan meters now show the model-specific limits a provider reports: Codex's per-model limits
+      (such as GPT-5.3-Codex-Spark), Claude's limits for a single surface, and Antigravity's
+      per-model quotas whose window the CLI names (5-hour, daily, weekly or monthly), each with its
+      reset time.
+      (#5338)
+    - On Windows, the chat now reads an Agy or Codex session started from a PowerShell prompt in a
+      pane, where herdr-core names only the shell as the pane's foreground process.
+      (#5490 by @islee23520)
+    - On native Windows, Ctrl+Enter sends a message to a Claude Code pane at once, in terminal mode and
+      as a queued chat message's Send now: herdr's ctrl+enter key name reached Claude Code there as a
+      plain Enter, which only queued the message behind the running turn.
+      (#5499 by @bresleveloper)
+    - On native Windows, the mouse wheel scrolls a Claude Code pane's transcript in terminal mode, as it
+      does in herdr's own window.
+      (#5499 by @bresleveloper)
+    - On Windows, Ovis no longer keeps the WMI provider host (WmiPrvSE) busy while many panes are open:
+      it reads the process list directly from Windows and asks for each process's command line once,
+      instead of running a full WMI query every few seconds.
+      (#5565)
+    - Ovis on herdr-core retries a failed start at Windows sign-in, so a slow cold start can recover
+      without a manual ovis start.
+      (#5343 by @Feiyuyu0503)
+    - Your PCs in the phone app says Removed for a PC that removed this phone, as the drawer and the PC switch do, instead of Relay · On.
+      (#5635)
+    - A device that a PC removed now sees one removal screen, whether the PC ended its session or refused its next sign-in. The screen offers the way back that fits how the device got in: Ask again, which the PC approves, for a device that came in through its account, or a new QR code for a code pairing.
+      (#5719)
+    - The desktop shows Reconnecting instead of asking for a new pairing when a PC revokes a saved
+      pairing and the app is reopening it with the account key. The removal advice still shows when
+      the account key cannot open that PC, or once its account connection ends.
+      (#5722)
+    - Disconnecting an account device from a PC page now asks reachable account PCs to refresh even
+      when their sidebar rows are folded, just as Disconnect from My PCs does.
+      (#5725)
+    - A PC that was just added to the account now reads "Checking…" in My PCs, the sidebar, the PC
+      switch, Settings and the connection map until its first check, instead of a different word (or
+      none) on each. While no check of it is running, its row shows no spinner and offers Check again.
+      (#5726)
+    - Before its first check, an account PC in the sidebar or the PC switch now says what My PCs and
+      Settings say of it, in the browser and in the desktop app: "Seen recently" when the account heard
+      from it lately and "Off" when it did not, instead of "Unknown".
+      (#5726)
+    - When a PC refuses a saved pairing, its status says so instead of suggesting it could not be reached.
+      (#5729)
+    - In PCs & devices, the connection map and device list no longer jump when the account row loads.
+      (#5728)
+    Maintenance
+    - Update the DOMPurify that Mermaid's diagram sanitizer uses to 3.5.1, clearing the two advisories the audit reported for 3.4.17.
+      (#5498 by @koraysrn)
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/ovis-sh/ovis/releases/tag/v0.5.16
+ReleaseTime: 2026-12-09T07:23:45.0000000Z

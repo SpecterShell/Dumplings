@@ -1,0 +1,162 @@
+Version: 26.15.0
+Installer:
+- Architecture: x64
+  InstallerType: wix
+  InstallerUrl: https://nodejs.org/dist/v26.15.0/node-v26.15.0-x64.msi
+- Architecture: arm64
+  InstallerType: wix
+  InstallerUrl: https://nodejs.org/dist/v26.15.0/node-v26.15.0-arm64.msi
+- Architecture: x64
+  InstallerType: zip
+  NestedInstallerType: portable
+  InstallerUrl: https://nodejs.org/dist/v26.15.0/node-v26.15.0-win-x64.zip
+  NestedInstallerFiles:
+  - RelativeFilePath: node-v26.15.0-win-x64/node.exe
+    PortableCommandAlias: node
+- Architecture: arm64
+  InstallerType: zip
+  NestedInstallerType: portable
+  InstallerUrl: https://nodejs.org/dist/v26.15.0/node-v26.15.0-win-arm64.zip
+  NestedInstallerFiles:
+  - RelativeFilePath: node-v26.15.0-win-arm64/node.exe
+    PortableCommandAlias: node
+Locale:
+- Locale: en-US
+  Key: Documentations
+  Value:
+  - DocumentLabel: Learn
+    DocumentUrl: https://nodejs.org/learn/
+  - DocumentLabel: Documentation
+    DocumentUrl: https://nodejs.org/docs/v26.15.0/api/
+  - DocumentLabel: About
+    DocumentUrl: https://nodejs.org/about/
+- Locale: zh-CN
+  Key: Documentations
+  Value:
+  - DocumentLabel: 学习
+    DocumentUrl: https://nodejs.org/zh-cn/learn/
+  - DocumentLabel: 文档
+    DocumentUrl: https://nodejs.org/docs/v26.15.0/api/
+  - DocumentLabel: 关于
+    DocumentUrl: https://nodejs.org/zh-cn/about/
+- Locale: en-US
+  Key: LicenseUrl
+  Value: https://github.com/nodejs/node/blob/v26.15.0/LICENSE
+- Locale: en-US
+  Key: PublisherSupportUrl
+  Value: https://github.com/nodejs/node/blob/v26.15.0/.github/SUPPORT.md
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/nodejs/node/releases
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    This is a security release.
+    Notable Changes
+    - (CVE-2026-143941) http2: keep FileHandle alive during in-flight reads (Paolo Insogna) – High
+    - (CVE-2026-143942) tls: reset authorized when renegotiating (Tim Perry) – High
+    - (CVE-2026-143943) tls: handle bracketed IPv6 server identities (Paolo Insogna) – High
+    - (CVE-2026-143948) crypto: avoid prompts when parsing public PEM (Filip Skokan) – High
+    - (CVE-2026-143884) http2: detect termination after GOAWAY is sent (Antoine du Hamel) – Medium
+    - (CVE-2026-143936) http2: retain inbound DATA memory until consumed (Paolo Insogna) – Medium
+    - (CVE-2026-143937) tls: disable resumption for PSK servers with no session id context (Paolo Insogna) – Medium
+    - (CVE-2026-143938) tls: treat an explicit empty ca list as own trust store (Paolo Insogna) – Medium
+    - (CVE-2026-143940) tls: apply crl of a certificate-less context (Paolo Insogna) – Medium
+    - (CVE-2026-143946) fs: harden the one-round-trip read and write jobs (Mohamed Sayed) – Medium
+    - (CVE-2026-143947) tls: harden external sessions with SNI binding (Matteo Collina) – Medium
+    - (CVE-2026-143949) net: preserve blockList when transferring server to worker (Paolo Insogna) – Medium
+    - (CVE-2026-144275) http: redact credentials in unparsable proxy URLs (Paolo Insogna) – Medium
+    - (CVE-2026-144276) https: prevent per-request identity check reuse (Paolo Insogna) – Medium
+    - (CVE-2026-144277) tls: only resume authorized client sessions under verification (Paolo Insogna) – Medium
+    - (CVE-2026-144283) tls,http,http2: stop dispatching on destroyed sockets (Paolo Insogna) – Medium
+    - (CVE-2026-123873) permission: check heap snapshot destination (RafaelGSS) – Low
+    - src: make permissions multi-threaded (avivkeller)
+    - http: re-check pending data before flushing on reused sockets (Paolo Insogna)
+    - http2: send deferred RST_STREAM on stream destroy (Yuya Inoue)
+    - deps: update undici to 8.14.1 (Node.js GitHub Bot)
+    - deps: update llhttp to 9.5.0 (Node.js GitHub Bot)
+    - deps: update libffi to 3.8.2 (Node.js GitHub Bot)
+    - deps: update simdjson to 5.3.0 (Node.js GitHub Bot)
+    - deps: update nbytes to 0.1.5 (Node.js GitHub Bot)
+    - deps: update zstd to 1.6.0 (Node.js GitHub Bot)
+    - deps: update openssl to 3.5.10 (Node.js GitHub Bot)
+    Commits
+    - [ecbe124a4f] - (CVE-2026-143948) crypto: avoid prompts when parsing public PEM (Filip Skokan) nodejs-private/node-private#1075
+    - [108ecb82fd] - deps: update undici to 8.14.1 (Node.js GitHub Bot) #68014
+    - [e8b97e8d6e] - deps: update llhttp to 9.5.0 (Node.js GitHub Bot) #68035
+    - [c9acd7031f] - deps: update libffi to 3.8.2 (Node.js GitHub Bot) #67859
+    - [de8203c285] - deps: update zlib to 1.4-02826db (Node.js GitHub Bot) #67858
+    - [1e140a4032] - deps: update simdjson to 5.3.0 (Node.js GitHub Bot) #67860
+    - [9b9765afd0] - deps: update undici to 8.14.0 (Node.js GitHub Bot) #67862
+    - [ed16a6e0e7] - deps: update nbytes to 0.1.5 (Node.js GitHub Bot) #67688
+    - [6e213a6827] - deps: update zlib to 1.4-401d185 (Node.js GitHub Bot) #67689
+    - [29bf2e9f4e] - deps: update simdjson to 5.2.0 (Node.js GitHub Bot) #67690
+    - [8da9a84183] - deps: update undici to 8.13.1 (Node.js GitHub Bot) #67692
+    - [27c687efeb] - deps: update zlib to 1.4-ec453dc (Node.js GitHub Bot) #67475
+    - [55c13bd845] - deps: update libffi to 3.8.1 (Node.js GitHub Bot) #67476
+    - [e1a78e8654] - deps: update zstd to 1.6.0 (Node.js GitHub Bot) #67775
+    - [811decabb5] - deps: update archs files for openssl-3.5.10 (Node.js GitHub Bot) #67939
+    - [2cb0803476] - deps: upgrade openssl sources to openssl-3.5.10 (Node.js GitHub Bot) #67939
+    - [e37945795c] - (CVE-2026-143946) fs: harden the one-round-trip read and write jobs (Mohamed Sayed) #67112
+    - [1cd714c9c0] - (CVE-2026-144275) http: redact credentials in unparsable proxy URLs (Paolo Insogna) nodejs-private/node-private#1071
+    - [89b6f2981f] - http: re-check pending data before flushing on reused sockets (Paolo Insogna) #67606
+    - [8694dcb20e] - (CVE-2026-143936) http2: retain inbound DATA memory until consumed (Paolo Insogna) nodejs-private/node-private#1074
+    - [328008eed1] - (CVE-2026-143941) http2: keep FileHandle alive during in-flight reads (Paolo Insogna) nodejs-private/node-private#1067
+    - [51b6ec349c] - (CVE-2026-143884) http2: detect termination after GOAWAY is sent (Antoine du Hamel) nodejs-private/node-private#1073
+    - [60fd6d0614] - http2: send deferred RST_STREAM on stream destroy (Yuya Inoue) #67372
+    - [cf506bc5d5] - (CVE-2026-144276) https: prevent per-request identity check reuse (Paolo Insogna) nodejs-private/node-private#1058
+    - [676f7d6d7c] - (CVE-2026-143949) net: preserve blockList when transferring server to worker (Paolo Insogna) nodejs-private/node-private#1086
+    - [f816112767] - (CVE-2026-123873) permission: check heap snapshot destination (RafaelGSS) nodejs-private/node-private#969
+    - [ff7b8988fe] - src: make permissions multi-threaded (Aviv Keller) nodejs-private/node-private#1053
+    - [752f618160] - (CVE-2026-144277) tls: only resume authorized client sessions under verification (Paolo Insogna) nodejs-private/node-private#1055
+    - [58d08ce852] - (CVE-2026-143943) tls: handle bracketed IPv6 server identities (Paolo Insogna) nodejs-private/node-private#1062
+    - [24225f1fc8] - (CVE-2026-143942) tls: reset authorized when renegotiating (Tim Perry) nodejs-private/node-private#1033
+    - [ee87446a9e] - (CVE-2026-143940) tls: apply crl of a certificate-less context (Paolo Insogna) nodejs-private/node-private#1072
+    - [d21f4da2d8] - (CVE-2026-143938) tls: treat an explicit empty ca list as own trust store (Paolo Insogna) nodejs-private/node-private#1068
+    - [dd4c2def49] - (CVE-2026-143937) tls: disable resumption for PSK servers with no session id context (Paolo Insogna) nodejs-private/node-private#1070
+    - [ed44993f53] - (SEMVER-MINOR) (CVE-2026-143947) tls: harden external sessions with SNI binding (Matteo Collina) nodejs-private/node-private#951
+    - [0ddf7b0b15] - (CVE-2026-144283) tls,http,http2: stop dispatching on destroyed sockets (Paolo Insogna) nodejs-private/node-private#1089
+    - [066dbd95bb] - tools: pin remaining Cachix version on x86_64_darwin (Antoine du Hamel) #67743
+    - [8ddc836dbf] - tools: pin Cachix version on x86_64_darwin (Antoine du Hamel) #67738
+    - [91fbe48e3d] - tools: fix incorrect environment variable in coverage-windows (René) #67591
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/nodejs/node/releases/tag/v26.15.0
+ReleaseTime: 2026-12-07
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    8F3BAEBD4DAEA2030853E64A8539AA6596D81F0DE128F21D268FE7F0E82F8D0C:
+      Observation:
+        ObservedAt: 2026-12-09T13:02:08.7434613+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 4113CC520353B408827D9A28063CFE8D53BBCE47A35C88E24C752F99A0B2E578
+        Subject: CN=OpenJS Foundation, O=OpenJS Foundation, L=San Francisco, S=California, C=US
+        Issuer: CN=Microsoft ID Verified CS EOC CA 03, O=Microsoft Corporation, C=US
+      Baseline:
+        ObservedAt: 2026-12-09T13:02:08.7434613+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 4113CC520353B408827D9A28063CFE8D53BBCE47A35C88E24C752F99A0B2E578
+        Subject: CN=OpenJS Foundation, O=OpenJS Foundation, L=San Francisco, S=California, C=US
+        Issuer: CN=Microsoft ID Verified CS EOC CA 03, O=Microsoft Corporation, C=US
+    533577D75AFB1F99DADAC34F408E64C4E5351F43F0B96C09F6D3213EA993654E:
+      Observation:
+        ObservedAt: 2026-12-09T13:02:10.7332608+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 05B1F7DDF8895722C29663B4AA39133F7117474AC7E93AC75513AF4049758AEF
+        Subject: CN=OpenJS Foundation, O=OpenJS Foundation, L=San Francisco, S=California, C=US
+        Issuer: CN=Microsoft ID Verified CS EOC CA 03, O=Microsoft Corporation, C=US
+      Baseline:
+        ObservedAt: 2026-12-09T13:02:10.7332608+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 05B1F7DDF8895722C29663B4AA39133F7117474AC7E93AC75513AF4049758AEF
+        Subject: CN=OpenJS Foundation, O=OpenJS Foundation, L=San Francisco, S=California, C=US
+        Issuer: CN=Microsoft ID Verified CS EOC CA 03, O=Microsoft Corporation, C=US

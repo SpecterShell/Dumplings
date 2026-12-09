@@ -1,0 +1,68 @@
+Version: 0.1.6032
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6032/magpie-cli-windows-amd64.exe
+- Architecture: arm64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6032/magpie-cli-windows-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Improvements
+    - Reduced how often a list is requested from providers that repeatedly refuse to provide it.
+    Performance
+    Performance: an account its vendor keeps refusing is no longer asked every minute
+    magpie checks every minute for accounts whose model list it doesn't have yet. When the vendor refused one for good, for example a Gemini CLI sign-in Google no longer serves, magpie asked again every minute for as long as it ran, and wrote the same long error to its log each time. Now each failure in a row doubles the wait, up to 30 minutes, and the reason is logged only when it changes. Signing in again, starting magpie and the terminal still ask right away, and the count starts over once the list comes.
+
+    | One account its vendor keeps refusing, per day | Before               | After | Change |
+    | ---------------------------------------------- | -------------------- | ----- | ------ |
+    | Requests to the vendor                         | 1,440                | 52    | −96%   |
+    | Lines written to the log                       | 1,440 (about 841 KB) | 1     | −99.9% |
+
+    On the machine this was measured on, that one error was 78% of all the lines in magpie's log (2,360 of 3,031).
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Improvements
+    - 减少了向反复拒绝提供列表的提供商请求该列表的频率。
+    性能
+    性能：被服务商一直拒绝的账号，不再每分钟问一次
+    magpie 每分钟会检查还没拿到模型列表的账号。如果服务商一直拒绝某个账号，比如 Google 已不再支持的 Gemini CLI 登录，magpie 原来会在整个运行期间每分钟重问一次，每次都把同一段很长的错误写进日志。现在每连续失败一次，等待时间翻倍，最长 30 分钟；同一个原因只记一次日志。重新登录、启动 magpie 和终端里的请求仍会立即重试，拿到列表后计数清零。
+
+    | 一个被服务商一直拒绝的账号，每天 | 优化前                | 优化后 | 变化   |
+    | -------------------------------- | --------------------- | ------ | ------ |
+    | 发给服务商的请求                 | 1,440 次              | 52 次  | −96%   |
+    | 写入日志的行数                   | 1,440 行（约 841 KB） | 1 行   | −99.9% |
+
+    在实测的这台机器上，这一条错误占了 magpie 日志全部行数的 78%（3,031 行中的 2,360 行）。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/yetone/magpie/releases/tag/v0.1.6032
+ReleaseTime: 2026-12-09T12:50:50.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-09T13:01:13.8456768+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-09T13:01:13.8456768+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    3D1E851FD5140A44363D315A160089D00A4C204827F53CE56518C32222345023:
+      Observation:
+        ObservedAt: 2026-12-09T13:01:17.7566184+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-09T13:01:17.7566184+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
