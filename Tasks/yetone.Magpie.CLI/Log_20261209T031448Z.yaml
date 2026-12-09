@@ -1,0 +1,76 @@
+Version: 0.1.5993
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.5993/magpie-cli-windows-amd64.exe
+- Architecture: arm64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.5993/magpie-cli-windows-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Improvements
+    - Improved how redacted sent memos store text and positions, reducing memory usage.
+    Performance
+    Performance
+    When masking is on, magpie remembers which parts of each text it masked before, so a conversation keeps getting masked the same way and the vendor's cache keeps working. That memory stays loaded for as long as magpie runs and is saved to a file. It held a 32-byte hash for every text, plus a separate list for each text's masked parts, even though about nine texts in ten have nothing masked at all. Now each text has a 16-byte key and a 4-byte number. Every masked part sits in one shared list, at 24 bytes where it used to take 64. Masking works exactly as before. A file saved by an earlier version is read as it is, so nothing remembered is lost when you update.
+
+    | Measure                                                      | Before    | After      | Change     |
+    | ------------------------------------------------------------ | --------- | ---------- | ---------- |
+    | Held in memory, live-sized file (51,928 texts)               | 5.83 MB   | 1.89 MB    | −68%       |
+    | Held in memory at the most it keeps (262,144 texts)          | 41.8 MB   | 13.6 MB    | −67%       |
+    | Time to read the file at startup                             | 13–15 ms  | 2.0–2.2 ms | about −85% |
+    | Time to read it at the most it keeps                         | 98–112 ms | 17–25 ms   | about −80% |
+    | File size on disk                                            | 2.19 MB   | 1.36 MB    | −38%       |
+    | Memory allocated per save (every 5 s while requests come in) | 2.33 MB   | 1.45 MB    | −38%       |
+
+    These figures come from benchmarks on a Mac (Apple M5 Pro). The test file has the same shape as a real one: 51,928 texts, nine in ten with nothing masked. Each figure is from four runs. Saving takes no more CPU time than before: 4.29 ms now, 4.62 ms before (medians of eight alternating runs).
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    改进
+    - 改进了经过脱敏处理的已发送备忘录存储文本和位置的方式，从而降低了内存占用。
+    性能
+    性能
+    打码开启时，magpie 会记住每段文本以前在哪些位置打了码，这样同一段对话每次都按同样的方式打码，供应商的缓存也就一直能命中。这份记录在 magpie 运行期间一直留在内存里，也会存成文件。以前它给每段文本记一个 32 字节的哈希，再给每段文本的打码位置单独存一份列表，可是大约九成的文本根本没有打码的地方。现在每段文本只占一个 16 字节的键加一个 4 字节的编号，所有打码位置放在同一份列表里，每个位置占 24 字节，以前是 64 字节。打码结果和以前完全一样。旧版本存下的文件照样能读，升级后记下的内容不会丢。
+
+    | 指标                                      | 优化前    | 优化后     | 变化    |
+    | ----------------------------------------- | --------- | ---------- | ------- |
+    | 常驻内存（实际大小的文件，51,928 段文本） | 5.83 MB   | 1.89 MB    | −68%    |
+    | 常驻内存（记满时，262,144 段文本）        | 41.8 MB   | 13.6 MB    | −67%    |
+    | 启动时读文件的耗时                        | 13–15 ms  | 2.0–2.2 ms | 约 −85% |
+    | 记满时读文件的耗时                        | 98–112 ms | 17–25 ms   | 约 −80% |
+    | 磁盘上的文件大小                          | 2.19 MB   | 1.36 MB    | −38%    |
+    | 每次保存分配的内存（有请求时每 5 秒一次） | 2.33 MB   | 1.45 MB    | −38%    |
+
+    以上数据来自 Mac（Apple M5 Pro）上的基准测试。测试文件和真实文件的构成一样：51,928 段文本，其中九成没有打码的地方。每项跑 4 次。保存用的 CPU 时间没有增加：现在 4.29 ms，以前 4.62 ms（新旧交替各跑 8 次取中位数）。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/yetone/magpie/releases/tag/v0.1.5993
+ReleaseTime: 2026-12-09T03:07:01.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-09T03:14:55.9387748+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-09T03:14:55.9387748+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    3D1E851FD5140A44363D315A160089D00A4C204827F53CE56518C32222345023:
+      Observation:
+        ObservedAt: 2026-12-09T03:15:02.9829502+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-09T03:15:02.9829502+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
