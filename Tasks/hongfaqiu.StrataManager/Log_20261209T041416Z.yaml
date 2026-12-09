@@ -1,0 +1,40 @@
+Version: 0.2.61
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/hongfaqiu/strata-manager/releases/download/v0.2.61/Strata.Manager_0.2.61_x64-setup.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    - Qwen4 now gates on the shape engine, not the main engine (#273): the install check used to compare the main engine version, so when the main engine was new enough but the strata-q4-lite engine the model actually runs on was missing, the button looked usable and the model failed after install. It now checks the installed strata-q4-lite version (0.1.74 or newer). When it is missing or too old, the button is disabled with a readable reason that names the installed and required versions. Models that do not use a shape engine (CUDA, HIP, and so on) keep their previous logic.
+    - Monitoring now covers whole-machine power, plus new CPU and memory cards: the power card shows whole-machine power (GPU plus CPU), the CPU card shows CPU power, and there is a new memory card. Whole-machine power is reported only when both GPU and CPU power are available: when only GPU power is known, the card explicitly says whole-machine power is unavailable and why, and never passes GPU-only watts off as the whole machine or estimates CPU power. On Linux CPU power is read from the RAPL energy counters; when the kernel restricts them to root, or on Windows and macOS which have no unprivileged interface, CPU power is clearly marked unavailable, while CPU and memory usage keep working on every platform. The floating and taskbar monitors gain an optional whole-machine power metric that is not selected by default.
+    - Download and install the strata-q4-lite shape engine directly in Manager (#276): the engine Qwen4 needs used to be installable only from the upstream Strata app. Manager now fetches the package from the upstream signed feed, verifies the signed manifest and every file's SHA-256, and only then installs it into the user components folder at components/shapes/q4_lite/engine/.... It is ready for read-only resolution right after install, re-installing the same version is skipped, and a failure at any step leaves no partial folder. The package is per-GPU: matching is strict on platform, backend and chip, packages whose signed metadata names a minimum runtime also check the local Strata version and ask you to update when it is too old, and when no package can be safely matched to this GPU the panel points you to the upstream install instead of forcing a mismatched package.
+    - The full engine argument list keeps every argument on its own row (#260): each keystroke used to write the value back, which moved the argument to the end of the list, made the row you were editing jump, and could write a value into a neighbouring argument. Every argument now stays on its own row, and neither the value nor the focus crosses over while editing. The order between arguments can still change (that is how upstream merges them), but the same argument is always found by name, and neither how values are written nor the saved format changed, so values you edit by hand are not overwritten when upstream regenerates its arguments.
+    - The Mac engine stays pinned at 0.1.47.
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    - Qwen4 的下载门槛改为看 shape 引擎（#273）：之前判断 Qwen4 能不能装，比的是主引擎版本，结果主引擎够新、真正跑模型要的 strata-q4-lite 却没装时，按钮看着能点、装完跑不起来。现在改成看已安装的 strata-q4-lite 版本（需要 0.1.74 或更新）：没装或版本过低时，按钮禁用并写明原因，说明当前装的是哪个版本、需要哪个版本。非 shape 引擎的模型（CUDA、HIP 等）判断逻辑完全没变。
+    - 监控支持整机功率，并新增 CPU 与内存卡片：功耗卡现在能显示整机功率（GPU 加 CPU），CPU 卡也显示 CPU 功耗，另外新增了内存占用卡。整机功率必须同时拿到 GPU 和 CPU 的功耗才算数：只有 GPU 功耗时，功耗卡会明确写「整机功率不可用」并给出原因，绝不拿 GPU 的瓦数冒充整机，也不去估算 CPU 功耗。Linux 上 CPU 功耗读 RAPL 能量计数器，内核限制成仅 root 可读时、以及 Windows 和 macOS 上没有免提权接口时，都明确标为不可用，而 CPU 占用和内存占用在所有平台都照常显示。悬浮监控和任务栏监控新增可选的「整机功率」指标，默认不选中。
+    - 可以直接在 Manager 里下载并安装 strata-q4-lite 形状引擎（#276）：以前 Qwen4 要的这套引擎只能去上游 Strata 应用里装，现在 Manager 会从上游签名 feed 取包，先校验签名清单和每个文件的 SHA-256，通过后才装到用户组件目录的 components/shapes/q4_lite/engine/... 下；装完即被只读解析识别，同一版本重复装会跳过，任何一步失败都不留半截目录。这个引擎包是按显卡区分的：严格按平台、后端和芯片匹配，签名里写明最低运行时版本的包还会校验本机 Strata 版本（不够就提示先更新）；找不到能确定适合本机显卡的包时，面板会明确引导去上游安装，不会硬塞一个和本机显卡不匹配的包。
+    - 完整引擎参数列表按参数名固定行（#260）：以前每输入一个字符就写一次参数，参数会被挪到列表末尾，正在编辑的那一行跟着跳动，值也可能写进相邻的参数。现在每个参数始终占自己那一行，编辑时值和焦点都不会串到别的参数上。参数之间的排序仍可能变化（这是上游合并参数时的行为），但按参数名总能找到同一个参数；写入方式和持久化格式都没改，上游重新生成参数时手改的值不会被冲掉。
+    - Mac 引擎仍固定 0.1.47。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/hongfaqiu/strata-manager/releases/tag/v0.2.61
+ReleaseTime: 2026-12-09T04:12:26.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-09T04:14:18.9974995+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-09T04:14:18.9974995+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

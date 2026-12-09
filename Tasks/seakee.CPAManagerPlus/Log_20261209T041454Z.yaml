@@ -1,0 +1,113 @@
+Version: 1.14.12
+Installer:
+- Architecture: x64
+  InstallerType: zip
+  NestedInstallerType: portable
+  NestedInstallerFiles:
+  - RelativeFilePath: cpa-manager-plus_v1.14.12_windows_amd64/cpa-manager-plus.exe
+  InstallerUrl: https://github.com/cpamp-hq/cpamp/releases/download/v1.14.12/cpa-manager-plus_v1.14.12_windows_amd64.zip
+- Architecture: arm64
+  InstallerType: zip
+  NestedInstallerType: portable
+  NestedInstallerFiles:
+  - RelativeFilePath: cpa-manager-plus_v1.14.12_windows_arm64/cpa-manager-plus.exe
+  InstallerUrl: https://github.com/cpamp-hq/cpamp/releases/download/v1.14.12/cpa-manager-plus_v1.14.12_windows_arm64.zip
+Locale:
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/cpamp-hq/cpamp/releases/tag/v1.14.12
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/cpamp-hq/cpamp/releases/tag/v1.14.12
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Overview
+    v1.14.12 is a stable 1.x maintenance release focused on large-database usage stability, monitoring and archive cleanup performance, model-pricing reliability, accurate cross-provider attribution, management secret-key autofill protection, and refreshed brand assets. No v2 architecture changes are included.
+    Highlights
+    Performance & Large-Database Stability
+    - Faster 24h monitoring summaries & active-day counts (#1312): Move summary bucket aggregation and timezone-aware active-day counting directly into SQLite, significantly reducing query timeouts and memory spikes on large usage databases.
+    - Much faster archive cleanup batches (#1318): Drive archive deletion batches directly from the archive index with an upfront integrity check, eliminating repeated full-run scans and prolonged write locks when cleaning up million-row archives.
+    - Lower lock contention during pricing rebuilds (#1310): Rebuild pricing rollups in smaller batches from retained history when available and avoid idle write-lock contention, keeping the UI responsive during model-price syncs and archive cleanups.
+    - In-place price updates for unused models (#1320): Adding, removing, or editing pricing rules for models with no historical usage now updates in place without triggering a full rollup rebuild or being blocked after archive cleanup.
+    Usage Analytics & Maintenance Fixes
+    - Graceful degradation when pricing coverage is incomplete (#1311): When historical pricing coverage is incomplete while core call and token aggregates remain readable, Usage Analytics and Monitoring no longer fail with HTTP 500; core metrics remain available with a clear diagnostic banner and masked unreliable cost totals.
+    - Targeted hourly identity repair tool (#1319): Add an admin endpoint and offline maintenance command (repair-usage-hourly-identity, defaulting to dry-run preview) to inspect and atomically repair drifted historical hourly model attribution without a full database rebuild.
+    - Accurate cross-provider model attribution (#1303): Fix Top Model and Provider × Model attribution in Provider Overview so each provider shows only its own models even when one API key routes across multiple providers, and keep blank/unattributed providers distinct from a literal "Unknown" name.
+    - Post-migration partial archive verification & failure recovery (#1302): Databases that completed cache-accounting data migration now pass partial (cutoff) archive verification cleanly; archive stage errors preserve clear diagnostics and release maintenance locks instead of getting stuck.
+    Configuration Security & Visual Refresh
+    - Guard management secret key against browser autofill (#1278): Lock the remote-management secret key input by default in the visual config editor and suppress browser/password-manager autofill until you explicitly click Set / replace key, preventing silent overwrites when saving unrelated settings.
+    - Refreshed brand assets (#1308): Update 1.x logos, light/dark web brand assets, and browser favicons using the refined geometric brand kit.
+    - Release tooling maintenance (#1274, #1276): Fix legacy GHCR publishing authentication and recovery verification after the repository transfer. No runtime changes.
+    Upgrade Notes
+    - Upgrade normally from v1.14.11 and restart. No database migration, credential recreation, or configuration format conversion is required. Back up before upgrading.
+    - If a large historical database previously reported incomplete pricing coverage, check the new diagnostic banner in Usage Analytics after upgrading and use dry-run inspection before applying targeted hourly repair if needed (see the CPAMP 1.x docs).
+    - For multi-GB usage databases, run periodic archive cleanup and offline compaction, and avoid external scripts repeatedly pulling unbounded raw request history.
+    - The minimum CPA compatibility baseline for full Muse / Meta features remains v7.3.4+; specific upstream capabilities depend on your CPA version.
+    - This release continues on the 1.x stable channel and seakee/cpa-manager-plus image. v2 Beta remains on a separate release channel and will not migrate automatically.
+    Community Feedback & Reports
+    Thanks to the community members who reported real-world production issues and shared diagnostic clues that shaped these large-database fixes:
+    - @arkthinker — identified the repeated anti-join bottleneck during large archive cleanups in #1239.
+    - @HuiCheng (#647), @YiHui-Liu (#1081), @junxin367 (#1106), @shiyebushihua (#1121), @caoshuisi (#1127), @Janenesome (#1215), and @piqiuni (#1233) — reported large-database query, archive, pricing sync, and provider attribution issues.
+    Acknowledgements
+    - @lanslot4n93r — contributed browser autofill protection for the remote-management secret key (#1278).
+
+    Full Changelog: https://github.com/cpamp-hq/cpamp/compare/v1.14.11...v1.14.12
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/seakee/CPA-Manager-Plus/blob/HEAD/docs/release-notes/v1.14.12-en.md
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Overview
+    v1.14.12 是 1.x 稳定维护版本，重点解决大体积用量数据库在监控查询、历史归档清理、模型价格维护和用量归因中的高频稳定性与性能问题，同时加固远程管理密钥编辑体验并刷新全套品牌视觉素材。本版本不包含 v2 架构改造。
+    Highlights
+    性能与稳定性（大体积用量库）
+    - 24 小时监控摘要与活跃天数显著提速（#1312）：将监控摘要的分桶统计与按时区活跃天数计算直接下沉到数据库执行，明显降低大体积用量库查询超时与内存峰值。
+    - 历史归档分批清理提速（#1318）：改为直接按归档索引分批推进删除，并在清理开始前完成统一完整性检查，消除百万级历史记录清理时的反复全量扫描与长时间写锁。
+    - 模型价格同步减锁与保留历史兼容（#1310）：模型价格变更后的费用重算支持从已保留的历史汇总数据按小批次恢复，减少空闲期间的数据库写锁竞争，避免价格同步或归档清理时界面长时间卡顿。
+    - 未用模型价格原地更新（#1320）：新增、删除或调整从未产生过历史用量的模型价格时，直接原地完成版本更新，不再触发耗时全量重算，也解除归档清理后无法维护未使用模型价格的限制。
+    用量统计与维护修复
+    - 价格覆盖不完整时优雅降级（#1311）：当部分历史时间段费用覆盖不完整、但核心调用与 Token 统计正常可用时，用量分析与监控中心不再返回 HTTP 500；界面将保留核心统计并明确提示受影响范围，同时隐藏不可靠的费用汇总金额。
+    - 新增历史小时汇总定向修复工具（#1319）：提供管理员接口与离线维护命令（repair-usage-hourly-identity），默认以只读演练模式检查历史模型归属偏差，确认后再按受影响小时定向原子修复，无需全量重建数据库。
+    - 修复跨提供商模型归因偏差（#1303）：修正「提供商概览」中的 Top 模型与「提供商 × 模型」分布统计——即使同一 API Key 跨多个提供商路由，各提供商也只展示自身真实调用的模型；同时区分未归属的空白提供商与字面名称 "Unknown"。
+    - 修复缓存迁移后的部分归档校验与失败恢复（#1302）：完成缓存计费数据迁移的数据库现可正常通过按截止时间的部分归档校验；归档阶段遇错时保留清晰错误信息并自动释放维护锁，不再陷入无法恢复的卡死状态。
+    配置安全与界面刷新
+    - 防止浏览器自动填充覆盖远程管理密钥（#1278）：可视化配置编辑器中的远程管理密钥输入框默认保持锁定并抑制密码管理器自动填充，仅在明确点击「设置/替换密钥」后才允许修改，避免保存其他设置时密钥被静默覆盖。
+    - 品牌图标与视觉素材刷新（#1308）：统一更新 1.x 全套 Logo、Web 深浅色品牌素材与浏览器 Favicon，改善深色背景边缘清晰度与图标几何一致性。
+    - 发布流程维护（#1274、#1276）：修正仓库迁移后的 1.x GHCR 镜像认证与发布恢复校验逻辑，无运行时行为变化。
+    Upgrade Notes
+    - 从 v1.14.11 按原 1.x 更新方式升级并重启即可，无需迁移数据库、重建凭证或转换配置格式；建议升级前做好备份。
+    - 如历史大库曾遇到“定价覆盖不完整”提示，升级后可先在「用量分析」查看降级诊断范围，必要时按文档使用演练模式检查并按小时定向修复（详见 CPAMP 1.x 文档）。
+    - 对于多 GB 级历史用量库，建议定期执行归档清理并配合离线压缩，避免外部工具反复全量拉取原始调用明细导致宿主机内存压力过大。
+    - 完整 Muse / Meta 功能的 CPA 最低兼容基线保持 v7.3.4+；特定上游能力仍取决于所用 CPA 版本。
+    - 本版本继续使用 1.x 稳定发布通道及既有镜像 seakee/cpa-manager-plus。v2 Beta 保持独立发布通道，不会通过本次更新自动迁移。
+    社区问题反馈与优化线索
+    感谢以下社区成员提供真实生产场景诊断、问题报告与优化思路，推动了本版本多项大库稳定性修复：
+    - @arkthinker — 在 #1239 中指出大库归档分批删除的全量反连接性能瓶颈并提出优化思路。
+    - @HuiCheng（#647）、@YiHui-Liu（#1081）、@junxin367（#1106）、@shiyebushihua（#1121）、@caoshuisi（#1127）、@Janenesome（#1215）、@piqiuni（#1233） — 反馈大体积用量库查询、归档、定价同步与统计归因问题并提供复现线索。
+    Acknowledgements
+    - @lanslot4n93r — 贡献远程管理密钥防浏览器自动填充覆盖保护（#1278）。
+
+    Full Changelog: https://github.com/cpamp-hq/cpamp/compare/v1.14.11...v1.14.12
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/seakee/CPA-Manager-Plus/blob/HEAD/docs/release-notes/v1.14.12-zh.md
+ReleaseTime: 2026-12-09T04:12:50.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    ED1E23FB0B8871B8FE90D32AA21D527834A8D9B046F244D0DA609CB98A8A22C7:
+      Observation:
+        ObservedAt: 2026-12-09T04:14:56.7479816+00:00
+        Presence: Unknown
+        VerificationStatus: UnknownError
+        SignatureType: None
+      Baseline: 
+    0A30FF1559AD2394FC99767B5655373F4FA561CC50B136A83EFB500AA6471ED9:
+      Observation:
+        ObservedAt: 2026-12-09T04:14:57.9457291+00:00
+        Presence: Unknown
+        VerificationStatus: UnknownError
+        SignatureType: None
+      Baseline: 
