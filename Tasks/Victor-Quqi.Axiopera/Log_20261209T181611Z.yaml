@@ -1,0 +1,48 @@
+Version: 0.5.5
+Installer:
+- Architecture: x64
+  InstallerType: zip
+  NestedInstallerType: portable
+  InstallerUrl: https://github.com/Victor-Quqi/Axiopera/releases/download/v0.5.5/axiopera-v0.5.5-x86_64-pc-windows-msvc.zip
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Added
+    - Support CodeBuddy CLI (codebuddy) as a sub-agent and host, including read / work / full tiers, mid-turn send, one-shot approvals and withdrawals, background task tracking, axiopera models codebuddy, axiopera detach, and axiopera skill install codebuddy.
+    Improved
+    - In axiopera top, tasks whose latest turn failed while background work still runs now show failed (bg) in the list and failed with the full background status and error banner in the task view. axiopera status and inbox turn-end receipts also note when background work is still running.
+    - Antigravity CLI (AGY) read tasks return to a task-scoped custom read agent (read_file, search_web, Axiopera workspace listing/search/communication MCP, and personal MCP disabled), hiding write/shell/subagent tools and cutting per-turn input tokens. Existing 0.5.4 hook-based read sessions keep resuming under their original policy.
+    Fixed
+    - Declare axiopera in _meta.antigravity.eagerMcpServers on AGY ACP sessions so Axiopera MCP tools remain eagerly available on AGY 1.5.26+ (which defaults client MCP servers to lazy call_mcp_tool loading).
+    Other notes
+    - Upgrade AGY to 1.5.16 or later before Axiopera 0.6.0. That release will drop support for earlier AGY versions.
+    - For native Pi handoff with a custom profile, upgrade to Pi 1.7 or later before Axiopera 0.6.0. That release will remove the older detach command format that sets PI_CODING_AGENT_DIR.
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    新增 CodeBuddy CLI 支持，AGY read 档回归自定义只读 agent 并适配 AGY 1.5.26 MCP 即时加载，同时改进失败轮次仍有后台任务运行时的状态与收件提示。
+    新增
+    - 支持 CodeBuddy CLI（codebuddy）作为子 agent 和宿主，涵盖 read / work / full 权限档位、轮中追加消息、单次审批与撤回、后台任务跟踪、axiopera models codebuddy、axiopera detach 与 axiopera skill install codebuddy。
+    改进
+    - 当任务最新一轮已失败但后台任务仍在运行时，axiopera top 列表显示红色 failed (bg)，详情页顶行显示 failed 与完整后台状态，并在下方直接展示红色 error 行；axiopera status 和 inbox 的轮末回执也会提示后台任务仍在运行。
+    - Antigravity CLI（AGY）新建 read 任务切回任务专用只读 agent（仅开放 read_file、search_web 与 Axiopera 工作区列目录/搜索/通信 MCP，关闭个人 MCP 继承），不再向模型暴露写文件、shell 和子任务工具并降低单轮 token 消耗。0.5.4 创建的 hook 版只读任务冷续接时沿用原有策略。
+    修复
+    - 在 AGY ACP 会话中通过 _meta.antigravity.eagerMcpServers 声明即时加载 axiopera，适配 AGY 1.5.26 起默认将客户端 MCP 改为 call_mcp_tool 懒加载的变更。
+    其它说明
+    - 请在升级 Axiopera 0.6.0 前将 AGY 更新到 1.5.16 或更高版本。0.6.0 将停止支持更早的 AGY。
+    - 使用自定义配置目录接管 Pi 会话时，请在升级 Axiopera 0.6.0 前将 Pi 更新到 1.7 或更高版本。0.6.0 将移除通过 PI_CODING_AGENT_DIR 指定目录的旧版 detach 接管命令。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Victor-Quqi/Axiopera/releases/tag/v0.5.5
+ReleaseTime: 2026-12-09T17:52:41.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    ED1E23FB0B8871B8FE90D32AA21D527834A8D9B046F244D0DA609CB98A8A22C7:
+      Observation:
+        ObservedAt: 2026-12-09T18:16:13.8685751+00:00
+        Presence: Unknown
+        VerificationStatus: UnknownError
+        SignatureType: None
+      Baseline: 
