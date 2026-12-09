@@ -47,9 +47,9 @@ if ($TaskUpdate.NeedsMetadata) {
   }
 
   try {
-    # ReleaseNotesUrl (en-US)
+    # ReleaseNotesUrl (zh-CN)
     $TaskUpdate.CandidateState.Locale += [ordered]@{
-      Locale = 'en-US'
+      Locale = 'zh-CN'
       Key    = 'ReleaseNotesUrl'
       Value  = $ReleaseNotesUrl = 'https://github.com/code2rich/rigdepot/blob/HEAD/CHANGELOG.zh-CN.md'
     }
@@ -59,21 +59,21 @@ if ($TaskUpdate.NeedsMetadata) {
     $ReleaseNotesTitleNode = $Object2.SelectSingleNode("/h2[contains(text(), '$($TaskUpdate.CandidateState.Version)')]")
     if ($ReleaseNotesTitleNode) {
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and $Node.Name -ne 'h2'; $Node = $Node.NextSibling) { $Node }
-      # ReleaseNotes (en-US)
+      # ReleaseNotes (zh-CN)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
-        Locale = 'en-US'
+        Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
       }
 
-      # ReleaseNotesUrl (en-US)
+      # ReleaseNotesUrl (zh-CN)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
-        Locale = 'en-US'
+        Locale = 'zh-CN'
         Key    = 'ReleaseNotesUrl'
         Value  = $ReleaseNotesUrl + '#' + ($ReleaseNotesTitleNode.InnerText -replace '[^a-zA-Z0-9\-\s]+', '' -replace '\s+', '-').ToLower()
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) and ReleaseNotesUrl for version $($TaskUpdate.CandidateState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) and ReleaseNotesUrl for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_

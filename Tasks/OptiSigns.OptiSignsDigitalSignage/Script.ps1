@@ -1,7 +1,9 @@
 param($Context)
 
 # Installer
+# The electron-builder installer has been x64-only since 5.7.4
 $Context.CurrentState.Installer += [ordered]@{
+  Architecture = 'x64'
   InstallerUrl = Get-RedirectedUrl -Uri 'https://links.optisigns.com/win' | ConvertTo-UnescapedUri
 }
 

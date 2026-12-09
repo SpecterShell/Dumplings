@@ -25,7 +25,11 @@ if ($TaskUpdate.NeedsMetadata) {
   }
 
   try {
-    $Object2 = Invoke-WebRequest -Uri 'https://superwhisper.com/changelog?platform=windows' | ConvertFrom-Html
+    $Object2 = Use-PlaywrightPage -Stealth -Headless {
+      param($Page)
+      $null = Open-PlaywrightPage -Page $Page -Uri 'https://superwhisper.com/changelog?platform=windows'
+      Read-PlaywrightPageContent -Page $Page
+    } | ConvertFrom-Html
 
     $ReleaseNotesNode = $Object2.SelectSingleNode("//div[contains(@class, 'items-start') and contains(., '$($TaskUpdate.CandidateState.Version)')]")
     if ($ReleaseNotesNode) {

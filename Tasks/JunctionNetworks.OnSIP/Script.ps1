@@ -23,19 +23,24 @@ if ($TaskUpdate.NeedsMetadata) {
     }
 
     $ReleaseNotesUrl = "https://www.onsip.com/app/release-notes/version-$($TaskUpdate.CandidateState.Version)-desktop"
-    $Object4 = Invoke-WebRequest -Uri $ReleaseNotesUrl | ConvertFrom-Html
+    $Response = Invoke-WebRequest -Uri $ReleaseNotesUrl -SkipHttpErrorCheck
+    if ($Response.StatusCode -eq 200) {
+      $Object4 = $Response | ConvertFrom-Html
 
-    # ReleaseNotes (en-US)
-    $TaskUpdate.CandidateState.Locale += [ordered]@{
-      Locale = 'en-US'
-      Key    = 'ReleaseNotes'
-      Value  = $Object4.SelectSingleNode('//div[contains(@class, "post-body")]') | Get-TextContent | Format-Text
-    }
+      # ReleaseNotes (en-US)
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotes'
+        Value  = $Object4.SelectSingleNode('//div[contains(@class, "post-body")]') | Get-TextContent | Format-Text
+      }
 
-    # ReleaseNotesUrl
-    $TaskUpdate.CandidateState.Locale += [ordered]@{
-      Key   = 'ReleaseNotesUrl'
-      Value = $ReleaseNotesUrl
+      # ReleaseNotesUrl
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
+        Key   = 'ReleaseNotesUrl'
+        Value = $ReleaseNotesUrl
+      }
+    } else {
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version) (HTTP $($Response.StatusCode))"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_

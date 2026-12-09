@@ -20,14 +20,31 @@ if ($TaskUpdate.NeedsMetadata) {
     # ReleaseTime
     $TaskUpdate.CandidateState.ReleaseTime = $Object1.published_at.ToUniversalTime()
 
-    # Every bullet carries its Chinese and English text in one line, so the same notes
-    # serve both locales and the default zh-CN manifest keeps the only copy.
     if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
-      # ReleaseNotes (zh-CN)
-      $TaskUpdate.CandidateState.Locale += [ordered]@{
-        Locale = 'zh-CN'
-        Key    = 'ReleaseNotes'
-        Value  = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+      $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+      $EnglishTitleNode = $ReleaseNotesObject.SelectSingleNode('./h2[contains(text(), "English")]')
+      if ($EnglishTitleNode) {
+        # ReleaseNotes (zh-CN)
+        $ChineseNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node -and $Node -ne $EnglishTitleNode; $Node = $Node.NextSibling) { $Node }
+        $TaskUpdate.CandidateState.Locale += [ordered]@{
+          Locale = 'zh-CN'
+          Key    = 'ReleaseNotes'
+          Value  = $ChineseNodes | Get-TextContent | Format-Text
+        }
+        # ReleaseNotes (en-US)
+        $EnglishNodes = for ($Node = $EnglishTitleNode.NextSibling; $Node; $Node = $Node.NextSibling) { $Node }
+        $TaskUpdate.CandidateState.Locale += [ordered]@{
+          Locale = 'en-US'
+          Key    = 'ReleaseNotes'
+          Value  = $EnglishNodes | Get-TextContent | Format-Text
+        }
+      } else {
+        # ReleaseNotes (zh-CN)
+        $TaskUpdate.CandidateState.Locale += [ordered]@{
+          Locale = 'zh-CN'
+          Key    = 'ReleaseNotes'
+          Value  = $ReleaseNotesObject | Get-TextContent | Format-Text
+        }
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
@@ -36,6 +53,13 @@ if ($TaskUpdate.NeedsMetadata) {
     # ReleaseNotesUrl (zh-CN)
     $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
+      Key    = 'ReleaseNotesUrl'
+      Value  = $Object1.html_url
+    }
+
+    # ReleaseNotesUrl (en-US)
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
+      Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = $Object1.html_url
     }

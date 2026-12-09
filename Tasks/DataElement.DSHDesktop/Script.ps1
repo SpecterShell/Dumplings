@@ -18,7 +18,45 @@ if ($TaskUpdate.NeedsMetadata) {
     # ReleaseTime
     $TaskUpdate.CandidateState.ReleaseTime = $Object1.published_at.ToUniversalTime()
 
-    $null = Register-DumplingsTaskIce -Context $Context -GitHubRelease $Object1
+    if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
+      $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+      # The Chinese and English sections are separated by a horizontal rule
+      $Separator = $ReleaseNotesObject.SelectSingleNode('./hr')
+      if ($Separator) {
+        # ReleaseNotes (zh-CN)
+        $ChineseNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node -and $Node -ne $Separator; $Node = $Node.NextSibling) {
+          if ($Node.InnerText.Trim() -notmatch '^中文\s*\|\s*English$') { $Node }
+        }
+        $TaskUpdate.CandidateState.Locale += [ordered]@{
+          Locale = 'zh-CN'
+          Key    = 'ReleaseNotes'
+          Value  = $ChineseNodes | Get-TextContent | Format-Text
+        }
+        # ReleaseNotes (en-US)
+        $EnglishNodes = for ($Node = $Separator.NextSibling; $Node; $Node = $Node.NextSibling) { $Node }
+        $TaskUpdate.CandidateState.Locale += [ordered]@{
+          Locale = 'en-US'
+          Key    = 'ReleaseNotes'
+          Value  = $EnglishNodes | Get-TextContent | Format-Text
+        }
+      } else {
+        # ReleaseNotes (zh-CN)
+        $TaskUpdate.CandidateState.Locale += [ordered]@{
+          Locale = 'zh-CN'
+          Key    = 'ReleaseNotes'
+          Value  = $ReleaseNotesObject | Get-TextContent | Format-Text
+        }
+      }
+    } else {
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
+    }
+
+    # ReleaseNotesUrl (zh-CN)
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
+      Locale = 'zh-CN'
+      Key    = 'ReleaseNotesUrl'
+      Value  = $Object1.html_url
+    }
 
     # ReleaseNotesUrl (en-US)
     $TaskUpdate.CandidateState.Locale += [ordered]@{
