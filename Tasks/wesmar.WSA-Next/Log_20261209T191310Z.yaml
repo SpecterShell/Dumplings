@@ -1,0 +1,68 @@
+Version: 0.3.4
+Installer:
+- Architecture: x64
+  InstallerType: msi
+  InstallerUrl: https://github.com/wesmar/wsa-next/releases/download/latest/WSA-Next.msi
+  InstallerSha256: E4A5147EA41DAF1AEC36256FB4FD5A10AF7F76D36A68A2B6F60B6A8A93A4A5CA
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    - Keep Android running in the background now really does - discussion #117, reported by @wadeglu853-sys and @Pianism1108, who also sent an ETW trace of the shutdown: WSA still ended Android 10 minutes after the last window closed. WsaClient checks its own mode before it stops an idle VM, and only WSA Settings wrote that mode. WSA-Next now sets it too, together with the startup task, and turning the option off puts back the mode you had before. It takes effect at once, no restart needed, on x64 and ARM64. If you turned it on in 0.3.3, turn it on once more after the update.
+    - ARM64 apps with Go libraries start - discussion #117, thanks @wadeglu853-sys for the log: Go libraries read /proc/self/auxv, which under Google's ARM64 translator held the PC's x86 values. Read as ARM64 bits they say the CPU's ID registers may be read, the library tried, and the app closed right after it started (Netfly). Translated apps now get the ARM64 values there that getauxval already gave them.
+    - Fast camera turns in the key mapper - issue #137, reported by @rbmagalhaes2: a quick mouse turn in a shooter was lost when the look finger reached the edge of its area, so only slow turns worked. The rest of the motion now waits for the next touch and the camera follows at any speed.
+    - Hiding Android apps from Windows hides Android Settings and Android Files too - issue #138, reported by @mian196: they leave the Start menu with the other apps. WSA-Next's Android menu and the Apps panel still open them.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/wesmar/wsa-next/releases/tag/latest
+InstallerTracking:
+  SchemaVersion: 1
+  Artifacts:
+    auto:F2DD096E0E4C74E31B3246ABC6AB75F1DDE0DAB7EAAB7DAE63B6AE1563B94BD4:
+      RequestIdentity: 9E5858A6D12A09F05809974CA85DFA7F8E686692686784FA1A97257D20BCF13D
+      SourceIdentity: 30EE50609E0D68D2B8830196792D7212A6ECCB00CA3BA2A7960AE5AF0175B62C
+      VersionReaderIdentity: 062CFF72EB3C630DD5CDD2D028B6111BF538FBA80AFF4777B3AF068A5C83D863
+      ValidatorKind: Hash
+      ValidatorName: SHA256
+      AcceptedValues: []
+      Sha256: E4A5147EA41DAF1AEC36256FB4FD5A10AF7F76D36A68A2B6F60B6A8A93A4A5CA
+      Version: 0.3.4
+      RealVersion: ""
+ReleaseTime: 2026-12-09T18:45:37.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    3344870E0CB5DB2C339A855640D8D704CC0A420229AE63A11853E1561C249EDE:
+      Observation:
+        ObservedAt: 2026-12-09T19:13:09.4334832+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 628628C25399FACFFAFBE1D0F25DCC946F2327AEEDFACABC8A3DD24A22A66DA8
+        Subject: CN=Open Source Developer Marek Wesołowski, O=Open Source Developer, L=Warszawa, S=mazowieckie, C=PL
+        Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL
+      Baseline:
+        ObservedAt: 2026-12-09T19:13:09.4334832+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 628628C25399FACFFAFBE1D0F25DCC946F2327AEEDFACABC8A3DD24A22A66DA8
+        Subject: CN=Open Source Developer Marek Wesołowski, O=Open Source Developer, L=Warszawa, S=mazowieckie, C=PL
+        Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL
+    8C49D41142E8C00F2DB28EFD2964D8BEC87282323D80F54B3A1EE98E825825BB:
+      Observation:
+        ObservedAt: 2026-12-09T19:13:09.4334832+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 628628C25399FACFFAFBE1D0F25DCC946F2327AEEDFACABC8A3DD24A22A66DA8
+        Subject: CN=Open Source Developer Marek Wesołowski, O=Open Source Developer, L=Warszawa, S=mazowieckie, C=PL
+        Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL
+      Baseline:
+        ObservedAt: 2026-12-09T19:13:09.4334832+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 628628C25399FACFFAFBE1D0F25DCC946F2327AEEDFACABC8A3DD24A22A66DA8
+        Subject: CN=Open Source Developer Marek Wesołowski, O=Open Source Developer, L=Warszawa, S=mazowieckie, C=PL
+        Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL
