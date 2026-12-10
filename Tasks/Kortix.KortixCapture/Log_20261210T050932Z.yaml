@@ -1,0 +1,170 @@
+Version: 0.18.3
+Installer:
+- Architecture: x64
+  InstallerType: wix
+  InstallerUrl: https://github.com/kortix-ai/CompanyOS/releases/download/v0.18.3/KortixCapture-v0.18.3-x64.msi
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    New
+    - Connectors per agent. Settings → Connectors lists every connector the workspace added, with its accounts, tools, the agents that have access, and status. Add connector opens the app catalogue. On an agent's Connectors page, each account the agent runs as gets Read access, Full access or Customize. A connector's Rules tab stages changes until one Save. (#13953)
+    - An agent changes only its own config unless a person allows more. On an agent's Kortix page, "Configure other agents" is Block by default: an agent's change to config other agents share, such as kortix.yaml, the config folders or the default agent, answers 403 agent_boundary. "Call other agents" is Allow when a person is behind the session and Block for a trigger run. The subagents list in kortix.yaml is deprecated: kortix validate --fix deletes it, and the call rule decides which agents an agent may call. (#13953)
+    - My Kortix does the work itself. It works at its own computer and hands off only parallel work, long jobs, or work that needs access it lacks. Every agent runs on the same harness. My Kortix keeps its memory of you through the kortix CLI, and "remember …" saves a memory. (#14022, #14041, #14066, #14083, #14084, #14085)
+    - The terminal app links your computer. /computer in kortixt connects, pauses, keeps awake and sets access for this computer like the desktop app, with no app or Node needed. The chat input waits until one of your computers is live: connect it, resume it, or skip. A remote box or an SSH shell is never offered as your computer. (#14037, #14081, #14082)
+    - Session terminals reach your computer. With your computer linked, open, the clipboard commands and notifications in a session terminal act on your computer, and kortixd is a command there. (#14067)
+    - Doc and sheet artifacts open in editors. A doc opens as a page editor with tabs, find, a side chat and PDF export. An .xlsx, .csv or .tsv artifact opens as an editable spreadsheet. Both are behind the Artifact editors feature flag (Settings → Feature flags), off by default. (#14056, #14061)
+    - The desktop title-bar toolbar is on for everyone: the sidebar toggle with Back and Forward in the title bar. (#13996)
+    - iOS uses its own menus, alerts and page sheets for session actions, confirms and Settings, and a thread's work opens in one Activity timeline. (#14057)
+    - Set up Kortix with your coding agent. The homepage and the docs give one setup prompt for Claude Code or Codex. (#14010)
+    Improved
+    - Terminal app: ↑ and ↓ walk this session's earlier prompts. @ attaches files, local files and clipboard images go out with the prompt, and $EDITOR writes a prompt with a draft per session. /find jumps to text in the conversation, /queue lists waiting prompts to send, edit or delete, and Ctrl+Z goes to the shell. The open session's subagents show as a list under the prompt. You can switch a session's agent in place. Shell calls show as rows. The theme follows the terminal's light or dark background. A dropped connection says reconnecting. In Herdr, a Kortix tab shows in the agents list with Working, Needs you or Done. (#13924, #14012, #14025, #14034, #14039, #14040, #14068, #14072, #14073, #14074, #14075)
+    - The agent's question reads as a full step in the chat, on web and mobile. When you scroll up and the agent waits on you, the scroll-to-bottom button says so. (#13997, #14050)
+    - Schedule cards show the week, and connect cards show the app. (#14054)
+    - Artifacts show their kind (doc, sheet, slides, page, PDF) in chat links, the Outputs card and headers. (#14060)
+    - Goals, Apps and Artifacts share one page header. Pricing columns line up row by row, the sidebar shows a count only on Review, and task checkboxes fit the text. (#14058, #14062)
+    - A disconnected Claude plan gets its own model picker tab with Connect Claude. (#14018)
+    - When an agent's config change waits for a person, the agent and kortix cr show say why. (#14033)
+    - kortix config status and kortix config push work in a git clone. A CLI on the dev channel updates itself. (#13989, #14013)
+    - Slack agent pickers page through large agent lists within Slack's message limits. (#14007)
+    - Story links unfurl with a still from the story and its first lines. (#14006, #14027)
+    - The sign-in page has its blue dither band again. (#14051)
+    - Each session start and prompt records where its time goes, so we can make sessions start sooner. (#14009, #14021)
+    Fixed
+    - A prompt to a stopped session reaches it: it goes to the session's inbox and wakes it. Before, the composer cleared and nothing was sent. (#14028)
+    - A session on Claude keeps running on Claude when your own Claude account hits its plan limit and the workspace shares another Claude account. (#14004)
+    - A refused database connection answers a retryable 503 database_unavailable, and a pooler sign-in timeout is retried once. (#14055, #14063)
+    - A URL field that holds no absolute URL answers 400, not 500. (#14086)
+    - A paused browser is resumed before it is handed out, and a hand-off that lapsed is offered again. (#14011)
+    - A push whose pack needs a base the mirror lacks is checked, also when large files come first. (#14005)
+    - Mobile: session approvals show without loading the transcript, and sheets opened from Settings keep their bottom bar on screen. (#14001, #14076)
+    - Terminal app: a boot correction no longer leaves a second app handling every key, and an opened row no longer paints over the working line. (#14038, #14043)
+    - A terminal that connects fresh shows its last lines after one large burst of output, not a blank screen. (#14089)
+    - A stale rollout notice clears by itself, and Deploy Prod raises and lowers its notice again. (#14036, #14078)
+    - /changelog lists a release as soon as it is published. (#14032)
+    - @kortix/ui exports match its docs for blank-workbook and file-viewer. (#14065)
+    - The subprocessor list no longer names Daytona, which Kortix stopped using in v0.18.2. (#14088)
+    What's Changed
+    - chore(env): mirror the prod gateway edge key into .env.prod (KRTX-2775) by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/13995
+    - feat(desktop): the desktop title-bar toolbar is on for everyone; the desktop_toolbar flag graduates by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/13996
+    - fix(cli): kortix config status works in a git clone, push delivers commits made by hand, and API text prints terminal-safe by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/13989
+    - fix(release): v0.18.2 suite passes on an SSL-only staging DB; CLI config writes have no check-then-use race by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/13999
+    - chore(env): mirror the staging gateway edge key into .env.staging (KRTX-2775) by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14002
+    - feat(eu-boundary): EU workspaces search the web on Staan, not in the US by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14003
+    - fix(gateway): try shared Claude accounts when the own one hits its limit by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14004
+    - feat(session): the agent's question reads as a full step in the chat, on web and mobile by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/13997
+    - feat(web): a 4:5 film for each story, for X and LinkedIn by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14006
+    - feat(git-proxy): git fetches a thin pack's missing bases for the push check; the pack walk is gone (Config Volume Plan P4.8b) by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14005
+    - chore(infra): the ecs-api image example names Docker Hub, not GHCR by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14008
+    - feat(web): homepage and docs offer setup with your coding agent by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14010
+    - feat(tui): Kortix TUI tabs show in Herdr's agents list with live status by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14012
+    - fix(mobile): show session approvals without history (KRTX-5512) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14001
+    - feat(tui,sessions): switch a session's agent in place, pickers before a session, subagents list, no boot screen by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/13924
+    - fix(cli): the dev channel updates itself by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14013
+    - fix(browser): a paused restricted browser is resumed before it is handed out; a lapsed hand-off is offered again by @kubet in https://github.com/kortix-ai/CompanyOS/pull/14011
+    - fix(slack): keep agent pickers within message limits (KRTX-5513) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14007
+    - fix(release): v0.18.2 packages lanes pass; kortix-ui skill names the artifact download exports by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14014
+    - feat(speed): every prompt and boot records where its time goes by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14009
+    - fix(config-export): turning config_volume on exports at once, the first export starts after the newest import, and turning it off first waits for git (Config Volume Plan P7.5) by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14016
+    - feat(drives): the project folder, workspace memory and App sources live on the Drive behind config_volume (Config Volume Plan P6) by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/13625
+    - docs(learnings): TLS for every database client before SSL enforcement; list every failing test first by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14020
+    - feat(mobile): Versions in Workspace settings: the config's versions, restore, revert, and the changes waiting for a person (Config Volume Plan P5.2) by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14019
+    - fix(speed): a CLI or trigger first prompt records its wait for the box by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14021
+    - fix(ui): give a disconnected Claude plan its own picker tab with Connect Claude (KRTX-5514) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14018
+    - ci: cache the pnpm store, ESLint results, Electron downloads and the API image's layers by @kubet in https://github.com/kortix-ai/CompanyOS/pull/14017
+    - chore(release): staging VERSION → 0.18.3 [skip ci] by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/14023
+    - chore(release): VERSION → 0.18.3 [skip ci] by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/14024
+    - feat(tui): local files and clipboard images go out with the prompt by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14025
+    - feat(web): story links unfurl with a still from the story and its first lines by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14027
+    - fix(apps): deploy an App from Drive source without a git clone by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14026
+    - fix(sdk): a prompt to a stopped session reaches the inbox and wakes it by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14028
+    - fix(config): a config volume keeps every version by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14029
+    - fix(ci): the desktop installers job gets 45 min to pull its artifacts, so a release keeps its update files by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14030
+    - docs(learnings): a volume whose history is a product promise keeps every version by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14031
+    - fix(release): /changelog shows a new release at once; prod and staging env files drop Daytona by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14032
+    - fix(config): a held config change says why it waits by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14033
+    - fix(ci): release jobs that move build artifacts run on GitHub-hosted runners by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14035
+    - feat(pi): one cloud-first harness for every agent; My Kortix does the work by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14022
+    - fix(tui): recall the last prompt with up arrow (KRTX-5517) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14034
+    - fix(maintenance): expire a stale CI rollout notice at read time (KRTX-5518) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14036
+    - fix(tui): a boot correction no longer leaves a second app handling every key by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14038
+    - fix: ship the kortix-my-kortix skill to sandboxes by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14041
+    - feat(tui): shell calls open and close as rows in the transcript (KRTX-5519) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14040
+    - fix(tui): an opened row no longer paints over the transcript's working line (KRTX-5521) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14043
+    - test(tui): pin the agent peek view's prompt input under a thread taller than the view (KRTX-5523) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14045
+    - fix(tests): repair lane contracts after 6fa6d9c (KRTX-5504) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14044
+    - feat(billing): start a new account's first workspace on a card-backed 7-day trial (KRTX-5516) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14042
+    - refactor(api): reuse file and Slack decision paths (KRTX-5453) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14046
+    - feat(signup): open the trial Checkout while the first workspace provisions (KRTX-5522) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14047
+    - refactor(billing): unify sweep outcomes (KRTX-5528) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14048
+    - feat(web): bring the blue dither band back to the sign-in page by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14051
+    - feat(session): the scroll-to-bottom button shows when the agent waits on you by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14050
+    - feat(ui): schedule cards show the week, connect cards show the app by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14054
+    - fix(db): retry pooler authentication timeouts (KRTX-5531) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14055
+    - feat(mobile): native iOS menus, alerts and settings sheet, with an activity timeline by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14057
+    - fix(ui): even pricing columns, one sidebar count, smaller task checkboxes by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14058
+    - feat(web): doc artifacts open as a page editor by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14056
+    - feat(web): artifacts show their kind in chat, Outputs and headers by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14060
+    - fix(ui): one page header for Goals, Apps and Artifacts; one 26px icon button size by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14062
+    - fix(api): refused database connections answer a retryable 503 (KRTX-5538) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14063
+    - feat(web): sheet artifacts open as an editable spreadsheet, behind artifact_feature_flag by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14061
+    - fix(ui): synchronize exports and skill references (KRTX-5541) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14065
+    - feat(computer): kortixt manages this computer's connection like the desktop app, with no app or Node needed by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14037
+    - feat(tui): OpenCode's prompt history, paste token, @ files, notifications and deny-with-note in kortixt by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14039
+    - chore: remove the last Freehand and My Kortix routing leftovers by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14066
+    - fix(computer): session terminals keep the computer-link shims on PATH, kortixd is a command, and kortixt leaves linked ports to the link by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14067
+    - feat(tui): write the prompt in $EDITOR, a draft per session, and Ctrl+Z to the shell by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14068
+    - fix(build): the CLI image stages copy the computer agent the CLI now carries by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14069
+    - fix(build): dev deploys build the CLI again (copy packages/agent-tunnel) by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14070
+    - test(build): a CLI workspace dependency missing from a CLI image stage fails a unit test by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14071
+    - feat(tui): say reconnecting when a session's live connection drops by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14072
+    - feat(tui): /queue lists the waiting prompts: send one now, edit it, or delete it by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14073
+    - feat(tui): /find jumps to text in the conversation, newest match first by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14074
+    - feat(tui): the theme follows the terminal's light or dark background by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14075
+    - fix(mobile): sheets opened from Settings keep their bottom bar on screen by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14076
+    - docs(learnings): change CI callers in the PR that gates their endpoint by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14077
+    - fix(deploy): Deploy Prod raises and lowers its rollout notice again by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14078
+    - docs(learnings): CI writes deploy-time state with its own environment credential by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14079
+    - fix(tui): the connect-this-computer offer does not show on a PTXP box or over SSH by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14081
+    - fix(config-volume): turning config_volume on imports git first, so no git change is lost by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14080
+    - feat(tui): the chat input waits until one of your computers is live: connect, resume, or skip by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14082
+    - feat(my-kortix): remember people through the kortix CLI; remove the kortix_memory tool by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14083
+    - feat(iam): per-agent connector accounts, and per-agent rules for what an agent may configure and call by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/13953
+    - fix(my-kortix): "remember …" saves a memory instead of refusing by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14084
+    - fix(my-kortix): the memory rule names the list command and the save JSON by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14085
+    - fix(api): a malformed sign-in return page answers 400, not 500 by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14086
+    - docs(learnings): count API 5xx for the minute of a Supabase connection setting change by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14087
+    - fix(release): dev passes the release checks again; Staan stays out of prod by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14088
+    - fix(kortixd): a fresh terminal client replays the last lines after one large read by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14089
+    - Promote dev f05302b6a4 to staging by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/14090
+    - docs(compliance): log the CASA submission at TAC Security by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14091
+    - Promote dev df1c70a788 to staging by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/14092
+    - ci(release): image checks retry a Docker Hub 429 (stage-fix of #14093) by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14094
+    - fix(cli,tui,docs): CodeQL temp-file fixes and local docs fonts (stage-fix of #14098, #14097) by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14099
+    - stage-fix: protobufjs 7.6.6 and two DB tests that raced the clock (#14100) by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14101
+    - Release v0.18.3 — Connectors per agent, My Kortix does the work, and the terminal app links your computer by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/14096
+    Full Changelog: https://github.com/kortix-ai/CompanyOS/compare/v0.18.2...v0.18.3
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/kortix-ai/CompanyOS/releases/tag/v0.18.3
+ReleaseTime: 2026-12-10T04:15:28.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    8F3BAEBD4DAEA2030853E64A8539AA6596D81F0DE128F21D268FE7F0E82F8D0C:
+      Observation:
+        ObservedAt: 2026-12-10T05:09:35.8837979+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 22CD6127FA2E840F0BBBFA23ECA160C7A890EC43A49238BDB15401D7103DDB16
+        Subject: CN=Kortix AI Corp, O=Kortix AI Corp, L=Austin, S=Texas, C=US
+        Issuer: CN=Microsoft ID Verified CS AOC CA 04, O=Microsoft Corporation, C=US
+      Baseline:
+        ObservedAt: 2026-12-10T05:09:35.8837979+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 22CD6127FA2E840F0BBBFA23ECA160C7A890EC43A49238BDB15401D7103DDB16
+        Subject: CN=Kortix AI Corp, O=Kortix AI Corp, L=Austin, S=Texas, C=US
+        Issuer: CN=Microsoft ID Verified CS AOC CA 04, O=Microsoft Corporation, C=US

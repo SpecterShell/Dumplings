@@ -1,0 +1,133 @@
+StateFormat: 2
+State:
+  Version: 0.2.6
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/s1dashu/quiet-md/releases/download/v0.2.6/quiet-md-0.2.6-windows-x64-setup.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      这个版本带来文件夹表格视图、属性第二期（标签、别名、日期选择器）、Markdown 里的 HTML 块和 .mdx 文件、表格行列直接拖动、视频和图片的改进、Mermaid 放大查看、JSON 格式化和默认页宽，修好了一批大家反馈的问题，手机端也顺手了不少。
+      - 文件夹表格：文件夹页「显示 › 视图」里新增「表格」：每篇文档一行，每个属性一列，可以直接改、筛选、排序、分组；新建一行就是新建一篇文档；改列名或删除属性前会提示要改几篇，可以整批撤销。
+      - 属性：
+        - 标签和别名：属性里的 tags 和正文里的 #标签都会被索引，搜索 tag:读书 或 #读书 找出带这个标签的页面（包括嵌套标签）；页面可以用别名搜到，@ 提及和 [[别名]] 也认别名；点属性面板里的标签就搜这个标签；正文里的 #标签也能点；搜索面板列出常用标签并能自动补全；
+        - 日期和日期时间属性有日期选择器，可以选「今天」或清除，选日期时保留原来的时间；数据表的日期、提醒和倒计时也统一换成这个新日历；
+        - front matter 更稳：空列表、Obsidian 的写法、带注释的值、同步合并和导出 Markdown 都不会再写乱；
+        - 命令行 quiet props 能读写属性（设值、改类型、增删列表项、改名、删除）。
+      - Markdown：
+        - Markdown 里的 HTML 块（<div align="center">、<details>、注释等）原样保留，普通 .md 文件里的 HTML 不会再被改写；行内的 <kbd>、<sub> 等不再被转义；
+        - 支持 .mdx 文件：文件夹里显示，可以打开、导入、拖入，JSX 组件和 import/export 行原样保留（#612）；
+        - Markdown 表格的合并单元格重新打开后保留（#615）。
+      - 表格：
+        - 行和列可以直接拖动：鼠标移到行或列的边条上出现拖动把手，按住就能拖，正文表格和 Markdown 表格都可以；
+        - 单元格工具栏新增「转为公式」，把选中单元格的文字变成行内公式；
+        - 单元格里插入分割线后会补一个空行，方便接着写（#602）。
+      - 图片和视频：
+        - 视频直接显示第一帧和播放按钮，写明点击做什么；不再有 100 MB 的限制；
+        - 图片可以并排放在一行；可以设新插入图片的默认宽度；
+        - 从公众号、知乎等懒加载的网页复制图文，图片不再坏掉（#607）。
+      - 评论：
+        - 评论卡片重新设计：评论栏和页面同一底色、不再有灰底和分隔线，卡片阴影更收敛；正文里评论过的文字照飞书画下划线；
+        - 点卡片时卡片留在原地展开，不再跳动；卡片里的文字可以拖选、双击选词、三击选段；
+        - 评论卡片有自己的菜单（右键或 ··· ）：回复、编辑、复制链接、解决并隐藏、删除评论；正文右键菜单也能删除评论；删除后可以撤销；空的新评论离开输入框就消失。
+      - 其他新功能：
+        - Mermaid 图可以放大查看：滚轮或快捷键缩放、拖动平移、下载（#614）；
+        - 代码块菜单里新增「格式化 JSON」「压缩 JSON」（#590，感谢 @wnqnxbb）；
+        - 设置 › 外观 › 默认页宽：标准、较宽、全宽，没单独设过页宽的文档都跟着它（#585）；
+        - 设置 › 通用 › 版本历史可以关掉本机历史版本，也能清除已保存的（#611）；
+        - 设置 › 外观 › 文档信息（标题下那一行）默认关闭，打开后默认只显示修改时间，样式照飞书。
+      - 本机版本历史换了新的存法（默认打开）：
+        - 第一次打开文件夹时，旧的版本历史在后台导入，不影响使用；旧的 .quiet/history 只读保留，不会删除，用旧版本打开时它自己的历史还在；
+        - 改了文件名、在 Markdown 和 Quiet 文档之间转换后，之前的版本照样在；
+        - Agent 一轮的改动和其他设备同步来的改动也会记进历史；
+        - 历史占用有上限：默认取 200 MB 和文件夹大小的一半中较大的那个，超出时按「保留份数」清理旧版本。
+      - 同步：两边在线时改了同一处，以后写的为准，不再弹冲突提示，另一版留在版本历史里；只有离线较久、两边各改了不少时才提示冲突，提示文案也更简单。
+      - 修复：
+        - 全选后粘贴会替换选中的内容，不再接在后面（#632）；
+        - 从有防盗链的网站复制的图片能正常粘进来（#626）；
+        - 首行缩进的段落按回车后，下一段也缩进（#625）；
+        - 粘贴普通文字不再误判成代码块（#619）；
+        - 侧栏点文件夹名只打开文件夹页，不再顺带展开或收起，展开收起用左边的箭头（#623）；
+        - 霞鹜文楷、小赖、朱雀仿宋这些没有粗体字重的字体，加粗现在看得出来；
+        - 画板：Windows 上抓手工具显示手形光标，橡皮擦显示一个和擦除范围一样大的圆圈；
+        - 设置里可点的行，悬停底色不再超出卡片圆角；顶栏评论按钮带数字时不再挤。
+      - 手机端：Android 登录时会弹出键盘（#620）；设置行不再挤在一起、/ 菜单不再被键盘挡住、去掉只在电脑上有用的菜单项、搜索结果不再显示 1970 年（#624）；设置移到侧滑栏底部，验证码输入框弹出数字键盘；侧滑栏宽度照系统规范，右边留出一截页面；设置里的输入框、下拉和分段选项排到文字下面；长按桌面图标可以直接「新建文档」；长按带波浪线的词弹出拼写建议，版本历史在手机上说「这台设备」。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      This version brings a table view for folders, the second round of properties (tags, aliases, a date picker), HTML blocks in Markdown and .mdx files, table rows and columns you drag directly, better videos and pictures, zoomable Mermaid diagrams, JSON formatting and a default page width, along with a batch of fixes for what people reported and a smoother phone app.
+      - Folder tables: a folder page's View menu has a new Table view: one row per page, one column per property, edited in place, filtered, sorted and grouped; a new row is a new page; renaming a column or removing a property says first how many pages change, and the whole batch can be undone.
+      - Properties:
+        - tags and aliases: tags in properties and #tags in the text are indexed; search tag:reading or #reading for the pages with that tag, nested tags included; a page is found by its aliases, and @ mentions and [[alias]] links know them too; click a tag in the properties panel, or a #tag in the text, to search for it; the search panel lists your tags and completes them;
+        - date and date-time properties get a date picker, with Today and Clear, keeping a date-time's time; data table dates, reminders and countdowns use the same new calendar;
+        - front matter holds up better: empty lists, Obsidian's forms, values with comments, sync merges and Markdown export no longer come out wrong;
+        - quiet props on the command line reads and writes properties (set, change type, add or remove list items, rename, unset).
+      - Markdown:
+        - HTML blocks (<div align="center">, <details>, comments…) come back exactly as written, and a plain .md file's HTML is no longer rewritten; inline <kbd>, <sub> and the like are no longer escaped;
+        - .mdx files are supported: listed in folders, opened, imported and dragged in, with JSX components and import/export lines kept as they are (#612);
+        - merged cells in a Markdown table stay merged when the file opens again (#615).
+      - Tables:
+        - drag rows and columns directly: hover a row or column bar for a grip and drag it, in document and Markdown tables alike;
+        - the cell toolbar can turn the selected cells' words into inline equations;
+        - a divider put in a cell gets an empty line after it to keep writing (#602).
+      - Pictures and videos:
+        - a video shows its first frame and a play button and says what a click does; no more 100 MB limit;
+        - pictures can sit side by side on one line, and new pictures can get a default width;
+        - pictures copied from lazy-loading pages (WeChat articles, Zhihu…) come in whole (#607).
+      - Comments:
+        - comment cards redesigned: the comments column sits on the page's own background with no grey or dividing line, cards have a lighter shadow, and commented words are underlined the way Feishu does it;
+        - a clicked card opens where it stands instead of jumping; a card's words can be selected by dragging, a double click or a triple click;
+        - each comment card has its own menu (right-click or ···): Reply, Edit, Copy link, Resolve and hide, Delete; the page's right-click menu can delete a comment too; a delete can be undone; an empty new comment goes away once you leave its box.
+      - Also new:
+        - Mermaid diagrams open larger: zoom with the wheel or shortcuts, drag to pan, download (#614);
+        - format or compact JSON from a code block's menu (#590, thanks @wnqnxbb);
+        - Settings › Appearance has a default page width (standard, wider, full) for every note that hasn't picked its own (#585);
+        - Settings › General › Version history can turn off the versions kept on this computer, and clear those already kept (#611);
+        - Settings › Appearance › Document information (the line under the title) is off by default, and once on shows only when the note was last changed, styled after Feishu.
+      - Local version history, stored a new way (on by default):
+        - the first time a folder opens, its old version history is brought in in the background without getting in your way; the old .quiet/history stays, read-only and never deleted, so an older Quiet still finds its own history there;
+        - versions follow a file when it's renamed or converted between Markdown and a Quiet document;
+        - an agent's round of changes and changes synced from other devices are recorded too;
+        - history has a size limit: by default the larger of 200 MB and half the folder's size, with older versions cleared by the number of versions to keep.
+      - Sync: when both sides change the same place while online, the later change wins with no conflict bar, and the other version stays in version history; only long offline rounds where both sides changed a fair amount raise a conflict, and its wording is simpler.
+      - Fixes:
+        - pasting over a full selection replaces it instead of adding after it (#632);
+        - pictures copied from sites with hotlink protection paste in properly (#626);
+        - Enter in a paragraph with a first-line indent starts the next one indented (#625);
+        - pasted plain text is no longer taken for a code block (#619);
+        - clicking a folder's name in the sidebar opens its page without folding or unfolding it; the chevron does that (#623);
+        - bold shows in fonts with no bold weight, such as LXGW WenKai, Xiaolai and Zhuque Fangsong;
+        - board: the hand tool shows a hand pointer on Windows too, and the eraser a ring the size of what it erases;
+        - a clickable row's hover fill in Settings stays inside its card's rounded corners; the header's comments button with a count no longer crowds.
+      - Phones: the keyboard comes up when signing in on Android (#620); settings rows no longer crowd, the / menu isn't hidden by the keyboard, desktop-only menu items are gone and search no longer shows 1970 (#624); Settings sits at the foot of the drawer, and the sign-in code field brings up the number pad; the drawer leaves a strip of the page showing, as the system guidelines do; settings put fields, dropdowns and segmented choices under their words; a long press on the Home Screen icon offers New document; a long press on a word with a wavy line shows its spelling suggestions, and version history says "this device" on a phone.
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/s1dashu/quiet-md/releases/tag/v0.2.6
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/s1dashu/quiet-md/releases/tag/v0.2.6
+  ReleaseTime: 2026-12-10T04:45:19.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: s1dashu.QuietMd
+    PackageVersion: 0.2.6
+    SourceVersion: 0.2.6
+    PackageLocale: zh-CN
+    Repository:
+      UpstreamOwner: microsoft
+      UpstreamName: winget-pkgs
+      UpstreamBranch: master
+      OriginOwner: spectershell
+      OriginName: winget-pkgs
+      OriginBranch: master
+      RootPath: manifests
+  Lookup:
+    Repository: s1dashu/quiet-md
+    Tag: v0.2.6
+    ReleaseId: "476183067"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []
