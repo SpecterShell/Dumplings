@@ -1,0 +1,101 @@
+Version: 0.3.6
+Installer:
+- Architecture: x64
+  InstallerType: msi
+  InstallerUrl: https://github.com/wesmar/wsa-next/releases/download/latest/WSA-Next.msi
+  InstallerSha256: 2CAFAF9E2E6F96F8CC3D28275318497879B50C26D7E4AC561BD87BE5292882BA
+- Architecture: arm64
+  InstallerType: msi
+  InstallerUrl: https://github.com/wesmar/wsa-next/releases/download/latest/WSA-Next-arm64.msi
+  InstallerSha256: 880D19C869E69C573A70CBEF05D79AD93B52FE2CD3BBDB75387D790D3E60F7EA
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    - MOBA controls in the key mapper - issue #148, asked for by @rbmagalhaes2: + MOBA makes the right mouse button walk your hero to the cursor. Hold it and the hero follows the cursor, click and the hero walks to where you clicked. A hero figure shows up in the editor: drag it onto your hero, and scroll over it if a click walks too short or too far. + Skill goes on a skill button: its key aims from the hero towards the cursor and casts when you let go, the green dot sets how far the skill reaches. Want the right button to attack too? Put a normal button on the right mouse button over the attack button. WASD still works and takes over while you hold it. Made with Honor of Kings, Wild Rift and Mobile Legends in mind.
+    - The key mapper no longer eats a CPU core - on some PCs Windows' compositor clock failed at once (for example with the screen off), and holding a key sent frames back to back. Frames now follow the desktop's refresh then. A finger that goes down also gets a whole frame before it moves, so quick skill presses land where they should.
+    - WePlay starts - issue #147, reported by @dragonnnn8: its anti-fraud library calls a function of Android's x86_64 native bridge from ARM code and crashed about 2 s after start. The translator now answers that call on the x86_64 side.
+    - The network no longer drops after a while - Microsoft's device host (wsldevicehost.dll), which runs both Android's network card and its shared folders, ended itself on a shared-folder request it could not read, and Android's network went with it until WSA restarted. It now goes on, as the code it comes from does.
+    - Bluetooth scanning no longer times out - when Android stopped a Bluetooth scan while lots of devices were advertising, the stop could wait behind a report, and Android's Bluetooth restarted after a 10 s timeout. Packets for Android now go out through one writer, nothing waits for Android to read, and old advertising reports are dropped when Android falls behind.
+    - Bluetooth comes back on after an update - every restart of WSA-Next (an update, say) left Bluetooth off in Android until it was turned on by hand. Bluetooth you had on comes back on by itself; Bluetooth you turned off stays off.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/wesmar/wsa-next/releases/tag/latest
+InstallerTracking:
+  SchemaVersion: 1
+  Artifacts:
+    auto:F2DD096E0E4C74E31B3246ABC6AB75F1DDE0DAB7EAAB7DAE63B6AE1563B94BD4:
+      RequestIdentity: 9E5858A6D12A09F05809974CA85DFA7F8E686692686784FA1A97257D20BCF13D
+      SourceIdentity: 30EE50609E0D68D2B8830196792D7212A6ECCB00CA3BA2A7960AE5AF0175B62C
+      VersionReaderIdentity: 062CFF72EB3C630DD5CDD2D028B6111BF538FBA80AFF4777B3AF068A5C83D863
+      ValidatorKind: Hash
+      ValidatorName: SHA256
+      AcceptedValues: []
+      Sha256: 2CAFAF9E2E6F96F8CC3D28275318497879B50C26D7E4AC561BD87BE5292882BA
+      Version: 0.3.6
+      RealVersion: ""
+    auto:08687646397C498B21F09838722CDEAFBE0A025E39136634378563D12BFF2D8D:
+      RequestIdentity: 2E0D657377C46BFFA2641D65A1B31DF9F99F82BFBD80070CB3B23433E9AF7CB3
+      SourceIdentity: 317946CA3E58B6831BB54932153D0D9454E63B873B7D64982AFF84C30736627E
+      VersionReaderIdentity: 062CFF72EB3C630DD5CDD2D028B6111BF538FBA80AFF4777B3AF068A5C83D863
+      ValidatorKind: Hash
+      ValidatorName: SHA256
+      AcceptedValues: []
+      Sha256: 880D19C869E69C573A70CBEF05D79AD93B52FE2CD3BBDB75387D790D3E60F7EA
+      Version: 0.3.6
+      RealVersion: ""
+ReleaseTime: 2026-12-10T10:21:29.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    3344870E0CB5DB2C339A855640D8D704CC0A420229AE63A11853E1561C249EDE:
+      Observation:
+        ObservedAt: 2026-12-10T13:14:28.0298810+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 628628C25399FACFFAFBE1D0F25DCC946F2327AEEDFACABC8A3DD24A22A66DA8
+        Subject: CN=Open Source Developer Marek Wesołowski, O=Open Source Developer, L=Warszawa, S=mazowieckie, C=PL
+        Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL
+      Baseline:
+        ObservedAt: 2026-12-10T13:14:28.0298810+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 628628C25399FACFFAFBE1D0F25DCC946F2327AEEDFACABC8A3DD24A22A66DA8
+        Subject: CN=Open Source Developer Marek Wesołowski, O=Open Source Developer, L=Warszawa, S=mazowieckie, C=PL
+        Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL
+    8C49D41142E8C00F2DB28EFD2964D8BEC87282323D80F54B3A1EE98E825825BB:
+      Observation:
+        ObservedAt: 2026-12-10T13:14:28.0298810+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 628628C25399FACFFAFBE1D0F25DCC946F2327AEEDFACABC8A3DD24A22A66DA8
+        Subject: CN=Open Source Developer Marek Wesołowski, O=Open Source Developer, L=Warszawa, S=mazowieckie, C=PL
+        Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL
+      Baseline:
+        ObservedAt: 2026-12-10T13:14:28.0298810+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 628628C25399FACFFAFBE1D0F25DCC946F2327AEEDFACABC8A3DD24A22A66DA8
+        Subject: CN=Open Source Developer Marek Wesołowski, O=Open Source Developer, L=Warszawa, S=mazowieckie, C=PL
+        Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL
+    356F8B0CE994938ACD0D5476A8D7D63BFD661A6145E0D676FC801AE7DFB304B8:
+      Observation:
+        ObservedAt: 2026-12-10T13:14:28.2185738+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 628628C25399FACFFAFBE1D0F25DCC946F2327AEEDFACABC8A3DD24A22A66DA8
+        Subject: CN=Open Source Developer Marek Wesołowski, O=Open Source Developer, L=Warszawa, S=mazowieckie, C=PL
+        Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL
+      Baseline:
+        ObservedAt: 2026-12-10T13:14:28.2185738+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 628628C25399FACFFAFBE1D0F25DCC946F2327AEEDFACABC8A3DD24A22A66DA8
+        Subject: CN=Open Source Developer Marek Wesołowski, O=Open Source Developer, L=Warszawa, S=mazowieckie, C=PL
+        Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL
