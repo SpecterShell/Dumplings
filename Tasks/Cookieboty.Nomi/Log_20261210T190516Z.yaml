@@ -1,0 +1,60 @@
+Version: 2.5.22
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/Cookieboty/nomi/releases/download/v2.5.22/Nomi-Setup-2.5.22.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Nomi· 诺米 2.5.22
+    新增 Cursor Agent、项目规则与技能管理以及独立插件市场；修好 Codex 传图、MCP 工具管理、外链打开、CLI 更新与退出卡死问题。
+    - 侧栏与项目行支持导入会话 ZIP 并保留所属项目；新建会话先切视图，后台完成默认状态写入。
+    - 新增 Cursor Agent 内置执行端，并在同时安装 Grok Build CLI 时正确区分同名 agent 命令（#506）。
+    - 恢复托管 Codex 运行时的原生图片附件发送（#507 边界判断一并完善）。
+    - 优化 MCP 扩展面板：独立可搜索/筛选的工具详情弹窗、支持内联修改与批量应用信任级别（#525）。
+    - 升级项目管理：支持附加文件夹多选、无可用最近目录时直接打开系统选择器，以及项目内规则与技能管理页（#537–#539）。
+    - 将插件市场独立为设置一级入口并增加供应商插件「去配置」快捷跳转；将设置按钮移至会话栏底部。
+    - Agents 页支持多个 CLI 并发安装与更新；修好 Windows 与 macOS 上含空格路径及 .cmd/.exe 的更新流程。
+    - 修好 Windows / Linux 应用内外链点击无反应、侧栏「已置顶」对比度（#540）以及退出时托盘竞争导致的假死（#541）。
+    细节
+    - 蜂群快照不再把空数组序列化成 null，修复新会话首发 Invalid output 回归；历史消息找不到图片原件时自动降级，不再中断整轮对话。
+    - 项目 Skill 新建改用排他创建，防止同名静默覆盖；删除、改名与规范文件写入均先对原始目录项做 Lstat 检查，拦截软链与目录连接点，且改名前先完成体积校验并在失败后回滚。
+    - 会话注册表关闭时并发释放已加载会话并支持取消超时等待；手机推送清理过期的 60 秒限流记录，避免长期运行内存滞留。
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Adds Cursor Agent, project rules & skills management, and a standalone Plugin Marketplace; fixes Codex image attachments, MCP tool controls, external links, CLI updates, and shutdown hangs.
+    - Supports importing conversation ZIPs from the sidebar and project rows while preserving project binding; switches view immediately when creating a new chat.
+    - Adds the builtin Cursor Agent runtime and prevents collisions with Grok Build CLI's agent binary (#506).
+    - Restores native image attachment delivery in managed Codex sessions and tightens gateway null checks (#507).
+    - Improves the MCP panel with a searchable/filterable tools modal, inline trust switching, and batch trust apply (#525).
+    - Upgrades Projects with multi-folder picking, direct folder picker when no recent dirs are available, and tabs for project rules, skills, and color tags (#537–#539).
+    - Promotes Plugin Marketplace to a top-level Settings section with a quick Configure button for enabled model-provider plugins, and moves the Settings button to the bottom of the conversation sidebar.
+    - Supports concurrent CLI install and updates on the Agents page and fixes Windows/macOS updates for paths with spaces and .cmd/.exe shims.
+    - Fixes clickable external links on Windows/Linux, pinned sidebar contrast (#540), and tray lock contention on app quit (#541).
+    Details
+    - Swarm snapshots serialize empty arrays instead of null to prevent first-turn Invalid output regressions, and missing historical attachment sources degrade cleanly instead of failing the turn.
+    - Project skills now use exclusive creation to reject duplicate-name overwrites, verify raw directory entries with Lstat to block symlinks and directory junctions on delete/rename/rule writes, and validate rendered size before renaming with rollback on write errors.
+    - Main-chat registry shutdown releases loaded actors independently of stuck loads with cancelable waiters, and mobile push prunes expired 60s throttle entries.
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Cookieboty/nomi/releases/tag/v2.5.22
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Cookieboty/nomi/releases/tag/v2.5.22
+ReleaseTime: 2026-12-10T18:43:40.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-10T19:05:19.6885942+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-10T19:05:19.6885942+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
