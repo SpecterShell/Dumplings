@@ -1,0 +1,31 @@
+Version: 1.0.5
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/Edward-lyz/codex-mixin/releases/download/v1.0.5/codex-mixin-1.0.5-windows-x86_64-setup.exe
+- Architecture: arm64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/Edward-lyz/codex-mixin/releases/download/v1.0.5/codex-mixin-1.0.5-windows-aarch64-setup.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    v1.0.5
+    刷新模型目录不再打断新连接，也不会在后台发起能力测试。新版还带来按轮选择策略的 Fusion 路由，以及重新设计的路由和插件页面。
+    特性新增
+    - 模型融合：采用 GitHub Copilot 最新公开的 Fusion 编排思路。 Mixin 按每轮任务选择策略：简单请求由单模型直接处理；需要时先让快模型起草，再决定是否升级，或由主模型起草、其他模型审查。可按路由选择标准、高、最高三档，不用在同一个会话里手动切模型。GitHub 原博客：Copilot Fusion · Mixin 实现 #212
+    - 新版路由和插件页面：桌面端与 Web 面板统一浅色、深色主题；Fusion、故障转移和定时路由可视化，插件管理入口也重新整理。（#215）
+    - 更多自定义模型可按需发现 MCP 工具：支持普通函数但不支持原生工具搜索的兼容路由，可由网关转换请求，仍由 Codex 客户端发现和执行工具。（#214）
+    体验优化
+    - 刷新目录不消耗推理额度：启动、刷新目录和勾选模型只读元数据及已有结果。需要实测时仍可手动发起，界面会提示可能计费。（#214）
+    - 关窗仍能回收内存：macOS 继续在关闭菜单面板和控制台时释放窗口资源，不用把窗口常驻来规避崩溃。（#218）
+    BUG 修复
+    - 修复热重载期间新请求被拒绝的问题。监听地址不变时，旧流继续返回，新请求立即使用已验证的新配置；无效配置不会替换正在运行的版本。（#219）
+    - 升级 macOS 桌面依赖，修复关窗后菜单栏进程可能退出的问题。后台网关仍独立运行。（#213、#218）
+    - 修复上游 WebSocket 无法通过带认证的 HTTPS 代理连接的问题；已支持通过加密代理隧道连接。（#216、#217）
+    致谢
+    - 感谢 @erhuosy-jpg 提供 macOS 菜单栏崩溃栈和复现记录，@Primer-Fan 修复带认证的 HTTPS 代理接入。也感谢帮忙提供日志和验证长流断连的用户。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Edward-lyz/codex-mixin/releases/tag/v1.0.5
+ReleaseTime: 2026-12-10T12:02:11.0000000Z

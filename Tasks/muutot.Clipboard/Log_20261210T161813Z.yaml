@@ -1,0 +1,66 @@
+Version: 1.8.7
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/muutot/Clipboard/releases/download/v1.8.7/Clipboard_1.8.7_x64-setup.exe
+- Architecture: x64
+  InstallerType: wix
+  InstallerUrl: https://github.com/muutot/Clipboard/releases/download/v1.8.7/Clipboard_1.8.7_x64_en-US.msi
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Clipboard Desktop v1.8.7
+    搜索缓存、哈希与 OCR 内存占用优化，以及采集事件、批量选择与索引恢复修复。
+    Released: 2026-12-10
+
+    搜索与缓存
+    - 释放备用搜索缓存中的完整正文 — 仅保留搜索结果摘要；详情面板打开时再按内容哈希水合，降低长期驻留内存。 | 8251427d
+    - 合并命中数与 TopDocs 扫描 — 共享 Tantivy 查询构造和一次 collector 扫描，同时保持总数、排序与截断语义不变。 | f77a4663 9f82d2d7
+    - 按需派生可搜索文本 — 不再在每条记录上重复保存最长正文的折叠副本，标题编辑和水合后的内容会自动反映到本地过滤。 | 2275101a
+    - 统一搜索文档投影 — 单条与批量文档查询共用同一 SQL 投影和行为测试。 | 3b35f7e7
+    - 缓存字节总量记忆化 — 复用不可变 store 的 spare-cache 字节统计，并为 id 到下标建立一次性映射。 | fff6d38e
+    - 损坏索引恢复持久化 Building 状态 — 重建意图先落盘，避免恢复后崩溃把空索引误判为 Ready。 | 65b9b616
+    采集与内容处理
+    - auto-tag 后的采集事件携带完整记录 — 重新读取应用标签后的 canonical row 再 emit，避免前端卡片与数据库标签不一致。 | 110f3faf
+    - 跳过整段标记扫描与 emit 读回 — 采集路径只做独立的链接判定；保存事务直接返回 canonical row，减少一次数据库读取。 | 0c0b2c31
+    - 限制哈希缓存与自触发标记存储 — 有界 LRU、定期清理和逐条过期检查，避免异常写入风暴无界占用内存。 | afd1a19b
+    - 减少常见水合与哈希复制 — 复用已解析 metadata，归一化图像哈希和自触发判定共享结果。 | 1117b9ae
+    OCR
+    - 模型激活移入阻塞线程池 — 打开数据库、持久设置和重启 OCR worker 不再占用 Tokio async worker。 | c20accfc
+    - 复用已验证摘要写入 TOFU sidecar — 一次哈希同时完成固定摘要校验和 sidecar 记录。 | 293f9d8f
+    - 释放推理前的全分辨率解码 — 缩放后及时丢弃原始图像，降低 OCR 峰值内存。 | 8222778b
+    - 下载进度按百分比节流 — 保留可见进度，同时减少大文件下载期间的大量 IPC 事件。 | 541ad298
+    界面与同步
+    - 批量删除保留无关选择 — 只取消本次操作实际触及的行，避免收藏项和异步期间新增的选择被误清除。 | 92fce2a9
+    - 代码编辑器光标移动不再重排全文 — active-line 标记改为 DOM class 切换，避免每次移动光标都重新 tokenize。 | ceb420c1
+    - 同步加密负载与分包减少复制 — 未加密负载直接借用缓冲区，分包一次组装最终字节。 | 87a2c864
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/muutot/Clipboard/releases/tag/v1.8.7
+ReleaseTime: 2026-12-10T15:20:53.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-10T16:18:17.1479461+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-10T16:18:17.1479461+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    8F3BAEBD4DAEA2030853E64A8539AA6596D81F0DE128F21D268FE7F0E82F8D0C:
+      Observation:
+        ObservedAt: 2026-12-10T16:18:19.5563571+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-10T16:18:19.5563571+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
