@@ -1,0 +1,80 @@
+Version: 0.1.6097
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6097/magpie-cli-windows-amd64.exe
+- Architecture: arm64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6097/magpie-cli-windows-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Improvements
+    - Templates now rank models once instead of multiple times.
+    - Deciders no longer build chat lists for options they don't offer.
+    Performance
+    Performance: the Routing page allocates another 50% less per load
+    v0.1.6094 stopped rebuilding each provider's model list per group member. Two more repeats are gone: the decision-model pickers built every decision provider's whole chat list and then threw it away, and the six group templates each sorted all your models again. Since v0.1.6093, a load of the Routing page allocates 82% less and answers 3.8× faster.
+
+    | /api/groups, 20 groups of 49 members | v0.1.6093 | v0.1.6094 | Now    | Change since v0.1.6093 |
+    | ------------------------------------ | --------- | --------- | ------ | ---------------------- |
+    | Memory allocated per load            | 21.3 MB   | 7.8 MB    | 3.9 MB | −82%                   |
+    | Response time (median of 20)         | 22.6 ms   | 9.4 ms    | 6.0 ms | −73%                   |
+
+    | Part, measured alone                         | Before  | After   | Change |
+    | -------------------------------------------- | ------- | ------- | ------ |
+    | Decision models of a gateway with 300 models | 2.99 MB | 0.10 MB | −97%   |
+    | All six templates of 301 models              | 2.18 MB | 0.48 MB | −78%   |
+
+    The page figures were measured on an Apple M4 Pro (macOS), in a sandbox holding a scrubbed copy of a real provider setup. The part figures come from the new tests on an AMD Ryzen AI Max+ 395 (Windows).
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    改进
+    - 模板现在只对模型进行一次排名，而不是多次。
+    - 决策器不再为它们不提供的选项构建聊天列表。
+    性能
+    性能：路由页每次加载的内存分配再减少一半
+    v0.1.6094 已经不再为每个组成员重建服务商的模型列表。这一版再去掉两处重复：决策模型选择器先建好每个决策服务商的整份聊天模型列表再丢掉；六个分组模板各自把你的全部模型重新排序一遍。和 v0.1.6093 相比，路由页每次加载的内存分配减少 82%，响应快 3.8 倍。
+
+    | /api/groups，20 个组、49 个成员 | v0.1.6093 | v0.1.6094 | 现在   | 相对 v0.1.6093 |
+    | ------------------------------- | --------- | --------- | ------ | -------------- |
+    | 每次加载分配的内存              | 21.3 MB   | 7.8 MB    | 3.9 MB | −82%           |
+    | 响应时间（20 次中位数）         | 22.6 ms   | 9.4 ms    | 6.0 ms | −73%           |
+
+    | 单项实测                     | 优化前  | 优化后  | 变化 |
+    | ---------------------------- | ------- | ------- | ---- |
+    | 300 个模型的网关列出决策模型 | 2.99 MB | 0.10 MB | −97% |
+    | 301 个模型生成全部六个模板   | 2.18 MB | 0.48 MB | −78% |
+
+    整页数据在 Apple M4 Pro（macOS）上测得，用的是装有真实服务商配置去敏副本的沙盒。单项数据来自新测试，在 AMD Ryzen AI Max+ 395（Windows）上测得。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/yetone/magpie/releases/tag/v0.1.6097
+ReleaseTime: 2026-12-10T09:13:03.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-10T09:13:53.6260508+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-10T09:13:53.6260508+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    3D1E851FD5140A44363D315A160089D00A4C204827F53CE56518C32222345023:
+      Observation:
+        ObservedAt: 2026-12-10T09:13:57.2350185+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-10T09:13:57.2350185+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
