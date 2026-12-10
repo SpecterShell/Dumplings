@@ -1,0 +1,31 @@
+Version: 0.1.48.1796459290
+Installer:
+- Architecture: x64
+  InstallerType: zip
+  InstallerUrl: https://github.com/BloopAI/vibe-kanban/releases/download/v0.1.48.1796459290/windows-x64-vibe-kanban.zip
+- Architecture: arm64
+  InstallerType: zip
+  InstallerUrl: https://github.com/BloopAI/vibe-kanban/releases/download/v0.1.48.1796459290/windows-arm64-vibe-kanban.zip
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Security
+    This release fixes three critical, one high and one medium security issue in the local app. Please upgrade with npx vibe-kanban@latest.
+    - OAuth callback page XSS (GHSA-xjpw-fvhj-34hg, critical). A crafted link to the local OAuth error page could run script on the Vibe Kanban origin. Callback pages now escape their output and send a strict Content-Security-Policy.
+    - Preview proxy exposing the local API (GHSA-r5v8-r4wp-gwfc, critical). The preview proxy could be pointed at Vibe Kanban itself. It now refuses Vibe Kanban's own ports, and its injected scripts only accept messages from the parent page.
+    - /api/preview on the main origin (GHSA-wqwj-87v4-mgm2, critical). Proxied pages were served on Vibe Kanban's own origin with full access to the local API. The route now only serves paired devices, and proxied content gets a sandbox Content-Security-Policy.
+    - AppleScript injection in macOS notifications (GHSA-x6h4-4gmc-prwv, high). Notification text is now escaped before it reaches osascript.
+    - Git option injection via remote URLs (GHSA-4w59-4jrc-cmf3, medium). A repository whose remote URL looked like a git option could run a command during the status poll. Remote URLs are now always passed to git as repositories.
+    Thanks
+    These issues were reported through the Vibe Kanban Vulnerability Disclosure Program. Thank you to:
+    - Sahil Yewale (@d4rkarmy8): GHSA-xjpw-fvhj-34hg, GHSA-4w59-4jrc-cmf3
+    - Karan Singh (@krn17): GHSA-r5v8-r4wp-gwfc, GHSA-wqwj-87v4-mgm2, and independently GHSA-xjpw-fvhj-34hg
+    - mrknightnidu (Nidal Khan, @mrknight-n1du): GHSA-x6h4-4gmc-prwv
+    - Kickpy (@Jametkudasigan): independently GHSA-xjpw-fvhj-34hg
+    - @animus3d: independently GHSA-x6h4-4gmc-prwv
+    Full Changelog: https://github.com/BloopAI/vibe-kanban/compare/v0.1.47.1795936102...v0.1.48.1796459290
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/BloopAI/vibe-kanban/releases/tag/v0.1.48.1796459290
+ReleaseTime: 2026-12-05T09:47:15.0000000Z

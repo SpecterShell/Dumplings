@@ -1,0 +1,66 @@
+Version: 0.1.6143
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6143/magpie-cli-windows-amd64.exe
+- Architecture: arm64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6143/magpie-cli-windows-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Changes
+    - gateway: DeepSeek's file walk hashes each picture once and checks none again
+    Performance
+    Performance: pictures sent to DeepSeek are hashed once and not copied
+    On DeepSeek's own API, magpie uploads each picture once and sends its file id instead, which needs a hash of every picture on every request. It hashed each picture twice per request, copied it each time to do so, and re-checked and copied the picture's JSON while reading its settings. Now each picture is hashed once, in place, and its JSON isn't checked again. The same file ids go out as before.
+
+    | Measure                                                                                                                                           | Before  | After   | Change       |
+    | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ------- | ------------ |
+    | Matching 8 pictures (~20 MB) to DeepSeek files, Chat request (Apple M5 Pro, macOS)                                                                | 136 ms  | 38 ms   | ~3.6× faster |
+    | Same, Responses request (Apple M5 Pro, macOS)                                                                                                     | 119 ms  | 39 ms   | ~3× faster   |
+    | Memory allocated for it                                                                                                                           | 121 MB  | 40 MB   | −67%         |
+    | magpie's CPU for 10 requests with 3 pictures each (sandbox holding a scrubbed copy of a real provider setup, Apple M4 Pro, macOS; mean of 8 runs) | 1145 ms | 1054 ms | −7.9%        |
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    性能
+    性能：发给 DeepSeek 的图片只算一次哈希，不再复制
+    在 DeepSeek 官方 API 上，magpie 会把每张图片上传一次，之后改发文件 ID，这需要每次请求都给每张图片算哈希。以前每次请求要给每张图片算两次哈希，每次都先复制一份；读取图片设置时还会把图片的 JSON 重新校验、复制一遍。现在每张图片只原地算一次哈希，JSON 不再重复校验。发出去的文件 ID 和以前完全一样。
+
+    | 指标                                                                                                                | 优化前  | 优化后  | 变化        |
+    | ------------------------------------------------------------------------------------------------------------------- | ------- | ------- | ----------- |
+    | 把 8 张图片（约 20 MB）对应到 DeepSeek 文件，Chat 请求（Apple M5 Pro，macOS）                                       | 136 ms  | 38 ms   | 约快 3.6 倍 |
+    | 同上，Responses 请求（Apple M5 Pro，macOS）                                                                         | 119 ms  | 39 ms   | 约快 3 倍   |
+    | 为此分配的内存                                                                                                      | 121 MB  | 40 MB   | −67%        |
+    | 10 个各带 3 张图片的请求，magpie 的 CPU 用时（装有一份脱敏后的真实服务商配置的沙盒，Apple M4 Pro，macOS；8 次平均） | 1145 ms | 1054 ms | −7.9%       |
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/yetone/magpie/releases/tag/v0.1.6143
+ReleaseTime: 2026-12-10T21:03:26.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-10T21:13:29.6595598+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-10T21:13:29.6595598+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    3D1E851FD5140A44363D315A160089D00A4C204827F53CE56518C32222345023:
+      Observation:
+        ObservedAt: 2026-12-10T21:13:36.1721493+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-10T21:13:36.1721493+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
