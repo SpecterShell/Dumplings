@@ -27,20 +27,17 @@ if ($Update.NeedsMetadata) {
     }
 
     $ReleaseNotesDocument = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-    $AllNodes = @($ReleaseNotesDocument.ChildNodes)
-    $HrIndex = -1
-    for ($i = 0; $i -lt $AllNodes.Count; $i++) {
-      if ($AllNodes[$i].Name -eq 'hr') { $HrIndex = $i; break }
-    }
-    if ($HrIndex -lt 0) {
+    $HrNode = $ReleaseNotesDocument.SelectSingleNode('//hr')
+    if ($HrNode) {
+      # ReleaseNotes (zh-CN)
+      $ReleaseNotesNodes = for ($Node = $HrNode.NextSibling; $Node; $Node = $Node.NextSibling) { $Node }
+      $Update.CandidateState.Locale += [ordered]@{
+        Locale = 'zh-CN'
+        Key    = 'ReleaseNotes'
+        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+      }
+    } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No hr separator found for version $($Update.CandidateState.Version)"
-    }
-    $ReleaseNotesNodes = @($AllNodes | Select-Object -Skip ($HrIndex + 1)) | Where-Object { $_.Name -ne '#text' -and -not [string]::IsNullOrWhiteSpace($_.InnerText) }
-    # ReleaseNotes (zh-CN)
-    $Update.CandidateState.Locale += [ordered]@{
-      Locale = 'zh-CN'
-      Key    = 'ReleaseNotes'
-      Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
