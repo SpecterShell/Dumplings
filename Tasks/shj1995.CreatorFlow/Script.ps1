@@ -43,7 +43,7 @@ if ($Update.NeedsMetadata) {
       if ($Node.Name -match '^h([1-6])$') {
         $HeadingLevel = [int]$Matches[1]
         if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-          $Skip = $Node.InnerText -match '^\s*下载哪个文件'
+          $Skip = $Node.InnerText -match '^\s*(?:下载哪个文件|安装提示)'
           if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
         }
       }
