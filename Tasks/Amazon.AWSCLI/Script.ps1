@@ -7,6 +7,11 @@ $Context.CurrentState.Version = $Object1[0].name -replace '^v'
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
+  Scope        = 'user'
+  InstallerUrl = "https://awscli.amazonaws.com/AWSCLIV2-User-$($Context.CurrentState.Version).msi"
+}
+$Context.CurrentState.Installer += [ordered]@{
+  Scope        = 'machine'
   InstallerUrl = "https://awscli.amazonaws.com/AWSCLIV2-$($Context.CurrentState.Version).msi"
 }
 
