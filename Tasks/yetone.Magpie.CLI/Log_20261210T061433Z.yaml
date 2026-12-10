@@ -1,0 +1,68 @@
+Version: 0.1.6084
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6084/magpie-cli-windows-amd64.exe
+- Architecture: arm64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6084/magpie-cli-windows-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Bug Fixes
+    - Fixed an issue where Remote Magpies lookup could interfere with other providers that weren’t built.
+    Performance
+    Performance: an idle magpie no longer rebuilds every provider to look for Remote magpies
+    Every 30 seconds and every minute, magpie looks for Remote magpies to follow. Each look rebuilt every provider that has an Anthropic address, even though almost no one has a Remote magpie. Now only a Remote magpie is built, so each look costs about as much as reading the settings file. With nine such providers (Apple M4 Pro live config; measured on AMD Ryzen AI Max+ 395):
+
+    |                                                 | Before     | After        | Change |
+    | ----------------------------------------------- | ---------- | ------------ | ------ |
+    | Memory per look                                 | 232.9 KB   | 2.1 KB       | −99%   |
+    | Allocations per look                            | 1,792      | 16           | −99%   |
+    | Time per look                                   | 1.9–3.0 ms | 0.08–0.11 ms | −96%   |
+    | Garbage an idle magpie makes from this, per day | ~500 MB    | ~4.5 MB      | −99%   |
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Bug Fixes
+    - 修复了 Remote Magpies 查找可能干扰其他未构建的提供程序的问题。
+    性能
+    性能：空闲时不再为找 Remote magpie 重建所有 provider
+    magpie 每 30 秒和每分钟都会查找要跟随的 Remote magpie。以前每查一次，都会把所有带 Anthropic 地址的 provider 完整重建一遍，可几乎没人用 Remote magpie。现在只重建 Remote magpie 本身，每次查找的开销和读一次配置文件差不多。以 9 个这类 provider 为例（Apple M4 Pro 上的真实配置；在 AMD Ryzen AI Max+ 395 上测得）：
+
+    |                          | 优化前     | 优化后       | 变化 |
+    | ------------------------ | ---------- | ------------ | ---- |
+    | 每次查找的内存分配       | 232.9 KB   | 2.1 KB       | −99% |
+    | 每次查找的分配次数       | 1,792      | 16           | −99% |
+    | 每次查找耗时             | 1.9–3.0 ms | 0.08–0.11 ms | −96% |
+    | 空闲时每天因此产生的垃圾 | ~500 MB    | ~4.5 MB      | −99% |
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/yetone/magpie/releases/tag/v0.1.6084
+ReleaseTime: 2026-12-10T06:11:26.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-10T06:14:36.8400058+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-10T06:14:36.8400058+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    3D1E851FD5140A44363D315A160089D00A4C204827F53CE56518C32222345023:
+      Observation:
+        ObservedAt: 2026-12-10T06:14:41.4887674+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-10T06:14:41.4887674+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
