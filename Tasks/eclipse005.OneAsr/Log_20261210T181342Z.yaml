@@ -1,0 +1,55 @@
+Version: 2.1.1
+Installer:
+- Architecture: x64
+  InstallerType: inno
+  InstallerUrl: https://github.com/eclipse005/OneAsr/releases/download/v2.1.1/OneAsr_2.1.1_windows_setup.exe
+- Architecture: x64
+  InstallerType: zip
+  NestedInstallerType: portable
+  InstallerUrl: https://github.com/eclipse005/OneAsr/releases/download/v2.1.1/OneAsr_2.1.1_windows_cli.zip
+  NestedInstallerFiles:
+  - RelativeFilePath: oneasr-cli.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/eclipse005/OneAsr/releases/tag/v2.1.1
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/eclipse005/OneAsr/releases/tag/v2.1.1
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    OneAsr 2.1.1 —— Cohere 量化版，更真实的进度
+    新增
+    - Cohere Transcribe 2.0 增加量化版：2B 卡现在在标准版/量化版之间切换（更省显存、精度不变），Nano 独立成卡与它并列。模型顺序变为 Nano、2B、Fluid Speech Pro、Qwen3-ASR 0.6B/1.7B、SenseVoiceSmall。
+    - 进度条按真实管线走：阶段权重只给本任务真正会跑的阶段（原生时间戳模型不再为不存在的对齐阶段预留时间），阶段内按已处理音频秒数推进，剩余时间也按同一计划估算。Cohere 段长由 300 秒改为 180 秒，进度更新更密。
+    - 全应用弹簧动效：侧栏选中胶囊、分段控件、向导步骤胶囊统一走弹簧物理（中途打断保留速度），关动效时立即落位。
+    修复
+    - macOS 图形修复：FlashAttention 的执行计划改为开设备时按适配器能力解析一次，没有合适 tile 的适配器回退到普通流式注意力，不再在着色器编译阶段失败。
+    - 历史条目只装自己这一跑的产物：源目录里同名的旧文件（如上次留下的 txt）不再被扫进新条目。
+    - 口语净化开关按模型卡独立：拨一张卡不再连带其余卡一起开关。
+    - 界面细节修复：状态栏模型浮层改为向上弹出不出窗口；超长字幕行在行内正常换行撑高行；所有页面在全屏下统一为全宽布局，标题与按钮和正文对齐。
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    OneAsr 2.1.1 — a quantized Cohere build, and progress that tells the truth
+    New
+    - Cohere Transcribe 2.0 gains a quantized build: the 2B card now switches between Standard and Quantized (less VRAM, same accuracy), and Nano is its own card next to it. Model order is now Nano, 2B, Fluid Speech Pro, Qwen3-ASR 0.6B/1.7B, SenseVoiceSmall.
+    - The progress bar follows the real pipeline: stages get weight only if this run will actually execute them (built-in-timestamp models no longer reserve time for an alignment pass that never happens), in-stage progress tracks processed audio seconds, and the remaining-time estimate uses the same plan. Cohere segments shorten from 300 s to 180 s for denser progress updates.
+    - Spring motion throughout: the sidebar pill, segmented controls and the setup wizard's step dots now run on the same spring physics, with instant response when reduced motion is on.
+    Fixed
+    - macOS GPU fix: the FlashAttention plan is resolved once from the adapter's actual capabilities; adapters without a suitable tile now fall back to streaming attention instead of failing shader compilation.
+    - History entries contain only their own run's outputs: stale same-name files sitting next to the source (e.g. an old .txt) are no longer swept into a new entry.
+    - Clean-speech switches are per model card: toggling one card no longer flips every other card.
+    - Layout polish: the status-bar model popover opens upward inside the window, long transcript lines wrap within their row instead of overflowing it, and every page shares one edge-to-edge shell layout at fullscreen.
+ReleaseTime: 2026-12-10T08:44:02.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    ED1E23FB0B8871B8FE90D32AA21D527834A8D9B046F244D0DA609CB98A8A22C7:
+      Observation:
+        ObservedAt: 2026-12-10T18:13:42.2334727+00:00
+        Presence: Unknown
+        VerificationStatus: UnknownError
+        SignatureType: None
+      Baseline: 

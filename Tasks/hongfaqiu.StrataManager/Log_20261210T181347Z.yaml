@@ -1,0 +1,38 @@
+Version: 0.2.62
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/hongfaqiu/strata-manager/releases/download/v0.2.62/Strata.Manager_0.2.62_x64-setup.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    - Switching a runtime dropped component: engine references (#280): when you switched from Windows to a WSL, Mac or Linux runtime, the switch logic treated exe = "component:strata-q4-lite" as a plain file path, joined it to the source folder, ended up with an empty path, and stopped with "the engine shares the source root, cannot determine the target engine directory". Qwen4 workspaces, which run on a shape engine, could not be switched at all. The reference is now resolved before anything is stopped, component references are kept as they are (including lib_dirs and the component's own vision.exe), and plain paths behave exactly as before. The bug has been there since much earlier versions; it was not a recent regression.
+    - The drafting controls now recognise Qwen4 and say what the engine actually runs: qwen4-35b-a3b-* used to open the drafting section but never offered DFlash2 or a custom pack, and it falsely reported "no MTP draft layer" because Qwen4 keeps MTP in its own qwen4_mtp key rather than in the launch arguments. Qwen4 is now recognised the way upstream does it (including component:strata-q4-lite and arch=qwen4exp_q4_lite), DFlash2 is offered only when the upstream threshold can be met (NVIDIA compute capability 7.5 or newer; AMD, Apple and Intel see why it is not offered), and choosing Auto, MTP or DFlash2 also clears mtp:false and qwen4_mtp_mode:"off" so the upstream #8954 combination cannot be built. The concurrency hint only appears when DFlash2 is picked by hand and loop or tier concurrency is actually on. All long notes in the drafting section now live behind a keyboard-focusable ⓘ hover button, and only the short state and real warnings stay visible.
+    - Three GSQ-RCO tiers in the Qwen4 catalog: IQ2_S, IQ3_XXS and IQ3_S: taken from the upstream v0.2.29 Qwen4 catalog, repository ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF. All three include a shared PLE shard and mmproj, so the full download is 36.05 GB, 38.20 GB and 39.28 GB respectively rather than the main model files alone. The gate is Manager 0.2.62 or newer, engine 0.1.76 or newer, and upstream app 0.2.29 or newer; the backends are NVIDIA and AMD only, and on an Intel Arc only setup the three tiers are greyed out with the reason. There is no performance or quality claim, and the one figure upstream marks as an estimate is labelled as an upstream estimate.
+    - The Mac engine stays pinned at 0.1.47.
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    - 切换运行时会丢掉 component: 形式的引擎引用（#280）：以前从 Windows 切到 WSL、Mac、Linux 这类运行环境时，切换逻辑会把配置里 exe = "component:strata-q4-lite" 当成一个普通文件路径，和源码目录拼在一起后算出空路径，于是直接报「引擎与源码共用根目录，无法确定目标引擎目录」，Qwen4 这类用形状引擎的工作区根本切不过去。现在在停止任何东西之前就先判断这个引用，能解析的组件引用原样保留（包括 lib_dirs 和组件里自己的 vision.exe），普通路径的行为一点没变。这个 bug 从很早的版本就存在，不是最近改坏的。
+    - 草稿设置能认出 Qwen4，并说明引擎实际跑的是什么：qwen4-35b-a3b-* 以前能打开草稿区，却永远没有 DFlash2 选项、也没有自定义 pack 入口，还会误报「没有 MTP 草稿层」（Qwen4 的 MTP 走单独的 qwen4_mtp 键，不在启动参数里）。现在按上游的规则识别 Qwen4（含 component:strata-q4-lite 和 arch=qwen4exp_q4_lite 两种写法），DFlash2 选项只在可能满足上游门槛时出现（NVIDIA 算力 7.5 以上；AMD、Apple、Intel 不显示并说明原因），选 Auto、MTP 或 DFlash2 时会顺手清掉 mtp:false 和 qwen4_mtp_mode:"off"，避免上游 #8954 那个组合。并发提示也只在手动选 DFlash2 且确实开了回环或分层并发时才出现。草稿区的长说明全部收进一个可以用键盘聚焦的 ⓘ 悬停按钮，常显只留短状态和真警告。
+    - Qwen4 目录新增 GSQ-RCO 的 IQ2_S、IQ3_XXS、IQ3_S 三档：来自上游 v0.2.29 的 Qwen4 目录，仓库 ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF。三档带共用的 PLE 分片和 mmproj，完整下载分别是 36.05 GB、38.20 GB、39.28 GB，不是主模型文件单独的大小。门槛是 Manager 0.2.62 起、引擎 0.1.76 或更新、上游 app 0.2.29 或更新；后端只支持 NVIDIA 和 AMD，只有 Intel Arc 的环境里这三档会置灰并注明原因。没有任何性能或质量结论，上游自己标的估算值也原样注明是估算。
+    - Mac 引擎仍固定 0.1.47。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/hongfaqiu/strata-manager/releases/tag/v0.2.62
+ReleaseTime: 2026-12-10T17:52:58.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-10T18:13:50.0341073+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-10T18:13:50.0341073+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

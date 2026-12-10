@@ -1,0 +1,76 @@
+Version: 0.1.6129
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6129/magpie-cli-windows-amd64.exe
+- Architecture: arm64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6129/magpie-cli-windows-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Improvements
+    - Redaction now scans the document body once to find all sensitive marks, instead of reading it again for each mark.
+    Bug Fixes
+    - Fixed lesson budget counting for pooled budgets.
+    Performance
+    Performance: each request is read once for redaction markers, not 27 times
+    Before forwarding a request, magpie checks whether its body contains any of 27 markers that call for masking. It used to read the whole body once per marker, so a request with screenshots or a long chat was read 27 times end to end. Now it reads the body once and checks the markers at each quote. Every body gets the same answer as before; a test compares old and new on 200,000 random bodies and every recorded real request.
+
+    | Measure (per request)                                                                                                                             | Before  | After    | Change       |
+    | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | -------- | ------------ |
+    | Request with 3 MB of screenshots (Apple M5 Pro, macOS)                                                                                            | 17 ms   | 0.055 ms | ~300× faster |
+    | Claude Code request (Apple M5 Pro, macOS)                                                                                                         | 0.47 ms | 0.037 ms | ~12× faster  |
+    | Codex request (Apple M5 Pro, macOS)                                                                                                               | 92 µs   | 6.7 µs   | ~14× faster  |
+    | 2,000-message chat (Apple M5 Pro, macOS)                                                                                                          | 1.6 ms  | 0.24 ms  | ~6.5× faster |
+    | magpie's CPU for 10 requests with 3 pictures each (sandbox holding a scrubbed copy of a real provider setup, Apple M4 Pro, macOS; mean of 4 runs) | 1548 ms | 1370 ms  | −11.5%       |
+    | Memory after those requests                                                                                                                       | 49.8 MB | 49.8 MB  | unchanged    |
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Improvements
+    - 脱敏功能现在只扫描文档正文一次即可找到所有敏感标记，而不必为每个标记重复读取。
+    Bug Fixes
+    - 修复了合并预算的课时预算计数问题。
+    性能
+    性能：每个请求只读一遍来找脱敏标记，不再读 27 遍
+    转发请求之前，magpie 会检查请求里有没有 27 种需要脱敏的标记。以前是每种标记各把整个请求读一遍，带截图的请求或很长的对话要从头到尾读 27 次。现在只读一遍，在每个引号处检查所有标记。结果和以前完全一样：测试用 20 万个随机请求和所有录下来的真实请求逐一比对了新旧两种做法。
+
+    | 指标（每个请求）                                                                                           | 优化前  | 优化后   | 变化        |
+    | ---------------------------------------------------------------------------------------------------------- | ------- | -------- | ----------- |
+    | 带 3 MB 截图的请求（Apple M5 Pro，macOS）                                                                  | 17 ms   | 0.055 ms | 快约 300 倍 |
+    | Claude Code 请求（Apple M5 Pro，macOS）                                                                    | 0.47 ms | 0.037 ms | 快约 12 倍  |
+    | Codex 请求（Apple M5 Pro，macOS）                                                                          | 92 µs   | 6.7 µs   | 快约 14 倍  |
+    | 2000 条消息的对话（Apple M5 Pro，macOS）                                                                   | 1.6 ms  | 0.24 ms  | 快约 6.5 倍 |
+    | 10 个各带 3 张图的请求，magpie 总 CPU（沙盒，装的是脱敏后的真实服务商配置，Apple M4 Pro，macOS；4 轮平均） | 1548 ms | 1370 ms  | −11.5%      |
+    | 这些请求之后的内存                                                                                         | 49.8 MB | 49.8 MB  | 不变        |
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/yetone/magpie/releases/tag/v0.1.6129
+ReleaseTime: 2026-12-10T17:53:30.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-10T18:14:44.9345939+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-10T18:14:44.9345939+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    3D1E851FD5140A44363D315A160089D00A4C204827F53CE56518C32222345023:
+      Observation:
+        ObservedAt: 2026-12-10T18:14:49.5791965+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-10T18:14:49.5791965+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
