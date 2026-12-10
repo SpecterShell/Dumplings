@@ -8,7 +8,9 @@ $Context.CurrentState.Version = $Object2.version
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  InstallerUrl = $Object2.artifact_url
+  InstallerUrl  = $Object2.artifact_url
+  # The MSI is 64-bit only
+  Architecture  = 'x64'
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
