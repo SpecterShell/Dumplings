@@ -43,7 +43,7 @@ switch -Regex ($TaskUpdate.StatusFlags -join '|') {
         'aura.pageURI' = '/s/topic/0TOQj0000007YPyOAM/new-releases?tabset-42c89=2'
         'aura.token'   = $null
       }
-      $Object4 = $Object3.actions[0].returnValue.Where({ $_.article.title -match 'ndOffice' -and $_.article.title.Contains($Context.CurrentState.Version.Split('.')[0..2] -join '.') }, 'First')
+      $Object4 = $Object3.actions[0].returnValue.Where({ $_.article.title -match 'ndOffice' -and $_.article.title.Contains($Context.CurrentState.Version.Split('.')[0..1] -join '.') }, 'First')
       if ($Object4) {
         # ReleaseNotesUrl (en-US)
         $Context.CurrentState.Locale += [ordered]@{
