@@ -1,0 +1,67 @@
+Version: 0.2.1
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/w01fb0ss/PiBot/releases/download/v0.2.1/PiBot-0.2.1-win-x64.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    - iOS 版开始公开测试：iPhone 用 TestFlight 安装，配对电脑后就能和 Bot 聊天、用面容 ID 处理审批、收到任务通知；电脑不在线时消息会先排队，回来后再发。加入测试：https://testflight.apple.com/join/uUHRmfsu
+    - 界面语言包：除了中文和英文，可以在「设置 › 通用 › 语言包」导出模板、翻译后导入别的语言，手机上也跟着显示；也可以直接让 Pi 帮你切换、导入、删除或生成语言包。审批、权限和密钥相关的文字始终保留英文，避免误读。
+    - 思考强度按话题设：话题和群任务的模型旁边就能看到并调整思考强度，各个话题互不影响。
+    - OpenRouter 一键连接：点「通过 OpenRouter 一键连接」，在浏览器里登录授权就好，不用复制 Key；免费账号自动从免费模型开始。简体中文欢迎页的第一个推荐也换成了 OpenRouter。
+    - DeepSeek Harness：电脑上装了 DeepSeek 的 dsh，就能把它作为外部 Agent 加成 Bot（预览版）；在 dsh 网页版里设好的模型（比如 OpenRouter）Bot 直接就能用；如果某个模型服务的 Key 只放在终端的环境变量里，会直接告诉你在 dsh web 里怎么保存；它的命令和其他外部 Agent 一样走 Pi Bot 的审批卡，被安全隔离拦住时也会问你。
+    - 用你自己的浏览器：你说用 Chrome、Edge 或 Firefox 时，Bot 先通过 Pi Bot 插件在你的浏览器里打开页面（带着你的登录），能输入、按快捷键、上传文件、等网页请求完成，网站自己画的勾选框、「获取验证码」这类按钮也能点；插件做不了的步骤才改用操作电脑，而且在弹出操作电脑的卡片之前就切换，不会让你白批一次。
+    - 卡片说得更清楚：在你的浏览器里打开网站、往网站上传文件都有各自的标题，上传卡片写明传哪个文件；点进输入框不再被当成提交表单。
+    - 例行任务用访问令牌：审批卡选「以后这个任务都允许」后，同一个例行任务之后用到同样的令牌不再询问；换了任务、令牌或令牌的值仍会问，危险命令照样要问。
+    - 整理长对话：显示正在整理第几段（比如 4 / 7）；中途停下会明确说「已停止整理」，桌面和手机都一样。
+    - 群计划：每个完成的步骤列出它交付的文件；指定负责人时写成员名字也能认出，认不出会列出成员让统筹重选；预算用完的提示里点「调整」直接打开运行上限。
+    - 旧版 Office：.doc、.xls、.ppt、.rtf 在三个平台上都能直接读出文字，包括中文、日期、嵌入的文档和幻灯片备注；Windows 上也能直接读，不用先另存为新格式。
+    - Windows：安装更新时显示「正在更新 Pi Bot…」，不会以为卡住；把窗口拉到前面、还原最小化的窗口更稳。
+    - 手机：Bot 读短信验证码时，请求前两分钟内到的短信也算上，不会因为短信比 Bot 先到而漏掉；只打开一下 App 也会注册通知；手机连上时电脑不再变卡。
+    - 其他：移到回收站只动审批过的那些文件；整理记忆时，之前因出错没移动的会再给你一次机会；外部 Agent 的命令只因联网被隔离拦住时，改在 Pi Bot 的隔离里重跑；模型选择里显示服务名而不是编号；窗口重新打开时不会跑到屏幕外。
+    - 社区修复：Windows 上带 (x86)、引号的路径能正确识别「找不到程序」(#54)；OpenCode 请求带上会话标识 (#56)；不存在的跨月定时日期直接提示错误 (#61)；文件夹监视不再溢出、漏掉改动或泄漏资源 (#62)。
+    - 升级说明：从这一版起，官网下载的 Mac 安装包经 Apple 公证（Developer ID 签名），0.2.0 照常在应用内升级即可。用新安装包覆盖旧版时，钥匙串询问请选「始终允许」，并在「设置 › 操作电脑」重新打开辅助功能和屏幕录制（系统设置里已经打开却不生效时，选中 Pi Bot 点「−」移除再点「+」加回来）。升级到 0.2.1 后不能再装回 0.2.0。浏览器插件已在 Chrome 和 Firefox 商店更新，会自动升级。
+    - 感谢：@Pybsama（#54、#56、#61、#62）、@coolpope（按话题设置思考强度 #37）。
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    - iOS public beta: install on iPhone through TestFlight, pair it with your computer, chat with your Bots, approve with Face ID and get task notifications; messages wait while the computer is offline. Join: https://testflight.apple.com/join/uUHRmfsu
+    - Interface language packs: beyond Chinese and English, export a template in Settings › General › Language packs, translate and import it; the phone follows. Pi can also switch, import, remove or create packs for you. Text about approvals, permissions and keys stays in English.
+    - Thinking level per topic: see and change it right beside the model in a topic or group task, without affecting other topics.
+    - One-click OpenRouter: choose "Connect with OpenRouter", sign in and approve in your browser, no key to copy; free accounts start on a free model. OpenRouter is now also the first suggestion on the Simplified Chinese welcome page.
+    - DeepSeek Harness (preview): with DeepSeek's dsh installed, add it as an external agent Bot; models set up in dsh web, such as OpenRouter, work there too, and a key kept only in your terminal's environment gets clear steps to save it in dsh web. Its commands go through Pi Bot's approvals.
+    - Your own browser: name Chrome, Edge or Firefox and the Bot opens the page there through the Pi Bot extension, with your sign-ins: it types, presses shortcuts, uploads files, waits for requests and clicks controls a site draws itself. Other steps fall back to computer use, decided before any card.
+    - Clearer cards: opening a site in your browser and uploading a file each have their own title, and the upload card names the file; clicking into a text field no longer counts as submitting a form.
+    - Routines and access tokens: after "Always allow for this routine", later runs of that routine reuse the same tokens without asking; another routine, token or value still asks, and dangerous commands still ask.
+    - Organizing long chats: see which part is being condensed (say 4 / 7); stopping it clearly says it was stopped, on desktop and phone.
+    - Group plans: each finished step lists the files it delivered; an owner named by member name is recognised, otherwise the members are listed for the coordinator to pick; Adjust on a budget stop opens the run limits.
+    - Old Office files: .doc, .xls, .ppt and .rtf are read as text on all three platforms, including Chinese, dates, embedded documents and slide notes, so Windows no longer asks you to resave them first.
+    - Windows: "Updating Pi Bot…" shows while an update installs, so it doesn't look stuck; bringing windows forward and restoring minimized ones is more reliable.
+    - Phone: when a Bot reads an SMS code, messages from the two minutes before it asked count too, so a code that arrives first is no longer missed; notifications register even if you open the app only briefly; the computer stays responsive when a phone connects.
+    - Also: moving to Trash touches only the approved files; failed memory moves are offered again when you sort memories; agent commands blocked only for network rerun inside Pi Bot's isolation; model pickers show provider names; reopened windows stay on screen.
+    - Community fixes: missing programs with (x86) or quoted paths on Windows are recognised (#54); OpenCode requests carry a session header (#56); impossible multi-month schedule dates are rejected clearly (#61); folder watching no longer overflows, misses changes or leaks (#62).
+    - Upgrading: Mac installers from the website are now notarized; 0.2.0 still updates in the app. Installing the DMG over an older version? Allow the Keychain and re-enable Accessibility and Screen Recording (if on but not working, remove Pi Bot with − and add it back). No going back to 0.2.0.
+    - Thanks to @Pybsama (#54, #56, #61, #62) and @coolpope (thinking level per topic, #37).
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/w01fb0ss/PiBot/releases/tag/v0.2.1
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/w01fb0ss/PiBot/releases/tag/v0.2.1
+ReleaseTime: 2026-12-10T11:50:31.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-10T12:14:19.5714034+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-10T12:14:19.5714034+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
