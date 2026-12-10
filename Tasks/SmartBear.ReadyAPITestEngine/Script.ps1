@@ -12,9 +12,9 @@ $Context.CurrentState.Installer += [ordered]@{
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
-    $Object3 = Invoke-WebRequest -Uri 'https://support.smartbear.com/testengine/docs/version-history.html' | ConvertFrom-Html
+    $Object3 = Invoke-WebRequest -Uri 'https://support.smartbear.com/testengine/docs/release-notes/' | ConvertFrom-Html
 
-    $ReleaseNotesTitleNode = $Object3.SelectSingleNode("//div[@class='titlepage' and contains(., '$($TaskUpdate.CandidateState.Version)')]")
+    $ReleaseNotesTitleNode = $Object3.SelectSingleNode("//h2[contains(., '$($TaskUpdate.CandidateState.Version)')]")
     if ($ReleaseNotesTitleNode) {
       # ReleaseTime
       $TaskUpdate.CandidateState.ReleaseTime = [regex]::Match($ReleaseNotesTitleNode.InnerText, '([a-zA-Z]+\W+\d{1,2}\W+20\d{2})').Value | Get-Date -Format 'yyyy-MM-dd'
@@ -23,7 +23,7 @@ if ($TaskUpdate.NeedsMetadata) {
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesTitleNode.SelectNodes('./following-sibling::node()') | Get-TextContent | Format-Text
+        Value  = $ReleaseNotesTitleNode.SelectNodes('./following-sibling::node()[not(self::h2)]') | Get-TextContent | Format-Text
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
