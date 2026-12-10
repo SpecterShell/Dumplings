@@ -6,10 +6,7 @@ $Object1 = Invoke-RestMethod -Uri 'https://ver.bandi.so/bandizip.std/versioninfo
 $Context.CurrentState.Version = $Object1.Version.BuildNoCur
 
 # Installer
-$Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'x86'
-  InstallerUrl = $Object1.'DOWNLOAD.STD.X86'.URL1 | Split-Uri -LeftPart Path
-}
+# Bandizip 8.0 dropped x86 support: the X86 entry in versioninfo.ini now points to the x64 installer
 $Context.CurrentState.Installer += [ordered]@{
   Architecture = 'x64'
   InstallerUrl = $Object1.'DOWNLOAD.STD.X64'.URL1 | Split-Uri -LeftPart Path
