@@ -1,0 +1,24 @@
+Version: 0.3.2
+Installer:
+- Architecture: x64
+  InstallerType: zip
+  NestedInstallerType: portable
+  NestedInstallerFiles:
+  - RelativeFilePath: mcpmount-0.3.2/mcpmount.exe
+  - RelativeFilePath: mcpmount-0.3.2/mcpfs.exe
+  InstallerUrl: https://github.com/Xopoko/mcpmount/releases/download/v0.3.2/mcpmount-0.3.2-x86_64-pc-windows-msvc.zip
+Locale:
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Xopoko/mcpmount/releases/tag/v0.3.2
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    mcpmount 0.3.2 adds --policy-timeout. The program behind --policy-command can now take up to 300 seconds to allow or block a tool call, for example while it asks a person to approve it.
+    mcpmount mounts MCP servers as a read-only folder: each tool becomes a command that you can run from a shell, pipe into jq or call in a loop, and resources and skills are ordinary files. It started as a Windows port of openai/mcpfs. It is an independent project, not affiliated with or endorsed by OpenAI. It is early software: only mount MCP servers you trust.
+    Changes since 0.3.1
+    Longer time limit for the tool call policy
+    --policy-command had a fixed 5 seconds to allow or block a call, too little for a program that asks a person. --policy-timeout SECONDS now sets that limit for the whole mount, up to 300 seconds, and accepts fractional values. Put it with --policy-command directly after mount. Without it the limit stays 5 seconds.
+    ./mcpmount mount --policy-command ./approve --policy-timeout 120 https://developers.openai.com/mcp ~/openai-docs
+    The tool call waits while the program decides. If the program does not exit within the limit, the call is blocked and fails with denied by policy: policy command timed out. Details are in Tool call policy.
+ReleaseTime: 2026-12-07T20:24:16.0000000Z

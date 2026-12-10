@@ -1,0 +1,634 @@
+Version: 0.7.0
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/forgeplane/pinrail/releases/download/v0.7.0/pinrail-app-x64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Added
+    - Add a Windows app, for x64 and ARM64. It installs for your account
+      without administrator rights, and runs agents, shows notifications and
+      installs the pinrail command as on macOS and Linux.
+    - Add pinrail start, pinrail runs, pinrail stop and pinrail attach.
+      They start an agent in a folder, list the agents Pinrail started, stop
+      one, and show an agent's terminal in your own terminal. They work while
+      the setting runtime.cli_control is on.
+    - Find text in a session's terminal with ⌘F, and open a link in it with
+      a ⌘-click. On Linux and Windows, use Ctrl+Shift+F and a Ctrl-click.
+    - Show several work items with one pinrail items show. --brief prints
+      only each item's key, title, status, parent and description.
+    - pinrail agents lists the agents connected to Pinrail that it can
+      start, with their versions.
+    - pinrail session show prints a session's state, its current stage and
+      last status, what waits on you, and the notes of its latest stage.
+    - pinrail session wait waits until a session is finished or idle, needs
+      you, or has stopped, then prints it.
+    - pinrail send sends a session a message, as you do from its thread.
+      With --wait, it waits for the agent to act on the message.
+    - pinrail start --wait waits until the agent has worked on its first
+      prompt, and --name names the new session.
+    - pinrail session outline lists a session's stages with what each
+      holds, and pinrail session show --stage prints the thread of the
+      stages you choose.
+    - An agent that starts another with pinrail start is recorded as its
+      parent. The new session's thread names the parent session at its start,
+      and above the first task and each message the parent sends, with the
+      parent agent's icon. pinrail runs --mine lists the runs your session
+      started.
+    - The sidebar lists the sessions an agent started under that agent's
+      session, and the parent's row can hide them. Turn off Nest started
+      sessions in the sessions menu to list them as rows of their own, with
+      a badge that names the session that started them.
+    - A session's header names the session that started it, with a link to
+      it. The header of a session that started others lists them, with their
+      states.
+    - The thread of a session whose agent started other sessions shows a line
+      for each session it started, each message it sent one, and each it
+      stopped, with a link to that session.
+    - The Pinrail skill tells agents how to start other agents, wait for
+      them and read what they did, and pinrail docs delegating prints a
+      step-by-step guide. Update the skill in Settings › Agents.
+    - Attach files to the first message on the New session page. Paste or
+      drop them into the message, or pick them with the paperclip button.
+    - Type @ in a message to an agent to name a review. The list shows each
+      review's agent, with Markdown reviews and the newest first. A review's
+      ID in Markdown links to the review.
+    - The message box and the New session message show the work items and
+      reviews you name as pills, with each one's status or plugin icon and its
+      title. Sent messages show the same pills in the session's thread.
+    - An agent that Pinrail starts receives a short note before the first
+      message you send it. The note tells the agent how to read, claim and
+      report on work items. The session's thread shows only your message.
+    - Pinrail writes a log to core.log in its data folder, with requests that
+      take half a second or more. Set PINRAIL_LOG=debug to log every request.
+    - Give each agent arguments for every start and resume from Pinrail, such
+      as --model opus, in Settings › Agents. They may turn the agent's
+      permission checks off, which its card then warns about.
+    - A welcome screen sets Pinrail up with one button. It shows the agents
+      found on your computer, connects the ones you keep with their status
+      reports on, installs the plugins you pick, and adds the pinrail
+      command to your PATH. Its last screen suggests the folders your agents
+      worked in and starts your first session.
+    - Press ⌘P to go to a session. The command palette opens on its Sessions
+      filter, with the sessions that need you first and the current one
+      selected. With nothing typed, ⌘K also lists the sessions that need you.
+    - Resume a session in another folder when its own was moved or deleted,
+      with Choose another folder….
+    - Press Up in a session's message box to recall the prompts and messages
+      sent earlier in that session, and Down to go back to newer ones.
+    - Explain in the Terminal view why a session that Pinrail did not start
+      has no terminal or Stop, and how to stop or resume it.
+    - Ask what to do with the running agents when you quit Pinrail: leave them
+      running, or stop them first. Quitting with agents running in Settings
+      › General sets the answer once for all.
+    - Add Add and start to the quick add. It adds the work item and starts
+      an agent on it, and ⌥Enter does the same.
+    - Attach files to a message to an agent from its session's summary: paste,
+      drop or pick them in the message box. The agent receives each file's path
+      after your text.
+    - Show the files attached to a message, and the images an agent attached
+      to a prompt, as thumbnails and file badges in a session's thread.
+    - Paste screenshots and copied files into a terminal with ⌘V. Files copied
+      in Finder paste their paths, and an image goes to the agent as if you
+      pressed Ctrl+V.
+    - Drop files on a terminal to paste their paths.
+    - Let OpenCode read the files attached to a session without asking. To get
+      it, press Update for OpenCode in Settings › Agents.
+    - Mark read updates in the inbox as done when you return to the inbox,
+      after a day or after a week, with Mark read updates as done in
+      Settings › General.
+    - Add a Notifications section to Settings. It holds the system notification
+      settings, an inbox switch and a system notification switch for each kind
+      of notification, quiet hours, and the muted projects and repositories.
+    - The inbox is one list of notifications, with the tabs All, Waiting
+      on you, Unread and History. All shows what waits on you
+      first: reviews, questions and agents that wait for a permission or an
+      answer. Below it, Updates lists what agents did. The Kind,
+      Project or repository and Plugin filters each take several
+      values, and Show done lists the notifications marked done. Mark a
+      notification read or unread with U, mark it done with E, and
+      mark every one read with Shift+U or Mark all as read.
+    - Every row of the inbox has the same layout. An icon shows what the row
+      is about, such as a work item, a session or a review. A badge on the icon
+      shows what happened, such as added, commented, done or failed.
+    - Each row of the inbox says what changed since you last looked, such as
+      "claude-code added this work item with 10 sub-items", "3 new comments",
+      or the first line of an agent's last reply.
+    - Opening a work item or a session from the inbox shows it in the side
+      panel beside the list, as a review already opens, so you stay in the
+      inbox. J and K move the panel through every row.
+    - Mute a work item's or a session's notifications with the bell in its
+      header. The bell unmutes them.
+    - The sidebar's Inbox entry shows how many updates are unread, after
+      the number of notifications that wait on you.
+    - A button beside the Parent of a work item opens the parent item.
+    - Codex reports its status to Pinrail. Connecting it in Settings › Agents
+      installs Pinrail's hooks and trusts them in Codex. Its sessions then
+      show their turns, prompts and replies, and whether the agent is working,
+      waits for a permission, or is finished.
+    - Codex can run the pinrail command from its sandbox. Connecting Codex in
+      Settings › Agents also adds a rule to ~/.codex/rules/pinrail.rules that
+      runs pinrail outside the sandbox, so the command reaches the app.
+    - Antigravity CLI reports its status to Pinrail. Connect it in Settings ›
+      Agents, and its sessions show their turns, prompts and replies, and
+      whether the agent is working or finished.
+    - Start and resume Antigravity CLI sessions from Pinrail, and send them
+      messages, which are typed into the agent's terminal.
+    - Grok CLI reports its status to Pinrail. Connect it in Settings › Agents,
+      and its sessions show their turns, prompts and replies, and whether the
+      agent is working, waits for a permission or an answer, or is finished.
+    - Start and resume Grok CLI sessions from Pinrail, and send them messages,
+      which are typed into the agent's terminal.
+    - Copilot CLI reports its status to Pinrail. Connect it in Settings ›
+      Agents, and its sessions show their turns, prompts and replies, and
+      whether the agent is working, waits for a permission or an answer, or is
+      finished.
+    - Start and resume Copilot CLI sessions from Pinrail, and send them
+      messages, which are typed into the agent's terminal.
+    - Pi reports its status to Pinrail. Connecting it in Settings › Agents
+      installs a Pinrail extension in Pi's extensions folder, and its sessions
+      show their turns, prompts and replies, and whether the agent is working,
+      waits for an answer, or is finished.
+    - Start and resume Pi sessions from Pinrail, and send them messages, which
+      are typed into the agent's terminal.
+    - Cursor's CLI reports its status to Pinrail. Connect it in Settings ›
+      Agents, and its sessions show their turns, prompts and replies, and
+      whether the agent is working, waits for a permission, or is finished. A
+      permission shows while you are not looking at its terminal.
+    - Start and resume Cursor's CLI sessions from Pinrail, and send them
+      messages, which are typed into the agent's terminal.
+    - OpenCode reports its status to Pinrail. Connecting it in Settings ›
+      Agents adds a Pinrail plugin to OpenCode's plugin list, and its sessions
+      show their turns, prompts and replies, and whether the agent is working,
+      waits for a permission or an answer, or is finished.
+    - Start and resume OpenCode sessions from Pinrail, and send them messages,
+      which are typed into the agent's terminal.
+    - Start an agent on a work item from the item's panel. The new session
+      gets the item's title and description as its task, and claims the item.
+    - A session that Pinrail runs has a Split view beside Summary and
+      Terminal, with the summary above the terminal. Drag the divider between
+      them to resize the summary; the size is kept for every session. Settings ›
+      Terminal can open sessions in it.
+    - Delete a session from its menu in the sidebar or in its header. Pinrail
+      stops its agent if it runs it, withdraws the questions and reviews that
+      still wait, and gives up the work items it holds; decided reviews stay in
+      History.
+    - Every session has a name of its own, an adjective and a chemical element
+      such as Careful Calcium. A session with no stage yet shows it, and
+      its details show it always. Click a session's name in its header to
+      rename it. Element tiles in Settings › Appearance shows the
+      element's tile in the session's header, with a card about the element
+      on hover. Show the periodic table in the command palette shows which
+      elements your sessions have found. Click an element to keep its card
+      open. The first session to find a rare element announces it.
+    - Settings › Appearance chooses how tables look in messages, notes and
+      work item descriptions: bordered, with lines between rows, or striped.
+      Table width makes them fit their content or fill the full width.
+    - The Work items page searches the full text of the work items, best
+      match first, and shows where each one matched. The button at the left
+      of the search field, or ⌥T, switches to searching the titles only.
+    - pinrail output <run> prints the last lines an agent's terminal showed.
+      With --wait-for, it waits until they contain a given text.
+    - pinrail items search finds the work items, open and closed, that match
+      its words in their title, description or comments, best match first.
+      Several phrasings of one question find more.
+    - pinrail items add lists the three work items most like the new one,
+      and the Pinrail skill tells agents to search before they add an item.
+    - Typing # in the message box under a session lists the work items, as
+      it does in a work item's comment or description.
+    - Count sub-items at every level, in Settings › Work items, makes a
+      parent's progress on the Work items page count every work item under
+      it, not only its own sub-items. A work item's panel and pinrail items
+      show both counts when they differ.
+    - Each session in the sidebar has a menu, from the ⋯ button on its row
+      or a right-click: archive it, mark it read or unread, copy its id, and
+      stop or resume its agent when it runs in Pinrail.
+    - The terminal shows Nerd Font icons, such as those in prompts and file
+      listings, without a patched font: Pinrail carries the symbols-only Nerd
+      Font and loads it once a screen shows an icon.
+    - Settings has a Terminal section for the terminal of an agent that
+      runs in Pinrail: its renderer, Option as Meta, the screen reader,
+      clipboard writes, and the view a session opens in.
+    - Show next item in the Work items page's Display options marks
+      each repository's next item with Next: the one pinrail items next
+      gives an agent.
+    - The Work items page has Fold all beside the search field, which
+      folds every parent, and Unfold all once they are folded.
+    - On the Work items page, a done or cancelled item starts with its
+      sub-items folded. Fold done parents in Settings › Work items turns
+      this off.
+    - The work items search finds an item by its number or key, such as
+      42, #42 or PIN-42, as does pinrail items list --search.
+    - Start and resume agents in Pinrail, which runs them in a terminal host
+      that keeps them running after the app quits.
+    - A session whose agent runs in Pinrail has a Summary view and a
+      Terminal view, which shows the agent's terminal and takes your
+      typing. Ctrl+` or Cmd+Shift+T (Ctrl+Shift+T on Linux) switches between
+      them, and each session remembers the view you used last.
+    - Pinrail can show what each Claude Code session is doing. Connecting an
+      agent in Settings › Agents adds the pinrail skill and Pinrail's hooks
+      together, and leaves your own settings as they are. Remove takes both
+      away, and Update agents automatically keeps both up to date.
+    - Each session shows whether it needs you, finished a turn, is working,
+      is idle or has stopped. The mark appears on the session in the sidebar
+      and on the Sessions page, and a chip beside the session's title says
+      what it waits on or how long it has worked.
+    - The sidebar's Priority sort lists the sessions that need you first,
+      and the Sessions page has a Needs you only filter.
+    - A finished session counts as seen once you have had it open for a
+      second. Mark as unread in the session header shows it as finished
+      again.
+    - A stopped Claude Code or Codex session can be resumed in Pinrail with
+      Resume in the session header, including a session you started in
+      your own terminal.
+    - A Claude Code session still running in your own terminal can be opened in
+      Pinrail with Open in Pinrail, after a warning that it starts a second
+      Claude Code on the session.
+    - You can write to an agent from its session's thread. A message to an agent
+      Pinrail runs is typed into its terminal as your prompt once the agent is
+      idle, and the thread shows when it arrived. Any other agent receives the
+      message the next time it reports a status.
+    - After the computer restarts, the Sessions page says which agents the
+      restart stopped, with Resume all to resume them one by one.
+    - A session's summary shows a question the agent asks in its terminal, as
+      it shows a permission, with Open the terminal to answer it.
+    - Clicking an image attached to a note or a question opens it in a pop-up.
+      The arrow keys move between the images.
+    - Dim the inbox's rows while the next page loads.
+    - pinrail items list --tree without --parent shows every open work
+      item with its sub-items.
+    - pinrail items claim claims a work item, and pinrail items cancel
+      cancels one with a comment that says why. pinrail items create adds an
+      item, as items add does, and pinrail plugins show describes a plugin,
+      as plugins describe does.
+    - pinrail show <id> --decision prints only a review's status, the data
+      of its decision and the person's note, as JSON.
+    - pinrail sessions lists the agents' sessions that Pinrail knows about,
+      with their state, where they work and what each last reported.
+    - The Pinrail skill shows the commands for claiming, adding and cancelling
+      work items, how to read a context from a file, pass several files and
+      find a review, and when to name a work item with --item. Update the
+      Pinrail skill in Settings › Agents for the new advice.
+    - pinrail items list --parent <key> --tree shows every level of
+      sub-items under a work item. The Pinrail skill and the command's help
+      show how to find work items with --ready, --search, --parent and
+      items show --brief.
+    - In the change-map plugin, press / to go to the Files list with its
+      filter focused, and use the up and down arrow keys there to open the
+      file above or below. Shift+N and Shift+P open the next and previous
+      file.
+    Changed
+    - The # list of work items also offers done and cancelled items, after
+      the ones still to do, and shows each item's current status.
+    - The # and @ lists find more of what you type. A query can hold
+      several words separated by spaces, and a number such as 133ign goes
+      on from the item's key into its title.
+    - Show what a working agent is doing in red, beside a mark aligned with
+      the message box, with more words. A theme sets the red with the
+      working colour key.
+    - Move New session under Inbox in the sidebar, and Work items
+      above Sessions. ⌘2 now opens Work items and ⌘3 opens Sessions.
+    - On the Work items page, the arrow that shows or hides an item's
+      sub-items now sits next to the item's status icon.
+    - A message to an agent that Pinrail started now waits until the agent has
+      started, so it is not typed while the agent loads. After a minute, the
+      waiting message shows Type now.
+    - Pick the agent you use most when you start an agent on a work item or
+      open a new session. Pinrail counts the sessions of the last 30 days.
+    - Show the lines in a session's thread in one compact style, with an icon
+      and the time on each. A session that Pinrail started shows its start and
+      its first run in one line.
+    - Open a review from a work item's side panel in that panel. Closing the
+      review shows the work item again.
+    - Start the quick add on the open work item's repository, as it already
+      does for the open session or review.
+    - Show a sidebar session's full title in its tooltip, with its state,
+      what it is doing or waits for, its agent and branch, and what waits on
+      you.
+    - Mark questions that were withdrawn, declined or expired with a badge
+      in a session's thread, and show the reason in full colour.
+    - Hide a session's details at first in a narrow window, so the terminal
+      keeps its width. The details button, or ⌘⇧B, shows them over the
+      thread, and Esc hides them again.
+    - Show an ended run in a session's Terminal view as one message, with
+      how and when it ended and a Resume button, above its last screen
+      while Pinrail keeps it.
+    - Make the divider of a session's split view easier to find. Its handle
+      is larger, and a line across it shows on hover and while you drag it.
+    - Keep an agent's text readable in a light theme. Colours that nearly
+      vanish on the background, such as a white bullet, are darkened just
+      enough to read.
+    - Show the state of a session's terminal with a coloured dot in the bar
+      below it: viewing, typing, reconnecting or disconnected.
+    - In a narrow window, a session's header hides the start time and shows
+      Stop and Resume as icons, so the title keeps its room.
+    - Rearrange the quick add for narrow widths. Add and a new Add more
+      button sit beside Cancel on the title line. The repository, the
+      parent and Add and start share the row under the description, and
+      the key hints stay on one line.
+    - Archiving a session stops its agent when Pinrail runs it.
+    - Show the status badge in a session's header as a compact pill that fits
+      its text. In a narrow header, the badge shortens its detail and keeps
+      the state's name.
+    - System notifications follow the inbox: a kind of notification turned off
+      in the inbox, a muted project or repository, or a muted work item or
+      session is never announced.
+    - When an agent Pinrail runs goes on in a new session, as after
+      /clear, its open session page follows the terminal there, and the
+      session it left links to the new one, also from its Terminal view.
+    - Starting an agent from Pinrail opens its session at once, also for
+      Codex and Antigravity CLI, which report their own session id later.
+      The session's details show that id as Agent session, and Copy
+      session id copies it.
+    - Starting Codex or Antigravity CLI from Pinrail needs the agent
+      connected, since it tells Pinrail its session only through its hooks.
+      The New session page says so and connects it with one click.
+    - A session that Pinrail runs takes its status from its terminal when its
+      agent reports there, as Claude Code does. It shows Working, Needs you
+      with the prompt's text, and Finished even when the agent is not
+      connected.
+    - A session whose agent reports no state, through hooks or its terminal,
+      no longer shows Working after a status or Stopped after its last stage.
+      A status names the work, not whether the agent still works.
+    - Messages the agent has not received yet wait at the top of the message
+      box, a line each, where you can delete them. A message joins the session's
+      thread when the agent receives it, so it no longer sits above what the
+      agent did after you sent it.
+    - A session's header has the same two rows for every session: the title
+      and its state, then where the agent works, since when, and the work
+      items it holds. Archive, Mark as unread and Copy session id are in the
+      ⋯ menu beside the title, the same menu as the session's row in the
+      sidebar. The counts of reviews and questions are in the session's
+      details.
+    - The Pinrail skill tells agents to fence a diff that has a line of three
+      backticks with four, so that the diff shows whole in a question. Update
+      the Pinrail skill in Settings › Agents for the new advice.
+    - An agent can no longer claim a work item while an item it depends on
+      is open. You can still claim it in the app.
+    - Ordered by status with sub-items shown, the work items list puts a
+      parent first when any item under it is in progress.
+    - A session you open again shows its thread at once, where you left it,
+      or at its newest message if you were there.
+    - When you come back to the inbox, Sessions, Work items or Projects, the
+      page keeps its open side panel and its scroll position.
+    - The Work items page remembers which parents you folded or unfolded,
+      across page changes and restarts.
+    - A new project starts with the colour fewest projects have, so projects
+      look different while unused colours remain.
+    - A session's thread shows what the agent is doing on a line above the
+      message box: that it is working, whenever its hooks report so, or that
+      it waits for your permission.
+    - On the New session page, Enter in the first message starts the session,
+      and Shift+Enter starts a new line.
+    - A plugin's files must have names every system can hold, on macOS and
+      Linux too: installing or updating refuses a plugin with a file such as
+      view/aux.js, view/con.css or a:b.txt, which Windows cannot keep.
+      A plugin installed before keeps working as it is.
+    - In the markdown plugin, a long context above the document starts
+      folded to its first lines. Show more opens it, and Show less
+      folds it again.
+    - In the feedback plugin, Enter leaves a free-text answer, and Shift+Enter
+      starts a new line.
+    Security
+    - Update the cookie, url and zip crates for RUSTSEC-2026-0594,
+      RUSTSEC-2026-0592 and RUSTSEC-2026-0548.
+    - Update the serde_json crate for RUSTSEC-2026-0649 and
+      RUSTSEC-2026-0650.
+    - Update DOMPurify in the markdown plugin to 3.5.1 for GHSA-qm7q-q8h9-jg8q
+      and GHSA-hrxw-jjj6-2g2j.
+    - Update react-router to 7.18.7 for GHSA-2rq8-3rm6-2w8f,
+      GHSA-qhgm-jj2j-75wj and GHSA-mjj8-rxh9-q8f5.
+    - pinrail items show saves a work item's files in a folder of your own,
+      <temp>/pinrail-<uid>/items, which other users cannot open. On Linux
+      the files were saved in a folder under /tmp that every user shares.
+    - Only the Pinrail app can now act as you. Sending an agent a message,
+      changing settings, projects or themes, and any decision, discard or
+      work-item change made as you need a token that only the app's window
+      holds, so another program on your computer can no longer do these in
+      your name. The pinrail command still works as before.
+    Fixed
+    - Hide the worktrees that Claude Code and Codex create on their own from
+      the New session page's folder list.
+    - Fix Choose a folder… in the New session page's folder list, which
+      did not open the folder dialog.
+    - Remove the empty space under the summary in the split view.
+    - Keep the message, agent and folder on the New session page when you
+      leave it and come back, until the session starts.
+    - Stop a long session's thread from jumping back to its end when you
+      start scrolling up while older entries are still being drawn.
+    - Update the .deb and .rpm packages from Pinrail itself: Restart
+      installs the new version after your system asks for your password,
+      instead of sending you to the releases page.
+    - On Windows, leave out a plugin's skill when one of its files is named
+      outside the skill's folder, with a backslash or a drive.
+    - Keep the parents of matching items in
+      pinrail items list --tree --search.
+    - Show an SVG file attached to a message as a file in the thread,
+      instead of a broken thumbnail.
+    - Install the Pinrail skill in the folder an agent's configuration
+      variable points to, such as CLAUDE_CONFIG_DIR or CODEX_HOME, where
+      its hooks already go.
+    - Let you delete a message that the agent did not confirm, and send it to
+      the agent's next status with Retry once the agent has exited.
+    - Show each symbol in a terminal, such as ⚠, in its own colour, instead
+      of the colour it was first drawn in.
+    - Make pinrail output --wait-for succeed when the run shows the text
+      just before it ends.
+    - Send a message's Delete, Type now or Retry, and a session's Delete or
+      Stop, once when the button is clicked twice, instead of showing an
+      error.
+    - Highlight the update open in the side panel in the inbox, as an open
+      review already is.
+    - End a drag of the divider between a session's summary and its terminal
+      when the system cancels it, instead of leaving the window resizing.
+    - Keep a long session's thread steady as you scroll up and older entries
+      appear above.
+    - Scroll to an earlier stage of a long session when you click it in the
+      session's details, also when the thread is at its end.
+    - Show a long message sent to Claude Code once in the session's thread,
+      without Claude Code's <pasted_content> tags.
+    - Keep an agent running when Pinrail reconnects to its terminal host just
+      as the agent starts.
+    - Keep a submenu open while the pointer moves slowly toward it across
+      another row.
+    - Copy a line of a session's thread without the time beside it.
+    - Show a terminal as ended on Linux when its program exits as soon as it
+      starts.
+    - Open a work item's files, and the files of its comments, with their
+      default program when you click them.
+    - Show Claude Code's reply and the next prompt in a session's summary when
+      its hook report is lost, such as when Claude Code cancels a slow hook.
+    - Apply Pinrail Host's Developer Tools and privacy permissions on macOS to
+      the programs that agents run in Pinrail. Each program counted as an app
+      of its own, so newly built programs waited for the macOS first-launch
+      check and privacy prompts did not name Pinrail Host.
+    - Move to the last page of the inbox when the current page empties, for
+      example after its updates are marked done. The inbox said that all was
+      caught up, and the updates on the earlier pages could not be reached.
+    - Empty the search field when Clear filters is pressed on the Work items
+      and Sessions pages. The field kept the old search text while the list
+      showed every item.
+    - Show the error of a failed Claude Code turn, such as a lost connection,
+      on the line that says the turn failed. The thread showed only the
+      error's type, such as server_error, as Claude Code's reply.
+    - Show a work item's key on one line in a Markdown table's narrow column.
+    - Start new agents under the current build's terminal host after an
+      update. They were started by a process of the build before the update,
+      so macOS did not apply the grants of Pinrail Host to them.
+    - Keep the window up to date after Pinrail's server restarts. Its updates
+      could stop without an error, so new reviews and questions did not show
+      until the window was reloaded.
+    - Offer to open a Codex session in Pinrail when neither its hooks nor a
+      run of Pinrail's tell whether it still runs, after a warning, as Claude
+      Code's sessions are.
+    - Keep the Work items list in place when a parent folds or unfolds
+      beside an open item. It jumped back to the top.
+    - Open the inbox filtered to a project or repository from the sidebar,
+      the Projects page and the command palette. These links opened the whole
+      inbox.
+    - Fix ⌘D, which declines questions or discards a review, with a review
+      open beside a session's thread. From the thread it now declines the
+      thread's questions, and from the review's panel it discards the review.
+    - Count everything that waits on you in the inbox's Waiting on you
+      heading, with a link to the tab when the list shows only the first 200.
+    - Count in the inbox's tabs what the filters and the search keep, and show
+      in its title how much of the whole that is, such as "1 of 2".
+    - Keep a notification's title readable in a narrow inbox beside an open
+      review.
+    - Stop notifying about sessions the sidebar leaves out, those known only
+      from an agent's hooks and archived ones. An agent that waits for you
+      still notifies you, and its session shows in the sidebar again.
+    - Show in a session's summary when an agent running in its own terminal
+      waits for a permission, an answer or a sign-in, and where to answer it.
+    - Offer only a repository's checkouts as its folders when starting an
+      agent. A folder that a pinrail command ran from outside a checkout no
+      longer becomes the repository's default folder.
+    - pinrail items add --file refuses a breakdown when one of its items has
+      a field it does not know, such as description instead of body. The
+      error names each field and the item's ref, and no item is added.
+    - An agent started on a work item now gets the item's comments in its
+      first prompt. Each attached file is named in the prompt, with the
+      pinrail items show command that saves it.
+    - The inbox's side panel keeps the same width whether it shows a work
+      item, a session or a review.
+    - The inbox's title, search box, Mark all as read and Filter stay
+      on one line in a narrow inbox, where Mark all as read shows only its
+      icon. The inbox's tabs no longer wrap.
+    - The side panel covers the list when the two do not fit side by side,
+      also when a page opens with the panel already open.
+    - A session's thread keeps an agent's earlier reply when the agent
+      replies again in the same turn, as it does when a background job ends.
+    - ⌘Enter in the quick add dialog on the new session page adds the work
+      item without starting the session.
+    - ⌘⇧C opens the quick add while a review has the focus. The Navigate
+      menu also has Add Work Item….
+    - A table in a message or note no longer splits short words, such as an
+      id or a time, across lines to make room for a long column.
+    - A message typed into a session that Pinrail runs no longer shows as not
+      confirmed when its agent's hooks are off. The agent starting work
+      confirms it, and the next waiting message is typed when the turn ends.
+    - A session started from Pinrail is listed under its repository and branch
+      from the start, also when its agent does not report status.
+    - Messages you write to a session while it is not running are typed into
+      its terminal once you resume it in Pinrail.
+    - With a session open, the sidebar marks only the session's own row, not
+      Sessions as well.
+    - A filter's search field keeps the focus when you open its menu by
+      pointing at it and then click it.
+    - A message typed in a session's message box stays there when you open
+      another page or session and come back.
+    - A session's terminal no longer touches the left edge of its view.
+    - A diff in a question's context no longer starts with an empty file
+      when it opens with a blank line.
+    - pinrail status says the status was sent when no stage is open, so
+      agents no longer send a note twice. Update the Pinrail skill in
+      Settings › Agents for the matching advice.
+    - Closed sub-items on the Work items page also shows the closed items
+      under a closed sub-item, so a done sub-item with its own sub-items can
+      be unfolded.
+    - Crash reports from the window keep each stack frame's function, file
+      name, line and column. The address before the file name is still
+      removed.
+    - In a narrow window, a work item's repository no longer runs under its
+      badges. The repository is shortened first, and an item blocked by
+      several others shows the first and how many more.
+    - An agent's reply in a session thread no longer shows Show more and
+      a faded last line when it fits, after the window was made wider.
+    - Opening or closing the side panel on the Work items, Sessions or inbox
+      page no longer scrolls the item you clicked out of view.
+    - pinrail status and the other session commands now find the session of
+      Cursor Agent.
+    - A long session's thread now opens at its newest message. It used to
+      stop short of the end, or scroll back up once the older messages
+      loaded.
+    - The breadcrumb on a session's page now names that session after a quick
+      switch between sessions, not the one shown before.
+    - A question opened from the inbox or a link now shows at once in the
+      side panel and in its session's thread, and stays in view. It used to
+      show alone first, and in a long session it ended up out of view.
+    - Opening a work item or a review from a session's details keeps the
+      thread where you were reading. The narrower thread used to move what
+      was in view.
+    - An agent's reply now shows in a session's thread where it was written,
+      after what the agent did during its turn, and a message you typed into
+      the agent's terminal is no longer followed by an empty gap.
+    - The search fields of the inbox and of the Sessions, Work items and
+      Projects pages keep text entered while the page updates. The text was
+      sometimes dropped.
+    - A plugin view that hands over a decision is told only that it was
+      submitted. It was sometimes sent the review again as read-only first.
+    - Esc and the arrow keys now always work in the What's new dialog. A key
+      pressed while the app was updating was sometimes ignored.
+    - A key pressed while the app is updating is no longer ignored in a
+      review, a menu, a session's questions or the shortcut field in Settings.
+      Esc sometimes left the review panel or a menu open.
+    - A code review's decision that an agent reads shows a proposal without a
+      file, such as a reply to a thread, without the location None:None.
+    - pinrail plugins skill says when a plugin has no skill, and points to
+      pinrail plugins describe. It used to say that the skill was not found.
+    - A text refused for its length is no longer repeated in the refusal, which
+      gives its length and the limit instead. A question whose context is too
+      long suggests adding the rest as a file with --attach.
+    - pinrail withdraw prints how a review ended when the person decided it
+      in the meantime, and exits with 0. It used to be refused because the
+      review was no longer pending.
+    - A payload refused for a property that its plugin does not take names the
+      properties the plugin takes there, and the closest one when the name looks
+      like a typo.
+    - pinrail points to the right option when an agent passes one that agents
+      often guess wrong, such as --note for --comment on a work item or
+      --context-file for --context @FILE. A context that starts with -
+      gets a tip on how to pass it.
+    - In a code review, n and p go to the proposals in the order the
+      page shows them. A proposal on a line outside the diff, which is shown
+      after its file's diff, is no longer visited before the others. When
+      the focused proposal is off screen, as the first one can be when a
+      review opens, n and p scroll to it first. A jump to a proposal
+      far down a long review no longer stops short of it.
+    - A code review with no comments at all, neither proposed nor your own,
+      is handed over with Approve, and the decision that an agent reads
+      starts with Approved, as a change map's does. It used to show only
+      the review's head.
+    - Connecting Antigravity CLI installs the Pinrail skill in
+      ~/.gemini/antigravity-cli/skills, the folder Antigravity reads, and
+      removes the copy from ~/.gemini/config/skills.
+    - Moving the last open sub-item of a work item to another parent closes
+      the old parent, as closing that sub-item does.
+    - A menu taller than the room around its button opens on the side with
+      more room and scrolls. It used to run off the window.
+    - A diff in a session's thread no longer flickers when the session opens.
+    - The Waiting for you badge on a review in a session's thread stays on
+      one line.
+    - A work item's side panel names each of its sessions as the session's
+      header does. A session whose last status had no text showed no name.
+    - In the change-map plugin, the side panel's width is capped at 2,000
+      pixels, so a wider panel no longer fails to save its width. Dragging the
+      edge of the side panel or the top of the diff drawer is smoother with a
+      large diff open, and a drag that the system cancels now ends where it
+      was.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/forgeplane/pinrail/releases/tag/v0.7.0
+ReleaseTime: 2026-12-08T15:58:06.0000000Z

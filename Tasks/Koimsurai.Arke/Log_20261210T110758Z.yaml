@@ -1,0 +1,53 @@
+Version: 0.12.3
+Installer:
+- Architecture: x64
+  InstallerType: inno
+  InstallerUrl: https://github.com/Koimsurai/Arke/releases/download/v0.12.3/arke-0.12.3-setup.exe
+- Architecture: arm64
+  InstallerType: inno
+  InstallerUrl: https://github.com/Koimsurai/Arke/releases/download/v0.12.3/arke-0.12.3-arm64-setup.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    (2026-12-10)
+    Fixes
+    - Programs opened from Arke after it updated itself, or after installing it, no longer close by themselves (Firefox closed seconds later): Arke started by the installer now starts again like from the Start menu (#414)
+    - With "The last folder" as the start location, pinned tabs come back after closing and reopening Arke (#1107)
+    - Pasting files copied outside a virtual machine waits as long as they are still coming, also when the virtual machine writes them under another name first (#678)
+    - The date format setting shows the time now as an example, written the way your PC writes dates, instead of a fixed date
+    - The Arke mark in the top-left corner and the space around it drag the window too, so a window pushed mostly off the right edge can be pulled back (#1116)
+    - F2 right after clicking a favorite in the sidebar renames the favorite, as in File Explorer, when nothing is selected in the list (#1045)
+    - Run as another account, Arke's "System" theme follows the desktop it is shown on, Settings say that background mode doesn't apply then, and the Russian start setting reads correctly and is found by more words in every language (#1118)
+    - The font list in Settings has a scrollbar, like the other long lists (#1136)
+    - Ctrl+Up, Ctrl+Down, Ctrl+Home and Ctrl+End (and Ctrl+Left and Ctrl+Right in icon views) move the cursor without changing the selection, so items that aren't next to each other can be picked from the keyboard with Ctrl+Space (#1160)
+    - After Win+E opens Arke, releasing the Windows key no longer opens a launcher set to open on the Windows key alone, such as Raycast (#1143)
+    - Deleting to the Recycle Bin on a drive whose bin holds a great many items no longer stays on "Getting ready" while Arke counts the bin: the delete goes through Windows until the count is done, Cancel works meanwhile, and a count cut short by closing Arke goes on from there next time (#1163)
+    - Deleting a big folder such as node_modules for good no longer keeps the drive so busy that other programs stall: Arke deletes on fewer threads at once when more of them would only queue up on the drive, on all of them where the drive keeps up, and lets other programs' disk work go first (#1032)
+    - Arke no longer keeps you from moving, renaming or deleting a folder with "in use" because a tab or an expanded folder still shows a folder inside it (#1131)
+    - The first right-click after Arke starts no longer shows a program's commands twice under "More options", once as rows and again in its own submenu, as Bandizip's did (#941)
+    - A file inside a share's previous version (an @GMT- folder from Previous Versions) opens in its program instead of being taken for a folder (#1125)
+    - Extracting a RAR archive through Windows' own tar no longer fails when tar only warns about entries it passed on whole, and when Arke can't read the stream, the message says where it broke instead of listing tar's warnings
+    - Home shows the notices of what is done from it, such as a drive that couldn't be ejected from its card, which used to stay hidden behind it
+    - When a drive can't be ejected because a program is using it, the notice offers Retry and "Eject with Windows", which lets Windows ask whether to force it, as File Explorer's Eject does
+    - Files dragged in from another program, such as out of a zip folder in File Explorer, are no longer ignored when dropped right after typing in Arke (for example naming a new folder)
+    - Opening a network share no longer says it can't connect when the share opens fine, as on a PC whose firewall or proxy refuses Arke's own quick check of the server (#1161)
+    - While editing the layout, the Shelf no longer looks like it can be dragged on its own: it moves with Favorites, and dragging it did nothing (#1027)
+    - Renaming several items at once names them as File Explorer does: no numbers when no two of them share an extension, and otherwise numbers counted within each extension (#1173)
+    - A downloaded update has its signature checked again right before it is installed, also when it waited for a restart
+    - The background index service leaves out the same folders from its live changes as from its first listing, and sends only your own profile when it can't tell where profiles are
+    - WebDAV locations follow a server's redirects themselves, within the same server only, and never from https to http
+    - Remembered passwords for SFTP and WebDAV locations are saved for the location's scheme, user name, server and port, not the server alone. One saved before is kept for the only saved location on its server; otherwise it is asked for once more
+    - Items an SFTP or WebDAV server or a phone lists with a name that isn't one (empty, .., or with / or \) are left out, and deleting a folder on a server only ever goes into the folder itself
+    - Extracting stops with "disk full" before it would leave the drive without room, and an item that holds more than its archive says stops there
+    - Dragging the search box in the title bar moves the window on Home, the Recycle Bin and Settings too, as it does on a folder
+    - Maximizing or resizing the window on Home, the Recycle Bin or Settings keeps the title bar's search box centered, instead of where it was before
+    - What Arke just made, copied or moved into the folder shown appears there even when Windows doesn't report the change, instead of only after F5 (#1130)
+    - In grouped Icons view, a selection box drawn far down a long folder takes the items under it, not ones a row or more above (#1182)
+    - Stepping through pictures in Quick Look with the arrow keys keeps the one shown until the next is ready, with no blank or black flash between them (#1184)
+    - Updated the libraries SFTP sign-in uses to their latest fixes
+    - With "Expand folders in the list" on, the folders inside an expanded folder show their size in the Details view instead of a blank (#1193)
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Koimsurai/Arke/releases/tag/v0.12.3
+ReleaseTime: 2026-12-10T08:11:50.0000000Z

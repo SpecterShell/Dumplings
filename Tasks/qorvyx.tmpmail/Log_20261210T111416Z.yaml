@@ -1,0 +1,41 @@
+Version: 0.3.8
+Installer:
+- Architecture: x64
+  InstallerType: zip
+  NestedInstallerType: portable
+  InstallerUrl: https://github.com/qorvyx/tmpmail/releases/download/v0.3.8/tmpmail-0.3.8-x86_64-pc-windows-msvc.zip
+  NestedInstallerFiles:
+  - RelativeFilePath: tmpmail-0.3.8-x86_64-pc-windows-msvc/tmpmail.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    tmpmail 0.3.8 adds DuckMail as a new provider, brings tempmail.lol back with your own free API key, and gives clearer errors when a service is down.
+    Added
+    - DuckMail (duckmail). A new free provider: your own username, a choice of domains, attachments, raw source, delete and login. Addresses last 24 hours. It is third in the default order, after mail.tm and DropMail.
+    - tempmail.lol with your own key. tempmail.lol now makes inboxes only for accounts, free ones included. Get a free key at https://tempmail.lol/account and set it in TMPMAIL_TEMPMAIL_LOL_KEY or as tempmail_lol_key in config.toml (the desktop app has a field for it in Settings). Without a key, new skips tempmail.lol and says why, new -p tempmail_lol explains where to get one (exit 64), and providers shows that it needs a key. The key is sent only to tempmail.lol, never printed, and config errors hide any line that may hold it; on Linux and macOS tmpmail warns when other users can read a config file that holds it, and the desktop app saves it readable only by you.
+    - providers says what a provider needs. needs your own free API key when it can't make inboxes as set up; --json has needs_setup.
+    Changed
+    - Clearer errors when a service can't be reached. tmpmail used to report only its last attempt, often an IPv6 "Network is unreachable" on a machine without IPv6. It now tries each of the service's addresses and reports the most telling error, for example Connection refused (os error 111) at 135.181.20.167:443.
+    - mail.tm: under its request limit. mail.tm now allows 40 requests a minute. Each running tmpmail keeps below that on its own, so checking several mail.tm inboxes from one process no longer runs into it; a request waits at most a few seconds for a slot, and wait keeps its own timeout.
+    - DropMail: the token in a header. The session token is sent in the Authorization header, as DropMail now advises, instead of in the URL. A RATE_LIMIT_EXCEEDED answer is waited out like a 429.
+    - Default order: mailtm, dropmail, duckmail, guerrilla, tempmail_lol, mailgw.
+    - Minimum Rust 1.88 (ratatui 0.30), for cargo install and the library.
+    Security
+    - url 2.5.9 (RUSTSEC-2026-0592).
+    Library
+    Additions only: config::ApiKey, config::hide_key_lines, config::TEMPMAIL_LOL_KEY_ENV, Config::tempmail_lol_key, provider::configure, provider::missing_body_note, and the Provider methods setup_missing and degraded (both with defaults).
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/qorvyx/tmpmail/releases/tag/v0.3.8
+ReleaseTime: 2026-12-06T16:56:41.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    ED1E23FB0B8871B8FE90D32AA21D527834A8D9B046F244D0DA609CB98A8A22C7:
+      Observation:
+        ObservedAt: 2026-12-10T11:14:16.8526899+00:00
+        Presence: Unknown
+        VerificationStatus: UnknownError
+        SignatureType: None
+      Baseline: 

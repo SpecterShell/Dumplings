@@ -1,0 +1,25 @@
+Version: 1.2.0
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/jiassia/NeuProse/releases/download/v1.2.0/Neuprose-Setup-1.2.0.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    这版重点修了文档保存和恢复。保存失败时保留原文件，检测到外部修改时不直接覆盖，崩溃后重开也会保留可用的恢复稿。PDF 的高亮和便签操作也更顺手。
+    新增 macOS 和 Linux 版本。
+    文档编辑
+    - Word：崩溃后重开会保留恢复稿和图片；保存途中改页面颜色、镜像页边距等设置，不会被旧的保存结果盖掉。加密文档另存时沿用源文档的加密设置。
+    - Excel：插行、新建表格或透视表等操作一起保存时，先完成全部修改，再写回原文件。打开 CSV 后切换工作表，也不会用另一张表覆盖原 CSV。
+    - PPT：文件被其他程序或同步工具修改后，保存会提示冲突并保留当前编辑，可以另存副本，不会直接盖掉磁盘上的版本。
+    - PDF：既可以先选文字再点高亮，也可以先点高亮再拖选。没确认的便签草稿不会因误点消失；如果有编辑无法写入，保留原 PDF 和待保存修改。保存期间新加的编辑也不会被旧回执带着一起关掉。
+    - Markdown / LaTeX：Markdown 打印、导出会使用当前内容，连续编辑重复段落时更能保留原有排版；LaTeX 下一次自动编译会重新读取外部依赖，即使文件大小没变，也不会因此沿用旧 PDF。
+    文件管理与 AI
+    - 文件树替换文件时，回收站操作失败会保留旧件。Agent 导入不会覆盖工作区已有文件，提交和恢复前也会再次核对目标版本。
+    - 模型生成请求遇到网络错误时，不再自动重发可能已经送达的请求。Word 的 AI 命名不可用时，可以继续手动另存。
+    - 新增 Windows AI 设置加密预览，默认关闭。显式启用后，同一 Windows 账户下的桌面端和 NeuProse CLI 可以读取加密配置。更新不会自动迁移已有设置。
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/jiassia/NeuProse/releases/tag/v1.2.0
+ReleaseTime: 2026-12-09T09:09:38.0000000Z
