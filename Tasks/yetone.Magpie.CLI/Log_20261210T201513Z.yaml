@@ -1,0 +1,70 @@
+Version: 0.1.6138
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6138/magpie-cli-windows-amd64.exe
+- Architecture: arm64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6138/magpie-cli-windows-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Improvements
+    - Improved gateway efficiency by ensuring each request hashes a conversation's opening only once.
+    Performance
+    Performance: each request hashes its conversation once, not twice
+    To keep a conversation on the account that answered it and to group its turns, magpie derives an id from how the conversation opens: its first message, screenshots and all. A request with pictures hashed that opening twice, once to pick the account and once for the turn's record. Now both read the one hash. The id itself doesn't change.
+
+    | Measure                                                                                                                                           | Before      | After       | Change                           |
+    | ------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | ----------- | -------------------------------- |
+    | Hashing a request with 3 screenshots, 7.5 MB (Apple M5 Pro, macOS)                                                                                | 2 × 2.26 ms | 1 × 2.26 ms | −2.26 ms per request             |
+    | Same with 1 screenshot, 2.5 MB (Apple M5 Pro, macOS)                                                                                              | 2 × 1.69 ms | 1 × 1.69 ms | −1.69 ms per request             |
+    | magpie's CPU for 10 requests with 3 pictures each (sandbox holding a scrubbed copy of a real provider setup, Apple M4 Pro, macOS; mean of 8 runs) | 1261 ms     | 1248 ms     | −1.1% (within run-to-run spread) |
+
+    Together with v0.1.6134, a request with 3 screenshots now hashes its opening once where it used to hash it three times.
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Improvements
+    - 通过确保每个请求仅对对话开头进行一次哈希处理，提高了网关效率。
+    性能
+    性能：每个请求只算一次对话哈希，不再算两次
+    为了让对话留在回答过它的账号上、并把同一对话的各轮归到一起，magpie 会根据对话开头（第一条消息，连同截图）算一个 id。带图片的请求以前要把开头算两遍：一遍用来选账号，一遍用来记录这一轮。现在两处共用同一次结果，id 本身不变。
+
+    | 指标                                                                                                              | 优化前      | 优化后      | 变化                            |
+    | ----------------------------------------------------------------------------------------------------------------- | ----------- | ----------- | ------------------------------- |
+    | 带 3 张截图（7.5 MB）的请求算哈希（Apple M5 Pro，macOS）                                                          | 2 × 2.26 ms | 1 × 2.26 ms | 每个请求少 2.26 ms              |
+    | 带 1 张截图（2.5 MB）的请求（Apple M5 Pro，macOS）                                                                | 2 × 1.69 ms | 1 × 1.69 ms | 每个请求少 1.69 ms              |
+    | 10 个各带 3 张图片的请求，magpie 的 CPU 用量（沙盒，内含一份脱敏的真实服务商配置，Apple M4 Pro，macOS；8 次平均） | 1261 ms     | 1248 ms     | −1.1%（在每次运行的波动范围内） |
+
+    加上 v0.1.6134，带 3 张截图的请求现在只算一次开头哈希，以前要算三次。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/yetone/magpie/releases/tag/v0.1.6138
+ReleaseTime: 2026-12-10T19:51:56.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-10T20:15:19.8103936+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-10T20:15:19.8103936+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    3D1E851FD5140A44363D315A160089D00A4C204827F53CE56518C32222345023:
+      Observation:
+        ObservedAt: 2026-12-10T20:15:24.1947908+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-10T20:15:24.1947908+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
