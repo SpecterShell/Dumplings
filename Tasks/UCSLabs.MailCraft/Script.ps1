@@ -1,6 +1,6 @@
 param($Context)
 
-$Object1 = Invoke-GitHubApi -Uri 'https://api.github.com/repos/UCS-Care-Group/mailcraft/releases/latest'
+$Object1 = Invoke-GitHubApi -Uri 'https://api.github.com/repos/UCSLabs/mailcraft/releases/latest'
 
 # Version
 $Context.CurrentState.Version = $Object1.tag_name -replace '^v'
