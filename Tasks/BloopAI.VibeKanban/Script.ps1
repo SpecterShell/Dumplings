@@ -6,21 +6,34 @@ $Release = Invoke-DumplingsTaskSource
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
-$X64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name -match '^windows-x64-vibe-kanban\.zip$' } -Label 'Windows x64 portable archive'
+$X64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name -match '^windows-x64-vibe-kanban\.zip$' } -Label 'Windows x64 application zip'
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture  = 'x64'
-  InstallerType = 'zip'
-  InstallerUrl  = $X64Asset.browser_download_url | ConvertTo-UnescapedUri
+  Architecture        = 'x64'
+  InstallerType       = 'zip'
+  NestedInstallerType = 'portable'
+  InstallerUrl        = $X64Asset.browser_download_url | ConvertTo-UnescapedUri
 }
-$Arm64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name -match '^windows-arm64-vibe-kanban\.zip$' } -Label 'Windows arm64 portable archive'
+$Arm64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name -match '^windows-arm64-vibe-kanban\.zip$' } -Label 'Windows arm64 application zip'
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture  = 'arm64'
-  InstallerType = 'zip'
-  InstallerUrl  = $Arm64Asset.browser_download_url | ConvertTo-UnescapedUri
+  Architecture        = 'arm64'
+  InstallerType       = 'zip'
+  NestedInstallerType = 'portable'
+  InstallerUrl        = $Arm64Asset.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
 if ($Update.NeedsMetadata) {
+  # Each archive carries the single application executable at its root.
+  $Context.InstallerFiles[$Update.CandidateState.Installer[0].InstallerUrl] = $ArchiveFile = Get-TempFile -Uri $Update.CandidateState.Installer[0].InstallerUrl
+  $Archive = [System.IO.Compression.ZipFile]::OpenRead($ArchiveFile)
+  $Update.CandidateState.Installer[0]['NestedInstallerFiles'] = @([ordered]@{ RelativeFilePath = @($Archive.Entries | Where-Object { $_.FullName -match '\.exe$' })[0].FullName })
+  $Archive.Dispose()
+
+  $Context.InstallerFiles[$Update.CandidateState.Installer[1].InstallerUrl] = $ArchiveFile = Get-TempFile -Uri $Update.CandidateState.Installer[1].InstallerUrl
+  $Archive = [System.IO.Compression.ZipFile]::OpenRead($ArchiveFile)
+  $Update.CandidateState.Installer[1]['NestedInstallerFiles'] = @([ordered]@{ RelativeFilePath = @($Archive.Entries | Where-Object { $_.FullName -match '\.exe$' })[0].FullName })
+  $Archive.Dispose()
+
   try {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
@@ -33,7 +46,7 @@ if ($Update.NeedsMetadata) {
         if ($Node.Name -match '^h([1-6])$') {
           $HeadingLevel = [int]$Matches[1]
           if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-            $Skip = $Node.InnerText -match "^\s*(What's Changed|New Contributors)"
+            $Skip = $Node.InnerText -match "^\s*(?:What'?s Changed|New Contributors)\s*$"
             if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
           }
         }
