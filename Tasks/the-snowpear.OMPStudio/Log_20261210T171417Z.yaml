@@ -1,0 +1,99 @@
+Version: 0.2.16
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/the-snowpear/omp-studio/releases/download/v0.2.16/OMP-Studio-Setup-0.2.16-windows-x64.exe
+- Architecture: arm64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/the-snowpear/omp-studio/releases/download/v0.2.16/OMP-Studio-Setup-0.2.16-windows-arm64.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    下载 / Downloads
+    独立 Web / SSH 运行环境 · Standalone Web and SSH environments
+    已安装版本可在「设置 → 更新与维护」检查更新。独立环境解压后运行 omp-studio-web.cmd start（Windows）或 ./omp-studio-web start（macOS / Linux），再运行 pair 获取配对链接。Linux x64 桌面包需要 AVX2 与 glibc 2.39+；macOS 包采用 ad hoc 签名，尚未公证。
+    Existing installations can check for updates in Settings → Updates and maintenance. To start a standalone environment, extract the archive and run omp-studio-web.cmd start on Windows or ./omp-studio-web start on macOS or Linux. Run the same launcher with pair to get a pairing link. The Linux x64 desktop requires AVX2 and glibc 2.39 or later. The macOS packages are ad hoc signed and unnotarized.
+    本版概览
+    2026-12-11 · 内置 Runtime：19.4.3-studio.6
+    0.2.16 为对话草稿、会话分支与工作台活动带来一轮改进：未发送的 Composer 草稿可在重启后恢复；可在兼容 Runtime 上回退、撤销回退、切换分支或非破坏性分叉；新增会话引用、活动中心与生成速度图表。Runtime 补丁基于上游 OMP 19.4.3，Studio patchset 从正式版 studio.1 更新至 studio.6。
+    重构前后的会话切换
+    在同一台 Windows x64 机器上，两个已打开会话之间来回切换，从点击到目标正文就绪的中位数由 517.5 ms 降至 189.1 ms，缩短 63.5%。较慢的切换也有改善，暖切 P95 从 763.8 ms 降至 548.9 ms。首次打开会话的中位数从 931.3 ms 降至 572.9 ms。
+
+    从两个官方 Setup 包提取各自的主进程、Host 和 Renderer，在同一 Electron 43.8.8 环境中运行。v0.2.15 的产品源码与重构起点一致。按旧版 → 新版 → 新版 → 旧版运行四轮，每轮使用独立离线配置和 24 个合成会话，每个会话 160 条消息。每版合计 24 次冷切、48 次暖切，全部计入对应统计。测试每 30 ms 检查目标正文是否包含最后一条消息、切换是否已结束。部分采样期间有后台构建或测试，两版都受到影响。以上为本机离线结果。逐次耗时与测试环境 · 开发阶段的首帧与缩略图分析
+    对话、草稿与会话分支
+    - 未发送的 Composer 草稿可在应用重启后恢复，侧栏会标出有草稿的会话。支持的附件与引用独立保存；临时秘密值及仅当前 Runtime 进程有效的引用不会写入草稿。
+    - 可通过 @、会话 ID 或 session:// URI 插入会话引用；查找范围限定在相关 Host／项目内，并可选择消息摘录随引用发送。
+    - 在兼容 Runtime 上，可回退到某条用户消息之前、预览并选择恢复 Runtime 记录的文件修改，之后也可撤销回退。回退要求已持久化且空闲的会话；未被 Runtime 记录的 Shell 副作用需要另行处理，旧 Runtime 可能仅支持对话回退。
+    - 可在已保存的会话分支间切换，不会因此改写工作区文件；也可从用户消息、已保存的助手回复或当前对话分叉新会话，而不打断原会话正在进行的生成。部分分叉方式需要较新的 Runtime 与持久化会话。
+    活动、通知与终端
+    - 活动中心汇总运行中或等待处理的会话、后台任务与通知记录，并可跳转回相关对话或面板。桌面任务栏／Dock 可提示需要关注的活动。
+    - 新增会话与当前轮次的生成速度图表，可查看请求采样和等待、工具执行区间。部分实时速度由可见输出估算；缺少计时数据时不会补造数值。
+    - 终端新增右键菜单，可复制、粘贴、全选、清屏及处理终端 URL，并可设置右键交互。TUI 开启鼠标上报时保留普通右键行为；Shift 可作为 Studio 菜单的操作方式。
+    工作台与可靠性
+    - 长回复流式显示和切换会话时，工作台会释放旧内容占用的内存。桌面工作台崩溃后，Studio 会尝试重新加载窗口并连接原有后台会话，多次失败后可选择手动重试。
+    - 更多 Runtime 设置现在有简体中文名称、说明和选项。切换语言时保留正在编辑的设置。
+    - 切换对话时更好地保留工作台与编辑器状态、草稿和阅读位置；大型对话记录分段准备。此版本不宣称固定的切换提速比例。
+    - Runtime 恢复流程会优先尝试复用已有 Bridge，并限制自动恢复；启动诊断区分工作区身份不符与 Runtime 启动失败。失败摘要经过长度限制和敏感信息处理。
+    - 已发现技能按文件身份区分，避免同名技能误匹配；修复分支导航、会话切换与过期读取可能显示旧内容的问题。
+    - macOS Intel 可在原生 Intel Mac 上进行本机源码打包（darwin-x64）；交叉构建仍不支持。本版官方 macOS 下载仍仅提供 Apple Silicon（arm64），不包含 Intel 安装包。
+    适用范围与验证边界
+    - 回退只处理 Runtime 跟踪且满足安全条件的文件修改，不承诺还原任意 Shell 或未跟踪文件副作用；发生磁盘冲突、过大或不支持的文件时，需按提示手动处理。
+    - 终端右键和剪贴板功能的打包 Electron、macOS 原生快捷键、真实 TUI 鼠标、独立窗口以及非 HTTPS Web UI 行为，需要在相应环境验收；自动化测试与跨平台打包不能替代这些真机检查。
+    - macOS 安装包未公证；跨平台构建审计不等于对所有操作系统版本、硬件架构、SSH 环境及外部服务完成了实机验收。
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    December 11, 2026 · Bundled Runtime: 19.4.3-studio.6
+    OMP Studio 0.2.16 improves Composer drafts, conversation branches and workbench activity. Unsent drafts can be restored after restart. With a compatible Runtime, rewind and undo a rewind, navigate saved branches, or fork without interrupting the source conversation. Session references, an Activity Center and generation-speed charts are also included. The Runtime remains based on OMP 19.4.3; the Studio patchset advances from the previous public studio.1 to studio.6.
+    Conversation switching before and after the refactor
+    On the same Windows x64 machine, switching between two previously opened conversations took a median of 189.1 ms in v0.2.16, down 63.5% from 517.5 ms in v0.2.15. Slower warm switches also improved, with the 95th percentile falling from 763.8 ms to 548.9 ms. Opening a conversation for the first time fell from a median of 931.3 ms to 572.9 ms.
+
+    The test used the main process, Host and renderer extracted from each official Setup package with the same Electron 43.8.8 harness. The product code in v0.2.15 matches the refactor's starting point. Four runs followed the order old → new → new → old. Each used a fresh offline profile with 24 synthetic conversations of 160 messages each. All 24 cold and 48 warm switches per version counted. The test polled every 30 ms until the target transcript contained its final message and switching had finished. Background builds or tests were present during some measurements of both versions. These figures apply to local offline switching on this machine. Individual timings and test environment · Development traces for first paint and minimap CPU time
+    Conversations, drafts and branches
+    - Restore unsent Composer drafts after an app restart, with a sidebar indicator for conversations that have drafts. Supported attachments and references are stored separately; ephemeral secret values and references that exist only in the current Runtime process are not persisted.
+    - Insert a session reference with @, a session ID or a session:// URI. Lookup is scoped to the relevant Host/project, and selected message excerpts can accompany the reference.
+    - On a compatible Runtime, rewind before a user message, review Runtime-tracked file changes and choose whether to restore them, then undo the rewind if needed. Rewind requires an idle, persisted session. Shell side effects not tracked by the Runtime need separate handling; older Runtimes may support conversation-only rewind.
+    - Navigate saved conversation branches without changing workspace files, or fork from a user message, saved assistant reply or conversation head without interrupting generation in the source conversation. Some fork modes require a recent Runtime and a persisted session.
+    Activity, notifications and terminal
+    - The Activity Center brings together running or waiting conversations, background tasks and notification records, with links back to the relevant conversation or panel. Desktop taskbar/Dock attention indicators surface activity that needs review.
+    - Inspect session and current-turn generation-speed charts, including request samples and waiting/tool intervals. Some live speed values are estimated from visible output; missing timing data is omitted rather than invented.
+    - The terminal context menu supports copy, paste, select all, clear and terminal URLs, with a configurable right-click behavior. Ordinary right-click remains available to TUIs using mouse reporting; Shift provides a way to invoke Studio's menu.
+    Workbench and reliability
+    - Long streaming replies and conversation switches now release memory held by earlier renders. If the desktop workbench crashes, Studio tries to reload the window and reconnect to existing background sessions. After repeated failures, you can retry manually.
+    - More Runtime settings have Simplified Chinese names, descriptions and options. Switching languages preserves edits in progress.
+    - Conversation switches better preserve workbench/editor state, drafts and reading position; large transcripts are prepared in stages. No fixed session-switch speedup is claimed.
+    - Runtime recovery tries an existing Bridge before restarting where possible and bounds automatic recovery. Startup diagnostics distinguish workspace identity mismatches from Runtime launch failures; failure summaries are length-limited and redact sensitive information.
+    - Discovered skills are matched by file identity to avoid confusing same-named files. Fixes also address branch navigation, conversation switching and stale reads.
+    - A native Intel Mac can build a local darwin-x64 package from source; cross-builds remain unsupported. The official macOS downloads for this release are Apple Silicon (arm64) only; no Intel installer is included.
+    Scope and validation boundaries
+    Rewind only handles Runtime-tracked changes that pass its safety and conflict checks; it does not promise to undo arbitrary shell side effects or untracked files. Packaged-Electron clipboard behavior, macOS shortcuts, real TUI mouse reporting, independent windows and clipboard access in non-HTTPS Web UI require testing in their respective environments. macOS packages are ad hoc signed and not notarized. Cross-platform package audits do not constitute real-device acceptance for every OS, architecture, SSH environment or external service.
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/the-snowpear/omp-studio/releases/tag/v0.2.16
+ReleaseTime: 2026-12-10T16:50:08.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-10T17:14:37.0436580+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-10T17:14:37.0436580+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    4DAE7A32D02995296B478E88FFC3530EB30CC9AB06EE1D8CBE55513121FCDBD3:
+      Observation:
+        ObservedAt: 2026-12-10T17:14:45.1521029+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-10T17:14:45.1521029+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

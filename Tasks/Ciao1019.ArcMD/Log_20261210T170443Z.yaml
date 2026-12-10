@@ -1,0 +1,51 @@
+Version: 0.8.4
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/Ciao1019/ArcMD/releases/download/v0.8.4/arcmd-setup-0.8.4-amd64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    本次版本带来全新的知识卡片与 PDF/EPUB/HTML 阅读器摘录系统、Linux / Windows 系统托盘与后台驻留、繁体中文（台湾用语）界面、插件更新检查与可配置自动更新、可拖拽调宽的左侧文件侧边栏以及富文本/源码双模式查找替换，同时集中修复了公式排版、源码分栏对齐、引用块列表与数据库右侧抽屉等多项体验问题。
+    重点更新
+    知识卡片系统与阅读器摘录
+    - 纯 Go 原生知识卡片库（卡片/ 目录标准 Markdown 存储）：新增独立的 internal/cards 领域包，每张卡片以标准 Markdown + YAML frontmatter 存储在空间 卡片/ 目录下，支持文字、摘录、图片、图文、链接五种类型，透明复用全文搜索、问答 Agent、版本历史与云端同步。
+    - 资料库「卡片」瀑布流与相册视图：在资料库新增「卡片」页，支持跨空间检索、按类型/标签/来源多维筛选、图片卡片按标签分组相册展示以及右侧滑出详情编辑面板。
+    - 正文一键建卡与跨空间卡片内嵌：在正文选区浮动栏、正文右键菜单、图片右键菜单、命令栏与 / 斜杠菜单支持快速创建或嵌入知识卡片（![[卡片/...]]），跨空间嵌入时自动拷贝关联图片资源，并在文档底部与阅读器侧栏联动展示相关卡片。
+    - PDF 框选摘录与 EPUB/HTML 选字建卡：PDF 阅读器底部工具栏新增「框选摘录」模式，支持框选页面区域生成高清截图并自动提取区域内文字生成知识卡片；EPUB 与 HTML 阅读器支持选中文本右键直接建卡，并在侧栏点击卡片回跳对应页码或章节锚点。
+    - 侧边栏拖拽平滑过渡与旧版章节兼容：重构侧边栏节点拖拽定位与兄弟行平滑滑移（sidebarRowMatch），同时确保旧版 <!-- arcmd:chapter ... --> 文档打开与保存时平稳还原为标准 Markdown 标题大纲。
+    Linux / Windows 系统托盘与后台驻留（#254 / #256，感谢 @expoli）
+    - 托盘图标与快捷菜单：在 Linux 与 Windows 桌面端支持创建系统托盘图标，左键点击唤出并聚焦主窗口，右键菜单提供显示/隐藏窗口、新建文档、设置与退出入口。
+    - 关窗最小化到托盘与偏好开关：默认点击主窗口关闭按钮时隐藏至托盘（保持 agentIPC、文件监听与插件运行；若桌面环境无法创建托盘则自动降级为直接退出），并在「设置 › 通用」提供「显示系统托盘图标」与「关闭主窗口时最小化到托盘」开关。
+    繁体中文界面与插件自动更新
+    - 繁体中文（台湾用语）支持（#215 / #249，感谢 @Hank076）：新增 zh-Hant 完整界面对照表与原生菜单/对话框本地化，跟随系统 zh-Hant / zh-TW / zh-HK / zh-MO 自动启用或可在设置手动切换；新建空间欢迎文档、日记目录与 HTML/Word 导出语言标签同步适配。
+    - 插件更新检查、CLI plugin:update 与自动更新策略（#247 / #248 / #241，感谢 @expoli）：在「设置 › 插件」对比本地与官方目录版本并高亮可更新卡片，保留插件数据与凭据原地升级；CLI 新增 arcmd plugin:update 命令；支持开启「自动更新官方插件」，并在新版本新增敏感权限时拦截提示确认。
+    侧边栏交互、查找替换与编辑器全面打磨
+    - 左侧文件侧边栏支持拖拽调宽（#221 / #249 / #216 / #261，感谢 @jilin1005）：固定侧边栏右缘支持鼠标拖动自由调整宽度并持久化保存，悬浮模式同步沿用该宽度；按修改时间排序时文件夹默认排在文件前（#232 / #228），修复拖拽重排后空白行与跨空间拖拽卡顿（#231 / #229），修复外部空间文件行焦点移开后路径提示残留（#244 / #233，感谢 @tajiaoyezi）。
+    - 双模式查找替换与长篇源码性能（#246 / #227 / #255）：让文档查找与替换在富文本与源码模式下均清晰可达；长篇 Markdown 源码模式改为按视口裁剪文本编辑区并复用词法状态，大幅提升长文档源码输入与滚动响应。
+    - 源码分栏、引用块与公式/附件修复：
+      - 源码与富文本分栏预览保持滚动比例、折行选区与点击锚点对齐（#243 / #245 / #172，感谢 @tajiaoyezi）。
+      - 修复 Markdown 引用块内嵌套列表及任务列表显示，并修复 Windows 页边书签图标点击无效问题（#257 / #251 / #252）。
+      - 修复有序列表嵌套 $$...$$ 块级公式导致编号重置（#225 / #223）、LaTeX 撇号简写上标排版（#226 / #224）、TeX 区间渲染/间距与 Markdown 图片粘贴（#239 / #234）、块级公式源码默认左对齐（#242 / #237）、Mermaid 代码块 Tab 缩进（#238 / #217）以及 HTML 代码块字面 < 卡死（#236）。
+      - 支持动图 WebP 附件预览（#230 / #218）；优化数据库看板标题重命名、侧边/居中抽屉默认展开属性与行内 Markdown 正文编辑体验（#258，感谢 @expoli）。
+    下载与安装说明
+    提供 macOS（Apple Silicon / Intel）、Windows x64 与 Linux（x64 .deb / .tar.gz / Arch Linux .pkg.tar.zst，ARM64 .deb / .tar.gz）原生安装包，可使用 SHA256SUMS.txt 校验完整性。macOS .dmg、Windows .exe/.zip 与 Linux .tar.gz 便携安装支持应用内签名自动更新；Linux .deb 与 Arch Linux .pkg.tar.zst 由系统包管理器管理，请通过 dpkg/apt 或 pacman 升级。官方插件可在应用「设置 › 插件」按需从 Ciao1019/arcmd-plugins 下载或更新。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Ciao1019/ArcMD/releases/tag/v0.8.4
+ReleaseTime: 2026-12-10T17:02:59.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-10T17:04:59.1047993+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-10T17:04:59.1047993+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

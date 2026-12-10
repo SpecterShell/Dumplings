@@ -1,0 +1,41 @@
+Version: 0.3.5
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/margbug01/MyDouyin/releases/download/v0.3.5/mydouyin-setup-0.3.5-amd64.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    - 新增 MyInstagram 原生模式、聚合直播真全屏与抖音体验优化（感谢 @DKDC0，#435；感谢 @GoldTest，#218；感谢 @yyyzzzttthhh，#514 #497；感谢 @olo12119，#499）：
+      - MyInstagram 原生模式上线：桌面端新增原生绘制的 Instagram 信息流网格、竖屏短视频播放器、关键词搜索、用户主页与评论抽屉，支持点赞、收藏与关注；后台登录会话页仅在进入模式或登录时按需懒加载并在空闲时自动销毁释放内存，被动提取 Relay 模块 doc_id 并带网页接口回退，零模拟点击副作用；
+      - MyLive 直播间真全屏与抖音分享/连续刷作品：聚合直播（虎牙、斗鱼、B 站）支持顶栏/底栏按钮、右键菜单、F 键与 1×1 双击进入系统全屏，按 Esc 原样恢复多宫格；抖音直播间底栏分享按钮接入私信好友分享面板，「正在播放」定位到「TA 的作品」后上下滑动顺着该作者作品集连续播放。
+    - 播放器弹幕无缝过渡、双平台统一章节、工具栏旋转锁定与自定义前进倍速（感谢 @yewbrook，#511 #512 #513 #518；感谢 @ZhonFortune，#500；感谢 @hc98，#495；感谢 @nuomi092，#488；感谢 @ndd200，#510；感谢 @xkycbn，#507）：
+      - 倍速与跳转弹幕平滑延续及高密度渲染降载：切换倍速时原地重算在飞弹幕速度不整屏重建，快进/快退 5s 与拖动进度条平滑延续屏幕内弹幕；修复高密度全屏弹幕精灵图集与圆角缓存抖动导致的 CPU 与内存飙升；
+      - 统一章节「下一章」、工具栏长按锁定旋转与可选前进倍速：抖音与 B 站统一为 第 N 章：标题 ｜ 下一章 › 双段胶囊，点击目录行实时切章高亮且不自动关窗；视频旋转按钮移入全播放器工具栏自适应布局并支持长按 500ms 锁定跨集角度；「设置 → 快捷键」新增长按 → 前进倍速档位（1.5×–4×）；
+      - 失焦恢复防误暂停与分离音频回音修复：吸收「窗口失焦自动暂停」唤醒恢复那一击的暂停切换；修复 Windows 端红果等分离音视频流在 2× 倍速回退跳转时的回音重影。
+    - MyBili 个性化推荐与紧凑网格、红果双端云同步与安卓四档画面缩放（感谢 @nuomi092，#493；感谢 @yewbrook，#515 #516 #517；感谢 @ndd200，#502 #505 #506 #519；感谢 @li873582595，#509）：
+      - MyBili App 个性化推荐、沉浸置顶弹幕与多列紧凑网格：B 站扫码登录自动换取持久化 App OAuth access_key 驱动个性化「APP 推荐」；侧栏新增「稍后再看」直达入口；收起侧栏沉浸舞台延伸至窗口顶沿使上方黑边弹幕直贴顶边；稍后再看、观看历史与排行榜升级为 1–6 列自适应紧凑 16:9 网格；
+      - 红果双端云同步闭环、无缝切集、多季折叠瀑布流与安卓四档缩放：桌面与 Android 双端补齐红果历史/追剧云端定时拉取、本地磁盘持久化与上传失败退避重试，桌面端自动连播与切集原地无缝过渡；追剧、最近观看与预约支持多季折叠展开及列表/瀑布流切换；Android 触屏短视频与红果短剧新增「自适应居中 / 置顶自适应 / 铺满裁剪 / 拉伸填满」四档画面缩放。
+    - TVBox 交互式网盘授权、分屏 MyTV 抽屉与安卓直连、便携数据自动迁移及桌面体验完善（感谢 @heyzayz，#496；感谢 @aiwenhan2012-star，#508；感谢 @child9527，#494；感谢 @HMwancheng，#520；感谢 @ZhonFortune，#504；感谢 @ndd200，#503；感谢 @yjtm123，#498；感谢 @olo12119，#501）：
+      - TVBox 网盘扫码授权、分屏副栏抽屉菜单与 Android TV MyTV 独立代理：支持 FishConfig 与 FongMi 交互式网盘扫码授权弹窗；分屏副栏 MyTV 新增左侧自动抽屉菜单与直播频道搜索；Android TV 端 MyTV 默认强制直连绕过全局海外代理并新增独立「MyTV 使用代理」开关；
+      - 便携模式两阶段自动迁移与调试配置隔离：开启便携数据模式时自动迁移现有配置、会话与 WebView2 登录态（自动过滤系统目录共存的官方抖音客户端缓存与动态库），设置行显示当前数据目录并提供「打开数据目录」按钮；调试构建自动隔离至 Douyin-dev 目录且写盘保留未知设置字段；
+      - 常驻托盘、界面字体自定义、输入框右键汉化与双页阅读：新增常驻系统托盘图标开关、界面字体选择与回退链优化、输入框右键菜单中文汉化、番茄小说双页书本跨页排版，以及帧内 UI 列表切片并发快照防闪退。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/margbug01/MyDouyin/releases/tag/v0.3.5
+ReleaseTime: 2026-12-10T16:20:08.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-10T17:14:10.4902085+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-10T17:14:10.4902085+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
