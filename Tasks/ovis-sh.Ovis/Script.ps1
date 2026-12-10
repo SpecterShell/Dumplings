@@ -9,7 +9,7 @@ $Context.CurrentState.Version = $Object1.tag_name -replace '^v'
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'nullsoft'
-  InstallerUrl  = $Object1.assets.Where({ $_.name.EndsWith('.exe') -and $_.name.Contains('x64') }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
+  InstallerUrl  = $Object1.assets.Where({ $_.name -eq 'Ovis-win-x64.exe' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
