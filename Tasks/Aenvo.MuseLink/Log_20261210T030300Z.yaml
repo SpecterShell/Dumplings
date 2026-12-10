@@ -1,0 +1,71 @@
+Version: 0.6.2
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/Aenvo/MuseLink/releases/download/v0.6.2/MuseLink-0.6.2-windows-x64-setup.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    新增功能
+    - Windows 本机磁盘授权现支持同时附加 SMB/UNC 网络共享文件夹（#46）：无需再在「管理本机磁盘」与 SMB 网络共享之间二选一；在整盘模式下可直接添加或移除局域网 UNC/映射盘共享目录（切换模式时自动保留已有网络共享路径而不误带历史本地文件夹），本机磁盘继续使用 Everything 加速索引，网络目录保持按需搜索、单根离线隔离（503）且严格禁止命令执行（403）。
+      - 在 core/access.rs、core/access_runtime.rs、service.rs 为 AccessPolicy 新增独立可选字段 network_roots，仅在 ScopeMode::Full 下与已选本机磁盘合并生效，校验别名不得与保留磁盘别名（drive-*/root/test-disk）及既有文件夹冲突；同时在混合全局搜索中将网络根始终拆分至独立作用域按需扫描（有 Everything 时本机磁盘继续走 Everything，无 Everything 时网络目录也不再被整盘扫描饿死），并修复 resolve_scoped_subdir / list_authorized_subfolders 对 SMB 子目录的重解析点校验与无子目录 UNC 共享根（\\server\share）校验。
+      - 在 src/components/file-access-panel.tsx、src/lib/agent-setup.ts 与 src/lib/use-bridge.ts 为 Windows 整盘模式提供「添加网络路径」区块、即时自动保存与模式双向切换时的网络共享承接，同步更新四语文案与 README*.md。
+    问题修复与体验优化
+    - 远程审批控制台与请求边界修复（#50，感谢 @KammyAugust11）：退出登录在本机保存失败时如实提示而非假装成功；修复停止后立刻重连可能出现两个并行轮询循环的问题；首次加载遇到网络失败后自动重试；提示音复用同一个 AudioContext；超大目录列表降低内存占用；超长相对路径直接拒绝。
+      - remote_approval_api.rs 修正 Host: [::1]:端口 被误判为 HTTPS 的问题并严格校验方括号与数字端口（同时支持多级 X-Forwarded-Proto），退出失败时返回 save_failed 且不清除会话 Cookie；remote_approval_assets/app.js 补全 save_failed 四语提示、为首次加载增加指数退避与 502/503/504（及非 JSON 代理错误页）自动重试，并防止退出按钮重复并发提交。api.rs 在枚举时边选边留（内存与 5000 条返回上限成比例）、为未鉴权限流表增加过期清理与 16384 硬上限（满表按 fail-closed 拒绝），并在原始读取响应上增加 X-Content-Type-Options: nosniff。path_guard.rs 与 access_runtime.rs 对超过 32 KiB 的相对路径在规范化分配前直接返回 invalid path。
+    - 启动加载自动隔离单个失效授权目录，避免整机 API 返回 502（#46）：已保存配置中若出现单个目录被删除、外接卷拔出或误填入非法盘符根目录，应用启动时将仅隔离该失效条目并保留其余有效授权继续服务，同时在运行日志与「文件权限」页展示修复提醒并提供一键「清理失效条目并保存」；受保护敏感路径、开发模式越界与结构损坏仍保持严格 fail-closed 拦截。
+      - 在 core/access.rs 新增 AccessPolicy::sanitize_loaded，并在 core/access_runtime.rs 与 service.rs 中将隔离原因写入运行日志和 Snapshot.file_access_warnings（存在加载告警时不短路保存），在 file-access-panel.tsx 顶部提供非阻断警告与一键清理保存按钮。
+    - 修复切换界面语言后既有诊断错误详情残留旧语言的问题：补齐隧道配置校验与文件授权隔离告警的四语诊断词典，并支持跨语言双向识别，切至英/日/韩/简中任意语言时已生成的连接错误和配置告警均可实时完整切换。
+      - 在 src/lib/i18n.tsx 为 diagnostic() 新增跨语言反向查找表及四语复合诊断正则（涵盖隧道不可用详情、配置需修复与失效目录跳过告警），并在 src/lib/messages.ts 补全 validate_provider 与 access.rs 校验错误四语条目。
+    - 优化命令沙箱盘符根目录的协议自描述与首次避坑引导：保持「禁止直接对盘符或 / 根目录执行命令」的沙箱安全底线，在 /agent/v1/roots 新增结构化字段标注盘符根与网络目录，并将盘符根拒执行的 403 报错和四语接入说明升级为可直接引导 AI 选取桌面或具体子目录重试的提示，同时在整盘模式下的「命令授权」卡片补充简明说明。
+      - 在 core/api.rs 的 GET /agent/v1/roots 向后兼容新增 exec_cwd_required_roots 与 network_roots；更新 core/exec_runtime.rs 的盘符根 403 错误信息指引调用 /agent/v1/locations/desktop 或 /agent/v1/list；同步更新四语 connectorBrief 与 src/pages/roots.tsx。
+    安全加固
+    - 审批 PIN 与配对码校验串行化，审计日志字段与历史加载加上限（#51，感谢 @KammyAugust11）：PIN 与一次性配对码校验均在「锁定检查 → 核验 → 失败计数更新」全程持有互斥锁，并行请求无法再绕过失败次数上限多猜。审计条目在落盘与写入内存缓存前对请求可控字段做长度限制（路径与端点 4096 字符、短字段 256、运行消息 8192），启动加载历史日志亦设置字节上限，超长请求值或异常旧日志无法再冲掉日志历史或撑大内存。
+      - remote_approval.rs 为审批状态新增 pin_verify 互斥锁（同步串行化 verify_pin_if_configured / set_pin / clear_pin），并以一致锁序（pending_pairing → limits）串行化 redeem_pairing_code / create_pairing_code，附并行错误 PIN 与并行配对码回归测试。audit.rs 在 Audit::record / runtime_entry / runtime_event 处单次遍历截断并附 ...[truncated N chars] 标记，并为 history_tail 增加 16 MiB 启动读取硬上限，附单元测试覆盖。
+    完整变更见 CHANGELOG.md，使用说明见 中文使用指南。
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Added
+    - Allow attaching SMB/UNC network folders alongside Manage local disks on Windows (#46): You no longer have to choose between full local disk access and an SMB share—in Manage local disks mode you can now attach or remove LAN UNC/mapped-drive folders directly (switching from folder mode carries over existing UNC shares without activating stale local folders), keeping Everything acceleration for local disks while preserving per-root offline isolation (503) and blocking exec (403) on network roots.
+      - Added an independent optional network_roots field to AccessPolicy in core/access.rs, core/access_runtime.rs, and service.rs that merges with selected local disks only under ScopeMode::Full, blocks alias collisions with reserved disk names (drive-*/root/test-disk) or existing folders, always isolates network roots into their own scoped on-demand search during mixed global searches (keeping local drives on Everything when available and preventing network roots from starving behind full-disk built-in scans), and aligned resolve_scoped_subdir / list_authorized_subfolders and bare UNC share roots (\\server\share) for SMB paths.
+      - Updated src/components/file-access-panel.tsx, src/lib/agent-setup.ts, and src/lib/use-bridge.ts with the Windows Add network path control under disk mode, instant auto-save, two-way UNC carry-over on mode switches, four-locale strings, and updated README*.md docs.
+    Fixed & Improved
+    - Remote approval console and request-handling fixes (#50 by @KammyAugust11): signing out now reports a failure when the session could not be removed instead of pretending to succeed; stopping and immediately restarting polling no longer leaves two loops running; the first load retries after a network failure; the alert sound reuses one AudioContext; very large directory listings use less memory; oversized relative paths are rejected.
+      - remote_approval_api.rs no longer treats Host: [::1]:port as HTTPS while strictly validating IPv6 brackets, numeric ports, and multi-hop X-Forwarded-Proto, and a failed sign-out returns save_failed without clearing the session cookie; remote_approval_assets/app.js adds four-locale save_failed messages, exponential backoff plus 502/503/504 (and non-JSON proxy error) retries on bootstrap, and a double-click guard on sign-out. api.rs selects list entries while enumerating (keeping memory proportional to the 5000-entry limit), drops finished windows and enforces a 16384 fail-closed hard cap on the unauthenticated rate-limit table, and sends X-Content-Type-Options: nosniff on raw read responses. path_guard.rs and access_runtime.rs reject relative paths longer than 32 KiB with invalid path before allocating or splitting.
+    - Isolate individual stale authorized folders on startup instead of failing the entire API with 502 (#46): When a saved policy contains an individually missing local folder, unplugged volume, or invalid drive-root entry under roots, startup now isolates only the offending entry so the remaining valid scopes keep serving, surfacing a repair warning in runtime logs and the File Access page with a one-click cleanup-and-save action while keeping protected paths, development-mode escapes, and structural errors strictly fail-closed.
+      - Added AccessPolicy::sanitize_loaded in core/access.rs, surfaced isolation warnings via load_warnings and Snapshot.file_access_warnings in core/access_runtime.rs and service.rs (skipping the no-op save short-circuit while warnings are active), and added the Clean up invalid entries and save button in file-access-panel.tsx.
+    - Fix stale-language diagnostic details remaining after switching UI language: Added missing four-locale translations for tunnel-provider validation and file-access isolation warnings plus cross-locale reverse lookup, so existing tunnel error details and startup warnings update cleanly when switching between Chinese, English, Japanese, and Korean.
+      - Added reverse diagnostic catalog lookup and four-locale composite diagnostic patterns (tunnel unavailable details, file-access repair errors, and skipped-folder warnings) in src/lib/i18n.tsx, and filled missing validate_provider and access.rs validation strings in src/lib/messages.ts.
+    - Improve drive-root command sandbox discoverability and AI self-recovery guidance: While preserving the strict sandbox rule against executing directly on bare drive or / roots, GET /agent/v1/roots now advertises drive roots and network roots explicitly, the drive-root 403 error and four-locale setup briefs guide Muse to pick the Desktop or a concrete subfolder before retrying, and the Command Execution card adds a brief note under full-disk access.
+      - Added backward-compatible exec_cwd_required_roots and network_roots fields to GET /agent/v1/roots in core/api.rs, enriched the drive-root 403 message in core/exec_runtime.rs to reference /agent/v1/locations/desktop and /agent/v1/list, and synced the four-locale connectorBrief and src/pages/roots.tsx.
+    Security
+    - Approval PIN and pairing-code verification are serialized, and audit logs are bounded (#51 by @KammyAugust11): PIN and one-time pairing checks now hold locks across lockout verification, digest checks, and failure-counter updates, so parallel requests can no longer slip extra guesses past the failure limit. Audit entries clamp request-controlled fields (paths and endpoints to 4,096 characters, short fields to 256, runtime messages to 8,192) before disk writes or caching, and startup log loading enforces a byte cap so oversized values or legacy single-line files cannot wipe history or inflate memory.
+      - remote_approval.rs adds a pin_verify mutex covering verify_pin_if_configured / set_pin / clear_pin and serializes redeem_pairing_code / create_pairing_code under a consistent pending_pairing -> limits lock order, with parallel PIN and pairing regression tests. audit.rs performs single-pass clamping with ...[truncated N chars] in Audit::record / runtime_entry / runtime_event and caps history_tail startup reads at 16 MiB, covered by unit tests.
+    ⚠️ Important note for macOS first launch: macOS packages are ad-hoc signed and not notarized with an Apple Developer ID. On first launch:
+    1. Try opening MuseLink.app once, then open System Settings → Privacy & Security → Security and click Open Anyway.
+    2. If macOS Sequoia (15+) still reports that the app "is damaged and can't be opened", run once in Terminal:
+       xattr -dr com.apple.quarantine /Applications/MuseLink.app
+    See CHANGELOG.en.md and the English quick start.
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Aenvo/MuseLink/releases/tag/v0.6.2
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Aenvo/MuseLink/releases/tag/v0.6.2
+ReleaseTime: 2026-12-10T02:24:12.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-10T03:03:02.7346912+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-10T03:03:02.7346912+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

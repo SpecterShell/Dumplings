@@ -1,0 +1,78 @@
+Version: 0.1.6069
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6069/magpie-cli-windows-amd64.exe
+- Architecture: arm64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6069/magpie-cli-windows-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Features
+    - Shared instructions and rules now display as formatted Markdown on the market card, its sheet, and the usemagpie.ai page.
+    Bug Fixes
+    - On macOS, file watching now tracks only the files you follow instead of all nearby files.
+    Performance
+    Performance: magpie no longer watches every file in its config folder (macOS)
+    magpie watches six of its settings files for changes made elsewhere. On macOS the watcher it used opened every one of the ~120 files in ~/.config/magpie and, each time magpie wrote any of them (it does every few seconds), listed the folder and checked all of them again. The new macOS watcher holds only the six files it follows and checks only those. Measured on an Apple M5 Pro, per write to the config folder, with the cost of the write itself taken out; live numbers from the user's own running magpie (15 h up).
+
+    |                                                 | Before                     | After                   | Change            |
+    | ----------------------------------------------- | -------------------------- | ----------------------- | ----------------- |
+    | Watcher CPU per folder write                    | ~0.70 ms                   | ~0.10 ms                | −86%              |
+    | Watcher memory allocated per folder write       | ~70 KB (636 allocations)   | ~0.7 KB (6 allocations) | −99%              |
+    | Open files held in the config folder (live app) | 124                        | 8                       | −94%              |
+    | Share of all memory allocations (live, 15 h)    | ~1% (1.33 GB of 131.75 GB) | ≈0                      | −1.33 GB per 15 h |
+    | Share of idle CPU samples (live)                | 1.8–2.5%                   | ≈0                      | −~2%              |
+
+    Windows and Linux keep their watcher, which never opened files this way.
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    功能
+    - 共享指令和规则现在以格式化 Markdown 显示在市场卡片、其详情弹窗以及 usemagpie.ai 页面上。
+    错误修复
+    - 在 macOS 上，文件监控现在仅跟踪您关注的文件，而不是所有附近文件。
+    性能
+    性能：macOS 上不再监视配置目录里的每一个文件
+    magpie 会监视自己的 6 个设置文件，以便发现别处做的修改。macOS 上原来的监视器会打开 ~/.config/magpie 里全部约 120 个文件，并且每当 magpie 写入其中任何一个（每隔几秒就有一次），都要把整个目录列一遍、把所有文件再检查一遍。新的 macOS 监视器只打开、只检查它关心的这 6 个文件。以下在 Apple M5 Pro 上测量，按"配置目录每被写入一次"计，已扣除写入本身的开销；线上数字来自用户本机运行了 15 小时的 magpie。
+
+    |                                      | 优化前                          | 优化后                | 变化                     |
+    | ------------------------------------ | ------------------------------- | --------------------- | ------------------------ |
+    | 每次目录写入，监视器 CPU             | 约 0.70 ms                      | 约 0.10 ms            | −86%                     |
+    | 每次目录写入，监视器内存分配         | 约 70 KB（636 次分配）          | 约 0.7 KB（6 次分配） | −99%                     |
+    | 配置目录中占用的文件句柄（线上）     | 124 个                          | 8 个                  | −94%                     |
+    | 占全部内存分配的比例（线上 15 小时） | 约 1%（131.75 GB 中的 1.33 GB） | ≈0                    | 每 15 小时少分配 1.33 GB |
+    | 占空闲 CPU 采样的比例（线上）        | 1.8–2.5%                        | ≈0                    | 约 −2%                   |
+
+    Windows 和 Linux 保持原有监视器，它们本来就不会这样逐个打开文件。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/yetone/magpie/releases/tag/v0.1.6069
+ReleaseTime: 2026-12-10T03:01:32.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-10T03:14:00.1293314+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-10T03:14:00.1293314+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    3D1E851FD5140A44363D315A160089D00A4C204827F53CE56518C32222345023:
+      Observation:
+        ObservedAt: 2026-12-10T03:14:04.3132931+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-10T03:14:04.3132931+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
