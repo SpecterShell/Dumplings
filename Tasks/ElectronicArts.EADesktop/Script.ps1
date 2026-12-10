@@ -1,6 +1,7 @@
 param($Context)
 
-$Object1 = Invoke-RestMethod -Uri 'https://desktop-config.juno.ea.com/globalConfig.json'
+# The global config is served as application/octet-stream, and contains keys with different casing that clash in PSCustomObject
+$Object1 = [System.Text.Encoding]::UTF8.GetString((Invoke-WebRequest -Uri 'https://desktop-config.juno.ea.com/globalConfig.json').Content) | ConvertFrom-Json -AsHashtable
 $Object2 = Invoke-RestMethod -Uri "$($Object1.updater.url)/autopatch/upgrade/buckets/92"
 $Object3 = Invoke-RestMethod -Uri "$($Object1.updater.url)/autopatch/versions/$($Object2.recommended.version)?locale=en-US"
 
