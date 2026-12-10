@@ -6,7 +6,9 @@ $Object1 = (Invoke-RestMethod -Uri 'https://s.pcmgr.qq.com/tapi/web/searchcgi.ph
 $Context.CurrentState.Version = $Object1.soft.versionname
 
 # Installer
+# The installer is a 32-bit bootstrapper that only installs on 64-bit Windows
 $Context.CurrentState.Installer += [ordered]@{
+  Architecture = 'x64'
   InstallerUrl = $Object1.soft.url.'#cdata-section' -replace 'sw\.pcmgr\.qq\.com/.+?/.+?/', 'webcdn.m.qq.com/'
 }
 
