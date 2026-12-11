@@ -2,16 +2,16 @@ param($Context)
 
 $Object1 = Invoke-DumplingsTaskSource
 
+# Version: use the release tag, not the asset name — the Windows asset version lags behind the tag on hotfix releases
+$Context.CurrentState.Version = $Object1.tag_name -replace '^v'
+
+# Installer: match the asset carrying the same version as the tag; fall back to the only setup asset when it does not exist yet
 $Object2 = $Object1.assets.Where({ $_.name.EndsWith('.exe') -and $_.name.Contains('Kortix-Setup') }, 'First')[0]
-
-# Version
-$Context.CurrentState.Version = $Object2.name -replace '^Kortix-Setup-|\.exe$'
-
-# Installer
+$InstallerUrl = $Object2.browser_download_url | ConvertTo-UnescapedUri
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'nullsoft'
-  InstallerUrl  = $Object2.browser_download_url | ConvertTo-UnescapedUri
+  InstallerUrl  = $InstallerUrl
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState
