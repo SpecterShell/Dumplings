@@ -1,0 +1,189 @@
+StateFormat: 2
+State:
+  Version: 0.2.8
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/s1dashu/quiet-md/releases/download/v0.2.8/quiet-md-0.2.8-windows-x64-setup.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      这个版本带来：用自己的 Cloudflare 账号免费同步；Codex 和 Claude 插件；对齐 Excalidraw 的画板；云同步默认端到端加密。另外支持 SVG 图片、一键设图片宽度、回到上层文件夹的快捷键，评论更顺手，Linux 有了 .deb 安装包，还有一批社区贡献。
+      - 用自己的 Cloudflare 账号免费同步：
+        - 不注册 Quiet 账号，也能在电脑、手机和网页之间同步：同步服务器部署在你自己的 Cloudflare 账号里，文件只经过你的账号；
+        - 怎么开始：在 README 或 设置 › 同步 ›「自己的服务器」点「部署到 Cloudflare」，大约一分钟就好；部署完的页面上有「在 Quiet 中打开」，点一下这台设备就连上了。也可以在 Quiet 里直接部署、交给 Agent，或者用命令行 quiet sync deploy；
+        - 加设备：在已连接的设备上点「添加设备」，手机用相机扫二维码，网页版 app.quiet.md 粘贴链接就能连；每台设备单独登录，可以单独移除；「更换密钥」不影响已经连上的设备；
+        - 门槛：一个免费的 Cloudflare 账号就够，不用信用卡，也不用付费计划，不用输入任何密钥；GitHub 开了两步验证的话，要输一次验证码；
+        - 支持端到端加密，加密的文件夹在服务器上只有密文；
+        - 限制：免费额度大约 4 GB 存储，快满时会提示；中国大陆访问不了 workers.dev 地址，要用一个托管在 Cloudflare 上的自己的域名；服务器由你自己维护，在设置里点「升级服务器」升级。说明见 docs/selfhost/README.md。
+      - Codex 和 Claude 插件：
+        - 在 Codex 侧栏里用 Quiet：装上 Quiet 插件（codex plugin marketplace add s1dashu/quiet-md，再 codex plugin add quiet@quiet，或者在 ChatGPT 应用的插件页安装），Quiet 就开在 Codex 对话旁边的侧栏里，改的和桌面版是同一批文件，文档、数据表、画板都能直接编辑；
+        - 选中一段文字、几行表格或画板上的图形，点「问 Codex」，选中的内容连同位置一起放进输入框；Codex 用 quiet 工具改的内容会实时出现在侧栏里；
+        - Claude Code 插件：claude plugin marketplace add s1dashu/quiet-md，再 claude plugin install quiet@quiet，提供 quiet 和 quiet_run 两个工具；
+        - 侧栏第一次打开时，按版本下载一次签过名的网页版（15–30 MB，逐个文件校验），之后离线也能用；数据只在本机，侧栏只和本机上的 quiet 通信；
+        - 插件目前支持 macOS 和 Linux，Windows 暂不支持。
+      - 画板对齐 Excalidraw：
+        - 导出图片（⇧⌘E）：PNG 或 SVG，1×、2×、3×，可选背景、深色、嵌入画布数据，也能直接复制；可以另存为、打开 .excalidraw 文件，和 excalidraw.com 互相复制粘贴，图片都保留；
+        - 新工具：激光笔（K）、油漆桶（B）、吸管（⇧S 或 I）、网页嵌入卡片、手绘转形状（⇧X），支持触控板压感；
+        - 画布辅助：网格（⌘'）、滚动条、操作提示、欢迎页、「滚动回到内容」；还有禅模式、查看模式、偏好设置和统计面板；
+        - 在画布上查找（⌘F）、命令面板（⌘/）；本地素材库，可以导入、导出 .excalidrawlib；
+        - 粘贴表格数据生成柱状图、折线图、雷达图；Mermaid 流程图能转成画板元素；
+        - 元素可以加超链接，也能复制指向某个元素的链接；W 包裹或解除包裹，Tab 切换形状类型；文字工具和快捷键对齐上游，画板界面全部能用键盘操作；
+        - 导出和复制的 PNG 里 emoji 是彩色的（感谢 @Lzjin426，#511）；
+        - 中文手写字体改为后台静默下载，界面是中文、日文或韩文时一打开画板就开始下载，下载完之前先用系统字体（#618）；选中文字后可以在属性面板里换字体：手写、普通、代码。
+      - 云同步默认端到端加密：
+        - 笔记先在本机加密再上传：文件内容、文件名、文件夹名、历史版本和设备名，服务器都看不到；用的是 X25519 加 ML-KEM-768 的混合方案（抗量子）、XChaCha20-Poly1305 和 Ed25519；
+        - 不用设密码，也不多一步：第一台设备自动开启；以前已经同步的文件夹在下次同步时自动加密，服务器上的明文随即删除；
+        - 新设备加入：在已有设备上点「允许」或扫二维码，核对两边的 4 位数字一致就行；苹果设备通过 iCloud 钥匙串、安卓通过 Google Block Store 自动恢复（由苹果和 Google 端到端加密）；
+        - 可以导出恢复码（设置 › 同步），高级设置里还有默认关闭的恢复密码；
+        - 网页版：在已登录的设备上点「允许」，或者输入恢复码，浏览器就能打开加密的文件夹；
+        - 设置 › 同步 里能看到哪些设备能打开文件，可以移除；移除的同时让那台设备退出登录，文件夹换上新钥匙，它再也打不开；以后要用，重新登录再加入就行；
+        - 0.2.6 及更早的版本打不开加密的文件夹，会提示更新 Quiet，数据不会损坏；同一个账号的设备请都更新到 0.2.8（0.2.7 也能用）；
+        - 隐私政策已更新：app.quiet.md/privacy。
+      - 图片：
+        - 图片工具条一键设成 25%、50%、75%、100% 宽度（#639）；设置 › 编辑 里可以设新插入图片的默认宽度（#640）；
+        - 支持 SVG 图片：SVG 文件、剪贴板、data URL、网上的 .svg 和直接粘贴的 SVG 代码都能显示（#648）；
+        - 从访达复制图片文件再粘贴，进来的是原图，不再是图标（感谢 @byteoxo，#450）；
+        - 一次插入多张图片会自动排成每行 3 张的小图库，看图时用 ← → 翻看全文的图片；设置 › 编辑 里可以设新图片居中还是靠左（#603、#606）；
+        - 顶层文件夹的 ⋯ › 图片与附件：分全部、图片、附件、未被引用四栏，显示每个文件用在哪篇文档，未被引用的可以一键移出（#586）。
+      - 评论：
+        - 再点一次评论按钮就收起（#671）；你自己的表态在面板里圈出，👍 按钮会亮（#670）；
+        - 点评论数直接定位到第一条评论；删掉被评论的段落时会提示「评论的原文已删除」，可以撤销；
+        - 悬停卡片上的时间不再被截断，占位文字更清楚，英文界面不再出现中文（#669、#668）。
+      - 编辑和导航：
+        - 前往 › 上层文件夹（Mac ⌘↑，Windows 和 Linux Alt+↑）从文档回到它所在文件夹，再按一次到上一层（#641）；
+        - 悬浮大纲展开时正文让开，不再被挡住（#650）；
+        - 设置 › 编辑 › 插入菜单样式 可以选「平铺」，「/」和「+」菜单把块铺开显示；
+        - 法语等键盘用死键打出的反引号也能变成行内代码（#666）；
+        - 选中多个块后，块菜单（颜色、背景色等）作用于全部选中的块（#665）；正文块的悬停底色统一了（#658）；
+        - Objective-C 代码块有了语法高亮（#667）；
+        - 把块拖到另一个块的右边缘就组成左右分栏，拖到分栏里的块右边再加一栏（#569）；
+        - 大纲里拖动标题，整节内容跟着移动，可以放在同级，也可以降成子节（#582）；
+        - 颜色面板的「+」可以任意取色，最近用过的颜色排成一行，深色模式下自动调明暗（#606）；
+        - 粘贴时保留文字颜色，明显大于正文的段落转成一到三级标题（#607）；
+        - 设置 › 外观 › 文档 可以调行高和段间距（紧凑、标准、宽松或自定义），所有文档统一生效（#591）；
+        - 链接可以指向本机的文件、文件夹和其他应用（例如 whatsapp://），打开前会先确认（#581）。
+      - 模板：顶层文件夹里的「模板」文件夹就是模板库，新建 › 从模板新建，自动填上 {{date}}、{{title}} 等；任何文档都能「存为模板」；命令行有 quiet templates 和 new --template（#603）。
+      - 表格和数据表：
+        - 打开 Obsidian 的 .base 文件：在侧栏显示，打开就是它所选文件夹的表格，筛选、排序、分组和列顺序都照 .base，单元格改了会写回各篇文档（#498）；
+        - 表格填充柄：拖动选区右下角，复制内容或延续数字序列，Markdown 表格也能用（#599）；
+        - 数据表「笔记」单元格指向的文档，反向引用里会列出这张表的记录，点一下打开表并定位到那条记录（#504）。
+      - 搜索和文件夹：
+        - 搜索里写 key:value 按属性筛选（感谢 @jsongo，#608）；搜索结果每一行列出文档自己的标签（感谢 @jsongo，#654）；嵌套标签在标签行里按层显示（#592）；
+        - 卡片视图的缩略图有最小字号，按卡片宽度重新换行（#70）；列表视图可以逐个关掉修改、创建、访问时间列（#536）；
+        - .html 文件在侧栏显示，打开是只读页面（不运行脚本、不加载远程资源），标题下有「在浏览器中打开」（#438）。
+      - 网页版：粘贴网页、Word、飞书的内容时保留格式（感谢 @qhhonx，#449）。
+      - 登录时启动：在 设置 › 通用 打开「登录时启动 Quiet」（默认关）。登录电脑后 Quiet 在后台启动，不打开窗口：Windows 和 Linux 上在系统托盘里，macOS 上在程序坞里；点图标打开窗口，新建笔记的全局快捷键也随时可用。macOS 需要 13 或更高版本；Linux 上没有系统托盘时照常打开窗口（#486）。
+      - Windows 便携版：新增解压就能用的 ZIP 包，不用安装（#565）。设置、文件夹列表、日志、缓存和云同步登录都存在程序旁边的 data 文件夹里，不写 AppData，整个文件夹可以拷到 U 盘或别的电脑接着用（登录信息也在里面，给别人之前先退出登录）；文档库仍是你选的文件夹。删掉程序旁边的 portable.txt 就改回用 AppData。便携版不会自动更新，有新版时下载新的 ZIP 覆盖解压。
+      - Linux .deb 包：Debian 和 Ubuntu 可以用 sudo apt install ./quiet-md_0.2.8_amd64.deb 安装，自带 quiet 命令行工具（#651）。.deb 版不会自动更新，装新版 .deb 覆盖即可；想要应用内自动更新请用 AppImage。
+      - 手机端：
+        - 点进文档时不再每次都弹出「粘贴 / 选择 / 全选」（#642）；
+        - 不支持 Vulkan 的安卓设备改用 OpenGL ES 显示，不再白屏，实在不支持会直接说明。
+      - 其他：首次启动时如果在「文稿」里建库失败（例如开了 Windows 的「受控文件夹访问」），不再报错退出，可以另选位置（#660）。
+      感谢这一版的贡献者：@jsongo、@byteoxo、@qhhonx、@Lzjin426；也感谢报告问题的 @D3ller、@madsteed、@facekee、@yangxiucai。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      This version brings free sync through your own Cloudflare account; Codex and Claude plugins; whiteboards that match Excalidraw; and cloud sync that is end-to-end encrypted by default. It also adds SVG pictures, one-click picture widths, a shortcut to the parent folder, smoother comments, a .deb package for Linux, and a batch of community contributions.
+      - Free sync through your own Cloudflare account:
+        - sync between computers, phones and the web without a Quiet account: the sync server runs in your own Cloudflare account, and your files pass only through it;
+        - to start, click Deploy to Cloudflare in the README or in Settings › Sync › Your own server; it takes about a minute, and the page it ends on has Open in Quiet to connect this device. You can also deploy from inside Quiet, hand it to an agent, or run quiet sync deploy;
+        - to add a device, click Add device on one that is connected: a phone scans the QR code, and the web app at app.quiet.md takes the pasted link; each device signs in on its own and can be removed on its own, and changing the key leaves connected devices connected;
+        - all it takes is a free Cloudflare account: no credit card, no paid plan, no keys to type; if your GitHub account uses two-factor authentication, you enter one code;
+        - end-to-end encryption works here too: an encrypted folder is only ciphertext on the server;
+        - limits: the free tier holds about 4 GB, and Quiet warns you as it fills; workers.dev addresses can't be reached from mainland China, where you need a domain of your own on Cloudflare; the server is yours to keep up to date, with Upgrade server in Settings. See cloud/selfhost/README.md.
+      - Codex and Claude plugins:
+        - use Quiet in Codex's side panel: install the Quiet plugin (codex plugin marketplace add s1dashu/quiet-md, then codex plugin add quiet@quiet, or from the ChatGPT app's Plugins page), and Quiet opens beside the thread, editing the same files as the desktop app: documents, data tables and boards;
+        - select a passage, table rows or shapes on a board and press Ask Codex to quote them in the composer with their location; edits Codex makes with the quiet tools show in the panel as they land;
+        - Claude Code plugin: claude plugin marketplace add s1dashu/quiet-md, then claude plugin install quiet@quiet, for the quiet and quiet_run tools;
+        - the first time the panel opens it downloads a signed web build of Quiet once per version (15–30 MB, each file checked), then works offline; everything stays on your computer, and the panel talks only to quiet on this machine;
+        - the plugins work on macOS and Linux for now, not yet on Windows.
+      - Whiteboards that match Excalidraw:
+        - export a picture (⇧⌘E): PNG or SVG at 1×, 2× or 3×, with or without the background, dark, with the scene embedded, or copied; save and open .excalidraw files, and copy and paste with excalidraw.com, pictures included;
+        - new tools: a laser pointer (K), a paint bucket (B), an eyedropper (⇧S or I), web embeds and draw-to-shape (⇧X), with trackpad pressure;
+        - a grid (⌘'), scroll bars, hints, a welcome screen and Scroll back to content; zen and view modes, preferences and a stats panel;
+        - find on the canvas (⌘F) and a command palette (⌘/); a local library that imports and exports .excalidrawlib;
+        - paste table data to make a bar, line or radar chart; turn a Mermaid flowchart into board elements;
+        - give an element a link, or copy a link to an element; W wraps and unwraps, Tab switches a shape's type; the text tool and shortcuts follow upstream, and every control on the board works from the keyboard;
+        - emoji are in colour in exported and copied PNGs (thanks to @Lzjin426, #511);
+        - the Chinese handwriting font downloads quietly in the background, as soon as a board opens when the interface is in Chinese, Japanese or Korean, with the system font in the meantime (#618); pick a text's font in the properties: hand-drawn, normal or code.
+      - Cloud sync is end-to-end encrypted by default:
+        - notes are encrypted on your device before they go up: the server can't see file contents, file names, folder names, past versions or device names; the scheme is a hybrid of X25519 and ML-KEM-768 (resistant to quantum computers), with XChaCha20-Poly1305 and Ed25519;
+        - no password to set and no extra step: the first device turns it on by itself, and folders synced before are encrypted on their next sync, after which the server deletes the plaintext;
+        - to add a device, tap Allow on one you already have, or scan a QR code, and check that both show the same four digits; Apple devices recover through iCloud Keychain and Android devices through Google Block Store (end-to-end encrypted by Apple and Google);
+        - you can export a recovery code (Settings › Sync), and Advanced has a recovery password, off by default;
+        - on the web, tap Allow on a signed-in device or enter your recovery code, and the browser opens your encrypted folders;
+        - Settings › Sync lists the devices that can open your files and can remove one; removing it also signs it out, and its folders get new keys it can never open; to use it again, sign in and join anew;
+        - Quiet 0.2.6 and earlier can't open encrypted folders and asks you to update, without harming anything; please update every device on the account to 0.2.8 (0.2.7 works too);
+        - the privacy policy is updated: app.quiet.md/privacy.
+      - Pictures:
+        - the picture toolbar sets 25%, 50%, 75% or 100% width in one click (#639), and Settings › Editing sets the default width for new pictures (#640);
+        - SVG pictures: SVG files, the clipboard, data URLs, .svg files on the web and pasted SVG code all show (#648);
+        - a picture file copied in the Finder pastes as the picture itself, not its icon (thanks to @byteoxo, #450);
+        - several pictures inserted at once form a small gallery, three to a row, and the viewer's ← and → page through every picture in the document; Settings › Editing chooses whether new pictures sit centred or on the left (#603, #606);
+        - a top-level folder's ⋯ › Pictures and attachments lists all files, pictures, attachments and unused ones, shows which document uses each, and moves the unused ones out in one go (#586).
+      - Comments:
+        - click the comments button again to fold the pane (#671); your own reactions are ringed in the pane and the 👍 button lights up (#670);
+        - clicking the comment count jumps to the first comment; deleting a commented paragraph says the comment's text was deleted, and can be undone;
+        - the time on a hover card is no longer cut off, the placeholder is easier to read, and the English interface no longer shows Chinese (#669, #668).
+      - Editing and navigation:
+        - Go › Parent Folder (⌘↑ on a Mac, Alt+↑ on Windows and Linux) goes from a document to its folder, and from a folder to the one above (#641);
+        - an expanded floating outline makes room instead of covering the text (#650);
+        - Settings › Editing › Insert menu style can be Tiled, which lays the blocks out in the "/" and "+" menus;
+        - a backtick typed with a dead key, as on French keyboards, makes inline code too (#666);
+        - with several blocks selected, the block menu (colour, background and so on) applies to all of them (#665); text blocks share one hover shade (#658);
+        - Objective-C code blocks are highlighted (#667);
+        - drag a block onto another block's right edge to put them side by side in columns, and onto a column block's right edge to add another (#569);
+        - drag a heading in the outline and its whole section moves with it, at the same level or one level down (#582);
+        - the colour panel's + picks any colour, recent picks stay in a row, and dark mode adjusts them (#606);
+        - pasting keeps text colours, and paragraphs much larger than body text become headings 1 to 3 (#607);
+        - Settings › Appearance › Document sets line height and paragraph spacing (compact, standard, relaxed or custom) for every document (#591);
+        - links can point to files and folders on this computer and to other apps (such as whatsapp://), with a confirmation before they open (#581).
+      - Templates: the Templates folder in a top-level folder is your template library; New › From template fills in {{date}}, {{title}} and more; any document can be saved as a template; on the command line, quiet templates and new --template (#603).
+      - Tables and data tables:
+        - open Obsidian's .base files: they show in the sidebar and open as a table of the folder they pick, filtered, sorted, grouped and ordered as the .base says, and cells you change are written back to each page (#498);
+        - a fill handle: drag a selection's bottom-right corner to copy contents or continue a number series, in Markdown tables too (#599);
+        - a document that a data table's Note cell points to lists that table's records among its backlinks, and a click opens the table at the record (#504).
+      - Search and folders:
+        - filter search by property with key:value (thanks to @jsongo, #608); each search result lists the document's own tags (thanks to @jsongo, #654); nested tags show by level in the tag row (#592);
+        - card view thumbnails keep a minimum text size and rewrap to the card's width (#70); list view can turn off the modified, created and opened columns one by one (#536);
+        - .html files show in the sidebar and open as read-only pages (no scripts, no remote content), with Open in Browser under the title (#438).
+      - Web app: pasting from a web page, Word or Feishu keeps the formatting (thanks to @qhhonx, #449).
+      - Open at login: turn on Open Quiet at login in Settings › General (off by default). Quiet then starts in the background when you log in, with no window open: in the system tray on Windows and Linux, in the Dock on macOS. Click the icon to open a window; the global shortcut for a new note works right away. On macOS this needs macOS 13 or later; on Linux without a system tray, Quiet opens its window as usual (#486).
+      - Portable Windows build: a ZIP that runs without installing (#565). Settings, the folder list, logs, caches and your cloud sign-in are kept in a data folder beside the program instead of AppData, so you can carry the whole folder on a USB drive or to another computer (your sign-in goes with it, so sign out before handing it to someone else). Your library stays in the folder you chose. Delete portable.txt beside the program to go back to AppData. The portable build doesn't update itself; to update, unpack a newer ZIP over it.
+      - Linux .deb: on Debian and Ubuntu, install with sudo apt install ./quiet-md_0.2.8_amd64.deb; it includes the quiet command-line tool (#651). The .deb doesn't update itself; install a newer .deb over it. For in-app updates, use the AppImage.
+      - Phone:
+        - opening a note and tapping in no longer brings up Paste / Select / Select All every time (#642);
+        - Android devices without Vulkan draw with OpenGL ES instead of showing a blank screen, and a device that can't do either says so.
+      - Also: if Quiet can't create its library in Documents on first launch (for example under Windows' Controlled folder access), it lets you pick another place instead of quitting (#660).
+      Thanks to this version's contributors: @jsongo, @byteoxo, @qhhonx and @Lzjin426; and to @D3ller, @madsteed, @facekee and @yangxiucai for their reports.
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/s1dashu/quiet-md/releases/tag/v0.2.8
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/s1dashu/quiet-md/releases/tag/v0.2.8
+  ReleaseTime: 2026-12-11T02:27:27.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: s1dashu.QuietMd
+    PackageVersion: 0.2.8
+    SourceVersion: 0.2.8
+    PackageLocale: zh-CN
+    Repository:
+      UpstreamOwner: microsoft
+      UpstreamName: winget-pkgs
+      UpstreamBranch: master
+      OriginOwner: spectershell
+      OriginName: winget-pkgs
+      OriginBranch: master
+      RootPath: manifests
+  Lookup:
+    Repository: s1dashu/quiet-md
+    Tag: v0.2.8
+    ReleaseId: "477587740"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []

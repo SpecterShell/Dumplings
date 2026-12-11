@@ -1,0 +1,45 @@
+Version: 0.44.2
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/Mouseww/Bambao/releases/download/v0.44.2/Bambao_0.44.2_x64-setup.exe
+- Architecture: x64
+  InstallerType: wix
+  InstallerUrl: https://github.com/Mouseww/Bambao/releases/download/v0.44.2/Bambao_0.44.2_x64_en-US.msi
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Mouseww/Bambao/releases/tag/v0.44.2
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    0.44.2：修复更新后配置看起来全部消失
+    - 修复：从 Prometheus 时期升级上来的设备，如果旧数据目录 ~/.prometheus 一直没能搬走（比如有程序正在使用里面的文件），而 ~/.bambao 又已经被别的功能先建了出来，更新后会改用这个空目录，网关、插件、会话等配置看起来全部消失。现在只要新目录里还没有配置，就会照常把旧数据搬过来，新目录里原有的内容一并保留。
+    - 修复：「设置 › 网关」页在连上服务端之前打开时，会一直显示没有网关；现在连上后会自动补上列表。
+    - 已经出现配置消失的设备：配置还在 ~/.prometheus 里，没有丢。先退出 Bambao，并关掉正在使用这个目录的程序（会话 worktree 里启动的程序、旧的 Prometheus 源码服务端），再把 ~/.bambao 改名留底，把 ~/.prometheus 改名为 ~/.bambao，然后重新启动即可。
+ReleaseTime: 2026-12-11T02:27:13.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-11T03:10:35.6695415+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-11T03:10:35.6695415+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    8F3BAEBD4DAEA2030853E64A8539AA6596D81F0DE128F21D268FE7F0E82F8D0C:
+      Observation:
+        ObservedAt: 2026-12-11T03:10:40.7689176+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-11T03:10:40.7689176+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
