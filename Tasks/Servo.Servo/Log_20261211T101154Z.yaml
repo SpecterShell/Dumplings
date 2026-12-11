@@ -1,0 +1,201 @@
+Version: 0.9.0
+Installer:
+- Architecture: x64
+  InstallerUrl: https://github.com/servo/servo/releases/download/v0.9.0/servo-x86_64-windows-msvc.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Servo v0.9.0 is ready, containing all the changes from November.
+    Trying out the Servo Tech Demo
+    Linux
+    If you see an error loading shared libraries when starting servo on Linux, please refer to the troubleshooting guide.
+    HarmonyOS
+    Please note that the servo-aarch64-linux-ohos.hap attached here is signed for OpenHarmony, not HarmonyOS.
+    For HarmonyOS self-signing is currently required - You can download the servo-aarch64-linux-ohos.so shared library and use DevEco Studio to follow the instructions in the ArkTS Servo Demo repository
+    What's Changed
+    Please see our November blog post for more details https://servo.org/blog/2026/12/11/servo-0.9.0-release/.
+    Highlights
+    - the popover attribute (including the popoverTargetElement and commandForElement properties), light dismiss for popovers and dialogs, closing with Esc, and modal dialogs now block the rest of the page (@skyz1, @TimvdLippe, @lukewarlow, #49432, #49611, #49640, #49975, #50044, #50148)
+    - :user-valid, :user-invalid, :required, 😮ptional, :in-range, 😮ut-of-range and :default pseudo-classes (:user-valid and :user-invalid don't fully work with date inputs yet) (@skyz1, @lumiscosity, #49512, #49509, #49505, #49767)
+    - the default focus ring now uses :focus-visible, so it only shows when appropriate (like keyboard navigation) (@TimvdLippe, #49423, #50178)
+    - text-underline-offset (@shubhamg13, @SharanRP, #49158, #50015)
+    - align-content on block containers and table cells (@Loirooriol, #49749, #49862)
+    - Google Docs now loads, thanks to a basic PerformanceResourceTiming.workerStart (@mrobinson, #49566)
+    - :focus-within pseudo-class (@TimvdLippe, @mrobinson, #49440)
+    - showPicker() on <input> elements (@TimvdLippe, @lukewarlow, #50032)
+    Embedding API
+    - WebDriver: more reliable waiting for navigations (including history traversals and script-triggered navigations) to finish and for new windows (@yezhizhen, #49817, #49977, #50006, #50039, #50150, #50183)
+    - Android: the library now handles soft keyboard visibility itself, and load status, title and URL updates are simple callbacks (@veyndan, #49494, #50087, #50108, #50287)
+    - text shaping now uses HarfRust, a pure-Rust port of HarfBuzz, by default, and it is now as fast as HarfBuzz in local testing (HarfBuzz is still available with the harfbuzz Cargo feature) (@mrobinson, @nicoburns, #50059, #38707, #50194)
+    - inputmode is now supported, so text <input> fields can request a numeric, email or other on-screen keyboard (in servoshell, only on OpenHarmony for now) (@Flawedsora, @skyz1, @sabbCodes, #50071, #50244)
+    - image alt text is shown as a tooltip, and context menus now close properly when clicking into an iframe (@MohamedAli00949, @jdm, #50197, #50028)
+    - embedders can now send IME text directly with ImeEvent::Commit, which fixes IME text input on OpenHarmony (broken in v0.8.0) (@jschwe, #49400)
+    - favicons now fall back to /favicon.ico and update properly when navigating (@sabbCodes, @mrobinson, #49513)
+    - Shift + mouse wheel now scrolls horizontally (WheelEvent::new() now takes the current keyboard modifiers) (@yodalee, @mrobinson, #47344)
+    - temporary storage is now cleaned up properly when a config directory is set (@xbwwj, #49712)
+    - many numeric preferences are now unsigned (u64) (@Narfinger, #49819)
+    - [WIP] embedders can now save the HTTP cache to disk, and servoshell does so on exit (desktop) or when moved to the background (OpenHarmony), if the disk cache is enabled with network_http_disk_cache (@Narfinger, @jdm, #49033)
+    - the positions of embedder-drawn controls (like <select> pickers) are now correct with pinch zoom, scrolling and iframes (@mrobinson, #49750)
+    - embedders can now disable the aws-lc-rs feature and choose their own TLS crypto provider (@ZettaScript, #49693)
+    - input events sent just before a navigation are now reported to embedders as DispatchFailed, instead of never getting a reply (@yezhizhen, #50321)
+    - the C API now lets embedders drive frame timing with their own refresh driver, for example when using Servo to render broadcast graphics (@fran6co, #49403)
+    Web platform (DOM)
+    - [WIP] many WebGL 2 fixes (behind dom_webgl2_enabled, or with --enable-experimental-web-platform-features), including lit materials in three.js no longer rendering black, zero-initialised texture storage, non-power-of-two mipmaps, blitFramebuffer() between textures and renderbuffers, and texture format validation; this also fixes a WebGL 1 crash in texSubImage2D() after copyTexImage2D() (@mxmgorin, @SharanRP, #49404, #49436, #49902, #49912, #50012, #50034, #50140, #50241, #50255)
+    - [WIP] folder uploads with <input type=file webkitdirectory> (servoshell desktop only) and the File and Directory Entries API (behind dom_entries_api_enabled, or with --enable-experimental-web-platform-features) (@yezhizhen, #49660, #49738, #49752, #49887, #49935, #49952, #50070, #50084)
+    - [WIP] rich text editing (contenteditable and execCommand, behind dom_exec_command_enabled, or with --enable-experimental-web-platform-features): the caret is now shown, the outdent command, and many line break fixes (@Psychpsyo, @TimvdLippe, #47459, #48253, #49797, #49818, #49884, #49917, #49920)
+    - [WIP] FontFaceSet.status, FontFaceSetLoadEvent and the loading, loadingdone and loadingerror events (not yet for @font-face fonts), and FontFace and FontFaceSet in workers (behind dom_fontface_enabled, or with --enable-experimental-web-platform-features) (@Daniel-1600, @rogerkorantenng, #49905, #49955, #50037, #50046, #50049, #50195)
+    - form control fixes: cloning and disabled state, readonly now only applies to the input types where the spec allows it, <input type=color> accepts system colors like AccentColor, and textarea.defaultValue follows the spec (@skyz1, @TimvdLippe, @lukewarlow, @mrego, #49511, #49872, #50098, #50224, #50369)
+    - ResizeObserver is now considered complete (dom_resize_observer_enabled has been removed): more accurate device pixel sizes, less layout work, and other fixes (@mrobinson, #49949, #49950, #49953, #50094, #50075)
+    - WebXR fixes: immersive VR works again with OpenXR headsets on Windows, like the Meta Quest 3, inline sessions now work, XRSystem.ondevicechange, controller select events on Windows are no longer dropped, and Servo builds with WebXR but without gamepad support (@msub2, #49737, #49448, #49803, #50296)
+    - WebVTT subtitle fixes: character references like & in cues are now decoded, and CR/CRLF line endings and null characters are handled correctly (@msub2, #49586, #49625, #49647)
+    - SubtleCrypto updates for the latest spec, including ML-KEM and hybrid KEM keys in JWK format (@kkoyung, #49863, #49904, #49956)
+    - canvas fixes: arcs and ellipses with very large angles, putImageData() with semi-transparent pixels and offsets, and colours read back without darkening (@mxmgorin, @bicknellr, #49957, #50111, #50105)
+    - the top layer is now rendered, with ::backdrop, for modal dialogs, popovers and fullscreen elements, and fullscreen follows the current spec (including FullscreenOptions) (@skyz1, @mrobinson, #50090, #50163, #50040)
+    - Navigation Timing fixes: entries now have correct and up-to-date values, including duration, and are reported to observers when loading finishes (@shubhamg13, #50103, #50147, #50268)
+    - fixes for <input type=image> rendering, and img.width and img.height with CSS transforms (@gabrielecabrini, #49499, #49497)
+    - fixed links that open a new window, and the Sec-Fetch-User header is now only sent after user interaction (@TimvdLippe, #49501, #49492)
+    - [WIP] CookieStore API (behind dom_cookiestore_enabled): change event, maxAge support, and delete() now matches the spec (@skyz1, #49372, #49406)
+    - importScripts() and <track> keep working when a blob URL is revoked right after use (@rogerkorantenng, @sageliem, #49203, #49690)
+    - fixed stylesheet loading for <link> with an uppercase type, and the cascade order of stylesheets in adoptedStyleSheets (@TimvdLippe, @jerensl, #49729, #49761)
+    - media playback fixes: video glitches on macOS with newer GStreamer, missing duration updates, and disk caching on Windows (@calvaris, #49661, #49889)
+    - getComputedStyle() fixes: all pseudo-elements are now supported (like ::backdrop, ::file-selector-button and ::first-letter), and elements outside the flat tree (like detached ones) now return empty values (@Loirooriol, @mrobinson, #49804, #50215)
+    - text selection fixes: no longer highlights the inside of form controls, <canvas> (which got highlighted when interacting with three.js or egui apps), or images under a collapsed selection (@mrobinson, @sabbCodes, #49885, #49613)
+    - animations and requestAnimationFrame now tick at a steady rate, even during user input (@fran6co, #49414)
+    - URLs in <link rel=preload>, <link rel=prefetch> and <link rel=icon> are now parsed using the document's encoding (@morehwachege, #49111)
+    - the load event no longer fires when the document is stopped (for example with window.stop()) after the event was queued (@yezhizhen, #49518)
+    - [WIP] progress on service workers (behind dom_serviceworker_enabled) (@gterzian, #49165)
+    - fetch() response bodies can now be read with BYOB readers (getReader({ mode: "byob" })) (@Taym95, #49618)
+    - user activation no longer propagates to cross-origin iframes (@skyz1, #49641)
+    - fixes to <button> type attribute handling (@lumiscosity, #49614)
+    - following a link to a #fragment now scrolls synchronously (@TimvdLippe, @jdm, #49680)
+    - fixes to MIME type handling and document.contentType (@msub2, #49689)
+    - fetchPriority property on <link> and <script> (not yet used for prioritising requests) (@TimvdLippe, #49716)
+    - nicer styling of the media controls (@rayguo17, @mrobinson, #46160)
+    - console.dirxml() (@Daniel-1600, #49821)
+    - WebAssembly.compileStreaming() and instantiateStreaming() now work with any Response, not just network responses (though they don't stream incrementally yet) (@jdm, #49759)
+    - already-expired cookies are no longer stored, so setting one to delete a cookie can no longer evict a valid cookie when a site is at its cookie limit (@programskillforverification, #49843)
+    - <iframe srcdoc loading=lazy> below the viewport now loads when scrolled near, instead of never loading (lazy loading for iframes with src isn't supported yet) (@yug105, #49800)
+    - <select> dropdowns now open on mousedown, like in other browsers (@sabbCodes, #49682)
+    - allow larger HTTP/2 headers (64 KiB), fixing an error page on youtube.com (@z11i, #49981)
+    - <audio> and <video> with a missing or invalid preload attribute now only load metadata instead of the whole media file (@webbeef, #49976)
+    - links with the contenteditable attribute no longer navigate when clicked (@TimvdLippe, #50062)
+    - WebGL sub-image uploads now accept non-square regions on cube map faces and non-power-of-two regions above level 0 (@mxmgorin, #50067)
+    - [WIP] WebGL 2 EXT_color_buffer_float extension, enabling HDR rendering in three.js, Babylon.js and PlayCanvas (WebGL 2 is behind dom_webgl2_enabled, or with --enable-experimental-web-platform-features) (@mxmgorin, #50232)
+    - [WIP] text on OffscreenCanvas now uses the right font (OffscreenCanvas is behind dom_offscreen_canvas_enabled, or with --enable-experimental-web-platform-features) (@mwja, #49915)
+    - messages sent to workers no longer include an origin, as the spec says, which lets Cloudflare's challenge widget show up (verification doesn't pass yet) (@mxmgorin, #50258)
+    - [WIP] geolocation on Linux, using the GeoClue service (behind dom_geolocation_enabled) (@webbeef, #49179)
+    - [WIP] IndexedDB key path fixes, including non-ASCII property names (behind dom_indexeddb_enabled, or with --enable-experimental-web-platform-features) (@arihant2math, #50350)
+    - pages that replace their root element with replaceChild() now render the new content (@mukilan, #50364)
+    - CSSKeyframesRule.length (@drindr, #50367)
+    Web platform (layout)
+    - [WIP] progress on vertical writing modes (writing-mode, behind layout_css_writing_mode_enabled, or with --enable-experimental-web-platform-features): the writing mode of <body> now applies to the whole page (per-element writing modes are ignored for now), and layout of blocks, inlines, tables, flex, grid and replaced elements now uses logical coordinates (@mrobinson, @Loirooriol, @SimonSapin, #49569, #49539, #49670, #49754, #49753, #49827, #49886, #49898, #49948, #49964, #49969, #49960, #49966, #50092, #50188, #49968, #50237, #50065)
+    - fixed several layout bugs in quirks mode, around percentage heights and margin collapsing (@Loirooriol, #49366, #49617, #49684, #49691)
+    - fixes to scrollHeight rounding, and <textarea> sizing now follows rows and cols (@mwja, @Loirooriol, #49839, #49734, #50351)
+    - right-to-left fixes: scrolling RTL pages and scroll containers now starts and ends on the correct side, and grid item offsets are correct (@mrobinson, @Loirooriol, #49876, #49891, #50243)
+    - [WIP] aspect-ratio on non-replaced boxes like blocks, flex and grid containers (behind layout_css_aspect_ratio_enabled, or with --enable-experimental-web-platform-features) (@hhhwsqhhh, @yezhizhen, #47980, #50247, #50271)
+    - form controls and replaced elements with display: table-cell and similar values now behave like in other browsers (@Loirooriol, #49745, #50050)
+    - device-aspect-ratio media feature, and prefers-contrast, prefers-reduced-transparency and prefers-reduced-motion are now recognised (they don't reflect the user's settings yet) (@z11i, @TimvdLippe, @lukewarlow, #49775, #50095)
+    - animation fixes: registered custom properties (@property) now interpolate in transitions and animations instead of changing discretely, and animations with animation-fill-mode forwards or both now keep their final state when the element is restyled (@Loirooriol, @rayguo17, #49911, #50156)
+    - list fixes: display: flow-root list-item, and lists now indent on the correct side in right-to-left pages (@Macman1234, @Loirooriol, #50166, #50254)
+    - grid fixes: items whose height isn't definite no longer resolve percentages against it, fixing clipped or oversized content like flex: 1 children in grid items (@nicoburns, @Loirooriol, #50371, #50283)
+    - [WIP] -webkit-text-fill-color (behind layout_css_webkit_text_fill_color_enabled) (@nicoburns, #49525)
+    - text shaping now respects the lang attribute with region subtags (like zh-TW) and font-language-override (@RichardTjokroutomo, @mrobinson, #48768)
+    - Stylo update with fixes for hypot() and sign() in calc(), and for env(), var() and attr() argument parsing (@Loirooriol, #49765)
+    - fixed mouse wheel scrolling getting stuck in scroll containers with rounded corners (border-radius) (@mrobinson, #49883)
+    - CSS random() function (@Loirooriol, #49830)
+    - partial support for dominant-baseline (auto, text-top, text-bottom and middle) (@Loirooriol, #50196)
+    - the align attribute now also aligns text in table sections, rows and header cells (@arihant2math, #50349)
+    - font fallback on Android now treats Hangul and other less common CJK characters as CJK, so Korean text consistently uses a CJK font (@jschwe, #50341)
+    Performance
+    - reduced memory allocations and copying in many places (@yezhizhen, @Narfinger, @jdm, @Taym95, #49557, #49597, #49604, #49573, #49577, #49621, #49638, #49711, #49780, #49751, #49858, #49855, #49888, #49962, #49965, #48464, #50176, #50225, #50216, #50246)
+    - various small speedups in layout and script, including much shorter animation frame stalls on pages with many animated elements (worst frame from about 1175 ms to about 224 ms with 60,000 boxes), a size limit for font shaping caches, and about 1 MB smaller binaries on OpenHarmony (@jschwe, @jdm, @Narfinger, @mrobinson, @yezhizhen, #49159, #49598, #49844, #50031, #50058, #50000, #50061, #50137, #49899, #48399, #50153)
+    - fixed memory leaks in CookieStore, WebSockets, media playback and ResizeObserver (@SharanRP, @tannal, @calvaris, @mrobinson, #49763, #49602, #49784, #49947, #50085)
+    - faster on Speedometer 3: TodoMVC-jQuery by avoiding unnecessary refocusing, Editor-TipTap 11% faster by sharing system fonts between documents (which also means a single copy of system font tables in memory), and over 30% less rooting during a Speedometer 3 run (@mrobinson, @webbeef, #49574, #49180, #50162)
+    - faster style updates, and DOM elements use less memory (@Loirooriol, @mrobinson, #48031, #49832, #49829)
+    - faster image decoding and getImageData(): decoding opaque images takes 13–28% less time, alpha premultiplication of fully opaque or transparent pixels 61–79% less time, and getImageData() up to 74% less time (@mxmgorin, #49938, #49941, #50158)
+    - less memory and startup work, and 2–3× faster promise-heavy code, when DevTools is disabled (@Narfinger, @mxmgorin, #49609, #50141)
+    - faster DOM APIs: matches(), closest() and querySelector() now cache parsed selectors like other browsers, and classList is faster (classList.length up to 4.3× in a microbenchmark) (@yezhizhen, @webbeef, #50289, #50187)
+    - block layout now respects the layout thread count, so --layout-threads 1 fully disables parallel layout (@Loirooriol, @mrobinson, #49828)
+    - the Content Security Policy list is no longer copied, saving about 7% CPU in the initial script-thread bottleneck and about 140 KB of allocations when loading a Wikipedia article (@Narfinger, #49849)
+    - about:memory now counts more of Servo's memory usage (@Narfinger, #50011)
+    - checking and unchecking checkboxes is much faster in large documents, fixing slow Cookiebot consent dialogs on sites like bt.dk (@Taym95, @mrobinson, #50123)
+    - getAttribute() and hasAttribute() no longer create Attr nodes, making getAttribute() 3.5× faster in a microbenchmark (@webbeef, #50245)
+    - canvas measureText() and fillText() are about 2× faster for Latin text, and measureText() is over 6× faster for CJK text (@mxmgorin, #50256)
+    - fixed memory growing to several GB on pages with many images that use the same source (@tannal, #50360)
+    Stability
+    - fixed crashes in replaceChild() and moveBefore() with shadow DOM (@gabrielecabrini, @mrobinson, #49549, #49581, #49644)
+    - fixed crashes in Web Audio: AudioBuffer copyToChannel() and copyFromChannel(), looping AudioBufferSourceNode, and AudioContext after its audio thread stopped (@Maaz2212, @kevlu93, @rogerkorantenng, #49324, #49364, #50045)
+    - [WIP] fixed WebGPU crashes: an overflow in copyExternalImageToTexture(), and createView() and createBindGroupLayout() with invalid arguments (WebGPU is behind dom_webgpu_enabled, or with --enable-experimental-web-platform-features) (@Narfinger, @gabrielecabrini, #49562, #49582)
+    - fixed a crash when closing a MessagePort after transferring it (@Narfinger, #49526)
+    - [WIP] fixed a crash in IntersectionObserver with iframes that have no padding box (IntersectionObserver is behind dom_intersection_observer_enabled, or with --enable-experimental-web-platform-features) (@yug105, @mrobinson, #49407)
+    - fixed a crash in console.table() with wide columns (@xbwwj, #49571)
+    - fixed a crash when querying WebGL 2 texture bindings with getParameter() in a WebGL 1 context (@rishiiicreates, #49632)
+    - fixed a crash when reading innerText of an <optgroup> that is a direct child of the document (@CynthiaOketch, #49585)
+    - fixed a crash with deeply nested SVG images, and SVG images now render filters more correctly (resvg 0.50) (@jdm, #49835)
+    - fixed a crash when computing the base URL of some documents (@TimvdLippe, #49824)
+    - fixed a crash with WebGL or WebXR content in headless Servo on Windows (software rendering) (@msub2, @mrobinson, #49879)
+    - fixed a crash on macOS when starting servoshell with --device-pixel-ratio (@mrobinson, #49812)
+    - fixed a crash when selecting nodes across documents with Range.selectNode() (@z11i, #49933)
+    - fixed a crash, and wrong quirks mode on the page, when creating another document (for example with DOMParser) (@mrobinson, #50112)
+    - fixed a crash in video playback when the GStreamer installation is incomplete (@calvaris, #50181)
+    - fixed a crash on Windows when measuring memory in about:memory (@skyz1, #50266)
+    - fixed a crash when changing element attributes, seen on a Syncfusion Flutter demo (@Flawedsora, #50259)
+    - fixed WebGL crashes when vertex array objects and buffers are garbage collected (@willypuzzle, #50048)
+    Security
+    - updated SpiderMonkey and the url, curve25519-dalek, cookie and rsa crates with security fixes (@jschwe, @kkoyung, @sagudev, @yezhizhen, #49514, #49739, #49907, #50138, #50151, #50213, #50337)
+    - Content Security Policy fixes: upgrade-insecure-requests now also upgrades navigations to the same host, and <script> elements with "<link" in their attributes are no longer nonceable, per the latest spec (@z11i, @Uiniel, #49743, #49673)
+    DevTools
+    - the Rules panel shows CSS as written, with editable shorthands, value autocompletion and working colour swatches, and editing an id in the Inspector no longer crashes (@Siddhi-sahu, #49847, #49470, #49971, #50174, #50238)
+    - the Console now shows DOM objects like document and navigator, and functions with their real parameter names (@Daniel-1600, @rogerkorantenng, #49655, #49801)
+    - large response bodies sent to the Network panel are now truncated, like in Firefox (@sabbCodes, #48909)
+    servoshell
+    - Android: modernised Gradle build and many cleanups (building now requires the Android SDK platform 37.2) (@veyndan, #49507, #49692, #49718, #49688, #49723, #49730, #49735, #49914, #49946, #50079, #50096, #50107)
+    - better multi-window support on OpenHarmony (@jschwe, @yezhizhen, #49441, #49516, #49633)
+    - desktop servoshell now ships its license page gzip-compressed, saving about 1 MB of disk space once installed (@gabrielecabrini, #49583)
+    - the link status tooltip now appears on the right side of the window (@sabbCodes, #49616)
+    Other changes
+    - [WIP] accessibility (behind accessibility_enabled): screen readers like VoiceOver can now navigate pages, follow keyboard focus between servoshell's UI and the page, and activate links (@alice, @mukilan, @mrobinson, #49530, #48959, #49870, #50276, #50274)
+    - SVGAElement interface, dataset works on SVG and MathML elements (MathML is behind mathml_core_enabled), and fixes for negative viewBox values, the natural size of <svg>, and the size of <svg> in flex containers (@sabbCodes, @TimvdLippe, @Narfinger, @Loirooriol, @simonwuelker, #49686, #49820, #49317, #49837, #50030)
+    New Contributors
+    - @ZettaScript made their first contribution in https://github.com/servo/servo/pull/49694
+    - @mwja made their first contribution in https://github.com/servo/servo/pull/49724
+    - @sageliem made their first contribution in https://github.com/servo/servo/pull/49690
+    - @z11i made their first contribution in https://github.com/servo/servo/pull/49772
+    - @thepigdestroyer made their first contribution in https://github.com/servo/servo/pull/49944
+    - @bicknellr made their first contribution in https://github.com/servo/servo/pull/50105
+    - @Macman1234 made their first contribution in https://github.com/servo/servo/pull/50166
+    - @hhhwsqhhh made their first contribution in https://github.com/servo/servo/pull/47980
+    - @drindr made their first contribution in https://github.com/servo/servo/pull/50168
+    - @rooiratel made their first contribution in https://github.com/servo/servo/pull/50324
+    Full Changelog: https://github.com/servo/servo/compare/v0.8.0...v0.9.0
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/servo/servo/releases/tag/v0.9.0
+ReleaseTime: 2026-12-11T09:38:23.0000000Z
+RealVersion: "1.0"
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A604269D469611D5AED174858FFAFB8B02D7901C72BD24249F88DB5146665D3B:
+      Observation:
+        ObservedAt: 2026-12-11T10:11:54.4418972+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-11T10:11:54.4418972+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    2C469BBB469C4C8593B393194D4D2D8C0D14C9B6C0D419ADB5C3405741F245D0:
+      Observation:
+        ObservedAt: 2026-12-11T10:11:54.4418972+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-11T10:11:54.4418972+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

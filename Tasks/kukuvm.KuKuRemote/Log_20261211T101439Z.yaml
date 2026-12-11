@@ -1,0 +1,60 @@
+Version: 0.1.8.0076
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.8.0076/KuKu-Remote-windows-x64-setup.exe
+- Architecture: x64
+  InstallerType: wix
+  InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.8.0076/KuKu-Remote-windows-x64.msi
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.8.0076
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.8.0076
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    📋 中文更新说明
+    - [优化 · net] 开源自建节点（kuku-relay）新增同端口内置 RFC 5389 STUN 地址反射服务（0x0001 → 0x0101 XOR-MAPPED-ADDRESS，兼容 IPv4/IPv6）与免登录实时 P2P 打洞协调信令（GET /v1/self-hosted/signal 与 POST /v1/self-hosted/punch）：不登录任何云端账号、仅配置自建节点地址与 Access Key 即可打通局域网、IPv6 及跨网 UDP P2P 直连，即使公共 3478/udp 被封锁或处于纯内网环境也能原生穿透，严格对称型 CGNAT 下自动无感回退自建中继。
+    - [优化 · protocol] 升级受控端与主控端免登录 P2P 竞速状态机：受控端自建驻留（spawn_private_node_standby_worker）同步维持预热中继槽位与实时信令长连接（连接旧版 kuku-relay 自动回退 HTTP /announce），按需从 HostUdpMux 外发多波次打洞包与邻近端口覆盖；主控端统一全部自建连接入口（识别码、房间号、CLI、MCP、Linux 桌面监听）与后台无感中继自动升 P2P，支持 5G 对称型 NAT 双样本端口步进预测及 observed_ip 同局域网/异地同名网段精准分流。
+    - [修复 · net] 修复多候选 udp:// 并发拨号竞态与加固 kuku-relay「私有自建 ↔ 社区贡献」双模式无损切换：保证单次打洞套接字仅由主候选流独占绑定（防止步进预测并发任务覆写内核 connect 目标地址）；社区贡献模式下严格封闭全部 /v1/self-hosted/* 接口（403 Forbidden），显式传入 --key 或 --self-hosted 自动隔离历史贡献状态，显式传入 --enroll-token 自动覆盖旧凭证。
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    KuKu Remote v0.1.8.0076 (2026-12-11)
+    Zero-Login Self-Hosted Direct P2P Hole-Punching, Same-Port STUN Discovery & Symmetric NAT Stride Prediction
+    自建节点免登录原生 P2P 打洞穿透、同端口 STUN 地址发现、对称型 NAT 步进预测与后台无感升级
+    🐛 Bug Fixes
+    - net: Fixed a multi-candidate udp:// socket ownership race where concurrent stride-prediction probes could overwrite the primary punched UdpSocket kernel connect() peer, and hardened kuku-relay Private Self-Hosted ↔ Community Contributed mode switching so /v1/self-hosted/* strictly returns 403 Forbidden in contributed mode while explicit --key / --self-hosted and --enroll-token transitions cleanly isolate or refresh persisted state.
+    ✨ Improvements & Architecture
+    - net: Added a built-in same-port RFC 5389 STUN Binding Responder (0x0001 → 0x0101 XOR-MAPPED-ADDRESS for IPv4 & IPv6) and real-time zero-login P2P rendezvous signaling (GET /v1/self-hosted/signal and POST /v1/self-hosted/punch) to kuku-relay: controllers and hosts connected via a private self-hosted node without any cloud account login now punch direct LAN, IPv6, and WAN UDP P2P links natively (even when UDP port 3478 is blocked or on private intranets), falling back seamlessly to SelfHostedRelay on strict Symmetric CGNAT.
+    - protocol: Upgraded host standby and controller P2P race engine for zero-login self-hosted deployments: spawn_private_node_standby_worker maintains warm relay slots alongside live /v1/self-hosted/signal hole-punch handling (gracefully falling back to HTTP /announce on legacy relays) and fires multi-wave HostUdpMux pinholes; unified Peer ID, room, CLI, MCP, Linux host listener, and background silent relay-to-P2P upgrade paths with 5G Symmetric NAT dual-sample port-stride prediction and observed_ip LAN-vs-WAN locality classification.
+RealVersion: 0.1.8
+ReleaseTime: 2026-12-11T09:36:22.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A687A9AC483B7130D5D4615CD2CA5EFE51A380F21C20EBC95F436D025A4B95B9:
+      Observation:
+        ObservedAt: 2026-12-11T10:14:53.2217497+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-11T10:14:53.2217497+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    8F3BAEBD4DAEA2030853E64A8539AA6596D81F0DE128F21D268FE7F0E82F8D0C:
+      Observation:
+        ObservedAt: 2026-12-11T10:14:54.5191063+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-11T10:14:54.5191063+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
