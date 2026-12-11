@@ -1,0 +1,62 @@
+Version: 0.1.6259
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6259/magpie-cli-windows-amd64.exe
+- Architecture: arm64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6259/magpie-cli-windows-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Changes
+    - sessions: the gateway's sessions go in a list made to size
+    Performance
+    Performance: Sessions merge with the gateway's calls allocates 70% less
+    When the Sessions list adds the sessions seen through magpie's gateway, it grew their list one session at a time, copying it about five times over. The list is now made once at its full size. This runs at every start and again whenever a call lands while the Sessions page is open.
+
+    | Measure                                                                          | Before      | After      | Change        |
+    | -------------------------------------------------------------------------------- | ----------- | ---------- | ------------- |
+    | Memory allocated merging the gateway's sessions, per merge (Apple M4 Pro, macOS) | 8.7–10.7 MB | 2.9–3.3 MB | −7 MB (−70%)  |
+    | Memory allocated by a start, average of 3 (Apple M4 Pro, macOS)                  | 174.1 MB    | 168.1 MB   | −6 MB (−3.4%) |
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    性能
+    性能：会话列表合并网关调用时少分配 70% 内存
+    会话列表在加入经 magpie 网关产生的会话时，原来是一个一个往列表里追加，整个列表前后被复制了大约五遍。现在一次按最终大小建好。每次启动都会做这一步；Sessions 页面开着时，每来一个新调用也会再做一次。
+
+    | 指标                                                | 优化前      | 优化后     | 变化           |
+    | --------------------------------------------------- | ----------- | ---------- | -------------- |
+    | 每次合并网关会话分配的内存（Apple M4 Pro, macOS）   | 8.7–10.7 MB | 2.9–3.3 MB | −7 MB（−70%）  |
+    | 一次启动分配的内存，3 次平均（Apple M4 Pro, macOS） | 174.1 MB    | 168.1 MB   | −6 MB（−3.4%） |
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/yetone/magpie/releases/tag/v0.1.6259
+ReleaseTime: 2026-12-11T21:32:42.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-11T22:14:11.7188412+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-11T22:14:11.7188412+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    3D1E851FD5140A44363D315A160089D00A4C204827F53CE56518C32222345023:
+      Observation:
+        ObservedAt: 2026-12-11T22:14:15.5762574+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-11T22:14:15.5762574+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
