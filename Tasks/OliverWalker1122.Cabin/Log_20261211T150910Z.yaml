@@ -1,0 +1,50 @@
+Version: 0.19.3
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/OliverWalker1122/Cabin/releases/download/v0.19.3/Cabin.Setup.0.19.3.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Changed
+    - Coordinate AI concurrency internally through active CDP sessions and profile lifecycle operations. Remove user-facing leases and mandatory manual handoff checkpoints; disconnecting a CDP client returns the profile to idle without closing its browser.
+    - Refresh the English and Chinese READMEs with concise AI Agent setup instructions, profile-specific CDP endpoints for parallel work, and clearer client configuration and platform verification limits.
+    Fixed
+    - Atomically reserve profiles during CDP connection establishment and reject conflicting clients with PROFILE_BUSY. Preserve an occupied default CDP slot when another profile starts, and exclude profiles with pending lifecycle operations or unhealthy bound proxies from idle discovery.
+    - Reject stopping an occupied profile unless force: true is explicitly requested, and report automation failures consistently through REST/MCP/CDP responses and application audit logs.
+    - Disable usage statistics and CrUX collection in generated Chrome DevTools MCP configurations.
+    - Restore live test and coverage badges while preventing stale workflow results from overwriting them. Treat missing results, cancelled tests and missing badge artifacts explicitly rather than reporting success.
+    - Update desktop, MCP client and governance regression coverage for automatic occupancy and connection cleanup.
+    Compatibility
+    - Legacy leaseOwner, leaseTtlSeconds and forceLease request arguments are no longer accepted. Clients should use idle discovery and active CDP sessions; stop_profile supports force: true when deliberate termination is required.
+    - macOS packages remain ad-hoc signed and are not Apple-notarized. Release checks verify ARM64 architecture, signatures and distributable integrity; native M3/Tahoe GUI acceptance is not claimed.
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    中文说明
+    - AI 并发协调改由 CDP 会话和环境生命周期内部管理，移除用户可见的租约与强制人工交接步骤；断开 CDP 后环境恢复空闲，浏览器可以继续运行。
+    - CDP 连接建立期间原子占用环境，冲突返回 PROFILE_BUSY；保护已占用的默认槽，并从空闲列表排除启动、关闭中及代理异常的环境。
+    - 停止仍有活跃会话的环境需显式传入 force: true；完善 REST、MCP、CDP 的错误返回与应用审计日志。
+    - DevTools MCP 接入配置默认关闭使用统计和 CrUX 查询；更新双语接入指南、并发端点示例及桌面/MCP 回归测试。
+    - 恢复实时测试与覆盖率徽章，阻止旧流水线覆盖新结果，明确标记无结果、测试取消及产物缺失。
+    - 兼容性提示：不再接受旧 leaseOwner、leaseTtlSeconds、forceLease 请求参数，客户端请改用空闲环境查询和 CDP 会话占用机制。
+    - macOS 继续采用 ad-hoc 签名，未经过 Apple 公证；发布检查覆盖 ARM64、签名与安装包完整性，不宣称已完成 M3/Tahoe 实机 GUI 验收。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/OliverWalker1122/Cabin/releases/tag/v0.19.3
+ReleaseTime: 2026-12-11T14:50:36.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-11T15:09:27.8316597+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-11T15:09:27.8316597+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

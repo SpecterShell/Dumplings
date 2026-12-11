@@ -1,0 +1,71 @@
+Version: 0.1.11
+Installer:
+- Architecture: x64
+  InstallerType: inno
+  InstallerUrl: https://github.com/markverse-app/markverse/releases/download/v0.1.11/MarkVerse-v0.1.11-windows-x64-setup.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    MarkVerse v0.1.11 — 更新日志 / Release Notes
+    中文更新日志
+    新增与优化
+    - 正式支持 macOS Intel 芯片（x86_64）：
+      - 发布产物新增 MarkVerse-v0.1.11-macos-x64.dmg 与 .zip（内置原生 x86_64 QuickLook 扩展），Intel Mac 用户可直接下载安装并支持应用内自动更新。
+    - 本地优先 AI 对话历史与文档切换引导：
+      - 独立持久化 AI 对话历史（与崩溃恢复 session.json 完全解耦），支持按全部/当前文档筛选、搜索、置顶、重命名、单条删除、清空全部以及重启自动恢复上次活跃会话；
+      - 切换文档时展示克制的 L1 提示横幅（支持一键「恢复上次对话 / 新建对话 / 留在当前」），并在设置中新增「保存本地对话历史」隐私开关，持久化前自动脱敏常见密钥格式。
+    - AI Diff 审阅面板逐块即时采纳、单块撤销与编辑区联动：
+      - 支持在右侧 Diff 审阅面板对单个 Hunk 即时点「采纳」写入文档，也支持对任意已采纳块乱序点「撤销」精准回退；
+      - 点击分段标题、采纳或撤销时，左侧编辑区自动平滑滚动并高亮对应段落；对话卡片、审阅面板与编辑区三端状态实时同步。
+    - 原生系统托盘、全局呼出快捷键与快捷键占用探测：
+      - 支持关闭主窗口最小化到托盘、通过全局快捷键随时呼出/隐藏窗口，并在设置中实时检测快捷键冲突。
+    - 大文档虚拟化与架构升级：
+      - 优化大文档虚拟化滚动与长流式 AI 输出稳定性，升级底层至 GPUI Kit 0.13.0，完成 prose_engine、prose_view、writer、workbench 四大核心模块的领域化拆解。
+    - AI 请求标识与流式用量统计：所有 AI 请求统一携带 MarkVerse 客户端标识并正确解析流式 usage 统计。
+    补丁修复
+    - 修复目录锚点跳转与左侧大纲联动：支持含中文标点、百分号编码及重复标题后缀的 GFM 锚点解析，跳转时自动展开折叠父节点并以平滑动画滚动左侧大纲。
+    - 修复 AI 补丁 XML 实体误转义：阻止并自动还原模型在 <mv_patch>/<mv_doc> 中误输出的 > / <，避免破坏引用块、Callout 与 <u>/<kbd> 等行内 HTML 标签。
+    - 修复公式/图表选中与 Ctrl+A 渐进全选：单击公式块或 Mermaid 图表不再误选上方标题，首次 Ctrl+A 统一以纯文字高亮选中当前块、二次 Ctrl+A 全选文档，且全选不再将视口跳回文档顶部。
+    - 修复 Windows 设置页「打开配置与草稿目录」：统一反斜杠路径分隔符，避免 explorer.exe 回退打开「文档」文件夹。
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    English Release Notes
+    New & Improved
+    - Native macOS Intel (x86_64) Builds:
+      - Added MarkVerse-v0.1.11-macos-x64.dmg and .zip (including native x86_64 QuickLook extension) alongside Apple Silicon (macos-arm64), with full in-app auto-updater support.
+    - Local-First AI Conversation History & Document Switch Prompts:
+      - Added bounded, versioned local AI chat history decoupled from crash-recovery checkpoints, with search, All / Current Doc filtering, pinning, renaming, delete/clear confirmation, startup auto-restore, privacy toggle, and secret redaction;
+      - Added an unobtrusive L1 banner when switching away from a bound document (Resume Last / New Chat / Stay Here).
+    - Immediate Per-Hunk Accept/Revert & Editor Sync in AI Review Pane:
+      - Accept individual diff hunks immediately into the editor or revert any accepted hunk out-of-order while keeping the Chat Card, Review Pane, and Editor fully synchronized;
+      - Clicking a hunk header or Accept/Revert smoothly scrolls the editor to that exact block with a calm highlight.
+    - Native System Tray, Global Summon/Hide Hotkey & Shortcut Occupancy Probe:
+      - Minimize to tray on close, summon/hide MarkVerse globally with a configurable hotkey, and detect occupied shortcuts in Settings.
+    - Large-Document Virtualization & Architecture Upgrade:
+      - Improved large-document virtualization and long-stream resilience, upgraded to GPUI Kit 0.13.0, and modularized prose_engine, prose_view, writer, and workbench.
+    - AI Client Identity & Streaming Usage: Advertise MarkVerse client identity and parse standard streaming usage metadata across providers.
+    Bug Fixes
+    - TOC Anchor Jump & Smooth Outline Sync: Resolved GFM heading anchors with CJK punctuation, percent-encoding, and duplicate suffixes; automatically expand collapsed ancestors and smoothly scroll the left outline to the target heading.
+    - AI Patch XML Entity Unescaping: Prevented and safely decoded accidental > / < escaping emitted by LLMs inside <mv_patch>/<mv_doc> blocks so blockquotes, Callouts, and inline HTML tags remain intact.
+    - Visual Block Selection & Progressive Ctrl+A: Clicking math or Mermaid blocks now selects the block cleanly; first Ctrl+A highlights only the block's text/formula (unified with full-document selection), second Ctrl+A selects all, and Ctrl+A no longer jumps the viewport to the top.
+    - Windows Config Directory Reveal: Normalized Windows path separators passed to explorer.exe so "Open Config & Drafts Folder" opens %APPDATA%\MarkVerse\native directly instead of falling back to Documents.
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/markverse-app/markverse/releases/tag/v0.1.11
+ReleaseTime: 2026-12-11T15:00:44.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    4E07E116803647E1A03DAE96CCD54DF58BF6C378BBF3074E20D25FC9762D8798:
+      Observation:
+        ObservedAt: 2026-12-11T15:08:26.1764275+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-11T15:08:26.1764275+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
