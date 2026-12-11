@@ -19,52 +19,55 @@ if (@(@($Object1, $Object2, $Object3, $Object4) | Sort-Object -Property { $_.ver
 $Context.CurrentState.Version = $Object3.version
 
 # Installer
+# The offline MSI requires the Visual C++ 2015 Runtime of matching architecture, otherwise it aborts with a setup dialog.
+# The validation pipeline installs dependencies for only one installer entry per run, so both runtimes are declared on every entry.
+$Dependencies = [ordered]@{
+  PackageDependencies = @(
+    [ordered]@{ PackageIdentifier = 'Microsoft.VCRedist.2015+.x86' }
+    [ordered]@{ PackageIdentifier = 'Microsoft.VCRedist.2015+.x64' }
+  )
+}
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x86'
   InstallerType = 'inno'
   Scope         = 'user'
   InstallerUrl  = $Prefix + $Object1.files[0].url
+  Dependencies  = $Dependencies
 }
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x86'
   InstallerType = 'inno'
   Scope         = 'machine'
   InstallerUrl  = $Prefix + $Object2.files[0].url
+  Dependencies  = $Dependencies
 }
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x86'
   InstallerType = 'msi'
   Scope         = 'machine'
   InstallerUrl  = $Prefix + $Object2.files[0].url.Replace('_Electron', '_Offline').Replace('.exe', '.msi')
-  # The bundled Electron installer requires the Visual C++ 2015 Runtime of matching architecture, otherwise it aborts with a setup dialog
-  Dependencies  = [ordered]@{
-    PackageDependencies = @(
-      [ordered]@{ PackageIdentifier = 'Microsoft.VCRedist.2015+.x86' }
-    )
-  }
+  Dependencies  = $Dependencies
 }
 $Context.CurrentState.Installer += $Installer = [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'inno'
   Scope         = 'user'
   InstallerUrl  = $Prefix + $Object3.files[0].url
+  Dependencies  = $Dependencies
 }
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'inno'
   Scope         = 'machine'
   InstallerUrl  = $Prefix + $Object4.files[0].url
+  Dependencies  = $Dependencies
 }
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'msi'
   Scope         = 'machine'
   InstallerUrl  = $Prefix + $Object4.files[0].url.Replace('_Electron', '_Offline').Replace('.exe', '.msi')
-  Dependencies  = [ordered]@{
-    PackageDependencies = @(
-      [ordered]@{ PackageIdentifier = 'Microsoft.VCRedist.2015+.x64' }
-    )
-  }
+  Dependencies  = $Dependencies
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
