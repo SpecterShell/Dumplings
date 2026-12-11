@@ -1,0 +1,317 @@
+Version: 0.52.0
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/1broseidon/hotline/releases/download/desktop-v0.52.0/hotline_0.52.0_windows_x86_64-setup.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/1broseidon/hotline/releases/tag/desktop-v0.52.0
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Hotline 0.52.0: calls on the main chat, and a new agent switcher
+    Calls
+    - A call is part of the conversation. A live call now sits on the teammate's main chat. The voice reads the chat as it goes, so a line you type during the call, a reply or a file reaches it, and "redo that" means what was just in the chat. Work you ask for on the call goes into the chat as your line and runs there, and hanging up ends only the audio: the work and its helpers keep going and report in the chat.
+    - Helpers from a call. On a call the voice can start a helper for a separate piece of work, stop one when you say so, and check what is running. A helper's result is said on the call if you are still on it, or sent to your phone if not.
+    - Three live voices. Grok Voice, Gemini Live and GPT-Live. Gemini Live is new: pick it in Settings › Voice › Calls › Model once a Google key is connected, in any of Gemini's 30 voices. GPT-Live now hands everything but small talk to the teammate and never claims a result that has not come back.
+    - A quieter call line. The call is one line under the conversation's band: its state, a clock and the voice on the left, Cut in and the call's keys on the right, and what was said opens under it.
+    The conversation
+    - A shorter first run. Setup is three quiet steps. A welcome with your team's faces. Then your agents: the ones already on this computer are listed as Ready and you can continue at once, with Hotline Agent (an API key or a compatible subscription), the agents that still need a sign-in, and the best-effort ones under Optional; with none ready, Hotline Agent leads and connects in one sheet. Then your first teammate: a suggested name and face the dice rolls together, the agent it runs on picked from a row of marks, and what it helps with picked from a few goals or written yourself. Its conversation opens with three things you could say. Adding a teammate later looks the same, with everything else behind More.
+    - Status above the message box. While a teammate works, its mark and what it is doing sit in a pill just above the message box, the same in conversations and threads. Stop stays in the box.
+    Linked desks
+    - Calm reconnects. A desk that can't be reached is dialled quickly at first, then every five minutes, never a few times a second, and comes back by itself.
+    - One place for a lost connection. The conversation's name pill shows it: nothing for eight seconds, then a slow ring, and "Can't reach desk" only after a minute.
+    - Settings tells the truth. A Settings control the desk refuses goes back to what the desk holds and says so.
+    Agents
+    - One Agent page. The menu's Agent row opens one page, with a mark for each agent along its top: Hotline Agent, Claude Code, Codex, Google Antigravity, Grok Build and Muse Code, then "···" for the rest. It opens on the agent in use. Press another mark to look at it; pick one of its models to move the teammate there in one press. If it does not start, the teammate goes back to where it was and the page says why.
+    - Sign in where you look. An agent that is signed out has a Sign in key under its name. It runs the agent's own login, in your browser or in a small terminal over the window, without moving the teammate; once signed in, its models are a press away. The terminal offers to open the sign-in link and names where it goes.
+    - Permissions with the agent. The permission mode and Whole machine are on the Agent page now, under the effort, not in Settings.
+    - Antigravity on your own agy. Google Antigravity teammates run on the agy you use in your terminal, with the same sign-in, and show their plan limits like Claude Code's and Codex's.
+    - Muse Code is first class. It has its own mark on the Agent page and in setup, and the registry's second Muse Code is gone.
+    - Grok Build 2.0 is one agent. Cursor and Grok Build merged, and so did they here: teammates on Cursor move to Grok Build once, keeping their model, effort and mode where Grok Build offers them. Always approve (Cursor's Run Everything) starts Grok Build with its own flag, and is refused when Grok's own settings forbid it.
+    - A menu about the teammate. The menu opens on the teammate's name, goal and reach, then its threads, its next scheduled run and the last three files it sent. Search, Files and links, and Settings sit at the foot above Agent.
+    - Usage in one row. Under Agent the menu shows a small ring, "Weekly usage" and the percent. Press it to see every limit: one dial per pool, the week outside and the 5-hour window inside. A limit that is close or reached shows on the row without opening it.
+    - A mode stays with its agent. Moving a teammate to another agent starts it in that agent's default mode. Always approve needs a new press each time.
+    Fixed
+    - Switching agents is fast. A switch, or opening the list of agents, waited two to three seconds; a switch to Hotline Agent now lands at once, and one to Claude Code or Codex takes about as long as that agent takes to start.
+    - Markdown files are no longer cut. A wide table in the viewer scrolls across in its own box, and a long word in a heading wraps.
+    Known limits
+    - Agent sign-in happens at the desk. A phone is told to do it there.
+    - The terminal sign-in offers its link only when the whole address is on screen. An agent that breaks a long address across lines gets no key; the terminal's own links still work.
+    - Tested by hand on a Mac. Windows and Linux were built and tested by CI, not by hand.
+    Full changelog
+    The notes for the person using Hotline are in docs/releases/0.52.0.md,
+    with the known limits of this release.
+    Added
+    - avatar.preview {seed} answers the face setup would draw for a teammate
+      made with that seed, as the desk's own SVG, writing nothing; a
+      persona.create draft's faceSeed is kept on the teammate so
+      avatar.generate draws exactly that face, in the bubble the seed gives
+      (docs/wire.md). Seeds are 1 to 64 letters, digits, - and _; the phone
+      seat cannot preview, as it cannot persona.create, and persona.update
+      never changes a face seed.
+    - Google Antigravity teammates show their plan limits like Claude Code's and
+      Codex's: Gemini's 5-hour window and week as the main meters, and the other
+      models' as meters of their own, each named by its pool ("Gemini 5h" beside
+      "Claude/GPT 5h", then "Gemini week" and "Claude/GPT week"; one pool alone
+      reads "5h" and "Week"). The desk reads them with
+      agy usage --json, from the same agy and sign-in the teammates run on;
+      a signed-out agy, an API-key sign-in, or teammates still on the
+      registry's packaged server show nothing.
+    - Gemini Live (gemini-4-live) as a call model, on a Google API key: pick
+      it under Settings › Voice › Calls › Model once a Google key is connected,
+      in any of Gemini's 30 voices. It is charged at $0.12 a minute against the
+      Voice budget. Calls on a free-tier key are used by Google to improve its
+      products, and Settings says so under the model (docs/voice.md).
+    - The conversation's menu has one Agent page for the agent a teammate runs
+      on and for moving it to another. The menu's Agent row opens it, and Back
+      is always the menu. Along its top is a strip of marks: Hotline Agent,
+      Claude Code, Codex, Google Antigravity, Grok Build and Muse Code in that
+      order, then "···" for every other agent the registry lists, marked less
+      tested. Where the pane is too narrow for every mark at full size, each is
+      drawn a little smaller, all alike. The
+      agent in use has a dot, and one that is not ready is dimmed. The page
+      opens on the agent in use with its effort, Fast and models. Pressing
+      another mark only looks: a ready agent lists its models, and picking one
+      moves the teammate there on that model in one press, its tick beating
+      until it starts. A teammate mid-turn finishes the turn first, and a line
+      sent meanwhile waits for the switch. When the switch lands the page stays
+      where it is, now showing the agent in use. An agent that needs something
+      says so under its name with the one key that does it. If the new agent
+      does not start, the teammate goes back to the agent, model and effort it
+      was on, the page says why ("Didn't start", "Needs sign-in") and the chat
+      gets one quiet line.
+    - The permission mode and Whole machine are on the Agent page now, under
+      Permissions for the agent in use, and no longer in the teammate's
+      Settings.
+    - The status pill over the message box is the moving mark alone where it
+      said "Getting started", "Thinking" or "Working on it": words there are
+      the teammate's own. The pill has a little more room inside.
+    - Sign in on the Agent page runs that agent's own login, in your browser or
+      in a terminal sheet over the window, with no teammate moved; the sheet
+      offers "Open" and the address's host once it shows a whole sign-in link,
+      and an agent signed in with an API key says so. Sign in is the desk's
+      own: a phone is told to do it there. Set up opens the docs for every
+      agent, Google Antigravity included: Hotline installs no agent itself.
+      Signed in, an agent's models are a press away at once. A sign-in goes on
+      while another mark is looked at.
+    Changed
+    - The first run is three quiet steps (ui/src/components/Welcome.tsx): a
+      greeting with six drawn faces round the mark (Hello.tsx); then the agents.
+      With one ready the step says "You're ready to go" and names what it found:
+      the ready rows under Ready ("Detected", or "Connected" for Hotline Agent),
+      and under Optional Hotline Agent with Add, the agents that need a sign-in
+      or setting up, and Other agents (one sheet listing the best-effort agents
+      with a link to each one's site). With none ready the step is "Get an agent
+      ready" and Hotline Agent's card leads with a key per account. Hotline Agent
+      connects in one sheet over the step: accounts, API key providers and the
+      sign-in itself. Then "Meet your first teammate", made with Create. The
+      "Why Hotline" page, the engine cards and the progress line are gone. A new
+      conversation opens on its own empty state: the teammate's face, "Say hello
+      to …" and three things to say as pills that fill the message box
+      (Starters.tsx), with no line written in the teammate's voice.
+    - New teammate from the plus is the wizard's second step too
+      (ui/src/components/TeammateForm.tsx): the face it will wear, a name with the
+      dice (which rolls the face too), "Runs on" as a row of the ready agents'
+      marks with "…" opening the other agents to pick from, "Helps with" as
+      chips with the goal's words under them and Custom to write your own, and
+      Create. An agent that
+      needs a sign-in or an account shows its row with the key beneath; the
+      model, the folders, whole machine, background
+      work, the computer and the picture are behind More.
+    - The conversation's menu opens on the teammate: its name, its goal (press a
+      long one to read it whole) and its reach, then Threads, the next scheduled run (Next) and the last three files
+      it sent (Recent), each shown only when it has something. Search, Files and
+      links, and Settings are pinned above Agent at the foot; on a short window
+      only the top scrolls.
+    - The teammate's status is a pill above the message box, in conversations
+      and threads alike: the moving mark and the status line, on the bubbles'
+      edge, in the name pill's shape. It leaves the message box, where Stop
+      stays. The pill's row closes when the teammate is idle and never moves a
+      conversation that is scrolled up. "Needs you" on the pill folds and
+      unfolds the question card.
+    - Plan usage in the menu is one row under Agent: a small ring, "Weekly
+      usage" and the week's percent. Pressing it opens a dial for each pool of
+      limits above it (the week on the outer ring, the 5-hour window inside,
+      the numbers and the reset beside it); pressing again or Escape folds it.
+      A window near or at its limit shows on the folded row in words. The
+      5-hour window is always shown, and usage is no longer on the agent's
+      model page.
+    - Cursor and Grok Build are one agent, Grok Build, as Cursor's agent CLI
+      and xAI's Grok CLI merged into Grok Build 2.0. The Grok Build row runs
+      whichever this machine has, newest first: grok 2.x, a cursor-agent
+      that has switched, the legacy Cursor CLI (cursor-agent acp), or the
+      legacy Grok CLI. cursor is an alias of grok-build, and the ACP
+      registry's own Cursor entry is no longer listed.
+    - Muse Code is a first-class agent, with a mark of its own on the Agent page
+      and in the first run. The ACP registry's own Muse Code entry
+      (muse-code, a download) is no longer listed beside the person's own
+      muse: muse-code is an alias of muse-acp, as cursor is of
+      grok-build (registry::ALIASES).
+    - Teammates on Cursor, and a desk default of Cursor, move to Grok Build once
+      when the desk opens (backend-id-grok-build). Model, effort and mode come
+      along; one Grok Build does not offer falls to its default, and the
+      teammate's first Grok Build session says "Model set to default" or
+      "Effort set to default" once, and "Moved to Grok Build, in Always
+      approve." if it was in Run Everything. Cursor's session is not handed to Grok
+      Build: the first Grok Build session is a new one, and tapes are kept.
+    - Run Everything is Grok Build's Always approve (same mode id): the CLI
+      starts with --always-approve (--force on the legacy Cursor CLI) and
+      grok sessions open in its yolo mode. A permission request that still
+      comes in that mode is a card, as for any teammate, and is logged by its
+      shape only (tool kind, options, title length), never its command line.
+    - Picking any other mode while Grok Build runs with --always-approve
+      starts it again without the flag, and a mode the CLI reports passes the
+      same check as a stored one, so the picker and the process agree. A
+      session that fails to open starts again in the teammate's stored mode.
+    - When Grok's requirements.toml sets disable_bypass_permissions_mode,
+      Always approve is refused ("Blocked by Grok Build settings") and a
+      teammate already in it starts without the flag, its stored mode is
+      cleared, and its chat says once "Always approve is blocked by Grok Build
+      settings".
+    - The warning that Grok Build's own settings approve everything is said
+      once per teammate while that stays so (read as TOML across
+      managed_config.toml, config.toml and requirements.toml), said again
+      after it was off, and never to a teammate the person put in Always
+      approve.
+    - With both legacy CLIs installed, a teammate moved from Cursor runs
+      cursor-agent and every other teammate keeps the legacy grok.
+    - Settings → Updates runs grok update for Grok Build, and offers a legacy
+      Grok or Cursor CLI a Switch to Grok Build 2.0 by its own command, only on
+      Switch. --version probes are bounded (5 s, own process group).
+    - Google Antigravity teammates run on your own agy (agy acp, Antigravity
+      CLI 1.5.26 or later, found on PATH or in ~/.local/bin) instead of the
+      registry's packaged server, so they use the same program and sign-in as
+      agy in your terminal. With no agy, or an older one, they stay on the
+      packaged server as before. Their steps read as before on either: the
+      desk's tools, helpers, commands, web searches and files. The desk's tools
+      tell agy to load them up front, so the model sees them whole, and
+      using one raises no permission card, as on the packaged server; every
+      other request still asks. A desk tool's request is let through only when
+      it is an MCP call (never a command) whose input fits that tool, and only
+      while the desk's own endpoint answers each one: if your agy config has its
+      own server named hotline, the first call that went there stops this for
+      the session with "Desk tools now need approval".
+    - A tool source can no longer be named hotline or hotline_…: "Name
+      reserved for Hotline".
+    - A teammate on your own agy started with agy's gateway, proxy,
+      certificate or safety variables set says which, once, as it starts.
+    - Programs are found only in absolute PATH entries, never through an empty
+      or relative one.
+    - With a teammate on Antigravity, Settings → Updates shows the version of
+      your own agy it runs on, with nothing to press: agy updates itself.
+    - Registry archives: a zip entry that unpacks to more than it declares is
+      refused, and an archive of more than 100,000 entries is refused.
+    - A live call is a layer on the teammate's main conversation. A live voice reads
+      the chat's current chapter as it goes (its newest 20 messages, the tools
+      each turn used, file names), so a line typed during the call, a reply or a
+      delivered file reaches it, and "redo that" means what was just in the chat.
+    - Work asked on a live call goes into the main conversation as your line,
+      marked as said on the call, and joins or waits behind work already running
+      there, as a typed line does. The voice says when it is busy. Stop on the
+      call stops that work. Its reply is said on the call once and kept whole in
+      the chat. Hanging up ends only the audio: the work and its helpers keep
+      running and report in the chat. Before, the work ran on a copy of the
+      teammate on the call's own thread, and the closing note could end its
+      helpers. Applies to Grok Voice, GPT Realtime, GPT-Live and Hotline Voice's
+      local front; Turn by turn is unchanged (ADR 0008, amended 2026-12-07).
+    - On a live call the voice can start a helper for a separate piece of work,
+      stop one helper, the main work or all of it when you say so, and check
+      what is running. A helper keeps going after you hang up and posts its
+      result to the chat once: said on the call if you are still on it, pushed
+      to your phone if not, never both. The note after a call says what is
+      still running, and nothing about pending work when nothing is.
+    - A call is one quiet line under the conversation's band: its mark, state,
+      Working, the clock and the voice on the left; whoever needs you, Cut in
+      while the teammate talks, and the call's three keys on the right; what was
+      said opens under it. The band keeps the window's top line, with the name
+      pill and the menu's key. As the window narrows, the voice, Working and the
+      clock give way in that order.
+    - GPT-Live calls are set up as its own app sets them: it hands everything
+      but small talk to the teammate in plain words, never claims a result that
+      has not come back, is told what work started and ended and none of its
+      steps, and plays its speech from the call's audio track through a short
+      jitter buffer. Grok Voice and Gemini Live are unchanged.
+    Fixed
+    - Switching a teammate's agent, and opening the list of agents, no longer
+      wait two to three seconds once the agent catalogue is on disk: the
+      catalogue was scanned once for every agent in it. A switch to Hotline
+      Agent now lands in a few milliseconds, and one to Claude Code or Codex in
+      about the time the agent itself takes to start. Hotline Agent checks the
+      shell's sandbox once per run, not twice per start; every command still
+      runs under it.
+    - The plan name Antigravity gives as each session opens no longer makes the
+      kept reading of its limits look fresh, so it is read again when due.
+    - A desk that can't be reached is no longer dialled a few times a second.
+      The window took the bridge's "unreachable" answer to its hello for a core
+      too old to talk to, closed the socket and opened another a quarter of a
+      second later, and every new socket started the desk's redial from the
+      start. The hello now waits for the desk, and the redial (a paired desk's
+      and a linked desk's alike) goes from half a second up to thirty, then every
+      five minutes once the desk has been away five, never giving up: one that
+      comes back reconnects by itself.
+    - Settings › Desks keeps a desk's "…" menu open, with Unlink and Forget to
+      press, while the desk reconnects. Its rows were keyed by place, and a desk
+      that moved to the top while it needed the person and back while it
+      connected was drawn anew each time, closing the menu under the pointer.
+      Unlinking while a dial is opening drops that dial and nothing brings the
+      link back.
+    - "Needs a newer Hotline" shows only when a core says so. Any hello that
+      failed, a remote desk unreachable among them, was read as a core too old
+      for the window.
+    - Connection state no longer flickers. A drop shows nothing for eight
+      seconds; past that the conversation's name pill keeps its name and a slow
+      amber arc goes round it. A desk's teammates go grey, the pill says "Can't
+      reach desk", and Settings › Desks says "Can't reach", only after a
+      minute away, and then nothing more changes until it is back. Coming back
+      shows at once.
+    - The name pill is the one place a connection problem shows. The line under
+      the rail's keys and the bar over the message box are gone, so an unreachable
+      or unpaired desk no longer says so three times. Pair an unpaired desk again
+      from Settings › Desks.
+    - A Markdown file opened in the viewer is no longer cut. A table wider than
+      the reading column (a shortlist of seven columns, say) lost its last
+      columns at the column's edge: it could only be scrolled sideways by a
+      trackpad, with the Mac's scrollbar hidden and nothing saying more was
+      there. It now scrolls across in its own box, fading at the edge it goes on
+      past, and Tab reaches it so the arrow keys scroll it; a cell keeps a few
+      words to a line instead of folding to one. A heading with a word longer
+      than the column (a file's name, a path) wraps instead of running past the
+      edge. A CSV or TSV file's table scrolls the same way. Tables in a
+      teammate's message are unchanged.
+    - A Settings control whose change the desk refuses goes back to what the
+      desk holds and says so, instead of looking changed.
+    Security
+    - The desk no longer reads the Grok CLI's sign-in. Grok Build's plan is read
+      only from the CLI, by _x.ai/billing (1.x) or _x.ai/account/usage
+      (2.0); the read of auth.json (or GROK_AUTH) and the token-bearing
+      request to xAI's billing endpoint are removed.
+    - A teammate's mode never crosses a change of agent: it arrives on each
+      agent in that agent's default, so Always approve needs a new press every
+      time, back on an agent it was picked on too. A switch that goes back
+      restores a mode only when the person picked it there, and says again
+      "Grok Build skips permission cards" only when the agent it went back to
+      was started in Always approve. An agent is never sent a mode id it did
+      not list.
+    - persona.update no longer sets a teammate's mode: a patch naming
+      modeId is refused ("Use the mode picker"), so a mode is only ever set
+      through the picker's checks.
+    - HOTLINE_VOICE_DUMP, which writes a GPT-Live call's audio to disk for
+      debugging, exists only in a debug build: a release never reads it.
+    Compare: https://github.com/1broseidon/hotline/compare/desktop-v0.51.2...desktop-v0.52.0
+ReleaseTime: 2026-12-11T00:33:45.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-11T01:03:12.2207081+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-11T01:03:12.2207081+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
