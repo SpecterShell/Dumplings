@@ -16,8 +16,18 @@ $Context.CurrentState.Version = $Object1.vendorVersion
 
 # Installer
 $Context.CurrentState.Installer += $InstallerX64 = [ordered]@{
-  Architecture = 'x64'
-  InstallerUrl = Join-Uri 'https://downloads.dell.com/' $Object1.path
+  Architecture  = 'x64'
+  InstallerUrl  = Join-Uri 'https://downloads.dell.com/' $Object1.path
+  # Since 5.7.2 the InstallShield bootstrap aborts when the .NET 10 Desktop Runtime is missing,
+  # overriding the auto-detected .NET 8 dependency from the bundled InstallShield runtime records
+  Dependencies  = [ordered]@{
+    PackageDependencies = @(
+      [ordered]@{
+        PackageIdentifier = 'Microsoft.DotNet.DesktopRuntime.10'
+        MinimumVersion    = '10.0.8'
+      }
+    )
+  }
 }
 # $Context.CurrentState.Installer += $InstallerARM64 = [ordered]@{
 #   Architecture = 'arm64'
