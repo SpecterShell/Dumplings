@@ -1,0 +1,64 @@
+Version: 0.1.6174
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6174/magpie-cli-windows-amd64.exe
+- Architecture: arm64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6174/magpie-cli-windows-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Changes
+    - provider, gui: a provider looked at is not copied to the heap
+    Performance
+    Performance: looking up a provider no longer copies providers
+    Finding a provider by name or by an old id copied every provider it looked at onto the heap and made a lowercased copy of each name. The Routing and Settings pages also copied a whole provider for each image model on every poll. Now only the provider that is found gets copied.
+
+    | Measure                                                                      | Before       | After                         | Change       |
+    | ---------------------------------------------------------------------------- | ------------ | ----------------------------- | ------------ |
+    | Provider lookup, allocated over 16 GUI polls (Apple M4 Pro, macOS)           | 4.5–5.0 MB   | under the profiler's sampling | ≈ −100%      |
+    | Routing groups state, allocated over 16 GUI polls (Apple M4 Pro, macOS)      | 34.6–43.5 MB | 29.2–30.7 MB                  | −11% to −33% |
+    | Allocations when a lookup over 60 providers finds none (Apple M5 Pro, macOS) | 62           | 0                             | −100%        |
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    性能
+    性能：查找 provider 不再复制 provider
+    按名字或旧 id 查找 provider 时，以前每看一个 provider 就把它整个复制到堆上，还会给每个名字生成一份小写副本。Routing 和设置页每次轮询时，还会为每个图像模型复制一整个 provider。现在只复制最后找到的那一个。
+
+    | 指标                                                                  | 优化前       | 优化后               | 变化         |
+    | --------------------------------------------------------------------- | ------------ | -------------------- | ------------ |
+    | 16 次界面轮询中查找 provider 分配的内存（Apple M4 Pro，macOS）        | 4.5–5.0 MB   | 低于剖析器的采样精度 | ≈ −100%      |
+    | 16 次界面轮询中路由组状态分配的内存（Apple M4 Pro，macOS）            | 34.6–43.5 MB | 29.2–30.7 MB         | −11% 至 −33% |
+    | 在 60 个 provider 中查找、没有匹配时的分配次数（Apple M5 Pro，macOS） | 62           | 0                    | −100%        |
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/yetone/magpie/releases/tag/v0.1.6174
+ReleaseTime: 2026-12-11T03:41:55.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-11T03:42:38.1931243+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-11T03:42:38.1931243+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    3D1E851FD5140A44363D315A160089D00A4C204827F53CE56518C32222345023:
+      Observation:
+        ObservedAt: 2026-12-11T03:42:41.9354788+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-11T03:42:41.9354788+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
