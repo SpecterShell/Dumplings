@@ -1,0 +1,83 @@
+Version: 0.1.1
+Installer:
+- Architecture: x64
+  InstallerType: zip
+  NestedInstallerType: portable
+  InstallerUrl: https://github.com/jorgeio/flaco/releases/download/v0.1.1/flaco-0.1.1-windows-x64.zip
+  NestedInstallerFiles:
+  - RelativeFilePath: flaco-0.1.1-windows-x64/flaco.exe
+- Architecture: x86
+  InstallerType: zip
+  NestedInstallerType: portable
+  InstallerUrl: https://github.com/jorgeio/flaco/releases/download/v0.1.1/flaco-0.1.1-windows-x86.zip
+  NestedInstallerFiles:
+  - RelativeFilePath: flaco-0.1.1-windows-x86/flaco.exe
+- Architecture: arm64
+  InstallerType: zip
+  NestedInstallerType: portable
+  InstallerUrl: https://github.com/jorgeio/flaco/releases/download/v0.1.1/flaco-0.1.1-windows-arm64.zip
+  NestedInstallerFiles:
+  - RelativeFilePath: flaco-0.1.1-windows-arm64/flaco.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    The encoded audio is the same as 0.1.0's, byte for byte, at every level and with every build
+    switch.
+    The flaco program
+    - Every file it writes carries a Vorbis comment block whose vendor string is flaco 0.1.1
+      (FLACO_VENDOR_STRING in flaco.h), also when there are no tags; re-encoding a FLAC file
+      replaces the old vendor string and keeps the tags.
+    - Windows: arguments are read as UTF-16 and every file is opened with the wide-character
+      calls, so file names in any language work, whatever the system code page. Paths longer than
+      260 characters work (the \\?\ prefix, local and network paths). Wildcards are expanded by
+      the program (flaco *.wav in cmd.exe and PowerShell). Names print correctly in the console.
+    - Replacing a file in place (the same name for input and output) is one step on every system
+      (MoveFileExW on Windows, rename elsewhere); the old file is no longer removed first.
+    -  -T refuses a tag name that FLAC does not allow and a value that is not UTF-8; a damaged
+      Vorbis comment block in a FLAC input is reported instead of copied.
+    Library
+    - FLACO_VENDOR_STRING in flaco.h; examples/encode_simple.c writes it.
+    - No change to the interface, the structures, the memory needed or the output.
+    Source
+    - Formatted with clang-format (.clang-format): four spaces, 100 columns, braces on every
+      block. Internal names made clearer (pl to subplan, lm to lpc_workspace, pmax to
+      max_partition_order where it is not the public Flaco.pmax). Each source file opens with a
+      map, a glossary and its invariants.
+    - New: docs/SOURCE-MAP.md, docs/PORTABILITY.md, docs/VERIFICATION.md, docs/DEFERRED.md.
+    - The machine code of 141 builds (GCC, Clang, ARM Cortex-M3, MinGW; -O2, -O3, -Os; every
+      build switch) is identical before and after these changes: tools/gate/.
+    Releases
+    - Ready-made programs for Windows (x64, x64 with AVX2, x86, ARM64), macOS (one universal
+      program for Apple silicon and Intel) and Linux (static: x64, x64 with AVX2, ARM64, ARMv7,
+      RISC-V), built and tested by .github/workflows/release.yml, with SHA-256 checksums.
+    - A test of non-ASCII and long file names in ctest (unicode_names).
+    Downloads: pick the file for your system below; SHA256SUMS.txt lists every checksum. See the README for which build to choose.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/jorgeio/flaco/releases/tag/v0.1.1
+ReleaseTime: 2026-12-09T15:34:47.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    ED1E23FB0B8871B8FE90D32AA21D527834A8D9B046F244D0DA609CB98A8A22C7:
+      Observation:
+        ObservedAt: 2026-12-11T07:13:28.8462877+00:00
+        Presence: Unknown
+        VerificationStatus: UnknownError
+        SignatureType: None
+      Baseline: 
+    7ED6E7A43EA84325C262DF7DE2F691C3B192EA6314F1B953A2897B1902048EEE:
+      Observation:
+        ObservedAt: 2026-12-11T07:13:28.8857650+00:00
+        Presence: Unknown
+        VerificationStatus: UnknownError
+        SignatureType: None
+      Baseline: 
+    0A30FF1559AD2394FC99767B5655373F4FA561CC50B136A83EFB500AA6471ED9:
+      Observation:
+        ObservedAt: 2026-12-11T07:13:28.9062821+00:00
+        Presence: Unknown
+        VerificationStatus: UnknownError
+        SignatureType: None
+      Baseline: 
