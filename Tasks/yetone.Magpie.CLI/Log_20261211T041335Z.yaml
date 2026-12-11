@@ -1,0 +1,60 @@
+Version: 0.1.6177
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6177/magpie-cli-windows-amd64.exe
+- Architecture: arm64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6177/magpie-cli-windows-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Changes
+    - provider: Codex's own models taken out of its list are read without copying the catalog
+    Performance
+    Performance: Codex's hidden models are read without copying the catalog
+    To find which of Codex's own models were taken out of its list, magpie copied the whole model catalog (every group and every provider's models) and then threw the copy away. That happened on every poll of the Agents page and every time Codex asked for its model list. Now magpie reads the shared list directly.
+
+    | Measure                                                                     | Before    | After | Change |
+    | --------------------------------------------------------------------------- | --------- | ----- | ------ |
+    | Allocated per call, signed-in Codex + 400-model relay (Apple M5 Pro, macOS) | 206,232 B | 832 B | −99.6% |
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    性能
+    性能：读取 Codex 被隐藏的模型不再复制整个模型目录
+    为了找出 Codex 自带模型里哪些被移出了列表，magpie 以前要把整个模型目录（所有分组和所有 provider 的模型）复制一份，用完就丢。Agents 页每次轮询、Codex 每次请求模型列表都会这样做。现在直接读共享的列表。
+
+    | 指标                                                                       | 优化前    | 优化后 | 变化   |
+    | -------------------------------------------------------------------------- | --------- | ------ | ------ |
+    | 每次调用分配的内存，已登录 Codex + 400 个模型的中转（Apple M5 Pro，macOS） | 206,232 B | 832 B  | −99.6% |
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/yetone/magpie/releases/tag/v0.1.6177
+ReleaseTime: 2026-12-11T04:12:27.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-11T04:13:42.1439722+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-11T04:13:42.1439722+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    3D1E851FD5140A44363D315A160089D00A4C204827F53CE56518C32222345023:
+      Observation:
+        ObservedAt: 2026-12-11T04:13:45.6977789+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-11T04:13:45.6977789+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
