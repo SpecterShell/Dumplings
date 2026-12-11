@@ -1,0 +1,99 @@
+Version: 0.3.9
+Installer:
+- Architecture: x64
+  InstallerType: msi
+  InstallerUrl: https://github.com/wesmar/wsa-next/releases/download/latest/WSA-Next.msi
+  InstallerSha256: 6E34F65C8AE25EA595D7F2B1385F6174EE86FC4A79FB725EF5D0B8694D2ECBD7
+- Architecture: arm64
+  InstallerType: msi
+  InstallerUrl: https://github.com/wesmar/wsa-next/releases/download/latest/WSA-Next-arm64.msi
+  InstallerSha256: 3722FB0C9F146A9CB380E524827C105FF2A2ACDE9970EED7DB4D72D7331DE3E2
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    - NFC reader for Android - discussion #115, asked for by @xrh0905. The background host plays the NFC controller (NCI 2.0) on top of the PC's PC/SC reader, and a new NFC HAL in Android talks to it. Android's own NFC service runs on it unchanged. Type 2 tags with NDEF and ISO-DEP cards (Type 4 NDEF too) work; MIFARE Classic, ISO 15693 and FeliCa don't. A modem's SIM and Windows Hello's virtual smart cards are never shared. Turning it on shows what apps can then read, in all 20 languages. WSA-Next.exe nfc --list-readers lists the readers, nfc reader "name" picks one by hand.
+    - USB devices in Android - PRs #157 and #158 by @sdy623. The device goes across as USB/IP straight over a Hyper-V socket into the Android kernel's VHCI driver. A USB serial adapter keeps its Windows driver, and Android sees a standard CDC-ACM device with the same VID:PID. Android's Settings don't list USB devices, only apps see them: in Serial USB Terminal, for one, open USB Devices, pick the CDC driver in the device's menu, then Connect and allow USB access. A FIDO key goes across with only its FIDO part. A device on Windows' WinUSB driver goes across with its real descriptors. For a vendor-specific device the window can switch Windows to its own WinUSB driver, if Windows offers it, and put the original driver back later; WSA-Next never installs a driver. Keyboards, mice, hubs, storage and network adapters are never shared, and nothing connects again by itself. WSA-Next.exe usb --list and usb --attach <id> do the same from the command line. Tested with a CH341A serial adapter: Android sees it, and after Disconnect its COM port works in Windows again right away.
+    - A hardened kernel - PR #84 by @maartix1, plus three more defaults: kernel stack offset randomization, hardened and randomized slab freelists, and unprivileged BPF off. The kernel also brings the two USB/IP modules, built in one go with it and with KernelSU-Next's module, and checked as one set before they go into the image.
+    - The ARM64 preview catches up - it gets all of the above, and also 0.3.8's Unity 6 fix (MONOPOLY GO and other Unity 6 games draw again) and the KernelSU-Next fix for restarts while Android starts.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/wesmar/wsa-next/releases/tag/latest
+InstallerTracking:
+  SchemaVersion: 1
+  Artifacts:
+    auto:F2DD096E0E4C74E31B3246ABC6AB75F1DDE0DAB7EAAB7DAE63B6AE1563B94BD4:
+      RequestIdentity: 9E5858A6D12A09F05809974CA85DFA7F8E686692686784FA1A97257D20BCF13D
+      SourceIdentity: 30EE50609E0D68D2B8830196792D7212A6ECCB00CA3BA2A7960AE5AF0175B62C
+      VersionReaderIdentity: 062CFF72EB3C630DD5CDD2D028B6111BF538FBA80AFF4777B3AF068A5C83D863
+      ValidatorKind: Hash
+      ValidatorName: SHA256
+      AcceptedValues: []
+      Sha256: 6E34F65C8AE25EA595D7F2B1385F6174EE86FC4A79FB725EF5D0B8694D2ECBD7
+      Version: 0.3.9
+      RealVersion: ""
+    auto:08687646397C498B21F09838722CDEAFBE0A025E39136634378563D12BFF2D8D:
+      RequestIdentity: 2E0D657377C46BFFA2641D65A1B31DF9F99F82BFBD80070CB3B23433E9AF7CB3
+      SourceIdentity: 317946CA3E58B6831BB54932153D0D9454E63B873B7D64982AFF84C30736627E
+      VersionReaderIdentity: 062CFF72EB3C630DD5CDD2D028B6111BF538FBA80AFF4777B3AF068A5C83D863
+      ValidatorKind: Hash
+      ValidatorName: SHA256
+      AcceptedValues: []
+      Sha256: 3722FB0C9F146A9CB380E524827C105FF2A2ACDE9970EED7DB4D72D7331DE3E2
+      Version: 0.3.9
+      RealVersion: ""
+ReleaseTime: 2026-12-11T16:21:31.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    3344870E0CB5DB2C339A855640D8D704CC0A420229AE63A11853E1561C249EDE:
+      Observation:
+        ObservedAt: 2026-12-11T17:16:59.8940198+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 628628C25399FACFFAFBE1D0F25DCC946F2327AEEDFACABC8A3DD24A22A66DA8
+        Subject: CN=Open Source Developer Marek Wesołowski, O=Open Source Developer, L=Warszawa, S=mazowieckie, C=PL
+        Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL
+      Baseline:
+        ObservedAt: 2026-12-11T17:16:59.8940198+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 628628C25399FACFFAFBE1D0F25DCC946F2327AEEDFACABC8A3DD24A22A66DA8
+        Subject: CN=Open Source Developer Marek Wesołowski, O=Open Source Developer, L=Warszawa, S=mazowieckie, C=PL
+        Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL
+    8C49D41142E8C00F2DB28EFD2964D8BEC87282323D80F54B3A1EE98E825825BB:
+      Observation:
+        ObservedAt: 2026-12-11T17:16:59.8940198+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 628628C25399FACFFAFBE1D0F25DCC946F2327AEEDFACABC8A3DD24A22A66DA8
+        Subject: CN=Open Source Developer Marek Wesołowski, O=Open Source Developer, L=Warszawa, S=mazowieckie, C=PL
+        Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL
+      Baseline:
+        ObservedAt: 2026-12-11T17:16:59.8940198+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 628628C25399FACFFAFBE1D0F25DCC946F2327AEEDFACABC8A3DD24A22A66DA8
+        Subject: CN=Open Source Developer Marek Wesołowski, O=Open Source Developer, L=Warszawa, S=mazowieckie, C=PL
+        Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL
+    356F8B0CE994938ACD0D5476A8D7D63BFD661A6145E0D676FC801AE7DFB304B8:
+      Observation:
+        ObservedAt: 2026-12-11T17:17:00.0305085+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 628628C25399FACFFAFBE1D0F25DCC946F2327AEEDFACABC8A3DD24A22A66DA8
+        Subject: CN=Open Source Developer Marek Wesołowski, O=Open Source Developer, L=Warszawa, S=mazowieckie, C=PL
+        Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL
+      Baseline:
+        ObservedAt: 2026-12-11T17:17:00.0305085+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 628628C25399FACFFAFBE1D0F25DCC946F2327AEEDFACABC8A3DD24A22A66DA8
+        Subject: CN=Open Source Developer Marek Wesołowski, O=Open Source Developer, L=Warszawa, S=mazowieckie, C=PL
+        Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL

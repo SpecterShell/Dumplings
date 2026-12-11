@@ -1,0 +1,58 @@
+Version: 0.1.64
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.1.64/Kettu-0.1.64-x64-setup.exe
+- Architecture: arm64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.1.64/Kettu-0.1.64-arm64-setup.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Desktop, Web, and Daemon patch release significantly reducing token consumption, preserving prompt caching across Claude Code and Codex, routing non-deferred built-in MCP tools through Kettu's on-demand core gateway with zero feature loss, fixing Marketplace context estimates, and allowing agent switching from failed or expired-auth sessions.
+    What changed
+    - Token Efficiency & Prompt Cache Protection: Eliminate uncached Claude Code tool-use summary calls, run Claude and Pi title generation in lightweight bare mode (-94.5% payload on Claude Code), lower reasoning effort for small utility calls, and stop hover-triggered outline title requests (#5252, closes #5001, thanks @CrazyFigure).
+    - Next-Message Suggestions & Side Chat Caching: Keep next-message suggestions enabled by default while protecting prompt caches — gate native Claude Code suggestions on CLI >= 2.1.280 with automatic background pause/resume, switch Codex predictions from thread/fork to native thread/sample with deferred background sampling, preserve Codex parent developerInstructions across side-chat forks, and cap fallback fork suggestions on large contexts (#5252).
+    - On-Demand Core MCP Gateway & Accurate Context Estimates: Keep all built-in Kettu MCP capabilities enabled by default while routing non-deferred agents (OpenCode, Cline, Kimi, DeepSeek, etc.) and third-party Claude Code providers through Kettu's core gateway (call_kettu_tool) with safe permission unwrapping in Claude Code and Cline; compact <kettu-memory> index budget from 12 KB to 4 KB; and fix Marketplace built-in MCP size calculations to exclude local-only outputSchema metadata while displaying actual up-front token estimates beside Claude up front and Core gateway (#5252).
+    - Session Recovery: Allow switching agents or third-party model providers directly when a session stops in auth_required or failed state (#5249).
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    桌面端、Web 端与 Daemon 维护更新：大幅降低隐性 Token 消耗、保护 Claude Code 与 Codex 提示词缓存、将非延迟类内置 MCP 工具统一接入按需核心网关（零功能裁剪）、修复市场页上下文体积统计，并支持在会话失败或鉴权过期状态下直接切换智能体。
+    - 大幅压降隐性 Token 消耗：移除 Claude Code 强制开启的未缓存工具总结调用，Claude 与 Pi 标题生成切换至极简裸模式（Claude Code 请求体实测下降 94.5%），降低轻量辅助调用思考强度，并停止鼠标悬停大纲导轨时反复触发大纲标题生成请求（#5252，关闭 #5001，感谢 @CrazyFigure）。
+    - 提示词缓存保护与下一条消息预测优化：保持「下一条消息预测」默认开启并全面保护缓存——Claude Code 在 CLI >= 2.1.280 上启用原生预测并随前后台自动暂停/恢复，Codex 从 thread/fork 切换至原生 thread/sample 并在后台延迟采样，Codex 侧聊 fork 保持父会话 developerInstructions 不变以复用缓存，同时对高上下文回退 fork 预测加设上限（#5252）。
+    - 核心网关按需调用与准确体积估算：保持 Kettu 全部内置 MCP 能力默认开启（零功能阉割），将非延迟类智能体（OpenCode、Cline、Kimi、DeepSeek 等）及第三方自定义服务商 Claude Code 接入核心网关（call_kettu_tool）按需调用并补齐 Claude Code / Cline 网关权限解包；<kettu-memory> 索引预算从 12 KB 精简至 4 KB；修复市场内置 MCP 页将本地校验用 outputSchema 计入上下文的虚高问题，并在上下文占用估算卡片直接标注 Claude 首屏预加载与核心网关直出的真实常驻 Token（#5252）。
+    - 会话失败态恢复：支持在会话因鉴权过期（auth_required）或失败（failed）停止后直接切换智能体或第三方模型服务商（#5249）。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/KettuAI/Kettu/releases/tag/v0.1.64
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/KettuAI/Kettu/releases/tag/v0.1.64
+ReleaseTime: 2026-12-11T16:37:00.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-11T17:11:03.0634296+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-11T17:11:03.0634296+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    4DAE7A32D02995296B478E88FFC3530EB30CC9AB06EE1D8CBE55513121FCDBD3:
+      Observation:
+        ObservedAt: 2026-12-11T17:11:09.5018797+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-11T17:11:09.5018797+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
