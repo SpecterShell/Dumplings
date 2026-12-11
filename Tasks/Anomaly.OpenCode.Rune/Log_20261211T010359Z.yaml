@@ -1,0 +1,263 @@
+Version: 0.0.0-dev-580
+Installer:
+- Architecture: x64
+  InstallerType: exe
+  InstallerUrl: https://github.com/anomalyco/opencode-rune/releases/download/v0.0.0-dev-580/OpenCode-Rune-0.0.0-dev-580-windows-x64-setup.exe
+- Architecture: arm64
+  InstallerType: exe
+  InstallerUrl: https://github.com/anomalyco/opencode-rune/releases/download/v0.0.0-dev-580/OpenCode-Rune-0.0.0-dev-580-windows-arm64-setup.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    - perf: eliminate O(N) Vec::remove(0) front-pop shifts via VecDeque and IntoIter by @Hona in https://github.com/anomalyco/opencode-rune/pull/3286
+    - perf: use zero-alloc sort_unstable* and select_nth_unstable* for total-order sorts by @Hona in https://github.com/anomalyco/opencode-rune/pull/3287
+    - perf(crates,features): zero-alloc ASCII case folding, fast paths, and stack buffers by @Hona in https://github.com/anomalyco/opencode-rune/pull/3284
+    - perf(desktop,crates,features): stream serde_json writers and eliminate join/format double-buffering by @Hona in https://github.com/anomalyco/opencode-rune/pull/3290
+    - docs: add systems-Rust best practices guide and AGENTS.md summary by @Hona in https://github.com/anomalyco/opencode-rune/pull/3302
+    - chore(deps): bump rune pin to e7c277b5eb by @Hona in https://github.com/anomalyco/opencode-rune/pull/3291
+    - fix(runtime,updater,perf): lock-guard hygiene, scratch-buffer reuse, and single-scan Cow newlines by @Hona in https://github.com/anomalyco/opencode-rune/pull/3292
+    - feat(desktop): support remote-only mode with --no-local-server and disable-local-server setting (Closes #2734) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3298
+    - fix(session): keep more_above true during initial history expansion and fill by @Hona in https://github.com/anomalyco/opencode-rune/pull/3301
+    - perf(desktop,browser-pane): zero-alloc ASCII scanning, single-syscall FS I/O, and lazy pre-sizing by @Hona in https://github.com/anomalyco/opencode-rune/pull/3296
+    - perf(browser,updater,installer): single-syscall filesystem I/O and DirEntry metadata/file_type by @Hona in https://github.com/anomalyco/opencode-rune/pull/3288
+    - perf(storage,ui,rune-parts,desktop): replace Vec::join chains with Display adapters and borrow-first builders by @Hona in https://github.com/anomalyco/opencode-rune/pull/3307
+    - perf(kit,desktop,restore): stream serde_json::to_writer and remove Value DOM allocations by @Hona in https://github.com/anomalyco/opencode-rune/pull/3308
+    - fix(desktop): glide composer down on new-session launch without mid-air ack snap by @kitlangton in https://github.com/anomalyco/opencode-rune/pull/3231
+    - perf(kit,session-view,desktop): compress settled ToolPayload strings with ColdStr by @Hona in https://github.com/anomalyco/opencode-rune/pull/3297
+    - perf(desktop,plugins): add warm Alt+Down caches and isolate plugin redraws by @Hona in https://github.com/anomalyco/opencode-rune/pull/3295
+    - perf(memory): active FilesPane, TurnDiffs, ui.code, TLS, and picker cache reclamation by @Hona in https://github.com/anomalyco/opencode-rune/pull/3299
+    - perf(kernel,browser-pane,session-view,files): add #[track_caller] kernel diagnostics and pack NonZeroU32/bitflag structs by @Hona in https://github.com/anomalyco/opencode-rune/pull/3305
+    - perf(session-view,opencode-kit): memoize paced replies, busy rows, and streaming reasoning by @Hona in https://github.com/anomalyco/opencode-rune/pull/3300
+    - perf(desktop,code-view,workspace-tools,kit): flatten Rc/Arc DSTs, drop tab-UID clones, and avoid extra path allocations by @Hona in https://github.com/anomalyco/opencode-rune/pull/3306
+    - perf(crates,features): eliminate merge-sort scratch allocations via total-order sort_unstable by @Hona in https://github.com/anomalyco/opencode-rune/pull/3310
+    - perf(crates,features,desktop): lazy _else fallbacks, hex SSE buffer reuse, and match lock hygiene by @Hona in https://github.com/anomalyco/opencode-rune/pull/3311
+    - perf(crates,features): replace filter().collect() cascades with in-place extract_if, folds, and slice pipelines by @Hona in https://github.com/anomalyco/opencode-rune/pull/3309
+    - perf(threads,browser-rpc): elastic worker pools, cold capture stash, and dormant poll fast exits by @Hona in https://github.com/anomalyco/opencode-rune/pull/3304
+    - perf(deps): depend on rune-kit-core directly to drop unused studio widgets by @Hona in https://github.com/anomalyco/opencode-rune/pull/3313
+    - docs(upstream-sync): ledger Round 571 (UP-543 for e160cfd448) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3326
+    - perf(code-view): replace dense tab offset table with O(T) checkpoint lookup by @Hona in https://github.com/anomalyco/opencode-rune/pull/3314
+    - perf(desktop,panels): fix residual Tracked region leaks and narrow session poll epochs by @Hona in https://github.com/anomalyco/opencode-rune/pull/3294
+    - feat(perf): consume FastPathsReport in PerfWindow, CopySummary, and seeded scenes by @Hona in https://github.com/anomalyco/opencode-rune/pull/3315
+    - feat(browser): links setting picks where links open, and Shift-click opens the other by @opencode-agent[bot] in https://github.com/anomalyco/opencode-rune/pull/3316
+    - perf(browser,updater,win-install,hex): zero-copy stored zip entries, single-stat log rotation, DirEntry::file_type, and read_line reuse by @Hona in https://github.com/anomalyco/opencode-rune/pull/3320
+    - perf(features,kit,desktop,browser-pane): zero-alloc ASCII search folding, MIME matching, and UTF-8 char truncation by @Hona in https://github.com/anomalyco/opencode-rune/pull/3317
+    - perf(ui,session-view,kit,runtime,browser-pane,desktop,features): replace O(N) Vec::remove(0)/insert(0) shifts with VecDeque by @Hona in https://github.com/anomalyco/opencode-rune/pull/3322
+    - perf(desktop,browser-pane): eliminate merge-sort scratch allocations across navigation, slots, snooze, and cookies by @Hona in https://github.com/anomalyco/opencode-rune/pull/3318
+    - perf(files,code-view): pilot PoseOnly scroll for the narrow Files source view by @Hona in https://github.com/anomalyco/opencode-rune/pull/3319
+    - perf(desktop,terminal,plugin-runtime): box skewed state/event enums, bitpack DecodedStyle, and lock 64-bit size_of by @Hona in https://github.com/anomalyco/opencode-rune/pull/3324
+    - chore: pin anomalyco/rune to 0cde155857 (Wave 27) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3325
+    - perf(desktop,features,search,kit,session-view,update-delta): zero-alloc comparators, top-K select_nth_unstable, and sort_unstable* by @Hona in https://github.com/anomalyco/opencode-rune/pull/3327
+    - perf(storage,browser,code-view): evict cold terminal state, bound history SQLite cache, and trim CodeViewer allocations by @Hona in https://github.com/anomalyco/opencode-rune/pull/3303
+    - perf(session-view,files,desktop): use FxHashMap/FxHashSet and single-probe Entry for trusted internal keys by @Hona in https://github.com/anomalyco/opencode-rune/pull/3331
+    - fix(sidebar): keep subagent guide line clear of parent session title (Closes #3323) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3332
+    - fix(browser-pane,terminal,desktop,i18n,plugin-runtime,office,updater): tighten mutex guard scopes and hoist stderr read buffer by @Hona in https://github.com/anomalyco/opencode-rune/pull/3334
+    - docs(upstream-sync): ledger Round 572 (UP-544 for 3e3c22bd3a) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3347
+    - perf(desktop,features,session-view,tar-zst): collapse multi-pass replace chains, Vec::join builders, and Vec truncation by @Hona in https://github.com/anomalyco/opencode-rune/pull/3336
+    - perf(browser-pane,kit,ui,project-icon,i18n,features): cache launch env flags in OnceLock and de-monomorphize generic entrypoints by @Hona in https://github.com/anomalyco/opencode-rune/pull/3337
+    - perf(events): multiplex native SSE streams onto one shared poller reactor by @Hona in https://github.com/anomalyco/opencode-rune/pull/3330
+    - perf(desktop,browser-pane,kit,features): zero-alloc ASCII comparators, URL/header fast paths, and single-pass quote/preview truncation by @Hona in https://github.com/anomalyco/opencode-rune/pull/3341
+    - perf(files,mcp): tighten quiet-tick files gate and eliminate rune_mcp sync spikes by @Hona in https://github.com/anomalyco/opencode-rune/pull/3333
+    - perf(kit,features,desktop,plugin-runtime): eliminate intermediate serde_json::Value DOM clones and double serialization by @Hona in https://github.com/anomalyco/opencode-rune/pull/3340
+    - perf(model,session-view): compress settled reasoning via ColdStr and fast-path sub-delta line_reveal by @Hona in https://github.com/anomalyco/opencode-rune/pull/3335
+    - feat(servers): Remove… asks for confirmation before removing a server by @opencode-agent[bot] in https://github.com/anomalyco/opencode-rune/pull/3280
+    - chore(deps): bump rune pin to 17da32dcf1 by @Hona in https://github.com/anomalyco/opencode-rune/pull/3348
+    - refactor(desktop): relieve 740–793L tight-ceiling modules in runtime, windows, aux_windows, and browser rpc by @Hona in https://github.com/anomalyco/opencode-rune/pull/3346
+    - refactor(features): relieve 749–750L tight-ceiling modules in projects and restore by @Hona in https://github.com/anomalyco/opencode-rune/pull/3349
+    - chore: pin anomalyco/rune to 17da32dcf1 (Cycle 9 adoption) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3350
+    - perf(review,inbox): lazy diff sources, closed-panel active reclaim, and shared inbox Arc by @Hona in https://github.com/anomalyco/opencode-rune/pull/3339
+    - refactor(crates): relieve 752-782L tight-ceiling modules in terminal, kit, and plugin-runtime by @Hona in https://github.com/anomalyco/opencode-rune/pull/3345
+    - perf(plugin-host,switcher): add quiescent VM poll gate, watched-stamp cache, and switcher close trim by @Hona in https://github.com/anomalyco/opencode-rune/pull/3342
+    - perf(session-view): look up diff tab shifts by binary search over ordered tab stops by @Hona in https://github.com/anomalyco/opencode-rune/pull/3352
+    - perf(code-view,files,kit,desktop,session-view,panels): replace O(N) Vec::remove(0)/insert(0) shifts with VecDeque and rotate_right by @Hona in https://github.com/anomalyco/opencode-rune/pull/3356
+    - perf(desktop,features,terminal,kit): tail-box skewed state/request enums, bitpack hot flags, and lock 64-bit size_of by @Hona in https://github.com/anomalyco/opencode-rune/pull/3351
+    - perf(plugin-host): add opt-in plugin dep-stamp measurement collector by @Hona in https://github.com/anomalyco/opencode-rune/pull/3357
+    - fix(browser): show zoom indicator pill with one-click reset in browser toolbar when zoomed (Closes #3344) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3353
+    - perf(pages): lock-free poll_pages mirrors and busy-background cold_pack by @Hona in https://github.com/anomalyco/opencode-rune/pull/3354
+    - perf(desktop): record Rune startup spans on --launch-trace runs and add launch-spans summary by @Hona in https://github.com/anomalyco/opencode-rune/pull/3360
+    - perf(jobs,restore,runtime): stamp-gate picker sync, trim restore buffers, and prune catalog/home caches by @Hona in https://github.com/anomalyco/opencode-rune/pull/3338
+    - perf(desktop,extensions,icon,browser-pane,search,session-view,features): zero-alloc comparators, top-K select_nth_unstable, and deterministic sort_unstable* by @Hona in https://github.com/anomalyco/opencode-rune/pull/3359
+    - perf(session-view,desktop): zero-alloc ASCII scheme/path matching and single-pass activity/code builders by @Hona in https://github.com/anomalyco/opencode-rune/pull/3361
+    - perf(session-view,desktop): use FxHashMap/FxHashSet on trusted plugin maps and drop per-change format! lookup keys by @Hona in https://github.com/anomalyco/opencode-rune/pull/3362
+    - fix(updater,browser,ui,plugin-runtime,desktop,switcher): move callbacks and disk stats outside mutexes and tighten guard scopes by @Hona in https://github.com/anomalyco/opencode-rune/pull/3364
+    - perf(perf,session-view): opt-in timeline fast-scroll veto-blocker telemetry by @Hona in https://github.com/anomalyco/opencode-rune/pull/3358
+    - perf(plugin-runtime,extensions,browser-pane,i18n,icon,parts,desktop): single-syscall DirEntry::file_type, zero Vec scans, and stack hex buffers by @Hona in https://github.com/anomalyco/opencode-rune/pull/3367
+    - chore(deps): bump rune pin to c4b562b1dd by @Hona in https://github.com/anomalyco/opencode-rune/pull/3363
+    - refactor(files,perf): relieve markdown cache and memory breakdown line ceilings by @Hona in https://github.com/anomalyco/opencode-rune/pull/3370
+    - perf(platform,plugin-runtime,kit,code-view,files,desktop): remove Value DOM allocs, freeze Rc, and cache env flags by @Hona in https://github.com/anomalyco/opencode-rune/pull/3366
+    - perf(features): zero-alloc ASCII fold filters, cached sort keys, VecDeque terminal LRU, borrowed/Fx hash sets by @Hona in https://github.com/anomalyco/opencode-rune/pull/3374
+    - perf(kit,memory-reclaim): splice unread ToolPayload metadata and release idle TLS zstd contexts by @Hona in https://github.com/anomalyco/opencode-rune/pull/3365
+    - refactor(browser-pane,session-view): deduplicate helpers and relieve 769-791L ceiling in diagnostics and image cache by @Hona in https://github.com/anomalyco/opencode-rune/pull/3373
+    - perf(session-view): add line_reveal armed-wake skip, settled active-turn stamp caching, and markdown fast paths by @Hona in https://github.com/anomalyco/opencode-rune/pull/3368
+    - perf(view,subagents,settings): isolate streaming view stamps, subagent polling, and settings sub-regions by @Hona in https://github.com/anomalyco/opencode-rune/pull/3369
+    - perf(desktop): Fx-hash navigation projection, reuse nav_key/level scratch buffers, and incremental context-window index by @Hona in https://github.com/anomalyco/opencode-rune/pull/3372
+    - perf(runtime,session-view,search,browser-pane,storage,ui): borrowed-key history map, single-pass work events, zero-alloc natural compare, O(n) history pruning by @Hona in https://github.com/anomalyco/opencode-rune/pull/3378
+    - perf(search,terminal,code-view): zero-copy SearchArena, idle terminal trims, and streaming ChangeList decoder by @Hona in https://github.com/anomalyco/opencode-rune/pull/3376
+    - refactor(update-delta,tar-zst,storage,files): relieve 730-765L ceilings with compact signatures and shared helpers by @Hona in https://github.com/anomalyco/opencode-rune/pull/3381
+    - perf(plugin_host,surfaces): Fx hashing, zero-alloc lookups, lock-scope lifts, and LUT hex by @Hona in https://github.com/anomalyco/opencode-rune/pull/3383
+    - perf(desktop,switcher): cut 4 Hz PerfPanel churn and attribute store heap rows by @Hona in https://github.com/anomalyco/opencode-rune/pull/3377
+    - fix(pickers): show model names, one maker icon and a readable speeds note in the preset menu by @gsimone in https://github.com/anomalyco/opencode-rune/pull/3293
+    - chore(deps): pin anomalyco/rune to fa3671b9d (35 commits) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3386
+    - refactor(desktop): shrink plugin slots, dnd, prompt dialog, and navigation list below 625 lines by @Hona in https://github.com/anomalyco/opencode-rune/pull/3387
+    - chore(deps): bump rune pin to fa3671b9d0 by @Hona in https://github.com/anomalyco/opencode-rune/pull/3384
+    - fix(files,macos): resolve Finder and Terminal app icons in Open in menu (Closes #3371) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3382
+    - perf(kit): pack SessionInfo to 136 B and share ProjectIcon strings by @Hona in https://github.com/anomalyco/opencode-rune/pull/3375
+    - refactor(desktop,connect): relieve 580-629L band in store, video, key_sequence and list_intern by @Hona in https://github.com/anomalyco/opencode-rune/pull/3389
+    - perf(desktop,kit): quiescent gate for parked servers, zero-Value wire envelopes, and off-UI cold_pack by @Hona in https://github.com/anomalyco/opencode-rune/pull/3380
+    - perf(desktop,session-view,office,terminal-surface,workspace-tools): Fx maps on internal keys, borrowed-key sets, in-place prune, and ASCII case-fold fast paths by @Hona in https://github.com/anomalyco/opencode-rune/pull/3390
+    - refactor(desktop,ureq-web): trim four 630-640 line files below 580 lines by @Hona in https://github.com/anomalyco/opencode-rune/pull/3388
+    - docs: sync AGENTS.md and Rust/memory docs with dev paths and guardrails by @Hona in https://github.com/anomalyco/opencode-rune/pull/3399
+    - feat(pickers): try the model preset menu as one list by @gsimone in https://github.com/anomalyco/opencode-rune/pull/3379
+    - fix(browser): sync browser plugin links locales and artifact Shift-click guard (opencode#69666) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3321
+    - perf(desktop,features,crates): strict-provenance .addr() and lazy thunks (BP-OC51 wave 5) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3385
+    - fix(session-view): show Go empty balance notice in timeline (opencode#69626) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3264
+    - refactor(session-view,project-icon,settings,switcher): relieve 530-579L band with shared helpers by @Hona in https://github.com/anomalyco/opencode-rune/pull/3391
+    - perf: Fx internal keys, buffer reuse, ASCII case-fold fast paths and cold error helpers (BP sweep) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3393
+    - refactor(storage,desktop,terminal-surface): relieve 495-524L band with field-list macros and key tables by @Hona in https://github.com/anomalyco/opencode-rune/pull/3394
+    - chore(deps): bump rune pin to 32667bd848 by @Hona in https://github.com/anomalyco/opencode-rune/pull/3395
+    - fix(browser): wake the engine waiting page once, not every poll by @rekram1-node in https://github.com/anomalyco/opencode-rune/pull/3408
+    - feat(perf): export memory.residency.layerPools from one WindowHandle residency sample by @Hona in https://github.com/anomalyco/opencode-rune/pull/3396
+    - refactor(desktop,settings,projects): relieve 445-473L band with shared helpers by @Hona in https://github.com/anomalyco/opencode-rune/pull/3397
+    - fix(desktop,switcher): restore dev build by @rekram1-node in https://github.com/anomalyco/opencode-rune/pull/3412
+    - fix(shell): wrap long unbroken names, titles and paths inside the tab hover card by @vaprdev in https://github.com/anomalyco/opencode-rune/pull/3135
+    - fix(switcher): use OptSharedStr::heap_bytes in project_heap_bytes by @Hona in https://github.com/anomalyco/opencode-rune/pull/3422
+    - docs(upstream-sync): ledger Round 573 (UP-545..UP-546 for 10a905a201, 6e0fef168b) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3430
+    - perf(session-view,opencode-kit,code-view): Wave 5 deep systems-Rust sweep #6 (BP-OC57) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3420
+    - perf: isolate sidebar Tracked reads and pack timeline pills and closures by @Hona in https://github.com/anomalyco/opencode-rune/pull/3409
+    - fix(session): name Go Plus in Go notices (opencode#69629) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3273
+    - perf: precompute MCP busy roots, narrow browser RPC UI tracking, and cache tool log/highlight state by @Hona in https://github.com/anomalyco/opencode-rune/pull/3411
+    - perf(desktop): Wave 5 deep systems-Rust sweep #4 (BP-OC55) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3415
+    - chore(deps): pin rune to 29d25819f5 by @Hona in https://github.com/anomalyco/opencode-rune/pull/3416
+    - refactor(panels,desktop,annotations): RF-1 OC-46 code reduction in four 380-387L files by @Hona in https://github.com/anomalyco/opencode-rune/pull/3404
+    - perf(browser-pane,kit,storage,session-view,win-install,files,office): ASCII case-fold fast paths, cold I/O error helper, lazy fallbacks, clone_from reuse, and Fx tree-scroll slots by @Hona in https://github.com/anomalyco/opencode-rune/pull/3417
+    - refactor(desktop,plugin-host,sidebar): RF-1 OC-48 code reduction in five 305-326L files by @Hona in https://github.com/anomalyco/opencode-rune/pull/3421
+    - perf(desktop,features,crates): Wave 5 deep systems-Rust sweep #3 (BP-OC54) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3403
+    - perf(plugins): scope Settings wakes, decouple review from file tabs, trim bytecode & usage model scans by @Hona in https://github.com/anomalyco/opencode-rune/pull/3426
+    - refactor(desktop,settings,connect,updater): RF-1 OC-50 code reduction in six 217-246L files by @Hona in https://github.com/anomalyco/opencode-rune/pull/3425
+    - perf(review,code-view,session-view,ui): cap deferred diff texts, tighten TLS/syntax/review budgets, and prune inactive themes by @Hona in https://github.com/anomalyco/opencode-rune/pull/3401
+    - perf(storage,restore): disable SQLite mmap, evict cold boot rows, use restore digests, and offload preview zstd by @Hona in https://github.com/anomalyco/opencode-rune/pull/3406
+    - refactor(desktop,files,settings): RF-1 OC-49 code reduction in five 257-283L files by @Hona in https://github.com/anomalyco/opencode-rune/pull/3418
+    - fix(switcher): use OptSharedStr byte length in bytes.rs to unblock CI build by @Hona in https://github.com/anomalyco/opencode-rune/pull/3428
+    - docs(upstream-sync): ledger Round 574 (UP-547 for 2e540907c3) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3443
+    - refactor(desktop,panels,code-view,files): RF-1 OC-47 code reduction in five 330-344L files by @Hona in https://github.com/anomalyco/opencode-rune/pull/3405
+    - fix(pickers): find discounted models with "discount", "discounts" or "discounted" by @gsimone in https://github.com/anomalyco/opencode-rune/pull/3410
+    - fix(browser-engine): remove duplicate AttachGate and ShimState imports in cdp/mod.rs by @Hona in https://github.com/anomalyco/opencode-rune/pull/3432
+    - perf(features,crates): Wave 6 systems-Rust sweep #2 (BP-OC59): exact-size concat keys, cold error helpers, and ASCII lowercase fast paths by @Hona in https://github.com/anomalyco/opencode-rune/pull/3434
+    - refactor(desktop,stories): RF-1 OC-51 code reduction in six stories files by @Hona in https://github.com/anomalyco/opencode-rune/pull/3442
+    - perf(desktop): defer OpenMono-Icons via lazy_pua_fonts and load CommitMono on demand via add_static_font by @Hona in https://github.com/anomalyco/opencode-rune/pull/3440
+    - perf(desktop,shell,workspace): BP-OC65 exact-size concat keys, borrowed panel prefix test, cold temp-list cleanup by @Hona in https://github.com/anomalyco/opencode-rune/pull/3446
+    - perf(desktop): Wave 6 deep systems-Rust sweep #1 (BP-OC58) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3433
+    - fix(new-session): never start a new worktree from a non-Git folder by @gsimone in https://github.com/anomalyco/opencode-rune/pull/3435
+    - perf(desktop,web,installer): exact-size concat, cold path errors, one-pass UTF-16 and OsString builders by @Hona in https://github.com/anomalyco/opencode-rune/pull/3436
+    - fix(sidecar): wait for the service's shutdown deadline before SIGKILL (opencode#69720) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3431
+    - perf(features,crates): Wave 6 systems-Rust sweep #6 (BP-OC63): exact-size concat, borrowed CDP fields, ASCII fold fast paths, deterministic LRU ties by @Hona in https://github.com/anomalyco/opencode-rune/pull/3439
+    - perf(model): compress settled prose text, splice Code Mode inner meta blobs, and shrink Model to 64 B by @Hona in https://github.com/anomalyco/opencode-rune/pull/3423
+    - fix(terminal,panels): focus bottom terminal panel when opened via toggle bottom panel (Closes #3402) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3424
+    - chore(deps): pin rune to ed3f34ad3d (Wave 34) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3447
+    - perf(desktop,plugin-host,browser,files): clone_from reuse, Fx sweep maps, sort_unstable tie-breaks, zero-alloc prefix scan, and cold frame-cap error by @Hona in https://github.com/anomalyco/opencode-rune/pull/3437
+    - perf(plugin-host): replace JS timer monkey-patching with Script::next_deadline() by @Hona in https://github.com/anomalyco/opencode-rune/pull/3441
+    - perf(desktop): Fx maps, top-K select, cold error outlining and alloc-free path folds in shell and workspace by @Hona in https://github.com/anomalyco/opencode-rune/pull/3438
+    - perf(plugin-host,composer,browser,files): BP-OC64 concat keys, cold refusal helpers, by-value plugin records, borrowed capture bytes by @Hona in https://github.com/anomalyco/opencode-rune/pull/3445
+    - docs(upstream-sync): ledger Round 575 (UP-548 for 7d6970a9b4) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3464
+    - refactor(desktop,stories): RF-1 OC-52 code reduction in six stories files by @Hona in https://github.com/anomalyco/opencode-rune/pull/3452
+    - fix(sidebar): keep session row height fixed when context menu opens (Closes #3400) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3414
+    - perf(plugins): skip closed-pane boot wakes, lazy-load cold submodules, and deduplicate dir locales by @Hona in https://github.com/anomalyco/opencode-rune/pull/3448
+    - perf(review,code-view): add summary-only Review hydration and non-resetting reclaim by @Hona in https://github.com/anomalyco/opencode-rune/pull/3449
+    - perf(features,crates): Wave 6 systems-Rust sweep #9 (BP-OC66): exact-size concat, cold wire errors, ASCII case-fold compares, and lazy normalization by @Hona in https://github.com/anomalyco/opencode-rune/pull/3450
+    - perf(desktop,shell,workspace): borrowed trim keys, O(n) p95 select, single-pass path breaks, cold error helpers, and exact-size concat by @Hona in https://github.com/anomalyco/opencode-rune/pull/3455
+    - refactor(restore,session-view): relieve 3 near-ceiling files to ⇐ 600 lines (RF-1 OC-54) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3458
+    - perf(desktop): Wave 6 deep systems-Rust sweep #11 (BP-OC68) in session, surfaces and plugin_host by @Hona in https://github.com/anomalyco/opencode-rune/pull/3456
+    - perf(desktop): isolate session-content region from composer_hash typing rebuilds by @kommander in https://github.com/anomalyco/opencode-rune/pull/3444
+    - perf(connect): stream picker reads off UI thread and compress interned payloads by @Hona in https://github.com/anomalyco/opencode-rune/pull/3451
+    - refactor(desktop): relieve four ~790-line desktop files into private submodules (RF-1 OC-53) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3459
+    - refactor(terminal-surface,workspace-tools): split persist scheduler and Home search machine into child modules (RF-1 OC-55) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3461
+    - refactor(opencode-kit): split payload tail and byte accounting out of model/tool/mod.rs by @Hona in https://github.com/anomalyco/opencode-rune/pull/3462
+    - perf(session): share MessageStub IDs and trim Adopted page stubs by @Hona in https://github.com/anomalyco/opencode-rune/pull/3460
+    - perf(servers,storage,search,kit,hex-client,i18n,rune-parts,connect,session-menu,subagents): BP-OC69 exact-size builds, single-pass decodes, cold error helpers by @Hona in https://github.com/anomalyco/opencode-rune/pull/3457
+    - perf(kit): stream /api/session decoding and compress SessionMetadata via ColdStr by @Hona in https://github.com/anomalyco/opencode-rune/pull/3463
+    - chore(deps): bump rune pin to 42822b6831 (37 commits, Refs #3429) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3407
+    - refactor(switcher,files,storage,project-icon): RF-1 OC-58 relieve four ceiling files by @Hona in https://github.com/anomalyco/opencode-rune/pull/3469
+    - refactor(desktop,terminal-surface,workspace-tools): RF-1 OC-57 relieve perf, grid, storage, and rune_mcp ceiling files by @Hona in https://github.com/anomalyco/opencode-rune/pull/3468
+    - perf(panels,plugin-host): zero-borrow PanelsPollFastKey and streaming plugin poll quiescence by @Hona in https://github.com/anomalyco/opencode-rune/pull/3467
+    - refactor(desktop,files): RF-1 OC-59 relieve four 732-line files into private submodules by @Hona in https://github.com/anomalyco/opencode-rune/pull/3470
+    - perf(pickers): memoize model items cache and viewport-window picker lists by @Hona in https://github.com/anomalyco/opencode-rune/pull/3466
+    - perf(settings): isolate settings content region and memoize Models & Shortcuts by @Hona in https://github.com/anomalyco/opencode-rune/pull/3465
+    - perf(kit,browser-pane,features): borrowed keys, lazy thunks, in-place trims and exact-size collects in 14 compact files (BP-OC70) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3471
+    - perf: allocation-disciplined sweep across 14 compact files (BP-OC71) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3475
+    - perf(desktop): use structural session version for bg server snaps and taskbar stamp by @Hona in https://github.com/anomalyco/opencode-rune/pull/3476
+    - refactor(review,connect): split four 762-797L files cleanly under 500 lines by @Hona in https://github.com/anomalyco/opencode-rune/pull/3474
+    - refactor(browser-pane,code-view,connect): split four 764-785L files cleanly under 540 lines by @Hona in https://github.com/anomalyco/opencode-rune/pull/3479
+    - refactor: relieve four 600-line files into cohesive private submodules (RF-1 OC-61) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3472
+    - refactor(stories): reduce boilerplate by 121 net lines across 8 story files by @Hona in https://github.com/anomalyco/opencode-rune/pull/3481
+    - feat(ui): always use the Claude spark for Anthropic models and providers by @gsimone in https://github.com/anomalyco/opencode-rune/pull/3473
+    - fix(session): align Go limit notice actions, titles, and history recovery (opencode#69590) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3243
+    - perf(browser): lock-free engine probe, live-tab poll quiescence, and keyed wake by @Hona in https://github.com/anomalyco/opencode-rune/pull/3482
+    - refactor(opencode-kit,browser-pane): RF-1 OC-64 relieve four 730-770L files by @Hona in https://github.com/anomalyco/opencode-rune/pull/3484
+    - perf(session-view): unkey cycling leaves and switch line_reveal/working to keyed wakes by @Hona in https://github.com/anomalyco/opencode-rune/pull/3480
+    - perf(browser-engine): replace macOS 250 Hz CEF polling with event-driven runloop cadence by @Hona in https://github.com/anomalyco/opencode-rune/pull/3477
+    - feat(updater): progress toast, titlebar pill and menu phases for Check for Updates… by @kommander in https://github.com/anomalyco/opencode-rune/pull/3453
+    - perf(subagents): memoize shell followers on tool-summary version and key poll wakes by @Hona in https://github.com/anomalyco/opencode-rune/pull/3478
+    - perf(desktop): gate Browser.Changed watched stamp and skip surfaces_version in files.poll by @Hona in https://github.com/anomalyco/opencode-rune/pull/3487
+    - perf(desktop,terminal-surface,workspace-tools): defer rune_mcp sync on quiet/drag frames and key terminal/status wakes (CPU-O8) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3489
+    - docs(upstream-sync): ledger Round 576 (UP-549 for b06f8789c6) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3501
+    - refactor(desktop,code-view,panels): RF-1 OC-65 relieve four 700-line files into private submodules by @Hona in https://github.com/anomalyco/opencode-rune/pull/3485
+    - fix(connect): keep text after sign-in notice links (opencode#69737) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3454
+    - refactor(desktop,files,restore): RF-1 OC-66 relieve four 640-line files by @Hona in https://github.com/anomalyco/opencode-rune/pull/3488
+    - docs(upstream-sync): ledger Round 577 (UP-550 through 3d9e6d9b8b) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3502
+    - Refactor picker, terminal ABI, and mention modules (RF-1 OC-67) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3491
+    - chore(deps): bump rune pin to 2feb9c54a4 by @Hona in https://github.com/anomalyco/opencode-rune/pull/3486
+    - perf(plugin-host): unblock PluginPollState quiescence across dormant idle, TimelineActive, and media wakes by @Hona in https://github.com/anomalyco/opencode-rune/pull/3490
+    - perf: allocation and cold-path tidy-ups across 14 compact files (BP-OC72) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3493
+    - refactor(kit,ui,plugin-runtime): relieve four 640-line files into private submodules (RF-1 OC-68) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3492
+    - Split plugin caches, storage scheduling, Markdown layout, and Office blitting by @Hona in https://github.com/anomalyco/opencode-rune/pull/3494
+    - refactor: split four large Rust modules by responsibility (OC-70) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3495
+    - refactor: split four polling and navigation files (RF-1 OC-72) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3500
+    - Split panel layout, browser previews, prompts, and embed transitions (RF-1 OC-73) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3503
+    - refactor(stories): share scripted-event and finished-turn helpers across ten stories (-81 LOC) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3499
+    - chore(deps): bump rune pin to 96c9bf466c (CPU Wave 1 & 46 upstream commits) by @Hona in https://github.com/anomalyco/opencode-rune/pull/3507
+    - feat(timeline): corner-focused running tiles, and a flush-right hidden timer by @kitlangton in https://github.com/anomalyco/opencode-rune/pull/3216
+    - refactor: RF-1 OC-74 relieve four 630-line files by @Hona in https://github.com/anomalyco/opencode-rune/pull/3504
+    - Split line comments, plugin audio, embeds, and tab group commands by @Hona in https://github.com/anomalyco/opencode-rune/pull/3506
+    - Refactor plugin polling, execute caches, egg input, and browser prompts by @Hona in https://github.com/anomalyco/opencode-rune/pull/3511
+    - fix(session): keep quote comment open while streaming by @rekram1-node in https://github.com/anomalyco/opencode-rune/pull/3498
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/anomalyco/opencode-rune/releases/tag/v0.0.0-dev-580
+ReleaseTime: 2026-12-11T00:15:34.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    8FF078509DFBD3D1F87418FD92E8F30080A816A9E85D4392C047A91CB6530C72:
+      Observation:
+        ObservedAt: 2026-12-11T01:04:20.2920474+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: FC7E0DA8CF05773E5FF4773A4362FF881C996963AAE1DB295C35218A657FE739
+        Subject: CN="Anomaly Innovations, Inc https://anoma.ly/", O="Anomaly Innovations, Inc https://anoma.ly/", L=Dover, S=Delaware, C=US
+        Issuer: CN=Microsoft ID Verified CS AOC CA 03, O=Microsoft Corporation, C=US
+      Baseline:
+        ObservedAt: 2026-12-11T01:04:20.2920474+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: FC7E0DA8CF05773E5FF4773A4362FF881C996963AAE1DB295C35218A657FE739
+        Subject: CN="Anomaly Innovations, Inc https://anoma.ly/", O="Anomaly Innovations, Inc https://anoma.ly/", L=Dover, S=Delaware, C=US
+        Issuer: CN=Microsoft ID Verified CS AOC CA 03, O=Microsoft Corporation, C=US
+    8A08998B75B97EC1169A0FD8A5A41B1A7138F86EBE987BF506DA1A5D5C05FC70:
+      Observation:
+        ObservedAt: 2026-12-11T01:04:36.8327056+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: FC7E0DA8CF05773E5FF4773A4362FF881C996963AAE1DB295C35218A657FE739
+        Subject: CN="Anomaly Innovations, Inc https://anoma.ly/", O="Anomaly Innovations, Inc https://anoma.ly/", L=Dover, S=Delaware, C=US
+        Issuer: CN=Microsoft ID Verified CS AOC CA 03, O=Microsoft Corporation, C=US
+      Baseline:
+        ObservedAt: 2026-12-11T01:04:36.8327056+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: FC7E0DA8CF05773E5FF4773A4362FF881C996963AAE1DB295C35218A657FE739
+        Subject: CN="Anomaly Innovations, Inc https://anoma.ly/", O="Anomaly Innovations, Inc https://anoma.ly/", L=Dover, S=Delaware, C=US
+        Issuer: CN=Microsoft ID Verified CS AOC CA 03, O=Microsoft Corporation, C=US
