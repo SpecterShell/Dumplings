@@ -1,0 +1,64 @@
+Version: 0.1.6257
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6257/magpie-cli-windows-amd64.exe
+- Architecture: arm64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6257/magpie-cli-windows-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Changes
+    - sessions: a kept parse is 320 bytes, a subagent's extras 48
+    Performance
+    Performance: session list memory −14%
+    magpie keeps every session file's parse in memory. Each parse is now 320 bytes instead of 416, and the fields only a Claude Code subagent or WorkBuddy has (about 10,000 of the 29,000 files measured) moved from a 432-byte block into a 48-byte one. The cache file on disk is unchanged, so older and newer versions read each other's.
+
+    | Measure                                                             | Before   | After    | Change            |
+    | ------------------------------------------------------------------- | -------- | -------- | ----------------- |
+    | Memory held by the session list, 29,408 files (Apple M4 Pro, macOS) | 49.16 MB | 42.11 MB | −7.05 MB (−14.3%) |
+    | Memory allocated reading the session cache (Apple M4 Pro, macOS)    | 64.17 MB | 60.63 MB | −3.54 MB (−5.5%)  |
+    | Time to read the session cache (Apple M4 Pro, macOS)                | 28–31 ms | 30–32 ms | no change         |
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    性能
+    性能：会话列表内存减少 14%
+    magpie 会把每个会话文件的解析结果放在内存里。现在每份解析结果从 416 字节降到 320 字节；只有 Claude Code 子代理或 WorkBuddy 才有的字段（实测 29,000 个文件中约 10,000 个）从 432 字节的块挪进了 48 字节的块。磁盘上的缓存文件格式不变，新旧版本可以互相读取。
+
+    | 指标                                                   | 优化前   | 优化后   | 变化               |
+    | ------------------------------------------------------ | -------- | -------- | ------------------ |
+    | 会话列表常驻内存，29,408 个文件（Apple M4 Pro, macOS） | 49.16 MB | 42.11 MB | −7.05 MB（−14.3%） |
+    | 读取会话缓存时分配的内存（Apple M4 Pro, macOS）        | 64.17 MB | 60.63 MB | −3.54 MB（−5.5%）  |
+    | 读取会话缓存耗时（Apple M4 Pro, macOS）                | 28–31 ms | 30–32 ms | 不变               |
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/yetone/magpie/releases/tag/v0.1.6257
+ReleaseTime: 2026-12-11T20:53:30.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-11T21:09:50.5766285+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-11T21:09:50.5766285+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    3D1E851FD5140A44363D315A160089D00A4C204827F53CE56518C32222345023:
+      Observation:
+        ObservedAt: 2026-12-11T21:09:54.9561630+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-11T21:09:54.9561630+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
