@@ -12,12 +12,6 @@ $Context.CurrentState.Installer += [ordered]@{
   InstallerType = 'nullsoft'
   InstallerUrl  = $SetupAsset.browser_download_url | ConvertTo-UnescapedUri
 }
-$PortableAsset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name -match '^Maestro-Portable-[0-9.]+-x64\.exe$' } -Label 'Windows x64 portable executable'
-$Context.CurrentState.Installer += [ordered]@{
-  Architecture  = 'x64'
-  InstallerType = 'portable'
-  InstallerUrl  = $PortableAsset.browser_download_url | ConvertTo-UnescapedUri
-}
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
 if ($Update.NeedsMetadata) {

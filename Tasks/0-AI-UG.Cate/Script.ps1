@@ -12,22 +12,9 @@ $Context.CurrentState.Installer += [ordered]@{
   InstallerType = 'nullsoft'
   InstallerUrl  = $SetupAsset.browser_download_url | ConvertTo-UnescapedUri
 }
-$ZipAsset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name -match '^Cate-[0-9.]+-win\.zip$' } -Label 'Windows x64 portable zip'
-$Context.CurrentState.Installer += [ordered]@{
-  Architecture  = 'x64'
-  InstallerType = 'zip'
-  InstallerUrl  = $ZipAsset.browser_download_url | ConvertTo-UnescapedUri
-}
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
 if ($Update.NeedsMetadata) {
-  # The zip carries the portable app directory with Cate.exe at its root
-  $Context.InstallerFiles[$Update.CandidateState.Installer[1].InstallerUrl] = $ArchiveFile = Get-TempFile -Uri $Update.CandidateState.Installer[1].InstallerUrl
-  $Archive = [System.IO.Compression.ZipFile]::OpenRead($ArchiveFile)
-  $Update.CandidateState.Installer[1]['NestedInstallerType'] = 'portable'
-  $Update.CandidateState.Installer[1]['NestedInstallerFiles'] = @([ordered]@{ RelativeFilePath = @($Archive.Entries | Where-Object { $_.FullName -match '^Cate\.exe$' })[0].FullName })
-  $Archive.Dispose()
-
   try {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
