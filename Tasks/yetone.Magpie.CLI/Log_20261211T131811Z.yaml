@@ -1,0 +1,62 @@
+Version: 0.1.6216
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6216/magpie-cli-windows-amd64.exe
+- Architecture: arm64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6216/magpie-cli-windows-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Changes
+    - memdistill: a session's transcript is let go before the model is asked about it
+    Performance
+    Performance: memory reading lets each conversation go before asking the model
+    With reading conversations into memory switched on, magpie reads each due conversation and asks a model what is worth keeping. The whole conversation it read (up to 400,000 characters) stayed in memory for as long as the model took to answer, which can be minutes. Now magpie takes what it needs from the conversation before asking, so the rest is freed while the model works.
+
+    | Measure                                                                                                    | Before  | After   | Change          |
+    | ---------------------------------------------------------------------------------------------------------- | ------- | ------- | --------------- |
+    | Memory held while the model is asked, average over 12 real Claude Code conversations (Apple M4 Pro, macOS) | 3.53 MB | 3.10 MB | −0.43 MB (−12%) |
+    | Largest of those 12 (Apple M4 Pro, macOS)                                                                  | 4.96 MB | 4.49 MB | −0.47 MB (−9%)  |
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    性能
+    性能：读对话写记忆时，问模型之前先放掉这段对话
+    打开「读对话写记忆」后，magpie 会逐个读到期的对话，再问模型哪些值得记下。以前读进来的整段对话（最多 40 万字符）要一直留在内存里，直到模型答完，可能要好几分钟。现在 magpie 在问模型之前就取出需要的部分，其余的在模型作答期间即可回收。
+
+    | 指标                                                                          | 优化前  | 优化后  | 变化             |
+    | ----------------------------------------------------------------------------- | ------- | ------- | ---------------- |
+    | 问模型期间占用的内存，12 段真实 Claude Code 对话的平均（Apple M4 Pro, macOS） | 3.53 MB | 3.10 MB | −0.43 MB（−12%） |
+    | 这 12 段中最大的一次（Apple M4 Pro, macOS）                                   | 4.96 MB | 4.49 MB | −0.47 MB（−9%）  |
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/yetone/magpie/releases/tag/v0.1.6216
+ReleaseTime: 2026-12-11T13:09:17.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-11T13:18:17.6465190+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-11T13:18:17.6465190+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    3D1E851FD5140A44363D315A160089D00A4C204827F53CE56518C32222345023:
+      Observation:
+        ObservedAt: 2026-12-11T13:18:21.9883290+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-11T13:18:21.9883290+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

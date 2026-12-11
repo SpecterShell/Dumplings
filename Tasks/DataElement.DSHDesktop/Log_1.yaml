@@ -1,0 +1,65 @@
+StateFormat: 2
+State:
+  Version: 0.15.1
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/dataelement/dsh-desktop/releases/download/v0.15.1/dsh-desktop-windows-x64-setup.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      本版本新增原生 PPT 制作能力与多 Profile 安全维修入口，并集中修复更新、侧栏、手机配对和 Windows 启动等问题。
+      新增功能
+      - PPT 制作：新增原生双模式运行时、国际化模式切换和 16 个内置模板，并打包往返处理脚本，开箱即可使用。
+      - Profile 维修与安全模式：新增多 Profile 检查、清理和核心依赖维修能力；安全模式支持查看并选择 Profile，帮助在异常后恢复使用。
+      体验优化
+      - 更新体验：确认下载后关闭居中的更新弹窗，改由右下角卡片显示进度；为目录包补齐更新器所需配置，使手动更新可以正常开始。
+      - 侧栏与工作区：工作台和会话列表各自滚动，工作台菜单可在侧栏内滚动；未聊天时切换项目也会保留含空白草稿的项目文件夹。
+      - 界面与输入：调整侧栏材质并提亮深色内容背景；对齐附件缩略图与正文，并修复模型菜单标题透字及浅色模式提示窗主题不协调的问题。
+      - 预设管理：优化安全模式和预设管理界面，保留预设说明与自定义预设导出入口。
+      - 手机配对：端口被占用时自动改用空闲端口，支持多个桌面端同时配对；端口占用提示改为侧栏说明，配对页等待层适配主题，同时保留便于扫描的二维码白色区域。
+      问题修复
+      - Profile 与插件：修复官方插件被遮蔽、Profile 维修范围过宽及失效 generation 指针未清理的问题；恢复多 Profile 检查、清理和安全模式维修。修复 Windows 迁移时旧模块投影链接及依赖链接重建。
+      - 配置迁移：启动时恢复已保存的外观设置，并将旧配置中的模型列表迁入 Desktop Profile，避免升级后外观或模型配置丢失；写回配置时按 ID 更新，避免重复项。
+      - Windows 启动：修复隐藏控制台闪现，以及隐藏控制台后 execFile 异步输出丢失的问题。
+      - 安装包与脚本：修复安装包中 PPT Master 脚本未正确解包的问题；调整资源匹配路径，确保脚本不会留在归档内部。
+      - 工作模式输入框：修复空附件槽额外占用左侧空间的问题，使缩略图和正文对齐。
+      - 断点恢复：修复 Windows 上入口恢复后过早读取哨兵、导致误报失败的问题。
+      其他变更
+      - Harness 与补丁：升级至 Harness 0.2.3-alpha.4，并重放桌面补丁，保持依赖、补丁版本及桌面界面定制与新版本兼容。
+      - 设置界面：移除定制的模型设置页面，改用官方界面；将维修和手机配对入口放到设置按钮旁。
+      - Windows 构建：改用官方 CUA 原生载荷，并更新对应的校验与构建流程。
+      - 签名与发布流程：改进 macOS 签名清单对非 Mach-O 资源及编号签名文件的处理；取消 Windows 更新资格的强制发布门禁。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      This release adds native PowerPoint creation and multi-profile recovery tools, alongside fixes for updates, navigation, mobile pairing, and Windows startup.
+      Features
+      - PowerPoint: Adds a native dual-mode runtime, an internationalized mode toggle, and 16 built-in templates, with round-trip scripts bundled for out-of-the-box use.
+      - Profile Recovery & Safe Mode: Adds multi-profile inspection, cleanup, and core dependency repair; Safe Mode can display and select profiles to help recover from issues.
+      Improvements
+      - Update Experience: Closes the centered update dialog after download approval and shows progress in the bottom-right update card; adds required updater configuration for directory packages so manual downloads can start.
+      - Sidebar & Workspaces: Gives workbench and session lists independent scrolling, keeps workbench menus scrollable within the sidebar, and preserves project folders containing blank drafts when switching projects before chatting.
+      - Interface & Input: Refines sidebar materials and brightens dark content backgrounds; aligns attachment thumbnails with message text, and fixes model-menu title transparency and tooltip colors in light mode.
+      - Preset Management: Refines Safe Mode and preset management, retaining access to preset help and custom preset export.
+      - Mobile Pairing: Automatically switches to an available port when the default is occupied, allowing multiple desktop instances to pair; clarifies port-conflict messaging in the sidebar and adapts the pairing wait screen to the theme while keeping the QR code scan-friendly.
+      Bug Fixes
+      - Profiles & Plugins: Fixes official plugin shadowing, overly broad profile recovery, and stale generation pointers; restores multi-profile inspection, cleanup, and Safe Mode repair. Fixes rebuilding legacy module projections and dependency links during Windows migration.
+      - Configuration Migration: Restores saved appearance settings at startup and migrates model lists from legacy settings into the Desktop Profile, preventing configuration loss after upgrades; updates saved entries by ID to avoid duplicates.
+      - Windows Startup: Prevents the console window from flashing and preserves asynchronous execFile output when the console is hidden.
+      - Packaging & Scripts: Fixes PPT Master scripts not being unpacked correctly in packaged builds and corrects resource matching so scripts are not left inside the archive.
+      - Composer: Removes excess left spacing from empty attachment slots so thumbnails and message text align.
+      - Windows Resume: Avoids reading the entry sentinel before execution after resuming, preventing a false failure.
+      Chores
+      - Harness & Patches: Upgrades to Harness 0.2.3-alpha.4 and replays desktop patches to keep dependencies, patch versions, and desktop customizations compatible.
+      - Settings UI: Replaces the customized model settings page with the official interface and places repair and mobile pairing entries beside the settings button.
+      - Windows Build: Switches to the official CUA native payload and updates its verification and build flow.
+      - Signing & Releases: Improves macOS signing manifests for non-Mach-O resources and numbered signature files; removes the mandatory Windows update-eligibility release gate.
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/dataelement/dsh-desktop/releases/tag/v0.15.1
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/dataelement/dsh-desktop/releases/tag/v0.15.1
+  ReleaseTime: 2026-12-11T11:33:54.0000000Z

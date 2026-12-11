@@ -1,0 +1,226 @@
+Version: 1.55.0
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://downloads.reliantlabs.io/Reliant-1.55.0-win-x64.exe
+- Architecture: arm64
+  InstallerType: nullsoft
+  InstallerUrl: https://downloads.reliantlabs.io/Reliant-1.55.0-win-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/reliant-labs/reliant/releases
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    25 new features, 18 fixes and 21 other changes
+    Every pull request merged since v1.54.1, grouped by its conventional-commit type.
+    Added
+    - web: restore a hosted database to a point in time #4324
+    - web: ML queues show real usage and pod start, and findings show their env #4331
+    - web: show a sleeping database and its wake #4332
+    - web: show each inference service's release-health verdict and inference checks in the ML tab #4322
+    - autopilot: on-call reads the runbook pages bound to an alert #4334
+    - connections: hostlist normalizer and matcher #4339
+    - gtm: gtm_publications table for social post records #4340
+    - autopilot: weekly runbook upkeep #4341
+    - web: AI sessions and users, and scores on the GenAI trace lens #4343
+    - gitcredentialclient: optional caller assertion on the git user-token fetch #4344
+    - gtm: seed templates for founder reminders, fundraising, video shotlists and a weekly growth review #4342
+    - autopilot: runbook ingest — resolved issues update their runbooks #4338
+    - connections: schema and API for host-pinned keys, grants and use audit (inert) #4350
+    - gtm: publish approved posts through each network's compose page and record the URL #4345
+    - workflows: runs record a closure digest of their definition #4358
+    - web: Observability › Runbooks, with review, history and the issue panel #4333
+    - connections: every use is audited (fail-closed), with host and status #4354
+    - gtm: eventfeed parses confs.tech JSON, iCal and RSS into event candidates #4372
+    - gtm: gtm_events, people met and event sources tables, and gtm_items.event_id #4368
+    - gtm: teardown outreach template that drafts a finding-first email per prospect #4369
+    - gtm: active-user and retention reads for product analytics #4371
+    - gtm: agents can set the org's first-party sources #4370
+    - gtm: product analytics mints a short-lived token per caller instead of a standing token #4391
+    - gtm: monthly investor update template that drafts one email per investor for approval #4367
+    - secretmask: stream-mask secret values and their encodings #4394
+    Changed
+    - feat(web): restore a hosted database to a point in time (#4324) #4325
+    - feat(web): restore a hosted database to a point in time (#4324) #4326
+    - pin: forge@1a6754175c6a (newest full-green forge main) #4328
+    - web, docs: take Experiments (Forge Changes) out of beta #4329
+    - gtm: move approval-card text helpers into internal/gtm/cardtext #4336
+    - chat: write model fallback notices via messagewrite #4330
+    - web: wait for the binary fallback, not the file name, in FileViewerTab #4351
+    - web: read each ML run once in mlWorlds subject walk; remove flaky e2e tests #4356
+    - osutil: remove flaky timeout-launcher case of graceful cancel test #4360
+    - pin: forge@33c6efda73c7 (newest full-green forge main) #4349
+    - fix racy install-stop/inbox assertions and secret-shadow test harness #4362
+    - cliauth,web: account for forge's ml:ledger and obs:content:read scopes (main-red cp#4830) #4378
+    - chat: write resume notices through message writer #4366
+    - chat: send_message writes through messagewrite #4388
+    - show the header wordmark once, after the logo only #4377
+    - proposal: agents run a command with a stored secret they never see #4389
+    - pin: forge@ec6a1009e4c7 (newest full-green forge main) #4365
+    - chat: write branch and move notes through message writer #4385
+    - web: the token page offers obs:content:read, so the catalog test no longer lists it as not offered #4409
+    - daemonruntime: run the approval-path worktree sweeps with auto-capture off #4431
+    - downloads-cdn: plan/apply the downloads.reliantlabs.io edge config from Actions; fail daily on drift #4408
+    Fixed
+    - token: expect forge's runbooks:read and runbooks:write among exchangeable scopes #4337
+    - mcp: mask env and header secrets in API responses, keep them on write-back #4335
+    - test: exclude runbooks:review from daemon scopes; delete two flaky e2e specs #4347
+    - gitcredentialclient: drop naked CallerSubject dep; list connection grant stubs in auth audit #4359
+    - workflows: refuse declared secrets to a project workflow that shadows an account workflow #4346
+    - worktreereclaim: a thread group inside exit_group no longer blocks a reclaim #4381
+    - desktop: Check for Updates answers at once, in the app's update dialog #4387
+    - web: keep the Connect Google button's icon inside it, and name the Google connection once #4379
+    - web: Build an app with no project yet starts building instead of landing on an identical empty page #4382
+    - web: onboarding machine step leads with one path and times the wait from approval #4383
+    - call a machine outdated only once its desktop app can install the latest release #4386
+    - daemon: per-tree Go cache overlays are off unless go_tree_cache=on #4380
+    - auth: stop allowing the deleted Firebase origin reliant-prod.web.app in the OAuth helper #4390
+    - release-gate: name the Go packages and tests that failed test-go in the record #4395
+    - release-gate: count go test's 'ran too long' kill as a timeout; make two wall-clock tests survive a loaded host #4401
+    - web: main red at 510f39f — the shop pack no longer reaches the app's router; delete a flaky claim e2e test #4415
+    - worktreereclaim: capture and reclaim every dirty worktree; none waits on an approval #4396
+    - deps: Go toolchain go1.27.5 for GO-2026-7037..7052 (stdlib net/http, encoding/json, mime) #4414
+    What's Changed
+    📦 Other Changes
+    - feat(web): restore a hosted database to a point in time by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4324
+    - revert: feat(web): restore a hosted database to a point in time (#4324) by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4325
+    - reland: feat(web): restore a hosted database to a point in time (#4324) by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4326
+    - chore(pin): forge@1a6754175c6a (newest full-green forge main) by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4328
+    - web, docs: take Experiments (Forge Changes) out of beta by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4329
+    - feat(web): ML queues show real usage and pod start, and findings show their env by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4331
+    - feat(web): show a sleeping database and its wake by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4332
+    - feat(web): show each inference service's release-health verdict and inference checks in the ML tab by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4322
+    - fix(token): expect forge's runbooks:read and runbooks:write among exchangeable scopes by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4337
+    - refactor(gtm): move approval-card text helpers into internal/gtm/cardtext by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4336
+    - feat(autopilot): on-call reads the runbook pages bound to an alert by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4334
+    - refactor(chat): write model fallback notices via messagewrite by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4330
+    - fix(mcp): mask env and header secrets in API responses, keep them on write-back by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4335
+    - feat(connections): hostlist normalizer and matcher by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4339
+    - feat(gtm): gtm_publications table for social post records by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4340
+    - feat(autopilot): weekly runbook upkeep by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4341
+    - fix(test): exclude runbooks:review from daemon scopes; delete two flaky e2e specs by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4347
+    - test(web): wait for the binary fallback, not the file name, in FileViewerTab by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4351
+    - feat(web): AI sessions and users, and scores on the GenAI trace lens by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4343
+    - feat(gitcredentialclient): optional caller assertion on the git user-token fetch by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4344
+    - feat(gtm): seed templates for founder reminders, fundraising, video shotlists and a weekly growth review by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4342
+    - feat(autopilot): runbook ingest — resolved issues update their runbooks by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4338
+    - feat(connections): schema and API for host-pinned keys, grants and use audit (inert) by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4350
+    - feat(gtm): publish approved posts through each network's compose page and record the URL by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4345
+    - test(web): read each ML run once in mlWorld's subject walk; remove flaky e2e tests by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4356
+    - fix(gitcredentialclient): drop naked CallerSubject dep; list connection grant stubs in auth audit by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4359
+    - test(osutil): remove flaky timeout-launcher case of graceful cancel test by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4360
+    - feat(workflows): runs record a closure digest of their definition by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4358
+    - feat(web): Observability › Runbooks, with review, history and the issue panel by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4333
+    - feat(connections): every use is audited (fail-closed), with host and status by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4354
+    - fix(workflows): refuse declared secrets to a project workflow that shadows an account workflow by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4346
+    - chore(pin): forge@33c6efda73c7 (newest full-green forge main) by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4349
+    - test: fix racy install-stop/inbox assertions and secret-shadow test harness by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4362
+    - test(cliauth,web): account for forge's ml:ledger and obs:content:read scopes by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4378
+    - fix(worktreereclaim): a thread group inside exit_group no longer blocks a reclaim by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4381
+    - fix(desktop): Check for Updates answers at once, in the app's update dialog by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4387
+    - fix(web): keep the Connect Google button's icon inside it, and name the Google connection once by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4379
+    - fix(web): Build an app with no project yet starts building instead of landing on an identical empty page by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4382
+    - refactor(chat): write resume notices through message writer by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4366
+    - feat(gtm): eventfeed parses confs.tech JSON, iCal and RSS into event candidates by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4372
+    - fix(web): onboarding machine step leads with one path and times the wait from approval by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4383
+    - refactor(chat): send_message writes through messagewrite by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4388
+    - fix: call a machine outdated only once its desktop app can install the latest release by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4386
+    - fix(daemon): per-tree Go cache overlays are off unless go_tree_cache=on by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4380
+    - docs: show the header wordmark once, after the logo only by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4377
+    - feat(gtm): gtm_events, people met and event sources tables, and gtm_items.event_id by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4368
+    - fix(auth): stop allowing the deleted Firebase origin reliant-prod.web.app in the OAuth helper by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4390
+    - feat(gtm): teardown outreach template that drafts a finding-first email per prospect by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4369
+    - docs(proposal): agents run a command with a stored secret they never see by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4389
+    - feat(gtm): active-user and retention reads for product analytics by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4371
+    - feat(gtm): agents can set the org's first-party sources by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4370
+    - chore(pin): forge@ec6a1009e4c7 (newest full-green forge main) by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4365
+    - refactor(chat): write branch and move notes through message writer by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4385
+    - fix(release-gate): name the Go packages and tests that failed test-go in the record by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4395
+    - fix(release-gate): count go test's 'ran too long' kill as a timeout; make two wall-clock tests survive a loaded host by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4401
+    - fix(web): two deterministic web reds on main — the token page's obs:content:read test, and the console fixture pack reaching the app layer by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4409
+    - fix(web): main red at 510f39f — the shop pack no longer reaches the app's router; delete a flaky claim e2e test by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4415
+    - fix(worktreereclaim): capture and reclaim every dirty worktree; none waits on an approval by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4396
+    - feat(gtm): product analytics mints a short-lived token per caller instead of a standing token by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4391
+    - feat(gtm): monthly investor update template that drafts one email per investor for approval by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4367
+    - feat(secretmask): stream-mask secret values and their encodings by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4394
+    - fix(deps): Go toolchain go1.27.5 for GO-2026-7037..7052 (stdlib net/http, encoding/json, mime) by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4414
+    - test(daemonruntime): run the approval-path worktree sweeps with auto-capture off by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4431
+    - ci(downloads-cdn): plan/apply the downloads.reliantlabs.io edge config from Actions; fail daily on drift by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4408
+    Full Changelog: https://github.com/reliant-labs/reliant/compare/v1.54.1...v1.55.0
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/reliant-labs/reliant/releases/tag/v1.55.0
+ReleaseTime: 2026-12-11T12:24:26.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-11T13:13:21.7864088+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 75EEBFF63FC5FC542253AE4CA829A73F453C19AA08A63DECC098F183E7D98416
+        Subject: CN="Reliant Labs, Inc.", O="Reliant Labs, Inc.", L=Miami, S=Florida, C=US
+        Issuer: CN=Microsoft ID Verified CS AOC CA 03, O=Microsoft Corporation, C=US
+      Baseline:
+        ObservedAt: 2026-12-11T13:13:21.7864088+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 75EEBFF63FC5FC542253AE4CA829A73F453C19AA08A63DECC098F183E7D98416
+        Subject: CN="Reliant Labs, Inc.", O="Reliant Labs, Inc.", L=Miami, S=Florida, C=US
+        Issuer: CN=Microsoft ID Verified CS AOC CA 03, O=Microsoft Corporation, C=US
+    A687A9AC483B7130D5D4615CD2CA5EFE51A380F21C20EBC95F436D025A4B95B9:
+      Observation:
+        ObservedAt: 2026-12-11T13:13:21.7864088+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 75EEBFF63FC5FC542253AE4CA829A73F453C19AA08A63DECC098F183E7D98416
+        Subject: CN="Reliant Labs, Inc.", O="Reliant Labs, Inc.", L=Miami, S=Florida, C=US
+        Issuer: CN=Microsoft ID Verified CS AOC CA 03, O=Microsoft Corporation, C=US
+      Baseline:
+        ObservedAt: 2026-12-11T13:13:21.7864088+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 75EEBFF63FC5FC542253AE4CA829A73F453C19AA08A63DECC098F183E7D98416
+        Subject: CN="Reliant Labs, Inc.", O="Reliant Labs, Inc.", L=Miami, S=Florida, C=US
+        Issuer: CN=Microsoft ID Verified CS AOC CA 03, O=Microsoft Corporation, C=US
+    4DAE7A32D02995296B478E88FFC3530EB30CC9AB06EE1D8CBE55513121FCDBD3:
+      Observation:
+        ObservedAt: 2026-12-11T13:13:32.3579755+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 75EEBFF63FC5FC542253AE4CA829A73F453C19AA08A63DECC098F183E7D98416
+        Subject: CN="Reliant Labs, Inc.", O="Reliant Labs, Inc.", L=Miami, S=Florida, C=US
+        Issuer: CN=Microsoft ID Verified CS AOC CA 03, O=Microsoft Corporation, C=US
+      Baseline:
+        ObservedAt: 2026-12-11T13:13:32.3579755+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 75EEBFF63FC5FC542253AE4CA829A73F453C19AA08A63DECC098F183E7D98416
+        Subject: CN="Reliant Labs, Inc.", O="Reliant Labs, Inc.", L=Miami, S=Florida, C=US
+        Issuer: CN=Microsoft ID Verified CS AOC CA 03, O=Microsoft Corporation, C=US
+    511C5C0BE9A08C0243FFC2A3E014FC53B987D3FF8C113A7634465CBE5451D318:
+      Observation:
+        ObservedAt: 2026-12-11T13:13:32.3579755+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 75EEBFF63FC5FC542253AE4CA829A73F453C19AA08A63DECC098F183E7D98416
+        Subject: CN="Reliant Labs, Inc.", O="Reliant Labs, Inc.", L=Miami, S=Florida, C=US
+        Issuer: CN=Microsoft ID Verified CS AOC CA 03, O=Microsoft Corporation, C=US
+      Baseline:
+        ObservedAt: 2026-12-11T13:13:32.3579755+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 75EEBFF63FC5FC542253AE4CA829A73F453C19AA08A63DECC098F183E7D98416
+        Subject: CN="Reliant Labs, Inc.", O="Reliant Labs, Inc.", L=Miami, S=Florida, C=US
+        Issuer: CN=Microsoft ID Verified CS AOC CA 03, O=Microsoft Corporation, C=US
