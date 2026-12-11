@@ -1,0 +1,54 @@
+Version: 0.38.10022026120701
+Installer:
+- Architecture: x64
+  InstallerType: zip
+  NestedInstallerType: portable
+  InstallerUrl: https://github.com/gfire-sigs/gvx/releases/download/v0.38.10022026120701/rungvx-v0.38.10022026120701-windows-amd64.zip
+  NestedInstallerFiles:
+  - RelativeFilePath: rungvx-v0.38.10022026120701-windows-amd64/rungvx.exe
+- Architecture: arm64
+  InstallerType: zip
+  NestedInstallerType: portable
+  InstallerUrl: https://github.com/gfire-sigs/gvx/releases/download/v0.38.10022026120701/rungvx-v0.38.10022026120701-windows-arm64.zip
+  NestedInstallerFiles:
+  - RelativeFilePath: rungvx-v0.38.10022026120701-windows-arm64/rungvx.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    This patch release fixes systrap startup crashes on Android before 15 QPR1 and lets NETLINK_ROUTE sockets join RTNLGRP_NOTIFY. It also clarifies unwritable hostfs metadata errors, replaces contiguous checkpoint stream buffers with chunks, and keeps v0.38.x checkpoint compatibility.
+    Platform, Networking, and Filesystem Fixes
+    - Android mseal probe in systrap before Android 15 QPR1 (pkg/sentry/platform/systrap) (#481):
+      - Probes mseal(2) inside a forked child process with SIGSYS unblocked instead of calling mseal(2) directly at Sentry startup.
+      - Prevents fatal SIGSYS crashes on Android 12 through early Android 15 where Android seccomp policies block mseal.
+    - RTNLGRP_NOTIFY membership on NETLINK_ROUTE sockets (pkg/sentry/socket/netlink, pkg/abi/linux, internal/acceptprog/parityprobe, e2e/) (#490):
+      - Accepts RTNLGRP_NOTIFY through bind(2), NETLINK_ADD_MEMBERSHIP, and NETLINK_DROP_MEMBERSHIP, matching Linux and unblocking Chromium's address tracker (nl_groups = 0x113).
+      - Keeps unsupported groups and non-route protocols rejected with EOPNOTSUPP, tests CAP_NET_ADMIN broadcast delivery, and checks host-kernel parity in parityprobe.
+    - Actionable errors for unwritable hostfs metadata (pkg/sentry/fsimpl/hostfs, pkg/gvx, docs/troubleshooting.md) (#496):
+      - Exports hostfs.ErrMetaDirNotWritable on EACCES, EPERM, or EROFS for .gvx_meta.lock, while preserving Windows STATUS_FILE_IS_A_DIRECTORY mapping to EISDIR.
+      - Attaches mount-specific hints in pkg/gvx for binds (:ro, readonly, meta-dir=DIR), workspaces (-ro, meta-dir=DIR), volumes, control mounts (--ro), and restore --serve (:ro).
+    Checkpoint Performance
+    - Chunked checkpoint stream files (pkg/gvx, docs/components/sandbox.md) (#497):
+      - Replaces single contiguous bytes.Buffer streams in checkpoint.go with chunked chunkFile buffers growing from 4 KiB to 1 MiB.
+      - Avoids repeated large reallocations and copies during checkpoint save while preserving the existing checkpoint archive format.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/gfire-sigs/gvx/releases/tag/v0.38.10022026120701
+ReleaseTime: 2026-12-11T10:16:13.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    ED1E23FB0B8871B8FE90D32AA21D527834A8D9B046F244D0DA609CB98A8A22C7:
+      Observation:
+        ObservedAt: 2026-12-11T11:15:16.5624826+00:00
+        Presence: Unknown
+        VerificationStatus: UnknownError
+        SignatureType: None
+      Baseline: 
+    0A30FF1559AD2394FC99767B5655373F4FA561CC50B136A83EFB500AA6471ED9:
+      Observation:
+        ObservedAt: 2026-12-11T11:15:16.6250328+00:00
+        Presence: Unknown
+        VerificationStatus: UnknownError
+        SignatureType: None
+      Baseline: 

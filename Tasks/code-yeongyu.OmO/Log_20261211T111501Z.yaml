@@ -1,0 +1,993 @@
+Version: 5.1.106
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.106/omo-windows-x64.exe
+- Architecture: arm64
+  InstallerType: portable
+  InstallerUrl: https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.106/omo-windows-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Thread send receipts use FAP's delivery names. thread_send, thread_handoff, a thread_create prompt, the thread SDK's send and omo thread send --json now report delivery.kind as new_turn, steer or follow_up instead of started, steered or queued; queued_offline is unchanged. Scripts that read the old names need updating. (#16515, part of #16509)
+    The extension freshness check now covers every file the build writes. build-extension.mjs --check compares each output of an independent reproduction with its counterpart, located through the same output table the build writes with, so an output the build gains is checked without being listed by hand, and a generated file that is not tracked by git fails the check before the release commit. Files written beside an entry, such as the computer-run worker and its wasm, are compared in their owning output's directory, including when that output is relocated. (#16325, #9568)
+    CI now rejects a new PostHog key or host wired in through env or config. The PostHog sink check also reads env templates, workflows, config and install scripts, and catches names such as POSTHOG_API_KEY or POSTHOG_HOST, so a second direct PostHog path cannot be configured beside the collector while #15976 removes the native one. (#15994)
+    Fixed
+    - A thread call to a device that is updating its device service now answers overloaded with a retry delay (details.state: "updating") instead of scope_denied ("does not grant this command"), and the retry it advises under the same idempotency_key delivers once instead of replaying the refusal (#16539)
+    - The multimodal-looker's last fallback, the installer's last-resort model and the explore model chosen for OpenCode Zen-only or Copilot-only setups no longer point at gpt-5-nano / gpt-5-mini, which OpenAI retires on 2026-12-11; they now use gpt-6-luna (opencode/gpt-6-luna, github-copilot/gpt-6-luna) (#16537)
+    - The PostHog single-sink check no longer counts the secret scanner's rules (.gitleaks.toml) as a telemetry sink, which turned dev and release-state PRs red (#16532)
+    - A pinned release no longer stops before pushing with "packages/omo-senpi/bundle-inputs.json is not current (missing)": the stamp proof regenerates the traced bundle-inputs map, which every release rewrites because the omo-sdk chunks are renamed, and compares it with the stamp's copy (#16527)
+    - ulw-loop tries to ignore untracked QA artifacts under .omo/evidence/ without changing existing ignore rules or blocking state saves when setup fails. (#14750)
+    - The agent no longer tells OmO app users to run /reload after a config change such as a new per-task model. Each session's system prompt now says how a saved omo config edit takes effect on the surface it runs in. In the terminal UI, saved edits hot-reload once the session is idle with no subagent running, and /reload applies them sooner. In the OmO app and other RPC clients, the agent is told those surfaces have no slash commands or terminal keys, and the app is told to start a new task for a changed per-task model. One-shot runs apply the change on the next run. (#14745)
+    - omo config migrate now imports the legacy oh-my-opencode.json keys that have a current omo.jsonc equivalent (including disabled_hooks and git_master), and every automatic migration path (CLI, plugin startup, installer, Senpi notice) reports each remaining key it could not import exactly once, with the backup location and never the value (#10957, #10974). (#14699)
+    - Codex install: the installer's telemetry now follows the environment the installer is given, so an opt-out such as DO_NOT_TRACK=1 set there stops the install event and keeps the telemetry state out of the real data directory. The Codex installer tests now run every install, cleanup and installer spawn inside one sandbox that refuses any path outside it, so a test run can no longer write to, delete from, or count an install against the real home. (#13270, fixes #13264)
+    - omo remote attach: frames the remote engine sends before the TUI subscribes, or during a TUI reconnect, are now held (up to 64) and delivered in order once it subscribes, instead of being dropped silently. A frame beyond that bound is reported as a lost event. Thanks @cynkai (#12856, part of #12356)
+    Changed
+    - thread_close now answers closed: false, reason: "already_closed" (the FAP name) when nothing live held the thread; it answered reason: "not_live" before. retired and already_retired are unchanged. (#16514)
+    Added
+    - A sender is told when a thread runs an older engine than the one installed. After omo update, a session keeps the engine it started on. thread_list rows and thread_send answers for a thread on this device now carry engine_outdated with the running and installed engine versions, and the send answer names the restart that moves the thread onto the installed engine; the message is still delivered. Only senpi CalVer versions are compared, so a mixed or unknown version, or another device's listing, makes no claim. (#15901) (#15901)
+    - a66d3b2937 Merge pull request #16546 from code-yeongyu/feat/laneb-15901-engine-outdated
+    - f6d1709e4e Merge pull request #16552 from code-yeongyu/fix/release-stamp-untracked
+    - 179c12aa3e Merge pull request #16269 from code-yeongyu/automation/refresh-model-capabilities
+    - f3bb5c27f5 chore(omo-native): regenerate the shipped omo-ai SDK bundles and declarations (#15901)
+    - 95138a7b3f chore(bundles): rewrite the bundle-inputs map and kept lists over the committed bundles (#15901)
+    - 76f0f06b07 chore(bundles): rewrite the bundle-inputs map over the committed SDK runtime chunks (#15901)
+    - ed59a398e0 chore(bundles): rewrite the bundle-inputs map after the SDK runtime chunks were renamed (#15901)
+    - 9440a2af50 test(thread): the installed launcher fixture names no legacy omo path (#15901)
+    - 099579eab1 style(thread): format the engine_outdated files and regenerate bundles (#15901)
+    - d83d30b04f fix(thread): engine_outdated names a reopen, not the pause resume, as its remedy (#15901)
+    - 17f07ebe36 docs(thread): put each engine_outdated helper under its own comment (#15901)
+    - 4885b2868a feat(thread): tell a sender when a thread runs an older engine than the installed one (#15901)
+    - f81925046e test(thread): engine_outdated on list rows and sends, and the installed engine reader (#15901)
+    - 08021ec17b Merge pull request #14715 from code-yeongyu/bugaudit/11353-fix
+    - b6623c957f Merge remote-tracking branch 'up/dev' into bugaudit/11353-fix
+    - e178716808 Merge pull request #14750 from code-yeongyu/fix/10799-evidence-self-ignore
+    - 57d4041b0f Merge pull request #16515 from code-yeongyu/fap-delivery-kinds
+    - c7e5552b00 Merge remote-tracking branch 'up/dev' into bugaudit/11353-fix
+    - 2ca9291a1d build: regenerate shipped bundles and bundle-inputs on current dev (#16509)
+    - 4dc2a2ee01 Merge remote-tracking branch 'origin/dev' into land-fap-delivery-kinds
+    - d32fcacfb1 Merge pull request #16514 from code-yeongyu/fap-close-already-closed
+    - 7d33993698 Merge pull request #14705 from code-yeongyu/fix/11347-steering-close-followups
+    - 0a93d7f3f7 Merge pull request #14772 from code-yeongyu/fix/13578-qa-driver
+    - ee02ece9c2 build: regenerate shipped bundles and bundle-inputs on current dev (#16509)
+    - 4999e1f27f build: regenerate shipped bundles and bundle-inputs on current dev (#16509)
+    - 9abeffc496 Merge remote-tracking branch 'origin/dev' into land-fap-delivery-kinds
+    - f106652621 Merge remote-tracking branch 'origin/dev' into land-fap-close-already-closed
+    - 3c27bb3990 Merge pull request #16539 from code-yeongyu/fix/laneb-1607-drain-refusal-retryable
+    - ddfab179ee Merge remote-tracking branch 'up/dev' into bugaudit/11353-fix
+    - cded622f4a Merge pull request #14745 from code-yeongyu/fix/10021-surface-aware-reload-hint
+    - 541a354555 fix(release): retrace bundle-inputs only after the stamp stages the renamed chunks
+    - 5513bc7717 Merge remote-tracking branch 'up/dev' into fix/11347-steering-close-followups
+    - 4d5cf48dbf Merge remote-tracking branch 'up/dev' into fix/10799-evidence-self-ignore
+    - d53c0618f1 Merge pull request #16549 from code-yeongyu/fix/changelog-fragment-16537
+    - 7a213b598d Merge pull request #13270 from code-yeongyu/test/13253-codex-install-sandbox
+    - fa31e8b9a9 Merge remote-tracking branch 'up/dev' into bugaudit/11353-fix
+    - a46d5475fc chore(bundles): regenerate the committed bundles for #16539
+    - 4e4a464da4 refactor(thread): the refusals given before any engine took a send get their own module
+    - fadd5c2698 style(thread): format the updating-device change
+    - ce68c3e667 docs(changes): fragment for #16539
+    - 75426c5609 fix(thread): a device updating its device service is a wait to retry, never scope_denied
+    - c584efe9f2 Merge branch 'dev' into fix/10021-surface-aware-reload-hint
+    - c398ae94cb Merge pull request #16325 from code-yeongyu/fix/9568-derived-extension-check
+    - 7e022c3586 Merge remote-tracking branch 'up/dev' into bugaudit/11353-fix
+    - 0b9015051b fix(changelog): name #16537's fragment for its PR so the release stamp accepts it
+    - 9ee037978f Merge branch 'dev' into fix/13578-qa-driver
+    - 8d45a843aa Merge pull request #16544 from code-yeongyu/fix/release-publish-20261210
+    - a76a802213 Merge branch 'dev' into fix/9568-derived-extension-check
+    - 08bc0c6c08 Merge branch 'dev' into fix/10021-surface-aware-reload-hint
+    - b45e4af243 Merge pull request #14708 from code-yeongyu/fix/11277-settle-observer-followups
+    - b3efc50b6d Merge pull request #16537 from code-yeongyu/fix/retire-gpt-5-nano-fallback
+    - e9dbff4e29 Merge branch 'dev' into fix/9568-derived-extension-check
+    - aa094f7644 Merge pull request #14729 from code-yeongyu/bugaudit/11564-fix
+    - b0db3a475a fix(release): wait for the release-state PR until the job's deadline, not a fixed hour (#16543)
+    - 00bc963c71 Merge remote-tracking branch 'origin/dev' into bugaudit/11353-fix
+    - 2ecb076b5e Merge remote-tracking branch 'origin/dev' into fix/11277-settle-observer-followups
+    - 3a636cadb1 build: regenerate shipped bundles and bundle-inputs on current dev (#16509)
+    - e6b354c94e build: regenerate shipped bundles and bundle-inputs on current dev (#16509)
+    - 012cfd9705 fix(model-core,opencode): replace OpenAI-retired gpt-5-nano/gpt-5-mini defaults with gpt-6-luna
+    - 04a8e55664 refactor(thread): send receipts use FAP delivery kinds (#16509)
+    - 869680c289 fix(thread): rename thread_close reason not_live to already_closed (FAP name) (#16509)
+    - d6f2b549e0 Merge pull request #12856 from cynkai/fix/12356-delegated-frames-before-subscribe
+    - 0c0469b601 Merge remote-tracking branch 'origin/dev' into pr-14705
+    - 1b98bb41cc Merge pull request #14699 from code-yeongyu/fix/10957-legacy-config-keys
+    - 700a3c6933 Merge pull request #16274 from code-yeongyu/fix/8462-host-session-reject-not-throw
+    - 16723bb8e9 docs(changes): fragment for #16325
+    - 4067bd9d79 Merge remote-tracking branch 'origin/dev' into fix/10021-surface-aware-reload-hint
+    - 8f40f20be0 Merge remote-tracking branch 'origin/dev' into fix/9568-derived-extension-check
+    - 3272230e77 Merge remote-tracking branch 'origin/dev' into bugaudit/11353-fix
+    - 0be72c380d Merge remote-tracking branch 'origin/dev' into fix/11277-settle-observer-followups
+    - 860887c368 Merge remote-tracking branch 'origin/dev' into pr-14705
+    - 02fa7b2150 fix(device-service-core): a listener that stops the channel during held-frame replay stays unregistered
+    - 05214115e8 Merge remote-tracking branch 'origin/dev' into test/13253-codex-install-sandbox
+    - 4c2f1234de Merge remote-tracking branch 'up/dev' into fix/8462-host-session-reject-not-throw
+    - ab98dff91a Merge remote-tracking branch 'origin/dev' into pr-14750
+    - 8187d45eb9 Merge remote-tracking branch 'origin/dev' into pr-14729
+    - 39b3a9b55b fix(config-migration): name each dropped key once across migration results and give every startup-migration stub the new fields (#10957, #10974)
+    - be44455f78 Merge remote-tracking branch 'origin/dev' into fix/10957-legacy-config-keys
+    - be256f03ba Merge remote-tracking branch 'origin/dev' into pr-12856
+    - 5f045390e7 Merge pull request #16532 from code-yeongyu/fix/posthog-sink-gitleaks
+    - 182448c83a Merge remote-tracking branch 'origin/dev' into bugaudit/11353-fix
+    - 33e0b37ab8 Merge remote-tracking branch 'origin/dev' into pr-14705
+    - 1801bf356d Merge remote-tracking branch 'origin/dev' into pr-14750
+    - 79dfa39c8c Merge pull request #10109 from Dante-dan/fix/9576-official-lifecycle-qa
+    - f6551c78c1 Merge remote-tracking branch 'origin/dev' into test/13253-codex-install-sandbox
+    - b59476bbfc Merge remote-tracking branch 'origin/dev' into pr-14729
+    - 98420c996c Merge remote-tracking branch 'origin/dev' into pr-12856
+    - d4ba01c7c5 Merge remote-tracking branch 'origin/dev' into fix/11277-settle-observer-followups
+    - dda6b8ffb4 chore(changelog): note the PostHog sink check fix (#16532)
+    - d7c6976661 fix(telemetry): the PostHog sink check skips the secret scanner's rules (.gitleaks.toml)
+    - 1f2a8658d9 test(telemetry): policy files, the secret scanner's rules included, are not PostHog sinks
+    - ed374eab2a Merge pull request #15994 from pukuba/test/posthog-key-guard
+    - f1af4b605d Merge pull request #16529 from code-yeongyu/release/v5.1.104-source-state
+    - 67370d530c Land release v5.1.104 on dev
+    - 3cdb6fe16f Merge pull request #16527 from code-yeongyu/fix/stamp-verify-bundle-inputs
+    - 71090c1d96 Merge pull request #16526 from code-yeongyu/fix/codex-plugin-lock-stale-lsp-core
+    - 9604a3d8f7 chore(changelog): note the stamp proof bundle-inputs fix (#16527)
+    - 7ff4cc699d fix(release): the stamp proof rewrites the bundle-inputs map instead of checking a file it removed
+    - 96b86f75aa test(release): the stamp proof regenerates the traced bundle-inputs map it removed
+    - 5428ad52b3 Merge pull request #14756 from code-yeongyu/bugaudit/11352-fix
+    - 2623a3b285 fix(ci): fail PRs whose Codex plugin lock the release stamp would re-resolve
+    - afd119da95 Merge pull request #16525 from code-yeongyu/fix/codex-plugin-lock-refresh
+    - 45764784ad chore(changelog): name the fragment for #16525
+    - 5cfdaf0f9b fix(codex): refresh the plugin lockfile with the LSP daemon's dev dependencies
+    - b9517690fe Merge pull request #16523 from code-yeongyu/fix/16495-landing-no-renames
+    - 5225933980 style: format the landing test fixture (#16495)
+    - 297321db4d fix(release): pair only exact renames in the landing merge; git 2.43 ort ignores -X no-renames (#16495)
+    - 9a2a0572fe Merge pull request #16522 from code-yeongyu/fix/16521-guard-resolver-memo
+    - 8a4bdc4f8d chore(changelog): note the pinned release landing fix (#16523)
+    - 85ffd23f43 fix(release): land a pinned stamp without rename detection so renamed omo-sdk chunks merge (#16495)
+    - 943563b94d test(release): land a pinned stamp over a dev that renamed the omo-sdk chunks (#16495)
+    - 0117161306 fix(script): memoize the import guard resolver's disk probes and resolutions per run
+    - 0ac53c9fe1 Merge remote-tracking branch 'up/dev' into bugaudit/11352-fix
+    - dcdba2ad6b Merge pull request #16516 from code-yeongyu/fix/9982-quoted-secret-screen
+    - d219099eca Merge pull request #14727 from code-yeongyu/bugaudit/windows-11006
+    - 56f708b960 Merge pull request #16512 from code-yeongyu/ci/release-build-on-instabox
+    - 5f7c42fb21 chore(changelog): note the quoted secret screen fix (#16516)
+    - 02177876e3 fix(memory): the in-process secret screen refuses a quoted assignment value the hook refuses (#9982)
+    - 3089ad8cfb Merge pull request #16506 from code-yeongyu/docs/16488-5.1.103-unpublished
+    - 051f0e2732 Merge remote-tracking branch 'up/dev' into bugaudit/11352-fix
+    - 4cffede278 Merge remote-tracking branch 'up/dev' into bugaudit/windows-11006
+    - c1ee33b844 ci(publish): build the Linux platform packages on InstaBox CI
+    - 6775221a55 Merge pull request #14764 from code-yeongyu/fix/11763-bare-agent-model-diagnostic
+    - 284d043ec0 docs(changes): 5.1.103 was stamped, not tagged
+    - 39dff31e29 Merge pull request #16505 from code-yeongyu/feat/16504-google-per-user-quota
+    - 9e15e7c604 docs(changes): 5.1.103 was not published either
+    - d25654c95d docs(changes): note the Google per-user quota wiring (#16504)
+    - aeefd9d116 feat(omo-native): identify Google per-user quota requests as omo/, provider off by default (#16504)
+    - f1b47375fa test(omo-native): pin the Google per-user quota User-Agent both launchers hand the engine (#16504)
+    - acc208b009 Merge remote-tracking branch 'up/dev' into bugaudit/11352-fix
+    - 3752ea1b1f Merge remote-tracking branch 'up/dev' into fix/11763-bare-agent-model-diagnostic
+    - 98093774ce Merge pull request #14664 from code-yeongyu/fix/9271-lsp-diagnostics-timeout
+    - a232f392b1 Merge pull request #16502 from code-yeongyu/fix/16501-lsp-server-request-replies
+    - dc13adfd9b Merge remote-tracking branch 'up/dev' into fix/11763-bare-agent-model-diagnostic
+    - 31e9ae760d Merge remote-tracking branch 'up/dev' into bugaudit/11352-fix
+    - 24b295bc13 Merge remote-tracking branch 'up/dev' into bugaudit/windows-11006
+    - 243e4dfa65 Merge remote-tracking branch 'origin/dev' into HEAD
+    - 18ed398669 docs(changes): fragment for #16502
+    - b125f4ec1b fix(lsp-core): keep resolveConfigurationSection module-private (knip)
+    - 40bf87be7e Merge pull request #16498 from code-yeongyu/auto-revert/3979885dd1ceaebc63ebd0e3660e610c25b6bde0
+    - 765bcaaac4 fix(lsp-core): answer server-to-client requests with spec values (Fixes #16501)
+    - 95f84b87eb Merge pull request #16499 from code-yeongyu/fix/16497-release-stamp-renamed-chunks
+    - 7cfadb46c6 Merge origin/dev into auto-revert/3979885dd1ceaebc63ebd0e3660e610c25b6bde0
+    - 67fd647962 Merge pull request #13193 from code-yeongyu/fix/13188-project-model-profile-rpc
+    - 54ae415b70 fix(release): verify renamed omo-sdk chunks and reproduce the stamp before it lands (#16497)
+    - 2a811b4ebf Merge origin/dev into fix/13188-project-model-profile-rpc
+    - e054da6c28 revert: unpublished v5.1.103 release stamp (#16496)
+    - 3979885dd1 Merge pull request #16496 from code-yeongyu/release/v5.1.103-source-state
+    - b61739621d Land release v5.1.103 on dev
+    - 8f0f1cd62f Merge remote-tracking branch 'origin/dev' into fix/11763-bare-agent-model-diagnostic
+    - 36ce2139c1 Merge remote-tracking branch 'origin/dev' into bugaudit/11352-fix
+    - 6f619a61ca Merge remote-tracking branch 'origin/dev' into bugaudit/windows-11006
+    - 6b91949f22 Merge remote-tracking branch 'origin/dev' into fix/13188-project-model-profile-rpc
+    - 85dd73cffa Merge pull request #14779 from code-yeongyu/fix/11384-posix-tree-kill
+    - 5252faaa46 Merge remote-tracking branch 'origin/dev' into fix/11384-posix-tree-kill
+    - b4452c8432 Merge remote-tracking branch 'origin/dev' into fix/11763-bare-agent-model-diagnostic
+    - cfb1c9d989 Merge pull request #16484 from code-yeongyu/fix/9910-windows-fallback-failure-evidence
+    - 88f64ab7ce Merge remote-tracking branch 'origin/dev' into bugaudit/windows-11006
+    - c83a326454 Merge pull request #12670 from LilMGenius/fix/windows-toolkit-ulw-loop-args
+    - a3a738b732 Merge remote-tracking branch 'origin/dev' into bugaudit/11352-fix
+    - f5da32d2a3 Merge remote-tracking branch 'origin/dev' into fix/11384-posix-tree-kill
+    - 5f4fd63dac Merge remote-tracking branch 'origin/dev' into fix/11763-bare-agent-model-diagnostic
+    - a480741402 Merge pull request #16268 from code-yeongyu/fix/12454-probe-transient-not-spent
+    - fa8e5ed0e7 Merge remote-tracking branch 'up/dev' into bugaudit/11352-fix
+    - 79021a5a64 Merge remote-tracking branch 'up/dev' into fix/11384-posix-tree-kill
+    - 7ed4b9a6c3 Merge remote-tracking branch 'origin/dev' into fix/13188-project-model-profile-rpc
+    - ba2eedaac9 Merge pull request #16487 from code-yeongyu/fix/16479-probe-bound-step
+    - f05d03323b Merge remote-tracking branch 'up/dev' into fix/11763-bare-agent-model-diagnostic
+    - f555402350 Merge pull request #14681 from code-yeongyu/fix/12290-skip-ineligible-sidecar
+    - 670268d34b Merge remote-tracking branch 'origin/dev' into bugaudit/windows-11006
+    - 0ae55e4dbf Merge remote-tracking branch 'up/dev' into fix/12454-probe-transient-not-spent
+    - 5e07bdb35d Merge remote-tracking branch 'up/dev' into fix/11763-bare-agent-model-diagnostic
+    - 200f7e62d6 Merge remote-tracking branch 'origin/dev' into fix/12290-skip-ineligible-sidecar
+    - f209ba404c Merge remote-tracking branch 'origin/dev' into fix/13188-project-model-profile-rpc
+    - 96d691f590 Merge remote-tracking branch 'up/dev' into bugaudit/11352-fix
+    - 9801629a6e Merge remote-tracking branch 'up/dev' into fix/11384-posix-tree-kill
+    - c0c3852101 Merge pull request #9354 from tahakotil/fix-npm-allow-scripts-9281
+    - 87e481a629 Merge remote-tracking branch 'up/dev' into fix/11347-steering-close-followups
+    - 11c2c9719b Merge pull request #16486 from code-yeongyu/fix/16478-npm-pack-deadline
+    - 76d705e28d test(script): tie npm pack's process tree to the test's lifetime
+    - 5a621fcbe7 Merge pull request #14751 from code-yeongyu/fix/12901-shared-spinner
+    - a2bcf03261 Merge remote-tracking branch 'up/dev' into fix/12901-shared-spinner
+    - 11061aeb52 Merge pull request #14641 from code-yeongyu/fix/11354-grants-guard-docs
+    - 4f460fc252 Merge pull request #14734 from code-yeongyu/bugaudit/11117-fix
+    - 5a973349b9 Merge remote-tracking branch 'up/dev' into fix/11354-grants-guard-docs
+    - 03452e25c2 Merge remote-tracking branch 'up/dev' into fix/11347-steering-close-followups
+    - b1ea4d5a04 Merge pull request #16483 from cynkai/fix/16410-workflow-runner-comments
+    - 74ebf92fa2 chore(ci): regenerate release-proof contract and note #16484
+    - a148cb1551 Regenerate bundles after merging origin/dev
+    - 0097a83f95 Merge remote-tracking branch 'up/dev' into fix/12454-probe-transient-not-spent
+    - ad1357b165 Merge remote-tracking branch 'up/dev' into fix/11763-bare-agent-model-diagnostic
+    - 006358a815 Merge pull request #12288 from MoerAI/fix/12246-standalone-cli-env
+    - ded8d17fe5 Merge remote-tracking branch 'up/dev' into test/13253-codex-install-sandbox
+    - 43b3413e60 Merge remote-tracking branch 'up/dev' into bugaudit/11352-fix
+    - e14e1218e8 ci(sdk-parity): drop the stale InstaBox routing comment
+    - 75d5db0095 Merge remote-tracking branch 'up/dev' into fix/11384-posix-tree-kill
+    - 86d7577768 fix(codex): keep the node exit code without delayed expansion
+    - 9fc06e3cfd Merge remote-tracking branch 'up/dev' into fix/windows-toolkit-ulw-loop-args
+    - 62d945611f fix(utils): list the Windows process tree without blocking the hook timeout
+    - 398667b0c6 Merge remote-tracking branch 'origin/dev' into bugaudit/windows-11006
+    - 6dcfa52dd2 chore(changelog): credit @LilMGenius in the #12670 fragment
+    - fddf0ec72f chore(changelog): credit @tahakotil in the #9354 fragment
+    - 879fcd102e chore(changelog): credit @cynkai in the #12856 fragment
+    - c6c4039518 Merge remote-tracking branch 'up/dev' into fix/12901-shared-spinner
+    - 1f5faccb54 Merge pull request #14738 from code-yeongyu/bugaudit/windows-11230
+    - ae9b0557ac Merge remote-tracking branch 'up/dev' into fix/13188-project-model-profile-rpc
+    - 4a7e2dccc1 Merge pull request #14741 from code-yeongyu/fix/10864-stop-pause-followups
+    - c7cf48d2fd Merge pull request #11077 from surlymochan/fix/10172-setup-cache-warning
+    - 3f98c0d09c Merge remote-tracking branch 'origin/dev' into fix/11277-settle-observer-followups
+    - 036b62a643 Merge remote-tracking branch 'origin/dev' into bugaudit/11353-fix
+    - 9a54a1894f Merge remote-tracking branch 'origin/dev' into fix/10021-surface-aware-reload-hint
+    - 76b804cb74 test(eq): carry the RPC-client config-apply section into the E21-E24 goldens (only that string)
+    - 3dccff561e Merge remote-tracking branch 'up/dev' into fix/11763-bare-agent-model-diagnostic
+    - f4ef3a1b82 Merge remote-tracking branch 'up/dev' into bugaudit/11352-fix
+    - 2c12ea93f3 Merge remote-tracking branch 'up/dev' into fix/12901-shared-spinner
+    - 7fd4999009 Merge pull request #14717 from code-yeongyu/bugaudit/11696-fix
+    - 2d45f72cd3 Merge pull request #16278 from code-yeongyu/fix/6784-anthropic-subscription-doctor
+    - 276e401aba fix(device-service-core): drop a held frame only once it was delivered (#12356)
+    - caabbc52dc Merge remote-tracking branch 'origin/dev' into HEAD
+    - 7173870181 Merge remote-tracking branch 'origin/dev' into HEAD
+    - 659129970a fix(utils): a Windows tree that cannot be listed is a failed signal, not a kill
+    - adc7588067 Merge pull request #16476 from code-yeongyu/fix/15184-sync-poller-virtual-clock
+    - d3e458836c Merge remote-tracking branch 'up/dev' into bugaudit/11352-fix
+    - 05b9715618 Merge remote-tracking branch 'up/dev' into fix/10799-evidence-self-ignore
+    - efbcb504a0 test(qa): assert capture-root registration before startup settles on every platform (#11564)
+    - 4b6de6e3e8 Merge remote-tracking branch 'origin/dev' into fix/11277-settle-observer-followups
+    - ed38209edd Merge remote-tracking branch 'up/dev' into fix/12901-shared-spinner
+    - f4f14bb344 fix(status): schedule startup toast repaints on the shared spinner boundaries (#12901)
+    - 59f143d9a8 Merge remote-tracking branch 'origin/dev' into HEAD
+    - 3ec3181f89 Merge remote-tracking branch 'origin/dev' into bugaudit/windows-11006
+    - 27d7692da5 Merge remote-tracking branch 'origin/dev' into fix/10864-stop-pause-followups
+    - d1f24733a7 Merge remote-tracking branch 'origin/dev' into fix/10021-surface-aware-reload-hint
+    - 46ba0de371 Merge remote-tracking branch 'origin/dev' into fix/8462-host-session-reject-not-throw
+    - 58d4a9db11 Regenerate bundles after merging origin/dev
+    - d18ec59d2a Merge remote-tracking branch 'origin/dev' into HEAD
+    - f35d995647 Merge remote-tracking branch 'origin/dev' into bugaudit/11353-fix
+    - 5c11e60a39 test(memory): let the injected rejection leave the try so only the finally restores the console spy (#11353)
+    - 4f1251d398 Merge remote-tracking branch 'up/dev' into test/13253-codex-install-sandbox
+    - eb45ec90fa fix(codex): keep sandboxed cleanup walks and telemetry diagnostics inside the sandbox (#13253)
+    - 36b2e224f6 Merge remote-tracking branch 'origin/dev' into HEAD
+    - 8ba237f35c Merge remote-tracking branch 'up/dev' into fix/12454-probe-transient-not-spent
+    - d0526ed8e9 Merge remote-tracking branch 'up/dev' into fix/13188-project-model-profile-rpc
+    - 0734dfccef Merge remote-tracking branch 'up/dev' into fix/12290-skip-ineligible-sidecar
+    - cf0985511b Merge remote-tracking branch 'up/dev' into fix/11763-bare-agent-model-diagnostic
+    - 3c5217e2ba Merge remote-tracking branch 'up/dev' into bugaudit/11696-fix
+    - fe9b407b9d Regenerate bundles after merging origin/dev
+    - bb8e0d3891 test(qa): register the telemetry capture root when it is created (#11564)
+    - 562eee2327 Merge remote-tracking branch 'up/dev' into fix/11347-steering-close-followups
+    - bac9cd5c06 Merge remote-tracking branch 'up/dev' into fix/12290-skip-ineligible-sidecar
+    - 79fbbb46fb Merge remote-tracking branch 'up/dev' into fix/11763-bare-agent-model-diagnostic
+    - b9d4163f32 test(memory): prove the shutdown handler releases the detached-step record (#11696)
+    - 9aadb67168 Merge remote-tracking branch 'up/dev' into bugaudit/11117-fix
+    - 77fca27021 fix(delegate-task): drive the sync poller from an injectable clock so its tests never race wall time
+    - 73af576354 Merge remote-tracking branch 'up/dev' into fix/12901-shared-spinner
+    - 1fb40d5a1f Merge remote-tracking branch 'up/dev' into test/13253-codex-install-sandbox
+    - e2bd2a1602 Merge remote-tracking branch 'up/dev' into bugaudit/11564-fix
+    - a4594e13f3 Merge remote-tracking branch 'origin/dev' into HEAD
+    - 36c4b25a7f test(omo-native): drop the raised timeout on the signal-exit test and format the #9281 tests
+    - ef41a4abfa Merge pull request #12165 from code-yeongyu/fix/12157-macos-stock-cert-bundle
+    - f6f7870e2f fix(omo-native): carry the npm allowScripts notice into install.update (#9281)
+    - 32ab2c387d Merge origin/dev into fix-npm-allow-scripts-9281
+    - eb698ccfaa style(utils): format the Windows tree-kill regression test
+    - 9e16c95be8 Merge remote-tracking branch 'up/dev' into fix/11347-steering-close-followups
+    - c0120c7f84 Merge remote-tracking branch 'up/dev' into fix/11354-grants-guard-docs
+    - 6aad193bf0 fix(omo-native): doctor reads the anthropic-subscription pool as the engine selects it
+    - c12d6f9ef7 Merge pull request #16262 from code-yeongyu/fix/11052-ulw-research-deferred-team-tools
+    - 98a20cd389 Merge pull request #14647 from code-yeongyu/bugaudit/11618-fixture-cleanup
+    - 0a7d6a7302 Merge pull request #16473 from code-yeongyu/fix/16471-minify-pool-native-addon
+    - 4a32336148 Merge remote-tracking branch 'origin/dev' into fix/11277-settle-observer-followups
+    - 78ccffe6d5 Merge remote-tracking branch 'origin/dev' into bugaudit/windows-11006
+    - fe20a1cccf Merge remote-tracking branch 'up/dev' into bugaudit/windows-11230
+    - 7823331491 Merge remote-tracking branch 'origin/dev' into fix/10864-stop-pause-followups
+    - bd7ef8317c Merge remote-tracking branch 'origin/dev' into fix/10021-surface-aware-reload-hint
+    - 4969e178bb Merge remote-tracking branch 'origin/dev' into fix/8462-host-session-reject-not-throw
+    - ca22740bd4 Merge remote-tracking branch 'up/dev' into bugaudit/11117-fix
+    - 119977933f Merge remote-tracking branch 'up/dev' into fix/10799-evidence-self-ignore
+    - 6a8c5d5665 chore(knip): drop preExistingExports rows this PR now uses
+    - 4de25933c4 Regenerate bundles after merging origin/dev
+    - 7c1500b57e docs(changes): note #16472
+    - 71a0eaba70 Merge remote-tracking branch 'up/dev' into fix/11052-ulw-research-deferred-team-tools
+    - 424a5251bd Merge remote-tracking branch 'up/dev' into bugaudit/11696-fix
+    - 8bc50f527b Merge remote-tracking branch 'up/dev' into fix/12157-macos-stock-cert-bundle
+    - d691e34d0b Regenerate bundles after merging origin/dev
+    - 1a1ab051e7 Merge remote-tracking branch 'origin/dev' into bugaudit/11353-fix
+    - adeece7841 Merge pull request #16470 from code-yeongyu/test/14689-systemd-unit-posix-only
+    - 424ead5d86 Merge remote-tracking branch 'up/dev' into bugaudit/11618-fixture-cleanup
+    - 0ae5eb89ab Merge remote-tracking branch 'up/dev' into bugaudit/11352-fix
+    - 41ef492f3b Merge remote-tracking branch 'up/dev' into fix/6784-anthropic-subscription-doctor
+    - ba606e1c6e Merge pull request #16463 from code-yeongyu/fix/12194-rpc-dir-0700
+    - 0e502fb4ea test(cold-wake): run the unit-PATH runtime lookup case on POSIX only
+    - 911114d950 Merge pull request #14689 from code-yeongyu/fix/13781-cold-wake-js-runtime
+    - 8d48639c5c Merge pull request #16459 from code-yeongyu/fix/16452-shown-failure-teardown
+    - 8f87035453 Merge pull request #16460 from code-yeongyu/fix/16456-platform-sensitive-matrix
+    - c9aed5324c Merge remote-tracking branch 'origin/dev' into fix/12194-rpc-dir-0700
+    - 599f3e7ff9 Merge pull request #16454 from code-yeongyu/fix/11607-keychain-harness-setup
+    - 1bccec677a Merge remote-tracking branch 'origin/dev' into fix/13781-cold-wake-js-runtime
+    - 993c6903cf Merge pull request #14709 from code-yeongyu/fix/10116-facts-payload-redaction
+    - 4fa94f1c15 Merge remote-tracking branch 'origin/dev' into fix/10116-facts-payload-redaction
+    - e53f9b4d6b Merge pull request #16464 from code-yeongyu/release/v5.1.102-source-state
+    - 2bab65abbf Merge pull request #16467 from code-yeongyu/fix/release-stamp-bundle-inputs
+    - 7ace51d69b Merge remote-tracking branch 'origin/dev' into fix/10116-facts-payload-redaction
+    - e63d0152ce fix(release): retrace the bundle-inputs map in the release stamp after the chunk rename (#16465)
+    - 04ef5fcc65 Merge pull request #16466 from code-yeongyu/fix/release-stamp-omo-sdk-chunks
+    - 633ae6caaf fix(release): stage the renamed omo-sdk runtime chunks in the release stamp (#16465)
+    - cd5ca01b6e Merge remote-tracking branch 'origin/dev' into fix/12194-rpc-dir-0700
+    - 0665b75230 Merge pull request #13289 from code-yeongyu/fix/13243-explicit-model-pin
+    - baa396ca62 Merge remote-tracking branch 'origin/dev' into pr13289
+    - e06bbab81a Merge remote-tracking branch 'origin/dev' into fix/10116-facts-payload-redaction
+    - 2b8cbce4f5 fix(memory): pin the reflection child's model with --no-model-fallback (#13243)
+    - 40f4ffbffb Merge pull request #16396 from code-yeongyu/fix/9612-reviewer-eval-tool
+    - 3efe757c17 Merge remote-tracking branch 'origin/dev' into pr13289
+    - 6b09f4848b Merge remote-tracking branch 'origin/dev' into fix/9612-reviewer-eval-tool
+    - 532fdf34a8 Merge pull request #16462 from code-yeongyu/fix/9668-embedded-payload-probe-win
+    - 89219d66cb test(build): model the busy embed-probe root without a racy real delete (Fixes #9668)
+    - b72c7a49c3 docs(ci): record why fs writes and test files keep the PR fast path (#16456)
+    - 99a43e18de ci(fast-path): run the full OS matrix on pull requests that touch platform-sensitive code
+    - 4122314aa9 test(memory-sync): a stalled teardown can no longer hide the #11053 case's failing assertion (#16452)
+    - e8048791e3 Merge pull request #16458 from code-yeongyu/fix/11130-reland-windows-grep
+    - ba6e330dd0 Merge pull request #16457 from code-yeongyu/fix/12204-eq-harness-digitless-pin
+    - 6c44e9640b chore(ci): regenerate the release proof contract for the EQ harness pin (#12204)
+    - 6e32e1ce37 Merge remote-tracking branch 'up/dev' into fix/13781-cold-wake-js-runtime
+    - 62483b562b Merge remote-tracking branch 'up/dev' into fix/10116-facts-payload-redaction
+    - 0eafd459cb Merge remote-tracking branch 'up/dev' into fix/9612-reviewer-eval-tool
+    - 5c38956008 fix(ci): pin the EQ harness tag eq-harness-5ab795e3-1, which normalizes digit-less ids (Fixes #12204)
+    - 0491b053b1 test(memory): feed hook EREs to grep through -f so Windows MSYS argv globbing cannot rewrite them (#11130)
+    - 14889ff710 Merge pull request #16400 from code-yeongyu/fix/13114-newer-installed-legacy-agent
+    - b6ac2850fe fix(omo-native): report keychain harness setup errors and always remove the harness
+    - 16c7c9f9f8 Merge fresh dev merge bb2a50ce5061f150342c6d62eded40262db64364 over defective 23e6e08e1c270da78ec87023efa13bace098b294
+    - 0d59e0a44a Merge remote-tracking branch 'up/dev' into fix/13781-cold-wake-js-runtime
+    - 37191de846 Merge remote-tracking branch 'up/dev' into fix/10116-facts-payload-redaction
+    - bb2a50ce50 Merge remote-tracking branch 'up/dev' into work
+    - c1e200fb04 Merge remote-tracking branch 'up/dev' into fix/13114-newer-installed-legacy-agent
+    - 3c56dd339a Merge pull request #16435 from code-yeongyu/fix/11130-hook-scanner-reference-parity
+    - 132f9466bf Merge remote-tracking branch 'up/dev' into fix/11130-hook-scanner-reference-parity
+    - 5d9b6a658c Merge pull request #16419 from code-yeongyu/fix/16418-credential-lock-clock
+    - f89527cde0 Merge pull request #16449 from code-yeongyu/fix/16448-msys-tmp-mount
+    - 275cf69e97 Merge remote-tracking branch 'up/dev' into fix/16418-credential-lock-clock
+    - 8c5d58cc6a Merge remote-tracking branch 'origin/dev' into HEAD
+    - a8a7dfac67 Merge pull request #16393 from code-yeongyu/fix/13437-remote-model-this-device
+    - bb45b6f6e2 test(publish): keep the TMP that seeds MSYS2's /tmp mount alive past every case (#16448)
+    - c794e24ea7 Merge pull request #16447 from code-yeongyu/fix/16367-macos-throttle-headroom
+    - 0c8544d759 Merge remote-tracking branch 'up/dev' into fix/13437-remote-model-this-device
+    - feeea3451c ci(macos): split macOS validation into three jobs with 2x throttling headroom (#16367)
+    - fc45df9a10 Merge remote-tracking branch 'up/dev' into fix/11130-hook-scanner-reference-parity
+    - 61e4500d8e Merge pull request #16446 from code-yeongyu/fix/16444-npm-pack-process-tree
+    - 8fb41bb6b4 Merge pull request #14770 from code-yeongyu/fix/7114-shutdown-reflection-ctx
+    - 6d774d0c1e Merge pull request #16445 from code-yeongyu/fix/16443-wait-registry-frozen-clock
+    - 62c016cf36 test(script): release npm pack's whole process tree before cleanup
+    - 1d7a254b69 Merge remote-tracking branch 'up/dev' into fix/7114-shutdown-reflection-ctx
+    - 456c71c859 test(publish): give wait-registry-versions tests a frozen clock
+    - 264835c38e Merge pull request #16391 from code-yeongyu/fix/12305-claude-code-acquire-sidecar
+    - 7ad2dfbc3b Merge remote-tracking branch 'up/dev' into fix/13437-remote-model-this-device
+    - 353c306b50 Merge remote-tracking branch 'up/dev' into fix/12305-claude-code-acquire-sidecar
+    - 51fbb6a1ba Merge pull request #14706 from code-yeongyu/fix/11731-intervention-watch-sentinel
+    - f7b6003da2 Merge pull request #16417 from code-yeongyu/fix/16414-custody-lock-retry-clock
+    - 67cc650c1d Merge remote-tracking branch 'up/dev' into fix/7114-shutdown-reflection-ctx
+    - 7c6596e288 Merge remote-tracking branch 'up/dev' into fix/11731-intervention-watch-sentinel
+    - fe728ecd84 Merge remote-tracking branch 'up/dev' into fix/13781-cold-wake-js-runtime
+    - 94431e6380 Merge remote-tracking branch 'up/dev' into fix/16414-custody-lock-retry-clock
+    - 408dbc9a6c Merge pull request #16439 from code-yeongyu/fix/4744-boulder-completed-session
+    - 249a0e9655 Merge pull request #16441 from code-yeongyu/fix/11863-machine-id-reflection-lock
+    - 2b300b83db Regenerate bundles after merging origin/dev
+    - c9598c6c5d fix(cold-wake): look up the launcher runtime on the unit PATH inside device-service-core
+    - 08c76b78c1 Merge remote-tracking branch 'up/dev' into fix/13781-cold-wake-js-runtime
+    - d4dade2184 Merge remote-tracking branch 'up/dev' into fix/4744-boulder-completed-session
+    - 8a4ef264f9 Merge remote-tracking branch 'up/dev' into fix/11863-machine-id-reflection-lock
+    - c246bcad84 Merge pull request #16398 from code-yeongyu/fix/11782-bun-check-script-receipts
+    - f9a2c70d2c Merge remote-tracking branch 'up/dev' into fix/13781-cold-wake-js-runtime
+    - 84c7dc9046 Merge remote-tracking branch 'up/dev' into fix/13114-newer-installed-legacy-agent
+    - 11f09a821d Merge pull request #11274 from code-yeongyu/fix/task-record-windows-contention
+    - df2aafc32f Merge remote-tracking branch 'up/dev' into fix/7114-shutdown-reflection-ctx
+    - 6050c1241f Merge remote-tracking branch 'up/dev' into fix/11731-intervention-watch-sentinel
+    - a78f5eafb1 Merge remote-tracking branch 'up/dev' into fix/11782-bun-check-script-receipts
+    - 995605a774 Merge pull request #12193 from code-yeongyu/test/10137-review-capability-preflight
+    - c330bfeb19 Merge remote-tracking branch 'up/dev' into fix/task-record-windows-contention
+    - 22e8d50ad8 Merge pull request #16440 from code-yeongyu/fix/9778-per-package-registry-budget
+    - f20ac11424 Merge pull request #16390 from code-yeongyu/fix/14155-drop-gpt6-astra-review-rungs
+    - 9846b433a3 Merge remote-tracking branch 'up/dev' into fix/13437-remote-model-this-device
+    - 7ca7507f58 Merge remote-tracking branch 'up/dev' into fix/12305-claude-code-acquire-sidecar
+    - fe64cade59 Merge remote-tracking branch 'up/dev' into fix/14155-drop-gpt6-astra-review-rungs
+    - da01fb67a8 test(memory-core): pin launcher machine hash and the reaper's local liveness guard (#16441)
+    - f6ab7b91ac Merge pull request #16424 from code-yeongyu/fix/16421-sdk-split-temp-inputs
+    - 5273f72b8e docs(changes): add fragment for #16441
+    - 37a7995517 fix(memory): decide reflection lock ownership by machine id hash
+    - 05f50ab9ce test(memory): key the residency fixture's journals by basename, so Windows backslash dirs map to their session (#16421)
+    - 6cb70d82af fix(ulw-plan): bind plan review by a parent-side SHA-256 instead of an unavailable descriptor read (#10137)
+    - 94b443f61d fix(publish): give each package its own registry readiness budget
+    - c8020a9f16 Merge remote-tracking branch 'origin/dev' into test/10137-review-capability-preflight
+    - 6e65b29287 docs(changes): note the macOS/Windows SDK split-build ENOENT fix (#16421)
+    - 843d86132a Merge remote-tracking branch 'origin/dev' into fix/13114-newer-installed-legacy-agent
+    - 5ab058eeb3 Merge remote-tracking branch 'origin/dev' into fix/11731-intervention-watch-sentinel
+    - 09d56bc251 fix(atlas): do not restart a completed boulder's continuation loop on idle (#4744)
+    - 2e7a4efd0c Merge pull request #16437 from code-yeongyu/fix/6074-plan-consult-triggers
+    - 0472a14b3f Merge remote-tracking branch 'origin/dev' into fix/11782-bun-check-script-receipts
+    - 05f510dd4c chore(bundles): regenerate the omo SDK bundle and bundle-inputs map (#11130)
+    - 1a6c3e29d2 fix(config-migration): give the plugin-module stub the new result fields and drop the unused barrel export
+    - dde7a06f7a Merge remote-tracking branch 'origin/dev' into fix/task-record-windows-contention
+    - 11f1095ae8 Merge remote-tracking branch 'origin/dev' into fix/13781-cold-wake-js-runtime
+    - 8d82efb172 fix(agents): consult Plan on open planning decisions, not on step count (#6074)
+    - b9270bf742 Merge remote-tracking branch 'origin/dev' into fix/13437-remote-model-this-device
+    - 8a8817878e fix(memory): make the pre-commit hook read credential values like the scanner (#11130)
+    - cf01757510 Merge remote-tracking branch 'origin/dev' into fix/12305-claude-code-acquire-sidecar
+    - f32316f9be Merge remote-tracking branch 'origin/dev' into fix/14155-drop-gpt6-astra-review-rungs
+    - b219ec106e Merge pull request #16431 from code-yeongyu/fix/16428-ulw-plan-review-ceiling
+    - 284497449e Merge remote-tracking branch 'origin/dev' into fix/7114-shutdown-reflection-ctx
+    - 3e61eeb2f5 Merge remote-tracking branch 'origin/dev' into fix/7114-shutdown-reflection-ctx
+    - 8db3a52438 Merge pull request #16425 from code-yeongyu/fix/memory-journal-cache-eviction-8168
+    - c78fa15c3c Merge remote-tracking branch 'origin/dev' into fix/13781-cold-wake-js-runtime
+    - 53224a1068 Merge remote-tracking branch 'origin/dev' into fix/13437-remote-model-this-device
+    - c904cb618c Merge remote-tracking branch 'origin/dev' into fix/12305-claude-code-acquire-sidecar
+    - 3246c61dfd fix(memory): evict idle transcript journals instead of capping resident count
+    - 9b78061673 Merge remote-tracking branch 'origin/dev' into fix/14155-drop-gpt6-astra-review-rungs
+    - 3b14b4915f Merge remote-tracking branch 'origin/dev' into fix/11782-bun-check-script-receipts
+    - 291589b047 style(memory): format the residency tests
+    - f513c12a70 fix(memory): bound resident transcript journals and release them on session shutdown
+    - 0e6a2d605a fix(ulw-plan): stop a non-approving high-accuracy review after 5 rounds and hand the ledger to the user (#16428)
+    - 32d35db700 test(ulw-plan): the review convergence contract carries a hard round ceiling with a user checkpoint (#16428)
+    - 5ecdf5671b Merge remote-tracking branch 'origin/dev' into fix/13114-newer-installed-legacy-agent
+    - 87d206b263 Merge remote-tracking branch 'origin/dev' into fix/11731-intervention-watch-sentinel
+    - 4441c0c0cd Merge pull request #16098 from code-yeongyu/fix/16092-confirmed-absent-start-path
+    - 3ad617875f Merge remote-tracking branch 'origin/dev' into fix/task-record-windows-contention
+    - a0b6651ae4 test(device-service-core): expect one post-window ownerRuns check after rebasing #16098 onto 7269ab04
+    - 8224e2dad6 docs(changes): fragment for #16098
+    - fe65d72e08 fix(device-service-core): install the device service only when it is confirmed absent (refs #16092)
+    - 74687c487a test(device-service-core): one refused or reset connection is not proof the service is gone (refs #16092)
+    - 1e61a21391 Merge remote-tracking branch 'origin/dev' into fix/13781-cold-wake-js-runtime
+    - e80cb6b8d3 Merge remote-tracking branch 'origin/dev' into fix/13781-cold-wake-js-runtime
+    - 585cf3113f Merge pull request #16409 from code-yeongyu/fix/8613-renewal-unknown-outcome
+    - 39050784e4 Merge remote-tracking branch 'origin/dev' into fix/13437-remote-model-this-device
+    - c9dd999986 Merge remote-tracking branch 'origin/dev' into fix/8613-renewal-unknown-outcome
+    - f4c5d29fbd Merge remote-tracking branch 'origin/dev' into fix/12305-claude-code-acquire-sidecar
+    - d52a14ab7b Merge remote-tracking branch 'origin/dev' into fix/14155-drop-gpt6-astra-review-rungs
+    - 718aa182e1 Merge remote-tracking branch 'origin/dev' into fix/16414-custody-lock-retry-clock
+    - cfef11b7cb Merge pull request #16387 from code-yeongyu/fix/12385-registrant-gaps
+    - e64663b2b2 Merge remote-tracking branch 'origin/dev' into fix/8613-renewal-unknown-outcome
+    - 23e6e08e1c Merge remote-tracking branch 'origin/dev' into fix/9612-reviewer-eval-tool
+    - 5fdbeb3358 Merge remote-tracking branch 'origin/dev' into fix/14155-drop-gpt6-astra-review-rungs
+    - fa40984745 Merge pull request #16397 from code-yeongyu/fix/9904-init-deep-rpc-guard
+    - 52cf358ddd Merge pull request #16416 from code-yeongyu/fix/16296-la17d-owned-exit-code
+    - 8e3a18eab9 Merge remote-tracking branch 'origin/dev' into fix/12385-registrant-gaps
+    - f2b2bd3bcf Merge pull request #16395 from code-yeongyu/fix/13749-dev-build-signed-helper
+    - eda64ab259 Merge pull request #16415 from code-yeongyu/fix/task-child-project-trust
+    - ea7a8979ba Merge pull request #16413 from code-yeongyu/fix/3116-l8-tls-normalizer-brace
+    - e21791f730 test(account-core): the fresh torn-lock case reaches the wait bound in 16 retries, not 300 (#16418)
+    - 59a3b394a5 fix(account-core): the credential lock's wait runs on an injectable LockClock; the torn-lock test counts retries (#16418)
+    - af3c982a36 Merge remote-tracking branch 'origin/dev' into fix/7114-shutdown-reflection-ctx
+    - b18fa9ff7b Merge remote-tracking branch 'origin/dev' into fix/11731-intervention-watch-sentinel
+    - 283fb3570d test(device-service-core): the owned run reports a failed PowerShell by its first error line (#16296)
+    - e5f719d452 Merge remote-tracking branch 'origin/dev' into fix/11782-bun-check-script-receipts
+    - bc79a0efa3 fix(account-core): every custody-lock wait in its tests counts the waiter's own retries (#16414)
+    - 4bb72deef6 Merge remote-tracking branch 'origin/dev' into fix/task-record-windows-contention
+    - 527b607859 Merge remote-tracking branch 'origin/dev' into fix/9904-init-deep-rpc-guard
+    - 1cdc7e869d test(device-service-core): one owned-run helper keeps the start handle and drains both pipes; a Windows test pins it (#16296)
+    - c6007d2b64 Merge remote-tracking branch 'origin/dev' into fix/13781-cold-wake-js-runtime
+    - 4aedc8ffee Merge remote-tracking branch 'origin/dev' into fix/13437-remote-model-this-device
+    - 2c125019ad Merge remote-tracking branch 'origin/dev' into fix/12305-claude-code-acquire-sidecar
+    - 737d016955 Merge pull request #16408 from code-yeongyu/fix/16404-cla-signature-id-only
+    - ac14767126 Merge pull request #16405 from code-yeongyu/fix/16404-cla-bot-allowlist
+    - 6f196a8b0f Merge remote-tracking branch 'origin/dev' into fix/14155-drop-gpt6-astra-review-rungs
+    - 696bc3acdb Merge remote-tracking branch 'origin/dev' into fix/12385-registrant-gaps
+    - fe226289ed Merge remote-tracking branch 'origin/dev' into fix/9612-reviewer-eval-tool
+    - 639640a7bd Merge remote-tracking branch 'origin/dev' into fix/10116-facts-payload-redaction
+    - 75dfde63e5 Merge remote-tracking branch 'origin/dev' into fix/13749-dev-build-signed-helper
+    - 3f1c98d690 Merge remote-tracking branch 'origin/dev' into fix/8613-renewal-unknown-outcome
+    - 62e801d6fa fix(account-core): the twenty-waiter custody-lock test counts patience on each waiter's LockClock (#16414)
+    - 6a249f539c fix(device-service-core): LA17d starts the standard-user run with a Process that owns its creation handle (#16296)
+    - 57b6b6dac5 fix(task): children carry the parent's project trust decision
+    - 4a8654c59f Merge remote-tracking branch 'origin/dev' into fix/13114-newer-installed-legacy-agent
+    - 5c70005445 Merge pull request #16355 from code-yeongyu/fix/15857-sdk-shared-chunks
+    - b5bf8fc001 script: no-raw-tls-client strips whitespace after { in call text
+    - 52b47e2872 Merge remote-tracking branch 'origin/dev' into fix/15857-sdk-shared-chunks
+    - 1164e60aa0 Merge pull request #16392 from code-yeongyu/fix/12829-reflections-fast-unavailable
+    - 11a4a8667a Merge remote-tracking branch 'origin/dev' into pr16391
+    - 22665f957c Merge remote-tracking branch 'origin/dev' into fix/15857-sdk-shared-chunks
+    - 4f40677c9e Merge remote-tracking branch 'origin/dev' into pr16390
+    - f35b16ddd5 style: format the desktop#8613 outcome change
+    - 2c22eda0c1 test(task): point the plan-reviewer variant case at the GPT-6.2 Astra rung (#14155)
+    - 4e37244372 Merge pull request #16388 from code-yeongyu/fix/11999-remote-link-read-deadline
+    - 1e82c4b21f style(task): format task record contention files and refresh bundle digests
+    - 4c9a187cd9 Merge remote-tracking branch 'origin/dev' into pr16390
+    - cda80e996c Merge pull request #16401 from code-yeongyu/fix/14375-idle-stale-host-handover
+    - 468c53ebaf Merge remote-tracking branch 'origin/dev' into fix/task-record-windows-contention
+    - 2f362b14f0 Merge remote-tracking branch 'origin/dev' into fix/9612-reviewer-eval-tool
+    - d1f05740c4 fix(ci): publish a recheck's CLA verdict only on the head whose authors it read (#16404)
+    - 578cc5b56d Merge pull request #16399 from code-yeongyu/fix/12603-service-auth-single-generator
+    - 435b8527f9 Merge remote-tracking branch 'origin/dev' into fix/16404-cla-bot-allowlist
+    - 04b4ff6019 docs(changes): add the #16400 changelog fragment
+    - 00f6ca647b fix(device-service-core): recheck for a newer installed release after acquiring the pin (#13114)
+    - 4e4763fef8 Merge remote-tracking branch 'origin/dev' into fix/13114-newer-installed-legacy-agent
+    - 1f8bacc91c Merge remote-tracking branch 'origin/dev' into fix/15857-sdk-shared-chunks
+    - a3be72b057 docs(changes): add the #16387 changelog fragment
+    - c1a6eb949e Merge remote-tracking branch 'origin/dev' into fix/9612-reviewer-eval-tool
+    - ce1e41838e fix(device-service-core): latch a failed status stream so a late register answer cannot skip the retry budget (#12385)
+    - 4957fc6302 Merge remote-tracking branch 'origin/dev' into fix/12385-registrant-gaps
+    - 2b4580fbfc Merge pull request #16394 from code-yeongyu/fix/12267-bootstrap-sigkill
+    - 127f8a3861 Merge remote-tracking branch 'origin/dev' into fix/10116-facts-payload-redaction
+    - 2a4779af71 Merge remote-tracking branch 'origin/dev' into pr14689
+    - 62972d9272 Merge remote-tracking branch 'origin/dev' into fix/7114-shutdown-reflection-ctx
+    - a971189908 fix(account): judge recovery on the continuous clock and report a journal without a verdict as uncertain (desktop#8613)
+    - fbf8d189da test(account): a lost renewal answer is not a sign-out: wall step after wake, lock wait over a journal (desktop#8613)
+    - 49c8d6444f Merge remote-tracking branch 'origin/dev' into pr14706
+    - 6578e3fbf8 fix(ci): match stored CLA signatures by account id only
+    - 4709b75f1e Merge remote-tracking branch 'origin/dev' into pr16397
+    - d9107a5b6b Merge remote-tracking branch 'origin/dev' into pr16398
+    - 424f612c8d Merge remote-tracking branch 'origin/dev' into pr16395
+    - be1d25f953 fix(ci): match the CLA exemption by account id and stop skipping unlinked authors
+    - 89fb37d5eb Merge pull request #16389 from code-yeongyu/fix/8975-task-e2e-daemon-mock
+    - 3fdb2c952d Merge remote-tracking branch 'origin/dev' into pr16400
+    - eb07ae0323 fix(ci): one shared CLA policy for both CLA workflows and wire UNSIGNED in cla.yml
+    - 6634cc44df Merge remote-tracking branch 'origin/dev' into pr16393
+    - 158be9b766 Merge remote-tracking branch 'origin/dev' into pr16392
+    - ac043ca595 fix(ci): allowlist omo-bot for CLA and make the cla summary match its conclusion
+    - 1a947ef94a Merge remote-tracking branch 'origin/dev' into pr16391
+    - 40f14e9b7f Merge remote-tracking branch 'origin/dev' into pr16388
+    - 02a8787f2a docs(changes): fragment for #16401
+    - ac28796c19 test(sdk-parity): regenerate goldens for the plan-reviewer chain without GPT-6 Astra (#14155)
+    - b9a4f146d5 fix(omo-native): hand an idle stale host over to the installed build on daemon run (#14375)
+    - b068149bf9 Merge remote-tracking branch 'origin/dev' into pr16387
+    - 0a88e37366 fix(build): keep the split SDK build over dev's build options (#16367)
+    - 8767ff5c5a Merge remote-tracking branch 'origin/dev' into fix/14155-drop-gpt6-astra-review-rungs
+    - de38c65b4a Merge remote-tracking branch 'origin/dev' into fix/15857-sdk-shared-chunks
+    - 7a4f9f5c1d test(service-auth): guard that build-service-auth is the bundle's only generator (#12603)
+    - 0925a32898 fix(device-service): refuse installing over a newer verified release; retire the legacy ai.omo.primary-host agent (#13114)
+    - 933f41d369 docs(changes): fragment for #16398
+    - aad1face3c fix(claim-receipt): count plain bun check as typecheck only without a check script (#11782)
+    - ecf1587da7 docs(changes): add fragment for #16397
+    - 054aad75af Merge pull request #16386 from code-yeongyu/fix/9766-lsp-core-temp-leaks
+    - 122a9d8faa Merge pull request #16385 from code-yeongyu/fix/9726-seam-skip-explicit
+    - 4f834bebad Merge pull request #16384 from code-yeongyu/fix/9817-channel-pointer-no-cache
+    - 71f1b6c604 Merge pull request #16381 from code-yeongyu/fix/8464-empty-output-failure
+    - 57e0c1c51e Merge remote-tracking branch 'origin/dev' into fix/9904-init-deep-rpc-guard
+    - 45e8d1538e docs(changes): add fragment for #16396
+    - 623bb2407a chore(omo-native): regenerate SDK bundles after merging dev
+    - 1ec970754e chore(omo-native): regenerate SDK bundles after merging dev
+    - 2c15c84049 Merge remote-tracking branch 'origin/dev' into fix/9612-reviewer-eval-tool
+    - ca520d6dc7 docs(changes): keep the fragment for #14770
+    - fb158760ed Merge branch 'fix/7114-shutdown-reflection-ctx' (keep the port onto current dev)
+    - bd512d526c Merge remote-tracking branch 'origin/dev' into fix/7114-shutdown-reflection-ctx
+    - 6a8c1c1f97 docs(changes): keep the fragment for #14689
+    - addd978fbd Merge branch 'fix/13781-cold-wake-js-runtime' (keep the port onto current dev)
+    - 4ade2924be fix(account-core): let a dev build use the installed release's signed keychain helper, and name an unsigned helper as the cause (#13749)
+    - 00ab9d1808 Merge remote-tracking branch 'origin/dev' into fix/13781-cold-wake-js-runtime
+    - 0ac8721e22 docs(changes): add fragment for #16394
+    - b91f2b8d4e fix(remote): set a session's model on this device through its own engine, scoped to the session (#13437)
+    - ff784abefb Merge remote-tracking branch 'origin/dev' into fix/12267-bootstrap-sigkill
+    - d062796fe2 docs(changes): add fragment for #14706
+    - 3886c094b4 Merge branch 'fix/11731-intervention-watch-sentinel' (keep the port onto current dev)
+    - 7ad90a654e Merge remote-tracking branch 'origin/dev' into fix/11731-intervention-watch-unknown
+    - 685a548239 docs(changes): keep the fragment for #11274
+    - 694c72eac5 Merge branch 'fix/task-record-windows-contention' (keep the port onto current dev)
+    - 8b9b9d78da Merge remote-tracking branch 'origin/dev' into fix/11269-task-record-windows-contention
+    - 839f750079 docs(changes): add fragment for #14709
+    - 60d4c7690c Merge branch 'fix/10116-facts-payload-redaction' (keep the port onto current dev)
+    - c45cff340a Merge remote-tracking branch 'origin/dev' into fix/10116-facts-payload-redaction
+    - 903ee94785 test(omo-native): pin the session deadline on omo remote enable's keychain read (#11999)
+    - 405a6a7269 fix(device-service-core): close the four agent-dir registrant gaps from the #12380 review (#12385)
+    - b77ae5dfd1 fix(memory-core): make the secret scanner's seam-pass skip an explicit per-pattern decision (#9726)
+    - fe4a378324 fix(get-worker): serve channel pointers with no-cache so clients never keep a stale pointer (#9817)
+    - 9aa5d7e589 fix(delegate-task): report empty model output as a failure instead of a success envelope (#8464)
+    - c3bd10a2bf Merge pull request #16374 from code-yeongyu/fix/16372-custody-lock-deterministic-clock
+    - a894bc25c7 style(account-core): format custody-lock.ts and sync generated bundles
+    - a91fc6abb7 refactor(account-core): extract unlink drop helper to keep account SDK runtime under 344307-byte ceiling
+    - cc357e677f fix(account-core): use deterministic clock in moving-holder custody-lock tests (#16372)
+    - 819ddea8b3 Merge pull request #16360 from code-yeongyu/fix/15871-thread-retract
+    - f63e008b82 fix(thread): use eval-form thread_read in retract description and update member count test
+    - bad25ca187 Merge remote-tracking branch 'origin/dev' into fix/15871-thread-retract
+    - fcfa35fc46 Merge pull request #16358 from code-yeongyu/fix/15871-devices-tool
+    - 75724f6e4b test(thread): add missing 14th pin for param-types after merge
+    - 74108258ee test(qa): re-record linux-x64 EQ.omo goldens for devices tool on dev
+    - 8fecfc00b8 Merge remote-tracking branch 'origin/dev' into HEAD
+    - 6eaebf9f0c Merge remote-tracking branch 'origin/dev' into fix/15871-thread-retract
+    - 36636b7d5d Merge pull request #16357 from code-yeongyu/fix/15871-harnesses-tool
+    - 6e5d495cf9 test(qa): re-record linux-x64 EQ.omo goldens for thread_retract on dev
+    - 59b5ea8375 Merge remote-tracking branch 'origin/dev' into fix/15871-thread-retract
+    - e0f3b521ff Merge remote-tracking branch 'origin/dev' into fix/15871-harnesses-tool
+    - 8292730134 Merge pull request #16354 from code-yeongyu/fix/15871-permission-preset-default
+    - 2b0bd0751b Merge remote-tracking branch 'origin/dev' into fix/15871-thread-retract
+    - ec6e1ece2e Merge remote-tracking branch 'origin/dev' into fix/15871-harnesses-tool
+    - 56b02aed05 Merge remote-tracking branch 'origin/dev' into fix/15871-permission-preset-default
+    - a676fdbe01 Merge pull request #16356 from code-yeongyu/fix/15871-follow-up-turns
+    - d7d54eb140 Merge remote-tracking branch 'origin/dev' into fix/15871-harnesses-tool
+    - 1b22b8f971 Merge remote-tracking branch 'origin/dev' into fix/15871-permission-preset-default
+    - f419c4ae82 Merge remote-tracking branch 'origin/dev' into fix/15871-follow-up-turns
+    - d930a96232 Merge pull request #16370 from code-yeongyu/fix/16369-win-worker-compile-timeout
+    - 004a802fda Merge pull request #16364 from code-yeongyu/fix/13438-pair-tests-live-controls
+    - 82ee73ed97 test(build): raise outer test.each timeout above compile + run + cleanup budgets (#16369)
+    - 5de5e5c530 test(build): widen Windows compile/run budgets and log spawn diagnostics (#16369)
+    - a647958a44 test(thread): local/remote pair tests for live rename, set_model, close and list rows
+    - efee75d35c Merge pull request #16359 from code-yeongyu/fix/14939-set-model-outcomes
+    - e6ba081e01 fix(thread): reuse shared sidecar loader in set-model-lazy to satisfy remote-import-guard (#16359)
+    - 007fea92b2 chore(changes): rename changelog fragment to 16359.md for PR #16359
+    - ea539acae3 fix(thread): shorten the not_applied hint so the account SDK runtime file stays within its ceiling
+    - b88e7df2f3 fix(thread): threads.setModel answers applied, after_compaction or a true partial (#14939)
+    - 97156ac4c4 fix(ci): terminate full shard process trees including detached build groups on timeout (#16368)
+    - d3498ddcdd chore(changes): add fragment for #16368
+    - 3df7f25d06 Merge pull request #16363 from code-yeongyu/fix/10705-side-panel-child-model
+    - ec45a994ea Merge pull request #16361 from code-yeongyu/fix/9723-deadline-fired-test
+    - 8f6bb880f4 chore(changes): add fragment for #16363
+    - 91e94538c8 fix(side-panel): show the model a child actually runs on in its card (#10705)
+    - c3192b50c9 Merge pull request #16365 from code-yeongyu/fix/12139-task-memory-guidelines
+    - 3752afb7b8 Merge pull request #16362 from code-yeongyu/fix/10944-rpc-auth-followups
+    - fe0940ddc1 chore(changes): add fragment for #16365
+    - bbead9dab0 fix(prompt): drop task and memory guideline bullets their tool descriptions already state (#12139)
+    - 6ddc24acc4 fix(sdk): keep the telemetry identity out of split SDK chunks; audit chunks by a stable name
+    - 244860afca test(memory): cover the bootstrap deadlineFired flag with a clock that steps back
+    - 904211ab94 Merge pull request #16342 from code-yeongyu/fix/11389-pycache-followups
+    - d8f4baae49 Merge remote-tracking branch 'origin/dev' into fix/15857-sdk-shared-chunks
+    - 589dfcd985 Merge pull request #16343 from code-yeongyu/fix/11782-bun-check-package-scripts
+    - 772ce74446 Merge branch 'fix/15871-follow-up-turns' into fix/15871-thread-retract
+    - d063dd5d48 Merge branch 'fix/15871-harnesses-tool' into fix/15871-devices-tool
+    - 2a0556689e Merge remote-tracking branch 'origin/dev' into fix/11389-pycache-followups
+    - 5556f8cac0 Merge remote-tracking branch 'origin/dev' into fix/15871-harnesses-tool
+    - 97a1246cb4 Merge remote-tracking branch 'origin/dev' into fix/15871-permission-preset-default
+    - d7e83f288c Merge remote-tracking branch 'origin/dev' into fix/15871-follow-up-turns
+    - 17b8890047 Merge remote-tracking branch 'origin/dev' into fix/15857-sdk-shared-chunks
+    - 5c515d86d1 Merge pull request #16353 from code-yeongyu/fix/16351-engine-identity-teardown
+    - e2fab00789 Merge pull request #16352 from code-yeongyu/fix/retired-agent-gate-perf
+    - 526b4d436e Merge branch 'dev' into fix/11782-bun-check-package-scripts
+    - 8d9b637789 test(script): retry compiled-engine-identity teardown on transient Windows EBUSY (#16351)
+    - 074d8d55fb test(script): let git pick the retired-agent-names gate's candidate lines (#16350)
+    - 1d78311948 Merge pull request #16341 from code-yeongyu/fix/11351-derived-publish-paths
+    - 94c6a7f808 Merge pull request #16348 from code-yeongyu/fix/dev-red-20261206
+    - c258d84b1b fix(ci): restore green dev after the 2026-12-06 merge wave (#16347)
+    - 85f618d8b1 Merge pull request #16345 from code-yeongyu/reland/16323-refresh-process-143
+    - 6ff697884d Merge pull request #16344 from code-yeongyu/fix/16336-release-stamp-verifier-timeout
+    - d8d105e49a Merge pull request #16338 from code-yeongyu/fix/13438-archive-parity
+    - a282a8fd86 Merge pull request #16283 from code-yeongyu/fix/13310-fixture-agent-dirs
+    - 4c456bfb6a Merge pull request #16280 from code-yeongyu/fix/11100-bundle-inputs-win32-refusal
+    - 80fcc17f64 Merge pull request #16279 from code-yeongyu/fix/10283-refresh-drops-retired-mini
+    - 85261e5908 Merge pull request #16277 from code-yeongyu/fix/13122-await-tool-child-closed
+    - 64871353b6 Merge pull request #16276 from code-yeongyu/fix/11028-console-probe-close-phase
+    - 75477649b9 Merge pull request #16273 from code-yeongyu/fix/13550-get-state-test-title
+    - 19230fbfac Merge pull request #15927 from code-yeongyu/fix/memory-settle-pressure-15915
+    - 95d8406000 Merge pull request #14757 from code-yeongyu/bugaudit/9723-fix
+    - a3aa253376 Merge pull request #14737 from code-yeongyu/bugaudit/11436-fix
+    - 79d0f4fffc Merge pull request #14736 from code-yeongyu/bugaudit/12296-fix
+    - 984ced9657 Merge pull request #14733 from code-yeongyu/bugaudit/10390-fix
+    - dcbd1782a0 Merge pull request #14657 from code-yeongyu/fix/12579-omo-dev-install-redirect
+    - e40524f0b2 Merge pull request #14652 from code-yeongyu/bugaudit/12387-spawn-error
+    - 4c64f0c708 Merge pull request #13582 from code-yeongyu/fix/13578-memory-e2e
+    - 70cd3ca9b5 Merge pull request #13513 from MoerAI/fix/13340-model-config-test-cwd
+    - 19e5745bdd Merge pull request #13372 from code-yeongyu/fix/13366-package-log-test-staging
+    - b345fc046a Merge pull request #13287 from code-yeongyu/fix/session-manager-test-temp-leak
+    - d73e802cf1 Merge pull request #12808 from cynkai/fix/12780-win32-path-identity-tests
+    - 8a29e4d4ff Merge pull request #12800 from code-yeongyu/fix/engine-terminal-observer-dead-pid
+    - 1e57306129 Merge pull request #12353 from code-yeongyu/fix/web-docs-mermaid-build-time
+    - c9b6aa614a Merge pull request #12266 from code-yeongyu/fix/memory-core-test-git-config-isolation
+    - a6ea763c55 Merge pull request #12262 from meutex/meutex/issue-1793684956-isolate-four-home-dependent-tests-from-t
+    - 4f4700b5f2 Merge pull request #12211 from code-yeongyu/fix/win-temp-root-async-teardown
+    - 450daa7972 Merge pull request #10817 from code-yeongyu/fix/10813-facts-cancel-claim
+    - ca063c77a7 Merge pull request #10793 from MoerAI/fix/8975-task-qa-exit-status
+    - 42f604183b Merge branch 'fix/15871-harnesses-tool' into fix/15871-devices-tool
+    - ea1fbe4573 Merge branch 'fix/15871-follow-up-turns' into fix/15871-thread-retract
+    - d1f600cc3a test(account-core): run refresh children from a prebuilt bundle (#16323)
+    - e3360d58e6 fix(release): read stamp blobs and tree modes in one git call each (#16336)
+    - 30927f0eaa Merge remote-tracking branch 'origin/dev' into fix/15871-harnesses-tool
+    - bf09ec0568 Merge remote-tracking branch 'origin/dev' into fix/15871-permission-preset-default
+    - fb43087a0f Merge remote-tracking branch 'origin/dev' into fix/15871-follow-up-turns
+    - a2b817a5af Merge remote-tracking branch 'origin/dev' into fix/15857-sdk-shared-chunks
+    - 1dcac93998 chore(knip): drop get-worker native-preview and declare the root tsgo provider (#11782)
+    - 51b5fe8d28 Merge pull request #16340 from code-yeongyu/auto-revert/efebf561c569bbe9195eeed6f50c5fff78a1c70e
+    - ad06680724 Merge remote-tracking branch 'origin/dev' into fix/13438-archive-parity
+    - 3716e06b83 chore(changes): add fragment for #16343
+    - 01ddaad3d0 chore(changes): add fragment for #16342
+    - ac379b9846 Revert "Merge pull request #16335 from code-yeongyu/fix/16323-refresh-process-143"
+    - dba1f2f581 docs(changes): add the change fragment for #16338
+    - efebf561c5 Merge pull request #16335 from code-yeongyu/fix/16323-refresh-process-143
+    - 65d5841e60 test(account-core): run refresh children from a prebuilt bundle (#16323)
+    - 2dbc543d53 fix(memory): mask secret-like spans in the facts payload so one span cannot park its batch
+    - baa5012f4a fix(cold-wake): run npm launchers under a JavaScript runtime
+    - d90fbef951 Merge branch 'fix/9568-derived-extension-check' of https://github.com/code-yeongyu/oh-my-openagent into tmp-9568
+    - f6fa4db30c Merge pull request #16332 from code-yeongyu/release/v5.1.101-source-state
+    - d7676cc241 Land release v5.1.101 on dev
+    - 1a3f828f8e Merge branch 'fix/15871-harnesses-tool' into fix/15871-devices-tool
+    - e6b67544ab Merge branch 'fix/15871-follow-up-turns' into fix/15871-thread-retract
+    - f6417b96c8 Merge remote-tracking branch 'origin/dev' into fix/15871-harnesses-tool
+    - 18cbe6cf88 Merge remote-tracking branch 'origin/dev' into fix/15871-follow-up-turns
+    - 387ed1fd60 Merge remote-tracking branch 'origin/dev' into fix/15857-sdk-shared-chunks
+    - a37b8999d0 Merge remote-tracking branch 'origin/dev' into fix/15871-permission-preset-default
+    - 1ae50fa19a Merge remote-tracking branch 'origin/dev' into fix/15871-permission-preset-default
+    - f1a72281a5 Merge remote-tracking branch 'origin/dev' into fix/15871-harnesses-tool
+    - 60823e840b Merge remote-tracking branch 'origin/dev' into fix/15871-follow-up-turns
+    - 6528051656 Merge remote-tracking branch 'origin/dev' into fix/15857-sdk-shared-chunks
+    - 4699685179 Merge remote-tracking branch 'origin/dev' into HEAD
+    - 1bb31e8548 Merge remote-tracking branch 'origin/dev' into fix/15857-sdk-shared-chunks
+    - 7f104069ef Merge remote-tracking branch 'origin/dev' into fix/15871-permission-preset-default
+    - 0b500cd119 fix(thread): devices answers the fixed thread-client failure when the sidecar cannot load
+    - 6614478fb6 Merge branch 'fix/15871-harnesses-tool' into fix/15871-devices-tool
+    - 542f0a988e fix(thread): harnesses answers the fixed thread-client failure when the sidecar cannot load
+    - 0aafb0166d Merge branch 'fix/15871-follow-up-turns' into fix/15871-thread-retract
+    - 3d5643d9fb Merge branch 'fix/15871-harnesses-tool' into fix/15871-devices-tool
+    - 69ff9ca7a5 feat(thread): add the FAP devices tool and threads.devices SDK call on the SDK thread core
+    - 5564f394ff feat(thread): add the FAP harnesses tool and threads.harnesses SDK call on the SDK thread core
+    - 72be264360 feat(thread): thread_retract withdraws a queued follow-up by its promised turn id (FAP)
+    - 9fc9a440f7 feat(thread): follow-ups are their own turns with promised turn ids (FAP)
+    - 13d186544f feat(omo-sdk): one --splitting build for the SDK runtime files; payload cap back to 30 MiB
+    - deaf4455c3 feat(thread): FAP permission_preset default, unsupported for unknown presets, thread_read reports the preset in use
+    - 53e6736c3f Merge remote-tracking branch 'origin/dev' into HEAD
+    - 6f8cb98a92 style(web): prettier proxy-locale-matcher.test.ts (#14657)
+    - 86fd070155 test(session-manager): drop the per-test timeout the lint ratchet refuses; keep the child budget under the runner timeout (#13287)
+    - 0f6f898bf7 style(omo-native): bun fmt compile-entry.test.ts (#12808)
+    - f7bebc83c2 chore(typecheck): package typecheck scripts run bun check, like the root gate (#11782)
+    - 5a34ff4355 fix(test): declare the detached remover's stdio before the preload sweep (#12209)
+    - c0c9c37014 fix(script): derive the Codex payload's required paths from production file: dependencies (#11351)
+    - 86cf7e1790 fix(model-capabilities): a refresh drops retired upstream ids, and the chat-params caps test reads the catalog it loads (#10283)
+    - d6d9eebd82 fix(omo-native): diagnose the anthropic-subscription account lane in omo doctor (#6784)
+    - 7ee1415093 Merge remote-tracking branch 'origin/dev' into w14689
+    - 922b50afa1 test(memory-core): drop the enclosing-repo test's own timeout
+    - 43ef5e837a test(omo-native): name all three seeded frames and the get_state check in the attach row's title (#13550)
+    - f9443bd0b0 Merge remote-tracking branch 'origin/dev' into w14779
+    - 0bd0e250a7 Merge remote-tracking branch 'origin/dev' into w11274
+    - 0a33ed2df0 Merge remote-tracking branch 'origin/dev' into pr14751
+    - 8cc548aa67 Merge remote-tracking branch 'origin/dev' into pr14745
+    - e70565a9c1 Merge remote-tracking branch 'origin/dev' into w13270
+    - 245361eaeb Merge remote-tracking branch 'origin/dev' into pr14750
+    - 08647f28f2 Merge remote-tracking branch 'origin/dev' into pr14741
+    - 34ae6232a0 Merge remote-tracking branch 'origin/dev' into w14772
+    - 19136cc32e Merge remote-tracking branch 'origin/dev' into pr14738
+    - e5df1cde1a Merge remote-tracking branch 'origin/dev' into w14770
+    - d2eefee7ef Merge branch 'dev' into fix/11347-steering-close-followups
+    - 4cffe94e19 Merge branch 'dev' into fix/10957-legacy-config-keys
+    - 8111c9d329 Merge branch 'dev' into fix/12290-skip-ineligible-sidecar
+    - fc5c91bd70 Merge branch 'dev' into fix/11354-grants-guard-docs
+    - af4fd9a510 docs(changes): add fragment for #16268
+    - 4b52c7183e Merge remote-tracking branch 'origin/dev' into pr14757
+    - d76be1941b Merge branch 'dev' into fix/10172-setup-cache-warning
+    - 3f55f8abe4 Merge branch 'dev' into bugaudit/11436-fix
+    - f76722f3c5 Merge branch 'dev' into bugaudit/10390-fix
+    - a707845750 Merge branch 'dev' into bugaudit/11564-fix
+    - ed46eea603 Merge branch 'dev' into bugaudit/11618-fixture-cleanup
+    - e352b14244 Merge branch 'dev' into bugaudit/12387-spawn-error
+    - dc39b0051e Merge branch 'dev' into fix/13366-package-log-test-staging
+    - 0857b4791d Merge branch 'dev' into fix/10116-facts-payload-redaction
+    - bbac96da0a Merge branch 'dev' into fix/11731-intervention-watch-sentinel
+    - a29f4f834a Merge branch 'dev' into fix/9576-official-lifecycle-qa
+    - f773c57896 Merge dev into fix/12356-delegated-frames-before-subscribe
+    - 9627f9ff52 Merge dev into fix/memory-core-test-git-config-isolation
+    - ee0adc768c Merge dev into meutex/issue-1793684956-isolate-four-home-dependent-tests-from-t
+    - 45e8a27199 docs(changes): add unreleased fragment for #16262
+    - 9a09028fec Merge remote-tracking branch 'origin/dev' into fix/11763-bare-agent-model-diagnostic
+    - f6f9668643 Merge remote-tracking branch 'origin/dev' into bugaudit/11352-fix
+    - 575c262821 Merge remote-tracking branch 'origin/dev' into pr14657
+    - a9f38e968f Merge remote-tracking branch 'origin/dev' into bugaudit/12296-fix
+    - 974e842d9c Merge remote-tracking branch 'origin/dev' into pr13287
+    - ed3a6429a8 Merge remote-tracking branch 'origin/dev' into bugaudit/11117-fix
+    - 58961e3355 Merge remote-tracking branch 'origin/dev' into pr13193
+    - 5217c15b1d Merge remote-tracking branch 'origin/dev' into pr12808
+    - 5767288511 Merge remote-tracking branch 'origin/dev' into pr12353
+    - 826f70a939 Merge remote-tracking branch 'origin/dev' into pr-14717
+    - c409109731 Merge remote-tracking branch 'origin/dev' into pr-14715
+    - c370645156 Merge origin/dev into fix/13578-memory-e2e
+    - ae7bdcf88d Merge origin/dev into fix/13340-model-config-test-cwd
+    - 9d53b4365e Merge origin/dev into fix/engine-terminal-observer-dead-pid
+    - b6d53f3827 Merge origin/dev into fix/12246-standalone-cli-env
+    - 29ff70372f Merge origin/dev into fix/win-temp-root-async-teardown
+    - a71ef6af41 Merge origin/dev into fix/12157-macos-stock-cert-bundle
+    - a16f79a1ab Merge origin/dev into fix/8975-task-qa-exit-status
+    - 923c7963e7 test(lsp): fix full-matrix test and formatting regressions
+    - 33cacbdea5 test(lsp): assert prompt warm TypeScript diagnostics
+    - 1d9ef16c7e fix(lsp): confirm diagnostics for unchanged TypeScript publishes
+    - 46164bf851 Merge existing #14664 stack with current dev
+    - f873a9d0c1 Merge upstream dev into fix/12246-standalone-cli-env
+    - 64da5752a9 Merge upstream dev into fix/12246-standalone-cli-env
+    - d6740c6d77 test(telemetry): drop the stale stats.yml allowlist entry (#15999 removed that send)
+    - 31cade1539 test(telemetry): reuse hasKeyOrHost in the source check
+    - 481f5487ab test(telemetry): JSON keys, every PostHog host in config, token/ingest names, more config types
+    - 8ef60188a1 test(telemetry): ratchet PostHog key/host config in env templates, workflows and names
+    - b242aec698 test(memory): keep the in-flight cancellation test on the suite timeout (lint ratchet)
+    - 9fff7c0b8d test(memory): keep the watermark-warning wiring test on the default timeout (lint ratchet)
+    - e8573e8e94 fix(memory): release facts claims after session cancellation
+    - 698a518d94 test(memory): assert watermark warnings and cleanup failure
+    - 1fd7effafb fix(memory): release the drained detached-steps entry
+    - abcd66a109 fix(memory): run the settle pressure check whatever reconcile does (#15915)
+    - 0366a20a1b Merge dev into fix/13188-project-model-profile-rpc; generated files at dev's copy (source-only; the integrator regenerates at the train head)
+    - 411e1b3d29 Merge dev into this branch: headings carry the ids (this PR) and articles keep dev's lang=en
+    - 78d9e1f6a0 docs(changelog): record #14681
+    - 5774cf99e0 Merge origin/dev a4882d157b50 into fix/12290-skip-ineligible-sidecar
+    - 726aa90fde Merge upstream dev into fix/12246-standalone-cli-env
+    - b0eb1dd913 Merge dev into fix/11384-posix-tree-kill (generated tree left stale; bundles regenerate at the bundle slot)
+    - 61d9f09187 fix(memory): require group containment before reclaiming reflection slots
+    - b0d3c14f7d fix(memory): bound guard startup and await group EOF before release
+    - da148eb298 fix(memory): contain POSIX reflections from inside the owned group
+    - aff179240b test(qa): isolate memory driver Git commands
+    - 6b7a91363c Merge remote-tracking branch 'origin/dev' into fix/13578-qa-driver
+    - 23c718596a Merge remote-tracking branch 'origin/dev' into fix/12901-shared-spinner
+    - 4b5540bf05 test(qa): harden memory driver assertions
+    - fd7d1d8f2e fix(ulw-loop): keep evidence ignore setup nonblocking
+    - f892a2ae05 fix(status): keep startup toast time monotonic
+    - a13dcd784e test(web): check installer paths against the exported proxy matcher
+    - a5d164dc47 chore(changes): fragment for #14779
+    - 09ba52951f Merge remote-tracking branch 'origin/dev' into fix/10864-stop-pause-followups
+    - 16cc79539c fix(memory): preserve the model exit status through POSIX grace kill
+    - 071ca82175 fix(memory): enforce POSIX tree kill through the reflection grace period (#11384)
+    - 25c672354b test(qa): repair live memory driver identity fixtures
+    - 4c2ebf4f00 chore(changes): fragment for #14770
+    - c37f8bb786 Merge remote-tracking branch 'origin/dev' into fix/7114-shutdown-reflection-ctx
+    - f0781f6a7a docs(changelog): record the bare agent model warning
+    - 86064e8d3a fix(config): warn when an agent model names no provider on Native (#11763)
+    - 059f41fe9d chore(build): regenerate plugin bundles for #11731
+    - 56eb11ebc1 chore(build): regenerate plugin bundles for #11347
+    - e96d3c873f chore(build): regenerate plugin bundles for #11354
+    - 079bdb960f test(memory): make the child-exit string guard testable; fix two doc drifts (#9723)
+    - ca6850bc93 style: bun fmt the files this branch changed (#11731)
+    - 710c9a880e test(memory): drop the raised timeout from the facts payload secret test (#10116)
+    - 02ced82ac5 chore(build): regenerate plugin bundles for #12901
+    - a7f887e19a chore(build): regenerate plugin bundles for #10799
+    - abb79507f4 fix(status): one shared braille spinner profile at 90 ms from a shared origin (#12901)
+    - 8aa4320f59 Merge remote-tracking branch 'origin/dev' into adopt-12266
+    - 9259d12233 docs(changes): add fragment for #14745
+    - 303a5b03be fix(ulw-loop): keep .omo/evidence out of git with a self-ignoring .gitignore (#10799)
+    - 567bb7934c Merge origin/dev into fix/task-record-windows-contention
+    - d2bc4f22f0 chore(build): regenerate plugin bundles for #10864
+    - 43f990491f Merge remote-tracking branch 'origin/dev' into HEAD
+    - 47566df64a Merge origin/dev into fix/win-temp-root-async-teardown
+    - 363e796871 docs(changes): add the #14738 change fragment
+    - d8f219089f chore(omo-codex): regenerate install-local.mjs for #11230
+    - 24754325d4 docs(changes): add fragment for #14699
+    - 553f37e74b Merge remote-tracking branch 'origin/dev' into fix/10864-stop-pause-followups
+    - 594b050c64 Merge origin/dev into bugaudit/windows-11230
+    - 0f1dafecf2 docs(changes): add the #14727 change fragment
+    - efb78dc0d9 Merge origin/dev into bugaudit/windows-11006
+    - a6878fbd0b fix(utils): never fall back to taskkill /T when the Windows process listing fails (#11006)
+    - 0bf7d134cf tmux-subagent: dispose test managers so the deferred-attach interval cannot leak (#11436)
+    - 4af45f076d chore(build): regenerate plugin bundles for #10116
+    - eb5ed06c42 chore(build): regenerate plugin bundles for #11277
+    - 75333dfb2f chore(build): regenerate plugin bundles for #11347
+    - ddcaadf6da script tests: register temp roots at mkdtemp time (#11564)
+    - f441c09eed fix(config-migration): import legacy keys with current equivalents and report the rest (Fixes #10957, Fixes #10974)
+    - 3c7923ff35 fix(utils): end Windows process trees by creation-checked PIDs instead of taskkill /T (#11006)
+    - 69320dd4fd Merge remote-tracking branch 'origin/dev' into fix/11731-intervention-watch-sentinel
+    - bdaa1fcf4e Merge the pre-rewrite head of PR #12070 (its intent is carried by the rewrite on dev)
+    - 30ac6ae607 fix(memory): mask secret-like spans in the facts payload so one span cannot park its batch (#10116)
+    - e96b1b3cf5 Merge remote-tracking branch 'origin/dev' into pr-12353
+    - c2e61222ad telemetry-core: document shutdown deadline arm-order contract (#11117)
+    - c0b5cbbb0b Merge remote-tracking branch 'origin/dev' into fix/10864-stop-pause-followups
+    - dc2d106aac Merge remote-tracking branch 'origin/dev' into fix/11277-settle-observer-followups
+    - 7f7d64832e fix(memory): a retrying reconcile joiner waits for a free slot and runs under its own signal (#11277)
+    - 11d543e9e7 docs(changes): record the cold-wake runtime selection
+    - cb481e70bb Merge remote-tracking branch 'origin/dev' into fix/11347-steering-close-followups
+    - ccd21b3865 test(session-manager): keep the path guard and drop the fallback leak exemption after #14594
+    - 047f0d7543 fix(omo-codex): keep ! in Windows shim Node paths and arguments (#11230)
+    - 3938afc886 Merge remote-tracking branch 'origin/dev' into bugaudit/integrate-13287
+    - 781ed348f3 Merge remote-tracking branch 'origin/dev' into bugaudit/integrate-12800
+    - 39647bca2d fix(cold-wake): select a JavaScript runtime for npm launchers
+    - 039f86eca7 build: trace and regenerate device service startup artifacts
+    - a4dbb94fc5 fix(test): defer Windows run-root cleanup without removing an absent path (#12209)
+    - ba3e56c9d4 docs(changes): record diagnostics freshness fix for #14664
+    - 81d9bc7200 fix(lsp): configure freshness waits and report timeouts as notes
+    - d1ca7b12c3 Merge remote-tracking branch 'origin/dev' into fix/12290-skip-ineligible-sidecar
+    - 5ad8dc6570 Merge commit '98631028' into fix/9271-lsp-diagnostics-timeout
+    - 1831f80f71 test(codex): clean installer sandbox conversion leftovers
+    - 7b3027e812 build(codex): regenerate the sandbox-aware installer
+    - 0ca92525cb Merge remote-tracking branch 'origin/dev' into bugaudit/integrate-13270
+    - 553dac1ef2 fix(web): send omo.dev/install, /install.sh and /install.ps1 to the get.omo.dev installer scripts (fixes #12579)
+    - c775d0ab82 fix(device-service): skip sidecar imports when neither startup path can run
+    - 59422d0b59 docs(memory): document the guard ENOTDIR walk and built-in tool-name assumption (#11354)
+    - db8d2b62f6 test(omo-native): type the between-blocks fixture's expected transaction as const (#12157)
+    - 8251a83a43 Merge remote-tracking branch 'origin/dev' into fix/12157-macos-stock-cert-bundle
+    - 5783b58885 test(codex): drop the per-test timeouts the lint ratchet counts as flake masking
+    - 22c6c2570b style(codex): format the Windows toolkit wrapper tests to the dev printWidth
+    - 18f72f3486 Merge upstream dev into fix/12246-standalone-cli-env
+    - dfda930702 Merge upstream dev into fix/12246-standalone-cli-env
+    - 56c57b92c7 Merge branch 'dev' into fix/12246-standalone-cli-env
+    - 63f7e3cb46 Merge branch 'dev' into fix/8975-task-qa-exit-status
+    - c3dac5bd75 test(qa): find the memory repo under a one-shot run's transient root
+    - 9822272dc7 fix(doctor): keep the model-resolution-config test off ancestor .omo configs (fixes #13340)
+    - 4557d9f68f Merge upstream dev into fix/12246-standalone-cli-env
+    - 39144db0bc Merge dev into fix/13366-package-log-test-staging (merge-only, for the merge gate's behind rule)
+    - d7b37a3844 docs(changes): mark the #13372 fragment as contributor-facing (#13372)
+    - 1b55baf5d6 test(script): fail a package-log step that does not finish, naming it and its time (#13366)
+    - 5293ef6784 docs(changes): name the #13366 fragment after its PR (#13372)
+    - 80ed7cba35 docs(changes): fragment for the package-log test staging fix (#13371)
+    - 60d032cc7c test(script): keep the copied script/ out of the package-log test repos' index (#13366)
+    - 41c52900ff Merge dev into fix/session-manager-test-temp-leak (take dev once)
+    - 03f1972e1a test(session-manager): keep only the tag row that can fail (review of #13287)
+    - 8f67c93516 test(session-manager): catch a leaked fixture helper by a tag, not by what it returns (review of #13287)
+    - 0ff2d9a22f chore(knip): drop the session-manager preExistingExports rows this PR now references
+    - 162d321514 test(session-manager): check the storage helpers by what they resolve, not by identity
+    - 0a8c2dbd3e style: bun fmt the files #13289 touches
+    - 0961f298f7 test(session-manager): prove each storage file's mock restore on its own
+    - 7d453a2e0d test(memory): a pinned child's rate-limit report still moves reflection to its next candidate (#13243)
+    - 202537d57b test(session-manager): stop the storage mocks redirecting later files
+    - 127d693b1b chore(changes): fragment for #13289
+    - 9cb418ec5d test(session-manager): root the storage fixtures in the process temp dir
+    - 913d023f9f docs(changes): fragment for #13270
+    - 26987d0135 test(codex): node-run installer tests remove their sandbox roots after each test (#13253)
+    - f9332838b5 test(codex): one typed sandbox module that both test runners import (#13253)
+    - cee2e470dc test(codex): keep the sandbox helpers module-private and type the twin through an explicit import (#13253)
+    - 5f04fe96a0 test(codex): run every installer test inside one sandbox that refuses the real home (#13253, #13264)
+    - f22264500e docs(changes): fragment for the model_profile RPC (#13188)
+    - 7cc88fa9d1 Merge origin/dev into fix/12356-delegated-frames-before-subscribe
+    - 49c1e90741 Merge upstream dev into fix/12246-standalone-cli-env
+    - c672686266 Merge remote-tracking branch 'upstream/dev' into fix/12356-delegated-frames-before-subscribe
+    - b7bf88598e chore(changes): add fragment for #12856
+    - dff630de94 fix(device-service-core): hold delegated frames until a listener subscribes
+    - 5a3b9e9899 test(omo-native): keep only the surrogate-pair case; Bun's win32.resolve rewrites a lone surrogate
+    - 377ff6e987 test(omo-native): pin per-unit folding for surrogate pairs and lone surrogates (#12808 review)
+    - c2e1a2ef3f docs(changes): fragment for #12808
+    - 2ba1e07bb7 fix(omo-native): fold win32 executable paths one UTF-16 unit at a time, as NTFS does (#12780)
+    - f722cc4371 build(codex): regenerate the installer bundle for the node exit codes
+    - 54d479db49 test(codex): forward a quoted ulw-loop argument through the Windows wrapper
+    - 34af6702d7 fix(codex): keep the node CLI exit code in the Windows toolkit wrapper
+    - dc59657f46 docs(changes): add the fragment for the Windows toolkit ulw-loop forward
+    - 816e07d15d fix(codex): forward Windows toolkit ulw-loop arguments once
+    - ba38fcead5 fix(web): render docs Mermaid diagrams as build-time SVG and give headings ids
+    - 9468ff3161 fix(omo-native): isolate standalone CLI test environments (fixes #12246)
+    - 072032b527 fix(test): fixture git never writes the repository that encloses TMPDIR (#12265)
+    - b444e349af fix(test): remove the run root off the event loop on win32 (#12209)
+    - a6aef468ce test(test-temp-root): pin the win32 run-root removal to a detached remover (#12209)
+    - adb0eec324 Merge origin/dev into fix/10172-setup-cache-warning
+    - 7093c8a9ce test(omo-native): pin a '-----' run that straddles BIO_gets' 253-byte read boundary
+    - a358738a0c test(audit): keep openssl-default-file.test.ts fixture subjects out of the command scan
+    - 8e46a87db9 test(ulw-plan): RED contract for a review capability preflight before round 1
+    - ecd366cf92 docs(changes): fragment for #12165
+    - e7186babbd fix(omo-native): accept LibreSSL-style default bundles with long comment lines outside PEM blocks
+    - b442655b5f Merge origin/dev into fix/10172-setup-cache-warning
+    - cc6ee72a78 docs(changelog): add fragment for #11077
+    - 9474821c24 Add changes fragment for #12070
+    - df3cb5bfcc Merge upstream/dev into fix-npm-allow-scripts-9281
+    - 4092415d34 test(omo-native): keep the failed-update npm log dir under the fixture root and drop any/non-null in allowScripts tests (#9281)
+    - db8190a64c Merge remote-tracking branch 'upstream/dev' into fix-npm-allow-scripts-9281
+    - bdbaaf9145 docs(changelog): record Windows task persistence fix (#11274)
+    - 05f415e87b fix(omo-native): warn on broken catalog cache for proxy blocks and name keyed ids missing from the catalog
+    - f6a846592f fix(qa): restore official R0 lifecycle fixture coverage
+    - 2a3d1a254e fix(omo-native): keep npm's log on a failed update and never let the logs dir break an update (#9281)
+    - 3a5ca01cd3 fix(omo-native): read the npm allowScripts notice from npm's debug log and name only reported packages (#9281)
+    - 20c647d01c test(omo-native): skip the shell-script fake npm tests on win32
+    - 9258c7c152 fix(omo-native): make the allowScripts guidance wording npm-version neutral
+    - fcb37d2d94 fix(omo-native): print a reinstall command without --allow-scripts; match real npm notice
+    - 02d3ff02cf fix(omo-native): never pass --allow-scripts; print safe retry command on npm 11+ notice
+    - bf7847e309 fix(omo-native): pass --allow-scripts to npm 11 in omo update (#9281)
+    Thank you to 1 community contributor:
+    - @cynkai:
+      - ci(sdk-parity): drop the stale InstaBox routing comment
+    bun add -g omo-ai
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.106
+ReleaseTime: 2026-12-11T11:09:46.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-11T11:15:30.3696971+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-11T11:15:30.3696971+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    3D1E851FD5140A44363D315A160089D00A4C204827F53CE56518C32222345023:
+      Observation:
+        ObservedAt: 2026-12-11T11:15:45.5078512+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-11T11:15:45.5078512+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

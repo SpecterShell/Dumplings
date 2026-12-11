@@ -1,0 +1,99 @@
+Version: 0.3.8
+Installer:
+- Architecture: x64
+  InstallerType: msi
+  InstallerUrl: https://github.com/wesmar/wsa-next/releases/download/latest/WSA-Next.msi
+  InstallerSha256: B7936FAA4B592BB036507CD0B5266A245663BB94428AE41CC3F2B6BC6EE51C32
+- Architecture: arm64
+  InstallerType: msi
+  InstallerUrl: https://github.com/wesmar/wsa-next/releases/download/latest/WSA-Next-arm64.msi
+  InstallerSha256: D2A2D4AB7E84F3C9A60FECEE39D2AB5CF20ADB098B0BFD36C03A61CD70074280
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    - Unity 6 games draw again - see above. Checked on MONOPOLY GO, Soul Knight Prequel and Trickcal, which use the new path, and on Pokemon Champions, which draws with Vulkan and is not affected.
+    - ARM apps get working ICU - issue #164, reported by @TaPo4eK228: TikTok's direct messages stayed empty, because its chat database could not load ICU, the Unicode library Android apps use for text search and sorting. The ARM64 translator brings ICU 76 and the 32-bit one brings ICU 72, but Android 15's ICU data is version 75, so ICU in ARM apps had no data. Both translators now get ICU 75 libraries built from the same Android tree as the release.
+    - MOBA skills aim on the ground - issue #166, reported by @rbmagalhaes2: the game's camera looks at the ground at a slant, so a skill aimed up or down the screen drifted off the cursor and flew too far. The key mapper now aims skills and walking through that slant. Around the hero, a skill's green oval is its range: drag its green dot to the side of the circle the game draws while you hold the skill, and its white dot to the circle's top. The white dot sets the slant for every skill of the game. With hints on, holding a skill's key in play shows the oval next to the game's own circle.
+    - A safety net for KernelSU-Next on x64 too - if the module or a KernelSU module stops two starts of Android in a row before they complete, the next start goes on without KernelSU-Next by itself. Turn the mode off and on in WSA-Next to try again. A restart WSA-Next does on purpose, when you change a setting while Android is still starting, no longer counts as such a start: two of them in a row used to hold KernelSU-Next off for nothing. ARM64 has the safety net since 15.0.20261210.4 and gets this fix with its next Android build.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/wesmar/wsa-next/releases/tag/latest
+InstallerTracking:
+  SchemaVersion: 1
+  Artifacts:
+    auto:F2DD096E0E4C74E31B3246ABC6AB75F1DDE0DAB7EAAB7DAE63B6AE1563B94BD4:
+      RequestIdentity: 9E5858A6D12A09F05809974CA85DFA7F8E686692686784FA1A97257D20BCF13D
+      SourceIdentity: 30EE50609E0D68D2B8830196792D7212A6ECCB00CA3BA2A7960AE5AF0175B62C
+      VersionReaderIdentity: 062CFF72EB3C630DD5CDD2D028B6111BF538FBA80AFF4777B3AF068A5C83D863
+      ValidatorKind: Hash
+      ValidatorName: SHA256
+      AcceptedValues: []
+      Sha256: B7936FAA4B592BB036507CD0B5266A245663BB94428AE41CC3F2B6BC6EE51C32
+      Version: 0.3.8
+      RealVersion: ""
+    auto:08687646397C498B21F09838722CDEAFBE0A025E39136634378563D12BFF2D8D:
+      RequestIdentity: 2E0D657377C46BFFA2641D65A1B31DF9F99F82BFBD80070CB3B23433E9AF7CB3
+      SourceIdentity: 317946CA3E58B6831BB54932153D0D9454E63B873B7D64982AFF84C30736627E
+      VersionReaderIdentity: 062CFF72EB3C630DD5CDD2D028B6111BF538FBA80AFF4777B3AF068A5C83D863
+      ValidatorKind: Hash
+      ValidatorName: SHA256
+      AcceptedValues: []
+      Sha256: D2A2D4AB7E84F3C9A60FECEE39D2AB5CF20ADB098B0BFD36C03A61CD70074280
+      Version: 0.3.8
+      RealVersion: ""
+ReleaseTime: 2026-12-11T10:47:48.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    3344870E0CB5DB2C339A855640D8D704CC0A420229AE63A11853E1561C249EDE:
+      Observation:
+        ObservedAt: 2026-12-11T11:16:08.4136862+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 628628C25399FACFFAFBE1D0F25DCC946F2327AEEDFACABC8A3DD24A22A66DA8
+        Subject: CN=Open Source Developer Marek Wesołowski, O=Open Source Developer, L=Warszawa, S=mazowieckie, C=PL
+        Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL
+      Baseline:
+        ObservedAt: 2026-12-11T11:16:08.4136862+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 628628C25399FACFFAFBE1D0F25DCC946F2327AEEDFACABC8A3DD24A22A66DA8
+        Subject: CN=Open Source Developer Marek Wesołowski, O=Open Source Developer, L=Warszawa, S=mazowieckie, C=PL
+        Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL
+    8C49D41142E8C00F2DB28EFD2964D8BEC87282323D80F54B3A1EE98E825825BB:
+      Observation:
+        ObservedAt: 2026-12-11T11:16:08.4136862+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 628628C25399FACFFAFBE1D0F25DCC946F2327AEEDFACABC8A3DD24A22A66DA8
+        Subject: CN=Open Source Developer Marek Wesołowski, O=Open Source Developer, L=Warszawa, S=mazowieckie, C=PL
+        Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL
+      Baseline:
+        ObservedAt: 2026-12-11T11:16:08.4136862+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 628628C25399FACFFAFBE1D0F25DCC946F2327AEEDFACABC8A3DD24A22A66DA8
+        Subject: CN=Open Source Developer Marek Wesołowski, O=Open Source Developer, L=Warszawa, S=mazowieckie, C=PL
+        Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL
+    356F8B0CE994938ACD0D5476A8D7D63BFD661A6145E0D676FC801AE7DFB304B8:
+      Observation:
+        ObservedAt: 2026-12-11T11:16:08.5268537+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 628628C25399FACFFAFBE1D0F25DCC946F2327AEEDFACABC8A3DD24A22A66DA8
+        Subject: CN=Open Source Developer Marek Wesołowski, O=Open Source Developer, L=Warszawa, S=mazowieckie, C=PL
+        Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL
+      Baseline:
+        ObservedAt: 2026-12-11T11:16:08.5268537+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 628628C25399FACFFAFBE1D0F25DCC946F2327AEEDFACABC8A3DD24A22A66DA8
+        Subject: CN=Open Source Developer Marek Wesołowski, O=Open Source Developer, L=Warszawa, S=mazowieckie, C=PL
+        Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL
