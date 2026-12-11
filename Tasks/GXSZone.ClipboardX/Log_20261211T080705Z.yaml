@@ -1,0 +1,44 @@
+Version: 0.8.6
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/GXSZone/ClipboardX/releases/download/v0.8.6/clipboardx-windows-x86_64-setup.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    🐛 紧急热修
+    - 修复 Linux v0.8.5 启动 3~4 秒后触发工作集清理导致段错误退出的严重回归：
+      - 将 Linux 工作集扫描从 /proc/self/maps 升级为 Fail-Closed 的 /proc/self/smaps 物理脏页校验，仅当内核明确报告 Private_Dirty == 0、Anonymous == 0 且 Rss > 0 的纯文件段（如 Mesa / libLLVM.so 干净代码段与字体缓存）才允许执行 MADV_DONTNEED；
+      - 对所有包含动态链接器重定位指针的 ELF Full RELRO（.data.rel.ro r--p 私有脏页） 与 rw-p 私有堆一律改走 100% 无损的 MADV_PAGEOUT，彻底杜绝抹除 GOT / vtable 重定位表导致的 SIGSEGV（#22，感谢 @sxqsfun 第一时间提供实测日志）；
+      - 将 trim_process_working_set() 直接接入原生启动烟雾测试（--smoke-test），在两次开窗渲染之间由 Linux CI 真实内核实弹验证，永久防止此类回归再次流出。
+    - 修正 Linux Wayland Host Portal 注册接口名：将 xdg-desktop-portal 非沙盒客户端注册接口由误写的 org.freedesktop.portal.Registry 更正为 Freedesktop 官方标准 org.freedesktop.host.portal.Registry，并提升注册日志可见性便于排查（#22）。
+
+    🐛 Hotfix
+    - Fixed Linux Startup Crash 3–4s After Launch in v0.8.5 (ELF Full RELRO Protection):
+      - Replaced /proc/self/maps permission-only checks with a fail-closed /proc/self/smaps scanner that issues MADV_DONTNEED strictly when the Linux kernel confirms Private_Dirty == 0, Anonymous == 0, and Rss > 0;
+      - Routed ELF Full RELRO .data.rel.ro (r--p copy-on-write GOT/vtable relocations) and private writable heaps exclusively through lossless MADV_PAGEOUT, eliminating post-trim SIGSEGV crashes (#22, thanks @sxqsfun);
+      - Wired trim_process_working_set() directly into the --smoke-test window reopen cycle so the Linux CI runner verifies live kernel working-set reclamation before every release.
+    - Fixed Wayland Host Portal Registry D-Bus Interface Name: Corrected the unsandboxed portal app-ID registration interface to org.freedesktop.host.portal.Registry and surfaced registration outcomes at info/warn log levels (#22).
+    Full Changelog: https://github.com/GXSZone/ClipboardX/compare/v0.8.5...v0.8.6
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: ""
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/GXSZone/ClipboardX/releases/tag/v0.8.6
+ReleaseTime: 2026-12-11T07:48:45.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-11T08:07:22.4800068+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-11T08:07:22.4800068+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
