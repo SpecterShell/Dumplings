@@ -19,7 +19,7 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
+    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
       # ReleaseNotes (zh-CN)
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
@@ -27,7 +27,7 @@ if ($Update.NeedsMetadata) {
         Value  = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No meaningful release body for version $($Update.CandidateState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No release body for version $($Update.CandidateState.Version)"
     }
 
     # ReleaseNotesUrl (zh-CN)
