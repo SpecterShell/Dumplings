@@ -50,7 +50,9 @@ if ($Update.NeedsMetadata) {
         if (-not $Skip) { $Node }
       }
       $ReleaseNotes = $ReleaseNotesNodes | Get-TextContent | Format-Text
-      $ReleaseNotesLocale = if ($ReleaseNotes -match '[一-龥]') { 'zh-CN' } else { 'en-US' }
+      $CjkCount = [regex]::Matches($ReleaseNotes, '[一-龥]').Count
+      $LatinCount = [regex]::Matches($ReleaseNotes, '[A-Za-z]').Count
+      $ReleaseNotesLocale = if ($CjkCount -gt $LatinCount) { 'zh-CN' } else { 'en-US' }
       # ReleaseNotes
       $Update.CandidateState.Locale += [ordered]@{
         Locale = $ReleaseNotesLocale
