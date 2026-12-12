@@ -25,7 +25,7 @@ if ($Update.NeedsMetadata) {
       $EnNodes = [System.Collections.Generic.List[object]]::new()
       $InEnglish = $false
       for ($Node = $ReleaseNotesDocument.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
-        if ($Node.Name -match '^h[1-6]$' -and $Node.InnerText -match '^\s*✨?\s*What.s New.*\(English\)') { $InEnglish = $true }
+        if ($Node.Name -match '^h[1-6]$' -and $Node.InnerText -match '\(English\)\s*$') { $InEnglish = $true }
         if ($InEnglish) { $EnNodes.Add($Node) } else { $ZhNodes.Add($Node) }
       }
       # ReleaseNotes (zh-CN)

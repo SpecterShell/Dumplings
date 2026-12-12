@@ -23,12 +23,18 @@ if ($TaskUpdate.NeedsMetadata) {
       $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
 
       $Keep = $false
+      $KeepLevel = 0
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
-        if ($Node.Name -match '^h[1-6]$') {
-          $Keep = [bool]($Node.InnerText -match '^\s*What''s new\s*$')
-        } elseif ($Keep) {
-          $Node
+        if ($Node.Name -match '^h([1-6])$') {
+          $HeadingLevel = [int]$Matches[1]
+          if (-not $Keep -and $Node.InnerText -match '^\s*What''s new\s*$') {
+            $Keep = $true
+            $KeepLevel = $HeadingLevel
+            continue
+          }
+          if ($Keep -and $HeadingLevel -le $KeepLevel) { break }
         }
+        if ($Keep) { $Node }
       }
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
@@ -38,12 +44,18 @@ if ($TaskUpdate.NeedsMetadata) {
 
       # ReleaseNotes (zh-CN)
       $Keep = $false
+      $KeepLevel = 0
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
-        if ($Node.Name -match '^h[1-6]$') {
-          $Keep = [bool]($Node.InnerText -match '^\s*更新内容\s*$')
-        } elseif ($Keep) {
-          $Node
+        if ($Node.Name -match '^h([1-6])$') {
+          $HeadingLevel = [int]$Matches[1]
+          if (-not $Keep -and $Node.InnerText -match '^\s*更新内容\s*$') {
+            $Keep = $true
+            $KeepLevel = $HeadingLevel
+            continue
+          }
+          if ($Keep -and $HeadingLevel -le $KeepLevel) { break }
         }
+        if ($Keep) { $Node }
       }
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
