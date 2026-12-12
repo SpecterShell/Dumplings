@@ -32,7 +32,7 @@ if ($TaskUpdate.NeedsMetadata) {
           continue
         }
         if ($Node.Name -eq 'blockquote') { continue }
-        if ($Node.InnerText -match '^\s*Full Changelog') { continue }
+        if ($Node.Name -match '^h[1-6]$' -and $Node.InnerText -match '^\s*Full Changelog') { continue }
         if (-not $Skip) { $Node }
       }
       if ($ReleaseNotesNodes | Where-Object { $_.InnerText.Trim() }) {

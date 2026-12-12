@@ -34,8 +34,15 @@ if ($TaskUpdate.NeedsMetadata) {
     if (-not [string]::IsNullOrWhiteSpace($Object2.body)) {
       $ReleaseNotesObject = $Object2.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
       # Keep the generated pull-request list unless the body exceeds the 10000-character manifest cap.
-      $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.FirstChild; $Node; $Node = $Node.NextSibling) {
-        $Node
+      # Above the cap, keep only the concise introduction before the detailed sections.
+      if ($Object2.body.Length -gt 10000) {
+        $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.FirstChild; $Node -and $Node.Name -notin @('h1', 'h2', 'h3'); $Node = $Node.NextSibling) {
+          $Node
+        }
+      } else {
+        $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.FirstChild; $Node; $Node = $Node.NextSibling) {
+          $Node
+        }
       }
 
       # ReleaseNotes (en-US)

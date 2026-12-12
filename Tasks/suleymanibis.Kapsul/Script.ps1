@@ -30,7 +30,8 @@ if ($TaskUpdate.NeedsMetadata) {
             if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
           }
         }
-        if ($Skip -or $Node.InnerText -match '^\s*Full Changelog') { continue }
+        if ($Skip) { continue }
+        if ($Node.Name -match '^h[1-6]$' -and $Node.InnerText -match '^\s*Full Changelog') { continue }
         $Node
       }
       if ($ReleaseNotesNodes | Where-Object { $_.InnerText.Trim() }) {

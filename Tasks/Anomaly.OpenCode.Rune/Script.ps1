@@ -24,9 +24,7 @@ if ($TaskUpdate.NeedsMetadata) {
     $TaskUpdate.CandidateState.ReleaseTime = $Object1.published_at.ToUniversalTime()
 
     if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
-      # The trailing "Full Changelog" line is repository metadata rather than a product change
-      $Body = ($Object1.body -split '\r?\n' | Where-Object { $_ -notmatch '^\s*\*\*Full Changelog\*\*' }) -join "`n"
-      $ReleaseNotesObject = $Body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+      $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
 
       $ReleaseNotesTitleNode = $ReleaseNotesObject.SelectSingleNode("./h2[contains(text(), `"What's Changed`")]")
       if ($ReleaseNotesTitleNode) {

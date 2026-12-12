@@ -25,12 +25,12 @@ if ($TaskUpdate.NeedsMetadata) {
         [ordered]@{
           Locale   = 'zh-CN'
           Heading  = '简体中文'
-          SkipHead = '^\s*(Windows 安装|其他下载|文件校验|下载|校验)'
+          SkipHead = '^\s*(Windows 安装|其他下载|SDK / CLI 压缩包|文件校验|下载|校验)'
         }
         [ordered]@{
           Locale   = 'en-US'
           Heading  = 'English'
-          SkipHead = '^\s*(Windows installation|Other downloads|Verification|Downloads?|Checksums?|Hash(es)?)'
+          SkipHead = '^\s*(Windows installation|Other downloads|SDK / CLI archives|Verification|Downloads?|Checksums?|Hash(es)?)'
         }
       )
 
@@ -53,6 +53,7 @@ if ($TaskUpdate.NeedsMetadata) {
             }
           }
           if ($Skip -or $Node.Name -in @('#text', '#comment')) { continue }
+          if ($Node.InnerText -match 'releases/download/|temp-1251849568\.cos') { continue }
           if ($Nodes.Count -eq 0 -and $Node.Name -eq 'p' -and $Node.SelectSingleNode('./a[starts-with(@href, "#")]')) { continue }
           $Nodes.Add($Node)
         }

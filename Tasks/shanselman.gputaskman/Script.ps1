@@ -40,7 +40,8 @@ if ($TaskUpdate.NeedsMetadata) {
     if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
       $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.FirstChild; $Node; $Node = $Node.NextSibling) {
-        if ($Node.Name -eq 'p' -and $Node.InnerText -match 'Upgrade:|Full Changelog:') { continue }
+        if ($Node.Name -eq 'p' -and $Node.InnerText -match 'Upgrade:') { continue }
+        if ($Node.Name -match '^h[1-6]$' -and $Node.InnerText -match '^\s*Full Changelog') { continue }
         $Node
       }
 

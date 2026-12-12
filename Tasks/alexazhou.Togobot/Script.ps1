@@ -1,6 +1,6 @@
 param($Context)
 
-$Object1 = Invoke-GitHubApi -Uri 'https://api.github.com/repos/alexazhou/TogoSpace/releases/latest'
+$Object1 = Invoke-GitHubApi -Uri 'https://api.github.com/repos/alexazhou/togobot/releases/latest'
 
 # Version
 $Context.CurrentState.Version = $Object1.tag_name -replace '^v'
@@ -18,6 +18,7 @@ if ($TaskUpdate.NeedsMetadata) {
     # ReleaseTime
     $TaskUpdate.CandidateState.ReleaseTime = $Object1.published_at.ToUniversalTime()
 
+    $ReleaseNotesLocale = 'zh-CN'
     # A body holding only the version string is treated as no release notes
     if (-not [string]::IsNullOrWhiteSpace($Object1.body) -and $Object1.body.Trim() -cne $Context.CurrentState.Version) {
       $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
@@ -40,21 +41,25 @@ if ($TaskUpdate.NeedsMetadata) {
           Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
         }
       } else {
-        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
-        # ReleaseNotes (zh-CN)
+        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No bilingual release notes for version $($TaskUpdate.CandidateState.Version)"
+        $ReleaseNotes = $ReleaseNotesObject | Get-TextContent | Format-Text
+        $CjkCount = [regex]::Matches($ReleaseNotes, '[一-龥]').Count
+        $LatinCount = [regex]::Matches($ReleaseNotes, '[A-Za-z]').Count
+        $ReleaseNotesLocale = if ($CjkCount -gt $LatinCount) { 'zh-CN' } else { 'en-US' }
+        # ReleaseNotes
         $TaskUpdate.CandidateState.Locale += [ordered]@{
-          Locale = 'zh-CN'
+          Locale = $ReleaseNotesLocale
           Key    = 'ReleaseNotes'
-          Value  = $ReleaseNotesObject | Get-TextContent | Format-Text
+          Value  = $ReleaseNotes
         }
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes for version $($TaskUpdate.CandidateState.Version)"
     }
 
-    # ReleaseNotesUrl (zh-CN)
+    # ReleaseNotesUrl
     $TaskUpdate.CandidateState.Locale += [ordered]@{
-      Locale = 'zh-CN'
+      Locale = $ReleaseNotesLocale
       Key    = 'ReleaseNotesUrl'
       Value  = $Object1.html_url
     }

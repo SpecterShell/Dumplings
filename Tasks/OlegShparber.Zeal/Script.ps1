@@ -23,13 +23,11 @@ if ($TaskUpdate.NeedsMetadata) {
 
     if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
       $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-      # Remove header
-      $ReleaseNotesObject.SelectNodes('/p[contains(.//a, "Full Changelog")]').ForEach({ $_.Remove() })
       # ReleaseNotes (en-US)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesObject | Get-TextContent | Format-Text
+        Value  = $ReleaseNotesObject.ChildNodes | Where-Object { $_.Name -notmatch '^h[1-6]$' -or $_.InnerText -notmatch '^\s*Full Changelog' } | Get-TextContent | Format-Text
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"

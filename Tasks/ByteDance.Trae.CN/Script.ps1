@@ -28,7 +28,7 @@ if ($TaskUpdate.NeedsMetadata) {
     $ReleaseNotesNode = Use-PlaywrightPage -Stealth -Headless {
       param($Page)
 
-      $null = Open-PlaywrightPage -Page $Page -Uri 'https://www.trae.cn/changelog'
+      $null = Open-PlaywrightPage -Page $Page -Uri 'https://www.trae.cn/changelog' -WaitUntil NetworkIdle
       Read-PlaywrightLocator -Page $Page -Selector "xpath=//section[contains(@class, 'versionEntry') and contains(.//div[contains(@class, 'metadataColumn')], '$($TaskUpdate.CandidateState.RealVersion)')]"
     } | ConvertFrom-Html
 
