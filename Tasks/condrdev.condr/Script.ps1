@@ -10,11 +10,26 @@ $SetupAsset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'inno'
+  Scope         = 'user'
   InstallerUrl  = $SetupAsset.browser_download_url | ConvertTo-UnescapedUri
+}
+$HeadlessAsset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.StartsWith('condr-headless-') -and $_.name.EndsWith('.zip') } -Label 'Windows x64 headless CLI archive'
+$Context.CurrentState.Installer += [ordered]@{
+  Architecture                = 'x64'
+  InstallerType               = 'zip'
+  NestedInstallerType         = 'portable'
+  ArchiveBinariesDependOnPath = $true
+  InstallerUrl                = $HeadlessAsset.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
 if ($Update.NeedsMetadata) {
+  # condr.exe needs conpty.dll and OpenConsole.exe beside it, so only the executable is exposed as a command. The zip stores entry names with backslashes.
+  $Context.InstallerFiles[$Update.CandidateState.Installer[1].InstallerUrl] = $ArchiveFile = Get-TempFile -Uri $Update.CandidateState.Installer[1].InstallerUrl
+  $Archive = [System.IO.Compression.ZipFile]::OpenRead($ArchiveFile)
+  $Update.CandidateState.Installer[1]['NestedInstallerFiles'] = @($Archive.Entries | Where-Object { $_.FullName -ieq 'condr-headless\condr.exe' } | ForEach-Object { [ordered]@{ RelativeFilePath = $_.FullName; PortableCommandAlias = 'condr' } })
+  $Archive.Dispose()
+
   # ReleaseNotesUrl (en-US)
   $Update.CandidateState.Locale += [ordered]@{
     Locale = 'en-US'
