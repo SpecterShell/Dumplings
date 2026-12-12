@@ -1,0 +1,50 @@
+Version: 0.5.6
+Installer:
+- Architecture: x64
+  InstallerType: zip
+  NestedInstallerType: portable
+  InstallerUrl: https://github.com/Victor-Quqi/Axiopera/releases/download/v0.5.6/axiopera-v0.5.6-x86_64-pc-windows-msvc.zip
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Improved
+    - Workspace search for Antigravity CLI (AGY) read tasks no longer uses the ignore crate. The Windows binary is about 0.8 MB smaller, and ignore patterns now follow git where the two differed, such as brace alternation.
+    Fixed
+    - Codex task threads no longer stay unread in Codex clients. When a task's turn completes, Axiopera marks that result as read and leaves earlier unread results and manual unread marks alone. This applies to Codex versions that report thread read state (verified with 0.175.0).
+    - OpenCode task sessions no longer show as unread in OpenCode clients. Axiopera marks the session as viewed each time a task's turn ends.
+    - For AGY read tasks, a search_workspace content search limited to a path no longer returns matches from files in the directories above it.
+    - When a parent task times out, only descendants that are still running or have queued input are interrupted. Idle descendants keep their state.
+    - In axiopera top, a paused task page stays on the rows it showed. It no longer slides once the task has more than 300 log entries, or when a queued message, a result or a waiting request changes.
+    Other notes
+    - Upgrade AGY to 1.5.16 or later before Axiopera 0.6.0. That release will drop support for earlier AGY versions.
+    - For native Pi handoff with a custom profile, upgrade to Pi 1.7 or later before Axiopera 0.6.0. That release will remove the older detach command format that sets PI_CODING_AGENT_DIR.
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    托管的 Codex 和 OpenCode 任务不再在原生客户端留下未读标记，并修复工作区搜索范围、父任务超时和 axiopera top 暂停页面的问题。
+    改进
+    - Antigravity CLI（AGY）read 任务的工作区搜索不再依赖 ignore crate。Windows 二进制缩小约 0.8 MB，忽略规则在两者不一致之处改为跟随 git，例如花括号展开。
+    修复
+    - Codex 任务线程不再在 Codex 客户端中保持未读。任务的一轮完成后，Axiopera 把这一轮的结果标为已读，不影响更早的未读结果和手动未读标记。适用于提供线程已读状态的 Codex 版本（已在 0.175.0 验证）。
+    - OpenCode 任务会话不再在 OpenCode 客户端中显示为未读。任务每轮结束时，Axiopera 把会话标为已查看。
+    - AGY read 任务用 search_workspace 在指定路径内搜索正文时，不再返回上层目录中文件的匹配。
+    - 父任务超时时，只中断仍在执行或有排队输入的后代任务，空闲的后代保持原状。
+    - axiopera top 暂停查看任务页时，画面停在原来的行上。任务日志超过 300 条，或排队消息、结果、等待中的请求发生变化时，页面不再滑动。
+    其它说明
+    - 请在升级 Axiopera 0.6.0 前将 AGY 更新到 1.5.16 或更高版本。0.6.0 将停止支持更早的 AGY。
+    - 使用自定义配置目录接管 Pi 会话时，请在升级 Axiopera 0.6.0 前将 Pi 更新到 1.7 或更高版本。0.6.0 将移除通过 PI_CODING_AGENT_DIR 指定目录的旧版 detach 接管命令。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Victor-Quqi/Axiopera/releases/tag/v0.5.6
+ReleaseTime: 2026-12-12T04:42:07.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    ED1E23FB0B8871B8FE90D32AA21D527834A8D9B046F244D0DA609CB98A8A22C7:
+      Observation:
+        ObservedAt: 2026-12-12T05:11:37.8824072+00:00
+        Presence: Unknown
+        VerificationStatus: UnknownError
+        SignatureType: None
+      Baseline: 
