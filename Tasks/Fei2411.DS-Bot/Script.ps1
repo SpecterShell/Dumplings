@@ -21,15 +21,33 @@ if ($TaskUpdate.NeedsMetadata) {
     if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
       $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
       $Skip = $false
-      $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
-        if ($Node.Name -in @('h1', 'h2', 'h3')) { $Skip = $Node.InnerText -match 'Download|下载' }
-        if (-not $Skip) { $Node }
+      $ReleaseNotesLocale = $null
+      $ReleaseNotesEnNodes = [System.Collections.Generic.List[object]]::new()
+      $ReleaseNotesZhNodes = [System.Collections.Generic.List[object]]::new()
+      for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+        if ($Node.Name -in @('h1', 'h2', 'h3')) {
+          $Skip = $Node.InnerText -match 'Download|下载'
+          if ($Node.Name -eq 'h3' -and -not $Skip) {
+            if ($Node.InnerText -match 'Highlights\s*/\s*更新亮点') { $ReleaseNotesLocale = 'zh-CN'; continue }
+            if ($Node.InnerText -match '^\s*(Added|Changed|Fixed)\s*$') { $ReleaseNotesLocale = 'en-US' } else { $ReleaseNotesLocale = $null }
+          }
+        }
+        if (-not $Skip) {
+          if ($ReleaseNotesLocale -eq 'zh-CN') { $ReleaseNotesZhNodes.Add($Node) }
+          if ($ReleaseNotesLocale -eq 'en-US') { $ReleaseNotesEnNodes.Add($Node) }
+        }
       }
       # ReleaseNotes (en-US)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+        Value  = $ReleaseNotesEnNodes | Get-TextContent | Format-Text
+      }
+      # ReleaseNotes (zh-CN)
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
+        Locale = 'zh-CN'
+        Key    = 'ReleaseNotes'
+        Value  = $ReleaseNotesZhNodes | Get-TextContent | Format-Text
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"

@@ -24,7 +24,7 @@ if ($TaskUpdate.NeedsMetadata) {
       $ReleaseNotesTitleNode = $ReleaseNotesObject.SelectNodes('./h2').Where({ $_.InnerText -notmatch "[${CJK}]" }, 'First')
       if ($ReleaseNotesCNTitleNode -and $ReleaseNotesTitleNode) {
         $Stop = $false
-        $ReleaseNotesCNNodes = for ($Node = $ReleaseNotesCNTitleNode[0].NextSibling; $Node -and $Node.Name -notin @('h1', 'h2'); $Node = $Node.NextSibling) {
+        $ReleaseNotesCNNodes = for ($Node = $ReleaseNotesCNTitleNode[0].NextSibling; $Node -and $Node.Name -notin @('h1', 'h2', 'h4'); $Node = $Node.NextSibling) {
           if (-not $Stop -and $Node.Name -eq 'h3' -and $Node.InnerText -match '^\s*(验证|Verification)\s*$') { $Stop = $true }
           if (-not $Stop) { $Node }
         }
@@ -36,7 +36,7 @@ if ($TaskUpdate.NeedsMetadata) {
         }
 
         $Stop = $false
-        $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode[0].NextSibling; $Node -and $Node.Name -notin @('h1', 'h2'); $Node = $Node.NextSibling) {
+        $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode[0].NextSibling; $Node -and $Node.Name -notin @('h1', 'h2', 'h4'); $Node = $Node.NextSibling) {
           if (-not $Stop -and $Node.Name -eq 'h3' -and $Node.InnerText -match '^\s*(验证|Verification)\s*$') { $Stop = $true }
           if (-not $Stop) { $Node }
         }

@@ -33,6 +33,7 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
+    $ReleaseNotesLocale = 'en-US'
     if (-not [string]::IsNullOrWhiteSpace($Release.body) -and (Test-HasMeaningfulReleaseBody -Body $Release.body)) {
       $ReleaseNotesDocument = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
       $Skip = $false
@@ -48,19 +49,21 @@ if ($Update.NeedsMetadata) {
         if ($Node.Name -eq 'table' -and $Node.InnerText -match 'releases/download') { continue }
         if (-not $Skip) { $Node }
       }
-      # ReleaseNotes (zh-CN)
+      $ReleaseNotes = $ReleaseNotesNodes | Get-TextContent | Format-Text
+      $ReleaseNotesLocale = if ($ReleaseNotes -match '[一-龥]') { 'zh-CN' } else { 'en-US' }
+      # ReleaseNotes
       $Update.CandidateState.Locale += [ordered]@{
-        Locale = 'zh-CN'
+        Locale = $ReleaseNotesLocale
         Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+        Value  = $ReleaseNotes
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No meaningful ReleaseNotes (zh-CN) body for version $($Update.CandidateState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No meaningful release body for version $($Update.CandidateState.Version)"
     }
 
-    # ReleaseNotesUrl (zh-CN)
+    # ReleaseNotesUrl
     $Update.CandidateState.Locale += [ordered]@{
-      Locale = 'zh-CN'
+      Locale = $ReleaseNotesLocale
       Key    = 'ReleaseNotesUrl'
       Value  = $Release.html_url
     }
