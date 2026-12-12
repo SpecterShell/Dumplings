@@ -1,0 +1,49 @@
+Version: 0.4.6
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/VelornLabs/velorn/releases/download/v0.4.6/Velorn-0.4.6-windows-installer-x64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/VelornLabs/velorn/releases/tag/v0.4.6
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    A small release: one new thing that people have asked for since May, and one
+    fix.
+    New: use a ComfyUI that runs on another computer
+    Until now Velorn only talked to a ComfyUI on the same computer. If your
+    graphics card sits in another machine at home or in the studio, you can now
+    point Velorn at it and work from a laptop.
+    - Where to find it. Settings > ComfyUI > "ComfyUI is on another computer".
+      Switch it on, type the address of that computer (for example
+      192.168.1.50:8188) and press "Save and test".
+    - It is off by default. While it is off, nothing about Velorn changes.
+    - On the other computer, start ComfyUI with --listen --enable-cors-header
+      so it accepts connections from your network.
+    - Models are not downloaded for you there. Velorn cannot put files on
+      another computer or start ComfyUI there. When something is missing, Velorn
+      shows a list instead of a Download button: each file, the folder it belongs
+      in and where to get it. Put them on that computer, restart ComfyUI there and
+      press "Check again".
+    - Use it on a network you trust. A ComfyUI started this way has no
+      password: anyone on the same network can use it. What Velorn sends to it is
+      not protected on the way, and that includes your Comfy API key when a job
+      uses a paid Comfy node.
+    - Still only with a ComfyUI on this computer: starting and stopping
+      ComfyUI from Velorn, sharing your GPU, and remembering one of your own
+      workflows as "runs on my computer".
+    This is new. It has been tried with Velorn on a Mac and ComfyUI on a Linux PC
+    on the same home network. If something does not work on your setup, please say
+    so in issue 28, where this was first asked for.
+    Fixed
+    - The ComfyUI tab no longer freezes. On some computers the ComfyUI page
+      inside Velorn stopped responding shortly after it loaded, while the rest of
+      Velorn kept working. Velorn looks in that page for your Comfy login to show
+      your credit balance, and one kind of leftover text in the page made that
+      search run forever. Thanks to labyrinth2061 for finding the cause (issue 148).
+    Under the hood
+    - The ws library is updated to 8.23.1, which closes a security warning in
+      8.22.0.
+ReleaseTime: 2026-12-08T19:10:32.0000000Z
