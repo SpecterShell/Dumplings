@@ -1,0 +1,107 @@
+Version: 0.85.1
+Installer:
+- Architecture: x64
+  InstallerType: wix
+  InstallerUrl: https://github.com/netbirdio/netbird/releases/download/v0.85.1/netbird_installer_0.85.1_windows_amd64.msi
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/netbirdio/netbird/releases/download/v0.85.1/netbird_installer_0.85.1_windows_amd64.exe
+- Architecture: arm64
+  InstallerType: wix
+  InstallerUrl: https://github.com/netbirdio/netbird/releases/download/v0.85.1/netbird_installer_0.85.1_windows_arm64.msi
+- Architecture: arm64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/netbirdio/netbird/releases/download/v0.85.1/netbird_installer_0.85.1_windows_arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Release Notes for v0.85.1
+    Highlights
+    🛡️ Support for configuring post-quantum with ML-EM via GUI client is here
+    ⚠️ Breaking (Enterprise): Event streaming, EDR and IdP sync integrations now refuse private and internal addresses (RFC 1918, loopback, link-local, 100.64.0.0/10), so integrations that use internal endpoints stop working after you upgrade.
+    To allow them, set NB_EVENT_STREAMING_ALLOW_PRIVATE_DESTINATIONS, NB_EDR_ALLOW_PRIVATE_DESTINATIONS or NB_IDP_ALLOW_PRIVATE_DESTINATIONS to true on netbird-server. With traffic flow enabled, also set the event streaming variable on the enricher.
+    A value for the event streaming variable that isn't a boolean now stops the enricher from starting. IdP sync only accepts Microsoft Graph and Google token endpoints.
+    Docs: Integrations with Private Endpoints
+    What's Changed
+    - [client] Check the pty-req window size length before slicing it (#8900) by @lixmal in https://github.com/netbirdio/netbird/pull/8913
+    - [management] backport of remove legacy resource policy handling (#8915) by @dmitri-netbird in https://github.com/netbirdio/netbird/pull/8920
+    - [client] Add ML-KEM toggles to the desktop settings (#8924) by @riccardomanfrin in https://github.com/netbirdio/netbird/pull/8930
+    - [client] Install idle lazy peers with the configured preshared key (#8894) by @mlsmaycon in https://github.com/netbirdio/netbird/pull/8906
+    - [client] Keep the preshared key when the kernel backend clears a peer endpoint (#8893) by @mlsmaycon in https://github.com/netbirdio/netbird/pull/8905
+    - [management] Run the ephemeral peer cleanup on a context of its own (#8903, #8921) by @bison in https://github.com/netbirdio/netbird/pull/8932
+    Full Changelog: https://github.com/netbirdio/netbird/compare/v0.85.0...v0.85.1
+- Key: ReleaseNotesUrl
+  Value: https://github.com/netbirdio/netbird/releases/tag/v0.85.1
+ReleaseTime: 2026-12-11T20:20:37.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    8F3BAEBD4DAEA2030853E64A8539AA6596D81F0DE128F21D268FE7F0E82F8D0C:
+      Observation:
+        ObservedAt: 2026-12-12T14:09:36.3263290+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 10EF00A59F6027EC643A191E26690ABF9A8A8688CB58EF959BDB54B6C04F0388
+        Subject: CN=NetBird GmbH, O=NetBird GmbH, STREET=Brunnenstrasse 196, L=Berlin, S=Berlin, C=DE, OID.1.3.6.1.4.1.311.60.2.1.1=Berlin (Charlottenburg), OID.1.3.6.1.4.1.311.60.2.1.2=Berlin, OID.1.3.6.1.4.1.311.60.2.1.3=DE, SERIALNUMBER=HRB 237529, OID.2.5.4.15=Private Organization
+        Issuer: CN=GlobalSign GCC R45 EV CodeSigning CA 2020, O=GlobalSign nv-sa, C=BE
+      Baseline:
+        ObservedAt: 2026-12-12T14:09:36.3263290+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 10EF00A59F6027EC643A191E26690ABF9A8A8688CB58EF959BDB54B6C04F0388
+        Subject: CN=NetBird GmbH, O=NetBird GmbH, STREET=Brunnenstrasse 196, L=Berlin, S=Berlin, C=DE, OID.1.3.6.1.4.1.311.60.2.1.1=Berlin (Charlottenburg), OID.1.3.6.1.4.1.311.60.2.1.2=Berlin, OID.1.3.6.1.4.1.311.60.2.1.3=DE, SERIALNUMBER=HRB 237529, OID.2.5.4.15=Private Organization
+        Issuer: CN=GlobalSign GCC R45 EV CodeSigning CA 2020, O=GlobalSign nv-sa, C=BE
+    A687A9AC483B7130D5D4615CD2CA5EFE51A380F21C20EBC95F436D025A4B95B9:
+      Observation:
+        ObservedAt: 2026-12-12T14:09:41.2766777+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 10EF00A59F6027EC643A191E26690ABF9A8A8688CB58EF959BDB54B6C04F0388
+        Subject: CN=NetBird GmbH, O=NetBird GmbH, STREET=Brunnenstrasse 196, L=Berlin, S=Berlin, C=DE, OID.1.3.6.1.4.1.311.60.2.1.1=Berlin (Charlottenburg), OID.1.3.6.1.4.1.311.60.2.1.2=Berlin, OID.1.3.6.1.4.1.311.60.2.1.3=DE, SERIALNUMBER=HRB 237529, OID.2.5.4.15=Private Organization
+        Issuer: CN=GlobalSign GCC R45 EV CodeSigning CA 2020, O=GlobalSign nv-sa, C=BE
+      Baseline:
+        ObservedAt: 2026-12-12T14:09:41.2766777+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 10EF00A59F6027EC643A191E26690ABF9A8A8688CB58EF959BDB54B6C04F0388
+        Subject: CN=NetBird GmbH, O=NetBird GmbH, STREET=Brunnenstrasse 196, L=Berlin, S=Berlin, C=DE, OID.1.3.6.1.4.1.311.60.2.1.1=Berlin (Charlottenburg), OID.1.3.6.1.4.1.311.60.2.1.2=Berlin, OID.1.3.6.1.4.1.311.60.2.1.3=DE, SERIALNUMBER=HRB 237529, OID.2.5.4.15=Private Organization
+        Issuer: CN=GlobalSign GCC R45 EV CodeSigning CA 2020, O=GlobalSign nv-sa, C=BE
+    533577D75AFB1F99DADAC34F408E64C4E5351F43F0B96C09F6D3213EA993654E:
+      Observation:
+        ObservedAt: 2026-12-12T14:09:43.8241862+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 10EF00A59F6027EC643A191E26690ABF9A8A8688CB58EF959BDB54B6C04F0388
+        Subject: CN=NetBird GmbH, O=NetBird GmbH, STREET=Brunnenstrasse 196, L=Berlin, S=Berlin, C=DE, OID.1.3.6.1.4.1.311.60.2.1.1=Berlin (Charlottenburg), OID.1.3.6.1.4.1.311.60.2.1.2=Berlin, OID.1.3.6.1.4.1.311.60.2.1.3=DE, SERIALNUMBER=HRB 237529, OID.2.5.4.15=Private Organization
+        Issuer: CN=GlobalSign GCC R45 EV CodeSigning CA 2020, O=GlobalSign nv-sa, C=BE
+      Baseline:
+        ObservedAt: 2026-12-12T14:09:43.8241862+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 10EF00A59F6027EC643A191E26690ABF9A8A8688CB58EF959BDB54B6C04F0388
+        Subject: CN=NetBird GmbH, O=NetBird GmbH, STREET=Brunnenstrasse 196, L=Berlin, S=Berlin, C=DE, OID.1.3.6.1.4.1.311.60.2.1.1=Berlin (Charlottenburg), OID.1.3.6.1.4.1.311.60.2.1.2=Berlin, OID.1.3.6.1.4.1.311.60.2.1.3=DE, SERIALNUMBER=HRB 237529, OID.2.5.4.15=Private Organization
+        Issuer: CN=GlobalSign GCC R45 EV CodeSigning CA 2020, O=GlobalSign nv-sa, C=BE
+    511C5C0BE9A08C0243FFC2A3E014FC53B987D3FF8C113A7634465CBE5451D318:
+      Observation:
+        ObservedAt: 2026-12-12T14:09:46.3142231+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 10EF00A59F6027EC643A191E26690ABF9A8A8688CB58EF959BDB54B6C04F0388
+        Subject: CN=NetBird GmbH, O=NetBird GmbH, STREET=Brunnenstrasse 196, L=Berlin, S=Berlin, C=DE, OID.1.3.6.1.4.1.311.60.2.1.1=Berlin (Charlottenburg), OID.1.3.6.1.4.1.311.60.2.1.2=Berlin, OID.1.3.6.1.4.1.311.60.2.1.3=DE, SERIALNUMBER=HRB 237529, OID.2.5.4.15=Private Organization
+        Issuer: CN=GlobalSign GCC R45 EV CodeSigning CA 2020, O=GlobalSign nv-sa, C=BE
+      Baseline:
+        ObservedAt: 2026-12-12T14:09:46.3142231+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 10EF00A59F6027EC643A191E26690ABF9A8A8688CB58EF959BDB54B6C04F0388
+        Subject: CN=NetBird GmbH, O=NetBird GmbH, STREET=Brunnenstrasse 196, L=Berlin, S=Berlin, C=DE, OID.1.3.6.1.4.1.311.60.2.1.1=Berlin (Charlottenburg), OID.1.3.6.1.4.1.311.60.2.1.2=Berlin, OID.1.3.6.1.4.1.311.60.2.1.3=DE, SERIALNUMBER=HRB 237529, OID.2.5.4.15=Private Organization
+        Issuer: CN=GlobalSign GCC R45 EV CodeSigning CA 2020, O=GlobalSign nv-sa, C=BE

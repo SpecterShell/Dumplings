@@ -1,0 +1,62 @@
+Version: 0.8.8
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/GXSZone/ClipboardX/releases/download/v0.8.8/clipboardx-windows-x86_64-setup.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    ✨ 全键盘流交互升级与命令行完善（#35, #34）
+    - 顶部分类标签键盘循环秒切（Tab / Shift+Tab）：
+      - 在主面板与零抢焦点悬浮态（PassiveOverlay）下新增 Tab / Ctrl+Tab（向右切换）与 Shift+Tab / Ctrl+Shift+Tab（向左切换），从默认「全部」按 1 次 Tab 即直达 「收藏」（全部 ⇄ 收藏 ⇄ 账号 ⇄ 文本 ⇄ 图片 ⇄ 代码 ⇄ 颜色 ⇄ 文件）（#35，感谢 @sxqsfun 建议）；
+      - 支持在搜索框聚焦输入关键字后立即按 Tab 零延迟同步刷新跨分类过滤结果；打开任何内联编辑框或模态弹窗（F2 别名、Ctrl/Cmd+E 正文/凭证、分组、取色器等）时自动让位给表单原生焦点跳转，且严格放行系统 Alt+Tab 与 Win/Super+Tab。
+    - 设置页「内置面板快捷速查」双栏全量补全：
+      - 将「设置 → 快捷键 → 内置面板快捷速查（只读）」由 6 项扩充至完整的 12 项（6×2 对称排版），清晰展示 Tab / Shift+Tab（切换分类）、Ctrl/Cmd+E / F2（编辑正文或凭证 / 修改别名）、Ctrl/Cmd+G / Ctrl/Cmd+K（移入分组 / 筛选分组）、Ctrl/Cmd+C / Ctrl/Cmd+A（仅复制 / 批量全选）、Del / Ctrl/Cmd+Z（删除 / 撤回）、Ctrl/Cmd+F / Ctrl/Cmd+\（聚焦搜索 / 单双栏切换）等内置高频快捷键（#35）。
+    - CLI --help / --version 早期短路输出与 Wayland 自启动引导：
+      - clipboardx 与 clipboardx-daemon 启动首步支持 -h / --help、-V / --version 即时输出用法指南并退出（不触碰单实例锁、不拉起窗口），新增 --background 静默启动别名，并在 Wayland 会话开启「开机自动启动」时展示独立合成器（Niri / Hyprland / Sway）clipboardx-daemon --minimized 配置提示（#34，感谢 @sxqsfun 反馈）。
+    ⚡ Linux 零 GPU 极简守护架构与自研 GPUI 原生纯 2D 共享内存渲染引擎（#22）
+    - 独立零 GPU 守护进程 clipboardx-daemon + 按需 clipboardx --ui-worker 双进程隔离：
+      - Linux 后台常驻切换为零 GUI / 零 GPU / 零字体库依赖的 clipboardx-daemon（配合 0.1ms Unix Domain Socket 即时唤醒与密码保险箱 Zeroizing 内存会话接力），面板关闭后内核 100% 物理回收界面进程资源，常驻待机内存从 200+ MB 压降至 3 ~ 8 MiB（私有匿名内存 RssAnon ~0.9 MiB，追平 Windows 待机水准）。
+    - 默认启用自研 GPUI 原生纯 2D 共享内存渲染后端（Wayland wl_shm + X11 MIT-SHM，零 Vulkan）：
+      - 默认模式（GPUI_LINUX_RENDERER=shm）基于 Linux memfd_create 匿名共享内存多缓冲池（WaylandShmRenderer）与 MIT-SHM 1.2 AttachFd / 分条带回退（X11ShmRenderer）直接提交帧缓冲，100% 不再加载 libvulkan、Mesa 或触碰 /dev/dri/*、/dev/nvidiactl，渲染器初始化降至 1 µs，免除一切环境变量配置即可在混合显卡、休眠独显、VFIO 虚拟机直通与无 GPU 环境下开箱秒开；
+      - 像素级完整实现抗锯齿圆角/虚线框、sRGB 与 Oklab Bayer 抖动渐变、解析高斯圆角阴影、Slug 双射线矢量路径、灰度/LCD 亚像素字体及自适应超采样圆角图片预览，UI 视觉与 Windows（DirectX 11）、macOS（Metal）100% 一致、零妥协；
+      - 保留可选硬件渲染开关 GPUI_LINUX_RENDERER=wgpu（内置跨发行版休眠副卡自动排除、Vulkan 优先初始化、零窗口空闲 GPU 释放及单色 Emoji 纹理越界修复）。
+    🚀 全平台核心引擎提速、磁盘空间硬封顶与形式化质量加固
+    - 核心引擎热路径提速与无损精简：零拷贝 Top-K 检索、预排序热索引、无锁 ArcSwap<AppConfig> 热读取、隐藏态零开销快照物化与虚拟列表闭包外提，5,000 条记录下高频词搜索提速 4.83×、稀缺词搜索提速 3.88×、配置读取提速 14.6×，并净精简 1,804 行冗余代码。
+    - 全数据目录磁盘硬封顶与换盘迁移隔离：DiskBoundedRollingLog 严格执行单日 8 MiB / 全目录 32 MiB / 最多 7 天硬上限并自动清退超标历史日志；换盘迁移自动跳过并清扫 logs/ 与 updates/ 瞬态残留；双库强制 PRAGMA journal_size_limit = 16 MiB。
+    - 形式化不变量证明与边缘修复：修复双进程 IPC SyncBarrier 尾帧同步、PRAGMA data_version 跨进程检测、全角数字掩码饱和及托盘弹窗屏幕工作区纵向夹紧，新增全套形式化模型检验与历史缺陷属性测试防线。
+    ❤️ 社区特别致谢
+    - 衷心感谢 @sxqsfun 在 v0.8.8 研发周期中围绕 Linux Wayland（CachyOS + Niri + 混合显卡 / VFIO 直通）待机内存、唤醒延迟、开机自启动与全键盘工作流提供的详尽实测数据、日志定位与连续多轮 Beta 验证（#22, #34, #35）！
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    ✨ Keyboard Workflow Upgrades, Linux Zero-GPU Native 2D Engine & Core Speedups
+    - In-Panel Filter-Tab Keyboard Cycling & Complete 12-Item Shortcut Cheat Sheet (#35, #34):
+      - Press Tab / Ctrl+Tab (next) or Shift+Tab / Ctrl+Shift+Tab (previous) in both standard and non-activating PassiveOverlay modes to cycle top filter tabs (All ⇄ Favorites ⇄ Vault ⇄ Text ⇄ Image ⇄ Code ⇄ Color ⇄ Files—one Tab from All jumps straight to Favorites), flushing pending search input synchronously while automatically yielding inside open inline/modal editors and never intercepting Alt+Tab or Super/Win+Tab (#35, thanks @sxqsfun);
+      - Expanded Settings → Hotkeys → Built-in Panel Shortcuts from 6 to 12 bilingual entries (Tab / Shift+Tab, Ctrl/Cmd+E / F2, Ctrl/Cmd+G / Ctrl/Cmd+K, Ctrl/Cmd+C / Ctrl/Cmd+A, Del / Ctrl/Cmd+Z, Ctrl/Cmd+F / Ctrl/Cmd+\);
+      - Added immediate -h / --help and -V / --version CLI output (exiting before single-instance locking or window creation), --background silent-launch alias, and a Wayland autostart hint for standalone compositors (clipboardx-daemon --minimized) (#34, thanks @sxqsfun).
+    - Linux Zero-GPU Thin Daemon (3 ~ 8 MiB Standby) & Default Native 2D wl_shm / MIT-SHM Renderer (#22):
+      - Paired a zero-GUI resident clipboardx-daemon (RssAnon ~0.9 MiB, 0.1ms Unix Domain Socket wakeup) with an ephemeral clipboardx --ui-worker powered by a custom native 2D shared-memory GPUI renderer (WaylandShmRenderer + X11ShmRenderer, 1 µs initialization, zero libvulkan / Mesa / /dev/nvidiactl contact), eliminating hybrid-GPU and VFIO passthrough wakeup stalls out of the box with 100% pixel-accurate UI fidelity (GPUI_LINUX_RENDERER=wgpu remains available opt-in).
+    - Engine Hot-Path Speedups, Disk Budget Hard Caps & Formal Invariant Proofs:
+      - Up to 4.83× faster search over 5,000 items via zero-copy Top-K ranking and lock-free ArcSwap<AppConfig> (14.6× faster reads), 32 MiB aggregate log directory hard cap + 16 MiB SQLite WAL cap + transient-free storage migration, and exhaustive FSM/storage/sync formal invariant and property regression suites.
+    - Special Community Thanks: Special thanks to @sxqsfun for extensive real-hardware diagnostics, /proc memory profiling, VFIO root-cause clues, and multi-beta verification on CachyOS + Niri (#22, #34, #35).
+    Full Changelog: https://github.com/GXSZone/ClipboardX/compare/v0.8.7...v0.8.8
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/GXSZone/ClipboardX/releases/tag/v0.8.8
+ReleaseTime: 2026-12-12T13:47:28.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-12T14:07:30.8744685+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-12T14:07:30.8744685+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
