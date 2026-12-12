@@ -1,0 +1,89 @@
+Version: 12.5.16
+Installer:
+- Architecture: x64
+  InstallerType: wix
+  InstallerUrl: https://github.com/tlbx-ai/tlbx/releases/download/v12.5.16/tlbx-setup-win-x64.msi
+- Architecture: x86
+  InstallerType: wix
+  InstallerUrl: https://github.com/tlbx-ai/tlbx/releases/download/v12.5.16/tlbx-setup-win-x86.msi
+Locale:
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/tlbx-ai/tlbx/releases/tag/v12.5.16
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    What's Changed
+    All changes since v12.4.5:
+    v12.5.0-dev: Live H.264 Device Viewer, Mouse Tap/Swipe & macOS iOS Support
+    - Upgraded the side-by-side Device dock from 1.8s polling screenshots to a real-time WebSocket stream (/ws/device-stream) using hardware-accelerated WebCodecs H.264 decoding (30-60 FPS on Android via pure C# ADB wire streaming) with automatic fallback to memory-only PNG/JPEG frames and zero disk writes.
+    - Added interactive mouse click-to-tap and drag-to-swipe directly on the live Device canvas with pixel-accurate coordinate mapping and visual tap ripple feedback.
+    - Added macOS iOS Simulator (xcrun simctl + optional idb for touch/key injection) and physical iPhone (xcrun devicectl + optional pymobiledevice3/idevicescreenshot) support inside the same Device dock and MCP surface while remaining 100% cross-platform safe on Windows and Linux.
+    v12.5.1-dev: Fix Windows MSI Setup Crash, Add Setup Log & Preserve Legacy DPAPI Key
+    - Fixed a Windows MSI installer crash where [STAGINGFOLDER]'s trailing backslash escaped the closing quote in RunTlbxSetup (--from-dir "[STAGINGFOLDER]"), merging --no-browser into the source path and aborting installation right after legacy migration.
+    - Added persistent setup.log diagnostics (including full exception stack traces) to C:\ProgramData\tlbx\setup.log (with temp fallback) so MSI setup runs are never silent.
+    - Preserved legacy midterm.dpapi as tlbx.dpapi during MidTerm migration and stopped lingering legacy mt/mthost/mtagenthost processes before cleaning up C:\Program Files\MidTerm.
+    v12.5.2-dev: Interactive Windows PowerShell Installer, MSI Elevation/Upgrade Hardening & CLI Password Hint
+    - Upgraded install.ps1 to interactively ask for install mode (System-wide Windows Service with automatic UAC elevation vs. Current User), port (default 2000), and initial login password (--set-password when none is configured yet), while preserving scripted flags (-SystemMode, -UserMode, -Port, -NonInteractive).
+    - Hardened Windows MSI installation and in-place upgrades: added MSIUSEREALADMINDETECTION=1 to tlbx.wxs, stopped existing tlbx service/processes before replacing tlbx.exe in SetupInstaller, and added HTTPS readiness probing.
+    - Updated remaining 'mt --set-password' hints in AuthMiddleware, CliCommands, and WelcomeScreen to 'tlbx --set-password'.
+    v12.5.3-dev: Fix Same-Version Reinstall Sharing Violation & Immediate PowerShell PATH Refresh
+    - Fixed IO_SharingViolation_NoFileName when re-installing over an active version by stopping running tlbx and tlbx-server processes in the install root before moving versions//.
+    - Updated install.ps1 to also prepend the install directory to the live C:\Program Files\PowerShell\7;C:/Users/johan/.gemini/antigravity-cli/bin;C:\Program Files\Microsoft\jdk-25.0.4.101-hotspot\bin;C:\Program Files\Microsoft\jdk-17.0.20.8-hotspot\bin;C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin;C:\Program Files (x86)\VMware\VMware Player\bin;C:\Python313\Scripts;C:\Python313;c:\Users\johan\AppData\Local\Programs\cursor\resources\app\bin;C:\Program Files\Google\Chrome\Application;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0;C:\WINDOWS\System32\OpenSSH;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\PuTTY;C:\Program Files\Git\cmd;C:\Users\johan\AppData\Local\Microsoft\WindowsApps;c:\Users\johan\AppData\Local\Programs\cursor\resources\app\bin;C:\Program Files (x86)\Android\android-sdk\platform-tools;C:\ProgramData\chocolatey\bin;C:\Users\johan\AppData\Roaming\Python\Python313\Scripts;C:\Program Files\Docker\Docker\resources\bin;C:\Program Files\Microsoft SQL Server\170\Tools\Binn;C:\Users\johan.local\bin;C:\Program Files\dotnet;C:\Program Files\Microsoft SQL Server\150\Tools\Binn;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn;C:\Program Files\Tailscale;C:\Program Files\GitHub CLI;C:\Program Files (x86)\Microsoft Visual Studio\Installer;C:\Program Files\nodejs;C:\Users\johannes.schmidt\AppData\Local\agy\bin;C:\Program Files\PowerShell\7;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit;C:\Program Files\tlbx;C:\Users\johan\AppData\Local\agy\bin;C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\14.2 rel1\bin;C:\Users\johan\AppData\Local\Programs\cursor\resources\app\bin;C:\Users\johan\AppData\Local\Programs\Antigravity\bin;C:\Users\johan\AppData\Local\Microsoft\WinGet\Links;C:\Users\johan\AppData\Local\Microsoft\WinGet\Packages\yt-dlp.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-N-122319-gf6a95c7eb7-win64-gpl/bin;C:\Users\johan.dotnet\tools;C:\Users\johan\AppData\Roaming\npm;C:\Users\johan.lmstudio\bin;C:\Users\johan.dotnet\tools;C:\Users\johan.grok\bin;C:\Users\johan.dotnet\tools of the current PowerShell session so 'tlbx' works immediately without reopening the terminal.
+    v12.5.4-dev: Fix DPAPI Key Migration, tlbx uninstall --help & Remaining MidTerm References
+    - Fixed TLS private key migration so keys\midterm.dpapi (and midterm.key.enc) are renamed to keys\tlbx.dpapi (tlbx.key.enc) alongside tlbx.pem, and added self-healing fallback in CertificateSetup so already-migrated installs recover automatically on next start.
+    - Fixed tlbx uninstall --help (and tlbx setup --help) to print usage help instead of immediately uninstalling.
+    - Stopped competing per-user tlbx processes in LocalAppData when installing in --system service mode so they cannot hold port 2000.
+    - Cleaned remaining MidTerm service/path references: SupervisorEngine now sets TLBX_SERVICE_NAME=tlbx, CliCommands --write-secret/--help prefer tlbx directories, and CertificateInfoService uses tlbx.cer.
+    v12.5.5-dev: Fix File & PDF Downloads Over lnk.tlbx.ai Connect Tunnels
+    - Updated downloadFile() in fileViewer/shared.ts to fetch file bytes via the active page fetch pipeline (fetch → Blob → object URL with 60s cleanup) instead of triggering a raw download navigation, preventing intermittent 404 download failures over lnk.tlbx.ai E2EE Connect tunnels.
+    v12.5.6-dev: Low-Latency H.264 ADB Streaming & Bidirectional WebSocket Mouse Control
+    - Fixed Android H.264 live streaming stalls on damage-driven screenrecord by adding AnnexBNalParser.Flush() with a 12ms read-idle flush, sending an instant initial snapshot at t=0, removing the static-screen 3s watchdog kill, and scaling high-res screens to 720p (--bit-rate 2500000) for fast 30-60 FPS hardware encoding/decoding.
+    - Upgraded /ws/device-stream to full bidirectional control so mouse taps, drag-to-swipe, mouse wheel scrolling, and Back/Home/Recents execute directly over the open WebSocket (<20ms) with zero HTTP roundtrip or device re-enumeration overhead.
+    - Fixed mouse tap coordinate mapping to always use the true physical touch resolution (wm size, auto-oriented for portrait/landscape) even when H.264 video is scaled to 720p, and added touch-action: none and exact aspect-ratio canvas layout.
+    v12.5.7-dev: Fix Windows Drive-Root --cwd Quoting & Claude MCP Failure Diagnostics
+    - Fixed Windows CommandLineToArgvW trailing-backslash quote-escaping in TtyHostSpawner.BuildArgs (--cwd and --tmux-bin-dir) so starting sessions in drive roots like C:\ no longer corrupts mthost arguments and exits before IPC attach.
+    - Added detailed MCP server status, error text, and command diagnostics to the Claude Agent SDK bridge TLBX_MCP_PROVIDER_DISCOVERY failure message so Windows service MCP startup issues are immediately actionable.
+    v12.5.8-dev: ACP resume/handoff fixes & VoiceAssistant 11.16.0 (GPT-Live 1.1)
+    - Fixed exponential multi-hop handoff history duplication in HarnessHandoffBuilder when merged history prefixes already include prior turns
+    - Fixed agent_turn waitTimeoutMs returning null assistantMessage prematurely on Codex and Claude sessions
+    - Fixed phantom Codex conversation segments with sessionId as nativeThreadId, outgoing segment EndedAtUtc/LastHandedOffOrder tracking, and immediate Turn 1 agentTopic/previewText extraction
+    - Added in-place same-provider agent_handoff fast path and accurate delta cutoff when returning to a previously visited harness (A → B → A)
+    - Upgraded Ai.Tlbx.VoiceAssistant.Provider.OpenAi to 11.16.0 (GPT-Live 1.1, OpenAiVoice enum, 38-voice roster including German voices Nuri/Juni/Flitz) and Ai.Tlbx.Inference to 2.11.0 with context-change refresh handling and worker provider key validation
+    v12.5.9-dev: Low-CPU 10fps Android capture, Android 14 uiautomator & SessionTopic sync fix
+    - Tuned Android H.264 screenrecord stream to 540p short-edge (528x1200) and 1 Mbps (~3% device CPU) with 10 FPS canvas paint throttling and trailing-frame coalescing in deviceVideoStream.ts
+    - Added ArrayPool zero-alloc WebSocket binary sends, 10 FPS frame-budget pacing, and FNV-1a static-frame deduplication in DeviceStreamWebSocketHandler plus clean idle-flush timer cancellation in AdbWireProtocol
+    - Fixed Android 14+ uiautomator dump returning empty output on non-PTY ADB shells by dumping via /data/local/tmp temp file with immediate cleanup
+    - Fixed SessionRegistry.SetSessionTopic not updating SessionCache[sessionId].Topic, which caused false MCP topicMissing notices and lost topics during metadata persistence
+    v12.5.10-dev: Fix NativeAOT H.264 live device-stream reconnect loop
+    - Replaced reflection-based JsonSerializer.Serialize calls in DeviceStreamWebSocketHandler (meta codec and error frames) with AOT-safe JsonEncodedText.Encode so NativeAOT releases stream H.264 without crashing and reconnecting after the initial PNG frame
+    v12.5.11-dev: Fix Windows service-mode detection and Git monitoring under supervisor
+    - Preserve Windows service mode (IsRunningAsService) in SettingsService when TLBX_SETTINGS_DIR is set by the supervisor under LocalSystem so GitCommandRunner, file endpoints, and clipboard impersonate RunAsUser instead of running as SYSTEM
+    - Forward TLBX_SERVICE_MODE=true from Ai.Tlbx.Ade.Supervisor when launched with --service
+    v12.5.12-dev: Compact mobile agent chat and single-row composer layout
+    - Collapsed the mobile agent composer into a single-row inline layout (36px min-height instead of two stacked action rows + 68px min-height) and tightened the compact model/context status bar
+    - Removed the out-of-order @media (max-width: 768px) override that had been clobbering mobile .agent-history padding and tightened mobile feed padding, tool blocks, and nested list indents
+    v12.5.13-dev: Persist ADB device approvals, refine Device Viewer UI, and fix mobile harness popups
+    - Persisted approved ADB device serials in SettingsDirectory/approved-devices.json so once-approved devices stay approved across sessions and server restarts until explicitly revoked
+    - Polished the Device Viewer dock: moved hardware buttons and text input into a header popout, removed the redundant Live button, formatted clean device names, and fixed viewport scaling (width/height 100%) so the entire phone screen always stays visible at any dock width
+    - Fixed mobile harness settings popups: gave the harness/model trigger full width in the mobile sheet and converted the harness picker into a compact single-row horizontal pill bar instead of a clipped 132px vertical box
+    v12.5.14-dev: Rebuild tlbx Android app around lnk.tlbx.ai tunnel
+    - Rebuilt the Android app around tlbx Link v2: native tunnel server (default https://lnk.tlbx.ai) and Link key provisioning UI with local Base32/SHA-256 validation, HKDF-SHA-256 vault lookup, and AES-256-GCM machine name decryption
+    - Replaced the legacy toolbar-wrapped WebView with a zero-chrome fullscreen browser shell (WorkspaceActivity) featuring one-shot WebCrypto IndexedDB key provisioning, vector adaptive/monochrome icon, dynamic status bar theming, device-accurate cutout/gesture/IME insets without double bottom padding, maximum-speed WebView settings, and just-in-time microphone/camera/multi-file permissions
+    - Removed legacy Server/ServerStore/BackgroundRefreshJobService/TerminalActivity and RECEIVE_BOOT_COMPLETED permission
+    v12.5.15-dev: Optimize Android APK size (72.5 KB), zero-hop cold start (481 ms), edge-to-edge and status bar sync
+    - Reduced release APK to 72.5 KB by removing 15 obsolete legacy PNG splash/mipmap bitmaps (minSdk 26 uses VectorDrawable adaptive icons), enabling R8 full-mode + optimizedResourceShrinking + 5 optimization passes, disabling unused buildFeatures/VCS/dependency metadata, and keeping classes.dex uncompressed and page-aligned for direct ART mmap
+    - Eliminated the launcher Activity hop by making MainActivity host the fullscreen WebView directly when provisioned (SetupActivity only opens for initial setup or via the Tunnel & Keys shortcut), cutting cold start on Pixel 5a from 756 ms to 481 ms and hot relaunch to 48 ms
+    - Fixed gesture-bar bottom edge-to-edge (bottom=0 behind the floating gesture pill, reserving full bottom only for IME/3-button nav) and synchronized status bar color directly from the #workspace iframe .mobile-topbar so status bar and tlbx header match seamlessly
+    v12.5.16-dev: Device Dock 10px pulldown drawer, persistent close overlay, and approval state sync
+    - Collapsed the Device Dock header, device selector, approval button, and hardware controls into an overlay drawer toggled by a 10px top pulldown handle so the phone preview gets the full dock height
+    - Kept the close (x) button permanently visible as a compact translucent top-right overlay
+    - Fixed approval button state rendering (including when no sessionId is active) and reflected approval state on the 10px pulldown handle bar
+    Release integrity
+    Native archives include the latest available platform-specific SPDX scan snapshot. Fresh scans run only in Tests (on demand); snapshots may predate this build. Archive and snapshot digests have GitHub build-provenance attestations. Installers and the built-in updater additionally verify a signed manifest and all packaged-file hashes.
+    Verification guide · Security policy
+    Platform availability
+    Available: linux-arm64, linux-x64, osx-arm64, win-x64, win-x86.
+    On demand: osx-x64 (manual Release workflow, platform=osx-x64).
+    Unavailable in this release: none.
+ReleaseTime: 2026-12-08T01:32:27.0000000Z
