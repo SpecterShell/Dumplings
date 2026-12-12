@@ -7,7 +7,7 @@ if (Test-Path -Path $OldReleasesPath) {
   $Global:DumplingsStorage['AgentRansack'] = $OldReleases = [ordered]@{}
 }
 
-$Object1 = Invoke-RestMethod -Uri 'https://account.mythicsoft.com/getversion.aspx?productid=1&afterversion=0&infotype=1&features=0'
+$Object1 = Invoke-RestMethod -Uri 'https://account.mythicsoft.com/getversion.aspx?productid=1&afterversion=1&infotype=1&features=0'
 
 # Version
 $Context.CurrentState.Version = [regex]::Match($Object1.versions.version[0].ds, 'Build (\d+)').Groups[1].Value
