@@ -1,0 +1,42 @@
+Version: 0.3.2
+Installer:
+- Architecture: x64
+  InstallerType: inno
+  Scope: user
+  InstallerUrl: https://github.com/condrdev/condr/releases/download/v0.3.2/condr-0.3.2-windows-x86_64.exe
+- Architecture: x64
+  InstallerType: zip
+  NestedInstallerType: portable
+  ArchiveBinariesDependOnPath: true
+  InstallerUrl: https://github.com/condrdev/condr/releases/download/v0.3.2/condr-headless-0.3.2-windows-x86_64.zip
+Locale:
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/condrdev/condr/releases/tag/v0.3.2
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Condr 0.3.2 lets you drop files onto a Pane, downloads updates for you, and adds one chooser to connect a remote Device.
+    Highlights
+    Drop files onto a Pane
+    Drop files from your file manager or drag rows from Files or Changes onto a terminal Pane to paste their paths at once. On a remote Device, Condr uploads the files into the Workspace first and pastes their paths when the upload finishes. Insert Path into Terminal also works on folders and focuses the Pane.
+    Updates that download themselves
+    On macOS and Windows, Condr downloads updates in the background and opens the disk image or installer when you click Install, asking first on Windows if an Agent on this machine is at work. Under Settings > About, one status row walks you through each step. For headless Servers, condr server upgrade downloads the archive and runs the installer for you.
+    One chooser to connect a remote Device
+    The sidebar +, the Welcome page, Forward Ports and the connect action all open the same dialog to pick an SSH host or paste a pairing link, with Esc taking you back. SSH lists the hosts your SSH config names with their user@hostname:port, filters as you type, marks hosts already added, and lets you type an address as the last row.
+    Also new
+    - Commits, branches and files in Git Graph have right-click menus to copy, filter and show them, Cmd+C (Ctrl+C on Windows and Linux) copies the selected commit's ID, and Git History shares those commit and file menus.
+    - A Workspace's right-click menu has Copy Path, Copy Branch Name, Open in Finder (File Explorer on Windows, File Manager on Linux) and Open in New Window.
+    - The Diff Pane keeps its place when an Agent edits the file it shows.
+    Fixed
+    - install.ps1 run from a PowerShell prompt no longer ignores --yes and --start.
+    - One Esc closes Search, even with text typed in it.
+    - The Tasks Table indents rows under each column heading and centres group headings in their highlight.
+    - A Task's New worktree form shows in full as soon as the Task is saved or its repository's Workspace opens.
+    - A Tab widens before truncating its title, and a Device's heading no longer touches its first Workspace.
+    - On Windows, a Tab dragged out of its window opens where you drop it, as a Workspace or Device does.
+    Update
+    Update the app and every Device's Server to 0.3.2; dropping files onto a remote Device's Pane needs its Server to be 0.3.2. From 0.3.2 on, Condr downloads its own updates on macOS and Windows, so this is the last update to download by hand there.
+    - Desktop: download the installer below.
+    - Headless Server: curl -fsSL https://condr.dev/install.sh | sh, or on Windows irm https://condr.dev/install.ps1 | iex.
+ReleaseTime: 2026-12-10T15:18:17.0000000Z
