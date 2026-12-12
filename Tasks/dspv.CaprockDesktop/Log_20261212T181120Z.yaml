@@ -1,0 +1,54 @@
+Version: 0.229.0
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/dspv/caprock/releases/download/v0.229.0/Caprock_0.229.0_x64-setup.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Added
+    - ci: a pull request that failed on a check outside GitHub Actions —
+      Cloudflare Pages, Vercel, Netlify, any commit status or other app's check
+      run — now says why under its row in the CI panel, with Open log to its
+      build log, and Fix CI hands the agent that check's name, reason and log
+      link (for Cloudflare Pages, how to reach the log with wrangler) instead of
+      a message about flaky checks. The reason and link are what GitHub already
+      returns; Caprock asks those services nothing.
+    Changed
+    - sidebar: runs a script started — codex exec or claude -p runs, one
+      per language from a translation script, say — are one row per project
+      while they run, 7 background runs · caprock-web, with a spinner while any
+      works; a click shows the rows. Each leaves the list as it finishes, and
+      stays in History and search. A finished codex exec run is now ended as
+      soon as its file says so, instead of counting as live for a day.
+    - cost: the Teams line at the foot of Cost now reads Free for up to 5
+      developers and opens the Teams plans
+      (#pricing), since a trial is now a chosen plan, not a no-card one. Links
+      to the Teams page from the README, the docs and the issue chooser go to the
+      plans too.
+    Fixed
+    - perf: the daemon reads far less of its database with the window open.
+      2nd Brain's status is counted again only when 2nd Brain changes, the
+      settings or the day change, or every 30 seconds, instead of on every ask
+      (the sidebar, the 2nd Brain screen and Settings each asked every 4 seconds
+      while a build waited); counting the sessions that used Caprock's tools
+      reads 3.4 MB instead of 310 MB on a 2.9 GB test database; projects' activity
+      is summed at most every 15 seconds while agents work; summaries reuse the
+      session list for 15 seconds; and subscription spend is kept five minutes.
+      caprock doctor no longer says a fix that reads less is in progress.
+    - resources: the Caprock resources panel lists leftover processes and
+      offers Stop instead of saying Looking at them now… forever. On a busy
+      computer the panel threw away every list that took over 30 seconds, so it
+      never showed one; now it shows its own list whatever its age, the count,
+      rows and list come from one check (the status bar's count follows it), and
+      it says when the check is slow, why it failed with Try again, or that
+      nothing is left to stop. Each leftover command, Claude or Codex process and
+      helper is listed with its command, age, memory, the folder and session it
+      came from, a sentence on whether stopping it is safe, and its own Stop,
+      confirmed in the panel. The daemon's scan no longer holds the resource
+      meter while it reads the database.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/dspv/caprock/releases/tag/v0.229.0
+ReleaseTime: 2026-12-12T17:46:05.0000000Z

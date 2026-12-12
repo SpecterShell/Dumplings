@@ -1,0 +1,49 @@
+Version: 0.8.9
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/GXSZone/ClipboardX/releases/download/v0.8.9/clipboardx-windows-x86_64-setup.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    🛠️ 关键体验与稳定性修复
+    - 修复全屏隐藏小胶囊后悬停展开导致快照永久冻结的问题：
+      - 根治启用「失焦缩成悬浮小胶囊 + 全屏自动隐藏 + 悬停展开」时，退出全屏再通过悬停展开面板后 CoreEngine.ui_visible 卡死为 false 导致的连锁故障（切回「全部/文本/图片…」后列表全部显示「暂无匹配记录」却仍显示旧总条数、以及新建账号后列表不刷新）；
+      - 从引擎内核层将纯后台静默写入的懒物化（publish_background_snapshot）与所有 UI 过滤、密码箱增删改查/解锁/超时锁定及用户主动操作（立即发布 publish_snapshot）彻底解耦，并支持过滤查询自动自愈与脏快照冲刷；同时补齐 ensure_window、悬停/点击展开及全屏恢复胶囊全路径的可见态唤醒。
+    - 修复切换「账号」与历史分类 Tab 时搜索框占位符不同步：
+      - 新增 sync_search_placeholder_for_tab 统一同步，从「账号」Tab 切回「全部」「文本」等历史分类时实时恢复历史搜索占位提示，不再滞留「搜索站点、账号名或标签……」。
+    - macOS 原生 8 方向无边框窗体拖拽缩放与回到小胶囊零闪烁原子重绘：
+      - 启用 PlatformCapabilities::macos_cocoa().native_window_resize 并在 cbx-platform-macos 实现非重入的 AppKit NSEventTrackingRunLoopMode 8 方向边角缩放追踪（严格锁定反侧锚边、同步单/双栏最大最小视觉宽高上限、支持 Esc 取消还原并干净交还 LeftMouseUp），彻底解决 macOS 下无法拖拽调整窗体大小的问题；
+      - 消除 macOS 收缩回迷你胶囊时的 1 帧全窗巨型胶囊爆闪：同步交接帧先锁定目标胶囊局部矩形与液态玻璃材质，再通过零动画 CATransaction 同步触发 GPUIView 的 displayLayer:（presentsWithTransaction = YES）与 [CATransaction flush] 实现窗口缩容与 Metal 帧单次原子提交，并同步清理单双栏缩扩同类闪烁路径。
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    🛠️ Critical Stability & macOS Windowing Fixes
+    - Fixed Snapshot Freeze After Fullscreen Auto-Hide + Hover Capsule Expand:
+      - Resolved a state freeze when combining floating-capsule docking, fullscreen auto-hide, and hover-to-expand: leaving fullscreen and hover-expanding the capsule previously left CoreEngine.ui_visible stuck at false, silently dropping subsequent tab-switch filter queries (showing empty lists while retaining the old total item count) and newly created vault entries;
+      - Decoupled passive background deferral (publish_background_snapshot) from interactive UI filters, vault mutations/timeout-locks, and user edits (publish_snapshot), added automatic ui_visible self-healing + dirty-snapshot flushing on filter queries, and fixed wakeup ordering across ensure_window, restore_full_panel, and restore_capsule_from_fullscreen.
+    - Synced Search Input Placeholder Across Tabs:
+      - Automatically switches the top search-box placeholder between vault and clipboard history modes whenever active_tab changes, preventing the vault placeholder from remaining stuck on non-account tabs.
+    - macOS 8-Edge Borderless Window Resizing & Flicker-Free Capsule Collapse:
+      - Enabled native_window_resize on macOS and implemented non-reentrant AppKit NSEventTrackingRunLoopMode 8-edge interactive resizing with Cocoa +Y-up anchor preservation, stage-aware min/max visual bounds clamping, Esc cancel-restore, and clean LeftMouseUp forwarding;
+      - Eliminated the 1-frame full-window stretched-capsule flash when collapsing back to the floating mini-capsule by locking the pre-shrink handoff frame to the target capsule rect and committing macOS window size transitions inside zero-animation CATransaction blocks with synchronous presentsWithTransaction layer redraws.
+    Full Changelog: https://github.com/GXSZone/ClipboardX/compare/v0.8.8-beta.4...v0.8.9
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/GXSZone/ClipboardX/releases/tag/v0.8.9
+ReleaseTime: 2026-12-12T18:01:19.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-12T18:06:10.1721358+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-12T18:06:10.1721358+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
