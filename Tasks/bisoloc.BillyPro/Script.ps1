@@ -18,12 +18,6 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
 if ($Update.NeedsMetadata) {
-  # BillyPro.exe loads bass.dll and libFLAC.dll from its own directory, so only the executable is exposed as a command.
-  $Context.InstallerFiles[$Update.CandidateState.Installer[0].InstallerUrl] = $ArchiveFile = Get-TempFile -Uri $Update.CandidateState.Installer[0].InstallerUrl
-  $Archive = [System.IO.Compression.ZipFile]::OpenRead($ArchiveFile)
-  $Update.CandidateState.Installer[0]['NestedInstallerFiles'] = @($Archive.Entries | Where-Object { $_.FullName -ieq 'BillyPro.exe' } | ForEach-Object { [ordered]@{ RelativeFilePath = $_.FullName; PortableCommandAlias = 'BillyPro' } })
-  $Archive.Dispose()
-
   try {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()

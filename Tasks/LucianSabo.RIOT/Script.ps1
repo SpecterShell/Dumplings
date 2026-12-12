@@ -19,13 +19,13 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
 if ($Update.NeedsMetadata) {
-  # ReleaseNotesUrl (en-US)
-  $Update.CandidateState.Locale += [ordered]@{
-    Locale = 'en-US'
-    Key    = 'ReleaseNotesUrl'
-    Value  = "https://riot-optimizer.com/changelog/$($Update.CandidateState.Version)/"
-  }
   try {
+    # ReleaseNotesUrl (en-US)
+    $Update.CandidateState.Locale += [ordered]@{
+      Locale = 'en-US'
+      Key    = 'ReleaseNotesUrl'
+      Value  = "https://riot-optimizer.com/changelog/$($Update.CandidateState.Version)/"
+    }
     $Object3 = Invoke-WebRequest -Uri "https://riot-optimizer.com/changelog/$($Update.CandidateState.Version)/" | ConvertFrom-Html
 
     # ReleaseTime

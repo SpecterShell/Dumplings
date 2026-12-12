@@ -17,15 +17,6 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
 if ($Update.NeedsMetadata) {
-  # The archive holds dependabot.exe at its root, so the nested path never carries the version.
-  $Context.InstallerFiles[$Update.CandidateState.Installer[0].InstallerUrl] = $ArchiveFile = Get-TempFile -Uri $Update.CandidateState.Installer[0].InstallerUrl
-  $Archive = [System.IO.Compression.ZipFile]::OpenRead($ArchiveFile)
-  $Update.CandidateState.Installer[0]['NestedInstallerFiles'] = @([ordered]@{
-    RelativeFilePath     = @($Archive.Entries | Where-Object { $_.FullName -match '\.exe$' })[0].FullName
-    PortableCommandAlias = 'dependabot'
-  })
-  $Archive.Dispose()
-
   try {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()

@@ -17,12 +17,6 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
 if ($Update.NeedsMetadata) {
-  # The archive holds openkanban.exe beside its LICENSE and README; select the executable inside the zip.
-  $Context.InstallerFiles[$Update.CandidateState.Installer[0].InstallerUrl] = $ArchiveFile = Get-TempFile -Uri $Update.CandidateState.Installer[0].InstallerUrl
-  $Archive = [System.IO.Compression.ZipFile]::OpenRead($ArchiveFile)
-  $Update.CandidateState.Installer[0]['NestedInstallerFiles'] = @($Archive.Entries | Where-Object { $_.FullName -ieq 'openkanban.exe' } | ForEach-Object { [ordered]@{ RelativeFilePath = $_.FullName; PortableCommandAlias = 'openkanban' } })
-  $Archive.Dispose()
-
   try {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
