@@ -1,0 +1,173 @@
+Version: 2.1.0
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/Emanuele-web04/synara/releases/download/v2.1.0/Synara-2.1.0-x64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    2.1.0 — 2026-12-12
+    Mates report back as they work, Hubs bring decisions into one view, and a single terminal command pairs a phone with a headless server. This release includes 97 merged pull requests since 2.0.0.
+    Mates (Beta)
+    - Stay in the conversation while Mates work. A Mate can send short updates before starting a task, asking a teammate or setting a watch. When its task ends, look in the same chat for the branch, pull request and checks it ran. #2541
+    - Pick an engine once. Choose a provider and model from an idle Mate chat. The choice carries over to future sessions and scheduled check-ins. If saving fails, the chat tells you. #2541
+    - Follow a handoff in either chat. The receiving Mate gets a message with the brief and runs its own tasks. The sender shows who took the work and summarizes the outcome without repeating the other conversation. #2541
+    - Review a pull request in chat. A finished task can ask whether to merge its PR. Choose Yes, merge to approve that exact revision or Not now to dismiss the request. GitHub restrictions and any enabled merge proof still apply. #2541
+    - Watch for changes and share project notes. Mates can watch PR checks, a branch tip or a URL and wake when the result changes. They can capture project facts from new messages and share notes across the team. #2541
+    - Know which Mate needs you. Notifications identify the sender. A late result from a superseded turn stays quiet, and stopping work no longer produces a success recap. Working mascots glance around while keeping their heads still. #2529 #2540 #2584 #2629 #2637 #2642
+    Hubs and remote work
+    - Start a Hub in one step. Retry an interrupted setup and open the coordinator chat directly. Activity brings decisions, workers and tasks together. Context keeps the Library, memory and linked repositories in one place. #2640
+    - Switch Hubs without losing your place. Late responses no longer replace the current Hub or a newer document revision. Search the Library one page at a time. Restoring a Hub leaves chats you had already archived alone. #2640
+    - Pair a phone with a headless host. Run synara remote code on a linked server to get a single-use code and a terminal QR code. The CLI waits for the device and prints approval instructions when needed. Headless Linux is in early access. #2574
+    - Manage connectors from a paired device. On a compatible iPhone or iPad, add a remote connector by URL or from the catalog, reconnect it or remove it. This requires a loopback sign-in redirect. Servers without sign-in connect immediately without desktop confirmation. Stdio and proposals stay on the computer. #2542 #2606
+    - Reconnect after a network interruption. The host frees connection slots held by phones that stopped responding. Stream renewal keeps the old stream until a replacement is ready, and an abnormal disconnect can trigger a fresh connection. #2572 #2609 #2628
+    - Type an SSH destination directly. Add Host accepts user@host and user@IPv4 alongside existing OpenSSH aliases. You can connect without creating an alias first. #2618
+    Chat and workspace
+    - Steer without splitting the conversation. Messages sent during a response stay with the live turn. Queued and steering messages appear once, including when a split pane changes width. Older saved conversations keep their original grouping. #2487 #2571 #2575 #2626 #2636
+    - Fix a failed prompt in place. If a turn fails before producing output, edit and resend its original request. A completed conversation can also move to another provider while its old session restarts. #2492 #2627 #2635 #2616
+    - See what a script actually called. Code Mode shows the MCP tools invoked inside an execute step and updates them as work progresses. File chips ignore multiline tool output, and links containing several file URLs open the first target. #2548 #2575 #2561 #2587
+    - Bring a terminal beside the chat. Press ⌘⌥J on macOS or Ctrl+Alt+J on Windows and Linux to open the right terminal or hide it again. Bind rightDock.toggle to reopen the last pane. Closing the final tab collapses the dock. #2456 #2313
+    - Toggle the sidebar with ⌘S or Ctrl+S. The editor still saves while its controls have focus. Windows and Linux terminals keep Ctrl+S for the shell. The model picker also closes reliably on Escape, navigation and outside clicks. #2480 #2556 #2630
+    - More room around the conversation. Move the floating browser into the bottom corner beside the composer when space allows. The scrollbar appears on hover or scroll. Updated sidebar contrast and spacing separate work summaries from answers, and chat stays mounted as split view loads. #2458 #2579 #2583 #2638 #2568
+    - Copy designs and refresh browser permissions. Copy as PNG keeps the clipboard action tied to your click or shortcut. Refreshing browser sources clears stale consent so an earlier choice cannot carry into a different session. #2538 #1830
+    Providers and Git
+    - Sign in to Antigravity and track usage. Start Google sign-in from Synara. Account checks and agent launches use the same home. Analytics reads per-request token and model data from local conversations, including outside sessions in This Mac. #2441 #2552 #2328
+    - Restore Codex writing tools. Titles, commit messages and other generated text work with the stricter configuration checks in Codex CLI 0.177.1. Agents can also rename their own chat. #2605
+    - Recover a missing Claude transcript. Synara checks for a missing local conversation before sending the next turn. Eligible Claude chats and writing helpers now identify Synara as their client while keeping the selected model, effort and approvals. #2547 #2644
+    - Retry a failed start and stop busy agents. A failed provider start no longer permanently blocks the thread. OpenCode sends the main stop request alongside subagent requests on shared servers. Pi waits for its model list before deciding a model is unavailable. #2475 #2476 #2565 #2631 #2534
+    - More predictable Git operations. Pull avoids racing a separate upstream fetch. A failed Git check reports the error, and Synara recognizes a plain folder even when Git prints messages in another language. #2566 #2608 #2632
+    Startup, performance and desktop
+    - Less repeated work in long chats. Synara reuses completed transcript rows while the live response grows, limits retained detail and reuses unchanged workspace snapshots. Repairs and relevant session changes invalidate cached data. #2495 #2493 #2496 #2569 #2570
+    - Release memory between bursts of work. The desktop backend can return unused heap memory after activity settles. Smaller caches and less frequent idle polling reduce background work while keeping stall detection active. #2447 #2448 #2473 #2624
+    - Start safely after an update. On supported Macs, Synara can clone the database before migration and compress the backup later. If cloning is unsafe it uses the usual snapshot. Low disk space gets a clear explanation, and interrupted replay resumes where it stopped. #2554 #2555 #2549 #2610
+    - Quit with a clear picture of active work. Quit immediately when the local backend reports no active work. If new work starts before you confirm, the list refreshes. Background tasks are listed separately. Closing a Mac window keeps work running. #2321 #2472 #2623
+    - Desktop details across platforms. macOS fullscreen gives the sidebar controls their space back. Voice recording follows the latest microphone choice. Hyprland window controls work through the compositor, and Linux terminals do less work during launch and resize. #2576 #2613 #2519 #2578
+    - More reliable tool and session setup. Computer Paste uses a schema compatible with stricter tool validators. Provider launches filter environment keys consistently across letter cases, and ACP session replay uses one clock to decide when loading has settled. #2537 #2612 #2625
+    Engineering and documentation
+    - Browser tests and end-to-end coverage #2643 #2639 #2633 #2619 #2611 #2573 #2567 #2329 #2482 #2539
+    - Server test isolation and migration coverage #2607 #2585 #2564 #2562 #2551
+    - CI, artifact handoff and native packaging #2580 #2553 #2550 #2543
+    - Provider settings, inactivity limits and shared checkouts #2544 #2446
+    Migration and backup tests passed locally (214 tests). The Windows installer for this version is unsigned.
+    All pull requests and contributors
+    What's Changed
+    - fix(canvas): keep Copy as PNG within the user gesture by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2538
+    - Make mate notifications come from the mate by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2529
+    - feat(connectors): let a paired phone add, reconnect and remove connectors by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2542
+    - ci: faster CI and releases, less CI infrastructure by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2543
+    - ci(release): shorten the Intel packaging leg by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2550
+    - test(server): drop the ACP tests that exercise only the official SDK by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2551
+    - fix(release): confirm an awaited artifact before downloading it by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2553
+    - test(web): import SettingsPanelPrimitives statically in presentation test by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2539
+    - Document provider updates, Git writing models, and shared Hub checkouts by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2446
+    - Keep a mate's late done notification honest by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2540
+    - docs(providers): document the turn inactivity host override by @santhiprakash in https://github.com/Emanuele-web04/synara/pull/2544
+    - fix(computer-tools): remove bare oneOf from computer_paste inputSchema by @goldtetsola in https://github.com/Emanuele-web04/synara/pull/2537
+    - Recover missing Claude transcripts before dispatching resumed turns by @latentharbor in https://github.com/Emanuele-web04/synara/pull/2547
+    - fix(desktop): route window controls through Hyprland by @DennisJGH in https://github.com/Emanuele-web04/synara/pull/2519
+    - test(e2e): add one-command product end-to-end suite by @kartikkabadi in https://github.com/Emanuele-web04/synara/pull/2482
+    - perf(web): gate ChatView secondary derivations and bound retained detail by @kartikkabadi in https://github.com/Emanuele-web04/synara/pull/2493
+    - fix(antigravity): sign in with agy login so the Google link opens whole by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2552
+    - fix(pi): wait for canonical model availability by @goldtetsola in https://github.com/Emanuele-web04/synara/pull/2534
+    - feat(desktop): explain a start blocked by too little disk space for the backup by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2555
+    - fix(web): dismiss the model picker on every path by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2556
+    - perf(server): return idle V8 heap to the OS on the desktop backend (ADEMark A5/A7/A10/A12) by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2473
+    - perf: reduce idle monitor and polling wakeups while retaining stall detection by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2448
+    - Antigravity: one-click sign-in, real usage in Analytics, no sign-in window loop by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2441
+    - perf: reclaim SQLite, read-model, idle CLI, and renderer cache memory by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2447
+    - Fix races and stuck states in implicit state machines; make WsTransport and EventRouter state explicit by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2472
+    - fix(desktop): start request deadlines once the backend is ready by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2549
+    - perf(persistence): snapshot the database with a clone before migrating on macOS by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2554
+    - feat(mates): mates that text while working, report finished tasks and keep their engine by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2541
+    - fix(web): name MCP calls inside Code Mode execute rows by @mohamadkhani in https://github.com/Emanuele-web04/synara/pull/2548
+    - perf(web): derive only the live tail of the transcript by @kartikkabadi in https://github.com/Emanuele-web04/synara/pull/2495
+    - feat(web): add keyboard commands for the right dock and its terminal by @ykakade in https://github.com/Emanuele-web04/synara/pull/2456
+    - fix(orchestration): allow edit-and-resend after a turn fails before output by @Drswith in https://github.com/Emanuele-web04/synara/pull/2492
+    - fix(web): stop file chips resolving to multi-line tool output by @santhiprakash in https://github.com/Emanuele-web04/synara/pull/2561
+    - test(server): make the remote billing poll test independent of disk latency by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2562
+    - test(server): warm Windows PowerShell before the ACP retirement test by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2564
+    - perf(server): memoize the shell snapshot by a projection revision by @kartikkabadi in https://github.com/Emanuele-web04/synara/pull/2496
+    - fix(server): recoverable provider supervision - a failed start no longer quarantines the thread by @kartikkabadi in https://github.com/Emanuele-web04/synara/pull/2475
+    - test(web): prove a provider health warning clears when the provider recovers by @kartikkabadi in https://github.com/Emanuele-web04/synara/pull/2329
+    - Resolve an Antigravity account's home consistently in the probe and the agent by @kartikkabadi in https://github.com/Emanuele-web04/synara/pull/2328
+    - test(web): stop question-form tests racing the 200ms auto-advance by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2567
+    - fix(web): keep the open chat mounted while a split view loads by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2568
+    - Revert "perf(server): memoize the shell snapshot by a projection revision" (#2496) by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2569
+    - test(web): give the handoff turn-start waits the same budget as their siblings by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2573
+    - fix(server): tighten OpenCode stop proof, URL matching and abort deadlines by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2565
+    - fix(git): don't race git pull with a separate upstream fetch by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2566
+    - Collapse the right sidebar when closing the last tab by @kartikkabadi in https://github.com/Emanuele-web04/synara/pull/2313
+    - fix(web): dismiss the model picker on every path and give Mod+S to the sidebar by @kartikkabadi in https://github.com/Emanuele-web04/synara/pull/2480
+    - fix(browser): clear stale consent on browser source refresh by @kartikkabadi in https://github.com/Emanuele-web04/synara/pull/1830
+    - fix(server): bound provider command preludes and recover interrupted sends by @kartikkabadi in https://github.com/Emanuele-web04/synara/pull/2476
+    - fix(web): make steer and queued sends render once by @kartikkabadi in https://github.com/Emanuele-web04/synara/pull/2487
+    - fix: keep steering messages in the live turn by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2571
+    - fix(server): free remote slots held by phones that stopped answering by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2572
+    - feat(desktop): make quitting fast and ask only while chats run by @kartikkabadi in https://github.com/Emanuele-web04/synara/pull/2321
+    - Let the floating browser move beside the composer by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2458
+    - feat(cli): pair a phone with a headless host using synara remote code by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2574
+    - fix(web): keep the steer guard through the interrupt and refresh nested Code Mode calls by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2575
+    - Fix macOS fullscreen title-bar spacing and sidebar controls by @kartikkabadi in https://github.com/Emanuele-web04/synara/pull/2576
+    - feat(web): auto-hide the chat transcript scrollbar by @horizzon3507 in https://github.com/Emanuele-web04/synara/pull/2579
+    - perf(server): reland the shell snapshot memo with a cheap key and repair-safe invalidation by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2570
+    - fix(web): stop the dock reorder test racing React and keep the transcript inset on the rail's curve by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2583
+    - fix(mates): keep a stopped mate quiet instead of recapping its task as finished by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2584
+    - perf(terminal): reduce Linux terminal spawn and render overhead by @horizzon3507 in https://github.com/Emanuele-web04/synara/pull/2578
+    - test(server): give each AutomationService test its own database and settings by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2585
+    - docs(changelog): note that paired phones can add connectors without a confirmation by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2606
+    - fix(web): resolve the first file URI in a packed file link by @santhiprakash in https://github.com/Emanuele-web04/synara/pull/2587
+    - ci: speed up browser tests, change detection and desktop releases by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2580
+    - test(server): read watch-gate columns by name in the 154 migration test by @kartikkabadi in https://github.com/Emanuele-web04/synara/pull/2607
+    - fix(server): renew a remote stream only when a replacement exists by @kartikkabadi in https://github.com/Emanuele-web04/synara/pull/2609
+    - test(e2e): find project folder inputs by label, not the textbox role by @kartikkabadi in https://github.com/Emanuele-web04/synara/pull/2611
+    - fix(server): strip provider child environment keys case-insensitively by @kartikkabadi in https://github.com/Emanuele-web04/synara/pull/2612
+    - fix(desktop): stop the voice discovery process tree and follow the newest microphone by @kartikkabadi in https://github.com/Emanuele-web04/synara/pull/2613
+    - fix(handoff): export a settled conversation while its provider session restarts by @kartikkabadi in https://github.com/Emanuele-web04/synara/pull/2616
+    - fix(ssh): accept user@host in Add Host by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2618
+    - fix(server): resume an interrupted projection replay instead of fast-forwarding past it by @kartikkabadi in https://github.com/Emanuele-web04/synara/pull/2610
+    - fix(server): report a failed git probe instead of calling it "not a repository" by @kartikkabadi in https://github.com/Emanuele-web04/synara/pull/2608
+    - fix(server): restore Codex text generation on Codex CLI 0.177 and let agents rename their own chat by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2605
+    - test(web): warm the dock drawer before the activation picker wait by @kartikkabadi in https://github.com/Emanuele-web04/synara/pull/2619
+    - fix: prevent stale callbacks and state from crossing Synara sessions and views by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2623
+    - [codex] Consolidate thread persistence, provider sessions and composer logic by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2624
+    - fix(server): time the ACP load-replay gate on one clock and make its tests deterministic by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2625
+    - fix(web): keep a steered turn on one side of the transcript's settled prefix by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2626
+    - fix(web): keep the failed turn's request link so its prompt can be edited and resent by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2627
+    - perf(mates): read a settled turn's Stop marker once instead of every sweep by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2629
+    - fix(web): keep Mod+S saving the file while focus is on the editor pane's buttons by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2630
+    - fix(server): send OpenCode root abort alongside subagent aborts on Stop by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2631
+    - fix(server): classify a plain folder under any git locale and share the check by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2632
+    - test(web): wait on explicit events in the handoff and project picker tests by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2633
+    - fix(server): read a remote close without a status code as idle again by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2628
+    - fix(web): let a shell update deliver a failed turn's request link by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2635
+    - fix(web): treat a steer saved before startsNewTurn existed as part of its turn by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2636
+    - fix(mates): look again for a Stop when a remembered turn was reopened by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2637
+    - test(web): clean up the handoff tests even when their barrier never opens by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2639
+    - fix(web): give the thread sidebar the frame's tone instead of the chat surface by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2638
+    - Fix Hub navigation, recovery and shared context by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2640
+    - [codex] Keep working Mates still and animate only their eyes by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2642
+    - test(web): check the glass cutout on every frame of a panel close by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2643
+    - fix(server): identify Synara to Claude Code in chats and text generation by @Emanuele-web04 in https://github.com/Emanuele-web04/synara/pull/2644
+    New Contributors
+    - @ykakade made their first contribution in https://github.com/Emanuele-web04/synara/pull/2456
+    - @Drswith made their first contribution in https://github.com/Emanuele-web04/synara/pull/2492
+    Full Changelog: https://github.com/Emanuele-web04/synara/compare/v2.0.0...v2.1.0
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Emanuele-web04/synara/releases/tag/v2.1.0
+ReleaseTime: 2026-12-12T20:42:25.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-12T21:06:04.9194471+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-12T21:06:04.9194471+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

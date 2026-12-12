@@ -1,0 +1,137 @@
+StateFormat: 2
+State:
+  Version: 0.2.11
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/s1dashu/quiet-md/releases/download/v0.2.11/quiet-md-0.2.11-windows-x64-setup.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      - 画板：
+        - macOS 26 / 27 上打开画板、指针停在图形上时不再闪退（#688，感谢 @lchung0 在 #696 找到原因）；界面里偶发的异常只丢掉那一下，不再让整个应用退出；
+        - 画板快捷键在 Windows 上全部可用：Ctrl+方向键连流程图、Ctrl+Shift+方向键对齐、Alt+方向键在节点间走；Mac 上 ⌘[ ⌘] 调层级也不再被「前进 / 后退」抢走。
+      - 提醒：Windows 和 Linux 上提醒到点会弹系统通知；所有窗口都关了，提醒也照常弹。
+      - 拼写检查：默认关闭，页面上不再满是红色波浪线；要用的话在 设置 › 编辑 › 拼写和语法 里打开（手机和网页版同一个设置）。
+      - 文档属性：默认隐藏：在 设置 › 外观 › 文档属性 打开后，标题下才显示属性，属性一直保存在文件里。开着时，悬停标题可以「添加属性」或「移除属性」。已经在用属性的，升级后打开这个设置就能看回来。
+      - 更新：点「重启以更新」后新版本秒开：Windows 从约 2.7 秒降到 0.3 秒，Mac 从约 1.1 秒降到 0.3 秒；升级后不再重新读一遍所有文档。
+      - 粘贴：
+        - 从终端复制的 Codex、Claude Code 回答，粘进来是整齐的 Markdown：列表、代码、表格还原，不再每行一段、夹着空行；
+        - Notion 网页里带行内代码的句子不再被拆成三段；Kimi 等把表头单独画成一张表的，粘进来合成一张；
+        - 复制到飞书的表格是表格本身（带图片、列表），不再变成电子表格；图片的题注跟着过去。
+      - 置顶：文件夹也能置顶：右键或「…」菜单里「添加到“置顶”」，手机上长按或滑动；改名、移动后照样在。
+      - @ 和搜索：@ 菜单改成紧凑的一行一条，灰色图标，右侧是所在文件夹路径（工作 › … › 项目）；搜索结果显示标签和文件夹路径。
+      - 排序：
+        - 按名称排序和访达一致：简体中文按拼音、繁体中文按笔画，符号和 emoji 在前，数字在字母前；侧栏、文件夹页、瀑布流和 quiet ls 都一样；
+        - 从 0.2.9 及更早版本升级上来的文档库，「文件夹优先」不再被误当成关着，文件夹重新排在文档前面；
+        - 文件夹页切换升序 / 降序时整列翻转，顺序变化一眼看得出。
+      - 侧栏：
+        - 点文件夹名字会打开它的页面，同时展开或收起，和以前一样（#623）；
+        - 顶部的排序按钮收回，排序在文件夹页「显示」里改；
+        - 同步过的顶层文件夹不再挂锁，同步完成时什么都不显示，悬停时「…」旁边有个云朵。
+      - 代码块：
+        - 菜单里可以关掉「显示行号」，每个代码块各自记住；
+        - 没起名的代码块直接显示语言名（如 Python），不再一律叫「代码块」。
+      - 编辑设置：设置 › 编辑 新增代码块自动换行、代码缩进（4 空格、2 空格或 Tab）、Markdown 快捷输入开关、自动配对括号和引号等。
+      - 文字颜色：记住最近用过的颜色；颜色面板底部有「我的配色」，最多存 8 组文字色加高亮，⌃⌥1…8 一键套用（Windows 和 Linux 上是 Alt+Shift+1…8）。
+      - 图片和分栏：
+        - 图片工具栏的长路径换成两个图标：「复制图片路径」和「在访达中显示」；
+        - 双击分栏中间的分隔线，各栏均分宽度。
+      - 标签页和菜单：
+        - 同一个页面只开一个标签页，再打开时跳到已有的那个；标签多了先一起变窄再滚动，不会盖住窗口按钮；
+        - 文档「…」菜单按页面设置、视图、导出等分组。
+      - 滚动：鼠标滚轮每一格平滑滑过去，不再一跳一跳；触控板不变。
+      - 云同步：
+        - 自己部署的同步服务：更新后不会再显示「连接断开」；连接链接的说明更好懂；连不上时提示可以试网络代理或 TUN 模式；
+        - 「未完成的上传」在删除文件夹后几分钟内清掉；空间被它占满时会自动释放。
+      - 崩溃报告：应用因错误退出后，下次启动会把出错的位置发给我们，以便尽快修复：不含文档标题和内容，不弹窗；可在 设置 › 网络与隐私 › 发送崩溃报告 里关闭。
+      - 其他：
+        - 表格：点一下单元格就有填充柄，单个单元格也能拖；加粗等带样式的数字也按序列填（#707、#705）；
+        - 强制退出或重启后，标签页回到最后打开的页面，不再回到设置或更早的页面（#692）；
+        - 行内公式和前后文字对齐在同一条基线上，不再偏高（#703）；
+        - Android：系统「文件」应用和其他应用的文件选择器里能直接看到、打开和编辑 Quiet 的笔记；
+        - 手机：长按或双击中文、日文时选中整个词，不再只选一个字；列表、查找框、图片和菜单按手机屏幕重新排版；
+        - 网页版：手机浏览器里用手机版布局；首次打开少下载 1.1 MB，并显示加载进度；
+        - 数据表：正文里引用的独立数据表改名或移动后照样找得到（感谢 @Heyflyingpig，#682）；深色模式下的选项标签看得清了；倒计时的白色数字在浅色模式下也看得清；
+        - Windows：「在文件资源管理器中显示」对所有路径都有效；不能再把整个盘符（如 D:\ 或 SUBST 盘）加成顶层文件夹（感谢 @tsgof，#627）；开发者在 Windows 上也能用 devtools 回放指针操作、截取画面（感谢 @tsgof，#628）；
+        - quiet sync mirror 能直接用已安装的 GitHub CLI 选仓库、管凭据，不用先在网页上建仓库、复制 token（感谢 @jsongo，#716）。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      - Whiteboards:
+        - Opening a whiteboard with the pointer over a shape no longer quits Quiet on macOS 26 and 27 (#688; thanks @lchung0 for finding the cause in #696); a rare error in the interface now drops only that one event instead of quitting the app.
+        - Whiteboard shortcuts all work on Windows: Ctrl+arrows to grow a flowchart, Ctrl+Shift+arrows to align, Alt+arrows to step between nodes; on the Mac, ⌘[ and ⌘] reorder layers instead of going back and forward.
+      - Reminders: reminders now show as system notifications on Windows and Linux, and even with every window closed.
+      - Spell check: off by default, so pages are no longer covered in red squiggles; turn it on in Settings › Editing › Spelling and grammar (shared with the phone apps and the web).
+      - Document properties: hidden by default: turn them on in Settings › Appearance › Document properties to see them under the title; they stay in the file either way. With it on, hover the title to add or remove a note's properties. If you already use properties, turn the setting on after updating to see them again.
+      - Updates: after Restart to update, the new version opens almost at once: on Windows from about 2.7 s to 0.3 s, on the Mac from about 1.1 s to 0.3 s, and it no longer reads every document again.
+      - Pasting:
+        - Codex and Claude Code answers copied from a terminal paste as tidy Markdown: lists, code and tables come back, instead of a paragraph per line with blank ones between.
+        - Notion sentences with inline code are no longer split into three paragraphs; a table whose header was drawn as a separate table (as Kimi does) pastes as one.
+        - Tables copied to Feishu arrive as tables, with their pictures and lists, instead of spreadsheets; a picture's caption goes along too.
+      - Pins: pin folders too: Add to Pinned in a folder's right-click or "…" menu, or with a long press or swipe on a phone; the pin stays through renames and moves.
+      - @ and search: the @ menu is a compact list with grey icons and each result's folder path (Work › … › Project) at the right; search results show tags and the folder path.
+      - Sorting:
+        - Sorting by name matches the Finder: Chinese by pinyin (in Simplified Chinese), Traditional Chinese by stroke, symbols and emoji first, numbers before letters, in the sidebar, folder pages, masonry views and quiet ls.
+        - Libraries updated from 0.2.9 or earlier no longer have Folders first mistakenly read as off, so folders are listed above documents again.
+        - Switching a folder page between ascending and descending flips the whole order, so the change always shows.
+      - Sidebar:
+        - Clicking a folder's name opens its page and unfolds or folds it, as before (#623).
+        - The sort button at the top is gone again; set the sort in a folder page's View menu.
+        - Synced top-level folders no longer show a lock: nothing when up to date, a cloud beside "…" on hover.
+      - Code blocks:
+        - Turn off Show line numbers in a block's menu; each block remembers its own.
+        - An unnamed block shows its language (such as Python) instead of just "Code block".
+      - Editing settings: Settings › Editing adds code block wrapping, code indent (4 spaces, 2 or a tab), Markdown shortcuts on or off, auto-closing brackets and quotes, and more.
+      - Text colours: recent colours are remembered; My colours at the foot of the colour panel keeps up to 8 text and highlight pairs, applied with ⌃⌥1…8 (Alt+Shift+1…8 on Windows and Linux).
+      - Pictures, columns:
+        - The picture toolbar's long path becomes two icons: Copy picture path and Show in Finder.
+        - Double-click the divider between columns to make them equal width.
+      - Tabs and menus:
+        - A page opens in one tab only: opening it again brings that tab forward; many tabs shrink together and then scroll, never covering the window buttons.
+        - The document "…" menu is grouped into Page setup, View, Export and so on.
+      - Scrolling: each notch of a mouse wheel glides instead of jumping; trackpads are unchanged.
+      - Cloud sync:
+        - Your own sync server no longer shows Disconnected after an update; the connection link is explained more clearly, and when it can't be reached Quiet suggests trying a proxy or TUN mode.
+        - Unfinished uploads are cleared within minutes of deleting a folder, and free themselves when they fill your space.
+      - Crash reports: when Quiet quits on an error, the next launch sends us where it happened so we can fix it, with no document titles or contents and no dialog; turn it off in Settings › Network and privacy › Send crash reports.
+      - Also:
+        - Tables: a click in a cell is enough for the fill handle, so a single cell can be dragged; bold or otherwise styled numbers fill as a series too (#707, #705).
+        - After a forced quit or restart, a tab comes back on the page it last showed, not Settings or an earlier page (#692).
+        - Inline formulas sit on the same baseline as the words around them instead of a little above (#703).
+        - Android: Quiet's notes show in the system Files app and every app's file picker, to open and edit there.
+        - Phones: a long press or double tap on Chinese or Japanese selects the whole word, not one character; lists, the find box, pictures and menus are laid out for a phone screen.
+        - Web: phone browsers get the phone layout; a first visit downloads 1.1 MB less and shows its progress.
+        - Data tables: a standalone table referenced in a document is still found after it is renamed or moved (thanks @Heyflyingpig, #682); option tags read in dark mode; countdown figures read in light mode.
+        - Windows: Show in File Explorer works for every path; a whole drive (such as D:\ or a SUBST drive) can no longer be added as a top-level folder (thanks @tsgof, #627); developers can replay pointer input and capture frames with devtools on Windows (thanks @tsgof, #628).
+        - quiet sync mirror picks the repository and keeps the credential through an installed GitHub CLI, with no repository to create on the web or token to copy first (thanks @jsongo, #716).
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/s1dashu/quiet-md/releases/tag/v0.2.11
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/s1dashu/quiet-md/releases/tag/v0.2.11
+  ReleaseTime: 2026-12-12T20:43:09.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: s1dashu.QuietMd
+    PackageVersion: 0.2.11
+    SourceVersion: 0.2.11
+    PackageLocale: zh-CN
+    Repository:
+      UpstreamOwner: microsoft
+      UpstreamName: winget-pkgs
+      UpstreamBranch: master
+      OriginOwner: spectershell
+      OriginName: winget-pkgs
+      OriginBranch: master
+      RootPath: manifests
+  Lookup:
+    Repository: s1dashu/quiet-md
+    Tag: v0.2.11
+    ReleaseId: "479820419"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []

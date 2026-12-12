@@ -1,0 +1,92 @@
+Version: 0.1.67
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.1.67/Kettu-0.1.67-x64-setup.exe
+- Architecture: arm64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.1.67/Kettu-0.1.67-arm64-setup.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Desktop, Web, and Daemon release introducing customizable theme packages with a tweak editor and Marketplace publishing, a unified Home overview and non-blocking Agent Inbox, a structured in-app release notes dialog, broad performance improvements across sessions and startup, and extensive fixes across agents, remote hosts, and sync.
+    What changed
+    Highlight
+    Theme packages, Marketplace themes, and a unified Home Inbox
+    Install, tweak, and publish complete theme packages from the Marketplace while tracking every running agent and inbox update in one unified Home workbench.
+    New
+    - Appearance Theme packages & Marketplace themes: Install, validate, sync, and publish format 2 theme packages with non-color/component tokens, a live tweak editor and package exporter, and strict isolation of trust surfaces (#5371, #5373, #5374, #5375, #5376, #5377, #5378).
+    - Agents Unified Home & Agent Inbox: Combine Overview and Inbox into one Home workbench backed by a non-blocking agent inbox host so running work and updates stay clear without interrupting active turns (#5400, #5401).
+    - Updates Structured release notes & streamlined updates: Rework the in-app release notes dialog with structured bilingual sections and simplify the cross-computer update card (#5416, #5418).
+    - Settings Cross-project memory overview & provider controls: Browse all projects and search across memories from Settings, toggle provider models in bulk, import providers via kettu://provider/import deep links, and manage Harnesses in their own settings section (#5392, #5200, #5223, #5398, #5366, thanks @matrixc7, @novcky, @Sagecheni).
+    - Agents Persistent Completed list & Bot improvements: Keep the Completed activity section persistent with bulk archive, display running Bot work in the project sidebar, add open_bot_chat for sibling Bot conversations, make Pi permission modes opt-in, and discover Hermes models from config.yaml (#5254, #5394, #5241, #5324, #5290, #5061, #5219, thanks @mjnhmd, @OceanLcJ, @1307super, @TerrySiu98, @boitar, @why680).
+    - Remote SSH local-relay fallback & multi-host island snapshot: Fall back to a local relay during SSH daemon install with daemon proxy CLI support, coalesce remote provider change events, and export a sanitized read-only multi-host snapshot to state/island-snapshot.json (#5158, #5159, #5393, #5329, thanks @capton586, @AlnairZ, @TinyTigerPan).
+    - Settings Readable Mermaid scrolling, usage API & calmer session chrome: Enforce a readable minimum scale with horizontal scroll on wide Mermaid/SVG diagrams, restore dual-window plan ring sync, expose read-only usage.limits.list for plugins, streamline the composer tray and session top bar, and support unlimited device quotas (maxDevices = null) (#5365, #5246, #5315, #5318, #5402, #5339, #5353, thanks @deepfry666, @matrixc7, @TinyTigerPan, @v1rtuous3zzZ).
+    Improved
+    - Agents Faster startup, session switching, and lower background overhead: Lazy-load archived session summaries, externalize prompt prefix snapshots, derive Home badges from an O(1) session index, contain settled message chunks, defer streaming FTS updates and expand KTGZ compression, throttle unwatched git refreshes, trim renderer modulepreload chunks, and record Pi fork suggestion usage (#5466, #5431, #5432, #5433, #5434, #5435, #5436, #5296, thanks @Yezh1i).
+    - Remote Daemon resource hygiene: Reap idle device daemons and bound remote traffic serialization (#5437).
+    Fixed
+    - Model API Fix model switching, bridge upstream error titles, Gemini presets, Claude context window reporting, and allow editing endpoints/ports for preset and existing providers (#5266, #5294, #5306, #5307, #5360, thanks @JoeX0714).
+    - Agents Keep all pinned models visible in the model menu, make the agent rail scrollable on overflow, bound attachment tray height, cache per-model speed options, enforce Gemini CLI 0.68+ folder hold and one-click folder trust, list all Codex providers and refresh models on plan upgrade, preserve disabled MCP transports and extra-credit quota reporting, and preserve subagent titles across races (#5369, #5406, #5384, #5379, #5277, #5370, #5355, #5362, #5368, #5407, #5113, thanks @ji233-Sun, @Ne1ther, @Oct1AtJoe, @matrixc7).
+    - Harness Improve Antigravity ACP eviction, open-ended questions, and entry ID isolation across forks; fix OpenCode Go API-key quota, Cursor model discovery, Pi reasoning sanitization, Claude apiKeyHelper 401 and legacy npm update channel, Codex/Pi native update commands, ZCode error detection, bundled plugin sync, process-tree stop launchers, and non-ACP harness labels (#5150, #5151, #5152, #5169, #5179, #5189, #5190, #5191, #5202, #5214, #5220, #5221, #5232, #5236, #5278, #5279, #5280, #5282, #5289, #5308, #5322, #5323, #5404, #5408, #5409, thanks @Oct1AtJoe, @ShawEw, @songxff, @XingXiaoWu, @capton586, @dongkeren0501-glitch, @ji233-Sun, @KevinXC5, @xiaolfeng, @isleep-59, @scutken, @xhbs, @Yezh1i).
+    - Remote Guard full-access auto-allow, fix SessionRouter NDJSON line framing for U+2028/U+2029, deliver background turn-ended pushes, keep SSH approval cards alive past turn end, self-heal remote foreground unread, and unify paired computer renaming (#5024, #5194, #5196, #5225, #5238, #5359, thanks @maysilence, @mikezhuo1022, @isleep-59, @jintongxu).
+    - Settings Resolve local cloud sync adapter bugs across themes, commands/roles, workflows, MCP scoping, secrets, and host aliases; converge plugin manifest fields and templates; keep built-in Marketplace entries visible; constrain the archived bulk delete dialog; and preserve workflow step fast-mode pins (#5173, #5175, #5176, #5177, #5178, #5417, #5147, #5212, #5164, #5218, thanks @songxff, @matrixc7, @v1rtuous3zzZ, @capton586, @mjnhmd).
+    - Appearance Fix sidebar row hover spacing, host group drag metrics, CJK subheader clipping, Swarm Markdown/folding/graph bounds, Bot workbench Swarm drawer, composer image remove contrast and Tab chip clipping, mention/Mermaid @ disambiguation, DOCX scrollbar jitter, error card text wrapping, turn status animation on focus, browser divider drag bounds, routines unread indicators, native side question framing, revoked window reload, window blur grace and multi-device unread, theme primary hover fallback, macOS mouse side-button navigation, and circular renderer chunk splitting on desktop startup (#5167, #5170, #5174, #5186, #5187, #5192, #5201, #5204, #5208, #5210, #5216, #5228, #5248, #5284, #5285, #5286, #5293, #3598, #5160, #5448, #5403, #5481, thanks @deepfry666, @songxff, @ShaoClean, @boitar, @hsjgsjs, @novcky, @KevinXC5, @Oct1AtJoe, @SghSean, @capton586, @zenlingwong).
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    桌面端、Web 端与 Daemon 更新：推出完整的主题包体系、实时微调编辑器与市场主题发布，上线统一「首页 + 智能体收件箱」工作台与新版结构化更新日志弹窗，带来会话、搜索与启动全链路性能优化，并集中修复智能体、远程主机与云同步多项问题。
+    本次重点
+    主题包与市场主题、统一首页收件箱工作台
+    现可从市场一键安装、微调并发布完整主题包，同时在统一的首页工作台中集中跟进所有运行中的智能体与非阻塞收件箱动态。
+    新功能
+    - 外观 主题包与市场主题：支持安装、校验、云同步与向市场发布完整主题包，开放非颜色与组件级设计令牌，内置实时微调编辑器与打包导出，并对信任安全界面严格隔离（#5371、#5373、#5374、#5375、#5376、#5377、#5378）。
+    - 智能体 统一首页与非阻塞收件箱：将概览与收件箱合并为统一首页工作台，并引入宿主侧非阻塞智能体收件箱，随时掌握运行状态而不打断当前回合（#5400、#5401）。
+    - 更新 新版结构化更新日志与跨电脑更新卡：重构应用内更新日志弹窗与结构化双语格式，并简化「设置 › 电脑」中的跨电脑更新卡片（#5416、#5418）。
+    - 设置 跨项目记忆总览与服务商增强：「设置 › 记忆」新增「全部项目」总览与跨项目搜索，服务商模型列表支持全选/反选，支持 kettu://provider/import 深度链接一键导入，并将 Harness 从智能体页拆分为独立设置分区（#5392、#5200、#5223、#5398、#5366，感谢 @matrixc7、@novcky、@Sagecheni）。
+    - 智能体 活动区「已完成」常驻与 Bot 增强：「活动」视图常驻「已完成」分区并支持批量归档，左侧项目栏展示运行中的 Bot 工作会话，新增 open_bot_chat 支持同 Bot 平级分流，Pi 权限模式改为显式开启，并支持从 config.yaml 自动发现 Hermes 模型（#5254、#5394、#5241、#5324、#5290、#5061、#5219，感谢 @mjnhmd、@OceanLcJ、@1307super、@TerrySiu98、@boitar、@why680）。
+    - 远程 SSH 本地反代回退与灵动岛只读快照：SSH 远程安装 Daemon 支持本地中继回退与代理 CLI，合并远程服务商变更事件，并支持导出脱敏多机状态快照至 state/island-snapshot.json（#5158、#5159、#5393、#5329，感谢 @capton586、@AlnairZ、@TinyTigerPan）。
+    - 设置 宽幅 Mermaid 横向滚动、用量 API 与简洁顶栏：宽幅 Mermaid/SVG 图表设定最小可读缩放并支持横向滚动与无遮挡工具栏，恢复双窗口套餐额度圆环同步，插件开放只读 usage.limits.list 接口，精简输入框托盘与会话顶栏，并支持账号不限设备配额（maxDevices = null）（#5365、#5246、#5315、#5318、#5402、#5339、#5353，感谢 @deepfry666、@matrixc7、@TinyTigerPan、@v1rtuous3zzZ）。
+    改进
+    - 智能体 启动、切换会话与后台资源全面提速：归档会话摘要懒加载、外置并去重提示词前缀快照、首页角标改为 O(1) 索引推导、长消息分块应用 content-visibility、延迟流式 FTS 索引并扩大 KTGZ 压缩范围、节流未监控仓库的 Git 刷新、精简渲染层预加载块，并补齐 Pi 分叉建议的用量统计（#5466、#5431、#5432、#5433、#5434、#5435、#5436、#5296，感谢 @Yezh1i）。
+    - 远程 宿主资源回收与流量收敛：自动回收闲置设备守护进程并约束远端流量序列化开销（#5437）。
+    修复
+    - 模型 API 修复自定义服务商模型切换跳回、协议桥上游报错标题误判、Gemini 预设与 Claude 上下文窗口，并允许编辑预设及已有服务商的端点与端口（#5266、#5294、#5306、#5307、#5360，感谢 @JoeX0714）。
+    - 智能体 修复模型菜单常用置顶模型缺失、智能体图标列溢出不可滚动、附件托盘与输入区裁切、按模型缓存速度选项、Gemini CLI 0.68+ 目录隔离与一键信任、Codex 列表缺失服务商与升级套餐后模型刷新、禁用 MCP 保留传输方式与额外额度统计，以及子智能体标题竞态丢失（#5369、#5406、#5384、#5379、#5277、#5370、#5355、#5362、#5368、#5407、#5113，感谢 @ji233-Sun、@Ne1ther、@Oct1AtJoe、@matrixc7）。
+    - Harness 修复 Antigravity 异常子进程驱逐、无预设选项提问卡与分叉消息 ID 隔离，修复 OpenCode Go API Key 额度查询、Cursor 模型发现、Pi 推理块清洗、Claude apiKeyHelper 401 与旧版 npm 更新死循环、Codex/Pi 原生更新指令、ZCode 报错识别、内置插件同步、包装启动器进程树停止及非 ACP Harness 误标（#5150、#5151、#5152、#5169、#5179、#5189、#5190、#5191、#5202、#5214、#5220、#5221、#5232、#5236、#5278、#5279、#5280、#5282、#5289、#5308、#5322、#5323、#5404、#5408、#5409，感谢 @Oct1AtJoe、@ShawEw、@songxff、@XingXiaoWu、@capton586、@dongkeren0501-glitch、@ji233-Sun、@KevinXC5、@xiaolfeng、@isleep-59、@scutken、@xhbs、@Yezh1i）。
+    - 远程 修复「完全访问」高危审批跳过与回合外请求拦截、SessionRouter 对 U+2028/U+2029 换行截断、后台回合结束推送、SSH 审批卡跨回合保活、远端前台未读自愈，以及配对电脑重命名统一（#5024、#5194、#5196、#5225、#5238、#5359，感谢 @maysilence、@mikezhuo1022、@isleep-59、@jintongxu）。
+    - 设置 集中修复主题、命令/角色、工作流、MCP 项目作用域、密钥与主机别名的本地云同步适配器问题，收敛插件 manifest 字段与模板，保持市场内置入口可见，修复已归档批量删除弹窗裁切，并保留工作流步骤快速模式设置（#5173、#5175、#5176、#5177、#5178、#5417、#5147、#5212、#5164、#5218，感谢 @songxff、@matrixc7、@v1rtuous3zzZ、@capton586、@mjnhmd）。
+    - 外观 修复侧边栏悬停间距、电脑分组拖拽偏位与中文小标题裁切，修复 Swarm 正文 Markdown 渲染/折叠/视口约束与 Bot 工作台 Swarm 抽屉，修复粘贴图片删除按钮对比度与 Tab 键帽裁切、同名文件引用与 Mermaid @ 冲突、DOCX 滚动条抖动、报错卡长文本溢出、回合聚焦动画停滞、内置浏览器拖拽分界线同步、定时任务未读标识、原生侧聊边界、撤销授权后重载、失焦宽限与多端未读、主题悬停令牌回退、macOS 鼠标前进/后退侧键，以及桌面端启动渲染分包循环依赖导致的白屏问题（#5167、#5170、#5174、#5186、#5187、#5192、#5201、#5204、#5208、#5210、#5216、#5228、#5248、#5284、#5285、#5286、#5293、#3598、#5160、#5448、#5403、#5481，感谢 @deepfry666、@songxff、@ShaoClean、@boitar、@hsjgsjs、@novcky、@KevinXC5、@Oct1AtJoe、@SghSean、@capton586、@zenlingwong）。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/KettuAI/Kettu/releases/tag/v0.1.67
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/KettuAI/Kettu/releases/tag/v0.1.67
+ReleaseTime: 2026-12-12T20:44:04.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-12T21:07:46.0603149+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-12T21:07:46.0603149+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    4DAE7A32D02995296B478E88FFC3530EB30CC9AB06EE1D8CBE55513121FCDBD3:
+      Observation:
+        ObservedAt: 2026-12-12T21:07:54.4807813+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-12T21:07:54.4807813+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
