@@ -1,0 +1,75 @@
+Version: 0.6.3
+Installer:
+- Architecture: x64
+  InstallerType: zip
+  NestedInstallerType: portable
+  ArchiveBinariesDependOnPath: true
+  InstallerUrl: https://github.com/mystiqpilot/show-me/releases/download/v0.6.3/show-me-0.6.3-windows-x86_64-winget.zip
+Locale:
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/mystiqpilot/show-me/releases/tag/v0.6.3
+- Locale: uk-UA
+  Key: ReleaseNotesUrl
+  Value: https://github.com/mystiqpilot/show-me/releases/tag/v0.6.3
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Show Me 0.6.3: object detection can play a short chime when something comes into view (Sound on detection, off by default). Everything else works as in 0.6.2.
+    What is new
+    Sound on detection
+    Object detection can now play a short two-note chime when something comes into view. Sound on detection in the Detection menu turns it on; it is off by default, and the choice is remembered. It sounds when boxes appear after none were there, or when a class that was gone comes back, at most once every four seconds, and stays silent while the same things stay in view. In the settings file, [detect] has sound_classes, the classes that may sound (for example "person, car"; empty: every shown box), and sound_volume (0 to 1). Windows, Linux and Android.
+    Android
+    0.6.3 installs over 0.6.0, 0.6.1 and 0.6.2. Coming from 0.5.0 or earlier, uninstall the old app once first: recordings in Movies/FPV stay, the settings start over.
+    Everything else is as in 0.6.2. The fix for the frozen picture is on the 0.6.2 page, and what 0.6.0 brought (anti-haze, focus assist, motion, object detection) is on its page.
+    What has been tested
+    These release files themselves were tested, not only the sources:
+    - Sound on detection: switched on in each package with looped cats in view. The Linux archive (in a hidden desktop session, through a silent sound device) chimed once for "cat" with only cat listed, then stayed silent while the cats stayed. The portable Windows zip under Wine (its sound drivers off) and the APK on an Android 15 emulator (no audio output) chimed once and kept detecting; on the emulator, where one detection took 12 seconds, the next results stayed silent. The AppImage in a clean container without any sound library logged that it stays silent and kept detecting. With the switch off, nothing sounded. Nothing was heard through real speakers.
+    - Windows: the portable zip under Wine on Linux (not on real Windows), with every DLL load traced. With detection off, it loads none of the files in its onnxruntime folder and records a complete MP4 with its ffmpeg.exe. With detection on, it loads them from that folder and boxes the objects. Turning anti-haze and focus assist on and off leaves the picture live. The winget zip holds the same show-me.exe.
+    - Linux AppImage: in a clean Ubuntu 24.04 container without network: with detection off, ONNX Runtime is not in the program's memory; with it on, it is loaded and boxes the objects. Both recordings are complete MP4s.
+    - Linux archive: the program from the .tar.gz in a hidden desktop session: object detection with boxes in the window and in the received stream; the picture stays live when the picture tools are switched.
+    - Android: the APK installs over 0.6.2, keeps the earlier recordings and detects objects; the menu has the new switch.
+    - The checksums match the files.
+    Every recording and stream was checked with ffprobe.
+    If you try it with real hardware, an issue with what you saw (device, system, what worked and what did not) is very welcome. To see the app without any hardware: SHOWME_TEST_SOURCE=pattern ./show-me.
+    Known limits
+    - The AppImage has been tried on one Linux desktop and in a clean Ubuntu 24.04 container so far. Where FUSE is missing, start it with --appimage-extract-and-run.
+    - Object detection runs on the processor: with the default model about a second per picture on a desktop processor and several seconds on a phone; smaller models such as D-FINE are faster. It has not run on real Windows or on a real phone yet. The model needs the internet once.
+    - The detection sound has been checked in automated runs only (on Linux through a silent sound device); it has not been heard on real Windows or a real phone yet.
+    - With zoom, images or the OSD burned into recordings, recordings are re-encoded rather than copied as they arrive.
+    - Resizing an image with two fingers has not been tried on a real touch screen yet.
+    - On Wayland: no state in the window icon (the title carries it) and no Always on top.
+    - Android: recordings have no sound yet, recording is only reliable while the app is in front, and only the shaders that come with the app can be picked. The OSD subtitle file is not written next to recordings: Android allows only media files in the Movies folder.
+    - A device that offers only H.264 is not supported (MJPEG, YUYV, UYVY and NV12 are).
+    - Interlaced analog video is shown as it arrives.
+- Locale: uk-UA
+  Key: ReleaseNotes
+  Value: |-
+    Show Me 0.6.3: виявлення обʼєктів може подавати короткий сигнал, коли щось зʼявляється в кадрі («Звук під час виявлення», типово вимкнено). Решта працює, як у 0.6.2. Українською — нижче.
+    Що нового
+    Звук під час виявлення
+    Виявлення обʼєктів тепер може подавати короткий двотоновий сигнал, коли щось зʼявляється в кадрі. Вмикає його пункт «Звук під час виявлення» в меню «Виявлення»; типово він вимкнений, а вибір запамʼятовується. Сигнал лунає, коли рамки зʼявляються там, де їх не було, або коли повертається клас, що зникав, не частіше ніж раз на чотири секунди. Поки в кадрі лишається те саме, він мовчить. У файлі налаштувань у розділі [detect] є sound_classes — класи, які можуть звучати (наприклад, "person, car"; порожньо — будь-яка показана рамка), і sound_volume (від 0 до 1). Windows, Linux і Android.
+    Android
+    0.6.3 встановлюється поверх 0.6.0, 0.6.1 і 0.6.2. Якщо у вас 0.5.0 чи старіша версія, спершу один раз видаліть старий застосунок: записи в Movies/FPV лишаться, а налаштування доведеться задати знову.
+    Решта така сама, як у 0.6.2. Виправлення застиглого зображення описано на сторінці 0.6.2, а що принесла 0.6.0 (проти туману, допомога з фокусом, рух, виявлення обʼєктів) — на сторінці її випуску.
+    Що перевірено
+    Перевіряли самі файли випуску, а не лише вихідний код:
+    - Звук під час виявлення: увімкнули в кожному пакеті, коли в кадрі по колу були коти. Архів для Linux (у прихованому сеансі робочого столу, через беззвучний пристрій) подав сигнал один раз для «cat», коли в списку був лише cat, і далі мовчав, поки коти лишалися в кадрі. Портативний zip для Windows під Wine (звукові драйвери вимкнено) і APK на емуляторі Android 15 (без виведення звуку) подали сигнал один раз і виявляли далі; на емуляторі, де одне виявлення тривало 12 секунд, наступні результати теж минули без сигналу. AppImage у чистому контейнері без жодної звукової бібліотеки записав у журнал, що мовчатиме, і виявляв далі. З вимкненим перемикачем сигналу не було. Через справжні динаміки звук не слухали.
+    - Windows: портативний zip під Wine на Linux (не на справжній Windows), кожне завантаження DLL записано в журнал. Коли виявлення вимкнене, він не завантажує жодного файлу з теки onnxruntime і записує повний MP4 своїм ffmpeg.exe. Коли ввімкнене, він бере ці файли з теки й обводить обʼєкти рамками. Якщо вмикати й вимикати «Проти туману» та допомогу з фокусом, зображення лишається живим. У zip для winget той самий show-me.exe.
+    - AppImage для Linux: у чистому контейнері Ubuntu 24.04 без мережі. Коли виявлення вимкнене, ONNX Runtime у памʼяті програми немає; коли ввімкнене, бібліотека завантажується й обводить обʼєкти рамками. Обидва записи — повні MP4.
+    - Архів для Linux: програма з .tar.gz у прихованому сеансі робочого столу виявляє обʼєкти, рамки видно у вікні й у прийнятому потоці; коли перемикати інструменти зображення, воно лишається живим.
+    - Android: APK встановлюється поверх 0.6.2, зберігає попередні записи й виявляє обʼєкти; у меню є новий перемикач.
+    - Контрольні суми збігаються з файлами.
+    Кожен запис і потік перевірено ffprobe.
+    Якщо спробуєте зі справжнім обладнанням, напишіть issue про те, що побачили: пристрій, система, що спрацювало, а що ні. Подивитися застосунок без обладнання: SHOWME_TEST_SOURCE=pattern ./show-me.
+    Відомі обмеження
+    - AppImage поки що пробували на одній системі Linux і в чистому контейнері Ubuntu 24.04. Якщо FUSE немає, запускайте з --appimage-extract-and-run.
+    - Виявлення обʼєктів працює на процесорі: з типовою моделлю це близько секунди на кадр на настільному процесорі й кілька секунд на телефоні. Менші моделі, як-от D-FINE, швидші. На справжньому Windows і на справжньому телефоні виявлення ще не запускали. Для моделі один раз потрібен інтернет.
+    - Звук під час виявлення перевірено лише в автоматичних прогонах (на Linux через беззвучний пристрій); на справжній Windows і справжньому телефоні його ще не чули.
+    - Якщо в записи вшито масштаб, зображення чи OSD, записи перекодовуються, а не копіюються як є.
+    - Зміну розміру зображення двома пальцями ще не пробували на справжньому сенсорному екрані.
+    - На Wayland значок вікна не показує стан (його видно в заголовку), і немає пункту Поверх інших вікон.
+    - Android: записи поки без звуку, запис надійний, лише коли застосунок на екрані, і вибрати можна лише шейдери, що йдуть із застосунком. Файл субтитрів з OSD поруч із записами не пишеться: Android дозволяє в теці Movies лише медіафайли.
+    - Пристрої, що віддають лише H.264, не підтримуються (MJPEG, YUYV, UYVY і NV12 підтримуються).
+    - Аналогове відео з черезрядковою розгорткою показується як є.
+ReleaseTime: 2026-12-11T11:00:42.0000000Z
