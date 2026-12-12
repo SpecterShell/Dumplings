@@ -1,0 +1,62 @@
+Version: 0.1.30
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/333-wg/pi-wm/releases/download/v0.1.30/Pi-Wm-0.1.30-Setup-x64.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Pi-Wm v0.1.30 上下文统计与显示优化
+    本次候选版本基于 v0.1.29 发布分支，重点改善自定义模型服务的上下文统计与阅读体验。
+    近期版本累计改进
+    以下内容已随 v0.1.27 至 v0.1.29 发布，本次在已有基础上继续提供。
+    - 模型服务配置优化了删除确认弹窗及地址填写体验。
+    - 改善断线重连、停止任务、运行中编辑重发和切换工作区分支时的会话状态恢复。
+    - 技能管理支持复制到用户全局，并完善完全访问模式下的技能源文件操作。
+    - 项目侧栏支持展开更多对话，Git 目录信任问题提供确认及重试入口。
+    - Agent Teams 和工作台增加按需加载、刷新节流、可见性轮询、骨架屏和列表虚拟化基础设施。
+    - 扩展记忆写入与准入处理、SQLite 批处理及性能监控，补充相关开发文档和 Android 客户端工程。
+    - 完善 Windows 更新元数据与发布附件上传流程。
+    适用范围与已知限制
+    - 独立估算适用于可识别的文本请求。图片、音频、文件和视频等多模态内容继续采用服务商计量，避免把媒体编码长度当作文本 token。
+    - 本地估算会受分词方式影响，服务端自行追加的内容也可能造成差异。服务商原始缓存、费用和累计用量保留，方便与账单核对。
+    - 旧会话缺少当时完整请求的独立计量，已有历史数值无法精确回算。新请求会产生新的估算依据。
+    - 上下文显示的校验采用较宽的阈值，仅在上报值同时超过估算的四倍且多出 32,768 token 时启用估算，常规分词差异仍使用服务商上报。
+    - Windows 安装包的发布者签名、Mac 的 Developer ID 签名与公证仍需独立配置。
+    验证与发布准备
+    - npm run check 通过，覆盖 13 个工作区的类型检查、E2E 和测试类型检查，以及 8 套主题的对比度检查。
+    - 191 项定向单元与集成测试通过。覆盖缓存上报、正常与异常统计、会话重放以及前端统计渲染。
+    - Windows x64 完成原生打包。安装程序大小、SHA-512、区块映射和 latest.yml 一致，包内运行时包含 15,939 个已核验文件。
+    - Windows 包移出源码目录后通过启动检查，覆盖界面、认证、WebSocket、PTY、单实例、项目与主题恢复。
+    - macOS Apple Silicon 与 Intel 两种架构均通过原生构建和包内验收，核对了 DMG、ZIP 和 SHA-256。Windows 与 macOS 共 9 个附件已核对 GitHub 上传状态与摘要。构建与验证记录
+    - 本次采用定向验证。完整单元测试、完整 E2E、干净机器安装升级矩阵和 Android 构建尚未执行。
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/333-wg/pi-wm/releases/tag/v0.1.30
+ReleaseTime: 2026-12-12T09:40:19.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-12T10:02:57.0915284+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-12T10:02:57.0915284+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    A687A9AC483B7130D5D4615CD2CA5EFE51A380F21C20EBC95F436D025A4B95B9:
+      Observation:
+        ObservedAt: 2026-12-12T10:02:57.0915284+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-12T10:02:57.0915284+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
