@@ -1,0 +1,31 @@
+Version: 2.27.14
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/lsjwzh/MultiCC/releases/download/v2.27.14/multicc-desktop-2.27.14-windows-x64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    v2.27.14 - One-shot smart tier nudge for Air auto-routing (2026-12-13)
+    - Add a one-shot tier nudge to the Air smart pool: an ↑ Up / ↓ Down button pair appears next to the capsule whenever routing is smart (Global Smart or Smart switch), and clicking it shifts the next smart re-evaluation exactly one demand rung (Simple ↔ Standard ↔ Complex ↔ Frontier, clamped at both edges) while skipping the 24-hour routing cache lock. The nudge is consumed on the next turn — turn_prepare reads smartTierNudge, applies it, drops a "已按用户要求升/降档重判" note into the decision, and clears the key so it never repeats.
+    - Accept and validate the nudge over the session PATCH route (smartTierNudge must be up/down, otherwise 400), persist it on the session record, and clear it alongside autoProviderLastRoute whenever routing state is reset, so a stale nudge cannot leak into a later turn.
+    - Ship the four bilingual airTierNudge* catalog keys and raise the i18n source-line budget accordingly (11448 lines / 748432 bytes).
+    - Upgrade Android and iOS to 2.50.20 (build 224).
+- Key: ReleaseNotesUrl
+  Value: https://github.com/lsjwzh/MultiCC/releases/tag/v2.27.14
+ReleaseTime: 2026-12-13T14:18:59.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-13T15:13:34.6982281+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-13T15:13:34.6982281+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

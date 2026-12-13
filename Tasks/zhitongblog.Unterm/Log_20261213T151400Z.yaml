@@ -1,0 +1,53 @@
+Version: 0.75.5
+Installer:
+- Architecture: x64
+  InstallerType: wix
+  InstallerUrl: https://github.com/zhitongblog/unterm/releases/download/v0.75.5/Unterm-0.75.5-x64.msi
+- Architecture: arm64
+  InstallerType: wix
+  InstallerUrl: https://github.com/zhitongblog/unterm/releases/download/v0.75.5/Unterm-0.75.5-arm64.msi
+Locale:
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/zhitongblog/unterm/releases/tag/v0.75.5
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/zhitongblog/unterm/blob/HEAD/CHANGELOG.md
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Fixed
+    - Windows PID-Reuse Resilience for Single-Process Multi-Window Forwarding (unterm-services/src/server_info.rs, unterm-app/src/forward.rs).
+      - Verified 127.0.0.1:<mcp_port> reachability in claim_compat_files_if_needed() so a stale active.json whose PID was recycled by Windows for an unrelated process is reclaimed instead of blocking new instances forever.
+      - Updated ForwardClient::connect_registered() to fall through across list_live_instances() when active.json points to an unreachable recycled-PID port.
+    - Windows MSI OpenConsole.exe Cleanup Escaping (installer/Unterm.wxs).
+      - Replaced [System.StringComparison] / { try { ... } } in WixQuietExec PowerShell command lines with brace-free Where-Object Path -like ($dir + '*') so Windows Installer's Formatted string parser no longer strips the filter block.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/zhitongblog/unterm/blob/HEAD/CHANGELOG.md#v0755--2026-12-13
+ReleaseTime: 2026-12-13T14:09:38.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    8F3BAEBD4DAEA2030853E64A8539AA6596D81F0DE128F21D268FE7F0E82F8D0C:
+      Observation:
+        ObservedAt: 2026-12-13T15:14:15.5405585+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-13T15:14:15.5405585+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    533577D75AFB1F99DADAC34F408E64C4E5351F43F0B96C09F6D3213EA993654E:
+      Observation:
+        ObservedAt: 2026-12-13T15:14:17.5815652+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-13T15:14:17.5815652+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

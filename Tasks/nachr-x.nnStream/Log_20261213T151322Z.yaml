@@ -1,0 +1,78 @@
+Version: 0.3.0
+Installer:
+- Architecture: x64
+  InstallerType: inno
+  InstallerUrl: https://github.com/nachr-x/nnstream/releases/download/v0.3.0/nnStream-Host-Setup-0.3.0-x64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/nachr-x/nnstream/releases/tag/v0.3.0
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/nachr-x/nnstream/blob/HEAD/CHANGELOG.md
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Added & Improved
+    - Virtual Audio Routing (Host Mute & Headless Fallback):
+      - Added per-device Mute Host Speakers support by routing Windows default playback to an installed virtual audio device during streaming, with crash-safe automatic restoration on disconnect or host reboot.
+      - Automatically falls back to a virtual audio endpoint on headless or exclusive virtual-display sessions without physical speakers, and dynamically follows active Windows default playback device changes mid-stream.
+    - Custom ZakoVDD Resolutions (SETMODES):
+      - Dynamically registers custom resolutions (such as MacBook 16:10 2560×1600, 1728×1116, or ultrawide ratios) with ZakoVDD at connect time instead of falling back to 1920×1080.
+    - macOS Audio Output Hot-Swap & Anti-Crackle Buffering:
+      - Added live CoreAudio default output device, sample-rate, and channel-layout change monitoring so switching between AirPods and speakers mid-stream recovers seamlessly without reconnecting.
+      - Added Bluetooth-aware adaptive audio buffering (35 ms minimum floor for Bluetooth / AirPods, 25 ms floor for wired speakers) and held playback sequence numbers across transient underruns to eliminate wired LAN audio crackle.
+    - WAN/VPN Resilience & 4K/5K 120Hz High-Bitrate Pacing:
+      - Added adaptive audio jitter buffering, WAN/VPN-safe MTU sizing, and smooth UDP video pacing for lower-bitrate WAN/VPN links.
+      - Bounded high-bitrate LAN UDP pacing within an 80% frame budget (up to 900 Mbps burst cap), flushed stale send-queue backlogs in one shot without chained IDRs, lowered host IDR deduplication to 80 ms, and reset client IDR cooldown upon clean recovery to eliminate multi-frame stalls at 4K/5K 120Hz.
+    - Windows Host Priority Boosting:
+      - Elevated nnstream-host process CPU priority (HIGH), WDDM GPU scheduling priority (REALTIME, fallback HIGH), DXGI GPU thread priority (7), and MMCSS AVRT_PRIORITY_HIGH on capture and sender threads for smoother streaming under heavy 3D GPU load.
+    Fixed
+    - Automatic Stale-Session Reclamation: Added host-side dead-link watchdog (TCP/UDP inactivity detection) and stale-session preemption so clients reconnect immediately after Wi-Fi drops, network switches, or macOS sleep without restarting the Windows service.
+    - macOS Full-Screen Exit Menu Bar Flicker: Fixed top menu bar flickering and repeated menu-pruning log spam when exiting full screen.
+    - macOS First-Mouse Click & Held-Button Release: Enabled acceptsFirstMouse for immediate clicks on unfocused stream windows, made right/middle clicks acquire first responder, and automatically released held mouse buttons on focus loss, full-screen transitions, or window close.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/nachr-x/nnstream/blob/HEAD/CHANGELOG.md#030---2026-12-13
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/nachr-x/nnstream/blob/HEAD/CHANGELOG_CN.md
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    新增与优化
+    - 虚拟音频路由（被控端静音与无头兜底）：
+      - 新增按设备配置的 被控端静音 能力：串流期间自动将 Windows 默认播放设备切换至已安装的虚拟声卡，断开或宿主机异常重启后自动恢复原始输出设备。
+      - 无物理扬声器或独占虚拟屏场景下自动启用虚拟声卡兜底，并在串流过程中持续跟随 Windows 默认播放设备切换，避免误录静音通道。
+    - ZakoVDD 自定义分辨率动态注册（SETMODES）：
+      - 连接时自动向 ZakoVDD 动态注册任意自定义分辨率（如 MacBook 16:10 比例的 2560×1600、1728×1116 及带鱼屏分辨率等），不再回退为 1920×1080。
+    - macOS 音频输出热切换与防破音缓冲优化：
+      - 实时监听 macOS 默认音频输出设备、采样率与声道数变化，串流中途佩戴/摘下 AirPods 或切换外放扬声器时无缝切换，无需重连。
+      - 引入蓝牙设备识别与自适应缓冲下限（蓝牙/AirPods 下限 35 ms，有线输出下限 25 ms），并优化短暂欠载时的序列号保持逻辑，消除有线局域网偶发爆音/破音。
+    - 公网/VPN 抗抖动与 4K/5K 120Hz 高码率平滑发包：
+      - 新增公网/VPN 自适应音频抖动缓冲、安全 MTU 适配与平滑 UDP 发包。
+      - 将高码率局域网单帧发包上限收紧至帧周期的 80%（突发上限 900 Mbps），优化发送队列积压一次性清理、缩短服务端 IDR 去重窗口至 80 ms，并在客户端画面恢复后立即重置 IDR 冷却，消除 4K/5K 120Hz 场景下的连环 IDR 卡顿。
+    - Windows 宿主全链路高优先级调度：
+      - 自动提升 nnstream-host 进程 CPU（HIGH）、WDDM GPU（REALTIME，降级 HIGH）、DXGI GPU 线程（7）以及采集/发送线程的 MMCSS（AVRT_PRIORITY_HIGH）调度优先级，显著改善重负载 3D 游戏下的串流稳定性。
+    修复
+    - 异常断链自动回收与抢占重连：新增宿主端 TCP/UDP 死链检测看门狗与陈旧会话抢占机制，Wi-Fi 切换、网络瞬断或 Mac 休眠唤醒后可直接重连，无需重启 Windows 服务。
+    - macOS 退出全屏菜单栏防闪烁：修复退出全屏时顶部菜单栏反复闪动及菜单裁剪日志刷屏问题。
+    - macOS 首击响应与按键状态释放：开启 acceptsFirstMouse 使未聚焦串流窗口首击即可立即生效，右键/中键点击自动获取焦点，并在失焦、切屏或关闭窗口时自动释放未抬起的鼠标按键。
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/nachr-x/nnstream/blob/HEAD/CHANGELOG_CN.md#030---2026-12-13
+ReleaseTime: 2026-12-13T14:33:45.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    6B94F9413A7220889011CA7D7797077088D4D6AEED71D63426175E25CC24E25B:
+      Observation:
+        ObservedAt: 2026-12-13T15:13:24.1364404+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-13T15:13:24.1364404+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
