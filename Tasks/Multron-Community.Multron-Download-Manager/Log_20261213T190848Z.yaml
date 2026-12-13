@@ -1,0 +1,39 @@
+Version: 1.1.9
+Installer:
+- Architecture: x64
+  InstallerType: inno
+  Scope: user
+  ProductCode: '{7E3C2B1A-4D5F-4B8E-9C1A-6F2D3E4B5A61}_is1'
+  FileExtensions:
+  - torrent
+  InstallerUrl: https://github.com/Multron-Community/Multron-Download-Manager/releases/download/v1.1.9/Multron-Download-Manager-1.1.9-x64-Setup.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Multron Download Manager v1.1.9
+    Links to .torrent files from Discord and other sites that add a query to their links are now recognized as torrents, and files from servers that ignore partial requests, such as Discord attachments, no longer get stuck.
+    Changes
+    - Torrent links with a query are recognized. Discord and many file hosts add signed parameters after the file name, such as …/Album.torrent?ex=…&is=…&hm=…. Multron Download Manager only looked at the very end of a link, so these were downloaded as ordinary files instead of being opened as torrents. The file name part of the link is now checked, in the new download window, in copied links and in links sent from the browser.
+    - Torrents are also recognized by what the server sends. When a link does not show a file name, for example …/download?id=…, but the server answers with a .torrent file (type application/x-bittorrent or a file name ending in .torrent), the new download window switches to Torrent and shows its files, and downloads sent from the browser start as torrents.
+    - Files from servers that ignore partial requests no longer get stuck. Some servers, such as the Cloudflare servers behind Discord attachments, say they support downloads in parts but then send the whole file to every connection. Multron Download Manager treated this as "the file changed on the server" or kept retrying, so the download hung or failed. It now notices this and downloads the file over a single connection instead.
+    - The link grabber shows the size and availability of .torrent links. Copied .torrent links were left as "Unknown"; they are now checked like other links and show their size and "Online".
+    - Torrents that fall back to their web seeds keep the right file names. When a torrent from a site like archive.org finds no peers and Multron Download Manager downloads its files from the site's web seeds instead, the files were saved as name (1).ext next to empty placeholder files. The empty placeholders are now removed first, so the files keep their own names.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Multron-Community/Multron-Download-Manager/releases/tag/v1.1.9
+ReleaseTime: 2026-12-13T18:53:48.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    4E07E116803647E1A03DAE96CCD54DF58BF6C378BBF3074E20D25FC9762D8798:
+      Observation:
+        ObservedAt: 2026-12-13T19:09:02.3512841+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-13T19:09:02.3512841+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
