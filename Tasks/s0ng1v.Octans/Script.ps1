@@ -19,8 +19,8 @@ if ($TaskUpdate.NeedsMetadata) {
 
     if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
       $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-      foreach ($Node in $ReleaseNotesObject.SelectNodes('./ul/li')) {
-        if ($Node.InnerText -match '^\s*(安装包.*SHA-?256|SHA-?256\s*[:：])') { $Node.Remove() }
+      foreach ($Node in $ReleaseNotesObject.SelectNodes('./ul/li | ./p')) {
+        if ($Node.InnerText -match '^\s*(安装包.*(?:Octans-Setup|SHA-?256)|SHA-?256[\s:：])') { $Node.Remove() }
       }
       $Skip = $false
       $SkippedHeadingLevel = 0
@@ -28,7 +28,7 @@ if ($TaskUpdate.NeedsMetadata) {
         if ($Node.Name -match '^h([1-6])$') {
           $HeadingLevel = [int]$Matches[1]
           if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-            $Skip = $Node.InnerText -match '安装包信息|校验信息|质量与体量校验'
+            $Skip = $Node.InnerText -match '^\s*安装包(?:信息|校验)?\s*$|校验信息|质量与体量校验'
             if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
           }
         }
