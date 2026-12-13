@@ -1,0 +1,57 @@
+Version: 0.1.8.0088
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.8.0088/KuKu-Remote-windows-x64-setup.exe
+- Architecture: x64
+  InstallerType: wix
+  InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.8.0088/KuKu-Remote-windows-x64.msi
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.8.0088
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.8.0088
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    📋 中文更新说明
+    - [修复 · remote] 将服务端 CreateVirtualDisplay / RemoveVirtualDisplay / SetDisplayResolution 改造为异步派发并补充 6.2 秒心跳回归测试，彻底解决 Windows 首次安装/初始化虚拟副屏驱动耗时超过 5.5 秒阻塞 WebSocket Ping/Pong 心跳导致报 remote connection closed while awaiting RPC 的问题；将 CreateVirtualDisplay RPC 等待超时扩展至 120s、UAC Bridge 与独立提权 helper 授权超时扩展至 95s、安装后管道就绪探测增至 5.6s，为 MttVDD 命名管道读写增加 OVERLAPPED 超时保护与证书导入诊断日志，并为 connect_remote_host 补充并发锁与同设备复用；当检测到 Windows 虚拟副屏驱动未就绪时自动打开远控桌面并悬浮非遮挡安装/重试提示条以便用户直接点击系统安全驱动授权框，同时在无线副屏弹窗与舞台顶部提供常驻可复制/可重试的报错视图与中文定位文案。
+    - [修复 · remote] 修复 Windows MttVDD 在 0 副屏时被驱动强制回退为 1 块常驻虚拟屏的问题（改为 DICS_DISABLE 禁用 Root\MttVDD 节点并补充启动孤儿清理与先停采集再移除顺序）；补齐宿主按会话追踪虚拟副屏与非阻塞断连清理、macOS 无头虚拟屏状态同步，以及主控端跨窗口追踪与断连/关窗前先异步移除虚拟副屏防竞态；将无线副屏入口与窄窗桌面远控统一改为独立原生远控窗口并在关闭后自动回到主菜单窗口；精简首页设备主卡顶排重复的「文件传输」「远程终端」按钮，并在「进入桌面」后新增「断开连接」按钮。
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    KuKu Remote v0.1.8.0088 (2026-12-13)
+    Fix Windows Wireless Secondary Display RPC Heartbeat Disconnect, Auto-Open Remote Auth & Persistent Modal Error UI & Fix Wireless Display Teardown, Standalone Remote Window Separation & Bento Action Bar
+    修复 Windows 无线副屏创建阻塞心跳触发 RPC 断连、自动切入远控授权及弹窗常驻报错、修复无线副屏断开残留、独立远控窗口分离与首页操作栏按钮优化
+    🐛 Bug Fixes
+    - remote: Dispatch CreateVirtualDisplay, RemoveVirtualDisplay, and SetDisplayResolution asynchronously in the KRP host server (with a 6.2s heartbeat regression test) so slow Windows VDD driver provisioning (>5.5s) never stalls WS Ping/Pong or triggers 'remote connection closed while awaiting RPC'; extend CreateVirtualDisplay RPC timeout to 120s, UAC Bridge and elevated helper waits to 95s, and pipe readiness polling to 5.6s while adding bounded OVERLAPPED pipe timeouts, catalog cert-trust diagnostics, and connect_remote_host lock/reuse guards; automatically open the remote desktop stage with a non-blocking authorization status/error banner when Windows VDD is not yet ready so users can approve Windows Security driver prompts directly, plus persistent copyable/retryable inline error alerts and localization.
+    - remote: Fixed Windows MttVDD forcing 1 permanent virtual monitor on SETDISPLAYCOUNT 0 by disabling the Root\MttVDD PnP device node (DICS_DISABLE), stopping capture prior to teardown, and adding startup orphan cleanup; added host per-session virtual display ownership with non-blocking disconnect cleanup, macOS headless display state reset, and controller cross-window tracking with race-free teardown before socket close; moved desktop wireless secondary display and narrow-window sessions into standalone remote windows that return to the main menu on close; removed duplicate File Transfer and Remote Terminal pills from the Bento hero action strip and added a Disconnect button after Enter Desktop.
+RealVersion: 0.1.8
+ReleaseTime: 2026-12-13T15:37:45.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A687A9AC483B7130D5D4615CD2CA5EFE51A380F21C20EBC95F436D025A4B95B9:
+      Observation:
+        ObservedAt: 2026-12-13T16:13:52.8113797+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-13T16:13:52.8113797+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    8F3BAEBD4DAEA2030853E64A8539AA6596D81F0DE128F21D268FE7F0E82F8D0C:
+      Observation:
+        ObservedAt: 2026-12-13T16:13:54.0911777+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-13T16:13:54.0911777+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

@@ -1,0 +1,155 @@
+Version: 1.10.0
+Installer:
+- Architecture: x64
+  InstallerUrl: https://github.com/voidzero-dev/vite-plus/releases/download/v1.10.0/vp-x86_64-pc-windows-msvc.zip
+- Architecture: arm64
+  InstallerUrl: https://github.com/voidzero-dev/vite-plus/releases/download/v1.10.0/vp-aarch64-pc-windows-msvc.zip
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Vite+ 1.10.0 lets vp create add a project to a directory that already has files, and vp check, vp pack, vp run, and vp staged read their settings without running Vite plugin hooks, so they start faster and plugins no longer change those settings. vp create also accepts public GitLab templates, and vp migrate offers to switch esbuild minification to Oxc.
+    Features
+    - vp create can add a project to a directory that already has files, such as an existing repository with a README.md and pyproject.toml. Pass --keep-existing, or select "Keep existing files and continue" in the prompt. Existing files are not replaced or formatted, template files that collide with them are skipped and listed, and an existing .gitignore gets the template patterns that it lacks. A directory with a package.json, a lockfile, or pnpm-workspace.yaml is pointed to vp migrate. .DS_Store, Thumbs.db, and desktop.ini no longer block a scaffold (#2981), by @kshanxs and @fengmk2.
+    - vp pack, vp run, and vp staged read their settings from vite.config.* without running Vite plugin hooks, and vp check reads its check, lint, and fmt settings the same way. When the settings are plain values, these commands read them without running the config file. vp create and vp migrate read template and lint settings the same way, and the new loadUserConfig API in vite-plus/config lets other tools read only the settings they need, such as fmt (#3684, #3687, #3685, #3733, #3735, #3765), by @fengmk2 and @liangmiQwQ:
+
+      | Command           | Config                            | Before   | After    |
+      | ----------------- | --------------------------------- | -------- | -------- |
+      | vp pack           | Settings written directly in pack | 162.2 ms | 126.2 ms |
+      | vp staged         | Rules written directly in staged  | 572.3 ms | 520.3 ms |
+      | vp run --no-cache | Async config function             | 96.2 ms  | 88.7 ms  |
+
+      - Each time is the median of 20 fresh processes for the whole command, on an Apple M4 Max with Node.js 24.23.0. Each PR compared builds of main before and after its change.
+      - Vite plugins can no longer add or change the check, pack, run, or staged settings. Move settings that a plugin supplies into the matching block of vite.config.*. If a plugin was the only source of staged rules, vp staged reports a missing block and exits with code 1. Plugins in pack.plugins still transform the bundle, and a task that starts a Vite build still runs its build plugins.
+    - vp create accepts public GitLab.com templates, as gitlab:<group>/<project> or as an https://gitlab.com/ URL (#3690), by @CoderSerio.
+    - vp migrate finds build.minify: 'esbuild' and build.cssMinify: 'esbuild' in vite.config.*, also under environments.<name>.build, and offers to switch them to Oxc and Lightning CSS. Vite 8 no longer installs esbuild, so these settings fail the first vp build. Switching is the default, and --no-interactive switches without a prompt. To keep esbuild, select "Keep esbuild", which adds esbuild to devDependencies. A warning names the esbuild options that the new minifier ignores (#3178), by @john-okeefe and @fengmk2.
+    - When a proxy or firewall blocks SHASUMS256.txt.asc on nodejs.org, managed Node.js installs verify the detached SHASUMS256.txt.sig signature with the same release keys. A signature that fails verification still stops the install. When both files fail to download, the error names the files to allow (#3705), by @fengmk2.
+    - When file tracking cannot record everything a cached task did, the Not cached line of the vp run summary names the reason, such as a full tracking channel (vite-task#1054, vite-task#1056), by @wan9chi.
+    - Upgrade the bundled tools (#3667, #3683, #3732, #3741, #3750, #3762), by @fengmk2 and @voidzero-guard[bot]:
+
+      | Tool        | Version                       | What changes for you                                                                                                                              |
+      | ----------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+      | Vite        | 8.4.0 → 8.4.2                 | Startup errors name the plugin, and mergeConfig merges environment-level settings                                                                 |
+      | Rolldown    | 1.3.4 → 1.4.0                 | Adds experimental import defer support (experimental.importDefer)                                                                                 |
+      | tsdown      | 0.23.8 → 0.23.9               | Builds on Rolldown 1.4, and chunk hashes come from module ids                                                                                     |
+      | Oxlint      | 1.96.0 → 1.97.0               | Adds JSDoc rules such as jsdoc/require-hyphen-before-param-description, and no-unused-vars reports more unused self-updates                       |
+      | Oxfmt       | 0.81.0 → 0.82.0               | Prints \<script> and \<style> bodies that it cannot format as written, and fixes Angular template formatting                                      |
+      | tsrs        | 7.1.0-beta.tsrs7 → 7.1.0-rc.1 | typescript/consistent-return also reports a function that returns a value on one path and can end without one, and it follows TypeScript 7.1.1-rc |
+      | lint-staged | 17.6.3 → 17.7.0               | Unstaged changes stay out of the commit when restoring them needs a --3way retry                                                                  |
+
+      - If your CI runs vp check, run vp check --fix --continue-on-error after you upgrade: the new Oxlint, tsrs, and Oxfmt versions can report or reformat code that passed before.
+      - Vite 8.4.1 makes the options argument of the load and transform plugin hooks required in its types (vite#24257). Code that calls a plugin hook directly must pass it.
+      - Rolldown 1.4 removes experimental.nativeMagicString (native MagicString is always on), and a built-in plugin from another rolldown version now throws BUILTIN_PLUGIN_VERSION_MISMATCH instead of being ignored. Repeated require() calls of one bundled ES module return the same object, as in Node.js (rolldown#11961, rolldown#11991, rolldown#11818).
+    Fixes & Enhancements
+    - Errors and debug logs replace the user name and password in registry and Node.js mirror URLs with ***, for example in a VP_NODE_DIST_MIRROR or npm registry URL that carries a token (#3700, #3701), by @jong-kyung.
+    - With VP_LOG=debug or VP_LOG=info, logs record only the number of command arguments, so a --otp value or a registry token that a command passes to a package manager no longer appears in them (#3716), by @jong-kyung.
+    - vp lint, vp fmt, and vp check use the Oxlint and Oxfmt versions that come with the active vite-plus, also when a workspace package installs its own oxlint or oxfmt. Run oxlint or oxfmt directly to use a separate installation (#3734), by @fengmk2.
+    - Under vp run, task commands such as vp build, vp dev, vp test, and vp pack use the package's own vite-plus when pnpm installs a separate copy for that package, for example for another typescript version, as running the command in the package does. This fixes Vite plugins that check instanceof BuildEnvironment and vp pack with generator: 'tsgo' in such packages (#3703, #3671), by @fengmk2 and @voidzero-bot[bot].
+    - A workspace resolves one @voidzero-dev/vite-plus-core and one Vitest when a package aliases vite to core directly. Before, pnpm could keep two core variants and install two Vitest instances. Core now depends on tsrs, so production installs of core without vite-plus also download tsrs (10.9 to 23.4 MB compressed, depending on the platform) (#3744), by @voidzero-bot[bot] and @fengmk2.
+    - Behind a TLS-intercepting proxy that issues ECDSA P-521 certificates, such as Cloudflare WARP Gateway, HTTPS requests from vp and remote cache requests from vp run no longer fail with HandshakeFailure on macOS and Linux (#2792, #3760, vite-task#1070), by @Frederik-Baetens, @fengmk2, and @wan9chi.
+    - Remote cache requests from vp run follow the certificate rules of other vp requests: they trust the bundles in NODE_EXTRA_CA_CERTS and SSL_CERT_FILE, fall back to the bundled roots on Linux, and skip verification with VP_INSECURE_TLS. On Linux, an SSL_CERT_FILE or SSL_CERT_DIR that supplies no certificates now fails with an error that names the variable, instead of falling back to the bundled roots. The new TLS and CA certificates guide describes the rules on each platform (#3763, vite-task#1073), by @fengmk2.
+    - During first-run setup, "Your platform ... may not be supported" appears only when the registry has no CLI package for the platform (HTTP 404), not after TLS, proxy, or other registry errors (#3754), by @fengmk2.
+    - When packageManager declares a hash that Vite+ cannot check, such as pnpm@10.18.0+md5.abcdef, vp exec, vp run tasks, and commands such as vp build stop with an error instead of running another package manager (#3723), by @jong-kyung.
+    - A vp run call inside a cached task, such as a script that runs vp run lint; vp run compile, no longer fails to start with Invalid argument. The nested run leaves file tracking to the outer task (#3740, vite-task#1045), by @ericclemmons and @wan9chi.
+    - On Windows, a cached task that starts a 32-bit program, such as a 32-bit gpg.exe during commit signing, no longer shows a RunDLL error dialog or fails to start. The program runs untracked, and the run is reported as not cached (vite-task#1058), by @wan9chi.
+    - Shell completion for vp -C <dir> run offers the tasks of <dir> also when the directory has the name of a subcommand, such as dev. A -C directory that does not exist gets no task suggestions (#3609), by @voidzero-bot[bot] and @fengmk2.
+    - vp pack builds the packages that pack.workspace or -W selects. Before, it ignored the option and built only the root package. The pack block of each package merges over the root block, and CLI flags merge over both (#3707), by @voidzero-bot[bot] and @fengmk2.
+    - vp pack merges dotted CLI flags into the configured objects and camel-cases nested names, as tsdown does. Before, --env.X dropped every pack.env key that the command line did not repeat, and --deps.never-bundle set a key that tsdown ignored. --deps.never-bundle together with the legacy pack.external now fails with the tsdown conflict error (#3725, #3766), by @hyfdev.
+    - With dts enabled, vp pack keeps a pack.plugins value that is a single plugin or a Promise. Before, it dropped the value (#3615), by @CoderSerio.
+    - vp pack --watch rebuilds when a file that vite.config.ts imports changes (#3679), by @CoderSerio.
+    - vp lint --fix no longer rewrites vite/package.json imports to vite-plus/package.json, so vite.version still reports the Vite version (#3682), by @CoderSerio.
+    - When the install fails, vp create skips formatting, reports ✗ Dependencies were not installed in its summary, prints the commands that finish the setup, and exits with code 1. A failure of the format step alone does not fail the command (#2543), by @m0g3r and @fengmk2.
+    - vp create keeps the subdirectory of a GitHub tree URL, such as https://github.com/github/gitignore/tree/main/Global. Before, it downloaded the whole repository (#3749), by @CoderSerio.
+    - When vp create adds a project to an npm or Yarn Classic monorepo, it records workspace dependencies as *, because these package managers cannot install workspace:* (#3753), by @jong-kyung.
+    - vp create @org caches each organization template by its archive, so two registries that serve different archives for the same scope and version no longer share one cached template (#3746), by @jong-kyung.
+    - When vp create vite:generator registers a generator, it keeps the other create settings as written, such as a defaultTemplate that refers to a shared variable (#3719), by @CoderSerio.
+    - The tsconfig.json of vite:application projects, and of the apps/website app of vite:monorepo, no longer limits include to src, so vite.config.ts, tests, and scripts use the project's compiler options. Node.js code outside src needs @types/node (#3699), by @liangmiQwQ.
+    - New projects no longer tell the VS Code NPM Scripts panel to run scripts with vp, which failed when vp was not on the editor's PATH. The IDE guide shows how to select vp run (#3698), by @liangmiQwQ.
+    - vp create and vp migrate no longer write a JetBrains Node.js interpreter path, which pointed to a missing file when the global vp was not installed. Existing .idea/workspace.xml files do not change (#3661), by @liangmiQwQ.
+    - In private Yarn 2+ projects, vp create and vp migrate set up Git hooks with "postinstall": "vp config || true", because Yarn 2+ does not run prepare on install. Before, only the clone that ran the setup had the hooks (#3737), by @hyfdev.
+    - vp migrate no longer passes --ignore-scripts to pnpm 11 and later, so builds that allowBuilds approves run during its installs. The summary names the packages whose build scripts still need approval, with the command to approve them, and a project's prepare script no longer rewrites AGENTS.md or Git hooks during the migration (#3605), by @voidzero-bot[bot] and @fengmk2.
+    - vp migrate removes the vitest entry that it wrote into pnpm peerDependencyRules, because the vitest@* override already covers it, and names the removed rule in its summary. A user allowedVersions.vitest range other than '*' stays (#3606), by @voidzero-bot[bot] and @fengmk2.
+    - vp migrate writes no minimumReleaseAgeExclude entries when minimumReleaseAge is 0 or empty, which turns the pnpm release-age gate off. Before, a project that deleted the unused list got it back on every run (#3602), by @voidzero-bot[bot] and @fengmk2.
+    - The Vitest v5 check of vp migrate reads a pnpm-lock.yaml that pnpm 12 writes as two YAML documents. Before, it discarded such a lockfile, so a Vitest range across the v4/v5 boundary, such as ^4 || ^5, got a blocking finding (#3757), by @voidzero-bot[bot] and @fengmk2.
+    - vp migrate no longer blocks a bench call that runs only after a check that bench exists, such as a wrapper that works on Vitest 4 and 5. Unguarded calls and import { bench } still block (#3761), by @CoderSerio.
+    - When Oxfmt cannot carry over part of a Prettier config, such as a Prettier plugin, vp migrate lists those settings in its warnings (#3748), by @hyfdev.
+    - vp migrate also replaces tsdown/client types in the tsconfig files that a root tsconfig references (#3724), by @CoderSerio.
+    - vp migrate no longer rewrites imports inside node_modules in npm, Yarn, and Bun projects whose .gitignore does not list node_modules (#3739), by @jong-kyung.
+    - In cross-env scripts, vp migrate rewrites eslint or prettier only when it is the command that cross-env starts, not when it is an argument of another command (#3616), by @CoderSerio.
+    - vp migrate skips gitignored directories in its Vitest v5 checks and in its ts-node, tsx, and oxnode scans, so large ignored folders no longer slow it down, and a vendored file no longer prints the --full hint on every run. An invalid .gitignore line is skipped, as in Git (#3586, #3623), by @jong-kyung, @voidzero-bot[bot], and @fengmk2.
+    - vp migrate reads each source file of a package at most once for its Vitest checks. In a project that matches none of these checks, it read every source file 5 times in a standalone project and 9 times in a monorepo. Vitest v5 source edits also no longer take quadratic time in files with many edits (#2541, #3731), by @m0g3r, @fengmk2, and @jong-kyung.
+    - With Yarn 3 or later, vp update without package names updates every dependency within its range, as vp update -r does. Before, it updated nothing (#3717), by @hyfdev.
+    - vp update --help explains that --no-save leaves the dependency ranges in package.json unchanged (#3632), by @SaKaNa-Y.
+    - Vite+ writes config.json, the shim resolve cache, and the Node.js version index atomically, so an interrupted write or a parallel reader no longer sees a partial file. Before, a partial config.json broke package-manager commands, shims, and most vp env commands until you deleted it (#3666, #3662, #3722), by @jong-kyung and @liangmiQwQ.
+    - The cached Node.js version index records which mirror served it, so after you change VP_NODE_DIST_MIRROR, Vite+ no longer selects a version that the new mirror does not publish. A version range that matches exactly one installed Node.js resolves offline (#3729), by @jong-kyung.
+    - vp env clean node keeps the Node.js runtimes and prints a warning when it cannot resolve the global default version, for example lts offline without a cached index. Before, it could remove the default runtime (#3645), by @jong-kyung.
+    - vp env install checks Node.js archives in 64 KiB chunks, so it no longer loads the whole archive (about 35 to 54 MB) into memory to verify it (#3764), by @jong-kyung.
+    - When devEngines.packageManager names an unsupported package manager with onFail: "warn", vp env current, vp env print, and vp env exec print the warning once (#3692), by @jong-kyung.
+    - In system-first mode, vp --version reports the system Node.js and package manager that commands such as vp install run (#3697), by @TheAlexLichter and @fengmk2.
+    - Homebrew installs respect system-first mode: vp env off and vp env on save the mode without installing CLI dependencies, and setup prefers the system Node.js when it can run the CLI and the pinned pnpm. Before, a proxy that blocked SHASUMS256.txt.asc could prevent a switch of modes (#3674), by @Cynnamoroll and @fengmk2.
+    - vp env doctor and first-use setup recognize each common spelling of the line that sources the Vite+ env file, such as . "$HOME"/.config/vite-plus/env, and ignore commented-out lines. Before, setup could add a second block. vp implode removes the lines in these spellings too (#3660, #3708), by @voidzero-bot[bot] and @fengmk2.
+    - vp upgrade and setup remove only old version directories that Vite+ installed. Before, when VP_HOME or VP_DATA_DIR pointed to a directory that other tools also use, the cleanup could delete their version-named directories (#3713), by @jong-kyung.
+    Refactor
+    - Package-manager installs wait for the install lock without blocking the async runtime, the two Yarn version lists are fetched in parallel, and the shims and vp env commands share one lookup for the session Node.js override and the managed Node.js paths (#3758, #3695, #3663, #3664), by @jong-kyung.
+    - Atomic file writes share one helper, and errors hold URLs in a type that always redacts credentials (#3721, #3720), by @liangmiQwQ.
+    Docs
+    - The Docker guide installs libatomic1 in the production image, which Node.js 25 and later need, and checks Node.js at build time (#3225), by @kshanxs and @fengmk2.
+    - The cache guide explains that cached scripts receive only the allowed environment variables, and that cache: true also caches scripts with side effects, such as a deploy, unless you pass --no-cache (#3752), by @naokihaba.
+    - The pack guide shows how to configure plugins for vp pack and when to load them on demand (#3676), by @Cynnamoroll.
+    - The pack guide explains that Vite asset queries such as ?raw need a plugin in vp pack (#3715), by @hyfdev.
+    - The create guide explains what the built-in templates and the svelte shorthand create (#3712), by @naokihaba.
+    - The run guide and the create guide explain how -- forwards arguments in vp run and vp create (#3675), by @Cynnamoroll.
+    Chore
+    - Update npm and Rust dependencies. New generator projects from vp create vite:generator depend on bingo@^0.17.0 (#3611, #3612, #3726), by @renovate[bot] and @fengmk2.
+    - Update serde_json and the security action to clear cargo deny advisories (#3743), by @fengmk2.
+    - Check that published packages ship the files that their package.json entry points name, and give the release-manager skill guidance for rebuilt smoke tests (#3680, #3678), by @fengmk2.
+    - Shim snapshot tests compare the running Node.js and npm versions with their pins (#3730), by @jong-kyung.
+    - Add a vp staged snapshot for the rollback after a restore conflict in a linked Git worktree (#3357), by @voidzero-bot[bot] and @fengmk2.
+    - Fix two Rust tests: one failed when the only node on PATH was the Vite+ shim, and one rarely failed while a parallel test changed the CA certificate variables (#3771, #3769), by @voidzero-bot[bot] and @fengmk2.
+    - Update two vp create snapshots for the library template, which now generates declarations with tsrs (#3779), by @jong-kyung.
+    - Update the Homebrew formula to vp@1.9.0 (#3672), by @voidzero-guard[bot].
+    Bundled Versions
+
+    | Tool     | Version    | Source  | Changelog                                      |
+    | -------- | ---------- | ------- | ---------------------------------------------- |
+    | vite     | 8.4.2      | e6dcf98 | 8.4.1, 8.4.2                                   |
+    | rolldown | 1.4.0      | ba05c34 | 1.4.0                                          |
+    | oxc-node | 1.0.3      | 9030d29 | unchanged                                      |
+    | tsdown   | 0.23.9     | npm     | 0.23.9                                         |
+    | vitest   | 5.1.2      | npm     | unchanged                                      |
+    | oxlint   | 1.97.0     | npm     | 1.97.0                                         |
+    | tsrs     | 7.1.0-rc.1 | npm     | 7.1.0-beta.tsrs8, 7.1.0-beta.tsrs9, 7.1.0-rc.1 |
+    | oxfmt    | 0.82.0     | npm     | 0.82.0                                         |
+
+    Upgrade
+    vp upgrade
+    In each project, run vp migrate to update vite-plus and the vite alias to @voidzero-dev/vite-plus-core@8.4.2000 together (guide).
+    New Contributors
+    @Cynnamoroll, @ericclemmons, @Frederik-Baetens, @john-okeefe, @m0g3r
+    Full Changelog: https://github.com/voidzero-dev/vite-plus/compare/v1.9.0...v1.10.0
+    Published Packages
+    - @voidzero-dev/vite-plus-core@8.4.2000
+    - vite-plus@1.10.0
+    - create-vite-plus@1.10.0
+    Installation
+    macOS/Linux:
+    curl -fsSL https://vite.plus | bash
+    Homebrew (macOS/Linux):
+    brew tap voidzero-dev/vite-plus https://github.com/voidzero-dev/vite-plus
+    brew install voidzero-dev/vite-plus/vp
+    See the Homebrew guide to switch from the script installer or the Homebrew Core vite-plus formula.
+    Windows:
+    irm https://vite.plus/ps1 | iex
+    Or download and run vp-setup.exe from the assets below.
+    Docker:
+    docker run --rm -it -v "$PWD:/app" -w /app ghcr.io/voidzero-dev/vite-plus:1.10.0 vp build
+    Run any vp command without installing it; see the Docker guide for more.
+    Create a New App
+    Start a project without installing the global vp: create-vite-plus runs vp create through your package manager.
+    pnpm create vite-plus vite:application --directory my-app
+    cd my-app && pnpm exec vp dev
+    Run the command without arguments to pick a template interactively, and see the create guide for other package managers, templates, and options.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/voidzero-dev/vite-plus/releases/tag/v1.10.0
+ReleaseTime: 2026-12-09T05:04:26.0000000Z
