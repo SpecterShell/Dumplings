@@ -25,8 +25,11 @@ if ($TaskUpdate.NeedsMetadata) {
 
     if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
       $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-      $ReleaseNotesCNNode = $ReleaseNotesObject.SelectSingleNode('./h2[contains(., "中文")]')
+      $ReleaseNotesCNNode = $ReleaseNotesObject.SelectSingleNode('./h2[contains(., "中文") or normalize-space(.)="更新内容"]')
       if ($ReleaseNotesCNNode) {
+        if ($ReleaseNotesCNNode.InnerText.Trim() -eq '更新内容') {
+          $ReleaseNotesCNNode = $ReleaseNotesCNNode.SelectSingleNode('preceding-sibling::hr[1]') ?? $ReleaseNotesCNNode
+        }
         $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node -and $Node -ne $ReleaseNotesCNNode; $Node = $Node.NextSibling) { $Node }
         # ReleaseNotes (en-US)
         $TaskUpdate.CandidateState.Locale += [ordered]@{
@@ -36,7 +39,7 @@ if ($TaskUpdate.NeedsMetadata) {
         }
 
         # ReleaseNotes (zh-CN)
-        $ReleaseNotesCNNodes = for ($Node = $ReleaseNotesCNNode.NextSibling; $Node -and $Node.Name -notin @('h1', 'h2', 'hr'); $Node = $Node.NextSibling) { $Node }
+        $ReleaseNotesCNNodes = for ($Node = $ReleaseNotesCNNode.NextSibling; $Node -and $Node.Name -notin @('h1', 'hr'); $Node = $Node.NextSibling) { $Node }
         $TaskUpdate.CandidateState.Locale += [ordered]@{
           Locale = 'zh-CN'
           Key    = 'ReleaseNotes'
