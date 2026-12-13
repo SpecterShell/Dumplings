@@ -1,0 +1,72 @@
+Version: 0.1.6422
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6422/magpie-cli-windows-amd64.exe
+- Architecture: arm64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6422/magpie-cli-windows-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Improvements
+    - Optimized gateway event processing to handle data more efficiently.
+    Performance
+    Performance: streamed replies allocate less in the loop guard
+    Every event of every streamed reply is read by the loop guard, which copied each event's type and text into new strings. It now reads them in place, so a native Anthropic reply allocates less than half as often.
+
+    | Measure                                                        | Before  | After   | Change |
+    | -------------------------------------------------------------- | ------- | ------- | ------ |
+    | Allocations, native Anthropic reply (2000 events)              | 10,337  | 4,335   | −58%   |
+    | Memory, native Anthropic reply                                 | 5.62 MB | 5.48 MB | −2.5%  |
+    | Allocations, Chat-translated reply                             | 66,600  | 64,597  | −3%    |
+    | Allocations per text, thinking or Responses event (loop guard) | 2–3     | 0       | −100%  |
+
+    Measured on mote (18 cores), 6 interleaved rounds of 40 replies each.
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    改进
+    - 优化了网关事件处理，以更高效地处理数据。
+    性能
+    性能：流式回复在循环检测中的内存分配大幅减少
+    每条流式回复的每个事件都会经过循环检测，以前它会把事件的类型和文字各复制成新字符串。现在直接原地读取，原生 Anthropic 回复的内存分配次数减少一半以上。
+
+    | 指标                                                  | 优化前  | 优化后  | 变化  |
+    | ----------------------------------------------------- | ------- | ------- | ----- |
+    | 内存分配次数，原生 Anthropic 回复（2000 个事件）      | 10,337  | 4,335   | −58%  |
+    | 内存占用，原生 Anthropic 回复                         | 5.62 MB | 5.48 MB | −2.5% |
+    | 内存分配次数，Chat 转换回复                           | 66,600  | 64,597  | −3%   |
+    | 每个文字、思考或 Responses 事件的分配次数（循环检测） | 2–3     | 0       | −100% |
+
+    在 mote（18 核）上测量，6 轮交错，每轮 40 条回复。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/yetone/magpie/releases/tag/v0.1.6422
+ReleaseTime: 2026-12-13T22:45:24.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-13T23:14:58.2106416+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-13T23:14:58.2106416+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    3D1E851FD5140A44363D315A160089D00A4C204827F53CE56518C32222345023:
+      Observation:
+        ObservedAt: 2026-12-13T23:15:03.1485357+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-13T23:15:03.1485357+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

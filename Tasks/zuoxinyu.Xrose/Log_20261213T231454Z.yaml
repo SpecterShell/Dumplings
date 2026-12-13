@@ -1,0 +1,27 @@
+Version: 0.5.0
+Installer:
+- Architecture: x64
+  InstallerUrl: https://github.com/zuoxinyu/xrose/releases/download/v0.5.0/Xrose-0.5.0-windows-amd64-full.zip
+- Architecture: arm64
+  InstallerUrl: https://github.com/zuoxinyu/xrose/releases/download/v0.5.0/Xrose-0.5.0-windows-arm64-full.zip
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    重点更新
+    出站协议、传输层与路由规则扩展
+    - 新增 sing-box 六种出站协议支持：WireGuard、AnyTLS、ShadowTLS（v1 / v2 / v3）、Naive、Tor 与 SSH，支持通过手动节点编辑器、节点订阅链接与配置导入创建和维护。
+    - 新增 XHTTP（SplitHTTP）传输协议、VLESS 后量子原生加密（vless_encryption）、Xray 原生 Hysteria2 编译（按已选内核版本自动识别能力边界并给出降级提示）、多路复用（sing-box smux / yamux / h2mux + Brutal 与 Xray mux.cool）、TLS ECH 以及 TLS 分片（Fragment）。
+    - 升级手动节点编辑器与 16 维路由规则编排器，覆盖域名、目标/源 IP CIDR、目标/源端口、传输网络、协议嗅探、进程名/路径、入站标识与规则集等匹配维度。
+    EasyTier 与 Tailscale 异地组网能力补全
+    - EasyTier：支持虚拟 IPv6 地址与 IPv4 / IPv6 双栈策略出口网关、内嵌 MagicDNS 解析、Zstd 压缩与加密算法选择、自定义监听与公网映射监听地址、中继白名单与带宽限制、faketcp 节点地址、X25519 安全模式（公私钥管理与节点公钥绑定）、ACL v1 访问控制规则编排，以及 WireGuard VPN Portal 接入与客户端配置预览复制（私钥默认脱敏）。
+    - Tailscale：新增通告 Tags、Shields Up（阻断入站连接）、Stateful Filtering、Netfilter 模式、SSH Server、自定义守护进程监听端口与状态文件路径等高级设置；设备列表实时展示直连 / DERP 中继状态、当前中继区域、链路 RTT、收发流量与最近握手时间（隐私模式下自动隐藏敏感端点）。
+    - 异地组网内部控制协议升级至 v3；已安装旧版提权助手的设备升级后会自动提示更新提权助手。
+    本地 MCP 服务与权限管理
+    - 新增本地 MCP（Model Context Protocol）服务与 xrose-cli mcp serve / mcp status 标准输入输出桥接，支持外部 AI 客户端在本地查询状态并按「预览计划 → 确认提交」流程变更配置，敏感凭据自动脱敏并记录本地审计日志。
+    - 「设置 → MCP」新增客户端授权管理界面，支持按作用域授予或撤销读写权限。
+    sing-box 订阅路由与 DNS 规则同步
+    - 核心服务与 xrose-cli parse 支持从完整 sing-box JSON 配置订阅中解析并同步出站组、路由规则、规则集与 DNS 服务器；订阅维护的规则分组与本地自定义规则相互独立，关闭同步或移除订阅时自动清理对应状态。
+- Key: ReleaseNotesUrl
+  Value: https://github.com/zuoxinyu/xrose/releases/tag/v0.5.0
+ReleaseTime: 2026-12-11T06:02:47.0000000Z
