@@ -18,7 +18,26 @@ if ($TaskUpdate.NeedsMetadata) {
     # ReleaseTime
     $TaskUpdate.CandidateState.ReleaseTime = $Object1.published_at.ToUniversalTime()
 
-    $null = Register-DumplingsTaskIce -Context $Context -GitHubRelease $Object1
+    if ($Object1.body -match '[\p{IsCJKUnifiedIdeographs}]' -and $Object1.body -notmatch '^\s*## 安装\s') {
+      $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+      $Skip = $false
+      $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.FirstChild; $Node; $Node = $Node.NextSibling) {
+        if ($Node.Name -eq 'h2' -and $Node.InnerText -match "^(安装|What's Changed|New Contributors)$") { $Skip = $true }
+        if (-not $Skip -or ($Node.Name -eq 'p' -and $Node.InnerText -match '^Full Changelog:')) { $Node }
+      }
+      $ReleaseNotes = $ReleaseNotesNodes | Get-TextContent | Format-Text
+      if ($ReleaseNotes.Length -gt 10000) {
+        $ReleaseNotes = $ReleaseNotesObject.SelectSingleNode('./p') | Get-TextContent | Format-Text
+      }
+      # ReleaseNotes (zh-CN)
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
+        Locale = 'zh-CN'
+        Key    = 'ReleaseNotes'
+        Value  = $ReleaseNotes
+      }
+    } else {
+      $null = Register-DumplingsTaskIce -Context $Context -GitHubRelease $Object1
+    }
 
     # ReleaseNotesUrl (en-US)
     $TaskUpdate.CandidateState.Locale += [ordered]@{
