@@ -1,0 +1,64 @@
+Version: 0.1.8.0085
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.8.0085/KuKu-Remote-windows-x64-setup.exe
+- Architecture: x64
+  InstallerType: wix
+  InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.8.0085/KuKu-Remote-windows-x64.msi
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.8.0085
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.8.0085
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    📋 中文更新说明
+    - [修复 · remote] 修复 macOS 主控远控时按下 Caps Lock 切换大小写导致后台 CGEventTap 线程调用 [NSEvent eventWithCGEvent:] 触发 HIToolbox 主队列断言 SIGTRAP 闪退的问题（改为纯 CoreGraphics 字段解析与构建，同步加固 tap 线程锁与回调原子读写）；修复 Linux 桌面缺少 libayatana-appindicator3/libappindicator3 时启动即 panic 崩溃并在无托盘时关闭主窗口直接安全退出；修复 Android 13 仅主控端（controller）扫一扫相机权限竞态、WryActivity 空授权结果真空为真误放行黑屏及拒权重复弹窗锁定问题，补齐原生挂起授权、黑屏/超时检测、一键跳转系统相机权限设置与返回自动恢复；修复 Windows 客户端未读取系统 Internet Settings 代理导致分流/系统代理模式下无法登录与连自建节点而被迫开启全局 TUN 的问题，补齐 Windows/macOS 系统代理热刷新与 http=/https= 语法解析、登录/自建节点多源容灾与详细错误原因链，以及公网 WebSocket 直连受阻时的系统 HTTP 代理 CONNECT 回退
+    - [优化 · kuku-remote] 内置经 SHA-256 校验的离线 Windows 虚拟显示驱动包（x64/ARM64）并默认切换至 D3D11 SwapChain 与主硬件 GPU 自动绑定，显著提升 Win10/11、双显卡本及无网环境兼容性；打通 Windows 无显示器、仅基本显示适配器、物理关屏及 Winlogon 登录前自动拉起与常驻虚拟屏主屏接管，同步补齐 macOS 无头机 CGVirtualDisplay 自动兜底及设置页虚拟显示器自检与一键管理面板。
+    - [修复 · remote] 云端设备绑定升级为登录自动换绑：切换账号登录、扫码确认或临时设备登录时自动将设备换绑到当前账号并吊销原账号在该设备上的旧令牌与信令会话（同时保留异常跨公钥探测拦截）；补全移动端扫码确认错误原因精细提示、qr.login 诊断日志、401 令牌自动刷新与 128KB 局域网回调缓冲。修复被控端 VideoQosController 叠加计算解码延迟并在低帧率 DPB 缓存及高分流场景将交互帧率锁死在 1fps 的缺陷（设置 6fps 交互保底并消除 12 秒长冻结）；修复 Android WebCodecs pendingChunks 共享缓冲踩踏导致频繁重构解码器、burst backlog=18 卡死与错误零日志，防止 frame_ws 在 GOP 丢帧间隙误杀降级 IPC 轮询，并增加 TUN/VPN 激活后突发丢包退守 TCP 与大 IDR 包微步控发送。修复移动端左上角状态栏默认显示冗长实时参数、竖屏双行 62px 占高、展开后不自动收起及 CSS 旋转拖拽轴错位问题，实现首帧/点击画布/静置自动折叠为紧凑边缘窄条。
+    - [优化 · remote-cloud-admin] 在 KuKu 远程设置页（自建私有云与网络）新增独立的「网络代理」配置，支持跟随系统代理 / 自定义 HTTP(S) 代理 / 直连不使用代理三种模式，默认提供「仅代理登录与控制面（远控画面与直连保持直通）」开关、绕过地址列表及一键连通性测试（检测 /healthz 与 HTTP CONNECT 隧道），代理凭据以 ChaCha20-Poly1305 AEAD 加密 0600 权限持久化存储且全程脱敏不入日志，并同步打通 OTA 与网络画像请求；在云端服务与控制中心补齐社区贡献中继节点的活跃 TLS/明文错配与连通性自动/手动探测（识别 wss:// 宣告但端口返回明文等确定性故障立即自动下线停用而不误记反作弊违约，瞬时故障连续 3 次自动下线）、管理后台「立即探测 / 下线并通知 / 重新上线」操作以及「我的节点」站内告警横幅 + 6 小时去重冷却 SMTP 邮件 + 在线设备实时信令提醒，并允许贡献者直接在编辑页修正 TLS 开关/端口后一键重新探测恢复上线
+    - [优化 · feedback] 登录用户的“我的反馈”默认绑定账号（支持取消勾选匿名提交）并自动认领本机历史匿名工单，在任意登录设备实时同步全部反馈进度与官方回复（含信令跨端实时推送提醒）；已完成工单支持追评评分与说明，或在升级新版本后原单重开并自动附带新版本号、脱敏诊断日志与截图；同步升级云端工单接口、KuKu 远程五端、KuKuVM 与运营后台时间线视图。
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    KuKu Remote v0.1.8.0085 (2026-12-13)
+    Fix macOS CapsLock CGEventTap Crash, Linux Missing AppIndicator Startup Panic, Android QR Camera Permission Blackout & Windows System Proxy Support, Headless Virtual Display Auto-Takeover & D3D11 Compatibility Hardening, Fix Cross-Account Login Auto-Rebind, Android 1fps QoS Lock & WebCodecs Resets, and Mobile Top-Left HUD Obstruction & 2 More Updates
+    修复 macOS 切换大小写崩溃、Linux 缺托盘库启动崩溃、安卓仅主控端扫一扫权限黑屏及 Windows 系统代理不生效问题、无屏幕虚拟显示器自动接管与兼容模式增强、修复跨账号登录换绑失败、安卓稳定 1fps 与帧率解码器重置及移动端左上角状态栏遮挡问题等 5 项更新
+    🐛 Bug Fixes
+    - remote: Fix instant macOS SIGTRAP crash when toggling Caps Lock during remote control caused by calling +[NSEvent eventWithCGEvent:] off the main thread in CGEventTap (replaced with pure CoreGraphics field reads/writes plus tap mutex and atomic callback hardening); prevent Linux startup panic when libayatana-appindicator3/libappindicator3 is absent via dlopen probing, catch_unwind guard, and tray-absent window close exit; resolve Android 13 controller QR scanner camera permission race, WryActivity vacuous-truth empty-map grant blackout, and NotAllowedError double-prompt lockout by awaiting native CAMERA permission, adding openAppSettings across all flavors, 8s/4.5s timeout & black-preview watchdogs, and foreground auto-resume; fix Windows clients ignoring OS System Proxy (Internet Settings) by adding live-reloading Windows/macOS/env HTTP proxy resolution (supporting single-host and http=/https= syntax + ProxyOverride), routing auth/SSO/private-node requests through resilient multi-origin failover with full error source chains and 4.5s connect timeout, and adding WAN WebSocket HTTP CONNECT proxy fallback
+    - remote: Switched cloud device binding to automatic login rebind across password login, QR confirmation, and temporary device sessions while revoking the previous owner's per-device tokens and signal session (preserving mismatched-pubkey spoofing protection); added granular mobile QR confirmation error mapping, qr.login diagnostics, 401 token auto-refresh retry, and 128KB LAN callback buffer. Fixed VideoQosController double-counting render_delay_ms and sparse-frame DPB hold trapping high-resolution streams at 1fps (enforcing a 6fps interactive floor and 1.5s bounded restore hold); eliminated Android WebCodecs sharedAvccScratch corruption in pendingChunks, aligned MediaCodec stall recovery watchdogs and error diagnostics, prevented false frame_ws stalls on GOP gaps, and added post-activation TUN UDP drought TCP demotion with extended large-IDR pacing. Updated mobile top-left HUD defaults (showHudStats off by default, single compact portrait row, CSS rotation drag axis fix, and auto-collapse into the draggable edge tab after stream entry, canvas tap, or idle).
+    ✨ Improvements & Architecture
+    - kuku-remote: Bundled SHA-256-verified offline Windows Virtual Display Driver archives (x64/ARM64) defaulting to D3D11 SwapChain with automatic primary hardware GPU binding for broader Win10/11 and hybrid-GPU compatibility; enabled unattended headless, Basic Display Adapter, monitor-off, and Winlogon pre-login virtual display takeover with persistent headless retention, added macOS headless CGVirtualDisplay auto-fallback, and exposed virtual display diagnostics and controls in desktop host Settings.
+    - remote-cloud-admin: Add dedicated Network Proxy settings under KuKu Remote Settings (Private Cloud & Network) supporting Follow OS System Proxy, Custom HTTP(S) Proxy, and Direct (No Proxy) modes, with a default Control-Plane-Only toggle (keeping remote media and direct P2P unproxied), custom bypass hosts, and one-click connectivity testing (/healthz + HTTP CONNECT tunnel), persisting credentials AEAD-sealed at rest (0600) with strict redaction across logs and wiring OTA/net-profile HTTP clients; implement end-to-end contributed relay TLS/plaintext-mismatch and connectivity probing across the Cloud backend and Control Center (immediately auto-offlining deterministic wss:// plaintext or cert mismatches without false fraud strikes, auto-offlining transient failures after 3 consecutive probes), admin Probe / Offline & Notify / Bring Online actions, persisted contributor alerts with 6h-deduped SMTP email and real-time KrpExtension signals, and contributor self-service TLS/host/port editing with one-click re-probe and auto-restore
+    - feedback: Bind signed-in user feedback tickets to their cloud account by default (with anonymous opt-out) and auto-claim verified local tickets, syncing full ticket history and live reply/status notifications across all devices over signaling; support post-resolution follow-up reviews (with optional 1-5 rating) and original-ticket reopening with the new app version, scrubbed diagnostic logs, and screenshots across cloud APIs, KuKu Remote clients, KuKuVM, and the operations console timeline.
+RealVersion: 0.1.8
+ReleaseTime: 2026-12-13T11:54:13.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A687A9AC483B7130D5D4615CD2CA5EFE51A380F21C20EBC95F436D025A4B95B9:
+      Observation:
+        ObservedAt: 2026-12-13T13:12:38.3868838+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-13T13:12:38.3868838+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    8F3BAEBD4DAEA2030853E64A8539AA6596D81F0DE128F21D268FE7F0E82F8D0C:
+      Observation:
+        ObservedAt: 2026-12-13T13:12:39.8654100+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-13T13:12:39.8654100+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
