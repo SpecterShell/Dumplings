@@ -1,0 +1,55 @@
+Version: 0.1.8.0086
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.8.0086/KuKu-Remote-windows-x64-setup.exe
+- Architecture: x64
+  InstallerType: wix
+  InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.8.0086/KuKu-Remote-windows-x64.msi
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.8.0086
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.8.0086
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    📋 中文更新说明
+    - [修复 · remote] 修复 Windows 10 无边框全屏下 WebView2 DirectComposition 多平面叠加触发系统硬件光标冻结的问题（默认关闭 DirectComposition MPO 合成并保留硬件视频解码，同步增加全屏切换后光标可见性与窗口焦点刷新兜底）；修复智能选路将 Tailscale ULA IPv6（fd7a:115c::/32）误判为物理局域网第一梯队从而压制原生公网 IPv6 与 WAN P2P 直连并触发 3.5 秒黑洞退回中继的问题（改为归入 wan_direct 平级竞速）；补齐静态桌面下被控端 1100ms UDP 自动退守 TCP 的定时器触发，避免客户端同目标重订阅重置黑洞计数；将握手与中继等待耗时从网络 RTT 统计中剥离，并在直连纯 TCP 会话下通过 WebSocket Pong 时间戳持续刷新实时延时。
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    KuKu Remote v0.1.8.0086 (2026-12-13)
+    Fix Windows Fullscreen Cursor Freeze, Tailscale IPv6 LAN Misclassification & Relay RTT Telemetry
+    修复 Windows 全屏光标冻结、Tailscale IPv6 误占局域网优先级及中继 RTT 延时统计偏差
+    🐛 Bug Fixes
+    - remote: Prevent Windows 10 borderless fullscreen hardware-cursor plane freezes in WebView2 by disabling DirectComposition MPO swapchain promotion by default (keeping hardware WebCodecs decode) and refreshing cursor visibility and window focus across fullscreen transitions; exclude Tailscale ULA IPv6 (fd7a:115c::/32) from Tier-1 physical LAN priority so native global IPv6 and WAN P2P candidates race immediately without cold-start stalls; add a 1100ms timer trigger for host autonomous UDP-to-TCP demotion on static screens while preserving client UDP stall counters across same-target retries; isolate genuine Hello->Welcome roundtrip RTT from relay pairing wait and update live RTT via echoed WebSocket Pong timestamps on direct TCP sessions.
+RealVersion: 0.1.8
+ReleaseTime: 2026-12-13T13:19:33.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A687A9AC483B7130D5D4615CD2CA5EFE51A380F21C20EBC95F436D025A4B95B9:
+      Observation:
+        ObservedAt: 2026-12-13T14:14:29.6411403+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-13T14:14:29.6411403+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    8F3BAEBD4DAEA2030853E64A8539AA6596D81F0DE128F21D268FE7F0E82F8D0C:
+      Observation:
+        ObservedAt: 2026-12-13T14:14:31.3167663+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-13T14:14:31.3167663+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
