@@ -57,7 +57,12 @@ if ($Update.NeedsMetadata) {
         }
         if ($Node.InnerText -match '中文更新说明') { $InChinese = $true }
       }
-      if ($InChinese) { if (-not $Skip) { $ZhNodes.Add($Node) } } elseif (-not $Skip) { $EnNodes.Add($Node) }
+      if ($Node.Name -eq 'p' -and $Node.InnerText -match '^Full Changelog:') { $EnNodes.Add($Node); continue }
+      if ($Skip) { continue }
+      if ($Node.Name -eq 'p' -and $Node.SelectSingleNode('./strong') -and $Node.SelectSingleNode('./em[preceding-sibling::br]')) {
+        $EnNodes.Add($Node.SelectSingleNode('./strong'))
+        $ZhNodes.Add($Node.SelectSingleNode('./em'))
+      } elseif ($InChinese) { $ZhNodes.Add($Node) } else { $EnNodes.Add($Node) }
     }
 
     # ReleaseNotes (zh-CN)
