@@ -21,7 +21,7 @@ if ($Update.NeedsMetadata) {
   $Archive = [System.IO.Compression.ZipFile]::OpenRead($ArchiveFile)
   try {
     $Executable = Select-DumplingsAsset -Assets $Archive.Entries -Predicate { $_.Name -eq 'zai.exe' }
-    $Update.CandidateState.Installer[0]['NestedInstallerFiles'] = @([ordered]@{ RelativeFilePath = $Executable.FullName.Replace('/', '\'); PortableCommandAlias = 'zai' })
+    $Update.CandidateState.Installer[0]['NestedInstallerFiles'] = @([ordered]@{ RelativeFilePath = $Executable.FullName.Replace('/', '\') })
   } finally {
     $Archive.Dispose()
   }

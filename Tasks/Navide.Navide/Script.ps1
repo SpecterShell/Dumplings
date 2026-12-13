@@ -54,11 +54,25 @@ if ($Update.NeedsMetadata) {
         }
 
         $ZhNodes = for ($Node = $ZhTitleNode[0].NextSibling; $Node -and $Node.Name -notmatch '^h[1-2]$'; $Node = $Node.NextSibling) { $Node }
-        # ReleaseNotes (zh-CN)
+        # ReleaseNotes (zh-TW)
         $Update.CandidateState.Locale += [ordered]@{
-          Locale = 'zh-CN'
+          Locale = 'zh-TW'
           Key    = 'ReleaseNotes'
-          Value  = $ZhNodes | Get-TextContent | Format-Text
+          Value  = $ReleaseNotes = $ZhNodes | Get-TextContent | Format-Text
+        }
+
+        try {
+          $Conversion = Invoke-RestMethod -Uri 'https://api.zhconvert.org/convert' -Method Post -Body @{ text = $ReleaseNotes; converter = 'China' }
+          if ([string]::IsNullOrWhiteSpace($Conversion.data.text)) { throw 'Empty zhconvert response' }
+          # ReleaseNotes (zh-CN)
+          $Update.CandidateState.Locale += [ordered]@{
+            Locale = 'zh-CN'
+            Key    = 'ReleaseNotes'
+            Value  = $Conversion.data.text
+          }
+          Write-DumplingsTaskLog -Context $Context -Message 'Powered by zhconvert API: https://zhconvert.org/'
+        } catch {
+          Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
         }
       } else {
         Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No bilingual ReleaseNotes headings for version $($Update.CandidateState.Version)"
