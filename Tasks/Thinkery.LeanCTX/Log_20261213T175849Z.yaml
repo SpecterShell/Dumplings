@@ -1,0 +1,66 @@
+Version: 3.12.19
+Installer:
+- Architecture: x64
+  InstallerType: zip
+  NestedInstallerType: portable
+  InstallerUrl: https://github.com/yvgude/lean-ctx/releases/download/v3.12.19/lean-ctx-x86_64-pc-windows-msvc-cuda.zip
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Fixed
+    - A literal cd that opens a for body no longer blocks git (#2329).
+      for d in a b; do cd /abs/path && git fetch; done was refused as a lean-ctx
+      state change. A cd with one literal absolute path straight after do, in
+      a single for loop, is now followed like a cd outside a loop; while,
+      until, nested loops, functions and relative or expanded targets stay
+      unknown. When git is refused only because the run directory cannot be told,
+      the refusal now says so and suggests git -C DIR.
+    - ${p#*/} and ${p%/*} on literal values are worked out (#2320).
+      p=a/3; gh pr view ${p#*/} -R o/${p%/*} was refused as running a program on
+      lean-ctx's own state. Prefix and suffix removals (#, ##, %, %%) on
+      literal values are now computed per value; a value that cannot be worked out
+      keeps the fail-closed reading, and its refusal names the expansion instead of
+      the state directory.
+    - An unresolvable $(…) names the word, not the records directory
+      (#2319). A command whose path comes from a command substitution was
+      reported as reading ~/.local/share/lean-ctx agent records; the refusal now
+      names the word that could not be resolved and asks for a literal path.
+    Upgrade
+    lean-ctx update                 # recommended (auto-downloads + refreshes shell hooks)
+    cargo install lean-ctx          # or
+    npm update -g lean-ctx-bin      # or
+    brew upgrade lean-ctx
+    Note: After upgrading via cargo/npm/brew, run lean-ctx setup to refresh shell aliases. lean-ctx update does this automatically.
+    Full Changelog: https://github.com/yvgude/lean-ctx/compare/v3.12.18...v3.12.19
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/yvgude/lean-ctx/releases/tag/v3.12.19
+ReleaseTime: 2026-12-13T17:22:47.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    ED1E23FB0B8871B8FE90D32AA21D527834A8D9B046F244D0DA609CB98A8A22C7:
+      Observation:
+        ObservedAt: 2026-12-10T00:11:31.8588118+00:00
+        Presence: Unknown
+        VerificationStatus: UnknownError
+        SignatureType: None
+      Baseline: 
+    3D58B62D416024F2963F4D04DE61DD6E99936020669A18F092D50205EEC25346:
+      Observation:
+        ObservedAt: 2026-12-13T17:58:53.0435927+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 6E32E11A6D9975597039FA20A4EC5511F5FE5702BCB23922274B0514581B553A
+        Subject: CN=Thinkery AG, O=Thinkery AG, L=Wädenswil, S=Zürich, C=CH
+        Issuer: CN=Microsoft ID Verified CS AOC CA 03, O=Microsoft Corporation, C=US
+      Baseline:
+        ObservedAt: 2026-12-13T17:58:53.0435927+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 6E32E11A6D9975597039FA20A4EC5511F5FE5702BCB23922274B0514581B553A
+        Subject: CN=Thinkery AG, O=Thinkery AG, L=Wädenswil, S=Zürich, C=CH
+        Issuer: CN=Microsoft ID Verified CS AOC CA 03, O=Microsoft Corporation, C=US
