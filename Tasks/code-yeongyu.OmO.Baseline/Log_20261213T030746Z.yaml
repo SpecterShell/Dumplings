@@ -1,0 +1,244 @@
+Version: 5.1.108
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.108/omo-windows-x64-baseline.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    A bug report no longer sends your install or session identifiers after you turn telemetry off. /bug, /feedback and the desktop's report read your telemetry setting again when you press Send, not only when the report was prepared, so turning telemetry off in between leaves both identifiers out; the rest of the report is still sent. The session identifier is also hashed with the salt of the agent directory the caller was given, instead of the process default. (#11658, fixes #11638)
+    Fixed
+    - The EQ.omo recorder masks the desktop engine's path as one token, so the E21 golden is the same wherever the engine was built, and it refuses to write a golden that carries an absolute home-directory path. The linux-x64 E21 golden no longer records a local engine path, and senpi-eq passes again (fixes #16636). (#16636)
+    - Thread tools keep a busy terminal live while its turn heartbeat is fresh. A blocked read returns bounded, persisted messages and distinguishes host_busy from host_not_answering. (#16631) (#16631)
+    - Local thread_read requests now fetch bounded pages from live sessions and report why a read failed. Retired sessions no longer appear live or accept reads while an old host still lists them. (#16630) (#16630)
+    - The coding-agent-sessions skill finds threads of the FAP drivers skill (formerly omo-harness) in its new ~/.local/state/fap-drivers folder and through FAP_DRIVERS_STATE, still reads the old folder and OMO_HARNESS_STATE, scans a folder reached through a symlink only once, and accepts fap-drivers as an alias of the omo-harness source (#16624, fixes #16622).
+    - An MCP environment grant writer whose lock was taken over after a long stall no longer deletes the next writer's lock when it releases. The grants store used by the OpenCode edition now releases its lock only while its own owner token is still beside it, as the native engine's store does (#16616)
+    - Every push to dev now gets its own CI verdict (#16565, fixes #10362): ci.yml runs the Linux legs on each commit in its own concurrency group, so a later merge no longer cancels a queued dev run, and the new ci-platform.yml runs the macOS and Windows legs on the newest dev commit only. Auto-revert reads whichever of the two went red and judges a head only by the legs that workflow runs. A draft release is cut only from a run that ran all three platforms
+    - Release: a release is cut from one pinned commit with green CI and can no longer fail because dev moved. publish.yml stamps the pin, reproduces the stamp's bytes, publishes the stamp as release/v<version> and tags it there; nothing on the publish path reads, merges into or waits on dev. The stamp returns to dev afterwards as an ordinary release-state pull request (land-release-state) that nothing waits on. Every omo release now needs source_sha, a new dry_run input stops before anything is pushed, and the release-state merge wait with its refresh rounds is gone. (#14818, #16474) (#14818)
+    - The Windows installer no longer hangs silently on a stalled download: downloads now abort after 60 seconds without data (a slow but moving download still completes), the asset name and size are printed before the download, progress is shown, and the post-install version check is bounded with a note about first-run antivirus scans. (#14740)
+    - After an in-place omo-ai update, an omo process that was already running no longer fails with "Cannot find package '#memory-external-projection'". Memory still loads: the block goes out without the memory file listing until omo restarts, and one warning says to restart omo (fully quit the desktop app) or reinstall omo-ai if a fresh start still fails (#12362, fixes #12361 and #11560).
+    Changed
+    - The delegation categories deep-low and deep-high are one category, deep, running the latest Astra model at medium effort on the OpenAI providers. deep-low and deep-high still load as deep, and the startup migration rewrites saved configs. The ESCALATE: deep-high handoff is gone; when unsure which category fits, use unspecified-low. The final gate reviewer keeps high effort (#16627, fixes #16620).
+    - OmO now runs on Senpi 2026.12.12, which includes the GPT-6.3 Astra catalog and prompt preset. (#16625)
+    - Native keeps ultrabrain (max) and deep (medium) available on GPT-6.2 Astra when no listed provider serves GPT-6.3 Astra. (#16625)
+    - GPT-6.3 Astra is the latest Astra model: everything that names "the latest Astra" now uses it. The Obsessive profiles start on GPT-6.3 Astra and fall back to GPT-6.2 Astra at the same effort when a provider does not serve 6.3 yet. The Codex edition's default model and its bundled agents move to GPT-6.3 Astra (Codex CLI 0.177.2 or newer lists it); a config still on the previous GPT-6.2 Astra default is upgraded. In the OpenCode edition, Hephaestus on GPT-6.3 Astra runs the model's own prompt with no role appended, and an agent that carries the refusal rule states it once on every model. Telemetry exports the GPT-6.3 Astra ids. (#16625, fixes #16621)
+    - omo now runs on senpi 2026.12.11-2, the engine's leak-sweep release: the agent loop and the host no longer keep abort listeners alive after their turn or session ends (code-yeongyu/senpi#8521, code-yeongyu/senpi#8523, code-yeongyu/senpi#8530), and repeated tool calls carry the groundwork for deduplicating them (code-yeongyu/senpi#8522). (#16608, #16582)
+    Added
+    - Release: every dev commit whose CI is green is published to the npm beta tag automatically, as the next unused X.Y.Z built from that pinned commit (publish.yml channel=beta, started by the green ci push run). Stable is a promotion of that same build: publish.yml -f promote_version=X.Y.Z moves every package's latest tag and reads it back, moves the installer latest channel, gives the release the Latest badge, mirrors it to master and announces it. A red beta opens one alert issue, and the next green beta closes it. (#16562) (#16562)
+    - 740ef653c9 Merge origin/dev (#16639) and normalize E21 desktop-engine path
+    - 4d61819871 Merge pull request #16639 from code-yeongyu/fix/16636-e21-desktop-engine-path
+    - 049906ad70 style(codex-rules): format post-compact-budget test
+    - e10739b3f9 Merge origin/dev and rebuild generated runtime bundles
+    - d94a2f7668 Merge pull request #16648 from code-yeongyu/fix/16631-busy-host-jsonl-fallback (unibox whole-run ohmyopenagen-519420)
+    - 985ced7db5 build(native): refresh the launcher with the external session projector
+    - 1b51748620 docs(changes): add fragment for #16625
+    - 024feda690 chore(model-capabilities): add gpt-6.3-astra entries (#16621)
+    - 415a82eec3 feat(omo-opencode): standalone gpt-6.3 preset and refusal-rule dedupe by rule id (#16621)
+    - dcdc6fda24 feat(omo-codex): ship gpt-6.3-astra as the Codex edition default (#16621)
+    - b2454672a2 feat(telemetry): export GPT-6.3 Astra model ids (#16621)
+    - 76e5266967 feat(model-core): make gpt-6.3-astra the latest Astra id (#16621)
+    - 55f3e01f96 Merge remote-tracking branch 'origin/dev' into fix/16631-busy-host-jsonl-fallback
+    - c87b341e16 fix(thread): load the pinned projector without bundling the engine in the launcher
+    - 0a5e9df909 Merge pull request #14740 from code-yeongyu/bugaudit/windows-12344
+    - 622cd11f39 style(thread): format the inherited retired-seat assertion
+    - 5aafffe5c8 fix(thread): narrow read metadata to transcript results and share file reasons
+    - 7fa52a6e5a fix(thread): continue a fallback cursor against the same file revision
+    - 4f2158882f fix(thread): read bounded session JSONL when a local terminal cannot answer (#16631)
+    - 4402696371 Merge #16642 bounded local thread reads into the current dev tree
+    - 1b2d2da687 Merge pull request #16589 from code-yeongyu/ci/16412-pr-platform-scope
+    - 83e249aead test(eq): normalize the darwin-arm64 E21 engine path to
+
+    - 677a644723 Merge pull request #16611 from code-yeongyu/feat/16610-connector-units
+    - d24cbb15f0 style(eq): format the caseRunRoots test
+    - 24ea112758 fix(eq): mask the desktop engine path in EQ.omo goldens and refuse home-directory paths
+    - e499403bd5 Merge pull request #16577 from code-yeongyu/feat/beta-from-green-dev
+    - ceec5ecc4b Merge pull request #16627 from code-yeongyu/refactor/deep-category
+    - 0983a5a64f Merge pull request #16624 from code-yeongyu/fix/session-finder-fap-drivers-state (unibox whole-run ohmyopenagen-06fb7d)
+    - 0f8f37ff29 fix(thread): bound local live reads and honor session retirement (#16630)
+    - 1dcf35e637 test(thread): reproduce unbounded local reads and stale live seats (#16630)
+    - de7d6ea887 Merge pull request #15300 from skygunner/fix/cargo-fmt-computer-crates
+    - 1d7ad8adc5 fix(release): treat an absent changes/unreleased directory as nothing to release
+    - d29a027e79 fix(release): stop the beta allocator when the npm version lookup fails
+    - 64d7bd8af2 fix(release): let the beta alert wait for the installer channel move
+    - 3474d10794 fix(release): close the beta alert only after the whole beta landed
+    - 5f09da9a24 fix(release): start no beta for a green commit with nothing to release
+    - 3579ff6046 fix(release): count reserved release versions when a beta picks its number
+    - 7455afa17c fix(release): refuse a dry-run promotion before anything moves
+    - 2f1859360e Merge remote-tracking branch 'origin/dev' into bugaudit/windows-12344
+    - e13df15c2f docs(changes): add the fragment for the deep category merge
+    - 50a3d13574 test(eq): re-record linux-x64 EQ.omo goldens for the deep category
+    - 2cbf01d3ac fix(device-service-core): remove deletes a connector only on the manager's positive answer that it is down (#16610)
+    - 6a3ed79e30 docs(skills): route deep work to the single deep category
+    - 61cc15444b chore(generated): regenerate bundles, SDK, schemas and parity goldens for deep
+    - e08804d330 feat(categories): collapse deep-low and deep-high into one deep category
+    - c0fcbb1b93 test(cli): keep install and writeOmoConfig tests inside their temp home
+    - 236e8b3c9c Merge remote-tracking branch 'origin/dev' into feat/beta-from-green-dev
+    - a23d7c3ee6 Merge pull request #16566 from code-yeongyu/fix/release-from-pinned-commit
+    - 86cfbf496e test(eq): carry the coding-agent-sessions description change into the E21-E24 goldens (only that string)
+    - 720268a551 Merge pull request #14730 from code-yeongyu/bugaudit/9790-fix
+    - dc8dc6765f Merge remote-tracking branch 'origin/dev' into ci/16412-pr-platform-scope
+    - 332ae3e395 Merge pull request #16613 from code-yeongyu/fix/16604-windows-child-shutdown-bridges
+    - 213ab95860 Merge pull request #16565 from code-yeongyu/fix/10362-per-commit-ci
+    - 9bee1d0a86 docs(changes): add the fragment for #16624
+    - 8cf119da33 fix(coding-agent-sessions): read the renamed fap-drivers state folder
+    - f1b76b16bc Merge remote-tracking branch 'origin/dev' into bugaudit/9790-fix
+    - 83ec8958e9 Merge pull request #12362 from code-yeongyu/fix/memext-mixed-payload
+    - cc3d4a122d fix(device-service-core): a connector is running only when its process is; install, stop and record removal fail per connector and never delete a running unit (#16610)
+    - f57ac59562 docs(changes): add the #16616 fragment
+    - 61e2c9325b Merge remote-tracking branch 'origin/dev' into fix/10362-per-commit-ci
+    - 698acb43fa fix(auto-revert): every invocation re-judges both workflows' red heads, so a replaced pending completion loses nothing (#16565 review)
+    - 752e3a9c0e Merge branch 'dev' into ci/16412-pr-platform-scope
+    - 8363456c92 Merge remote-tracking branch 'origin/dev' into bugaudit/9790-fix
+    - 4072e8c9c6 Merge remote-tracking branch 'origin/dev' into fix/memext-mixed-payload
+    - 4fbcf96306 Merge pull request #11658 from code-yeongyu/fix/11638-feedback-consent-at-submit
+    - 408c082a2f feat(device-service-core): keep a Dori connector running as one user unit per bundle (#16610)
+    - 9140969c78 fix(release): the unpinned gate judges a SHA's ci-platform.yml run as its full-matrix verdict (#16565 review)
+    - 43f31beb71 fix(auto-revert): defer while an ancestor's run is unfinished; a green run re-judges the red head after it (#16565 review)
+    - d9f16e917e docs(changes): add fragment
+    - aa21e15b00 fix(release): check out write-job-summary.sh in landing-alert before its summary step
+    - 74112f5ead Merge remote-tracking branch 'origin/dev' into fix/release-from-pinned-commit
+    - c7be40c88e Merge remote-tracking branch 'origin/dev' into bugaudit/9790-fix
+    - 07dfabf1f3 Merge remote-tracking branch 'origin/dev' into fix/memext-mixed-payload
+    - 902e007b78 Merge remote-tracking branch 'origin/dev' into feat/beta-from-green-dev
+    - e5094c5f01 Merge remote-tracking branch 'origin/fix/release-from-pinned-commit' into feat/beta-from-green-dev
+    - 943b099704 Merge remote-tracking branch 'origin/dev' into fix/10362-per-commit-ci
+    - fdbfcf8fa9 changes: link the #16565 fragment to its PR (#10362)
+    - 25c3dc81b6 Merge remote-tracking branch 'origin/dev' into HEAD
+    - 127218adca Merge remote-tracking branch 'up/dev' into fix/11638-feedback-consent-at-submit
+    - b51b4a710c Merge pull request #16601 from code-yeongyu/release/v5.1.107-source-state
+    - e4d71acf40 Merge remote-tracking branch 'up/dev' into bugaudit/9790-fix
+    - 81698537c2 Merge remote-tracking branch 'up/dev' into fix/11638-feedback-consent-at-submit
+    - 3cc15bfcef Merge remote-tracking branch 'up/dev' into fix/memext-mixed-payload
+    - 22211f76b8 Merge remote-tracking branch 'up/dev' into bugaudit/9790-fix
+    - ce341154a7 Merge remote-tracking branch 'up/dev' into fix/11638-feedback-consent-at-submit
+    - f9c552ef31 Merge remote-tracking branch 'up/dev' into fix/memext-mixed-payload
+    - 07c8683d07 fix(release): refuse pins whose child cannot publish, make dry_run write nothing, report every failed landing
+    - 59ac11f610 changes: name the #10362 fragment after its PR (16565.md)
+    - fc5bc66f30 Merge remote-tracking branch 'up/dev' into bugaudit/9790-fix
+    - eb13471fd8 Merge remote-tracking branch 'up/dev' into fix/memext-mixed-payload
+    - b58c980bc6 Merge remote-tracking branch 'up/dev' into fix/11638-feedback-consent-at-submit
+    - 28f921e964 Merge remote-tracking branch 'origin/dev' into fix/10362-per-commit-ci
+    - baa98455b0 Merge remote-tracking branch 'origin/dev' into fix/release-from-pinned-commit
+    - 0c223ac946 Merge remote-tracking branch 'up/dev' into fix/memext-mixed-payload
+    - 4e3b71648e Merge remote-tracking branch 'up/dev' into bugaudit/9790-fix
+    - 6f85690d4c Merge remote-tracking branch 'up/dev' into fix/11638-feedback-consent-at-submit
+    - 527420e766 Merge remote-tracking branch 'up/dev' into fix/memext-mixed-payload
+    - 8f71119e5b Merge remote-tracking branch 'up/dev' into bugaudit/9790-fix
+    - f339838753 Merge remote-tracking branch 'up/dev' into fix/11638-feedback-consent-at-submit
+    - da95bb822a fix(release): keep every publish run in the one serialized concurrency group (#13149)
+    - 0d7f71c20c feat(release): publish a beta from every green dev commit; promote it to latest with one checked tag move
+    - bcdbb139ee docs(release): document the pinned-only release, its post-release dev landing, dry_run and the #16474 rerun rules
+    - ceca2a3e57 fix(release): cut every release from one pinned commit on its own branch; land the stamp on dev afterwards
+    - a999331ed4 Merge remote-tracking branch 'up/dev' into bugaudit/9790-fix
+    - 81ac7b2961 Merge remote-tracking branch 'up/dev' into fix/11638-feedback-consent-at-submit
+    - ac5ae79733 Merge remote-tracking branch 'up/dev' into fix/memext-mixed-payload
+    - fa8de04c21 Merge remote-tracking branch 'up/dev' into bugaudit/9790-fix
+    - 956d464711 Merge remote-tracking branch 'up/dev' into fix/11638-feedback-consent-at-submit
+    - 799b7c6db2 Merge remote-tracking branch 'up/dev' into fix/memext-mixed-payload
+    - ab3a0f4fd4 Merge remote-tracking branch 'origin/dev' into HEAD
+    - 60b63e06bd Merge remote-tracking branch 'up/dev' into bugaudit/9790-fix
+    - a088e402b8 Merge remote-tracking branch 'up/dev' into fix/memext-mixed-payload
+    - 155371ef23 Merge remote-tracking branch 'up/dev' into fix/11638-feedback-consent-at-submit
+    - 7f8ecf11fb Merge remote-tracking branch 'up/dev' into fix/11638-feedback-consent-at-submit
+    - 76e7f659ad Merge remote-tracking branch 'up/dev' into bugaudit/9790-fix
+    - ca34abb9df Merge remote-tracking branch 'up/dev' into fix/memext-mixed-payload
+    - 6baa5ae73b Merge remote-tracking branch 'up/dev' into fix/11638-feedback-consent-at-submit
+    - b7d49e51fb Merge remote-tracking branch 'up/dev' into fix/memext-mixed-payload
+    - 1e13578455 Merge remote-tracking branch 'up/dev' into bugaudit/9790-fix
+    - 53e31645eb Merge remote-tracking branch 'up/dev' into fix/memext-mixed-payload
+    - 5ab1fb9b48 Merge remote-tracking branch 'up/dev' into bugaudit/9790-fix
+    - b188eb4cde Merge remote-tracking branch 'up/dev' into fix/memext-mixed-payload
+    - c9a0c3a497 Merge remote-tracking branch 'up/dev' into fix/11638-feedback-consent-at-submit
+    - 2cfee159a2 Merge remote-tracking branch 'up/dev' into bugaudit/9790-fix
+    - 98581960df Merge remote-tracking branch 'up/dev' into fix/11638-feedback-consent-at-submit
+    - 60622df5b7 Merge remote-tracking branch 'up/dev' into fix/memext-mixed-payload
+    - 0663a02ec5 Merge remote-tracking branch 'origin/dev' into pr-14730
+    - 4951465827 Merge remote-tracking branch 'origin/dev' into fix/memext-mixed-payload
+    - c87a31ef90 Merge remote-tracking branch 'origin/dev' into fix/11638-feedback-consent-at-submit
+    - 8a20581e02 Merge remote-tracking branch 'origin/dev' into fix/memext-mixed-payload
+    - 26c73c10fe Merge remote-tracking branch 'origin/dev' into fix/11638-feedback-consent-at-submit
+    - 7cd39dca51 Merge remote-tracking branch 'origin/dev' into pr-14730
+    - bc3a05c200 Merge remote-tracking branch 'origin/dev' into fix/11638-feedback-consent-at-submit
+    - 675c919a2e Merge remote-tracking branch 'origin/dev' into pr-14730
+    - 93baf7edb5 Merge remote-tracking branch 'origin/dev' into fix/memext-mixed-payload
+    - f32e0121b3 Merge remote-tracking branch 'up/dev' into bugaudit/9790-fix
+    - cd378767ac Merge remote-tracking branch 'up/dev' into bugaudit/9790-fix
+    - c683ae8d0d Merge remote-tracking branch 'up/dev' into bugaudit/9790-fix
+    - c8a958cbb0 Merge remote-tracking branch 'origin/dev' into HEAD
+    - 32489e575d test(get-worker): match the version-check function on LF so a Windows CRLF checkout finds it
+    - 181d80852d Merge remote-tracking branch 'origin/dev' into fix/11638-feedback-consent-at-submit
+    - 88e5447e52 Merge remote-tracking branch 'origin/dev' into fix/memext-mixed-payload
+    - f52d0d8902 fix(get-worker): keep the --version exit code on Windows PowerShell 5.1; fit the pwsh downloader tests in bun's default timeout
+    - efac5d9350 Merge remote-tracking branch 'up/dev' into bugaudit/9790-fix
+    - 6a1d0dc8db fix(omo-opencode): one tar environment per extraction; an inherited LC_ALL keeps its character locale as LC_CTYPE
+    - 14168b201a Merge remote-tracking branch 'origin/dev' into fix/memext-mixed-payload
+    - 2799cad060 Merge remote-tracking branch 'origin/dev' into fix/11638-feedback-consent-at-submit
+    - 01851725f7 Merge remote-tracking branch 'origin/dev' into bugaudit/windows-12344
+    - 1bbaf7c119 fix(memory): mark the default renderer loader pure so split SDK builds drop its orphan chunk
+    - f3ff4cc587 Merge remote-tracking branch 'origin/dev' into fix/memext-mixed-payload
+    - 6279fc7ab7 Merge remote-tracking branch 'origin/dev' into fix/11638-feedback-consent-at-submit
+    - c82249e8e1 Merge remote-tracking branch 'up/dev' into bugaudit/9790-fix
+    - 0c48f3744a chore(get-worker): declare pwsh as a binary the installer tests run
+    - 8240baa52c Merge remote-tracking branch 'origin/dev' into bugaudit/windows-12344
+    - 3c4fb34ee5 style(omo-opencode): bun fmt archive-entry-validator.test.ts (#14730)
+    - 7e24eb4212 test(get-worker): run the stall curl once instead of raising test timeouts (#12344)
+    - be6bac1340 test(get-worker): format, knip-entry the fixture server, type it as an http Server and let curl tests outlive the breaker (#12344)
+    - 19edc0759f Merge remote-tracking branch 'origin/dev' into bugaudit/windows-12344
+    - 15118d0769 Merge remote-tracking branch 'origin/dev' into pr14730
+    - d856ed9f92 Merge remote-tracking branch 'origin/dev' into pr12362
+    - 982041411f Merge remote-tracking branch 'origin/dev' into pr11658
+    - a20d4921f3 Merge dev into fix/memext-mixed-payload; generated bundles carried at dev's copy (source-only; the integrator regenerates at the train head)
+    - 8794b4f63d Merge dev into this branch: submit re-reads consent and withholds hashes (this PR) on dev's async session reads; the consent tests await prepare and record the native consent answer dev's gate now requires
+    - fef61d53b5 Merge latest dev into computer crate fmt PR
+    - 12314c2531 fix(rust): cargo fmt --check clean for omo-computer-backend-fake + omo-computer-session
+    - 5b9be8c5cd test(memory-core): drop projection test timeout override
+    - 513334d018 Merge remote-tracking branch 'origin/dev' into lane/mem12362-b86fc8ed
+    - e429a60800 fix(ci): repair feedback consent branch checks
+    - 6a50df285d Merge origin/dev into fix/11638-feedback-consent-at-submit
+    - 0472f0d820 docs(changes): add the #14740 change fragment
+    - cd59ed7708 Merge origin/dev into bugaudit/windows-12344
+    - c1f0a563ba fix(get-worker): bound Windows installer downloads by inactivity and show progress (#12344)
+    - 549486f433 binary-downloader: pin only the tar locale categories the parser needs and share the spawn env (#9790)
+    - 5195b91e58 chore(build): regenerate plugin bundles for #11638
+    - 7b64322a68 Merge remote-tracking branch 'origin/dev' into fix/11638-feedback-consent-at-submit
+    - 8a6cba3ad0 Merge the pre-rebase head of fix/11638-feedback-consent-at-submit (its fix is already in this tree, rebased onto dev)
+    - 7105f2c254 docs(changelog): add fragment for #11638 fix
+    - d4abccb67a fix(feedback): re-read telemetry consent at submit and hash sessions with the caller's env
+    - cc013095f3 fix(memory): recover from an unavailable projection sidecar
+    - fd9715e791 chore(bundle): raise omo.js budget for the external-projection loader fallback (+1.1 KB)
+    - 9fb73362f0 Merge commit 'a471e596f5c791d704661afcc3c9221fc2d2adcb' into HEAD
+    - a7724d7f69 Merge remote-tracking branch 'origin/dev' into HEAD
+    - 1f7fd5185f Merge remote-tracking branch 'origin/dev' into bwbc/12362
+    - d12f546f3f Merge commit 'a8ad98e3e864d3f66c101a39139fa2ce3ff7fbd7' into bwbc/12362
+    - 6e075bd577 Merge remote-tracking branch 'origin/dev' into fix/memext-mixed-payload
+    - c968a8a212 Merge remote-tracking branch 'origin/dev' into fix/memext-mixed-payload
+    - cec56be0db fix(memory): keep a degraded compile's expiries out of the cache entry
+    - c3def02827 fix(memory): retry a degraded projection compile from the cache and warn once per process
+    - aedd8e34c6 docs(changes): note the projection renderer fallback (#12362)
+    - 3a97b5811c fix(memory): degrade when the external projection renderer cannot load
+    - 4f3e14eb74 docs(changelog): add fragment for #11638 fix
+    - c3b228aab5 fix(feedback): re-read telemetry consent at submit and hash sessions with the caller's env
+    Thank you to 1 community contributor:
+    - @skygunner:
+      - Merge remote-tracking branch 'origin/dev' into HEAD
+      - Merge remote-tracking branch 'origin/dev' into HEAD
+    bun add -g omo-ai
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.108
+ReleaseTime: 2026-12-13T02:51:04.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-13T03:07:55.4514649+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-13T03:07:55.4514649+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

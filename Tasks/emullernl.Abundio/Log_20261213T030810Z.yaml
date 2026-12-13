@@ -1,0 +1,20 @@
+Version: 4.3.2
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/emullernl/abundio/releases/download/v4.3.2/Abundio_4.3.2_x64-setup.exe
+- Architecture: x64
+  InstallerType: wix
+  InstallerUrl: https://github.com/emullernl/abundio/releases/download/v4.3.2/Abundio_4.3.2_x64_en-US.msi
+Locale:
+- Locale: en-GB
+  Key: ReleaseNotes
+  Value: |-
+    ✨ Improvements
+    - Terminals waste less effort on staying sharp. Abundio now does far less bookkeeping when deciding which panes get GPU drawing, so typing, switching Tabs and dragging a divider no longer make it re-check every layout. Changing the theme or font also stops throwing away work the terminal would redo anyway. (#311)
+    - Warm Tabs stay warm in the background. A Window you weren't looking at used to drop its recently viewed Tabs after five seconds, just to be safe. It turns out each Window has its own GPU allowance on macOS, so they now stay ready, and switching back no longer means a redraw. (#311)
+    🐛 Bug Fixes
+    - No more panes going blank from GPU juggling. Closed terminals now hand their GPU slot back at once instead of whenever the browser got round to it, so a visible pane can't lose its drawing because the count was off. A pane that keeps losing its slot settles on the plain renderer instead of trying again forever. (#311)
+- Key: ReleaseNotesUrl
+  Value: https://github.com/emullernl/abundio/releases/tag/v4.3.2
+ReleaseTime: 2026-12-09T19:39:26.0000000Z

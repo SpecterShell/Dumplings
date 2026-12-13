@@ -1,0 +1,53 @@
+Version: 0.75.4
+Installer:
+- Architecture: x64
+  InstallerType: wix
+  InstallerUrl: https://github.com/zhitongblog/unterm/releases/download/v0.75.4/Unterm-0.75.4-x64.msi
+- Architecture: arm64
+  InstallerType: wix
+  InstallerUrl: https://github.com/zhitongblog/unterm/releases/download/v0.75.4/Unterm-0.75.4-arm64.msi
+Locale:
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/zhitongblog/unterm/releases/tag/v0.75.4
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/zhitongblog/unterm/blob/HEAD/CHANGELOG.md
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Fixed
+    - Single-Process Multi-Window Forwarding for "Open in Unterm" (unterm-app/src/forward.rs, unterm-app/src/lib.rs, unterm-app/src/window.rs).
+      - Forwarded non---tab launches (such as Windows Explorer's "Open in Unterm" / "Open Unterm here" or re-launching unterm.exe) to the running GUI instance via instance.new_window (carrying cwd and command) and brought the newly opened window to the foreground.
+      - Eliminated duplicate GUI processes attaching to the same unterm-core, which previously caused both windows to adopt identical copies of every tab, fight over PTY resizes, lag, and disrupt input in the original window when the second window closed.
+    - CI Gate Sync (ci/next-core-gui-pane.ps1).
+      - Updated sidebar::tests:: gate count to 38 and registered the new fit_subtitle and custom_title tests as required checks.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/zhitongblog/unterm/blob/HEAD/CHANGELOG.md#v0754--2026-12-13
+ReleaseTime: 2026-12-13T01:38:56.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    8F3BAEBD4DAEA2030853E64A8539AA6596D81F0DE128F21D268FE7F0E82F8D0C:
+      Observation:
+        ObservedAt: 2026-12-13T03:09:00.0714041+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-13T03:09:00.0714041+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    533577D75AFB1F99DADAC34F408E64C4E5351F43F0B96C09F6D3213EA993654E:
+      Observation:
+        ObservedAt: 2026-12-13T03:09:02.3154734+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-13T03:09:02.3154734+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
