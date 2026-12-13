@@ -36,16 +36,19 @@ if ($TaskUpdate.NeedsMetadata) {
 
     # ReleaseNotes (en-US)
     if (-not [string]::IsNullOrWhiteSpace($Object2.body)) {
-      # The body ends with installer links and the auto-generated contributor list, which add nothing to the manifest.
-      $ReleaseNotesBody = $Object2.body -replace '(?ms)^##\s+Download\b.*?(?=^##\s|\z)', ''
-      $ReleaseNotesBody = $ReleaseNotesBody -replace '(?ms)^##\s+New Contributors\b.*\z', ''
-      # Drop the leading signed/installer build list
-      $ReleaseNotesBody = $ReleaseNotesBody -replace '(?m)^macOS builds are signed and notarized\.[^\r\n]*\r?\n?', ''
-      $ReleaseNotesBody = ($ReleaseNotesBody -split "\r?\n" | Where-Object { $_ -notmatch '^\s*-\s*(macOS Apple Silicon|macOS Intel|Windows x64|Windows arm64|Linux x64|Linux arm64)\s*$' }) -join "`n"
+      $ReleaseNotesObject = $Object2.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+      $Skip = $false
+      $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.FirstChild; $Node; $Node = $Node.NextSibling) {
+        if ($Node.Name -eq 'h2') { $Skip = $Node.InnerText -match '^(Download|New Contributors)\b' }
+        if ($Node.Name -eq 'p' -and $Node.InnerText -match '^Full Changelog:') { $Skip = $false }
+        if ($Skip -or $Node.InnerText -match '^macOS builds are signed') { continue }
+        if ($Node.Name -eq 'ul' -and $Node.SelectSingleNode('.//a[contains(@href, "nuphos-releases.s3.amazonaws.com/desktop/")]')) { continue }
+        $Node
+      }
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesBody | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
