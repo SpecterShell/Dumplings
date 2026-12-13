@@ -43,7 +43,13 @@ switch -Regex (Get-DumplingsTaskStatus -Context $Context) {
 
       $Document = Invoke-WebRequest -Uri $Uri -UserAgent $DumplingsBrowserUserAgent | ConvertFrom-Html
       $ReleaseNotesNode = $Document.SelectSingleNode("//article[contains(@class, 'changelog-entry') and .//h3[@class = 'changelog-version' and normalize-space(.) = 'v$Version'] and .//span[contains(@class, 'changelog-platform-tag') and normalize-space(.) = 'Windows']]/div[@class = 'changelog-groups']")
-      if (-not $ReleaseNotesNode) { return $null }
+      if (-not $ReleaseNotesNode) {
+        $Language = if ($Uri.Contains('/zh/')) { '中文' } else { 'English' }
+        $ReleaseNotesObject = $Object2.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+        $ReleaseNotesNode = $ReleaseNotesObject.SelectSingleNode("./h2[normalize-space(.)='$Language']/following-sibling::*[1][self::ul]")
+        if ($ReleaseNotesNode) { $ReleaseNotesNode | Get-TextContent | Format-Text }
+        return
+      }
 
       # The list markers are decorative spans and would split every item across two lines.
       $ReleaseNotesNode.SelectNodes('.//span[contains(@class, "changelog-item-mark")]').ForEach({ $_.Remove() })
