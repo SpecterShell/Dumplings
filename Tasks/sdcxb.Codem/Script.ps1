@@ -31,10 +31,11 @@ if ($TaskUpdate.NeedsMetadata) {
         if ($Node.Name -match '^h([1-6])$') {
           $HeadingLevel = [int]$Matches[1]
           if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-            $Skip = $Node.InnerText -match '发布信息'
+            $Skip = $Node.InnerText -match '发布信息|^校验$'
             if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
           }
         }
+        if ($Node.Name -eq 'p' -and $Node.InnerText -match '^发布日期' -and $Node.InnerText.Contains('下载')) { continue }
         if (-not $Skip) { $Node }
       }
       # ReleaseNotes (zh-CN)
