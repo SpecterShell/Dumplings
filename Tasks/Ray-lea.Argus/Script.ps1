@@ -6,10 +6,14 @@ $Object1 = Invoke-GitHubApi -Uri 'https://api.github.com/repos/Ray-lea/Argus/rel
 $Context.CurrentState.Version = $Object1.tag_name -replace '^v'
 
 # Installer
-$Context.CurrentState.Installer += [ordered]@{
-  Architecture  = 'x64'
-  InstallerType = 'nullsoft'
-  InstallerUrl  = $Object1.assets.Where({ $_.name.EndsWith('.exe') -and $_.name.Contains('x64') -and $_.name -match 'setup' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
+foreach ($Asset in $Object1.assets) {
+  if ($Asset.name -match '^Argus_.+_(x64|arm64)-setup\.exe$') {
+    $Context.CurrentState.Installer += [ordered]@{
+      Architecture  = $Matches[1]
+      InstallerType = 'nullsoft'
+      InstallerUrl  = $Asset.browser_download_url | ConvertTo-UnescapedUri
+    }
+  }
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
