@@ -1,0 +1,31 @@
+Version: 2.27.13
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/lsjwzh/MultiCC/releases/download/v2.27.13/multicc-desktop-2.27.13-windows-x64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    v2.27.13 - Dispatch recovery backoff, dispatch-row retention, and process reclaim (2026-12-13)
+    - Back off per operation in cross-machine dispatch recovery: an unreachable peer is re-probed on a 2s → 8s → 30s → 120s ladder instead of every 2 seconds, and the recovery loop now sleeps until the earliest due retry, so a dead peer no longer turns recover_remote into a CPU hot loop (the mechanism behind a serve process spinning at 159% CPU for 26+ hours while a paired machine was down).
+    - Bring orchestration_operations into retention: terminal dispatch rows are pruned 7 days after both sides settled their receipts, with a 30-day hard TTL for terminal rows whose receipt is never acknowledged — unacked rows are never deleted inside the TTL, so receipt catch-up keeps working. Tune via MULTICC_ORCHESTRATION_RETENTION_OPERATION_DAYS and MULTICC_ORCHESTRATION_RETENTION_UNACKED_OPERATION_DAYS; the offline maintenance tool gained --operation-days / --unacked-operation-days and richer report counters.
+    - Reap the Codex turn subtree as a process group: the codex app-server now leads its own process group (its router-mcp child inherits it), and termination upgrades from single-pid SIGTERM to group-wide SIGTERM/SIGKILL, aligning the Codex path with the Claude path so bridge / app-server / router-mcp leftovers no longer survive a finished turn.
+    - Retire an idle mbrowser-daemon after 45 minutes without any IPC request instead of staying resident forever (override with MBROWSER_DAEMON_IDLE_MS, 0 restores the old behavior). Only headless Chrome instances the daemon launched itself are recycled — the daily browser, external attaches, and any headed window are always kept — and the next call transparently re-spawns and re-attaches via the profile SingletonLock.
+- Key: ReleaseNotesUrl
+  Value: https://github.com/lsjwzh/MultiCC/releases/tag/v2.27.13
+ReleaseTime: 2026-12-13T04:40:36.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-13T05:13:31.9633052+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-13T05:13:31.9633052+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
