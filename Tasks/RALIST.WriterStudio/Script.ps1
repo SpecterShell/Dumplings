@@ -19,26 +19,32 @@ if ($TaskUpdate.NeedsMetadata) {
     $TaskUpdate.CandidateState.ReleaseTime = $Object1.published_at.ToUniversalTime()
 
     if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
-      # Each release appends a "Source SHA" line and an "Asset SHA-256" block after the changes.
+      # Each release appends localized Known issues subheadings, a "Source SHA" line, and an "Asset SHA-256" block.
       $ReleaseNotesDocument = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
       $Skip = $false
       $SkippedHeadingLevel = 0
+      $SkipHeadingPattern = '(?i)(SHA-256|Checksum|Hash|Download|校验和|下载)|^\s*(Русский|Russian|Español|Spanish|Português|Portuguese|Deutsch|German|Français|French|Italiano|Italian|Polski|Polish|Українська|Ukrainian|日本語|Japanese|한국어|Korean|中文|简体中文|繁體中文)(\s*\([^)]*\))?\s*$'
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesDocument.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
         if ($Node.Name -match '^h([1-6])$') {
           $HeadingLevel = [int]$Matches[1]
           if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-            $Skip = $Node.InnerText -match '(?i)(SHA-256|Checksum|Hash|Download|校验和|下载)'
+            $Skip = $Node.InnerText -match $SkipHeadingPattern
             if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
           }
         }
         if (-not $Skip -and $Node.InnerText -notmatch '(?i)^\s*Source SHA:') { $Node }
       }
+      $ReleaseNotesText = if ($ReleaseNotesNodes) { $ReleaseNotesNodes | Get-TextContent | Format-Text } else { $null }
 
-      # ReleaseNotes (en-US)
-      $TaskUpdate.CandidateState.Locale += [ordered]@{
-        Locale = 'en-US'
-        Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+      if (-not [string]::IsNullOrWhiteSpace($ReleaseNotesText)) {
+        # ReleaseNotes (en-US)
+        $TaskUpdate.CandidateState.Locale += [ordered]@{
+          Locale = 'en-US'
+          Key    = 'ReleaseNotes'
+          Value  = $ReleaseNotesText
+        }
+      } else {
+        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
@@ -52,6 +58,47 @@ if ($TaskUpdate.NeedsMetadata) {
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
+  }
+
+  foreach ($LocaleSpec in @(
+      @{ Locale = 'ru-RU'; Path = 'ru' }
+      @{ Locale = 'es';    Path = 'es' }
+      @{ Locale = 'pt-BR'; Path = 'pt' }
+    )) {
+    # Clear any stale version-anchored ReleaseNotesUrl before attempting localized lookup.
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
+      Locale = $LocaleSpec.Locale
+      Key    = 'ReleaseNotesUrl'
+      Value  = $null
+    }
+
+    try {
+      $LocalizedUpdatesUrl = "https://authr.app/$($LocaleSpec.Path)/updates/"
+      $LocalizedUpdatesDocument = Invoke-WebRequest -Uri $LocalizedUpdatesUrl | ConvertFrom-Html
+      $LocalizedReleaseArticle = $LocalizedUpdatesDocument.SelectSingleNode("//article[@id='$Version']")
+      if ($LocalizedReleaseArticle) {
+        $LocalizedNotesNodes = $LocalizedReleaseArticle.SelectNodes('./*[not(self::header)]')
+        $LocalizedNotesText = if ($LocalizedNotesNodes) { $LocalizedNotesNodes | Get-TextContent | Format-Text } else { $null }
+        if (-not [string]::IsNullOrWhiteSpace($LocalizedNotesText)) {
+          $TaskUpdate.CandidateState.Locale += [ordered]@{
+            Locale = $LocaleSpec.Locale
+            Key    = 'ReleaseNotes'
+            Value  = $LocalizedNotesText
+          }
+          $TaskUpdate.CandidateState.Locale += [ordered]@{
+            Locale = $LocaleSpec.Locale
+            Key    = 'ReleaseNotesUrl'
+            Value  = "${LocalizedUpdatesUrl}#${Version}"
+          }
+        } else {
+          Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes ($($LocaleSpec.Locale)) for version $($TaskUpdate.CandidateState.Version)"
+        }
+      } else {
+        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes ($($LocaleSpec.Locale)) for version $($TaskUpdate.CandidateState.Version)"
+      }
+    } catch {
+      Write-DumplingsTaskWarning -Context $Context -Message "Could not read the release notes ($($LocaleSpec.Locale))" -ErrorRecord $_
+    }
   }
 }
 Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate
