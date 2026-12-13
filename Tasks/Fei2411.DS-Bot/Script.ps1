@@ -25,6 +25,12 @@ if ($TaskUpdate.NeedsMetadata) {
       $ReleaseNotesEnNodes = [System.Collections.Generic.List[object]]::new()
       $ReleaseNotesZhNodes = [System.Collections.Generic.List[object]]::new()
       for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+        if ($Node.Name -eq '#comment' -and $Node.OuterHtml -match '<!--\s*hotfix\s*-->') {
+          $Skip = $false
+          $ReleaseNotesLocale = 'zh-CN'
+          continue
+        }
+        if ($Node.Name -eq 'hr' -and $ReleaseNotesLocale -eq 'zh-CN') { $ReleaseNotesLocale = 'en-US'; continue }
         if ($Node.Name -in @('h1', 'h2', 'h3')) {
           $Skip = $Node.InnerText -match 'Download|下载'
           if ($Node.Name -eq 'h3' -and -not $Skip) {
