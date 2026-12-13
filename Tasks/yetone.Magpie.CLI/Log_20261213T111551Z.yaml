@@ -1,0 +1,74 @@
+Version: 0.1.6349
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6349/magpie-cli-windows-amd64.exe
+- Architecture: arm64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6349/magpie-cli-windows-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Improvements
+    - WorkBuddy now checks models.json for Magpie settings only once per change, reducing repeated file reads.
+    - Editing a YAML configuration now parses an unchanged file only once, improving performance.
+    Performance
+    Performance: the Agents page's poll stops re-reading Goose's and WorkBuddy's configs
+    While the window is open it asks every agent's row whether its config still points at magpie. For Goose and for WorkBuddy (and CodeBuddy Code), each ask parsed the whole config again even when the file hadn't changed: on the owner's machine that was 42 MB (Goose) and 34 MB (WorkBuddy's 180 KB models.json) of allocation in 35 minutes. Both are now read once each time the file changes; a change is still seen at once.
+
+    | Measure                                                                              | Before    | After   | Change  |
+    | ------------------------------------------------------------------------------------ | --------- | ------- | ------- |
+    | WorkBuddy "is magpie in models.json" check, memory per ask (124 KB file, Windows 11) | 423,830 B | 272 B   | −99.94% |
+    | WorkBuddy check, time per ask (Windows 11)                                           | 1.66 ms   | 10.2 µs | −99.4%  |
+    | WorkBuddy check, allocations per ask (Windows 11)                                    | 4,226     | 2       | −99.95% |
+    | Goose model read, memory per ask (1.8 KB config, Windows 11)                         | 156,353 B | 1,192 B | −99.2%  |
+    | Goose model read, time per ask (Windows 11)                                          | 339 µs    | 38.5 µs | −89%    |
+    | Goose model read, allocations per ask (Windows 11)                                   | 3,026     | 11      | −99.6%  |
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    改进
+    - WorkBuddy 现在每次更改仅检查一次 models.json 中的 Magpie 设置，减少重复文件读取。
+    - 编辑 YAML 配置时，未更改的文件现在仅解析一次，从而提升性能。
+    性能
+    性能：Agents 页面的轮询不再反复解析 Goose 和 WorkBuddy 的配置
+    窗口开着时，会不停地检查每个 agent 的配置是否还指向 magpie。Goose 和 WorkBuddy（以及 CodeBuddy Code）每次检查都把整个配置文件重新解析一遍，即使文件根本没变：在作者的电脑上，35 分钟里 Goose 占了 42 MB、WorkBuddy 的 180 KB models.json 占了 34 MB 的内存分配。现在文件每变一次只读一次，改动依然立刻能看到。
+
+    | 指标                                                                              | 优化前    | 优化后  | 变化    |
+    | --------------------------------------------------------------------------------- | --------- | ------- | ------- |
+    | WorkBuddy「models.json 里有没有 magpie」检查，每次内存（124 KB 文件，Windows 11） | 423,830 B | 272 B   | −99.94% |
+    | WorkBuddy 检查，每次耗时（Windows 11）                                            | 1.66 ms   | 10.2 µs | −99.4%  |
+    | WorkBuddy 检查，每次分配次数（Windows 11）                                        | 4,226     | 2       | −99.95% |
+    | Goose 读取模型，每次内存（1.8 KB 配置，Windows 11）                               | 156,353 B | 1,192 B | −99.2%  |
+    | Goose 读取模型，每次耗时（Windows 11）                                            | 339 µs    | 38.5 µs | −89%    |
+    | Goose 读取模型，每次分配次数（Windows 11）                                        | 3,026     | 11      | −99.6%  |
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/yetone/magpie/releases/tag/v0.1.6349
+ReleaseTime: 2026-12-13T11:02:07.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-13T11:15:54.6194867+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-13T11:15:54.6194867+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    3D1E851FD5140A44363D315A160089D00A4C204827F53CE56518C32222345023:
+      Observation:
+        ObservedAt: 2026-12-13T11:15:58.4920059+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-13T11:15:58.4920059+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

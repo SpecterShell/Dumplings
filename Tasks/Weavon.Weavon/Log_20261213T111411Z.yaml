@@ -1,0 +1,76 @@
+Version: 0.3.1
+Installer:
+- Architecture: x64
+  InstallerType: zip
+  NestedInstallerType: portable
+  Commands:
+  - weavon
+  InstallerUrl: https://github.com/weavon/weavon/releases/download/v0.3.1/weavon-v0.3.1-x86_64-pc-windows-msvc.zip
+  NestedInstallerFiles:
+  - RelativeFilePath: weavon-v0.3.1-x86_64-pc-windows-msvc/weavon.exe
+    PortableCommandAlias: weavon
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Weavon v0.3.1 brings major embedded PDF upgrades, deeper Pandoc 3.14 compatibility across Markdown, LaTeX, Lua, and lightweight markup formats, Linux .deb and .rpm packages, safer server and sandbox defaults, and 110 merged community pull requests since v0.3.0.
+    Highlights
+    Embedded PDF and CJK typography
+    - Added page footnotes at the bottom of the page of each call in native mode, with automatic multi-page splitting for long notes, table and multi-column reservation, TOC convergence, and PDF/A-2u and PDF/UA-1 tagging. Use -V pdf-notes=endnotes (or -V notes=endnotes / -V endnotes) to keep one end section.
+    - Added per-glyph CSS font-family fallback lists with real bold and italic face loading and serif, sans-serif, monospace, and emoji generic names, plus installed CJK system font discovery and CFF/CID-keyed CFF/CFF2 font subsetting.
+    - Added native-mode block raw HTML layout for <div>, <p>, <figure> with <figcaption>, <a href>, <img>, and <table> with colspan, rowspan, and scope, wired into weavon audit so supported HTML no longer reports false drops.
+    - Added full author CSS support for inline code rules and tr, th, and td table cell backgrounds and colors, including explicit none/transparent header clearing and per-cell row_head_columns /TH /Scope /Row tagging.
+    - Changed the embedded PDF image budget to count stored PDF bytes with a 256 MiB default, removed silent image downscaling, and added caller-only -V pdf-max-image-mib=N.
+    - Added CSS Paged Media named pages, page groups, counter(group-pages), leader() TOC dots, inline image vertical-align, Knuth-Plass CJK spacing, SVG <use>/<symbol> support, and \less/\cdot TeX math.
+    Pandoc 3.14 parity, Lua, and Quarto/R Markdown compatibility
+    - Passed 67,041 of 67,041 stored Pandoc 3.14 conformance test units (66,908 byte-identical, 0 regressions) and refreshed the server matrix against Pandoc 3.14.
+    - Matched Pandoc 3.14 across 351 ranked LaTeX commands, beamer, elsarticle, wrapfigure, \citetext, theorem labels, linear-time \href group scanning, and linear-time parsing across Markdown, MediaWiki, DokuWiki, ANSI, AST diff, and LaTeX citations.
+    - Accepted +RTS ... -RTS options in compat mode and loaded init.lua from --data-dir for Quarto and R Markdown workflows.
+    - Completed Pandoc 3.14 Lua parity with copy-on-write walks, per-thread Lua VM pooling, unified host and Lua memory limits, and HTTP/HTTPS URL inputs.
+    - Closed dozens of writer and reader parity gaps across Muse, MediaWiki, Texinfo, AsciiDoc, Djot, Org, Typst, Haddock, Jira, HTML tables, MathML, syntax highlighting, and DOCX.
+    CLI, bindings, packaging, and reliability
+    - Added .deb and .rpm packages for x86_64 and aarch64 Linux, a traditional Vimscript plugin, and numbered section titles in the HTML book sidebar when number-sections is set.
+    - Omitted wildcard Access-Control-Allow-Origin by default in native weavon server mode (with explicit --cors-allow-origin), added trust-record ownership checks, and kept Pandoc wildcard CORS in compat mode.
+    - Added --reference-doc=FILE support in Python compat.convert_text and compat.convert_file, finer cancellation checkpoints in weavon_convert_ex, Nix sandbox test portability, Windows path and clock fixes, a race fix in single-flight template caching, and halved macOS parent RSS on large refused MCP calls.
+    - Kept full v0.3.0 source compatibility across all six published Rust crates (weavon, weavon-ast, weavon-core, weavon-c, weavon-archive, and weavon-pdf) and turned on the x86_64 machine outliner for Linux release builds.
+    Thank you to our contributors
+    Weavon v0.3.1 includes 110 merged community pull requests and dozens of detailed reports tested against Pandoc 3.14 and real books. Thank you to everyone who sent fixes, tracked down edge cases, and shared feedback.
+    Pull requests
+    - @Felix2180 (68 pull requests) for thorough Pandoc 3.14 parity fixes across Muse, MediaWiki, Texinfo, Djot, Org, Typst, Haddock, Jira, Windows paths, and the test harness.
+    - @tomscytale (17 pull requests) for AsciiDoc inline and table fixes, HTML table column widths, and CI gate and server test improvements.
+    - @VimWei (16 pull requests and 9 PDF and audit reports) for CJK system font discovery, CSS Paged Media named pages, counter(group-pages), leader(), inline image alignment, inline code CSS, the Vimscript plugin, math audit reporting, and real-book PDF stress testing.
+    - @MedicV2 (6 pull requests) for fixing quadratic-time paths across LaTeX citations, ANSI quotes, AST diff, Markdown links, DokuWiki quotes, and MediaWiki tables.
+    - @Xeltic69 (3 pull requests) for SVG <use>/<symbol> rendering, named-page top margins, and glyph-name splitting.
+    Reports and feedback
+    - @shivangp76 (#29 to #41) for 13 detailed Pandoc parity, MathML, smart-quote, and syntax highlighting reports.
+    - @karimul (#94 to #102 and #111 to #113) for 12 LaTeX reader, beamer/elsarticle, math, Windows --resource-path, and DOCX reports.
+    - @FNoonan720 (#142 and #143) for reporting Quarto and R Markdown +RTS and --data-dir init.lua compatibility issues.
+    - @peteroupc (#21) for requesting \less and \cdot TeX math in the embedded PDF engine.
+    - @idoleat (#187) for raising HTML book sidebar TOC section numbering.
+    - @zcaioduque, @mtzanidakis, @guncelkod, and @danzig666 for reporting native server CORS defaults, Nix sandbox test paths, Python --reference-doc support, and C ABI cancellation checkpoints.
+    Full details are in CHANGELOG.md and the v0.3.0 to v0.3.1 compare view.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/weavon/weavon/releases/tag/v0.3.1
+ReleaseTime: 2026-12-13T09:48:36.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    ED1E23FB0B8871B8FE90D32AA21D527834A8D9B046F244D0DA609CB98A8A22C7:
+      Observation:
+        ObservedAt: 2026-12-12T02:12:27.3680657+00:00
+        Presence: Unknown
+        VerificationStatus: UnknownError
+        SignatureType: None
+      Baseline: 
+    EF491492C21A3C07C790E695B7C7F5399D7835874F6E0A0DB83C372AC704ECB9:
+      Observation:
+        ObservedAt: 2026-12-13T11:14:23.2296554+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-13T11:14:23.2296554+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

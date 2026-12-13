@@ -1,0 +1,36 @@
+Version: 1.1.8
+Installer:
+- Architecture: x64
+  InstallerType: inno
+  Scope: user
+  ProductCode: '{7E3C2B1A-4D5F-4B8E-9C1A-6F2D3E4B5A61}_is1'
+  FileExtensions:
+  - torrent
+  InstallerUrl: https://github.com/Multron-Community/Multron-Download-Manager/releases/download/v1.1.8/Multron-Download-Manager-1.1.8-x64-Setup.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Multron Download Manager v1.1.8
+    Downloads that use many connections no longer get stuck at 0 KB/s when the server stops sending on all of them at once.
+    Changes
+    - No more downloads stuck at 0 KB/s with many connections. Some servers, such as Microsoft's download servers for Windows ISO files, stop sending data on every connection for a while when too many are open. A download with 100 connections then showed 0 KB/s for long stretches and only came back for a few seconds every half minute. Now, when no data has arrived on any connection for 8 seconds, Multron Download Manager goes on with half as many connections (but at least 8), closes the extra ones right away and reconnects a connection that has been quiet for 10 seconds instead of 30. This also covers connections whose request the server has not answered at all yet. Downloads with 8 connections or fewer are not affected.
+    - The connection count in the download list is right. When a download adds connections by itself, the list now shows for example "16/16 conn." instead of "16/8 conn.", like the download window already did.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Multron-Community/Multron-Download-Manager/releases/tag/v1.1.8
+ReleaseTime: 2026-12-13T11:00:22.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    4E07E116803647E1A03DAE96CCD54DF58BF6C378BBF3074E20D25FC9762D8798:
+      Observation:
+        ObservedAt: 2026-12-13T11:10:49.2252061+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-13T11:10:49.2252061+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
