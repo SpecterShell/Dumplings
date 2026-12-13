@@ -20,24 +20,40 @@ $Context.CurrentState.Installer += [ordered]@{
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
 if ($Update.NeedsMetadata) {
   try {
+    $Version = $Update.CandidateState.Version
+    $Link = $Object1.SelectSingleNode("//a[@href='/changelog/$Version/' or (starts-with(@href, '/changelog/') and substring-after(@href, '#')='$Version')]").Attributes['href'].Value
+    if (-not $Link) { throw "No changelog link for $Version" }
+    $Uri = [uri]::new([uri]'https://riot-optimizer.com/', $Link)
+    $Object3 = Invoke-WebRequest -Uri $Uri | ConvertFrom-Html
+
+    if ($Uri.Fragment) {
+      $ReleaseNotesTitleNode = $Object3.SelectSingleNode("//article//h2[@id='$Version']")
+      if (-not $ReleaseNotesTitleNode) { throw "Missing changelog section for $Version" }
+      $Date = $ReleaseNotesTitleNode.SelectSingleNode('./following-sibling::*[1][self::p]')
+      $Notes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and $Node.Name -ne 'h2'; $Node = $Node.NextSibling) {
+        if ($Node -ne $Date) { $Node }
+      }
+      # ReleaseTime
+      $Update.CandidateState.ReleaseTime = [datetime]::ParseExact($Date.InnerText.Trim(), 'd MMMM yyyy', [cultureinfo]::InvariantCulture)
+    } else {
+      $ReleaseNotesTitleNode = $Object3.SelectSingleNode('//article/h1')
+      $Notes = $ReleaseNotesTitleNode.SelectNodes('./following-sibling::node()')
+      # ReleaseTime
+      $Update.CandidateState.ReleaseTime = $Object3.SelectSingleNode('//article//time[@datetime]').Attributes['datetime'].Value
+    }
+
     # ReleaseNotesUrl (en-US)
     $Update.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
-      Value  = "https://riot-optimizer.com/changelog/$($Update.CandidateState.Version)/"
+      Value  = $Uri.AbsoluteUri
     }
-    $Object3 = Invoke-WebRequest -Uri "https://riot-optimizer.com/changelog/$($Update.CandidateState.Version)/" | ConvertFrom-Html
-
-    # ReleaseTime
-    $Update.CandidateState.ReleaseTime = $Object3.SelectSingleNode('//article//time[@datetime]').Attributes['datetime'].Value
-
-    $ReleaseNotesTitleNode = $Object3.SelectSingleNode('//article/h1')
     if ($ReleaseNotesTitleNode) {
       # ReleaseNotes (en-US)
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesTitleNode.SelectNodes('./following-sibling::node()') | Get-TextContent | Format-Text
+        Value  = $Notes | Get-TextContent | Format-Text
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Update.CandidateState.Version)"
