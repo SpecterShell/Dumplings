@@ -1,0 +1,56 @@
+Version: 2.6.2
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/Cookieboty/nomi/releases/download/v2.6.2/Nomi-Setup-2.6.2.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Nomi· 诺米 2.6.2
+    拖入对话的文件夹可直接浏览并持久授权读写，新增知识库模型熔断保护，并全面优化桌面内核、视图与手机端的运行性能与稳定性。
+    - 支持拖入文件夹生成可点击目录引用：点击即可在右侧工作区浏览文件与子目录；拖入或确认授权的文件与目录支持持久读写，子目录无需重复确认，权限可在设置中随时撤销。
+    - 新增知识库向量与重排序熔断保护：接口连续失败 3 次后自动停止无效请求并保留已有向量，修改配置或测试连接成功后自动恢复。
+    - 提升 CLI 与统一网关兼容性：修复第三方专属 CLI 模型目录异常，支持 Gemini CLI 0.68 隔离配置合并与 OpenAI 工具调用 thought_signature 往返透传，过滤 Codex 不支持的推理档位并准确显示重试进度。
+    - 全面降低桌面与手机端 CPU 与内存开销：优化流式对话同步、缓存上限、后台轮询与网关写盘，修复手机端 Bot 断线重连刷新与 Android 后台持锁上限。
+    - 新增手机远程控制中继服务端独立部署脚本与中英文部署文档。
+    细节
+    - 个人菜单中折叠的 Antigravity CLI 卡片优先显示 Gemini 每周剩余额度。
+    - 切换模型时自动同步过期的会话状态，空闲且模型来源未变时自动重试一次。
+    - 网关默认仅为失败、中断、取消或重试请求保留脱敏正文，同时保持正常用量统计。
+    - 修复蜂群冷会话加载路径校验、桌面端 Bot 批量拉取回复丢失、CLI 预览缓存清理与用户提问卡片首次拉取失败恢复问题。
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Adds clickable workspace folder references with persistent read-write consent, knowledge endpoint circuit breakers, broader CLI and gateway compatibility, and cross-platform performance and memory improvements.
+    - Opens dropped folders as clickable directory references in the side workspace, with persistent read-write access for dropped or approved files and folders that can be revoked anytime in settings.
+    - Trips a circuit breaker after 3 consecutive knowledge embedding or rerank failures while preserving existing vectors, resetting automatically after config updates or a successful connection test.
+    - Hardens CLI and gateway compatibility by guarding non-account model catalogs, merging Gemini CLI 0.68 settings in an isolated home, preserving Gemini thought_signature across OpenAI tool-call round-trips, filtering unsupported Codex reasoning tiers, and reporting Codex retry progress accurately.
+    - Cuts CPU hotspots, unbounded caches, redundant polling, and unnecessary gateway disk writes across the Go kernel, React views, avatar runtime, and mobile app, while fixing mobile Bot reconnect refresh and Android WakeLock capping.
+    - Adds standalone deployment scripts and bilingual guides for self-hosting the mobile control relay server.
+    Details
+    - Prefers Gemini weekly quota on collapsed Antigravity CLI cards in the user menu.
+    - Syncs stale session state before retrying a model switch once when idle on the same model source.
+    - Keeps redacted gateway request/response bodies only for failed, aborted, canceled, or retried turns while preserving usage accounting.
+    - Hardens swarm cold-session path validation, prevents desktop Bot replies from disappearing during mid-batch refreshes, fixes CLI preview bucket cleanup keys, and restores backoff retry for user question cards.
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Cookieboty/nomi/releases/tag/v2.6.2
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Cookieboty/nomi/releases/tag/v2.6.2
+ReleaseTime: 2026-12-14T17:27:13.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-14T18:06:07.1908786+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T18:06:07.1908786+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
