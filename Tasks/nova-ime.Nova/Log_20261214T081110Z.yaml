@@ -1,0 +1,41 @@
+Version: 1.0.6.1.1
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/nova-ime/nova-windows/releases/download/v1.0.6.1.1/Nova-1.0.6.1.1-installer.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Nova 星语 1.0.6.1.1（Windows）
+    本次版本仅针对 Windows 端，重点修复精简版系统 / 老旧设备无法出候选框或无法打字的问题，以及高缩放下的界面文字遮挡。
+    精简版 Windows 与老旧 CPU 兼容性加固
+    - 无需安装 VC++ 运行库：全部核心程序与模型后端均已静态链接，不依赖系统 VC++ 运行库。
+    - 多架构 CPU 自动适配：模型推理后端改为按本机 CPU 指令集动态加载（支持从基础 x64 / SSE4.2 到 AVX2 / 新架构），修复无 AVX2 的老旧 CPU 或部分虚拟机崩溃导致无法打字的问题。
+    - 候选框 GDI 兜底渲染：图形依赖（d2d1、DWrite、d3d11、dxgi、dcomp）改为延迟加载并增加缺失前探测；当精简版系统缺失 DirectComposition / WARP 或显卡环境异常时，自动回退为极简 GDI 候选框，保证依然能正常出候选与选字。
+    - 精简版系统输入法注册回退：当系统精简了 PowerShell 导致自动添加输入法失败时，自动改用系统原生接口（InstallLayoutOrTip）注册，并在安装完成页给出明确指引。
+    - 消除 shcore 静态依赖：所有 DPI API 改为运行时动态查找，降低精简系统加载门槛。
+    界面文字遮挡与多屏高 DPI 修复
+    - 设置窗口：加宽布局、优化「整句输入风格」展开说明与自动改字提示排版，支持跨屏拖动时的动态 DPI 缩放（WM_DPICHANGED），避免高缩放下文字截断或被遮挡。
+    - 插件中心：修复窄窗口下顶部工具栏挤压、详情区长文案与插件设置项被截断的问题，支持操作按钮自动折行与多屏初始 DPI 对齐。
+    检查更新
+    Nova 不联网，也不会自己检查更新。想及时用上新版本，可以用公开的更新脚本 https://github.com/nova-ime/nova-update ，自己运行或交给你的 agent 定时运行。每个 Release 都附有 SHA256SUMS。
+    Full Changelog: https://github.com/nova-ime/nova-windows/compare/v1.0.6.1...v1.0.6.1.1
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/nova-ime/nova-windows/releases/tag/v1.0.6.1.1
+ReleaseTime: 2026-12-14T07:52:57.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A687A9AC483B7130D5D4615CD2CA5EFE51A380F21C20EBC95F436D025A4B95B9:
+      Observation:
+        ObservedAt: 2026-12-14T08:11:27.0074905+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T08:11:27.0074905+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

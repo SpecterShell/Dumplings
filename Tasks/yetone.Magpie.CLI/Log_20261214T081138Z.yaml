@@ -1,0 +1,68 @@
+Version: 0.1.6462
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6462/magpie-cli-windows-amd64.exe
+- Architecture: arm64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6462/magpie-cli-windows-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Improvements
+    - Gateway responses now return a stage’s arrays as a single set.
+    Performance
+    Performance: long relayed replies reuse their buffers on every CPU core
+    A relayed Messages reply passes through several stages, each holding the part of an event that hasn't ended yet. A finished reply hands its stages' buffers to the next reply. On a multi-core machine, nearly half of long replies missed those buffers and grew them again, because the pool kept part of them on the core that gave them back. Every core now finds a finished stage's buffers. Like before, buffers nobody takes are freed after two garbage collections. Measured on mote (18 cores):
+
+    | Measure                                                             | Before     | After    | Change |
+    | ------------------------------------------------------------------- | ---------- | -------- | ------ |
+    | Long replies that grew their buffers again (416 KB reply, 300 runs) | 113 of 300 | 0 of 300 | −100%  |
+    | Buffer memory such a reply allocates again                          | 82 KB      | 0 KB     | −100%  |
+    | Memory per Messages reply (2,000 events, both orders)               | 1.322 MB   | 1.299 MB | −1.8%  |
+    | CPU per Messages reply                                              | 11.41 ms   | 11.44 ms | same   |
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    改进
+    - Gateway 响应现在将阶段的数组作为单一集合返回。
+    性能
+    性能：长回复在每个 CPU 核上都能复用缓冲
+    转发的 Messages 回复要经过几道处理，每道都要暂存还没结束的事件片段。回复结束后，这些缓冲交给下一个回复复用。在多核机器上，近一半的长回复拿不到这些缓冲，只能重新分配：池子把其中一部分留在了归还它的那个核上。现在每个核都能拿到上一个回复的缓冲；没人取用的缓冲和以前一样，两次垃圾回收后释放。在 mote（18 核）上实测：
+
+    | 指标                                                         | 优化前    | 优化后   | 变化  |
+    | ------------------------------------------------------------ | --------- | -------- | ----- |
+    | 需要重新分配缓冲的长回复（416 KB 回复，300 次）              | 113 / 300 | 0 / 300  | −100% |
+    | 这类回复重新分配的缓冲                                       | 82 KB     | 0 KB     | −100% |
+    | 每个 Messages 回复的内存分配（2,000 个事件，前后顺序各一遍） | 1.322 MB  | 1.299 MB | −1.8% |
+    | 每个 Messages 回复的 CPU                                     | 11.41 ms  | 11.44 ms | 持平  |
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/yetone/magpie/releases/tag/v0.1.6462
+ReleaseTime: 2026-12-14T08:02:31.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-14T08:11:41.8860631+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T08:11:41.8860631+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    3D1E851FD5140A44363D315A160089D00A4C204827F53CE56518C32222345023:
+      Observation:
+        ObservedAt: 2026-12-14T08:11:44.7062400+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T08:11:44.7062400+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
