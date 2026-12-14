@@ -1,0 +1,69 @@
+Version: 0.1.14
+Installer:
+- Architecture: x64
+  InstallerType: inno
+  InstallerUrl: https://github.com/markverse-app/markverse/releases/download/v0.1.14/MarkVerse-v0.1.14-windows-x64-setup.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    MarkVerse v0.1.14 — 更新日志 / Release Notes
+    中文更新日志
+    新增与优化
+    - 内置 SIL OFL 开源可变字体与统一排版规范：默认内置 Inter Variable（正文无衬线）、Source Serif 4 Variable（正文衬线）与 JetBrains Mono Variable（代码块/行内代码/源码模式），配合既有 STIX Two Math 数学字体与集中式 typography 排版规范表，跨平台开箱即获一致的出版级阅读与写作质感，同时完整保留本机任意字体覆盖能力 @xddcode
+    - 智能风格 CJK 回退链：新增字体风格自动推断（无衬线 / 衬线 / 等宽），当用户指定任意西文或中文字体时自动匹配对应风格的 CJK 回退链（Windows / macOS / Linux），避免「西文衬线 + 中文无衬线」的混搭违和感 @xddcode
+    - OpenType 精细排版控制：为表格单元格、代码块与源码模式启用等宽数字（tnum）防止数字列抖动；在「设置 → 排版」新增「代码编程连字」开关（=>、!=、->），并同步五语国际化 @xddcode
+    - HTML / PDF / 长图导出完整同步用户排版：导出与打印现在全面继承你在设置中选择的自定义正文字体、代码字体、正文字号、行高、代码字号与代码连字开关，实现真正的所见即所得 @xddcode
+    - 中文段落首行 Tab / Shift+Tab 全角缩进：在普通段落按 Tab 插入标准两汉字全角空格（ ），不触发 CommonMark 缩进代码块且保存/导出稳定保留；按 Shift+Tab 一键退回（代码块、列表与表格保持原有结构缩进与跳格行为） @xddcode
+    - 新增 PicGo / PicList 本地 HTTP Server 图床支持：支持在「设置 → 图片与附件」中配置并一键检测本地 PicGo / PicList 服务（限制本地回环地址），解锁全部 PicGo 图床插件；同步优化图床错误提示中英文国际化 @xddcode
+    - 外部文件变更常驻重载横幅与智能监视：外部编辑器修改文件后，编辑器顶部展示常驻不抢焦点的提示横幅，支持一键「重新载入 / 另存副本 / 保留当前」，重载时完整保持当前滚动位置与光标附近选区；文件监视器新增 mtime + 文件大小预检以降低轮询开销 @xddcode
+    - 非 UTF-8 编码与 BOM 原样保真 + 原子另存为覆盖：保存 UTF-8 BOM、UTF-16 LE/BE、GBK/GB18030 文档时自动按原编码与 BOM 写回，不再静默转码；系统另存为对话框确认「替换」后支持通过原子临时文件安全覆盖目标文件 @xddcode
+    安全与数据保护加固
+    - Mermaid SVG DOM 白名单清洗与导出严格 CSP：导出/打印/长图全面采用 html5ever DOM 白名单清洗内联 SVG（拦截 <script> / <foreignObject> / <animate> / on* / javascript: 与外部 CSS url()，同时保留 C4 图人物图标与 PDF/长图远程图片），内部脚本改为精确 sha256 哈希 CSP @xddcode
+    - AI 助手工作区读取收紧与防重定向泄露：read_file 工具复用文本扩展名白名单并拦截隐藏文件/目录（.env / .git 等），仅在用户显式打开文件夹时启用磁盘工具，并禁止 HTTP 跨域重定向防 API Key 泄露 @xddcode
+    - 删除保护、恢复日志瘦身与自动保存退避：删除包含未保存改动的文档或目录时自动转为冲突草稿并在删除弹窗预警；干净的已保存文件不再重复写入 session.json 全文，恢复时优雅跳过已不存在的干净文件并给出提示；自动保存失败按文档版本退避，避免反复打断输入 @xddcode
+    补丁修复
+    - 修复行内代码跨行折行多出空背景药丸的问题：优化 TextBlockElement 行内药丸的软折行下游亲和坐标与逐行右边界计算，彻底消除行内代码整词折到下一行时在上一行末尾残留空白灰块的现象，并精修 0.75px 细边框比例 @xddcode
+    - 修复更新弹窗 Release Notes 未渲染 Markdown 的问题：更新弹窗的更新日志改为接入 MarkVerse 自带的原生 Markdown 预览渲染器（带 AST 解析缓存），正确渲染各级标题、加粗、行内代码、列表与分割线 @xddcode
+    - 修复多行数学公式 aligned / 矩阵跨行对齐与上下标位置：新增 MathGridElement 二维数学网格布局，使 \begin{aligned} 等号/不等号严格按 & 列对齐、矩阵各列居中对齐，并优化单上标/单下标相对基线的垂直偏移 @xddcode
+    - 修复侧边栏树形导轨重叠与对齐、IME 组字误判未保存、重命名竞态及自定义主题 ID 覆盖：消除嵌套目录导轨重复绘制与多余空白；ProseEngine 引入 committed_revision 避免输入法组字期间误触发脏标记或自动保存循环；支持 Windows 仅改大小写重命名并保护正在保存中的文件；保留未加载自定义主题 ID 且使用 CSPRNG 生成单实例 Token @xddcode
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    English Release Notes
+    New & Improved
+    - Bundled SIL OFL Variable Editorial Fonts & Unified Typography Scale: Bundled Inter Variable (sans prose), Source Serif 4 Variable (serif prose), and JetBrains Mono Variable (code blocks, inline code, and source mode) alongside STIX Two Math, unified under a single src/typography.rs token scale across the visual canvas, source view, settings preview, and export @xddcode
+    - Style-Aware CJK Fallback Chains: Automatically infers Sans / Serif / Mono style for user-selected font families across Windows, macOS, and Linux so CJK fallback always matches the primary typeface's visual style @xddcode
+    - OpenType Tabular Numerals & Code Ligatures Toggle: Enabled tabular numerals (tnum) for tables, code blocks, and source mode, and added a persisted "Code ligatures" toggle (calt / liga) in Settings → Typography with full 5-locale translations @xddcode
+    - 100% Typography Sync in HTML / PDF / Long-Image Exports: Print and HTML/PDF/PNG exports now inherit your configured prose font, code font, prose size, line-height, code size, and ligature preference @xddcode
+    - CJK-Friendly Paragraph Tab / Shift+Tab Indentation: Pressing Tab in an ordinary paragraph inserts two full-width ideographic spaces (\u{3000}\u{3000}) that survive CommonMark round-trips without creating indented code blocks, paired with symmetric Shift+Tab outdenting (lists, tables, and code blocks retain their structural behavior) @xddcode
+    - PicGo / PicList Local HTTP Server Image Host: Added loopback-only PicGo / PicList image upload and connectivity probe support in Settings → Images & Attachments, along with localized media error messages @xddcode
+    - Persistent External-Change Reload Banner & mtime Watcher: Added a non-focus-stealing top banner (Reload / Save Copy / Keep Current) whenever a file changes externally while preserving scroll offset and selection across reloads; pre-checks mtime + size before reading files @xddcode
+    - Encoding & BOM Round-Trip Fidelity + Atomic Save-As Replace: Preserves UTF-8 BOM, UTF-16 LE/BE, and GBK/GB18030 encodings on save, and supports atomic temp-file replacement after explicit OS Save-As overwrite confirmation @xddcode
+    Security & Data Safety
+    - DOM-Allowlist Mermaid SVG Sanitizer & Strict CSP: Replaced regex SVG filtering with an html5ever DOM allowlist (preserving C4 raster <image> icons and remote PDF/long-image photos) and switched internal print/long-image scripts from 'unsafe-inline' to exact sha256 CSP hashes @xddcode
+    - Hardened AI Workspace Tools & Redirect Protection: Restricted AI read_file to allowlisted text extensions and non-hidden paths when a folder is explicitly opened, and disabled HTTP redirects to prevent API key forwarding @xddcode
+    - Delete Protection, Slimmer Recovery Journal & Autosave Backoff: Detaches unsaved tabs as conflict drafts (with warning in the delete dialog) instead of closing them on trash, omits clean file-backed full text from session.json with a recovery notice for missing files, and backs off failed autosaves per revision @xddcode
+    Bug Fixes
+    - Inline Code Soft-Wrap Phantom Pill Fix: Fixed inline code/highlight background pills using downstream wrap-boundary affinity and per-line wrap edge coordinates so spans wrapping cleanly onto the next line no longer leave an empty grey pill at the trailing edge of the previous line @xddcode
+    - Native Markdown Rendering in Update Dialog Release Notes: Replaced the naive line stripper in the Software Update modal with MarkVerse's cached native Markdown AST preview renderer so #### headings, bold, inline code, and lists render cleanly @xddcode
+    - True 2D Math Grid Alignment & Subscript Positioning: Introduced MathGridElement so \begin{aligned} columns align strictly on &, cases left-align, and matrix columns center-align across rows, while refining standalone superscript/subscript vertical offsets without shifting the base glyph @xddcode
+    - Sidebar Tree Guides, IME Dirty Flicker, Rename Safety & Theme ID Preservation: Deduplicated and aligned nested sidebar tree guides, introduced ProseEngine::committed_revision so IME composition never flickers dirty state or loops autosave, guarded file renames against active saves with Windows case-only rename support, preserved unloaded custom theme IDs, and switched single-instance tokens to OS CSPRNG (getrandom) @xddcode
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/markverse-app/markverse/releases/tag/v0.1.14
+ReleaseTime: 2026-12-14T05:11:16.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    4E07E116803647E1A03DAE96CCD54DF58BF6C378BBF3074E20D25FC9762D8798:
+      Observation:
+        ObservedAt: 2026-12-14T06:08:52.5219145+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T06:08:52.5219145+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

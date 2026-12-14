@@ -1,0 +1,66 @@
+Version: 0.1.6457
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6457/magpie-cli-windows-amd64.exe
+- Architecture: arm64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6457/magpie-cli-windows-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Bug Fixes
+    - Translated Chat streams now write every delta in a single array.
+    Performance
+    Performance: replies translated to Chat Completions allocate 18% less
+    Nearly every event of a reply translated to the Chat Completions format (its text, reasoning and tool-call arguments) used to get a freshly allocated buffer. Every chunk is now written into one buffer that the reply reuses. Measured on mote (18 cores), a 2,000-event streamed reply translated to Chat, both run orders:
+
+    | Measure                    | Before   | After    | Change |
+    | -------------------------- | -------- | -------- | ------ |
+    | Memory per Chat reply      | 2.83 MB  | 2.31 MB  | −18%   |
+    | Allocations per text delta | 1        | 0        | −100%  |
+    | CPU per Chat reply         | 16.02 ms | 15.58 ms | −2.7%  |
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Bug 修复
+    - Translated Chat 流现在将每个增量写入单个数组。
+    性能
+    性能：翻译成 Chat Completions 的回复内存分配少了 18%
+    以前，翻译成 Chat Completions 格式的回复几乎每个事件（正文、推理、工具调用参数）都会新分配一块缓冲。现在所有块都写进同一个由该回复复用的缓冲。在 mote（18 核）上测 2,000 个事件、翻译成 Chat 的流式回复，前后顺序各跑一遍：
+
+    | 指标                      | 优化前   | 优化后   | 变化  |
+    | ------------------------- | -------- | -------- | ----- |
+    | 每个 Chat 回复的内存分配  | 2.83 MB  | 2.31 MB  | −18%  |
+    | 每个文本 delta 的分配次数 | 1        | 0        | −100% |
+    | 每个 Chat 回复的 CPU      | 16.02 ms | 15.58 ms | −2.7% |
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/yetone/magpie/releases/tag/v0.1.6457
+ReleaseTime: 2026-12-14T05:56:39.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-14T06:14:40.8748333+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T06:14:40.8748333+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    3D1E851FD5140A44363D315A160089D00A4C204827F53CE56518C32222345023:
+      Observation:
+        ObservedAt: 2026-12-14T06:14:44.8449282+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T06:14:44.8449282+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
