@@ -1,0 +1,46 @@
+Version: 0.2.2
+Installer:
+- Architecture: x64
+  InstallerType: inno
+  InstallerUrl: https://github.com/ethan-blue/PopGlot/releases/download/v0.2.2/PopGlot-v0.2.2-win-x64-setup.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/ethan-blue/PopGlot/blob/HEAD/CHANGELOG.md
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    这一版围绕轻量化、一开即用的傻瓜 AI 配置、更快的热唤醒与更克制的界面反馈做了一轮集中打磨，净删减 6,500+ 行历史冗余代码并移除了原生 SQLite 依赖。升级直接运行新安装包原地覆盖，已有设置、历史与密钥保留。
+    新增
+    - AI 一键傻瓜配置：引擎首页空状态提供「3 秒接入 AI 精译」快捷入口；官方预设自动收起协议与地址，粘贴 API Key 后点一次「测试并启用」即可完成测速、保存与设为默认；支持 API Key 前缀自动识别切换服务商、明文/密文显示切换、中转站实时请求路径预览，以及本机 Ollama / LM Studio 自动探测已装模型。
+    - 自定义主题化可搜索模型选择器：替换原生 <datalist>，提供分组展示（推荐翻译模型 + /models 接口拉取列表）、关键词实时搜索与选中勾选。
+    - 全模型思考策略升级：Rust 核心新增 Qwen3（enable_thinking）、豆包 Seed / Kimi K2.5 思考开关、DeepSeek Chat/Reasoner、Grok 3 Mini 以及 OpenAI 兼容中转站上的 Claude / Gemini 跨协议识别；思考档位前置为分段胶囊控件，默认自动匹配各模型最快的合法思考策略（支持关闭思考的混合模型默认「极速(关)」）。
+    - 帮助整合进「设置 → 帮助」：移除独立帮助窗口与主侧栏单独入口，快速上手、离线 6 篇手册与引导入口统一收敛在「设置 → 帮助」。
+    变更
+    - 默认开启 Ctrl+C+C 划词翻译（双击间隔 550ms），并精简「设置 → 快捷键」首屏为开关 + 4 项核心入口，其余全部 16 项快捷键可展开配置；默认组合统一改用防冲突键位，避开微信、QQ、VS Code 与浏览器常用键。
+    - 精简错误提示与折叠详情：工作台、划词浮窗、极速查词与引擎测速的失败提示统一收口为简洁状态 + 重试 / 换引擎 + 可折叠 详情 ▾，不再整段铺在译文区。
+    - 截图遮罩避让：顶部提示条与拖拽提示条移至屏幕最顶边、调暗半透明且点击穿透，鼠标或选区靠近顶部时自动淡出，不遮挡待截文字。
+    - 彻底移除废弃的本地工具/账号直连模块：删除已无前端入口的 Codex CLI、OMP（含 agent.db SQLite 探测）与 ChatGPT 账号直连后端、独立 HelpWindow、HotkeyRecorder 与 ModelRecommendationService；老版本配置加载与备份导入时自动安全过滤旧托管档案；不再弹出启动期旧 API 密钥重绑气泡。
+    - 性能与包体积优化：热键监听改用轻量 Win32 HWND_MESSAGE 消息窗口；浮窗与极速查词新增同帧快照合并与 requestAnimationFrame 流式合帧；后台工作台预热延迟从 600ms 提前至 120ms；裁剪 13 组无用语言附属 DLL 并移除 Microsoft.Data.Sqlite，分发文件减少 42%、目录瘦身约 27 MB、热唤醒可交互 P50 降至 ~17.8 ms。
+    修复
+    - 修复 Ctrl+C+C 弹出划词浮窗偶发极窄/压扁的问题：在浮窗复用（PrepareForReuse）、跨 DPI 切换与隐藏重显路径统一锁定健康宽度（默认 440 DIP / 最小 380 DIP），重置前端 layoutHeight 缓存并在显示后补一帧 Render 布局同步，确保 WebView2 子窗口视口尺寸准确贴合。
+    迁移
+    - 无破坏性迁移。旧版本残留的 Codex CLI / OMP / ChatGPT 直连档案会在读取与导入时自动忽略，其余 API 引擎、自定义翻译 API、术语表、历史与生词本全部保留。
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/ethan-blue/PopGlot/blob/HEAD/CHANGELOG.md#022---2026-12-12
+ReleaseTime: 2026-12-14T01:35:51.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    4E07E116803647E1A03DAE96CCD54DF58BF6C378BBF3074E20D25FC9762D8798:
+      Observation:
+        ObservedAt: 2026-12-14T02:12:39.5711584+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T02:12:39.5711584+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
