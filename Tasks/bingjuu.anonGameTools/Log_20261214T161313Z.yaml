@@ -1,0 +1,41 @@
+Version: 1.4.0
+Installer:
+- InstallerType: inno
+  InstallerUrl: https://github.com/bingjuu/anonGameTools/releases/download/v1.4.0/anonGameTools-Setup-1.4.0.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    - SDK、依赖与安全升级：升级至 Qt 6.12.1、MSVC CRT 动态部署、llama-server b13171（密钥改为 LLAMA_API_KEY 环境变量传递）、cpp-httplib 0.70.0、MinHook 1.3.4 与内置 miniz 3.1.2（移除外部 tar.exe 依赖）；内置模型与 mmproj 固定 HuggingFace Commit SHA-256 校验，日志全链路密钥入场脱敏，WebSocket 16 MiB 帧上限与本地 HTTP Host/Origin/Sec-Fetch-Site 403 防护。
+    - 5 层领域 DAG 与 7 引擎统一 SPI：消除扁平大包与循环依赖，重构为 16 个 5 层严格 DAG 模块；新增 EngineDescriptor（26 引擎单一元数据表）、IGameBridge / BridgeRegistry / RPC v2（统一 "multiplier" 调速字段并向后兼容 "scale"）与 SessionOrchestrator；C# 侧提取 bridge/core/ 并拆解全部 6 个 partial 上帝类。
+    - UI 零主线程长阻塞与 agt_ui_kit 统一界面：消除全部 9 处 UI 主线程长阻塞（src/ 生产 processEvents 归零），引入 ConfigManager 读写锁权威缓存与 MemoryCheatEngine 独立无死锁冻结线程；构建 agt_ui_kit（ThemeTokens、I18nManager 实时 LanguageChange、SettingSpec、LocalModelPanel、QTableView + QAbstractTableModel），MainWindow 瘦身至 349 行，修复全部 3 个切语言 Bug、缺失 Agent Tooltip、卡片嵌套与浅色模式 "GitHub" 链接对比度。
+    - 弹性网络、自愈清理与 O(1) 核心热路径：落地 SafeFs 原子流式写盘与文件锁、ResiliencePolicy + FairScheduler DRR 公平调度与 BackendSlotPool（永不向 XUAT 返回 503）；新增 PendingMountRegistry、异步 StartupSweeper（严格白名单清理浏览器缓存、绝不触碰玩家存档、保护活跃下载与离线外置盘备份）及 3 组原生 DLL hostPid 宿主退出自动自卸载看门狗；完成 9 处核心 O(1) 热路径优化（GlossaryStore、GameDataIndex、ImageTranslateTab、BackupStore NTFS USN、AgentContext、MemoryCheatEngine AOB BMH/撤销哈希、Web 反马赛克 WeakSet+MutationObserver、MTool 无锁流式导出、CodeInspector 倒排索引）。
+    - AnonAgent 与 LLM 协议框架升级：拆分 LlmApi 为 4 个独立协议适配器 + ModelCapabilityTable；落地声明式 ToolSpec + O(1) ToolRegistry + IToolMiddleware + IAgentGameBackend 与全量异步 sameSession() 防护。
+    - 工程化与维护守卫：上线 4 层自动化架构守卫（check_arch_guards.py、.clang-tidy、verify_all.ps1）与隐藏静音测试框架，并保留 100% 旧版 config.ini 与在线更新兼容。
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    - SDK, Dependency & Security Upgrades: Upgraded to Qt 6.12.1, dynamic MSVC CRT deployment, llama-server b13171 (passing keys via the LLAMA_API_KEY environment variable), cpp-httplib 0.70.0, MinHook 1.3.4, and embedded miniz 3.1.2 (removing external tar.exe subprocess dependencies); pinned HuggingFace commit SHA-256 verification for bundled models and mmproj; added full-pipeline ingress secret redaction for logs, a 16 MiB WebSocket frame limit, and local HTTP Host/Origin/Sec-Fetch-Site 403 protection.
+    - 5-Layer Domain DAG & Unified 7-Engine SPI: Eliminated the flat monolithic package and circular dependencies by refactoring into 16 strict 5-layer DAG modules; introduced EngineDescriptor (single metadata table for 26 engines), IGameBridge / BridgeRegistry / RPC v2 (unified "multiplier" speed field with backward-compatible "scale"), and SessionOrchestrator; extracted C# bridge/core/ and split all 6 partial god classes.
+    - Zero Main-Thread UI Blocking & agt_ui_kit: Eliminated all 9 UI main-thread blocks (zero production processEvents in src/), adding an authoritative RW-lock ConfigManager cache and a dedicated deadlock-free freeze worker thread in MemoryCheatEngine; built agt_ui_kit (ThemeTokens, I18nManager live LanguageChange, SettingSpec, LocalModelPanel, QTableView + QAbstractTableModel), slimmed MainWindow to 349 lines, and fixed all 3 language-switching bugs, missing Agent tooltips, card nesting, and light-theme "GitHub" link contrast.
+    - Resilient Networking, Self-Healing Cleanup & O(1) Hot Paths: Shipped SafeFs atomic streaming writes and file locks, ResiliencePolicy + FairScheduler DRR scheduling, and BackendSlotPool (never returning 503 to XUAT); added PendingMountRegistry, async StartupSweeper (strict whitelist browser cache cleanup that never touches player saves and protects active downloads and offline external-drive backups), and 3 native DLL hostPid watchdogs for automatic unload on host exit; optimized 9 core O(1) hot paths (GlossaryStore, GameDataIndex, ImageTranslateTab, BackupStore NTFS USN, AgentContext, MemoryCheatEngine AOB BMH/undo hashing, Web anti-mosaic WeakSet+MutationObserver, lock-free streaming MTool export, and CodeInspector inverted index).
+    - AnonAgent & LLM Protocol Framework: Split LlmApi into 4 independent protocol adapters plus ModelCapabilityTable; introduced declarative ToolSpec, O(1) ToolRegistry, IToolMiddleware, IAgentGameBackend, and full async sameSession() session guards.
+    - Engineering & Maintenance Guardrails: Enabled 4-layer automated architecture guardrails (check_arch_guards.py, .clang-tidy, verify_all.ps1) and a hidden muted test framework while preserving 100% compatibility with existing config.ini files and in-app updates.
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/bingjuu/anonGameTools/releases/tag/v1.4.0
+ReleaseTime: 2026-12-14T15:46:15.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    4E07E116803647E1A03DAE96CCD54DF58BF6C378BBF3074E20D25FC9762D8798:
+      Observation:
+        ObservedAt: 2026-12-14T16:13:16.7392780+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T16:13:16.7392780+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

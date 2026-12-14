@@ -1,0 +1,106 @@
+Version: 5.1.114
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.114/omo-windows-x64-baseline.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Turn ends no longer wait on memory reflection recovery: the identity-wide recovery pass now runs beside the turn, once per session, instead of holding every turn end for the 2 s settle budget and restarting each time it was cut off. The pass is also incremental: a finished run is checked once and then skipped, and the pass after a turn is skipped entirely while no reflection run was added or removed, so an identity that has kept thousands of runs no longer re-reads all of them. (#12358, #12357)
+    Old QA evidence is cleaned up automatically. At session start, OmO Native and the Codex edition delete folders under the project's .omo/evidence/ whose newest file is older than 30 days, and log each folder they remove. Set evidence.retention_days in omo.jsonc to change the period, or to 0 to keep everything. Only the current project's .omo/evidence/ is touched, and symlinks are never followed. Nothing is deleted when a session starts in your home directory, or when a config file or value cannot be loaded; that error is logged instead. (#10799) (#10799)
+    Changed
+    - The omo.dev and get.omo.dev deploys build on InstaBox without the Cloudflare token. Only the final wrangler deploy holds it, on a minimal GitHub-hosted job that checks the build's archive by sha256 and installs nothing. A dry_run dispatch runs that path without the token. The model-capabilities refresh likewise runs on InstaBox and opens its pull request from a hosted job. The unused second-account deploy workflow is removed (#16779, refs #16412).
+    - CI for this repository's own pull requests, pushes, dispatches and schedules runs its Linux jobs on dedicated InstaBox runners instead of waiting for GitHub-hosted slots. Pull requests from forks keep GitHub-hosted runners, and a placement test fails any change that would let fork code reach a dedicated runner or put a signing, publish or deploy key on one (#16778, refs #16412).
+    - The December 12, 2026 Terms of Service and Privacy Policy are available in English at omo.dev/terms and omo.dev/privacy. Older language-specific links now open those same documents. (#16775) (#16777)
+    - Pull request CI runs the macOS legs only for a change that can behave differently on macOS and the Windows legs only for one that can behave differently on Windows; workflow, lockfile, root-configuration, native and unmapped changes still run every OS. Pull requests now hold at most three of the account's five hosted macOS runners, so a release's darwin builds no longer queue behind them. (#16737) (#16737)
+    - OmO now runs on Senpi 2026.12.13. On macOS, Senpi verifies daemon ownership without launching ps, so Seatbelt can keep blocking that command. (#16679, fixes #16678)
+    - The RPC parity table now points to a real-engine test for admit_external_message. The test compares the local socket and the delegated relay channel, including the engine's typed refusal when a delivery exceeds the thread chain limit (#16671).
+    Fixed
+    - An idle or shutdown Dream no longer reports nothing to reflect when the only pending conversation is older than its recent window. Automatic selection now skips journals whose reflection cursor already reaches the end of the transcript before taking the most recent ones, so it sees the same conversations the volume gate counted. (#16725) (#16733)
+    - Task children that run on the task host no longer load agent-dir, project or settings extensions. A task host now starts without extension discovery (senpi's core.no_extensions), so it loads the same extensions as an in-process or per-child-process child. A task host that an older omo started with discovery on is refused rather than reused; the next ensure starts an isolated one once it idles out (#16682, fixes #8975).
+    - omob dev-runtime prune on Windows (#16660): the live-process list now starts Windows PowerShell by its absolute path under %SystemRoot% instead of by name, reads executable paths from one Win32_Process query instead of opening every process through Get-Process, and is bounded by a 15 s timeout. A query that times out makes the prune skip safely (nothing is deleted) instead of blocking the build.
+    - The macOS Computer Use probe now reports delivery to another Space as unmeasured until it verifies that the window belongs to the new Space. (#16635) (#16635)
+    - DAG listings keep expired runs visible and cached until their checkpoints are reclaimed. Retention runs at startup and daily, skips busy or leased runs, and retries cleanup failures without interrupting the status widget. (#16588, #16582)
+    - senpi-task releases retries for externally ended suspended children, names for TTL-deleted records, and per-owner daemon endpoint metadata and refusal markers when the existing trust window expires. (#16588)
+    - When a push-only language server stays silent after an edit, file and directory checks show its last diagnostics with a warning that they may be out of date. When no errors remain after severity filtering, Senpi and Codex show the warning without asking for a code fix or blocking the edit. (#16433)
+    - A reflection run waiting for a slot no longer crashes with EPERM: operation not permitted, unlink '...reflection-run.slot-1.lock' on Windows. When a run's child exits, the slot record is provably dead while its supervisor is still releasing it; a waiter whose reclaiming unlink loses that race to a Windows sharing error now treats the lock as not reclaimed yet and polls again instead of throwing. (#12089) (#16267)
+    - A memory run queued behind a reflection or dream whose process is gone is no longer replayed days later. When a session found such a stale reservation, it settled it and then started the old queued run at once, before anything the current memory state needed (a pressure dream, for one). Now, when the stale holder's process is proven dead on this host and its time ran out more than a day ago, or a queued run has sat alone for more than a day, the queued run is moved aside as pending.json.stale-<time> with a receipt instead of being launched; a holder that is still running, or cannot be proven gone, keeps its lock and its queue. (#15930, #15917)
+    - A memory dream or reflection that was running when the background memory maintenance started is no longer rejected at completion with "Git administration files were modified". Maintenance used to record when it last ran in the memory repo's git config, which the dream's worktree shares, so the dream's safety check saw a change it never made. Those timestamps now live in the identity's runtime/maintenance.json; the completion check is unchanged. The first maintenance pass after upgrading runs once more because the old timestamps are not read. (#15926, #15914)
+    - A memory reflection whose entries were all refused is no longer counted as a success: it shows one notice saying how many entries were dropped and why, and three such runs in a row raise a warning (#11131). (#14787)
+    - A -fast model alias now pairs with its base through senpi's upstream ids, so a kibitzer pinned to the fast variant keeps the pin, and a failed teardown is reported as its own start-failure kind instead of a generic one (#14704, part of #11104).
+    - Account commands in a compiled omo find the signed keychain helper installed beside the binary even when the entry point did not register it, so a desktop runtime inside a renamed app bundle (for example OmO (Nightly).app) no longer fails with "OmO's keychain helper is missing or damaged" (exit 9). The extra location is used only by a compiled binary, and the helper there must still pass the same signature check (#13102). (#14697)
+    - On Windows, LazyCodex hooks start their Node target from a plugin root whose path holds &, ^, ( or ) (a profile folder like R&D): commandWindows runs node-dispatch.ps1 through powershell -File with a plugin-relative target, so no path is parsed again as shell text. The dispatcher now reads NODE_REPL_NODE_PATH from config.toml in double or single quotes with a trailing comment, skips a directory, and ignores PATH entries that are not rooted. Thanks @LilMGenius (#13526)
+    - On Windows, every LazyCodex hook starts Windows PowerShell by absolute path (%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe, re-rooted at install time when the system root is not C:\Windows), so a powershell.exe or pwsh.exe placed in an opened project or earlier on PATH never runs. (#13526)
+    - Memory reflection: correction to the #12378 note. A reflection run that falls back to running unsandboxed is logged as a degraded sandbox once per reason, not once in total: if the reason changes, the new one is logged too. The sandbox coming back is still logged once. Thanks @cynkai (#12806, fixes #12763)
+    - Harden memory path containment by resolving symlinks and .. segment by segment. Unresolved traversals within a memory area are denied, and Windows honours the same existence requirement as the POSIX walk. Thanks @AS8148 (#11925)
+    - A task child whose gateway answers 400 unknown provider for model ... (the route still serves the model, but no account has capacity for it) advances to the next model in its category chain instead of failing. Before any tool runs, the manager walks the chain itself. Mid-task, after a tool ran, the child continues the same transcript on the next designated model through senpi's retry.modelConfigFallback (senpi#8557, shipped in senpi 2026.12.13). (#10832) (#10832)
+    Added
+    - The github skill can give and take away repository access: repo.addCollaborator reports whether GitHub sent an invitation or granted the access at once, repo.removeCollaborator is marked destructive, and repo.invitations lists pending invitations (#16535)
+    - task.allowedProviders in omo.json limits delegated tasks to the providers you list. A task whose model, or any fallback, belongs to another provider is refused, and the refusal names the provider and the setting. (#16403)
+    - 67a1280346 Merge pull request #16606 from code-yeongyu/fix/8545-standalone-imagegen-skill
+    - 67cd32abbb Merge pull request #16657 from code-yeongyu/ci/publish-platform-instabox-macos
+    - f0813083e6 Merge pull request #16774 from code-yeongyu/ci/release-rcodesign-canary
+    - 7ffe3003c9 Merge pull request #16777 from code-yeongyu/feat/legal-english-canonical
+    - 3b39d6298d Merge remote-tracking branch 'origin/ci/release-rcodesign-canary' into ci/publish-platform-instabox-macos
+    - 5fa9644b98 Merge remote-tracking branch 'origin/dev' into ci/release-rcodesign-canary
+    - e3c5bd2523 Merge remote-tracking branch 'origin/dev' into feat/legal-english-canonical
+    - 66b0d91db9 Merge pull request #16779 from code-yeongyu/ci/16412-deploy-key-jobs
+    - d7a3eab84b Merge remote-tracking branch 'origin/ci/release-rcodesign-canary' into ci/publish-platform-instabox-macos
+    - f1e167a7de Merge remote-tracking branch 'origin/dev' into ci/release-rcodesign-canary
+    - 318df97a09 docs: changelog fragment for #16779
+    - 7cbe06619f Merge pull request #16787 from code-yeongyu/ci/16412-guard-stale-r2-pending
+    - 2833c9dc30 Merge remote-tracking branch 'origin/dev' into feat/legal-english-canonical
+    - cf810a8440 fix(web): register the nonlocalized Next.js legal entry points
+    - 3ecaa6c92d test(ci): read a job's top-level if conjuncts for placement; place the darwin chain
+    - 29f939e4ba Merge remote-tracking branch 'origin/ci/release-rcodesign-canary' into ci/publish-platform-instabox-macos
+    - b750357a42 Merge origin/dev into ci/release-rcodesign-canary; drop the canary from KEY_JOB_PENDING
+    - e23b164998 test(ci): drop the R2 jobs from the key-placement pending list (#16412)
+    - b8bbbc381a Merge pull request #16778 from code-yeongyu/ci/16412-trusted-linux-instabox
+    - 5f1eb76e6d Merge remote-tracking branch 'origin/dev' into ci/publish-platform-instabox-macos
+    - eebc7d3567 ci(release): list the sign jobs' exact files in their sparse checkout; format the darwin chain tests
+    - dcbdf9b37d Merge remote-tracking branch 'origin/dev' into ci/publish-platform-instabox-macos
+    - 756c5d1533 Merge remote-tracking branch 'origin/ci/release-rcodesign-canary' into ci/publish-platform-instabox-macos
+    - f4cc6e5b77 ci(release): list the canary sign job's exact files and make the verifier a knip entry
+    - 6a8f623be9 style: format stats.test.ts
+    - a46848ef88 ci(release): sign every darwin artifact on hosted Ubuntu as soon as it exists; InstaBox builds stay keyless
+    - 5f53565f45 Merge remote-tracking branch 'origin/ci/release-rcodesign-canary' into ci/publish-platform-instabox-macos
+    - 9be04a357b Merge remote-tracking branch 'origin/dev' into ci/publish-platform-instabox-macos
+    - 012c778b79 test(release): list the canary's keyless macOS verify job as a dedicated-runner job
+    - ae81ced225 docs(web): record the canonical legal documents
+    - c6a74b69b8 Merge remote-tracking branch 'origin/ci/release-rcodesign-canary' into ci/publish-platform-instabox-macos
+    - 4fd09edee7 test(release): drop non-null assertions from the rcodesign tests (lint ratchet)
+    - 4f99be82d1 docs(changes): fragment for #16778
+    - fb37ccca66 test(ci): runner and key placement policy over every workflow (#16412)
+    - 859e2d5846 fix(web): serve legal documents only at their English canonical URLs
+    - a833507b62 Merge remote-tracking branch 'origin/ci/release-rcodesign-canary' into ci/publish-platform-instabox-macos
+    - ea53532a69 Merge remote-tracking branch 'origin/dev' into ci/publish-platform-instabox-macos
+    - 4dad5d6fc8 fix(release): pair the signing key with the Developer ID leaf, not the CA rcodesign read first
+    - e8b1c12c60 feat(web): publish the final omo.dev Terms of Service and Privacy Policy
+    - cbaa2b628a test(web): pin the final omo.dev Terms and Privacy texts (RED)
+    - 9c9497b3c8 ci(release): sign and notarize Darwin binaries on Linux with rcodesign; canary proves it
+    - 2341a60dd3 ci(release): make the start-watch script a knip entry
+    - ba6a9ae0b0 ci(release): fail the release loudly when an InstaBox macOS job does not start
+    - d89d4cc557 Merge remote-tracking branch 'origin/dev' into ci/publish-platform-instabox-macos
+    - 79970516ed test(release): declare openssl for knip and keep the signing fixture export-checked
+    - 6af4ef46e5 ci(release): sign desktop-engine's darwin legs and the keychain helper on InstaBox macOS
+    - 8e3fbdac6e ci(release): build and sign publish-platform's darwin legs on InstaBox macOS
+    bun add -g omo-ai
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.114
+ReleaseTime: 2026-12-14T15:36:27.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-14T16:13:30.2678544+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T16:13:30.2678544+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
