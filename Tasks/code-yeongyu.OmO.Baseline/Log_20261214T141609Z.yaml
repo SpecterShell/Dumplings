@@ -1,0 +1,462 @@
+Version: 5.1.112
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.112/omo-windows-x64-baseline.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Turn ends no longer wait on memory reflection recovery: the identity-wide recovery pass now runs beside the turn, once per session, instead of holding every turn end for the 2 s settle budget and restarting each time it was cut off. The pass is also incremental: a finished run is checked once and then skipped, and the pass after a turn is skipped entirely while no reflection run was added or removed, so an identity that has kept thousands of runs no longer re-reads all of them. (#12358, #12357)
+    Old QA evidence is cleaned up automatically. At session start, OmO Native and the Codex edition delete folders under the project's .omo/evidence/ whose newest file is older than 30 days, and log each folder they remove. Set evidence.retention_days in omo.jsonc to change the period, or to 0 to keep everything. Only the current project's .omo/evidence/ is touched, and symlinks are never followed. Nothing is deleted when a session starts in your home directory, or when a config file or value cannot be loaded; that error is logged instead. (#10799) (#10799)
+    Changed
+    - CI for this repository's own pull requests, pushes, dispatches and schedules runs its Linux jobs on dedicated InstaBox runners instead of waiting for GitHub-hosted slots. Pull requests from forks keep GitHub-hosted runners, and a placement test fails any change that would let fork code reach a dedicated runner or put a signing, publish or deploy key on one (#16778, refs #16412).
+    - Pull request CI runs the macOS legs only for a change that can behave differently on macOS and the Windows legs only for one that can behave differently on Windows; workflow, lockfile, root-configuration, native and unmapped changes still run every OS. Pull requests now hold at most three of the account's five hosted macOS runners, so a release's darwin builds no longer queue behind them. (#16737) (#16737)
+    - OmO now runs on Senpi 2026.12.13. On macOS, Senpi verifies daemon ownership without launching ps, so Seatbelt can keep blocking that command. (#16679, fixes #16678)
+    - The RPC parity table now points to a real-engine test for admit_external_message. The test compares the local socket and the delegated relay channel, including the engine's typed refusal when a delivery exceeds the thread chain limit (#16671).
+    Fixed
+    - An idle or shutdown Dream no longer reports nothing to reflect when the only pending conversation is older than its recent window. Automatic selection now skips journals whose reflection cursor already reaches the end of the transcript before taking the most recent ones, so it sees the same conversations the volume gate counted. (#16725) (#16733)
+    - Task children that run on the task host no longer load agent-dir, project or settings extensions. A task host now starts without extension discovery (senpi's core.no_extensions), so it loads the same extensions as an in-process or per-child-process child. A task host that an older omo started with discovery on is refused rather than reused; the next ensure starts an isolated one once it idles out (#16682, fixes #8975).
+    - omob dev-runtime prune on Windows (#16660): the live-process list now starts Windows PowerShell by its absolute path under %SystemRoot% instead of by name, reads executable paths from one Win32_Process query instead of opening every process through Get-Process, and is bounded by a 15 s timeout. A query that times out makes the prune skip safely (nothing is deleted) instead of blocking the build.
+    - The macOS Computer Use probe now reports delivery to another Space as unmeasured until it verifies that the window belongs to the new Space. (#16635) (#16635)
+    - DAG listings keep expired runs visible and cached until their checkpoints are reclaimed. Retention runs at startup and daily, skips busy or leased runs, and retries cleanup failures without interrupting the status widget. (#16588, #16582)
+    - senpi-task releases retries for externally ended suspended children, names for TTL-deleted records, and per-owner daemon endpoint metadata and refusal markers when the existing trust window expires. (#16588)
+    - When a push-only language server stays silent after an edit, file and directory checks show its last diagnostics with a warning that they may be out of date. When no errors remain after severity filtering, Senpi and Codex show the warning without asking for a code fix or blocking the edit. (#16433)
+    - A reflection run waiting for a slot no longer crashes with EPERM: operation not permitted, unlink '...reflection-run.slot-1.lock' on Windows. When a run's child exits, the slot record is provably dead while its supervisor is still releasing it; a waiter whose reclaiming unlink loses that race to a Windows sharing error now treats the lock as not reclaimed yet and polls again instead of throwing. (#12089) (#16267)
+    - A memory run queued behind a reflection or dream whose process is gone is no longer replayed days later. When a session found such a stale reservation, it settled it and then started the old queued run at once, before anything the current memory state needed (a pressure dream, for one). Now, when the stale holder's process is proven dead on this host and its time ran out more than a day ago, or a queued run has sat alone for more than a day, the queued run is moved aside as pending.json.stale-<time> with a receipt instead of being launched; a holder that is still running, or cannot be proven gone, keeps its lock and its queue. (#15930, #15917)
+    - A memory dream or reflection that was running when the background memory maintenance started is no longer rejected at completion with "Git administration files were modified". Maintenance used to record when it last ran in the memory repo's git config, which the dream's worktree shares, so the dream's safety check saw a change it never made. Those timestamps now live in the identity's runtime/maintenance.json; the completion check is unchanged. The first maintenance pass after upgrading runs once more because the old timestamps are not read. (#15926, #15914)
+    - A memory reflection whose entries were all refused is no longer counted as a success: it shows one notice saying how many entries were dropped and why, and three such runs in a row raise a warning (#11131). (#14787)
+    - A -fast model alias now pairs with its base through senpi's upstream ids, so a kibitzer pinned to the fast variant keeps the pin, and a failed teardown is reported as its own start-failure kind instead of a generic one (#14704, part of #11104).
+    - Account commands in a compiled omo find the signed keychain helper installed beside the binary even when the entry point did not register it, so a desktop runtime inside a renamed app bundle (for example OmO (Nightly).app) no longer fails with "OmO's keychain helper is missing or damaged" (exit 9). The extra location is used only by a compiled binary, and the helper there must still pass the same signature check (#13102). (#14697)
+    - On Windows, LazyCodex hooks start their Node target from a plugin root whose path holds &, ^, ( or ) (a profile folder like R&D): commandWindows runs node-dispatch.ps1 through powershell -File with a plugin-relative target, so no path is parsed again as shell text. The dispatcher now reads NODE_REPL_NODE_PATH from config.toml in double or single quotes with a trailing comment, skips a directory, and ignores PATH entries that are not rooted. Thanks @LilMGenius (#13526)
+    - On Windows, every LazyCodex hook starts Windows PowerShell by absolute path (%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe, re-rooted at install time when the system root is not C:\Windows), so a powershell.exe or pwsh.exe placed in an opened project or earlier on PATH never runs. (#13526)
+    - Memory reflection: correction to the #12378 note. A reflection run that falls back to running unsandboxed is logged as a degraded sandbox once per reason, not once in total: if the reason changes, the new one is logged too. The sandbox coming back is still logged once. Thanks @cynkai (#12806, fixes #12763)
+    - Harden memory path containment by resolving symlinks and .. segment by segment. Unresolved traversals within a memory area are denied, and Windows honours the same existence requirement as the POSIX walk. Thanks @AS8148 (#11925)
+    - A task child whose gateway answers 400 unknown provider for model ... (the route still serves the model, but no account has capacity for it) advances to the next model in its category chain instead of failing. Before any tool runs, the manager walks the chain itself. Mid-task, after a tool ran, the child continues the same transcript on the next designated model through senpi's retry.modelConfigFallback (senpi#8557, shipped in senpi 2026.12.13). (#10832) (#10832)
+    Added
+    - The github skill can give and take away repository access: repo.addCollaborator reports whether GitHub sent an invitation or granted the access at once, repo.removeCollaborator is marked destructive, and repo.invitations lists pending invitations (#16535)
+    - task.allowedProviders in omo.json limits delegated tasks to the providers you list. A task whose model, or any fallback, belongs to another provider is refused, and the refusal names the provider and the setting. (#16403)
+    - 7cbe06619f Merge pull request #16787 from code-yeongyu/ci/16412-guard-stale-r2-pending
+    - e23b164998 test(ci): drop the R2 jobs from the key-placement pending list (#16412)
+    - b8bbbc381a Merge pull request #16778 from code-yeongyu/ci/16412-trusted-linux-instabox
+    - 54475177e3 Merge pull request #16776 from code-yeongyu/ci/release-r2-hosted
+    - 6a8f623be9 style: format stats.test.ts
+    - 71fee2a233 Merge pull request #16761 from code-yeongyu/fix/16760-ulw-continuation-windows
+    - 4f99be82d1 docs(changes): fragment for #16778
+    - fb37ccca66 test(ci): runner and key placement policy over every workflow (#16412)
+    - 82f2e6c481 ci(release): R2 release-bucket jobs on hosted Ubuntu; pass named secrets instead of secrets: inherit
+    - 0760e047dc Merge pull request #16738 from code-yeongyu/ci/pr-macos-scope
+    - 063e6df5b9 test(omo-codex): give payload-equivalence its own HOME (#16760)
+    - 0d43f283df fix(omo-codex): dispatch the evidence-sweep SessionStart hook through node-dispatch.ps1 on Windows (#16760)
+    - 43fd64a211 Merge pull request #16654 from code-yeongyu/test-audit/wave2-payload-verifier
+    - 529db71b6b Merge pull request #12358 from code-yeongyu/fix/memory-reconcile-incremental
+    - b8fc0a1049 test(memory): stub the stale-queue set-aside in the identity-latch regression
+    - 6096f0ffa7 Merge remote-tracking branch 'origin/dev' into fix/memory-reconcile-incremental
+    - f931f0629f Merge pull request #15930 from code-yeongyu/fix/memory-stale-reservation-15917
+    - 7481e2718d Merge remote-tracking branch 'origin/dev' into fix/memory-reconcile-incremental
+    - 8387bda803 Merge remote-tracking branch 'origin/dev' into fix/memory-stale-reservation-15917
+    - 6f930ef598 Merge pull request #16614 from code-yeongyu/fix/10799-evidence-retention
+    - b88498e0da Merge remote-tracking branch 'origin/dev' into fix/10799-evidence-retention
+    - 2179aa2cfa Merge remote-tracking branch 'origin/dev' into fix/memory-stale-reservation-15917
+    - b8695743fa style: bun fmt (#16738)
+    - be38141356 test(ci): reachability fixtures and near misses off real import chains; drop the unused testFile export (#16738 review)
+    - 798dd3f79f Merge remote-tracking branch 'origin/dev' into fix/memory-reconcile-incremental
+    - c347f1f26e Merge pull request #16267 from code-yeongyu/fix/12089-stale-owner-unlink-eperm
+    - 25d9f12d47 Merge remote-tracking branch 'origin/dev' into fix/10799-evidence-retention
+    - a051e3580e chore(knip): export-check the scope canary entry (#16737)
+    - 0b01279eff Merge remote-tracking branch 'origin/dev' into fix/memory-stale-reservation-15917
+    - 9796834d4e Merge remote-tracking branch 'origin/dev' into fix/memory-reconcile-incremental
+    - 4e3385d680 Merge remote-tracking branch 'origin/dev' into fix/12089-stale-owner-unlink-eperm
+    - 2811fc72bb Merge pull request #14787 from code-yeongyu/fix/11131-all-dropped-visible
+    - 47d447d484 style: bun fmt (#16737)
+    - 920ead370c style: bun fmt (#16737)
+    - 850dcd9db1 test(ci): near misses read as plain data, not markdown (#16737)
+    - bdcad8a028 test(ci): unmapped markdown and tool configuration fail open (#16737)
+    - 24a1384943 style(ci): bun fmt; keep the bundle map module-private (#16737)
+    - 30aaea5f30 docs(script): the per-OS selection modules and the scope canary (#16737)
+    - e46dd09d53 test(ci): expand matrix axes when rendering check names (#16737)
+    - 72525e007a test(ci): required contexts in every OS mode, non-cancelling slots, scope canary (#16737)
+    - c1014a0e86 test(ci): matrix tests follow the audited fail-open contract (#16737)
+    - 7ff5d25841 Merge remote-tracking branch 'origin/dev' into fix/10799-evidence-retention
+    - 49c31eb427 style: bun fmt (#16737)
+    - f56f6514a0 chore(ci): changelog fragment, knip sidecar entry, keep platformsOfContent module-private (#16737)
+    - 7f0d3f19f5 test(ci): a full-matrix run sets both OS flags in the runner-allocation model; regenerate the release-proof contract (#16737)
+    - cb294c3c94 test(ci): pin the per-OS gates; keep native-binary-parity's static matrix for the release proof (#16737)
+    - 2b2e643faa Merge remote-tracking branch 'origin/dev' into fix/memory-reconcile-incremental
+    - a076ae8318 Merge remote-tracking branch 'origin/dev' into fix/12089-stale-owner-unlink-eperm
+    - c55c6b8d5c Merge remote-tracking branch 'origin/dev' into fix/11131-all-dropped-visible
+    - f35622e697 Merge remote-tracking branch 'origin/dev' into fix/memory-stale-reservation-15917
+    - 463d629ac3 Merge pull request #16403 from code-yeongyu/fix/10378-delegation-allowed-providers
+    - 1930107147 Merge remote-tracking branch 'origin/dev' into fix/12089-stale-owner-unlink-eperm
+    - 9ff02796f5 Merge remote-tracking branch 'origin/dev' into fix/10378-delegation-allowed-providers
+    - b6a8f93e19 Merge remote-tracking branch 'origin/dev' into fix/memory-reconcile-incremental
+    - f1d96aef99 test(memory): run the shutdown reconcile-settle test on the default timeout (lint ratchet)
+    - 86928a6021 Merge pull request #16733 from code-yeongyu/fix/16725-dream-pending-window
+    - cebd2321b8 Merge remote-tracking branch 'origin/dev' into fix/10799-evidence-retention
+    - 29f55e5217 test(memory): pin the session pass's skipUnchanged and the drain's wait on the retired pass (#12355)
+    - 23f8d6008c Merge remote-tracking branch 'origin/dev' into fix/11131-all-dropped-visible
+    - aa9345d555 Merge remote-tracking branch 'origin/dev' into fix/memory-reconcile-incremental
+    - 5f554aed46 Merge remote-tracking branch 'origin/dev' into fix/memory-stale-reservation-15917
+    - 2aece0f2c9 Merge remote-tracking branch 'origin/dev' into fix/12089-stale-owner-unlink-eperm
+    - a9aeb1b977 Merge remote-tracking branch 'origin/dev' into fix/10378-delegation-allowed-providers
+    - 98dbde6fc9 Merge pull request #13526 from LilMGenius/fix/windows-hook-cmd-dispatch
+    - aee5b16019 chore(changes): name the #16725 fragment after its PR
+    - 2cf117bece fix(memory): keep exhausted journals out of the automatic Dream window (#16725)
+    - de761e9567 Merge pull request #16719 from code-yeongyu/test/10832-model-config-fallback-ownership
+    - c4b2547036 Merge remote-tracking branch 'origin/dev' into fix/8975-task-host-no-extensions
+    - dd65bc0d2b Merge remote-tracking branch 'origin/dev' into fix/10799-evidence-retention
+    - 5876a0bacb Merge remote-tracking branch 'origin/dev' into fix/11131-all-dropped-visible
+    - c505f980ad Merge remote-tracking branch 'origin/dev' into fix/memory-reconcile-incremental
+    - 5d88067f6b Merge remote-tracking branch 'origin/dev' into fix/memory-stale-reservation-15917
+    - 2383ac3d93 Merge remote-tracking branch 'origin/dev' into fix/10378-delegation-allowed-providers
+    - e9b93abd28 Merge remote-tracking branch 'origin/dev' into fix/12089-stale-owner-unlink-eperm
+    - 05c759ca92 Merge pull request #11925 from AS8148/fix/macos-memory-guard-traversal
+    - 0994a360b0 Merge pull request #16683 from code-yeongyu/fix/10832-advance-on-unknown-provider
+    - 9b00764510 Merge remote-tracking branch 'origin/dev' into fix/memory-stale-reservation-15917
+    - ec09adc7b3 fix(memory): decide stale-queue launcher ownership by the machine-aware rule (#15917)
+    - 966261351c Merge remote-tracking branch 'origin/dev' into fix/11131-all-dropped-visible
+    - 9d32e3e3fe Merge remote-tracking branch 'origin/dev' into fix/memory-reconcile-incremental
+    - 970bf3622a Merge pull request #16714 from code-yeongyu/fix/reflection-lock-bundle-stale
+    - 176c61b4dc chore(omo-native): regenerate the reflection-lock bundle after #15926 (Fixes #16713)
+    - b0cdcb390a test(task): pin the engine's allowedProviders hand-off to the per-child runner (#10378)
+    - f2f9553bea test(omo-codex): cover refused dispatcher targets and $/backtick plugin roots; correct the host-shell claim
+    - 56d0bced99 Merge pull request #16708 from code-yeongyu/fix/16706-otlp-timeout-request-race
+    - 1761716487 Merge pull request #16707 from code-yeongyu/fix/16703-release-landing-budget
+    - d55795dc1f test(telemetry-core): wait for the server's request report instead of reading it at child exit (Fixes #16706)
+    - ff3c443e84 test(release-state-landing): bound fixture git and gate runs by the test budget, not a fixed 10 s (Fixes #16703)
+    - 544c3915b2 fix(task): hold process launches and rejected reloads to task.allowedProviders (#10378 security read F2, F3)
+    - e8c557d864 Merge pull request #16635 from code-yeongyu/cu-p2-pid-reprobe
+    - b7b5768332 Merge remote-tracking branch 'origin/dev' into sec/13526
+    - e0770c7981 Merge remote-tracking branch 'origin/dev' into sec/11925
+    - bc12b0aabd Merge remote-tracking branch 'origin/dev' into fix/8975-task-host-no-extensions
+    - 4a54169df0 Merge remote-tracking branch 'origin/dev' into fix/10799-evidence-retention
+    - c269a01eb3 Merge remote-tracking branch 'origin/dev' into fix/12089-stale-owner-unlink-eperm
+    - fe1b12810b Merge remote-tracking branch 'origin/dev' into fix/11131-all-dropped-visible
+    - db3dab1f4f Merge remote-tracking branch 'origin/dev' into fix/memory-reconcile-incremental
+    - c5c37e22b3 Merge remote-tracking branch 'origin/dev' into fix/10378-delegation-allowed-providers
+    - 4439a777ba Merge remote-tracking branch 'origin/dev' into fix/memory-stale-reservation-15917
+    - 0b7f968fb5 Merge remote-tracking branch 'origin/dev' into fix/10832-advance-on-unknown-provider
+    - 541fc4bfed Merge remote-tracking branch 'origin/dev' into sec/11925
+    - ecd2b5278b Merge remote-tracking branch 'origin/dev' into fix/10799-evidence-retention
+    - 00c30a6c4f Merge remote-tracking branch 'origin/dev' into fix/10378-delegation-allowed-providers
+    - 3389e79d55 Merge remote-tracking branch 'origin/dev' into fix/12089-stale-owner-unlink-eperm
+    - 7a6876234c Merge remote-tracking branch 'origin/dev' into fix/11131-all-dropped-visible
+    - feff6c3894 Merge remote-tracking branch 'origin/dev' into fix/memory-reconcile-incremental
+    - f6a2bc12e6 Merge remote-tracking branch 'origin/dev' into fix/8975-task-host-no-extensions
+    - da2b07f699 Merge remote-tracking branch 'origin/dev' into fix/memory-stale-reservation-15917
+    - 0d8f7512ae fix(computer): keep pid-route recipes private to the probe
+    - 6c40934f8d style(computer): format the hosted macOS probes with Bun
+    - 1e4230857f docs(changelog): describe the macOS Space verification requirement
+    - 01007ec4da test(computer): mark both unverified off-Space measurements as unmeasured
+    - e6bfbd2764 fix(computer): require positive membership in the created Space for pid-route verdicts
+    - 57e6f8ba1e test(computer): reproduce false off-Space verdicts for both hosted reports
+    - 8174905f1c Merge remote-tracking branch 'origin/dev' into HEAD
+    - 68a7d47ad7 test(memory): on Windows a missing segment and dot-dot inside the own area opens the own file
+    - df57743247 Merge remote-tracking branch 'origin/dev' into fix/10832-advance-on-unknown-provider
+    - ae0a063783 Merge remote-tracking branch 'origin/dev' into fix/memory-stale-reservation-15917
+    - 9d8589c4d3 Merge remote-tracking branch 'origin/dev' into fix/11131-all-dropped-visible
+    - 361defe0a8 Merge remote-tracking branch 'origin/dev' into fix/memory-reconcile-incremental
+    - 36f3030d62 Merge remote-tracking branch 'origin/dev' into fix/8975-task-host-no-extensions
+    - ec81d7a49a Merge remote-tracking branch 'origin/dev' into sec/11925
+    - 2e106b6f9a Merge remote-tracking branch 'origin/dev' into fix/10799-evidence-retention
+    - f5a65b6c28 Merge remote-tracking branch 'origin/dev' into fix/10378-delegation-allowed-providers
+    - 51ec099e68 Merge remote-tracking branch 'origin/dev' into fix/12089-stale-owner-unlink-eperm
+    - de762e06eb Merge remote-tracking branch 'origin/dev' into fix/memory-stale-reservation-15917
+    - 585c0d69da Merge remote-tracking branch 'origin/dev' into fix/11131-all-dropped-visible
+    - e68028c0c1 Merge remote-tracking branch 'origin/dev' into fix/memory-reconcile-incremental
+    - f3a4c9a4cc test(omo-codex): drive-relative and device-path roots are refused by their form
+    - 36b8af7cdc style(omo-codex): format the malformed-root PowerShell test
+    - c1306a81c2 Merge remote-tracking branch 'origin/dev' into fix/10799-evidence-retention
+    - ae67a0cb27 Merge remote-tracking branch 'origin/dev' into fix/10378-delegation-allowed-providers
+    - d068f0485e Merge remote-tracking branch 'origin/dev' into fix/12089-stale-owner-unlink-eperm
+    - 004f467cf7 Merge remote-tracking branch 'origin/dev' into fix/memory-stale-reservation-15917
+    - 58640533f5 Merge remote-tracking branch 'origin/dev' into fix/11131-all-dropped-visible
+    - d820b9356d Merge remote-tracking branch 'origin/dev' into fix/10832-advance-on-unknown-provider
+    - 93a932348d Merge remote-tracking branch 'origin/dev' into fix/8975-task-host-no-extensions
+    - c160725d02 test(memory): an unresolved dot-dot inside the own memory area is denied by its own rule
+    - ff232d369f test(omo-codex): a malformed system root is refused by its form even when its powershell.exe exists
+    - 8bcb24ecca Merge remote-tracking branch 'origin/dev' into fix/8975-task-host-no-extensions
+    - 7258223a28 Merge remote-tracking branch 'origin/dev' into fix/10799-evidence-retention
+    - 2ad880c628 Merge remote-tracking branch 'origin/dev' into fix/10832-advance-on-unknown-provider
+    - c2d00bae11 Merge remote-tracking branch 'origin/dev' into fix/12089-stale-owner-unlink-eperm
+    - d7beddec41 Merge remote-tracking branch 'origin/dev' into fix/10378-delegation-allowed-providers
+    - 25f19d990c Merge remote-tracking branch 'origin/dev' into fix/memory-reconcile-incremental
+    - 1f32b20234 Merge remote-tracking branch 'origin/dev' into fix/10832-advance-on-unknown-provider
+    - 7eb4519633 Merge remote-tracking branch 'origin/dev' into fix/12089-stale-owner-unlink-eperm
+    - d4f0a0a6cf Merge remote-tracking branch 'origin/dev' into fix/11131-all-dropped-visible
+    - 1e20be2485 Merge remote-tracking branch 'origin/dev' into r16682
+    - e59d288a45 Merge remote-tracking branch 'origin/dev' into fix/10799-evidence-retention
+    - 691988afad Merge remote-tracking branch 'origin/dev' into sec/11925
+    - e1b02716d1 Merge remote-tracking branch 'origin/dev' into fix/memory-stale-reservation-15917
+    - 6beea094eb Merge remote-tracking branch 'origin/dev' into fix/12089-stale-owner-unlink-eperm
+    - 11a11db622 Merge remote-tracking branch 'origin/dev' into m16403
+    - c7b9203820 Merge remote-tracking branch 'origin/dev' into m14787
+    - b305e81990 test(qa): run task-e2e children on the task host so extension_suppression can fail (#8975)
+    - 49560ef120 docs(changes): fragment for #16682
+    - 65ea5c56cd Merge remote-tracking branch 'origin/dev' into fix/10799-evidence-retention
+    - 609f7f695e Merge remote-tracking branch 'origin/dev' into fix/12089-stale-owner-unlink-eperm
+    - 8e6341c587 Merge remote-tracking branch 'origin/dev' into fix/memory-stale-reservation-15917
+    - 55bee479b9 Merge remote-tracking branch 'origin/dev' into HEAD
+    - 3f6b971c8b Merge remote-tracking branch 'origin/dev' into fix/11131-all-dropped-visible
+    - 20663a63ee Merge remote-tracking branch 'origin/dev' into sec/11925
+    - d136c4e175 Merge remote-tracking branch 'origin/dev' into fix/10799-evidence-retention
+    - be8ad84742 Merge remote-tracking branch 'origin/dev' into fix/12089-stale-owner-unlink-eperm
+    - d6d45bd87e Merge remote-tracking branch 'origin/dev' into fix/memory-stale-reservation-15917
+    - bc690fe771 Merge remote-tracking branch 'origin/dev' into fix/11131-all-dropped-visible
+    - c66289fc5e Merge remote-tracking branch 'origin/dev' into HEAD
+    - 5b45028f48 Merge remote-tracking branch 'origin/dev' into sec/11925
+    - 5d72adbd48 Merge remote-tracking branch 'origin/dev' into fix/memory-reconcile-incremental
+    - b6c537a6eb Merge remote-tracking branch 'origin/dev' into HEAD
+    - a683abc783 fix(memory): resolve Windows guard targets before checking identity
+    - 29247c697c Merge remote-tracking branch 'origin/dev' into fix/10799-evidence-retention
+    - bc1144512f Merge remote-tracking branch 'origin/dev' into fix/12089-stale-owner-unlink-eperm
+    - 86396c216b Merge remote-tracking branch 'origin/dev' into fix/memory-stale-reservation-15917
+    - 1bf1ce38ff Merge remote-tracking branch 'origin/dev' into fix/11131-all-dropped-visible
+    - aef6e41380 Merge origin/dev into test-audit/wave2-payload-verifier
+    - e49f462cc9 Merge remote-tracking branch 'origin/dev' into fix/memory-reconcile-incremental
+    - 58e855b8ad Merge remote-tracking branch 'origin/dev' into sec/11925
+    - 1c62b45d0b Merge remote-tracking branch 'origin/dev' into adoptB-15930
+    - 3704e41c67 Merge remote-tracking branch 'origin/dev' into sec/11925
+    - 54045cfed2 test(task): pin the allow-list the engine launches under and the prompt appends it resolves agents from
+    - 13d04d9ecf Merge remote-tracking branch 'origin/dev' into fix/10799-evidence-retention
+    - 2d80cab5ce Merge remote-tracking branch 'origin/dev' into fix/12089-stale-owner-unlink-eperm
+    - 7ce9cd01da Merge remote-tracking branch 'origin/dev' into HEAD
+    - 848087c84a Merge remote-tracking branch 'origin/dev' into fix/11131-all-dropped-visible
+    - bc76588a95 Merge remote-tracking branch 'origin/dev' into fix/memory-reconcile-incremental
+    - 7d274ae23d style(omo-codex): format the node-dispatch test fixture
+    - ce0ba78826 Merge remote-tracking branch 'origin/dev' into fix/10799-evidence-retention
+    - 5c03da003a Merge origin/dev into fix/memory-reconcile-incremental; resolve conflicts with #14782 and regenerate bundles
+    - 9ca559d847 Merge remote-tracking branch 'origin/dev' into fix/12089-stale-owner-unlink-eperm
+    - 6011230fa3 Merge remote-tracking branch 'origin/dev' into fix/11131-all-dropped-visible
+    - f4cb0509ba Merge remote-tracking branch 'origin/dev' into HEAD
+    - df964b371a test(omo-codex): the isolated Windows host carries PATHEXT, so a PowerShell host shell runs the hook as a program and waits for it
+    - 5c0a0bbded test(omo-codex): a failed Windows cleanup names the processes holding the hook directory and keeps the case's own failure
+    - d6b405992c Merge remote-tracking branch 'origin/dev' into fix/10799-evidence-retention
+    - a0b2d97324 Merge remote-tracking branch 'origin/dev' into fix/12089-stale-owner-unlink-eperm
+    - a7192b01ff Merge remote-tracking branch 'origin/dev' into fix/11131-all-dropped-visible
+    - 4cca58bbed Merge remote-tracking branch 'origin/dev' into fix/memory-reconcile-incremental
+    - 5d8a917595 Merge remote-tracking branch 'origin/dev' into HEAD
+    - a0d3a191f5 Merge remote-tracking branch 'origin/dev' into fix/12089-stale-owner-unlink-eperm
+    - 83b24b91b3 style(omo-codex): format the Windows PowerShell install tests
+    - a2dcfea0d6 Merge remote-tracking branch 'origin/dev' into sec/13526
+    - ee0a4cf843 Merge remote-tracking branch 'origin/dev' into fix/10799-evidence-retention
+    - 7245dd4558 Merge remote-tracking branch 'origin/dev' into HEAD
+    - bedf3f3eea Merge remote-tracking branch 'origin/dev' into fix/10799-evidence-retention
+    - 6b57cdd418 Merge remote-tracking branch 'origin/dev' into fix/12089-stale-owner-unlink-eperm
+    - 974d0c658c Merge remote-tracking branch 'origin/dev' into fix/11131-all-dropped-visible
+    - 9d3dbacfc1 Merge remote-tracking branch 'origin/dev' into fix/memory-reconcile-incremental
+    - 9412b84af2 Merge remote-tracking branch 'origin/dev' into HEAD
+    - 7b7b596735 chore(omo-codex): rebuild the install bundle
+    - a0e3b46bd0 fix(omo-codex): a system root steers PowerShell only when its powershell.exe exists inside its own System32; trust follows the substituted line
+    - 7c2602141f Merge remote-tracking branch 'origin/dev' into sec/13526
+    - 1294f59b9e fix(omo-codex): start Windows hook PowerShell by absolute path, never a bare name
+    - bf09affc35 Merge remote-tracking branch 'origin/dev' into fix/10799-evidence-retention
+    - 6e216a3e75 Merge remote-tracking branch 'origin/dev' into fix/12089-stale-owner-unlink-eperm
+    - d6098dbb34 Merge remote-tracking branch 'origin/dev' into fix/11131-all-dropped-visible
+    - d524e3fe2c Merge remote-tracking branch 'origin/dev' into sec/16403
+    - 67ce3f9eaf Merge remote-tracking branch 'origin/dev' into fix/memory-reconcile-incremental
+    - 1a7647f1b7 Merge remote-tracking branch 'origin/dev' into fix/10799-evidence-retention
+    - daa9d96685 Merge remote-tracking branch 'origin/dev' into fix/12089-stale-owner-unlink-eperm
+    - fa8f31d755 Merge remote-tracking branch 'origin/dev' into fix/11131-all-dropped-visible
+    - 527be315b2 Merge remote-tracking branch 'origin/dev' into fix/memory-reconcile-incremental
+    - 7bab3afebc Merge remote-tracking branch 'origin/dev' into sec/16403
+    - a542660821 test(release): reuse the complete payload check
+    - 9cc7c2e12a test(computer): record macos-15 pid-route rows from hosted run 48972351452
+    - 8f73af4601 Merge remote-tracking branch 'origin/dev' into fix/10799-evidence-retention
+    - 55710f6a7c Merge remote-tracking branch 'origin/dev' into fix/12089-stale-owner-unlink-eperm
+    - a6e470ebd0 Merge remote-tracking branch 'origin/dev' into fix/11131-all-dropped-visible
+    - 593f902c76 Merge remote-tracking branch 'origin/dev' into sec/16403
+    - 00b5c10481 Merge remote-tracking branch 'origin/dev' into fix/memory-reconcile-incremental
+    - 66dce7910e Merge remote-tracking branch 'origin/dev' into fix/11131-all-dropped-visible
+    - d8061ec40f fix(task): read task.allowedProviders fresh at native dispatch and seed OpenCode's retained policy from startup
+    - ab1c2de818 test(computer): record macOS 26 pid-route rows from hosted run 48960816842
+    - 329bafd340 Merge remote-tracking branch 'origin/dev' into fix/10799-evidence-retention
+    - 6ef3faa3ae Merge remote-tracking branch 'origin/dev' into fix/12089-stale-owner-unlink-eperm
+    - 44f2c592e7 Merge remote-tracking branch 'origin/dev' into sec/16403
+    - 6512fa12e8 Merge remote-tracking branch 'origin/dev' into fix/10799-evidence-retention
+    - 4d391fbc9f Merge remote-tracking branch 'origin/dev' into fix/12089-stale-owner-unlink-eperm
+    - 3a74fd7f37 Merge remote-tracking branch 'origin/dev' into sec/16403
+    - ee7acd98d1 Merge remote-tracking branch 'origin/dev' into fix/memory-reconcile-incremental
+    - dfda144e01 test(computer): run priming cells last and record fixture liveness per cell
+    - 50142f0c70 Merge remote-tracking branch 'origin/dev' into sec/16403
+    - 768ba3c63a fix(opencode): carry task.allowedProviders through the OpenCode config migration
+    - 1de4425e61 test(computer): log app-level arrivals, front the fixture with a real click, resolve the priming PSN through the window owner
+    - f9c888d9ef Merge remote-tracking branch 'origin/dev' into sec/13526
+    - 6d3a312ad9 test(omo-codex): keep the macOS suite contract and knip entries in step with the PowerShell dispatcher suites
+    - eadf046cb9 test(computer): re-probe pid-routed delivery on hosted macOS with the production recipe
+    - 7835253d1b Merge remote-tracking branch 'origin/dev' into fix/10799-evidence-retention
+    - db58167936 Merge remote-tracking branch 'origin/dev' into sec/16403
+    - d55a2e0622 Merge remote-tracking branch 'origin/dev' into fix/12089-stale-owner-unlink-eperm
+    - 048a2745d6 Merge remote-tracking branch 'origin/dev' into fix/memory-reconcile-incremental
+    - 42799a27b7 fix(evidence): skip retention on config errors and never sweep the home directory (#10799)
+    - 95ec299e3b Merge remote-tracking branch 'origin/dev' into sec/13526
+    - f603caf834 fix(omo-codex): run Windows hooks through a PowerShell -File dispatcher with plugin-relative targets
+    - e8b73bfb75 test(omo-codex): pin a PowerShell -File hook dispatcher and run roots without a space
+    - 3a3e336c01 feat(evidence): age-based retention for .omo/evidence at session start (#10799)
+    - b9ecb01b13 Merge remote-tracking branch 'origin/dev' into fix/memory-reconcile-incremental
+    - 44eb9694a6 Merge remote-tracking branch 'origin/dev' into sec/16403
+    - 3e07d167bb Merge remote-tracking branch 'origin/dev' into fix/12089-stale-owner-unlink-eperm
+    - d1c97e7c1f fix(task): refuse delegated children at start when the engine cannot enforce task.allowedProviders
+    - b95e2d25d0 Merge remote-tracking branch 'origin/dev' into fix/memory-reconcile-incremental
+    - 92f29836b2 Merge remote-tracking branch 'up/dev' into fix/12089-stale-owner-unlink-eperm
+    - a672c3a48c fix(omo-codex): read the quoted config.toml Node path without its trailing comment
+    - 47d0faab0c test(omo-codex): prove the config.toml and PATH Node is the one node-dispatch.cmd runs
+    - 8a7cdb7b3d Merge remote-tracking branch 'up/dev' into fix/12089-stale-owner-unlink-eperm
+    - 36cd1f38dd Regenerate bundles after merging origin/dev
+    - d3720ad4b3 Regenerate bundles after merging origin/dev
+    - 7fac7a6c03 Regenerate bundles after merging origin/dev
+    - 91c7458d75 Merge branch 'dev' into fix/memory-reconcile-incremental
+    - 9a15a3dc47 Merge remote-tracking branch 'up/dev' into sec/16403
+    - 3ab11eb18e Merge remote-tracking branch 'up/dev' into sec/13526
+    - ac24f82f04 Merge remote-tracking branch 'up/dev' into sec/11925
+    - 5706f48970 Merge remote-tracking branch 'up/dev' into sec/16403
+    - f194ed3fe6 Merge remote-tracking branch 'up/dev' into sec/13526
+    - f4815bb0fe Merge remote-tracking branch 'up/dev' into sec/11925
+    - 0a146c77a7 Regenerate bundles after merging origin/dev
+    - fef7391908 fix(memory): deny a raw path whose existing prefix resolves into foreign memory
+    - bd3f876a21 Regenerate bundles after merging origin/dev
+    - 921789d685 style: format
+    - cadad46cb8 Merge remote-tracking branch 'up/dev' into fix/12089-stale-owner-unlink-eperm
+    - f5398dce9a Regenerate bundles after merging origin/dev
+    - 8e4b76ed5a test(memory): name the contract the traversal guard and grant rows protect
+    - f59e31d6a1 fix(codex): read a single-quoted Node path and never launch a directory as Node
+    - 11cee9e2f2 fix(opencode): read task.allowedProviders only for a delegated child's request
+    - 8c83aacaee Merge remote-tracking branch 'up/dev' into sec/13526
+    - aa3e11ee65 Merge remote-tracking branch 'up/dev' into sec/11925
+    - ce228a07d2 fix(codex): keep the dispatcher path quoted when the plugin root holds & ( ) @ ^
+    - 8431d9cdb1 style: format
+    - 0f44adb328 fix(opencode): hold allowedProviders through a half-saved config and refuse session-less requests
+    - e90ee398ef Regenerate bundles after merging origin/dev
+    - 1fdcca67aa Merge remote-tracking branch 'up/dev' into sec/16403
+    - 34bf91fda6 fix(memory): judge an external tool's raw path with no-op segments dropped
+    - ae9b2ccba9 test(codex): run node-dispatch.cmd on Windows from plugin roots named with & ( ) @ ^
+    - b1860749a5 Merge branch 'dev' into fix/memory-reconcile-incremental
+    - 8cfad9ca80 Merge remote-tracking branch 'up/dev' into sec/11925
+    - 6fffcc1e06 Merge remote-tracking branch 'up/dev' into sec/13526
+    - de3cd5a190 Merge remote-tracking branch 'up/dev' into fix/12089-stale-owner-unlink-eperm
+    - 433179e6a1 Merge remote-tracking branch 'up/dev' into fix/12089-stale-owner-unlink-eperm
+    - 453a67d971 Merge branch 'dev' into fix/memory-reconcile-incremental
+    - 0460748de5 Merge branch 'dev' into fix/memory-reconcile-incremental
+    - 354371d05b Merge remote-tracking branch 'up/dev' into fix/12089-stale-owner-unlink-eperm
+    - 7f520da1c2 Merge remote-tracking branch 'up/dev' into fix/12089-stale-owner-unlink-eperm
+    - 3f449ca21f Merge branch 'dev' into fix/memory-reconcile-incremental
+    - 5212443ec8 Merge remote-tracking branch 'up/dev' into fix/12089-stale-owner-unlink-eperm
+    - bfea9ec80f Merge branch 'dev' into fix/memory-reconcile-incremental
+    - edda46bfa8 Merge remote-tracking branch 'up/dev' into fix/12089-stale-owner-unlink-eperm
+    - b897aee7af Merge branch 'dev' into fix/memory-reconcile-incremental
+    - 4bbb686f26 Merge remote-tracking branch 'up/dev' into fix/12089-stale-owner-unlink-eperm
+    - 3c062515c3 Merge branch 'dev' into fix/memory-reconcile-incremental
+    - fbb6630fc1 Merge remote-tracking branch 'up/dev' into fix/12089-stale-owner-unlink-eperm
+    - 5a606eaf5f Merge branch 'dev' into fix/memory-reconcile-incremental
+    - 920809bd95 Merge remote-tracking branch 'up/dev' into fix/12089-stale-owner-unlink-eperm
+    - 926d3f4412 Merge branch 'dev' into fix/memory-reconcile-incremental
+    - 24e0a54f42 Merge remote-tracking branch 'up/dev' into fix/12089-stale-owner-unlink-eperm
+    - 094c1e1d23 Merge branch 'dev' into fix/memory-reconcile-incremental
+    - 3d4aaa4cc3 Merge remote-tracking branch 'up/dev' into fix/12089-stale-owner-unlink-eperm
+    - e602a8ec04 fix(memory): fingerprint run state files in the reconciled marker
+    - be4b6a5086 Merge branch 'dev' into fix/memory-reconcile-incremental
+    - 8ba098d7d1 fix(memory): wait for the scheduler lock in the session's detached reconcile
+    - 7fe21fb8a6 Merge branch 'dev' into fix/memory-reconcile-incremental
+    - 4e468af641 Merge remote-tracking branch 'origin/dev' into fix/12089-stale-owner-unlink-eperm
+    - d5be007255 fix(memory): keep a lone stale queue while any run is unfinished; document the replay (#15917)
+    - 7dd78aa669 chore(changes): name the #15917 fragment for PR #15930
+    - 0b1357fdc3 fix(memory): never replay a run queued behind a stale reservation (#15917)
+    - e4eeb3f839 docs(changes): fold the closed #12357 fragment into #12358, which carries its change
+    - f4548b2dcf test(memory): the stalled-reconcile pressure test expects the settle to end on its own, since the reconcile now runs detached (#12355, #15915)
+    - 7dd82e744f fix(memory): certify only the generation a backfill appended, and keep deferred completion cleanup off the skip latch (#12355)
+    - e9c828c7ff test(memory): a generation rewritten during its backfill keeps its receipt, and deferred completion cleanup still runs on skip-unchanged passes (#12355)
+    - 33e4fcf9cb Merge remote-tracking branch 'origin/dev' into fix/memory-reconcile-incremental
+    - 5ca96d4b2b Merge remote-tracking branch 'origin/dev' into fix/12089-stale-owner-unlink-eperm
+    - 812741a604 Merge remote-tracking branch 'up/dev' into fix/12089-stale-owner-unlink-eperm
+    - 688cfec307 Merge remote-tracking branch 'up/dev' into fix/12089-stale-owner-unlink-eperm
+    - cf1a14e9b9 Merge remote-tracking branch 'origin/dev' into HEAD
+    - d28f806dc7 fix(omo-codex): resolve Windows hook helpers and Node outside the hook's working directory
+    - 4c951da4b2 Merge remote-tracking branch 'origin/dev' into HEAD
+    - 8a30de720a fix(utils): refuse a Windows missing remainder spelled with dot, dot-dot or empty segments
+    - 573f4a9389 Merge remote-tracking branch 'up/dev' into fix/12089-stale-owner-unlink-eperm
+    - 524979e000 Merge remote-tracking branch 'up/dev' into fix/12089-stale-owner-unlink-eperm
+    - 4986e6d74e Merge remote-tracking branch 'up/dev' into fix/12089-stale-owner-unlink-eperm
+    - c9f0e76339 fix(task): enforce task.allowedProviders at the final dispatch point (#16403 security read)
+    - 19e10528d2 Merge origin/dev into fix/windows-hook-cmd-dispatch
+    - d30e54f4f1 Merge remote-tracking branch 'origin/dev' into HEAD
+    - 9a4ecc6031 Merge remote-tracking branch 'origin/dev' into fix/10378-delegation-allowed-providers
+    - 0b044b3467 Merge remote-tracking branch 'up/dev' into fix/12089-stale-owner-unlink-eperm
+    - 84ca5b018b fix(opencode): re-check the live allowlist at the moment a runtime-fallback retry dispatches
+    - cc622562a0 Merge remote-tracking branch 'origin/dev' into fix/10378-delegation-allowed-providers
+    - b562dad567 fix(opencode): hold task continuations and runtime fallback to the live task.allowedProviders
+    - 0067799bed Merge remote-tracking branch 'origin/dev' into fix/10378-delegation-allowed-providers
+    - 0df92ed8f3 Merge remote-tracking branch 'up/dev' into fix/10378-delegation-allowed-providers
+    - 4cb8ed32f8 Merge remote-tracking branch 'up/dev' into fix/10378-delegation-allowed-providers
+    - 7cdd30637d test(qa): re-record linux-x64 EQ.omo E22 golden for task start route
+    - eadc1ee187 Merge remote-tracking branch 'origin/dev' into fix/10378-delegation-allowed-providers
+    - 89552e3169 fix(knip): stop exporting modelProvider and taskRoute, used only inside their packages
+    - b83f90348e Merge remote-tracking branch 'origin/dev' into pr16403
+    - 1534749e5c feat(task): fail-closed task.allowedProviders delegation allowlist in both editions (#10378)
+    - adecfc7ffb Merge dev into the memory-guard traversal fix
+    - ec3238f80f Merge #12357's refreshed head (2f469aee4e) into fix/memory-reconcile-incremental
+    - 2f469aee4e Merge dev into fix/memory-settle-reconcile-off-turn-end
+    - 4b2ec6720c fix(memory-core): treat a Windows sharing error on the fenced stale-owner unlink as a lost race (#12089)
+    - 41b7acc71e Merge upstream and refresh PR #11925
+    - 9441ba7bab chore(changes): fragment for #14787
+    - 32dd432e43 fix(memory): alert on offline all-dropped reflections
+    - 469fed88d5 fix(memory): surface all-dropped reflection runs
+    - c7914e488c style(codex): format the bootstrap hook token test
+    - fdff3a1ef5 fix(codex): back out the cmd /s /c wrapper and hold hook arguments to single tokens
+    - 2495bb6a80 build: regenerate the Codex installer bundle for the cmd.exe dispatcher
+    - e383bc8ed6 fix(codex): keep quoted hook arguments whole through the cmd.exe dispatcher
+    - 8259267aa2 docs(memory): describe containment changes as hardening
+    - 265f7e8937 fix(codex): dispatch Windows hooks through cmd.exe instead of a PowerShell start per hook
+    - 67f486f341 Merge dev and resolve memory guard conflicts
+    - 26baba72a7 fix(memory): re-check a reconciled run when its receipt stamp ties the marker mtime
+    - 7605c2c6b2 Merge origin/dev into fix/memory-reconcile-incremental
+    - c3186724e7 Merge dev and resolve memory guard conflicts
+    - 992cb2544e chore(bundle): raise omo.js budget for incremental reflection reconcile (+1,080 B): measured 1,474,763 B + 4,096 B (node 24, bun 1.4.4, linux/amd64)
+    - cc92b7730d Merge commit 'd810144559930cc358110d29c6ba01990d50b141' into HEAD
+    - 7199f3da78 Merge commit 'a471e596f5c791d704661afcc3c9221fc2d2adcb' into HEAD
+    - 3b6dc6c30e Merge commit 'bb837fa92004c37e10c987853107c96581e255b0' into HEAD
+    - 78f7925d2a Merge commit '2ee7232587f91adab8e09faa0a58cf6261b0a687' into HEAD
+    - c13fac7b65 test(memory): stub lone-pending promotion in the skip-unchanged fixture after merging dev
+    - ce0f676d05 Merge commit 'abe1adb808e5b8e98e1ae08f07b92aa7fa489262' into bwbc/12358
+    - d0afb11d98 Merge remote-tracking branch 'origin/dev' into bwbc/12357
+    - e0ebd9d7c1 Merge #12357's prepared dev re-head into fix/memory-reconcile-incremental
+    - 2e68f6cf6a Merge commit 'a8ad98e3e864d3f66c101a39139fa2ce3ff7fbd7' into bwbc/12357
+    - 4f0d3fdddc Merge commit '53538dac7af1034f2c2f966b25e964aba0eb893a' into fix/memory-reconcile-incremental
+    - 3ac87c9164 test(memory): await the detached reconcile through the shutdown work tracker before asserting its outcome
+    - c6f9635c8f Merge remote-tracking branch 'origin/dev' into fix/memory-settle-reconcile-off-turn-end
+    - 9fde3f4928 Merge commit 'df1207e224b331246662439eebe738ec1caeb437' into fix/memory-reconcile-incremental
+    - df1207e224 test(memory): await the detached reconcile failure log before asserting it
+    - 09558ad01a fix(memory): key the reconcile latch on reservation files and never latch while one is held
+    - 2881a0f6e7 refactor(memory): keep the reconciled-run marker name module-private
+    - 810f4a2c0f docs(changes): add fragment for #12358
+    - 4efda497f0 fix(memory): reconcile reflection runs incrementally and latch per identity
+    - 98e4ccf509 docs(changes): add fragment for #12357
+    - c76542a0a4 fix(memory): run reflection recovery beside the turn instead of on its settle
+    - 1eafabb631 Merge origin/dev into fix/macos-memory-guard-traversal
+    - 4dad6aa998 fix(utils): reject empty path and non-directory trailing slash in segment-wise resolver
+    - 8602a87e3e docs(changes): add the fragment for the containment fix
+    - 6f12b427a2 refactor(utils): drop the unreachable realpath default in containedRelativePath
+    - e04fd565f8 fix(utils): anchor relative targets at the working directory
+    - cf972e39e9 test(memory): assert the same denial on Windows for the unresolvable dot-dot row
+    - e718a26729 refactor(memory): name the resolver for what it does and parse once
+    - 84a7f9e25b test(memory): assert the guard denial shape in typed form
+    - a38ccd62ad fix(memory): deny a dot-dot path that cannot be canonicalized
+    - 6bf0887a19 fix(memory): resolve containment through symlinks instead of collapsing dot-dot
+    bun add -g omo-ai
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.112
+ReleaseTime: 2026-12-14T13:51:41.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-14T14:16:15.5087306+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T14:16:15.5087306+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
