@@ -1,0 +1,89 @@
+Version: 0.6.3
+Installer:
+- InstallerType: nullsoft
+  InstallerUrl: https://github.com/MayDay-wpf/snow-app/releases/download/v0.6.3/Snow-App-Setup-0.6.3.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    New Features
+    - Responses, Gemini and Anthropic Native Tools: profiles and the chat model selector can toggle protocol-native tools — Responses webSearch (off / cached / live), imageGeneration, videoRead, toolSearch deferral and endpoint-aware applyPatch, plus Gemini Google Search and Anthropic web search. Native activity renders as cards (web search with citations, a video_read player, an image_generation gallery), and filesystem-apply_patch gets a diff card.
+    - Media Library Upgrade: the library manages images, video and audio with Range streaming, kind and source filters, lazy video thumbnails, cross-conversation reuse, and one-click migration of legacy inline images; chat accepts video/audio attachments up to 20 MB inline and samples timestamped keyframes beyond that.
+    - Image Viewer and Editor: generated images open in a right-panel viewer with annotate, comment, remove background, erase and resize tools gated by the active model's editing capability (preview-only with a hint otherwise), plus an inline edit bar in fullscreen. The drawing history gains 3D hover-tilt cards, paging and a spotlight lightbox with a thumbnail strip.
+    - New Image Models: gpt-image-2.6 (animated GIF, SVG, complexity, markup), gpt-image-2.5, gemini-nano-banana-3 (8K and SVG) and the xAI Grok Imagine channel.
+    - Persistent Thinking: Responses profiles add a Persistent (24h) thinking level that keeps reasoning alive with the clock tool.
+    Improvements
+    - The startup splash is streamlined into a lightweight view over the main window, and the OAuth quota panel can auto-refresh every 1–60 minutes per profile.
+    - Codex OAuth model requests follow the latest official Codex release (cached for an hour) so new models become available.
+    - Newly added projects are assigned to the active collection.
+    - Streaming chat holds the view at the bottom per frame, and workspace running entries no longer flicker when a pending session migrates to its real ID.
+    - The sidebar plugin update arrow moves to the top-left so it no longer overlaps the count badge.
+    Breaking Changes
+    - Team collaboration is removed: the snow-team crate, its WebSocket host/client services, IPC handlers, preload API, renderer panels and database tables (schema v73 migration drops them).
+    Bug Fixes
+    - ChatGPT sign-in profiles can query quota again instead of failing, and local CLI quota lookups no longer trigger token refresh.
+    - Only the built-in ChatGPT sign-in omits the automatic max_output_tokens; other profiles, plugin profiles and explicit overrides keep sending it.
+    What's Changed
+    - feat(native-tools): add Responses native tools, Media Library upgrade, and apply_patch card by @BaSui01 in https://github.com/MayDay-wpf/snow-app/pull/379
+    - 修复 ChatGPT 登录后查询配额返回 401 的问题，保留原生进度条 by @buxinzi2233 in https://github.com/MayDay-wpf/snow-app/pull/381
+    - 修复内置 ChatGPT 订阅登录自动发送不支持的 max_output_tokens 参数 by @buxinzi2233 in https://github.com/MayDay-wpf/snow-app/pull/382
+    - fix(sidebar): separate plugin update indicator from count badge by @azhu949 in https://github.com/MayDay-wpf/snow-app/pull/383
+    - feat(image): capability-gated image viewer editor, 3D drawing spotlight & updated model protocols by @BaSui01 in https://github.com/MayDay-wpf/snow-app/pull/384
+    New Contributors
+    - @buxinzi2233 made their first contribution in https://github.com/MayDay-wpf/snow-app/pull/381
+    Full Changelog: https://github.com/MayDay-wpf/snow-app/compare/v0.6.2...v0.6.3
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/MayDay-wpf/snow-app/releases/tag/v0.6.3
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/MayDay-wpf/snow-app/blob/HEAD/RELEASE_NOTES_ZH.md
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    新功能
+    - Responses / Gemini / Anthropic 原生工具：API 档案与聊天模型选择器可开关协议原生工具——Responses 的 webSearch（off / cached / live）、imageGeneration、videoRead、toolSearch 延迟加载与按端点适配的 applyPatch，以及 Gemini 的 Google 搜索与 Anthropic 的网页搜索；原生工具活动以卡片呈现（带引用的搜索、video_read 播放器、image_generation 画廊），filesystem-apply_patch 新增差异卡片。
+    - 媒体库升级：统一管理图片、视频与音频，支持 Range 流式播放、按类型与来源筛选、视频缩略图懒加载、跨会话发送到对话或绘图引用，并可一键迁移旧版内联图片；聊天支持内联音视频附件（20 MB 内），超出自动抽取带时间戳的关键帧。
+    - 图像查看与编辑：生成的图片可在右侧面板打开，提供标注、评论、移除背景、擦除与调整大小，按当前模型的编辑能力启用（不支持时仅预览并提示），全屏视图内可直接描述修改并发送；绘图历史新增 3D 悬停倾斜卡片、分页与带缩略图条的聚光灯灯箱。
+    - 新图像模型：支持 gpt-image-2.6（动图 GIF、SVG、complexity、markup）、gpt-image-2.5、gemini-nano-banana-3（8K 与 SVG）以及 xAI Grok Imagine 渠道。
+    - 持久思考模式：Responses 档案新增 Persistent (24h) 思考等级，配合 clock 工具保持长时间思考。
+    改进
+    - 启动画面简化为主窗口上层的轻量视图；OAuth 配额面板可按档案设置 1–60 分钟自动刷新。
+    - Codex OAuth 模型请求自动跟随官方最新 Codex 发行版（缓存一小时），以获取新模型。
+    - 新添加的项目自动归入当前合集。
+    - 流式回复逐帧将视图固定在底部；工作区侧栏的运行中条目在会话迁移到真实 ID 时不再闪烁。
+    - 侧栏插件更新箭头移至图标左上角，不再与计数徽章重叠。
+    破坏性变更
+    - 移除团队协作功能：删除 snow-team crate、WebSocket 主机/客户端服务、IPC 处理器、preload API、界面面板与数据表（数据库 v73 迁移删除）。
+    修复
+    - 修复 ChatGPT 登录档案查询额度报错的问题，本地 CLI 配额查询不再触发令牌续期。
+    - 仅内置 ChatGPT 登录省略自动 max_output_tokens，其他档案、插件档案与显式覆盖照常发送。
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/MayDay-wpf/snow-app/blob/HEAD/RELEASE_NOTES_ZH.md#v063
+ReleaseTime: 2026-12-14T14:11:14.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-14T15:09:20.7333230+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T15:09:20.7333230+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    A687A9AC483B7130D5D4615CD2CA5EFE51A380F21C20EBC95F436D025A4B95B9:
+      Observation:
+        ObservedAt: 2026-12-14T15:09:20.7333230+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T15:09:20.7333230+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

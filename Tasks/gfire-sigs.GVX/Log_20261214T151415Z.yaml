@@ -1,0 +1,111 @@
+Version: 0.41.10002026120704
+Installer:
+- Architecture: x64
+  InstallerType: zip
+  NestedInstallerType: portable
+  InstallerUrl: https://github.com/gfire-sigs/gvx/releases/download/v0.41.10002026120704/rungvx-v0.41.10002026120704-windows-amd64.zip
+  NestedInstallerFiles:
+  - RelativeFilePath: rungvx-v0.41.10002026120704-windows-amd64/rungvx.exe
+- Architecture: arm64
+  InstallerType: zip
+  NestedInstallerType: portable
+  InstallerUrl: https://github.com/gfire-sigs/gvx/releases/download/v0.41.10002026120704/rungvx-v0.41.10002026120704-windows-arm64.zip
+  NestedInstallerFiles:
+  - RelativeFilePath: rungvx-v0.41.10002026120704-windows-arm64/rungvx.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    This minor release adds Linux read-only direct file mapping in hostfs, host transparent huge pages for the Sentry memory file, and the pure-Go io_uring engine. It also hardens hostfs, pgalloc, checkpoint restore, and resource bounds. Existing v0.40.x checkpoint archives remain compatible.
+    Performance and Memory
+    - Linux read-only direct host file mapping in hostfs (pkg/sentry/fsimpl/hostfs, pkg/gvx, docs/) (#517, #535):
+      - Maps read-only and private hostfs mappings directly through fsutil.MmapPreciseFile on 4 KiB Linux systrap mounts without MS_NOEXEC.
+      - Adds GVX_DIRECT_MMAP (off, 0, or false to disable). Falls back to the chunk cache on writable shared mappings, noexec mounts, 16 KiB hosts, Android, KVM, and non-Linux hosts.
+      - Caps optional direct-mmap readahead at 4 MiB, requires O_RDONLY host handles, and clears pending mmap handles on FD release.
+    - Host transparent huge pages for the Sentry memory file (pkg/gvx, pkg/sentry/pgalloc, docs/) (#518):
+      - Adds GVX_HUGEPAGES (auto default, on, or off) on 4 KiB Linux hosts with 2 MiB huge pages, matching runsc pre-lockdown THP probing.
+      - Fixes a multi-hugepage partial-edge release leak in pgalloc.MemoryFile.releaseLocked that dropped sub-release counts.
+      - Hardens THP sysfs probing with O_NOFOLLOW, regular-file checks, a 4 KiB cap, and strict token validation. Sets MADV_NOHUGEPAGE when off on forced-shmem hosts.
+    Sentry, io_uring, and Filesystems
+    - Pure-Go io_uring engine package (pkg/sentry/iouring, pkg/gvx) (#409, #520):
+      - Adds the pkg/sentry/iouring engine package implementing ring state, worker lanes, polling, timeouts, linked requests, and save/restore quiesce, not yet wired to guest syscalls.
+      - Drops teardown references before signaling actor exit during ring shutdown.
+    - Side-effect tracking across soft interruptions in rpcfs (pkg/sentry/fsimpl/rpcfs) (#533):
+      - Implements SideEffectTracker and ReportsSideEffects() so sent mutating RPCs wait through soft interruptions while refusing new RPCs after abandonment.
+      - Preserves ctx.Block in acquireClient during save quiesce to prevent deadlocks with rpcfs.QuiesceForSave.
+    - Restore, kernel log, and resource boundary hardening (pkg/gvx, pkg/sentry/kernel, pkg/sentry/pgalloc, pkg/sentry/fsimpl/chunkcache) (#518, #535):
+      - Uses saturating arithmetic in restoreFileLimit, adds MaxCommittedBytes, and validates MemAcct.Kind, Unfree*.Refs, void-tail coverage, and Subreleased bounds in pgalloc metadata loading.
+      - Re-applies AllowSUID, SetReportedMemory, and ResizeKernelLogBufLen after Kernel.LoadFrom, clamps restored KernelLog state in afterLoad, and caps manifest layer counts at 256.
+      - Fixes ParseCPUs overflow and negative-zero edge cases, guards PageRoundUp overflow in chunkcache, and locks s.cfg.Tuning in Checkpoint.
+    Testing, CI, and Documentation
+    - CI, Android, and release workflow hardening (.github/workflows/, pkg/cpuid, scripts/) (#519, #529, #535):
+      - Compiles all Android-divergent package tests in CI, uses exported cpuid accessors, and adds isolated diff-lint and 16 KiB io_uring CI coverage.
+      - Hardens scripts/test-darwin-hvf.sh and .github/workflows/release.yml with ext/<tag> commit parity and changelog validation before build and attestation.
+    - Documentation and website updates (README.md, docs/, website/) (#522, #523, #524, #525, #526, #527, #530, #531):
+      - Adds the Blink ARM64 recipe, runtime comparison guide, community ecosystem showcase, and platform-specific README commands.
+      - Enforces HTTPS in normalizeSiteUrl and improves website landing page metadata.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/gfire-sigs/gvx/releases/tag/v0.41.10002026120704
+ReleaseTime: 2026-12-14T14:43:02.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    ED1E23FB0B8871B8FE90D32AA21D527834A8D9B046F244D0DA609CB98A8A22C7:
+      Observation:
+        ObservedAt: 2026-12-12T09:14:04.8827766+00:00
+        Presence: Unknown
+        VerificationStatus: UnknownError
+        SignatureType: None
+      Baseline: 
+    0A30FF1559AD2394FC99767B5655373F4FA561CC50B136A83EFB500AA6471ED9:
+      Observation:
+        ObservedAt: 2026-12-12T09:14:04.9694471+00:00
+        Presence: Unknown
+        VerificationStatus: UnknownError
+        SignatureType: None
+      Baseline: 
+    615AFA60BCB6E34A6DD9B859D2BEF0D0F10D86192400AA619EFC6BDBACF76D07:
+      Observation:
+        ObservedAt: 2026-12-13T06:13:42.5744663+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-13T06:13:42.5744663+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    08AB76FBDD4797F5E8A526D173E14C7198B53EBFCAC567685655C9B814FBAEE5:
+      Observation:
+        ObservedAt: 2026-12-13T06:13:43.0902151+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-13T06:13:43.0902151+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    472BA0A93377B852D3016B96925C939B13B4C0197653A26C025BA30BEF575C92:
+      Observation:
+        ObservedAt: 2026-12-14T15:14:31.1048213+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T15:14:31.1048213+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    98A1BDFE6DC3B92D87F68EED2184C5D77380425BFCB3A7467D5DE8975231F2E5:
+      Observation:
+        ObservedAt: 2026-12-14T15:14:31.5244291+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T15:14:31.5244291+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

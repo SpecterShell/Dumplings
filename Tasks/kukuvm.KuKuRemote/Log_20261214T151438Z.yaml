@@ -1,0 +1,70 @@
+Version: 0.1.9.001
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.001/KuKu-Remote-windows-x64-setup.exe
+- Architecture: x64
+  InstallerType: wix
+  InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.001/KuKu-Remote-windows-x64.msi
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.9.001
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.9.001
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    多标签拖拽分合窗、独立远控窗口开关、文件传输横幅不再提示与 macOS 全屏/快捷键穿透修复、支持老板键、自定义双向 P2P 端口、强制中继抗 QoS 与 2K 防闪烁优化、新增 KuKu Remote Lite 轻量桌面端（Win7/Big Sur/麒麟 V10 兼容）与官网配套下载等 7 项更新
+    📋 中文更新说明
+    - [优化 · remote] 1. 桌面端新增 Chrome 风格多标签远控舞台窗口，支持标签页横向拖拽分离为独立窗口或跨窗拖回合并，并在顶部工具栏内置轻量分页栏与全局快捷键切换；2. 设置中心新增“独立远控窗口”开关（默认开启，关闭时进入远控自动隐藏主控台为左上角一键呼出图标）；3. 本端与远端文件剪贴板横幅新增永久“不再提示”操作及对应设置开关；4. 修复 macOS 控 macOS 时 Command+左右键偶发未穿透及失焦/降级状态下按键粘滞问题，并将 macOS 全屏改为真无边框并隐藏本机顶部菜单栏与 Dock（切回主控台或退出全屏自动恢复）。
+    - [优化 · remote] 1. 新增跨平台桌面老板键（支持自定义全局热键、全屏独占拦截、临时静音远端音频与可选隐藏托盘深度隐身）；2. 新增自定义双向 P2P 固定端口与公网 IP/DDNS/UPnP 映射，单一映射端口同时用于入站被控与出站打洞；3. 新增全局及单设备强制中继、纯多路 TCP/WSS 跳过 UDP、可选禁用 DSCP(0x88) 与中继 UDP 持续高丢包/抖动快速降级抗运营商 QoS；4. 修复 1:1 全屏 2K/1080P 来回闪烁与 UU 远程等第三方虚拟屏冲突，增加外部改写熔断与 2K Auto BBR 自适应码率及异步硬编冷却恢复。
+    - [优化 · kuku-remote-lite,web] 1. 抽离跨端共享后端 kuku-remote-backend 并新增基于 DEEIX-AI/cpui 的轻量桌面双端（左侧边栏、设备在线/离线分层标识与一键连接、关闭即退出）；2. Windows 版兼容 Win7 SP1 x64（无 WebView2 环境），macOS 版最低部署目标降至 11.0 Big Sur（弱链接 ScreenCaptureKit 并支持 CGDisplayStream 动态采集回退，产出独立 .app/.dmg），Linux x64/ARM64 在 Ubuntu 20.04 容器内构建并校验满足 ⇐ GLIBC_2.31 与零 WebKitGTK；3. 同步更新 yc.kukuvm.com / remote.kukuvm.com 与 kukuvm.com 官网下载矩阵，在各桌面标准版旁提供对应 Lite 版下载入口与旧系统兼容说明。
+    - [修复 · terminal,privacy] 1) 合并 @jtao1395 贡献的终端视口修复补丁（Issue #10）：按各分屏 VT 网格真实内边距与行高测算行列数，缩行时优先滚入回滚历史保留活跃提示符并修正极矮屏光标跟随与 SGR 鼠标偏移；2) 实现 Issue #11「设置 → 通用 → 远控会话与后台设置」全局默认开启「隐私防窥黑屏」与「断开远控后自动锁屏」开关，并按设备 ID 独立持久化记忆会话内开关状态。
+    - [修复 · remote] 1. 修复 Windows 被控端此前使用 1×1 CreateCursor 易失败及 SetSystemCursor 无法隐藏应用自定义光标的问题，升级为动态加载官方 Magnification.dll（MagShowSystemCursor）隐身方案并保留 GetCursorInfo 主控端光标形状同步，同时修正 SM_CXCURSOR×SM_CYCURSOR SetSystemCursor 兜底及崩溃看门狗恢复逻辑；2. 建立防窥黑屏与主动“隐藏远程桌面鼠标”双来源协同状态机，开启防窥屏时默认自动隐藏被控端物理鼠标，支持会话内手动切换覆盖，退出黑屏、断连或触发 Win/macOS 本机紧急退出热键后自动恢复；3. 前端同步计算有效隐身状态，避免黑屏期间意外隐藏主控端自身指针。
+    - [优化 · kuku-remote] 1) 为 macOS 桌面端首页、接收协助、安全设置、被控悬浮横幅与远程控制阶段新增辅助功能及录屏权限实时轮询提醒与一键直达系统设置引导；2) 参考 EasyTier 实现细粒度 NAT 类型识别（OpenInternet/Cone/递增/递减对称/随机对称）、按发包序校准的端口步长预测、面向随机对称 NAT 的双向生日悖论打洞、同公网 IPv4 主动 UDP 发夹弯检测与跳过策略，以及同网关跨 VLAN 内网直连候选放行。
+    - [修复 · kuku-remote] 1. 修复弱网/跨网下静态桌面触发假 UDP 断流、控制端与被控端 UDP 降级冷却失配锁死、长停顿清帧误触发中继降级以及并发直连与中继建链相互覆盖的问题；2. 修复 macOS 被控端录屏权限未入库时无警告且误触发零帧降级问题，补全录制中与悬浮提示条的录屏状态识别与一键前往设置，并强化轻量化权限轮询、2x HiDPI 适配与老板键热键录屏防护；3. 加固 Windows 控制端底层键盘钩子（移除按键热路径桌面探测、增强多级窗口归属判定与 Win 键漏透自动重挂遥测）并优化 NVIDIA DXGI 瞬态失联指数退避；4. 新增 KuKu Remote Lite 正式工程规范并确立三位构建号（0.1.9.001 起）与全端严格单调 versionCode 规则。
+    🙏 Community Contributors & Acknowledgements / 社区贡献致谢
+    - @jtao1395 (ref): Issue #10: Contributed Remote Terminal viewport measurement and resize prompt-preservation patch · Issue #10：提供 Remote Terminal 真实视口测量与缩行保留提示符修复补丁
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    KuKu Remote v0.1.9.001 (2026-12-14)
+    Multi-Tab Drag-Detach/Merge Stage, Separate Stage Toggle, Clipboard Prompt Opt-Out & macOS Fullscreen/Shortcut Fixes, Boss Key, Custom Bidirectional P2P Port, Force Relay Anti-QoS & 2K Display Stability, Add KuKu Remote Lite Legacy Desktop Client & Website Download Pairing & 4 More Updates
+    🐛 Bug Fixes
+    - terminal,privacy: 1) Merge @jtao1395's Remote Terminal viewport fix (Issue #10): measure per-pane VT grid computed padding/lineHeight cleanly, push overflow rows to scrollback on resize to keep the active prompt visible, and adjust compact-grid scrolling & SGR mouse offsets; 2) Add global default toggles for Privacy Blackout and Auto-Lock on Disconnect under Settings → General → Remote Session & Background with per-device remembered overrides across reconnects and restarts (Issue #11).
+    - remote: 1. Fixed Windows host cursor cloak by upgrading from 1x1 CreateCursor + SetSystemCursor (which failed cleanly or leaked custom app cursors) to dynamic Magnification.dll MagShowSystemCursor(FALSE) primary cloaking with GetCursorInfo shape sync preserved for the controller, plus SM_CXCURSOR x SM_CYCURSOR SetSystemCursor fallback and watchdog/startup recovery; 2. Coordinated dual-source cursor cloaking between Privacy Blackout and manual host-cursor-hidden toggles across Windows, macOS, and Linux so enabling Privacy Blackout hides the physical host cursor by default and restores cleanly on exit, disconnect, or local emergency hotkeys; 3. Updated frontend effective cursor state sync and localization.
+    - kuku-remote: 1. Fixed false static-screen UDP drought triggers, controller/host UDP demotion cooldown desync lockouts, mid-session stall frame resets forcing unwanted Relay failover, and concurrent DirectP2P/Relay connection races; 2. Fixed macOS Screen Recording TCC live probe reset, HostGuardBanner missing-permission warnings with one-click settings navigation, zero-frame permission failover guards, lightweight permission polling, HiDPI 2x fit guard, and Boss Key recorder hardening; 3. Hardened Windows WH_KEYBOARD_LL capture (removed hot-path OpenInputDesktop probe, added multi-hop parent/owner matching, leaked Win-key auto-rearm telemetry) and added exponential backoff for DXGI transient access loss; 4. Added the formal KuKu Remote Lite engineering specification and three-digit build versioning (0.1.9.001+) with strictly monotonic mobile versionCode.
+    ✨ Improvements & Architecture
+    - remote: 1. Added Chrome-style multi-tab remote stage window with horizontal drag-to-detach and drag-to-merge plus integrated stage top-bar tab switcher and shortcuts; 2. Added Separate Stage Window setting toggle (auto-hides main console behind top-left stage restore button when off); 3. Added permanent Never-Show opt-out on local and remote file clipboard banners plus Settings toggle; 4. Fixed macOS-to-macOS Command+Left/Right key-hook state/focus sync and sticky release handling, and switched macOS fullscreen to true borderless mode with local menu bar and Dock suppression.
+    - remote: 1. Added cross-platform desktop Boss Key (global hotkey, fullscreen hook interception, temporary remote audio mute, optional stealth tray hide); 2. Added custom bidirectional P2P port pinning + optional WAN IP/DDNS/UPnP mapping reusing one forwarded port for both inbound and outbound P2P; 3. Added global & per-device Force Relay, pure multi-lane TCP/WSS mode skipping UDP, optional DSCP(0x88) disable, and fast Relay UDP degradation fallback against ISP QoS; 4. Fixed 1:1 fullscreen 2K/1080p oscillation and third-party VDD (e.g. UU Remote) conflicts with an oscillation circuit breaker, 2K Auto BBR bitrate preservation, and async HW MFT cooldown recovery.
+    - kuku-remote-lite,web: 1. Extract shared kuku-remote-backend and ship DEEIX-AI/cpui-based KuKu Remote Lite controller+host desktop client (sidebar layout, online/offline grouping, one-click connect, clean exit on close); 2. Support Windows 7 SP1 x64 without WebView2, macOS 11.0+ Big Sur (weak-linked ScreenCaptureKit + CGDisplayStream fallback, standalone .app/.dmg), and Linux x64/ARM64 ⇐ glibc 2.31 without WebKitGTK; 3. Pair Desktop Lite companion downloads & legacy OS compatibility guidance alongside every standard desktop option on kuku-remote-web and kuku-web.
+    - kuku-remote: 1) Added live macOS Accessibility & Screen Recording permission polling, banners, and one-click System Settings shortcuts across Home, Receive Assist, Security Settings, Host Guard Banner, and Remote Stage; 2) Added EasyTier-inspired fine-grained NAT classification (OpenInternet/Cone/SymmetricEasyInc/Dec/SymmetricHard), send-ordered STUN stride prediction, bidirectional Birthday Paradox UDP hole-punching, active UDP hairpinning detection with non-hairpin WAN skip, and same-NAT inter-VLAN RFC1918 direct candidate acceptance.
+RealVersion: 0.1.9
+ReleaseTime: 2026-12-14T10:57:14.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A687A9AC483B7130D5D4615CD2CA5EFE51A380F21C20EBC95F436D025A4B95B9:
+      Observation:
+        ObservedAt: 2026-12-14T15:14:54.5791569+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T15:14:54.5791569+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    8F3BAEBD4DAEA2030853E64A8539AA6596D81F0DE128F21D268FE7F0E82F8D0C:
+      Observation:
+        ObservedAt: 2026-12-14T15:14:56.5373963+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T15:14:56.5373963+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
