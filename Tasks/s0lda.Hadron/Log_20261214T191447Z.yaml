@@ -1,0 +1,58 @@
+Version: 0.33.99
+Installer:
+- Architecture: x64
+  NestedInstallerFiles:
+  - RelativeFilePath: hadron-v0.33.99-x86_64-pc-windows-msvc\hadron.exe
+  - RelativeFilePath: hadron-v0.33.99-x86_64-pc-windows-msvc\hadron-forge-mcp.exe
+  - RelativeFilePath: hadron-v0.33.99-x86_64-pc-windows-msvc\hadron-gluon.exe
+  InstallerUrl: https://github.com/s0lda/hadron/releases/download/v0.33.99/hadron-v0.33.99-x86_64-pc-windows-msvc.zip
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Added
+    - On-Disk Caching & Instant Startup Hydration for Visualizer > Features (hadron-chamber):
+      - Extended VisualizerGraphsDiskCache (.hadron/cache/visualizer_graphs.json) in crates/hadron-chamber/src/workspace_io.rs with backwards-compatible feature_fingerprint and feature_graph (CachedFeatureGraph) fields, serialized cache writes via visualizer_cache_io_lock(), updated revalidate(...) to skip rebuilding unchanged feature graphs, and added atomic CachedFeatureGraph::build_and_save.
+      - Updated Chamber::warm_visualizer_graphs and Chamber::refresh_feature_graph in crates/hadron-chamber/src/app/render/visualizer.rs so Phase 1 hydrates cached_feature_graph immediately on startup from disk (matching Dependencies and Nucleus Graph) and Phase 2 revalidates .hadron/nucleus/features.md in the background, keeping crates/hadron-chamber/src/app/render/features_graph.rs strictly UI Is Display Only.
+    Fixed
+    - Top-Aligned Mission > Artifacts Empty State (hadron-chamber):
+      - Removed the vertically centering flex_1 wrapper around widgets::empty_state in crates/hadron-chamber/src/app/render/artifacts.rs so "No Shared Artifacts" aligns cleanly at the top of the panel matching "No Matching Artifacts" and sibling Mission/Git tabs.
+- Key: ReleaseNotesUrl
+  Value: https://github.com/s0lda/hadron/releases/tag/v0.33.99
+ReleaseTime: 2026-12-14T18:36:31.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    96D0395E0A03C5B752D17A5510988FD33D82E744E1F8A621FCAEF2189B4A6CAB:
+      Observation:
+        ObservedAt: 2026-12-14T19:15:04.8119625+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T19:15:04.8119625+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    A351D1EB05792622479B6166C48C3CBAC10E1F05673BD20373C807E833870551:
+      Observation:
+        ObservedAt: 2026-12-14T19:15:05.3331596+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T19:15:05.3331596+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    51E62E59B4ED19EB23A69631987203CF5226DE15007CFD4254D0E4CF892BF77F:
+      Observation:
+        ObservedAt: 2026-12-14T19:15:05.5141886+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T19:15:05.5141886+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
