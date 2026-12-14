@@ -1,0 +1,66 @@
+Version: 0.1.6433
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6433/magpie-cli-windows-amd64.exe
+- Architecture: arm64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6433/magpie-cli-windows-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Improvements
+    - Gateway now records stream signatures without requiring a closure event.
+    Performance
+    Performance: 12% fewer allocations in translated streams
+    Every reply is read through a step that notes which provider gave each signature in it. That step made a new function for every event of the stream. It now makes it once per reply. A 32,000-token Claude reply translated to Chat Completions on mote (18 cores), 10 interleaved rounds:
+
+    | Measure                    | Before   | After    | Change                   |
+    | -------------------------- | -------- | -------- | ------------------------ |
+    | Allocations per reply      | 16,514   | 14,510   | −12.1%                   |
+    | Memory allocated per reply | 5.56 MB  | 5.49 MB  | −1.2%                    |
+    | CPU per reply              | 17.29 ms | 16.72 ms | unchanged (within noise) |
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Improvements
+    - Gateway 现在记录流签名，无需关闭事件。
+    性能
+    性能：转译流的分配次数再少 12%
+    每个回复读取时都会经过一步：记下其中每个签名来自哪个提供方。这一步以前对流里的每个事件都新建一个函数，现在每个回复只建一次。在 mote（18 核）上把 32,000 token 的 Claude 回复转成 Chat Completions，交替测 10 轮：
+
+    | 指标               | 优化前   | 优化后   | 变化             |
+    | ------------------ | -------- | -------- | ---------------- |
+    | 每个回复的分配次数 | 16,514   | 14,510   | −12.1%           |
+    | 每个回复分配的内存 | 5.56 MB  | 5.49 MB  | −1.2%            |
+    | 每个回复的 CPU     | 17.29 ms | 16.72 ms | 持平（在误差内） |
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/yetone/magpie/releases/tag/v0.1.6433
+ReleaseTime: 2026-12-14T01:06:28.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-14T01:13:28.8101375+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T01:13:28.8101375+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    3D1E851FD5140A44363D315A160089D00A4C204827F53CE56518C32222345023:
+      Observation:
+        ObservedAt: 2026-12-14T01:13:32.8395707+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T01:13:32.8395707+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
