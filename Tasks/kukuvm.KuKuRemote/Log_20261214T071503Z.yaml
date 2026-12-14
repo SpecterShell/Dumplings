@@ -1,0 +1,74 @@
+Version: 0.1.8.0090
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.8.0090/KuKu-Remote-windows-x64-setup.exe
+- Architecture: x64
+  InstallerType: wix
+  InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.8.0090/KuKu-Remote-windows-x64.msi
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.8.0090
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.8.0090
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    修复被控悬浮条缩小后断线重连布局错位并支持设置隐藏「关闭被控」按钮、修复 Android/VPN 首帧阻塞、Windows 2K 画质与副屏泄漏、NAT P2P 穿透并新增 F1–F12 透传、Linux ARM64 与移动端键盘开关、全新 shadcn/ui 界面重构（感谢 @WilliamWang1721 贡献）等 4 项更新
+    📋 中文更新说明
+    - [修复 · ui] 1) 修复桌面端「正在被远控」悬浮条点击缩小（–）后未展开直接断开并重新连接时，窗口恢复为展开宽度但界面仍停留在缩小态导致中间大面积空白的问题：在断开、会话切换、新手动审批到达及窗口尺寸同步时自动重置并同步折叠状态，同时隔离手动确认弹窗折叠状态并在 Rust 侧广播 host-guard-collapsed-changed 防止并发竞态；2) 在客户端「设置 → 被控安全」新增「连接提示条隐藏『关闭被控』按钮」开关（默认开启以防误触，跨窗口实时生效，仍可在系统托盘或设置页关闭被控）。
+    - [修复 · android] 修复 Android 16 及 VPN 场景下控制通道已通但卡在「正在连接画面流」的问题：消除重连与首次订阅期间的重复关键帧清空竞态，完善主备显示端权限检测提示与 UDP 降级回退保护
+    - [修复 · windows] 修复 Windows 虚拟副屏 DWM 内存持续增长及高分屏「原画」模式清晰度不足：强制 D3D12SwapChain 与主 GPU 适配器绑定并确定性释放帧资源，保留 2560×1440 原生分辨率并优先降帧再降分辨率
+    - [修复 · net] 优化全锥形与对称型 NAT 之间的 UDP P2P 打洞握手：为打洞包加入双向令牌识别对端公网反射地址，提升 STUN 探测容错并延长并行直连竞速窗口
+    - [优化 · input] 支持受控端窗口聚焦时透传全量 F1–F12 功能键（含 Windows/macOS 全局热键拦截屏蔽），防止本机桌面快捷键（如 F7）误劫持远控输入
+    - [优化 · linux] 新增原生 Linux ARM64 桌面端（.deb 与 .AppImage）及热更新轨道支持，并在官网下载与后台发版矩阵中开放 Linux ARM64 入口与兼容说明
+    - [优化 · mobile] 在移动端设置与快捷菜单中新增「完整 PC 键盘布局」与「Termux 双排悬浮扩展键栏」切换开关（默认保留原有双页键盘与标准快捷栏风格）
+    - [优化 · ui] 特别感谢社区贡献者 @WilliamWang1721（PR #9）：采用 shadcn/ui 与 Tailwind CSS v4 全面重构桌面端、网页端与移动端共享 React 界面，保持设备列表为默认视图并升级卡片视图与统一交互组件，完整兼容既有远控会话、被控悬浮条防误触与移动端增强键盘；同时补充桌面端右上角深浅色一键切换按钮与暗黑模式细节适配，并修复远程终端在调试模式（React StrictMode）下初始化卡住的问题。
+    - [修复 · windows] 修复 Windows 10/11 多显卡及多虚拟显示器环境下硬件异步 MFT H.264 编码画面底部出现绿带与图标向下拖影的问题：改用原生 2D IMF2DBuffer (MFCreate2DMediaBuffer + Lock2D 行跨距对齐与中性色度预填充)、补齐显示裁剪窗口元数据与多 Slice 访问单元拼接、优先绑定当前驱动显示器的现代核显/独显编码器，并消除本地光标模式下 DXGI 静默停帧误判及补全重绑前后几何诊断日志（支持 diagnostics/verbose.flag 详细日志开关）
+    🙏 Community Contributors & Acknowledgements / 社区贡献致谢
+    - @WilliamWang1721 (#9): PR #9: Refreshed the shared desktop, web, and mobile React UI with shadcn/ui · PR #9：采用 shadcn/ui 全面重构桌面端、网页端与移动端 React 界面设计
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    KuKu Remote v0.1.8.0090 (2026-12-14)
+    Fix collapsed host guard banner layout after reconnect and add setting to hide Turn Off Host button, Fix Android/VPN stream stall, Win 2K Original quality & VDD leak, NAT P2P punch; add F1-F12 passthrough, Linux ARM64 & mobile keyboard toggles, Refresh React UI with shadcn/ui (Thanks to @WilliamWang1721) & 1 More Updates
+    🐛 Bug Fixes
+    - ui: 1) Fixed a layout desync where collapsing the desktop host guard banner, disconnecting without expanding, and reconnecting restored the expanded window width while the UI stayed in compact collapsed mode; added session/disconnect/viewport reconciliation, isolated manual-consent collapse state, and added Rust host-guard-collapsed-changed sync + hidden-window IPC guard. 2) Added a 'Hide Turn Off Host Button in Connection Banner' toggle in Client Settings → Host Security (enabled by default to prevent accidental clicks, synced live across windows).
+    - android: Fix Android 16 / VPN stuck connecting video stream by eliminating duplicate IDR ring-clear races on resubscribe, guarding stale PLIs, and surfacing screen-capture permission hints
+    - windows: Fix Windows virtual display DWM memory growth and Original 2K clarity: enable D3D12SwapChain with primary adapter scoping, deterministic frame release, preserve 2560x1440, and step down FPS before resolution
+    - net: Improve Full-Cone to Symmetric NAT UDP P2P hole-punching with 8-byte punch tokens for cross-IP prflx latching, stronger STUN retries, and extended direct-dial racing
+    - windows: Fix bottom green band and downward icon smear on Windows 10/11 dual-GPU and multi-IDD hosts using hardware async MFT H.264: switch to native 2D IMF2DBuffer (MFCreate2DMediaBuffer + Lock2D row-pitch alignment and neutral 0x80 chroma prefill), tag visible display aperture metadata, coalesce multi-slice H.264 access units, prioritize display-attached modern GPU MFTs over legacy 30fps secondary cards, prevent false local-cursor DXGI silent-stall rebinds, force post-rebind IDR refresh, and add pre/post rebind geometry diagnostics plus diagnostics/verbose.flag support
+    ✨ Improvements & Architecture
+    - input: Enable full F1-F12 function-key passthrough while the remote stage is focused across Windows and macOS so local shortcuts like F7 do not hijack remote input
+    - linux: Add native Linux ARM64 desktop packages (.deb and .AppImage), L2 core update support, and portal/admin release matrix integration
+    - mobile: Add user-selectable toggles for Full ANSI PC keyboard layout and Termux-style two-row floating IME bar while preserving the classic compact layout by default
+    - ui: Special thanks to community contributor @WilliamWang1721 (PR #9): Refreshed the shared desktop, web, and mobile React UI with shadcn/ui and Tailwind CSS v4, keeping the device list as default while upgrading the card view and unified UI primitives with full compatibility for existing remote sessions, host guard controls, and mobile keyboard modes; also added a quick top-right light/dark mode toggle with dark-mode polish and fixed Remote Terminal getting stuck initializing under React StrictMode.
+RealVersion: 0.1.8
+ReleaseTime: 2026-12-14T05:55:10.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A687A9AC483B7130D5D4615CD2CA5EFE51A380F21C20EBC95F436D025A4B95B9:
+      Observation:
+        ObservedAt: 2026-12-14T07:15:16.6500281+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T07:15:16.6500281+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    8F3BAEBD4DAEA2030853E64A8539AA6596D81F0DE128F21D268FE7F0E82F8D0C:
+      Observation:
+        ObservedAt: 2026-12-14T07:15:17.9552965+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T07:15:17.9552965+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

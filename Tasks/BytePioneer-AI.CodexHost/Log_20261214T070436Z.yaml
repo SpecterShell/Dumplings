@@ -1,0 +1,140 @@
+Version: 0.46.0
+Installer:
+- Architecture: x64
+  InstallerType: inno
+  InstallerUrl: https://github.com/BytePioneer-AI/codex-host/releases/download/v0.46.0/codexhost-0.46.0-windows-x64.exe
+- Architecture: arm64
+  InstallerType: inno
+  InstallerUrl: https://github.com/BytePioneer-AI/codex-host/releases/download/v0.46.0/codexhost-0.46.0-windows-arm64.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    本次更新带来原生 Codex 文件模式多账号切换、全 22 个外部 Harness 免终端应用内登录、统一分组账号与配额页、Codex 限流重置卡兑换、GitHub 与 CNB 镜像自动竞速更新下载，以及桌面设置与本地字体选择器升级，并修复了大历史会话断连重连、多行语音输入法组合、对话中切号与备用账号登录、群聊私聊隔离、Web 委派提及标签、OpenCode 压缩状态与 Copilot 一键安装等一系列问题。
+    🔐 原生 Codex 多账号切换、全 22 个外部 Harness 免终端登录与重置卡兑换
+    官方 Codex 在文件模式下现已支持在应用内直接新增、切换与登出多个账号槽位，休眠槽位展示缓存额度快照，切号自动并发保护并联动 Desktop 重载；同时无需切回终端即可完成全部 22 个外部 Harness 的应用内登录、多账号槽位切换与登出，统一分组账号与配额页支持本地缓存秒开、单账号暂停配额轮询与防按压丢点击保护，并可在用量悬浮窗和设置页一键兑换 Codex 限流重置卡。
+    — @BytePioneer-AI · @iruriQ
+    🖥️ 桌面设置弹窗、本地字体搜索与无项目默认目录
+    Desktop 端 codexhost 设置升级为居中独立弹窗，界面与代码字体合入单行可搜索的本机字体选择器；不依赖官方 Codex 即可使用本地自定义会话分组，无项目会话也支持自定义默认工作目录，并修复了桌面侧栏角色入口排版问题。
+    — @iruriQ · @bwndlct
+    💬 Web 委派提及标签、交接直开、输入法组合与大历史会话稳定性
+    Web 端完整还原 @Agent、@角色 与远程节点提及标签并隐藏原始委派脚注；跨 Harness 交接后点击原会话可直接打开而不被强制跳走，外部 Harness 新草稿支持输入 / 直接唤出原生命令菜单；同时修复了大历史会话触发 /api/remote.mux 无限断连重连与高 CPU、安卓微信输入法多段语音整理仅保留尾段，以及 Firefox / 桌面 WebKit 多行组合输入未正常收尾的问题。
+    — @NymphPhysics · @iruriQ · @Star-Ring · @devvv33
+    👥 群聊 1:1 私聊隔离与草稿归档稳定性
+    跨共享 Host 给群聊成员发送 1:1 私聊时，回复严格留在私聊中不再误广播回群聊；同步释放未运行的群草稿外部会话，并修复失效会话行无法正常归档的问题。
+    — @iruriQ · @MayApril
+    🧩 多 Harness 适配器稳定性与目录/更新镜像加速
+    版本检查与安装包下载自动竞速 GitHub 与 CNB 镜像源，冷启动重开历史外部会话保留只读用量快照，Claude Code 使用自定义接口地址时自动跳过官方额度探测；同步修复了 OpenCode 自动压缩完成状态残留、GitHub Copilot 一键安装缺失、MiniMax Code 超时与诊断加固、Hermes 用量校验与历史同步、Antigravity 实时子会话与取消步骤统计，以及角色库与插件市场目录缓存回退问题。
+    — @iruriQ · @Star-Ring · @fs-lx · @BreezeDoo · @HanMo-max
+    📋 完整更新清单
+    展开查看全部新功能（9 项）与修复（25 项）
+    🚀 新功能
+    - 原生 Codex 多账号：文件模式下支持在设置页直接新增、切换与登出多个官方 Codex 账号槽位，支持休眠槽位额度缓存与 Desktop 自动重载 (#2221)
+    - 外部 Harness 登录：支持全部 22 个外部 Harness 应用内免终端登录、统一分组账号与配额管理、多槽位切换与单账号暂停轮询 (#1922)
+    - Codex 额度：支持在 Web 用量悬浮窗与账号设置页一键兑换限流重置卡 (#2190)
+    - 侧边栏分组：不依赖官方 Codex 即可创建和管理本地自定义会话分组，并改进启动诊断 (#2169)
+    - 桌面端设置：Desktop 端 codexhost 设置改为居中独立弹窗 (#2187)
+    - 字体设置：界面与代码字体合并为单行可搜索的本机字体选择器 (#2186)
+    - 外部 Harness 草稿：Web 端新建外部 Harness 会话草稿可直接输入 / 查看原生命令列表 (#2177)
+    - 无项目会话：支持配置和重置无项目会话的默认工作根目录 (#2140)
+    - 自动更新与下载：版本检查与安装包下载自动竞速 GitHub 与 CNB 镜像源，提升国内网络更新速度与成功率 (#2199, #2201)
+    🐛 修复
+    - 账号登录与交互：OAuth 授权码提交缺少验证中反馈、Antigravity 待机登录被配额探测阻塞，以及账号列表按压按钮期间后台重渲染吞掉点击 (#2211, #2213)
+    - 账号切换与备用登录：Antigravity 与 Kiro 在对话运行中切号或添号误报占用冲突，以及 Antigravity 添加备用账号中断运行中对话 (#2207)
+    - 大历史会话连接：打开大历史会话时触发 /api/remote.mux 无限断连重连、侧栏闪烁与高 CPU (#2217)
+    - Web 输入法组合：安卓微信输入法多段语音整理后仅保留尾段，以及 Firefox 与桌面 WebKit 多行组合输入未正常收尾 (#2212, #2224)
+    - Web 委派消息：聊天气泡、侧栏标题、队列预览、复制与 Markdown 导出露出原始委派脚注且未正确还原提及标签 (#2188)
+    - 群聊：跨共享 Host 给群成员发 1:1 私聊时回复误广播回群聊 (#2192)
+    - 群聊与归档：未运行的群草稿外部会话未及时释放，以及失效会话行无法正常归档 (#2163)
+    - 跨 Harness 交接：在侧栏点击已交接的原会话时被强制跳转至新会话 (#2178)
+    - 角色库与插件市场：目录刷新时偶发被旧缓存覆盖导致新上架角色或插件消失 (#2179)
+    - 外部 Harness 用量：冷启动重开历史外部会话后不显示上次的只读用量快照 (#2184)
+    - OpenCode：自动压缩完成后界面仍持续停留在「正在压缩…」状态 (#2216)
+    - GitHub Copilot：插件缺失自动安装实现导致点击「一键安装」报 -32078 (#2222)
+    - MiniMax Code：补齐 prompt 超时断路、预热配置保护、会话隔离与脱敏错误诊断等稳定性加固 (#2041)
+    - Hermes：历史同步失败时丢失原有原生回合结果，以及上下文用量仅一侧有值时触发契约校验失败 (#2162, #2209)
+    - Claude Code：配置自定义接口地址时仍触发官方额度探测导致误报 (#2182)
+    - Antigravity：实时子会话偶尔无法被发现，以及已取消步骤污染会话用量统计 (#2181, #2180)
+    - 远程主机：远端旧版 Codex 不支持项目目录查询时「全部」会话视图触发报错 (#2200)
+    - 多 Agent 委派：离开最近五轮的过期原生异步问题仍阻塞委派等待与监听 (#2205)
+    - 另有 3 项界面细节修复（桌面侧栏角色入口排版、Web 原生浏览器评论标题、嵌套登录弹窗 Esc 键与用量底座初始化） (#2183, #2173, #2206)
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    This release brings native Codex file-mode multi-account switching, unified terminal-free in-app sign-in across all 22 external Harnesses, a grouped Accounts & Quota page, Codex rate-limit reset credit redemption, automatic GitHub/CNB mirror racing for update checks and installer downloads, and upgraded Desktop settings and local font pickers, alongside fixes for large-session reconnect loops, multiline IME composition, active-turn account switching, group-member DM isolation, Web delegation mention chips, OpenCode compaction status, and GitHub Copilot one-click installation.
+    🔐 Native Codex Multi-Account Switching, 22 External Harnesses & Reset Credits
+    Add, switch, and sign out of multiple native Codex account slots directly in Settings when using file-backed credentials, complete with standby quota snapshots, concurrency-safe switching, and automatic Desktop reload; sign in, manage slots, and pause per-account quota polling across all 22 external Harnesses without dropping to a terminal, with pointer-press protection against dropped clicks and one-click Codex rate-limit reset credit redemption from both the quota popover and Settings.
+    — @BytePioneer-AI · @iruriQ
+    🖥️ Centered Desktop Settings, Searchable Font Pickers & Projectless Default Root
+    CodexHost Desktop settings now open in a centered modal, and UI/code font controls are combined into single-row searchable local font pickers; local custom sidebar sections work without official Codex, projectless sessions support a configurable default working directory, and Desktop sidebar Roles entry alignment is fixed.
+    — @iruriQ · @bwndlct
+    💬 Web Delegation Mention Chips, Source Session Access, IME & Large-Session Stability
+    Web restores @Agent, @Role, and remote host mention chips while hiding raw delegation footers; clicking a handed-off source session in the sidebar opens it directly, and new external Harness drafts list native / commands before the first turn; fixed infinite /api/remote.mux reconnect loops and high CPU on large sessions, Android WeChat IME multiline voice replacements dropping earlier segments, and lingering multiline IME composition in Firefox and desktop WebKit.
+    — @NymphPhysics · @iruriQ · @Star-Ring · @devvv33
+    👥 Group 1:1 DM Isolation & Draft/Archive Reliability
+    Direct 1:1 replies sent to group-chat members across shared Hosts stay private instead of leaking back into the group room; never-run group draft external sessions are now released cleanly and vanished session rows archive reliably.
+    — @iruriQ · @MayApril
+    🧩 Adapter Reliability & Faster Update/Catalog Mirrors
+    Update checks and installer downloads race GitHub and the CNB mirror automatically, cold external Harness sessions preserve their last read-only usage snapshot after restart, and Claude Code skips official quota probing on custom API base URLs; fixed lingering OpenCode compaction indicators, missing GitHub Copilot automatic installation, MiniMax Code timeout and diagnostic hardening, Hermes usage validation and history sync outcomes, Antigravity live subagent discovery and canceled-step usage accounting, and stale catalog cache rollbacks in Curated Roles and the Plugin Marketplace.
+    — @iruriQ · @Star-Ring · @fs-lx · @BreezeDoo · @HanMo-max
+    📋 Full Changelog
+    Show all features (9) and fixes (25)
+    🚀 Features
+    - Native Codex multi-account: add, switch, and sign out of multiple file-mode Codex account slots in Settings with standby quota snapshots and automatic Desktop reload (#2221)
+    - External Harness sign-in: terminal-free in-app sign-in, unified grouped Accounts & Quota page, multi-slot switching, and per-account probe pausing across all 22 external Harnesses (#1922)
+    - Codex quota: redeem rate-limit reset credits directly from the Web usage popover and Accounts settings (#2190)
+    - Sidebar sections: create and manage local custom sections without official Codex, with improved startup diagnostics (#2169)
+    - Desktop settings: present CodexHost Desktop settings as a centered modal (#2187)
+    - Font settings: single-row searchable local font pickers for UI and code fonts (#2186)
+    - External Harness drafts: list native / commands in new Web session drafts (#2177)
+    - Projectless sessions: configure and reset a default working directory (#2140)
+    - Updates & downloads: race GitHub and the CNB mirror automatically for version checks and installer downloads (#2199, #2201)
+    🐛 Fixes
+    - Account login & interactions: missing OAuth submission verifying state, blocked Antigravity standby login, and dropped clicks when background probes rerendered the accounts list during pointer press (#2211, #2213)
+    - Account switching & standby login: false-positive external-client conflicts when switching accounts during active Antigravity or Kiro turns, and adding an Antigravity standby slot interrupting running conversations (#2207)
+    - Large sessions: opening a large session triggered an infinite /api/remote.mux reconnect loop, sidebar flicker, and high CPU (#2217)
+    - Web IME composition: Android WeChat IME multiline voice dictation retained only the final segment, and multiline composition could linger in Firefox and desktop WebKit (#2212, #2224)
+    - Web delegation messages: raw delegation footers leaked and mention chips were not restored across chat bubbles, sidebar titles, queue previews, copy actions, and Markdown exports (#2188)
+    - Group chat: direct 1:1 replies to group members could leak back into the group room across shared Hosts (#2192)
+    - Group chat & archiving: never-run group draft external sessions were not released and vanished rows failed to archive (#2163)
+    - Cross-Harness handoff: clicking a handed-off source session in the sidebar redirected to the child session (#2178)
+    - Roles & Plugin Marketplace: catalog refreshes could regress to stale cached snapshots and hide newly listed items (#2179)
+    - External Harness usage: reopening cold external sessions lost the previous read-only usage snapshot (#2184)
+    - OpenCode: the compacting indicator lingered after automatic compaction finished (#2216)
+    - GitHub Copilot: one-click installation failed with -32078 due to a missing installer hook (#2222)
+    - MiniMax Code: prompt timeout faulting, prewarm config handling, session isolation, and sanitized stderr diagnostics hardening (#2041)
+    - Hermes: history sync failures dropped native turn outcomes and unpaired context usage fields failed schema validation (#2162, #2209)
+    - Claude Code: official quota probing ran against custom API base URLs (#2182)
+    - Antigravity: live subagents could be missed and canceled steps polluted usage history (#2181, #2180)
+    - Remote hosts: the All Sessions view errored when an older remote Codex rejected project/list (#2200)
+    - Multi-agent delegation: stale native async questions outside the five-turn window continued blocking delegation wait and watch (#2205)
+    - 3 more UI interaction and layout fixes for Desktop sidebar Roles entry, Web native browser commentary titles, nested dialog Escape handling, and usage dock hydration (#2183, #2173, #2206)
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/BytePioneer-AI/codex-host/releases/tag/v0.46.0
+ReleaseTime: 2026-12-14T06:21:31.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    4E07E116803647E1A03DAE96CCD54DF58BF6C378BBF3074E20D25FC9762D8798:
+      Observation:
+        ObservedAt: 2026-12-14T07:04:46.2031502+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T07:04:46.2031502+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    6DAC87FB5EB7441ED9D151B14BE31014B1AA787E7C52CF3422A176D8AFE8E5E1:
+      Observation:
+        ObservedAt: 2026-12-14T07:04:53.2705696+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T07:04:53.2705696+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
