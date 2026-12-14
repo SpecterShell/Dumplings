@@ -1,0 +1,205 @@
+Version: 0.3.539
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  Scope: user
+  InstallerUrl: https://github.com/DEEIX-AI/Winc/releases/download/v0.3.539/Winc-0.3.539-windows-x64-setup.exe
+- Architecture: x64
+  InstallerType: wix
+  Scope: machine
+  InstallerUrl: https://github.com/DEEIX-AI/Winc/releases/download/v0.3.539/Winc-0.3.539-windows-x64.msi
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    ✨ Feature
+    - Add a Plugins module, off by default, in "Settings › Modules" (plugins.enabled): "Settings › Plugins" then lists the installed plugins, what each one provides and its problems, and with the module off Winc never reads the plugins folder (#1086, #1221)
+    - Install plugins from "Add Plugin": a folder, a ZIP archive, an https:// Git URL or a development folder, and choose which plugins to install when a source holds several (#1221)
+    - Offer official plugins from the DEEIX-AI/winc-plugins repository and a community list of GitHub repositories tagged winc-plugin, ask for consent before a community plugin is turned on, and show each plugin's overview, README and changelog (#1221)
+    - Check plugins installed from Git for updates once a day (plugins.checkUpdates), show the new version and an "Update" button on the plugin row, update them all at once, and refuse a version that needs a newer Winc (#1221)
+    - Let plugins add themes, file types, languages with their own highlighting, editor defaults (tab width, word wrap, rulers, format on save), language servers, formatters and fixers, used after your own settings and looked up in project folders such as node_modules/.bin or .venv/bin before PATH (#1221)
+    - Run plugin commands from the command palette, from the menus on files, folders, tabs, the editor, a selection and the project menu, and from buttons in the tab bar, the status bar and a plugin toolbar under the tabs, where buttons that do not fit move into a "More" menu (#1221)
+    - Run a plugin command through your shell or start its program directly, in the terminal or in the background, on this machine or on the project's WSL or SSH host, with values per system and scripts shipped in the plugin folder (#1221)
+    - Send the selection or the whole document to a plugin command and put its output back into the selection, at the cursor, into the document, into a new document or on the clipboard, as one undo step, with the option to save first, run on save and confirm before running (#1221)
+    - Turn the output of a plugin command into problems you can jump to, with named patterns and built-in ones for gcc, rustc, tsc, go and Python, kept apart from language server diagnostics (#1221)
+    - Ask for a plugin command's inputs before it runs, show the command line that will run, remember the values per project, and support multi-select flags, boolean switches and empty choices (#1221)
+    - Fill a choice setting or input from files and globs, programs in PATH or the output of a command, looked up on the project's host only while the menu is open, with an "Auto" entry that shows the value it stands for and a "Browse…" entry for local projects (#1221)
+    - Check the programs a plugin needs when its page opens and before a command or tool runs, stop a run whose program is missing with a notice that names it and links to its install page, and skip a plugin formatter, fixer or language server whose program is missing (#1221)
+    - Show a background plugin command's state on its button, stop it from the button or the plugin page, and keep its output in a per-plugin log of up to 256 KiB that opens in a read-only tab and follows the run (#1221)
+    - Let plugins bind keys to their commands, snippets, dialogs and built-in commands, per language and per condition, rebind them in the "Plugins" group on the Shortcuts page, and show the shortcuts a plugin replaces before you turn it on (#96, #1221)
+    - Add snippets with tab stops from plugins, from your own snippets folder and from a project's .winc/snippets, with "Insert Snippet…", "Edit Snippets" and "Customize Snippet", and expand snippet completions sent by language servers (#1205, #1221)
+    - Give each plugin its own searchable settings page with global and per-project values, file and folder settings with constraints, and secret settings kept in the system credential store and passed to commands as environment variables (#1221)
+    - Show a plugin's menu items, buttons, commands and shortcuts only where its conditions hold — language, extension, file name, project paths, Git remote host, a plugin setting's value, local or remote project, and platform — and say on the plugin page why each one is hidden (#1221)
+    - Ask you to approve the programs a plugin may start, per plugin version and permission list and again when its contents change, keep development plugins approved per folder, and let a project ask to turn on a plugin that you allow once (#1221)
+    - Add winc plugin new, winc plugin check, winc plugin pack and winc plugin import-vscode on the command line, a "Plugins: New Plugin…" command that scaffolds a development plugin, and live problems and completion in plugin.json (#1221)
+    - Let plugins open their own dialogs with settings and actions, and show a plugin's text in the language of the interface (#1221)
+    - Pin tabs with "Pin Tab" so they stay at the left and survive the bulk closes such as "Close Other Tabs" and "Close All Tabs", and close the least recently used tabs past editor.maxTabs, keeping pinned and unsaved ones (#1521)
+    - Rename a file from its tab: click the active tab or choose "Rename…" from the tab menu, and the file on disk is renamed with unsaved edits kept (#1486, #1588)
+    - Show the first meaningful line of an unsaved document as its tab title, number several empty untitled tabs untitled-1, untitled-2, and strike through the tab of an open file that was deleted on disk (#1601, #1687)
+    - Undo a run of Backspace or Delete presses as one step (#1520)
+    - Indent to the current block's level with one Tab when the caret is at the start of an empty or under-indented line (#1685)
+    - Add a "Select Line" command that selects the whole line and extends the selection by a line on repeat, bound to Ctrl+L (⌘L on macOS) in the VS Code preset (#1610)
+    - Add editor.wordSeparators in "Settings › Editor › Text" to choose which characters separate words when moving by word and double-clicking (#1659)
+    - Colour matching brackets by nesting level and mark unmatched brackets as errors, for files up to 512 KiB, and switch it off with editor.bracketPairColorization (#1578)
+    - Show invisible control characters such as VT, FS and STX as small rounded labels in the editor, diff views and minimap, and switch them off with editor.renderControlCharacters in "Settings › Editor › Display" (#1532)
+    - Pick a color from a swatch in the editor: a popover with a saturation and brightness square, hue and opacity sliders and HEX, RGB or HSL output writes into the document as you drag, and Esc reverts (#1539)
+    - Zoom the editor, terminal and Markdown preview with a two-finger pinch on a touch screen, or the Markdown preview with Ctrl (⌘ on macOS) and the scroll wheel, and turn wheel zoom off with editor.wheelZoom (#1465, #1508, #1546)
+    - Show an .http response in a pane beside the request file with editor.httpResponseBeside (#1500)
+    - Add up, subtract and multiply in the hex view's "Go to Offset" prompt, and drop the 0x prefix when a number contains A–F (#1724)
+    - Open a file from the file tree in the pane beside it with Alt+click (⌥+click on macOS) (#1589)
+    - Add "Show Jump History" to list the places you jumped to with the file, line and line text of each, on Ctrl+Shift+E (⇧⌘E on macOS) in the IntelliJ IDEA preset and Ctrl+Alt+E (⌥⌘E on macOS) in the VS Code preset (#1608)
+    - Play animated GIFs in an image tab from a play and pause button in the bottom right corner, showing the first frame until played, freeing its frames when paused and playing without flicker (#1675)
+    - Highlight thirty more languages: Ada, ANTLR, Apache, AsciiDoc, ASL, AWK, Caddyfile, CUE, Elm, Fortran, Gleam, Handlebars, jq, KDL, Lean, LLVM IR, Meson, MoonBit, Nim, Odin, Pascal, Prolog, Scheme, SPARQL, Tcl, Thrift, Vala, Visual Basic, VHDL and WebAssembly Text, and register their file types so Winc appears in "Open With" on Windows and macOS (#1056, #1155, #1344, #1499)
+    - Add a search history dropdown to the find bar and the sidebar search, shared with the search dialog and kept after a restart, with ↑/↓ recall and "Clear search history" (#1563)
+    - Search and replace across files with several lines in the sidebar search, with Ctrl+Enter for a line break (#1660)
+    - Pause the file mask of the sidebar search without clearing it, from the "Include" field (#1518)
+    - Open global search results in an editable untitled tab with "Open results in editor", grouped by file with right-aligned line numbers and full lines, to search again, edit, copy or save (#1665)
+    - Open Settings in its own window, shared by all editor windows and raised instead of opened twice, and open a file from Settings in the most recently used editor window (#1650)
+    - Install a missing language server with "Install" from its notice or its row in the "Language Servers" settings, in a terminal tab on the folder's host, and start it afterwards through the usual approval (#1641)
+    - Explain why a language server did not start: the servers tried and where Winc looked, the exit code and the last lines of its error output, with "Show Log" and "Restart" when one stops after it was ready (#1541, #1641)
+    - Keep a file opened from a language server result, such as a dependency outside the project, on the server that returned it instead of starting a second server or asking to enable one, and name that project in the status bar tooltip (#1565)
+    - Add "Go to Declaration", "Go to Type Definition" and "Go to Supertypes" for servers that support them, in the editor context menu and the command palette, with Ctrl+Shift+B (⇧⌘B on macOS) and Ctrl+U (⌘U on macOS) in the IntelliJ IDEA preset (#1581, #1636)
+    - Accept { "command": …, "args": […], "env": {…} } objects for language servers in lsp.commands, remote.hosts.<host>.lspCommands and a plugin's languageServers (#1641)
+    - Let a project set lsp.servers.<server>.settings and initializationOptions in .winc/config.json, asking again before a server starts with them, and move options written directly under lsp.servers.<server> into settings with "Move server options" (#1641)
+    - Show configuration problems in every window at startup with the file, line, column and key, and mark them on their lines in an open config.json, .winc/config.json or .winc/run.json, without showing values under apiKey, proxy, headers, env and settings (#1641)
+    - Complete keys and values in config.json, .winc/config.json and .winc/run.json in the editor, with language servers enabled (#1641)
+    - Bind F13–F24 in shortcuts, and import them from JetBrains keymaps (#1670)
+    - Import a keymap from a JetBrains profile listed in the "Keymap" menu or from a JetBrains .xml or VS Code .json / .jsonc file with "Import from File…", and see what was skipped in a read-only "Skipped Shortcuts" tab (#1605)
+    - Lay the front matter out one key per row in the Markdown preview with markdown.frontVertical (#1507)
+    - Lock editing in the Markdown preview from the read-only switch in the status bar (#1566)
+    - Confirm a copied code block on its own copy button with "Copied" instead of in the status bar (#1556)
+    - Show the title of links and images in the Markdown preview tooltip (#1627)
+    - Select only the current code block with Ctrl+A (⌘A on macOS) in the Markdown preview, and the whole document on a second press (#1684)
+    - Show all branches when the Git log opens and jump to the current branch's HEAD, and keep the current branch only with git.logAllBranches in "Settings › Git › Basics" (#1549)
+    - Show full branch and tag names on a Git log commit, shortened in the middle when they are long, and widen the badges when the row is hovered (#1593)
+    - Check out a branch or tag by double-clicking its badge, open its menu by right-clicking, and list every ref on a commit from the "+N" badge or "Show All Refs…" (#1593)
+    - Add an optional "Branches Column" to the Git log, resized by dragging its left edge, and expand the branch list in the commit details past three lines (#1593)
+    - Add branch and history icons to the docked Git panel's tabs, and close a tab with a middle-click (#1643)
+    - Cherry-pick several commits selected in the Git log at once with "Cherry-Pick onto …", oldest first (#1537)
+    - Choose whether a new branch made from a remote branch tracks it, with "Track Selected Remote Branch" in the "New Branch" dialog (#1584)
+    - Resize the Worktrees and Stashes sections of the Git panel by dragging their top edge, and double-click to return to automatic height (#1591)
+    - Place a pure insertion or deletion at the block boundary its indentation points to, as git diff --indent-heuristic does, in the diff view, staging, partial commit, discard and the merge view, with the new editor.diffIndentHeuristic setting in "Settings › Git › Diff and Blame" (#1614)
+    - Add "Compare with Previous Version" to the Compare menus in the file tree, the tab bar and the editor, and to the command palette (#1700)
+    - Draw indent guides and editor.rulers in diff views (#1713)
+    - Open local files larger than 4 GiB on 64-bit systems; remote files and 32-bit builds keep the old limit (#1644)
+    - Format JSON files over 16 MiB with "Format Document", "Pretty-Print JSON", "Minify JSON" and format on save, and format other UTF-8 files over 16 MiB on demand with the configured external formatter (#1524, #1644)
+    - Convert line endings, convert indentation between spaces and tabs, and trim trailing whitespace in files over 16 MiB (#1644)
+    - Add a {temp-file} placeholder for formatter commands that rewrite files in place, and a Fantomas preset for F# (#1587)
+    - Filter and sort columns in CSV, TSV and XLSX previews: each column header offers "Sort A → Z", "Sort Z → A" and a searchable list of values to tick, filters can be combined across columns, numbers sort as numbers, and the bottom bar shows how many rows remain (#1611)
+    - Search table cells from the find bar in the table preview: matches are counted per cell, highlighted and stepped through with Enter / Shift+Enter (#1711)
+    - Right-click the tab bar "+" button for a menu with "New File", "Open…", "Open Folder…", "New Terminal" when the terminal is on, and a "Recent Files" submenu (#1576)
+    - Pin projects to the top of the start page and the recent list with "Pin to Top" (#1559)
+    - Keep the recent notices button in the status bar so the notice history can be opened at any time (#1569)
+    - Open a worktree or a recent folder in a new window for once with Ctrl+click or Alt+click (⌘+click or ⌥+click on macOS), without changing the saved way of opening it (#1596)
+    - Shrink a window to 420 × 300 and its sidebar to 170 px, or to just enough for the window buttons where they sit on the left (#1607)
+    - Answer the unsaved-changes prompt on Windows with S or N alone, as well as with Alt+S and Alt+N (#1656)
+    - Choose the app icon from 8 styles under "App Icon" in Settings › Appearance with appIcon, "Graphite · Blue" by default, changing the Dock, taskbar and window icon, the About page and the startup animation at once (#794)
+    - Ship a layered Liquid Glass app icon for macOS 26 that follows the system's default, dark, clear and tinted appearances, with the previous icon kept for older macOS versions (#794)
+    - Mark the changed files of every repository in the file tree, not only the current one (#1530)
+    - Underline in red the names of files and folders that contain language server errors in the file tree, parent folders included (#1696)
+    - Choose the separator used by "Copy Path" and "Copy Relative Path" with tree.copyPathSeparator and tree.copyRelativePathSeparator (#1458)
+    - Explain how to install the remote server program by hand when Winc cannot download it, for hosts without internet access (#1562)
+    - Open plain file and folder names and ~ paths in the terminal with Ctrl+Click (⌘+Click on macOS) (#1574)
+    - Switch terminal tabs with ⌘1…⌘9 on macOS while the focus is in the terminal, alongside Ctrl+1…Ctrl+9 (#1658)
+    - Show images in the integrated terminal with the Kitty graphics protocol and the iTerm2 inline images protocol, which also works on Windows and WSL (#1543)
+    ⚡ Optimization
+    - Map more VS Code workbench colors and TextMate scopes when importing a theme, building on the closest built-in theme (#1222)
+    - Keep comments and the other entries in config.json when the settings page changes a language server, editing only that language's entry (#1641)
+    - Colour Cangjie with the limn grammar: builtin types such as Int64 are types, package and member names are coloured, and ${…} braces use the keyword colour (#1260)
+    - Release rendered PDF pages and thumbnails and decoded Markdown and image bitmaps once a window has stayed minimized or fully covered for 60 seconds, keeping layout and scroll position (#1681)
+    - Show "Cancel" in "Settings › Appearance" as a muted link so "Save and Apply" stands out when a theme is imported, and match the height of the Settings sidebar rows to the controls (#1650)
+    - Move the path and filter settings of the Files page into their own "Paths and Filters" group (#1590)
+    - Align the IntelliJ IDEA and VS Code shortcut presets with those editors' own defaults, for example Ctrl+W / Ctrl+F4 to close a tab and `Ctrl+Shift+`` for a new terminal in the VS Code preset (#1670)
+    - Recognise more JetBrains and VS Code actions when importing a keymap, and apply an imported shortcut to every matching command instead of only the first (#1670)
+    - Add "Terminal: New in Editor Area" to the commands that can be given a shortcut, and keep a newly bound editing or terminal command to its own area instead of firing everywhere (#1670)
+    - Open the inline Git blame card only after the pointer rests for 900 ms, and ignore small pointer jitter after a click or a line change (#1716)
+    - Group the Git log's commit menu: copy and web links go under "Copy", history editing under "Edit History", and navigation under "Go To" (#1593)
+    - Keep Git status, log and diff refreshes calm in a repository with several worktrees: index writes from other worktrees are ignored, bursts of file events become one refresh, and open diff tabs are left alone when nothing they show has changed (#1593)
+    - Speed up Git on very large repositories: clones write a commit graph, rename detection in a commit's file list is bounded, and the author and message history scan reads only what it needs (#1645)
+    - Keep the window responsive when a folder with many repositories or a freshly cloned large repository is opened, and keep the Git log's branch panel smooth with thousands of branches (#1645)
+    - Tidy the Git log: keep the search placeholder readable, mark the current branch with an accent-coloured check, separate "Remote Branches" with a thin line, and leave space above the details footer (#1645)
+    - Redraw the document icons for each file type (#1683)
+    🐛 Fixed
+    - Fix <script>, <style> and <template> blocks in Vue, Svelte, Astro and HTML files not folding as a whole (#1554)
+    - Fix pasting an image copied with a screenshot tool such as PixPin doing nothing in the editor on Windows (#1544)
+    - Fix toolbar and panel buttons acting on press instead of release (#1575)
+    - Fix the gutter bulb lighting up when only whole-file code actions such as organize imports are available (#1579)
+    - Fix diagnostics and saved-file edits from language servers that do not take document changes, such as bacon-ls, being dropped (#1572)
+    - Fix the code completion popup flickering while typing when a language server returns an incomplete list (#1630)
+    - Fix "Back" doing nothing after "Go to Definition" lands within 10 lines in the same file (#1602)
+    - Fix sticky scroll rows covering search results while "Show only matching lines" is on (#1622)
+    - Fix Replace All refusing to run beyond 10,000 matches: it now replaces every match, up to 1,000,000, in one undoable edit, and files over 16 MiB keep the 10,000 limit (#1456)
+    - Fix the second key of a two-step shortcut such as Ctrl+K M (⌘K M on macOS) going into the input method instead of running the shortcut (#1513)
+    - Fix a mouse side button moving the caret to the pointer before "Back" and "Forward", and a middle or side button press picking the item under the pointer in an open context menu or the tab switch list (#1533)
+    - Fix box-drawing characters, block elements and wide CJK punctuation breaking up at fractional display scales: editor and terminal cells now sit on whole pixels at every zoom and scale (#1528)
+    - Fix gaps between Chinese characters in the editor: each wide character now takes the width of the font that draws it, and the caret keeps its column across mixed lines (#1676)
+    - Fix pane transitions on Wayland stalling the window: panes now change without the animation (#1669)
+    - Fix in-window menus: rows are no longer cut off with an ellipsis when they fit or left with an empty icon column, and a menu or alert opened while the settings page is still scrolling is drawn (#1222, #1682)
+    - Fix a long file name running over the header of the "Find in Files" preview (#1650)
+    - Fix the default button of a destructive confirmation, such as deleting a branch or removing a worktree, appearing in the accent colour instead of red (#1650)
+    - Fix bright spots at the end of truncated names in the sidebar and other panels when a background image is set (#1623)
+    - Fix the PDF preview staying white in a dark theme: pages and thumbnails are recoloured to the theme in the background (#1626)
+    - Fix SVG previews rendering shapes coloured with CSS variables blank or black: var() with fallbacks, nested variables, :root and gradient stops now work (#1603)
+    - Fix formatting F# with Fantomas replacing the source with the tool's status message; unsaved edits are formatted too and the file on disk is left alone (#1587)
+    - Fix double-tap modifier and mouse button shortcuts not being recorded when searching by shortcut in "Settings › Shortcuts" (#1670)
+    - Fix a language server keeping memory after its last file is closed: it stops at once when a folder's last tab closes, otherwise 5 minutes after every window has closed its documents, and starts again when a file is reopened (#1667)
+    - Fix a hex view refusing to scroll after its pane is split, and a maximized project opening windowed from the taskbar while another window is open (#1723, #1727)
+    - Fix the Markdown preview jumping down when its images finish loading after a tab switch (#1498)
+    - Fix the Markdown preview scrollbar showing no markers for find matches, in both the read-only and the live preview (#1672)
+    - Fix pasting HTML into the editable Markdown preview escaping brackets and breaking $$ display formulas (#1548)
+    - Fix deleting or cutting the whole label of a link in the editable Markdown preview leaving an empty link behind (#1632)
+    - Fix formatting a selection in a Markdown file reporting "Selection already formatted; no changes needed" when Prettier is the formatter (#1649)
+    - Fix the Git log failing to list a branch when a folder or file of the repository has the same name (#1595)
+    - Fix the branch and details buttons of the Git log vanishing and reappearing while the side panels fold (#1538)
+    - Fix Git change markers missing in the editor gutter for a file that belongs to a repository other than the current one in a folder with several repositories (#1619)
+    - Fix the repositories of restored extra folders missing after switching folders in a multi-repository workspace (#1547)
+    - Fix the "Based On" label running past the left edge of the "New Branch" and "New Worktree" dialogs in English (#1527)
+    - Fix the user config.json and the files written by "Export Settings" and "Import Settings" being left readable by other users on Linux and macOS, and refuse to save the user config.json in an encoding other than UTF-8 (#1646)
+    - Fix a window that cannot be dragged onto a display with a different scale on Windows and keeps growing while it is dragged across (#1455, #1496)
+    - Fix the Windows main window staying unresponsive after a file or folder dialog closes: it could not be dragged, scrolled or clicked (#1701)
+    - Fix covered or minimized Wayland windows stalling every window, by drawing them only after the compositor's frame callback (#1669)
+    - Fix the window showing the folder name instead of the name given to the project when Winc starts (#1564)
+    - Fix windows lost or coming back windowed after a forced exit or shutdown: the open windows and each window's size, position and maximized state are now saved as they change (#1519, #1604, #1647)
+    - Fix the outline's open state and height, and sidebar and terminal panel changes made while working, not being restored with the folder (#1647)
+    - Fix files opened from the current folder or its extra folders crowding out the global recent files list (#1616)
+    - Fix "Open in Browser" failing on Windows for a page whose path has non-ASCII characters (#1648)
+    - Fix the IME candidate window opening a line below the caret on Windows instead of directly under it (#1657)
+    - Fix a row cut off by the top or bottom edge of the file tree or the Git commit list showing its hover overlay over the neighbouring section, such as Worktrees (#1680)
+    - Fix forwarded ports hanging on HTTP/1.1 keep-alive and streaming connections (#1652)
+    - Fix an idle remote SSH terminal counting as a running program, which asked for confirmation before closing (#1653)
+    - Fix a restored terminal on Windows printing its prompt over the previous output (#1577)
+    - Fix "Terminal: Run Selected Code" leaving multi-line Python code unrun in the Python 3.14 interpreter (#1536)
+    - Fix terminals in a closed macOS window staying alive and reappearing in the next window: they now end with the window, after the usual confirmation, and the panel starts a new terminal in the current folder when the window is shown again (#1653)
+    - Fix background terminal tabs that print continuously delaying the foreground tab on Linux and macOS (#1669)
+    - Fix run configuration arguments being reinterpreted by PowerShell, cmd, zsh, fish and nushell, so a file name such as notes’$(calc)’.md no longer runs code and backslashes and quotes survive (#1222)
+    - Fix the Windows installer replacing files while Winc is still running: the setup and the MSI installer now ask Winc to close and wait for it, instead of asking for a reboot or leaving winc and winc-pty mismatched (#1661)
+    - Fix winc command-line output ignoring LC_ALL, LC_MESSAGES and LANG and printing in the system language instead (#1222)
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/DEEIX-AI/Winc/releases/tag/v0.3.539
+ReleaseTime: 2026-12-14T10:20:24.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-14T11:06:44.2966280+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T11:06:44.2966280+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    8F3BAEBD4DAEA2030853E64A8539AA6596D81F0DE128F21D268FE7F0E82F8D0C:
+      Observation:
+        ObservedAt: 2026-12-14T11:06:49.1160333+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T11:06:49.1160333+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
