@@ -1,0 +1,31 @@
+Version: 2.1.17
+Installer:
+- InstallerType: inno
+  InstallerUrl: https://github.com/s0ng1v/Octans/releases/download/v2.1.17/Octans-Setup-v2.1.17.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    修复与优化
+    - 修复任务栏胶囊偶发消失：在 Win11 显示桌面、任务栏缩略图与窗口切换时校验并自动恢复胶囊 Z-order 到任务栏上方，同时保持开始菜单与系统弹窗层级兼容。
+    - 任务栏模式内存与性能优化：将 UIA 布局探测从每 750ms 强制全树扫描优化为事件驱动 + 活跃期 3s / 静止期 30s 分级兜底，并补齐任务栏空闲 D2D/DWrite 资源回收，稳态私有工作集控制在 ~2 MB（远低于 5 MB）。
+    - 修复 VXE R1 系列 2.4G / 有线识别翻转与双模拆卡：对照官方 ATK HUB 修正 3554:F58A 等 2.4G 接收器与 3554:F58C / 3554:F58F 等有线本体 PID 角色，完善 VXE R1 / ATK 蜻蜓 F1 双模单卡合并、别名保留及防误合并保护。
+    - 开机自启大幅提速：开机自启升级为当前用户级 Windows 计划任务（LogonTrigger，无需管理员权限，自动迁移清理旧 HKCU\Run 项，策略受限时优雅回退），绕过 Explorer 启动队列排队限流；取消冷启动 3 秒固定等待并改为即刻首扫 + 短退避渐进补扫，补充登录早期托盘图标短重试。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/s0ng1v/Octans/releases/tag/v2.1.17
+ReleaseTime: 2026-12-14T16:47:04.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    4E07E116803647E1A03DAE96CCD54DF58BF6C378BBF3074E20D25FC9762D8798:
+      Observation:
+        ObservedAt: 2026-12-14T17:14:40.0163192+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T17:14:40.0163192+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

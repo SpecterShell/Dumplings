@@ -1,0 +1,29 @@
+Version: 0.33.98
+Installer:
+- Architecture: x64
+  NestedInstallerFiles:
+  - RelativeFilePath: hadron-v0.33.98-x86_64-pc-windows-msvc\hadron.exe
+  - RelativeFilePath: hadron-v0.33.98-x86_64-pc-windows-msvc\hadron-forge-mcp.exe
+  - RelativeFilePath: hadron-v0.33.98-x86_64-pc-windows-msvc\hadron-gluon.exe
+  InstallerUrl: https://github.com/s0lda/hadron/releases/download/v0.33.98/hadron-v0.33.98-x86_64-pc-windows-msvc.zip
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Added
+    - Typed TurnFailureClass, Resumable print_timeout Auto-Retry & Bounded Orchestrator Crash Recovery (hadron-gluon):
+      - Added typed TurnFailureClass (HardQuota(HardQuotaKind), ModelCapacity, TurnTimeout, TransientRetryable, NonRetryable, Unknown), is_cli_turn_timeout_error, and SSOT classify_turn_failure (HardQuota > ModelCapacity > TurnTimeout > NonRetryable > TransientRetryable > Unknown) in crates/hadron-gluon/src/adapter/cli.rs, classifying agy --print-timeout / DEADLINE_EXCEEDED timeouts as TurnTimeout even when "retryable":false is present.
+      - Added frame_error_recovery_resumption in crates/hadron-gluon/src/adapter/prompt/mod.rs instructing recovered turns to check git status / git log -n 5 and avoid blocking external watches (such as gh run watch).
+      - Updated crates/hadron-gluon/src/engine/run.rs to auto-retry TurnTimeout, TransientRetryable, and stream error steps for both worktree and orchestrator turns (including tree-less orchestrators), added bounded MAX_ORCHESTRATOR_RECOVERY_RETRIES = 1 crash recovery for unexpected TurnFailureClass::Unknown orchestrator crashes with ErrorRecoveryContext preserved until dispatch commits, and emitted unmistakable Severity::Error ORCHESTRATOR HALTED — SWARM STOPPED diagnostics naming the failure class, any unlanded branch/HEAD commits (commits_ahead > 0), and /reboot / /unbench recovery commands.
+      - Added orchestrator_recoveries and orchestrator_halts tracking across RuntimeReliabilitySummary, EvalDelta, report merging, and Markdown output (crates/hadron-gluon/src/eval.rs, crates/hadron-chamber/src/app/{actions,render/stats}.rs).
+    Changed
+    - Parallel Linux CI Split & Non-Blocking Release Verification (ci.yml, hadron-gluon):
+      - Split the sequential Linux CI workflow in .github/workflows/ci.yml into parallel headless-and-backend and linux-gui jobs with isolated Swatinem/rust-cache@v2 keys while preserving every Linux headless, backend, GUI, installer, and PR audit-diff check.
+      - Updated crates/hadron-gluon/invariants/skills/release.md to forbid blocking gh run watch inside single quark turns and require non-blocking gh run list -L 5 / gh run view <run-id> verification so release turns never hit agy --print-timeout 29m.
+    Fixed
+    - Startup & Periodic Background GitHub Issues, PRs, Actions & Security Alerts Loading (hadron-chamber):
+      - Added pure should_auto_refresh_github, in-flight sequence tracking (github_refresh_in_flight_seq), last-attempt timestamp (last_github_refresh), and reset_github_monitor_state (crates/hadron-chamber/src/app/{mod,actions,reload}.rs) so GitHub issues, PRs, workflow runs, and security alerts fetch automatically off-thread on launch (once WorkspaceScan detects a GitHub remote) and refresh on prefs.repo_monitor_interval_secs.max(10) without requiring the user to open Git > Remote & Issues or spin-looping on gh errors.
+      - Extracted github_monitor_pill_spec in crates/hadron-chamber/src/app/render/titlebar.rs so open security alerts, failed Actions runs, open issues, and open PRs (singular, plural, or combined) display accurately in the title bar pill immediately upon launch.
+- Key: ReleaseNotesUrl
+  Value: https://github.com/s0lda/hadron/releases/tag/v0.33.98
+ReleaseTime: 2026-12-14T15:49:05.0000000Z
