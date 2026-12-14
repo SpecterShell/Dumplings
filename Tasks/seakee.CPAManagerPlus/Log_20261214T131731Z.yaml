@@ -1,0 +1,125 @@
+Version: 1.14.13
+Installer:
+- Architecture: x64
+  InstallerType: zip
+  NestedInstallerType: portable
+  NestedInstallerFiles:
+  - RelativeFilePath: cpa-manager-plus_v1.14.13_windows_amd64/cpa-manager-plus.exe
+  InstallerUrl: https://github.com/cpamp-hq/cpamp/releases/download/v1.14.13/cpa-manager-plus_v1.14.13_windows_amd64.zip
+- Architecture: arm64
+  InstallerType: zip
+  NestedInstallerType: portable
+  NestedInstallerFiles:
+  - RelativeFilePath: cpa-manager-plus_v1.14.13_windows_arm64/cpa-manager-plus.exe
+  InstallerUrl: https://github.com/cpamp-hq/cpamp/releases/download/v1.14.13/cpa-manager-plus_v1.14.13_windows_arm64.zip
+Locale:
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/cpamp-hq/cpamp/releases/tag/v1.14.13
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/cpamp-hq/cpamp/releases/tag/v1.14.13
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Overview
+    v1.14.13 is a stable 1.x maintenance release focused on large-database pricing and collector reliability, accurate Codex inspection and Antigravity model statistics, and hardened release infrastructure. It does not include v2 architecture changes.
+    Highlights
+    Usage Collection & Large-Database Stability
+    - Fix model-price save and sync timeouts on large databases (#1352 / #1353): Bound historical usage proofs and rollup revision updates for intact history. If a safe in-place update cannot be proven within the work budget, commit the prices and use the existing background rebuild path instead of an unbounded scan inside the write transaction. Existing retained-history safety restrictions remain unchanged.
+    - Improve collector persistence reliability (#1332 A / #1337): Retain pending batches across SQLite contention, recoverable persistence failures, and collector run handoffs; finish persistence before admitting another poll. Add pending-batch, retry, uncertain-commit diagnostics and bounded shutdown handling. This is in-process protection, not crash-durable recovery of in-memory data. The separate long-term projection/FTS retention concern in #1332 is not included.
+    Quota Inspection & Model Accuracy
+    - Fix Codex five-hour inspection thresholds (#862 / #1362): Either the five-hour or long quota window reaching the configured usage threshold can trigger disablement. Recovery requires all participating windows to be below the threshold. No new configuration is required.
+    - Match declared models.dev reasoning-effort prices (#1342 / #1372): Allow an effort variant to inherit the official base price only when normal matching finds no match, the official base identity is unique, and the exact effort is explicitly declared. Preserve exact matches, manual prices and source precedence; do not generically strip undeclared or non-effort suffixes.
+    - Fix false Antigravity response-model mismatch warnings (#1343 / #1373): Treat an effort-suffixed model as equivalent only when the executor, response base model and independent reasoning-effort evidence agree. Genuine model substitutions still generate warnings, and the original response model remains visible.
+    Security, Visuals & Release Maintenance
+    - Go security update (#1339): Upgrade to Go 1.26.12.
+    - Improve iOS home-screen icon (#1357): Enlarge the symbol within the icon to reduce excessive whitespace and better align with neighboring icons.
+    - Improve browser-tab favicon legibility (#1380): Introduce a dedicated 64×64 optically tuned SVG and a 16/32/48px ICO fallback for clearer small-size rendering and improved light/dark contrast. Refine SVG priority and fallback behavior in Chromium and Firefox. This change leaves the Apple Touch Icon, PWA, desktop and in-app logos untouched.
+    - Harden release infrastructure (#1346, #1366, #1370, #1374): Strengthen 1.x/v2 channel isolation, release authorization, failure recovery, update-index checks and PR target governance in preparation for future maintenance-branch releases.
+    Upgrade Notes
+    - Upgrade normally from v1.14.12 and restart. Back up the usage database and configuration first. No additional database migration, credential recreation or configuration conversion is required by this release.
+    - Large-database price changes may trigger a background rollup rebuild. Monitor rebuild and collector status; background cost recalculation does not by itself indicate a failed price save.
+    - The minimum CPA compatibility baseline for full Muse / Meta features remains v7.3.4+; individual upstream capabilities depend on the CPA version. 1.x relies on the existing Management API. Confirm API compatibility before upgrading CPA.
+    - Continue using the 1.x stable channel and existing seakee/cpa-manager-plus image. v2 Beta remains separate and this update does not automatically migrate to v2.
+    Community Feedback & Reports
+    Thanks to @a12110 (#1352), @MariaPaypoint (#1332), @bogorad (#1342, #1343), and @Bob6474 (#862) for production reports, reproductions and diagnostics.
+    Acknowledgements
+    Thanks to @beimou888 for the Codex inspection, effort pricing and model mismatch fixes (#1362, #1372, #1373).
+
+    Full Changelog: https://github.com/cpamp-hq/cpamp/compare/v1.14.12...v1.14.13
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/cpamp-hq/cpamp/blob/HEAD/docs/release-notes/v1.14.13-en.md
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Overview
+    v1.14.13 是 1.x 稳定维护版本，重点修复大体积用量库下的价格保存与采集可靠性问题，提升 Codex 巡检和 Antigravity 模型统计准确性，并加固发布基础设施。本版本不包含 v2 架构变更。
+    Highlights
+    用量采集与大数据库稳定性
+    - 修复大库模型价格保存及同步超时（#1352 / #1353）：为完整历史场景下的历史用量证明及汇总版本更新设置明确工作量上限。无法在预算内证明可安全原地更新时，提交价格并交由现有后台重建流程处理，避免在写事务内进行无界扫描。保留已归档历史的原有安全限制。
+    - 增强 Collector 写入可靠性（#1332 A / #1337）：SQLite 写入竞争、可恢复持久化失败或采集任务切换时，保留待处理批次并优先完成持久化后再继续拉取；补充待处理批次、重试与异常提交诊断及有界退出处理。此机制为进程内保护，不承诺进程崩溃后恢复内存中的数据，也不包含 #1332 的长期 Projection / FTS 保留策略变更。
+    额度巡检与模型准确性
+    - 修复 Codex 五小时额度巡检（#862 / #1362）：五小时或长周期窗口任一达到配置的使用率阈值即可触发禁用；恢复时要求参与判断的窗口均低于阈值。无需新增配置。
+    - 修复 models.dev 声明式 Effort 价格匹配（#1342 / #1372）：常规匹配无结果且官方基础模型唯一、明确声明对应思考等级时，允许该变体继承基础模型价格。保留精确匹配、手动价格和来源优先级，不对未声明或非 Effort 后缀做通用剥离。
+    - 修复 Antigravity 实时监控模型不匹配误报（#1343 / #1373）：仅当执行器、响应基础模型及独立思考等级证据一致时，将 Effort 后缀变体识别为等价模型；实际模型替换仍会告警，原始响应模型仍可查看。
+    安全、视觉与发布维护
+    - Go 安全升级（#1339）：更新至 Go 1.26.12。
+    - iOS 主屏幕图标优化（#1357）：增大图标内部标志比例，减少多余留白，使固定到主屏幕后的视觉比例更协调。
+    - 浏览器标签页图标优化（#1380）：采用独立 64×64 光学适配 SVG 与 16/32/48px ICO 回退图标，增强小尺寸下的视觉重量、清晰度和深浅色对比，并优化 Chromium / Firefox 的 SVG 优先与回退行为。此项不改变 iOS 主屏幕、PWA、桌面或应用内 Logo。
+    - 发布基础设施加固（#1346、#1366、#1370、#1374）：强化 1.x 与 v2 发布渠道隔离、发布授权、失败恢复、更新索引校验及 PR 目标分支治理，为后续维护分支交付做好准备。
+    Upgrade Notes
+    - 从 v1.14.12 沿用 1.x 更新方式升级并重启，建议升级前备份用量数据库和配置；本版本不要求额外数据库迁移、重建凭证或转换配置格式。
+    - 大库价格变更可能触发后台汇总重建；请留意重建及采集状态，避免把后台费用重算视为价格保存失败。
+    - 完整 Muse / Meta 功能的 CPA 最低兼容基线保持 v7.3.4+；具体上游能力取决于 CPA 版本。1.x 依赖既有 Management API，请在升级 CPA 前确认接口兼容性，不要盲目升级至不兼容版本。
+    - 继续使用 1.x 稳定发布通道与既有镜像 seakee/cpa-manager-plus，v2 Beta 保持独立通道，本次升级不会自动迁移至 v2。
+    社区问题反馈与优化线索
+    感谢 @a12110（#1352）、@MariaPaypoint（#1332）、@bogorad（#1342、#1343）及 @Bob6474（#862）提供的生产场景、复现和诊断线索。
+    Acknowledgements
+    感谢 @beimou888 贡献 Codex 巡检、Effort 价格匹配及模型不匹配修复（#1362、#1372、#1373）。
+
+    Full Changelog: https://github.com/cpamp-hq/cpamp/compare/v1.14.12...v1.14.13
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/cpamp-hq/cpamp/blob/HEAD/docs/release-notes/v1.14.13-zh.md
+ReleaseTime: 2026-12-14T12:56:16.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    ED1E23FB0B8871B8FE90D32AA21D527834A8D9B046F244D0DA609CB98A8A22C7:
+      Observation:
+        ObservedAt: 2026-12-09T04:14:56.7479816+00:00
+        Presence: Unknown
+        VerificationStatus: UnknownError
+        SignatureType: None
+      Baseline: 
+    0A30FF1559AD2394FC99767B5655373F4FA561CC50B136A83EFB500AA6471ED9:
+      Observation:
+        ObservedAt: 2026-12-09T04:14:57.9457291+00:00
+        Presence: Unknown
+        VerificationStatus: UnknownError
+        SignatureType: None
+      Baseline: 
+    CFD11346C3A6B54E8393309FEF21F9C4B03E9FECCAB1AF9FA02DFF705C79C823:
+      Observation:
+        ObservedAt: 2026-12-14T13:17:33.2832921+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T13:17:33.2832921+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    855FD7256D0D116210AB2E903AFE1AD3ED1674F41EC4EB29B84904B4A44D023D:
+      Observation:
+        ObservedAt: 2026-12-14T13:17:34.4854303+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T13:17:34.4854303+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
