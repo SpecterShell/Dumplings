@@ -1,0 +1,40 @@
+Version: 5.1.117
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.117/omo-windows-x64-baseline.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Fixed
+    - A live terminal can receive queued messages again when a replacement process finds that the terminal already owns the session. Previously, each handoff could block delivery for another minute. (#16799)
+    - Long-running sessions now release closed RPC handles and terminal restore records. Replacing a session no longer lets an old child-task poll update the new session. (#16792, fixes #16790)
+    - Task workers in the same directory can share matching stdio MCP servers. Opening a worker now refreshes the registry once per catalog instead of once per tool. (#16792)
+    - omo daemon status reports the size of service.db when present, including when no host is running. JSON reports the same size in device_service_db_bytes. (#16771)
+    Changed
+    - The omo.dev and get.omo.dev deploys build on InstaBox without the Cloudflare token. Only the final wrangler deploy holds it, on a minimal GitHub-hosted job that checks the build's archive by sha256 and installs nothing. A dry_run dispatch runs that path without the token. The model-capabilities refresh likewise runs on InstaBox and opens its pull request from a hosted job. The unused second-account deploy workflow is removed (#16779, refs #16412).
+    - The December 12, 2026 Terms of Service and Privacy Policy are available in English at omo.dev/terms and omo.dev/privacy. Older language-specific links now open those same documents. (#16775) (#16777)
+    - c685d07d98 Merge pull request #16799 from code-yeongyu/fix/16797-expired-opening
+    - 1df8be9592 Merge branch 'dev' into fix/16797-expired-opening
+    - f6b71646d7 docs(changes): record expired opening recovery for #16799
+    - 582cc7a250 fix(thread): settle an expired opening on takeover (#16797)
+    bun add -g omo-ai
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.117
+ReleaseTime: 2026-12-14T20:57:57.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-14T21:14:18.2816942+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T21:14:18.2816942+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
