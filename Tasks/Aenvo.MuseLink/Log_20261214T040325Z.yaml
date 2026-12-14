@@ -1,0 +1,67 @@
+Version: 0.6.5
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/Aenvo/MuseLink/releases/download/v0.6.5/MuseLink-0.6.5-windows-x64-setup.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    优化
+    - 原生流式历史日志导出与状态摘要：开启「包含更早的历史日志」后由 Rust 后端直接流式筛选并写入目标文件，避免大归档跨越 IPC 膨胀内存，并在环境快照中附带导出范围摘要；暂停同步时列表保持冻结，导出则自动读取符合当前条件的最新记录。
+      - 新增 log_history.rs 与 open_log_history / preview_log_history / close_log_history 命令，单遍解析索引元信息、支持 15 分钟会话超时与窗口关闭自动释放，在 CSV 转义前完成路径/域名脱敏并通过 handle::write_user_export_file 安全原子落盘（兼容 Windows OneDrive 桌面/文档等用户重解析目录且拒绝覆盖符号链接）。
+    - 混合搜索游标翻页与子目录令牌结果隔离：同时搜索本机目录与 SMB/UNC 网络共享时支持稳定游标翻页，并在索引或授权范围变化时要求重新查询；限定到子目录的 Muse 令牌不再在搜索结果中看到同根下的其他兄弟目录。
+      - 新增 core/search/mixed.rs 与 SearchIndex 代际计数，实现单次有效游标、每令牌并发游标配额、48 KiB 响应字节预算与未授权调用严格保持 403 Forbidden；在 AgentPrincipal 补齐 allows_relative_path 并在 access_runtime.rs 的搜索结果过滤中强制核验。
+    - 限时免审批确认摘要、服务端基准倒计时与无障碍播报：桌面端与远程审批台统一以服务端时钟推进倒计时，授权弹窗顶部固定展示当前目标、档位与时长摘要（保留完整风险描述与键盘无障碍焦点管理），并将顶部状态横幅与无障碍状态播报解耦，避免每秒刷新干扰读屏软件。
+      - 新增 src/components/grant-time.tsx（useServerTime、GrantTime、GrantAnnouncements），为桌面端 use-bridge.ts 与远程审批台 app.js 补齐基于 run_id 与递增 revision 的乱序快照/轮询防护，并在页面切回前台或重新配对时自动拉取最新状态、淘汰旧会话响应。
+    修复与安全加固
+    - 限时免审批乐观并发校验与令牌变更原子收敛：提交限时免审批前核验服务实例 run_id 及各目标令牌的 grant_version / grant_id，令牌轮换、权限变更、覆盖替换或服务重启均返回 409 并要求重新确认；令牌更新、停用、轮换与撤销与其关联任务中止在同一锁临界区内原子完成，消除并发竞争窗口。
+      - 在 core/exec_runtime.rs、core/access_runtime.rs、service.rs 与 core/remote_approval_api.rs 新增 GrantExpectation、*_and_reconcile 原子方法及 submit() 单临界区准入；统一审批、会话与限时授权的双时钟到期逻辑并由后台调度器按时唤醒清理。
+    - Windows / Linux / macOS 沙箱运行时复检与日志清理安全修复：修复 Windows 清理已删除 Muse 日志后偶发共享占用及清空失败误递增序列号的问题，按 Muse 清理前强制核验令牌存储并将无 token_id 历史记录单独归类为「未关联 Muse」予以保留；命令执行期间触发沙箱后端故障时立即释放并发槽并异步带超时重检。
+      - 在 core/audit.rs 显式先释放暂存句柄再释放锁、为 Windows 清空预检启用独占共享模式以规避 STATUS_DELETE_PENDING、保留超长日志行并清理空归档；在 core/sandbox/ 为 Windows 补齐 WRITE_RESTRICTED 探针、修复 Unix 包装器执行权限检查与 Linux Landlock ENOLINK 错报。
+    - macOS 兼容性与安全加固（含旧款 Intel 设备与旧版 WebKit 支持）（#54）：修复静默自启动时通知器注册竞态、加强 macOS Seatbelt 对 .git/config、.git/config.worktree 及 .git 创建/worktree 覆写的写保护、兼容 ExFAT 写入句柄校验、改进隐私权限引导与 EPERM/EACCES 报错区分，并提升对旧款 macOS（Intel 10.13+）及旧版 WebKit 运行时的兼容性。
+      - 在 lib.rs 调整 spawn_supervisor 顺序并校验待处理连接切换事件；在 core/sandbox/macos.rs 新增 .git/config、.git/config.worktree 及 .git 创建/worktree 覆写写保护规则；在 core/handle/unix.rs 对齐 ExFAT 实时句柄身份校验；在 Cargo.toml 与 Cargo.lock 将 security-framework 锁定为 3.6.0（< 3.7）并新增 tests/mac-compat.sh 接入 macOS 发布构建校验；前端新增最小化 src/lib/webkit.ts polyfill、safari11.1 JS 编译目标与 scrollTo 安全回退（完整桌面界面样式推荐 macOS 13+，10.13–12.2 受旧版 WKWebView CSS 限制可能存在样式降级），文件权限面板在 macOS 磁盘模式下提供精简的「设置完全磁盘访问权限」引导入口（10.13 自动回退至系统隐私主页）。
+    完整变更见 CHANGELOG.md，使用说明见 中文使用指南。
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Improvements
+    - Native streaming archived-log exports & coverage metadata: Turning on “Include older archived logs” now filters and streams retained archives directly from Rust to the target file instead of buffering large snapshots over IPC, records coverage metadata in the environment snapshot, and exports the latest matching logs even while the live table stays paused.
+      - Added log_history.rs with open_log_history / preview_log_history / close_log_history (single-pass row metadata indexing, 15-minute session TTL, automatic cleanup on window close), path/domain redaction before CSV escaping, and atomic handle::write_user_export_file writes that support user reparse folders such as Windows OneDrive Desktop/Documents while refusing symlink overwrites.
+    - Mixed local + network search pagination & subfolder token isolation: Searches spanning both local drives and SMB/UNC network shares now support cursor pagination and require a fresh query when the index or scope changes, while subfolder-scoped Muse tokens no longer see sibling directories under the same root.
+      - Added core/search/mixed.rs and SearchIndex generations with single-use cursors, per-principal cursor quotas, 48 KiB response byte budgets, and strict 403 Forbidden responses for unauthorized callers; added AgentPrincipal::allows_relative_path and enforced it in access_runtime.rs search filtering.
+    - Sticky timed-grant confirmation summary, host-anchored timers & accessible announcements: Both desktop and remote approval views now drive countdowns from host server time, keep the selected Muse, tier, and duration visible above scrollable confirmation controls with intact risk descriptions and keyboard focus handling, and separate live status announcements from per-second timer ticks.
+      - Added src/components/grant-time.tsx (useServerTime, GrantTime, GrantAnnouncements), added monotonic run_id / revision snapshot and poll ordering across use-bridge.ts and remote_approval_assets/app.js, and refreshed remote state on tab resume while retiring stale responses on re-pairing or sign-out.
+    Fixes & Security Hardening
+    - Optimistic concurrency for timed grants & atomic token reconciliation: Grant submissions now verify host run_id plus per-target grant_version and grant_id, returning 409 and requiring fresh consent after token rotation, permission changes, grant replacement, or restart; token updates, disables, rotations, and revocations now reconcile active jobs atomically under one lock.
+      - Added GrantExpectation, *_and_reconcile token mutation helpers, and single-critical-section admission in core/exec_runtime.rs, core/access_runtime.rs, service.rs, and core/remote_approval_api.rs; unified dual-clock expiry scheduling across approvals, sessions, and timed grants.
+    - Cross-platform sandbox recheck & Windows-safe log cleanup: Fixed sharing-violation edge cases after deleting archived Muse logs on Windows, guarded selective cleanup behind token-store verification while keeping unlinked historical records intact under “Unlinked Muse”, and ensured runtime sandbox backend launch failures release execution slots immediately before triggering a bounded async recheck.
+      - Explicitly dropped staged handles before unlocking in core/audit.rs, used exclusive preflight open on Windows to prevent STATUS_DELETE_PENDING, preserved oversized lines, and removed emptied archives; added Windows WRITE_RESTRICTED probing and fixed Unix wrapper executability checks and Linux Landlock ENOLINK reporting in core/sandbox/.
+    - macOS hardening & legacy Intel / WebKit compatibility (#54): Fixed silent-autostart notifier registration ordering, hardened macOS Seatbelt write protection for .git/config, .git/config.worktree, and .git creation/worktree overwrites, made Unix atomic writes resilient to macOS ExFAT inode reassignment, distinguished EPERM vs EACCES errors with streamlined privacy guidance, and improved compatibility with older Intel Macs (macOS 10.13+) and older WebKit runtimes.
+      - Moved spawn_supervisor after notifier registration and guarded stale switch prompt events in lib.rs; added .git/config, .git/config.worktree, and .git creation/worktree write denials in core/sandbox/macos.rs; verified live temp-file handle identity in core/handle/unix.rs; pinned security-framework to 3.6.0 (< 3.7) in Cargo.toml / Cargo.lock with automated verification via tests/mac-compat.sh in the macOS release workflow; added targeted JS polyfills in src/lib/webkit.ts, a safari11.1 Vite JS target, and safe scrollTo fallback (macOS 13+ recommended for full desktop UI styling; macOS 10.13–12.2 may have degraded CSS due to legacy WKWebView), and streamlined the macOS Full Disk Access prompt in File Access (falling back to the Privacy pane on macOS 10.13).
+    ⚠️ Important note for macOS first launch: macOS packages are ad-hoc signed and not notarized with an Apple Developer ID. On first launch:
+    1. Try opening MuseLink.app once, then open System Settings → Privacy & Security → Security and click Open Anyway.
+    2. If macOS Sequoia (15+) still reports that the app "is damaged and can't be opened", run once in Terminal:
+       xattr -dr com.apple.quarantine /Applications/MuseLink.app
+    See CHANGELOG.en.md and the English quick start.
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Aenvo/MuseLink/releases/tag/v0.6.5
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Aenvo/MuseLink/releases/tag/v0.6.5
+ReleaseTime: 2026-12-14T03:06:25.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-14T04:03:27.6007062+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T04:03:27.6007062+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

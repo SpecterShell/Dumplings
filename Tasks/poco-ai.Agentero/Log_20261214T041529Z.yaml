@@ -1,0 +1,91 @@
+Version: 0.20.4
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/poco-ai/Agentero/releases/download/v0.20.4/Agentero_0.20.4_x64-setup.exe
+- Architecture: x64
+  InstallerType: wix
+  InstallerUrl: https://github.com/poco-ai/Agentero/releases/download/v0.20.4/Agentero_0.20.4_x64_en-US.msi
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    This release introduces two-tier PDF reference and claim verification, a right-rail knowledge graph, Git-free file change review, and /swarm multi-agent collaboration. It also upgrades scoped library export and quick citation copy, expands mobile offline reading and cross-reconnect workflows, and fixes institutional access (CARSI / WebVPN) state handling and session restore, Windows translation font downloads, CJK Markdown bold and chemical formula rendering, and ACP session write-lock conflicts and plan card visibility.
+    Features
+    - Reference check and claim verification: The PDF references panel adds a two-tier audit that verifies reference existence and metadata accuracy with status filters, and checks in-text claims against cited papers' full text with verbatim evidence quotes. Citation hover cards also display venue metrics, in-vault cited-by links, and check verdicts. (b8ab7c5, 60e2dbc, 41eecef, 574d6df, faf01bc by @JiaheChen2002)
+    - Knowledge graph in the right rail: A new Graph tab in the right sidebar visualizes vault note links, paper citations, and co-cited unimported papers across local/global network and lineage views, complete with node styles, filters, a minimap, an inspector card, and one-click paper import. (8f5579b, d1feda4, 6ace89f by @ffy6511)
+    - File change review and per-turn changed-files cards: Track vault writing and source edits without Git in the right rail's Changes view using Markdown preview diff or an editable source diff with per-change accept/revert and unified ⌘Z / Ctrl+Z undo/redo. Each Agent reply displays a compact changed-files card at the bottom that opens directly into the diff view. (81025ac, 120eb51, 400c744, 9801667 by @ffy6511)
+    - Swarm multi-agent collaboration: Type /swarm in chat to coordinate multiple ACP agents on a shared task, with a four-tab Swarm view in the right sidebar (Overview, Board, Members, Graph) to follow task progress, live member output, and interaction replay. (5fb8a95, 1c06832, 45ad548 by @Phil-Fan)
+    Improvements
+    - Scoped paper export and quick citation copy: Export BibTeX or APA 7, GB/T 7714, and MLA 9 text citations offline by folder (with an optional subfolder toggle), selection, or whole library with preflight issue checks and live preview. Single paper rows add quick citation copy, and the CLI and MCP mirror folder scope and text citation styles. (ce9a4f2, 77c346b, cbd85e1, b86270c by @JiaheChen2002)
+    - Mobile reading and remote workflows: Adds an offline PDF shelf, recent reading history, preserved note drafts, and persistent reading positions across switching, asking, or rotation, while resuming Agent turns and queued approvals across reconnects. Pairing verification, share collection queues, desktop activity views, and iOS cold-start deep links and keyring storage are also improved. (#1396, f42bf6c, 71205a3, 53940a9, e671b89, bca7755 by @qychen2001)
+    - Translation service presets and model display: OpenAI-compatible translation settings add endpoint presets that populate the base URL, model, and console docs link (including during onboarding), and the default service picker now displays the configured model ID. (329ab77, 3f102db by @Phil-Fan)
+    - Customizable right-rail launcher pins: Customize which shortcuts stay pinned in the right-sidebar launcher to keep the panel tailored to your workflow. (3e03609 by @ffy6511)
+    Fixes
+    - WebVPN and proxy cookie persistence and login clear: Decoupled gateway session probes from a single publisher PDF, persisted cookies per gateway, clearly distinguished not-signed-in, active-session, and expired states, and added a scoped clear-login action. (573b40d, 6840530, 1b5221d by @ffy6511)
+    - CARSI restart restore and switching back to WebVPN: Re-seeded saved CARSI cookies into WebView sessions after app restarts so live sessions are no longer flagged as unauthenticated by inconclusive probes, fixed switching from CARSI back to WebVPN, and accepted HTTP campus gateway origins. (070a9e2, 986be3c, ca621fd by @JiaheChen2002)
+    - Translation font download and typesetting retry: Moved typesetting font downloads and SHA-256 verification into the native desktop host (with proxy reuse and a fallback mirror), resolving Windows CORS fetch failures and allowing typesetting retries from existing translations after a font error. (#1376 by @qychen2001)
+    - Markdown bold after CJK punctuation: Updated the note Markdown parser to handle CJK-friendly emphasis so bold text ending with full-width punctuation immediately before CJK characters renders properly instead of escaping asterisks on save. (#1382 by @goul4rt)
+    - Global chemical formula rendering: Registered the KaTeX mhchem extension globally so \ce{} and \pu{} chemical formulas render consistently in Markdown notes, Agent messages, and titles instead of showing raw error text. (be1678d by @Phil-Fan)
+    - Markdown equation scrolling and inline baselines: Resolved the actual scroll container root for visibility observation, deferred offscreen equation eviction, cached measured dimensions, and preserved inline equation baselines to eliminate flicker and vertical shifts while scrolling long notes. (10da1cb, 3a3fa0e by @ffy6511)
+    - ACP session write-lock conflicts: Closed pooled ACP sessions after history load, fork, and slot switches so agents with exclusive session write locks such as Codex no longer hit thread_active_writer conflicts when resuming a conversation. (#1399 by @Mrzsz1)
+    - ACP Agent plan card visibility: Normalized tool-derived plan snapshots and kept plan cards outside the collapsed thought block so plan progress stays visible throughout a turn, after completion, and on history reload across ACP CLI agents. (#1387 by @Shallow-dusty)
+    - Default translator fallback for local PDF imports: Local PDF imports in the CLI now fall back to the default hosted recognition service when no custom translator URL is configured, avoiding empty-URL request errors and metadata degradation. (#1386 by @Shallow-dusty)
+    - Multi-monitor window restore and venue rank order: Restored maximized windows onto connected monitors when a previously attached display is disconnected (also preventing macOS title-bar height growth on restore), and sorted EasyScholar venue ranks for a deterministic tag order. (c356841, 3fae0ce by @JiaheChen2002)
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    本次更新带来了 PDF 参考文献核查与正文论断核验、右栏关系图谱、无需 Git 的文件变更审查与 /swarm 多 Agent 协作四大核心能力，同时升级了论文库范围导出与快捷引用复制、移动端离线书架与跨重连续读体验，并重点修复了机构访问（CARSI / WebVPN）状态与会话恢复、Windows 全文翻译字体下载、Markdown 中文加粗与化学式渲染，以及 ACP 会话写锁冲突和计划卡片可见性等问题。
+    新功能
+    - 参考文献核查与论断核验：PDF 参考文献面板新增两层核查能力，可逐条核验参考文献的存在性与字段偏差并按状态筛选，也可结合被引论文全文核验正文论断是否被支持并给出原文依据；引文悬停卡片同步展示期刊分区、库内共引论文与核查结论。（b8ab7c5、60e2dbc、41eecef、574d6df、faf01bc by @JiaheChen2002）
+    - 右栏关系图谱：右栏新增「关系图谱」标签页，支持在局部/全局网络与时间脉络视图中探索资料库笔记双链、论文引用关系与共引未入库文献，提供节点样式切换、图层筛选、缩略图、详情面板及一键导入论文库。（8f5579b、d1feda4、6ace89f by @ffy6511）
+    - 文件变更审查与每轮改动卡片：无需初始化 Git 即可持续跟踪资料库写作与源文件改动，在右栏「变更」中以 Markdown 预览或可编辑源码模式对比差异、逐块接受或还原，并在同一撤销栈中支持 ⌘Z / Ctrl+Z 撤销重做；Agent 每轮回复底部会列出本轮改动文件并直达对比视图。（81025ac、120eb51、400c744、9801667 by @ffy6511）
+    - Swarm 多 Agent 协作：在对话中输入 /swarm 可调度多个 ACP Agent 围绕同一目标协同执行，并在右栏新增的四标签页 Swarm 视图（概览、讨论板、成员、图谱）中实时查看任务进度、成员输出与交互回放。（5fb8a95、1c06832、45ad548 by @Phil-Fan）
+    改进
+    - 论文库范围导出与快捷复制引用：支持按文件夹（可选是否包含子文件夹）、多选条目或全库离线导出 BibTeX 及 APA 7、GB/T 7714、MLA 9 文本引用，导出前提供缺失字段与重复键检查及实时预览；单篇论文行菜单新增一键复制引用，CLI 与 MCP 也同步支持按文件夹和文本格式导出。（ce9a4f2、77c346b、cbd85e1、b86270c by @JiaheChen2002）
+    - 移动端阅读与远程协作：新增离线 PDF 书架、最近阅读记录、笔记草稿保留与跨切换/旋转/提问后的阅读页码恢复，断线重连后可继续 Agent 回合并处理待审批请求；同时优化配对核对、分享收集队列、电脑任务视图与 iOS 冷启动深链和钥匙串存储。（#1396、f42bf6c、71205a3、53940a9、e671b89、bca7755 by @qychen2001）
+    - 翻译服务预设与模型显示：OpenAI 兼容翻译服务新增常用接口预设，一键填入 Base URL、模型和对应控制台文档链接并同步至新手引导；默认翻译服务选择器直接显示已配置的模型 ID。（329ab77、3f102db by @Phil-Fan）
+    - 右栏启动器自定义固定：右栏启动页支持自定义固定或取消固定常用快捷入口，便于按个人习惯精简面板。（3e03609 by @ffy6511）
+    修复
+    - WebVPN 与机构代理凭证保存及清除：将机构网关会话检测与单篇出版社 PDF 解耦，按网关分别持久化保存 Cookie，清晰区分未登录、会话有效与已过期状态，并新增清除当前登录状态的入口。（573b40d、6840530、1b5221d by @ffy6511）
+    - CARSI 重启会话恢复与切回 WebVPN: 应用重启后自动将已保存的 CARSI Cookie 回填到 WebView 会话，不再因不确定的页面探针误判已登录会话失效；修复从 CARSI 切回 WebVPN 不生效的问题，并支持 HTTP 校园网网关地址。（070a9e2、986be3c、ca621fd by @JiaheChen2002）
+    - 全文翻译字体下载与排版重试：排版字体改由桌面端原生下载并做 SHA-256 校验（支持备用镜像并复用应用代理），解决 Windows 上字体加载被跨域拦截导致的失败；字体准备失败后可直接复用已有译文点击重试排版。（#1376 by @qychen2001）
+    - Markdown 中文标点加粗解析：笔记解析管线适配中文排版强调规则，修复中文全角标点后紧接汉字的加粗语法（如 **标题：**正文）无法渲染或在保存时被转义为 ** 的问题。（#1382 by @goul4rt）
+    - 化学式全局渲染：全局注册 KaTeX mhchem 扩展，使 \ce{} 与 \pu{} 化学式在 Markdown 笔记、Agent 消息与标题中均能正常渲染，不再显示为红色源码。（be1678d by @Phil-Fan）
+    - Markdown 公式滚动预渲染与行内基线：修正可见区域观察器的滚动容器根元素并延迟回收离屏公式，同时缓存公式尺寸并保留行内基线高度，消除长笔记滚动时公式闪烁清空与行内排版跳动。（10da1cb、3a3fa0e by @ffy6511）
+    - ACP 会话写锁冲突：在加载历史、分叉会话及切换常驻槽位后主动释放旧会话句柄，修复 Codex 等支持独占写锁的 ACP Agent 续聊时触发 thread_active_writer 冲突的问题。（#1399 by @Mrzsz1）
+    - ACP Agent 计划卡片可见性：统一处理工具调用派生的计划快照并将计划卡片保留在折叠的思考过程外部，修复多个 ACP CLI Agent 在回合进行中、结束后及重启回放时计划卡片不可见的问题。（#1387 by @Shallow-dusty）
+    - 本地 PDF 导入默认元数据服务回退：修复 CLI 导入本地 PDF 且未配置自定义 Translator 地址时传入空地址导致元数据识别降级的问题，未配置时统一回退到默认托管识别服务。（#1386 by @Shallow-dusty）
+    - 多显示器窗口恢复与分区标签排序：修复上次在外接显示器最大化的窗口在断开该屏幕后重开时落在不可见区域（及 macOS 恢复时窗口增高）的问题；同时固定 EasyScholar 期刊分区标签的输出顺序。（c356841、3fae0ce by @JiaheChen2002）
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/poco-ai/Agentero/releases/tag/v0.20.4
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/poco-ai/Agentero/releases/tag/v0.20.4
+ReleaseTime: 2026-12-14T03:50:07.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-14T04:15:33.6893120+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T04:15:33.6893120+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    8F3BAEBD4DAEA2030853E64A8539AA6596D81F0DE128F21D268FE7F0E82F8D0C:
+      Observation:
+        ObservedAt: 2026-12-14T04:15:38.3846494+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T04:15:38.3846494+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

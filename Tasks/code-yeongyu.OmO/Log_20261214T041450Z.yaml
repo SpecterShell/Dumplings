@@ -1,0 +1,166 @@
+Version: 5.1.111
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.111/omo-windows-x64.exe
+- Architecture: arm64
+  InstallerType: portable
+  InstallerUrl: https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.111/omo-windows-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Changed
+    - OmO now runs on Senpi 2026.12.13. On macOS, Senpi verifies daemon ownership without launching ps, so Seatbelt can keep blocking that command. (#16679, fixes #16678)
+    - The RPC parity table now points to a real-engine test for admit_external_message. The test compares the local socket and the delegated relay channel, including the engine's typed refusal when a delivery exceeds the thread chain limit (#16671).
+    Fixed
+    - omob dev-runtime prune on Windows (#16660): the live-process list now starts Windows PowerShell by its absolute path under %SystemRoot% instead of by name, reads executable paths from one Win32_Process query instead of opening every process through Get-Process, and is bounded by a 15 s timeout. A query that times out makes the prune skip safely (nothing is deleted) instead of blocking the build.
+    - DAG listings keep expired runs visible and cached until their checkpoints are reclaimed. Retention runs at startup and daily, skips busy or leased runs, and retries cleanup failures without interrupting the status widget. (#16588, #16582)
+    - senpi-task releases retries for externally ended suspended children, names for TTL-deleted records, and per-owner daemon endpoint metadata and refusal markers when the existing trust window expires. (#16588)
+    - When a push-only language server stays silent after an edit, file and directory checks show its last diagnostics with a warning that they may be out of date. When no errors remain after severity filtering, Senpi and Codex show the warning without asking for a code fix or blocking the edit. (#16433)
+    - A memory dream or reflection that was running when the background memory maintenance started is no longer rejected at completion with "Git administration files were modified". Maintenance used to record when it last ran in the memory repo's git config, which the dream's worktree shares, so the dream's safety check saw a change it never made. Those timestamps now live in the identity's runtime/maintenance.json; the completion check is unchanged. The first maintenance pass after upgrading runs once more because the old timestamps are not read. (#15926, #15914)
+    - A -fast model alias now pairs with its base through senpi's upstream ids, so a kibitzer pinned to the fast variant keeps the pin, and a failed teardown is reported as its own start-failure kind instead of a generic one (#14704, part of #11104).
+    - Account commands in a compiled omo find the signed keychain helper installed beside the binary even when the entry point did not register it, so a desktop runtime inside a renamed app bundle (for example OmO (Nightly).app) no longer fails with "OmO's keychain helper is missing or damaged" (exit 9). The extra location is used only by a compiled binary, and the helper there must still pass the same signature check (#13102). (#14697)
+    - Memory reflection: correction to the #12378 note. A reflection run that falls back to running unsandboxed is logged as a degraded sandbox once per reason, not once in total: if the reason changes, the new one is logged too. The sandbox coming back is still logged once. Thanks @cynkai (#12806, fixes #12763)
+    Added
+    - The github skill can give and take away repository access: repo.addCollaborator reports whether GitHub sent an invitation or granted the access at once, repo.removeCollaborator is marked destructive, and repo.invitations lists pending invitations (#16535)
+    - 90f2894c8c Merge pull request #16701 from code-yeongyu/release/v5.1.110-source-state
+    - a13662fd3d Merge pull request #16702 from code-yeongyu/fix/verify-overlapping-release-notes
+    - 7c6e10c449 Merge branch 'dev' into release/v5.1.110-source-state
+    - fa36f137ef Merge branch 'dev' into fix/verify-overlapping-release-notes
+    - 39329ef85d Merge pull request #16704 from code-yeongyu/fix/16411-hermetic-bun-absent
+    - c8262702ae test(omo-codex): run the runtime wrapper with only a node symlink on PATH
+    - ff59a93922 test(omo-codex): keep host bun out of the bun-absent runtime wrapper tests
+    - bef6018689 Merge pull request #16686 from code-yeongyu/fix/16659-process-list-load-independent
+    - f63122f06a Merge pull request #16691 from code-yeongyu/fix/16586-custody-lock-waiters
+    - 9a400246da fix(changelog): verify releases whose fragments overlap an earlier landing
+    - af365213b3 Land release v5.1.110 on dev
+    - 5f9cdbdd59 Merge pull request #16433 from code-yeongyu/fix/9271-lsp-unchanged-diagnostics-timeout
+    - 90449ce54a Merge pull request #16661 from code-yeongyu/release/v5.1.108-source-state
+    - 4bca4de4a5 Merge origin/dev into release/v5.1.108-source-state
+    - 0161fb388b Merge pull request #16688 from code-yeongyu/fix/published-release-changelog-cut
+    - cfcaa496fd fix(changelog): reduce Git calls on Windows
+    - 7198f63aeb Merge remote-tracking branch 'origin/dev' into fix/9271-lsp-unchanged-diagnostics-timeout
+    - b60f2dcc99 fix(account-core): the twenty-waiter custody-lock test advances one shared virtual clock only when every waiter sleeps (#16586)
+    - ff653a2675 Merge the published-cut check into the v5.1.108 landing
+    - 15a3797a96 Merge remote-tracking branch 'origin/dev' into fix/9271-lsp-unchanged-diagnostics-timeout
+    - 21646eacf1 fix(changelog): verify the published release cut
+    - ec807e564d Merge remote-tracking branch 'origin/dev' into land-16588
+    - f8ab9acc37 Merge pull request #12806 from cynkai/fix/12763-sandbox-recovery-log
+    - 2c0261634b Merge origin/dev into release/v5.1.108-source-state
+    - 01201caa85 fix(omob): list Windows processes in-process instead of a cold PowerShell (#16659)
+    - 6ff5c7e8bf Merge remote-tracking branch 'origin/dev' into land-16588
+    - fa37d19143 fix(lsp): keep empty unconfirmed reports nonblocking
+    - 8168a6b94b Merge remote-tracking branch 'origin/dev' into fix/9271-lsp-unchanged-diagnostics-timeout
+    - f1a656208c Merge pull request #12623 from surlymochan/fix/12242-known-built-runtimes
+    - 1ff4c42c0b Merge remote-tracking branch 'origin/dev' into fix/9271-lsp-unchanged-diagnostics-timeout
+    - 9f2447bac8 Merge remote-tracking branch 'origin/dev' into land-16588
+    - 30c649a7e4 Merge remote-tracking branch 'origin/dev' into sec/12806
+    - c89108ab6c Merge pull request #16670 from code-yeongyu/fix/11104-kibitzer-fast-pin-v2
+    - 172dae3ddd Merge pull request #15926 from code-yeongyu/fix/memory-maintenance-stamp-15914
+    - d76a028b17 Merge pull request #16671 from code-yeongyu/feat/13478-rpc-parity-harness
+    - 9a6cbaba23 Merge pull request #14739 from code-yeongyu/bugaudit/windows-8609
+    - daac22566b Merge remote-tracking branch 'origin/dev' into sec/12806
+    - 8bc3b159a0 Merge pull request #16681 from code-yeongyu/fix/16680-keychain-bunfs-tests-win32
+    - 265b13c9c2 test(keychain): run the /$bunfs location cases only where that URL can occur, not on Windows (#16680)
+    - 6d64b1fa89 Merge remote-tracking branch 'origin/dev' into fix/memory-maintenance-stamp-15914
+    - 1697e767f1 Merge remote-tracking branch 'origin/dev' into r16588
+    - f392ea78ee Merge pull request #14697 from code-yeongyu/fix/13102-keychain-helper-beside-executable
+    - 55ece5f16a Merge remote-tracking branch 'origin/dev' into fix/9271-lsp-unchanged-diagnostics-timeout
+    - cd51938bfa Merge pull request #16451 from MoerAI/fix/16380-repo-view-fork-lineage
+    - 7bc691d381 Merge pull request #16535 from SyedMoin-lab/feat/16170-github-collaborator-ops
+    - 8e29a8ac32 Merge pull request #16660 from code-yeongyu/fix/16659-windows-process-list
+    - 58e2b81d9f Merge remote-tracking branch 'origin/dev' into fix/memory-maintenance-stamp-15914
+    - a01f0dad7e fix(lsp-core): flag stale directory diagnostics
+    - eb76339cb4 Merge remote-tracking branch 'origin/dev' into fix/9271-lsp-unchanged-diagnostics-timeout
+    - 3cf318cdd9 Merge remote-tracking branch 'origin/dev' into sec/12623
+    - c5e76667d7 test(rpc): share one parity engine across the pair cases
+    - c399163fac Merge remote-tracking branch 'origin/dev' into feat/13478-rpc-parity-harness
+    - 6c4a02f382 Merge remote-tracking branch 'origin/dev' into release/v5.1.108-source-state
+    - 6de995f72b Merge remote-tracking branch 'origin/dev' into fix/memory-maintenance-stamp-15914
+    - 0bdb4ce3ff Merge remote-tracking branch 'origin/dev' into fix/13102-keychain-helper-beside-executable
+    - 9635a28299 test(rpc): normalize the reply without mutating it
+    - 312522f234 test(rpc): compare engine replies over local and delegated sessions
+    - 90e671cfe5 Merge remote-tracking branch 'origin/dev' into fix/13102-keychain-helper-beside-executable
+    - 7e67d8aab4 Merge remote-tracking branch 'origin/dev' into bugaudit/windows-8609
+    - b8cc8ac962 Merge remote-tracking branch 'origin/dev' into adoptB-15926
+    - 897af80bbc Merge remote-tracking branch 'origin/dev' into sec/12623
+    - 747725b02e Merge remote-tracking branch 'origin/dev' into release/v5.1.108-source-state
+    - 595fc2d395 Merge remote-tracking branch 'origin/dev' into fix/16659-windows-process-list
+    - 10631980f5 chore(knip): drop ProcessListUnavailableError from the unused-export baseline (#16659)
+    - c09fe5c30f Land release v5.1.108 on dev
+    - 944d2f120a docs(changes): fragment for #16660
+    - f3c9ab2767 fix(omob): bound Windows process list, absolute PowerShell path, cheaper query (#16659)
+    - 1ef739d9c2 Merge remote-tracking branch 'upstream/dev' into fix/12242-known-built-runtimes
+    - ca01da6cd3 Merge remote-tracking branch 'up/dev' into sec/12623
+    - a6b1a71a97 chore(knip): drop TASK_DAEMON_CACHE_TTL_MS from the unused-export baseline
+    - 251cb9a70e docs(changes): add fragment
+    - fabed5c523 Merge branch 'dev' into feat/16170-github-collaborator-ops
+    - ea79c5693e Merge remote-tracking branch 'up/dev' into fix/12763-sandbox-recovery-log
+    - 81eb10ce18 chore(changelog): note the github skill collaborator operations (#16535)
+    - b101c805d2 feat(github-skill): add and remove repository collaborators, list invitations
+    - 19acf28194 chore(changes): add the #15914 fragment for PR #15926
+    - ddc069deb0 fix(memory): keep maintenance stamps out of the repo's git config (#15914)
+    - ec8f2ee08c Merge remote-tracking branch 'up/dev' into fix/12763-sandbox-recovery-log
+    - be637d1352 Merge remote-tracking branch 'up/dev' into fix/12763-sandbox-recovery-log
+    - 5f9b868333 Merge remote-tracking branch 'origin/dev' into pr-12623
+    - 3dad99c531 Merge remote-tracking branch 'origin/dev' into pr-12623
+    - f4cf38feba chore(changelog): credit @cynkai in the #12806 fragment
+    - c32590a35d Merge remote-tracking branch 'origin/dev' into HEAD
+    - a6800f8986 Merge remote-tracking branch 'origin/dev' into HEAD
+    - 64031a3a0e fix(no-raw-tls): scan the omo-native runtime's contents in the payload job (#12242)
+    - 3a46ebe72f Merge origin/dev into fix/12242-known-built-runtimes
+    - 963d67b859 fix(github-skill): repo.view returns the fork parent and source (fixes #16380)
+    - 37be840b73 fix(keychain): format location.ts, record the account runtime's +16 B and regenerate the branch's bundles
+    - 560a06108a fix(no-raw-tls): keep BUILD_GATED_PLUGIN_ROOTS module-private (#12242)
+    - e6691113b9 fix(no-raw-tls): require the omo-native omowright runtime only where build:omo-native ran (#12242)
+    - e504a2b983 style(lsp-core): format the not-republished diagnostics path
+    - 34c6bc83f6 fix(lsp-daemon): mirror the unconfirmed diagnostics detail in the daemon client type (#9271)
+    - 057d044e29 fix(lsp-core): return a push-only server's last publish as unconfirmed instead of a freshness timeout when it does not republish (#9271)
+    - 51a2766385 test(lsp-core): a silent push-only server after an edit answers with its last publish, flagged unconfirmed (#9271)
+    - 72753d0d50 Merge dev into fix/12763-sandbox-recovery-log
+    - cceff83954 Merge remote-tracking branch 'origin/dev' into pr14739
+    - ebe0e40232 Merge branch 'dev' into fix/13102-keychain-helper-beside-executable
+    - 95a0e6545d Merge dev into fix/12242-known-built-runtimes
+    - cd5e64df99 Merge origin/dev into bugaudit/windows-8609
+    - 6b21b3a770 build: regenerate bundles for the compiled-only helper candidate
+    - dd9f2e3b9e docs(changes): add fragment for #14697
+    - 5bec9d31c9 fix(keychain): only look beside the executable for a compiled binary
+    - 6294e28115 fix(keychain): look for the helper beside the running executable before machine-wide copies (fixes #13102)
+    - 43bca908f0 docs(changes): fragment for #12806
+    - 0e8c23ba39 fix(no-raw-tls): list the omo-native omowright runtime in KNOWN_BUILT_RUNTIMES (#12242)
+    Thank you to 2 community contributors:
+    - @surlymochan:
+      - Merge remote-tracking branch 'upstream/dev' into fix/12242-known-built-runtimes
+    - @cynkai:
+      - test(omo-codex): keep host bun out of the bun-absent runtime wrapper tests
+    bun add -g omo-ai
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.111
+ReleaseTime: 2026-12-14T03:17:50.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-14T04:14:56.3732912+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T04:14:56.3732912+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    3D1E851FD5140A44363D315A160089D00A4C204827F53CE56518C32222345023:
+      Observation:
+        ObservedAt: 2026-12-14T04:15:02.9989162+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T04:15:02.9989162+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
