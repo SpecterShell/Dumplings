@@ -13,4 +13,10 @@ $Context.CurrentState.Installer += [ordered]@{
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
+if ($Update.NeedsMetadata) {
+  # RealVersion
+  $InstallerUrl = $Update.CandidateState.Installer[0].InstallerUrl
+  $Context.InstallerFiles[$InstallerUrl] = $InstallerFile = Get-TempFile -Uri $InstallerUrl
+  $Update.CandidateState.RealVersion = (Get-InnoInfo -Path $InstallerFile).AppVersion
+}
 Complete-DumplingsTaskUpdate -Context $Context -Update $Update
