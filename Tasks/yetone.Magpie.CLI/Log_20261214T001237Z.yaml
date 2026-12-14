@@ -1,0 +1,66 @@
+Version: 0.1.6429
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6429/magpie-cli-windows-amd64.exe
+- Architecture: arm64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6429/magpie-cli-windows-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Improvements
+    - Improved gateway event scanning to stop at less common data, making searches more efficient.
+    Performance
+    Performance: streamed replies looked through 3.5× faster
+    Each event of a streamed reply is checked for about 25 words (tool calls, reasoning, refusals, the end of the stream). Each check used to stop at every place the word's first letter appears, and a JSON event is full of those; now it stops only where the word's rarest letter is. Those 25 checks on one event went from 2,040 ns to 540 ns. A 32,000-token reply on mote (18 cores), 10 interleaved rounds:
+
+    | Measure                      | Before   | After    | Change |
+    | ---------------------------- | -------- | -------- | ------ |
+    | CPU, Chat reply (translated) | 23.06 ms | 19.94 ms | −13.5% |
+    | CPU, Claude /messages reply  | 13.17 ms | 12.16 ms | −7.7%  |
+    | 25 word checks on one event  | 2,040 ns | 540 ns   | −74%   |
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Improvements
+    - 改进了网关事件扫描，使其在较不常见的数据处停止，从而提高搜索效率。
+    性能
+    性能：流式回复的逐块检查快了 3.5 倍
+    流式回复的每个事件都要检查约 25 个词（工具调用、推理、拒答、流结束等）。以前每次检查都要在这个词的首字母每次出现时停下来比对，而 JSON 事件里这些字母到处都是；现在只在这个词最少见的字母处停下。一个事件上这 25 次检查从 2,040 ns 降到 540 ns。在 mote（18 核）上跑 32,000 token 的回复，交替测 10 轮：
+
+    | 指标                       | 优化前   | 优化后   | 变化   |
+    | -------------------------- | -------- | -------- | ------ |
+    | CPU，Chat 回复（转译）     | 23.06 ms | 19.94 ms | −13.5% |
+    | CPU，Claude /messages 回复 | 13.17 ms | 12.16 ms | −7.7%  |
+    | 一个事件上的 25 次词检查   | 2,040 ns | 540 ns   | −74%   |
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/yetone/magpie/releases/tag/v0.1.6429
+ReleaseTime: 2026-12-14T00:11:22.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-14T00:12:41.8774398+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T00:12:41.8774398+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    3D1E851FD5140A44363D315A160089D00A4C204827F53CE56518C32222345023:
+      Observation:
+        ObservedAt: 2026-12-14T00:12:45.9214841+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T00:12:45.9214841+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
