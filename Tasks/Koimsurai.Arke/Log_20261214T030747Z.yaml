@@ -1,0 +1,167 @@
+Version: 0.13.0
+Installer:
+- Architecture: x64
+  InstallerType: inno
+  InstallerUrl: https://github.com/Koimsurai/Arke/releases/download/v0.13.0/arke-0.13.0-setup.exe
+- Architecture: arm64
+  InstallerType: inno
+  InstallerUrl: https://github.com/Koimsurai/Arke/releases/download/v0.13.0/arke-0.13.0-arm64-setup.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    (2026-12-14)
+    Highlights
+    - New file icons: The common file types have a shape and color of their own, so you can tell them apart at a glance, even in a list. (#205, #908)
+    - List view: Names run down a column and on into the next, so hundreds of files fit on a few screens. Ctrl+Shift+5 switches to it. (#364)
+    - Each folder its own view: A folder remembers its view, sorting, grouping and columns. (#309, #732)
+    - Faster network copies: Many small files reach a network share several times sooner, and any copy can be paused. (#1218)
+    Features
+    - Dates follow Windows' regional format (short and long date, and seconds when your time format has them), and a new setting shows every size in the Size column in KB like File Explorer (#467 #897 #1049 #1073)
+    - A folder's menu in the sidebar and on Home has "Open in new window" and "Open in split pane" (#940 #1024 #1048)
+    - A folder's right-click menu has Paste when the clipboard holds files, pasting into that folder (#1087)
+    - A drive's menu in the sidebar and on Home has "More options", with the items Windows adds to a drive's menu, for tools like WizTree (#1056)
+    - A locked BitLocker drive has an Unlock button where its contents would be: it shows Windows' own dialog and opens the drive once it is unlocked (#623)
+    - With the window maximized and the tabs in the title bar, a click at the very top edge of the screen opens the tab below it- The search panel shows the key that picks each scope (this folder, subfolders, this PC) under it, as they are set in Settings- Optical drives are listed after the other drives (#1100)
+    - Arke's dialogs follow Windows' "Automatically move pointer to the default button in a dialog box" mouse setting: when it is on, the pointer moves to the default button as a dialog opens
+    - Opening a locked BitLocker drive from another folder, or from This PC, now lands on that drive's own page with its Unlock button instead of staying on the previous drive, and a locked drive wears a padlock on its icon in the sidebar and on Home (#623)
+    - Copy path can write paths in quotes, as they are, or with forward slashes, in Settings › Context menu (#408 #391)
+    - A new "Invert selection" command in the command palette, which you can give a shortcut in Settings (#879)
+    - The SFTP key file box has a Browse button (#1011)
+    - The status bar shows when the selected item was modified and created
+    - Shift+right-click shows the whole Windows menu at once, without opening More options- Backspace can be recorded as a shortcut in Settings, and each command's keys are taken away with the × on its row (#891)
+    - Ctrl+drag within the same folder makes a copy beside the files, named "name - Copy", as File Explorer does
+    - The taskbar button shows the progress of running file operations (#895)
+    - Home can hide the recent files, and the folders you visit and the commands you run can each stop being remembered, next to the search history switch (#710 #1021 #977)
+    - A folder's menu in the sidebar and on Home has "Copy", which copies the folder itself to paste elsewhere, next to "Copy path" (#774)
+    - The Favorites heading's right-click menu has "Show all as list", which shows every favorite as a compact row instead of a tile, and folders pinned to Quick Access in File Explorer now join the list instead of filling the tiles (#924 #829 #486 #522 #1075)
+    - A single file can be added to the favorites from its right-click menu: it shows as a row of the favorites list in the sidebar, and clicking it opens the file (#348 #375)
+    - Network drives show their free space and usage bar in the sidebar and on Home like local drives; they are asked in the background, and one whose server doesn't answer within a few seconds just shows no bar (#939 #863)
+    - In the icons view, Arke's file type icons carry the icon of the app that opens them in a corner, so you can tell which program a file opens in; archives File Explorer opens itself get none (#205 #518 #769 #981)
+    - Back, Forward and the sidebar's collapse button can be hidden from their right-click menu or the layout editor, and with everything in the sidebar's top-left row hidden the row goes away instead of leaving an empty strip (#948)
+    - The Recycle Bin and the Shelf are sections of their own in the sidebar, which can be moved, hidden or collapsed like the others; hiding the favorites no longer takes the Recycle Bin with them (#1026)
+    - The pictures on a folder's icon are bigger, and a folder of videos shows frames of its videos (#1001)
+    - A drive, the user folder, a cloud folder or a WSL distribution can be hidden from the sidebar on its own with "Hide from sidebar" in its right-click menu, and brought back from "Show hidden items" in the sidebar's menus (#670 #688 #855 #947 #376)
+    - Each folder also remembers its grouping and where its folders go, and a folder you never set takes its view, sort and grouping from the nearest folder above it that you did (#309, #478, #905, #964, #999, #1039, #1113)
+    - Group items by another column than the one they are sorted by ("Group by" under Sort), with folders as a group of their own if you like; a group header's right-click menu collapses or expands every group at once (#402, #1040, #995, #489)
+    - Column widths, their order and which columns show are remembered for each folder, instead of changing every folder (#732)
+    - Folders that are mostly pictures and videos open in Icons, unless you picked another view there (#916, #1079)
+    - A favorite removed from its menu can be put back with Undo, and the Favorites heading's menu adds back Desktop, Downloads and Windows' other folders once they aren't favorites, wherever Windows keeps them (#1081)
+    - In a short window the tabs in the sidebar give way to the places above them: with no room for two, they stack into one card that shows how many there are. The wheel over the card turns through the tabs without switching, a click switches to the one shown, and the arrow under it lists them all. Tabs on a row of their own get the same "All tabs" list once they don't fit
+    - Arke is now in Thai. It follows the Windows display language, or pick it in Settings.
+    - Arke runs on Linux, as a preview in release candidates: X11 and Wayland, a tarball that installs per user with install.sh and updates itself, and .deb, .rpm and Arch packages
+    - Linux: the background service for whole-computer search (Settings › Search › Live updates) comes to Linux: it follows each local disk as a whole from boot on, btrfs subvolumes included, so changes made while Arke is closed are found as soon as it opens, without walking the disk again; each user hears only of folders they can open. On NixOS, the module of Arke's flake turns it on (programs.arke.searchService)
+    - The preview pane's details show a video's frame rate, such as 29.97 fps, under its bit rate
+    - Copying to and from Windows network shares is much faster: many small files are copied four at a time (2,000 small files in about 14 s instead of 75), and files that aren't compressed already are sent compressed when Windows supports it, so text, code and disk images go across a slow network in a fraction of the time
+    - A List view, as in File Explorer (Ctrl+Shift+5, or List in the view switcher): small icons and names run down a column and on into the next, so a folder of hundreds of files fits on a few screens; it scrolls sideways, the mouse wheel too, and Left and Right move between the columns (#364)
+    - A folder you have no permission to open now offers "Get access permanently…", like File Explorer's Continue: after administrator approval your account is added to the folder's permissions and the folder opens. Windows' own folders, which File Explorer can't open either, say so instead (#1069, #1085)
+    - A running copy, move, delete or extraction can be paused and resumed from its card in the operation list or its progress toast, and the time left leaves out the pause. Only large copies on the same drive still wait for each other: a delete, or a small copy, starts at once instead of waiting for the job before it to finish (#1218)
+    - File icons are drawn anew so types can be told apart at a glance: archives, videos, music, pictures, programs and more have a shape of their own; source code, PDF, CSV and scripts say what they are even in a list; zip, rar and 7z differ in color. Types Arke doesn't know show their extension (#205, #908)
+    - Edit layout chooses where the tabs go in one place: the sidebar, the title bar or a row of their own. The title bar can be picked with the tabs in the sidebar too, and the tabs move between the sidebar and the top without leaving the editor (#388)
+    - With "Calculate folder sizes" off, nothing walks a folder until you ask: the preview pane's size says "Calculate", and when the selection has folders the status row says how many its size leaves out, with "Calculate size" to work out just those (#991)
+    - Online-only cloud files show a thumbnail without being downloaded: OneDrive's come from OneDrive, as in File Explorer, and other sync clients' from the thumbnails Windows already keeps (#1317)
+    - Right-clicking the Details column headers now offers "Size column to fit" for the column you clicked and "Size all columns to fit" at the top of the menu, as in File Explorer (#1398)
+    - A WebDAV server that sends a file or a folder on to another server (such as a cloud drive behind a WebDAV front end) no longer fails with "HTTP 302": Arke asks once whether to go there, never sends your user name and password along, and remembers the answer for that location. Within the same server it follows as before (#1404 #381)
+    - Files on a WebDAV or SFTP server or a phone can be dragged to programs that only take files on this PC, such as media players, text editors and office suites: Arke downloads them when you let go, with a progress card you can cancel. Changes saved there stay in the downloaded copy, as with a file opened from the server (#1433)
+    - The common file types have a shape and color of their own, so you can tell them apart at a glance, even in a list. (#205, #908)
+    - Names run down a column and on into the next, so hundreds of files fit on a few screens. Ctrl+Shift+5 switches to it. (#364)
+    - A folder remembers its view, sorting, grouping and columns. (#309, #732)
+    - Many small files reach a network share several times sooner, and any copy can be paused. (#1218)
+    - Ctrl+numpad plus sizes every column of the Details view to fit its content at once, as in File Explorer; the column header's menu has it too as "Size all columns to fit"
+    Fixes
+    - A folder with its own icon, such as OneDrive, is drawn in the Icons view at the same size as the other folders instead of one size larger (#1249)
+    - Shortcuts (.lnk, .url) are shown by name alone even with file extensions shown, as in File Explorer- The collapsed sidebar opens over the content after a shorter rest of the pointer, and collapsing the sidebar no longer leaves an afterimage of its rows sliding over the content (#511 #520 #1046)
+    - Cursor (.cur) files now show a thumbnail (#1248)
+    - SVG files now show a thumbnail in the Icons and Photos views (#1246)
+    - Extracting some RAR5 archives on Windows 10 no longer stops partway: when Windows' tar can't pass the files along, Arke has it extract them itself
+    - The Recycle Bin's columns can be resized by dragging their dividers, like the Details view's, and keep the widths they are given (#1218)
+    - When the folder a pane shows is deleted or moved away, in Arke or by another program, the pane goes up to the nearest folder still there, as File Explorer does, instead of staying on a list that no longer changes. Each side of a split does this on its own
+    - The resident Arke's pipe for other programs and the integration API now only accepts you and the system, not other accounts on the same PC (#1278)
+    - Taking over Win+E no longer sets itself up again over and over when a program sends keys with a time of 0, which made every key look days late
+    - Nutstore's folder under This PC is called Nutstore again, not "1". (#1228)
+    - A new search in subfolders finds the items added since the last one, in the folder itself and below it, instead of only what was there before. (#1216)
+    - Deleting items for good from the Recycle Bin that only an administrator may remove, such as a folder from another account's bin, now offers to continue as administrator, as File Explorer does, instead of failing. The Original location column keeps the drive and the last folder of a long path. (#1218)
+    - Rebuilding the search index stops before it takes too much of the computer's memory: the current index keeps serving, and the rebuild is tried again an hour later.
+    - A program that opens explorer.exe /select, with a file:/// address (Chinese names, %2C and %3D included) gets its item selected again, as in 0.9 (#1255)
+    - Search understands File Explorer wildcards: *.*, *.png, report*, a*b and ? work in the folder's filter, in subfolders and across the whole PC (#1254)
+    - A selection box drawn far down a long Icons view takes the items under it at Windows scaling of 125% and 150% too (#1270)
+    - A portrait photo fills its picture area in the Icons view instead of being drawn at icon size (#1265)
+    - Deleting to a Recycle Bin no longer deletes older items for good to make room when the bin isn't really full: Arke could still count items that had left the bin without it seeing (for example, a bin emptied while Arke was closed), and the first delete then spent a minute removing items Windows would have kept. The bin is now checked before any room is made (#1163)
+    - A new or restored window no longer opens exactly on top of an open one: it steps down and to the right
+    - On a first run started on a folder, the welcome page opens in a tab beside the folder instead of replacing it
+    - Files without an extension are previewed by their content: pictures, PDFs, videos, sound, scripts and text
+    - Photo thumbnails appear sooner: they are made from the photo's built-in preview, and on hard disks large ones show that preview while the photo is read
+    - Building the search index on a hard disk is faster (about a third less time on a large folder tree)
+    - Deleting to a Recycle Bin that holds many items no longer stays on "Preparing..." while the bin is counted
+    - Linux: the Permissions column shows each item's permissions as ls -l writes them (rwxr-xr-x) and sorts by them; the packages tell software centers about Arke (AppStream), and an Arke installed with Nix leaves its updates to Nix
+    - Closing the last tab with a middle click no longer leaves an error line in the log: the release of that click reaching the window after it closed is expected (#1283)
+    - Dragging files out of Arke over another program's taskbar button, to drop them in that program once it comes to the front, no longer drops nothing: when the drag passes back over Arke on the way and comes back to it, Arke keeps following the pointer, hands the drag out again over the other program's window and sees the release (#1261)
+    - Linux: Arke's .deb, .rpm and Arch packages get updates through their package manager from Arke's own signed repositories (install.sh --package sets one up), and Settings › Updates says how to add them where they're missing; Arke has an official Nix flake; a problem report says where Arke was installed from; links in Arke (release notes, source code, reporting a problem) open in the browser
+    - This PC lists only the cloud folders File Explorer's navigation pane shows: one whose program took it off there (WPS with "show WPS cloud in This PC" turned off) no longer stays in Arke (#1238)
+    - Linux: whole-computer search keeps following changes on disks with more folders than the system lets a program watch: it watches as many as it may, says the rest updates daily, and no longer walks the whole disk again and again
+    - A pinned tab dragged into a split stays pinned: closing the other side no longer leaves its folder as an ordinary tab- A subfolder search takes the current folder's own items from the list the pane shows, so a copy just made there is found even before the whole-PC index has it (#1216)
+    - The progress message of a copy or move shows the time left and the speed on a line of their own, so the whole message reads in every language instead of being cut off
+    - Report a problem becomes Report a problem or suggest an idea: a separate button opens the idea form without the log, and a problem report no longer starts with a title prefix
+    - With full dates and the interface zoomed, the date columns are wide enough again, and the Recycle Bin's Date deleted stays on one line (#1304)
+    - Large icons draw folders, files and custom folder icons bigger and all the same size, as File Explorer does, and the drive rows under This PC in the sidebar get room for their usage bars (#1301)
+    - Deleting or emptying a folder that holds hundreds of thousands of files directly, as the Recycle Bin can, no longer runs out of memory (#1242)
+    - The box drawn while selecting with the mouse stays inside the file list when the list scrolls, instead of covering the tabs and the toolbar (#1313)
+    - Commands pinned from More options to the main menu show only where they are offered, so TortoiseGit's pinned commands no longer show in folders that aren't repositories (#1290)
+    - Pasting files copied in or out of a VMware virtual machine works, folders included. Inside the virtual machine, Arke shows how much has come over while VMware brings the files in, then copies them with its own progress; cancel and undo work as for any paste (#678)
+    - Cancelling a copy, move or delete that hangs on a drive that doesn't answer (a network drive gone quiet, a cloud drive such as RaiDrive) no longer leaves it "Stopping…" for good: Arke cuts short what Windows is waiting on, and if the drive still doesn't let go, the job shows as cancelled after a few seconds, the jobs queued behind it start, and quitting Arke no longer waits for it
+    - Typing a local path such as C:\Windows, a drive root or a network path in the path bar while a remote folder is open now goes to that location instead of a folder inside the remote one (#1343)
+    - Pasting files copied in a Splashtop remote session works, instead of failing with "The application called an interface that was marshalled for a different thread" (#1324)
+    - A mounted VHD or VHDX drive now has "Eject" in the sidebar and This PC menus, as in File Explorer; Windows may ask for administrator rights first, and Arke says the drive can be removed only once it is gone (#1326)
+    - Building the index for "Search this PC" no longer makes hard disks rattle for minutes: a hard disk is read one folder at a time, in order, and two partitions of one disk one after the other (#1329)
+    - Clicking a link to a folder several times in a row no longer opens File Explorer windows: with "Open folders in Arke" on, every click opens in Arke, however quickly they come (#1335)
+    - "Show in folder" from a browser's downloads no longer opens a File Explorer window next to Arke's: a folder File Explorer had to show because Arke was slow to answer no longer opens in Arke as well, and asking for the same folder several times in a row keeps opening it in Arke (#1336)
+    - Resizing the window by dragging its edge or corner drops fewer frames (#1340)
+    - Report a problem also says how Arke is installed and how much memory it uses, which antivirus products Windows Security lists and whether they are on, the antivirus file system filters, and each drive's type, file system, Dev Drive, BitLocker lock and free space, so you aren't asked for them again. Folder names, and by default drive labels, are hidden, and you see the exact text before it is sent
+    - Deleting an online-only file of OneDrive, Synology Drive or another sync client to the Recycle Bin no longer downloads it first: like File Explorer, Arke leaves what a sync client manages to Windows (#1213)
+    - Settings › Integration now says, under "Open folders in Arke", when Windows sends the taskbar's File Explorer icon straight to File Explorer on this PC (a change Windows rolls out per account), so the icon can't open Arke, and suggests unpinning it and pinning Arke instead (#1281)
+    - When the window gets narrower, the preview pane now gives up width first, down to its minimum, so the file list keeps room for all its columns; only then does the list shrink, and the preview hides when even that is too tight. The width you set for the preview is kept and comes back when the window widens (#1006)
+    - In Settings, the keyboard shortcuts are now a list for screen readers: each command is an item read with its current keys, Up and Down move between them, and Enter starts recording a new key- "Show hidden items" in the sidebar's menu now opens when the pointer rests on it, like the other submenus, instead of needing a click
+    - Folders in the sidebar's tree and favorites now have "More options" in their menu, which opens the full Windows menu for the folder, as drives already do, so you no longer have to open the parent folder first
+    - Renaming in the icon views shows the whole name on as many lines as it takes, the box growing down over the items below as you type, as in File Explorer; Details keeps the one-line box (#982)
+    - Under Mica and Acrylic, the sidebar and the top bar no longer show the wallpaper's gradient as visible bands: a grain too fine to see breaks up the steps, as Acrylic does (#1164)
+    - The shadow between the sidebar and the file list is softer: the dark strip along the list's edge is gone, and the list still stands apart from the sidebar (#1147)
+    - In the dark theme the current tab stands out from the others at a glance, in the sidebar and on top: its highlight is a little lighter and its outline clearer (#1150)
+    - The collapsed sidebar now opens over the content only when the pointer rests at the window's left edge, not anywhere on its icons, so reaching for an icon no longer pops it open (#1154)
+    - A folder with an icon of its own (set in its Properties, or by desktop.ini) shows it in the Favorites list in the sidebar too, as on its tile and in File Explorer (#1162)
+    - The drives under This PC in the sidebar sit more calmly among the folders: a drive's name lines up with its icon as a folder's does, its usage bar is a thin line just under the name, and its row is a little shorter
+    - The sidebar and the Settings categories now collapse alike: dragging the sidebar's edge most of the way in collapses it to its icons, and dragging the icons' edge opens it again; in a narrow window, resting the pointer on Settings' category icons shows their names over the page, and the categories' rows match the sidebar's (#772)
+    - Arke's icon sits level with the other icons on the taskbar and in Start: it was drawn low on its canvas and looked a step lower and smaller. The small icon's wing is a little deeper too, so it doesn't fade into a light taskbar (#1012)
+    - Settings › Appearance › Background tint has "White files area", which draws the file list in pure white in the light theme instead of its near-white over the window material
+    - For a file it has no preview of, the preview pane now shows the icon the file list does, large: a program shows its own icon, as in File Explorer (#1138)
+    - With the window maximized, the list's scrollbar can be grabbed at the very right edge of the screen, so flinging the pointer there is enough (#1141)
+    - When Arke crashes, its log now lists the calls that led there and, for a memory error, the address it touched, so a crash can be traced from the log alone. Each release also includes the symbol files (.pdb) that turn those addresses into function names- In the icon views, the space left over beside the icons now goes between them instead of to both sides, so the grid starts where Details rows start and its margins stay narrow, as in File Explorer. Grouped icons sit a little tighter: each group's heading is closer to the row above
+    - Pictures on a drive opened by its extended path (\\?\Z:\) get thumbnails like any other drive when it is local or when thumbnails on network locations are on (#1317)
+    - Archives show the thumbnail a program's provider makes for them, such as ArcThumb's covers for comic and e-book archives, as in File Explorer- Icon files (.ico) show the picture in them in the Icons and Photos views, like other pictures- On a network location with thumbnails off, the photo wall shows each picture's icon and name instead of blank tiles, and the "Thumbnails on network locations" setting is found by searching for NAS, share or network drive (#1387)
+    - With the search service, Search this PC keeps saving where it left off even while a drive is busy, so the next start catches up on what changed while Arke was closed from there, instead of from the same old point every time (#1389)
+    - HEIC, HEIF and AVIF pictures show a thumbnail and a preview when Windows has a provider for them (the Store's HEIF extension, or a program such as Icaros), as File Explorer shows them- A PDF in the side preview is sharp again when the details are folded away or the boundary is dragged lower: the page is now rendered for the room it is drawn in instead of being stretched (#1397)
+    - The collapsed sidebar keeps the icons of Downloads, Documents, Pictures, Music and Videos in Favorites, and a favorite's own folder icon (#1400)
+    - Spreadsheet previews use the sheet's own column widths and row heights, and show bold cells in bold, instead of one size for every cell- Grouped by name, Chinese file names now go under the first letter of their pinyin (报告 and 報告 under B), next to the other names of that letter, instead of all falling into "Other". Full-width letters and digits go under their letter or 0–9 too (#1403)
+    - With "Hide file and folder names" on, Report a problem now also hides the names of files and folders on every drive in the log it includes (D:\***\***), not only those in your user folder; Windows' own folders stay. The log also notes drives that are slow to answer, to help track down freezes- Arke in the background no longer closes without a word when a protected program it may not watch opens a window. Until it was started again, Win+E and folders went back to File Explorer (#1410)
+    - In the icons view, scrolling a collapsed group with thousands of items into sight no longer freezes the window (#1420)
+    - Files extracted from a RAR are now checked against the checksums in the archive. On Windows 10 some came out damaged without a word (programs that then didn't start); those are extracted another way now, and if a file still doesn't match, Arke says so and doesn't leave it behind (#1423)
+    - In a narrow pane the path bar keeps the current folder's name for folders right under a drive too, instead of showing "C: › …" (#620)
+    - A window that was maximized and then minimized when Windows shut down, or Arke was ended, opens maximized again, and a window opened while the disk is still busy after sign-in also takes its last position and size
+    - Fixed a way text, mostly Chinese and Korean, could turn into unrelated characters: it was drawn with another font than the one it was laid out with
+    - "More options", "Show hidden items" and "Add back default folders" in the menus of the sidebar and Home now open as submenus beside the menu when the pointer rests on them, as in the file list's menu, and "Copy path" there follows the format set in Settings › Context menu
+    - Dragging a box over files selects the ones under it far down a long folder in the Details, List and Columns views too, whatever the row height and display scale (#1449)
+    - Quick Look remembers the volume and mute you set for videos and audio files, also in other windows and after a restart (#1482)
+    - The cards and recent files on Home show the normal pointer when they open with a double click; the hand stays with "Open items with a single click" on (#1448)
+    - A BitLocker USB drive plugged in while Arke is open is listed right away, also while it is still locked, and shows its name and free space once it is unlocked (#1450)
+    - Short dates of this year put the day and month in the order of Windows' regional format, like the dates of other years: 04.12. rather than 12/4 with an English Arke on a Czech PC (#1494)
+    - Dragging files from one Arke window to another shows the cursor of what the drop will do (move, copy or shortcut), and it follows Shift, Ctrl and Alt (#1259)
+    - "Select an item when the pointer rests on it" now also works in the results of a subfolder or whole-computer search (#1275)
+    - A UTF-8 text or Markdown file with a few stray bytes in it is no longer previewed as garbled text, in the preview pane and in Quick Look (#1293)
+    - A portable device that fails to give a file's name no longer makes its folder fail to open (#1235)
+    - Apps added under "Open with" in Settings show their own icon in the menu, and a recommended app Windows gives no icon for shows its program's icon
+    - Windows' Properties window of a folder opens even when its menu can't be read or has no Properties item, as with the user's own folder on some PCs (#1188)
+    - A program's submenu that Windows lists twice in "More options" (Bandizip, for one) now shows once (#1284)
+    - Internet shortcuts (.url) show the icon they name, such as the game icons of Steam's shortcuts, instead of a generic one (#1286)
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Koimsurai/Arke/releases/tag/v0.13.0
+ReleaseTime: 2026-12-14T03:06:32.0000000Z
