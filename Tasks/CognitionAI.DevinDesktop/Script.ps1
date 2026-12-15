@@ -55,7 +55,7 @@ if ($TaskUpdate.NeedsMetadata) {
   try {
     $Object2 = Invoke-WebRequest -Uri 'https://docs.devin.ai/desktop/changelog' | ConvertFrom-Html
 
-    $ReleaseNotesNode = $Object2.SelectSingleNode("//div[contains(@id, '$($TaskUpdate.CandidateState.Version.Replace('.', '-'))')]")
+    $ReleaseNotesNode = $Object2.SelectSingleNode("//div[@id='v$($TaskUpdate.CandidateState.Version.Replace('.', '-'))']")
     if ($ReleaseNotesNode) {
       # Remove "Download" accordion
       foreach ($Node in @($Object2.SelectNodes('//summary[contains(., "Download ")]'))) { $Node.Remove() }
@@ -64,7 +64,7 @@ if ($TaskUpdate.NeedsMetadata) {
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesNode.SelectSingleNode('./div[last()]') | Get-TextContent | Format-Text
+        Value  = $ReleaseNotesNode.SelectSingleNode('.//div[@data-component-part="update-content"]') | Get-TextContent | Format-Text
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
