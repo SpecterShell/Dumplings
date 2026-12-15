@@ -31,6 +31,6 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 
-  $null = Register-DumplingsTaskIce -Context $Context -GitHubRelease $Object1
+  $null = Register-DumplingsTaskIce -Context $Context -GitHubRelease $Object1 -CurrentState $TaskUpdate.CandidateState
 }
 Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

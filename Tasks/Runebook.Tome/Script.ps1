@@ -23,7 +23,7 @@ if ($TaskUpdate.NeedsMetadata) {
     # ReleaseTime
     $TaskUpdate.CandidateState.ReleaseTime = $Object1.published_at.ToUniversalTime()
 
-    $null = Register-DumplingsTaskIce -Context $Context -GitHubRelease $Object1
+    $null = Register-DumplingsTaskIce -Context $Context -GitHubRelease $Object1 -CurrentState $TaskUpdate.CandidateState
 
     # ReleaseNotesUrl (en-US)
     $TaskUpdate.CandidateState.Locale += [ordered]@{

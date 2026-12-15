@@ -25,7 +25,7 @@ if ($TaskUpdate.NeedsMetadata) {
       Value  = $Object1.html_url
     }
 
-    $null = Register-DumplingsTaskIce -Context $Context -GitHubRelease $Object1
+    $null = Register-DumplingsTaskIce -Context $Context -GitHubRelease $Object1 -CurrentState $TaskUpdate.CandidateState
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }

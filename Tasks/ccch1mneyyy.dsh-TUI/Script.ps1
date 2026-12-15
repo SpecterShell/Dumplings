@@ -36,7 +36,7 @@ if ($TaskUpdate.NeedsMetadata) {
         Value  = $ReleaseNotes
       }
     } else {
-      $null = Register-DumplingsTaskIce -Context $Context -GitHubRelease $Object1
+      $null = Register-DumplingsTaskIce -Context $Context -GitHubRelease $Object1 -CurrentState $TaskUpdate.CandidateState
     }
 
     # ReleaseNotesUrl (en-US)
