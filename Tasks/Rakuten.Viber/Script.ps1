@@ -5,7 +5,7 @@ $Object1 = Invoke-RestMethod -Uri 'https://update.viber.com/viber/viber.php?func
 <?xml version="1.0" encoding="UTF-8"?>
 <ClientUpdateRequest>
     <ClientInfo>
-        <ViberVersion>$($Context.Status.Contains('New') ? '22.4.1.0' : $Context.LastState.Version)</ViberVersion>
+        <ViberVersion>$(($Context.Status.Contains('New') -or $Global:DumplingsPreference.Force) ? '22.4.1.0' : $Context.LastState.Version)</ViberVersion>
         <Is64>1</Is64>
     </ClientInfo>
     <SystemInfo>
