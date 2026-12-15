@@ -24,7 +24,9 @@ if ($Update.NeedsMetadata) {
 
     # ReleaseNotes
     if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
-      $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+      # The install/update section lists download steps and checksums, not release changes.
+      $ReleaseNotesBody = ($Object1.body -split '(?m)^###\s+Install or update\b')[0]
+      $ReleaseNotesObject = $ReleaseNotesBody | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
