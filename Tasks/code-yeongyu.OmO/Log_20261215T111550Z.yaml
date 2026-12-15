@@ -1,0 +1,168 @@
+Version: 5.1.122
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.122/omo-windows-x64.exe
+- Architecture: arm64
+  InstallerType: portable
+  InstallerUrl: https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.122/omo-windows-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    A full disk no longer leaves a truncated boulder.json or loses the write error. writeBoulderState writes through a temp file and a rename, so a failed write keeps the previous state byte for byte, and it returns a typed result whose BoulderStateWriteError (code, path, what to do) reaches the caller; the ulw-execute hooks log it. (#11366, fixes #11361)
+    Atlas no longer repeats its final summary after a plan is finished. The "plan complete" reminder is meant to reach Atlas once, but a finished session that sat idle for 10 minutes, or survived a restart, got it again on every later idle, so Atlas kept reprinting the same ORCHESTRATION COMPLETE report. The reminder is now recorded with the plan's work state, so it is sent once per plan. (#4744, #10065)
+    Fixed
+    - The GitHub skill's CI wait example now fits the monitor's 60-minute limit and explains how to keep waiting without restarting CI. (#16869)
+    Changed
+    - A thread call made under an idempotency_key keeps its receipt for a fixed horizon, and the SDK's keyed control answers say when it expires (receipt_expires_at). The receipt store keeps a hash of the key and a structured record of the answer, never the caller's text. A repeated read re-runs, and a repeated refusal answers the same sentence. (#15808)
+    - 5b2e41ea27 Merge pull request #15808 from code-yeongyu/fix/14951-receipt-record
+    - 0437313442 Merge dev into #15808 and refresh thread bundles
+    - c6e0520458 Merge pull request #16833 from code-yeongyu/test/16818-local-call-permissions
+    - fdac89f65a Merge pull request #10065 from code-yeongyu/fix/4744-boulder-nudge-once
+    - 6aa8b543b1 Merge dev into #15808 and regenerate SDK outputs
+    - 4d77a4455a Merge the verified #11366 head into #10065
+    - ae66814f13 Merge pull request #11366 from code-yeongyu/fix/11361-boulder-atomic-write
+    - b70c9e4eaf Merge dev into #10065 and refresh generated bundles
+    - 16397f5212 Merge pull request #16755 from code-yeongyu/fix/landing-alert-cancelled-16720
+    - 7d24517d74 Merge pull request #16665 from code-yeongyu/fix/16478-npm-invocation-no-real-spawn
+    - c9d95eb4ea Merge pull request #16762 from code-yeongyu/ci/16760-whole-run-plan
+    - ea2327f512 Merge dev into #11366 and refresh generated bundles
+    - 9842a2a11a Merge dev into #16755 to include the Codex fix in #16761
+    - 8e15a9cabc Merge dev 5567e7fb into #16665 and pin the Windows npm probe to both runner parts
+    - 7e383a2196 build(thread): regenerate receipt bundles for 5.1.118 (#15808)
+    - 70901db250 Merge dev 2ad21c34 into the whole-run planner branch
+    - 9f7190fbe1 build(thread): reconcile receipts with expired wake recovery (#15808)
+    - 8f69bf9f65 test(ci): check effective grants for every local workflow call (#16818)
+    - dfacf88363 Merge origin/dev and classify the Mac allocation watchdog
+    - aa5b28768d build(thread): reconcile receipt bundles with the 5.1.112 release (#15808)
+    - d0facdafd3 test(ci): build path fixtures from Git trees
+    - b1093cbbcb fix(thread): preserve stopped and failed interrupt job kinds on replay (#15808)
+    - 575e9d18d9 fix(ci): share the literal diff reader
+    - bf02bd31d2 fix(thread): encode receipt fields by operation and nested result shape (#15808)
+    - e72ecf17b8 Merge origin/dev into ci/16760-whole-run-plan
+    - 5cb9aba0dc build: merge dev with the Codex dispatcher fix (#15808)
+    - a40a4e39a4 fix(thread): keep closed receipt fields and settle reruns per call (#15808)
+    - 44d938117e test(ci): distinguish literal path matches from decoy diffs and await empty-diff rejection (#16760)
+    - ed9694e8a8 build(native): refresh launcher for receipt records (#15808)
+    - eca9abed65 build(thread): merge dev and regenerate receipt bundles (#15808)
+    - 35331acdf5 fix(ci): read per-path diffs with --text --no-textconv --no-ext-diff in the whole-run classifier (#16760)
+    - f1bd682041 fix(ci): read PR paths as literal pathspecs in the whole-run classifier (#16760)
+    - 67ec60b1a9 fix(ci): refuse platform-sensitive PRs and prototype-named lookups in the whole-run plan (#16760)
+    - c52684904e fix(ci): evaluate ci.yml if: expressions with @actions/expressions, never as JavaScript (#16760)
+    - b5a7dc6eb6 fix(release): file the landing alert only for a release that exists (#16720)
+    - 7fe1db43c9 test(script): isolate real npm from option tests
+    - 4e6128162a build: regenerate the bundles with bun 1.4.4 (#15808)
+    - 044602071b Merge remote-tracking branch 'origin/dev' into land/15808
+    - 7c556096a7 build: regenerate the bundles with bun 1.4.4 (#15808)
+    - f78b2a60df fix(thread): keep the threads.create descriptor under its X1b gap and drop the dead uncertainNote (#15808)
+    - ca67705d43 build: regenerate the bundles with bun 1.4.4 (#15808)
+    - 14702e10fa Merge remote-tracking branch 'origin/dev' into land/15808
+    - 36927099d8 fix(thread): a receipt record encodes any thread tool answer, FAP devices included, as dev's settle passes it (#15808)
+    - 7de3cadab0 build: regenerate the bundles on the dev merge with bun 1.4.4 (#15808)
+    - ff34ada72d Merge dev d6f2b549e0 into the receipt record (#15808)
+    - b6b3a36c21 Merge the #11366 knip fix into #10065
+    - a4ee7afae8 fix(boulder-state): keep BoulderStateWriteError module-private (#11361)
+    - 943b88f162 Merge the #11366 write-state test seam into #10065
+    - eb64f8e826 test(boulder-state): inject the file system into writeBoulderState instead of mocking node:fs (#11361)
+    - 579c0ac462 build: regenerate SDK and extension bundles after merging the #15796 review fixes (#15808)
+    - e782a766f6 Merge refactor/14951-control-refusal-templates 0f2a6e6f66 (review fixes) into fix/14951-receipt-record
+    - 02b42baab6 test(thread): the control goldens read the template table from refusal-texts-table, where #16252 moved it (#14951)
+    - ffa14b6d00 build: regenerate SDK and extension bundles for the receipt record (#15808)
+    - 98569ded63 Merge refactor/14951-control-refusal-templates b01f5b8cc9 (dev with #16252) into fix/14951-receipt-record
+    - 344442dc60 docs(sdk): amendment 42, a receipt keeps a read's outcome only and a repeated key re-runs the read (LEAD ruling, #14951)
+    - 112c5cb8ae test(sdk-parity): the threads.create fold rule declares the SDK-only receipt_expires_at projection (#14951)
+    - 64a6eaa8bb test(sdk-parity): a repeated keyed list or read re-runs; the receipt store keeps outcomes only (LEAD ruling, #14951)
+    - 737a5f066f fix(thread): the SDK's keyed controls carry receipt_expires_at on dev's session execution path, where the SDK now runs (#14951)
+    - 7450a5d698 fix(thread): the store hashes receipt keys (dev #16076), so the receipt book passes the caller's scope as is and hashes only its own in-memory keys (#14951)
+    - 0a17f097a4 Merge refactor/14951-control-refusal-templates 84c048b9d9 (dev 319f9ab0ef) into fix/14951-receipt-record
+    - 03a0e8e757 Merge #15796 (dev after train 20) into the receipt record (#15808)
+    - 3d96d5b32a style(thread): format the changed files (#14951)
+    - 6973de1b16 fix(thread): drop the duplicated closing line of the control template table the train-19 merge left (#14951)
+    - b620fa6e75 Merge #15796 (with train 19) into the receipt record (#15808)
+    - 6c61728a57 docs(changes): fragment for #15808
+    - e2a9ea6e33 fix(thread): a read receipt stored before the structured record re-runs on repeat as before (#14044 4a, #14951)
+    - 61e680049e fix(thread): a repeated read replays its recorded refusal (#13426) and re-runs only an answered read; a repeat keeps the engine-turn-cap guidance while the prompt waits on the cap (#14951)
+    - 06350c7dc2 test(thread): goldens for the alias-failure and engine-turn-cap templates (#14951)
+    - ac36f3a4ff fix(thread): a lookup that finds a recovery hands it to the call; the alias failure after a delivered prompt and the engine-turn-cap guidance are templates, so a repeat replays them byte-equal (#14951)
+    - fe0a7326cd test(thread): the receipt horizon and the structured records on every surface: expiry on the SDK answers, a hashed key in the store, no caller text in a record (#14951)
+    - 47fd75057b fix(thread): the receipt book stores a hashed key and structured records, and a named key's horizon is its contract: RECEIPT_HORIZON_MS, receipt_expires_at on the SDK's keyed control answers (#14951)
+    - 12a01043df docs(changelog): note the once-per-plan completion nudge (#4744)
+    - cf8128e3cc fix(atlas): persist the completion-nudge marker for legacy boulder files too (#4744)
+    - e348dd7650 fix(atlas): send the boulder-completion nudge once per work, across restarts (#4744)
+    - 970f6fd52e test(boulder-state): restore the node:fs mock after the full-disk test (#11361)
+    - f927bcaf7c fix(boulder-state): write boulder.json atomically and return the write error (#11361)
+    Thank you to 1 community contributor:
+    - @doribot-ai:
+      - Merge dev into #16755 to include the Codex fix in #16761
+      - Merge dev into fix/doctor-models-chain-11531 for current CI prerequisites
+      - fix(doctor): include Markdown types in script and Codex consumers
+      - Merge dev into #11366 and refresh generated bundles
+      - Merge pull request #16755 from code-yeongyu/fix/landing-alert-cancelled-16720
+      - Merge dev into #10065 and refresh generated bundles
+      - Merge pull request #11366 from code-yeongyu/fix/11361-boulder-atomic-write
+      - Merge the verified #11366 head into #10065
+      - Merge dev into #15808 and regenerate SDK outputs
+      - Merge pull request #10065 from code-yeongyu/fix/4744-boulder-nudge-once
+      - test(release): read post-publish-verify needs through the job helper
+      - Merge dev into #15808 and refresh thread bundles
+      - Merge pull request #15808 from code-yeongyu/fix/14951-receipt-record
+      - Merge dev into #15818 and refresh thread bundles
+      - fix(desktop-sdk): read facade members the formatter writes without semicolons
+      - Merge pull request #15818 from code-yeongyu/fix/14951-b8-thrown-mapping
+      - Merge pull request #16873 from code-yeongyu/chore/omo-disabled-workflows-review
+      - Merge pull request #16753 from code-yeongyu/fix/doctor-models-chain-11531
+      - Merge dev into #12807 for the desktop engine test
+      - fix(conformance): include skipped cells in --summary
+      - Merge dev into cu-w2/uia-settle
+      - test(computer): isolate P1 Space placement replay
+      - test(computer): isolate the hosted UIA fixture
+      - test(computer): reject stale placement evidence in P1 replay
+      - refactor(computer): split the mutate funnel by stage
+      - ci(computer): parse the UIA filter as a block
+      - docs(changes): record the C0 funnel split
+      - feat(computer): carry cursor velocity through turns
+      - feat(computer): type fake v3 chains and reports
+      - feat(computer): validate eval calls and batches
+      - feat(computer): bind eval functions in JS and Python
+      - chore(deps): bump omowright to ^0.5.1
+      - docs(changes): add changelog fragment for the omowright 0.5.1 bump
+      - docs(computer): note the C5 cursor change
+      - ci(computer): distinguish the P1 selector from the probe job
+      - docs(computer): record fake eval helpers for #16880
+      - test(ci): scope job summary extraction to workflow jobs
+      - test(memory): tear down only processes whose start identity still matches
+      - ci(computer): use the required UIA summary step name
+      - Merge pull request #16877 from code-yeongyu/refactor/computer-v4-c0-funnel
+      - Merge pull request #16878 from code-yeongyu/feat/cu-v4-c5-motion
+      - Merge pull request #16880 from code-yeongyu/cu-v4-k1-eval-functions
+    bun add -g omo-ai
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.122
+ReleaseTime: 2026-12-15T10:24:45.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-15T11:16:04.5544609+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-15T11:16:04.5544609+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    3D1E851FD5140A44363D315A160089D00A4C204827F53CE56518C32222345023:
+      Observation:
+        ObservedAt: 2026-12-15T11:16:15.2484052+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-15T11:16:15.2484052+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
