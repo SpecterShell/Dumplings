@@ -26,7 +26,10 @@ if ($TaskUpdate.NeedsMetadata) {
     if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
       $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
-        if ($Node.Name -ne 'table' -or $Node.InnerText -notmatch 'sha256') { $Node }
+        if ($Node.Name -eq 'table' -and $Node.InnerText -match 'sha256') { continue }
+        if ($Node.Name -eq 'li' -and $Node.InnerText -match '^\s*[0-9a-f]{7,40}\s') { continue }
+        if ($Node.Name -eq 'pre' -and $Node.InnerText -match '(?m)^\s*(bun|npm|pnpm|yarn|pip|winget|scoop)\s+(add|install)\b') { continue }
+        $Node
       }
       # ReleaseNotes (en-US)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
