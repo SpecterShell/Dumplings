@@ -1,0 +1,240 @@
+Version: 1.58.0
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://downloads.reliantlabs.io/Reliant-1.58.0-win-x64.exe
+- Architecture: arm64
+  InstallerType: nullsoft
+  InstallerUrl: https://downloads.reliantlabs.io/Reliant-1.58.0-win-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/reliant-labs/reliant/releases
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    38 new features, 21 fixes and 12 other changes
+    Every pull request merged since v1.57.0, grouped by its conventional-commit type.
+    Added
+    - gtm: manual metric snapshots read by growth-review and investor-update #4433
+    - web: captured GenAI messages in the GenAI lens, behind obs:content:read #4451
+    - gtm: prospect-finder v2 runs with no machine (Apollo connection or web-only) #4424
+    - projects: a project with no checkout #4427
+    - gtm: event-finder and event-follow-up seed workflow templates #4376
+    - gtm: set link tagging per org, channel, campaign and item, in the API and the GTM pages #4441
+    - web: select, hide and delete projects and apps in bulk on the Projects page #4413
+    - gtm: create my GTM project from Ask the agent / Set up this workflow, and a first-run guide on /gtm #4428
+    - gtm: read what a campaign's tagged links brought (campaign_attribution in read_product_analytics) #4446
+    - gtm: open in mail app for email items #4420
+    - gtm: gtm_signals and gtm_signal_monitors tables, store and service rules #4434
+    - projects: deleting a project deletes its hosted apps; restoring it restores them #4421
+    - gtm: hosted blog #4445
+    - inbox: NOTICE items and a notify workflow node #4416
+    - gtm: signal inbox agent tools #4438
+    - gtm: GTM on for every org whose admin turns it on #4419
+    - gtm: founder-reminders v2 and growth-review deliver to the Inbox #4417
+    - gtm: share links #4426
+    - secret: run_with_secrets runs one approved command with a stored secret the agent never sees #4404
+    - gtm: signal-watch seed template — Hacker News monitors, scoring, talking points, Inbox digest #4444
+    - gtm: signal inbox rpcs on GtmService #4442
+    - gtm: email send card activates the share links in its body #4430
+    - gtm: see what a campaign's tagged links brought on its page (GetCampaignAttribution, Results) #4450
+    - notify: nudge members by email about unread Inbox notices (control-plane caller) #4449
+    - gtm: Signals page — inbox, monitors and the Overview count #4443
+    - secret: reliant secret exec runs a command with stored secrets after a person approves #4403
+    - approvals: secret requests reach org admins as a one-press Inbox card #4418
+    - workflows: open a vuln-patch PR when Reliant Cloud's rescan finds a new vulnerability (opt-in) #4469
+    - workflow: secrets can declare mint: and request: #4436
+    - web: an approver supplies a provide request's value in the secret request card #4437
+    - models: add GPT-6.3 Astra #4486
+    - changes: approving a prod change's card in the Reliant app lets the agent launch it #4393
+    - daemon: a busy auto-updating daemon installs within a bound (auto_update_within) #4220
+    - chat: add chats without a project #4493
+    - projects: every hosted app belongs to a project — the owning link and /internal/projects/link-app #4521
+    - connections: HTTP API keys require allowed hosts, enforced on every request and redirect #4355
+    - web: add an HTTP API key with allowed hosts and header #4353
+    - observability: propagate trace context on gateway replies, events, queued commands and daemon streams #4562
+    Changed
+    - feat(secret): list usable hosted secrets from the CLI and an agent tool (#4398) #4448
+    - pin: forge@80c01b6c9b59 (newest full-green forge main) #4407
+    - web: make the restored-copy discard retry test deterministic #4480
+    - db: migration tests dial through the pool that waits out a full pgtest server #4482
+    - web: mock useActiveOrg in SubAgentGroups ToolExecution render #4483
+    - pgo: refresh default.pgo from prod profiles #4484
+    - gmail: rollback check tests only what the pre-cutover release has #4489
+    - web: restore the shop pack's boundary test, deleted as flaky in #4445 #4507
+    - db: the pipeline enrolment, projection and status queries leave the facade; callers use the generated stores through pipelinestore #4518
+    - pin: forge@516f76b8ce92 (newest full-green forge main) #4494
+    - web: remove the flaky gRPC-unreachable root probe from onboarding e2e #4573
+    - db: the PR pipeline, action and decision queries leave the facade; callers use the generated stores as Deps roles #4539
+    Fixed
+    - rc: the release gate reruns a Go package that lost the shared test Postgres, as it reruns a timeout #4471
+    - worktreereclaim: a siblings capture ref no longer stops a sweeps deletion mid-way #4472
+    - test: a test databases clone waits out a full pgtest server, as its pool does #4473
+    - rc: memtemp no longer reaps another pid namespaces live test directory (auth status test lost its login) #4474
+    - build: restore the ./sdk/go replace that reliant#4474's release-lane fix dropped from main #4475
+    - e2e: dispatch the credential sandbox in the stories TestMain so story 16s secret exec runs #4477
+    - rc: replace the flaky sandboxed secret-exec env test the v1.58.0-rc.6 gate tripped on #4478
+    - rc: replay the continue-as-new probe without the replayers 1s deadlock detector #4485
+    - web: make adding projects easier #4487
+    - downloads-cdn: every run prints the token's id, status and an HTTP code per probe; --whoami stops there #4488
+    - test: the secret-exec masking test skips where the sandbox can't run, unblocking main's release gate #4490
+    - downloads-cdn: probe Cache Purge in the token block #4492
+    - release: no CDN purge; versioned downloads are write-once; delete dashboard rules the catch-all fully overrides #4495
+    - test: delete TestSecretsInAParallelLoop, which ran out of its wall-clock budget on a loaded gate host (control-plane#5053) #4499
+    - test: replace the timing-dependent bare-signal drain test with one that brackets the deadline (#4476) #4502
+    - test: TestMergeGatePgtestPhase fakes forge, so its projectlint phase never runs the real forge lint #4529
+    - release: a retried platform job publishes the build its run saved, never a rebuild #4497
+    - ci: fail any change that drops go.mod's ./sdk/go replace, as three release-lane fixes did #4491
+    - projects: ensure-for-app accepts a subpath up to 1024 bytes, as control-plane sends #4552
+    - rc: the Signals pagination test pages two rows, not a hundred, so it fits the release gates timeout #4558
+    - observability: show a replay's recorded length beside its session's, and say when it starts late or can't play #4548
+    What's Changed
+    📦 Other Changes
+    - feat(gtm): manual metric snapshots read by growth-review and investor-update by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4433
+    - fix(rc): the release gate reruns a Go package that lost the shared test Postgres, as it reruns a timeout by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4471
+    - feat(web): captured GenAI messages in the GenAI lens, behind obs:content:read by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4451
+    - feat(gtm): prospect-finder v2 runs with no machine (Apollo connection or web-only) by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4424
+    - feat(projects): a project with no checkout by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4427
+    - feat(gtm): event-finder and event-follow-up seed workflow templates by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4376
+    - feat(gtm): set link tagging per org, channel, campaign and item, in the API and the GTM pages by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4441
+    - fix(worktreereclaim): a sibling's capture ref no longer stops a sweep's deletion mid-way by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4472
+    - fix(test): a test database's clone waits out a full pgtest server, as its pool does by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4473
+    - feat(web): select, hide and delete projects and apps in bulk on the Projects page by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4413
+    - feat(gtm): create my GTM project from Ask the agent / Set up this workflow, and a first-run guide on /gtm by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4428
+    - fix(rc): memtemp no longer reaps another pid namespace's live test directory (auth status test lost its login) by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4474
+    - feat(gtm): read what a campaign's tagged links brought (campaign_attribution in read_product_analytics) by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4446
+    - reland: feat(secret): list usable hosted secrets from the CLI and an agent tool (#4398) by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4448
+    - feat(gtm): open in mail app for email items by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4420
+    - fix(build): restore the ./sdk/go replace that reliant#4474's release-lane fix dropped from main by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4475
+    - feat(gtm): gtm_signals and gtm_signal_monitors tables, store and service rules by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4434
+    - feat(projects): deleting a project deletes its hosted apps; restoring it restores them by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4421
+    - feat(gtm): hosted blog by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4445
+    - feat(inbox): NOTICE items and a notify workflow node by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4416
+    - feat(gtm): signal inbox agent tools by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4438
+    - feat(gtm): GTM on for every org whose admin turns it on by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4419
+    - feat(gtm): founder-reminders v2 and growth-review deliver to the Inbox by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4417
+    - feat(gtm): share links by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4426
+    - chore(pin): forge@80c01b6c9b59 (newest full-green forge main) by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4407
+    - feat(secret): run_with_secrets runs one approved command with a stored secret the agent never sees by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4404
+    - feat(gtm): signal-watch seed template — Hacker News monitors, scoring, talking points, Inbox digest by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4444
+    - feat(gtm): signal inbox rpcs on GtmService by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4442
+    - feat(gtm): email send card activates the share links in its body by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4430
+    - feat(gtm): see what a campaign's tagged links brought on its page (GetCampaignAttribution, Results) by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4450
+    - feat(notify): nudge members by email about unread Inbox notices (control-plane caller) by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4449
+    - feat(gtm): Signals page — inbox, monitors and the Overview count by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4443
+    - fix(e2e): dispatch the credential sandbox in the stories' TestMain so story 16's secret exec runs by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4477
+    - feat(secret): reliant secret exec runs a command with stored secrets after a person approves by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4403
+    - feat(approvals): secret requests reach org admins as a one-press Inbox card by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4418
+    - test(web): make the restored-copy discard retry test deterministic by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4480
+    - fix(rc): replace the flaky sandboxed secret-exec env test the v1.58.0-rc.6 gate tripped on by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4478
+    - feat(workflows): open a vuln-patch PR when Reliant Cloud's rescan finds a new vulnerability (opt-in) by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4469
+    - test(db): migration tests dial through the pool that waits out a full pgtest server by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4482
+    - feat(workflow): secrets can declare mint: and request: by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4436
+    - test(web): mock useActiveOrg in SubAgentGroup's ToolExecution render by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4483
+    - feat(web): an approver supplies a provide request's value in the secret request card by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4437
+    - chore(pgo): refresh default.pgo from prod profiles by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4484
+    - fix(rc): replay the continue-as-new probe without the replayer's 1s deadlock detector by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4485
+    - feat(models): add GPT-6.3 Astra by @nunoo in https://github.com/reliant-labs/reliant/pull/4486
+    - fix(web): make adding projects easier by @nunoo in https://github.com/reliant-labs/reliant/pull/4487
+    - fix(downloads-cdn): print the token's id, status and per-endpoint HTTP codes before the first read by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4488
+    - docs(gmail): rollback check tests only what the pre-cutover release has by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4489
+    - fix(test): the secret-exec masking test skips where the sandbox can't run, unblocking main's release gate by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4490
+    - feat(changes): approving a prod change's card in the Reliant app lets the agent launch it by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4393
+    - fix(downloads-cdn): probe Cache Purge in the token block by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4492
+    - fix(release): drop the CDN purge; versioned downloads are write-once; delete fully overridden dashboard rules by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4495
+    - fix(test): delete TestSecretsInAParallelLoop, the flake behind main-red control-plane#5053 by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4499
+    - fix(test): replace the timing-dependent bare-signal drain test with a bracketed one (flake #4476) by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4502
+    - test(web): restore the shop pack's boundary test, deleted as flaky in #4445 by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4507
+    - refactor(db): the pipeline enrolment, projection and status queries leave the facade; callers use the generated stores through pipelinestore by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4518
+    - fix(test): TestMergeGatePgtestPhase fakes forge, so the PR check never runs a real forge lint by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4529
+    - chore(pin): forge@c55830764575 (newest full-green forge main) by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4494
+    - fix(release): a retried platform job publishes the build its run saved, never a rebuild by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4497
+    - feat(daemon): a busy auto-updating daemon installs within a bound (auto_update_within) by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4220
+    - fix(ci): fail any change that drops go.mod's ./sdk/go replace, as three release-lane fixes did by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4491
+    - fix(projects): ensure-for-app accepts a subpath up to 1024 bytes, as control-plane sends by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4552
+    - fix(rc): the Signals pagination test pages two rows, not a hundred, so it fits the release gate's timeout by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4558
+    - feat(chat): add chats without a project by @nunoo in https://github.com/reliant-labs/reliant/pull/4493
+    - test(web): remove the flaky gRPC-unreachable root probe from onboarding e2e by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4573
+    - feat(projects): every hosted app belongs to a project — the owning link and /internal/projects/link-app by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4521
+    - feat(connections): HTTP API keys require allowed hosts, enforced on every request and redirect by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4355
+    - fix(observability): show a replay's recorded length beside its session's, and say when it starts late or can't play by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4548
+    - feat(web): add an HTTP API key with allowed hosts and header by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4353
+    - refactor(db): the PR pipeline, action and decision queries leave the facade; callers use the generated stores as Deps roles by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4539
+    - feat(observability): propagate trace context on gateway replies, events, queued commands and daemon streams by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4562
+    Full Changelog: https://github.com/reliant-labs/reliant/compare/v1.57.0...v1.58.0
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/reliant-labs/reliant/releases/tag/v1.58.0
+ReleaseTime: 2026-12-15T16:03:53.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-15T17:15:39.8273035+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: DFFA0747808DCDE48059341AA62F2EE11D5DBF6D6D1D019304B55921C438A52E
+        Subject: CN="Reliant Labs, Inc.", O="Reliant Labs, Inc.", L=Miami, S=Florida, C=US
+        Issuer: CN=Microsoft ID Verified CS AOC CA 03, O=Microsoft Corporation, C=US
+      Baseline:
+        ObservedAt: 2026-12-15T17:15:39.8273035+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: DFFA0747808DCDE48059341AA62F2EE11D5DBF6D6D1D019304B55921C438A52E
+        Subject: CN="Reliant Labs, Inc.", O="Reliant Labs, Inc.", L=Miami, S=Florida, C=US
+        Issuer: CN=Microsoft ID Verified CS AOC CA 03, O=Microsoft Corporation, C=US
+    A687A9AC483B7130D5D4615CD2CA5EFE51A380F21C20EBC95F436D025A4B95B9:
+      Observation:
+        ObservedAt: 2026-12-15T17:15:39.8273035+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: DFFA0747808DCDE48059341AA62F2EE11D5DBF6D6D1D019304B55921C438A52E
+        Subject: CN="Reliant Labs, Inc.", O="Reliant Labs, Inc.", L=Miami, S=Florida, C=US
+        Issuer: CN=Microsoft ID Verified CS AOC CA 03, O=Microsoft Corporation, C=US
+      Baseline:
+        ObservedAt: 2026-12-15T17:15:39.8273035+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: DFFA0747808DCDE48059341AA62F2EE11D5DBF6D6D1D019304B55921C438A52E
+        Subject: CN="Reliant Labs, Inc.", O="Reliant Labs, Inc.", L=Miami, S=Florida, C=US
+        Issuer: CN=Microsoft ID Verified CS AOC CA 03, O=Microsoft Corporation, C=US
+    4DAE7A32D02995296B478E88FFC3530EB30CC9AB06EE1D8CBE55513121FCDBD3:
+      Observation:
+        ObservedAt: 2026-12-15T17:15:59.3764574+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: DFFA0747808DCDE48059341AA62F2EE11D5DBF6D6D1D019304B55921C438A52E
+        Subject: CN="Reliant Labs, Inc.", O="Reliant Labs, Inc.", L=Miami, S=Florida, C=US
+        Issuer: CN=Microsoft ID Verified CS AOC CA 03, O=Microsoft Corporation, C=US
+      Baseline:
+        ObservedAt: 2026-12-15T17:15:59.3764574+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: DFFA0747808DCDE48059341AA62F2EE11D5DBF6D6D1D019304B55921C438A52E
+        Subject: CN="Reliant Labs, Inc.", O="Reliant Labs, Inc.", L=Miami, S=Florida, C=US
+        Issuer: CN=Microsoft ID Verified CS AOC CA 03, O=Microsoft Corporation, C=US
+    511C5C0BE9A08C0243FFC2A3E014FC53B987D3FF8C113A7634465CBE5451D318:
+      Observation:
+        ObservedAt: 2026-12-15T17:15:59.3764574+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: DFFA0747808DCDE48059341AA62F2EE11D5DBF6D6D1D019304B55921C438A52E
+        Subject: CN="Reliant Labs, Inc.", O="Reliant Labs, Inc.", L=Miami, S=Florida, C=US
+        Issuer: CN=Microsoft ID Verified CS AOC CA 03, O=Microsoft Corporation, C=US
+      Baseline:
+        ObservedAt: 2026-12-15T17:15:59.3764574+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: DFFA0747808DCDE48059341AA62F2EE11D5DBF6D6D1D019304B55921C438A52E
+        Subject: CN="Reliant Labs, Inc.", O="Reliant Labs, Inc.", L=Miami, S=Florida, C=US
+        Issuer: CN=Microsoft ID Verified CS AOC CA 03, O=Microsoft Corporation, C=US

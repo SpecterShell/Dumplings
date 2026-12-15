@@ -1,0 +1,30 @@
+StateFormat: 2
+State:
+  Version: 0.37.0
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/ihou/DiffCode/releases/download/v0.37.0/DiffCode-Setup-x64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/ihou/DiffCode/releases/tag/v0.37.0
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      New
+      - Separate themes for light and dark (#98). Settings has a new Themes page with a preview card for each theme, one row for Light Mode and one for Dark Mode: Solarized by day and Dracula by night, say. With the appearance set to follow the system, DiffCode switches between the two by itself; both choices are kept across restarts. Export Current Theme writes the two picked palettes into one theme file. Thanks to @eee-du.
+      - Recent branches in the Git graph, and when each branch last changed (#95). Under All branches, a Recent group lists the 5 local branches checked out last (read from git reflog, so checkouts made in a terminal count too), with their full names, to go back to one quickly. Each branch shows how long ago its newest commit was ("3 days ago"), the exact time on hover; in a very narrow list only on hover. Thanks to @lorenwan.
+      - Emoji shortcodes in commit messages show as emoji (#93). :bug: shows as 🐛 and :sparkles: as ✨ in the commit history, the Git graph, the details and the hover cards, from GitHub's list of 1,913 shortcodes, offline. Unknown codes stay as they are; Copy Commit Message and every Git action keep the original text. Thanks to @gevikhn.
+      Fixed
+      - Opening a repository on a Windows computer over SSH no longer runs that computer's ~/.bashrc for every connection (#97). DiffCode asked the login shell there for its PATH, and with it ran the startup files: a program they start, such as Angular's command completion, started again on each connection and held about 100 MB there. A Windows computer's Git Bash now keeps the PATH it starts with, which is Windows' own; Unix computers still get their login shell's PATH, so git hooks find node and the like as before. Thanks to @orzyyyy.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      新功能
+      - 浅色和深色可以分别选主题（#98）。设置里新增「主题」页，浅色模式、深色模式各一排预览卡片，比如白天用 Solarized、晚上用 Dracula；外观设为跟随系统时自动切换，两项选择重启后都保留。「导出当前主题」把选中的两组色板合成一个主题文件。感谢 @eee-du。
+      - Git 树里有「最近分支」，每个分支显示更新时间（#95）。「全部分支」下面新增「最近分支」一组，列出最近检出过的 5 个本地分支（从 git reflog 读出，在终端里检出的也算），显示完整分支名，方便切回去。每个分支行尾显示最新提交距今多久（如「3 天前」），悬停看精确时间；列表拖得很窄时只在悬停里显示。感谢 @lorenwan。
+      - 提交信息里的表情短码显示成表情（#93）。:bug: 显示为 🐛、:sparkles: 显示为 ✨，提交历史、Git 树、详情和悬停卡片里都一样，用的是 GitHub 的 1913 个短码，离线可用。不认识的短码保持原样；「复制提交信息」和各种 Git 操作仍用原文。感谢 @gevikhn。
+      修复
+      - 通过 SSH 打开 Windows 电脑上的仓库时，不再每次连接都运行那边的 ~/.bashrc（#97）。DiffCode 以前向那边的登录 shell 要 PATH，会顺带运行启动脚本；里面启动的程序（比如 Angular 的命令补全）每次连接都会重新启动，在那台电脑上占用约 100 MB。现在 Windows 的 Git Bash 直接用它启动时的 PATH（也就是 Windows 自己的）；Unix 电脑照旧取登录 shell 的 PATH，git 钩子照样找得到 node 等程序。感谢 @orzyyyy。
+  ReleaseTime: 2026-12-15T16:13:55.0000000Z

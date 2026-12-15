@@ -1,0 +1,72 @@
+Version: 9.2.7
+Installer:
+- Architecture: x64
+  InstallerType: zip
+  InstallerUrl: https://github.com/xtekky/gpt4free/releases/download/v9.2.7/g4f-rs-v9.2.7-x86_64-pc-windows-gnu.zip
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    ✨ Highlights
+    📱 Android: one APK for every phone, now including 32-bit
+    - The app now also runs on 32-bit ARM phones (armeabi-v7a), such as Android Go devices. The APK now targets arm64-v8a, armeabi-v7a and x86_64.
+    - The app's embedded Python moves to 3.11, the newest version Chaquopy ships for 32-bit ARM. The container stays 64-bit-only, so 32-bit phones run the app, its g4f server and the chat without it.
+    - Native cake baking: WebViews without WebGPU now bake proof-of-work cakes through the app's own GPU (GLES) or CPU hasher.
+    - Updates happen inside the app: gpt4free updates together with the app.
+    ⚡ Backend API over one WebSocket
+    - /backend-api/v2/ws carries backend API requests, including streamed /conversation replies, over a single socket. Login and the demo secret are checked once, at the start, instead of on every request.
+    - If the socket fails, the chat falls back to plain HTTP requests. Credits and rate limits apply per request either way.
+    🧑‍💻 OpenCode with the g4f MCP tools
+    - g4f harness opencode --tools g4f|sandbox|native replaces OpenCode's built-in file, search and web tools with the g4f MCP server's tools.
+    - Inside a sandbox the g4f shell tool is included too, locally or remotely through {server}/mcp. sandbox-cli sets this up for you (G4F_OPENCODE_TOOLS).
+    💬 Chat (g4f.dev)
+    - Auto-model fallback: when the default provider fails on the auto model, the chat retries on the backend server's auto routing, then the free Kilo Gateway model, then Chrome's built-in AI. Your provider selection stays as it was.
+    - Tool requests on g4f.space go to Gemini first.
+    - Coding mode turns on the default MCP server's tools. They're no longer sent outside coding mode.
+    - CORS and network errors now show up in the chat, naming the server that couldn't be reached.
+    🔌 Providers
+    - New: LlamaCpp for a local llama.cpp server.
+    - New: OpenCode providers. LLM7 and OpenCode moved to the extra providers.
+    - GitHub Copilot: each model is called on the API path it supports.
+    - Login fixes: Kilo OAuth, Ollama, Grok and Copilot.
+    - Gemini: stops at redirects and retries with rotated cookies (#3607).
+    - ClaudePlan: client tools.
+    🛠️ Improvements and fixes
+    - The GUI creates its RSA keys only in demo mode. Other servers start faster, and /backend-api/v2/public-key answers 404 there.
+    - Retry-After is honored and requests can be stored.
+    - The MCP origin is taken from host and proxy headers.
+    - Android's g4f.local is served over TLS.
+    - Idle g4f Chrome instances close, and logins use a visible browser (#3604).
+    - g4f-go: sandbox-cli runs locally, unknown commands are handled, and claude was renamed.
+    - Stop sequences split across streamed chunks now stop correctly (#3609, thanks @overwrite249-art).
+    - Client streams close cleanly, and media and tool metadata are kept (#3610, thanks @overwrite249-art).
+    - Provider submodule names win over the case-insensitive provider lookup (#3611).
+    - On Python 3.10, sync generators are no longer treated as coroutines (#3612).
+    - Caches live in the cache directory.
+    - Packaging uses pyproject.toml only: setup.py is gone.
+    Full Changelog: https://github.com/xtekky/gpt4free/compare/v9.2.6...v9.2.7
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/xtekky/gpt4free/releases/tag/v9.2.7
+ReleaseTime: 2026-12-15T16:35:07.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    ED1E23FB0B8871B8FE90D32AA21D527834A8D9B046F244D0DA609CB98A8A22C7:
+      Observation:
+        ObservedAt: 2026-12-12T13:14:26.7436369+00:00
+        Presence: Unknown
+        VerificationStatus: UnknownError
+        SignatureType: None
+      Baseline: 
+    F5AA7573107254238EA6D03881669F986C0E662DA635773A1D7E63DC00910083:
+      Observation:
+        ObservedAt: 2026-12-15T17:24:58.2766914+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-15T17:24:58.2766914+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

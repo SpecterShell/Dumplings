@@ -1,0 +1,94 @@
+Version: 0.1.76
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.1.76/Kettu-0.1.76-x64-setup.exe
+- Architecture: arm64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.1.76/Kettu-0.1.76-arm64-setup.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Desktop, Web, and Daemon stability release addressing 69 issues across Remote Desktop and multi-relay networking, agent harnesses, sessions and Bots, Config Sync, workflows and routines, Git worktrees, plugins/skills, artifacts, and desktop window/file reliability.
+    What changed
+    Improved
+    - Appearance Preserve original session and workflow-task activity timestamps when archiving items so "Running & recently active" project sorting in the sidebar does not shift (#6076).
+    Fixed
+    - Remote Prevent Remote Desktop from stranding held Ctrl, Win/Meta, or Alt modifier keys on controlled Windows hosts when shortcut capture is off or on focus/session transitions, paired with Remote Desktop plugin v1.1.1 for Windows modifier tracking, rotated display capture orientation, and HDR tone mapping (#6069, #6026, #6025, #6072).
+    - Remote Skip penalized domestic relay nodes during the domestic-first region pass so clean cross-country nodes can take priority ahead of heavily loaded domestic nodes (#6112).
+    - Remote Reject truncated Data Lane file downloads, release logical streams cleanly after downloads, propagate cancel signals across transfer setup, and ignore late handshakes on a stopped HostLink (#5961, #5984, #5986, #5987).
+    - Remote Keep approved Managed SSH ssh_exec commands alive across turn boundaries up to their requested timeout instead of cancelling mid-run while remote processes continue (#6070).
+    - Agents Detect Node.js and npm toolchains managed by n and global npm prefixes during POSIX harness discovery, and apply Default Agent changes to new session drafts immediately without restarting (#6038, #6049).
+    - Agents Flush buffered OpenCode SSE output on abrupt process exit and reconcile persisted assistant replies on resume (#6071).
+    - Agents Route Claude subagent AskUserQuestion answers to the child session, register background work reliably on streamed tool previews, and let late failure or stop reports correct inferred task completion (#5988, #5989, #5990).
+    - Agents Fix Pi forking from the selected branch leaf, preserving steered image attachments on cancel, dispatching steered local slash commands, and allowing Codex custom-provider threads to rewind without official login (#5980, #5981, #5982, #5983).
+    - Sessions & Bots Fence stale cached summaries from completing new remote follow-ups, serialize concurrent agent handoffs against active turns, and keep held prompts retryable when session revival fails during Undo (#5985, #5969, #6018).
+    - Sessions & Bots Preserve compatible model and effort when switching a Bot between accounts on the same harness, retain external reply routes when draining queued messages, and include quoted message text in steered Bot messages (#5890, #5965, #5968).
+    - Settings Serialize OAuth refresh-token exchange across concurrent callers and local processes so clients are not signed out by duplicate token refreshes (#6041).
+    - Settings Harden Config Sync by isolating self-hosted relay cursors per normalized URL, deferring unmapped project memories on initial sync instead of deleting cloud copies, disambiguating projects sharing a folder name, keeping pending uploads across failed retries, propagating cleared scripts and groups, and ignoring peer notifications while sync is disabled (#5959, #5964, #5970, #5971, #5972, #5973).
+    - Updates Prevent wait-until-idle update checks from treating host busy-query timeouts as idle and restarting prematurely (#5951).
+    - Workflows & Routines Merge pending branches before completing a human join, retain plugin workflow tasks on reload, relocate completed file deliverables out of removed branch worktrees, and prevent background cleanup from recreating deleted tasks (#6012, #6013, #6014, #6015).
+    - Workflows & Routines Bind one-off routine auto-disable to the spawning schedule generation, abort starting routines before sending the first prompt, and validate remote civil-time schedules in their explicit IANA time zone (#5977, #5978, #5979).
+    - Git & Worktrees Restore shared project-root files on multi-repo worktree recreation, count container-level extra files in deletion risk checks, re-verify nested Git repositories before writing, and resolve stashes by immutable commit OID (#6008, #6009, #6010, #6011).
+    - Plugins, MCP & Skills Lock Claude Code config before MCP sync reads, preserve GitHub skill refs and subfolders while checking HEAD, retain local skill import aliases and concurrent edits across switch confirmations, close plugin WebSockets on host disconnect, cancel pending activations on disable or update, and preserve item settings during failed rollbacks (#5957, #5999, #6000, #6001, #6002, #6003, #6004, #6005, #6006).
+    - Artifacts, Files & Storage Isolate saved document images per document, keep artifact version sync monotonic, catch up when enabling Markdown or Office sync, recheck external Office files after conversion, and flush pending canvas edits before soft deletion (#5952, #5953, #5954, #5955, #5956).
+    - Artifacts, Files & Storage Guard JsonFile failure retries with monotonic save generations, preserve UTF-8 BOM on host file browser saves, normalize Windows /C:/... tool diff paths for Open and Explorer actions, restore main window placement on the saved monitor across macOS multi-monitor restarts, and guard renderer file/diff reads, autosave-on-close, attachment restores, and evicted thread replicas against async races (#5950, #5958, #5991, #5992, #5993, #5994, #6016, #6031, #6050).
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    本次桌面端、Web 与 Daemon 稳定性版本集中修复了 69 个问题，涵盖远程桌面与多中继网络、智能体驱动、会话与 Bot、配置同步、工作流与定时任务、Git 工作树、插件/技能、制品及桌面窗口与文件读写可靠性。
+    改进
+    - 外观 归档会话或工作流任务时保留原始活跃时间戳，侧边栏「运行中与最近活跃」项目排序不再因归档发生跳动（#6076）。
+    修复
+    - 远程 修复关闭快捷键捕获或窗口失焦、会话切换时远程桌面导致被控 Windows 主机 Ctrl / Win / Alt 修饰键卡死的问题，并配合远程桌面插件 v1.1.1 一并修复 Windows 修饰键追踪、旋转显示器采集方向与 HDR 色调映射（#6069、#6026、#6025、#6072）。
+    - 远程 区域择优的国内优先阶段跳过已受负载惩罚的国内节点，让健康跨区节点优先于高负载小容量国内节点承担主通道（#6112）。
+    - 远程 拒绝不完整的 Data Lane 文件下载，下载结束后正确释放逻辑流，贯通连接建立阶段的取消信号，并阻止已停止的 HostLink 接受晚到握手（#5961、#5984、#5986、#5987）。
+    - 远程 获批执行的托管 SSH ssh_exec 命令在轮次结束后继续保持至设定超时，不再中途误报取消而放任远端进程继续运行（#6070）。
+    - 智能体 在 POSIX 环境下识别 n 管理的 Node.js/npm 及全局 npm 目录以发现可执行 Harness，并在修改「默认智能体」后立即生效于新建会话草稿而无需重启（#6038、#6049）。
+    - 智能体 在 OpenCode 进程中途异常退出时刷新尾部缓冲 SSE 输出，并在继续会话时补齐已落盘的助手回复（#6071）。
+    - 智能体 修复 Claude 子智能体 AskUserQuestion 回答误路由到父会话、流式工具预览漏注册后台任务，以及晚到失败/停止事件无法修正推断完成状态的问题（#5988、#5989、#5990）。
+    - 智能体 修复 Pi 从磁盘末尾而非所选分支分叉、取消时丢失引导图片附件、引导中的本地斜杠命令绕过分发，以及 Codex 自定义服务商会话回滚仍要求官方登录的问题（#5980、#5981、#5982、#5983）。
+    - 会话与 Bot 修复旧摘要误完结远程追问、并发切换智能体覆盖运行中轮次或复用错误连接，以及撤销失败时误消耗待重试输入的问题（#5985、#5969、#6018）。
+    - 会话与 Bot 同 Harness 下切换 Bot 账号时保留兼容的模型与思考力度，排空等待队列时保留外部回复路由，并在自动与队列引导中保留引用消息正文（#5890、#5965、#5968）。
+    - 设置 对并发与跨进程 OAuth Refresh Token 刷新加锁串行化，防止重复使用同一刷新令牌导致客户端被自动登出（#6041）。
+    - 设置 加固配置同步：按规范化 URL 隔离自建同步后端游标、首次同步暂缓未映射项目记忆而非反向删云端、消歧同名目录项目、失败重试保留待上传状态、正确传播清空脚本与分组、关闭同步后忽略对端推送（#5959、#5964、#5970、#5971、#5972、#5973）。
+    - 更新 修复自动更新等待空闲检查将宿主机忙碌查询超时误判为空闲而提前重启的问题（#5951）。
+    - 工作流与定时任务 修复人工汇合完成工作流前跳过待合并分支、重载丢失插件工作流任务、完成交付物路径仍指向已清理工作树，以及后台清理在删除后重建任务的问题（#6012、#6013、#6014、#6015）。
+    - 工作流与定时任务 将单次定时任务自动停用绑定到触发时的调度代数，启动中途取消不再发出首条提示，并按显式 IANA 时区校验远程定时任务时间（#5977、#5978、#5979）。
+    - Git 与工作树 重建多仓工作树时恢复项目根共享文件，删除风险评估计入容器级额外文件，写操作前重新校验嵌套仓库避免误写父仓，并以不可变提交 OID 解析 Stash 条目（#6008、#6009、#6010、#6011）。
+    - 插件、MCP 与技能 MCP 同步读取前先获取 Claude 配置锁，保留 GitHub 技能分支/子目录并按 HEAD 检测更新，重载本地技能保留自定义别名且切换确认不覆盖并发编辑，断连时关闭插件 WebSocket，停用或更新时取消待定激活，并保障批量切换与更新回滚不丢失单项配置（#5957、#5999、#6000、#6001、#6002、#6003、#6004、#6005、#6006）。
+    - 制品、文件与存储 按文档隔离保存图片、保持制品版本与同步单调递增、开启同步后自动追平至最新版本、转换外部 Office 文档后重新校验文件时间戳，以及软删除前先刷盘未保存画布（#5952、#5953、#5954、#5955、#5956）。
+    - 制品、文件与存储 为 JsonFile 失败重试加入单调代数防覆盖、主机文件浏览器保存文本保留 UTF-8 BOM、规范化 Windows /C:/... 路径修复打开与在资源管理器中显示、修复 macOS 多屏重启后窗口未恢复到上次所在显示器，以及防护渲染层自动保存关闭、文件/差异读取乱序、取消恢复附件与已淘汰线程副本的异步竞态（#5950、#5958、#5991、#5992、#5993、#5994、#6016、#6031、#6050）。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/KettuAI/Kettu/releases/tag/v0.1.76
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/KettuAI/Kettu/releases/tag/v0.1.76
+ReleaseTime: 2026-12-15T14:31:58.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-15T17:10:08.0159284+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-15T17:10:08.0159284+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    4DAE7A32D02995296B478E88FFC3530EB30CC9AB06EE1D8CBE55513121FCDBD3:
+      Observation:
+        ObservedAt: 2026-12-15T17:10:39.7662195+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-15T17:10:39.7662195+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

@@ -1,0 +1,34 @@
+Version: 0.2.11
+Installer:
+- Architecture: x64
+  InstallerType: wix
+  InstallerUrl: https://github.com/ssesweb/local-mcp/releases/download/v0.2.11/LocalMCP-0.2.11-win-x64.msi
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    - 根治长期常驻运行后台高频磁盘写入与 WAL 暴涨问题（#26）：修复 15 秒会话轮询时全量无差别 UPSERT 与 FTS5 三元组索引重复重建导致的百 GB 级写盘放大，在 ui-db.js、step-details.js、detail-loader.js、snapshot-store.js 与桌面设置/前端存储写入层全面落地内容指纹短路、按需差量更新及流式节流合并
+    - SQLite WAL 容量治理与空闲零写入：设置 8 MiB WAL 自动截断上限并清理过期 step_details，大幅降低长期后台常驻对 SSD 寿命与笔记本续航的负担
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    - Eliminate background high-frequency disk writes and WAL bloat (#26): fixed the 15s session sync loop that unconditionally re-upserted all cached sessions and rebuilt FTS5 trigram indexes; added row/turn/step content-fingerprint short-circuits, diff-only updates, streaming write coalescing, and atomic config/storage dedup across ui-db.js, step-details.js, detail-loader.js, snapshot-store.js, and desktop/web persistence
+    - SQLite WAL size governance and near-zero idle writes: configured an 8 MiB WAL size limit with dirty-only TRUNCATE checkpoints and stale step_details pruning to protect SSD endurance and battery life during long-running sessions
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/ssesweb/local-mcp/releases/tag/v0.2.11
+ReleaseTime: 2026-12-15T17:00:40.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    8F3BAEBD4DAEA2030853E64A8539AA6596D81F0DE128F21D268FE7F0E82F8D0C:
+      Observation:
+        ObservedAt: 2026-12-15T17:23:54.7320807+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-15T17:23:54.7320807+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
