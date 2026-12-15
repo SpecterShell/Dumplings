@@ -25,13 +25,15 @@ if ($TaskUpdate.NeedsMetadata) {
 
     if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
       $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-      $SkipPattern = '^\s*(下载安装|独立\s*web\s*/\s*ssh\s*运行环境|downloads?|standalone\s+web\s*/\s+ssh\s+environments?)\s*$'
+      $SkipPattern = '^\s*(下载安装|下载|downloads?|下载\s*/\s*downloads?|独立\s*web\s*/\s*ssh|standalone\s+web\s*/\s+ssh)'
 
       $ReleaseNotesCNTitleNode = $ReleaseNotesObject.SelectSingleNode('./h2[normalize-space(.)="English"]')
+      $ReleaseNotesCNStartNode = $ReleaseNotesObject.SelectSingleNode('./h2[normalize-space(.)="简体中文"]')
+      if ($ReleaseNotesCNStartNode) { $ReleaseNotesCNStartNode = $ReleaseNotesCNStartNode.NextSibling } else { $ReleaseNotesCNStartNode = $ReleaseNotesObject.ChildNodes[0] }
 
       $Skip = $false
       $SkippedHeadingLevel = 0
-      $ReleaseNotesCNNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+      $ReleaseNotesCNNodes = for ($Node = $ReleaseNotesCNStartNode; $Node; $Node = $Node.NextSibling) {
         if ($ReleaseNotesCNTitleNode -and $Node -eq $ReleaseNotesCNTitleNode) { break }
         if ($Node.Name -match '^h([1-6])$') {
           $HeadingLevel = [int]$Matches[1]

@@ -23,7 +23,7 @@ if ($TaskUpdate.NeedsMetadata) {
       $EnTitleNode = $ReleaseNotesObject.SelectSingleNode('./h2[1]')
       $CnTitleNode = $ReleaseNotesObject.SelectSingleNode('./h2[contains(., "更新内容")]')
       if ($EnTitleNode -and $CnTitleNode) {
-        $ReleaseNotesNodes = for ($Node = $EnTitleNode; $Node -and $Node -ne $CnTitleNode; $Node = $Node.NextSibling) { $Node }
+        $ReleaseNotesNodes = for ($Node = $EnTitleNode; $Node -and $Node -ne $CnTitleNode; $Node = $Node.NextSibling) { if ($Node.Name -match '^h[1-6]$' -and $Node.InnerText -match '^\s*Download\s*$') { break }; $Node }
         # ReleaseNotes (en-US)
         $TaskUpdate.CandidateState.Locale += [ordered]@{
           Locale = 'en-US'
@@ -31,7 +31,7 @@ if ($TaskUpdate.NeedsMetadata) {
           Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
         }
 
-        $ReleaseNotesCNNodes = for ($Node = $CnTitleNode; $Node; $Node = $Node.NextSibling) { $Node }
+        $ReleaseNotesCNNodes = for ($Node = $CnTitleNode; $Node; $Node = $Node.NextSibling) { if ($Node.Name -match '^h[1-6]$' -and $Node.InnerText -match '^\s*下载\s*$') { break }; $Node }
         # ReleaseNotes (zh-CN)
         $TaskUpdate.CandidateState.Locale += [ordered]@{
           Locale = 'zh-CN'

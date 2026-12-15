@@ -37,7 +37,7 @@ if ($TaskUpdate.NeedsMetadata) {
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+        Value  = ($ReleaseNotesNodes | Get-TextContent | Format-Text) -replace '\s*Source commit [0-9a-f]{7,}\.', '' -replace '(?m)^.*SHA256SUMS.*\r?\n?', ''
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"

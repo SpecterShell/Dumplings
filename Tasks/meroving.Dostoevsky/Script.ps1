@@ -29,7 +29,7 @@ if ($Update.NeedsMetadata) {
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+        Value  = ($ReleaseNotesNodes | Get-TextContent | Format-Text) -replace '(?m)^Install on (?:a Mac|Windows|Linux):.*\r?\n?', ''
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Update.CandidateState.Version)"

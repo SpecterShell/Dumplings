@@ -25,12 +25,12 @@ if ($TaskUpdate.NeedsMetadata) {
         [ordered]@{
           Locale   = 'zh-CN'
           Heading  = '简体中文'
-          SkipHead = '^\s*(Windows 安装|其他下载|SDK / CLI 压缩包|文件校验|下载|校验)'
+          SkipHead = '^\s*(Windows 安装|安装与更新|插件|其他下载|SDK / CLI 压缩包|文件校验|下载|校验)'
         }
         [ordered]@{
           Locale   = 'en-US'
           Heading  = 'English'
-          SkipHead = '^\s*(Windows installation|Other downloads|SDK / CLI archives|Verification|Downloads?|Checksums?|Hash(es)?)'
+          SkipHead = '^\s*(Windows installation|Install or update|Plugins|Other downloads|SDK / CLI archives|Verification|Downloads?|Checksums?|Hash(es)?)'
         }
       )
 
