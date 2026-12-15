@@ -1,0 +1,116 @@
+Version: 0.41.10012026120704
+Installer:
+- Architecture: x64
+  InstallerType: zip
+  NestedInstallerType: portable
+  InstallerUrl: https://github.com/gfire-sigs/gvx/releases/download/v0.41.10012026120704/rungvx-v0.41.10012026120704-windows-amd64.zip
+  NestedInstallerFiles:
+  - RelativeFilePath: rungvx-v0.41.10012026120704-windows-amd64/rungvx.exe
+- Architecture: arm64
+  InstallerType: zip
+  NestedInstallerType: portable
+  InstallerUrl: https://github.com/gfire-sigs/gvx/releases/download/v0.41.10012026120704/rungvx-v0.41.10012026120704-windows-arm64.zip
+  NestedInstallerFiles:
+  - RelativeFilePath: rungvx-v0.41.10012026120704-windows-arm64/rungvx.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    This patch release fixes nested systrap crashes and hangs on linux/amd64 when an outer gVisor or rungvx Sentry seals pages in the [usertrap] address window, hardens usertrap mapping failure handling, and improves fatal-signal exit diagnostics. Existing v0.41.x checkpoint archives remain compatible.
+    Systrap and Nested Execution
+    - Host-sealed [usertrap] handling in nested systrap (pkg/sentry/platform/systrap, pkg/sentry/platform/systrap/usertrap) (#537):
+      - Tracks discovered host-sealed pages via a lock-free copy-on-write snapshot (sealedHolesSnapshot) so non-nested hosts and nested unmaps outside sealed spans incur zero mutex or heap overhead.
+      - Routes subprocess.Unmap and subprocessBlockHost.unmapRange through unmapRange/unmapRangeErr (with a lazy EPERM fallback) so lowest-PMA munmap sweeps and MMap rollbacks skip host-sealed pages instead of panicking.
+      - Disables usertrap syscall patching before the first guest switch on amd64 when the host seals pages overlapping [0x60000, 0x70000), running UnpatchSyscalls via Sentry internal mappings so bare-metal checkpoints restored into nested systrap cleanly revert patched .text sites without touching stub MapFile.
+      - Rejects subBlockLayer.mapFile ranges overlapping host-sealed blocks with EPERM before mutating block state or allocating composite pages.
+      - Makes loadUsertrap fail closed with PlatformEffectPopulate and RequirePlatformEffect: true, disabling patching on failure to prevent retry spam and guest code corruption.
+    - Diagnostics and regression tests (pkg/gvx, internal/testelf, e2e/) (#537):
+      - Logs fatal PID 1 signal exits in collectKernelExitStatus (Warningf for crash signals, Infof for normal termination signals).
+      - Adds unit tests for sealed-hole snapshots, concurrent nested disable, sub-block overlap rejection, fail-closed loadUsertrap, and restored table unpatching, plus a deterministic nested patchable-syscall and low-munmap E2E test (TestE2ENestedRungvxPatchableSyscall).
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/gfire-sigs/gvx/releases/tag/v0.41.10012026120704
+ReleaseTime: 2026-12-15T02:30:51.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    ED1E23FB0B8871B8FE90D32AA21D527834A8D9B046F244D0DA609CB98A8A22C7:
+      Observation:
+        ObservedAt: 2026-12-12T09:14:04.8827766+00:00
+        Presence: Unknown
+        VerificationStatus: UnknownError
+        SignatureType: None
+      Baseline: 
+    0A30FF1559AD2394FC99767B5655373F4FA561CC50B136A83EFB500AA6471ED9:
+      Observation:
+        ObservedAt: 2026-12-12T09:14:04.9694471+00:00
+        Presence: Unknown
+        VerificationStatus: UnknownError
+        SignatureType: None
+      Baseline: 
+    615AFA60BCB6E34A6DD9B859D2BEF0D0F10D86192400AA619EFC6BDBACF76D07:
+      Observation:
+        ObservedAt: 2026-12-13T06:13:42.5744663+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-13T06:13:42.5744663+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    08AB76FBDD4797F5E8A526D173E14C7198B53EBFCAC567685655C9B814FBAEE5:
+      Observation:
+        ObservedAt: 2026-12-13T06:13:43.0902151+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-13T06:13:43.0902151+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    472BA0A93377B852D3016B96925C939B13B4C0197653A26C025BA30BEF575C92:
+      Observation:
+        ObservedAt: 2026-12-14T15:14:31.1048213+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T15:14:31.1048213+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    98A1BDFE6DC3B92D87F68EED2184C5D77380425BFCB3A7467D5DE8975231F2E5:
+      Observation:
+        ObservedAt: 2026-12-14T15:14:31.5244291+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T15:14:31.5244291+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    F1A3E14E3FE5B3ECAB679DBBC54C2F8C9E687038095F9A2D0F5620BC6ED4C646:
+      Observation:
+        ObservedAt: 2026-12-15T03:15:54.7052777+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-15T03:15:54.7052777+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    A5676942B7BCA8BAA38A7C8E8DB514B409663B90D8B6E613C1DB06F5D88CB1BA:
+      Observation:
+        ObservedAt: 2026-12-15T03:15:55.1859780+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-15T03:15:55.1859780+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

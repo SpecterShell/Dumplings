@@ -1,0 +1,196 @@
+Version: 5.2.2
+Installer:
+- Architecture: x86
+  InstallerType: nullsoft
+  InstallerUrl: https://packages.fluentbit.io/windows/fluent-bit-5.2.2-win32.exe
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://packages.fluentbit.io/windows/fluent-bit-5.2.2-win64.exe
+- Architecture: arm64
+  InstallerType: nullsoft
+  InstallerUrl: https://packages.fluentbit.io/windows/fluent-bit-5.2.2-winarm64.exe
+- Architecture: x86
+  InstallerType: zip
+  NestedInstallerType: portable
+  NestedInstallerFiles:
+  - RelativeFilePath: fluent-bit-5.2.2-win32\bin\fluent-bit.exe
+  InstallerUrl: https://packages.fluentbit.io/windows/fluent-bit-5.2.2-win32.zip
+- Architecture: x64
+  InstallerType: zip
+  NestedInstallerType: portable
+  NestedInstallerFiles:
+  - RelativeFilePath: fluent-bit-5.2.2-win64\bin\fluent-bit.exe
+  InstallerUrl: https://packages.fluentbit.io/windows/fluent-bit-5.2.2-win64.zip
+- Architecture: arm64
+  InstallerType: zip
+  NestedInstallerType: portable
+  NestedInstallerFiles:
+  - RelativeFilePath: fluent-bit-5.2.2-winarm64\bin\fluent-bit.exe
+  InstallerUrl: https://packages.fluentbit.io/windows/fluent-bit-5.2.2-winarm64.zip
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    https://fluentbit.io/announcements/v5.2.2/
+    What's Changed
+    - release: update to 5.2.2 by @github-actions[bot] in https://github.com/fluent/fluent-bit/pull/12844
+    - workflows: prepare 5.2 for maintenance releases by @edsiper in https://github.com/fluent/fluent-bit/pull/12855
+    - 5.2: backport OTLP, Go output reload, and presigned S3 fixes by @edsiper in https://github.com/fluent/fluent-bit/pull/12905
+    - [backport 5.2] out_file: create parent directories with a loop by @edsiper in https://github.com/fluent/fluent-bit/pull/12913
+    - [5.2] out_es: out_opensearch: validate formatted index names by @edsiper in https://github.com/fluent/fluent-bit/pull/12914
+    - http_server: in_http: in_splunk: validate HTTP/2 response offsets and send one validation response [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/12916
+    - out_kinesis_firehose: account time_key in buffer space check [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/12941
+    - tests: runtime: define S_ISDIR for MSVC in out_file by @edsiper in https://github.com/fluent/fluent-bit/pull/12943
+    - lib: c-ares: upgrade to v1.34.9 by @edsiper in https://github.com/fluent/fluent-bit/pull/12944
+    - lib: nghttp2: upgrade to v1.71.0 by @edsiper in https://github.com/fluent/fluent-bit/pull/12945
+    - config_format: bound include patterns before expanding them [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/12959
+    - config_format: reject a YAML plugins section that is not a list [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/12960
+    - config_format: release YAML env list entries on every path [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/12962
+    - input: reject changing 'threaded' after initialization [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/12956
+    - output: handle unknown flush results and pack task events as unsigned [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/12963
+    - tests: internal: fuzzers: accept msgpack-c allocation refusal [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/12957
+    - in_lib: handle JSON pack and parser state setup failures [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/12951
+    - input: release the instance data channel on destroy [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/12976
+    - in_stdin: in_serial: handle generic JSON pack failures on collect [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/12966
+    - opentelemetry: release data point labels when the layout check fails [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/12980
+    - lib: jsmn: start the closing bracket walk at the open container [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/12978
+    - in_lib: discard the buffered data when it is not valid JSON [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/12974
+    - in_serial: discard buffered data on invalid JSON [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/12972
+    - in_http: in_splunk: in_tcp: in_udp: check the JSON pack state initialization [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/12982
+    - plugin: leave config format context ownership to the caller [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/12967
+    - plugin: use the Path value for classic plugins sections [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/12971
+    - in_http: answer health requests carrying a body before decoding [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13028
+    - out_syslog: bound the length of formatted float values [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13007
+    - in_forward: release shared key salt on invalid PING digest type [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13026
+    - out_forward: close connection after failed handshake or flush [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13021
+    - out_plot: derive the default file name from the tag [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/12992
+    - in_exec: check the line length before removing the line break [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13016
+    - aws: msk_iam: use a TLS context for the credential provider [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13009
+    - aws: build managed chain config keys from the prefix length [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/12999
+    - aws: release the managed chain base provider once on error [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13001
+    - out_calyptia: clear the agent references of an incomplete session [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13002
+    - upstream_node: release the node arguments on every failure path [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13005
+    - out_udp: log the socket creation error before releasing the context [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13003
+    - out_oracle_log_analytics: keep the proxy host name until destroy [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13004
+    - config_format: retain YAML list ownership until insertion [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13025
+    - out_file: check the key type when resolving template placeholders [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13000
+    - out_s3: grow the log_key buffer as values are appended [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13012
+    - out_chronicle: size the log_key buffer from the rendered value [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13013
+    - pack: grow the JSON tokens array geometrically up to a limit [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13023
+    - downstream: bound event callbacks per coroutine resume [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13027
+    - http_server: end the HTTP/1 request body at Content-Length [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13030
+    - filter: drop the context of an instance that failed to initialize [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13040
+    - filter_multiline: bound the buffering of partial messages [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13017
+    - tls: enforce net.io_timeout on synchronous writes [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13036
+    - lib: onigmo: Import fluent/onigmo change [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13038
+    - tests: internal: upstream_tls: wait for the peer before closing [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13048
+    - lib: upgrade cmetrics to v2.3.2, ctraces to v0.8.1 and monkey to v1.8.11 [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13043
+    - input: output: report properties that are set with an empty value [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13053
+    - in_forward: require the exact shared_key digest length in PING [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13052
+    - lib: onigmo: Import fluent/onigmo change [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13055
+    - in_http: leave OAuth option strings owned by the config map [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13056
+    - config_format: propagate YAML variant key allocation failure [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13057
+    - [5.2] downstream: release busy connections at terminal teardown by @edsiper in https://github.com/fluent/fluent-bit/pull/13058
+    - in_splunk: in_elasticsearch: in_prometheus_remote_write: check request headers before decoding bodies [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13065
+    - tests: cover the downstream event callback budget [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13067
+    - lib: cmetrics: upgrade to v2.3.3 [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13061
+    - http_client: keep chunk decoder position when consuming payload [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13073
+    - in_kubernetes_events: fix watch stalls on HTTP chunk boundaries [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13074
+    - in_forward: check PING type length before comparing it [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13075
+    - downstream: bound stream connections and recycle idle slots [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13076
+    - oauth2_jwt: require an explicit audience policy for JWT validation [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13077
+    - pack: format JSON floats in their shortest form [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13084
+    - pack: keep the float marker on large integers without yyjson [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13087
+    - tests: runtime: in_kubernetes_events: initialize Winsock for the watch mock [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13081
+    - pack: find the shortest subnormal and size text on its final form [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13089
+    - in_kubernetes_events: fix event loss at the end of a watch and leaks [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13091
+    - upstream_ha: store node property names without a fixed size [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13097
+    - oauth2_jwt: input: refuse oauth2 settings that do not enable validation [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13098
+    - input: in_http: in_elasticsearch: in_splunk: add per-request parser limits [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13100
+    - http_server: derive the input decoded body limit from buffer_max_size [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13099
+    - downstream: apply the connection limit when a connection is requested [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13110
+    - oauth2: env: in_winevtlog: hardening fixes [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13111
+    - http_server: reject line breaks in the HTTP/1 method [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13117
+    - lib: cmetrics: upgrade to v2.4.0 [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13109
+    - processor_opentelemetry_envelope: processor_sampling: processor_fts: fix resource ownership and initialization failure handling [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13125
+    - in_tail: in_elasticsearch: out_opentelemetry: fix startup cleanup and clarify buffer ownership [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13126
+    - processor_fts: detect duplicate metric series in any point order [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13128
+    - processor_fts: refresh the schema model source fingerprints [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13129
+    - core: out_es: out_loki: processor_labels: processor_content_modifier: Plug resource custody breakages [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13130
+    - config_map: fix empty check in raw lookup of multi-value maps [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13131
+    - wasm: plug wasi_dir_list leak on runtime init failure [Backport to 5.2] by @edsiper in https://github.com/fluent/fluent-bit/pull/13132
+    - ci: restore Dockle scanning in the 5.2 release workflow by @edsiper in https://github.com/fluent/fluent-bit/pull/13135
+    Full Changelog: https://github.com/fluent/fluent-bit/compare/v5.2.1...v5.2.2
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/fluent/fluent-bit/releases/tag/v5.2.2
+ReleaseTime: 2026-12-15T02:38:27.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    DEF1A72167DB47D17CDE7DF093DA4128FCCD31A67147A524B2FECC81D0127020:
+      Observation:
+        ObservedAt: 2026-12-15T03:05:24.9788573+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-15T03:05:24.9788573+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    A687A9AC483B7130D5D4615CD2CA5EFE51A380F21C20EBC95F436D025A4B95B9:
+      Observation:
+        ObservedAt: 2026-12-15T03:05:26.9577416+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-15T03:05:26.9577416+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    511C5C0BE9A08C0243FFC2A3E014FC53B987D3FF8C113A7634465CBE5451D318:
+      Observation:
+        ObservedAt: 2026-12-15T03:05:28.7746214+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-15T03:05:28.7746214+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    9918AC29B49BA78C385E25E5BA7B2570A7CF1BEDA28275E308B516DE4DA8F782:
+      Observation:
+        ObservedAt: 2026-12-15T03:05:32.4788426+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-15T03:05:32.4788426+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    21DE27FD4C106127B4771C14E218B7DAE3BC90037BD7BF5EC1CF833E0B1E13CA:
+      Observation:
+        ObservedAt: 2026-12-15T03:05:35.9811841+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-15T03:05:35.9811841+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    3DB40306FB744FE1BC845342F30AA7B6DE5F13A56AA20651E57A3FD985B15EFB:
+      Observation:
+        ObservedAt: 2026-12-15T03:05:38.8745556+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-15T03:05:38.8745556+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
