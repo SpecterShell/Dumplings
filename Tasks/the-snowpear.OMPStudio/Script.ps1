@@ -68,7 +68,7 @@ if ($TaskUpdate.NeedsMetadata) {
             if (-not $Skip) { $Node }
             continue
           }
-          if ($Skip -or $Node.Name -eq 'table') { continue }
+          if ($Skip -or $Node.Name -eq 'table' -or $Node.InnerText -match '完整变更\s*/\s*Full diff') { continue }
           $Node
         }
         # ReleaseNotes (en-US)
