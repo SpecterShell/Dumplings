@@ -1,0 +1,136 @@
+Version: 0.48.0
+Installer:
+- Architecture: x64
+  InstallerType: inno
+  InstallerUrl: https://github.com/BytePioneer-AI/codex-host/releases/download/v0.48.0/codexhost-0.48.0-windows-x64.exe
+- Architecture: arm64
+  InstallerType: inno
+  InstallerUrl: https://github.com/BytePioneer-AI/codex-host/releases/download/v0.48.0/codexhost-0.48.0-windows-arm64.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    本次更新带来群聊按成员插话、置顶 Thread 拖拽排序、会话交接给角色与用量统计性能重构，并改进了 Antigravity、Codex Desktop、Windows 和 macOS 的多端体验与稳定性。
+    💬 群聊插话与成员树升级
+    群聊排队消息支持按成员一键插话发送，输入 @!成员 可直接插队；侧栏群聊可展开查看成员委派树，轮次结束后不再残留未送达的插话回显。
+    — @starsalwaysineyes · @BytePioneer-AI · @laylee533
+    📌 置顶排序、角色交接与按 Host 定制
+    置顶 Thread 在 Web 和 Codex Desktop 间支持拖拽调整顺序并持久同步；可将当前会话直接交接给已配置的角色，每个 Host 也能独立保存各自的 Harness 顺序与布局。
+    — @caipeide · @ykakade · @BytePioneer-AI
+    📊 用量统计提速与 Codex 账号额度完善
+    用量统计支持多 Host 渐进加载，数据读取与图表、表格渲染明显更流畅；Codex 账号面板新增积分余额与 Free 月度额度展示，并支持只读刷新非当前账号的额度状态。
+    — @BytePioneer-AI
+    🤖 Antigravity Swarm 与多 Harness 兼容
+    Antigravity 原生 Swarm 成员会映射为子会话并在运行中保持活跃状态；同时修复了 Cursor CLI Windows 重启掉登录态与工作区信任、WorkBuddy CN 新路径模型加载及 ZCode 新版凭据读取问题。
+    — @Star-Ring · @iruriQ · @Maxx444 · @devvv33 · @MosCloud
+    🧩 侧栏容错与 Codex Desktop / Web 细节优化
+    侧栏工作区出现异常时可就地重试、重载或复制诊断信息，不再导致整页白屏；兼容新版 Codex Desktop 侧栏未读状态，为原生 Codex 文件引用补齐右键菜单，并修复 Windows 目录联接图片预览与多余的 Relay 切换横幅。
+    — @iruriQ · @YanYunCY · @paiwoo · @BytePioneer-AI
+    🛡 桌面自动更新与运行稳定性加固
+    macOS 自动更新与停止恢复流程更稳妥，Windows Owl 商店版更新可保留包身份，macOS 桌面壳菜单响应更准确；同时改进了空闲会话释放恢复、日志脱敏诊断和技能库异常文件容错。
+    — @BytePioneer-AI · @mouzhi · @bwndlct · @751836594
+    📋 完整更新清单
+    展开查看全部新功能（8 项）与修复（15 项）
+    🚀 新功能
+    - 群聊：排队消息支持按成员插话发送，输入 @!成员 可立即插队 (#2320)
+    - 群聊：侧栏群聊支持展开查看成员委派树 (#2297)
+    - 侧栏：Web 与 Codex Desktop 均支持拖拽调整置顶 Thread 顺序 (#2289)
+    - 会话交接：支持将当前会话直接交接给已配置的角色 (#2015)
+    - Harness 布局：每个 Host 可独立保存各自的 Harness 顺序与布局 (#2013)
+    - Codex 账号：展示积分余额与 Free 月度额度，并支持只读刷新非当前账号的额度 (#2330)
+    - Antigravity：原生 Swarm 成员自动显示为子会话 (#2327)
+    - 用量统计：多 Host 渐进加载，数据读取与图表、表格渲染性能大幅提升 (#2328, #2329)
+    🐛 修复
+    - 侧栏：工作区渲染异常时显示重试、重载和复制诊断卡片，不再导致整页白屏 (#2343)
+    - Antigravity：运行中的子会话不再被提前归类为已结束 (#2342)
+    - Web：局域网或自定义域名访问时不再误弹旧版 Relay 切换横幅 (#2340)
+    - Cursor CLI：Windows 端重启后不再丢失已选登录态，启动时自动信任工作区 (#2337, #2310)
+    - WorkBuddy：修复国内版登录目录迁移后无法加载模型列表的问题 (#2334)
+    - ZCode：修复新版凭据存储下的登录状态读取问题 (#2322)
+    - Codex Desktop：兼容 26.1212 新版侧栏未读状态，并为原生文件引用补齐右键菜单 (#2326, #2319)
+    - Windows：修复通过目录联接打开项目时原生 Codex 图片无法预览的问题 (#2312)
+    - Windows：Owl 桌面版自动更新时保留商店包身份 (#2333)
+    - macOS：加固自动更新与停止恢复流程，修复桌面壳菜单在多窗口下的响应目标 (#2332, #2314)
+    - 群聊：被插话轮次结束后，不再残留未送达的插话回显 (#2324)
+    - Web：多个 Host 连接与历史加载异常提示合并为单条横幅，不再堆叠刷屏 (#2325)
+    - 会话交接：过长外部会话标题自动截断，并明确提示保存失败 (#2315)
+    - 技能库：遇到格式异常的技能说明文件时不再中断整个技能列表读取 (#2336)
+    - 稳定性：改进空闲会话释放异常后的恢复能力并完善日志脱敏诊断 (#1953)
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    This release brings per-member queue steering in group chats, drag-to-reorder pinned Threads, session handoff to Roles, and a major Usage Statistics performance upgrade, with improvements across Antigravity, Codex Desktop, Windows, and macOS.
+    💬 Better group steering and member trees
+    Steer queued messages directly to a specific member or use @!member mentions; expand groups in the sidebar to view member delegation trees, and orphaned steering echoes now clear once the turn ends.
+    — @starsalwaysineyes · @BytePioneer-AI · @laylee533
+    📌 Pinned order, Role handoff, and per-Host layout
+    Drag to reorder pinned Threads across Web and Codex Desktop; hand off a session directly to a configured Role, and keep each Host's Harness order and layout independent.
+    — @caipeide · @ykakade · @BytePioneer-AI
+    📊 Faster Usage Statistics and fuller Codex quotas
+    Usage Statistics now loads progressively across multiple Hosts with noticeably faster reads, charts, and tables; the Codex accounts panel displays credit balances, Free monthly quotas, and supports read-only quota refresh for inactive accounts.
+    — @BytePioneer-AI
+    🤖 Antigravity Swarm and Harness compatibility
+    Antigravity native Swarm workers appear as subagents and stay active while running; this release also fixes Windows Cursor CLI login persistence and workspace trust, WorkBuddy CN model loading after auth migration, and ZCode credential loading.
+    — @Star-Ring · @iruriQ · @Maxx444 · @devvv33 · @MosCloud
+    🧩 Sidebar crash recovery and Desktop / Web polish
+    Recover the sidebar workspaces panel in place with retry, reload, and copy-diagnostics actions instead of a blank screen; adds Codex Desktop 26.1212 sidebar unread compatibility, file citation context menus, Windows junction image previews, and fixes false Relay upgrade banners.
+    — @iruriQ · @YanYunCY · @paiwoo · @BytePioneer-AI
+    🛡 Auto-update and runtime reliability
+    Hardens macOS auto-update and stop recovery, preserves Windows Store identity for Owl desktop updates, and fixes macOS desktop menu targeting; also improves idle-release failure recovery, redacted diagnostics, and resilience to malformed skill files.
+    — @BytePioneer-AI · @mouzhi · @bwndlct · @751836594
+    📋 Full Changelog
+    Show all features (8) and fixes (15)
+    🚀 Features
+    - Groups: steer queued messages per member and trigger immediate steer with @!member mentions (#2320)
+    - Groups: expand group chats in the sidebar to view member delegation trees (#2297)
+    - Sidebar: drag to reorder pinned Threads across Web and Codex Desktop (#2289)
+    - Session handoff: hand off a session directly to a configured Role (#2015)
+    - Harness layout: persist Harness order and layout independently per Host (#2013)
+    - Codex accounts: display credit balance, Free monthly quota, and read-only quota refresh for inactive accounts (#2330)
+    - Antigravity: display native Swarm workers as subagents (#2327)
+    - Usage Statistics: progressive multi-Host loading with faster reads, charts, and tables (#2328, #2329)
+    🐛 Fixes
+    - Sidebar: recover workspaces panel crashes with retry, reload, and copy-diagnostics actions instead of a blank screen (#2343)
+    - Antigravity: running subagents stay active instead of being marked ended early (#2342)
+    - Web: stop showing the legacy Relay upgrade banner on LAN or custom hosts (#2340)
+    - Cursor CLI: keep the selected Windows login connected after restart and trust workspaces on start (#2337, #2310)
+    - WorkBuddy: load CN model lists after the migrated auth path (#2334)
+    - ZCode: read credentials stored in the newer format with legacy fallback (#2322)
+    - Codex Desktop: support 26.1212 sidebar unread state and show the file context menu on native file citations (#2326, #2319)
+    - Windows: preview native Codex images inside directory-junction projects (#2312)
+    - Windows: preserve Store package identity during Owl desktop updates (#2333)
+    - macOS: harden auto-update and stop recovery, and target the active window in desktop menu actions (#2332, #2314)
+    - Groups: clear unadmitted steering echoes when the steered turn finishes (#2324)
+    - Web: collapse stacked Host connection and history error alerts into a single banner (#2325)
+    - Session handoff: truncate oversized external handoff titles and surface save errors (#2315)
+    - Skill library: treat malformed skill frontmatter cleanly instead of failing the full list (#2336)
+    - Stability: recover from idle-release close failures and expand redacted Host diagnostics (#1953)
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/BytePioneer-AI/codex-host/releases/tag/v0.48.0
+ReleaseTime: 2026-12-15T17:18:13.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    4E07E116803647E1A03DAE96CCD54DF58BF6C378BBF3074E20D25FC9762D8798:
+      Observation:
+        ObservedAt: 2026-12-15T18:04:32.0984784+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-15T18:04:32.0984784+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    6DAC87FB5EB7441ED9D151B14BE31014B1AA787E7C52CF3422A176D8AFE8E5E1:
+      Observation:
+        ObservedAt: 2026-12-15T18:04:37.3422200+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-15T18:04:37.3422200+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
