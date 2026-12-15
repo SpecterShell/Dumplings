@@ -1,0 +1,70 @@
+Version: 0.22.0.20261215.0825
+Installer:
+- Architecture: x64
+  InstallerType: inno
+  InstallerUrl: https://github.com/yicheng47/runner/releases/download/v0.22.0/Runner-Setup-0.22.0.20261215.0825-x64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Runner 0.22.0 is a feature release for macOS, Windows and Linux on top of 0.21.4.
+    New
+    - Direct remote control over local network (LAN) and Tailscale without a Runner account. Connect your computers directly over the same Wi-Fi, Ethernet, or Tailscale (or Headscale) tailnet with end-to-end encryption, or combine direct routes with Runner’s encrypted relay (now labeled Private beta). Both direct routes share port 41920 (configurable), bind only to private IPv4 or OS Tailscale tunnel interfaces, and move open terminals cleanly to a remaining or higher-priority route without losing scroll position. On connect or reconnect, enabled direct routes share a 500 ms head start before Runner dials the relay. (#1640, #954)
+    - Pair with one-time QR codes and links alongside relay PIN pairing. Choose Pair a device in Settings → Remote access or run runner remote pair (including over SSH) to open a 5-minute single-use pairing window with a QR code for Runner on iPhone and a runner://pair link; paste it via Add a computer or runner remote pair '<link>' on another machine, signed in or signed out. Computers are now keyed by host fingerprint so one pairing works across LAN, Tailscale and Relay, while 6-digit PIN pairing remains available on Runner relay with independent lock limits and no re-pairing required on upgrade. (#1640, #1691)
+    - Live connection map, compact Remote access settings and per-computer route controls. Settings → Remote access now opens with an adaptive topology map showing directional LAN, Tailscale and Relay connections, measured round-trip latency, degraded warnings and quick Pair a phone or Mac / Add a computer actions when empty. Incoming Local network, Tailscale and Runner relay controls sit in three compact tiles (with Linux ufw and Windows Defender Firewall hints when LAN is listening), separate from the always-visible draggable outbound Route order bar. Click any peer’s route pill or warning badge to open its unified Routes popover to override order, toggle routes, edit manual LAN or Tailscale addresses with a 3-second Test & Save reachability check, or trigger Retry now. (#1708, #1722)
+    - Online computers listed first in both pickers. Switch computer (⇧⌘H / Ctrl+Shift+H) and the sidebar Computers popup now list This computer first, followed by online peers (including active LAN and Tailscale connections) and then offline peers, keeping your highlight on the same computer if its status changes. (#1673)
+    - Deliver waiting mission reports and inbox notices from the receiving pane. Linked chat panes show Report waiting and mission member panes show Inbox waiting (with unread count) when delivery is paused. Choose Deliver now to attempt delivery immediately when you want to bypass an inferred draft while keeping normal submission and prompt checks intact. (#1216)
+    - Faster Kitty graphics streaming in local terminals. The attached desktop viewer now owns Kitty graphics directly instead of routing every frame through daemon pixel files, lowering latency and CPU cost for 60–120 Hz streams and fixing automatic kitten icat probes. Tab switches and pane moves retain images; after quitting with Keep running, programs need to resend images to a fresh viewer (persistence across reopen is planned as a follow-up). (#1548)
+    - Quiet plain terminals with live foreground program titles. Plain shell panes no longer show the agent Working spinner, Unread indicator or attention rollups. Instead, they stay visually quiet and display live command or program titles in pane headers, sidebar rows, mission drawer tabs and remote windows while keeping manual renames pinned. (#1596)
+    Bug fixes
+    - Keep trailing terminal text visible during IME composition. Composing CJK or other IME text in the middle of a line temporarily shifts trailing text right instead of covering it, keeping wide characters intact within the pane bounds. (#1680)
+    - Refresh Codex colors live on theme changes (macOS and Linux). Running Codex CLI 0.175.0 or later sessions now repaint the composer and submitted prompt rows when you switch Runner’s theme or system appearance, including dark-to-dark and light-to-light switches. Windows live refresh remains blocked upstream in Codex. (#1337)
+    - Keep keyboard focus when switching remote tabs and missions. Number shortcuts (⌘1–⌘9 / Ctrl+1–Ctrl+9) in a remote window now move keyboard focus cleanly to the selected terminal, mission Feed or active member instead of leaving input on the previous remote terminal, and leave an open command palette untouched. (#1615)
+    - Keep spinners animating under OS reduced motion. Loading and Working spinners continue animating when OS reduced motion is enabled (such as Windows with client-area animations off), while pane split/close transitions and animated GIF/WebP image previews continue respecting the OS setting. (#1713)
+    - Keep island rims subtle on 1× and 1.5× displays. Card and pane hairline borders now scale their opacity on lower-density displays (such as 1× Linux desktops, Windows at 100–150% and non-Retina Macs) so they match Retina weight instead of drawing harsh white outlines. (#1705)
+    - Toggle the left sidebar from the Start page search field. ⌘S on macOS and Ctrl+B on Windows and Linux now toggle the left sidebar while the launcher’s search input has focus. (#1719)
+    - Visual polish in Settings and pane headers. Fixed miniature sidebar corners peeking outside the curved border on Settings → Appearance theme previews (#1710), and restored the vertical dividers between Stop/Resume, pane controls and the right sidebar toggle (#1701).
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Runner 0.22.0 是 macOS、Windows 和 Linux 上基于 0.21.4 的功能版本。
+    新功能
+    - 无需 Runner 账号，通过局域网（LAN）与 Tailscale 直连远程控制。 同一 Wi-Fi、以太网或 Tailscale（及 Headscale）tailnet 下的电脑现在可以直接建立端到端加密连接，也可以与 Runner 加密中继（现标注为 Private beta / 内测）组合使用。两条直连线路共用 41920 端口（可更改），仅监听私有 IPv4 或系统 Tailscale 隧道网卡；当某条线路关闭或更高优先级线路恢复可用时，已打开的终端会平滑切换并保留滚动位置。连接或重连时，已启用的直连线路共享 500 ms 先行窗口，超时后再拨号中继。 (#1640, #954)
+    - 支持一次性二维码与配对链接，同时保留中继 PIN 配对。 在 Settings → Remote access 点击 Pair a device 或运行 runner remote pair（支持 SSH），即可打开 5 分钟单次有效的配对窗口，生成供 iPhone 端扫描的二维码和 runner://pair 链接；在另一台电脑（无论是否登录账号）通过 Add a computer 或 runner remote pair '<link>' 粘贴即可配对。远程电脑现以主机密钥指纹标识，一次配对即可通用于局域网、Tailscale 与中继；同时 Runner 中继继续保留 6 位 PIN 配对，失败锁定计数独立，升级无需重新配对。 (#1640, #1691)
+    - 全新实时连接拓扑图、紧凑的远程访问设置与单机线路控制。 Settings → Remote access 顶部新增自适应连接图，直观展示局域网、Tailscale 与中继连接方向、实测往返延迟、异常警告，以及空列表时的 Pair a phone or Mac / Add a computer 快捷操作。入站 Local network、Tailscale 与 Runner relay 控制整合为三张紧凑卡片（局域网监听时在 Linux 显示 ufw、在 Windows 显示 Defender 防火墙提示），并与始终可见、可拖动的出站 Route order 栏明确区分。点击任意设备的线路胶囊或警告标签即可打开统一的 Routes 弹窗，覆盖线路顺序、开关单条线路、编辑手动 LAN 或 Tailscale 地址并执行 3 秒 Test & Save 连通性探测，或点击 Retry now 立即重测。 (#1708, #1722)
+    - 电脑选择器优先列出在线电脑。 Switch computer（⇧⌘H / Ctrl+Shift+H）与侧边栏 Computers 弹窗现统一将 This computer 排在首位，随后是在线设备（包含活跃的局域网和 Tailscale 连接），最后是离线设备，并在设备状态变化时保持当前高亮项不跳走。 (#1673)
+    - 在接收窗格直接投递等待中的任务汇报与收件箱通知。 投递暂挂时，关联聊天窗格会显示 Report waiting，任务成员窗格会显示带未读数的 Inbox waiting。需要跳过推断草稿立即发送时，点击 Deliver now 即可主动触发一次投递，同时保留正常的提交与交互安全检查。 (#1216)
+    - 本地终端 Kitty 图形流式渲染更流畅。 已附着的桌面查看端现直接负责 Kitty 图形渲染，不再每帧通过守护进程落盘像素文件，显著降低 60–120 Hz 图形流的延迟与 CPU 占用，并修复 kitten icat 自动探测。切换标签页与移动窗格均保留图像；使用 Keep running 退出后重新打开应用时，需程序重新发送图像（跨重开持久化将作为后续更新提供）。 (#1548)
+    - 普通终端不再误报智能体状态，并实时显示前台程序标题。 普通 Shell 窗格不再显示智能体的 Working 旋转图标、未读圆点或关注汇总，保持终端应用般的安静体验，同时在窗格标题栏、侧边栏、任务抽屉标签页和远程窗口中实时显示当前运行的命令或程序标题，并保留手动重命名。 (#1596)
+    问题修复
+    - 输入法组合输入时保留光标后的终端文本可见。 在终端行中使用中文或其他输入法组合输入时，光标后的文本会临时向右移位，不再被预编辑区域遮挡，宽字符保持完整且不超出窗格边界。 (#1680)
+    - 切换主题时实时刷新 Codex 配色（macOS 与 Linux）。 运行中的 Codex CLI 0.175.0 及以上会话在切换 Runner 主题或系统外观（包括深色切深色、浅色切浅色）时，现会自动重绘输入框与已提交提示词配色。Windows 实时刷新仍受限于 Codex 上游实现。 (#1337)
+    - 切换远程标签页和任务时保持键盘焦点。 在远程窗口使用数字快捷键（⌘1–⌘9 / Ctrl+1–Ctrl+9）切换时，键盘焦点现会正确移至选中的终端、任务 Feed 或活跃成员，不再滞留在上一个远程终端，且命令面板打开时不受干扰。 (#1615)
+    - 在系统减弱动态效果下保持加载图标旋转。 系统开启减弱动态效果时（例如 Windows 关闭客户端区域动画），加载与 Working 旋转图标继续正常动画，而窗格拆分/关闭过渡以及 GIF/WebP 动图预览继续遵循系统设置。 (#1713)
+    - 低像素密度屏幕下保持卡片边框柔和。 卡片与窗格 1 像素边框现针对非 Retina 屏幕（如 1× Linux 桌面、100–150% 缩放的 Windows 与非 Retina Mac）按缩放比例调整透明度，观感与 Retina 屏一致，不再显得刺眼。 (#1705)
+    - 在开始页搜索框中支持快捷键开关左侧边栏。 聚焦启动器搜索框时，macOS 的 ⌘S 以及 Windows / Linux 的 Ctrl+B 现可正常展开和收起左侧边栏。 (#1719)
+    - 设置页与窗格标题栏视觉细节修复。 修复 Settings → Appearance 主题预览卡片中缩略侧边栏边角溢出圆角边框的问题（#1710），并恢复 Stop/Resume、窗格控制与右侧边栏开关之间的细竖分隔线（#1701）。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/yicheng47/runner/releases/tag/v0.22.0
+ReleaseTime: 2026-12-15T09:16:06.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    4E07E116803647E1A03DAE96CCD54DF58BF6C378BBF3074E20D25FC9762D8798:
+      Observation:
+        ObservedAt: 2026-12-15T10:14:07.7622695+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 33038855FFACC2C64FBD755C17321FD7D1E95AB83FC6AD56FD0134B38A327911
+        Subject: CN=Open Source Developer Yicheng Wang, O=Open Source Developer, L=Shanghai, S=Shanghai, C=CN
+        Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL
+      Baseline:
+        ObservedAt: 2026-12-15T10:14:07.7622695+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 33038855FFACC2C64FBD755C17321FD7D1E95AB83FC6AD56FD0134B38A327911
+        Subject: CN=Open Source Developer Yicheng Wang, O=Open Source Developer, L=Shanghai, S=Shanghai, C=CN
+        Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL
