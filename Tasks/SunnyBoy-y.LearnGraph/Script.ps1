@@ -27,10 +27,12 @@ if ($Update.NeedsMetadata) {
         if ($Node.Name -match '^h([1-6])$') {
           $HeadingLevel = [int]$Matches[1]
           if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-            $Skip = $Node.InnerText -match '^\s*(Downloads?|Hash(?:es)?|Checksums?|SHA-256|下载|校验和|选择下载文件)\s*$'
+            $Skip = $Node.InnerText -match '^\s*(Downloads?|Hash(?:es)?|Checksums?|SHA-256|下载|下载与安装|下载与升级|校验和|选择下载文件)\s*$'
             if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
           }
         }
+        if (-not $Skip -and $Node.InnerText -match '^\s*(下载与安装|下载与升级)\s*$') { continue }
+        if (-not $Skip -and $Node.Name -eq 'table' -and $Node.InnerText -match '\.(exe|msi|zip|7z|rar|apk|dmg)\b') { continue }
         if (-not $Skip -and -not ($Node.Name -eq 'table' -and $Node.InnerText -match 'SHA-256')) { $Node }
       }
 
