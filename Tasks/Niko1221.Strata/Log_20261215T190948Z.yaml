@@ -1,0 +1,141 @@
+Version: 0.2.32
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/Niko1221/Strata/releases/download/v0.2.32/Strata-0.2.32-windows-x64-setup.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Strata 0.2.32
+    Strata 0.2.32 brings ISTA-DASLab's four K-quant builds of Qwen4-35B-A3B to every graphics card Strata supports: NVIDIA, AMD, Intel Arc and the Mac. With them come app 0.2.32, Control 0.1.82 and new 0.1.81 engines for every model, and Qwen4-35B-A3B now runs on one engine, the main strata, on NVIDIA, Intel Arc and the Mac. Strata updates itself: press Update in the app or run strata update.
+    New: ISTA-DASLab's K-quant builds of Qwen4-35B-A3B
+    ISTA-DASLab made four new GSQ-RCO builds of Qwen4-35B-A3B whose experts use K-quant types (Q2_K, Q3_K, Q4_K, IQ4_XS and Q2_0). Each one has its own draft layer for MTP. They are in the model list of the app and the Terminal, next to the other GSQ-RCO builds. The files come from ISTA-DASLab's public repository, ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF, at revision fb2076cf859b596140ca665b2f51b4d5ed91568d, each pinned by size and SHA-256.
+
+    | build            | bits per weight | model file | download | with the full-precision word table | RAM + graphics memory | for cards with |
+    | ---------------- | --------------- | ---------- | -------- | ---------------------------------- | --------------------- | -------------- |
+    | GSQ-RCO-Q3_K_XXS | 3.0             | 14.46 GB   | 37.1 GB  | +19 GB                             | 36.2 GB               | 16 GB          |
+    | GSQ-RCO-Q3_K     | 3.5             | 16.61 GB   | 39.3 GB  | +20 GB                             | 38.4 GB               | 16 to 24 GB    |
+    | GSQ-RCO-Q3_K_XL  | 4.0             | 18.77 GB   | 41.4 GB  | +20 GB                             | 40.5 GB               | 24 GB          |
+    | GSQ-RCO-Q4_K_S   | 4.5             | 20.92 GB   | 43.6 GB  | +19 GB                             | 42.7 GB               | 24 GB or more  |
+
+    The download is what the app shows: the model file, the standard 8-bit word table and the picture reader; the 0.38 GB draft-layer file comes on top if it isn't on the PC yet. The word table, the picture reader and the draft layer are shared with the other Qwen4-35B-A3B GGUF builds.
+    - Where they run: NVIDIA, AMD, Intel Arc and the Mac get all four, on the 0.1.81 engines of this release. On a Mac M5 Max with the 0.1.81 Mac engine, all four installed, loaded, read a picture right and wrote about 158 to 171 tokens per second with the draft layer. A card or Mac with an engine older than 0.1.81 does not offer them until the engine is updated.
+    - Answer quality on our golden set (36 probes, 5,760 tokens, compared with the full model, 8-bit word table; the same on every card we measured):
+
+      | build            | same top answer | KL    |
+      | ---------------- | --------------- | ----- |
+      | GSQ-RCO-Q4_K_S   | 97.1%           | 0.021 |
+      | GSQ-RCO-Q3_K_XL  | 96.6%           | 0.034 |
+      | GSQ-RCO-Q3_K     | 95.7%           | 0.050 |
+      | GSQ-RCO-Q3_K_XXS | 94.2%           | 0.086 |
+
+      For comparison, Unsloth's UD-Q4_K_XL: 97.7% and 0.015.
+    - Speed on the 0.1.81 engines of this release, at the app's 128K context with the app's own settings, 8-bit word table, tokens per second, reading a 16K prompt / writing with the draft layer:
+
+      | card                      | GSQ-RCO-Q3_K_XXS      | GSQ-RCO-Q4_K_S        |
+      | ------------------------- | --------------------- | --------------------- |
+      | RTX 5090 32 GB            | 7,660 / 756           | 10,759 / 379          |
+      | RTX 4090 24 GB            | 5,883 / 400           | 8,094 / 406           |
+      | RTX 3090 24 GB            | 3,504 / 379           | 4,606 / 211           |
+      | RTX A6000 48 GB           | 3,901 / 310           | 4,850 / 243           |
+      | RTX 5060 Ti 16 GB         | 2,896-2,902 / 204-207 | 3,720-3,733 / 139-144 |
+      | RTX 3060 12 GB            | 1,639-1,646 / 144-146 | 2,007-2,021 / 119-128 |
+      | Radeon AI PRO R9700 32 GB | 3,965 / 167           | 3,906 / 137           |
+      | Arc Pro B70 32 GB         | 2,247 / 198           | 2,728 / 114           |
+      | Radeon RX 7900 XT 20 GB   | 1,803 / 149           | 1,740 / 125           |
+      | Strix Halo                | –                     | –                     |
+      | Mac M5 Max                | 3,464-3,545 / 156-158 | 3,312-3,338 / 151     |
+
+      Writing is measured after the 16K prompt; on the RTX 4090 it is a 127-token answer to a short prompt. Q3_K_XXS was measured with ISTA-DASLab's pre-release upload, which has the same layout and types as the published file; on an RTX 4090 the published file reads and writes at the same speed. Strix Halo, which ran GSQ-RCO-Q3_K_XL instead (Q3_K_XXS and Q4_K_S were not run there): reading 16K 1,307 / writing 58.5, with the whole model in its unified memory. Every build we ran loaded and ran at 128K on every card: all four builds on the RTX 5090, 4090, 3090, A6000, the Radeon AI PRO R9700, the Arc Pro B70 and the Mac, Q3_K_XXS and Q4_K_S on the others (Strix Halo: Q3_K_XL only). On 12 and 16 GB cards part of the model streams from RAM (on the RTX 5060 Ti, Q3_K_XXS fits on the card), and so does Q4_K_S on a 20 GB card; with that much streaming the PC needs about 64 GB of RAM, and setup warns below that (our 61 GB test PC was at the edge). Q3_K_XXS reads prompts 18 to 29% slower than Q4_K_S on the NVIDIA cards and 18% slower on the Arc Pro B70; on the AMD cards and the Mac it reads as fast or slightly faster.
+    - Full-precision word table: you can choose the BF16 word table for these builds too (see below). On Q4_K_S it lowers KL by 5.3% on NVIDIA and 1.6% on AMD; on Q3_K_XXS KL is 0.5 to 0.9% higher with it. On a Mac it brings no measurable gain (KL with the 8-bit / BF16 table: Q4_K_S 0.0211 / 0.0216, Q3_K_XXS 0.0979 / 0.0975), at the same speed.
+    - Drafting: Auto picks the draft layer (MTP) the same way as for the other GSQ-RCO builds. On NVIDIA and Intel Arc you can also pick DFlash2 in the Drafting menu; on an Arc Pro B70 with Q3_K_XL it wrote 150 tokens per second against 136 with MTP.
+    - How to get them: they come with Control 0.1.82. The app offers it as an update, also right after a fresh install together with the engine; in the Terminal, strata update fetches it. Then pick the build in the model list.
+    What's new
+    - Qwen4-35B-A3B on one engine. On NVIDIA, Intel Arc and the Mac, every Qwen4-35B-A3B build now runs on the main strata engine. The second program, strata-q4-lite, is gone from those packages. AMD keeps it for now. Models you already have move to the main engine by themselves, at the next update or the first time you load them. Nothing is downloaded for the move. The app and the Terminal show the model's name, Qwen4-35B-A3B, instead of "q4-lite".
+      Speed in tokens per second, main engine next to strata-q4-lite 0.2.31, each with Strata's own settings. p4k is reading a 4K-token prompt; d0, d1k, d4k and d16k are writing with 0, 1K, 4K and 16K tokens already in the chat.
+      By the size of the PC (a 12 GB card budget and the PC's RAM, 2 rounds):
+
+      | PC            | model      | p4k / d0 / d4k, main | p4k / d0 / d4k, strata-q4-lite |
+      | ------------- | ---------- | -------------------- | ------------------------------ |
+      | 24 GB RAM     | Compact    | 6101 / 208 / 253     | 1526 / 103 / 110               |
+      | 32 GB RAM     | Balanced   | 5333 / 123 / 157     | 682 / 44 / 46                  |
+      | 36 GB RAM     | Ultra      | 759 / 56 / 82        | 561 / 46 / 45                  |
+      | the whole RAM | Compact v2 | 6657 / 244 / 334     | 4272 / 248 / 254               |
+      | the whole RAM | Compact    | 6575 / 217 / 293     | 1538 / 105 / 112               |
+
+      A real 16 GB PC (RTX 3060 12 GB, 16 GB RAM, Ryzen 5 3600; Compact; 3 rounds):
+
+      |                | p4k  | p16k | d0   | d1k  | d4k  | d16k |
+      | -------------- | ---- | ---- | ---- | ---- | ---- | ---- |
+      | main           | 1504 | 1515 | 76.4 | 75.2 | 79.0 | 72.2 |
+      | strata-q4-lite | 672  | 637  | 70.3 | 66.9 | 66.9 | 59.9 |
+
+      RTX 5070 12 GB, Windows, every default (2 rounds):
+
+      | model      | engine         | p4k  | d0    | d1k   | d4k   | d16k  |
+      | ---------- | -------------- | ---- | ----- | ----- | ----- | ----- |
+      | Compact v2 | main           | 3418 | 139.9 | 137.2 | 160.2 | 186.5 |
+      | Compact v2 | strata-q4-lite | 1595 | 133.3 | 136.5 | 123.3 | 115.5 |
+      | Compact    | main           | 3287 | 127.6 | 137.2 | 159.8 | 139.3 |
+      | Compact    | strata-q4-lite | 510  | 35.2  | 32.5  | 31.9  | 32.1  |
+
+      Several chats at once (Compact; total tokens per second over all chats, with a 1K / 8K prompt):
+
+      | card  | chats     | main                         | strata-q4-lite                |
+      | ----- | --------- | ---------------------------- | ----------------------------- |
+      | 24 GB | 2 / 3 / 4 | 182 / 89, 218 / 94, 239 / 95 | 170 / 84, 214 / 98, 245 / 103 |
+      | 16 GB | 2 / 3 / 4 | 145 / 76, 163 / 62, 181 / 82 | 120 / 46, 123 / 40, 120 / 37  |
+      | 12 GB | 2 / 3 / 4 | 106 / 63, 117 / 66, 122 / 66 | 51 / 15, 56 / 16, 43 / 13     |
+
+      Answer quality on our golden set (36 probes, 5,760 tokens, compared with the full BF16 model): Compact top-1 0.946 on main and 0.944 on strata-q4-lite, KL 0.0757 and 0.0752; Compact v2 top-1 0.893 and 0.895, KL 0.2108 and 0.2109.
+    - Pictures on Intel Arc with the main engine. On an Arc Pro B70 the main engine reads pictures (a code, shapes and two real photos read right). Text is the same with and without the picture reader, and so is speed: 106.95 against 106.92 tokens per second on a short prompt, 140.21 against 140.21 at 4K.
+    - Loop on Intel Arc is coming back in a later update. It is not in 0.2.32 on Intel Arc cards.
+    - Mac (M5 Max, Ultra): Qwen4-35B-A3B loads on the main engine in 8 s and writes at 130 tokens per second (104 on a longer answer). Pictures work.
+    - The MTP draft layer is downloaded again. If you installed Compact, Balanced or Ultra fresh in 0.2.31 and kept Drafting on Auto, the next Load, in the app or the Terminal, downloads the missing 0.38 GB draft layer once, where Auto uses it. That covers every route, the Mac and AMD included: for example an NVIDIA card with 6 GB or more (Ultra: 32 GB or more), or an Intel Arc card with 24 GB or more (Compact) or 32 GB or more (Balanced). On a Mac, on Strix Halo and on an AMD card whose memory can't be read, Auto uses the draft layer. On other AMD cards Auto uses it where the tier fits the card with the draft layer (at 128K context: Compact about 17.6 GB, Balanced 26.5 GB, Ultra 29.5 GB) and leaves it off where it doesn't; Drafting MTP turns it on there too. Replies then decode with the draft layer again. Linux, RTX 5080, Compact, after the real 0.2.31 → 0.2.32 update: writing about 121 → 144 tokens per second (+19%); only the 0.38 GB file is downloaded. Windows, RTX 5070, Compact, after the real 0.2.31 → 0.2.32 update: writing about 42 → 56 tokens per second (+33%) in the app's chat; only the 0.38 GB file is downloaded.
+    - Flash-Next IQ3_S on RTX 30 / RTX A-series cards (not the 12 GB class): Drafting Auto now starts the MTP, which measured faster than DFlash2 there (RTX A6000 at 24 GB, 4K prompt: 86.9 vs 80.0 tok/s).
+    - Coder: Drafting Auto now starts DFlash2 on RTX 4090 (+4–6% decode) and RTX 50 cards (RTX 5080: +7–8%), and keeps the MTP elsewhere. The Coder now has the Drafting menu (Auto, MTP, DFlash2, Off) in the app and the Terminal.
+    - AMD Radeon AI PRO R9700: faster, same answers. On an R9700 (gfx1201) the main engine now runs the card's own kernels by default, and the answers are the same as on the old path, token for token. This covers the main engine (the GSQ-RCO builds); the tiers that run on strata-q4-lite on AMD (Compact, Balanced, Ultra) keep their old path. GSQ-RCO IQ3_S, one chat with MTP, tokens per second, old path next to the new default:
+
+      |                | 4K prompt | writing at 4K | 16K prompt | writing at 16K |
+      | -------------- | --------- | ------------- | ---------- | -------------- |
+      | old path       | 3237.8    | 118.4         | 3350.3     | 109.6          |
+      | 0.2.32 default | 4176.0    | 155.0         | 4123.0     | 150.5          |
+
+      Several chats at once (128 tokens each, total tokens per second, old path → the card's own kernels): 4 chats 152.0 → 255.4, 16 chats 182.1 → 492.4, 64 chats 183.0 → 597.0.
+    - AMD RX 6000 cards (RDNA2) write faster. On RX 6600 to RX 6950 XT cards (gfx1030 to gfx1032) a set of RDNA2 settings is now on by default, with identical answers. RX 6700 XT, Qwen4-35B-A3B GSQ-RCO IQ2_S: writing 61.8 → 78.7 tokens per second on a short prompt and 68.4 → 89.7 after a 1K prompt, prompt reading unchanged.
+    - Optional full-precision word table (BF16 PLE). For Qwen4-35B-A3B GSQ-RCO-IQ3_S you can now choose "Full-precision word table" (BF16) instead of "Standard word table" (8-bit). It is offered on GSQ-RCO-IQ3_S (NVIDIA, AMD and Intel Arc) and on the four K-quant builds (also on the Mac). It is asked on a first install and is off by default. It is a download of about 41 GB (Qwen4-35B-A3B-ngram-BF16.gguf, 40,960,917,696 bytes, from ISTA-DASLab's public repository). If the PC can't hold it in RAM, the table is read from the disk and replies start a little slower. Compared over 20,000 rows, the 8-bit table differs from the BF16 one by 0.53% (median) and 0.79% (largest); the lowest row cosine is 0.99997.
+    - Web chat follow-ups are cached for Qwen4. In the served web chat, a follow-up question to Qwen4-35B-A3B reuses the finished answer instead of reading the whole conversation again: it reads 19 to 22 new tokens instead of everything. Other models send exactly what they sent before.
+    - Every engine is new (0.1.81). Flash-Next, Inkling-2-Mini, Hy4-Flash and Ling-3.2-Air get engines built from the 0.2.32 source. In our checks their answers match 0.2.31's (Flash-Next: 20 of 21 test prompts identical, the other differs at a near-tie) and their speed is the same or slightly faster. On Linux with an Intel Arc card, Inkling-2-Mini keeps its 0.1.73 engine.
+    - Settings for tinkerers, off by default: STRATA_PCIE_FAST_LINK=1 (faster loading of experts over a PCIe x16 link on 16 GB cards: +36 to 47% on IQ3_S and +18 to 57% on UD-Q4_K_XL in the contributor's runs), STRATA_HIP_MMVQ_IL=1 (AMD wave32: +2.8% writing with MTP on an RX 6700 XT, alone; slower together with the RDNA2 settings), STRATA_RDNA2_PERF=0 turns the RDNA2 settings off.
+    Contributions, with thanks
+    - zacharyblasczyk: the consolidated CUDA work of #9141 (exact fast paths, VRAM reclamation and the serving stack), which also carries #9040, #9160 and #9449.
+    - cobra91: PcieAuto, the fast PCIe link option (#8859); the automatic draft tap for Qwen4 with DFlash2 (#8806); the AMD wave32 kernel option (#9686); the RDNA2 settings (#9688).
+    - w00ch3a: cached Qwen4 follow-ups in the web chat (#9728).
+    - rocktboy1982: the wave32 IQ2 / IQ3 expert kernels for RDNA2 (#9510), now on by default for RX 6000 cards.
+    Known issues
+    - Loop on Intel Arc: not in this release; it comes back in a later update.
+    - Several long chats on a 24 GB card: with 3 to 4 chats and 8K prompts, the main engine is 2 to 8% behind strata-q4-lite (prompt time); see the table above.
+    - Compact v2, short replies, whole RAM: the main engine writes 1.6% slower than strata-q4-lite at the start of a chat (244 against 248 tokens per second).
+    - AMD: Qwen4-35B-A3B still runs on strata-q4-lite on AMD cards; the move to the main engine follows.
+    - Intel Windows: the Windows Intel package is built for the Arc Pro B70 / B65 only (no fallback for other Arc cards); other cards keep the previous engine.
+    - AMD and pictures: the app keeps pictures off for Qwen4 on AMD cards; the Terminal reads them with the current engine.
+    - A wrong message after installing a GSQ-RCO build: under Settings file, the Models page says "qwen4_ple" is not a setting Strata reads, so it is ignored. The message is wrong: Strata reads that line, and your word-table choice (standard or full-precision) works. The next app update removes the message.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Niko1221/Strata/releases/tag/v0.2.32
+ReleaseTime: 2026-12-15T18:31:09.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-15T19:09:52.6651300+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-15T19:09:52.6651300+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

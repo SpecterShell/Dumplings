@@ -1,0 +1,99 @@
+Version: 0.4.5
+Installer:
+- Architecture: x64
+  InstallerType: inno
+  InstallerUrl: https://github.com/ProjectHax/muxel/releases/download/v0.4.5/muxel-windows-x86_64-setup.exe
+- Architecture: arm64
+  InstallerType: inno
+  InstallerUrl: https://github.com/ProjectHax/muxel/releases/download/v0.4.5/muxel-windows-arm64-setup.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Added
+    - Oh My Pi is a built-in agent — omp, the pi fork, now has its own
+      preset beside pi, with optional model and thinking-level overrides. muxel's
+      instructions go into its system prompt instead of being typed in as a first
+      turn, and a pane reopens its conversation after a restart. omp doesn't save
+      a conversation until you send it a first message, so a pane you never typed
+      into would otherwise fail to reopen with "Session not found"; muxel checks
+      for the saved conversation first and, when there isn't one, starts the pane
+      fresh under the same id. Oh My Pi also appears in Settings → Skills, reading
+      the same skill folders omp itself does, and existing installs get the preset
+      on upgrade.
+    - Give each project its own text color — right-click a project in the
+      sidebar and choose Text color…, or open Settings → Projects, to pick a
+      color for its name from a palette, sliders or a hex value. The color shows
+      in the sidebar and on the All Agents dashboard and is saved with the
+      workspace; Reset puts the theme's color back.
+    Fixed
+    - Remote files open with their contents in the editor — opening a file of
+      a remote project could show an empty editor, with no error. On a Windows
+      client, the file tree asked the host for a path with backslashes in it,
+      like /home/me/proj\src\main.rs, which a Mac or Linux host doesn't have, and
+      the read quietly came back empty. On any client, an editor pane restored at
+      startup or when switching projects read your own disk instead of the remote
+      host and stayed blank, and opening the same file again reused that blank
+      pane. Saving one would have overwritten the remote file with nothing. Now
+      the file tree keeps the host's forward slashes, every remote editor pane
+      fetches its file from the host whether it's new, restored or reopened, and
+      anything you type while it loads is kept. If the file can't be read, the
+      pane says so, and muxel won't save a remote file — by hand or when you close
+      the pane — until its contents have arrived. Thanks to
+      @0xc0nn1e (#217).
+    - A timed-out muxel ctl send can't run later — when muxel ctl send
+      gave up waiting for the app to pick it up, the request could stay queued,
+      and once the app caught up it typed the command and pressed Enter anyway. A
+      script that retried after the timeout could then run the command twice. Now
+      a request that times out before muxel starts on it is dropped for good, and
+      the caller is told so (host_unavailable, reason expired_before_start),
+      so retrying is safe. If muxel had already started on it, the timeout means
+      it may still finish, so check the pane before retrying. Thanks to
+      @railapex (#218).
+    What's Changed
+    - Prevent ctl requests from starting after a dispatch timeout by @railapex in https://github.com/ProjectHax/muxel/pull/218
+    - Fix blank editors for remote project files by @0xc0nn1e in https://github.com/ProjectHax/muxel/pull/217
+    New Contributors
+    - @0xc0nn1e made their first contribution in https://github.com/ProjectHax/muxel/pull/217
+    Full Changelog: https://github.com/ProjectHax/muxel/compare/v0.4.4...v0.4.5
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/ProjectHax/muxel/releases/tag/v0.4.5
+ReleaseTime: 2026-12-15T19:09:23.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    4E07E116803647E1A03DAE96CCD54DF58BF6C378BBF3074E20D25FC9762D8798:
+      Observation:
+        ObservedAt: 2026-12-15T19:11:03.9495176+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: D853847908B8AB229BA873DB5D9CB54B375202C02C80FF12E06412BE76460BA4
+        Subject: CN=ProjectHax LLC, O=ProjectHax LLC, L=Philadelphia, S=Pennsylvania, C=US
+        Issuer: CN=Microsoft ID Verified CS EOC CA 04, O=Microsoft Corporation, C=US
+      Baseline:
+        ObservedAt: 2026-12-15T19:11:03.9495176+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: D853847908B8AB229BA873DB5D9CB54B375202C02C80FF12E06412BE76460BA4
+        Subject: CN=ProjectHax LLC, O=ProjectHax LLC, L=Philadelphia, S=Pennsylvania, C=US
+        Issuer: CN=Microsoft ID Verified CS EOC CA 04, O=Microsoft Corporation, C=US
+    6DAC87FB5EB7441ED9D151B14BE31014B1AA787E7C52CF3422A176D8AFE8E5E1:
+      Observation:
+        ObservedAt: 2026-12-15T19:11:08.3432140+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: D853847908B8AB229BA873DB5D9CB54B375202C02C80FF12E06412BE76460BA4
+        Subject: CN=ProjectHax LLC, O=ProjectHax LLC, L=Philadelphia, S=Pennsylvania, C=US
+        Issuer: CN=Microsoft ID Verified CS EOC CA 04, O=Microsoft Corporation, C=US
+      Baseline:
+        ObservedAt: 2026-12-15T19:11:08.3432140+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: D853847908B8AB229BA873DB5D9CB54B375202C02C80FF12E06412BE76460BA4
+        Subject: CN=ProjectHax LLC, O=ProjectHax LLC, L=Philadelphia, S=Pennsylvania, C=US
+        Issuer: CN=Microsoft ID Verified CS EOC CA 04, O=Microsoft Corporation, C=US
