@@ -1,0 +1,195 @@
+StateFormat: 2
+State:
+  Version: 0.50.24
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/Azure/bicep/releases/download/v0.50.24/bicep-win-x64.exe
+  - Architecture: arm64
+    InstallerType: portable
+    InstallerUrl: https://github.com/Azure/bicep/releases/download/v0.50.24/bicep-win-arm64.exe
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/Azure/bicep/releases/download/v0.50.24/bicep-setup-win-x64.exe
+  Locale:
+  - Key: ReleaseNotesUrl
+    Value: https://github.com/Azure/bicep/releases/tag/v0.50.24
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Highlights
+      bicep doc generate is now GA (#20631)
+      The bicep doc generate command has graduated from experimental to GA, rendering Markdown documentation for Bicep modules using customizable Scriban templates. The previous bicep docs command remains as a compatibility alias with a deprecation warning.
+      # Generate README.md beside a module
+      bicep doc generate ./main.bicep
+
+      # Generate documentation for all matched modules
+      bicep doc generate --pattern './modules/**/main.bicep'
+
+      # Render to stdout
+      bicep doc generate ./main.bicep --stdout
+      See the documentation guide for configuration options and custom templates.
+      Bicep Playground: Language Server, multi-file tabs, and interactive console (#20648, #20629, #20547)
+      - Full Bicep Language Server via Monaco LSP (#20648): The Bicep Playground now runs the full Bicep language server in WebAssembly connected through Monaco's native LSP client, bringing richer editor intelligence to the browser.
+      - Multi-file editor tabs (#20629): Create, edit, and remove .bicep, bicepconfig.json, and data files (for loadTextContent, etc.) in a single workspace. Multi-file samples, decompilation outputs, and share links now include all workspace files.
+      - Interactive Bicep console (#20547): Adds a Console workspace powered by the Bicep REPL evaluator, with retained declarations, syntax highlighting, multiline input, command history, and shareable links.
+      Visual Designer improvements (#20522, #20557, #20599, #20635, #20637, #20656)
+      - Resource containers (#20522): Resources are now drawn as containers around their child declarations (such as a VNet around its subnets or a resource group around its modules).
+      - Select/Hand tools and multi-selection (#20557): Adds Select (V) and Hand (H) tools in the dock, click / modifier-click / marquee multi-selection, moving selections together, and a node context menu with Go to Source.
+        - Behavior change: Left-dragging on empty canvas now draws a selection marquee instead of panning. Pan using the Hand tool, hold-Space, right-drag, or two-finger trackpad swipe.
+      - Floating node toolbar (#20599, #20637): Hovering or selecting a node shows a zoom-independent toolbar with Go to Source and Collapse/Expand for containers.
+      - Trackpad and wheel navigation (#20635, #20637, #20656): Two-finger trackpad swipes pan the canvas in every tool; pinch, Ctrl/Cmd+wheel, and mouse wheel zoom.
+      Secure parameter analysis for modules (#20520, #20553, #20601)
+      - Extends use-secure-value-for-secure-inputs to module parameters and adds the reverse check, no-secure-values-in-insecure-inputs, using improved type inference (#20520).
+      - Keeps secret tracking precise across object spreads and union() calls so unrelated public properties do not produce false positives (#20553).
+      - Adds a quick fix (Mark parameter as secure) to insert @secure() when a plain parameter is passed to a secure input (#20601).
+      // child.bicep
+      @secure()
+      param password string
+      param settings object
+
+      // main.bicep
+      param plainPassword string
+      @secure()
+      param adminPassword string
+
+      module child 'child.bicep' = {
+        params: {
+          password: plainPassword              // Warning (use-secure-value-for-secure-inputs) — quick fix adds @secure()
+          settings: {
+            password: adminPassword            // Warning (no-secure-values-in-insecure-inputs)
+            passwordLength: length(adminPassword) // OK — derived length is not a secret
+          }
+        }
+      }
+      BICEP_ARTIFACT_CACHE_DIR and bicepconfig.json path handling (#20679, #20653, #20561)
+      - Adds the BICEP_ARTIFACT_CACHE_DIR environment variable to configure the artifact cache root (accepts an absolute path or a path starting with ~). It takes precedence over cacheRootDirectory in bicepconfig.json, which is now deprecated (#20679).
+      - Resolves relative paths in bicepconfig.json against the file that declares them (including across extends chains) and rejects absolute paths (#20653).
+      - Reports invalid bicepconfig.json values as diagnostics instead of crashing, and fixes config cache invalidation (#20561).
+      MSBuild: Opt-in batch compilation via JSON-RPC (#20646)
+      Adds an opt-in BicepBatchCompilation MSBuild property. When set to true, all .bicep and .bicepparam files are compiled through a single long-lived bicep jsonrpc process per MSBuild node instead of spawning a new CLI process per file, significantly speeding up multi-file builds.
+      <PropertyGroup>
+        <BicepBatchCompilation>true</BicepBatchCompilation>
+      </PropertyGroup>
+      [Experimental] Conditional flow type narrowing & no-redundant-null-checks (#20531, #20611, #20678)
+      - Enable experimentalFeaturesEnabled.conditionalFlowAnalysis in bicepconfig.json to narrow types in conditional resource/module bodies, ternary branches, and &&/|| short-circuit operands—including property-path predicates, !empty() guards, and literal constraints (#20531, #20611).
+      - Adds the no-redundant-null-checks linter rule (warning by default, active when conditionalFlowAnalysis is enabled) with quick fixes to remove unnecessary !, .?, and ?? operators (#20678).
+      param enablePublicIp bool
+      param vnet { name: string, resourceGroupName: string }?
+      param value string?
+
+      resource lbIP 'Microsoft.Network/publicIPAddresses@2024-01-01' = if (enablePublicIp) {
+        name: 'lbip'
+        location: resourceGroup().location
+        properties: { publicIPAllocationMethod: 'Static' }
+      }
+
+      // No warning: the guard proves lbIP is deployed
+      output ipAddress string = enablePublicIp ? lbIP.properties.ipAddress : ''
+
+      // No warning: vnet is narrowed to non-null inside the conditional resource
+      resource vnetResource 'Microsoft.Network/virtualNetworks@2024-01-01' existing = if (vnet != null) {
+        name: vnet.name
+        scope: resourceGroup(vnet.resourceGroupName)
+      }
+
+      // Warning (no-redundant-null-checks): `!` is redundant after the null check
+      output upper string = value != null ? toUpper(value!) : ''
+      [Experimental] oci: / file: artifact schemes and artifacts.aliases (#20580, #20585, #20658)
+      Behind experimentalFeaturesEnabled.artifactAliasesAndRedirects (see REP 0022):
+      - Adds oci: and file: reference schemes (#20580).
+      - Adds artifacts.aliases in bicepconfig.json supporting oci, ts, and file aliases (<alias>::...), plus predefined mar:: and avm:: aliases (#20585).
+      - Allows loadTextContent, loadJsonContent, loadYamlContent, loadFileAsBase64, and loadDirectoryFileInfo to accept file: paths and file aliases (#20658).
+      // bicepconfig.json
+      {
+        "experimentalFeaturesEnabled": { "artifactAliasesAndRedirects": true },
+        "artifacts": {
+          "aliases": {
+            "company": { "type": "oci", "registry": "contoso.azurecr.io", "repositoryPrefix": "bicep/modules" },
+            "specs": { "type": "ts", "subscriptionId": "00000000-0000-0000-0000-000000000000", "resourceGroup": "specs-rg" },
+            "config": { "type": "file", "path": "./config" }
+          }
+        }
+      }
+      var settings = loadJsonContent('config::app/settings.json')
+      var script = loadTextContent('file:../scripts/init.sh')
+
+      module storage 'avm::res/storage/storage-account:0.32.1' = { ... }
+      module app 'company::web/app:1.0.0' = { ... }
+      module spec 'specs::webapp:v1' = { ... }
+      module network 'file:../shared/network.bicep' = { ... }
+      [Experimental] Azure.Bicep.Testing.Framework NuGet package (#20574)
+      Adds an experimental .NET testing library (Azure.Bicep.Testing.Framework) for asserting against evaluated Bicep resources and outputs through the CLI snapshot JSON-RPC API, compatible with MSTest, xUnit, and NUnit. See the package guide for setup and usage details.
+      using Bicep.RpcClient;
+      using Bicep.Testing.Framework;
+
+      using var factory = new PooledBicepClientFactory();
+      var helper = new BicepTestHelper(factory);
+      var snapshot = await helper.GetSnapshot(
+          new BicepClientConfiguration { SourceFilePath = "infra/main.bicepparam" },
+          new SnapshotOptions
+          {
+              FilePath = "infra/main.bicepparam",
+              SubscriptionId = "00000000-0000-0000-0000-000000000001",
+              ResourceGroup = "test-rg",
+              Location = "eastus",
+          });
+
+      Assert.IsEmpty(snapshot.Diagnostics);
+      var storage = snapshot.GetArmResourceOfType("Microsoft.Storage/storageAccounts")
+          .Single(resource => resource.Name == "teststorage");
+      Assert.IsFalse(storage.GetRequiredBoolProperty("/properties/allowBlobPublicAccess"));
+      Features and bug fixes
+      Compiler, type checking, and linting
+      - Warn (BCP036) instead of erroring when a string, int, or bool value might match a parameter's @allowed literals (#20525)
+      - Warn instead of erroring on missing object properties in unreachable ternary branches (#20527)
+      - Mark the module identity property as write-only, removing it from property-access completions and reporting BCP077 on reads (#20559)
+      - Preserve typeless any schemas when importing ARM templates (#20628)
+      - Stabilize function namespace ordering for same-named imported helpers (#20579)
+      - Await public module metadata before running use-recent-module-versions when all referenced modules are already cached (#20651)
+      - Sort private registry version completions by semantic version descending (#20417)
+      CLI, REPL, and Local Deploy
+      - Fix CLI startup crash when invoked via a hidden temporary executable filename (such as .bicep-download-*) (#20692)
+      - Enable context-independent pure az namespace functions (such as resourceId and subscriptionResourceId) in bicep console and the playground console (#20562)
+      - Use ORAS SDK for all OCI interactions when ociEnabled is enabled (#20473)
+      - Add authentication support for Bicep Local Deploy extensions (#20586)
+      - Start each bicep jsonrpc and MCP server request with fresh bicepconfig.json and load*() file contents (#20604)
+      - Support bicep.version pinning and version ranges from bicepconfig.json in the .NET RPC client (#20577)
+      VS Code extension
+      - Fix force module restore for .bicepparam files (#20543)
+      - Declare Agents-window support so the extension can participate in MCP discovery without first opening a Bicep file (#20689)
+      Documentation
+      - Add a Community Calls page and update the README community call section (#20529)
+      - Document how to enable detailed tracing for the Bicep VS Code extension (#20600)
+      Dependencies
+      - Update Azure.Bicep.Types.Az to 0.2.985 (#20652)
+      Community contributions
+      - Add a "fix all occurrences" quick fix for linter rules reported more than once (#20605) - Thanks @MaxonT!
+      - Add a dedicated diagnostic (BCP466) for multi-document YAML in loadYamlContent (#20607) - Thanks @MaxonT!
+      - Fix autocompletion of targetScope values (#20414) - Thanks @johnlokerse!
+      - Add docs for using Bicep in other editors (#20581) - Thanks @Avavaziri!
+      - Fix two dead links in the docs (#20578) - Thanks @farisbasha!
+      Full Changelog: Comparing v0.49.2...v0.50.24 · Azure/bicep
+  ReleaseTime: 2026-12-15T20:17:23.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: Microsoft.Bicep
+    PackageVersion: 0.50.24
+    SourceVersion: 0.50.24
+    PackageLocale: en-US
+    Repository:
+      UpstreamOwner: microsoft
+      UpstreamName: winget-pkgs
+      UpstreamBranch: master
+      OriginOwner: spectershell
+      OriginName: winget-pkgs
+      OriginBranch: master
+      RootPath: manifests
+  Lookup:
+    Repository: Azure/bicep
+    Tag: v0.50.24
+    ReleaseId: "482481768"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []

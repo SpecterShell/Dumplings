@@ -1,0 +1,226 @@
+StateFormat: 2
+State:
+  Version: 19.7.0
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/can1357/oh-my-pi/releases/download/v19.7.0/omp-windows-x64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/can1357/oh-my-pi/releases/tag/v19.7.0
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      @oh-my-pi/pi-agent-core
+      Breaking Changes
+      - Removed AppendOnlyContextManager and InheritedToolDescriptions. Use Agent.commitWireTools() to pin the tool definitions sent to model providers.
+      Added
+      - Added WireTools to manage the tool definitions sent with model requests. Use the Agent methods commitWireTools(), carryWireTools(), liveWireTools(), setWireTools(), and adoptWireTools() to pin, carry forward, preview, restore, and inherit tool definitions, respectively. Compare committed request settings with wireToolsHash, systemPromptHash, wireModelKey, and sameToolSchemas.
+      - Added Agent.setOnModelCallDispatch() and AgentLoopConfig.onModelCallDispatch to observe model requests as they are handed to the provider, after the before-model-call gate. The loop callback also receives the provider context used to build the request.
+      Fixed
+      - Reduced prompt-cache invalidations when a tool result arrives after a model request has already been sent. Late results are appended to the conversation rather than replacing the placeholder in the cached prefix.
+      - Fixed OpenAI remote compaction so it can still trim an oversized tool result when the tool configuration or reasoning effort changes immediately afterward (#22950 by @will-bogusz).
+      @oh-my-pi/pi-ai
+      Added
+      - GPT-5.4 and later on OpenAI and OpenCode Go can enable tools mid-conversation without invalidating the cached prompt prefix or losing earlier reasoning. Disabled tools remain declared until compaction. Endpoints that reject incremental tool declarations fall back to standard declarations for the rest of the session.
+      - Gemini 3 and later on Vertex AI and Google AI Ultra can stream tool-call arguments as they are generated. Enable streamFunctionCallArguments to see progress on large calls; it is off by default because long streamed calls are more likely to fail as malformed.
+      Changed
+      - Custom grammar tools on OpenAI Responses and Codex accept a trailing *** End Patch line and strip it from live previews and final tool input unless the grammar explicitly includes it.
+      Fixed
+      - OpenAI Codex now cuts off and retries tool calls that repeat the same lines instead of letting them exhaust the model’s output budget.
+      - Slow or unreachable quota endpoints no longer delay model requests. Credential selection uses the last known quota while reports refresh in the background.
+      - Google AI Ultra now retries malformed Gemini tool calls with a corrective reminder and shows the provider’s reason if the turn still fails. Gemini no longer carries unparseable calls or their “not executed” results into later turns.
+      - When an Anthropic API key runs out of credit, requests can switch to another key or a configured usage-limit fallback instead of stopping on HTTP 400 (#22952).
+      - Reduced Claude prompt-cache invalidations in conversations with more than 20 images by keeping previously downscaled images at a consistent size.
+      - Reduced prompt-cache invalidations on models that require a thinking block on every turn, such as DeepSeek through an Anthropic-compatible endpoint, by preserving the placeholder for turns without reasoning.
+      @oh-my-pi/pi-catalog
+      Added
+      - Amazon Bedrock now discovers models and cross-region inference profiles available in your AWS region, including those released after this version, using your Bedrock API key or AWS credentials.
+      - Added the streamFunctionCallArguments compatibility flag for on-request streaming of tool-call arguments on Gemini 3+ through Vertex AI (except Gemini 3.1 Flash-Lite) and the Gemini Interactions API.
+      - Added the drop-unparsed-tool-calls compatibility flag. It is enabled for Gemini so replayed conversations omit tool calls whose arguments could not be parsed.
+      - Added the supports-additional-tools compatibility flag for GPT-5.4 and later on OpenAI and OpenCode Go, enabling additional_tools input items.
+      Fixed
+      - Model IDs with omitted version dots, such as Venice’s openai-gpt-55 and claude-opus-45, now resolve to the correct model families and versions, restoring the expected reasoning effort options, image sizing, tokenizer selection, and delegation behavior.
+      - Fixed requests to Bedrock Mantle models by using Anthropic Messages for Claude, Responses for Grok, Gemma 4, and OpenAI GPT-5 and GPT-6, and Chat Completions for other models.
+      - Bedrock Mantle now shows model names, prices, and context limits, and hides models unavailable to your account. Models with unknown prices are shown as unpriced rather than free.
+      - Amazon Bedrock cross-region inference profiles now use consistent region labels in their display names, including US and global profiles.
+      - Standardized capitalization of GLM, DeepSeek, and MiniMax model names across providers.
+      @oh-my-pi/pi-coding-agent
+      Breaking Changes
+      - Removed provider.appendOnlyContext. Stable prompt and tool definitions are now the default, and obsolete values are discarded on load.
+      - The edit tool rejects unknown @@: headers, including the former @@:begin and @@:end markers. Escape literal headers with \. An @@:open patch may end with *** End Patch.
+      Added
+      - /live picks up the recent conversation when started mid-session and lets you keep talking while the agent works. It acknowledges new requests immediately, speaks results as they arrive, and saves the voice transcript and reported billable duration with the session, including an estimated Codex budget equivalent where available.
+      - /live adds microphone and speaker pickers (i/o) for local devices or remote Tern viewers. Remote calls default to the initiating viewer’s audio. Configure devices with live.inputDevice and live.outputDevice, and toggle audio processing with live.echoCancellation, live.noiseSuppression, and live.autoGain.
+      - Tern lets you edit pasted text directly from its composer chip or inline label. Replies render code-formatted commit hashes as commit chips.
+      - providers.geminiStreamToolArguments enables incremental tool-call arguments for Gemini 3+ on Vertex AI and Google AI Ultra. It is off by default because long arguments are more likely to produce malformed calls.
+      - images.evictionStep controls how many images are dropped when a conversation exceeds the provider’s limit. It defaults to 25% of the limit; 0 drops only the excess but breaks the prompt cache with every new image once the limit is reached.
+      - Computer use displays a separate animated cursor on macOS, Windows, and composited X11. It is excluded from screenshots and can be disabled with computer.agentCursor.
+      - Computer use can display animated, click-through annotations over a window without screen capture or control permission. win.presentCanvas() reports the canvas, display status, and duration in JavaScript and Python; overlays default to 60 seconds and support batched drawing.
+      - Computer use adds window-scoped capture and live frame sampling (win.captureScoped(), win.frames()), foreground gestures, and field-level pasting (win.paste()) with confirmation of the target or action. It can also read a confirmed remote-viewer window without sending input.
+      - win.axDelta() reports accessibility changes since the last read. On macOS, accessibility reads include link and file destinations, and page navigation appears as a changed web area.
+      - computer.systemAudio.record() records system output in real time, preserving silence, and saves only to a new .wav file you name after you approve each recording. computer.features() reports platform support, and tools.approval can deny individual operations without prompting.
+      - Tern’s /btw notes support Follow up and Steer with this; right-click to copy the conversation.
+      - @ file-path completion now works in ask forms, notes, and other dialog editors.
+      - Inline images redraw faster in kitty and Ghostty when the terminal can read local image files. This is disabled over SSH or in terminal multiplexers and can be turned off with PI_NO_KITTY_FILES=1.
+      - Tern’s interactive Console can be minimized while it runs, reopened from Background jobs, or force-stopped from its context menu. Customize the composer bar’s items and order with composer.bar; active plans, goals, and loops stay visible on narrow layouts.
+      - glob supports ! exclusion patterns like grep and skips excluded directories.
+      - Extensions can assign icons to select options and use ctx.ui.searchSelect for searchable, paginated choices, with a dialog fallback over RPC and ACP.
+      Changed
+      - /live uses your ChatGPT account voice unless live.voice specifies a name or ID. Unavailable voices are reported immediately with available options. The live_start and live_connect RPC results include voice only when a voice was selected.
+      - /live speaks more naturally and asks the agent’s questions one at a time. The transcript distinguishes your speech, voice replies, and delegated requests.
+      - Mid-session prompt and tool changes normally wait for the next context refresh while the prompt cache is warm. Run /refresh to apply pending settings, skills, tools, MCP, or instruction-file changes immediately at the cost of one cache break, or enable context.applyToolChangesImmediately for tool and MCP changes. /refresh is a no-op when current, and /reload-plugins no longer forces a refresh. Security and privacy changes, and changes on models with non-expiring prompt caches such as ChatGPT sign-in, still apply immediately.
+      - Rewind leaves the previous path available in /tree instead of showing an Undo toast. Searching /tree for Spotlight also finds entries labeled “Spotlit.”
+      - Closing a /debug viewer returns directly to the session. The debug menu identifies tools with icons and opens above the composer in Tern.
+      - Large sets of file previews from one bash run or eval cell share an expandable summary with per-file line counts. In Tern, streaming edit diffs stay inline until complete.
+      - Tern shows queued and steering messages above active work, with one Edit action. Background jobs use scrollable tabs with command and output together and a cancel button on running jobs.
+      - Consecutive wait calls share one card and timer. Tern marks waits that timed out without new output without opening an idle note.
+      - Agent and job chips now require explicit agent://<id> or proc://<id> references; ordinary words matching their names stay plain text.
+      - Checking Codex reset credits reuses the latest cached usage snapshot.
+      - Mention pickers and chips more clearly identify integrations, Computer use, and Browser use. Terminal category tabs are visually separated from search results.
+      - Bash tool calls display nested tool commands compactly under Output, without empty-output placeholders. Tern also highlights shell flags, paths, strings, and numbers.
+      - Tern’s prompts, selectors, and tool approvals open above the composer so your draft stays accessible. Use Enter to select and Esc to dismiss menus. Approvals show the command and expand only when there is more to see. Confirmations you trigger no longer send waiting notifications.
+      - Pasted secrets use one masked confirmation. Enter keeps the secret hidden for the session, entering a name saves it as @s:<name>, Down marks it as not a secret, and Esc pastes it as ordinary text.
+      - Queued compaction appears at its target on the context line. Cancel it with Backspace at the start of the draft or by clicking the marker in Tern.
+      - The terminal status line identifies the current draft mode, including bash, Python, /btw, and tangents.
+      - The Agent Hub and Tern agent tray show a model switch immediately, with the previous model noted until the agent replies.
+      - edit fuzzy matching tolerates only whitespace and punctuation differences and reports approximate matches. It prefers whole lines at the requested indentation, flags partial-line replacements, and reports partially applied edits as errors while preserving the applied diff.
+      - lsp uses a language server rooted in the file’s linked worktree or ovnfs checkout when it belongs to the session repository.
+      - When filename scoring runs out of time, find prioritizes verification. Concurrent searches share a session-wide limit of 16 judge requests.
+      - Agents see runnable MCP command names in their instructions. Bash clearly rejects o2ctl and tool commands in name services and pty commands.
+      - history:// and session:// support a default detail level with per-kind overrides, such as brief,user:full.
+      - URL reads no longer follow delayed redirects to another host and only use llms.txt from the page’s own directory. Results explain when a redirect, linked document, or URL containing the original line selector was used.
+      - Ask forms support multiline notes on any answer, selected or not. In Tern, notes open beneath their answer, and Other answers can be typed directly in their row.
+      - Model pickers, account screens, and usage reports show friendly provider names. The terminal /switch picker searches model names and IDs and shows the selected model’s exact provider/id.
+      - Long sessions fork faster through /fork, --fork, and Tern, and resume faster in the terminal, especially on Windows.
+      - The /review and /annotate code-review pickers search all open pull and merge requests as you type, support loading more results, and open a request directly from its number or URL (#22760).
+      Fixed
+      - /live no longer sends completion notifications for every delegated turn. Short spoken answers carry their question context, and playback is smoother on unstable connections without noise from empty audio packets.
+      - On macOS, a blocked microphone no longer freezes /live or dictation. Calls and dictation can still be canceled (#23002 by @brymko).
+      - ACP replay hides internal reminders, prompt responses wait for pending updates with a bounded wait on cancellation, and ordinary tool approvals appear as permission cards linked to their calls. write reports the file size after client-side formatting (#23047, #21525 by @Phoenix-, #21473 by @Phoenix-).
+      - Switching back from a subagent no longer repeats the Google AI Ultra plan notice. Slash commands and context or cache reports in a focused subagent view now show that agent’s own panels.
+      - Tern previews SVG drawings in the gallery and on hover, even when read as source text.
+      - Reduced avoidable prompt-cache breaks from late tool results, workpool workers moving between active and idle batches, and switches back to models with cached images.
+      - Tern’s over-composer pickers dismiss correctly when you return to the draft, and the draft cursor stays visible and follows edits during tool approval (#22064, #22115 by @J4ck1e2000).
+      - @ completion no longer lists running sessions twice. Restore, anonymized dumps, and history:// no longer misidentify changes.jsonl as a subagent (#22953).
+      - Composer and transcript layout no longer jumps unnecessarily when attachments, panels, or todos appear or disappear. Turn metrics sit under the answer, and mention pickers use the full width.
+      - Computer-use window selectors accept regular expressions in JavaScript and Python. Window lookups distinguish closed windows, apps without windows, and apps that are not running.
+      - On macOS, computer use clicks the intended control rather than an overlapping element, scrolls eligible offscreen controls into view, and reads accessibility data more reliably in busy apps and large windows. Reads after input give the UI time to settle, and incomplete searches are flagged.
+      - Computer-use errors explain failed background input and takeover attempts, indicate whether input may have been sent, and suggest next steps after user intervention. Timed-out waits identify the condition and elapsed time.
+      - computer.run recognizes computer as well as desktop, and key chords accept named punctuation and suggest close matches for unknown keys. Browser popup notices no longer suggest unavailable computer helpers.
+      - MCP and other tool commands work after cd in bash even when an argument’s name looks like a path but it is not a local file path. For MCP servers, pass absolute local paths when needed; shell cd does not change the server’s working directory (#22656, #22738 by @jefgen).
+      - omp plugin doctor --fix restores missing user-level marketplace links from cache without deleting plugin settings (#22873 by @materemias).
+      - edit rejects remote URLs in Add File patches consistently. Patch previews identify the actual target files, including in indented or heredoc-wrapped patches (#22852 by @pasquale95).
+      - Dialogs such as /mcp add and the Agent Hub transcript viewer retain keyboard focus when their contents redraw (#22844 by @JustasMasiulis).
+      - Repeating a prompt repairs a damaged history index that could prevent the prompt from being saved (#22818 by @metaphoric-dev).
+      - An image originally sent inline switches to its uploaded reference when necessary to stay within the provider’s inline size limit, instead of evicting an older image.
+      - Tern no longer duplicates shake or Spotlight compaction results. Job hover text and wait consoles show the full command or pipeline.
+      - Package names resembling credentials are no longer incorrectly detected as secrets.
+      - /add-dir accepts escaped paths copied from Finder or a shell.
+      - Expanded Learn calls show the saved lesson, and long ask-form notes wrap within their boxes.
+      - Usage-limit retries show a live reset countdown.
+      - todo append treats an empty phase like an omitted phase and uses the active phase.
+      - wait shows deadlines for background bash commands with a timeout and prints the job’s output before the command continues.
+      - glob and grep path filters match empty alternatives in brace patterns.
+      - lsp finds manifests created after startup or above the working directory, and lsp reload * discovers language servers added to PATH after startup.
+      - read handles URL line ranges and :raw without sending them as part of the URL and reports HTTP status for failed or empty responses. It extracts text from PDFs and Office documents served without clear file extensions and returns the actual patch for GitHub PR .diff and .patch URLs.
+      - history:// and session:// include turns from before compaction, and agent progress no longer links to unreachable transcripts in other instances.
+      - Eval’s sh() can run o2ctl. Background bash jobs retain access to tool commands and internal URL paths after the launching call returns, and report when a command cannot run because it needs approval.
+      - find reports slow judge requests as timeouts and temporarily skips routes that do not serve the requested model.
+      - edit handles diff-style prefixes and literal ellipses, preserves line boundaries on fuzzy matches, and prevents overlapping hunks from matching text inserted by earlier hunks in the same call. Missing @@:rep blocks produce a clear error.
+      - Model presets stay isolated across running instances and SDK sessions and restore correctly after retries or failed turns. SDK overlays with their own preset no longer inherit unspecified roles from the parent preset (#22741 by @JustasMasiulis).
+      - Session-only cfg://modelRoles approvals apply only to changed roles. Saving preset-controlled roles or defaultThinkingLevel through cfg://…/save identifies the result as an unsaved preset edit and directs you to /modelpreset save.
+      - Binary bash output no longer produces spurious image attachments (#22744).
+      - /precise checks for changes to sessions, services, user data, and version history before acting on a predicted follow-up.
+      - A /tan transcript no longer ends with a duplicate card for the tangent itself.
+      Removed
+      - Removed redundant status messages for session creation and resume, navigation, retries, queued sends, cancellations, and other actions already visible in the UI. /loop, /vibe, and /precise now simply confirm that the mode is enabled. Provider and model information for stalled requests remains available in expanded details.
+      @oh-my-pi/pi-natives
+      Breaking Changes
+      - LiveWebRtcPeer now captures its own microphone input; remove calls to pushAudio(). Use inputDeviceId to select the microphone. Echo cancellation, noise suppression, and automatic gain control are enabled by default and configurable with echoCancellation, noiseSuppression, and autoGain. The onLevels callback now receives { input, output } instead of a single output level.
+      - Replace DesktopSession.axQuery with axFind. It returns { nodes, complete, visited, truncated, unread } so callers can tell a complete search with no matches from an incomplete search.
+      - Use AudioCapture.open(sampleRate, onAudio) instead of the constructor. Microphone opens run asynchronously, one at a time. Call wait() to get the capture or cancel() to stop waiting and release the microphone if it opens later (#23002 by @brymko).
+      Added
+      - List microphones and speakers with listAudioDevices(). Select a microphone with AudioCapture.open(rate, onAudio, { deviceId }) or a speaker with the LiveWebRtcPeer option outputDeviceId.
+      - Inspect per-call audio quality with LiveWebRtcPeer.stats(), including packet loss, concealed frames, Opus mode and bandwidth, bitrate, jitter, packet arrival gaps, playback buffer depth, and underruns. Set PI_LIVE_AUDIO_DUMP=<dir> to save decoded and played audio and raw and processed microphone audio as WAV files.
+      - DesktopSession can bind captures to a verified window owner, sample raw frames, track accessibility tree changes, and manage bounded gestures. Use canvasBasis to anchor annotations to a window without reading its pixels.
+      - Present annotations in a click-through canvas for durationMs (60 seconds by default, up to 10 minutes), even after the presenting run ends. The canvas can also be dismissed, interrupted, or stopped with cancel(). Edits animate live, and addMany adds marks atomically and reveals them in order. Canvases support up to 16,384 marks, 262,144 path points, and 8 MiB per command, with named limit errors and fill-only rectangles and circles via strokeWidth: 0.
+      - Desktop pointer actions show a separate animated agent cursor on macOS, Windows, and composited X11. It does not move the user's pointer or appear in captures. Disable it with DesktopSessionOptions.agentCursor or check availability with DesktopFeatureCapabilities.agentCursor.
+      - On macOS, accessibility trees and axSnapshotDelta include destination URLs for links, web areas, and file rows, excluding inline data: URLs. Page navigation now appears as a changed web area.
+      - Local viewer snapshots, target-local paste, and separately authorized system-output recording now report their platform and target restrictions without expanding access. On macOS and Windows, system-output recordings preserve silent intervals and return a silent WAV when nothing plays.
+      Fixed
+      - Renaming a window no longer invalidates its canvas basis, scoped observations, or owner verification. Calling canvasBasis again preserves existing canvases. Canvas errors now distinguish invalid marks from stale geometry and explain when to list scenes with canvases or rebind after a move or resize.
+      - On macOS, accessibility clicks target a visible part of a control or refuse the click if none is reachable. Background clicks can scroll eligible clipped controls into view and verify the target before clicking. Accessibility reads handle briefly busy apps, stop on unresponsive apps, prioritize visible rows in large tables, and wait for Chromium and Electron renderers without exceeding the call's remaining time.
+      - Window reads after input now briefly wait for the UI to settle before taking captures, observations, or accessibility results—up to 1.5 seconds on macOS and 0.6 seconds elsewhere.
+      - Named punctuation keys (minus, equal, comma, period, slash, backslash, semicolon, quote, backquote, bracketleft, and bracketright) now use the main keyboard. Unknown key names suggest close matches.
+      - When a desktop addon is older than its host, the error now lists missing methods, the addon path and release, and how to rebuild it.
+      - On X11 and Wayland, scroll now interprets dx and dy as pixels, matching Windows at one wheel notch per 100 pixels. Scrolls over 27,300 pixels per axis are rejected.
+      - On Windows, takeover input now stops with UserIntervened at the user's first keystroke, click, or pointer movement and releases any held keys or buttons.
+      - Stale native addon caches are now cleaned up reliably on macOS hosts running many processes.
+      @oh-my-pi/pi-tui
+      Added
+      - nativeTspConnection() now lets native hosts advertise custom features during the handshake, access the terminal’s audio-endpoints, and receive other replies through onReply.
+      - A change UiEvent can now carry a string value containing the text returned by Tern’s editor after a pasted-text chip is edited.
+      - Commit hashes in Markdown code spans now appear as chips with the icon.commit glyph and a link-colored hash.
+      - Set SurfaceTemplate.holdDock to false to let the inline dock follow shrinking content instead of staying at the bottom of the screen below blank rows.
+      - Kitty-compatible terminals that support file transfers can now load inline images from file paths instead of receiving base64 data. Enable this with BlobFiles and setBlobFiles from @oh-my-pi/pi-tui/native/blobs; set PI_NO_KITTY_FILES=1 to disable it.
+      Changed
+      - The ASCII symbol set now displays the tool icon (icon.extensionTool) as # instead of TL.
+      Fixed
+      - Markdown file references now show language icons for recognized file types and retain the generic file icon for unknown types.
+      - Resizing now avoids stalls from off-screen Kitty images and flashing in long transcripts. The visible screen redraws immediately, and scrollback rebuilds in the background without blocking subsequent resizes.
+      - Fixed the terminal cursor disappearing when a focused dialog forwards edits to an editor. Use EditorTerm.caretFocus to specify which other node can keep the editor’s caret visible while focused (#22064, #22115 by @J4ck1e2000).
+      @oh-my-pi/pi-utils
+      Fixed
+      - Fixed patchInputPaths to recognize affected files in apply_patch input wrapped in an EOF heredoc or starting with an indented file header, without mistaking patch context lines for file headers (#22852 by @pasquale95).
+      - Fixed an issue that prevented esbuild from bundling @oh-my-pi/pi-utils/dirs (#22850 by @pasquale95).
+      @oh-my-pi/pi-wire
+      Added
+      - Added TSP live-audio support so terminal viewers can host a program’s live voice audio. The feature adds audio-endpoints, live-levels, and live-ended events and live-offer, live-answer, live-mute, and live-close queries.
+      - TSP change events now accept a string value when a pasted-text chip (omp.composer.chip with kind: "paste") is edited.
+      - TSP diff props now accept stream to indicate that a diff is still arriving. In automatic layout mode, Tern keeps the diff in a unified view until it is complete.
+      - TSP tool props now accept expired for calls that time out without producing output. Tern displays a strikethrough on the tool icon for these calls.
+      What's Changed
+      - fix(coding-agent): kept dialog focus on what its focus selector picks across redraws by @JustasMasiulis in https://github.com/can1357/oh-my-pi/pull/22844
+      - fix(utils): read package.json through its default JSON export by @pasquale95 in https://github.com/can1357/oh-my-pi/pull/22850
+      - fix(history): repair stale indexes on prompt writes by @metaphoric-dev in https://github.com/can1357/oh-my-pi/pull/22818
+      - fix(edit): align apply_patch preview paths with the parser by @pasquale95 in https://github.com/can1357/oh-my-pi/pull/22852
+      - fix(edit): refused remote creates behind unusual apply_patch headers by @H4vC in https://github.com/can1357/oh-my-pi/pull/22871
+      - fix(tools): kept mcp commands working after cd by @jefgen in https://github.com/can1357/oh-my-pi/pull/22738
+      - fix(acp): send turn updates before the prompt response by @Phoenix- in https://github.com/can1357/oh-my-pi/pull/21525
+      - fix(coding-agent): restore pruned marketplace links in plugin doctor by @materemias in https://github.com/can1357/oh-my-pi/pull/22873
+      - fix(tui): keep the composer caret visible during tool approval by @J4ck1e2000 in https://github.com/can1357/oh-my-pi/pull/22115
+      - fix(acp): route tool approvals through permission requests by @Phoenix- in https://github.com/can1357/oh-my-pi/pull/21473
+      - feat(session): kept every request an extension of the last, except at a sanctioned fold by @H4vC in https://github.com/can1357/oh-my-pi/pull/22931
+      - fix(session): /refresh rereads context files edited on disk by @H4vC in https://github.com/can1357/oh-my-pi/pull/22989
+      - fix(agent): trim oversized tool results before OpenAI tool and effort updates by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/22950
+      - fix(live): kept the TUI responsive while the OS holds a microphone start by @brymko in https://github.com/can1357/oh-my-pi/pull/23002
+      - fix(session): closed prefix-machine review gaps by @H4vC in https://github.com/can1357/oh-my-pi/pull/23004
+      New Contributors
+      - @jefgen made their first contribution in https://github.com/can1357/oh-my-pi/pull/22738
+      - @Phoenix- made their first contribution in https://github.com/can1357/oh-my-pi/pull/21525
+      Full Changelog: https://github.com/can1357/oh-my-pi/compare/v19.6.1...v19.7.0
+  ReleaseTime: 2026-12-15T20:31:17.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: can1357.oh-my-pi
+    PackageVersion: 19.7.0
+    SourceVersion: 19.7.0
+    PackageLocale: en-US
+    Repository:
+      UpstreamOwner: microsoft
+      UpstreamName: winget-pkgs
+      UpstreamBranch: master
+      OriginOwner: spectershell
+      OriginName: winget-pkgs
+      OriginBranch: master
+      RootPath: manifests
+  Lookup:
+    Repository: can1357/oh-my-pi
+    Tag: v19.7.0
+    ReleaseId: "483843072"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []
