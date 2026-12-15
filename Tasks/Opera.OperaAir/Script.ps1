@@ -14,7 +14,7 @@ $Object1 = Invoke-RestMethod -Uri 'https://autoupdate.opera.com/' -Method Post -
   </system>
   <product>
     <name>Opera Air</name>
-    <version>$($Context.Status.Contains('New') ? '115.0.5322.132' : $Context.LastState.Version)</version>
+    <version>$(($Context.Status.Contains('New') -or $Global:DumplingsPreference.Force) ? '115.0.5322.132' : $Context.LastState.Version)</version>
   </product>
 </autoupdate>
 "@
