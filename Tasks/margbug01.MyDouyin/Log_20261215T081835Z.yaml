@@ -1,0 +1,31 @@
+Version: 0.3.17
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/margbug01/MyDouyin/releases/download/v0.3.17/mydouyin-setup-0.3.17-amd64.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    - 桌面端播放器、多媒体键与窗口托盘 全桌面播放器（抖音 / TikTok、红果、B 站、YouTube、人人、MyTV、插件、MyLive、番茄听书与喜马拉雅）统一接入系统正在播放卡片与多媒体键控制（Windows SMTC、macOS Now Playing、Linux MPRIS），支持播停、切上下条/上下集与进度控制，并在老板键、隐身与退出时自动清理（#786）。桌面端各点播模式弹幕开关改为按模式独立记忆（danmakuByMode，兼容旧全局配置并支持分屏两栏独立）（#771）。「沉浸播放」下新增可选子开关「切换视频时显示文案」，切视频时可短暂弹出文案与控制栏（#765）。全桌面播放栏时间数字启用等宽数字特性（tnum）并在满 1 小时时补齐格式，消除秒数变化引起的布局抖动（#782）。开启「最小化窗口时缩到托盘」后统一遵循「切走窗口时」设置（自动暂停并回窗续播 / 自动小窗），「缩到托盘时继续播放」作为最高优先级覆盖（#785）。Windows x64 端 AI 字幕新增可选本地 Whisper 识别与 Qwen 翻译模型（按需显式下载并校验 SHA-256，独立进程推理），感谢 @DiMui 贡献（PR #777）。
+    - 抖音、B 站与直播播放修复 抖音共创视频支持解析并在文案区作者旁展示「共创 N」成员列表与主页直达（#760）；抖音通知面板拆分为「全部 / 评论 / 点赞 / 关注」标签、合并同目标相邻点赞并新增「点赞不计入通知红点」开关（#766）；抖音登录后默认后台轮询私信并显示界面「私信」按钮未读角标（#764）；修复复用 WebView 触发抖音身份验证时停留在旧页面盲等超时的问题，改为等待真实新页导航、隔离并发加载并支持超时自动重载与手动「重新载入」（#754）；抖音设置新增「隐藏抖音热搜」开关，隐藏当前侧栏页时自动切到首个可见页（#753）。B 站全屏 / 影院模式在主窗口与多窗口子窗口的右栏保留「详情」页签（#775）；播放页标题下方与详情页签新增「N 人正在看」实时在线人数（含番剧，播放期每 45 秒节流刷新）（#784）；修复 B 站动态页查看左侧边栏有更新的 UP 主后红点不消失，以及动态顶部相册漏显与超大图排版问题（#780）。Windows 开启 Sparkle 等系统代理遇 Media Foundation 报 0xc00d0035 时自动切入 Source Reader 本地文件兜底并修正 20 秒假卡顿提示（#772）。macOS 端 MyLive 聚合直播支持超过 100% 音量增益（最高 300%，AudioToolbox AAC 软限幅防削波）（#778）。修复 Linux 端 GStreamer 播放红果短剧自动连播换集无声的问题，感谢 @Wishing 贡献（PR #768）。
+    - WebDAV 加密同步、NAS 伴侣与 MyCCTV 央视直播插件 桌面端与 Android / Android TV 端新增基于 WebDAV 的口令加密账号同步（AES-256-GCM + PBKDF2-SHA256，mydouyin-accounts.enc.json），支持手机 / TV 反向同步回电脑及跨网多端按平台合并恢复（#779）。NAS 客厅伴侣新增分列表独立签名的多平台 M3U 直播订阅与可选的 Xtream Codes 直播接口，感谢 @rz467fzs7d 贡献（#709，PR #722 #776）。插件市场新增官方可选安装插件 MyCCTV（央视直播）（21 路央视直播、实时 EPG 节目单、多云 HLS 线路切换与极简图标）（#706）。
+    - Android 手机端与 Android TV 增强及稳定性 Android 手机端抖音新增顶栏「私信」查看入口，支持会话列表、未读角标与消息/分享作品查看（#703）。抖音与 TikTok 短视频及「观看历史」支持从上次观看位置续播，修复误滑切回原视频时从头播放并把历史进度条清零的问题（同步覆盖桌面观看历史）（#783）。Android 手机与 TV 端红果短剧选集列表（详情网格、竖屏抽屉、横屏选集条）支持按 5 秒尾差 / 播完规则高亮标记「已看」剧集（#773）。Android 端抖音新增「隐藏抖音热搜」与顶部分类自定义显隐开关（#753）。MyTV 订阅含本机可解析的 DEX type-3 源且未配对伴侣时，在报错页与搜索页直接提供一键「本机解析 T3」开关入口（#747）。修复 Android 5.1 老电视（Amlogic）硬解高规格点播流失败后原地重试的问题，二次失败自动降档清晰度并记住会话档位（#763）；限制 Android TV 焦点卡片跑马灯文本图层宽度在 2048px 以内，修复超长标题超过老电视 GPU 4096×4096 纹理上限导致的闪退（#770）。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/margbug01/MyDouyin/releases/tag/v0.3.17
+ReleaseTime: 2026-12-15T06:55:36.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-15T08:18:49.6669673+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-15T08:18:49.6669673+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
