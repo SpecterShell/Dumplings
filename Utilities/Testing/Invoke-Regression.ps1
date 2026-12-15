@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 <#
 .SYNOPSIS
   Run a component's offline unit tests or its complete fixture-enabled suite.

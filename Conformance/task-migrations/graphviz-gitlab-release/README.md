@@ -2,7 +2,7 @@
 
 This replay compares the frozen direct-REST task with the configured GitLab source in the normal checkout loader and a relocated flat stage. The stage selects `Task.Package`, `Source.GitLabRelease`, `Content.Html`, and `Content.Format`. Checkout must still bootstrap PackageModule, and the stage must not.
 
-Run on Windows with PowerShell 7.4 or later, Pester, PowerHTML 0.2.0, and powershell-yaml 0.4.12 available locally:
+Run on Windows with PowerShell 7.6 or later, Pester, PowerHTML 0.2.0, and powershell-yaml 0.4.12 available locally:
 
 ```powershell
 $config = New-PesterConfiguration

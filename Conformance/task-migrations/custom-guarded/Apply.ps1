@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 <#
 .SYNOPSIS
   Apply only hash-matched, passing proposals from the frozen ownership inventory.

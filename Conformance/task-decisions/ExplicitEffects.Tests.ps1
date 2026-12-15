@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 BeforeDiscovery {
   $cases = (Get-Content -Raw "$PSScriptRoot/../task-state/explicit-state.v1.json" | ConvertFrom-Json -AsHashtable).cases
 }

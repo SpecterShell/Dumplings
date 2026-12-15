@@ -1,6 +1,6 @@
 # Direct length replay
 
-From the repository root, run `Invoke-Pester ./Conformance/task-migrations/direct-length/Replay.Tests.ps1` with PowerShell 7.4 or later, the project's PowerShell dependencies and 7z. By default the test runs the migrated scripts, checks their release values and tracking decisions, and keeps all writes in `TestDrive`. It reuses the tracked-batch payload builder. Source responses, binary reader results, and signer observations are fixtures. Tracking, ZIP extraction, state writes, and dry manifest generation run against the real runtime.
+From the repository root, run `Invoke-Pester ./Conformance/task-migrations/direct-length/Replay.Tests.ps1` with PowerShell 7.6 or later, the project's PowerShell dependencies and 7z. By default the test runs the migrated scripts, checks their release values and tracking decisions, and keeps all writes in `TestDrive`. It reuses the tracked-batch payload builder. Source responses, binary reader results, and signer observations are fixtures. Tracking, ZIP extraction, state writes, and dry manifest generation run against the real runtime.
 
 Pass `OriginalsPath` to compare against a directory of pre-migration scripts laid out as `<package>/Script.ps1`. Pass `EvidencePath` only if you want to export JSON. The combined migration snapshot can be replayed with:
 

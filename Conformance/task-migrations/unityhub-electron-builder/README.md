@@ -2,7 +2,7 @@
 
 This replay compares the frozen direct-YAML task in the checkout loader with the configured `electron-builder` task in both the checkout loader and a relocated `Task.Package` + `Source.ElectronBuilder` stage. It runs Core's source binding, the real update decision, and the WinGet dry-run pipeline. The checkout must still bootstrap PackageModule; the stage must not.
 
-Run on Windows in PowerShell 7.4 or later with Pester and powershell-yaml installed:
+Run on Windows in PowerShell 7.6 or later with Pester and powershell-yaml installed:
 
 ```powershell
 $config = New-PesterConfiguration

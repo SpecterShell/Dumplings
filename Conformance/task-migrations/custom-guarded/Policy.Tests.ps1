@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 Describe 'Guarded migration eligibility' {
   BeforeAll {
     Import-Module "$PSScriptRoot/Policy.psm1" -Force

@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 # SPDX-License-Identifier: GPL-3.0-or-later
 param ([Parameter(Mandatory)][string]$RunDirectory)
 

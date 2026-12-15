@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 # SPDX-License-Identifier: MIT
 
 Describe 'Staged electron-builder source provider' {
@@ -71,13 +71,13 @@ namespace Dumplings.Conformance {
 
   It 'registers just the selected staged provider and owns the default typed HTTP service' {
     $StageOutput.Count | Should -Be 0
-    (Get-ChildItem -LiteralPath $Modules -Directory).Name | Sort-Object | Should -Be @('Content.ElectronBuilderFeed', 'Source.Core', 'Source.ElectronBuilder')
+    (Get-ChildItem -LiteralPath $Modules -Directory).Name | Sort-Object | Should -Be @('Content.ElectronBuilderFeed', 'Network.Http', 'Source.Core', 'Source.ElectronBuilder')
     Get-ChildItem -LiteralPath $Modules -Recurse -File -Filter 'NSIS.psm1' | Should -BeNullOrEmpty
     foreach ($Name in 'ConvertFrom-ElectronBuilderUpdateFeed', 'ConvertFrom-ElectronBuilderLatestYaml') {
       (Get-Command $Name).Module.Path | Should -Be (Join-Path $Modules 'Content.ElectronBuilderFeed/Libraries/Data/ElectronBuilderFeed.psm1')
     }
-    $PluginRuntime.Realm.GetSyncHookSteps('runner:starting').Length | Should -Be 1
-    $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'runner:starting' -Context $Context
+    $PluginRuntime.Realm.GetSyncHookSteps('providers:register').Length | Should -Be 1
+    $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'providers:register' -Context $Context
     $Registry.Seal()
 
     $Binding = Resolve-DumplingsTaskSource -Registry $Registry -TaskName 'Adobe.WorkfrontProof' -Source $Source
@@ -96,7 +96,7 @@ namespace Dumplings.Conformance {
     $OriginalPackageModules = (Get-Module PackageModule | ForEach-Object Path) -join "`n"
     $Handler = [Dumplings.Conformance.ElectronBuilderFixtureHandler]::new($Fixture)
     $Client = [Net.Http.HttpClient]::new($Handler)
-    $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'runner:starting' -Context @{ Registry = $Context.Registry; Scope = $Context.Scope; HttpClient = $Client }
+    $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'providers:register' -Context @{ Registry = $Context.Registry; Scope = $Context.Scope; HttpClient = $Client }
     $Registry.Seal()
     $Binding = Resolve-DumplingsTaskSource -Registry $Registry -TaskName 'Adobe.WorkfrontProof' -Source $Source
     [object]::ReferenceEquals($Client, $Binding.Services['http']) | Should -BeTrue
@@ -163,8 +163,8 @@ namespace Dumplings.Conformance {
       })
     $CheckoutRuntime = Start-DumplingsPluginRuntime -Plugin $Definitions
     try {
-      $CheckoutRuntime.Realm.GetSyncHookSteps('runner:starting').Length | Should -Be 2
-      $null = Invoke-DumplingsPluginHook -Runtime $CheckoutRuntime -Name 'runner:starting' -Context $Context
+      $CheckoutRuntime.Realm.GetSyncHookSteps('providers:register').Length | Should -Be 2
+      $null = Invoke-DumplingsPluginHook -Runtime $CheckoutRuntime -Name 'providers:register' -Context $Context
     } finally {
       $CheckoutRuntime.Dispose()
     }
@@ -191,7 +191,7 @@ namespace Dumplings.Conformance {
     @{ Case = 'a URI with credentials'; Options = @{ Uri = 'https://user:pass@updates.example.invalid/latest.yml' }; Message = '*without credentials*' }
   ) {
     $Handler = [Dumplings.Conformance.ElectronBuilderFixtureHandler]::new($Fixture)
-    $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'runner:starting' -Context @{ Registry = $Context.Registry; Scope = $Context.Scope; HttpClient = ([Net.Http.HttpClient]::new($Handler)) }
+    $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'providers:register' -Context @{ Registry = $Context.Registry; Scope = $Context.Scope; HttpClient = ([Net.Http.HttpClient]::new($Handler)) }
     $Registry.Seal()
     $Source.Options = $Options
     { Resolve-DumplingsTaskSource -Registry $Registry -TaskName 'Adobe.WorkfrontProof' -Source $Source } | Should -Throw $Message
@@ -201,7 +201,7 @@ namespace Dumplings.Conformance {
   It 'surfaces a failed feed request without returning a release' {
     $Handler = [Dumplings.Conformance.ElectronBuilderFixtureHandler]::new($Fixture)
     $Handler.Status = [Net.HttpStatusCode]::NotFound
-    $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'runner:starting' -Context @{ Registry = $Context.Registry; Scope = $Context.Scope; HttpClient = ([Net.Http.HttpClient]::new($Handler)) }
+    $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'providers:register' -Context @{ Registry = $Context.Registry; Scope = $Context.Scope; HttpClient = ([Net.Http.HttpClient]::new($Handler)) }
     $Registry.Seal()
     $Binding = Resolve-DumplingsTaskSource -Registry $Registry -TaskName 'Adobe.WorkfrontProof' -Source $Source
 

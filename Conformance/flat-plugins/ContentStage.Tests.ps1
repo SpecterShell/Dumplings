@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 
 Describe 'Flat content plugins' -Tag Unit {
   BeforeAll {

@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 <#
 .SYNOPSIS
   Replay physical multi-file fixtures through the staged validator and the compiled SDK CLI.

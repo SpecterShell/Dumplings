@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 BeforeDiscovery {
   $ordinary = Get-Content -Raw -LiteralPath "$PSScriptRoot/ordinary.v1.json" | ConvertFrom-Json -AsHashtable
   $tracked = Get-Content -Raw -LiteralPath "$PSScriptRoot/tracked.v1.json" | ConvertFrom-Json -AsHashtable

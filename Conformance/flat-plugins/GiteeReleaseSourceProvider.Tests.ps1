@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 # SPDX-License-Identifier: MIT
 
 Describe 'Standalone Gitee release source' -Tag Offline {
@@ -27,7 +27,7 @@ Describe 'Standalone Gitee release source' -Tag Offline {
       $handler.Status = $Status
       $hookContext = @{ Registry = $Context.Registry; Scope = $Context.Scope; HttpClient = ([Net.Http.HttpClient]::new($handler)) }
       if ($CredentialProviderId) { $hookContext.CredentialProviderId = $CredentialProviderId }
-      $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'runner:starting' -Context $hookContext
+      $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'providers:register' -Context $hookContext
       $Registry.Seal()
       @{
         Handler = $handler
@@ -61,9 +61,9 @@ Describe 'Standalone Gitee release source' -Tag Offline {
 
   It 'stages only the source and credential dependencies, and owns the default services' {
     $StageOutput | Should -BeNullOrEmpty
-    @((Get-ChildItem -LiteralPath $Modules -Directory).Name | Sort-Object) | Should -Be @('Credentials.Token', 'Source.Core', 'Source.GiteeRelease')
-    $PluginRuntime.Realm.GetSyncHookSteps('runner:starting').Length | Should -Be 1
-    $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'runner:starting' -Context $Context
+    @((Get-ChildItem -LiteralPath $Modules -Directory).Name | Sort-Object) | Should -Be @('Credentials.Token', 'Network.Http', 'Source.Core', 'Source.GiteeRelease')
+    $PluginRuntime.Realm.GetSyncHookSteps('providers:register').Length | Should -Be 1
+    $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'providers:register' -Context $Context
     $Registry.Seal()
     $binding = Resolve-DumplingsTaskSource -Registry $Registry -TaskName 'CTerm.CTerm' -Source $Source
     $binding.ScriptPath | Should -BeExactly (Join-Path $PluginRoot 'Libraries/Read-GiteeRelease.ps1')
@@ -107,7 +107,7 @@ Describe 'Standalone Gitee release source' -Tag Offline {
     @{ Case = 'an encoded separator'; Options = @{ Repository = 'devcpp/cterm%2Freleases' }; Pattern = '*owner/repository*' }
   ) {
     $handler = [GiteeReleaseFixtureHandler]::new($Uri, '')
-    $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'runner:starting' -Context @{ Registry = $Context.Registry; Scope = $Context.Scope; HttpClient = ([Net.Http.HttpClient]::new($handler)) }
+    $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'providers:register' -Context @{ Registry = $Context.Registry; Scope = $Context.Scope; HttpClient = ([Net.Http.HttpClient]::new($handler)) }
     $Registry.Seal()
     $Source.Options = $Options
     { Resolve-DumplingsTaskSource -Registry $Registry -TaskName 'CTerm.CTerm' -Source $Source } | Should -Throw $Pattern
@@ -175,7 +175,7 @@ Describe 'Standalone Gitee release source' -Tag Offline {
 
   It 'rejects a missing named credential at Core preflight before making a request' {
     $handler = [GiteeReleaseFixtureHandler]::new($Uri, $Feed)
-    $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'runner:starting' -Context @{ Registry = $Context.Registry; Scope = $Context.Scope; HttpClient = ([Net.Http.HttpClient]::new($handler)); CredentialProviderId = 'fixture.missing' }
+    $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'providers:register' -Context @{ Registry = $Context.Registry; Scope = $Context.Scope; HttpClient = ([Net.Http.HttpClient]::new($handler)); CredentialProviderId = 'fixture.missing' }
     $Registry.Seal()
     { Resolve-DumplingsTaskSource -Registry $Registry -TaskName 'CTerm.CTerm' -Source $Source } | Should -Throw '*fixture.missing*credential.token*'
     $handler.Requests | Should -Be 0

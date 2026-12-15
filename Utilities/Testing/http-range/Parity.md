@@ -1,6 +1,6 @@
 # Parser parity on pinned fixtures
 
-Run from the Dumplings root on Windows with PowerShell 7.4 or later and the local fixture depot. The harness verifies the lengths and SHA-256 values in the [fixture catalog](../Data/fixture-catalog.csv) before invoking a parser.
+Run from the Dumplings root on Windows with PowerShell 7.6 or later and the local fixture depot. The harness verifies the lengths and SHA-256 values in the [fixture catalog](../Data/fixture-catalog.csv) before invoking a parser.
 
 ```powershell
 ./Utilities/Testing/http-range/Measure-InstallerRangeParity.ps1 -Case MSIX,MSI -Loopback -OutputDirectory ./Sandbox/Evidence/range-parity

@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 param ($Context)
 
 # The frozen script predates the explicit Context parameter and source binding.

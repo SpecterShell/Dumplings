@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 # SPDX-License-Identifier: MIT
 
 Describe 'Build cursor replay (<Package>)' -Tag Offline -Skip:(-not $IsWindows) -ForEach @(

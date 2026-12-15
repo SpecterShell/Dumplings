@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 $root = (Resolve-Path "$PSScriptRoot/../../..").Path
 $evidence = "$root/Sandbox/Evidence/direct-tracking"
 $applied = @{

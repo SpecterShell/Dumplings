@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 # SPDX-License-Identifier: MIT
 
 Describe 'Standalone GitLab release source' -Tag Offline {
@@ -25,7 +25,7 @@ Describe 'Standalone GitLab release source' -Tag Offline {
     function New-GitLabFixtureBinding ([string]$Body, [Net.HttpStatusCode]$Status = 'OK') {
       $handler = [GitLabReleaseFixtureHandler]::new($Uri, $Body)
       $handler.Status = $Status
-      $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'runner:starting' -Context @{ Registry = $Context.Registry; Scope = $Context.Scope; HttpClient = ([Net.Http.HttpClient]::new($handler)) }
+      $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'providers:register' -Context @{ Registry = $Context.Registry; Scope = $Context.Scope; HttpClient = ([Net.Http.HttpClient]::new($handler)) }
       $Registry.Seal()
       @{
         Handler = $handler
@@ -51,9 +51,9 @@ Describe 'Standalone GitLab release source' -Tag Offline {
 
   It 'stages only the source, and the run scope owns the default bounded HTTP client' {
     $StageOutput | Should -BeNullOrEmpty
-    (Get-ChildItem -LiteralPath $Modules -Directory).Name | Sort-Object | Should -Be @('Source.Core', 'Source.GitLabRelease')
-    $PluginRuntime.Realm.GetSyncHookSteps('runner:starting').Length | Should -Be 1
-    $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'runner:starting' -Context $Context
+    (Get-ChildItem -LiteralPath $Modules -Directory).Name | Sort-Object | Should -Be @('Network.Http', 'Source.Core', 'Source.GitLabRelease')
+    $PluginRuntime.Realm.GetSyncHookSteps('providers:register').Length | Should -Be 1
+    $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'providers:register' -Context $Context
     $Registry.Seal()
     $binding = Resolve-DumplingsTaskSource -Registry $Registry -TaskName 'Graphviz.Graphviz' -Source $Source
     $binding.ScriptPath | Should -BeExactly (Join-Path $PluginRoot 'Libraries/Read-GitLabRelease.ps1')
@@ -92,7 +92,7 @@ Describe 'Standalone GitLab release source' -Tag Offline {
     @{ Case = 'a fractional number'; Options = @{ ProjectId = 2.5 }; Pattern = '*positive YAML integer*' }
   ) {
     $handler = [GitLabReleaseFixtureHandler]::new($Uri, '')
-    $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'runner:starting' -Context @{ Registry = $Context.Registry; Scope = $Context.Scope; HttpClient = ([Net.Http.HttpClient]::new($handler)) }
+    $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'providers:register' -Context @{ Registry = $Context.Registry; Scope = $Context.Scope; HttpClient = ([Net.Http.HttpClient]::new($handler)) }
     $Registry.Seal()
     $Source.Options = $Options
     { Resolve-DumplingsTaskSource -Registry $Registry -TaskName 'Graphviz.Graphviz' -Source $Source } | Should -Throw $Pattern

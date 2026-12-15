@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 Describe 'Staged repository-change isolation' -Tag Offline {
   BeforeAll {
     $root = (Resolve-Path "$PSScriptRoot/../..").Path

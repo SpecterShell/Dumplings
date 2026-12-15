@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 # SPDX-License-Identifier: MIT
 
 param([string]$BaselineStage)
@@ -93,11 +93,11 @@ Describe 'Plugin-owned browser, messaging and Tauri stages' -Tag Offline {
 
   It 'keeps shared files and command dependencies with their owners' {
     & "$PSScriptRoot/Support/Assert-StoreExport.ps1" -CheckoutStore $Package -Stage $Relocated -Plugin $Ids
-    $Layout.Plugins['Messaging.Core'].Requires | Should -BeExactly 'Content.Text'
-    $Layout.Plugins['Messaging.Matrix'].Requires | Should -Be @('Content.Html', 'Messaging.Core', 'Network.Web')
-    $Layout.Plugins['Messaging.Telegram'].Requires | Should -Be @('Messaging.Core', 'Network.Web')
+    $Layout.Plugins['Messaging.Core'].Requires | Should -Be @('Content.Text', 'Network.Http')
+    $Layout.Plugins['Messaging.Matrix'].Requires | Should -Be @('Content.Html', 'Messaging.Core', 'Network.Http', 'Network.Web')
+    $Layout.Plugins['Messaging.Telegram'].Requires | Should -Be @('Messaging.Core', 'Network.Http', 'Network.Web')
     $Layout.Plugins['Browser.Playwright'].Requires | Should -BeExactly 'Browser.Common'
-    $Layout.Plugins['Browser.WebDriver'].Requires | Should -BeExactly 'Browser.Common'
+    $Layout.Plugins['Browser.WebDriver'].Requires | Should -Be @('Browser.Common', 'Installer.Toolkit')
     $Layout.Plugins['Provider.Tauri'].Requires | Should -BeExactly 'Installer.Toolkit'
     Test-Path -LiteralPath "$Relocated/Plugins/Messaging.Core/Libraries/Messaging/MessageQueue.psm1" | Should -BeTrue
     Test-Path -LiteralPath "$Relocated/Plugins/Browser.Playwright/Hooks/Browser.Common.ps1" | Should -BeFalse

@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 <#
 .SYNOPSIS
   Run an isolated static Inspect, Expand, and 3rd-party oracle correctness audit across pinned installer families.

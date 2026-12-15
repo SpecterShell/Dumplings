@@ -16,7 +16,7 @@ Read the matching skill before domain work:
 
 ## Safety and evidence
 
-- Use PowerShell 7.4+ from the Dumplings root unless targeting a submodule.
+- Use PowerShell 7.6+ from the Dumplings root unless targeting a submodule.
 - Never execute an unknown installer or extracted payload on the host. Use static analysis on the host and an isolated VM for dynamic evidence; ask in group chat before using a shared VM and follow [vm-validation.md](.agents/skills/analyze-winget-installer/references/workflows/vm-validation.md). Stop and warn on malware alerts.
 - Do not invent metadata, registry values, switches, binary-field meanings, or runtime behavior. Preserve unresolved evidence and prefer installed ARP evidence when reachable.
 - Keep secrets local (`.env`, `Secret.yaml`) and scratch outputs in ignored `Sandbox/` or `Outputs/`.

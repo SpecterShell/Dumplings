@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 Describe 'Read-only fixture catalog audit' {
   BeforeAll {
     $audit = Join-Path $PSScriptRoot 'Get-FixtureCatalogAudit.ps1'

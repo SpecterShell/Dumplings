@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 # SPDX-License-Identifier: MIT
 
 function Update-DryRunReplayDescriptor ([string]$Owner) {
@@ -20,7 +20,7 @@ function Update-DryRunReplayDescriptor ([string]$Owner) {
   Version           = '0.1.0'
   Description       = 'Offline dry-run replay hook owner.'
   License           = 'MIT'
-  PowerShellVersion = '7.4'
+  PowerShellVersion = '7.6'
   Dependencies      = @()
   Modules           = @()$runtimeLine
   Hooks             = $hookLiteral
@@ -53,7 +53,7 @@ function Install-DryRunSourceStartupWrapper ([string]$Owner, [string]$ProviderId
   $runtimePath = Join-Path $targetDir 'Runtime.ps1'
   if ($isCheckout) {
     $wrapper = @'
-#Requires -Version 7.4
+#Requires -Version 7.6
 $HookDir = $PSScriptRoot
 @{
   Apply = {
@@ -74,7 +74,7 @@ $HookDir = $PSScriptRoot
       Move-Item -LiteralPath $runtimePath -Destination $origPath
     }
     $wrapper = @'
-#Requires -Version 7.4
+#Requires -Version 7.6
 $Orig = & (Join-Path $PSScriptRoot 'OriginalRuntime.ps1')
 $OrigApply = $Orig.Apply
 $HookDir = $PSScriptRoot

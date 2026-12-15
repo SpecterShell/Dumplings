@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 # SPDX-License-Identifier: MIT
 
 param (
@@ -16,17 +16,18 @@ if ($Stage) {
   $PluginRoot = Join-Path $Modules 'Source.Sparkle'
   if (@(. (Join-Path $Stage 'Import-Plugins.ps1')).Count -ne 0) { throw 'Stage import emitted output.' }
   $stagedNames = @((Get-ChildItem -LiteralPath $Modules -Directory).Name | Sort-Object)
-  if (($stagedNames -join ',') -cne 'Source.Core,Source.Sparkle') { throw 'Unexpected staged plugins.' }
+  if (($stagedNames -join ',') -cne 'Network.Http,Source.Core,Source.Sparkle') { throw 'Unexpected staged plugins.' }
 } else {
   $Modules = Join-Path $Repo 'Modules'
   $PluginRoot = Join-Path $Modules 'Dumplings.Plugins/Plugins/Source.Sparkle'
+  Import-Module (Join-Path $Modules 'Dumplings.Plugins/Plugins/Network.Http/Libraries/Networking/Http.psm1') -Global -ErrorAction Stop
 }
 $RuntimePath = Join-Path $PluginRoot 'Runtime.ps1'
 if (!(Test-Path -LiteralPath $RuntimePath -PathType Leaf)) { throw 'The Sparkle runtime script was not found.' }
 $Def = & $RuntimePath
 $Def.Id = 'Source.Sparkle'
 $PluginRuntime = Start-DumplingsPluginRuntime -Plugin @($Def)
-if ($PluginRuntime.Realm.GetSyncHookSteps('runner:starting').Length -ne 1) { throw 'The Sparkle lifecycle hook was not registered exactly once.' }
+if ($PluginRuntime.Realm.GetSyncHookSteps('providers:register').Length -ne 1) { throw 'The Sparkle lifecycle hook was not registered exactly once.' }
 
 Add-Type -TypeDefinition @'
 using System.Net;
@@ -71,7 +72,7 @@ $TaskName = 'FlorianHeidenreich.Mp3tag'
 $Registry = [Dumplings.Core.ProviderRegistry]::new()
 $RunScope = [Dumplings.Core.ResourceScope]::new('Sparkle default service proof')
 try {
-  $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'runner:starting' -Context @{ Registry = $Registry; Scope = $RunScope }
+  $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'providers:register' -Context @{ Registry = $Registry; Scope = $RunScope }
   $Registry.Seal()
   $Binding = Resolve-DumplingsTaskSource -Registry $Registry -TaskName $TaskName -Source $Source
   $DefaultClient = $Binding.Services['http']
@@ -86,7 +87,7 @@ $Handler = [AppcastFixtureHandler]::new()
 $Registry = [Dumplings.Core.ProviderRegistry]::new()
 $RunScope = [Dumplings.Core.ResourceScope]::new('Sparkle fixture replay')
 try {
-  $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'runner:starting' -Context @{ Registry = $Registry; Scope = $RunScope; HttpClient = ([Net.Http.HttpClient]::new($Handler)) }
+  $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'providers:register' -Context @{ Registry = $Registry; Scope = $RunScope; HttpClient = ([Net.Http.HttpClient]::new($Handler)) }
   $Registry.Seal()
   foreach ($Uri in 'relative.xml', 'file:///local.xml', 'https://user:pass@example.invalid/feed', 'https://example.invalid/feed#fragment') {
     Assert-Rejected {

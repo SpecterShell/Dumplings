@@ -1,6 +1,6 @@
 # NSIS simulation experiments
 
-These experiments statically inspect cached installers or replay events from those inspections. They use disposable plugin exports and do not change the shipped parser. Run them from the repository root on Windows with PowerShell 7.4 or later. Build and evidence outputs belong under `Sandbox/Evidence`.
+These experiments statically inspect cached installers or replay events from those inspections. They use disposable plugin exports and do not change the shipped parser. Run them from the repository root on Windows with PowerShell 7.6 or later. Build and evidence outputs belong under `Sandbox/Evidence`.
 
 ## Replay the same branches
 

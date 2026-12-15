@@ -21,7 +21,7 @@ $result = Invoke-Pester -Path ./Conformance -Output Detailed -PassThru
 if ($result.Result -ne 'Passed') { throw 'Conformance replay failed.' }
 ```
 
-Use PowerShell 7.4+ on Windows for the full baseline. For a quick task-only run, pass `./Conformance/task-decisions, ./Conformance/task-state` to `Invoke-Pester -Path`. The CCFLink baseline separately invokes detection, inspection and switch analysis on a 489 MB file and can take several minutes. Installer binaries stay in the durable fixture cache. An unavailable real file is a coverage gap; do not count a skipped replay as evidence. No replay requires an installer to run, a message to be delivered or a repository to be updated.
+Use PowerShell 7.6+ on Windows for the full baseline. For a quick task-only run, pass `./Conformance/task-decisions, ./Conformance/task-state` to `Invoke-Pester -Path`. The CCFLink baseline separately invokes detection, inspection and switch analysis on a 489 MB file and can take several minutes. Installer binaries stay in the durable fixture cache. An unavailable real file is a coverage gap; do not count a skipped replay as evidence. No replay requires an installer to run, a message to be delivered or a repository to be updated.
 
 The [baseline inventory](../Utilities/Testing/Data/baseline.json) identifies the original checkout and its provisional work. The [explicit effects replay](task-decisions/ExplicitEffects.Tests.ps1) checks the public commands against the same ambient and replacement states used by the renderer and local manifest engine.
 

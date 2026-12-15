@@ -10,7 +10,7 @@
 | Prefetch | 2 | Reads an archive before checking so the discovered installer entry names the correct member. |
 | Outside this batch | 1 | Fortinet.FortiClientVPN enriches the checked candidate from a nested MSI before completion. This fixture set has no pinned FCP image table or matching FIMG/MSI for an end-to-end replay. |
 
-Run the suite from the repository root with PowerShell 7.4 or later, Pester, the project's normal PowerShell dependencies and 7z on PATH:
+Run the suite from the repository root with PowerShell 7.6 or later, Pester, the project's normal PowerShell dependencies and 7z on PATH:
 
 ```powershell
 Invoke-Pester ./Conformance/task-migrations/tracked-batches/Replay.Tests.ps1

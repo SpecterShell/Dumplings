@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 <#
 .SYNOPSIS
   Measure the phases of a selected non-solid NSIS extraction in one fresh pwsh process.

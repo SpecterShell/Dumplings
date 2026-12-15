@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 # SPDX-License-Identifier: MIT
 
 Describe 'Standalone AtomGit release source' -Tag Offline {
@@ -25,7 +25,7 @@ Describe 'Standalone AtomGit release source' -Tag Offline {
       $handler = [GitLabReleaseFixtureHandler]::new($uri, $Body)
       $handler.Status = $Status
       $hookContext = @{ Registry = $context.Registry; Scope = $context.Scope; HttpClient = ([Net.Http.HttpClient]::new($handler)) }
-      $null = Invoke-DumplingsPluginHook -Runtime $pluginRuntime -Name 'runner:starting' -Context $hookContext
+      $null = Invoke-DumplingsPluginHook -Runtime $pluginRuntime -Name 'providers:register' -Context $hookContext
       $registry.Seal()
       $handler
     }
@@ -48,8 +48,8 @@ Describe 'Standalone AtomGit release source' -Tag Offline {
 
   It 'stages one plugin and owns the default bounded HTTP client' {
     $loaded | Should -BeNullOrEmpty
-    (Get-ChildItem -LiteralPath $modules -Directory).Name | Sort-Object | Should -Be @('Source.AtomGitRelease', 'Source.Core')
-    $null = Invoke-DumplingsPluginHook -Runtime $pluginRuntime -Name 'runner:starting' -Context $context
+    (Get-ChildItem -LiteralPath $modules -Directory).Name | Sort-Object | Should -Be @('Network.Http', 'Source.AtomGitRelease', 'Source.Core')
+    $null = Invoke-DumplingsPluginHook -Runtime $pluginRuntime -Name 'providers:register' -Context $context
     $registry.Seal()
     $binding = Resolve-DumplingsTaskSource -Registry $registry -TaskName 'AtomGit.AtomCode' -Source $source
     $binding.ScriptPath | Should -BeExactly (Join-Path $modules 'Source.AtomGitRelease/Libraries/Read-AtomGitRelease.ps1')

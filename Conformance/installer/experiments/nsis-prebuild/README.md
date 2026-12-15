@@ -1,6 +1,6 @@
 # NSIS prebuilt helper experiment
 
-Run on Windows with PowerShell 7.4 or newer, an installed .NET SDK for the runtime that PowerShell uses, and the pinned fixtures from the local `Dumplings-TestFixtures` cache. Nothing downloads or executes an installer.
+Run on Windows with PowerShell 7.6 or newer, an installed .NET SDK for the runtime that PowerShell uses, and the pinned fixtures from the local `Dumplings-TestFixtures` cache. Nothing downloads or executes an installer.
 
 ```powershell
 ./Conformance/installer/experiments/nsis-prebuild/Invoke-Experiment.ps1 -Pairs 1 -WarmCalls 1

@@ -1,6 +1,6 @@
 # Cold and reused Core workers
 
-Run from the repository root with PowerShell 7.4 or later and the installed Dumplings dependencies:
+Run from the repository root with PowerShell 7.6 or later and the installed Dumplings dependencies:
 
 ```powershell
 ./Utilities/Testing/worker-profile/Measure.ps1 -IncludeParallel

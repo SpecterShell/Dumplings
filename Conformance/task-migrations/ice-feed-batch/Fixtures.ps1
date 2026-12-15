@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 
 # The historical log samples and live title contracts are recorded in Replay.ps1.
 $packages = [ordered]@{

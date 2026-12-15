@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 # SPDX-License-Identifier: MIT
 
 Describe 'Standalone Squirrel RELEASES source' -Tag Offline {
@@ -35,7 +35,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA App-1.2.1-full.nupkg 3456
       $handler = [SquirrelReleasesFixtureHandler]::new($Uri, $Body)
       $handler.Status = $Status
       $handler.Utf16WithBom = $Utf16WithBom.IsPresent
-      $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'runner:starting' -Context @{ Registry = $Context.Registry; Scope = $Context.Scope; HttpClient = ([Net.Http.HttpClient]::new($handler)) }
+      $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'providers:register' -Context @{ Registry = $Context.Registry; Scope = $Context.Scope; HttpClient = ([Net.Http.HttpClient]::new($handler)) }
       $Registry.Seal()
       @{
         Handler = $handler
@@ -61,9 +61,9 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA App-1.2.1-full.nupkg 3456
 
   It 'stages only the source and owns the default bounded HTTP client' {
     $StageOutput | Should -BeNullOrEmpty
-    (Get-ChildItem -LiteralPath $Modules -Directory).Name | Sort-Object | Should -Be @('Source.Core', 'Source.SquirrelReleases')
-    $PluginRuntime.Realm.GetSyncHookSteps('runner:starting').Length | Should -Be 1
-    $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'runner:starting' -Context $Context
+    (Get-ChildItem -LiteralPath $Modules -Directory).Name | Sort-Object | Should -Be @('Network.Http', 'Source.Core', 'Source.SquirrelReleases')
+    $PluginRuntime.Realm.GetSyncHookSteps('providers:register').Length | Should -Be 1
+    $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'providers:register' -Context $Context
     $Registry.Seal()
     $binding = Resolve-DumplingsTaskSource -Registry $Registry -TaskName 'Amazon.Chime' -Source $Source
     $binding.ScriptPath | Should -BeExactly (Join-Path $PluginRoot 'Libraries/Read-SquirrelReleases.ps1')
@@ -121,7 +121,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA App-1.2.1-full.nupkg 3456
     @{ Case = 'credentials'; Options = @{ Uri = 'https://a:b@ex.invalid/RELEASES' }; Pattern = '*without credentials*' }
   ) {
     $handler = [SquirrelReleasesFixtureHandler]::new($Uri, '')
-    $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'runner:starting' -Context @{ Registry = $Context.Registry; Scope = $Context.Scope; HttpClient = ([Net.Http.HttpClient]::new($handler)) }
+    $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'providers:register' -Context @{ Registry = $Context.Registry; Scope = $Context.Scope; HttpClient = ([Net.Http.HttpClient]::new($handler)) }
     $Registry.Seal()
     $Source.Options = $Options
     { Resolve-DumplingsTaskSource -Registry $Registry -TaskName 'Amazon.Chime' -Source $Source } | Should -Throw $Pattern

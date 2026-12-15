@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 <#
 .SYNOPSIS
   Profile one hash-pinned local installer per discovered family in an isolated PowerShell worker.

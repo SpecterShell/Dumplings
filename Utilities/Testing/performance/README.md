@@ -1,6 +1,6 @@
 # Installer family performance sweep
 
-Run from the Dumplings root in PowerShell 7.4 or later:
+Run from the Dumplings root in PowerShell 7.6 or later:
 
 ```powershell
 ./Utilities/Testing/performance/Measure-InstallerFamilies.ps1 -OutputDirectory ./Sandbox/Evidence/installer-profile

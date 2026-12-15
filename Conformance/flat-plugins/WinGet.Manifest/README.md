@@ -1,6 +1,6 @@
 # Standalone WinGet manifest validation
 
-Build a fresh stage in PowerShell 7.4 or later. The machine that runs the stage must already have `powershell-yaml` 0.4.12 on `PSModulePath`. Staging and import do not install modules.
+Build a fresh stage in PowerShell 7.6 or later. The machine that runs the stage must already have `powershell-yaml` 0.4.12 on `PSModulePath`. Staging and import do not install modules.
 
 ```powershell
 $stage = ./Utilities/Testing/New-DumplingsPluginStage.ps1 -Destination (Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid())) -Plugin WinGet.Manifest

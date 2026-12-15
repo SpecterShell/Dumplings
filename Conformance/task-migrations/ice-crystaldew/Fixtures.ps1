@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 
 $families = [ordered]@{
   CrystalDiskInfo  = @{ Versions = '9.9.3', '9.9.4', '9.9.5'; Editions = 'Standard', 'Aoi', 'KureiKei', 'Shizuku' }

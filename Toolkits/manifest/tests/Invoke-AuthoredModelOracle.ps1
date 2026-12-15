@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 <#
 .SYNOPSIS
   Capture the staged PowerShell model and optional native validation for static SDK fixtures.

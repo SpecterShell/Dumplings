@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 <#
 .SYNOPSIS
   Hash each catalogued fixture from disk without downloading, running or modifying it.

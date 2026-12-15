@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 # SPDX-License-Identifier: MIT
 
 Describe 'Preset-backed Inno, Qt Installer Framework, and Setup Factory families' -Skip:(-not $IsWindows) {

@@ -1,6 +1,6 @@
 # Installer oracle replay
 
-Run from the Dumplings root on Windows with PowerShell 7.4+, Pester 5.8+, and initialized Core and Dumplings.Plugins checkouts:
+Run from the Dumplings root on Windows with PowerShell 7.6+, Pester 5.8+, and initialized Core and Dumplings.Plugins checkouts:
 
 ```powershell
 $result = Invoke-Pester ./Conformance/installer -Output Detailed -PassThru

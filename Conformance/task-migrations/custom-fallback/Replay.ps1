@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 # Reuse the real PackageTask/effect recorder in a fresh process only.
 . "$PSScriptRoot/../custom-single/Replay.ps1"
 

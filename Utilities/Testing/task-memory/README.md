@@ -1,6 +1,6 @@
 # Core task memory soak
 
-Run from the repository root in PowerShell 7.4 or later with `powershell-yaml` and `PowerHTML` already installed. The default uses the checkout loader, two thread-job workers and no `-PassThru`, like the scheduled workflow. The harness copies the current Core and module sources, including local changes, into a fresh directory under `Sandbox`. It records their hashes and never runs the checkout's real task catalog.
+Run from the repository root in PowerShell 7.6 or later with `powershell-yaml` and `PowerHTML` already installed. The default uses the checkout loader, two thread-job workers and no `-PassThru`, like the scheduled workflow. The harness copies the current Core and module sources, including local changes, into a fresh directory under `Sandbox`. It records their hashes and never runs the checkout's real task catalog.
 
 ```powershell
 & ./Utilities/Testing/task-memory/Measure-TaskMemory.ps1

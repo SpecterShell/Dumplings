@@ -4,7 +4,7 @@ This snapshot supports the [ownership plan](../ownership.md). Dumplings.Plugins 
 
 ## Reproduce
 
-Run from the repository root with Git and PowerShell 7.4 or later:
+Run from the repository root with Git and PowerShell 7.6 or later:
 
 ```powershell
 pwsh -NoProfile -File Utilities/Testing/Get-ComponentInventory.ps1

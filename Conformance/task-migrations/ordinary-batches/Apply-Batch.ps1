@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 <#
 .SYNOPSIS
   Apply staged lifecycle rewrites that passed Compare-Batch, without overwriting concurrent task edits.

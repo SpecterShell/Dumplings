@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 <#
 .SYNOPSIS
   Compare a frozen inventory with a checkout. Hashes establish which files changed, not whether their behavior matches.

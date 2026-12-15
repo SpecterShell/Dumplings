@@ -1,6 +1,6 @@
 # Direct Last-Modified migration
 
-Run `Replay.ps1` in a fresh PowerShell 7.4+ process, then run `Report.ps1`. Replay reads the existing pre-migration snapshot, checks its hashes, and prepares candidates under `Sandbox/Evidence/direct-tracking/mtime/`. Use `-PrepareOnly` to generate candidates without verifying them. Replay reuses the submission recorder and synthetic payload builder from the existing conformance suite. It does not execute installers, use the network, alter task state in the repository, or call the real submission service.
+Run `Replay.ps1` in a fresh PowerShell 7.6+ process, then run `Report.ps1`. Replay reads the existing pre-migration snapshot, checks its hashes, and prepares candidates under `Sandbox/Evidence/direct-tracking/mtime/`. Use `-PrepareOnly` to generate candidates without verifying them. Replay reuses the submission recorder and synthetic payload builder from the existing conformance suite. It does not execute installers, use the network, alter task state in the repository, or call the real submission service.
 
 The adopted tasks use standard tracker transport with no custom headers or user-agent overrides. They retain HEAD probes, GET downloads, the original installer discovery and URL, and the original version reader. Tracking owns the file until task disposal. Adoption keeps unconditional lower-version submissions via `AllowRollback` and drops the same-version rebuild bypass. Rebuilds still request submission, but normal duplicate, identical, and other-author PR checks apply.
 

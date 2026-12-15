@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 
 function Get-ReplayCaptureFingerprint([string]$Directory, [string]$Root, [string[]]$AdditionalFiles = @()) {
   $files = @(

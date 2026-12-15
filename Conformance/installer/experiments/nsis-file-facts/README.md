@@ -2,7 +2,7 @@
 
 This experiment replaces null-content virtual file records with sealed C# facts in a disposable NSIS stage. Branches still clone the filesystem dictionary. They share the immutable fact values and copy content-bearing records as before. No shipped parser source is modified.
 
-Run from the repository root on Windows with PowerShell 7.4 or later. Use a new evidence directory and export the corrected checkout before applying the candidate patch. The selected fixtures must already be cached.
+Run from the repository root on Windows with PowerShell 7.6 or later. Use a new evidence directory and export the corrected checkout before applying the candidate patch. The selected fixtures must already be cached.
 
 ```powershell
 $experiment = './Conformance/installer/experiments/nsis-file-facts'

@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 # SPDX-License-Identifier: MIT
 
 function Get-GitHubIceTail ($Locale, [bool]$DefaultUrlLocale, [switch]$Migrated, [switch]$DeclaredSource, [switch]$LeadingNotesComment) {

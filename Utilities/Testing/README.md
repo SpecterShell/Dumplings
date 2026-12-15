@@ -6,7 +6,7 @@ Use [`Invoke-Regression.ps1`](Invoke-Regression.ps1) with `-Component Core` or `
 
 Test dependencies are pinned in `Modules.psd1`. Runtime dependencies remain in the root `PowerShellModules.psd1`. The draft [flat conformance workflow](../../.github/workflows/flat-plugin-conformance.yml) uses pinned caches and offline replays with read-only repository permissions. The [Test workflow](../../.github/workflows/test.yml) instead runs live tasks and can commit task state.
 
-Use PowerShell 7.6 LTS for routine runs. For changes that could affect the compatibility floor, run the same suite on 7.4 and 7.6. `Invoke-Regression.ps1` uses the PowerShell process that starts it, so use the path to the specific `pwsh` executable for each run. Keep the two reports separately because the runner uses the same report filename.
+Use PowerShell 7.6 LTS for routine runs. `Invoke-Regression.ps1` uses the PowerShell process that starts it, so use the path to the specific `pwsh` executable if comparing builds or preview releases. Keep separate reports when running multiple hosts because the runner uses the same report filename.
 
 ## Staged conformance
 

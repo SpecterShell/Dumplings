@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 # SPDX-License-Identifier: MIT
 
 Describe 'Eigent GitHub Ice offline dry replay' -Tag Offline -Skip:(-not $IsWindows) {

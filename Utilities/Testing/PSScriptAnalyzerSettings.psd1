@@ -1,4 +1,4 @@
-# Repository-standard PSScriptAnalyzer settings for Dumplings (PowerShell 7.4+ and 7.6).
+# Repository-standard PSScriptAnalyzer settings for Dumplings (PowerShell 7.6+).
 # Usage:
 #   Invoke-ScriptAnalyzer -Path Core/Libraries/Host.psm1 -Settings ./Utilities/Testing/PSScriptAnalyzerSettings.psd1
 @{

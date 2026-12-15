@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 param([Parameter(Mandatory)][ValidateRange(1, 7)][int]$Batch, [string]$BeforePath = 'Sandbox/Evidence/custom-branch-review/before')
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path "$PSScriptRoot/../../..").Path

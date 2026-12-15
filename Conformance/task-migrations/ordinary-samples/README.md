@@ -8,7 +8,7 @@ These samples exercise the full dry submission path for three ordinary tasks. Ev
 | 7S2P.Effie | 7.5.1 | 7.5.1 | Extract the version from the redirected URL. The task has no enrichment block; submission can still derive a release date from the installer response. |
 | Adobe.WorkfrontProof | 2.5.0 | 2.4.0 | Parse the YAML feed, join the filename containing spaces to its base URI, and read the UTC release time. One download supplies both user- and machine-scope manifest entries. |
 
-From the Dumplings root, use separate PowerShell 7.4+ processes with Pester and the repository's normal module dependencies:
+From the Dumplings root, use separate PowerShell 7.6+ processes with Pester and the repository's normal module dependencies:
 
 ```powershell
 pwsh -NoProfile -File .\Conformance\task-migrations\ordinary-samples\Replay.ps1 -Phase Before

@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 # SPDX-License-Identifier: MIT
 
 [CmdletBinding()]
@@ -119,7 +119,7 @@ $descriptor = Join-Path $owner 'Plugin.psd1'
   Version = '0.1.0'
   Description = 'Observe worker startup and package task execution.'
   License = 'MIT'
-  PowerShellVersion = '7.4'
+  PowerShellVersion = '7.6'
   Dependencies = @('WinGet.Update')
   Modules = @()
   Hooks = @('WorkerStarting', 'BeforeTask', 'TaskCompleted')

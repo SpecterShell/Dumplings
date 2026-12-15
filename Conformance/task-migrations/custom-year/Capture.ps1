@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 param ([Parameter(Mandatory)][hashtable[]]$Plans, [Parameter(Mandatory)][string]$EvidencePath)
 
 Describe 'Altova year policy dry manifest replay' -Tag Offline {

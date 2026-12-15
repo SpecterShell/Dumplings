@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 # SPDX-License-Identifier: MIT
 param([switch]$PlanOnly, [string[]]$Task)
 
@@ -127,7 +127,7 @@ Describe 'GitHub Ice parity' -Tag Offline {
         $provider = (Resolve-Path -LiteralPath "$root/Modules/Dumplings.Plugins/Plugins/Source.GitHubRelease").ProviderPath
         $providerClient = (Resolve-Path -LiteralPath "$provider/../Network.GitHub/Network.GitHub.psm1").ProviderPath
         $registry = [Dumplings.Core.ProviderRegistry]::new()
-        $null = Invoke-DumplingsPluginHook -Runtime $Global:DumplingsTestPluginRuntime -Name 'runner:starting' -Context @{ Registry = $registry }
+        $null = Invoke-DumplingsPluginHook -Runtime $Global:DumplingsTestPluginRuntime -Name 'providers:register' -Context @{ Registry = $registry }
         $registry.Seal()
         $mockClient = Join-Path $work 'OfflineGitHubClient.psm1'
         [IO.File]::WriteAllText($mockClient, @'

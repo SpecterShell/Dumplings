@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 # SPDX-License-Identifier: MIT
 
 [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseDeclaredVarsMoreThanAssignments', 'FixtureToken', Justification = 'Pester shares BeforeAll variables with It blocks.')]
@@ -64,7 +64,7 @@ Describe 'Standalone GitHub Releases credential presets' -Tag Offline {
 
   It 'runs the same real release reader with env, YAML and explicit anonymous credentials' {
     (Get-ChildItem "$Stage/Plugins" -Directory).Name | Sort-Object |
-      Should -Be @('Credentials.Token', 'Network.GitHub', 'Source.Core', 'Source.GitHubRelease')
+      Should -Be @('Credentials.Token', 'Network.GitHub', 'Network.Http', 'Source.Core', 'Source.GitHubRelease')
     (Get-Command New-DumplingsTokenCredentialDefinition).Module.Path |
       Should -BeExactly (Join-Path $Stage 'Plugins/Credentials.Token/Credentials.Token.psm1')
     (Get-Command New-GitHubReleaseServiceDefinition).Module.Path |

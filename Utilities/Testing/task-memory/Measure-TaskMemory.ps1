@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 # SPDX-License-Identifier: MIT
 [CmdletBinding()]
 param(
@@ -97,7 +97,7 @@ $hookNames = "'" + ($definitions.Keys -join "', '") + "'"
   Version = '0.1.0'
   Description = 'Observe task lifetime and scheduler teardown.'
   License = 'MIT'
-  PowerShellVersion = '7.4'
+  PowerShellVersion = '7.6'
   Dependencies = @('$provider')
   Modules = @()
   Hooks = @($hookNames)

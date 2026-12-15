@@ -4,7 +4,7 @@ Dumplings checks Windows software releases and prepares updates for [winget-pkgs
 
 ## Getting started
 
-Use Windows, Git, and PowerShell 7.4 or later. PowerShell 7.6 LTS is recommended.
+Use Windows, Git, and PowerShell 7.6 or later (PowerShell 7.6 LTS).
 
 ```powershell
 git clone --recurse-submodules https://github.com/SpecterShell/Dumplings.git

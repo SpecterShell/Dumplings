@@ -1,6 +1,6 @@
 # Standalone installer CLI
 
-Use PowerShell 7.4 or later. Some full-inspection backends require Windows. Build a fresh stage from the repository root:
+Use PowerShell 7.6 or later. Some full-inspection backends require Windows. Build a fresh stage from the repository root:
 
 ```powershell
 $stage = ./Utilities/Testing/New-DumplingsPluginStage.ps1 -Destination C:/temp/dumplings-installers -Plugin Installer.Toolkit, Installer.MSIX, Installer.SevenZipSfx

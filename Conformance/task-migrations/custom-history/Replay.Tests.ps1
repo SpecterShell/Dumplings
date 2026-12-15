@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 param([int[]]$Batch = @(1, 2, 3, 4, 5, 6, 7), [string]$EvidencePath, [string]$FixturePath, [string]$BeforePath)
 BeforeDiscovery {
   if ($FixturePath) {

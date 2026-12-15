@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 param([ValidateSet('Direct', 'Discovery', 'Metadata', 'Prefetch')][string[]]$Batch = @('Direct', 'Discovery', 'Metadata', 'Prefetch'), [string]$EvidencePath)
 
 BeforeDiscovery {

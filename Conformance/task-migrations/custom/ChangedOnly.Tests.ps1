@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 param([string]$TaskRoot = "$PSScriptRoot/../../../Tasks", [string]$BeforeRoot)
 
 BeforeDiscovery {

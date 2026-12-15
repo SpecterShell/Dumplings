@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 <#
 .SYNOPSIS
   Replay Krita's two locale registrations and full WinGet dry manifests through Core.

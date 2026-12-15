@@ -1,6 +1,6 @@
 # NSIS live heap experiment
 
-Run from the Dumplings root on Windows with x64 PowerShell 7.4+ and the .NET 10 SDK. The fixture files come from the local `Dumplings-TestFixtures` cache. The script pins their SHA-256 and length. `dotnet build` restores the pinned ClrMD package if needed. The inspector uses the local `mscordaccore.dll` from the running PowerShell distribution, not a symbol server. Only the PowerShell parser runs. The fixtures are never executed.
+Run from the Dumplings root on Windows with x64 PowerShell 7.6+ and the .NET 10 SDK. The fixture files come from the local `Dumplings-TestFixtures` cache. The script pins their SHA-256 and length. `dotnet build` restores the pinned ClrMD package if needed. The inspector uses the local `mscordaccore.dll` from the running PowerShell distribution, not a symbol server. Only the PowerShell parser runs. The fixtures are never executed.
 
 ```powershell
 ./Conformance/installer/experiments/nsis-heap/Measure-NsisHeap.ps1 `

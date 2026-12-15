@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 # SPDX-License-Identifier: MIT
 
 [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseDeclaredVarsMoreThanAssignments', '', Justification = 'Pester shares BeforeAll variables with It blocks at runtime.')]
@@ -74,10 +74,10 @@ Describe 'Relocated utility plugins' {
   }
 
   It 'tracks local fixture bytes and observes signatures with the staged WinGet.Download dependency' -Skip:(-not $IsWindows) {
-    $stage = Invoke-UtilityStaging 'tracking' Network.InstallerTracking
+    $stage = Invoke-UtilityStaging 'tracking' @('Network.InstallerTracking', 'WinGet.Download')
     Import-Module "$stage/PluginLayout.psm1"
     $layout = Read-DumplingsPluginStore -Path $stage
-    $layout.Plugins['Network.InstallerTracking'].Requires | Should -Contain 'WinGet.Download'
+    $layout.Plugins['Network.InstallerTracking'].Requires | Should -Contain 'Network.Web'
     $layout.Plugins.Keys | Should -Not -Contain 'Network.WinGetDownload'
     Invoke-UtilityStage $stage {
       param($Stage, $Work)

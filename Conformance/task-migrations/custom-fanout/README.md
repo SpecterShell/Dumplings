@@ -1,6 +1,6 @@
 # Custom fanout replay
 
-Run from the repository root in PowerShell 7.4 or later with Pester and the normal Dumplings dependencies installed. The default mode runs the current scripts against fixture feeds and checks their expected behavior without reading Sandbox or contacting upstream services.
+Run from the repository root in PowerShell 7.6 or later with Pester and the normal Dumplings dependencies installed. The default mode runs the current scripts against fixture feeds and checks their expected behavior without reading Sandbox or contacting upstream services.
 
 ```powershell
 Invoke-Pester -Path ./Conformance/task-migrations/custom-fanout/Replay.Tests.ps1

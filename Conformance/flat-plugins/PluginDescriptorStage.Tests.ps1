@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 # SPDX-License-Identifier: MIT
 
 Describe 'Plugin descriptor checkout and standalone parity' -Tag Unit, Offline {
@@ -55,7 +55,7 @@ Describe 'Plugin descriptor checkout and standalone parity' -Tag Unit, Offline {
   }
 
   It 'copies the same owner tree with no generated dependency or export metadata' {
-    (Get-ChildItem -LiteralPath (Join-Path $Relocated 'Plugins') -Directory).Name | Sort-Object | Should -Be @('Credentials.Token', 'Data.Conversion', 'Network.GitHub')
+    (Get-ChildItem -LiteralPath (Join-Path $Relocated 'Plugins') -Directory).Name | Sort-Object | Should -Be @('Credentials.Token', 'Data.Conversion', 'Network.GitHub', 'Network.Http')
     Test-Path -LiteralPath (Join-Path $Relocated 'Plugins.psd1') | Should -BeFalse
     foreach ($Id in $Ids) {
       $Source = Join-Path $Owners $Id
@@ -112,7 +112,8 @@ Describe 'Plugin descriptor checkout and standalone parity' -Tag Unit, Offline {
     $Layout = Read-DumplingsPluginStore -Path $Stage.FullName
     foreach ($Id in $Ids) {
       $Layout.Plugins[$Id].Metadata.Id | Should -BeExactly $Id
-      $Layout.Plugins[$Id].Requires | Should -BeNullOrEmpty
+      $ExpectedRequires = if ($Id -eq 'Network.GitHub') { @('Network.Http') } else { @() }
+      $Layout.Plugins[$Id].Requires | Should -Be $ExpectedRequires
       $Layout.Plugins[$Id].Modules | Should -Be @("$Id.psm1")
     }
     $Output = & (Join-Path $PSHOME ($IsWindows ? 'pwsh.exe' : 'pwsh')) -NoProfile -NonInteractive -Command {

@@ -1,6 +1,6 @@
 # Task decision replays
 
-Run from the Dumplings root with PowerShell 7.4+, Pester and the repository's PowerShell dependencies installed:
+Run from the Dumplings root with PowerShell 7.6+, Pester and the repository's PowerShell dependencies installed:
 
 ```powershell
 $run = Invoke-Pester ./Conformance/task-decisions -Output Detailed -PassThru

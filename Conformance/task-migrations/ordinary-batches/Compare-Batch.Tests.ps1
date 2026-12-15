@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 Describe 'Batch lifecycle gate' -Tag Unit, Offline {
   BeforeAll {
     Import-Module "$PSScriptRoot/Compare-Policy.psm1" -Force

@@ -2,7 +2,7 @@
 
 The replay runs the frozen authenticated REST task through the checkout loader, then runs the configured source in checkout and a relocated `Task.Package` + `Source.GiteeRelease` + `Content.Format` stage. The checkout must still bootstrap PackageModule. The stage must not.
 
-Run on Windows with PowerShell 7.4 or later, Pester, and powershell-yaml 0.4.12:
+Run on Windows with PowerShell 7.6 or later, Pester, and powershell-yaml 0.4.12:
 
 ```powershell
 $config = New-PesterConfiguration

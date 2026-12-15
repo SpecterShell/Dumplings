@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 # SPDX-License-Identifier: MIT
 
 Describe 'Standalone installer CLI' -Skip:(-not $IsWindows) {
@@ -212,7 +212,7 @@ Describe 'Standalone installer CLI' -Skip:(-not $IsWindows) {
   Version = '1.0.0'
   Description = 'Offline installer conformance fixture'
   License = 'MIT'
-  PowerShellVersion = '7.4'
+  PowerShellVersion = '7.6'
   Dependencies = @('Installer.Toolkit')
   Modules = @()
 }

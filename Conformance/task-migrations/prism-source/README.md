@@ -1,6 +1,6 @@
 # Flat-only Prism replay
 
-Build a stage and run the replay from the repository root. The host needs PowerShell 7.4 or later, powershell-yaml, PowerHTML and thread jobs before starting.
+Build a stage and run the replay from the repository root. The host needs PowerShell 7.6 or later, powershell-yaml, PowerHTML and thread jobs before starting.
 
 ```powershell
 $stage = ./Utilities/Testing/New-DumplingsPluginStage.ps1 -Plugin Task.Package, Source.GitHubRelease, Content.Html, Content.Format -Destination (Join-Path 'Sandbox/Evidence/qyzhg.Prism-flat' "stage-$([guid]::NewGuid())")

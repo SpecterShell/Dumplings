@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 
 [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSReviewUnusedParameter', 'Mode', Justification = 'Pester passes the container parameter into BeforeDiscovery.')]
 param([ValidateSet('Legacy', 'Plugin')][string[]]$Mode = @('Legacy', 'Plugin'))

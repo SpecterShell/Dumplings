@@ -1,6 +1,6 @@
 # Parser memory retention
 
-Run from the Dumplings root with PowerShell 7.4 or later on Windows. The default workload is four pinned installers and one warmup pass followed by four measured passes. All files must already be in the durable fixture cache. The driver verifies their SHA-256 hashes before it starts and does not download or execute any installer or payload.
+Run from the Dumplings root with PowerShell 7.6 or later on Windows. The default workload is four pinned installers and one warmup pass followed by four measured passes. All files must already be in the durable fixture cache. The driver verifies their SHA-256 hashes before it starts and does not download or execute any installer or payload.
 
 ```powershell
 ./Utilities/Testing/parser-memory/Measure-ParserMemory.ps1 -OutputDirectory ./Sandbox/Evidence/parser-memory-local

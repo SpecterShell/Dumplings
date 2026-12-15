@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 BeforeDiscovery {
   $replays = foreach ($policy in 'ordinary', 'tracked') {
     $fixture = Get-Content -Raw "$PSScriptRoot/$policy.v1.json" | ConvertFrom-Json -AsHashtable

@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 # SPDX-License-Identifier: MIT
 
 Describe 'Standalone Codeberg release source' -Tag Offline {
@@ -25,7 +25,7 @@ Describe 'Standalone Codeberg release source' -Tag Offline {
     function New-CodebergFixtureBinding ([string]$Body, [Net.HttpStatusCode]$Status = 'OK') {
       $handler = [CodebergReleaseFixtureHandler]::new($Uri, $Body)
       $handler.Status = $Status
-      $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'runner:starting' -Context @{ Registry = $Context.Registry; Scope = $Context.Scope; HttpClient = ([Net.Http.HttpClient]::new($handler)) }
+      $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'providers:register' -Context @{ Registry = $Context.Registry; Scope = $Context.Scope; HttpClient = ([Net.Http.HttpClient]::new($handler)) }
       $Registry.Seal()
       @{
         Handler = $handler
@@ -51,9 +51,9 @@ Describe 'Standalone Codeberg release source' -Tag Offline {
 
   It 'stages only the source, and the run scope owns the default bounded HTTP client' {
     $StageOutput | Should -BeNullOrEmpty
-    (Get-ChildItem -LiteralPath $Modules -Directory).Name | Sort-Object | Should -Be @('Source.CodebergRelease', 'Source.Core')
-    $PluginRuntime.Realm.GetSyncHookSteps('runner:starting').Length | Should -Be 1
-    $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'runner:starting' -Context $Context
+    (Get-ChildItem -LiteralPath $Modules -Directory).Name | Sort-Object | Should -Be @('Network.Http', 'Source.CodebergRelease', 'Source.Core')
+    $PluginRuntime.Realm.GetSyncHookSteps('providers:register').Length | Should -Be 1
+    $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'providers:register' -Context $Context
     $Registry.Seal()
     $binding = Resolve-DumplingsTaskSource -Registry $Registry -TaskName 'LibreWolf.LibreWolf' -Source $Source
     $binding.ScriptPath | Should -BeExactly (Join-Path $PluginRoot 'Libraries/Read-CodebergRelease.ps1')
@@ -92,7 +92,7 @@ Describe 'Standalone Codeberg release source' -Tag Offline {
     @{ Case = 'an encoded separator'; Options = @{ Repository = 'librewolf/bsys6%2Freleases' }; Pattern = '*owner/repository*' }
   ) {
     $handler = [CodebergReleaseFixtureHandler]::new($Uri, '')
-    $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'runner:starting' -Context @{ Registry = $Context.Registry; Scope = $Context.Scope; HttpClient = ([Net.Http.HttpClient]::new($handler)) }
+    $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'providers:register' -Context @{ Registry = $Context.Registry; Scope = $Context.Scope; HttpClient = ([Net.Http.HttpClient]::new($handler)) }
     $Registry.Seal()
     $Source.Options = $Options
     { Resolve-DumplingsTaskSource -Registry $Registry -TaskName 'LibreWolf.LibreWolf' -Source $Source } | Should -Throw $Pattern

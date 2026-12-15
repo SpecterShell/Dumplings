@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 # SPDX-License-Identifier: MIT
 
 Describe 'Bridge packaging and optional parser isolation' -Tag Offline -Skip:(-not $IsWindows) {

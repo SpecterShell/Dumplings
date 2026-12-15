@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 <#
 .SYNOPSIS
   Verify applied bytes, preserved owned scripts, snapshot agreement, syntax and whitespace.

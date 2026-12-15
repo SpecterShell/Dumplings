@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 param ([Parameter(Mandatory)][Collections.IDictionary]$Context)
 
 . "$PSScriptRoot/FeedWorker.ps1" -Context $Context

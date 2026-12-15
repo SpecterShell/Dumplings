@@ -12,7 +12,7 @@ Each script has 46 comparisons. These cover nine state cases with matching/rejec
 
 Normal Pester discovery needs no parameters. When `Policies` is omitted, `Replay.Tests.ps1` loads three small synthetic fixtures from `RepresentativePolicies.ps1`: a major-version gate, a manual-submission warning and archive resubmission. Each runs the same 46 comparisons, for 138 standalone comparisons. These fixtures contain no vendor discovery code or full task scripts. An explicitly supplied `Policies` array bypasses the defaults, so `Compare.ps1` keeps its existing per-task comparisons unchanged.
 
-Run from the repository root with PowerShell 7.4 or later:
+Run from the repository root with PowerShell 7.6 or later:
 
 ```powershell
 Invoke-Pester ./Conformance/task-migrations/custom-guarded

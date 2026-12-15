@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 <#
 .SYNOPSIS
   Compare staged ordinary lifecycles on their own persisted package state without running task discovery.

@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 
 Describe 'Staged command availability for existing tasks' -Tag Unit {
   It 'resolves commands used in task scripts and preserves native parser pipeline input' {

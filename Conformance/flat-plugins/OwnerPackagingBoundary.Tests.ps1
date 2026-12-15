@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 # SPDX-License-Identifier: MIT
 
 Describe 'Plugin store export boundaries' {
@@ -17,7 +17,7 @@ Describe 'Plugin store export boundaries' {
   Version = '1.0.0'
   Description = 'Fixture owner.'
   License = 'MIT'
-  PowerShellVersion = '7.4'
+  PowerShellVersion = '7.6'
   Dependencies = @()
   Modules = @('Fixture.psm1')
 }

@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 # Run in a fresh process, not in the runner's session.
 param([string]$OutputRoot = [IO.Path]::GetTempPath())
 

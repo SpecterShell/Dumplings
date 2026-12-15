@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 
 Describe 'Standalone GitHub release source owner' -Tag Unit {
   BeforeAll {
@@ -11,7 +11,7 @@ Describe 'Standalone GitHub release source owner' -Tag Unit {
   }
 
   It 'installs only the source closure and leaves its upstream implementations byte-identical' {
-    (Get-ChildItem -Directory -LiteralPath $Modules).Name | Sort-Object | Should -Be @('Credentials.Token', 'Network.GitHub', 'Source.Core', 'Source.GitHubRelease')
+    (Get-ChildItem -Directory -LiteralPath $Modules).Name | Sort-Object | Should -Be @('Credentials.Token', 'Network.GitHub', 'Network.Http', 'Source.Core', 'Source.GitHubRelease')
     $Files = @{
       'Network.GitHub/Network.GitHub.psm1'                           = 'Plugins/Network.GitHub/Network.GitHub.psm1'
       'Source.GitHubRelease/Runtime.ps1'                             = 'Plugins/Source.GitHubRelease/Runtime.ps1'
@@ -58,7 +58,7 @@ Describe 'Standalone GitHub release source owner' -Tag Unit {
       $Def.Config = Import-PowerShellDataFile -LiteralPath (Join-Path $ProviderRoot 'Defaults.psd1')
       $PluginRuntime = Start-DumplingsPluginRuntime -Plugin @($Def)
       try {
-        $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'runner:starting' -Context @{ Registry = $Registry }
+        $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'providers:register' -Context @{ Registry = $Registry }
         $Registry.Seal()
         $Config = @{ Provider = 'github-release'; Options = @{ Repository = 'qyzhg/prism' } }
         $Binding = Resolve-DumplingsTaskSource -Registry $Registry -TaskName 'qyzhg.Prism' -Source $Config

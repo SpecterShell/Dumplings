@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 <#
 .SYNOPSIS
   Replay Javelin PDF Reader discovery and deferred publisher notes through real Core, offline.

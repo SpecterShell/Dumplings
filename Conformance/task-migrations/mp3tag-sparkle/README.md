@@ -1,6 +1,6 @@
 # Mp3tag Sparkle dry-run replay
 
-Run `Invoke-Pester ./Conformance/task-migrations/mp3tag-sparkle/Replay.Tests.ps1` on Windows with PowerShell 7.4 or later, PowerHTML 0.2.0, and powershell-yaml 0.4.12 available locally. Run the suite with the configuration below to keep the runner logs, state observations, and manifests outside Git.
+Run `Invoke-Pester ./Conformance/task-migrations/mp3tag-sparkle/Replay.Tests.ps1` on Windows with PowerShell 7.6 or later, PowerHTML 0.2.0, and powershell-yaml 0.4.12 available locally. Run the suite with the configuration below to keep the runner logs, state observations, and manifests outside Git.
 
 ```powershell
 $config = New-PesterConfiguration

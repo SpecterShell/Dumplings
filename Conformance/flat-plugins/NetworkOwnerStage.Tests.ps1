@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 # SPDX-License-Identifier: MIT
 
 param([string]$BaselineStage)
@@ -76,7 +76,7 @@ Describe 'Relocated Network, Credentials and Validation owners' -Tag Offline {
   }
 
   It 'keeps declared install dependencies and preserves owner files' {
-    $Layout.Plugins['Network.InstallerTracking'].Requires | Should -Be @('Data.Conversion', 'Data.Versioning', 'Installer.Toolkit', 'WinGet.Download')
+    $Layout.Plugins['Network.InstallerTracking'].Requires | Should -Be @('Data.Conversion', 'Data.Versioning', 'Installer.Toolkit', 'Network.Web')
     $Layout.Plugins['Credentials.Token'].Requires | Should -BeNullOrEmpty
     & "$PSScriptRoot/Support/Assert-StoreExport.ps1" -CheckoutStore "$Root/Modules/Dumplings.Plugins" -Stage $Relocated -Plugin $Ids
     foreach ($Id in $Ids) {

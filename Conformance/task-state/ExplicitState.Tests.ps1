@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 
 Describe 'Detached state projection (existing rendering and manifest engines)' -Tag 'Unit', 'Offline' {
   BeforeAll {

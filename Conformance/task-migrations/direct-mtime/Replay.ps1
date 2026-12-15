@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 [CmdletBinding()]
 param([switch]$PrepareOnly, [switch]$MetadataOnly, [string]$BaselinePath, [string]$EvidencePath)
 

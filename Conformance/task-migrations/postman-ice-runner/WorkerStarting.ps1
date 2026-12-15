@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 param ([Parameter(Mandatory)][Collections.IDictionary]$Context)
 
 if (!$Context.Preference.Dry -or !$Context.Preference.Force -or !$Context.Preference.EnableSubmit -or

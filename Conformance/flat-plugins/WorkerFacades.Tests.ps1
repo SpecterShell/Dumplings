@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 
 Describe 'Preset-gated staged installer facades' -Skip:(-not $IsWindows) {
   BeforeAll {

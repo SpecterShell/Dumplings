@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 # SPDX-License-Identifier: MIT
 
 Describe 'Standalone Tauri updater source' -Tag Offline {
@@ -28,7 +28,7 @@ Describe 'Standalone Tauri updater source' -Tag Offline {
     function New-TauriFixtureBinding ([string]$Body, [Net.HttpStatusCode]$Status = 'OK') {
       $handler = [TauriUpdaterFixtureHandler]::new($FeedUri, $Body)
       $handler.Status = $Status
-      $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'runner:starting' -Context @{ Registry = $Context.Registry; Scope = $Context.Scope; HttpClient = ([Net.Http.HttpClient]::new($handler)) }
+      $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'providers:register' -Context @{ Registry = $Context.Registry; Scope = $Context.Scope; HttpClient = ([Net.Http.HttpClient]::new($handler)) }
       $Registry.Seal()
       @{
         Handler = $handler
@@ -54,9 +54,9 @@ Describe 'Standalone Tauri updater source' -Tag Offline {
 
   It 'stages only the source, declares one HTTP service, and owns the default bounded client' {
     $StageOutput | Should -BeNullOrEmpty
-    (Get-ChildItem -LiteralPath $Modules -Directory).Name | Sort-Object | Should -Be @('Source.Core', 'Source.TauriUpdater')
-    $PluginRuntime.Realm.GetSyncHookSteps('runner:starting').Length | Should -Be 1
-    $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'runner:starting' -Context $Context
+    (Get-ChildItem -LiteralPath $Modules -Directory).Name | Sort-Object | Should -Be @('Network.Http', 'Source.Core', 'Source.TauriUpdater')
+    $PluginRuntime.Realm.GetSyncHookSteps('providers:register').Length | Should -Be 1
+    $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'providers:register' -Context $Context
     $Registry.Seal()
     $binding = Resolve-DumplingsTaskSource -Registry $Registry -TaskName 'Test.Tauri' -Source $Source
     $binding.ScriptPath | Should -BeExactly (Join-Path $PluginRoot 'Libraries/Read-TauriUpdater.ps1')
@@ -118,7 +118,7 @@ Describe 'Standalone Tauri updater source' -Tag Offline {
     @{ Case = 'dynamic query'; Options = @{ Uri = 'https://ex.invalid/f?arch=%7B%7Barch%7D%7D' }; Pattern = '*endpoint templates*' }
   ) {
     $handler = [TauriUpdaterFixtureHandler]::new($FeedUri, '')
-    $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'runner:starting' -Context @{ Registry = $Context.Registry; Scope = $Context.Scope; HttpClient = ([Net.Http.HttpClient]::new($handler)) }
+    $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'providers:register' -Context @{ Registry = $Context.Registry; Scope = $Context.Scope; HttpClient = ([Net.Http.HttpClient]::new($handler)) }
     $Registry.Seal()
     $Source.Options = $Options
     { Resolve-DumplingsTaskSource -Registry $Registry -TaskName 'Test.Tauri' -Source $Source } | Should -Throw $Pattern

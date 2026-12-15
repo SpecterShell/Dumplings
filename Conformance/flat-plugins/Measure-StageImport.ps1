@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 <#
 .SYNOPSIS
   Compare cold runspace imports in separate pwsh processes. No task or parser runs.

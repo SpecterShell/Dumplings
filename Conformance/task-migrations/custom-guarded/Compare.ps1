@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 <#
 .SYNOPSIS
   Verify frozen proposals and run real-effect offline comparisons in grouped batches.

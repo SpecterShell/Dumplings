@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 # SPDX-License-Identifier: MIT
 
 Describe 'Source owner store parity' -Tag Offline {
@@ -33,11 +33,11 @@ Describe 'Source owner store parity' -Tag Offline {
     $SortedSources = @($Sources)
     [array]::Sort($SortedSources, [StringComparer]::Ordinal)
     # Source.Core is a dependency of every Source.* plugin, so it precedes all Source.* entries.
-    $ExpectedOrder = @('Content.ElectronBuilderFeed', 'Credentials.Token', 'Network.GitHub', 'Source.Core') + $SortedSources
+    $ExpectedOrder = @('Content.ElectronBuilderFeed', 'Credentials.Token', 'Network.Http', 'Network.GitHub', 'Source.Core') + $SortedSources
     $Layout.Order | Should -Be $ExpectedOrder
     $Layout.Plugins['Source.GitHubRelease'].Requires | Should -Be @('Source.Core', 'Credentials.Token', 'Network.GitHub')
-    $Layout.Plugins['Source.GiteeRelease'].Requires | Should -Be @('Source.Core', 'Credentials.Token')
-    $Layout.Plugins['Source.ElectronBuilder'].Requires | Should -Be @('Source.Core', 'Content.ElectronBuilderFeed')
+    $Layout.Plugins['Source.GiteeRelease'].Requires | Should -Be @('Source.Core', 'Credentials.Token', 'Network.Http')
+    $Layout.Plugins['Source.ElectronBuilder'].Requires | Should -Be @('Source.Core', 'Content.ElectronBuilderFeed', 'Network.Http')
     foreach ($Id in $Layout.Order) {
       (& $FileMap "$Modules/$Id" -IncludeDevelopment) | Should -BeExactly (& $FileMap "$CheckoutPlugins/$Id")
     }
@@ -58,7 +58,7 @@ Describe 'Source owner store parity' -Tag Offline {
   Version = '1.0.0'
   Description = 'Source export fixture.'
   License = 'MIT'
-  PowerShellVersion = '7.4'
+  PowerShellVersion = '7.6'
   Dependencies = $Dependencies
   Modules = $Modules
 }
@@ -109,7 +109,7 @@ Describe 'Source owner store parity' -Tag Offline {
         $FixtureHandler = New-Object -TypeName "${Handler}ReleaseFixtureHandler" -ArgumentList $Uri, $Body
         $Client = [Net.Http.HttpClient]::new($FixtureHandler)
         try {
-          $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'runner:starting' -Context @{ Registry = $Registry; Scope = $Scope; HttpClient = $Client }
+          $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'providers:register' -Context @{ Registry = $Registry; Scope = $Scope; HttpClient = $Client }
           $Registry.Seal()
           $Binding = Resolve-DumplingsTaskSource -Registry $Registry -TaskName 'Offline.Source' -Source @{ Provider = $Provider; Options = $Options }
           $Binding.ScriptPath | Should -BeExactly (Join-Path $ProviderRoot "Libraries/Read-${Family}Release.ps1")

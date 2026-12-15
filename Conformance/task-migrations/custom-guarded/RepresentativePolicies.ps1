@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 # Small synthetic lifecycle fixtures for unparameterized Pester discovery.
 $template = @'
 switch -Regex ($this.Check()) {

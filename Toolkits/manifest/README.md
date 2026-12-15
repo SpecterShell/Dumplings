@@ -16,7 +16,7 @@ On a POSIX shell:
 dotnet Toolkits/manifest/Dumplings.ManifestSdk.Cli/bin/Release/net10.0/Dumplings.ManifestSdk.Cli.dll validate-document-set < Conformance/manifest-sdk/fixtures/valid.v1.json
 ```
 
-On PowerShell 7.4 or later:
+On PowerShell 7.6 or later:
 
 ```powershell
 Get-Content -Raw Conformance/manifest-sdk/fixtures/valid.v1.json | dotnet Toolkits/manifest/Dumplings.ManifestSdk.Cli/bin/Release/net10.0/Dumplings.ManifestSdk.Cli.dll validate-document-set
@@ -119,7 +119,7 @@ For the PowerShell differential, run `schema-tests/Invoke-SchemaOracle.ps1 -Outp
 
 ## Staged Differential Replay
 
-This optional checkout test requires PowerShell 7.4 or later and the locally provisioned `powershell-yaml` version pinned in `PowerShellModules.psd1`. It stages `WinGet.Manifest` in a temporary directory. The SDK does not depend on the stage or on PowerShell. After building the CLI, run from the repository root:
+This optional checkout test requires PowerShell 7.6 or later and the locally provisioned `powershell-yaml` version pinned in `PowerShellModules.psd1`. It stages `WinGet.Manifest` in a temporary directory. The SDK does not depend on the stage or on PowerShell. After building the CLI, run from the repository root:
 
 ```powershell
 pwsh -NoProfile -NonInteractive -File Conformance/manifest-sdk/Invoke-StagedDifferential.ps1 -CliPath Toolkits/manifest/Dumplings.ManifestSdk.Cli/bin/Release/net10.0/Dumplings.ManifestSdk.Cli.dll

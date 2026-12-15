@@ -29,7 +29,7 @@ The single-request control showed no material difference. The gain comes from av
 
 ## Run
 
-From the repository root on Windows with PowerShell 7.4 or later and the fixture already in the durable cache:
+From the repository root on Windows with PowerShell 7.6 or later and the fixture already in the durable cache:
 
 ```powershell
 $bench = './Utilities/Testing/parser-memory/install4j-spool'

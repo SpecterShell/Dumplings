@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 
 function Get-YearCases {
   # Flags and effects are independent legacy assertions, not derived from the proposal.

@@ -12,7 +12,7 @@ The test calls the [planner library](../../Toolkits/source-builder/README.md) wi
 
 ## Rust staging replay
 
-Run with PowerShell 7.4+, Pester, powershell-yaml, SQLite CLI, and a trusted local builder that supports the Rust v2 backend:
+Run with PowerShell 7.6+, Pester, powershell-yaml, SQLite CLI, and a trusted local builder that supports the Rust v2 backend:
 
 ```powershell
 $builder = (Resolve-Path ../winget-source-builder/target/release/winget-source-builder.exe).Path

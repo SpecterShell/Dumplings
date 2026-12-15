@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 <#
 .SYNOPSIS
   Compare frozen and current Prism task behavior using an isolated staged source and offline fixtures.

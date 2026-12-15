@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 <#
 .SYNOPSIS
   Merge 34-family performance sweep results and oracle correctness audits into ranked leaderboard JSON/CSV.

@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 # SPDX-License-Identifier: MIT
 param (
   [Parameter(Mandatory)][string]$Project,
@@ -22,7 +22,7 @@ $Descriptor = @"
   Version           = '0.1.0'
   Description       = 'Offline replay fixture hook owner.'
   License           = 'MIT'
-  PowerShellVersion = '7.4'
+  PowerShellVersion = '7.6'
   Dependencies      = @()
   Modules           = @()
   Hooks             = $HookLiteral

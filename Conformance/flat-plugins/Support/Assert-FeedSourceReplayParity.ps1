@@ -28,7 +28,7 @@ function Assert-FeedSourceReplayParity {
     $Def.Id = $Id
     $PluginRuntime = Start-DumplingsPluginRuntime -Plugin @($Def)
     try {
-      $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'runner:starting' -Context @{ Registry = $Registry; Scope = $Scope; HttpClient = $Client }
+      $null = Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'providers:register' -Context @{ Registry = $Registry; Scope = $Scope; HttpClient = $Client }
       $Registry.Seal()
       $Binding = Resolve-DumplingsTaskSource -Registry $Registry -TaskName 'Offline.Feed' -Source $Source
       $Spec = Import-PowerShellDataFile -LiteralPath (Join-Path $Owner 'Assets/Data/Source.psd1')
