@@ -1,0 +1,214 @@
+Version: 0.18.15
+Installer:
+- Architecture: x64
+  InstallerType: wix
+  InstallerUrl: https://github.com/kortix-ai/CompanyOS/releases/download/v0.18.15/KortixCapture-v0.18.15-x64.msi
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    New
+    - Ask for access to what you lack. A person can request an App, a shared account, a shared secret, a folder, an agent or the Manager role. An agent can request Apps, connectors, secrets, permissions, skills and folders. Requests show in Needs you, in Review and in Workspace settings › Members, and only someone who may grant the access can approve it. The CLI has kortix access ask, asks and decide. (#14442, #14543, #14564)
+    - New workspaces run the full setup before the trial card: where you heard of Kortix, what you will use it for, your tools, your chat app and your team. Every step can be skipped, and Skip setup opens the first chat. (#14514, #14521, #14527, #14545)
+    - The mobile app shows video, audio, PDF, Word, Excel, PowerPoint, zip and SQLite files in the file sheet. (#14461)
+    - Attach video files such as MP4 in the chat composer. (#14512)
+    Improved
+    - The web app loads less code and stays smoother while a reply streams. Page and settings switches re-render far less, and code blocks, tables and math render step by step. (#14455, #14466, #14530–#14538, #14546–#14549, #14555, #14556, #14525)
+    - The mobile app starts faster and scrolls long lists, tables and diagrams more smoothly. (#14541, #14550, #14554)
+    - The desktop app starts faster and uses less battery when idle. (#14539)
+    - Video and audio in Files and in saved chats start playing at once and seek without downloading the whole file. (#14457, #14561)
+    - Session lists and live sessions with long histories load with less work. (#14528, #14529)
+    - The mobile app asks a new person once how they heard about Kortix. (#14573)
+    - Closing the plan offer asks once before you leave. (#14516)
+    - Typing exit in a session's terminal starts a new shell in the same place, on every surface. kortix sessions shell still leaves, as ssh does. (#14577)
+    - In the terminal app, Option keys move and delete by word in the input, and failed steps show muted. (#14574)
+    - The website-building template uses gpt-image-2, because OpenAI retired the older image model. (#14049)
+    Changed
+    - Each agent uses its own access. An agent started by another agent no longer inherits the first agent's connectors. It uses its own list and can ask for what it lacks. (#14543)
+    - Workspace owners and admins reach every shared account and secret when they act as themselves. Agents and plain members still need a share. (#14543, #14575)
+    Fixed
+    - A large upload that fails keeps your draft in the new-session composer, with Retry. (#14456)
+    - Links in an artifact open in a new tab instead of replacing the artifact. (#14452)
+    - Take control stays next to the Agent browser's status, and a failed release no longer locks you out. (#14449)
+    - Your place in a session holds while older messages load. (#14555)
+    - Saving an agent's connector access keeps other members' private accounts. (#14440)
+    - A forked session opens only after its copy of the workspace is verified, and a session reopens its workspace in its existing sync mode. (#14493, #14492)
+    - A skill's detail sheet scrolls on tablets and phones. (#12436)
+    - Opening a workspace right after access is approved no longer fails. (#14570)
+    - Reminder errors are translated. (#14566)
+    - Three removed pages redirect instead of answering 404. (#14568)
+    Security
+    - Every upload is checked by its real content, not its name. Programs, and files whose content does not match their name, are refused with the reason. (#14519, #14544)
+    - A bot's key does exactly what the bot's roles allow. (#14563)
+    - An agent can no longer add an App to another agent's list. (#14475)
+    - A member's own folder is never given to another person, and a removed member's folder passes to an owner. (#14433, #14450)
+    Internal
+    - Continued the Drive-style access work behind the path_access flag, which is off by default: sharing agent, skill and config files, choosing which of your own files a session sees, closed new workspaces, and the fixes from its security review. (#14443, #14462, #14465, #14470, #14471, #14489–#14491, #14499, #14501)
+    - Built Bots and Canvas further behind flags that are off by default. (#14434, #14446, #14467, #14551)
+    - Behind the artifact editors flag, off by default: import Google Docs, Sheets, Slides and Office files as artifacts, and edit .xlsx files in the session panel. (#14565, #14454)
+    - The managed_pi provider runs only where its target is configured. (#14438)
+    - A sign-up keeps the site or campaign it came from, and the Google Ads card conversion is documented. (#14571, #14567, #14515)
+    - Logs name the provider's reason when an OAuth sign-in fails, proxy retry failures and Drive upstream failures. (#14522, #14523, #14524)
+    - Image builds keep their layer cache in ECR, and a dev deploy refuses to move back to an older commit. (#14451, #14463)
+    - The config archive store is set per environment, not in the deploy files. (#14487)
+    - Android store builds use the large build machine again. Mobile reports version 1.6.112. (#14464, #14575)
+    - An admin sandbox reset keeps its records when the callback address is unusable. (#14453)
+    - Removed about 7,600 lines of unused web, UI and mobile code. (#14552, #14553)
+    - Extended tests for sessions, storage, the SDK, admin authorization and the audit registry, and repaired the CodeQL scan and the checks on dev. (#14052, #14441, #14460, #14495, #14518, #14526, #14540, #14542, #14569, #14575)
+    - Updated dependencies. (#10925, #10926, #11257, #12663, #12785, #13427, #13428, #14164, #14362)
+    What's Changed
+    - fix(canvas): the board editor merges an agent's write with unsaved edits; the toolbar moves aside by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14434
+    - fix(managed-pi): label and allowlist the ingress routes; route catch blocks hand database errors on by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14444
+    - fix(connectors): saving an agent's connector access keeps other members' private accounts by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14440
+    - feat(web): with path_access on, Files shares agent, skill and config files with people, teams and roles by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14443
+    - fix(drives): a member's own folder is never given to another person; a removed member's folder passes to an owner by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14433
+    - fix(managed-pi): classify the ingress routes and heartbeat timer; name the managed_pi flag in every locale by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14447
+    - fix(iam): the own-folder filter qualifies its outer role_assignments columns by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14450
+    - ci: image builds keep their layer cache in our ECR, not on Docker Hub by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14451
+    - fix(canvas): the board editor reads boards through the API, not the frame URL by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14446
+    - feat(access): every principal holds its own access and asks for what it lacks (KRTX-5744) by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14442
+    - fix(api): preserve sandbox placeholders on unusable callbacks (KRTX-5659) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14453
+    - test(sdk): pin Managed PI project-row behavior (KRTX-5747) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14441
+    - fix(ui): keep Take control on the Agent browser status line (KRTX-5745) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14449
+    - fix(artifacts): external links in an artifact open in a new tab (KRTX-5750) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14452
+    - chore(release): VERSION → 0.18.9 [skip ci] by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/14459
+    - ci(release): tripwires run the operation catalog, OpenAPI, worker-scope and feature-flag checks by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14460
+    - feat(ui): .xlsx files edit in place in the session panel with the Extend grid (KRTX-5748) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14454
+    - perf(web): page and tab switches stop re-rendering the whole sidebar (KRTX-5749) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14455
+    - fix(ui): keep the new-session draft when a large upload fails (KRTX-5751) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14456
+    - fix(files): stream video and audio previews with byte ranges (KRTX-5752) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14457
+    - feat(mobile): render every web artifact type in the file sheet: video, audio, PDF, Office, zip, SQLite (KRTX-5753) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14461
+    - ci: dev deploys run from our ECR and refuse to roll dev back to an older commit by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14463
+    - fix(mobile): Android store builds run on the large EAS worker again by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14464
+    - feat(web): with path_access on, suggestions, file history and the agent page follow each person's file level by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14465
+    - fix(storage): coordinate bucket writes during backend changes by @allenabraham999 in https://github.com/kortix-ai/CompanyOS/pull/14468
+    - feat(drives): with path_access on, a person picks which of their files a session sees by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14462
+    - fix(access): CLI accepts a suggestion at the revision shown, reserved agent names refused, split keeps general access by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14470
+    - fix(sdk): mark attachment completion as accepting a request body by @allenabraham999 in https://github.com/kortix-ai/CompanyOS/pull/14474
+    - fix(bots): finished reminders and tasks stay visible, and the Tasks panel follows the chat by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14467
+    - fix: dev checks green again; agents can no longer add apps to another agent's list by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14475
+    - perf(web,ui,sdk,desktop): cut route JS up to 57.4% and isolate streaming by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14466
+    - chore(release): VERSION → 0.18.10 [skip ci] by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/14477
+    - fix(avatars): remove original profile photos after switching to S3 by @allenabraham999 in https://github.com/kortix-ai/CompanyOS/pull/14478
+    - feat(api): restore project snapshots during an object store migration by @allenabraham999 in https://github.com/kortix-ai/CompanyOS/pull/14479
+    - chore(release): VERSION → 0.18.11 [skip ci] by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/14482
+    - feat(capture): issue scoped device keys from an S3-compatible store by @allenabraham999 in https://github.com/kortix-ai/CompanyOS/pull/14486
+    - feat(web): choose which of your own files a session sees (path_access) by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14489
+    - chore(deploy): stop pinning the config archive bucket in deploy files by @allenabraham999 in https://github.com/kortix-ai/CompanyOS/pull/14487
+    - feat(path-access): a new workspace starts closed; agents read only their own file by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14490
+    - fix(sessions): reopen block workspaces in their existing sync mode by @allenabraham999 in https://github.com/kortix-ai/CompanyOS/pull/14492
+    - feat(path-access): record how long config views and access changes take by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14491
+    - chore(release): VERSION → 0.18.12 [skip ci] by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/14497
+    - fix(sessions): verify workspace copies before opening forks by @allenabraham999 in https://github.com/kortix-ai/CompanyOS/pull/14493
+    - test(sessions): read a deleted session's file back through a restore by @allenabraham999 in https://github.com/kortix-ai/CompanyOS/pull/14495
+    - fix(access): with path_access on, sessions, agent keys and writers see and save only what their level allows by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14471
+    - fix(path-access): an agent's session reaches and saves in Files only what is shared with it by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14499
+    - chore(release): VERSION → 0.18.13 [skip ci] by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/14504
+    - feat(audit): keep later archive weeks in a second locked bucket by @allenabraham999 in https://github.com/kortix-ai/CompanyOS/pull/14502
+    - test(capture): give the store stand-in its new exports by @allenabraham999 in https://github.com/kortix-ai/CompanyOS/pull/14498
+    - fix(audit): keep the archive store module inside its layer by @allenabraham999 in https://github.com/kortix-ai/CompanyOS/pull/14507
+    - chore(release): VERSION → 0.18.14 [skip ci] by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/14510
+    - feat(web): new people say where they heard of Kortix before the card by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14514
+    - feat(ui): the chat attach picker offers video files such as MP4 (KRTX-5757) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14512
+    - fix(posthog): the heard-from table leaves Kortix staff out by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14515
+    - fix(web): email sign-ups report as sign-ups, with the ad-cookie answer by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14513
+    - fix(managed-pi): run only where its target is configured by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14438
+    - feat(web): confirm billing-gate dismissal (KRTX-5515) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14516
+    - feat(web): the workspace setup is back, before the trial card by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14521
+    - fix(audit): restore trial route registry coverage (KRTX-5530) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14052
+    - test(api): cover bounded admin authorization writes (KRTX-5651) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14518
+    - feat(api): every upload checks the file's real type and says why it refuses by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14519
+    - fix(drives): record exhausted upstream diagnostics (KRTX-5398) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14523
+    - fix(web): signup setup holds one screen, with no "Connect a model" step by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14527
+    - perf(sdk): bound main-thread work saving long sessions (KRTX-5759) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14525
+    - fix(api): record proxy retry failure categories (KRTX-3837) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14524
+    - perf(sdk): merge history once per page and find streaming messages from the tail by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14546
+    - perf(sdk): copy the transcript once per streamed block burst by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14547
+    - feat(bots): a cleaner Tasks page, a centred Bot chat header and Bot naming under the flag by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14551
+    - perf(kortixd): speed up live journal metadata (KRTX-5761) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14529
+    - perf(session): skip redundant transcript joins and hold the reader’s place as history loads by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14555
+    - perf(shared): speed up url autolinking and markdown math normalization by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14530
+    - perf(sdk): remove per-token cloning and quadratic SSE work during streaming by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14531
+    - perf(sdk): scope query invalidations, dedupe mention scans, and quiet idle polls by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14532
+    - perf(web,ui): keep workspace settings mounted and cut sidebar route-switch renders by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14533
+    - perf(web): lazy-load command palette and settings tabs and cap shell iframe preloads by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14534
+    - perf(ui): stream markdown incrementally and defer large Shiki highlighting by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14535
+    - perf(desktop): speed up cold start, quiet idle tray polling, and throttle tab prefetches by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14539
+    - perf(mobile): enable inlineRequires, fix streaming table and math jank, and render mermaid via SvgXml by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14541
+    - perf(web): parallelize server awaits, hoist Intl formatters, and fix effect leaks by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14548
+    - perf(ui): fix hydration guards, GPU-animate Switch, and hoist Intl and Set lookups by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14549
+    - perf(mobile): virtualize mapped lists, stabilize row callbacks, and fix effect leaks by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14550
+    - refactor(mobile): remove 5,059 lines of dead files, legacy hooks, and unused types by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14553
+    - perf(mobile): render SessionDotMatrix on a single Skia canvas instead of per-dot views by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14554
+    - perf(ui): isolate streaming turns and composer and pool scroll observers by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14536
+    - perf(web,ui): gate artifact iframes to viewport and remove 60fps layout polling by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14537
+    - perf(web,ui): cache Intl formatters and remove quadratic loops on workspace pages by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14538
+    - fix(api): a file copied into a session with the CLI is checked under its real name by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14544
+    - refactor(web,ui): remove 2,540 lines of unreferenced files and dead exports by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14552
+    - perf(sdk): reuse settled turns while the last reply streams by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14556
+    - perf(api): bound session history reads (KRTX-5760) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14528
+    - fix(connectors): log the provider's reason when an OAuth code exchange fails (KRTX-5149) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14522
+    - test(sdk): cover history page collisions and stale replies (KRTX-5762) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14526
+    - feat(access): every resource is requestable, and every principal acts as itself (KRTX-5744) by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14543
+    - chore(release): VERSION → 0.18.15 [skip ci] by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/14558
+    - chore(release): staging VERSION → 0.18.15 [skip ci] by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/14559
+    - feat(onboarding): Skip setup opens the first chat from any step before the last (KRTX-5545) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14545
+    - refactor(sdk): isolate legacy rows in v2 threads (KRTX-5765) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14540
+    - fix(path-access): people and agents reach only what is shared with them by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14501
+    - fix(api): bot keys follow their roles, and uploads state each field once by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14563
+    - fix(access): show pending requests to the requester and sync agent grant descriptions by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14564
+    - fix(i18n): translate reminder errors and use the Services catalog helper by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14566
+    - docs(analytics): the card connected conversion is live in Google Ads by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14567
+    - fix(web): three removed pages Google still ranks redirect, not 404 by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14568
+    - test(api): model a person starting a session and the latest turn query by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14569
+    - fix(web): handle missing workspace metadata after access approval by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14570
+    - perf(sessions): stream saved video and audio (KRTX-5755) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14561
+    - feat(analytics): a sign-up keeps the site or campaign it came from by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14571
+    - feat(mobile): a new person is asked once how they heard about Kortix by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14573
+    - test(storage): check mounted workspace volume contracts (KRTX-5773) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14542
+    - fix(ui): make the skill detail sheet scroll on tablet and mobile by @Abdul535 in https://github.com/kortix-ai/CompanyOS/pull/12436
+    - fix(starter): default the website-building image model to gpt-image-2 (#13237) by @PHLIH in https://github.com/kortix-ai/CompanyOS/pull/14049
+    - feat(web): import Google Docs, Sheets, Slides and Office files as artifacts by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14565
+    - chore(deps): bump pypdf from 6.21.2 to 6.21.4 in /packages/starter/templates/general-knowledge-worker/skills/presentations/scripts by @dependabot[bot] in https://github.com/kortix-ai/CompanyOS/pull/11257
+    - chore(deps): bump go.opentelemetry.io/otel/trace from 1.46.0 to 1.47.0 in /apps/kortix-app-runtime/caddy by @dependabot[bot] in https://github.com/kortix-ai/CompanyOS/pull/12663
+    - chore(lumen): patch Convex dependencies (KRTX-5699) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14362
+    - build(deps): bump cookie from 0.18.2 to 0.18.3 in /apps/capture by @dependabot[bot] in https://github.com/kortix-ai/CompanyOS/pull/13427
+    - build(deps): bump drata/compliance-as-code-action from 1.0.0 to 1.0.2 by @dependabot[bot] in https://github.com/kortix-ai/CompanyOS/pull/10926
+    - build(deps): bump github/codeql-action/init from 4.39.0 to 4.39.1 by @dependabot[bot] in https://github.com/kortix-ai/CompanyOS/pull/10925
+    - chore(deps): bump oven/bun from 1.4.4-debian to 1.4.5-debian in /apps/sandbox by @dependabot[bot] in https://github.com/kortix-ai/CompanyOS/pull/13016
+    - chore(deps): bump github.com/klauspost/compress from 1.20.1 to 1.20.2 in /apps/kortix-app-runtime/caddy by @dependabot[bot] in https://github.com/kortix-ai/CompanyOS/pull/14164
+    - chore(deps): bump next from 16.4.2 to 16.4.5 in /apps/white-label/lumen by @dependabot[bot] in https://github.com/kortix-ai/CompanyOS/pull/12785
+    - chore(deps): bump node-forge from 1.4.3 to 1.4.4 by @dependabot[bot] in https://github.com/kortix-ai/CompanyOS/pull/13428
+    - fix(tui): option keys are native in the input; failed steps render muted by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14574
+    - feat(terminal): typing exit restarts the shell in place on every surface by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14577
+    - fix: dev checks, CodeQL and the kortixd install work for the release; the App gate judges My Kortix by its grant by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14575
+    - Promote dev b0d54eb0df to staging by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/14582
+    - Release v0.18.15 — Ask for access, a guided setup for new workspaces, and a faster app by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/14586
+    New Contributors
+    - @Abdul535 made their first contribution in https://github.com/kortix-ai/CompanyOS/pull/12436
+    - @PHLIH made their first contribution in https://github.com/kortix-ai/CompanyOS/pull/14049
+    Full Changelog: https://github.com/kortix-ai/CompanyOS/compare/v0.18.14...v0.18.15
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/kortix-ai/CompanyOS/releases/tag/v0.18.15
+ReleaseTime: 2026-12-15T01:17:43.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    8F3BAEBD4DAEA2030853E64A8539AA6596D81F0DE128F21D268FE7F0E82F8D0C:
+      Observation:
+        ObservedAt: 2026-12-15T02:09:48.7140945+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 00CCF7886E3109352D1374874B3B2F7AFF5B50F2238A68E415A708B0F57D4DBA
+        Subject: CN=Kortix AI Corp, O=Kortix AI Corp, L=Austin, S=Texas, C=US
+        Issuer: CN=Microsoft ID Verified CS AOC CA 04, O=Microsoft Corporation, C=US
+      Baseline:
+        ObservedAt: 2026-12-15T02:09:48.7140945+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 00CCF7886E3109352D1374874B3B2F7AFF5B50F2238A68E415A708B0F57D4DBA
+        Subject: CN=Kortix AI Corp, O=Kortix AI Corp, L=Austin, S=Texas, C=US
+        Issuer: CN=Microsoft ID Verified CS AOC CA 04, O=Microsoft Corporation, C=US
