@@ -1,0 +1,72 @@
+Version: 0.4.40
+Installer:
+- Architecture: x64
+  InstallerType: zip
+  InstallerUrl: https://github.com/certimate-go/certimate/releases/download/v0.4.40/certimate_v0.4.40_windows_amd64.zip
+- Architecture: arm64
+  InstallerType: zip
+  InstallerUrl: https://github.com/certimate-go/certimate/releases/download/v0.4.40/certimate_v0.4.40_windows_arm64.zip
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Changelog
+    ✨ 新增功能
+    - 新建「申请证书」节点时，默认私钥算法从 RSA2048 改为 EC384，已有节点的配置保持不变
+    - 私钥算法选项中，EC256 和 RSA2048 标记为「不推荐」，仍可选择
+    - 新注册的 ACME 账户默认使用 EC384 生成账户密钥
+    - 使用 ClouDNS 进行 DNS-01 验证时，支持通过子用户 ID（sub-auth-id）授权
+    🐛 修复 Bug
+    - 修复 #1461：更新火山引擎 WAF 证书时，日志、流量标签等域名配置可能被重置为默认值的问题
+    - 修复 #1544：部署证书到华为云 OBS 自定义域名时，因重复提交证书链导致部署失败的问题
+    - 修复 #1545：使用仅限指定 DNS 区域的 Bunny API 密钥进行 DNS-01 验证时，接口返回 403 的问题
+    - 修复在「申请证书」节点中新建 CA 授权后，表单未自动选中该授权的问题
+    - 修复工作流引用未注册的 ACME 质询提供商时，进程因栈溢出而崩溃的问题
+    🛠 优化 & 其他改动
+    - 上传证书到火山引擎证书中心时，自动根据域名和证书到期时间生成标签
+    - 多个 Bunny DNS 验证共用同一 CNAME 目标时，清理操作只删除当前验证对应的 TXT 记录
+    - 更新中英文 README 中的界面截图
+
+    Comparing changes: https://github.com/certimate-go/certimate/compare/v0.4.39...v0.4.40, by @fudiwei, @Snrat, @trashblazer, @usual2970
+- Key: ReleaseNotesUrl
+  Value: https://github.com/certimate-go/certimate/releases/tag/v0.4.40
+ReleaseTime: 2026-12-15T05:26:04.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    ED1E23FB0B8871B8FE90D32AA21D527834A8D9B046F244D0DA609CB98A8A22C7:
+      Observation:
+        ObservedAt: 2026-12-07T08:44:07.1744600+00:00
+        Presence: Unknown
+        VerificationStatus: UnknownError
+        SignatureType: None
+      Baseline: 
+    0A30FF1559AD2394FC99767B5655373F4FA561CC50B136A83EFB500AA6471ED9:
+      Observation:
+        ObservedAt: 2026-12-07T08:44:09.8085780+00:00
+        Presence: Unknown
+        VerificationStatus: UnknownError
+        SignatureType: None
+      Baseline: 
+    23D7A5521477763BBD90A40F9AF2FF9E3D52B413C3F94A2DCE178D899419C06B:
+      Observation:
+        ObservedAt: 2026-12-15T05:31:39.0680775+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-15T05:31:39.0680775+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    30A7C277D18FB7E42E4A0C26FC9C94B33CDB603B10065E1AC52A5ED55B6F129F:
+      Observation:
+        ObservedAt: 2026-12-15T05:31:43.0645226+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-15T05:31:43.0645226+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
