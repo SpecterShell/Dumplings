@@ -3,29 +3,30 @@ param($Context)
 # The hash part of the URL is the SHA256 hash of the machine GUID from HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Cryptography\MachineGuid
 # Use a random hash here
 $Hash = [System.Convert]::ToHexString([System.Security.Cryptography.SHA256]::HashData([System.Text.Encoding]::UTF8.GetBytes([guid]::NewGuid().Guid))).ToLower()
+$BaseVersion = ($Context.Status.Contains('New') -or $Global:DumplingsPreference.Force) ? '0.46.10' : $Context.LastState.Version
 # x64 user
-$Object1 = Invoke-RestMethod -Uri "https://api2.cursor.sh/updates/api/update/win32-x64-user/cursor/$($Context.Status.Contains('New') ? '0.46.10' : $Context.LastState.Version)/${Hash}/stable" -StatusCodeVariable 'StatusCodeX64User'
+$Object1 = Invoke-RestMethod -Uri "https://api2.cursor.sh/updates/api/update/win32-x64-user/cursor/$BaseVersion/${Hash}/stable" -StatusCodeVariable 'StatusCodeX64User'
 if ($StatusCodeX64User -eq 204) {
   Write-DumplingsTaskLog -Context $Context -Level Info -Message "The version $($Context.LastState.Version) from the last state is the latest, skip checking"
   return
 }
 
 # x64 machine
-$Object2 = Invoke-RestMethod -Uri "https://api2.cursor.sh/updates/api/update/win32-x64/cursor/$($Context.Status.Contains('New') ? '0.46.10' : $Context.LastState.Version)/${Hash}/stable" -StatusCodeVariable 'StatusCodeX64Machine'
+$Object2 = Invoke-RestMethod -Uri "https://api2.cursor.sh/updates/api/update/win32-x64/cursor/$BaseVersion/${Hash}/stable" -StatusCodeVariable 'StatusCodeX64Machine'
 if ($StatusCodeX64Machine -eq 204) {
   Write-DumplingsTaskLog -Context $Context -Level Info -Message "The version $($Context.LastState.Version) from the last state is the latest, skip checking"
   return
 }
 
 # arm64 user
-$Object3 = Invoke-RestMethod -Uri "https://api2.cursor.sh/updates/api/update/win32-arm64-user/cursor/$($Context.Status.Contains('New') ? '0.46.10' : $Context.LastState.Version)/${Hash}/stable" -StatusCodeVariable 'StatusCodeARM64User'
+$Object3 = Invoke-RestMethod -Uri "https://api2.cursor.sh/updates/api/update/win32-arm64-user/cursor/$BaseVersion/${Hash}/stable" -StatusCodeVariable 'StatusCodeARM64User'
 if ($StatusCodeARM64User -eq 204) {
   Write-DumplingsTaskLog -Context $Context -Level Info -Message "The version $($Context.LastState.Version) from the last state is the latest, skip checking"
   return
 }
 
 # arm64 machine
-$Object4 = Invoke-RestMethod -Uri "https://api2.cursor.sh/updates/api/update/win32-arm64/cursor/$($Context.Status.Contains('New') ? '0.46.10' : $Context.LastState.Version)/${Hash}/stable" -StatusCodeVariable 'StatusCodeARM64Machine'
+$Object4 = Invoke-RestMethod -Uri "https://api2.cursor.sh/updates/api/update/win32-arm64/cursor/$BaseVersion/${Hash}/stable" -StatusCodeVariable 'StatusCodeARM64Machine'
 if ($StatusCodeARM64Machine -eq 204) {
   Write-DumplingsTaskLog -Context $Context -Level Info -Message "The version $($Context.LastState.Version) from the last state is the latest, skip checking"
   return
