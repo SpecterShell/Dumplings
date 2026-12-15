@@ -27,7 +27,6 @@ Describe 'Repository governance guards' -Tag Unit {
         'Modules/Dumplings.Plugins/Plugins/Installer.QtInstallerFramework/Libraries/Installers/QtInstallerFramework.psm1',
         'Modules/Dumplings.Plugins/Plugins/Messaging.Core/Libraries/Messaging/MessageQueue.psm1',
         'Modules/Dumplings.Plugins/Plugins/Messaging.Core/Libraries/Messaging/Messaging.psm1',
-        'Modules/Dumplings.Plugins/Plugins/Messaging.Core/Libraries/Messaging/StatusReport.psm1',
         'Modules/Dumplings.Plugins/Plugins/Messaging.Matrix/Libraries/Messaging/Matrix.psm1',
         'Modules/Dumplings.Plugins/Plugins/Messaging.Telegram/Libraries/Messaging/Telegram.psm1',
         'Modules/Dumplings.Plugins/Plugins/Network.SourceIdentity/Libraries/Networking/SourceIdentity.psm1',

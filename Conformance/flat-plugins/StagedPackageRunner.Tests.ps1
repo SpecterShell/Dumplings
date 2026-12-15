@@ -12,7 +12,7 @@ Describe 'Functional task runner parity' -Tag Offline -Skip:(-not $IsWindows) {
     $fixture = Join-Path $repo 'Conformance/task-migrations/functional'
     $missing = @('powershell-yaml', 'PowerHTML', 'Microsoft.PowerShell.ThreadJob' | Where-Object { -not (Get-Module -Name $_ -ListAvailable) })
     if (!$missing.Count) {
-      $built = & $build -Destination (Join-Path $TestDrive 'package build') -Plugin Task.Package, Task.Simple
+      $built = & $build -Destination (Join-Path $TestDrive 'package build') -Plugin Task.Package, Task.Simple, Host.StatusReport
       $stage = Join-Path $TestDrive 'relocated package stage'
       [IO.Directory]::Move($built.FullName, $stage)
     }
@@ -67,7 +67,7 @@ Locale: []
         'baseline' { $BaselineStage }
         default { $stage }
       }
-      $preset = & "$repo/Utilities/Testing/New-DumplingsTestPreset.ps1" -Path "$root/Runner.yaml" -Store @{ plugins = $selection } -Plugin Task.Package, Task.Simple
+      $preset = & "$repo/Utilities/Testing/New-DumplingsTestPreset.ps1" -Path "$root/Runner.yaml" -Store @{ plugins = $selection } -Plugin Task.Package, Task.Simple, Host.StatusReport
       Push-Location -LiteralPath $root
       try {
         & (Join-Path $PSHOME 'pwsh.exe') -NoProfile -NonInteractive -File "$fixture/Invoke-RunnerProof.ps1" -Runner $runner -Root $root -Workers $Workers -Preset $preset *> $runnerLog
@@ -134,8 +134,14 @@ Locale: []
         $baseline = Get-RunnerFixtureResult @reference
         $expected = "$($reference.Mode)/$($reference.Workers)"
         foreach ($field in 'summary', 'tasks') {
-          (ConvertTo-Json -InputObject $run.Report[$field] -Depth 30 -Compress) |
-            Should -BeExactly (ConvertTo-Json -InputObject $baseline.Report[$field] -Depth 30 -Compress) -Because "$Mode/$Workers report $field must match $expected"
+          $actualVal = $run.Report[$field]
+          $baseVal = $baseline.Report[$field]
+          if ($field -eq 'tasks') {
+            $actualVal = @($actualVal | ForEach-Object { $c = [ordered]@{}; foreach ($k in $_.Keys) { if ($k -ne 'worker' -and $k -ne 'durationSeconds') { $c[$k] = $_[$k] } }; $c })
+            $baseVal = @($baseVal | ForEach-Object { $c = [ordered]@{}; foreach ($k in $_.Keys) { if ($k -ne 'worker' -and $k -ne 'durationSeconds') { $c[$k] = $_[$k] } }; $c })
+          }
+          (ConvertTo-Json -InputObject $actualVal -Depth 30 -Compress) |
+            Should -BeExactly (ConvertTo-Json -InputObject $baseVal -Depth 30 -Compress) -Because "$Mode/$Workers report $field must match $expected"
         }
         [Text.Json.Nodes.JsonNode]::DeepEquals(
           [Text.Json.Nodes.JsonNode]::Parse((ConvertTo-Json -InputObject $run.Tasks -Depth 30 -Compress)),

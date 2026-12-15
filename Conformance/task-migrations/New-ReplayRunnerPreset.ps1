@@ -33,5 +33,6 @@ $Descriptor = @"
 [IO.File]::WriteAllText((Join-Path $Owner 'LICENSE'), "MIT`r`n")
 $SelectedPlugins = @($Plugin)
 if ($SelectedPlugins -cnotcontains 'Messaging.Core') { $SelectedPlugins += 'Messaging.Core' }
+if ($SelectedPlugins -cnotcontains 'Host.StatusReport') { $SelectedPlugins += 'Host.StatusReport' }
 $Stage = (& (Join-Path $Tools 'New-DumplingsPluginStage.ps1') -Destination (Join-Path $Modules 'Selected') -Plugin $SelectedPlugins).FullName
 & (Join-Path $Tools 'New-DumplingsTestPreset.ps1') -Path (Join-Path $Project 'Runner.yaml') -Store ([ordered]@{ packages = $Stage; fixture = $Modules }) -Plugin ($SelectedPlugins + 'Replay')

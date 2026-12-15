@@ -106,7 +106,7 @@ $hookNames = "'" + ($definitions.Keys -join "', '") + "'"
 foreach ($hook in $definitions.GetEnumerator()) { [IO.File]::WriteAllText((Join-Path $hooks "$($hook.Key).ps1"), $hook.Value) }
 Copy-Item -LiteralPath (Join-Path $repo 'LICENSE'), (Join-Path $PSScriptRoot 'README.md') -Destination $probePath
 $plugins = @('Probe.TaskMemory')
-if ($Layout -eq 'Checkout') { $plugins += 'Messaging.Core' }
+if ($Layout -eq 'Checkout') { $plugins += @('Host.StatusReport', 'Messaging.Core') }
 $stores = [ordered]@{ plugins = $moduleRoot; probe = $probeRoot }
 $null = & (Join-Path $PSScriptRoot '../New-DumplingsTestPreset.ps1') -Path (Join-Path $root 'Runner.yaml') -Store $stores -Plugin $plugins
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Probe.cs') -Destination $root

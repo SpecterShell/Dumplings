@@ -106,7 +106,7 @@ function Add-DryRunReplayHooks ($Replay, [string]$Owner) {
 function New-DryRunReplay ([string]$Root, [string]$CasePath, [string]$ReferencePath, [string]$HookOwner, [string[]]$Plugin = @()) {
   Import-Module powershell-yaml -ErrorAction Stop
   $repo = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../..'))
-  $basePlugins = @('Task.Package', 'Messaging.Core')
+  $basePlugins = @('Task.Package', 'Host.StatusReport', 'Messaging.Core')
   $built = (& "$repo/Utilities/Testing/New-DumplingsPluginStage.ps1" -Plugin ($basePlugins + $Plugin) -Destination "$Root/assembled").FullName
   $replay = @{
     Root = $Root; Repository = $repo; CasePath = $CasePath

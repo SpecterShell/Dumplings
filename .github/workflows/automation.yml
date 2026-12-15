@@ -84,10 +84,11 @@ jobs:
           MT_ROOM_ID: ${{ secrets.MT_ROOM_ID }}
       - name: Run dispatched tasks
         if: github.event_name == 'workflow_dispatch'
-        run: .\Core\Index.ps1 -ThrottleLimit 6 -EnableWrite -EnableMessage -EnableSubmit ${{ github.event.inputs.params }}
+        run: .\Utilities\GitHubActions\Invoke-DispatchedTasks.ps1
         working-directory: Dumplings
         shell: pwsh
         env:
+          DISPATCH_PARAMS: ${{ github.event.inputs.params }}
           DUMPLINGS_ASSEMBLY_CACHE: ${{ runner.temp }}\DumplingsAssemblyCache
           DUMPLINGS_NUGET_CACHE: ${{ runner.temp }}\DumplingsNuGetCache
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -117,12 +118,30 @@ jobs:
         working-directory: Dumplings
         shell: pwsh
       # The RunnerStopping module hook writes the task status report to
-      # Outputs/Status. Publish it even when the run failed, falling back to a
-      # placeholder page when the run ended before the report was generated.
+      # Outputs/<OutputSubdirectory>. Publish it even when the run failed, falling
+      # back to a placeholder page when the run ended before the report was generated.
       - name: Fall back to a placeholder status page when the report is missing
+        id: status-fallback
         if: always()
+        env:
+          DISPATCH_PARAMS: ${{ github.event.inputs.params }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
-          $StatusPath = Join-Path $PWD 'Dumplings' 'Outputs' 'Status'
+          $SubdirArgs = @{ PrintOutputSubdirectory = $true }
+          if ($env:EVENT_NAME -ceq 'workflow_dispatch' -and -not [string]::IsNullOrWhiteSpace($env:DISPATCH_PARAMS)) {
+            try {
+              $ResolvedDispatch = & (Join-Path $PWD 'Dumplings/Utilities/GitHubActions/Invoke-DispatchedTasks.ps1') -RawParams $env:DISPATCH_PARAMS -RepoRoot (Join-Path $PWD 'Dumplings') -ResolveOnly
+              if ($ResolvedDispatch.RunnerBound.Contains('PresetPath')) { $SubdirArgs['PresetPath'] = $ResolvedDispatch.RunnerBound['PresetPath'] }
+              if ($ResolvedDispatch.RunnerBound.Contains('PatchPath')) { $SubdirArgs['PatchPath'] = $ResolvedDispatch.RunnerBound['PatchPath'] }
+            } catch {
+              Write-Warning "Could not parse dispatch params for status subdirectory resolution: $($_.Exception.Message)"
+            }
+          }
+          $Subdir = & (Join-Path $PWD 'Dumplings/Utilities/GitHubActions/Merge-AutomationStatusHistory.ps1') @SubdirArgs
+          if ([string]::IsNullOrWhiteSpace($Subdir)) { $Subdir = 'Status' }
+          $StatusRel = ('Dumplings/Outputs/' + $Subdir.Replace('\', '/').Trim('/'))
+          "status_path=$StatusRel" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          $StatusPath = Join-Path $PWD $StatusRel
           $null = New-Item -Path $StatusPath -ItemType Directory -Force
           $RunUrl = "${env:GITHUB_SERVER_URL}/${env:GITHUB_REPOSITORY}/actions/runs/${env:GITHUB_RUN_ID}"
           if (-not (Test-Path -LiteralPath (Join-Path $StatusPath 'index.html') -PathType Leaf)) {
@@ -130,23 +149,34 @@ jobs:
             Set-Content -LiteralPath (Join-Path $StatusPath 'index.html') -Value $Html -Encoding utf8NoBOM
           }
           if (-not (Test-Path -LiteralPath (Join-Path $StatusPath 'status.json') -PathType Leaf)) {
+            $NowUtc = [datetimeoffset]::UtcNow
+            $Attempt = if (-not [string]::IsNullOrWhiteSpace($env:GITHUB_RUN_ATTEMPT)) { [string]$env:GITHUB_RUN_ATTEMPT } else { '1' }
+            $ActualSha = (git -C (Join-Path $PWD 'Dumplings') rev-parse HEAD 2>$null | Select-Object -First 1)
+            if ([string]::IsNullOrWhiteSpace($ActualSha)) { $ActualSha = [string]$env:GITHUB_SHA }
+            $RunKey = "$($NowUtc.ToString('yyyy-MM-ddTHH-mm-ssZ', [Globalization.CultureInfo]::InvariantCulture))_run-${env:GITHUB_RUN_ID}-a${Attempt}"
             $FallbackPayload = [ordered]@{
-              generatedAt = (Get-Date -AsUTC).ToString('yyyy-MM-ddTHH:mm:ssZ')
-              stopReason  = 'Incomplete'
-              run         = [ordered]@{
+              schemaVersion = 2
+              sanitized     = $true
+              runKey        = $RunKey
+              generatedAt   = $NowUtc.ToString('yyyy-MM-ddTHH:mm:ssZ', [Globalization.CultureInfo]::InvariantCulture)
+              stopReason    = 'Incomplete'
+              compacted     = $false
+              run           = [ordered]@{
                 workflow      = [string]$env:GITHUB_WORKFLOW
                 runNumber     = [string]$env:GITHUB_RUN_NUMBER
                 runId         = [string]$env:GITHUB_RUN_ID
+                runAttempt    = $Attempt
                 repository    = [string]$env:GITHUB_REPOSITORY
                 commit        = [string]$env:GITHUB_SHA
+                actualCommit  = $ActualSha
                 url           = $RunUrl
                 repositoryUrl = "${env:GITHUB_SERVER_URL}/${env:GITHUB_REPOSITORY}"
               }
-              summary     = [ordered]@{ total = 0; succeeded = 0; failed = 0; skipped = 0; blocked = 0; running = 0; pending = 0; failureCategories = [ordered]@{} }
-              telemetry   = $null
-              tasks       = @()
+              summary       = [ordered]@{ total = 0; succeeded = 0; failed = 0; skipped = 0; blocked = 0; running = 0; pending = 0; updated = 0; failureCategories = [ordered]@{} }
+              telemetry     = $null
+              tasks         = @()
             }
-            ConvertTo-Json -InputObject $FallbackPayload -Depth 6 -Compress | Set-Content -LiteralPath (Join-Path $StatusPath 'status.json') -Encoding utf8NoBOM
+            ConvertTo-Json -InputObject $FallbackPayload -Depth 8 -Compress | Set-Content -LiteralPath (Join-Path $StatusPath 'status.json') -Encoding utf8NoBOM
           }
         shell: pwsh
       - name: Upload status page
@@ -154,7 +184,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: status-page
-          path: Dumplings/Outputs/Status
+          path: ${{ steps.status-fallback.outputs.status_path }}
           retention-days: 7
           if-no-files-found: error
       - name: Upload telemetry
@@ -170,10 +200,15 @@ jobs:
   deploy:
     name: Deploy status page
     needs: build
-    # Deploy the status page even when the task run failed; skip on cancellation/timeout so live status.json is preserved
-    if: ${{ always() && needs.build.result != 'cancelled' && !cancelled() }}
+    # Deploy the status page even when the task run failed; skip on cancellation/timeout and non-default branches so live history is preserved
+    if: ${{ always() && needs.build.result != 'cancelled' && !cancelled() && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
+    concurrency:
+      group: ${{ github.workflow }}-pages-deploy
+      queue: max
+      cancel-in-progress: false
     permissions:
+      contents: read
       actions: read
       pages: write
       id-token: write
@@ -181,17 +216,48 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url || steps.deployment-retry.outputs.page_url }}
     steps:
-      - name: Download status page
+      - name: Checkout trusted history tooling
+        uses: actions/checkout@v7
+        with:
+          path: Dumplings
+          submodules: true
+          persist-credentials: false
+      - name: Download current status report
         uses: actions/download-artifact@v8
         with:
           name: status-page
-          path: status-page
+          path: current-status
+      - name: Restore status history cache
+        id: history-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: history-cache
+          key: dumplings-status-history-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            dumplings-status-history-v1-
       - name: Configure GitHub Pages
+        id: pages
         uses: actions/configure-pages@v6
+      - name: Merge rolling status history
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          & ./Dumplings/Utilities/GitHubActions/Merge-AutomationStatusHistory.ps1 `
+            -CurrentStatusFile ./current-status/status.json `
+            -HistoryCacheDirectory ./history-cache `
+            -OutputDirectory ./pages-dist `
+            -Repository "${{ github.repository }}" `
+            -WorkflowName "${{ github.workflow }}" `
+            -CurrentRunId "${{ github.run_id }}" `
+            -Branch main `
+            -ArtifactName status-page `
+            -LivePagesBaseUrl "${{ steps.pages.outputs.base_url }}" `
+            -GitHubToken $env:GITHUB_TOKEN
       - name: Package status page
         uses: actions/upload-pages-artifact@v5
         with:
-          path: status-page
+          path: pages-dist
       - name: Deploy to GitHub Pages
         id: deployment
         # Pages intermittently fails to read the freshly uploaded artifact metadata
@@ -201,3 +267,9 @@ jobs:
         if: ${{ steps.deployment.outcome == 'failure' }}
         id: deployment-retry
         uses: actions/deploy-pages@v5
+      - name: Save updated status history cache
+        if: ${{ steps.deployment.outcome == 'success' || steps.deployment-retry.outcome == 'success' }}
+        uses: actions/cache/save@v6
+        with:
+          path: history-cache
+          key: dumplings-status-history-v1-${{ github.run_id }}-${{ github.run_attempt }}

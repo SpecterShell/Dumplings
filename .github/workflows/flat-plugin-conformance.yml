@@ -78,6 +78,7 @@ jobs:
             './Conformance/flat-plugins/AtomGitReleaseSourceProvider.Tests.ps1'
             './Conformance/flat-plugins/GiteeReleaseSourceProvider.Tests.ps1'
             './Conformance/flat-plugins/WinGet.SubmissionStage.Tests.ps1'
+            './Conformance/flat-plugins/WinGetRepositoryChainPreset.Tests.ps1'
             './Conformance/task-migrations/abc-dry-run'
             './Conformance/task-migrations/html-dry-run'
             './Conformance/task-migrations/librewolf-codeberg-release'
@@ -150,7 +151,7 @@ jobs:
           ./Conformance/manifest-sdk/Invoke-StagedDifferential.ps1 -CliPath ./Toolkits/manifest/Dumplings.ManifestSdk.Cli/bin/Release/net10.0/Dumplings.ManifestSdk.Cli.dll
       - name: Package and relocate the Prism plugin installation
         run: |
-          $stage = ./Utilities/Testing/New-DumplingsPluginStage.ps1 -Destination (Join-Path $env:RUNNER_TEMP 'build') -Plugin Task.Package, Source.GitHubRelease, Content.Html, Content.Format
+          $stage = ./Utilities/Testing/New-DumplingsPluginStage.ps1 -Destination (Join-Path $env:RUNNER_TEMP 'build') -Plugin Task.Package, Host.StatusReport, Source.GitHubRelease, Content.Html, Content.Format
           $zip = Join-Path $env:RUNNER_TEMP 'prism-runtime.zip'
           [IO.Compression.ZipFile]::CreateFromDirectory($stage.FullName, $zip)
           [IO.Compression.ZipFile]::ExtractToDirectory($zip, (Join-Path $env:RUNNER_TEMP 'installed'))

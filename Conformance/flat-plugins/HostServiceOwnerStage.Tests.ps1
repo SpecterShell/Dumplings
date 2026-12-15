@@ -7,7 +7,7 @@ Describe 'Plugin-owned browser, messaging and Tauri stages' -Tag Offline {
   BeforeAll {
     $Root = (Resolve-Path -LiteralPath "$PSScriptRoot/../..").ProviderPath
     $Package = Join-Path $Root 'Modules/Dumplings.Plugins'
-    $Ids = @('Browser.Playwright', 'Browser.WebDriver', 'Messaging.Core', 'Messaging.Matrix', 'Messaging.Telegram', 'Provider.Tauri')
+    $Ids = @('Browser.Playwright', 'Browser.WebDriver', 'Host.StatusReport', 'Messaging.Core', 'Messaging.Matrix', 'Messaging.Telegram', 'Provider.Tauri')
     $Stage = & "$Root/Utilities/Testing/New-DumplingsPluginStage.ps1" -Plugin $Ids -Destination "$TestDrive/original services"
     $Relocated = Join-Path $TestDrive 'relocated services'
     Move-Item -LiteralPath $Stage.FullName -Destination $Relocated
@@ -20,7 +20,7 @@ Describe 'Plugin-owned browser, messaging and Tauri stages' -Tag Offline {
         param($StagePath, $Root, $Package, $ReportPath)
         $ErrorActionPreference = 'Stop'
         $WarningPreference = 'Stop'
-        $HookOwners = @('Messaging.Core', 'Browser.Playwright', 'Browser.WebDriver')
+        $HookOwners = @('Host.StatusReport', 'Messaging.Core', 'Browser.Playwright', 'Browser.WebDriver')
         Import-Module "$Root/Core/Libraries/PluginRuntime.psm1"
         if ($StagePath) {
           $null = & "$StagePath/Import-Plugins.ps1" -Plugin $HookOwners
@@ -42,12 +42,12 @@ Describe 'Plugin-owned browser, messaging and Tauri stages' -Tag Offline {
           $PluginRuntime = $ImportResult.Runtime
         }
         foreach ($Pair in @(
-            @{ Name = 'runner:starting'; Count = 1 }
+            @{ Name = 'runner:starting'; Count = 2 }
             @{ Name = 'task:completed'; Count = 1 }
             @{ Name = 'task:before'; Count = 2 }
             @{ Name = 'task:after'; Count = 2 }
             @{ Name = 'worker:before-forced-stop'; Count = 3 }
-            @{ Name = 'runner:stopping'; Count = 3 }
+            @{ Name = 'runner:stopping'; Count = 4 }
           )) {
           if ($PluginRuntime.Realm.GetSyncHookSteps($Pair.Name).Length -ne $Pair.Count) { throw "Wrong hook count for $($Pair.Name)." }
         }

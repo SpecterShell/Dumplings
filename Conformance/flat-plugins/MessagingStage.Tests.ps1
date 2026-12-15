@@ -140,8 +140,6 @@ Describe 'Messaging owners in a standalone store' -Tag Unit {
         1..2 | ForEach-Object { Invoke-DumplingsModuleHook -Name RunnerStopping -Plan $Plan -Context $Context }
       }
       if ($Context.Storage.Contains('__DumplingsMessageQueueRuntime') -or $Runtime.Workers.Count) { throw 'Runner shutdown did not drain and remove the runtime.' }
-      $Report = Get-Content -Raw -LiteralPath "$StageRoot/Status/status.json" | ConvertFrom-Json
-      if ($Report.tasks[0].version -ne '1.0' -or $Report.summary.succeeded -ne 1) { throw 'Status reporting failed.' }
       'Standalone messaging verified'
     } -args $Stage.FullName, $Selection, $HookModule
     $LASTEXITCODE | Should -Be 0

@@ -1,0 +1,39 @@
+# Local-first, remote-later WinGet manifest read chain.
+#
+# Resolves manifests from a sibling winget-pkgs checkout (../../winget-pkgs relative
+# to this file) first without contacting GitHub, falling back to upstream GitHub
+# (microsoft/winget-pkgs) only on typed absence (MissingLocalRoot, PackageNotFound,
+# VersionNotFound). AllowMissing: true lets tokenless dry runs activate cleanly;
+# any actual GitHub request still fails closed if GH_DUMPLINGS_TOKEN is unset.
+- id: winget-github-token
+  name: Credentials.Token
+  config:
+    Backend: Environment
+    EnvironmentVariable: GH_DUMPLINGS_TOKEN
+    AllowMissing: true
+- id: winget-local-repo
+  name: WinGet.Repository.Local
+  config:
+    Path: ../../winget-pkgs
+    ManifestPath: manifests
+- id: winget-upstream-repo
+  name: WinGet.Repository.GitHub
+  config:
+    Owner: microsoft
+    Repository: winget-pkgs
+    Ref: master
+    ManifestPath: manifests
+  bind:
+    credential.token: winget-github-token
+- id: winget-read-chain
+  name: WinGet.Repository.ReadChain
+  config:
+    ListingMode: FirstFound
+    FallbackOn:
+    - MissingLocalRoot
+    - PackageNotFound
+    - VersionNotFound
+  bind:
+    sources:
+    - winget-local-repo
+    - winget-upstream-repo

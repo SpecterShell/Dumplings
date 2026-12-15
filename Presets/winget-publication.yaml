@@ -1,0 +1,39 @@
+# Opt-in Cordis WinGet publication overlay (pass via -PatchPath or include explicitly).
+#
+# IMPORTANT: Do not assign the same PackageIdentifier to both legacy WinGet.Submission
+# tasks and bound WinGet.Publication tasks in the same run until submission claim
+# identities are unified across both delivery routes.
+- id: winget-origin-repo
+  name: WinGet.Repository.GitHub
+  config:
+    Owner: SpecterShell
+    Repository: winget-pkgs
+    Ref: master
+    ManifestPath: manifests
+  bind:
+    credential.token: winget-github-token
+- id: winget-publication
+  name: WinGet.Publication
+  config:
+    Mode: PullRequest
+    BaseRef: master
+    ForkBaseRef: master
+    BlockingAuthors:
+    - SpecterShell
+    PendingPackage:
+      Enabled: true
+      Action: UpdatePullRequest
+      TrustedAuthors:
+      - SpecterShell
+      - spectopo
+      SearchLimit: 30
+    ExistingPackage:
+      Action: NewPullRequest
+      TrustedAuthors:
+      - SpecterShell
+      - spectopo
+      SearchLimit: 30
+  bind:
+    read: winget-read-chain
+    write: winget-origin-repo
+    pullRequest: winget-upstream-repo

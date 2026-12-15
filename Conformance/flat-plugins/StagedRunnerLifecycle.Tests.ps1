@@ -19,7 +19,7 @@ Describe 'Staged runner browser failure and cleanup' -Tag Offline -Skip:(-not $I
     $plugins = if ($Selection -eq 'full') {
       Import-Module "$repo/Core/Libraries/PluginLayout.psm1"
       (Read-DumplingsPluginStore -Path "$repo/Modules/Dumplings.Plugins").Order
-    } else { 'Browser.Playwright', 'Browser.WebDriver', 'Messaging.Core', 'Task.Simple' }
+    } else { 'Browser.Playwright', 'Browser.WebDriver', 'Host.StatusReport', 'Messaging.Core', 'Task.Simple' }
     $project = Join-Path $TestDrive "$Selection-$Workers"
     $task = [IO.Directory]::CreateDirectory((Join-Path $project 'Tasks/Offline.Browser')).FullName
     $dependent = [IO.Directory]::CreateDirectory((Join-Path $project 'Tasks/Offline.Blocked')).FullName
