@@ -1,0 +1,131 @@
+Version: 1.14.14
+Installer:
+- Architecture: x64
+  InstallerType: zip
+  NestedInstallerType: portable
+  NestedInstallerFiles:
+  - RelativeFilePath: cpa-manager-plus_v1.14.14_windows_amd64/cpa-manager-plus.exe
+  InstallerUrl: https://github.com/cpamp-hq/cpamp/releases/download/v1.14.14/cpa-manager-plus_v1.14.14_windows_amd64.zip
+- Architecture: arm64
+  InstallerType: zip
+  NestedInstallerType: portable
+  NestedInstallerFiles:
+  - RelativeFilePath: cpa-manager-plus_v1.14.14_windows_arm64/cpa-manager-plus.exe
+  InstallerUrl: https://github.com/cpamp-hq/cpamp/releases/download/v1.14.14/cpa-manager-plus_v1.14.14_windows_arm64.zip
+Locale:
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/cpamp-hq/cpamp/releases/tag/v1.14.14
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/cpamp-hq/cpamp/releases/tag/v1.14.14
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Overview
+    v1.14.14 is a stable 1.x maintenance release that standardizes request-path validation, credential-update consistency, and bounded request-body handling across management and plugin proxy endpoints, and adds default search-engine de-indexing rules for web panels. This release does not include v2 architecture changes.
+    Highlights
+    Management Proxy, Credential Consistency & Request-Body Handling
+    - Canonical proxy request-path and method validation: Standardize request-path normalization and explicit HTTP method/route checks across management, model-list, and plugin proxy entrypoints; clean up hop-by-hop headers, informational responses, and response trailers; and throttle repeated failed caller-authentication requests.
+    - Scoped credential and API-key update consistency: Refine scope validation and concurrency serialization across auth-file uploads, field updates, status toggles, and family-scoped API-key configuration updates.
+    - Pre-decode authentication and bounded request bodies: Verify administrator credentials before reading PUT /usage-service/config and cap configuration payloads at 64 KiB; apply a 256 KiB cap to plugin management JSON inspection and plugin resource requests (preserving administrator non-JSON streaming uploads) and an exact 10 MiB cap to credential-field updates; return 415 Unsupported Media Type for unsupported compressed Content-Encoding headers before buffering; and close unread oversized streams promptly.
+    Search-Engine De-indexing & Unified Page Title
+    - Prevent search-engine indexing by default (#1388, #1391): Serve /robots.txt (Disallow: /), HTML noindex, nofollow, noarchive, nosnippet meta tags, and single-valued X-Robots-Tag: noindex, nofollow, noarchive, nosnippet HTTP response headers across all panel and server routes so web consoles are not indexed by crawlers.
+    - Unified browser title (#1388): Standardize the default web panel title to CPAMP.
+    Upgrade Notes
+    - Back up your SQLite usage database, data.key, and configuration first, then upgrade normally from v1.14.13 and restart. No database migration, credential recreation, or configuration changes are required.
+    - The minimum CPA compatibility baseline for full Muse / Meta features remains v7.3.4+. Continue using the 1.x stable channel and seakee/cpa-manager-plus image; v2 Beta remains separate.
+    Credits
+    - Qedix by Qohere (@qedix — https://qedix.qohere.ai) — for reporting management proxy request-path and method-handling issues.
+    - @naroSEC — for reporting request-body size limit and stream-handling issues.
+
+    Full Changelog: https://github.com/cpamp-hq/cpamp/compare/v1.14.13...v1.14.14
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/cpamp-hq/cpamp/blob/HEAD/docs/release-notes/v1.14.14-en.md
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Overview
+    v1.14.14 是 1.x 稳定维护版本，重点规范管理代理、凭据变更与配置保存接口的请求校验和请求体大小上限，并为管理面板默认增加防搜索引擎抓取配置。本版本不包含 v2 架构变更。
+    Highlights
+    管理代理、凭据变更与请求体处理优化
+    - 规范化代理请求路径与方法校验：统一在管理代理、模型列表与插件代理入口校验规范请求路径与允许的 HTTP 方法，收敛协议头、信息态响应与尾部头转发处理，并对连续失败的调用方鉴权请求进行频次控制。
+    - 完善凭据状态与 API Key 配置更新一致性：细化凭据文件上传、字段修改、状态切换及分类 API Key 配置更新的范围校验与并发串行处理，保持局部凭据操作与配置读写的一致性。
+    - 优化配置读取顺序与请求体大小上限：PUT /usage-service/config 在读取请求体前先完成管理员身份校验并采用 64 KiB 请求体上限；插件管理 JSON 解析与插件静态资源请求统一采用 256 KiB 请求体上限（保留管理员非 JSON 流式上传兼容性），凭据字段更新采用 10 MiB 上限，对未启用的压缩 Content-Encoding 返回 415 Unsupported Media Type 并及时回收超限未读连接。
+    防搜索引擎收录与页面标题统一
+    - 全站默认禁止搜索引擎索引（#1388、#1391）：新增 /robots.txt（Disallow: /）、面板 HTML noindex, nofollow, noarchive, nosnippet 元标签以及全路由单值 X-Robots-Tag: noindex, nofollow, noarchive, nosnippet 响应头，避免管理面板被搜索引擎抓取收录。
+    - 统一页面标题（#1388）：将管理面板浏览器标签页默认标题统一为 CPAMP。
+    Upgrade Notes
+    - 建议先备份 SQLite 用量数据库、data.key 与配置文件，再按常规 1.x 方式拉取 v1.14.14 镜像或替换二进制重启升级；无需额外数据迁移或重配凭据。
+    - 完整 Muse / Meta 功能的最低 CPA 兼容基线保持 v7.3.4+；1.x 继续沿用 seakee/cpa-manager-plus 稳定通道，不会自动迁移至 v2 Beta。
+    致谢
+    - Qedix by Qohere（@qedix — https://qedix.qohere.ai ）— 反馈管理代理请求路径与方法处理相关问题。
+    - @naroSEC — 反馈请求体大小限制与流读取处理相关问题。
+
+    Full Changelog: https://github.com/cpamp-hq/cpamp/compare/v1.14.13...v1.14.14
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/cpamp-hq/cpamp/blob/HEAD/docs/release-notes/v1.14.14-zh.md
+ReleaseTime: 2026-12-15T09:09:33.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    ED1E23FB0B8871B8FE90D32AA21D527834A8D9B046F244D0DA609CB98A8A22C7:
+      Observation:
+        ObservedAt: 2026-12-09T04:14:56.7479816+00:00
+        Presence: Unknown
+        VerificationStatus: UnknownError
+        SignatureType: None
+      Baseline: 
+    0A30FF1559AD2394FC99767B5655373F4FA561CC50B136A83EFB500AA6471ED9:
+      Observation:
+        ObservedAt: 2026-12-09T04:14:57.9457291+00:00
+        Presence: Unknown
+        VerificationStatus: UnknownError
+        SignatureType: None
+      Baseline: 
+    CFD11346C3A6B54E8393309FEF21F9C4B03E9FECCAB1AF9FA02DFF705C79C823:
+      Observation:
+        ObservedAt: 2026-12-14T13:17:33.2832921+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T13:17:33.2832921+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    855FD7256D0D116210AB2E903AFE1AD3ED1674F41EC4EB29B84904B4A44D023D:
+      Observation:
+        ObservedAt: 2026-12-14T13:17:34.4854303+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T13:17:34.4854303+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    8479BE7D8E8CE301198114C1C6A8FD897667CDEADD83E7626F676E2BB13FB689:
+      Observation:
+        ObservedAt: 2026-12-15T09:15:18.8494622+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-15T09:15:18.8494622+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    BD3E06DF9E3AD2384CC6E1CD25B48A0D239E0152D27C43DEF8ED7689A238E17A:
+      Observation:
+        ObservedAt: 2026-12-15T09:15:20.3422846+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-15T09:15:20.3422846+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

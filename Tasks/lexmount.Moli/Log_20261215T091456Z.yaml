@@ -1,0 +1,316 @@
+Version: 1.1.32
+Installer:
+- Architecture: x64
+  InstallerType: zip
+  NestedInstallerType: portable
+  NestedInstallerFiles:
+  - RelativeFilePath: moli-v1.1.32-x86_64-pc-windows-msvc/moli.exe
+  InstallerUrl: https://github.com/lexmount/moli/releases/download/v1.1.32/moli-x86_64-pc-windows-msvc.zip
+- Architecture: arm64
+  InstallerType: zip
+  NestedInstallerType: portable
+  NestedInstallerFiles:
+  - RelativeFilePath: moli-v1.1.32-aarch64-pc-windows-msvc/moli.exe
+  InstallerUrl: https://github.com/lexmount/moli/releases/download/v1.1.32/moli-aarch64-pc-windows-msvc.zip
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    What's Changed
+    Molio Desktop & DevTools
+    - feat(molio): inspect live tabs with Chromium DevTools and remote CDP #4885
+    - feat(molio): run bundled DevTools on a dockable Moli surface #4892
+    - feat(cdp): inspect elements and expose session-local console node history #4887
+    - Preserve Molio session cookies across restarts #4615
+    - Reduce Molio scroll latency by skipping stale redraws #4645
+    - Move shared renderer behavior out of the molio feature #4652
+    - fix(molio): allow session-scoped TLS certificate exceptions #4687
+    - fix(molio): opt in to session certificate exceptions #4754
+    SQLite, Storage & Profile Lifecycle
+    - Keep SessionStorage namespaces in temporary SQLite #4693
+    - refactor(storage): require an owned Web Storage partition #4767
+    - refactor(sqlite): serialize lazy database operations on the partition runtime #4816
+    - Let StorageService drain its queues around IndexedDB shutdown #4818
+    - Run cookie, localStorage and sessionStorage writeback on the shared SQLite FIFO #4825
+    - Retain dirty cookie and Web Storage batches across SQLite failures #4832
+    - Share SQLite retirement receipts and run finalizers independent of waiters #4831
+    - Limit in-memory SQLite to test support #4806
+    - refactor(storage): coordinate backend operations asynchronously on the partition runtime #4844
+    - Use MEMORY journals and synchronous=OFF for temporary SQLite files #4890
+    - Open profiles without a layout manifest #4893
+    - Retry cookie and Web Storage initialization without losing pending writes #4894
+    - Keep SQLite writeback retries in the writer and simplify cookie restore #4905
+    IndexedDB
+    - Defer IndexedDB catalog recovery until first use #4810
+    - Move IndexedDB generation commands and retirement to the shared SQLite FIFO #4826
+    - refactor(indexeddb): await owner cleanup and cold catalog recovery #4840
+    - perf(indexeddb): index recovered paths and scope catalog reads to the owner #4867
+    - perf(indexeddb): schedule idle checks only for open disk connections #4868
+    - Simplify IndexedDB generation creation and isolate damaged databases #4898
+    - Discover IndexedDB generations by owner and database name #4900
+    - Estimate IndexedDB quota at commit and flatten the on-disk database layout #4907
+    Storage Buckets, CacheStorage & OPFS
+    - perf(storage): persist bucket metadata in SQLite #4691
+    - Stream CacheStorage bodies through SQLite #4692
+    - Inject partition-owned Storage Bucket stores #4785
+    - Share storage task completion and simplify CacheStorage writer admission #4778
+    - perf(opfs): align file sync with Chromium #4768
+    - Defer Storage Buckets and CacheStorage startup #4809
+    - Run Storage Buckets and CacheStorage SQL on a shared database queue #4819
+    - Separate CacheStorage from Bucket SQLite and bound physical reclamation #4833
+    - refactor(storage): route bucket operations and granted writes through the OPFS executor #4843
+    - refactor(storage): await per-bucket quota reservations without blocking a worker #4841
+    - refactor(storage): order bucket revocation on the catalog and remove SQL forwarding #4839
+    - fix(storage): resolve iframe OPFS storage keys from the executing Window #4848
+    - refactor(storage): await OPFS authorization and quota before file IO #4845
+    - fix(opfs): seal and join the partition I/O worker at final shutdown #4865
+    - perf(storage): release active bucket metadata with its last live handle #4869
+    - refactor(storage): isolate bucket imports and pin cache metadata encoding #4876
+    - Reduce persistent SQLite syncs for CacheStorage and Service Workers #4891
+    - Use normal synchronization for Service Worker and CacheStorage lifecycle writes #4895
+    - Isolate current bucket identities and remove legacy cache imports #4896
+    - Remove OPFS recovery markers and reserve disk sync for explicit flush #4897
+    - Update OPFS metadata by node in a per-bucket SQLite catalog #4901
+    - Read OPFS file attributes from disk and simplify catalog accounting #4908
+    - Report malformed CacheStorage and Service Worker metadata without deleting records #4906
+    - Reopen bucket names after logical deletion while old identities drain #4899
+    Service Workers
+    - Persist Service Worker registrations and installed scripts in SQLite #4694
+    - Use partition-owned Service Worker storage #4790
+    - fix(service-worker): restore partition storage for persisted workers #4760
+    - Open the Service Worker registration database on demand #4811
+    - refactor(service-worker): use the shared SQLite queue for registrations and scripts #4817
+    - Resume Service Worker lifecycle commits asynchronously and report lookup failures #4834
+    - Simplify Service Worker completion delivery and version lifecycle handling #4855
+    - Bind NavigationPreloadManager to its live Service Worker registration #4859
+    - Stream Service Worker response bodies with backpressure #4722
+    - fix(renderer): admit Service Worker completions while pages stay runnable #4597
+    - fix(service-worker): validate registration URLs before scheduling jobs #4535
+    - Fix navigation preload hop metadata and stylesheet test ordering #4726
+    Fetch, Networking, HTTP Cache & Streams
+    - feat(fetch): support DNS over HTTPS and ECH for direct connections #4856
+    - fix(fetch): reject stale document response continuations #4607
+    - fix(fetch): upgrade same-host HTTP return navigations to HTTPS #4596
+    - fix(streams): keep queuing size functions in their realm #4666
+    - Share disk-backed response bodies and bound native stream queues #4695
+    - Unify temporary and persistent HTTP disk cache policy #4697
+    - Remove body collection from streaming sinks #4805
+    - fix(fetch): pin only the dialed endpoint's host-resolve entry per req… #4701
+    - Fix Response body completion in isolated worlds #4838
+    - refactor(fetch): balance owner queues and coordinate shutdown #4823
+    - perf(curl): index large host override lists by host and port #4822
+    - refactor(fetch): validate host overrides before replacing the config #4824
+    - refactor(fetch): remove the unused host override validator #4849
+    - perf(curl): shrink host override indexes and skip them for one-off requests #4854
+    - perf(http-cache): read 64 KiB per disk turn within the existing queue budget #4873
+    - fix(xhr): use the native response decoder for text delivery #3673
+    - fix(xhr): share the upload error sequence with request timeouts #4330
+    - fix(fetch): use author headers for CORS checks after CDP interception #4914
+    - Use a temporary HTTP disk cache by default #4928
+    CDP, BiDi & WebDriver
+    - fix(webdriver): focus Element Send Keys without pointer input #4564
+    - fix(cdp): complete network request metadata #4632
+    - refactor(cdp): share subresource request data across network stages #4659
+    - fix(cdp): align WebSocket closure with Chromium #4688
+    - Complete CDP storage usage queries off the connection #4836
+    - fix(cdp): report the actual peer address for document responses #4916
+    - feat(cdp): expose observed document TLS details and Network.getCertificate #4917
+    - Share network connection metadata across CDP responses and redirect hops #4925
+    - fix(cdp): route page auto-attach and Fetch through service worker targets #4915
+    - Unify worker network handling and auto-attach Service Workers by origin #4931
+    - Clear renderer resource caches with Network.clearBrowserCache #4930
+    Realtime Layout & Rendering Lifecycle
+    - perf(renderer): retain layout across opacity-zero ancestry changes #4707
+    - perf(layout): unify incremental layout and decouple geometry publication #4728
+    - perf(layout): reuse measured work in screen captures #4744
+    - fix(layout): preserve subtree updates for foreignObject #4594
+    - fix(layout): preserve used grid tracks during visual projection #4709
+    - perf(layout): resolve broken-image container styles on demand #4758
+    - fix(layout): lay out positioned children of CSS tables #4690
+    - fix(layout): resolve positioned descendants of split inlines #4812
+    - Share Document rendering event batches across layout modes #4815
+    - Run microtasks at the outermost native rendering callback return #4827
+    - Share one on-demand rendering lifecycle across Mock, Lazy and Realtime #4828
+    SVG, Paint & PDF
+    - perf(svg): share style reads across deferred paint solves #4595
+    - Simplify SVG layout interfaces #3805
+    - refactor(svg): reflect marker orientation through the native attribute binding #4068
+    - Index PDF paint fragments and links by page #4613
+    - Reuse PDF raster group bounds across pages #4624
+    - Cull more PDF primitives by page and skip single-page link indexing #4631
+    - perf(paint): fill simple rounded borders without stroke expansion #4629
+    CSS, CSSOM & Stylesheets
+    - fix(css): resolve attr() names in the correct namespace #4533
+    - fix(cssom): publish ready stylesheets before insertion scripts #4586
+    - Support large inline style tables without aborting #4614
+    - fix(cssom): settle ready data stylesheet links during insertion #4622
+    - fix(cssom): read StyleSheet.title from its native owner #4658
+    - fix(css): fold HTML attr() names in pseudo-style invalidation #4663
+    - refactor(css): unify Document stylesheet lifecycle #4661
+    - fix(cssom): expose pending shorthand values from stylesheet rules #4673
+    - fix(css): resolve system colors inside color functions #4732
+    - Use one native declaration block for authored CSSOM #4737
+    - refactor(css): share the initial-value computation context #4763
+    - Fix computed CSSOM shorthand regressions #4774
+    - Share native CSS rule operations #4764
+    - Retain native CSS rules after detachment #4766
+    - Avoid redundant stylesheet parsing and cross-lock clones during import discovery #4858
+    - fix(cssom): return empty computed declarations in hidden frames #4024
+    - fix(cssom): preserve automatic marker content in computed styles #4911
+    - fix(style): preserve computed values in hidden child frames #4923
+    WebAudio & Audio Processing
+    - refactor(audio): extract moli-audio crate #4664
+    - fix(webaudio): match Blink offline oscillator and compressor DSP #4608
+    - fix(webaudio): compute BiquadFilterNode frequency responses #4734
+    - fix(webaudio): expose the DynamicsCompressorNode constructor #4735
+    - fix(webaudio): render GainNode in offline audio graphs #4741
+    - fix(webaudio): render IIR filters in offline contexts #4747
+    - feat(webaudio): render linear AudioParam automation offline #4753
+    - fix(webaudio): render WaveShaperNode in offline audio graphs #4745
+    - fix(webaudio): render StereoPannerNode in offline audio graphs #4742
+    - fix(webaudio): expose the AnalyserNode constructor #4736
+    - fix(webaudio): render BiquadFilterNode in offline graphs #4779
+    - fix(webaudio): retire offline audio contexts with their Document #4802
+    - fix(webaudio): render equal-power PannerNode spatialization offline #4800
+    - fix(webaudio): render scheduled AudioBufferSourceNode samples offline #4791
+    - fix(webaudio): render custom PeriodicWave oscillators offline #4797
+    - fix(webaudio): cancel and hold native AudioParam automation #4786
+    Media, Images, Canvas & WebCodecs
+    - perf(video): prefetch decoded frames during presentation waits #4626
+    - fix(audio): use Core Audio presentation timestamps for AAC output #4627
+    - perf(renderer): publish ready video within the viewport frame budget #4628
+    - fix(media): dispatch progress and suspend after resource completion #4647
+    - fix(media): keep the initial seek position until metadata is ready #4683
+    - fix(images): render fallback boxes after failed loads #4598
+    - fix(media): coalesce text track list change events #4679
+    - fix(media): reflect the current kind of element-backed text tracks #4738
+    - fix(media): select hidden mode for default metadata and chapter tracks #4739
+    - fix(images): preserve in-flight requests when the selected image stays the same #4752
+    - perf(media): index pending text track change events #4759
+    - fix(images): keep the list of available images per Document by @edelwud in #4850
+    - fix(media): preserve pending seeks through simulated playback #4748
+    - Share live image decodes on renderer memory cache hits #4853
+    - perf(images): defer encoded budget and snapshot work until a decode miss #4871
+    - refactor(media): share the native MediaSource constructor across builds #4329
+    - feat(webcodecs): implement immutable native VideoColorSpace #1292
+    - refactor(webcodecs): initialize color metadata from dictionary snapshots #1810
+    - fix(canvas): reject direct construction of WebGL and 2D contexts #4922
+    DOM, HTML, Forms & Accessibility
+    - fix(dom): preserve UTF-16 across native text splits #4621
+    - fix(accessibility): reflect ElementInternals element references #4600
+    - fix(forms): validate ElementInternals arguments before committing validity #4611
+    - fix(dom): preserve UTF-16 in Comment factories #4630
+    - fix(dialog): run explicit autofocus when opening a dialog #4635
+    - fix(forms): preserve selectedness across select attribute changes #4653
+    - fix(dom): preserve UTF-16 in Text node factories #4656
+    - fix(forms): reconcile checked radios when their form attribute changes #4633
+    - fix(forms): preserve decimal precision when stepping numeric inputs #4665
+    - fix(forms): update user validity when submitting and resetting #4674
+    - fix(forms): use the parser form owner for named images #4733
+    - fix(forms): preserve unmatched option dirtiness in selection setters #4746
+    - fix(popover): honor cancellation for built-in button commands #4757
+    - fix(forms): preserve output DOMStrings through reset #4784
+    - fix(dom): share native adoption for windowless Documents #4799
+    - refactor(forms): carry the native submitter through FormData serialization #4326
+    - fix(dom): enumerate CSSOM styles in detached NamedNodeMaps #4912
+    Navigation, Parsing & Document Lifecycle
+    - fix(parser): resume iframes after stylesheet revocation #4588
+    - fix(navigation): stop dispatching unload #4643
+    - refactor(navigation): consolidate redirect ownership #4689
+    - fix(parser): keep parents assigned by custom element reactions #4731
+    - fix(dom): defer parser observer delivery to the execution checkpoint #3343
+    Input, Events, Focus & User Activation
+    - fix(navigation): allow focus reset after removing the focused element #4677
+    - fix(input): use HTML draggable state for native drag sources #4749
+    - fix(events): prevent synthetic click recursion across adoption #4750
+    - fix(navigation): preserve active focus changes through element removal #4751
+    - feat(dom): report transient and sticky user activation #4770
+    - fix(events): compute MouseEvent layer coordinates #4772
+    - feat(dom): share user activation across gated APIs #4780
+    - Use the receiver Window for remaining user activation checks #4813
+    - Record inspector gestures through the Window user activation lifecycle #4814
+    - fix(events): preserve pointer identity for clicks and context menus #4773
+    - fix(input): preserve native pointer state across drag events #3333
+    - fix(events): align focus events and focus fixups with Chromium #4920
+    Runtime, Timers & Native Bindings
+    - refactor(runtime): remove unreachable panic recovery #4623
+    - fix(timers): enforce HTML timer nesting limits #4710
+    - fix(timers): keep Window and Worker intervals on their cadence #4715
+    - refactor(worker): use the shared timer scheduler #4719
+    - fix(performance): use realm-specific clock resolution #4769
+    - refactor(performance): share a high-resolution clock per realm #4776
+    - fix(worker): put WorkerGlobalScope members on WorkerGlobalScope.prototype by @edelwud in #4884
+    - refactor(bindings): allocate Web API instances through interface declarations #4927
+    Security, CSP & TLS
+    - fix(csp): preserve violations when elements and workers retire #4606
+    - fix(tls): read the CA file in moli on Windows so non-ASCII paths work by @zdraveski in #4671
+    - fix(tls): use libcurl Unicode certificate paths on Windows #4686
+    - fix(csp): use full Trusted Types requirements for worker string timers #3411
+    - fix(location): serialize the URL origin in sandboxed documents #3311
+    - fix(cdp): scope Trusted Types policy to the requested isolated world #4913
+    WPT, Testing & Benchmarks
+    - test(forms): cover submission history across load milestones #4605
+    - fix(test): gate user activation tests on DevTools #4804
+    - Cover initial stylesheet imports and every preload hop #4725
+    - Measure memory retained after closing CDP pages #4808
+    - test(parser): cover CDATA tokenization in foreign HTML contexts #4794
+    - test(encoding): cover repeated Content-Type fields in document decoding #4795
+    - Test that CDP quota overrides complete during an in-flight storage usage query #4842
+    - Measure stylesheet sharing and classic script compilation across page boundaries #4857
+    - bench(storage): pair browser workloads and measure progress under slow writes #4860
+    - test(storage): interrupt bucket deletion before the cache file is cleared #4864
+    - test(cdp): keep driving navigation while waiting for loopback requests #4877
+    - test(opfs): reopen the writer through ordered bucket dispatch #4879
+    Build, CI & Documentation
+    - fix(build): remove duplicate ElementInternals WebIDL import #4625
+    - build: add Linux ARMv7 release target #4648
+    - docs: make community links easier to find in all READMEs #4919
+    - fix(ci): cancel outstanding validation for closed pull requests #4932
+    - fix(ci): retry locked dependency fetches for Linux ARMv7 #4933
+    New Contributors
+    - @zdraveski made their first contribution in #4671
+    - @edelwud made their first contribution in #4850
+    Full Changelog: https://github.com/lexmount/moli/compare/v1.1.31...v1.1.32
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/lexmount/moli/releases/tag/v1.1.32
+ReleaseTime: 2026-12-15T08:21:45.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    ED1E23FB0B8871B8FE90D32AA21D527834A8D9B046F244D0DA609CB98A8A22C7:
+      Observation:
+        ObservedAt: 2026-12-08T04:36:39.3516250+00:00
+        Presence: Unknown
+        VerificationStatus: UnknownError
+        SignatureType: None
+      Baseline: 
+    0A30FF1559AD2394FC99767B5655373F4FA561CC50B136A83EFB500AA6471ED9:
+      Observation:
+        ObservedAt: 2026-12-08T04:36:41.6614712+00:00
+        Presence: Unknown
+        VerificationStatus: UnknownError
+        SignatureType: None
+      Baseline: 
+    CCF298E880C23BFA31C094D048329598F8799A9E2DE950BC8122D28FF090C7C9:
+      Observation:
+        ObservedAt: 2026-12-15T09:15:12.5100533+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-15T09:15:12.5100533+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    6AAF63367E2C0841A5EE9F8D8BF8E94EF3664C0B1050BF655F43D8AB5397B029:
+      Observation:
+        ObservedAt: 2026-12-15T09:15:15.5619037+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-15T09:15:15.5619037+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

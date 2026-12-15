@@ -1,0 +1,83 @@
+Version: 0.122.0
+Installer:
+- InstallerUrl: https://updates.lody.ai/production/Lody-0.122.0-x64-setup.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Version 0.122.0
+
+    ### ✨ Features
+
+    - **Persistent built-in browser and local cookie import**: Built-in browser sessions now persist across restarts and can import cookies directly from local browsers.
+    - **Edit earlier prompts and conversation image actions**: Edit an earlier prompt into a new tab to fork a conversation; conversation images support click-to-zoom and inline context-menu export, and shared chat images support choosing a custom PNG width.
+    - **Provider model refresh and managed runtimes**: Refresh provider model lists directly from Settings rows and the new-chat Agent menu; view and update managed agent runtimes from the provider list; adding a machine from Settings → Machines generates a fresh command each time.
+    - **Large remote file previews for paid workspaces**: Paid workspaces now support previewing larger remote files.
+    - **GitLab project picker and Codex follow-ups**: Select GitLab projects directly from connected instances, and enabled Codex follow-up suggestions in Lody.
+    - **Major mobile upgrades (iOS & Android)**:
+      - Native iOS and Android now support switching Agent Providers inside existing conversations, complete Agent Role run configuration, creating remote folder projects from the new-chat picker, forking to a new worktree, multi-selecting and deleting archived conversations, and viewing Lody Automation status.
+      - Added local Markdown image/video previews, chunked file downloads, and a new-session machine overview.
+      - Android added in-conversation full-text search, PR descriptions and comments, Go code highlighting, and diagnostics logging with crash capture.
+    - **CLI and session control**: Added `lody uninstall` for managed installations, added `steer` delivery mode to `session chat`, and allowed explicit MCP chat interrupt requests to stop an observed turn.
+    - **Multi-session organization**: Refined explicit-only `Settled` status and idle marks, showing `Settled` in every organize mode with a unified single-parent rule.
+    - **Billing and skills UX**: Displays monthly workspace seat discounts with confirmation on offer changes, and shows translated skill display names while preserving invocation names.
+
+    ### 🛠️ Improvements
+
+    - **Faster sidebar rendering**: Clicks and single-session updates no longer re-render every row in the sidebar.
+    - **Settings and UI polish**: Rendered extension settings surfaces in the standard settings layout, labeled the backend on both OpenAI provider rows, scoped startup recovery to active workspace imports, improved shared teammate machine visibility, and distinguished incomplete cost estimates from free usage.
+    - **PDF and Diff previews**: Rendered later PDF pages across local byte ranges, retried replaced PDFs even when path and size match, and projected exact v2 diff text in CLI.
+
+    ### 🐛 Fixes
+
+    - Fixed detached panel clipboard actions targeting the wrong window, centered the memory provider dialog, and restored the desktop dropped-file path bridge.
+    - Fixed prompting to turn on the local agent when it is off, clearing profile models when their provider is deleted, and allowing retries after a silent Sparkle update check.
+    - Fixed Android Live Activity agent badge crashes, restored Android Conversation Sync provider discovery, and showed remote preview panels before the host responds.
+    - Fixed reopening session input storage after `IndexedDB` closes, clearing workspace MCPs together in Antigravity sessions, and notifying agents when an automation wake matches on its first check.
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    版本 0.122.0
+
+    ### ✨ 新功能
+
+    - **内置浏览器持久化与本地 Cookie 导入**：内置浏览器现可跨重启持久化登录会话，并支持直接导入本机常用浏览器的 Cookie。
+    - **编辑历史提示词与对话图片增强**：支持在新标签页中编辑早前的提示词继续分叉对话；对话中的图片支持点击缩放查看与右键菜单直接导出，分享聊天图片时支持自定义 PNG 导出宽度。
+    - **Provider 模型与托管运行时管理**：支持在「设置」列表及新建会话的 Agent 菜单中一键刷新 Provider 模型列表；Provider 列表直接展示并支持更新托管的 Agent 运行时版本；从「设置 → 机器」添加设备每次生成全新接入命令。
+    - **付费工作区大远程文件预览**：付费工作区现已支持预览体积更大的远程文件。
+    - **GitLab 项目选择与 Codex 后续建议**：支持直接从已连接的 GitLab 实例选择项目；在 Lody 中启用 Codex 的后续追问建议。
+    - **移动端重磅升级（iOS & Android）**：
+      - iOS 与 Android 支持在已有对话中直接切换 Agent Provider、使用完整的 Agent Role 运行配置、在新建会话选择器中创建远程目录项目、将对话 Fork 到新 worktree、多选批量删除已归档会话，以及实时查看 Lody Automation 运行状态。
+      - 移动端支持预览本地 Markdown 图片/视频与分片文件下载，新建会话界面展示机器概览。
+      - Android 新增会话内全文搜索、PR 描述与评论查看、Go 代码高亮以及诊断日志与崩溃采集。
+    - **CLI 与会话控制增强**：新增 `lody uninstall` 卸载托管安装；`session chat` 支持 `steer` 投递模式；MCP 支持通过显式打断请求停止当前观察中的回合。
+    - **多会话组织规则优化**：明确显式 `Settled` 状态与空闲标记，所有整理模式均展示 `Settled` 并统一单父级规则。
+    - **计费与技能体验**：展示工作区按月席位折扣并在套餐变更时提供清晰确认；技能列表支持多语言显示名称同时保留原有调用名。
+
+    ### 🛠️ 改进
+
+    - **侧边栏性能大幅优化**：点击切换与单个会话状态更新不再触发整个侧边栏列表重渲染。
+    - **扩展设置与界面细节**：扩展插件设置界面统一采用标准设置布局语法；两个 OpenAI Provider 行明确标注各自后端；优化工作区启动恢复范围与团队共享机器展示；明确区分不完整的费用估算与免费用量。
+    - **PDF 与 Diff 预览改进**：支持按本地字节范围渲染多页 PDF、在 PDF 被原地替换（同路径同大小）时自动重试加载；CLI 精确投影 v2 Diff 文本。
+
+    ### 🐛 修复
+
+    - 修复独立弹出窗口的剪贴板操作归属窗口错误、记忆 Provider 弹窗位置偏移及桌面端拖拽文件路径桥接问题。
+    - 修复本机 Agent 关闭时未提示一键开启、删除 Provider 后未清空对应配置模型、以及 Sparkle 静默检查失败后无法重试更新的问题。
+    - 修复 Android Live Activity 徽章崩溃、恢复 Android 对话同步 Provider 发现，以及远程预览面板在电脑响应前的展示时机。
+    - 修复 `IndexedDB` 关闭后会话输入存储重连、Antigravity 会话批量清除工作区 MCP、以及自动化首次检查即命中时的唤醒提示。
+ReleaseTime: 2026-12-15T00:00:00.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-15T09:09:08.5214327+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-15T09:09:08.5214327+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

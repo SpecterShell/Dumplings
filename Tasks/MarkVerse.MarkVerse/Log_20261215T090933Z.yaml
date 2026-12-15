@@ -1,0 +1,61 @@
+Version: 0.1.15
+Installer:
+- Architecture: x64
+  InstallerType: inno
+  InstallerUrl: https://github.com/markverse-app/markverse/releases/download/v0.1.15/MarkVerse-v0.1.15-windows-x64-setup.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    MarkVerse v0.1.15 — 更新日志 / Release Notes
+    中文更新日志
+    新增与优化
+    - AI 原生语音听写与权限引导：AI 侧边抽屉与行内「魔法棒」全面接入 Windows / macOS 系统原生语音输入与液态声波动画，权限未开启时弹出系统设置引导一键跳转；在「设置 → AI」新增「启用语音输入」开关，支持按需开启或关闭 @xddcode
+    - Mermaid 语法错误内联提示与「AI 一键修复」：Mermaid 图表语法解析失败时，在代码块底部展示友好的语法错误提示条（不再静默回退无反馈），启用 AI 时右侧提供「AI 修复」按钮，一键将源码与解析报错交由行内 AI 审阅流生成修复方案并支持一键接受/撤销 @xddcode
+    - 侧栏历史文件夹快捷菜单（#81）：侧栏底部「打开/更换文件夹…」旁新增历史文件夹按钮，向上弹出最近打开的目录列表（最多保留 20 条），支持当前目录标识、同名目录父路径区分、键盘上下/回车/Esc 导航、单条移除与清空，并在目录被删除或重命名时自动同步清理 @Yann-Up
+    - 空光标自动补全成对符号与即时渲染衔接：升级「自动补全成对符号」能力，支持空光标输入 * → *|* → **|**、`|`、~~|~~、==|== 及中英文括号/引号自动闭合，支持按 → / Enter / 重复闭合符即刻渲染并退出普通文本、空配对成对退格删除（代码块内不误删运算符），同时保留行首 * 建列表与 ``` 建代码块无冲突体验 @xddcode
+    - 导出 HTML 布局与目录体验重构（#82）：导出 HTML 改为左侧固定、独立滚动的自适应目录栏（clamp(230px, 18vw, 310px)，根治长目录贴底与底部抖动），正文区采用随视口实时自适应的舒适阅读宽度，并新增受 SHA-256 CSP 保护的 Scrollspy 滚动联动高亮（高亮样式与客户端大纲统一） @xddcode
+    - 编辑器自适应正文栏宽与大纲滚动高亮：编辑器正文栏宽改为按实时可用画布宽度比例自适应（大屏下宽栏更舒展、缩放窗口平滑过渡），并同步为编辑器大纲新增正文滚动自动高亮当前章节 @xddcode
+    - 交互质感与细节打磨：全局统一可点击控件与按钮的小手指针；替换更精致的 wand.svg 图标并加入魔法棒悬停微动与流式施法动效；移除 AI 模型选择器中重复的渠道分组标题 @xddcode
+    补丁修复
+    - 修复中文 IME 紧跟行内样式后粘连加粗/行内代码的问题（#83）：在预编辑暂存/取消以及 Windows TSF 无变化选区同步（set_selected_text_range / set_text_selection）时完整保留 stored_marks，确保输入 **加粗**、`code` 后紧接着打中文立刻切回普通文本 @xddcode
+    - 修复行内代码胶囊紧贴正文压字与右边界敲空格拉长胶囊的问题：行内代码背景外扩按左右邻接字符动态收缩，不再压住紧邻字符；在行内代码右边缘敲空格自动落在胶囊外部 @xddcode
+    - 修复导出 HTML 选择覆盖已有文件时报错的问题：HTML 导出改为使用支持原子覆盖的 storage::save_as @xddcode
+    - 修复输入 ```mermaid 等围栏代码块按回车 Enter 不转换的问题：新增 Enter 触发围栏转代码块（不再强制要求按空格），并放宽语言标识字符集以支持大写及 c++ / ts-node 等语言名 @xddcode
+    - 修复跨窗口文本整形缓存越界与工程构建优化：将 SHAPED_LINE_CACHE 绑定到 Weak<WindowTextSystem> 消除多窗口/测试环境下的字体表越界崩溃；将 rich_editor 拆分为独立 markverse-rich-editor workspace 子 crate 加速增量编译；新增 AtomGit 镜像与 Release 产物自动同步 @xddcode
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    English Release Notes
+    New & Improved
+    - Native OS Speech Dictation & Permission Guidance: Added native Windows/macOS speech dictation with a liquid waveform visualizer to both the AI Drawer and Inline Magic Wand, system-settings guidance when speech permission is disabled, and an "Enable voice input" toggle in Settings → AI @xddcode
+    - Mermaid Inline Syntax Error Banner & One-Click AI Fix: When a ```mermaid block fails strict parsing, an inline error banner now surfaces the exact parser diagnostic right below the code block; when AI is enabled, a one-click "AI Fix" button launches the Inline AI diff-review flow with the parser error context @xddcode
+    - Recent Folders History Menu in Sidebar Footer (#81): Added a companion history button beside "Open/Change Folder…" that opens an upward popover listing up to 20 remembered folders with active indicator, parent-path disambiguation, keyboard navigation, per-item remove, clear history, and automatic rename/delete cleanup @Yann-Up
+    - Empty-Caret Auto-Pairs & Seamless Inline Rendering: Extended "Auto-close paired syntax" to auto-close * → *|* → **|**, `|`, ~~|~~, ==|==, and ASCII/CJK brackets & quotes at an empty caret, with → / Enter / closing-delimiter commit-to-render, paired Backspace deletion (code-block safe), and conflict-free * bullet lists and ``` code fences @xddcode
+    - HTML Export Layout, Independent TOC Scroll & Scrollspy (#82): Upgraded exported HTML with a fixed, independently scrollable adaptive TOC sidebar (clamp(230px, 18vw, 310px), eliminating bottom clipping and scroll jitter), viewport-adaptive reading width, and a SHA-256 CSP-hashed Scrollspy that highlights the active section matching MarkVerse's native outline pill style @xddcode
+    - Viewport-Adaptive Editor Column Width & Outline Scrollspy: Editor reading columns now adapt smoothly to live available canvas width across laptops and wide monitors, and the editor's outline now automatically highlights the active heading while scrolling @xddcode
+    - UI & Motion Polish: Unified pointer cursors across clickable controls, refined wand.svg with hover flick and streaming cast motion, and removed duplicate provider headers in the AI model picker @xddcode
+    Bug Fixes
+    - Fixed Sticky Bold / Inline-Code Marks Under CJK IME (#83): Preserved stored_marks across IME preedit staging/cancellation and no-op Windows TSF selection syncs so typing Chinese immediately after **bold** or `code` cleanly exits the inline mark @xddcode
+    - Fixed Inline-Code Pill Overlap & Trailing-Space Stretching: Dynamically tightens inline-code pill horizontal padding when adjacent to non-whitespace text, and inserts Space outside the pill when typed at its closing edge @xddcode
+    - Fixed HTML Export Overwrite Failure: Switched HTML export to atomic storage::save_as after OS overwrite confirmation @xddcode
+    - Fixed Fenced Code Block Creation on Enter: Pressing Enter after ```mermaid / ~~~lang now converts directly into a code block (without requiring a trailing space) and accepts uppercase and punctuation language identifiers such as Mermaid and c++ @xddcode
+    - Fixed Cross-Window ShapedLineCache Panic & Workspace Build Speed: Scoped SHAPED_LINE_CACHE to Weak<WindowTextSystem>, extracted rich_editor into the markverse-rich-editor workspace crate for faster incremental builds, and added automated AtomGit mirroring & release asset sync @xddcode
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/markverse-app/markverse/releases/tag/v0.1.15
+ReleaseTime: 2026-12-15T08:39:06.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    4E07E116803647E1A03DAE96CCD54DF58BF6C378BBF3074E20D25FC9762D8798:
+      Observation:
+        ObservedAt: 2026-12-15T09:09:50.7582731+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-15T09:09:50.7582731+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
