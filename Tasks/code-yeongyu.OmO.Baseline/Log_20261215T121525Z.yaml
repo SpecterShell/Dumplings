@@ -1,0 +1,86 @@
+Version: 5.1.124
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.124/omo-windows-x64-baseline.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    The computer-use conformance report gains a schema check, a summary and an honest "not observed" signal. script/qa/computer/conformance/report.ts --check-schema accepts a complete run even when its cells fail and rejects a missing, duplicate, undeclared or contradictory cell; --summary prints the cell counts including how many cells disturbed the session and how many no observer read. A signal that no recorder could read is recorded as not_observed instead of a false clean reading, and such a cell never passes. QA tooling only; no runtime behaviour changes. (#13344, part of #13221)
+    - Desktop service tests: the request-too-large check uses the CI-located engine only when the Desktop package tests step names its staged engine directory in OMO_DESKTOP_STAGED_ENGINE_DIR and the located engine lies inside it; CI=true alone, as in a local run with an installed runtime, now uses this checkout's release build or skips. (#12807, with #13817 folded in, fixes #13625)
+    A full disk no longer leaves a truncated boulder.json or loses the write error. writeBoulderState writes through a temp file and a rename, so a failed write keeps the previous state byte for byte, and it returns a typed result whose BoulderStateWriteError (code, path, what to do) reaches the caller; the ulw-execute hooks log it. (#11366, fixes #11361)
+    Atlas no longer repeats its final summary after a plan is finished. The "plan complete" reminder is meant to reach Atlas once, but a finished session that sat idle for 10 minutes, or survived a restart, got it again on every later idle, so Atlas kept reprinting the same ORCHESTRATION COMPLETE report. The reminder is now recorded with the plan's work state, so it is sent once per plan. (#4744, #10065)
+    Added
+    - The v3 computer-use SDK now accepts typed calls from JavaScript and Python eval helpers on the fake engine. Each call returns its action reports and audit IDs. The shipped desktop integration is unchanged. (#16880)
+    - The Windows backend now has a read-only UI Automation reader and a watcher for automation, property, structure and focus notifications. The reader is not yet wired into the desktop session. (#16876)
+    Changed
+    - Browser skill: bumped bundled omowright from 0.3.20 to 0.5.1: the CAPTCHA helper now clicks the left-center of the widget bounds, drags with staged holds and a 2 s settle, and reads text through a vision model when OMOWRIGHT_OCR_API_KEY and OMOWRIGHT_OCR_MODEL are set; importing omowright no longer reads the page bundle at import time (#16879).
+    - The computer-use cursor planner now curves toward each target, carries its velocity through mid-flight turns and comes to rest at the destination. (#16878)
+    - The release binary's bytecode compile flags now live in script/senpi-worker-compile.ts, so the relocated compiled-worker check runs again without the repository's dependencies. The shipped flags are unchanged. (#16873)
+    - A thread call made under an idempotency_key keeps its receipt for a fixed horizon, and the SDK's keyed control answers say when it expires (receipt_expires_at). The receipt store keeps a hash of the key and a structured record of the answer, never the caller's text. A repeated read re-runs, and a repeated refusal answers the same sentence. (#15808)
+    Internal
+    - Split computer-use mutations into admission, input delivery and reporting stages without changing their order or the replies callers receive. (#16877)
+    Fixed
+    - doctor --verbose now shows configured agent reasoning and the model and reasoning selected from each category’s models chain instead of built-in defaults. (#16753, fixes #11531)
+    Security
+    - An unexpected exception in a thread call answers internal_error with fixed text on every thread surface (the thread tools, the thread SDK, the omo SDK and omo thread). Its text, stack and causes go only to that surface's local log: the engine's log, an owner-only file under the agent dir for omo thread, or the SDK's onUnexpected port. An rpc host refused for its identity is named by a fixed sentence, without the endpoint or key-record path. (#15818)
+    - ae4e755b58 Merge pull request #16881 from code-yeongyu/fix/16825-crash-teardown-pid-identity
+    - f2af21a30a Merge pull request #16882 from code-yeongyu/release/v5.1.121-source-state
+    - 6a5ca03b67 Merge pull request #16868 from code-yeongyu/fix/16864-webview-sdk-extraction
+    - 19af9408ee Merge pull request #16876 from code-yeongyu/cu-w2/uia-settle
+    - 80c375475d Land release v5.1.121 on dev
+    - 8dc28f6048 Merge pull request #16880 from code-yeongyu/cu-v4-k1-eval-functions
+    - 4f283a6c31 Merge pull request #16878 from code-yeongyu/feat/cu-v4-c5-motion
+    - 8f28af3cdc ci(computer): use the required UIA summary step name
+    - 8a01f561ca test(memory): tear down only processes whose start identity still matches
+    - 1e6df4b834 docs(computer): record fake eval helpers for #16880
+    - 48f45cd7e3 docs(computer): note the C5 cursor change
+    - 10b7f7a9d3 feat(computer): bind eval functions in JS and Python
+    - 82be5cf914 feat(computer): validate eval calls and batches
+    - dd308794c5 feat(computer): type fake v3 chains and reports
+    - c99fac9c32 feat(computer): carry cursor velocity through turns
+    - 802df9470f ci(computer): parse the UIA filter as a block
+    - d9892a1209 test(computer): isolate the hosted UIA fixture
+    - 35e630388e Merge dev into cu-w2/uia-settle
+    - 7e9351f10e test(computer): hand the UIA fixture its commands as numbered files
+    - 1c542d9850 test(computer): read the UIA fixture commands without blocking the window
+    - e3704c76cc test(computer): signal the UIA fixture window on Loaded
+    - 90522c2585 ci(computer): record the UIA live leg as owed on a runner without an interactive desktop
+    - 1c26f79c48 test(computer): show the UIA fixture progress and run the desktop smoke first
+    - 9d01d3af01 feat(computer): Windows UI Automation reader and settle watcher
+    Thank you to 1 community contributor:
+    - @doribot-ai:
+      - Merge dev into cu-w2/uia-settle
+      - test(computer): isolate the hosted UIA fixture
+      - ci(computer): parse the UIA filter as a block
+      - feat(computer): carry cursor velocity through turns
+      - feat(computer): type fake v3 chains and reports
+      - feat(computer): validate eval calls and batches
+      - feat(computer): bind eval functions in JS and Python
+      - docs(computer): note the C5 cursor change
+      - docs(computer): record fake eval helpers for #16880
+      - test(memory): tear down only processes whose start identity still matches
+      - ci(computer): use the required UIA summary step name
+      - Merge pull request #16878 from code-yeongyu/feat/cu-v4-c5-motion
+      - Merge pull request #16880 from code-yeongyu/cu-v4-k1-eval-functions
+      - ci(lint-workflows): install actionlint from its release archive with a pinned SHA-256
+    bun add -g omo-ai
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.124
+ReleaseTime: 2026-12-15T12:02:38.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-15T12:15:32.4597970+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-15T12:15:32.4597970+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
