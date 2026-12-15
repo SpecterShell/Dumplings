@@ -6,7 +6,7 @@ $Object1 = Invoke-WebRequest -Uri $Prefix
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
   Architecture = 'x64'
-  InstallerUrl = $Object1.Links.Where({ try { $_.href.EndsWith('.exe') -and $_.href.Contains('rsas-') -and $_.href.Contains('win64') } catch {} }, 'First')[0].href
+  InstallerUrl = Join-Uri $Prefix $Object1.Links.Where({ try { $_.href.EndsWith('.exe') -and $_.href.Contains('rsas-') -and $_.href.Contains('win64') } catch {} }, 'First')[0].href
 }
 
 # Version
