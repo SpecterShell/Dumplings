@@ -1,0 +1,40 @@
+Version: 5.1.127
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.127/omo-windows-x64-baseline.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Fixed
+    - Repository tooling: bun run --cwd packages/senpi-desktop-protocol generate no longer fails on a formatter the package does not install, and a test now regenerates the desktop engine schema module and fails when the committed copy differs by a byte. The bundled model-capabilities snapshot is checked against the shape its refresh writes, so a malformed hand edit fails CI. Nothing user-visible changes. (#16749) (#16751)
+    - In the OpenCode adapter's config schema source, the description of runtime_fallback.notify_on_fallback ("Show toast notification when switching to fallback model") sits on that field again; it had ended up above first_prompt_timeout_seconds. Comment-only: the generated config schemas are byte-identical. (#13285)
+    - A blocking task() or call_omo_agent delegation now gives its descendant slot back when it returns, so long workflows no longer hit Subagent spawn blocked ... maxLiveDescendantsPerRoot=24 after 24 sequential delegations in one root session. (#12178, fixes #10101)
+    - A synchronous task child stopped at its assistant-turn cap now hands back its newest assistant text with the abort notice, so a capped run returns what it found so far instead of the abort line alone. (#12173, part of #9981, thanks @willowite)
+    - 36aa71e612 Merge pull request #16895 from code-yeongyu/release/v5.1.124-source-state
+    - cd1277db29 Land release v5.1.124 on dev
+    Thank you to 1 community contributor:
+    - @doribot-ai:
+      - test(computer): report synthetic Windows placement
+      - docs(computer): explain unmeasured P3 rows
+      - Merge pull request #16875 from code-yeongyu/test/cu-v4-p3-windows-placement-report
+    bun add -g omo-ai
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.127
+ReleaseTime: 2026-12-15T14:13:47.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-15T14:18:06.4353922+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-15T14:18:06.4353922+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

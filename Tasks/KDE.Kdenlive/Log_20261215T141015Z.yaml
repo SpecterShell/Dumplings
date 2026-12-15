@@ -1,0 +1,518 @@
+Version: 26.12.0
+Installer:
+- InstallerUrl: https://download.kde.org/stable/kdenlive/26.12/windows/kdenlive-26.12.0.exe
+  InstallerSha256: C6F868226A51D99ACFAE77A6F87E258BE07929099B2B6D004D7B289515E5FB8F
+Locale:
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://docs.kdenlive.org/more_information/whats_new.html
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://docs.kdenlive.org/zh_CN/more_information/whats_new.html
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://kdenlive.org/news/releases/26.12.0/
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    We are happy to announce the last release of the year, Kdenlive 26.12.
+    Continuing the focus on stability, which has become a tradition in 2026, the team fixed 32 crashes and many bugs. This release comes with a lot of under-the-hood work, including code refactoring covering action management, project and file handling, audio processing, and monitor overlays as well as improvements to performance and resource usage optimizations. Special attention has been given to timeline reliability addressing many edge case scenarios in clip grouping, mixes, ripple editing, clip insertion, clip resizing, subtitles, and undo/redo. These all prevent incorrect clip positioning, broken group relationships, inconsistent mixes, and other issues when combining many timeline operations. Many new contributors joined in the recent months, thanks to everyone who made this release possible.
+    26.12.0 also contains fixes for two security issues that were reported and fixed by Acts 1631. These vulnerabilites were both happening when opening malicious project files, leading to possible data loss or arbitrary code execution.
+    User Interface and User Experience
+    Besides all the backend work this release also brings several interface and usability improvements. There are new Audio Mixer (Ishan Choudhary) and render button (Camille Moulin) icons, clicking on a number field in a widget automatically selects the whole text (Ankit Kumar), Also we added the option to replace a timeline clip when adding a new title (Eduardo Guedes). Improved interface scaling on low-resolution screens (Jean-Baptiste Mardelle) and reduced the description panel height in the effects/compositions stack (Jaimukund Bhan).
+    Double clicking empty space on folder row imports clips directly into that folder. (Masum Ali)
+
+    Open project bin when file is dragged to tab (Vineet Tiwari)
+
+    Added option to select all clips in track (Error NotFound)
+
+    Move Clip Marker with mouse (Lucas Arruda)
+
+    Improve the screen real estate usage of the Multicam Tool by using a dynamic packing calculation of video frames. The hardcoded limit of 9 video frames has been removed.
+
+    Refactor the Kdenlive Settings Dialog (Israel Thalles)
+
+    Add visual aspect ratio and orientation preview in profile picker (Jaimukund Bhan)
+
+    Project Bin
+    Added a FPS (frame per second) column to the project bin and fixed several resizing issues. (Error NotFound)
+
+    Effects and Transitions
+    Kdenlive benefits from the latest developments in FFmpeg, MLT and Frei0r, that power most of our effects. This release comes with improved audio support for 5.1 surround playback (Jean-Baptiste Mardelle), and fixes to mixer levels, audio recording and monitoring, and keyframe copying (Jean-Baptiste Mardelle). Added a frame+1 keyword to the Dynamic Text effect (Camille Moulin), which allows for the counter to start at frame 1, which is handy when working with animatics for animation work. The default transition has been set to Dissolve. Time remapping received a batch of enhancements, it now supports per-keyframe interpolation allowing smoother speed changes as well as more keyframe types (Yash Bavadiya). Also added avfilter and fixed frei0r high quality 3D denoisers (HQDN3D) (Moncef Mechri).
+    Auto Duck
+    We've added an initial implementation of audio ducking, a feature which automatically lowers the volume of a background audio track whenever another audio source, narration or a dialogue, is playing.
+
+    Improved automatic keyframing and expanded it for Corners and Transform effects, besides Rotoscoping. (Jaimukund Bhan)
+
+    Shadertoy Effect
+    The new ShaderToy effect allows users to render custom GLSL shaders compatible with standard Shadertoy syntax.
+    Shadertoy script running in Kdenlive
+    GLSL script
+
+    New Effects
+    This release also comes with new frei0r effects, including the much requested camera shake and whirl and pinch. Integrated by (Bernd Jordan)
+
+    SquiggleVision
+
+    Camera Shake Ultimate
+
+    ShakeOscillate
+
+    Pixelsort
+
+    3D Perspective
+
+    Flare FX
+
+    Harris Shutter Effect
+
+    Whirl and Pinch
+
+    Motion Extraction
+
+    Slit Scan
+
+    ShaderToy
+
+    Title Editor
+    The Title Editor continues to be improved into a powerful and feature rich tool. Added support for uppercase image extensions (JPG, PNG, etc..) in the image dialog (Masum Ali) as well as undo support (Ctrl+Z) (Jaimukund Bhan).
+    Rich Text Formatting support allows using several styles in one text block . (klg klg)
+
+    Allow drag & drop image files into titler widget (Jean-Baptiste Mardelle)
+
+    Improved Unicode support (Parth Kumar Singh)
+
+    Miscellaneous highlights
+    - Fix sharing render to phone (or another computer) through KDE Connect (Jean-Baptiste Mardelle)
+    - Razor now works within a mix transition (Nicolas Carion)
+    - Use nvidia-smi for detecting CUDA versions (Camille Moulin and Jean-Baptiste Mardelle)
+    - Performance optimization in Subtitle searches (Erich Seifert)
+    - Lock file per session, useful when working on a shared drive with other people. (Error NotFound)
+    - Fix View Mode switching in Project Bin (Error NotFound)
+    - Frame capture now maintains the alpha channel (Dorson Tang)
+    - Make welcome screen appear faster (Jean-Baptiste Mardelle)
+    - Fix bugs when resizing audio clips whose video have mixes (Nicolas Carion)
+    - Close secondary bin when its source folder is deleted (Error NotFound)
+    - Add benchmark scenarios with long undo/redo chains covering up to 1000 clips over 40 tracks (Erich Seifert)
+    - Improved interlaced footage support and set YADIF as default deinterlacer (Nicolas Carion)
+    - Refactor project folder to make it more reliable, always use relative paths in project and title files. (Jean-Baptiste Mardelle)
+    - Improved memory calculation to avoid low memory warnings during render (Parth Kumar Singh)
+    Give back to Kdenlive
+    Releases are possible thanks to donations by the community.
+
+    Donate
+    Need help ?
+    As usual, you will find very useful tips in our documentation website. You can also get help and exchange your ideas in our Kdenlive users Matrix chat room.
+    Get involved
+    Kdenlive relies on its community, your help is always welcome. You can contribute by :
+    - Helping to identify and triage bugs
+    - Contribute to translating Kdenlive in your language
+    - Promote Kdenlive in your local community
+    Full Changelog
+    Click to see the full changelog (English)
+    - Fix trying to paint hundreds of useless ruler ticks slowing down switching between bin clips. Commit.
+    - Fix audio levels only displayed the first 2 channels in 5.1 projects, and timeline incorrectly downmixed to stereo. Commit.
+    - Fix timeline ruler not using fill timeline length on opening. Commit.
+    - Drop Screen Grab. Commit.
+    - Properly resize sequence clip on duration mismatch. Commit.
+    - Fix windows test failure. Commit.
+    - Fix autoduck - transition must be set on the track that needs its volume adjusted. Commit.
+    - Fix crashes when saving custom keybindings. Commit. Fixes bug #529452
+    - Don't unnecessarily read disk to check if a profy profile is valid, highlight problematic params on validation failure. Commit.
+    - Use a mixer glyph for the Audio Mixer toolbar button. Commit.
+    - Don't unnecessarily warn on unknown document proxy profile if profile only contains safe parameters. Commit.
+    - Fix sharing render through kdeconnect. Commit.
+    - Fix moving zone from timeline ruler breaks setting in/out. Commit.
+    - Fix pasting text in titler created invalid format and wrong font color on rendering. Commit.
+    - Fix possible crash in titler on keypress and selection issue. Commit.
+    - Fix default strength of the frei0r HQ 3D denoiser. Commit.
+    - Fix the x264-vaapi-scale proxy profile. Commit.
+    - Stop hiding the avfilter HQ 3D denoiser. Commit.
+    - Fix right click in title widget leaves item stuck. Commit.
+    - Fix crash when collapsing all effects. Commit. See bug #522824
+    - IMPROV: [Bin] Improve column resizing behavior. Commit.
+    - Fix qml error. Commit.
+    - Fix typo. Commit.
+    - Fix qml warnings. Commit.
+    - Fix object mask crash on frames with a box but no points. Commit. Fixes bug #529442
+    - Fix Effect Stack stuck on clip on preview mask. Commit.
+    - Fix bin icon view inconsistency. Commit. Fixes bug #493080
+    - Fix Add Clip dialog defaulting to empty User Files filter. Commit. See issue #2260
+    - Fix keyframe added in a reversed time remap segment. Commit.
+    - Fix clip speed label stuck on right click, properly cancel operation if needed. Commit. Fixes issue #2197
+    - Support uppercase image extensions in Title Editor image dialog. Commit. Fixes bug #463341
+    - Fix cursor position for Change Speed PrecisionSpinBox editing. Commit. Fixes bug #525463
+    - Remove orphan producers and chains when archiving timeline clips only. Commit.
+    - Prevent archiving unsaved projects and accidental re-enabling of archive button. Commit.
+    - Fix subtitle sytle font selection on MacOS. Commit. Fixes bug #529299
+    - Edgecase in single select mode. Commit.
+    - One more mix edgecase. Commit.
+    - Edge case in mix checking while inserting. Commit.
+    - Edge case in type handling when moving disabled clips. Commit.
+    - Fix possible double mix edge case. Commit.
+    - Fix edge case in reverting group move with mixes. Commit.
+    - Fix composition possible negative position during ripple. Commit.
+    - Fix edgecase in cutting with mixes. Commit.
+    - Fix on end of spacer operation. Commit.
+    - Fix group corruption when undoing a clip cut with an active selection. Commit.
+    - Fix cpp check. Commit.
+    - Fix requestDeleteAllClipsFrom when there are groups. Commit.
+    - Hotfix for groups with subtitles. Commit.
+    - FIX: [Bin] Icon View content resetting. Commit.
+    - Fix corner case in avgrouping. Commit.
+    - Fix subtitle snap points registered twice in the timeline. Commit.
+    - Improve mix logic to separate logical size vs footage size. Commit.
+    - Bux fix: mix not followping clips in some group move. Commit.
+    - Project: prevent duplicate profile switch prompts on multiple clip import. Commit. Fixes bug #492562
+    - Fetch cuda version through nvidia-smi, adjust for newer version format. Commit.
+    - Fix(plugins): use nvidia-smi for detecting CUDA version. Commit.
+    - Chore: add Cuda 13.0. Commit.
+    - Various robustness tests. Commit.
+    - Fix some crashes with ripple, and allow rippling clips of size 1. Commit.
+    - Fix crash when cutting group then selecting then undoing. Commit.
+    - Turn confusing pointer check into assert. Commit.
+    - Set future after connect to avoid potential race. Commit.
+    - Avoid quadratic subtitle range queries. Commit.
+    - Fix qml warnings. Commit.
+    - Improve widget scaling on low resolution screens. Commit.
+    - Fix incorrect profile comparison. Commit.
+    - Allow importing clips by double clicking empty space on folder row. Commit. Fixes bug #502215
+    - FIX: [Project Monitor] Frame presentation issues. Commit. Fixes bug #498978
+    - Library: prevent long filenames from overflowing out of bounds. Commit. Fixes bug #528958
+    - StatusBar: prevent selection label from being vertically clipped. Commit. Fixes bug #501571
+    - Switch frame capture to XML based capture. Commit.
+    - Fix: make sure mix creation ignores compo/other mixes. Commit.
+    - Fix aborting whisper model download. Commit.
+    - Fix mix tests (don't switch between start and end mix in the middle of the operation). Commit.
+    - Fix(crash): Use after free bug on Whisper model download when dialog box closed before... Commit. Fixes bug #528090
+    - Fix corner case in group right move. Commit.
+    - Fix off-by-one duration check on insertion. Commit.
+    - Fix resize on locked tracks. Commit.
+    - Fix bugs when resizing audio clips whose video have mixes. Commit.
+    - Improve consistency checks in trackmodel. Commit.
+    - Add help button to Stabilize Clip dialog. Commit. Fixes bug #498466
+    - Another fix for double click to open file on MacOS. Commit.
+    - Cleanup expand clip track calculation. Commit.
+    - Try to fix project not opening on double click on MacOS. Commit.
+    - Fix expanding a library clip with several audio streams. Commit. Fixes bug #526206
+    - Fix expand AV clip with multiple streams when video track is selected. Commit.
+    - Make welcome screen appear faster (fetch project modified info in another thread). Commit.
+    - Library: only initialize DirLister on first show to avoid using resources when hidden. Commit.
+    - Only initialize media browser on first show event. Commit.
+    - Mark method as const. Commit.
+    - Fix copy/paste keyframes. Commit.
+    - Fix some compilation warnings. Commit.
+    - Fixed extra '. Commit.
+    - Allow selecting composition track for auto duck. Commit.
+    - Only show relevant transitions in switch combobox (video or audio depending on track). Commit.
+    - Show monitor context menu on correct monitor, don't go fullscreen on right double click. Commit.
+    - Add Appdata release notes. Commit.
+    - FIX: [Bin] Don't show back button in custom bin tree view. Commit.
+    - FIX: [Bin] Column sizing and positioning issues (WorkItem #2253). Commit.
+    - Titler: fix double click with right mouse button breaking item selection. Commit.
+    - Fix inserting Unicode characters above U+FFFF in the titler. Commit. Fixes bug #526407
+    - Fix clip properties frame rate losing focus after every keystroke. Commit. Fixes bug #528720
+    - Don't error in headless mode on non local profile. Commit.
+    - Fix test. Commit.
+    - Fixed typo (frei0r.flarefx). Commit.
+    - Ensure that the project profile matches MLT's xml description, could lead to incorrect profile on opening. Commit.
+    - Warn user when project file contains unknown proxy profile. Commit.
+    - Trust only locally installed proxy profiles. Commit.
+    - Enforce empty folder for extraction of archived project files. Commit.
+    - Estimate the memory needed by a render for the low memory warning. Commit. Fixes bug #526650
+    - (feat): Add new frei0r effects. Commit.
+    - Exclude glsl.manager, avfilter.colordetect. Commit.
+    - Shift subtitle layers in order when deleting a layer. Commit.
+    - Fix seeking with the monitor ruler when the timeline is empty. Commit. Fixes bug #527769
+    - Fix infinite loading when downloading render presets. Commit. Fixes bug #510496. Fixes issue #2103
+    - Refactor Kdenlive Settings Dialog (Part 1). Commit.
+    - FEAT: [Bin] Allow to cancel all pending replace actions. Commit. Fixes bug #528504
+    - Set default description panel height to 30% in effects/compositions. Commit. Fixes bug #502089
+    - Free resources if media browser is hidden. Commit.
+    - Bin: select adjacent item after deleting clip in Project Bin. Commit. Fixes bug #464106
+    - Add .kdenlive as a separate file type to the import dialog. Commit.
+    - REGRESSION: [Bin] Update col indices as they were used before refactor. Commit.
+    - Fix freeze when an autosave happens during subtitle speech recognition. Commit.
+    - (fix): fixed frei0r_mirr0r.xml. Commit.
+    - FIX: [Bin] Custom bins name synchronization. Commit. Fixes bug #526557
+    - REFACTOR: [Bin] Replace magic column indices with named identifiers. Commit.
+    - Fix crash setting a non existing folder in media browser. Commit.
+    - Don't uslessly retreive all project items on Bin repaint. Commit.
+    - Remove unused code. Commit.
+    - Fix "Cut all clips" skipping the last subtitle layer. Commit.
+    - Remove XML and group debug dumps from timeline copying. Commit.
+    - Fix audio alignment of short clips. Commit. See bug #478318
+    - Drop unnecessary image copy in thumbnailer. Commit.
+    - Convert thumbnail pixels without an intermediate image copy. Commit.
+    - Warn user instead of breaking on invalid project file missing bin playlist. Commit.
+    - Fix double clicking monitor toolbar switches fullscreen. Replaces !1095. Commit. Fixes bug #488925
+    - Fix track order and composite transition broken for 0.6 project version. Commit.
+    - Fix crash dragging composition in timeline. Commit.
+    - Select all text when clicking to edit in DragValueBox. Commit. Fixes bug #359844
+    - Improvements from dopesheet branch: keyframe scaling and use last keyframe type. Commit.
+    - Bin: small visual improvements. Commit.
+    - Minor ui tweaks for Bin drawing. Commit.
+    - Bin: don't allow resizing columns if there is only 1. Commit.
+    - Improve default column size and painting in Project Bin. Commit.
+    - Add separator in bin ui. Commit.
+    - Don't match missing project profiles by description, since it could lead to incorrect profile when 2 profiles use same name. Commit.
+    - Fix non linear fades broken and crashing. Commit. Fixes bug #528138
+    - Fix possible crash on non linear fades. Commit.
+    - Restore possibility to open document versions < 0.8.2. Commit. See bug #452459
+    - Fix low disk space warning for renders longer than 24 minutes. Commit.
+    - Fix copying keyframe. Commit. Fixes issue #2252
+    - Improve Bin thumbnail drawing, allow smaller sizes, never hide folder icon. Commit. Fixes bug #466548
+    - Fix possible crash when cancelling a task that just finished. Commit.
+    - Fix crash when pasting clips whose file cannot be loaded. Commit.
+    - Fix audio mixers broken on project reopening. Commit.
+    - Fix mixer levels ignoring volume change. Commit. Fixes bug #528027
+    - Test restoration of the incoming XML data policy. Commit.
+    - Fix recovery of corrupted project files. Commit.
+    - Fix keyframe curve leaking path objects on each repaint. Commit.
+    - Fix waiting render jobs not starting when closing Kdenlive. Commit.
+    - Fix heart rate keyword in gpstext.xml. Commit.
+    - Fix render rescale fields rounding values while typing. Commit. Fixes bug #527394
+    - Fix rescale width being saved as default height in render dialog. Commit.
+    - Drop cached menu shortcuts after change. Commit. Fixes bug #497906
+    - Don't create dozens of audiolevels filter for clip monitor. Commit.
+    - Drop deprecated documentation. Commit.
+    - Fix crash in clip monitor on clips with no audio. Commit.
+    - Titler: make selective formatting rendering and tests portable. Commit.
+    - Titler: support shadows on selected rich text. Commit.
+    - Titler: fit selective gradients to their rendered text ranges. Commit.
+    - Fix help action regression. Commit.
+    - Make splash screen size similar to before last change. Commit.
+    - Fix splash screen size, and moving (Fixes #2247). Commit.
+    - Fix connect syntax. Commit.
+    - Unbreak rotoscoping after keyframes refactoring. Commit.
+    - Mlt avfilter does not seem to support color keyframes. Commit.
+    - Fix color keyframes broken by recent keyframes refactoring. Commit.
+    - Remove unnecessary code. Commit.
+    - Fix out-of-bounds write in the FFT of the audio scopes. Commit.
+    - Fix locale for command line rendering. Commit.
+    - Fix kexframe serialization. Commit.
+    - REGRESSION: [MainWindow] Restore startup options initialization. Commit.
+    - Require MLT 7.42. Commit.
+    - Keep the autosave file if saving the project failed. Commit.
+    - Ensure timeline ruler is visible in each timeline tab. Commit.
+    - Fix making clip shorter through edit duration. Commit.
+    - Fix resizing 1 clip with unlimited space. Commit.
+    - Fix recent files discarded on open, introduced by recent actions refactoring. Commit.
+    - Backport improvements and speedup to keyframes operation from dopesheet MR. Commit.
+    - [nightly flatpak] Enable libwebp for FFmpeg. Commit.
+    - [nightly flatpak] Drop eigen. Commit.
+    - [nightly flatpak] Add libspatialaudio. Commit.
+    - [nightly flatpak] Update frei0r. Commit.
+    - Revert "[nightly flatpak] set no-autodownload: false for ladspa plugins". Commit.
+    - Fix duplicate and stuck jobs in render queue. Commit. Fixes bug #514069
+    - Cleanup unused code. Commit.
+    - Preserve selection after editing subtitle style in Manage Subtitles dialog. Commit.
+    - Warning, deprecations, unused vars cleanup. Commit.
+    - FIX: Edit Duration: batch resize failing to grow multiple clips (work item #2215). Commit.
+    - Fix command line rendering for Flatpak. Commit.
+    - [nightly flatpak] set no-autodownload: false for ladspa plugins. Commit.
+    - Add visual aspect ratio and orientation preview in profile picker. Commit. Fixes bug #525270
+    - Render widget: show copy to clipboard feedback in passive popup. Commit.
+    - Improve delayed rendering. Commit.
+    - Fix deletion of custom effects containing special characters. Commit.
+    - Fix crash in RGB Parade and Waveform scopes when they are very small. Commit.
+    - Fix GUI freeze when switching clips while the audio scopes refresh. Commit.
+    - Split timelinepreview test in 2 separate tests to avoid CI timeout. Commit.
+    - Fix(ui): Change render icon with a more meaningful one (bis). Commit.
+    - Fix render jobs staying "running" when their messages are split. Commit. See bug #520081
+    - Add benchmark scenarios with long undo/redo chains. Commit.
+    - [nightly flatpak] Add ladspa-cmt. Commit.
+    - Add more data to setup report. Commit.
+    - Fix quadratic cost of building undo/redo chains. Commit.
+    - Fix titlertest on windows by disabling antialiasing and changing font hinting. Commit.
+    - [Tests] Show details of QImage comparison. Commit.
+    - [Tests] Provide Catch stringifyer for QString. Commit.
+    - Fix crash in Waveform scope HUD at a certain narrow width. Commit.
+    - Feature: lock file per session implemented. Commit.
+    - Fix copyright header. Commit.
+    - Fix crash when proxying with sub-binclips. Commit. See bug #526525
+    - Fix custom effects lost from favorites when renamed. Commit. Fixes bug #526884
+    - Don't uselessly rewrite archived project file is not necessary. Commit.
+    - Fix thumbnail race condition at shutdown. Commit.
+    - Some improvements/fixes/simplifications around grouping. Commit.
+    - Fix possible crash when creating new project. Commit.
+    - Don't try to create thumbnails when in tests / offline rendering. Commit.
+    - Fix bugs/crashes due to inconsistent conventions in clip deletions. Commit.
+    - Try to fix frei0r pixs0r crash on assert. Commit.
+    - Do not allow symlinks as archived projects. Commit.
+    - Lower test resolution to make it faster. Commit.
+    - Fix losing focus while typing font size in titler. Commit.
+    - [CI] Add the new commit check job. Commit.
+    - Always show rendered file lenght. Commit.
+    - Fix orphaned context help button in environment settings. Commit.
+    - Fix now disk space warning is never shown. Commit.
+    - Fix absurd render file size estimate due to int overflow. Commit.
+    - [render dialog] Explain what "limited disk space" acutally means. Commit.
+    - Add new column in bin to display fps. Commit.
+    - Ensure we don't enter a loop when a proxy was deleted externally. Commit.
+    - Fix proxy clips not recreated on project opening when requested. Commit. Fixes bug #526883
+    - Update the XML for the typewriter effect. Commit.
+    - Fix bugs/crashes on move with mixes. Commit.
+    - Make redo work, plug actions in toolbar, and some unrelated titler code cleanup. Commit.
+    - Fix titler gradient editor resets orientation on edit. Commit.
+    - Allow razor within a mix. Commit.
+    - Refactor project folder to make it more reliable, always use relative paths in project and title files. Commit.
+    - Fix intermittent test crash caused by concurrent MLT access. Commit.
+    - Disable asan in fakeit (windows failure). Commit.
+    - Check free space on both playlists for direct clip moves. Commit.
+    - Fix getClipByPosition on negative positions. Commit.
+    - Titler: support per-selection rich text formatting. Commit.
+    - Fix titler item stuck if edited while dropping an image. Commit.
+    - Actions refactor part #1: timeline. Commit.
+    - Set yadif as the default deinterlacer, add warning when interlaced footage is used. Commit. See bug #525440
+    - Do not set mlt cache to 0 to improve file handle situation. Commit. See bug #526044
+    - Fix timeline not found in nesting test. Commit.
+    - Add keyframes operation benchmark. Commit.
+    - Added dock tab drag handler to open the project bin when file is dragged over the tab. Commit.
+    - Fix path detection on missing root. Commit.
+    - Fix title images not found on project opening. Commit.
+    - Fix project storage incorrectly switching from project folder to default location when editing settings of unsaved project. Commit.
+    - Fix fades effect disappearing if in point was set to negative value. Commit.
+    - Fix monitor not refreshing on subtitle cut, add or delete. Commit. See bug #526379
+    - Synchronize toolbar play button state across monitors. Commit. Fixes bug #436253
+    - Avoid hardcoding absolute root path in generated MLT clip. Commit. Fixes bug #495091
+    - Fix clip monitor image sometimes not cleared after deleting a bin clip. Commit.
+    - Fix editor font size zoom. Commit.
+    - Fix PrecisionSpinBox for suffix other than %. Commit.
+    - Add action (with configurable shortcut - no default set) to solo current timeline track. Commit.
+    - Fix incorrect proxy param breaking nvidia encoding. Commit. Fixes bug #526155
+    - Fix MacOS. Commit.
+    - Subtitle fix. Commit.
+    - Add simple benchmarking utils. Commit.
+    - Fix messages for Online Resources. Commit.
+    - Fix resize handles appearing on deselected titler items. Commit.
+    - Fix stale selected pointer overriding new selection in Titler. Commit.
+    - Fix subtitle event deletion and layer management. Commit.
+    - Fix titler animation viewports moving after being deselected. Commit.
+    - Fix changing project's storage folder if not yet saved. Commit.
+    - Fix Mac compilation. Commit.
+    - Fix ClipMonitor job info width binding loop. Commit.
+    - Minor warning fix. Commit.
+    - Fix possible freeze on audio failed recording. Commit.
+    - Display notifications about the mic used for audio monitoring/recording, fix possible crash. Commit.
+    - Fix audio recording sometimes correctly monitoring but recording nothing. Commit.
+    - Better fix for Windows .lnk files (also applies to folder drop). Commit.
+    - Windows: fix dropping .lnk file in Bin. Commit.
+    - Fix proxy crash and proxying .kdenlive playlist clips. Commit.
+    - Don't try to generate sub playlists if .kdenlive file only containe 1 sequence. Commit.
+    - Fix preview disabling + tests. Commit.
+    - Fix(ui): Change render icon with a more meaningful one. Commit.
+    - Feat(effects): add keyword to dynamictext. Commit.
+    - Do not seek playhead if clip did not insert. Commit.
+    - Update effects in their categories. Commit.
+    - Fix lightshow.xml. Commit. Fixes bug #478814
+    - Improve avfilter.lagfun XML file. Commit.
+    - Adding XML files for new frei0r effects. Commit.
+    - Fix insufficient args in SubTitle.qml breaking continous scroll. Commit.
+    - Fix typo in Timeline.qml preventing subtitle selection. Commit.
+    - Fix macos build. Commit.
+    - Disconnect monitor signal on deactivation in RotatedRectHelper. Commit. Fixes bug #523263
+    - Fix leaking monitor helper caused rotation on wrong clip. Real fix for !998. Commit. Fixes bug #523263
+    - Fix arrow keys moving playhead instead of grabbed clip after monitor interaction. Commit. Fixes bug #472365
+    - Fix incorrect handling of missing proxies on document open. Commit.
+    - Move default safe proxy params to C++ so that any change is not shadowed by a custom list. Commit.
+    - Fix timeline QML property access with Qt 6.12. Commit.
+    - Precompile common Qt and standard headers for kdenliveLib. Commit.
+    - Add shared test lib for faster cold build time. Commit.
+    - Revert "Fix oversized UI on Windows". Commit. Fixes bug #512799
+    - Unbreak subtitles. Commit.
+    - Fix crash caused by uninitialized track in new project. Commit. See bug #525583
+    - Fix master audio levels incorrect with latest MLT. Commit. Fixes bug #525578
+    - Hide all vulkan effects. Commit.
+    - Remove unsupported keyframe interpolation for rotoscoping (mask). Commit. Fixes bug #524041
+    - Docs(build): updates on dependency and install location. Commit.
+    - Prevent subtitle export and show warning when no subtitles exist in project. Commit. Fixes bug #498071
+    - Add --verify-file CLI option to check project file validity. Commit. Fixes bug #476611
+    - [CD] Start to publish MSVC binaries to CDN. Commit.
+    - Fix audio thumbs not correctly showing on clip monitor and audio/video drag icon inconsistently working. Commit.
+    - Fix clip monitor clip name history not shown on hover monitor. Commit.
+    - Remove incorrect cxx version set in kdenlivelib. Commit.
+    - Fix missing interpolation options in Default Keyframe Type menu. Commit. Fixes bug #505477
+    - Use Shift modifier to drag effect and focus target. Commit.
+    - Show clip's effect stack when inserting effects. Commit.
+    - Warn user before rendering when Master audio is muted in the mixer. Commit. Fixes bug #498560
+    - Focus search line when dock is focused, and add standard search keyboard shortcut (Ctrl+F) to focus search line. Commit. Fixes bug #525010
+    - Add undo support (Ctrl+Z) in Title Clip editor. Commit.
+    - Adding frei0r.shake0scillate effect. Commit.
+    - Fix: work item #2217. Commit.
+    - Add scroll area to Project Settings tab. Commit. Fixes bug #522663
+    - Fix clip monitor audio levels, code cleanup. Commit.
+    - Refactor audio levels using the new MLT passthrough meta.audio property that allows per track filtering. Commit.
+    - Fix effect zone going outside clip when enabled. Commit.
+    - Minor cleanup in mixer widget. Commit.
+    - Fix reuse. Commit.
+    - Add entitlement file for MacOS. Commit.
+    - Fix duplicate clip naming logic and refactor Bin clip duplication. Commit.
+    - Fix the crash when changing the Timeline Preview when creating a new project. Commit.
+    - Fix: bug: crash when save exit after deleting a sequence. Commit.
+    - Remove unused qml imports. Commit.
+    - Ensure no audio is processed on thumbnail producers. Commit.
+    - Fix crash on ripple edit with project monitor hidden. Commit.
+    - Fix(transcoding): replace deprecated -vsync with -fps_mode for modern FFmpeg. Commit.
+    - Remove ghost menu caused by deprecated marker_menu entry. Commit.
+    - Autodetect transparency in clip monitor to add compositing when useful. Commit. Fixes issue #2226
+    - Fix: bug: clip monitor composition when background is black. Commit.
+    - Add New Effects. Commit.
+    - Timeremap: move keyframe type selector to toolbar. Commit.
+    - Timeremap: expand keyframe type list with discrete and additional easing types. Commit.
+    - Timeremap: add keyframe type selector to remap dialog. Commit.
+    - Timeremap: draw time_map curve in RemapView. Commit.
+    - Timeremap: serialize and parse keyframe types via MLT. Commit.
+    - Timeremap: add per-keyframe type storage to RemapView. Commit.
+    - Allow drag & drop image files into titler widget. Commit.
+    - Fix: bug: hang when splash closed, and false crash alarm on restart. Commit.
+    - Feature: added 'Select All Clips in Track' in track popup menu. Commit.
+    - Fix track index confusion causing crash on add transition. Commit.
+    - Port some metadate from apps.kde.org. Commit.
+    - Fix typo. Commit.
+    - Update KDDockWidgets tabbar proxystyle on application palette change, fixes unreadable tabs on Windows. Commit. Fixes bug #522933
+    - Categorized new effects. Commit.
+    - Pop out the effect parameter widget to a new window for curve parameter. Commit.
+    - Fix crash selecting keyframe in time remap. Commit.
+    - Add appdata changelog. Commit.
+    - Fix full project reset on unsaved profile change by using .kdenlive temp extension. Commit.
+    - Fix Use-After-Free crash in checkForBackupFile. Commit.
+    - Fix(monitor): guard ruler tick count against divide-by-zero freeze. Commit.
+    - [CD] Disable snapcraft builds until someone fixes them. Commit.
+    - Fix missing require properties for KeyframeDelegate. Commit.
+    - Fix confusing-expression-statement qml error with Qt 6.12. Commit.
+    - [CI] Reenable linux-qt6-next. Commit.
+    - [KDE CI] Set run-qmllint to True. Commit.
+    - CI - Flatpak Updates. Commit.
+    - Change author name. Commit.
+    - Add support for MLT autoduck transition (requires latest MLT git). Commit.
+    - Fix corner radius input not updating when dragging. Commit.
+    - Fix timeline clip deletion when toggling proxy on reversed clips. Commit. Fixes bug #523788
+    - Use dissolve as default transition. Commit.
+    - Switch default transition to luma, now that the transparency issue is solved in MLT. Commit.
+    - [qmllint] Switch Quick.UnqualifiedAccess from warning to error. Commit.
+    - Fix all remaining unqualified access qmllint warnings. Commit.
+    - Tweak string. Commit.
+    - Add missing Kdenlive and FFmpeg versions for Debug Info. Commit. Fixes bug #523012
+    - CI - Flatpak - Update Runtime to 6.11. Commit.
+    - Resolve video import and profile loading failures on paths with diacritical marks. Commit. Fixes bug #513899
+    - Disable LV2 and Libplacebo. Commit.
+    - Add blacklisted effects back in. Commit.
+    - Notify when speech recognition finishes. Commit. Fixes bug #509977
+    - Add duplicate clip action in timeline. Commit. Fixes bug #435319
+    - Squashed commit of the following:. Commit.
+    - Another batch of fixes for QML warnings. Commit.
+    - Drop the last use of context properties. Commit.
+    - Refactor logic for monitor guide overlays. Commit.
+    - Refactor code around audio thumb timer. Commit.
+    - Remove unused qml file. Commit.
+    - Fix qmllint color errors. Commit.
+    - Updating the About Kdenlive window with the core team members and other contributors. Commit.
+    - Remove left-over kddockwidgets version include. Commit.
+    - Remove left-over KF version includes. Commit.
+    - Fix more qmllint warnings. Commit.
+    - Fix auto-keyframe generation and interaction across monitor scenes (Corners, Geometry, etc.). Commit.
+    - Add option to replace the timeline clip when adding a new title. Commit. Fixes bug #498136
+    - Move Clip Marker with mouse. Commit. Fixes bug #406887
+    - Port ClipThumbs parentClip to var to resolve dependency and load Timeline. Commit.
+    - Fix render suite failure on slow hardware. Commit.
