@@ -2,10 +2,11 @@ param($Context)
 
 $OldReleasesPath = Join-Path $PSScriptRoot 'Releases.yaml'
 if (Test-Path -Path $OldReleasesPath) {
-  $Global:DumplingsStorage['iFlyRecMeeting'] = $OldReleases = Get-Content -Path $OldReleasesPath -Raw | ConvertFrom-Yaml -Ordered
+  $OldReleases = Get-Content -Path $OldReleasesPath -Raw | ConvertFrom-Yaml -Ordered
 } else {
-  $Global:DumplingsStorage['iFlyRecMeeting'] = $OldReleases = [ordered]@{}
+  $OldReleases = [ordered]@{}
 }
+Publish-DumplingsTaskExport -Key 'iFlyRecMeeting' -Value $OldReleases
 
 $Object1 = Invoke-RestMethod -Uri 'https://www.iflyrec.com/UpdateService/v1/updates/hardware/deltaPatch/check' -Method Post -Body (
   @{
@@ -66,3 +67,5 @@ switch -Regex ($HistoryUpdate.StatusFlags -join '|') {
     Send-DumplingsTaskMessage -Context $Context -FollowLog
   }
 }
+
+Publish-DumplingsTaskExport -Key 'iFlyRecMeeting' -Value $OldReleases

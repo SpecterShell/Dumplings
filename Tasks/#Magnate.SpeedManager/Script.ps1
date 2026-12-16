@@ -2,10 +2,11 @@ param($Context)
 
 $OldReleasesPath = Join-Path $PSScriptRoot 'Releases.yaml'
 if (Test-Path -Path $OldReleasesPath) {
-  $Global:DumplingsStorage['SpeedManager'] = $OldReleases = Get-Content -Path $OldReleasesPath -Raw | ConvertFrom-Yaml -Ordered
+  $OldReleases = Get-Content -Path $OldReleasesPath -Raw | ConvertFrom-Yaml -Ordered
 } else {
-  $Global:DumplingsStorage['SpeedManager'] = $OldReleases = [ordered]@{}
+  $OldReleases = [ordered]@{}
 }
+Publish-DumplingsTaskExport -Key 'SpeedManager' -Value $OldReleases
 
 $Object1 = Invoke-WebRequest -Uri 'https://file2.speedtest.cn/pc/win64/version.json' | Read-ResponseContent | ConvertFrom-Json
 
@@ -50,3 +51,5 @@ switch -Regex ($HistoryUpdate.StatusFlags -join '|') {
     Send-DumplingsTaskMessage -Context $Context -FollowLog
   }
 }
+
+Publish-DumplingsTaskExport -Key 'SpeedManager' -Value $OldReleases

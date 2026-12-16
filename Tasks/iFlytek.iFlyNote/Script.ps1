@@ -1,5 +1,8 @@
 param($Context)
 
+$ExportiFlyNote1 = Get-DumplingsTaskExport -From '#iFlytek.iFlyNote#1' -Key 'iFlyNote1'
+$ExportiFlyNote2 = Get-DumplingsTaskExport -From '#iFlytek.iFlyNote#2' -Key 'iFlyNote2'
+
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
   InstallerUrl = $InstallerUrl = Get-RedirectedUrl -Uri 'https://download.iflynote.com/voicenote_pc_win'
@@ -11,20 +14,20 @@ $Context.CurrentState.Version = [regex]::Match($InstallerUrl, '-(\d+\.\d+\.\d+)[
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
-    if ($Global:DumplingsStorage.Contains('iFlyNote1') -and $Global:DumplingsStorage.iFlyNote1.Contains($TaskUpdate.CandidateState.Version)) {
+    if (($null -ne $ExportiFlyNote1) -and $ExportiFlyNote1.Contains($TaskUpdate.CandidateState.Version)) {
       # ReleaseNotes (zh-CN)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.iFlyNote1[$TaskUpdate.CandidateState.Version].ReleaseNotesCN
+        Value  = $ExportiFlyNote1[$TaskUpdate.CandidateState.Version].ReleaseNotesCN
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
     }
 
-    if ($Global:DumplingsStorage.Contains('iFlyNote2') -and $Global:DumplingsStorage.iFlyNote2.Contains($TaskUpdate.CandidateState.Version)) {
+    if (($null -ne $ExportiFlyNote2) -and $ExportiFlyNote2.Contains($TaskUpdate.CandidateState.Version)) {
       # ReleaseTime
-      $TaskUpdate.CandidateState.ReleaseTime = $Global:DumplingsStorage.iFlyNote2[$TaskUpdate.CandidateState.Version].ReleaseTime | Get-Date -AsUTC
+      $TaskUpdate.CandidateState.ReleaseTime = $ExportiFlyNote2[$TaskUpdate.CandidateState.Version].ReleaseTime | Get-Date -AsUTC
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime for version $($TaskUpdate.CandidateState.Version)"
     }

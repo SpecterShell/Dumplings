@@ -1,6 +1,8 @@
 param($Context)
 
-$Link = $Global:DumplingsStorage.MimecastDownloadPage.SelectSingleNode('//tr[contains(./td[1], "Mimecast Synchronization Engine")]/td[2]//a')
+$ExportMimecastDownloadPage = Get-DumplingsTaskExport -From '#Mimecast' -Key 'MimecastDownloadPage' | ConvertFrom-Html
+
+$Link = $ExportMimecastDownloadPage.SelectSingleNode('//tr[contains(./td[1], "Mimecast Synchronization Engine")]/td[2]//a')
 
 # Version
 $Context.CurrentState.Version = [regex]::Match($Link.InnerText, '(\d+(?:\.\d+)+)').Groups[1].Value

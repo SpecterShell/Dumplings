@@ -1,5 +1,7 @@
 param($Context)
 
+$Export3DxWare10 = Get-DumplingsTaskExport -From '#3Dconnexion.3DxWare.10' -Key '3DxWare10'
+
 $Object1 = curl -fsSLA $DumplingsInternetExplorerUserAgent 'https://3dconnexion.com/us/drivers/' | Join-String -Separator "`n" | ConvertFrom-Html
 $Object2 = $Object1.SelectSingleNode('//li[@class="drivers-latest__system" and contains(./div/@class, "drivers-latest__system-icon--windows")]')
 
@@ -45,18 +47,18 @@ switch -Regex ($TaskUpdate.StatusFlags -join '|') {
     }
 
     try {
-      if ($Global:DumplingsStorage.Contains('3DxWare10') -and $Global:DumplingsStorage['3DxWare10'].Contains($Context.CurrentState.Version)) {
+      if (($null -ne $Export3DxWare10) -and $Export3DxWare10.Contains($Context.CurrentState.Version)) {
         # ReleaseNotes (en-US)
         $Context.CurrentState.Locale += [ordered]@{
           Locale = 'en-US'
           Key    = 'ReleaseNotes'
-          Value  = $Global:DumplingsStorage['3DxWare10'][$Context.CurrentState.Version].ReleaseNotes
+          Value  = $Export3DxWare10[$Context.CurrentState.Version].ReleaseNotes
         }
         # ReleaseNotes (zh-CN)
         $Context.CurrentState.Locale += [ordered]@{
           Locale = 'zh-CN'
           Key    = 'ReleaseNotes'
-          Value  = $Global:DumplingsStorage['3DxWare10'][$Context.CurrentState.Version].ReleaseNotesCN
+          Value  = $Export3DxWare10[$Context.CurrentState.Version].ReleaseNotesCN
         }
       } else {
         Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) and ReleaseNotes (zh-CN) for version $($Context.CurrentState.Version)"

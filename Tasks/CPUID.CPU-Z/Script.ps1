@@ -1,5 +1,7 @@
 param($Context)
 
+$ExportCPUZDownloadPage = Get-DumplingsTaskExport -From '#CPUID.CPU-Z' -Key 'CPUZDownloadPage'
+
 $Object1 = (Invoke-RestMethod -Uri 'https://download.cpuid.com/cpuid.ver') -replace ';(\r\n|\n)', '$1' | ConvertFrom-Ini
 
 # Version
@@ -22,7 +24,7 @@ $Context.CurrentState.Installer += [ordered]@{
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
-    $Object2 = $Global:DumplingsStorage.CPUZDownloadPage | ConvertFrom-Html
+    $Object2 = $ExportCPUZDownloadPage.Content | ConvertFrom-Html
 
     $ReleaseNotesTitleNode = $Object2.SelectSingleNode("//div[@id='version-history']/div[contains(.//div[@class='version'], '$($TaskUpdate.CandidateState.RealVersion)')]")
     if ($ReleaseNotesTitleNode) {

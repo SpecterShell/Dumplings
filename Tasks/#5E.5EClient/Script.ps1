@@ -2,10 +2,11 @@ param($Context)
 
 $OldReleasesPath = Join-Path $PSScriptRoot 'Releases.yaml'
 if (Test-Path -Path $OldReleasesPath) {
-  $Global:DumplingsStorage['5EClient'] = $OldReleases = Get-Content -Path $OldReleasesPath -Raw | ConvertFrom-Yaml -Ordered
+  $OldReleases = Get-Content -Path $OldReleasesPath -Raw | ConvertFrom-Yaml -Ordered
 } else {
-  $Global:DumplingsStorage['5EClient'] = $OldReleases = [ordered]@{}
+  $OldReleases = [ordered]@{}
 }
+Publish-DumplingsTaskExport -Key '5EClient' -Value $OldReleases
 
 $Object1 = Invoke-RestMethod -Uri 'https://api-client-arena.5eplay.com/api/home'
 
@@ -55,3 +56,5 @@ switch -Regex ($HistoryUpdate.StatusFlags -join '|') {
     Send-DumplingsTaskMessage -Context $Context -FollowLog
   }
 }
+
+Publish-DumplingsTaskExport -Key '5EClient' -Value $OldReleases

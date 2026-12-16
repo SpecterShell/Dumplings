@@ -1,8 +1,10 @@
 param($Context)
 
+$ExportNICESoftwareDownloadPage = Get-DumplingsTaskExport -From '#NICESoftware' -Key 'NICESoftwareDownloadPage'
+
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  InstallerUrl = $Global:DumplingsStorage.NICESoftwareDownloadPage.Links.Where({ try { $_.href.EndsWith('.msi') -and $_.href.Contains('nice-dcv-virtual-display') } catch {} }, 'First')[0].href
+  InstallerUrl = $ExportNICESoftwareDownloadPage.Links.Where({ try { $_.href.EndsWith('.msi') -and $_.href.Contains('nice-dcv-virtual-display') } catch {} }, 'First')[0].href
 }
 
 # Version

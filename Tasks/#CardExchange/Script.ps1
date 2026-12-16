@@ -1,1 +1,1 @@
-$Global:DumplingsStorage.CardExchangeDownloadPage = Invoke-WebRequest -Uri 'https://cardexchangeid.com/support/resources/downloads' | ConvertFrom-Html
+Publish-DumplingsTaskExport -Key 'CardExchangeDownloadPage' -Value ([string](Invoke-WebRequest -Uri 'https://cardexchangeid.com/support/resources/downloads').Content)

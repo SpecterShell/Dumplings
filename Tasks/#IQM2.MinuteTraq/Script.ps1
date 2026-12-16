@@ -2,10 +2,11 @@ param($Context)
 
 $OldReleasesPath = Join-Path $PSScriptRoot 'Releases.yaml'
 if (Test-Path -Path $OldReleasesPath) {
-  $Global:DumplingsStorage['MinuteTraq'] = $OldReleases = Get-Content -Path $OldReleasesPath -Raw | ConvertFrom-Yaml -Ordered
+  $OldReleases = Get-Content -Path $OldReleasesPath -Raw | ConvertFrom-Yaml -Ordered
 } else {
-  $Global:DumplingsStorage['MinuteTraq'] = $OldReleases = [ordered]@{}
+  $OldReleases = [ordered]@{}
 }
+Publish-DumplingsTaskExport -Key 'MinuteTraq' -Value $OldReleases
 
 # https://github.com/Hollow667/Site-Subdomains/blob/master/Domains/iqm2.com
 $Object1 = Invoke-RestMethod -Uri 'https://alamancecountync.iqm2.com/MinuteTraqService/Data_1_0.asmx' -Method Post -Body @'
@@ -63,3 +64,5 @@ switch -Regex ($HistoryUpdate.StatusFlags -join '|') {
     Send-DumplingsTaskMessage -Context $Context -FollowLog
   }
 }
+
+Publish-DumplingsTaskExport -Key 'MinuteTraq' -Value $OldReleases

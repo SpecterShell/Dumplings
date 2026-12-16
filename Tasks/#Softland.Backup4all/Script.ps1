@@ -2,10 +2,11 @@ param($Context)
 
 $OldReleasesPath = Join-Path $PSScriptRoot 'Releases.yaml'
 if (Test-Path -Path $OldReleasesPath) {
-  $Global:DumplingsStorage['Backup4all'] = $OldReleases = Get-Content -Path $OldReleasesPath -Raw | ConvertFrom-Yaml -Ordered
+  $OldReleases = Get-Content -Path $OldReleasesPath -Raw | ConvertFrom-Yaml -Ordered
 } else {
-  $Global:DumplingsStorage['Backup4all'] = $OldReleases = [ordered]@{}
+  $OldReleases = [ordered]@{}
 }
+Publish-DumplingsTaskExport -Key 'Backup4all' -Value $OldReleases
 
 $Object1 = Invoke-RestMethod -Uri 'https://www.backup4all.com/updatecheck/AAAA-BBBB-CCCC-DDDD-EEEE-FFFF-B4A9-3333'
 
@@ -67,3 +68,5 @@ switch -Regex ($HistoryUpdate.StatusFlags -join '|') {
     Send-DumplingsTaskMessage -Context $Context -FollowLog
   }
 }
+
+Publish-DumplingsTaskExport -Key 'Backup4all' -Value $OldReleases

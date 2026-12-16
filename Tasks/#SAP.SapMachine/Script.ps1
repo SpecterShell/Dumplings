@@ -1,1 +1,2 @@
-$Global:DumplingsStorage.SapMachineBuilds = (Invoke-WebRequest -Uri 'https://sapmachine.io/assets/data/sapmachine-releases-website.json').Content | ConvertFrom-Json -AsHashtable
+$Export_SapMachineBuilds = (Invoke-WebRequest -Uri 'https://sapmachine.io/assets/data/sapmachine-releases-website.json').Content | ConvertFrom-Json -AsHashtable
+Publish-DumplingsTaskExport -Key 'SapMachineBuilds' -Value $Export_SapMachineBuilds

@@ -1,8 +1,10 @@
 param($Context)
 
+$ExportCiscoDownloadPage = Get-DumplingsTaskExport -From '#Cisco' -Key 'CiscoDownloadPage'
+
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  InstallerUrl = $Global:DumplingsStorage.CiscoDownloadPage.Where({ try { $_.href.EndsWith('.msi') -and $_.href.Contains('NBRConverter') } catch {} }, 'First')[0].href
+  InstallerUrl = $ExportCiscoDownloadPage.Where({ try { $_.href.EndsWith('.msi') -and $_.href.Contains('NBRConverter') } catch {} }, 'First')[0].href
 }
 
 $Result = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{

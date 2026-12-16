@@ -1,1 +1,1 @@
-$Global:DumplingsStorage.PohlConDownloadPage = Invoke-WebRequest -Uri 'https://pohlcon.com/de-de/downloads' | ConvertFrom-Html
+Publish-DumplingsTaskExport -Key 'PohlConDownloadPage' -Value ([string](Invoke-WebRequest -Uri 'https://pohlcon.com/de-de/downloads').Content)

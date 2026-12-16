@@ -1,6 +1,8 @@
 param($Context)
 
-$Object1 = $Global:DumplingsStorage.PostgreSQLDownloadPage
+$ExportPostgreSQLDownloadPage = Get-DumplingsTaskExport -From '#PostgreSQL.PostgreSQL' -Key 'PostgreSQLDownloadPage' | ConvertFrom-Html
+
+$Object1 = $ExportPostgreSQLDownloadPage
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{

@@ -1,7 +1,9 @@
 param($Context)
 
-$Object1 = $Global:DumplingsStorage.KIRDownloadPage.SelectSingleNode('//div[@class="drivers__text" and contains(., "SzafirHost") and contains(., "32-bit")]')
-$Object2 = $Global:DumplingsStorage.KIRDownloadPage.SelectSingleNode('//div[@class="drivers__text" and contains(., "SzafirHost") and contains(., "64-bit")]')
+$ExportKIRDownloadPage = Get-DumplingsTaskExport -From '#KIR' -Key 'KIRDownloadPage' | ConvertFrom-Html
+
+$Object1 = $ExportKIRDownloadPage.SelectSingleNode('//div[@class="drivers__text" and contains(., "SzafirHost") and contains(., "32-bit")]')
+$Object2 = $ExportKIRDownloadPage.SelectSingleNode('//div[@class="drivers__text" and contains(., "SzafirHost") and contains(., "64-bit")]')
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{

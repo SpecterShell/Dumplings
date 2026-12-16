@@ -1,8 +1,11 @@
 param($Context)
 
+$ExportxploviewPrefix = Get-DumplingsTaskExport -From '#xploview' -Key 'xploviewPrefix'
+$ExportxploviewDownloadPage = Get-DumplingsTaskExport -From '#xploview' -Key 'xploviewDownloadPage'
+
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  InstallerUrl = Join-Uri $Global:DumplingsStorage.xploviewPrefix $Global:DumplingsStorage.xploviewDownloadPage.Links.Where({ try { $_.href.EndsWith('.exe') -and $_.href -match 'legacy' -and $_.href -match 'xploview' } catch {} }, 'First')[0].href | ConvertTo-HtmlDecodedText
+  InstallerUrl = Join-Uri $ExportxploviewPrefix $ExportxploviewDownloadPage.Links.Where({ try { $_.href.EndsWith('.exe') -and $_.href -match 'legacy' -and $_.href -match 'xploview' } catch {} }, 'First')[0].href | ConvertTo-HtmlDecodedText
 }
 
 # Version

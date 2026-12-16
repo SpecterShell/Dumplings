@@ -1,6 +1,8 @@
 param($Context)
 
-$Object1 = $Global:DumplingsStorage.ElgatoApps.downloadData.'wave-link-3-win'
+$ExportElgatoApps = Get-DumplingsTaskExport -From '#Elgato' -Key 'ElgatoApps'
+
+$Object1 = $ExportElgatoApps.downloadData.'wave-link-3-win'
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{

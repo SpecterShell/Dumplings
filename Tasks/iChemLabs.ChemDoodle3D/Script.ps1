@@ -1,8 +1,11 @@
 param($Context)
 
+$ExportiChemLabsPrefix = Get-DumplingsTaskExport -From '#iChemLabs' -Key 'iChemLabsPrefix'
+$ExportiChemLabsApps = Get-DumplingsTaskExport -From '#iChemLabs' -Key 'iChemLabsApps'
+
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  InstallerUrl = Join-Uri $Global:DumplingsStorage.iChemLabsPrefix $Global:DumplingsStorage.iChemLabsApps.Links.Where({ try { $_.href.EndsWith('.exe') -and $_.href.Contains('ChemDoodle3D-') } catch {} }, 'First')[0].href
+  InstallerUrl = Join-Uri $ExportiChemLabsPrefix $ExportiChemLabsApps.Links.Where({ try { $_.href.EndsWith('.exe') -and $_.href.Contains('ChemDoodle3D-') } catch {} }, 'First')[0].href
 }
 
 # Version

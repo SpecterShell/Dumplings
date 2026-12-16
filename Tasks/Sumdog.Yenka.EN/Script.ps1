@@ -1,8 +1,10 @@
 param($Context)
 
+$ExportYenkaDownloadPage = Get-DumplingsTaskExport -From '#Sumdog.Yenka' -Key 'YenkaDownloadPage'
+
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  InstallerUrl = Get-RedirectedUrl -Uri $Global:DumplingsStorage.YenkaDownloadPage.Links.Where({ try { $_.href -match 'yenka_(\d+(?:_\d+){3})(?!_de|_es)' } catch {} }, 'First')[0].href
+  InstallerUrl = Get-RedirectedUrl -Uri $ExportYenkaDownloadPage.Links.Where({ try { $_.href -match 'yenka_(\d+(?:_\d+){3})(?!_de|_es)' } catch {} }, 'First')[0].href
 }
 
 # Version

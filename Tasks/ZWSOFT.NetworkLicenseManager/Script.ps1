@@ -1,6 +1,8 @@
 param($Context)
 
-$Object1 = $Global:DumplingsStorage.ZWSOFTApps.data.Where({ $_.title -eq '网络服务套件' }, 'First')[0]
+$ExportZWSOFTApps = Get-DumplingsTaskExport -From '#ZWSOFT' -Key 'ZWSOFTApps'
+
+$Object1 = $ExportZWSOFTApps.data.Where({ $_.title -eq '网络服务套件' }, 'First')[0]
 # $Object2 = Invoke-WebRequest -Uri $Object1.download.Where({ $_.name.Contains('32位') }, 'First')[0].url
 $Object3 = Invoke-WebRequest -Uri $Object1.download.Where({ $_.name.Contains('64位') }, 'First')[0].url
 

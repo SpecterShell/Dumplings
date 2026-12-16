@@ -1,4 +1,4 @@
-$Global:DumplingsStorage.ApacheGroovyFolders = Invoke-RestMethod -Uri 'https://groovy.jfrog.io/ui/api/v1/ui/v2/treebrowser' -Method Post -Headers @{ 'X-Requested-With' = 'XMLHttpRequest' } -ContentType 'application/json' -Body @(
+$Export_ApacheGroovyFolders = Invoke-RestMethod -Uri 'https://groovy.jfrog.io/ui/api/v1/ui/v2/treebrowser' -Method Post -Headers @{ 'X-Requested-With' = 'XMLHttpRequest' } -ContentType 'application/json' -Body @(
   @{
     type        = 'paginatedJunction'
     repoType    = 'local'
@@ -7,3 +7,4 @@ $Global:DumplingsStorage.ApacheGroovyFolders = Invoke-RestMethod -Uri 'https://g
     repoPkgType = 'Generic'
   } | ConvertTo-Json -Compress
 )
+Publish-DumplingsTaskExport -Key 'ApacheGroovyFolders' -Value $Export_ApacheGroovyFolders

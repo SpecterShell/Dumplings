@@ -1,6 +1,7 @@
 param($Context)
 
-$Object1 = $Global:DumplingsStorage.DellPrecedenceCatalog | Select-Xml -XPath '/dm:Precedence/dm:Demoted/dm:SoftwareComponent[./dm:SupportedDevices/dm:Device/@componentID="23400"]' -Namespace @{ dm = $Global:DumplingsStorage.DellPrecedenceCatalog.Precedence.xmlns } | Select-Object -ExpandProperty 'Node' -Last 1
+$DellPrecedenceCatalog = Get-DumplingsTaskExport -From '#Dell' -Key 'DellPrecedenceCatalog'
+$Object1 = $DellPrecedenceCatalog['23400']
 
 # Version
 $Context.CurrentState.Version = $Object1.vendorVersion

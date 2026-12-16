@@ -1,13 +1,15 @@
 param($Context)
 
+$ExportADInstrumentsApps = Get-DumplingsTaskExport -From '#ADInstruments' -Key 'ADInstrumentsApps'
+
 $Prefix = 'https://cdn.adinstruments.com/'
 
 # en
-$Object1 = $Global:DumplingsStorage.ADInstrumentsApps.Where({ $_.ID -eq 'LabChart' -and $_.LanguageID -eq '5129' }, 'First')[0]
+$Object1 = $ExportADInstrumentsApps.Where({ $_.ID -eq 'LabChart' -and $_.LanguageID -eq '5129' }, 'First')[0]
 # ja
-# $Object2 = $Global:DumplingsStorage.ADInstrumentsApps.Where({ $_.ID -eq 'LabChart' -and $_.LanguageID -eq '1041' }, 'First')[0]
+# $Object2 = $ExportADInstrumentsApps.Where({ $_.ID -eq 'LabChart' -and $_.LanguageID -eq '1041' }, 'First')[0]
 # zh-Hans
-# $Object3 = $Global:DumplingsStorage.ADInstrumentsApps.Where({ $_.ID -eq 'LabChart' -and $_.LanguageID -eq '2052' }, 'First')[0]
+# $Object3 = $ExportADInstrumentsApps.Where({ $_.ID -eq 'LabChart' -and $_.LanguageID -eq '2052' }, 'First')[0]
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{

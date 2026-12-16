@@ -1,6 +1,17 @@
 param($Context)
 
-$Object1 = Invoke-WebRequest -Uri 'https://downloads.nomachine.com/download/?id=38&platform=windows' -WebSession $Global:DumplingsStorage.NoMachineWebSession
+$NoMachineWebSession = [Microsoft.PowerShell.Commands.WebRequestSession]::new()
+$NoMachineCookies = Get-DumplingsTaskExport -From '#NoMachine.NoMachine' -Key 'NoMachineSessionCookies'
+foreach ($CookieData in $NoMachineCookies) {
+  if ($null -eq $CookieData) { continue }
+  $Cookie = [System.Net.Cookie]::new([string]$CookieData.Name, [string]$CookieData.Value, [string]$CookieData.Path, [string]$CookieData.Domain)
+  $Cookie.Secure = [bool]$CookieData.Secure
+  $Cookie.HttpOnly = [bool]$CookieData.HttpOnly
+  if ($null -ne $CookieData.Expires) { $Cookie.Expires = [datetime]$CookieData.Expires }
+  $NoMachineWebSession.Cookies.Add($Cookie)
+}
+
+$Object1 = Invoke-WebRequest -Uri 'https://downloads.nomachine.com/download/?id=38&platform=windows' -WebSession $NoMachineWebSession
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
@@ -30,7 +41,7 @@ $Context.CurrentState.RealVersion = $Context.CurrentState.Version.Split('_')[0]
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
-    $Object2 = Invoke-WebRequest -Uri 'https://kb.nomachine.com/software-updates' -WebSession $Global:DumplingsStorage.NoMachineWebSession
+    $Object2 = Invoke-WebRequest -Uri 'https://kb.nomachine.com/software-updates' -WebSession $NoMachineWebSession
     $ReleaseNotesLink = $Object2.Links.Where({ try { $_.outerHTML.Contains($TaskUpdate.CandidateState.RealVersion) } catch {} }, 'First')
     if ($ReleaseNotesLink) {
       # ReleaseNotesUrl
@@ -40,7 +51,7 @@ if ($TaskUpdate.NeedsMetadata) {
         Value  = $ReleaseNotesUrl = $ReleaseNotesLink[0].href
       }
 
-      $Object3 = Invoke-WebRequest -Uri $ReleaseNotesUrl -WebSession $Global:DumplingsStorage.NoMachineWebSession | ConvertFrom-Html
+      $Object3 = Invoke-WebRequest -Uri $ReleaseNotesUrl -WebSession $NoMachineWebSession | ConvertFrom-Html
       $ReleaseNotesNode = $Object3.SelectSingleNode('//*[@id="kb-content"]')
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesNode.ChildNodes[0]; $Node -and -not $Node.InnerText.Contains('Supported Platforms'); $Node = $Node.NextSibling) {
         if ($Node.InnerText -match '([a-zA-Z]+\W+\d{1,2}[a-zA-Z]+\W+20\d{2})') {

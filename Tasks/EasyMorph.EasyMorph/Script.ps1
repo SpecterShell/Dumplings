@@ -1,5 +1,7 @@
 param($Context)
 
+$ExportEasyMorph = Get-DumplingsTaskExport -From '#EasyMorph.EasyMorph' -Key 'EasyMorph'
+
 $Prefix = 'https://easymorph.com/download/all-downloads'
 $Object1 = Invoke-WebRequest -Uri $Prefix
 $Link = $Object1.Links.Where({ try { $_.href.EndsWith('.zip') -and $_.href.Contains('EasyMorph.') -and $_.href -match 'Setup' } catch {} }, 'First')[0]
@@ -23,15 +25,15 @@ if ($TaskUpdate.NeedsMetadata) {
   Remove-Item -Path $InstallerFileExtracted -Recurse -Force -ErrorAction 'Continue' -ProgressAction 'SilentlyContinue'
 
   try {
-    if ($Global:DumplingsStorage.Contains('EasyMorph') -and $Global:DumplingsStorage['EasyMorph'].Contains($TaskUpdate.CandidateState.Version)) {
+    if (($null -ne $ExportEasyMorph) -and $ExportEasyMorph.Contains($TaskUpdate.CandidateState.Version)) {
       # ReleaseTime
-      $TaskUpdate.CandidateState.ReleaseTime = $Global:DumplingsStorage['EasyMorph'][$TaskUpdate.CandidateState.Version].ReleaseTime | Get-Date -Format 'yyyy-MM-dd'
+      $TaskUpdate.CandidateState.ReleaseTime = $ExportEasyMorph[$TaskUpdate.CandidateState.Version].ReleaseTime | Get-Date -Format 'yyyy-MM-dd'
 
       # ReleaseNotes (en-US)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage['EasyMorph'][$TaskUpdate.CandidateState.Version].ReleaseNotes
+        Value  = $ExportEasyMorph[$TaskUpdate.CandidateState.Version].ReleaseNotes
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"

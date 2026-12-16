@@ -1,5 +1,8 @@
 param($Context)
 
+$ExportiFlyRecSI1 = Get-DumplingsTaskExport -From '#iFlytek.iFlyRecSI#1' -Key 'iFlyRecSI1'
+$ExportiFlyRecSI2 = Get-DumplingsTaskExport -From '#iFlytek.iFlyRecSI#2' -Key 'iFlyRecSI2'
+
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
   InstallerUrl = $InstallerUrl = Get-RedirectedUrl -Uri 'https://tongchuan.iflyrec.com/download/tjhz/windows/TJTC001'
@@ -12,19 +15,19 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 switch -Regex ($TaskUpdate.StatusFlags -join '|') {
   'New|Changed|Updated' {
     try {
-      if ($Global:DumplingsStorage.Contains('iFlyRecSI1') -and $Global:DumplingsStorage.iFlyRecSI1.Contains($Context.CurrentState.Version)) {
+      if (($null -ne $ExportiFlyRecSI1) -and $ExportiFlyRecSI1.Contains($Context.CurrentState.Version)) {
         # ReleaseTime
-        $Context.CurrentState.ReleaseTime = $Global:DumplingsStorage.iFlyRecSI1[$Context.CurrentState.Version].ReleaseTime | Get-Date -AsUTC
+        $Context.CurrentState.ReleaseTime = $ExportiFlyRecSI1[$Context.CurrentState.Version].ReleaseTime | Get-Date -AsUTC
       } else {
         Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime for version $($Context.CurrentState.Version)"
       }
 
-      if ($Global:DumplingsStorage.Contains('iFlyRecSI2') -and $Global:DumplingsStorage.iFlyRecSI2.Contains($Context.CurrentState.Version)) {
+      if (($null -ne $ExportiFlyRecSI2) -and $ExportiFlyRecSI2.Contains($Context.CurrentState.Version)) {
         # ReleaseNotes (zh-CN)
         $Context.CurrentState.Locale += [ordered]@{
           Locale = 'zh-CN'
           Key    = 'ReleaseNotes'
-          Value  = $Global:DumplingsStorage.iFlyRecSI2[$Context.CurrentState.Version].ReleaseNotesCN
+          Value  = $ExportiFlyRecSI2[$Context.CurrentState.Version].ReleaseNotesCN
         }
       } else {
         Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($Context.CurrentState.Version)"

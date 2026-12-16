@@ -1,6 +1,8 @@
 param($Context)
 
-$Object1 = $Global:DumplingsStorage.DelineaDownloadPage.SelectSingleNode('//tr[contains(./td[2], "Directory Services Agent (x64)")]')
+$ExportDelineaDownloadPage = Get-DumplingsTaskExport -From '#Delinea' -Key 'DelineaDownloadPage' | ConvertFrom-Html
+
+$Object1 = $ExportDelineaDownloadPage.SelectSingleNode('//tr[contains(./td[2], "Directory Services Agent (x64)")]')
 
 # Version
 $Context.CurrentState.Version = [regex]::Match($Object1.SelectSingleNode('./td[1]').InnerText, '(\d+(?:\.\d+)+)').Groups[1].Value

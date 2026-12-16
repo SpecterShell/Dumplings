@@ -1,6 +1,8 @@
 param($Context)
 
-$Context.CurrentState = $Global:DumplingsStorage.WondershareUpgradeInfo['8050']
+$ExportWondershareUpgradeInfo = Get-DumplingsTaskExport -From '#Wondershare' -Key 'WondershareUpgradeInfo'
+
+$Context.CurrentState = $ExportWondershareUpgradeInfo['8050']
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {

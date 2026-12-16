@@ -1,6 +1,6 @@
 param($Context)
 
-$Global:DumplingsStorage.WondershareUpgradeInfo = [ordered]@{}
+$Export_WondershareUpgradeInfo = [ordered]@{}
 
 @('x64', 'x86').ForEach(
   {
@@ -12,7 +12,7 @@ $Global:DumplingsStorage.WondershareUpgradeInfo = [ordered]@{}
   }
 ).data.ForEach(
   {
-    $Global:DumplingsStorage.WondershareUpgradeInfo[$_.pid.ToString()] = [ordered]@{
+    $Export_WondershareUpgradeInfo[$_.pid.ToString()] = [ordered]@{
       # Version
       Version   = $_.version
       # Installer
@@ -32,3 +32,5 @@ $Global:DumplingsStorage.WondershareUpgradeInfo = [ordered]@{}
     }
   }
 )
+
+Publish-DumplingsTaskExport -Key 'WondershareUpgradeInfo' -Value $Export_WondershareUpgradeInfo

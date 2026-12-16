@@ -1,5 +1,7 @@
 param($Context)
 
+$ExportTeraBox = Get-DumplingsTaskExport -From '#Baidu.TeraBox' -Key 'TeraBox'
+
 $Object1 = Invoke-RestMethod -Uri 'https://www.terabox.com/api/getsyscfg?clienttype=0&language_type=&cfg_category_keys=[]&version=0'
 
 # Installer
@@ -19,12 +21,12 @@ if ($TaskUpdate.NeedsMetadata) {
     # ReleaseTime
     $TaskUpdate.CandidateState.ReleaseTime = $Object1.fe_web_guide_setting.cfg_list[0].update_time | Get-Date -Format 'yyyy-MM-dd'
 
-    if ($Global:DumplingsStorage.Contains('TeraBox') -and $Global:DumplingsStorage.TeraBox.Contains($TaskUpdate.CandidateState.Version)) {
+    if (($null -ne $ExportTeraBox) -and $ExportTeraBox.Contains($TaskUpdate.CandidateState.Version)) {
       # ReleaseNotes (en-US)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.TeraBox[$TaskUpdate.CandidateState.Version].ReleaseNotes
+        Value  = $ExportTeraBox[$TaskUpdate.CandidateState.Version].ReleaseNotes
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"

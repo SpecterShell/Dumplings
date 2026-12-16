@@ -1,19 +1,22 @@
 param($Context)
 
-$Object1 = Invoke-WebRequest -Uri $Global:DumplingsStorage.AGTEKAppInstallerSource.components.reveal.appinstaller | Read-ResponseContent | ConvertFrom-Xml
+$ExportAGTEKAppInstallerSource = Get-DumplingsTaskExport -From '#AGTEK' -Key 'AGTEKAppInstallerSource'
+$ExportAGTEKDownloadPage = Get-DumplingsTaskExport -From '#AGTEK' -Key 'AGTEKDownloadPage' | ConvertFrom-Html
+
+$Object1 = Invoke-WebRequest -Uri $ExportAGTEKAppInstallerSource.components.reveal.appinstaller | Read-ResponseContent | ConvertFrom-Xml
 
 # Version
 $Context.CurrentState.Version = $Object1.AppInstaller.MainPackage.Version
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  InstallerUrl = $Global:DumplingsStorage.AGTEKAppInstallerSource.components.reveal.msix
+  InstallerUrl = $ExportAGTEKAppInstallerSource.components.reveal.msix
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
-    $Object2 = $Global:DumplingsStorage.AGTEKDownloadPage.SelectSingleNode('//tr[contains(./td[@class="td-filename"], "Reveal_")]')
+    $Object2 = $ExportAGTEKDownloadPage.SelectSingleNode('//tr[contains(./td[@class="td-filename"], "Reveal_")]')
 
     # ReleaseTime
     $TaskUpdate.CandidateState.ReleaseTime = [datetime]::ParseExact(

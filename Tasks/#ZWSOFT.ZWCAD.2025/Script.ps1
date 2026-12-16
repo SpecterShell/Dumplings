@@ -2,10 +2,11 @@ param($Context)
 
 $OldReleasesPath = Join-Path $PSScriptRoot 'Releases.yaml'
 if (Test-Path -Path $OldReleasesPath) {
-  $Global:DumplingsStorage['ZWCAD2025'] = $OldReleases = Get-Content -Path $OldReleasesPath -Raw | ConvertFrom-Yaml -Ordered
+  $OldReleases = Get-Content -Path $OldReleasesPath -Raw | ConvertFrom-Yaml -Ordered
 } else {
-  $Global:DumplingsStorage['ZWCAD2025'] = $OldReleases = [ordered]@{}
+  $OldReleases = [ordered]@{}
 }
+Publish-DumplingsTaskExport -Key 'ZWCAD2025' -Value $OldReleases
 
 $Object1 = Invoke-WebRequest -Uri 'https://upgrade-online.zwsoft.cn/zwcad/cad/2025/ZwServerUpdateConfig.xml' | Read-ResponseContent | ConvertFrom-Xml
 
@@ -62,3 +63,5 @@ switch -Regex ($HistoryUpdate.StatusFlags -join '|') {
     Send-DumplingsTaskMessage -Context $Context -FollowLog
   }
 }
+
+Publish-DumplingsTaskExport -Key 'ZWCAD2025' -Value $OldReleases

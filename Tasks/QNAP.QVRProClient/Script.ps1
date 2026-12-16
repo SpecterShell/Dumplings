@@ -1,10 +1,12 @@
 param($Context)
 
+$ExportQNAPApps = Get-DumplingsTaskExport -From '#QNAP' -Key 'QNAPApps'
+
 # x86
-# $Object1 = $Global:DumplingsStorage.QNAPApps.docRoot.utility.application.Where({ $_.applicationName -eq 'com.qnap.qvrproclient' }, 'First')[0].platform.Where({ $_.platformName -eq 'WindowsX86' }, 'First')[0].software
+# $Object1 = $ExportQNAPApps.docRoot.utility.application.Where({ $_.applicationName -eq 'com.qnap.qvrproclient' }, 'First')[0].platform.Where({ $_.platformName -eq 'WindowsX86' }, 'First')[0].software
 # $VersionX86 = "$($Object1.version).$($Object1.buildNumber)"
 # x64
-$Object2 = $Global:DumplingsStorage.QNAPApps.docRoot.utility.application.Where({ $_.applicationName -eq 'com.qnap.qvrproclient' }, 'First')[0].platform.Where({ $_.platformName -eq 'WindowsX64' }, 'First')[0].software
+$Object2 = $ExportQNAPApps.docRoot.utility.application.Where({ $_.applicationName -eq 'com.qnap.qvrproclient' }, 'First')[0].platform.Where({ $_.platformName -eq 'WindowsX64' }, 'First')[0].software
 $VersionX64 = "$($Object2.version).$($Object2.buildNumber)"
 
 # if ($VersionX86 -ne $VersionX64) {

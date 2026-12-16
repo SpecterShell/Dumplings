@@ -1,6 +1,8 @@
 param($Context)
 
-$Object1 = $Global:DumplingsStorage.WSLDistributions.distributions.Where({ $_.StoreAppId -eq '9MVFWTCT78ZN' }, 'First')[0]
+$ExportWSLDistributions = Get-DumplingsTaskExport -From '#WSL' -Key 'WSLDistributions'
+
+$Object1 = $ExportWSLDistributions.distributions.Where({ $_.StoreAppId -eq '9MVFWTCT78ZN' }, 'First')[0]
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{

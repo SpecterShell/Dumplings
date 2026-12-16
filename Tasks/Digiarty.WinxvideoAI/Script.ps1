@@ -1,5 +1,7 @@
 param($Context)
 
+$ExportDigiartyWinxvideoAI = Get-DumplingsTaskExport -From '#Digiarty.WinxvideoAI' -Key 'DigiartyWinxvideoAI'
+
 $Context.CurrentState.Installer += [ordered]@{
   InstallerUrl = 'https://www.winxdvd.com/download/winxvideo-ai.exe'
 }
@@ -10,27 +12,27 @@ $Result = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.Curre
 }
 if ($Result.NeedsMetadata) {
   try {
-    if ($Global:DumplingsStorage.Contains('DigiartyWinxvideoAI') -and $Global:DumplingsStorage.DigiartyWinxvideoAI.Contains($Result.CandidateState.Version)) {
+    if (($null -ne $ExportDigiartyWinxvideoAI) -and $ExportDigiartyWinxvideoAI.Contains($Result.CandidateState.Version)) {
       # ReleaseTime
-      $Result.CandidateState.ReleaseTime = $Global:DumplingsStorage.DigiartyWinxvideoAI[$Result.CandidateState.Version].ReleaseTime
+      $Result.CandidateState.ReleaseTime = $ExportDigiartyWinxvideoAI[$Result.CandidateState.Version].ReleaseTime
 
-      if (-not [string]::IsNullOrWhiteSpace($Global:DumplingsStorage.DigiartyWinxvideoAI[$Result.CandidateState.Version].ReleaseNotesEn)) {
+      if (-not [string]::IsNullOrWhiteSpace($ExportDigiartyWinxvideoAI[$Result.CandidateState.Version].ReleaseNotesEn)) {
         # ReleaseNotes (en-US)
         $Result.CandidateState.Locale += [ordered]@{
           Locale = 'en-US'
           Key    = 'ReleaseNotes'
-          Value  = $Global:DumplingsStorage.DigiartyWinxvideoAI[$Result.CandidateState.Version].ReleaseNotesEn
+          Value  = $ExportDigiartyWinxvideoAI[$Result.CandidateState.Version].ReleaseNotesEn
         }
       } else {
         Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Result.CandidateState.Version)"
       }
 
-      if (-not [string]::IsNullOrWhiteSpace($Global:DumplingsStorage.DigiartyWinxvideoAI[$Result.CandidateState.Version].ReleaseNotesZh)) {
+      if (-not [string]::IsNullOrWhiteSpace($ExportDigiartyWinxvideoAI[$Result.CandidateState.Version].ReleaseNotesZh)) {
         # ReleaseNotes (zh-CN)
         $Result.CandidateState.Locale += [ordered]@{
           Locale = 'zh-CN'
           Key    = 'ReleaseNotes'
-          Value  = $Global:DumplingsStorage.DigiartyWinxvideoAI[$Result.CandidateState.Version].ReleaseNotesZh
+          Value  = $ExportDigiartyWinxvideoAI[$Result.CandidateState.Version].ReleaseNotesZh
         }
       } else {
         Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($Result.CandidateState.Version)"

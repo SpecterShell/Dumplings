@@ -1,5 +1,7 @@
 param($Context)
 
+$ExportFBackup = Get-DumplingsTaskExport -From '#Softland.FBackup' -Key 'FBackup'
+
 function Read-Installer {
   $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Context.CurrentState.Installer[0].InstallerUrl
   # Version
@@ -10,15 +12,15 @@ function Read-Installer {
 
 function Get-ReleaseNotes {
   try {
-    if ($Global:DumplingsStorage.Contains('FBackup') -and $Global:DumplingsStorage.FBackup.Contains($Context.CurrentState.Version)) {
+    if (($null -ne $ExportFBackup) -and $ExportFBackup.Contains($Context.CurrentState.Version)) {
       # ReleaseTime
-      $Context.CurrentState.ReleaseTime = $Global:DumplingsStorage.FBackup[$Context.CurrentState.Version].ReleaseTime | Get-Date -AsUTC
+      $Context.CurrentState.ReleaseTime = $ExportFBackup[$Context.CurrentState.Version].ReleaseTime | Get-Date -AsUTC
 
       # ReleaseNotes (en-US)
       $Context.CurrentState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.FBackup[$Context.CurrentState.Version].ReleaseNotes
+        Value  = $ExportFBackup[$Context.CurrentState.Version].ReleaseNotes
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"

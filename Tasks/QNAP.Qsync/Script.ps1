@@ -1,6 +1,8 @@
 param($Context)
 
-$Object1 = $Global:DumplingsStorage.QNAPApps.docRoot.utility.application.Where({ $_.applicationName -eq 'com.qnap.qsync' }, 'First')[0].platform.Where({ $_.platformName -eq 'Windows' }, 'First')[0].software
+$ExportQNAPApps = Get-DumplingsTaskExport -From '#QNAP' -Key 'QNAPApps'
+
+$Object1 = $ExportQNAPApps.docRoot.utility.application.Where({ $_.applicationName -eq 'com.qnap.qsync' }, 'First')[0].platform.Where({ $_.platformName -eq 'Windows' }, 'First')[0].software
 
 # Version
 $Context.CurrentState.Version = "$($Object1.version).$($Object1.buildNumber -match '^(\d+)' ? $Matches[1] : (throw 'Cannot parse build number'))"

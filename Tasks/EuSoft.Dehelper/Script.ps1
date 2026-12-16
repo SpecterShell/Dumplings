@@ -1,5 +1,7 @@
 param($Context)
 
+$ExportDehelper = Get-DumplingsTaskExport -From '#EuSoft.Dehelper' -Key 'Dehelper'
+
 function Read-Installer {
   $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri "$($Context.CurrentState.Installer[0].InstallerUrl)?t=$(Get-Date -Format 'yyyyMMdd')"
   # Version
@@ -11,15 +13,15 @@ function Read-Installer {
 function Get-ReleaseNotes {
   try {
     $ShortVersion = $Context.CurrentState.Version.Split('.')[0..2] -join '.'
-    if ($Global:DumplingsStorage.Contains('Dehelper') -and $Global:DumplingsStorage.Dehelper.Contains($ShortVersion)) {
+    if (($null -ne $ExportDehelper) -and $ExportDehelper.Contains($ShortVersion)) {
       # ReleaseTime
-      $Context.CurrentState.ReleaseTime = $Global:DumplingsStorage.Dehelper.$ShortVersion.ReleaseTime
+      $Context.CurrentState.ReleaseTime = $ExportDehelper.$ShortVersion.ReleaseTime
 
       # ReleaseNotes (zh-CN)
       $Context.CurrentState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.Dehelper.$ShortVersion.ReleaseNotesCN
+        Value  = $ExportDehelper.$ShortVersion.ReleaseNotesCN
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (zh-CN) for version $($Context.CurrentState.Version)"

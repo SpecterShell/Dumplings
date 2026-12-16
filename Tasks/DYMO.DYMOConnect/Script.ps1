@@ -1,6 +1,8 @@
 param($Context)
 
-$Objects = $Global:DumplingsStorage.DYMOApps.records.Where({ $_.software -eq 'DYMO Connect for Desktop' })
+$ExportDYMOApps = Get-DumplingsTaskExport -From '#DYMO' -Key 'DYMOApps'
+
+$Objects = $ExportDYMOApps.records.Where({ $_.software -eq 'DYMO Connect for Desktop' })
 $LatestVersion = $Objects | Sort-Object -Property { [ChunkVersion]$_.version } -Bottom 1 | Select-Object -ExpandProperty 'version'
 
 # Installer

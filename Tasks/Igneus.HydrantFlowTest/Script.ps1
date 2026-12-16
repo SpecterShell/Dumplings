@@ -1,8 +1,11 @@
 param($Context)
 
+$ExportIgneusPrefix = Get-DumplingsTaskExport -From '#Igneus' -Key 'IgneusPrefix'
+$ExportIgneusDownloadPage = Get-DumplingsTaskExport -From '#Igneus' -Key 'IgneusDownloadPage'
+
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  InstallerUrl = Join-Uri $Global:DumplingsStorage.IgneusPrefix $Global:DumplingsStorage.IgneusDownloadPage.Links.Where({ $_.href.EndsWith('.exe') -and $_.href -match 'Flow.Test' }, 'First')[0].href
+  InstallerUrl = Join-Uri $ExportIgneusPrefix $ExportIgneusDownloadPage.Links.Where({ $_.href.EndsWith('.exe') -and $_.href -match 'Flow.Test' }, 'First')[0].href
 }
 
 $DirectETagUpdate = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{

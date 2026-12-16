@@ -1,9 +1,12 @@
 param($Context)
 
+$ExportWeMeetOutlookPlugin1 = Get-DumplingsTaskExport -From '#Tencent.WeMeetOutlookPlugin#1' -Key 'WeMeetOutlookPlugin1'
+$ExportWeMeetOutlookPlugin2 = Get-DumplingsTaskExport -From '#Tencent.WeMeetOutlookPlugin#2' -Key 'WeMeetOutlookPlugin2'
+
 # Download
-$Version1 = @($Global:DumplingsStorage['WeMeetOutlookPlugin1'].Keys)[-1] ?? '0'
+$Version1 = @($ExportWeMeetOutlookPlugin1.Keys)[-1] ?? '0'
 # Upgrade
-$Version2 = @($Global:DumplingsStorage['WeMeetOutlookPlugin2'].Keys)[-1] ?? '0'
+$Version2 = @($ExportWeMeetOutlookPlugin2.Keys)[-1] ?? '0'
 
 if ([ChunkVersion]$Version1 -ge [ChunkVersion]$Version2) {
   # Version
@@ -11,7 +14,7 @@ if ([ChunkVersion]$Version1 -ge [ChunkVersion]$Version2) {
 
   # Installer
   $Context.CurrentState.Installer += [ordered]@{
-    InstallerUrl = $Global:DumplingsStorage['WeMeetOutlookPlugin1'].$Version1.InstallerUrl
+    InstallerUrl = $ExportWeMeetOutlookPlugin1.$Version1.InstallerUrl
   }
 } else {
   # Version
@@ -19,26 +22,26 @@ if ([ChunkVersion]$Version1 -ge [ChunkVersion]$Version2) {
 
   # Installer
   $Context.CurrentState.Installer += [ordered]@{
-    InstallerUrl = $Global:DumplingsStorage['WeMeetOutlookPlugin2'].$Version2.InstallerUrl
+    InstallerUrl = $ExportWeMeetOutlookPlugin2.$Version2.InstallerUrl
   }
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
-    if ($Global:DumplingsStorage['WeMeetOutlookPlugin1'].Contains($Version)) {
+    if ($ExportWeMeetOutlookPlugin1.Contains($Version)) {
       # ReleaseTime
-      $TaskUpdate.CandidateState.ReleaseTime = $Global:DumplingsStorage['WeMeetOutlookPlugin1'].$Version.ReleaseTime
+      $TaskUpdate.CandidateState.ReleaseTime = $ExportWeMeetOutlookPlugin1.$Version.ReleaseTime
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime for version $($TaskUpdate.CandidateState.Version)"
     }
 
-    if ($Global:DumplingsStorage['WeMeetOutlookPlugin2'].Contains($Version)) {
+    if ($ExportWeMeetOutlookPlugin2.Contains($Version)) {
       # ReleaseNotes (zh-CN)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage['WeMeetOutlookPlugin2'].$Version.ReleaseNotesCN
+        Value  = $ExportWeMeetOutlookPlugin2.$Version.ReleaseNotesCN
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"

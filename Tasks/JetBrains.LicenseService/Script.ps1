@@ -1,6 +1,8 @@
 param($Context)
 
-$Object1 = $Global:DumplingsStorage.JetBrainsApps.FLS.release
+$ExportJetBrainsApps = Get-DumplingsTaskExport -From '#JetBrains' -Key 'JetBrainsApps'
+
+$Object1 = $ExportJetBrainsApps.FLS.release
 
 # Version
 $Context.CurrentState.Version = $Object1.version

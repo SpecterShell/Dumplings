@@ -1,1 +1,2 @@
-$Global:DumplingsStorage.PlenomDownloadPage = curl -fsSLA $DumplingsInternetExplorerUserAgent 'https://www.plenom.com/downloads/download-software/' | Join-String -Separator "`n" | ConvertFrom-Html
+$PlenomDownloadPageHtml = curl -fsSLA $DumplingsInternetExplorerUserAgent 'https://www.plenom.com/downloads/download-software/' | Join-String -Separator "`n"
+Publish-DumplingsTaskExport -Key 'PlenomDownloadPage' -Value ([string]$PlenomDownloadPageHtml)

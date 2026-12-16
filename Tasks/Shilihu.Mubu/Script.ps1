@@ -1,5 +1,7 @@
 param($Context)
 
+$ExportMubu = Get-DumplingsTaskExport -From '#Shilihu.Mubu' -Key 'Mubu'
+
 $Object1 = Invoke-RestMethod -Uri 'https://api2.mubu.com/v3/api/desktop_client/latest_version'
 
 # Version
@@ -18,12 +20,12 @@ $Context.CurrentState.Installer += [ordered]@{
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
-    if ($Global:DumplingsStorage.Contains('Mubu') -and $Global:DumplingsStorage.Mubu.Contains($TaskUpdate.CandidateState.Version)) {
+    if (($null -ne $ExportMubu) -and $ExportMubu.Contains($TaskUpdate.CandidateState.Version)) {
       # ReleaseNotes (zh-CN)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.Mubu[$TaskUpdate.CandidateState.Version].ReleaseNotesCN
+        Value  = $ExportMubu[$TaskUpdate.CandidateState.Version].ReleaseNotesCN
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"

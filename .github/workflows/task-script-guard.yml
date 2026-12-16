@@ -1,0 +1,69 @@
+name: Task Script Guard
+on:
+  push:
+    paths:
+    - 'Tasks/*/Script.ps1'
+  pull_request:
+    paths:
+    - 'Tasks/*/Script.ps1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  task-script-guard:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        persist-credentials: false
+    - name: Verify primary task scripts ban DumplingsStorage and parse cleanly
+      run: |
+        $ErrorActionPreference = 'Stop'
+        $PSNativeCommandUseErrorActionPreference = $true
+
+        $Tracked = @(& git -c core.quotepath=false ls-files -- 'Tasks/*/Script.ps1')
+        if ($LASTEXITCODE -ne 0 -or $Tracked.Count -eq 0) {
+          throw 'Failed to enumerate tracked primary Tasks/*/Script.ps1 files.'
+        }
+
+        $StorageViolations = [Collections.Generic.List[string]]::new()
+        $ParseErrors = [Collections.Generic.List[string]]::new()
+        $MissingFiles = [Collections.Generic.List[string]]::new()
+        $Checked = 0
+        foreach ($Rel in $Tracked) {
+          if (-not (Test-Path -LiteralPath $Rel)) {
+            $MissingFiles.Add($Rel)
+            continue
+          }
+          $Checked++
+          $Text = [IO.File]::ReadAllText((Resolve-Path -LiteralPath $Rel).Path)
+          if ($Text -match '\bDumplingsStorage\b') {
+            $StorageViolations.Add($Rel)
+          }
+          $Tokens = $null
+          $Errors = $null
+          $null = [Management.Automation.Language.Parser]::ParseInput($Text, $Rel, [ref]$Tokens, [ref]$Errors)
+          if ($Errors.Count -gt 0) {
+            $ParseErrors.Add("${Rel}:$($Errors[0].Extent.StartLineNumber): $($Errors[0].Message)")
+          }
+        }
+
+        Write-Host "Checked $Checked of $($Tracked.Count) tracked primary Tasks/*/Script.ps1 files."
+        if ($MissingFiles.Count -gt 0) {
+          throw "Tracked primary task scripts could not be resolved: $($MissingFiles -join ', ')"
+        }
+        if ($StorageViolations.Count -gt 0) {
+          throw "DumplingsStorage is banned in active primary task scripts: $($StorageViolations -join ', ')"
+        }
+        if ($ParseErrors.Count -gt 0) {
+          throw "Parse errors in primary task scripts:`n$($ParseErrors -join "`n")"
+        }

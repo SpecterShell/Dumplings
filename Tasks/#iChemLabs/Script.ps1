@@ -1,2 +1,16 @@
-$Global:DumplingsStorage.iChemLabsPrefix = 'https://www.ichemlabs.com/download'
-$Global:DumplingsStorage.iChemLabsApps = Invoke-WebRequest -Uri $Global:DumplingsStorage.iChemLabsPrefix
+$Prefix = 'https://www.ichemlabs.com/download'
+$Response = Invoke-WebRequest -Uri $Prefix
+Publish-DumplingsTaskExport -Data ([ordered]@{
+  iChemLabsPrefix = $Prefix
+  iChemLabsApps = [ordered]@{
+    Links = @(
+      foreach ($Link in @($Response.Links)) {
+        [ordered]@{
+          href      = [string]$Link.href
+          innerText = [string]$Link.innerText
+          outerHTML = [string]$Link.outerHTML
+        }
+      }
+    )
+  }
+})

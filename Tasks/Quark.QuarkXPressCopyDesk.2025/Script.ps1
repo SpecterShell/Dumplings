@@ -1,6 +1,8 @@
 param($Context)
 
-$Match = [regex]::Match($Global:DumplingsStorage.QuarkDownloadPage.Content, '(?s)<h5>QuarkXPress CopyDesk 2025\s*</h5>.*?utm_content=qcd2025v(?<Version>[\d.]+).*?file_url=\s*(?<InstallerUrl>https://files\.quark\.com/Protected/qxp/[^"&\s]+_Win\.zip).*?alt="windows"')
+$ExportQuarkDownloadPage = Get-DumplingsTaskExport -From '#Quark' -Key 'QuarkDownloadPage'
+
+$Match = [regex]::Match($ExportQuarkDownloadPage.Content, '(?s)<h5>QuarkXPress CopyDesk 2025\s*</h5>.*?utm_content=qcd2025v(?<Version>[\d.]+).*?file_url=\s*(?<InstallerUrl>https://files\.quark\.com/Protected/qxp/[^"&\s]+_Win\.zip).*?alt="windows"')
 if (-not $Match.Success) { throw 'QuarkXPress CopyDesk 2025 Windows installer link was not found.' }
 
 # Version

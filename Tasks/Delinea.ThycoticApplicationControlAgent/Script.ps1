@@ -1,10 +1,12 @@
 param($Context)
 
+$ExportDelineaDownloadPage = Get-DumplingsTaskExport -From '#Delinea' -Key 'DelineaDownloadPage' | ConvertFrom-Html
+
 # x64
-$Object1 = $Global:DumplingsStorage.DelineaDownloadPage.SelectSingleNode('//tr[contains(./td[2], "Application Control Agent (x64)")]')
+$Object1 = $ExportDelineaDownloadPage.SelectSingleNode('//tr[contains(./td[2], "Application Control Agent (x64)")]')
 $VersionX64 = [regex]::Match($Object1.SelectSingleNode('./td[1]').InnerText, '(\d+(?:\.\d+)+)').Groups[1].Value
 # arm64
-$Object2 = $Global:DumplingsStorage.DelineaDownloadPage.SelectSingleNode('//tr[contains(./td[2], "Application Control Agent (ARM64)")]')
+$Object2 = $ExportDelineaDownloadPage.SelectSingleNode('//tr[contains(./td[2], "Application Control Agent (ARM64)")]')
 $VersionARM64 = [regex]::Match($Object2.SelectSingleNode('./td[1]').InnerText, '(\d+(?:\.\d+)+)').Groups[1].Value
 
 if ($VersionX64 -ne $VersionARM64) {

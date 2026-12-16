@@ -1,15 +1,17 @@
 param($Context)
 
+$ExportTrackerSoftwareApps = Get-DumplingsTaskExport -From '#TrackerSoftware' -Key 'TrackerSoftwareApps' | ConvertFrom-Xml
+
 # x86
-$Object1 = $Global:DumplingsStorage.TrackerSoftwareApps.UpdaterData.bundle.Where({ $_.id -eq 'Pro.x32' }, 'First')[0].update[-1]
+$Object1 = $ExportTrackerSoftwareApps.UpdaterData.bundle.Where({ $_.id -eq 'Pro.x32' }, 'First')[0].update[-1]
 $VersionX86 = $Object1.version
 
 # x64
-$Object2 = $Global:DumplingsStorage.TrackerSoftwareApps.UpdaterData.bundle.Where({ $_.id -eq 'Pro.x64' }, 'First')[0].update[-1]
+$Object2 = $ExportTrackerSoftwareApps.UpdaterData.bundle.Where({ $_.id -eq 'Pro.x64' }, 'First')[0].update[-1]
 $VersionX64 = $Object2.version
 
 # arm64
-$Object3 = $Global:DumplingsStorage.TrackerSoftwareApps.UpdaterData.bundle.Where({ $_.id -eq 'Pro.arm64' }, 'First')[0].update[-1]
+$Object3 = $ExportTrackerSoftwareApps.UpdaterData.bundle.Where({ $_.id -eq 'Pro.arm64' }, 'First')[0].update[-1]
 $VersionARM64 = $Object3.version
 
 if (@(@($VersionX86, $VersionX64, $VersionARM64) | Sort-Object -Unique).Count -gt 1) {

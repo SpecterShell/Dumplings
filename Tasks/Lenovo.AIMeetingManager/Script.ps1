@@ -1,5 +1,7 @@
 param($Context)
 
+$ExportAIMeetingManager = Get-DumplingsTaskExport -From '#Lenovo.AIMeetingManager' -Key 'AIMeetingManager'
+
 $InstallerUrl = Use-PlaywrightPage -Stealth -Headless {
   param($Page)
 
@@ -18,12 +20,12 @@ $Context.CurrentState.Version = [regex]::Match($InstallerUrl, '([\d\.]+)\.exe').
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
-    if ($Global:DumplingsStorage.Contains('AIMeetingManager') -and $Global:DumplingsStorage.AIMeetingManager.Contains($TaskUpdate.CandidateState.Version)) {
+    if (($null -ne $ExportAIMeetingManager) -and $ExportAIMeetingManager.Contains($TaskUpdate.CandidateState.Version)) {
       # ReleaseNotes (zh-CN)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.AIMeetingManager[$TaskUpdate.CandidateState.Version].ReleaseNotesCN
+        Value  = $ExportAIMeetingManager[$TaskUpdate.CandidateState.Version].ReleaseNotesCN
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"

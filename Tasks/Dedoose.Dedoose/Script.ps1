@@ -1,5 +1,7 @@
 param($Context)
 
+$ExportDedoose = Get-DumplingsTaskExport -From '#Dedoose.Dedoose' -Key 'Dedoose'
+
 $Object1 = Invoke-WebRequest -Uri 'https://www.dedoose.com/download-the-app'
 
 # Installer
@@ -15,12 +17,12 @@ $Context.CurrentState.Version = [regex]::Match($Object2.Headers.'Content-Disposi
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
-    if ($Global:DumplingsStorage.Contains('Dedoose') -and $Global:DumplingsStorage.Dedoose.Contains($TaskUpdate.CandidateState.Version)) {
+    if (($null -ne $ExportDedoose) -and $ExportDedoose.Contains($TaskUpdate.CandidateState.Version)) {
       # ReleaseNotes (en-US)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.Dedoose[$TaskUpdate.CandidateState.Version].ReleaseNotes
+        Value  = $ExportDedoose[$TaskUpdate.CandidateState.Version].ReleaseNotes
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"

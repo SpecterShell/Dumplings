@@ -1,5 +1,7 @@
 param($Context)
 
+$ExportSpeedManager = Get-DumplingsTaskExport -From '#Magnate.SpeedManager' -Key 'SpeedManager'
+
 $Prefix = 'https://file2.speedtest.cn/pc/win64/'
 
 $Object1 = Invoke-RestMethod -Uri "${Prefix}latest.yml" | ConvertFrom-Yaml
@@ -22,12 +24,12 @@ if ($TaskUpdate.NeedsMetadata) {
   }
 
   try {
-    if ($Global:DumplingsStorage.Contains('SpeedManager') -and $Global:DumplingsStorage.SpeedManager.Contains($TaskUpdate.CandidateState.Version)) {
+    if (($null -ne $ExportSpeedManager) -and $ExportSpeedManager.Contains($TaskUpdate.CandidateState.Version)) {
       # ReleaseNotes (zh-CN)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.SpeedManager[$TaskUpdate.CandidateState.Version].ReleaseNotesCN
+        Value  = $ExportSpeedManager[$TaskUpdate.CandidateState.Version].ReleaseNotesCN
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"

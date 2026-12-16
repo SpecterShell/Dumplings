@@ -1,5 +1,7 @@
 param($Context)
 
+$ExportPartitionMaster = Get-DumplingsTaskExport -From '#EaseUS.PartitionMaster' -Key 'PartitionMaster'
+
 $Object1 = Invoke-RestMethod -Uri 'https://download.easeus.com/api2/index.php/Apicp/Drwdl202004/index/' -Method Post -Body @{
   exeNumber = 100000
   pid       = 5
@@ -18,19 +20,19 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 switch -Regex ($TaskUpdate.StatusFlags -join '|') {
   'New|Updated' {
     try {
-      if ($Global:DumplingsStorage.Contains('PartitionMaster') -and $Global:DumplingsStorage.PartitionMaster.Contains($Context.CurrentState.Version)) {
+      if (($null -ne $ExportPartitionMaster) -and $ExportPartitionMaster.Contains($Context.CurrentState.Version)) {
         # ReleaseNotes (en-US)
         $Context.CurrentState.Locale += [ordered]@{
           Locale = 'en-US'
           Key    = 'ReleaseNotes'
-          Value  = $Global:DumplingsStorage.PartitionMaster[$Context.CurrentState.Version].ReleaseNotes
+          Value  = $ExportPartitionMaster[$Context.CurrentState.Version].ReleaseNotes
         }
 
         # ReleaseNotes (zh-CN)
         $Context.CurrentState.Locale += [ordered]@{
           Locale = 'en-US'
           Key    = 'ReleaseNotes'
-          Value  = $Global:DumplingsStorage.PartitionMaster[$Context.CurrentState.Version].ReleaseNotesCN
+          Value  = $ExportPartitionMaster[$Context.CurrentState.Version].ReleaseNotesCN
         }
       } else {
         Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes for version $($Context.CurrentState.Version)"

@@ -1,7 +1,9 @@
 param($Context)
 
+$ExportpConPlannerMetadata = Get-DumplingsTaskExport -From '#EasternGraphics.pCon-planner' -Key 'pConPlannerMetadata'
+
 # Version
-$Context.CurrentState.Version = $Global:DumplingsStorage.pConPlannerMetadata.'pCon.planner Pro64'.GetEnumerator().Where({ $_.Value -eq 'Current' }, 'Last')[0].Name
+$Context.CurrentState.Version = $ExportpConPlannerMetadata.'pCon.planner Pro64'.GetEnumerator().Where({ $_.Value -eq 'Current' }, 'Last')[0].Name
 $ShortVersion = $Context.CurrentState.Version.Split('.')[0..1] -join '.'
 
 # Installer

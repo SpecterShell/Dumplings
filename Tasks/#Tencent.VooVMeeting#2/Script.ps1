@@ -2,10 +2,11 @@ param($Context)
 
 $OldReleasesPath = Join-Path $PSScriptRoot 'Releases.yaml'
 if (Test-Path -Path $OldReleasesPath) {
-  $Global:DumplingsStorage['VooVMeeting2'] = $OldReleases = Get-Content -Path $OldReleasesPath -Raw | ConvertFrom-Yaml -Ordered
+  $OldReleases = Get-Content -Path $OldReleasesPath -Raw | ConvertFrom-Yaml -Ordered
 } else {
-  $Global:DumplingsStorage['VooVMeeting2'] = $OldReleases = [ordered]@{}
+  $OldReleases = [ordered]@{}
 }
+Publish-DumplingsTaskExport -Key 'VooVMeeting2' -Value $OldReleases
 
 # x86
 $Object1 = Invoke-RestMethod -Uri "https://voovmeeting.com/web-service/query-app-update-info/?os=Windows&app_publish_channel=Overseas&sdk_id=1410000197&from=2&appver=$($Context.Status.Contains('New') ? '3.20.3.520' : $Context.LastState.Version)"
@@ -79,3 +80,5 @@ switch -Regex ($HistoryUpdate.StatusFlags -join '|') {
     Send-DumplingsTaskMessage -Context $Context -FollowLog
   }
 }
+
+Publish-DumplingsTaskExport -Key 'VooVMeeting2' -Value $OldReleases

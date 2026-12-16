@@ -1,12 +1,16 @@
 param($Context)
 
+$ExportVictronEnergySoftwareCatalog = Get-DumplingsTaskExport -From '#VictronEnergy' -Key 'VictronEnergySoftwareCatalog'
+$ExportVictronEnergySoftwareApiPrefix = Get-DumplingsTaskExport -From '#VictronEnergy' -Key 'VictronEnergySoftwareApiPrefix'
+$ExportVictronEnergyWebsitePrefix = Get-DumplingsTaskExport -From '#VictronEnergy' -Key 'VictronEnergyWebsitePrefix'
+
 # InstallerUrl
-$Software = $Global:DumplingsStorage.VictronEnergySoftwareCatalog.Where({ $_.title -eq 'Impulse PC software' }, 'First')[0]
-$Object1 = Invoke-RestMethod -Uri "$($Global:DumplingsStorage.VictronEnergySoftwareApiPrefix)$($Software.id)/"
+$Software = $ExportVictronEnergySoftwareCatalog.Where({ $_.title -eq 'Impulse PC software' }, 'First')[0]
+$Object1 = Invoke-RestMethod -Uri "$($ExportVictronEnergySoftwareApiPrefix)$($Software.id)/"
 $Download = $Object1.sections.accordion.links.Where({ $_.label -match 'Impulse PC software' -and $_.url.EndsWith('.zip') }, 'First')[0]
 
 $Context.CurrentState.Installer += [ordered]@{
-  InstallerUrl         = Join-Uri $Global:DumplingsStorage.VictronEnergyWebsitePrefix $Download.url | ConvertTo-UnescapedUri
+  InstallerUrl         = Join-Uri $ExportVictronEnergyWebsitePrefix $Download.url | ConvertTo-UnescapedUri
   NestedInstallerFiles = @(
     [ordered]@{
       RelativeFilePath = 'ImpulseSetup.msi'

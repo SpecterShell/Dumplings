@@ -1,6 +1,8 @@
 param($Context)
 
-$InstallerUrl = Join-Uri 'https://pohlcon.com/fileadmin/crossbase/SOF/PRO/' $Global:DumplingsStorage.PohlConDownloadPage.SelectSingleNode('//a[@class="figure__cover-link"][contains(@href,"SOF_PRO_FERBOX-DESIGN_")]').Attributes['href'].Value
+$ExportPohlConDownloadPage = Get-DumplingsTaskExport -From '#PohlCon' -Key 'PohlConDownloadPage' | ConvertFrom-Html
+
+$InstallerUrl = Join-Uri 'https://pohlcon.com/fileadmin/crossbase/SOF/PRO/' $ExportPohlConDownloadPage.SelectSingleNode('//a[@class="figure__cover-link"][contains(@href,"SOF_PRO_FERBOX-DESIGN_")]').Attributes['href'].Value
 
 # The wrapped executable name carries the marketing version, so read it from the archive before registering the entry.
 $Context.InstallerFiles[$InstallerUrl] = $ArchiveFile = Get-TempFile -Uri $InstallerUrl

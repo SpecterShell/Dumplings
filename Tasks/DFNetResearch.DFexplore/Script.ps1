@@ -1,8 +1,10 @@
 param($Context)
 
+$ExportDFNetResearchDownloadPage = Get-DumplingsTaskExport -From '#DFNetResearch' -Key 'DFNetResearchDownloadPage'
+
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  InstallerUrl = $Global:DumplingsStorage.DFNetResearchDownloadPage.Links.Where({ try { $_.href.EndsWith('.msi') -and $_.href -match 'DFexplore' } catch {} }, 'First')[0].href
+  InstallerUrl = $ExportDFNetResearchDownloadPage.Links.Where({ try { $_.href.EndsWith('.msi') -and $_.href -match 'DFexplore' } catch {} }, 'First')[0].href
 }
 
 # Version

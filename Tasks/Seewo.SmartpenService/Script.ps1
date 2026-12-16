@@ -1,6 +1,8 @@
 param($Context)
 
-$Object1 = $Global:DumplingsStorage.SeewoApps['SmartpenServiceSetup']
+$ExportSeewoApps = Get-DumplingsTaskExport -From '#Seewo' -Key 'SeewoApps'
+
+$Object1 = $ExportSeewoApps['SmartpenServiceSetup']
 
 # Version
 $Context.CurrentState.Version = $Object1.softInfos[0].softVersion

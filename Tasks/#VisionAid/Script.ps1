@@ -10,4 +10,5 @@ if (-not $Installers) {
   throw 'The VisionAid download page exposed no voice-pack installers; the Cloudflare challenge was probably only partially solved.'
 }
 
-$Global:DumplingsStorage.VisionAidDownloadPage = $Links
+$Export_VisionAidDownloadPage = $Links
+Publish-DumplingsTaskExport -Key 'VisionAidDownloadPage' -Value $Export_VisionAidDownloadPage

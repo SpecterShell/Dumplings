@@ -1,15 +1,17 @@
 param($Context)
 
-if ($Global:DumplingsStorage.LocklizardApps.Contains('PDCWriter6')) {
+$ExportLocklizardApps = Get-DumplingsTaskExport -From '#Locklizard' -Key 'LocklizardApps'
+
+if ($ExportLocklizardApps.Contains('PDCWriter6')) {
   Write-DumplingsTaskLog -Context $Context -Level Warning -Message 'Next major version available'
 }
 
 # Version
-$Context.CurrentState.Version = $Global:DumplingsStorage.LocklizardApps.PDCWriter5.Vers
+$Context.CurrentState.Version = $ExportLocklizardApps.PDCWriter5.Vers
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  InstallerUrl = $Global:DumplingsStorage.LocklizardApps.PDCWriter5.Url
+  InstallerUrl = $ExportLocklizardApps.PDCWriter5.Url
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck

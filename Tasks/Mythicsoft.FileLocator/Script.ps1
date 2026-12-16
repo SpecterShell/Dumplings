@@ -1,5 +1,7 @@
 param($Context)
 
+$ExportAgentRansack = Get-DumplingsTaskExport -From '#Mythicsoft.AgentRansack' -Key 'AgentRansack'
+
 $Prefix = 'https://www.mythicsoft.com/filelocator/download/'
 $Object1 = curl -fSsLA $DumplingsInternetExplorerUserAgent $Prefix | Join-String -Separator "`n" | Get-EmbeddedLinks
 
@@ -51,14 +53,14 @@ if ($TaskUpdate.NeedsMetadata) {
 
   try {
     # ReleaseTime
-    $TaskUpdate.CandidateState.ReleaseTime = $Global:DumplingsStorage.AgentRansack[$TaskUpdate.CandidateState.Version].ReleaseTime | Get-Date -AsUTC
+    $TaskUpdate.CandidateState.ReleaseTime = $ExportAgentRansack[$TaskUpdate.CandidateState.Version].ReleaseTime | Get-Date -AsUTC
 
-    if ($Global:DumplingsStorage.Contains('AgentRansack') -and $Global:DumplingsStorage.AgentRansack.Contains($TaskUpdate.CandidateState.Version)) {
+    if (($null -ne $ExportAgentRansack) -and $ExportAgentRansack.Contains($TaskUpdate.CandidateState.Version)) {
       # ReleaseNotes (en-US)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.AgentRansack[$TaskUpdate.CandidateState.Version].ReleaseNotes
+        Value  = $ExportAgentRansack[$TaskUpdate.CandidateState.Version].ReleaseNotes
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"

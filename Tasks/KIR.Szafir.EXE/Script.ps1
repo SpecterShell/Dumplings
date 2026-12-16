@@ -1,6 +1,8 @@
 param($Context)
 
-$Object1 = $Global:DumplingsStorage.KIRDownloadPage.SelectSingleNode('//div[@class="drivers__text" and contains(., "Szafir EXE version") and contains(., "Windows")]')
+$ExportKIRDownloadPage = Get-DumplingsTaskExport -From '#KIR' -Key 'KIRDownloadPage' | ConvertFrom-Html
+
+$Object1 = $ExportKIRDownloadPage.SelectSingleNode('//div[@class="drivers__text" and contains(., "Szafir EXE version") and contains(., "Windows")]')
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{

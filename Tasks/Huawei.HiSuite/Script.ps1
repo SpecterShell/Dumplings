@@ -1,5 +1,8 @@
 param($Context)
 
+$ExportHiSuite = Get-DumplingsTaskExport -From '#Huawei.HiSuite' -Key 'HiSuite'
+$ExportHiSuiteCN = Get-DumplingsTaskExport -From '#Huawei.HiSuite#CN' -Key 'HiSuiteCN'
+
 # Global
 $Object1 = Invoke-WebRequest -Uri 'https://consumer.huawei.com/en/support/hisuite/' | ConvertFrom-Html
 $Version1 = [regex]::Match(
@@ -41,33 +44,33 @@ if ($TaskUpdate.NeedsMetadata) {
       '(\d{4}\.\d{1,2}\.\d{1,2})'
     ).Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
 
-    if ($Global:DumplingsStorage.Contains('HiSuite') -and $Global:DumplingsStorage.HiSuite.Contains($TaskUpdate.CandidateState.Version)) {
+    if (($null -ne $ExportHiSuite) -and $ExportHiSuite.Contains($TaskUpdate.CandidateState.Version)) {
       # ReleaseNotes (en-US)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.HiSuite[$TaskUpdate.CandidateState.Version].ReleaseNotes
+        Value  = $ExportHiSuite[$TaskUpdate.CandidateState.Version].ReleaseNotes
       }
 
       # ReleaseNotes (zh-CN)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.HiSuite[$TaskUpdate.CandidateState.Version].ReleaseNotesCN
+        Value  = $ExportHiSuite[$TaskUpdate.CandidateState.Version].ReleaseNotesCN
       }
-    } elseif ($Global:DumplingsStorage.Contains('HiSuiteCN') -and $Global:DumplingsStorage.HiSuiteCN.Contains($TaskUpdate.CandidateState.Version)) {
+    } elseif (($null -ne $ExportHiSuiteCN) -and $ExportHiSuiteCN.Contains($TaskUpdate.CandidateState.Version)) {
       # ReleaseNotes (en-US)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.HiSuiteCN[$TaskUpdate.CandidateState.Version].ReleaseNotes
+        Value  = $ExportHiSuiteCN[$TaskUpdate.CandidateState.Version].ReleaseNotes
       }
 
       # ReleaseNotes (zh-CN)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.HiSuiteCN[$TaskUpdate.CandidateState.Version].ReleaseNotesCN
+        Value  = $ExportHiSuiteCN[$TaskUpdate.CandidateState.Version].ReleaseNotesCN
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) and ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"

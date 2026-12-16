@@ -1,6 +1,8 @@
 param($Context)
 
-$Context.CurrentState = $Global:DumplingsStorage.WondershareUpgradeInfo['13143']
+$ExportWondershareUpgradeInfo = Get-DumplingsTaskExport -From '#Wondershare' -Key 'WondershareUpgradeInfo'
+
+$Context.CurrentState = $ExportWondershareUpgradeInfo['13143']
 
 # Installer
 $Context.CurrentState.Installer = @(

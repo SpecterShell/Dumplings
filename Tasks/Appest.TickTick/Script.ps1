@@ -1,5 +1,7 @@
 param($Context)
 
+$ExportTickTick = Get-DumplingsTaskExport -From '#Appest.TickTick' -Key 'TickTick'
+
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
   Architecture = 'x86'
@@ -24,21 +26,21 @@ $Context.CurrentState.Version = $VersionX64
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
-    if ($Global:DumplingsStorage.Contains('TickTick') -and $Global:DumplingsStorage.TickTick.Contains($TaskUpdate.CandidateState.Version)) {
+    if (($null -ne $ExportTickTick) -and $ExportTickTick.Contains($TaskUpdate.CandidateState.Version)) {
       # ReleaseTime
-      $TaskUpdate.CandidateState.ReleaseTime = $Global:DumplingsStorage.TickTick[$TaskUpdate.CandidateState.Version].ReleaseTime | Get-Date -Format 'yyyy-MM-dd'
+      $TaskUpdate.CandidateState.ReleaseTime = $ExportTickTick[$TaskUpdate.CandidateState.Version].ReleaseTime | Get-Date -Format 'yyyy-MM-dd'
 
       # ReleaseNotes (en-US)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.TickTick[$TaskUpdate.CandidateState.Version].ReleaseNotes
+        Value  = $ExportTickTick[$TaskUpdate.CandidateState.Version].ReleaseNotes
       }
       # ReleaseNotes (zh-CN)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.TickTick[$TaskUpdate.CandidateState.Version].ReleaseNotesCN
+        Value  = $ExportTickTick[$TaskUpdate.CandidateState.Version].ReleaseNotesCN
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime, ReleaseNotes (en-US) and ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"

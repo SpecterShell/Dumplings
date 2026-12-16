@@ -1,6 +1,8 @@
 param($Context)
 
-$Object1 = $Global:DumplingsStorage.JetBrainsApps.PCP.eap
+$ExportJetBrainsApps = Get-DumplingsTaskExport -From '#JetBrains' -Key 'JetBrainsApps'
+
+$Object1 = $ExportJetBrainsApps.PCP.eap
 
 # Version
 $Context.CurrentState.Version = $Object1.build

@@ -1,6 +1,8 @@
 param($Context)
 
-$Object1 = $Global:DumplingsStorage.AzulZuluBuilds | Where-Object -FilterScript { $_.distro_version[0] -eq 25 -and $_.name.Contains('jdk') -and $_.name.Contains('fx') -and $_.name.Contains('x64') } | Sort-Object -Property { [ChunkVersion]($_.distro_version -join '.') } -Bottom 1
+$ExportAzulZuluBuilds = Get-DumplingsTaskExport -From '#Azul.Zulu' -Key 'AzulZuluBuilds'
+
+$Object1 = $ExportAzulZuluBuilds | Where-Object -FilterScript { $_.distro_version[0] -eq 25 -and $_.name.Contains('jdk') -and $_.name.Contains('fx') -and $_.name.Contains('x64') } | Sort-Object -Property { [ChunkVersion]($_.distro_version -join '.') } -Bottom 1
 
 # Version
 $Context.CurrentState.Version = $Object1.distro_version -join '.'

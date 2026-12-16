@@ -2,10 +2,11 @@ param($Context)
 
 $OldReleasesPath = Join-Path $PSScriptRoot 'Releases.yaml'
 if (Test-Path -Path $OldReleasesPath) {
-  $Global:DumplingsStorage['iFlyNote2'] = $OldReleases = Get-Content -Path $OldReleasesPath -Raw | ConvertFrom-Yaml -Ordered
+  $OldReleases = Get-Content -Path $OldReleasesPath -Raw | ConvertFrom-Yaml -Ordered
 } else {
-  $Global:DumplingsStorage['iFlyNote2'] = $OldReleases = [ordered]@{}
+  $OldReleases = [ordered]@{}
 }
+Publish-DumplingsTaskExport -Key 'iFlyNote2' -Value $OldReleases
 
 $Prefix = 'https://bj.openstorage.cn/v1/yuji/public/release/'
 
@@ -23,7 +24,7 @@ $HistoryUpdate = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Contex
 switch -Regex ($HistoryUpdate.StatusFlags -join '|') {
   'New|Changed|Updated|Rollbacked' {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object1.releaseDate | Get-Date -AsUTC
+    $Context.CurrentState.ReleaseTime = ([datetime]($Object1.releaseDate | Get-Date -AsUTC)).ToUniversalTime()
 
     $OldReleases[$Context.CurrentState.Version] = [ordered]@{
       ReleaseTime = $Context.CurrentState.ReleaseTime
@@ -53,3 +54,5 @@ switch -Regex ($HistoryUpdate.StatusFlags -join '|') {
     Send-DumplingsTaskMessage -Context $Context -FollowLog
   }
 }
+
+Publish-DumplingsTaskExport -Key 'iFlyNote2' -Value $OldReleases

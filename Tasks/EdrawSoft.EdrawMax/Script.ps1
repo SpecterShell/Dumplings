@@ -1,6 +1,8 @@
 param($Context)
 
-$Context.CurrentState = $Global:DumplingsStorage.WondershareUpgradeInfo['5371']
+$ExportWondershareUpgradeInfo = Get-DumplingsTaskExport -From '#Wondershare' -Key 'WondershareUpgradeInfo'
+
+$Context.CurrentState = $ExportWondershareUpgradeInfo['5371']
 
 if ($Context.CurrentState.Installer[0].InstallerUrl.Contains('_gray')) {
   Write-DumplingsTaskLog -Context $Context -Level Error -Message "The version $($Context.CurrentState.Version) is an A/B test version"

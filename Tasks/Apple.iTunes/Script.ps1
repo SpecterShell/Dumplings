@@ -1,5 +1,7 @@
 param($Context)
 
+$ExportAppleProducts = Get-DumplingsTaskExport -From '#Apple' -Key 'AppleProducts'
+
 # Installer
 $Context.CurrentState.Installer += $InstallerX86 = [ordered]@{
   Architecture = 'x86'
@@ -61,7 +63,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 switch -Regex ($TaskUpdate.StatusFlags -join '|') {
   'New|Changed|Updated' {
     try {
-      $Object1 = $Global:DumplingsStorage.AppleProducts.Products.GetEnumerator().Where({ $_.Value.Contains('ServerMetadataURL') -and $_.Value.ServerMetadataURL.Contains('WINDOWS64_iTunes.smd') })[-1].Value
+      $Object1 = $ExportAppleProducts.Products.GetEnumerator().Where({ $_.Value.Contains('ServerMetadataURL') -and $_.Value.ServerMetadataURL.Contains('WINDOWS64_iTunes.smd') })[-1].Value
       $Object2 = Invoke-RestMethod -Uri $Object1.Distributions.English
 
       if ($Object2.'installer-gui-script'.choice.'pkg-ref'.Where({ $_.id -eq 'iTunes64' }, 'First')[0].version) {

@@ -1,5 +1,7 @@
 param($Context)
 
+$ExportSonicWallApps = Get-DumplingsTaskExport -From '#SonicWall' -Key 'SonicWallApps'
+
 function Read-Installer {
   $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Context.CurrentState.Installer[0].InstallerUrl
   # Version
@@ -11,14 +13,14 @@ function Read-Installer {
 # x86
 $Context.CurrentState.Installer += [ordered]@{
   Architecture = 'x86'
-  InstallerUrl = $InstallerX86Url = $Global:DumplingsStorage.SonicWallApps.Where({ $_ -match '/GVCSetup-Win32_[^/]+\.exe$' }, 'First')[0]
+  InstallerUrl = $InstallerX86Url = $ExportSonicWallApps.Where({ $_ -match '/GVCSetup-Win32_[^/]+\.exe$' }, 'First')[0]
 }
 $ETag = (Invoke-WebRequest -Uri $InstallerX86Url -Method Head).Headers.ETag[0]
 
 # x64
 $Context.CurrentState.Installer += [ordered]@{
   Architecture = 'x64'
-  InstallerUrl = $InstallerX64Url = $Global:DumplingsStorage.SonicWallApps.Where({ $_ -match '/GVCSetup-x64_[^/]+\.exe$' }, 'First')[0]
+  InstallerUrl = $InstallerX64Url = $ExportSonicWallApps.Where({ $_ -match '/GVCSetup-x64_[^/]+\.exe$' }, 'First')[0]
 }
 $ETagX64 = (Invoke-WebRequest -Uri $InstallerX64Url -Method Head).Headers.ETag[0]
 

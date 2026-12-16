@@ -1,6 +1,8 @@
 param($Context)
 
-$Object1 = $Global:DumplingsStorage.AppleProducts
+$ExportAppleProducts = Get-DumplingsTaskExport -From '#Apple' -Key 'AppleProducts'
+
+$Object1 = $ExportAppleProducts
 
 # x86
 $Object2 = $Object1.Products.GetEnumerator().Where({ $_.Value.Contains('ServerMetadataURL') -and $_.Value.ServerMetadataURL.Contains('WINDOWS_iTunes.smd') })[-1].Value

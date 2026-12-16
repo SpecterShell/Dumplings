@@ -1,6 +1,10 @@
-param($Context)
+﻿param($Context)
 
-$Prefix = Join-Uri $Global:DumplingsStorage.CangjiePrefix $Global:DumplingsStorage.CangjieDownloadPage.SelectSingleNode('//div[@class="download-version-item" and contains(.//div[@class="download-version-item-n"], "LTS Version")]//a').Attributes['href'].Value
+$Cangjie = Get-DumplingsTaskExport -From '#Huawei.Cangjie'
+$Prefix = $Cangjie.CangjieLTSPrefix
+if ([string]::IsNullOrWhiteSpace($Prefix)) {
+  throw 'Missing Huawei Cangjie LTS prefix from #Huawei.Cangjie export.'
+}
 $Object1 = Invoke-WebRequest -Uri $Prefix | ConvertFrom-Html
 $Filename = $Object1.SelectSingleNode("//div[contains(@class, 'ivu-col') and contains(text(), '.exe')]").InnerText.Trim()
 $Object3 = Invoke-RestMethod -Uri $Object1.SelectSingleNode('//script[contains(@src, "version") and contains(@src, ".js")]').Attributes['src'].Value
@@ -17,7 +21,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $TaskUpdate.CandidateState.ReleaseTime = [regex]::Match($Global:DumplingsStorage.CangjieSTSPage.SelectSingleNode('//div[@class="subpage-content-time"]').InnerText, '(20\d{2}/\d{1,2}/\d{1,2})').Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
+    $TaskUpdate.CandidateState.ReleaseTime = [regex]::Match($Cangjie.CangjieSTSDateText, '(20\d{2}/\d{1,2}/\d{1,2})').Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }

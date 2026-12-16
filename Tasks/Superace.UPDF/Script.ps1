@@ -1,5 +1,7 @@
 param($Context)
 
+$ExportUPDF = Get-DumplingsTaskExport -From '#Superace.UPDF' -Key 'UPDF'
+
 function Read-Installer {
   $Context.InstallerFiles[$Installer.InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Installer.InstallerUrl
   $InstallerFileExtracted = New-TempFolder
@@ -17,18 +19,18 @@ function Get-ReleaseNotes {
   $ShortVersion = $Context.CurrentState.Version -replace '\.0+$', ''
 
   try {
-    if ($Global:DumplingsStorage.Contains('UPDF') -and $Global:DumplingsStorage.UPDF.Contains($ShortVersion)) {
+    if (($null -ne $ExportUPDF) -and $ExportUPDF.Contains($ShortVersion)) {
       # ReleaseNotes (en-US)
       $Context.CurrentState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.UPDF.$ShortVersion.ReleaseNotes
+        Value  = $ExportUPDF.$ShortVersion.ReleaseNotes
       }
       # ReleaseNotes (zh-CN)
       $Context.CurrentState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.UPDF.$ShortVersion.ReleaseNotesCN
+        Value  = $ExportUPDF.$ShortVersion.ReleaseNotesCN
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) and ReleaseNotes (zh-CN) for version $($Context.CurrentState.Version)"

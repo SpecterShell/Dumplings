@@ -87,11 +87,7 @@ switch -Regex ($FanoutUpdate.StatusFlags -join '|') {
 
     Show-DumplingsTaskState -Context $Context
 
-    $ToWrite = Use-Mutex -Name 'DumplingsWriteLockMozilla' -TimeoutMilliseconds 30000 -ScriptBlock {
-      if ($Global:DumplingsStorage.Contains('Mozilla-ToWrite')) { return $false }
-      $Global:DumplingsStorage['Mozilla-ToWrite'] = $true
-      return $true
-    }
+    $ToWrite = (Request-DumplingsClaim -Namespace 'task.mozilla' -Key 'write-slot' -Owner $Context.Name).Acquired
 
     if ($ToWrite) {
       Write-DumplingsTaskState -Context $Context

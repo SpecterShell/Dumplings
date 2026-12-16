@@ -1,8 +1,10 @@
 param($Context)
 
+$ExportHMSDownloadPage = Get-DumplingsTaskExport -From '#HMS' -Key 'HMSDownloadPage'
+
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  InstallerUrl         = $InstallerUrl = $Global:DumplingsStorage.HMSDownloadPage.Links.Where({ try { $_.href.Contains('.zip') -and $_.href.Contains('ixxat-cananalyser') } catch {} }, 'First')[0].href | Split-Uri -LeftPart 'Path'
+  InstallerUrl         = $InstallerUrl = $ExportHMSDownloadPage.Links.Where({ try { $_.href.Contains('.zip') -and $_.href.Contains('ixxat-cananalyser') } catch {} }, 'First')[0].href | Split-Uri -LeftPart 'Path'
   NestedInstallerFiles = @(
     [ordered]@{
       RelativeFilePath = "$($InstallerUrl | Split-Path -LeafBase).exe"

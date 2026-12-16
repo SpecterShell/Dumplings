@@ -1,8 +1,10 @@
 param($Context)
 
+$ExportHMSDownloadPage = Get-DumplingsTaskExport -From '#HMS' -Key 'HMSDownloadPage'
+
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  InstallerUrl = $Global:DumplingsStorage.HMSDownloadPage.Links.Where({ try { $_.href.Contains('.exe') -and $_.href.Contains('abdcmngr') } catch {} }, 'First')[0].href | Split-Uri -LeftPart 'Path'
+  InstallerUrl = $ExportHMSDownloadPage.Links.Where({ try { $_.href.Contains('.exe') -and $_.href.Contains('abdcmngr') } catch {} }, 'First')[0].href | Split-Uri -LeftPart 'Path'
 }
 
 $DirectETagUpdate = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{

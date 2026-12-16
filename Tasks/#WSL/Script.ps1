@@ -1,1 +1,2 @@
-$Global:DumplingsStorage.WSLDistributions = Invoke-RestMethod -Uri 'https://raw.githubusercontent.com/microsoft/WSL/master/distributions/DistributionInfo.json'
+$Export_WSLDistributions = Invoke-RestMethod -Uri 'https://raw.githubusercontent.com/microsoft/WSL/master/distributions/DistributionInfo.json'
+Publish-DumplingsTaskExport -Key 'WSLDistributions' -Value $Export_WSLDistributions

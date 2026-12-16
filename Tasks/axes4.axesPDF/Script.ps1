@@ -1,8 +1,10 @@
 param($Context)
 
+$ExportAxes4DownloadPage = Get-DumplingsTaskExport -From '#axes4' -Key 'Axes4DownloadPage'
+
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  InstallerUrl = $Global:DumplingsStorage.Axes4DownloadPage.Links.Where({ try { $_.href.Contains('axesPDF') -and $_.href -match 'Setup' -and $_.OuterHTML -notmatch 'beta' } catch {} }, 'First')[0].href
+  InstallerUrl = $ExportAxes4DownloadPage.Links.Where({ try { $_.href.Contains('axesPDF') -and $_.href -match 'Setup' -and $_.OuterHTML -notmatch 'beta' } catch {} }, 'First')[0].href
 }
 
 # Version

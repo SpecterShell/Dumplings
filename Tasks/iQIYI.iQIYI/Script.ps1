@@ -1,5 +1,7 @@
 param($Context)
 
+$ExportiQIYI = Get-DumplingsTaskExport -From '#iQIYI.iQIYI' -Key 'iQIYI'
+
 $Object1 = Invoke-WebRequest -Uri 'https://www.iqiyi.com/appstore.html' | ConvertFrom-Html
 
 # Version
@@ -13,12 +15,12 @@ $Context.CurrentState.Installer += [ordered]@{
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
-    if ($Global:DumplingsStorage.Contains('iQIYI') -and $Global:DumplingsStorage.iQIYI.Contains($TaskUpdate.CandidateState.Version)) {
+    if (($null -ne $ExportiQIYI) -and $ExportiQIYI.Contains($TaskUpdate.CandidateState.Version)) {
       # ReleaseNotes (zh-CN)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.iQIYI[$TaskUpdate.CandidateState.Version].ReleaseNotesCN
+        Value  = $ExportiQIYI[$TaskUpdate.CandidateState.Version].ReleaseNotesCN
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"

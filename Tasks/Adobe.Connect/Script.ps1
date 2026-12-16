@@ -1,5 +1,7 @@
 param($Context)
 
+$ExportAdobeConnect = Get-DumplingsTaskExport -From '#Adobe.Connect' -Key 'AdobeConnect'
+
 $InstallerUrl = Get-RedirectedUrl1st -Uri 'https://www.adobe.com/go/Connect11AppStandalone' -Method GET
 
 # Version
@@ -20,9 +22,9 @@ $Context.CurrentState.Installer += [ordered]@{
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
-    if ($Global:DumplingsStorage.Contains('AdobeConnect') -and $Global:DumplingsStorage.AdobeConnect.Contains($TaskUpdate.CandidateState.Version)) {
+    if (($null -ne $ExportAdobeConnect) -and $ExportAdobeConnect.Contains($TaskUpdate.CandidateState.Version)) {
       # ReleaseTime
-      $TaskUpdate.CandidateState.ReleaseTime = $Global:DumplingsStorage.AdobeConnect[$TaskUpdate.CandidateState.Version].ReleaseTime | Get-Date -AsUTC
+      $TaskUpdate.CandidateState.ReleaseTime = $ExportAdobeConnect[$TaskUpdate.CandidateState.Version].ReleaseTime | Get-Date -AsUTC
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime for version $($TaskUpdate.CandidateState.Version)"
     }

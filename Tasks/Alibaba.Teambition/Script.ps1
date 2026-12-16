@@ -1,5 +1,7 @@
 param($Context)
 
+$ExportTeambition = Get-DumplingsTaskExport -From '#Alibaba.Teambition' -Key 'Teambition'
+
 $Object1 = Invoke-RestMethod -Uri 'https://www.teambition.com/site/client-config'
 
 # Version
@@ -13,9 +15,9 @@ $Context.CurrentState.Installer += [ordered]@{
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
-    if ($Global:DumplingsStorage.Contains('Teambition') -and $Global:DumplingsStorage.Teambition.Contains($TaskUpdate.CandidateState.Version)) {
+    if (($null -ne $ExportTeambition) -and $ExportTeambition.Contains($TaskUpdate.CandidateState.Version)) {
       # ReleaseTime
-      $TaskUpdate.CandidateState.ReleaseTime = $Global:DumplingsStorage.Teambition[$TaskUpdate.CandidateState.Version].ReleaseTime | Get-Date -AsUTC
+      $TaskUpdate.CandidateState.ReleaseTime = $ExportTeambition[$TaskUpdate.CandidateState.Version].ReleaseTime | Get-Date -AsUTC
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime for version $($TaskUpdate.CandidateState.Version)"
     }

@@ -1,11 +1,13 @@
 param($Context)
 
+$ExportMimecastDownloadPage = Get-DumplingsTaskExport -From '#Mimecast' -Key 'MimecastDownloadPage' | ConvertFrom-Html
+
 # Installer
 $Context.CurrentState.Installer += $InstallerX86 = [ordered]@{
   Architecture        = 'x86'
   InstallerType       = 'zip'
   NestedInstallerType = 'wix'
-  InstallerUrl        = $Global:DumplingsStorage.MimecastDownloadPage.SelectSingleNode('//tr[contains(./td[1], "Mimecast for Outlook")]/td[2]//a[contains(., "32-bit")]').Attributes['href'].Value | ConvertTo-HtmlDecodedText
+  InstallerUrl        = $ExportMimecastDownloadPage.SelectSingleNode('//tr[contains(./td[1], "Mimecast for Outlook")]/td[2]//a[contains(., "32-bit")]').Attributes['href'].Value | ConvertTo-HtmlDecodedText
 }
 $HttpClient = [System.Net.Http.HttpClient]::new()
 $HttpRequest = [System.Net.Http.HttpRequestMessage]::new([System.Net.Http.HttpMethod]::Get, $InstallerX86.InstallerUrl)
@@ -18,7 +20,7 @@ $Context.CurrentState.Installer += $InstallerX64 = [ordered]@{
   Architecture        = 'x64'
   InstallerType       = 'zip'
   NestedInstallerType = 'wix'
-  InstallerUrl        = $Global:DumplingsStorage.MimecastDownloadPage.SelectSingleNode('//tr[contains(./td[1], "Mimecast for Outlook")]/td[2]//a[contains(., "64-bit")]').Attributes['href'].Value | ConvertTo-HtmlDecodedText
+  InstallerUrl        = $ExportMimecastDownloadPage.SelectSingleNode('//tr[contains(./td[1], "Mimecast for Outlook")]/td[2]//a[contains(., "64-bit")]').Attributes['href'].Value | ConvertTo-HtmlDecodedText
 }
 $HttpRequest = [System.Net.Http.HttpRequestMessage]::new([System.Net.Http.HttpMethod]::Get, $InstallerX64.InstallerUrl)
 $HttpResponse = $HttpClient.Send($HttpRequest, [System.Net.Http.HttpCompletionOption]::ResponseHeadersRead)

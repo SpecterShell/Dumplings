@@ -1,8 +1,10 @@
 param($Context)
 
+$ExportASAPUtilitiesDownloadPage = Get-DumplingsTaskExport -From '#AMustInEveryOffice.ASAPUtilities' -Key 'ASAPUtilitiesDownloadPage'
+
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  InstallerUrl = $Global:DumplingsStorage.ASAPUtilitiesDownloadPage.Links.Where({ try { $_.href.EndsWith('.exe') -and $_.href.Contains('HS') } catch {} }, 'First')[0].href.Replace('server2.asap-utilities.com', 'server1.asap-utilities.com')
+  InstallerUrl = $ExportASAPUtilitiesDownloadPage.Links.Where({ try { $_.href.EndsWith('.exe') -and $_.href.Contains('HS') } catch {} }, 'First')[0].href.Replace('server2.asap-utilities.com', 'server1.asap-utilities.com')
 }
 
 # Version

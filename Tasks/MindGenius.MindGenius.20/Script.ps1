@@ -1,5 +1,7 @@
 param($Context)
 
+$ExportMindGeniusDownloadPage = Get-DumplingsTaskExport -From '#MindGenius.MindGenius' -Key 'MindGeniusDownloadPage'
+
 function Read-Installer {
   foreach ($Installer in $Context.CurrentState.Installer) {
     $Context.InstallerFiles[$Installer.InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Installer.InstallerUrl
@@ -25,7 +27,7 @@ function Read-Installer {
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  InstallerUrl = $Global:DumplingsStorage.MindGeniusDownloadPage.Links.Where({ try { $_.href -match 'MindGenius9\d+\.exe$' } catch {} }, 'First')[0].href
+  InstallerUrl = $ExportMindGeniusDownloadPage.Links.Where({ try { $_.href -match 'MindGenius9\d+\.exe$' } catch {} }, 'First')[0].href
 }
 
 $Object1 = Invoke-WebRequest -Uri $Context.CurrentState.Installer[0].InstallerUrl -Method Head

@@ -1,6 +1,8 @@
 param($Context)
 
-$InstallerUrl = $Global:DumplingsStorage.NeocomSoftwareDownloadPage.Links.Where({ try { $_.href.EndsWith('.zip') -and $_.href.Contains('TRBOnet.Plus') } catch {} }, 'First')[0].href
+$ExportNeocomSoftwareDownloadPage = Get-DumplingsTaskExport -From '#NeocomSoftware' -Key 'NeocomSoftwareDownloadPage'
+
+$InstallerUrl = $ExportNeocomSoftwareDownloadPage.Links.Where({ try { $_.href.EndsWith('.zip') -and $_.href.Contains('TRBOnet.Plus') } catch {} }, 'First')[0].href
 
 # Version
 $Context.CurrentState.Version = [regex]::Match($InstallerUrl, '(\d+(?:\.\d+)+)').Groups[1].Value

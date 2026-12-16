@@ -1,11 +1,13 @@
 param($Context)
 
+$ExportPowerAutomateDesktop = Get-DumplingsTaskExport -From '#Microsoft.PowerAutomateDesktop' -Key 'PowerAutomateDesktop'
+
 function Get-ReleaseNotes {
   param([Collections.IDictionary]$CandidateState)
   try {
-    if ($Global:DumplingsStorage.Contains('PowerAutomateDesktop') -and $Global:DumplingsStorage.PowerAutomateDesktop.Contains($CandidateState.Version -replace '(?<=^|\.)0+')) {
+    if (($null -ne $ExportPowerAutomateDesktop) -and $ExportPowerAutomateDesktop.Contains($CandidateState.Version -replace '(?<=^|\.)0+')) {
       # ReleaseTime
-      $CandidateState.ReleaseTime = $Global:DumplingsStorage.PowerAutomateDesktop[$CandidateState.Version -replace '(?<=^|\.)0+'].ReleaseTime | Get-Date -AsUTC
+      $CandidateState.ReleaseTime = $ExportPowerAutomateDesktop[$CandidateState.Version -replace '(?<=^|\.)0+'].ReleaseTime | Get-Date -AsUTC
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime for version $($CandidateState.Version)"
     }

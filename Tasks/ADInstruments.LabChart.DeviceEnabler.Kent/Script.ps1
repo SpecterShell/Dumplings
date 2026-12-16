@@ -1,8 +1,10 @@
 param($Context)
 
+$ExportADInstrumentsApps = Get-DumplingsTaskExport -From '#ADInstruments' -Key 'ADInstrumentsApps'
+
 $Prefix = 'https://cdn.adinstruments.com/'
 
-$Object1 = $Global:DumplingsStorage.ADInstrumentsApps.Where({ $_.ID -eq 'KentDeviceEnabler' }, 'First')[0]
+$Object1 = $ExportADInstrumentsApps.Where({ $_.ID -eq 'KentDeviceEnabler' }, 'First')[0]
 
 # Version
 $Context.CurrentState.Version = $Object1.Version

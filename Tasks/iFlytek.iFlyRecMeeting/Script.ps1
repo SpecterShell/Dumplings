@@ -1,5 +1,7 @@
 param($Context)
 
+$ExportiFlyRecMeeting = Get-DumplingsTaskExport -From '#iFlytek.iFlyRecMeeting' -Key 'iFlyRecMeeting'
+
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
   InstallerUrl = $InstallerUrl = Get-RedirectedUrl -Uri 'https://www.iflyrec.com/download/tjzs/win'
@@ -11,12 +13,12 @@ $Context.CurrentState.Version = [regex]::Match($InstallerUrl, '_v([\d\.]+)[_.]')
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
-    if ($Global:DumplingsStorage.Contains('iFlyRecMeeting') -and $Global:DumplingsStorage.iFlyRecMeeting.Contains($TaskUpdate.CandidateState.Version)) {
+    if (($null -ne $ExportiFlyRecMeeting) -and $ExportiFlyRecMeeting.Contains($TaskUpdate.CandidateState.Version)) {
       # ReleaseNotes (zh-CN)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.iFlyRecMeeting[$TaskUpdate.CandidateState.Version].ReleaseNotesCN
+        Value  = $ExportiFlyRecMeeting[$TaskUpdate.CandidateState.Version].ReleaseNotesCN
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes for version $($TaskUpdate.CandidateState.Version)"

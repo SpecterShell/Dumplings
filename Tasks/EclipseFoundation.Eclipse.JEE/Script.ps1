@@ -1,6 +1,8 @@
 param($Context)
 
-$Context.CurrentState.Version = $Global:DumplingsStorage.EclipseVersion
+$ExportEclipseVersion = Get-DumplingsTaskExport -From '#EclipseFoundation.Eclipse' -Key 'EclipseVersion'
+
+$Context.CurrentState.Version = $ExportEclipseVersion
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{

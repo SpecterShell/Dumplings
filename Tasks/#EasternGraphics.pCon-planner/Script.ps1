@@ -1,1 +1,2 @@
-$Global:DumplingsStorage.pConPlannerMetadata = Invoke-RestMethod -Uri 'https://downloads.pcon-solutions.com/pCon/planner/updateinfo.ini' | ConvertFrom-Ini
+$Export_pConPlannerMetadata = Invoke-RestMethod -Uri 'https://downloads.pcon-solutions.com/pCon/planner/updateinfo.ini' | ConvertFrom-Ini
+Publish-DumplingsTaskExport -Key 'pConPlannerMetadata' -Value $Export_pConPlannerMetadata

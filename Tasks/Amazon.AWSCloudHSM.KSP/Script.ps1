@@ -1,8 +1,11 @@
 param($Context)
 
+$ExportAWSCloudHSMDownloadPage = Get-DumplingsTaskExport -From '#Amazon.AWSCloudHSM' -Key 'AWSCloudHSMDownloadPage'
+$ExportAWSCloudHSMDownloadPageObject = Get-DumplingsTaskExport -From '#Amazon.AWSCloudHSM' -Key 'AWSCloudHSMDownloadPageObject'
+
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  InstallerUrl = $Global:DumplingsStorage.AWSCloudHSMDownloadPage.Links.Where({ try { $_.href.EndsWith('.msi') -and $_.href -match 'AWSCloudHSMKSP' } catch {} }, 'First')[0].href
+  InstallerUrl = $ExportAWSCloudHSMDownloadPage.Links.Where({ try { $_.href.EndsWith('.msi') -and $_.href -match 'AWSCloudHSMKSP' } catch {} }, 'First')[0].href
 }
 
 # Version
@@ -11,7 +14,7 @@ $Context.CurrentState.Version = [regex]::Match($Context.CurrentState.Installer[0
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
-    $ReleaseNotesTitleNode = $Global:DumplingsStorage.AWSCloudHSMDownloadPageObject.SelectSingleNode("//h2[contains(@id, 'client-version-$($TaskUpdate.CandidateState.Version.Replace('.', '-'))')]")
+    $ReleaseNotesTitleNode = ($ExportAWSCloudHSMDownloadPageObject | ConvertFrom-Html).SelectSingleNode("//h2[contains(@id, 'client-version-$($TaskUpdate.CandidateState.Version.Replace('.', '-'))')]")
     if ($ReleaseNotesTitleNode) {
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node; $Node = $Node.NextSibling) {
         if ($Node.Name -ne 'awsdocs-tabs') {

@@ -1,6 +1,8 @@
 param($Context)
 
-$Object1 = $Global:DumplingsStorage.PTVDownloads
+$ExportPTVDownloads = Get-DumplingsTaskExport -From '#PTV' -Key 'PTVDownloads'
+
+$Object1 = $ExportPTVDownloads
 $Object2 = $Object1.categories.Where({ $_.id -eq 'VISUM' }, 'First')[0]
 $Object3 = $Object2.items.Where({ $_.fileType -eq 'setup' -and $_.isLatest -and $_.edition -eq '64 bit' -and $_.description -eq 'PTV Visum' }, 'First')[0]
 

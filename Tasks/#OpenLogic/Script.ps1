@@ -19,4 +19,5 @@ $Builds = for ($Page = 0; $Page -lt 40; $Page++) {
   $Build
 }
 
-$Global:DumplingsStorage.OpenLogicBuilds = @($Builds | Sort-Object -Property Url -Unique | Sort-Object -Property SortKey -Descending)
+$Export_OpenLogicBuilds = @($Builds | Sort-Object -Property Url -Unique | Sort-Object -Property SortKey -Descending)
+Publish-DumplingsTaskExport -Key 'OpenLogicBuilds' -Value $Export_OpenLogicBuilds

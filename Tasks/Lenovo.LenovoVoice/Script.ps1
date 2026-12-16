@@ -1,5 +1,7 @@
 param($Context)
 
+$ExportLenovoVoice = Get-DumplingsTaskExport -From '#Lenovo.LenovoVoice' -Key 'LenovoVoice'
+
 $InstallerUrl = Use-PlaywrightPage -Stealth -Headless {
   param($Page)
 
@@ -18,12 +20,12 @@ $Context.CurrentState.Version = [regex]::Match($InstallerUrl, '([\d\.]+)\.exe').
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
-    if ($Global:DumplingsStorage.Contains('LenovoVoice') -and $Global:DumplingsStorage.LenovoVoice.Contains($TaskUpdate.CandidateState.Version)) {
+    if (($null -ne $ExportLenovoVoice) -and $ExportLenovoVoice.Contains($TaskUpdate.CandidateState.Version)) {
       # ReleaseNotes (zh-CN)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.LenovoVoice[$TaskUpdate.CandidateState.Version].ReleaseNotesCN
+        Value  = $ExportLenovoVoice[$TaskUpdate.CandidateState.Version].ReleaseNotesCN
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"

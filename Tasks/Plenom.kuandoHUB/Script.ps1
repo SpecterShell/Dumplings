@@ -1,6 +1,8 @@
 param($Context)
 
-$Object1 = $Global:DumplingsStorage.PlenomDownloadPage.SelectSingleNode('//ul[@class="live-search-list"]/li/a[contains(.,"kuandoHUB Windows")]')
+$ExportPlenomDownloadPage = Get-DumplingsTaskExport -From '#Plenom' -Key 'PlenomDownloadPage' | ConvertFrom-Html
+
+$Object1 = $ExportPlenomDownloadPage.SelectSingleNode('//ul[@class="live-search-list"]/li/a[contains(.,"kuandoHUB Windows")]')
 
 # Version
 $Context.CurrentState.Version = [regex]::Match($Object1.innerText, 'Version: (\d+(?:\.\d+)+)').Groups[1].Value

@@ -1,1 +1,1 @@
-$Global:DumplingsStorage.CarrierDownloadPage = Invoke-WebRequest -Uri 'https://www.carrier.com/commercial/en/us/software/hvac-system-design/software-downloads/' | ConvertFrom-Html
+Publish-DumplingsTaskExport -Key 'CarrierDownloadPage' -Value ([string](Invoke-WebRequest -Uri 'https://www.carrier.com/commercial/en/us/software/hvac-system-design/software-downloads/').Content)

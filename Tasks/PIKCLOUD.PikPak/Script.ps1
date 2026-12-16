@@ -1,5 +1,7 @@
 param($Context)
 
+$ExportPikPak = Get-DumplingsTaskExport -From '#PIKCLOUD.PikPak' -Key 'PikPak'
+
 function Read-Installer {
   $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Context.CurrentState.Installer[0].InstallerUrl
   # Version
@@ -12,18 +14,18 @@ function Read-Installer {
 
 function Get-ReleaseNotes {
   try {
-    if ($Global:DumplingsStorage.Contains('PikPak') -and $Global:DumplingsStorage.PikPak.Contains($Context.CurrentState.Version)) {
+    if (($null -ne $ExportPikPak) -and $ExportPikPak.Contains($Context.CurrentState.Version)) {
       # ReleaseNotes (en-US)
       $Context.CurrentState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.PikPak[$Context.CurrentState.Version].ReleaseNotes
+        Value  = $ExportPikPak[$Context.CurrentState.Version].ReleaseNotes
       }
       # ReleaseNotes (zh-CN)
       $Context.CurrentState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.PikPak[$Context.CurrentState.Version].ReleaseNotesCN
+        Value  = $ExportPikPak[$Context.CurrentState.Version].ReleaseNotesCN
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) and ReleaseNotes (zh-CN) for version $($Context.CurrentState.Version)"

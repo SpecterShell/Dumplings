@@ -1,5 +1,7 @@
 param($Context)
 
+$ExportBackup4all = Get-DumplingsTaskExport -From '#Softland.Backup4all' -Key 'Backup4all'
+
 function Read-Installer {
   $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Context.CurrentState.Installer[0].InstallerUrl
   # Version
@@ -10,15 +12,15 @@ function Read-Installer {
 
 function Get-ReleaseNotes {
   try {
-    if ($Global:DumplingsStorage.Contains('Backup4all') -and $Global:DumplingsStorage.Backup4all.Contains($Context.CurrentState.Version)) {
+    if (($null -ne $ExportBackup4all) -and $ExportBackup4all.Contains($Context.CurrentState.Version)) {
       # ReleaseTime
-      $Context.CurrentState.ReleaseTime = $Global:DumplingsStorage.Backup4all[$Context.CurrentState.Version].ReleaseTime | Get-Date -AsUTC
+      $Context.CurrentState.ReleaseTime = $ExportBackup4all[$Context.CurrentState.Version].ReleaseTime | Get-Date -AsUTC
 
       # ReleaseNotes (en-US)
       $Context.CurrentState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.Backup4all[$Context.CurrentState.Version].ReleaseNotes
+        Value  = $ExportBackup4all[$Context.CurrentState.Version].ReleaseNotes
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"

@@ -1,5 +1,7 @@
 param($Context)
 
+$ExportFoxmail = Get-DumplingsTaskExport -From '#Tencent.Foxmail' -Key 'Foxmail'
+
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
   InstallerUrl = 'https://www.foxmail.com/win/download'
@@ -11,12 +13,12 @@ $Context.CurrentState.Version = [regex]::Match((Get-RedirectedUrl -Uri 'https://
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
-    if ($Global:DumplingsStorage.Contains('Foxmail') -and $Global:DumplingsStorage.Foxmail.Contains($TaskUpdate.CandidateState.Version)) {
+    if (($null -ne $ExportFoxmail) -and $ExportFoxmail.Contains($TaskUpdate.CandidateState.Version)) {
       # ReleaseNotes (zh-CN)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.Foxmail[$TaskUpdate.CandidateState.Version].ReleaseNotesCN
+        Value  = $ExportFoxmail[$TaskUpdate.CandidateState.Version].ReleaseNotesCN
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"

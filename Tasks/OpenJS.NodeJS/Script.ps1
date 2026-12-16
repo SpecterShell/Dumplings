@@ -1,6 +1,8 @@
 param($Context)
 
-$Object1 = $Global:DumplingsStorage.NodeJSReleases |
+$ExportNodeJSReleases = Get-DumplingsTaskExport -From '#OpenJS.NodeJS' -Key 'NodeJSReleases'
+
+$Object1 = $ExportNodeJSReleases |
   Where-Object -FilterScript { -not $_.lts -and $_.version -notmatch 'alpha|beta|rc' } |
   # Sort-Object -Property { [ChunkVersion]($_.version) } |
   Select-Object -First 1

@@ -1,7 +1,9 @@
 param($Context)
 
+$ExportCPUZDownloadPage = Get-DumplingsTaskExport -From '#CPUID.CPU-Z' -Key 'CPUZDownloadPage'
+
 # Version
-$Context.CurrentState.Version = [regex]::Match($Global:DumplingsStorage.CPUZDownloadPage.Links.Where({ try { $_.href.EndsWith('.exe') -and $_.href.Contains('-gbt') } catch {} }, 'First')[0].href, '(\d+(?:\.\d+)+)').Groups[1].Value
+$Context.CurrentState.Version = [regex]::Match($ExportCPUZDownloadPage.Links.Where({ try { $_.href.EndsWith('.exe') -and $_.href.Contains('-gbt') } catch {} }, 'First')[0].href, '(\d+(?:\.\d+)+)').Groups[1].Value
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
@@ -12,7 +14,7 @@ $Context.CurrentState.Installer += [ordered]@{
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
-    $Object1 = $Global:DumplingsStorage.CPUZDownloadPage | ConvertFrom-Html
+    $Object1 = $ExportCPUZDownloadPage.Content | ConvertFrom-Html
 
     $ReleaseNotesTitleNode = $Object1.SelectSingleNode("//div[@id='version-history']/div[contains(.//div[@class='version'], '$($TaskUpdate.CandidateState.Version)')]")
     if ($ReleaseNotesTitleNode) {

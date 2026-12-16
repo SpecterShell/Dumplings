@@ -1,5 +1,7 @@
 param($Context)
 
+$ExportAGTEKDownloadPage = Get-DumplingsTaskExport -From '#AGTEK' -Key 'AGTEKDownloadPage' | ConvertFrom-Html
+
 function Read-Installer {
   $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Context.CurrentState.Installer[0].InstallerUrl
   # InstallerSha256
@@ -19,7 +21,7 @@ function Get-ReleaseNotes {
   }
 }
 
-$Object1 = $Global:DumplingsStorage.AGTEKDownloadPage
+$Object1 = $ExportAGTEKDownloadPage
 $Object2 = $Object1.SelectSingleNode('//tr[contains(./td[@class="td-filename"], "MaterialsSA")]')
 
 # Version

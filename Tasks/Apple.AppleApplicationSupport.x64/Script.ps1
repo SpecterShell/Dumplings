@@ -1,6 +1,8 @@
 param($Context)
 
-$Object1 = $Global:DumplingsStorage.AppleProducts
+$ExportAppleProducts = Get-DumplingsTaskExport -From '#Apple' -Key 'AppleProducts'
+
+$Object1 = $ExportAppleProducts
 $Object2 = $Object1.Products.GetEnumerator().Where({ $_.Value.Contains('ServerMetadataURL') -and $_.Value.ServerMetadataURL.Contains('WINDOWS64_iCloud.smd') })[-1].Value
 $Object3 = Invoke-RestMethod -Uri $Object2.Distributions.English
 

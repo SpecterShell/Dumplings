@@ -1,6 +1,8 @@
 param($Context)
 
-$Object1 = $Global:DumplingsStorage.NxMetaApps
+$ExportNxMetaApps = Get-DumplingsTaskExport -From '#NetworkOptix.NxMeta' -Key 'NxMetaApps'
+
+$Object1 = $ExportNxMetaApps
 
 # Version
 $Context.CurrentState.Version = $Object1.releases.version

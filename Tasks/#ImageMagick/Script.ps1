@@ -1,2 +1,3 @@
 $Prefix = 'https://imagemagick.org/archive/binaries/'
-$Global:DumplingsStorage.ImageMagickFileList = Invoke-RestMethod -Uri "${Prefix}digest.rdf"
+$ImageMagickXml = Invoke-RestMethod -Uri "${Prefix}digest.rdf"
+Publish-DumplingsTaskExport -Key 'ImageMagickFileList' -Value ([string]$ImageMagickXml.OuterXml)

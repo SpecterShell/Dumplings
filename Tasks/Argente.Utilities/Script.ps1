@@ -1,17 +1,21 @@
 param($Context)
 
+$ExportArgenteX86 = Get-DumplingsTaskExport -From '#Argente' -Key 'ArgenteX86'
+$ExportArgenteX64 = Get-DumplingsTaskExport -From '#Argente' -Key 'ArgenteX64'
+$ExportArgenteARM64 = Get-DumplingsTaskExport -From '#Argente' -Key 'ArgenteARM64'
+
 # x86 EXE
-$Object1 = $Global:DumplingsStorage.ArgenteX86.data.Where({ $_.name -eq 'Argente Utilities' -and $_.installer -eq 'utilitiesx86' }, 'First')[0]
+$Object1 = $ExportArgenteX86.data.Where({ $_.name -eq 'Argente Utilities' -and $_.installer -eq 'utilitiesx86' }, 'First')[0]
 # x64 EXE
-$Object2 = $Global:DumplingsStorage.ArgenteX64.data.Where({ $_.name -eq 'Argente Utilities' -and $_.installer -eq 'utilitiesx64' }, 'First')[0]
+$Object2 = $ExportArgenteX64.data.Where({ $_.name -eq 'Argente Utilities' -and $_.installer -eq 'utilitiesx64' }, 'First')[0]
 # arm64 EXE
-$Object3 = $Global:DumplingsStorage.ArgenteARM64.data.Where({ $_.name -eq 'Argente Utilities' -and $_.installer -eq 'utilitiesarm64' }, 'First')[0]
+$Object3 = $ExportArgenteARM64.data.Where({ $_.name -eq 'Argente Utilities' -and $_.installer -eq 'utilitiesarm64' }, 'First')[0]
 # x86 Portable
-$Object4 = $Global:DumplingsStorage.ArgenteX86.data.Where({ $_.name -eq 'Argente Utilities' -and $_.installer -eq 'utilitiesx86portable' }, 'First')[0]
+$Object4 = $ExportArgenteX86.data.Where({ $_.name -eq 'Argente Utilities' -and $_.installer -eq 'utilitiesx86portable' }, 'First')[0]
 # x64 Portable
-$Object5 = $Global:DumplingsStorage.ArgenteX64.data.Where({ $_.name -eq 'Argente Utilities' -and $_.installer -eq 'utilitiesx64portable' }, 'First')[0]
+$Object5 = $ExportArgenteX64.data.Where({ $_.name -eq 'Argente Utilities' -and $_.installer -eq 'utilitiesx64portable' }, 'First')[0]
 # arm64 Portable
-$Object6 = $Global:DumplingsStorage.ArgenteARM64.data.Where({ $_.name -eq 'Argente Utilities' -and $_.installer -eq 'utilitiesarm64portable' }, 'First')[0]
+$Object6 = $ExportArgenteARM64.data.Where({ $_.name -eq 'Argente Utilities' -and $_.installer -eq 'utilitiesarm64portable' }, 'First')[0]
 
 if (@(@($Object1.version, $Object2.version, $Object3.version, $Object4.version, $Object5.version, $Object6.version) | Sort-Object -Unique).Count -gt 1) {
   Write-DumplingsTaskLog -Context $Context -Level Error -Message "Inconsistent versions: x86 EXE: $($Object1.version), x64 EXE: $($Object2.version), arm64 EXE: $($Object3.version), x86 Portable: $($Object4.version), x64 Portable: $($Object5.version), arm64 Portable: $($Object6.version)"

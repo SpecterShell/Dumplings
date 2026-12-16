@@ -1,6 +1,8 @@
 param($Context)
 
-$Match = [regex]::Match($Global:DumplingsStorage.QuarkDownloadPage.Content, '(?s)<h5>QuarkXPress Document Converter\s*</h5>.*?utm_content=qdcv(?<Version>[\d.]+).*?file_url=(?<InstallerUrl>https://files\.quark\.com/Protected/qxp/[^"&\s]+_win\.zip).*?alt="windows"')
+$ExportQuarkDownloadPage = Get-DumplingsTaskExport -From '#Quark' -Key 'QuarkDownloadPage'
+
+$Match = [regex]::Match($ExportQuarkDownloadPage.Content, '(?s)<h5>QuarkXPress Document Converter\s*</h5>.*?utm_content=qdcv(?<Version>[\d.]+).*?file_url=(?<InstallerUrl>https://files\.quark\.com/Protected/qxp/[^"&\s]+_win\.zip).*?alt="windows"')
 if (-not $Match.Success) { throw 'QuarkXPress Document Converter Windows installer link was not found.' }
 
 # Version

@@ -1,6 +1,8 @@
 param($Context)
 
-$Object1 = $Global:DumplingsStorage.SapMachineBuilds.assets.'21'.releases.Where({ $_.jdk.Contains('windows-x64-installer') }, 'First')[0]
+$ExportSapMachineBuilds = Get-DumplingsTaskExport -From '#SAP.SapMachine' -Key 'SapMachineBuilds'
+
+$Object1 = $ExportSapMachineBuilds.assets.'21'.releases.Where({ $_.jdk.Contains('windows-x64-installer') }, 'First')[0]
 
 # Version
 $Context.CurrentState.Version = $Object1.tag -replace '^sapmachine-'

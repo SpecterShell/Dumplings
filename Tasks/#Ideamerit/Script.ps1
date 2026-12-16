@@ -1,1 +1,1 @@
-$Global:DumplingsStorage.IdeameritDownloadPage = Invoke-WebRequest -Uri 'https://www.datensen.com/download.html' | ConvertFrom-Html
+Publish-DumplingsTaskExport -Key 'IdeameritDownloadPage' -Value ([string](Invoke-WebRequest -Uri 'https://www.datensen.com/download.html').Content)

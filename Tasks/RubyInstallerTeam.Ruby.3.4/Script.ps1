@@ -1,6 +1,8 @@
 param($Context)
 
-$Object1 = $Global:DumplingsStorage.RubyGitHubReleases.Where({ $_.tag_name.StartsWith('RubyInstaller-3.4.') }, 'First')[0]
+$ExportRubyGitHubReleases = Get-DumplingsTaskExport -From '#RubyInstallerTeam' -Key 'RubyGitHubReleases'
+
+$Object1 = $ExportRubyGitHubReleases.Where({ $_.tag_name.StartsWith('RubyInstaller-3.4.') }, 'First')[0]
 
 # Version
 $Context.CurrentState.Version = $Object1.tag_name -creplace '^RubyInstaller-'

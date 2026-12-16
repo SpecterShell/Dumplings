@@ -1,8 +1,10 @@
 param($Context)
 
+$ExportWatchGuardDownloadPage = Get-DumplingsTaskExport -From '#WatchGuard' -Key 'WatchGuardDownloadPage'
+
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  InstallerUrl = $Global:DumplingsStorage.WatchGuardDownloadPage.Links.Where({ try { $_.href.EndsWith('.exe') -and $_.href.Contains('WG-Authentication-Gateway') } catch {} }, 'First')[0].href
+  InstallerUrl = $ExportWatchGuardDownloadPage.Links.Where({ try { $_.href.EndsWith('.exe') -and $_.href.Contains('WG-Authentication-Gateway') } catch {} }, 'First')[0].href
 }
 
 # Version

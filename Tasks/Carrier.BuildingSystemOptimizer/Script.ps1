@@ -1,6 +1,8 @@
 param($Context)
 
-$Object1 = $Global:DumplingsStorage.CarrierDownloadPage.SelectSingleNode('//tr[contains(./td[1], "Building System Optimizer")]')
+$ExportCarrierDownloadPage = Get-DumplingsTaskExport -From '#Carrier' -Key 'CarrierDownloadPage' | ConvertFrom-Html
+
+$Object1 = $ExportCarrierDownloadPage.SelectSingleNode('//tr[contains(./td[1], "Building System Optimizer")]')
 
 # Version
 $Context.CurrentState.Version = [regex]::Match($Object1.SelectSingleNode('./td[2]').InnerText, '(\d+(?:\.\d+)+)').Groups[1].Value

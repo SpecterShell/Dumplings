@@ -2,10 +2,11 @@ param($Context)
 
 $OldReleasesPath = Join-Path $PSScriptRoot 'Releases.yaml'
 if (Test-Path -Path $OldReleasesPath) {
-  $Global:DumplingsStorage['QIYU'] = $OldReleases = Get-Content -Path $OldReleasesPath -Raw | ConvertFrom-Yaml -Ordered
+  $OldReleases = Get-Content -Path $OldReleasesPath -Raw | ConvertFrom-Yaml -Ordered
 } else {
-  $Global:DumplingsStorage['QIYU'] = $OldReleases = [ordered]@{}
+  $OldReleases = [ordered]@{}
 }
+Publish-DumplingsTaskExport -Key 'QIYU' -Value $OldReleases
 
 $Prefix = 'https://res.qiyukf.net/qiyu-desktop/prod/'
 
@@ -23,7 +24,7 @@ $HistoryUpdate = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Contex
 switch -Regex ($HistoryUpdate.StatusFlags -join '|') {
   'New|Changed|Updated|Rollbacked' {
     # ReleaseTime
-    $Context.CurrentState.ReleaseTime = $Object1.releaseDate | Get-Date -AsUTC
+    $Context.CurrentState.ReleaseTime = ([datetime]($Object1.releaseDate | Get-Date -AsUTC)).ToUniversalTime()
 
     # ReleaseNotes (zh-CN)
     $Context.CurrentState.Locale += [ordered]@{
@@ -61,3 +62,5 @@ switch -Regex ($HistoryUpdate.StatusFlags -join '|') {
     Send-DumplingsTaskMessage -Context $Context -FollowLog
   }
 }
+
+Publish-DumplingsTaskExport -Key 'QIYU' -Value $OldReleases

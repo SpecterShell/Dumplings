@@ -1,5 +1,7 @@
 param($Context)
 
+$ExportLMStudio = Get-DumplingsTaskExport -From '#ElementLabs.LMStudio' -Key 'LMStudio'
+
 # Installer
 $Context.CurrentState.Installer += $InstallerX64 = [ordered]@{
   Architecture = 'x64'
@@ -29,12 +31,12 @@ switch -Regex ($TaskUpdate.StatusFlags -join '|') {
     $Context.CurrentState.RealVersion = $InstallerFile | Read-ProductVersionFromExe
 
     try {
-      if ($Global:DumplingsStorage.Contains('LMStudio') -and $Global:DumplingsStorage.LMStudio.Contains($Context.CurrentState.RealVersion)) {
+      if (($null -ne $ExportLMStudio) -and $ExportLMStudio.Contains($Context.CurrentState.RealVersion)) {
         # ReleaseNotes (en-US)
         $Context.CurrentState.Locale += [ordered]@{
           Locale = 'en-US'
           Key    = 'ReleaseNotes'
-          Value  = $Global:DumplingsStorage.LMStudio[$Context.CurrentState.RealVersion].ReleaseNotes
+          Value  = $ExportLMStudio[$Context.CurrentState.RealVersion].ReleaseNotes
         }
       } else {
         Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"

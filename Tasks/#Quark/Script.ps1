@@ -1,2 +1,8 @@
-$Global:DumplingsStorage.QuarkApps = Invoke-WebRequest -Uri 'https://qxpinfo.quark.com/Autoupdate/QuarkServer.xml' | Read-ResponseContent | ConvertFrom-Xml
-$Global:DumplingsStorage.QuarkDownloadPage = Invoke-PlaywrightFetch -Uri 'https://www.quark.com/support/installers' -Headless -Stealth -WaitUntil NetworkIdle
+$QuarkAppsXml = Invoke-WebRequest -Uri 'https://qxpinfo.quark.com/Autoupdate/QuarkServer.xml' | Read-ResponseContent
+$QuarkDownloadPage = Invoke-PlaywrightFetch -Uri 'https://www.quark.com/support/installers' -Headless -Stealth -WaitUntil NetworkIdle
+Publish-DumplingsTaskExport -Data ([ordered]@{
+  QuarkApps         = [string]$QuarkAppsXml
+  QuarkDownloadPage = [ordered]@{
+    Content = [string]$QuarkDownloadPage.Content
+  }
+})

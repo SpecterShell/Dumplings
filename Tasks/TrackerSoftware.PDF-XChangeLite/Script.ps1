@@ -1,11 +1,13 @@
 param($Context)
 
+$ExportTrackerSoftwareApps = Get-DumplingsTaskExport -From '#TrackerSoftware' -Key 'TrackerSoftwareApps' | ConvertFrom-Xml
+
 # x86
-$Object1 = $Global:DumplingsStorage.TrackerSoftwareApps.UpdaterData.bundle.Where({ $_.id -eq 'DriverLite.x32' }, 'First')[0].update[-1]
+$Object1 = $ExportTrackerSoftwareApps.UpdaterData.bundle.Where({ $_.id -eq 'DriverLite.x32' }, 'First')[0].update[-1]
 $VersionX86 = $Object1.version
 
 # x64
-$Object2 = $Global:DumplingsStorage.TrackerSoftwareApps.UpdaterData.bundle.Where({ $_.id -eq 'DriverLite.x64' }, 'First')[0].update[-1]
+$Object2 = $ExportTrackerSoftwareApps.UpdaterData.bundle.Where({ $_.id -eq 'DriverLite.x64' }, 'First')[0].update[-1]
 $VersionX64 = $Object2.version
 
 if ($VersionX86 -ne $VersionX64) {

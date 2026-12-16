@@ -1,5 +1,7 @@
 param($Context)
 
+$ExportQIYU = Get-DumplingsTaskExport -From '#NetEase.QIYU' -Key 'QIYU'
+
 $Object1 = Invoke-RestMethod -Uri 'https://qiyukf.com/download/getDownloadInfoV2?type=pcWorkstation'
 
 # Version
@@ -17,12 +19,12 @@ if ($TaskUpdate.NeedsMetadata) {
     # ReleaseTime
     $TaskUpdate.CandidateState.ReleaseTime = $Object1.result.pcWorkstation.updateTime | Get-Date -Format 'yyyy-MM-dd'
 
-    if ($Global:DumplingsStorage.Contains('QIYU') -and $Global:DumplingsStorage.QIYU.Contains($TaskUpdate.CandidateState.Version)) {
+    if (($null -ne $ExportQIYU) -and $ExportQIYU.Contains($TaskUpdate.CandidateState.Version)) {
       # ReleaseNotes (zh-CN)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.QIYU[$TaskUpdate.CandidateState.Version].ReleaseNotesCN
+        Value  = $ExportQIYU[$TaskUpdate.CandidateState.Version].ReleaseNotesCN
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"

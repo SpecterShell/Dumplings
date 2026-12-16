@@ -1,6 +1,8 @@
 param($Context)
 
-$InstallerLink = $Global:DumplingsStorage.BrinkSoftwareDownloadPage.Links.Where({ try { $_.href.Contains('.exe') -and $_.href.Contains('IbisCalculerenVoorInstallatie') -and $_.href.Contains('x64') } catch {} }, 'Last')[0]
+$ExportBrinkSoftwareDownloadPage = Get-DumplingsTaskExport -From '#BrinkSoftware' -Key 'BrinkSoftwareDownloadPage'
+
+$InstallerLink = $ExportBrinkSoftwareDownloadPage.Links.Where({ try { $_.href.Contains('.exe') -and $_.href.Contains('IbisCalculerenVoorInstallatie') -and $_.href.Contains('x64') } catch {} }, 'Last')[0]
 
 # Version
 $Context.CurrentState.Version = [regex]::Match($InstallerLink.OuterHtml, '(\d+(?:\.\d+){2,})').Groups[1].Value

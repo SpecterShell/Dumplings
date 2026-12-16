@@ -1,14 +1,16 @@
 param($Context)
 
+$ExportTunnelBear = Get-DumplingsTaskExport -From '#TunnelBear.TunnelBear' -Key 'TunnelBear'
+
 function Get-ReleaseNotes {
   param([Collections.IDictionary]$CandidateState)
   try {
-    if ($Global:DumplingsStorage.Contains('TunnelBear') -and $Global:DumplingsStorage['TunnelBear'].Contains($CandidateState.Version)) {
+    if (($null -ne $ExportTunnelBear) -and $ExportTunnelBear.Contains($CandidateState.Version)) {
       # ReleaseNotes (en-US)
       $CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage['TunnelBear'][$CandidateState.Version].ReleaseNotes
+        Value  = $ExportTunnelBear[$CandidateState.Version].ReleaseNotes
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($CandidateState.Version)"

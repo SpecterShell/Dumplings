@@ -1,17 +1,19 @@
 param($Context)
 
+$ExportClockify = Get-DumplingsTaskExport -From '#Clockify.Clockify' -Key 'Clockify'
+
 function Get-ReleaseNotes {
   param([Collections.IDictionary]$CandidateState)
   try {
-    if ($Global:DumplingsStorage.Contains('Clockify') -and $Global:DumplingsStorage.Clockify.Contains($CandidateState.Version)) {
+    if (($null -ne $ExportClockify) -and $ExportClockify.Contains($CandidateState.Version)) {
       # ReleaseTime
-      $CandidateState.ReleaseTime = $Global:DumplingsStorage.Clockify[$CandidateState.Version].ReleaseTime | Get-Date -AsUTC
+      $CandidateState.ReleaseTime = $ExportClockify[$CandidateState.Version].ReleaseTime | Get-Date -AsUTC
 
       # ReleaseNotes (en-US)
       $CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.Clockify[$CandidateState.Version].ReleaseNotes
+        Value  = $ExportClockify[$CandidateState.Version].ReleaseNotes
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($CandidateState.Version)"

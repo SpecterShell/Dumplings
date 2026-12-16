@@ -1,8 +1,10 @@
 param($Context)
 
+$ExportVisionAidDownloadPage = Get-DumplingsTaskExport -From '#VisionAid' -Key 'VisionAidDownloadPage'
+
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  InstallerUrl = $Global:DumplingsStorage.VisionAidDownloadPage.Where({ try { $_.href.EndsWith('.msi') -and $_.href -match 'Vocalizer' -and $_.outerHTML -match 'Czech' } catch {} }, 'First')[0].href | ConvertTo-UnescapedUri
+  InstallerUrl = $ExportVisionAidDownloadPage.Where({ try { $_.href.EndsWith('.msi') -and $_.href -match 'Vocalizer' -and $_.outerHTML -match 'Czech' } catch {} }, 'First')[0].href | ConvertTo-UnescapedUri
 }
 
 # Version

@@ -1,8 +1,11 @@
 param($Context)
 
+$ExportPWPWDownloadPagePrefix = Get-DumplingsTaskExport -From '#PWPW' -Key 'PWPWDownloadPagePrefix'
+$ExportPWPWDownloadPage = Get-DumplingsTaskExport -From '#PWPW' -Key 'PWPWDownloadPage'
+
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  InstallerUrl = Join-Uri $Global:DumplingsStorage.PWPWDownloadPagePrefix $Global:DumplingsStorage.PWPWDownloadPage.Links.Where({ try { $_.href -match 'Sigman_[\d.]+\.exe$' } catch {} }, 'First')[0].href
+  InstallerUrl = Join-Uri $ExportPWPWDownloadPagePrefix $ExportPWPWDownloadPage.Links.Where({ try { $_.href -match 'Sigman_[\d.]+\.exe$' } catch {} }, 'First')[0].href
 }
 
 # Version

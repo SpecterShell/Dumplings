@@ -73,7 +73,7 @@ Write-DumplingsTaskLog -Context $Context -Message "Updating the branch ${OriginR
 
 try {
   $null = Invoke-GitHubApi -Uri "https://api.github.com/repos/${OriginRepoOwner}/${OriginRepoName}/git/refs/heads/${OriginRepoBranch}" -Method Patch -Body @{
-    sha = $Global:DumplingsStorage['UpstreamSha'] ??= (Invoke-GitHubApi -Uri "https://api.github.com/repos/${UpstreamRepoOwner}/${UpstreamRepoName}/git/ref/heads/${UpstreamRepoBranch}").object.sha
+    sha = (Invoke-GitHubApi -Uri "https://api.github.com/repos/${UpstreamRepoOwner}/${UpstreamRepoName}/git/ref/heads/${UpstreamRepoBranch}").object.sha
   }
 } catch {
   Write-DumplingsTaskWarning -Context $Context -Message 'Failed to update the branch' -ErrorRecord $_

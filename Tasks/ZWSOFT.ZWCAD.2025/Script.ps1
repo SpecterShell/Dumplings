@@ -1,6 +1,9 @@
 param($Context)
 
-$Object1 = $Global:DumplingsStorage.ZWSOFTApps.data.Where({ $_.title -eq '中望CAD 2025' }, 'First')[0]
+$ExportZWSOFTApps = Get-DumplingsTaskExport -From '#ZWSOFT' -Key 'ZWSOFTApps'
+$ExportZWCAD2025 = Get-DumplingsTaskExport -From '#ZWSOFT.ZWCAD.2025' -Key 'ZWCAD2025'
+
+$Object1 = $ExportZWSOFTApps.data.Where({ $_.title -eq '中望CAD 2025' }, 'First')[0]
 $Object2 = Invoke-WebRequest -Uri $Object1.download[0].url
 
 # Installer
@@ -25,18 +28,18 @@ if ($TaskUpdate.NeedsMetadata) {
   $TaskUpdate.CandidateState.RealVersion = $InstallerFile | Read-ProductVersionFromExe
 
   try {
-    if ($Global:DumplingsStorage.Contains('ZWCAD2025') -and $Global:DumplingsStorage['ZWCAD2025'].Contains($TaskUpdate.CandidateState.RealVersion)) {
+    if (($null -ne $ExportZWCAD2025) -and $ExportZWCAD2025.Contains($TaskUpdate.CandidateState.RealVersion)) {
       # ReleaseNotes (en-US)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage['ZWCAD2025'][$TaskUpdate.CandidateState.RealVersion].ReleaseNotesEN
+        Value  = $ExportZWCAD2025[$TaskUpdate.CandidateState.RealVersion].ReleaseNotesEN
       }
       # ReleaseNotes (zh-CN)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage['ZWCAD2025'][$TaskUpdate.CandidateState.RealVersion].ReleaseNotesCN
+        Value  = $ExportZWCAD2025[$TaskUpdate.CandidateState.RealVersion].ReleaseNotesCN
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) and ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"

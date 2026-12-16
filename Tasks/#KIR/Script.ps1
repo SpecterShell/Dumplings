@@ -1,1 +1,1 @@
-$Global:DumplingsStorage.KIRDownloadPage = Invoke-WebRequest -Uri 'https://www.elektronicznypodpis.pl/en/applications-and-drivers' | ConvertFrom-Html
+Publish-DumplingsTaskExport -Key 'KIRDownloadPage' -Value ([string](Invoke-WebRequest -Uri 'https://www.elektronicznypodpis.pl/en/applications-and-drivers').Content)

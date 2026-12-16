@@ -1,1 +1,2 @@
-$Global:DumplingsStorage.AppleProducts = Invoke-RestMethod -Uri 'https://swcatalog.apple.com/content/catalogs/others/index-windows-1.sucatalog' | ConvertFrom-PropertyList
+$Export_AppleProducts = Invoke-RestMethod -Uri 'https://swcatalog.apple.com/content/catalogs/others/index-windows-1.sucatalog' | ConvertFrom-PropertyList
+Publish-DumplingsTaskExport -Key 'AppleProducts' -Value $Export_AppleProducts

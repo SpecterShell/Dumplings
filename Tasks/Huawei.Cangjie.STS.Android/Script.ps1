@@ -1,10 +1,18 @@
 param($Context)
 
-$Filename = $Global:DumplingsStorage.CangjieSTSPage.SelectSingleNode("//div[contains(@class, 'ivu-col') and contains(text(), 'cangjie-sdk-windows-x64-android-') and contains(text(), '.exe')]").InnerText.Trim()
+$Cangjie = Get-DumplingsTaskExport -From '#Huawei.Cangjie'
+$Filename = $Cangjie.CangjieSTSFilenames.Android
+if ([string]::IsNullOrWhiteSpace($Filename)) {
+  throw 'Missing Huawei Cangjie STS Android installer filename from #Huawei.Cangjie export.'
+}
+$UrlMatch = [regex]::Match($Cangjie.CangjieVersionJS, "url:`"([^`"]+$([regex]::Escape($Filename))[^`"]+?)`"")
+if (-not $UrlMatch.Success) {
+  throw "Could not match installer URL for Huawei Cangjie STS Android filename '$Filename'."
+}
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  InstallerUrl = Join-Uri $Global:DumplingsStorage.CangjieSTSPrefix ([regex]::Match($Global:DumplingsStorage.CangjieVersionJS, "url:`"([^`"]+$([regex]::Escape($Filename))[^`"]+?)`"").Groups[1].Value)
+  InstallerUrl = Join-Uri $Cangjie.CangjieSTSPrefix $UrlMatch.Groups[1].Value
 }
 
 # Version
@@ -14,7 +22,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $TaskUpdate.CandidateState.ReleaseTime = [regex]::Match($Global:DumplingsStorage.CangjieSTSPage.SelectSingleNode('//div[@class="subpage-content-time"]').InnerText, '(20\d{2}/\d{1,2}/\d{1,2})').Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
+    $TaskUpdate.CandidateState.ReleaseTime = [regex]::Match($Cangjie.CangjieSTSDateText, '(20\d{2}/\d{1,2}/\d{1,2})').Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
@@ -31,7 +39,7 @@ if ($TaskUpdate.NeedsMetadata) {
     $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
       Key    = 'ReleaseNotesUrl'
-      Value  = $ReleaseNotesUrl = Join-Uri $Global:DumplingsStorage.CangjieSTSPrefix $Object1.SelectSingleNode('//a[contains(., "版本说明")]').Attributes['href'].Value
+      Value  = $ReleaseNotesUrl = Join-Uri $Cangjie.CangjieSTSPrefix $Cangjie.CangjieSTSNotesHref
     }
 
     $Object4 = Invoke-WebRequest -Uri ('https://docs.cangjie-lang.cn/docs' + [System.Web.HttpUtility]::ParseQueryString(([uri]$ReleaseNotesUrl).Query)['url']) | ConvertFrom-Html

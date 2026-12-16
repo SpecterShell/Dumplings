@@ -1,9 +1,12 @@
 param($Context)
 
+$DellCatalog = Get-DumplingsTaskExport -From '#Dell' -Key 'DellCatalog'
+# $DellCatalog2 = Get-DumplingsTaskExport -From '#Dell' -Key 'DellCatalog2'
+
 # x64
-$Object1 = $Global:DumplingsStorage.DellCatalog | Select-Xml -XPath '/dm:Manifest/dm:SoftwareComponent[./dm:SupportedDevices/dm:Device/@componentID="23400"]' -Namespace @{ dm = $Global:DumplingsStorage.DellCatalog.Manifest.xmlns } | Select-Object -ExpandProperty 'Node' -Last 1
+$Object1 = $DellCatalog['23400']
 # arm64
-# $Object2 = $Global:DumplingsStorage.DellCatalog2 | Select-Xml -XPath '/dm:Manifest/dm:SoftwareComponent[./dm:SupportedDevices/dm:Device/@componentID="113763"]' -Namespace @{ dm = $Global:DumplingsStorage.DellCatalog2.Manifest.xmlns } | Select-Object -ExpandProperty 'Node' -Last 1
+# $Object2 = $DellCatalog2['113763']
 
 # if ($Object1.vendorVersion -ne $Object2.vendorVersion) {
 #   Write-DumplingsTaskLog -Context $Context -Message "x64 version: $($Object1.vendorVersion)"

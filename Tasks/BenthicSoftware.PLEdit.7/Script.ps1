@@ -1,5 +1,8 @@
 param($Context)
 
+$ExportBenthicSoftwarePrefix = Get-DumplingsTaskExport -From '#BenthicSoftware' -Key 'BenthicSoftwarePrefix'
+$ExportBenthicSoftwareApps = Get-DumplingsTaskExport -From '#BenthicSoftware' -Key 'BenthicSoftwareApps'
+
 # x86
 $Object1 = Invoke-WebRequest -Uri 'https://www.benthicsoftware.com/install/pledit7.htm' | ConvertFrom-Html
 $VersionX86 = $Object1.SelectSingleNode('.//meta[@http-equiv="fversion"]').Attributes['content'].Value
@@ -19,11 +22,11 @@ $Context.CurrentState.Version = $VersionX64
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
   Architecture = 'x86'
-  InstallerUrl = Join-Uri $Global:DumplingsStorage.BenthicSoftwarePrefix $Global:DumplingsStorage.BenthicSoftwareApps.Links.Where({ $_.href.EndsWith('.exe') -and $_.href -match 'pledit7setup' -and $_.href -match '32bit' }, 'First')[0].href
+  InstallerUrl = Join-Uri $ExportBenthicSoftwarePrefix $ExportBenthicSoftwareApps.Links.Where({ $_.href.EndsWith('.exe') -and $_.href -match 'pledit7setup' -and $_.href -match '32bit' }, 'First')[0].href
 }
 $Context.CurrentState.Installer += [ordered]@{
   Architecture = 'x64'
-  InstallerUrl = Join-Uri $Global:DumplingsStorage.BenthicSoftwarePrefix $Global:DumplingsStorage.BenthicSoftwareApps.Links.Where({ $_.href.EndsWith('.exe') -and $_.href -match 'pledit7setup' -and $_.href -match '64bit' }, 'First')[0].href
+  InstallerUrl = Join-Uri $ExportBenthicSoftwarePrefix $ExportBenthicSoftwareApps.Links.Where({ $_.href.EndsWith('.exe') -and $_.href -match 'pledit7setup' -and $_.href -match '64bit' }, 'First')[0].href
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck

@@ -1,6 +1,8 @@
 param($Context)
 
-$regifyClient = $Global:DumplingsStorage.RegifyClients['regify_client']
+$ExportRegifyClients = Get-DumplingsTaskExport -From '#regify' -Key 'RegifyClients'
+
+$regifyClient = $ExportRegifyClients['regify_client']
 
 # Version
 $Context.CurrentState.Version = $regifyClient.Version

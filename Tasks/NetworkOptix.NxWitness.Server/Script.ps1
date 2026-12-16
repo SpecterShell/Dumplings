@@ -1,6 +1,8 @@
 param($Context)
 
-$Object1 = $Global:DumplingsStorage.NxWitnessApps
+$ExportNxWitnessApps = Get-DumplingsTaskExport -From '#NetworkOptix.NxWitness' -Key 'NxWitnessApps'
+
+$Object1 = $ExportNxWitnessApps
 
 # Version
 $Context.CurrentState.Version = $Object1.releases.version

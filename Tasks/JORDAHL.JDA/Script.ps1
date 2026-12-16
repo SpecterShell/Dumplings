@@ -1,8 +1,10 @@
 param($Context)
 
+$ExportPohlConDownloadPage = Get-DumplingsTaskExport -From '#PohlCon' -Key 'PohlConDownloadPage' | ConvertFrom-Html
+
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  InstallerUrl         = Join-Uri 'https://pohlcon.com/fileadmin/crossbase/SOF/PRO/' $Global:DumplingsStorage.PohlConDownloadPage.SelectSingleNode('//a[@class="figure__cover-link"][contains(@href,"SOF_PRO_JDA-EXPERT")]').Attributes['href'].Value
+  InstallerUrl         = Join-Uri 'https://pohlcon.com/fileadmin/crossbase/SOF/PRO/' $ExportPohlConDownloadPage.SelectSingleNode('//a[@class="figure__cover-link"][contains(@href,"SOF_PRO_JDA-EXPERT")]').Attributes['href'].Value
   NestedInstallerFiles = @(
     [ordered]@{
       RelativeFilePath = 'JDA.Setup.exe'

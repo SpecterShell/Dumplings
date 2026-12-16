@@ -1,6 +1,8 @@
 param($Context)
 
-$Object1 = $Global:DumplingsStorage.QuarkApps.ProductsRegister.ProductType.Where({ $_.Type -eq 'Updates' }, 'First')[0].ProductDetails.Where({ $_.ProductCode -eq 'com.quark.QuarkUpdate.2' }, 'First')[0]
+$ExportQuarkApps = Get-DumplingsTaskExport -From '#Quark' -Key 'QuarkApps' | ConvertFrom-Xml
+
+$Object1 = $ExportQuarkApps.ProductsRegister.ProductType.Where({ $_.Type -eq 'Updates' }, 'First')[0].ProductDetails.Where({ $_.ProductCode -eq 'com.quark.QuarkUpdate.2' }, 'First')[0]
 
 # Version
 $Context.CurrentState.Version = $Object1.PackageCode

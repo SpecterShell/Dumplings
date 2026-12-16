@@ -1,8 +1,10 @@
 param($Context)
 
+$ExportQQApps = Get-DumplingsTaskExport -From '#Tencent.QQ' -Key 'QQApps'
+
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  InstallerUrl = $Global:DumplingsStorage.QQApps.downloadUrl.Replace('dldir1.qq.com', 'dldir1v6.qq.com')
+  InstallerUrl = $ExportQQApps.downloadUrl.Replace('dldir1.qq.com', 'dldir1v6.qq.com')
 }
 
 if ($Context.CurrentState.Installer[0].InstallerUrl -notmatch '\d+\.\d+\.\d+.\d{5}') {
@@ -17,7 +19,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $TaskUpdate.CandidateState.ReleaseTime = $Global:DumplingsStorage.QQApps.updateDate | Get-Date -Format 'yyyy-MM-dd'
+    $TaskUpdate.CandidateState.ReleaseTime = $ExportQQApps.updateDate | Get-Date -Format 'yyyy-MM-dd'
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
@@ -26,7 +28,7 @@ if ($TaskUpdate.NeedsMetadata) {
     $Object3 = Invoke-WebRequest -Uri 'https://im.qq.com/pcqq/support.html'
     $Object4 = Invoke-RestMethod -Uri ('https:' + [regex]::Match($Object3.Content, 'rainbowConfigUrl\s*=\s*"(.+?)"').Groups[1].Value) | Get-EmbeddedJson -StartsFrom 'var params= ' | ConvertFrom-Json
 
-    $ReleaseNotesObject = $Object4.log.Where({ $_.version.EndsWith($Global:DumplingsStorage.QQApps.version) }, 'First')
+    $ReleaseNotesObject = $Object4.log.Where({ $_.version.EndsWith($ExportQQApps.version) }, 'First')
     if ($ReleaseNotesObject) {
       # ReleaseNotes (zh-CN)
       $TaskUpdate.CandidateState.Locale += [ordered]@{

@@ -1,6 +1,8 @@
 param($Context)
 
-$Object1 = $Global:DumplingsStorage.MYOBApps.items.Where({ $_.fields.product -eq 'AccountRight PC Edition' }, 'First')[0]
+$ExportMYOBApps = Get-DumplingsTaskExport -From '#MYOB' -Key 'MYOBApps'
+
+$Object1 = $ExportMYOBApps.items.Where({ $_.fields.product -eq 'AccountRight PC Edition' }, 'First')[0]
 
 # Version
 $Context.CurrentState.Version = [regex]::Match($Object1.fields.version, '(\d+(?:\.\d+)+)').Groups[1].Value

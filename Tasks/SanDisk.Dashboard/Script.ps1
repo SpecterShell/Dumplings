@@ -1,5 +1,7 @@
 param($Context)
 
+$ExportDashboard = Get-DumplingsTaskExport -From '#SanDisk.Dashboard' -Key 'Dashboard'
+
 function Read-Installer {
   $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Context.CurrentState.Installer[0].InstallerUrl
   $InstallerFileExtracted = New-TempFolder
@@ -17,9 +19,9 @@ function Read-Installer {
 
 function Get-ReleaseTime {
   try {
-    if ($Global:DumplingsStorage.Contains('Dashboard') -and $Global:DumplingsStorage.Dashboard.Contains($Context.CurrentState.Version)) {
+    if (($null -ne $ExportDashboard) -and $ExportDashboard.Contains($Context.CurrentState.Version)) {
       # ReleaseTime
-      $Context.CurrentState.ReleaseTime = $Global:DumplingsStorage.Dashboard[$Context.CurrentState.Version].ReleaseTime | Get-Date -Format 'yyyy-MM-dd'
+      $Context.CurrentState.ReleaseTime = $ExportDashboard[$Context.CurrentState.Version].ReleaseTime | Get-Date -Format 'yyyy-MM-dd'
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime for version $($Context.CurrentState.Version)"
     }

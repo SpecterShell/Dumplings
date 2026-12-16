@@ -1,8 +1,10 @@
 param($Context)
 
+$ExportLANCOMDownloadPage = Get-DumplingsTaskExport -From '#LANCOM' -Key 'LANCOMDownloadPage'
+
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  InstallerUrl = $Global:DumplingsStorage.LANCOMDownloadPage.Links.Where({ try { $_.href.Contains('LANconfig') -and $_.href.EndsWith('.exe') } catch {} }, 'First')[0].href
+  InstallerUrl = $ExportLANCOMDownloadPage.Links.Where({ try { $_.href.Contains('LANconfig') -and $_.href.EndsWith('.exe') } catch {} }, 'First')[0].href
 }
 
 # Version
@@ -15,7 +17,7 @@ if ($TaskUpdate.NeedsMetadata) {
     $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
-      Value  = $Global:DumplingsStorage.LANCOMDownloadPage.Links.Where({ try { $_.href.EndsWith('.pdf') -and $_.href.Contains('RN') -and $_.href.Contains('LANtools') } catch {} }, 'First')[0].href
+      Value  = $ExportLANCOMDownloadPage.Links.Where({ try { $_.href.EndsWith('.pdf') -and $_.href.Contains('RN') -and $_.href.Contains('LANtools') } catch {} }, 'First')[0].href
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_

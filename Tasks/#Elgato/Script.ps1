@@ -2,4 +2,5 @@ $Object1 = Invoke-RestMethod -Uri 'https://live.elgato.webscale.site/graphql?que
   'x-pylot-query'   = 'contentJson'
   'x-pylot-backend' = 'elgato'
 }
-$Global:DumplingsStorage.ElgatoApps = $Object1.data.contentJson[0].entries | ConvertFrom-Json
+$Export_ElgatoApps = $Object1.data.contentJson[0].entries | ConvertFrom-Json
+Publish-DumplingsTaskExport -Key 'ElgatoApps' -Value $Export_ElgatoApps

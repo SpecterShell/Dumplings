@@ -1,5 +1,7 @@
 param($Context)
 
+$ExportDYMOApps = Get-DumplingsTaskExport -From '#DYMO' -Key 'DYMOApps'
+
 function Read-Installer {
   foreach ($Installer in $Context.CurrentState.Installer) {
     $Context.InstallerFiles[$Installer.InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Installer.InstallerUrl
@@ -11,7 +13,7 @@ function Read-Installer {
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  InstallerUrl = $Global:DumplingsStorage.DYMOApps.records.Where({ $_.software -eq 'DYMO PrinterServer Control Center' -and $_.osVersion -eq 'Windows 8.1' }, 'Last')[0].url | ConvertTo-UnescapedUri | ConvertTo-Https
+  InstallerUrl = $ExportDYMOApps.records.Where({ $_.software -eq 'DYMO PrinterServer Control Center' -and $_.osVersion -eq 'Windows 8.1' }, 'Last')[0].url | ConvertTo-UnescapedUri | ConvertTo-Https
 }
 
 $Object1 = Invoke-WebRequest -Uri $Context.CurrentState.Installer[0].InstallerUrl -Method Head

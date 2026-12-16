@@ -1,5 +1,7 @@
 param($Context)
 
+$Export5EClient = Get-DumplingsTaskExport -From '#5E.5EClient' -Key '5EClient'
+
 $Prefix = 'https://oss-arena.5eplay.com/client/'
 
 $Object1 = Invoke-RestMethod -Uri "${Prefix}latest.yml" | ConvertFrom-Yaml
@@ -22,12 +24,12 @@ if ($TaskUpdate.NeedsMetadata) {
   }
 
   try {
-    if ($Global:DumplingsStorage.Contains('5EClient') -and $Global:DumplingsStorage['5EClient'].Contains($TaskUpdate.CandidateState.Version)) {
+    if (($null -ne $Export5EClient) -and $Export5EClient.Contains($TaskUpdate.CandidateState.Version)) {
       # ReleaseNotes (zh-CN)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage['5EClient'][$TaskUpdate.CandidateState.Version].ReleaseNotesCN
+        Value  = $Export5EClient[$TaskUpdate.CandidateState.Version].ReleaseNotesCN
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"

@@ -1,5 +1,7 @@
 param($Context)
 
+$ExportLattics = Get-DumplingsTaskExport -From '#AuraMarker.Lattics' -Key 'Lattics'
+
 $Prefix = 'https://releases.zine.la/lattics/win/'
 
 $Object1 = Invoke-RestMethod -Uri "${Prefix}latest.yml" | ConvertFrom-Yaml
@@ -19,21 +21,21 @@ if ($TaskUpdate.NeedsMetadata) {
     $TaskUpdate.CandidateState.ReleaseTime = $Object1.releaseDate | Get-Date -AsUTC
 
     $ShortVersion = $TaskUpdate.CandidateState.Version -creplace '\.0$', ''
-    if ($Global:DumplingsStorage.Contains('Lattics') -and $Global:DumplingsStorage['Lattics'].Contains($ShortVersion)) {
+    if (($null -ne $ExportLattics) -and $ExportLattics.Contains($ShortVersion)) {
       # ReleaseTime
-      $TaskUpdate.CandidateState.ReleaseTime = $Global:DumplingsStorage['Lattics'].$ShortVersion.ReleaseTime | Get-Date -AsUTC
+      $TaskUpdate.CandidateState.ReleaseTime = $ExportLattics.$ShortVersion.ReleaseTime | Get-Date -AsUTC
 
       # ReleaseNotes (en-US)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage['Lattics'].$ShortVersion.ReleaseNotes
+        Value  = $ExportLattics.$ShortVersion.ReleaseNotes
       }
       # ReleaseNotes (zh-CN)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage['Lattics'].$ShortVersion.ReleaseNotesCN
+        Value  = $ExportLattics.$ShortVersion.ReleaseNotesCN
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime, ReleaseNotes (en-US) and ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"

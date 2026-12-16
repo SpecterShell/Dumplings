@@ -1,6 +1,8 @@
 param($Context)
 
-$Object1 = $Global:DumplingsStorage.UnityCNApps.official.Where({ $_.version.StartsWith('2020.') }, 'First')[0]
+$ExportUnityCNApps = Get-DumplingsTaskExport -From '#Unity.Unity.CN' -Key 'UnityCNApps'
+
+$Object1 = $ExportUnityCNApps.official.Where({ $_.version.StartsWith('2020.') }, 'First')[0]
 
 # Version
 $Context.CurrentState.Version = $Object1.version

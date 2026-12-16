@@ -1,5 +1,7 @@
 param($Context)
 
+$ExportNextiva = Get-DumplingsTaskExport -From '#Nextiva.NextivaONE' -Key 'Nextiva'
+
 function Read-Installer {
   $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Context.CurrentState.Installer[0].InstallerUrl
   # Version
@@ -10,15 +12,15 @@ function Read-Installer {
 
 function Get-ReleaseNotes {
   try {
-    if ($Global:DumplingsStorage.Contains('Nextiva') -and $Global:DumplingsStorage.Nextiva.Contains($Context.CurrentState.Version)) {
+    if (($null -ne $ExportNextiva) -and $ExportNextiva.Contains($Context.CurrentState.Version)) {
       # ReleaseTime
-      $Context.CurrentState.ReleaseTime = $Global:DumplingsStorage.Nextiva[$Context.CurrentState.Version].ReleaseTime | Get-Date -AsUTC
+      $Context.CurrentState.ReleaseTime = $ExportNextiva[$Context.CurrentState.Version].ReleaseTime | Get-Date -AsUTC
 
       # ReleaseNotes (en-US)
       $Context.CurrentState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.Nextiva[$Context.CurrentState.Version].ReleaseNotes
+        Value  = $ExportNextiva[$Context.CurrentState.Version].ReleaseNotes
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"

@@ -1,6 +1,8 @@
 param($Context)
 
-$Object1 = $Global:DumplingsStorage.OpenLogicBuilds.Where({ $_.Package -eq 'openlogic-openjdk' -and $_.Version.StartsWith('11.') }, 'First')[0]
+$ExportOpenLogicBuilds = Get-DumplingsTaskExport -From '#OpenLogic' -Key 'OpenLogicBuilds'
+
+$Object1 = $ExportOpenLogicBuilds.Where({ $_.Package -eq 'openlogic-openjdk' -and $_.Version.StartsWith('11.') }, 'First')[0]
 
 # Version
 $Context.CurrentState.Version = $Object1.Version -replace '\+', '.'

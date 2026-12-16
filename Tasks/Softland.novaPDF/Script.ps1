@@ -1,5 +1,7 @@
 param($Context)
 
+$ExportnovaPDF = Get-DumplingsTaskExport -From '#Softland.novaPDF' -Key 'novaPDF'
+
 function Read-Installer {
   $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Context.CurrentState.Installer[0].InstallerUrl
   # Version
@@ -10,15 +12,15 @@ function Read-Installer {
 
 function Get-ReleaseNotes {
   try {
-    if ($Global:DumplingsStorage.Contains('novaPDF') -and $Global:DumplingsStorage.novaPDF.Contains($Context.CurrentState.Version)) {
+    if (($null -ne $ExportnovaPDF) -and $ExportnovaPDF.Contains($Context.CurrentState.Version)) {
       # ReleaseTime
-      $Context.CurrentState.ReleaseTime = $Global:DumplingsStorage.novaPDF[$Context.CurrentState.Version].ReleaseTime | Get-Date -AsUTC
+      $Context.CurrentState.ReleaseTime = $ExportnovaPDF[$Context.CurrentState.Version].ReleaseTime | Get-Date -AsUTC
 
       # ReleaseNotes (en-US)
       $Context.CurrentState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.novaPDF[$Context.CurrentState.Version].ReleaseNotes
+        Value  = $ExportnovaPDF[$Context.CurrentState.Version].ReleaseNotes
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"

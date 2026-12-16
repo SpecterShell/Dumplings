@@ -1,7 +1,9 @@
 param($Context)
 
+$ExportSmartBearApps = Get-DumplingsTaskExport -From '#SmartBear' -Key 'SmartBearApps'
+
 # Version
-$Context.CurrentState.Version = $Global:DumplingsStorage.SmartBearApps.customtableitem_org_ReReplacers[0].org_ReReplacer.Where({ $_.Search -eq '{{latest-testengine-version-title-build}}' }, 'First')[0].Replace
+$Context.CurrentState.Version = $ExportSmartBearApps.customtableitem_org_ReReplacers[0].org_ReReplacer.Where({ $_.Search -eq '{{latest-testengine-version-title-build}}' }, 'First')[0].Replace
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{

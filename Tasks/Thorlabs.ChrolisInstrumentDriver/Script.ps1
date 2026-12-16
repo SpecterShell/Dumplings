@@ -1,6 +1,8 @@
 param($Context)
 
-$Object1 = $Global:DumplingsStorage.ChrolisApps
+$ExportChrolisApps = Get-DumplingsTaskExport -From '#Thorlabs.Chrolis' -Key 'ChrolisApps' | ConvertFrom-Xml
+
+$Object1 = $ExportChrolisApps
 
 # Version
 $Context.CurrentState.Version = $Object1.ItemID.SoftwarePkg.VersionNumber

@@ -1,6 +1,8 @@
 param($Context)
 
-$Object1 = $Global:DumplingsStorage.CardExchangeDownloadPage.SelectSingleNode('//tr[contains(@class, "fs-table-row") and contains(./td[contains(@class, "fs-table-title")]//div[contains(@class, "el-title")], "CardExchange® Press")]')
+$ExportCardExchangeDownloadPage = Get-DumplingsTaskExport -From '#CardExchange' -Key 'CardExchangeDownloadPage' | ConvertFrom-Html
+
+$Object1 = $ExportCardExchangeDownloadPage.SelectSingleNode('//tr[contains(@class, "fs-table-row") and contains(./td[contains(@class, "fs-table-title")]//div[contains(@class, "el-title")], "CardExchange® Press")]')
 
 # Version
 $Context.CurrentState.Version = [regex]::Match($Object1.SelectSingleNode('./td[contains(@class, "fs-table-text_1")]').InnerText, '(\d+(?:\.\d+)+)').Groups[1].Value

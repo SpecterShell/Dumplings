@@ -1,5 +1,7 @@
 param($Context)
 
+$ExportEudic = Get-DumplingsTaskExport -From '#EuSoft.Eudic' -Key 'Eudic'
+
 function Read-Installer {
   $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri "$($Context.CurrentState.Installer[0].InstallerUrl)?t=$(Get-Date -Format 'yyyyMMdd')"
   # Version
@@ -11,15 +13,15 @@ function Read-Installer {
 function Get-ReleaseNotes {
   try {
     $ShortVersion = $Context.CurrentState.Version.Split('.')[0..2] -join '.'
-    if ($Global:DumplingsStorage.Contains('Eudic') -and $Global:DumplingsStorage.Eudic.Contains($ShortVersion)) {
+    if (($null -ne $ExportEudic) -and $ExportEudic.Contains($ShortVersion)) {
       # ReleaseTime
-      $Context.CurrentState.ReleaseTime = $Global:DumplingsStorage.Eudic.$ShortVersion.ReleaseTime
+      $Context.CurrentState.ReleaseTime = $ExportEudic.$ShortVersion.ReleaseTime
 
       # ReleaseNotes (zh-CN)
       $Context.CurrentState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.Eudic.$ShortVersion.ReleaseNotesCN
+        Value  = $ExportEudic.$ShortVersion.ReleaseNotesCN
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (zh-CN) for version $($Context.CurrentState.Version)"

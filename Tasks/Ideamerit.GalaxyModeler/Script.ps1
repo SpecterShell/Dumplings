@@ -1,9 +1,11 @@
 param($Context)
 
+$ExportIdeameritDownloadPage = Get-DumplingsTaskExport -From '#Ideamerit' -Key 'IdeameritDownloadPage' | ConvertFrom-Html
+
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
   Architecture = 'x64'
-  InstallerUrl = $Global:DumplingsStorage.IdeameritDownloadPage.SelectSingleNode('//a[contains(@href, "Galaxy%20Modeler") and contains(@href, "x64") and contains(@href, ".exe")]').Attributes['href'].Value | ConvertTo-UnescapedUri
+  InstallerUrl = $ExportIdeameritDownloadPage.SelectSingleNode('//a[contains(@href, "Galaxy%20Modeler") and contains(@href, "x64") and contains(@href, ".exe")]').Attributes['href'].Value | ConvertTo-UnescapedUri
 }
 
 # Version

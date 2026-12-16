@@ -1,5 +1,7 @@
 param($Context)
 
+$ExportXLJSCI = Get-DumplingsTaskExport -From '#Jianjing.XLJSCI' -Key 'XLJSCI'
+
 $Object1 = Invoke-RestMethod -Uri 'https://api.xljsci.com/whale/api/config/getPackageInfo'
 
 # Installer
@@ -24,12 +26,12 @@ if ($TaskUpdate.NeedsMetadata) {
   $TaskUpdate.CandidateState.RealVersion = $InstallerFile | Read-ProductVersionFromExe
 
   try {
-    if ($Global:DumplingsStorage.Contains('XLJSCI') -and $Global:DumplingsStorage.XLJSCI.Contains($TaskUpdate.CandidateState.Version)) {
+    if (($null -ne $ExportXLJSCI) -and $ExportXLJSCI.Contains($TaskUpdate.CandidateState.Version)) {
       # ReleaseNotes (zh-CN)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.XLJSCI[$TaskUpdate.CandidateState.Version].ReleaseNotesCN
+        Value  = $ExportXLJSCI[$TaskUpdate.CandidateState.Version].ReleaseNotesCN
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"

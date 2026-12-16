@@ -1,10 +1,14 @@
 param($Context)
 
+$ExportBicomSystemsVersions = Get-DumplingsTaskExport -From '#BicomSystems' -Key 'BicomSystemsVersions'
+$ExportBicomSystemsDownloadRoot = Get-DumplingsTaskExport -From '#BicomSystems' -Key 'BicomSystemsDownloadRoot'
+$ExportBicomSystemsChangelogRoot = Get-DumplingsTaskExport -From '#BicomSystems' -Key 'BicomSystemsChangelogRoot'
+
 # Version and Installer
 # Not every release directory carries every product, so take the newest version that publishes both Windows packages.
-foreach ($Candidate in $Global:DumplingsStorage.BicomSystemsVersions) {
-  $UrlEXE = "$($Global:DumplingsStorage.BicomSystemsDownloadRoot)${Candidate}/glocom/gloCOM-${Candidate}.exe"
-  $UrlMSIX = "$($Global:DumplingsStorage.BicomSystemsDownloadRoot)${Candidate}/glocom/gloCOM-${Candidate}.msix"
+foreach ($Candidate in $ExportBicomSystemsVersions) {
+  $UrlEXE = "$($ExportBicomSystemsDownloadRoot)${Candidate}/glocom/gloCOM-${Candidate}.exe"
+  $UrlMSIX = "$($ExportBicomSystemsDownloadRoot)${Candidate}/glocom/gloCOM-${Candidate}.msix"
   if (((Invoke-WebRequest -Uri $UrlEXE -Method Head -MaximumRetryCount 0 -SkipHttpErrorCheck).StatusCode -eq 200) -and
     ((Invoke-WebRequest -Uri $UrlMSIX -Method Head -MaximumRetryCount 0 -SkipHttpErrorCheck).StatusCode -eq 200)) {
     # Version
@@ -33,7 +37,7 @@ if (-not $Context.CurrentState.Contains('Version')) {
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
-    $ReleaseNotesUrl = "$($Global:DumplingsStorage.BicomSystemsChangelogRoot)Changelog_gloCOM_${Candidate}.pdf"
+    $ReleaseNotesUrl = "$($ExportBicomSystemsChangelogRoot)Changelog_gloCOM_${Candidate}.pdf"
     if ((Invoke-WebRequest -Uri $ReleaseNotesUrl -Method Head -MaximumRetryCount 0 -SkipHttpErrorCheck).StatusCode -ne 200) {
       $ReleaseNotesUrl = $null
     }

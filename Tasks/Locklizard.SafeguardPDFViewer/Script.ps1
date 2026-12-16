@@ -1,11 +1,13 @@
 param($Context)
 
+$ExportLocklizardApps = Get-DumplingsTaskExport -From '#Locklizard' -Key 'LocklizardApps'
+
 # Version
-$Context.CurrentState.Version = $Global:DumplingsStorage.LocklizardApps.PDCViewer.Vers
+$Context.CurrentState.Version = $ExportLocklizardApps.PDCViewer.Vers
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  InstallerUrl = $Global:DumplingsStorage.LocklizardApps.PDCViewer.Url
+  InstallerUrl = $ExportLocklizardApps.PDCViewer.Url
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck

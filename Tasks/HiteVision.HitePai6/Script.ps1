@@ -1,6 +1,9 @@
 param($Context)
 
-$Object1 = $Global:DumplingsStorage.HiteVisionApps['6AD336C7-7204-444D-BAE6-B1010B13888B']
+$ExportHiteVisionApps = Get-DumplingsTaskExport -From '#HiteVision' -Key 'HiteVisionApps'
+$ExportHitePai6 = Get-DumplingsTaskExport -From '#HiteVision.HitePai6' -Key 'HitePai6'
+
+$Object1 = $ExportHiteVisionApps['6AD336C7-7204-444D-BAE6-B1010B13888B']
 
 # Version
 $Context.CurrentState.Version = $Object1.appVersion -replace '^V'
@@ -19,12 +22,12 @@ if ($TaskUpdate.NeedsMetadata) {
     # ReleaseTime
     $TaskUpdate.CandidateState.ReleaseTime = $Object1.createTime | Get-Date | ConvertTo-UtcDateTime -Id 'China Standard Time'
 
-    if ($Global:DumplingsStorage.Contains('HitePai6') -and $Global:DumplingsStorage.HitePai6.Contains($TaskUpdate.CandidateState.Version)) {
+    if (($null -ne $ExportHitePai6) -and $ExportHitePai6.Contains($TaskUpdate.CandidateState.Version)) {
       # ReleaseNotes (zh-CN)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
-        Value  = $Global:DumplingsStorage.HitePai6[$TaskUpdate.CandidateState.Version].ReleaseNotesCN
+        Value  = $ExportHitePai6[$TaskUpdate.CandidateState.Version].ReleaseNotesCN
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"

@@ -1,6 +1,8 @@
 param($Context)
 
-$Object1 = $Global:DumplingsStorage.AnyLogicApps.BuildDescriptor.Build.Where({ $_.OS -eq 'win64' -and $_.Edition -eq 'Professional' }, 'First')[0]
+$ExportAnyLogicApps = Get-DumplingsTaskExport -From '#AnyLogic' -Key 'AnyLogicApps' | ConvertFrom-Xml
+
+$Object1 = $ExportAnyLogicApps.BuildDescriptor.Build.Where({ $_.OS -eq 'win64' -and $_.Edition -eq 'Professional' }, 'First')[0]
 
 # Version
 $Context.CurrentState.Version = $Object1.Version

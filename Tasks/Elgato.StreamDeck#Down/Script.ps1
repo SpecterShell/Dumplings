@@ -1,6 +1,8 @@
 param($Context)
 
-$Object1 = $Global:DumplingsStorage.ElgatoApps.downloadData.'sd-win'
+$ExportElgatoApps = Get-DumplingsTaskExport -From '#Elgato' -Key 'ElgatoApps'
+
+$Object1 = $ExportElgatoApps.downloadData.'sd-win'
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
