@@ -30,7 +30,7 @@ if ($TaskUpdate.NeedsMetadata) {
         [ordered]@{
           Locale   = 'en-US'
           Heading  = 'English'
-          SkipHead = '^\s*(Windows installation|Install or update|Plugins|Other downloads|SDK / CLI archives|Verification|Downloads?|Checksums?|Hash(es)?)'
+          SkipHead = '^\s*(Windows installation|Install or update|Plugins|Other downloads|SDK / CLI archives|File verification|Verification|Downloads?|Checksums?|Hash(es)?)'
         }
       )
 
