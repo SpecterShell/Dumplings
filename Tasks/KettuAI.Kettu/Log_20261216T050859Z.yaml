@@ -1,0 +1,102 @@
+Version: 0.1.77
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.1.77/Kettu-0.1.77-x64-setup.exe
+- Architecture: arm64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.1.77/Kettu-0.1.77-arm64-setup.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Desktop, Web, and Daemon release introducing dual release channels (Stable / Beta), pluggable Memory backends, redesigned Overview workbench and two-stage Workflows, broad desktop rendering and host performance optimizations, Pi third-party relay thinking levels, and over 60 reliability and security fixes.
+    What changed
+    New
+    - Updates Dual release channels with Stable / Beta channel switching in Settings › Updates, local staged rollout bucketing, install.sh --beta daemon support, and an unobtrusive bottom-left Beta confirmation card (#6291, #6292).
+    - Memory & Plugins Pluggable memoryBackend plugin contract with host driver abstraction, Settings › Memory provider switching, per-layer routing overrides, uninstall guards, and Bot rail source indicators (#6255, #6256).
+    - Overview Redesigned Overview workbench with Needs Review / Panorama / Resolved perspectives, tighter automatic intake, unified inbox terminology, and one-click archival for completed notifications (#6257, #5555, #5509).
+    - Workflows Two-stage planning and execution redesign with schema v2, structured step titles, interactive triggers, workspace/repository selection on suggestion cards, and decline after start failure (#6221, #6212).
+    - Agents Enhanced Role management with templates, dedicated Settings editor, and richer role customization (#6196).
+    - Sessions & Bots Cross-device single-instance host Bots to avoid duplicate Bot clones across paired computers with Cloud Sync enabled (#6194).
+    - Settings Dedicated toggle to completely disable Prompt Stash (off by default) so the floating right-edge ear tab stays out of the reading area (#5129).
+    - Appearance Split multi-pool plan limit card in the sidebar into side-by-side dual rings (#6219).
+    - Updates Unified Marketplace extension update checks, inline update actions for plugins and workflows, sidebar update signals, and direct links from Settings › Updates (#6207, #5787).
+    Improved
+    - Performance Broad UI, renderer, and host responsiveness overhaul: eliminated 4-pane thread-width restyle cascades, forced layout on sidebar toggles and resize observers, universal CSS selector recalcs, redundant per-tick re-renders across Overview/Board/Usage/Bots/Settings/Composer/Thread, and main-process/host synchronous snapshot rebuilds (#6168, #6169, #6170, #6171, #6172, #6173, #6174, #6175, #6176, #6213, #6214).
+    - Performance Offloaded Shiki syntax-highlighting budgets to a worker, virtualized Git changes and large model lists, bucketed thread heights by width, added instant stopping feedback, preserved composer focus across grip drags, deferred xterm fit during bottom-dock resize, deferred sidebar row menus, and lazy-loaded Marketplace images (#6260, #6261, #6262, #6263).
+    - Appearance Aligned dropdown menu typography and gliding hover fills across all menu panels, adapted the built-in browser viewport to fill its pane without bottom empty space, and made overlay edge lighting uniform (#6218, #6252, #6253).
+    - Appearance Persisted custom macOS Dock icons cleanly across app restarts via a native Dock tile plugin (#3208).
+    Fixed
+    - Model API Preserved Pi thinking level selection for custom third-party relay providers and aligned default reasoning levels when models do not disable reasoning (#6306).
+    - Model API Appended the /v1 suffix for Anthropic custom providers in OpenCode requests, fixed stale provider warnings after switching models, and kept the model picker effort vernier accessible with long model lists (#6190, #5896, #6151).
+    - Agents Fixed Antigravity busy sessions starving plan limit refreshes and prevented hidden kettu-next markers from leaking into replies when responses end with unclosed code fences (#6277, #6141).
+    - Agents Fixed Codex parent session titles being overwritten to root when subagents are active, ensured thread/delete failures propagate and archive/unarchive syncs properly, respected disabled Computer use for Codex models, and kept generated images visible when collapsing Codex thinking blocks (#6238, #6240, #6145, #6192).
+    - Agents Fixed Pi subagent widget completion races during compaction, filtered administrative subagent actions from active runs, restored OMP detached sessions after custom model deletion, updated the Grok CLI update command URL, and prevented Codex workflow step sessions from missing report_step or worktree .git metadata (#6247, #6248, #6242, #6133, #6237).
+    - Security Hardened sandboxed GenUI/Decision HTML injection against replacement expansion and comment-tag bypasses, blocked SSRF redirects in SiteIcons.fetchIcon, closed loopback alias bypasses on blocked internal MCP and allowLanForwards ports, enforced file authorization in remote.inbox.send, masked SSH passwords during terminals.takeOver, and hardened symlink/case checks for withinScope(), ACP hidden sessions, and Pi/OMP command-prefix grants and permission plugins (#6224, #6225, #6226, #6227, #6228, #6229, #6230, #6231, #6232, #6235).
+    - Sessions & Bots Fixed start_session(worktree: true) silently staying in the parent directory, Bot start_session dropping explicit roles, parallel start_session calls bypassing child-session caps, cross-Bot handoff approvals sticking in read-only views, queued messages being steered after removal, in-window notifications for workflow tasks while focused, and long branch names pushing the new-worktree toggle out of view (#5899, #5967, #5966, #6234, #5963, #6204, #5721).
+    - Remote Woke macOS displays on Remote Desktop connect while sleeping and stopped misclassifying zero active displays as revoked screen-recording permissions; aligned Pro Official Relay gating across Web/Desktop and Account fallback; fixed WSL2 terminal launches, Config Sync SSH credential/relay-prefs persistence, and thread width grips before Board chunk loads (#6147, #6210, #5227, #6233, #6293).
+    - Updates Fixed false-positive unexpected-quit alerts during Windows NSIS silent updates, cancelled untracked running harness updates cleanly, and stopped Linux adb fork-server processes from blocking daemon restarts (#6239, #6223, #6130).
+    - Artifacts, Files & Terminals Fixed blank published document artifacts on kettu.page, flushed pending Tweak edits before switching pages, fixed host file browser preview/save races, atomic settings save collisions, active POSIX log pruning losing writes, simulator close races, terminal restart PTY tracking, and session switching while waiting for screen frames (#6150, #6203, #6161, #6159, #6160, #6158, #6157, #6156, #6039).
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    本次桌面端、Web 与 Daemon 版本带来正式/测试双通道更新、可插拔 Memory 后端、重构后的总览工作台与两阶段工作流、全链路渲染与宿主机性能优化、Pi 第三方中转站思考档位修复，以及 60 余项稳定性与安全修复。
+    新功能
+    - 更新 上线正式/测试双通道更新能力：支持在「设置 › 更新」切换正式更新与测试更新、本地阶梯灰度分桶、install.sh --beta Daemon 安装，以及左下角静默内测确认卡片（#6291、#6292）。
+    - 记忆与插件 新增可插拔 memoryBackend 插件契约与宿主驱动抽象，支持「设置 › 记忆」后端切换、分层路由覆写、卸载保护及 Bot 侧栏来源标识（#6255、#6256）。
+    - 总览 重构总览页为「待评审 / 全景 / 已处理」工作台，收紧自动准入，统一「总览 / 收件箱 / 文件收件箱」术语，并支持一键归档普通完成通知（#6257、#5555、#5509）。
+    - 工作流 重做两阶段规划与执行体验（Schema v2），新增结构化步骤标题、交互触发器、建议卡片选择工作区/仓库，以及启动失败后拒绝操作（#6221、#6212）。
+    - 智能体 增强 Role 角色管理，新增模板与独立设置编辑器（#6196）。
+    - 会话与 Bot 支持单一跨设备宿主 Bot，开启云同步后不再在多台配对设备上克隆重复 Bot（#6194）。
+    - 设置 新增「暂存提示词（Prompt Stash）」完整关闭开关并默认关闭，避免右侧常驻耳标干扰阅读区（#5129）。
+    - 外观 侧边栏多额度池套餐卡片拆分为并排双圆环展示（#6219）。
+    - 更新 统一市场插件与工作流的更新检查、行内更新操作、侧边栏提示信号与「设置 › 更新」直达入口（#6207、#5787）。
+    改进
+    - 性能 全面优化桌面端渲染、样式与宿主机响应速度：消除四栏宽度拖拽重排级联、侧边栏切换与尺寸监听强制回流、无效全局 CSS 样式重算、总览/看板/用量/Bot/设置/输入框/消息流高频全量重绘，以及主进程与 Agent Host 同步快照重建（#6168–#6176、#6213、#6214）。
+    - 性能 将 Shiki 语法高亮卸载到 Worker、虚拟化 Git 变更与长模型列表、按宽度分桶缓存消息高度、增加即时停止反馈、拖拽宽度条保持输入框焦点、底部终端拖拽延迟 fit、延迟渲染侧栏菜单并懒加载市场图片（#6260–#6263）。
+    - 外观 统一全站下拉菜单字号与滑动悬停背景，让内置浏览器视口贴合面板底部消除留白，并修复遮罩边角光效一致性（#6218、#6252、#6253）。
+    - 外观 通过原生 macOS Dock Tile 插件修复退出后自定义 Dock 图标恢复默认的问题（#3208）。
+    修复
+    - 模型 API 修复 Pi 接入第三方中转站自定义 Provider 时无法选择 Thinking 档位的问题，并在模型未禁用推理时提供默认档位（#6306）。
+    - 模型 API 为 OpenCode 的 Anthropic 自定义 Provider 补齐 /v1 路径后缀、修复切模型后仍提示旧 Provider 未配置，并修复长模型列表遮挡 Effort 滑块的问题（#6190、#5896、#6151）。
+    - 智能体 修复 Antigravity 忙碌会话饿死额度刷新、以及未闭合代码围栏导致隐藏 kettu-next 标记泄漏到正文与历史的问题（#6277、#6141）。
+    - 智能体 修复 Codex 子智能体活跃时父会话标题被覆盖为 root、thread/delete 失败被吞且归档不同步、关闭 Computer use 后仍被调用，以及收起思考过程后生图不可见的问题（#6238、#6240、#6145、#6192）。
+    - 智能体 修复 Pi 子代理压缩期误结运行态与管理动作未过滤、OMP 删自定义模型后无法恢复历史会话、Grok 更新地址失效，以及 Codex 工作流步骤缺少 report_step 与 .git 元数据的问题（#6247、#6248、#6242、#6133、#6237）。
+    - 安全 加固 GenUI/Decision 沙盒 HTML 注入防止替换展开与注释绕过、阻断 SiteIcons.fetchIcon 重定向 SSRF、封堵本地 MCP 与 allowLanForwards 回环别名绕过、remote.inbox.send 强制文件授权校验、屏蔽终端接管期 SSH 明文密码回显，并补齐 withinScope()、ACP 符号链接及 Pi/OMP 命令前缀与权限插件校验（#6224–#6232、#6235）。
+    - 会话与 Bot 修复同项目 start_session(worktree: true) 忽略工作树参数、Bot 丢弃显式 role、并发建会话绕过上限、跨 Bot 交接卡在只读视图、已删排队消息仍被引导、窗口聚焦时漏弹工作流提醒，以及长分支名挤出「新工作树」按钮的问题（#5899、#5967、#5966、#6234、#5963、#6204、#5721）。
+    - 远程 修复 macOS 息屏远控未唤醒显示器并误报权限撤销、对齐 Web/Desktop 与账号回退的官方中继 Pro 门禁、修复 WSL2 项目无法开终端、配置同步丢失 SSH 凭据与覆盖自建中继偏好，以及看板懒加载前线程宽度手柄未渲染的问题（#6147、#6210、#5227、#6233、#6293）。
+    - 更新 修复 Windows NSIS 静默更新误报意外退出、清理未跟踪的运行中 Harness 更新，以及 Linux 下 adb fork-server 残留阻塞 Daemon 更新重启的问题（#6239、#6223、#6130）。
+    - 制品、文件与终端 修复 kettu.page 发布 document 制品空白页、Tweak 切页丢改、文件浏览器预览与保存串台、并发设置保存冲突、POSIX 活动日志裁剪丢写入、模拟器关闭竞态、终端重启 PTY 失踪及等待画面时切换会话报错（#6150、#6203、#6161、#6159、#6160、#6158、#6157、#6156、#6039）。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/KettuAI/Kettu/releases/tag/v0.1.77
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/KettuAI/Kettu/releases/tag/v0.1.77
+ReleaseTime: 2026-12-16T04:41:55.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-16T05:09:08.4333261+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-16T05:09:08.4333261+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    4DAE7A32D02995296B478E88FFC3530EB30CC9AB06EE1D8CBE55513121FCDBD3:
+      Observation:
+        ObservedAt: 2026-12-16T05:09:16.4122163+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-16T05:09:16.4122163+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
