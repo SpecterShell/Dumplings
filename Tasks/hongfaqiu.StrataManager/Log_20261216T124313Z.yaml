@@ -1,0 +1,36 @@
+Version: 0.2.68
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/hongfaqiu/strata-manager/releases/download/v0.2.68/Strata.Manager_0.2.68_x64-setup.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    - Community Qwen4 .strata models no longer lose their runtime tokenizer (#290): downloading one used to fetch only the Hugging Face tokenizer.json, while upstream needs all four files (tokenizer.json, tokenizer_config.json, chat_template.jinja, generation_config.json) to convert the runtime tokenizer. Under --gguf-dir upstream does not download them and only warns, still writing a config, so the model reported "ready" but could not start. The download list now fetches all four official files (keeping a matching one from the community repo and completing the rest from the official source, each checked against the official size and SHA-256) and places them where upstream looks, and the preparation step now verifies the runtime tokenizer was actually built, naming what is missing instead of reporting success.
+    - Auto-registration now reads --max-ctx and --vision in Qwen4 configs (#291): registration only knew --max-context and --ctx, while the q4-lite shape engine writes --max-ctx, and picture support was judged only from a top-level vision object, not the --vision <path> argument, so a config matching the user's choice was still reported as awaiting a choice. All three context arguments now share the same single-and-unique rule (duplicates or mixes stay unreliable), picture support is judged from either shape, --vision off and similar switch words still read as off, and the file that --vision points at is now checked for existence and non-emptiness.
+    - The Mac engine stays pinned at 0.1.47.
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    - 修复社区 Qwen4 的 .strata 模型准备后缺少运行时 Tokenizer（#290）：之前下载社区 .strata 模型时只备了 Hugging Face 的 tokenizer.json 一件，而上游把它转成运行时 tokenizer 需要四件（tokenizer.json、tokenizer_config.json、chat_template.jinja、generation_config.json）；上游 setup 在 --gguf-dir 模式下不会下载，找不到只警告仍写配置，于是这类模型显示“准备完成”却无法启动。现在下载清单会把四件官方文件都备齐（社区仓库缺哪件就从官方补哪件，均按官方的大小与 SHA-256 校验），并放到上游会去找的位置；准备结束前还会检查运行时 tokenizer 确实生成了，缺件就明确报错并点名缺哪件，不再把失败标成完成。
+    - Qwen4 配置的自动登记能认出 --max-ctx 与 --vision（#291）：之前自动登记只认 --max-context 和 --ctx，而 q4-lite 形状引擎写的是 --max-ctx，也只把顶层 vision 对象当作图片能力、不认 参数里的 --vision <路径>，结果与用户选择一致的配置也被判成“待你选择”。现在三种上下文参数按“恰好一个”的规则统一识别（重复或混写仍视为不可靠），图片能力按“顶层 vision 对象 或 --vision <路径>”判定，--vision off 这类开关词仍算关闭，并补上了 --vision 指向的图片文件存在性与非空校验。
+    - Mac 引擎仍固定 0.1.47。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/hongfaqiu/strata-manager/releases/tag/v0.2.68
+ReleaseTime: 2026-12-16T12:28:55.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-16T12:43:15.9950345+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-16T12:43:15.9950345+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

@@ -1,0 +1,63 @@
+Version: 1.14.30
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/dreamlonglll/mini-term/releases/download/v1.14.30/Mini-Term_1.14.30_x64-setup.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    更新内容
+    本版汇总了 v1.14.22-pre 至 v1.14.29-pre 全部预览版的内容，另有几处新增与修复。
+    新功能
+    - GUI AI 会话：除了在终端里跑 TUI，现在还能开原生聊天页签，由 mini-term 直接驱动 Claude Code、Codex、Antigravity CLI 和 pi。从终端页签栏的「+」菜单单击即开，Ctrl+Shift+N 沿用最近用过的 AI 直接新开
+      - 消息、工具过程、内联 diff、回合改动汇总与任务清单都在时间线里；权限审批、计划审批和提问卡可以用键盘作答
+      - 输入框支持 @ 文件、/ 命令与技能补全，粘贴截图、拖入文件；运行中再发可以排队、插话或打断并发送
+      - 模型、推理强度与权限档随时切换，新会话沿用这家 AI 上次的配置；Plan 模式单独开关
+      - 可以从任意回复分叉、开侧聊，「回到此处」截掉之后的对话，并可选同时回滚那几个回合改过的文件
+      - 输入框下方显示 Claude / Codex / agy 的订阅额度，工具栏圆环显示上下文用量
+      - 正文支持代码高亮、图片、Mermaid 与数学公式；会话随分屏布局保存，重启后回到原位置
+      - 回合结束后会猜你的下一句（Tab 或 → 填入），默认开启，每条是一次额外的模型请求
+      - 用的是本机已安装并登录好的 CLI；pi 没有审批机制，工具一律直接执行；SSH 远程项目暂不支持
+    - 手机端支持桌面 GUI 会话：桌面上的 GUI 会话会出现在手机会话列表里，流式输出与任务计划实时同步，审批和提问直接在手机上作答，也能从手机在桌面上新开一个 GUI 会话
+      - 需要同时重新部署中转服务端（cd relay-server && docker compose up -d --build），手机端页面随中转一起更新
+      - 原生 App 请更新到 mobile-v1.0.7
+    - 原生 App 流式实时终端：手机上的实时终端不再是截屏，画面与桌面一致，可以跟手翻历史，断线后自动续接；同样需要重新部署中转并更新原生 App，任一端是旧版本时自动回退截屏
+    - worktree 关联显示：终端或 GUI 会话里的 AI 进了某个 worktree 子项目的目录，这个页签会带「关联」徽标同时出现在那个 worktree 项目里，状态灯与完成提醒也跟过去；会话面板一并列出 worktree 里的历史会话
+      - 终端要开启 Hook 才能感知目录变化；只支持本机项目
+    - 从分支芯片切换 / 新建 worktree：GUI 会话发出首条消息前，点输入框下方的分支芯片可以切换或新建 worktree
+    - 隐藏非工作的项目与固定：项目栏的眼睛图标只留正在跑 AI 或连着 SSH 的项目；悬停项目行点图钉可以固定，固定的项目始终显示
+    - 终端里 Ctrl+单击打开所在位置：项目外的文件与任意文件夹的绝对路径会画下划线，Ctrl（⌘）+单击在系统文件管理器里打开并选中
+    - 手机端 / 技能补全：手机端对话的输入框里输入 / 弹出命令与技能补全
+    - 使用统计支持 pi：按真实用量计费，/fork 不会重复计算
+    - 接收预览版更新：「设置 → 关于」新增开关，打开后能提前收到预览版
+    - 主题包可定制 GUI 会话：theme.json 可以设置消息形态、配色、代码高亮与增删改配色，仓库十款成品皮肤都已补齐
+    - 文件块可以折叠：点中栏文件块的标题即可折叠，折叠后项目列表占满中栏
+    体验
+    - 会话面板可以拖动滚动：对话明细与会话列表新增常显的纵向滚动条，长对话能直接拖到底（#118）；Git diff、菜单等处的常显滚动条滑块颜色也一并加深
+    - 手机端输入栏更宽敞：附件、@、/ 合并成一个「+」菜单；发送按钮去掉，手机键盘的回车键就是「发送」，换行点「+」→「换行」
+    - 交互动效：可点击控件带点击水波纹与移入反馈，菜单、下拉、提示与弹窗的进出更顺
+    修复
+    - 移动端：给 Codex 发较长的消息时只换行、没有提交，停在桌面的输入框里（#117）
+    - 命令库：在 AI 终端里「运行」较长的命令后停在输入框不提交
+    - 会话面板：会话首条消息是多行时，标题把详情顶栏和列表行撑高；现在折成一行，悬停看完整原文
+    - 移动端：点远程通知里的链接只打开应用，进不了对应会话
+    - 文件查看器：工具栏比左栏项目标题行略高，没对齐
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/dreamlonglll/mini-term/releases/tag/v1.14.30
+ReleaseTime: 2026-12-16T12:26:51.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-16T12:43:05.6586956+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-16T12:43:05.6586956+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
