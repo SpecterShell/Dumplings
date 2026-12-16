@@ -1,0 +1,54 @@
+Version: 1.5.0
+Installer:
+- Architecture: x64
+  InstallerUrl: https://github.com/masterhej/cybercenter/releases/download/v1.5.0/cybercenter-x86_64-pc-windows-msvc.zip
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Highlights
+    - HOLOCORE Engine Performance Overhaul (2.5–8.9× Faster GPU Rendering, Bit-Exact VFX):
+      - 2.47× mean speedup on Kitty SHM (7.17 ms → 2.90 ms, 345 FPS mean across all 33 scenes at 160×50), 5.09× faster Linux SHM flush via persistent hardlink-mmap buffers (1.85 ms → 0.36 ms), and 4.25× faster worst-case frame time (127 FPS floor) — plus 2.46× faster Kitty Direct with −7.3 MiB lower peak RSS and 1.18–1.21× faster Unicode fallback.
+      - Persistent multi-threaded worker pool + AVX2 / NEON / SWAR RGBA blending, rgb24 packing, scanline shading, base64 encoding, and a unified 12 MiB LRU backdrop cache (scope-waterfall 8.89×, plasma-aurora 7.84×, radar-2d 5.31×, plasma-tiedye 4.79×, opsec-maze3d 4.64×, wireframe 3.77×, wireframe-lorenz 3.52×, starfield-galaxy 3.22×, radar-3d 2.98×) with bit-exact GPU & byte-identical Unicode parity.
+    - Slim Flush HOLOCORE Top Bar & Opt-In Usage HUD (U):
+      - Flush-left 1-row HOLOCORE Command Canopy mounted at row 0 with zero top padding — reclaiming 3–4 vertical rows.
+      - Press U anytime to toggle between the clean standard top bar (default for new users) and the pluggable, vendor-neutral Usage HUD fed by any local JSON snapshot (ai_source) or local command (ai_command) — fully customizable in ~ → Configurations → Top Bar (Auto/Compact/Dual/Hidden, show/hide/reorder/row move with live preview).
+    - 11 SEISMOLOGY — Global Tectonic & Seismic Observatory (5 Categories):
+      - Live USGS earthquakes, NASA EONET + USGS HANS + GDACS active surface & submarine volcanoes, and 1,582 embedded PB2002 tectonic plate boundaries (SUB/DIV/TRF) rendered on a rotating 3D holographic Earth with P/S-wave shockwaves, 3D calderas, ROV sonar rings, and category-specific Orbital Seismic PIPs.
+    - 03 WEATHER RADAR — 2D 6-Projection & 3D Fresnel Globe Doppler Radar:
+      - Live NASA EONET / NOAA NHC / GDACS cyclones enriched with Open-Meteo storm-eye data and pure-Rust decoded RainViewer Doppler tiles across 6 selectable 2D projections (Mercator, Equirectangular, Ortho 3D, Azimuthal, Mollweide, Sinusoidal) and a mouse-orbitable 3D holographic Fresnel globe, with 177 country borders, decluttered coastal/city landmarks, Coriolis rainbands, 72h forecast cones, and an Orbital Hurricane PIP.
+    - Interactive Air Traffic Search (F//), Permanent Target Tracking ([TOUR]/[LOCK]) & Unified ~ Deck:
+      - Live local + keyless global adsb.lol flight search (callsign, ICAO24, reg, type, operator, squawk) with upgraded Flight Telemetry Dossier.
+      - Clickable [TOUR] / [LOCK] pills, T toggle, and click-to-track any storm, aircraft, satellite, seismic event, country, weather station, or ticker permanently by ID.
+      - Unified ~ Commands + Configurations deck with Configurations → Channels enable/disable; OPSEC Mainframe is now strictly a standard channel (--opsec removed).
+    - Bug Fixes:
+      - Fixes #2: Automatic dashboard rotation switches silently without replaying the full-screen manual-switch wipe transition.
+      - Fixes #3: Weather and Feeds settings show item counts, ellipsized previews at 80 columns, and widget scope hints.
+    Install
+    Linux / macOS
+    curl -fsSL https://github.com/masterhej/cybercenter/releases/download/v1.5.0/install.sh | sh
+    Native Linux packages are attached for Arch (.pkg.tar.zst), Debian/Ubuntu (.deb), and Alpine (.apk) on both x86_64 and aarch64.
+    Windows (PowerShell)
+    irm https://github.com/masterhej/cybercenter/releases/download/v1.5.0/install.ps1 | iex
+    Multi-OS Verification (Rust 1.99.0)
+    - Linux (x86_64 / aarch64): 484/484 tests passed, Clippy (-D warnings & +avx2) clean, Lizard CCN <= 10 clean, static musl ELF binaries verified via readelf and pty_check.py (7.9 ms first frame, 11.5 MiB peak RSS, 8.1% CPU).
+    - macOS (aarch64-apple-darwin, Apple M4): 478/478 tests passed, Clippy clean, native Mach/sysctl/IOAccelerator hardware telemetry + Darwin POSIX shm_open verified, pty_check.py passed, stock Apple system libs only.
+    - Windows 11 (x86_64-pc-windows-msvc): 471/471 tests passed (+1 Unix-only SHM test ignored), Clippy clean, live Win32/NT hardware telemetry verified, install.ps1 parsed cleanly, ZIP SHA-256 verified.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/masterhej/cybercenter/releases/tag/v1.5.0
+ReleaseTime: 2026-12-16T10:05:31.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    38EEC39C5099A699F8533B37EBD773B28A05F6D2AD2CC79EBF13BEC83883932F:
+      Observation:
+        ObservedAt: 2026-12-16T10:15:06.7952286+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-16T10:15:06.7952286+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

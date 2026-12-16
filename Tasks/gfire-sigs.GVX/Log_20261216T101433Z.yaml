@@ -1,0 +1,149 @@
+Version: 0.41.10032026120704
+Installer:
+- Architecture: x64
+  InstallerType: zip
+  NestedInstallerType: portable
+  InstallerUrl: https://github.com/gfire-sigs/gvx/releases/download/v0.41.10032026120704/rungvx-v0.41.10032026120704-windows-amd64.zip
+  NestedInstallerFiles:
+  - RelativeFilePath: rungvx-v0.41.10032026120704-windows-amd64/rungvx.exe
+- Architecture: arm64
+  InstallerType: zip
+  NestedInstallerType: portable
+  InstallerUrl: https://github.com/gfire-sigs/gvx/releases/download/v0.41.10032026120704/rungvx-v0.41.10032026120704-windows-arm64.zip
+  NestedInstallerFiles:
+  - RelativeFilePath: rungvx-v0.41.10032026120704-windows-arm64/rungvx.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    This patch release disables amd64 usertrap syscall patching automatically under detected gVisor host kernels (including outer KVM hosts), adds GVX_SYSTRAP_DISABLE_SYSCALL_PATCHING, restores 13 Linux 6.18 io_uring engine parity behaviors, fixes a control-API startup race on liveMemoryLimit, adds android/arm64 runtime CI coverage, hardens k3s service readiness checks, and updates the macOS GPU renderer mesa-source Homebrew libclc pin to 23.1.8. It supersedes tag v0.41.10022026120704, whose gpu-renderer release build failed before publication due to the upstream Homebrew libclc bump. Existing v0.41.x checkpoint archives remain compatible.
+    Systrap and Nested Execution
+    - Automatic usertrap disablement under gVisor host kernels (pkg/sentry/platform/systrap, e2e/, docs/) (#542, #538):
+      - Caches host uname(2) release and version strings pre-lockdown on amd64 to detect -gvisor and legacy 4.4.0 gVisor host kernels without false positives on custom Linux host localversions.
+      - Routes host-kernel detection and the tri-state GVX_SYSTRAP_DISABLE_SYSCALL_PATCHING override (auto, 1/true/on, 0/false/off) through ensureNestedUsertrapDisabled, preserving vsyscall emulation and unpatching restored bare-metal checkpoints before the first guest switch.
+      - Adds unit tests for policy evaluation, concurrent disablement, and vsyscall preservation, plus a nested outer-KVM E2E test (TestE2ENestedRungvxInKVMPatchableSyscall), and updates nested execution and environment documentation.
+    Sentry, io_uring, and Control API
+    - Linux 6.18 io_uring engine parity fixes (pkg/sentry/kernel, pkg/sentry/iouring) (#534, #539):
+      - Stops treating pending io_uring task work as a real interrupt in ClearSpuriousInterrupt so io_uring_enter waits do not return spurious EINTR.
+      - Returns EINVAL for NULL arguments across io_uring_register opcodes (PROBE, IOWQ_AFF, IOWQ_MAX_WORKERS, PBUF_RING, UNREGISTER_PBUF_RING, SYNC_CANCEL, FILE_ALLOC_RANGE, PBUF_STATUS, CLOCK, CLONE_BUFFERS, and SEND_MSG_RING).
+      - Bounds ring and provided-buffer ring mappings (AddMapping, CopyMapping, Translate, ConfigureMMap) to guestLen so 16 KiB host padding is never exposed.
+      - Aligns timeout and cancellation semantics with Linux 6.18: preserves the target clock and clears count/multishot limits on timeout updates, cancels regular timeouts on IORING_LINK_TIMEOUT_UPDATE without IORING_TIMEOUT_UPDATE, arms default timeouts on CLOCK_MONOTONIC regardless of IORING_REGISTER_CLOCK, applies all FILES_UPDATE entries despite pending signals, keeps deferred drain/link requests uncancellable, and returns 0 for unmatched ASYNC_CANCEL_ALL/ANY.
+    - Control-API startup memory-guard ordering (pkg/gvx) (#550):
+      - Moves startKernelMemoryGuard inside the startup opMu.Lock() section before closing kernelStartDone and releasing opMu, so early sandbox.stats RPCs never observe LimitBytes == 0 and early resource.update calls are never overwritten by startup initialization.
+    macOS GPU Renderer Packaging
+    - Homebrew mesa-source libclc toolchain pin (ext/workers/gpu-renderer/third_party.lock) (#547):
+      - Updates TOOLCHAIN.libclc.version (23.1.7 to 23.1.8) to match current macos-26 Homebrew formulas, verified with --driver-source mesa-source, --selftest (venus and virgl), GPU extension race tests, and Gate G1 (TestE2EGateGPUVulkan).
+    Testing and CI
+    - Linux ARM64 android/arm64 CI test job (.github/workflows/ci.yml, AGENTS.md, docs/) (#543):
+      - Adds test android/arm64 on linux/arm64 on ubuntu-24.04-arm, running tools/androidprobe, Android-path package and ext4lite unit tests, and offline e2e/ through a /system/bin/linker64 symlink to the glibc loader with GLIBC_TUNABLES=glibc.pthread.rseq=0.
+    - Single-node k3s service endpoint convergence (e2e/k3s_e2e_test.go) (#549):
+      - Adds HTTP /hostname readinessProbe checks to deploy/web and deploy/solo and waits for both Kubernetes Endpoints and kube-proxy legacy NAT KUBE-SEP-* rules before running B3, B4, and B5.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/gfire-sigs/gvx/releases/tag/v0.41.10032026120704
+ReleaseTime: 2026-12-16T09:45:08.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    ED1E23FB0B8871B8FE90D32AA21D527834A8D9B046F244D0DA609CB98A8A22C7:
+      Observation:
+        ObservedAt: 2026-12-12T09:14:04.8827766+00:00
+        Presence: Unknown
+        VerificationStatus: UnknownError
+        SignatureType: None
+      Baseline: 
+    0A30FF1559AD2394FC99767B5655373F4FA561CC50B136A83EFB500AA6471ED9:
+      Observation:
+        ObservedAt: 2026-12-12T09:14:04.9694471+00:00
+        Presence: Unknown
+        VerificationStatus: UnknownError
+        SignatureType: None
+      Baseline: 
+    615AFA60BCB6E34A6DD9B859D2BEF0D0F10D86192400AA619EFC6BDBACF76D07:
+      Observation:
+        ObservedAt: 2026-12-13T06:13:42.5744663+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-13T06:13:42.5744663+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    08AB76FBDD4797F5E8A526D173E14C7198B53EBFCAC567685655C9B814FBAEE5:
+      Observation:
+        ObservedAt: 2026-12-13T06:13:43.0902151+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-13T06:13:43.0902151+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    472BA0A93377B852D3016B96925C939B13B4C0197653A26C025BA30BEF575C92:
+      Observation:
+        ObservedAt: 2026-12-14T15:14:31.1048213+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T15:14:31.1048213+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    98A1BDFE6DC3B92D87F68EED2184C5D77380425BFCB3A7467D5DE8975231F2E5:
+      Observation:
+        ObservedAt: 2026-12-14T15:14:31.5244291+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-14T15:14:31.5244291+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    F1A3E14E3FE5B3ECAB679DBBC54C2F8C9E687038095F9A2D0F5620BC6ED4C646:
+      Observation:
+        ObservedAt: 2026-12-15T03:15:54.7052777+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-15T03:15:54.7052777+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    A5676942B7BCA8BAA38A7C8E8DB514B409663B90D8B6E613C1DB06F5D88CB1BA:
+      Observation:
+        ObservedAt: 2026-12-15T03:15:55.1859780+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-15T03:15:55.1859780+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    4CA422895F15A582EC4744681884F9A1C40CF9F75FD3836AC6B050873A9B745D:
+      Observation:
+        ObservedAt: 2026-12-16T10:14:38.1556579+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-16T10:14:38.1556579+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    F462452405AC32F31EBF53344F25F71AB3CF9E2C9D99A0FD3F959C3F9DE981DA:
+      Observation:
+        ObservedAt: 2026-12-16T10:14:38.5178851+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-16T10:14:38.5178851+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
