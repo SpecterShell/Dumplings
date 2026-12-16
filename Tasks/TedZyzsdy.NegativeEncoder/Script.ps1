@@ -20,11 +20,24 @@ if ($TaskUpdate.NeedsMetadata) {
     $TaskUpdate.CandidateState.ReleaseTime = $Object1.published_at.ToUniversalTime()
 
     if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
+      $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+      $Skip = $false
+      $SkippedHeadingLevel = 0
+      $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+        if ($Node.Name -match '^h([1-6])$') {
+          $HeadingLevel = [int]$Matches[1]
+          if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
+            $Skip = $Node.InnerText -match '^\s*(?:下载安装|Downloads?|Install)\s*$'
+            if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
+          }
+        }
+        if (-not $Skip) { $Node }
+      }
       # ReleaseNotes (zh-CN)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
-        Value  = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
