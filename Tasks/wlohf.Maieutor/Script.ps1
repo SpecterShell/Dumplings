@@ -37,7 +37,7 @@ if ($Update.NeedsMetadata) {
       if ($Node.Name -match '^h([1-6])$') {
         $HeadingLevel = [int]$Matches[1]
         if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-          $Skip = $Node.InnerText -match '^\s*(?:Windows 桌面版安装说明|Docker 自部署（预构建镜像）|发布资产)\s*$'
+          $Skip = $Node.InnerText -match '^\s*(?:Windows 桌面[版端]安装说明|Docker 自部署（预构建镜像）|发布资产)\s*$'
           if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
         }
       }
