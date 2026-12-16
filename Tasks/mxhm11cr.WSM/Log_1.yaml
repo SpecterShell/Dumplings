@@ -1,0 +1,155 @@
+StateFormat: 2
+State:
+  Version: 0.2.8
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/mxhm11cr/WSM/releases/download/v0.2.8/WSM-Setup-0.2.8.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      WSM 0.2.8
+      WSM 0.2.8 improves the experimental macOS 27 runtime, app windows and everyday reliability. In testing:
+      - It reaches its desktop in about 100 seconds instead of nearly 10 minutes.
+      - Its Liquid Glass is no longer black.
+      - Its windows stay in step with Windows.
+      WSM Manager and setup now support 12 languages. Community contributions also address startup crashes, stalled setups, shared-file safety and the local API.
+      Run WSM-Setup-0.2.8.exe to update an existing installation in place. Your macOS runtime, Mac apps and settings are preserved, and a macOS 27 runtime keeps working after the update (see Updating). Save your Mac documents and fully quit WSM from the system tray before updating.
+      Download WSM only from the official repository's Releases page. Avoid third-party installer sites, mirrors and repackaged downloads.
+      Highlights
+      - macOS 27 starts about 5× faster: about 100 seconds from power-on to the desktop on an SSD, down from 577 seconds.
+      - No more black glass: macOS 27's toolbar buttons, title bars and sidebars are drawn as they should be.
+      - Full HD in macOS 27: it now uses 1920 × 1080 instead of 1744 × 984.
+      - Windows follow macOS: Windows now keeps WSM's windows in the same order as macOS. No more frozen or grey patches, and no ghost copies of a window.
+      - 12 languages: English, Simplified Chinese, Croatian, German, Spanish, French, Italian, Brazilian Portuguese, Polish, Russian, Japanese and Korean.
+      - Stability and safety: fixes for reported startup crashes and setups stalled at 92% or 58%, safer shared-file saves and renames, and local API checks against cross-site requests and DNS rebinding.
+      Faster
+
+      |                                                      | 0.2.7            | 0.2.8                         |
+      | ---------------------------------------------------- | ---------------- | ----------------------------- |
+      | macOS 27: power-on to desktop (SSD)                  | 577 s            | ~100 s                        |
+      | macOS 27: power-on to SSH / Mac apps available (SSD) | 293 s            | ~50 s                         |
+      | WSM Manager GPU use while idle                       | 18 %             | under 1 %                     |
+      | Guest window reporter memory growth                  | ~200 MB per hour | No growth observed in testing |
+      | Windows' window order after a switch inside macOS    | never updated    | within about 1 s              |
+
+      - macOS 27 boot. At every boot, macOS 27's WindowServer waited 240 seconds for the IOKit root. kernelmanagerd held that root, and kernelmanagerd crashes under the graphics translator. A kernel patch in OpenCore, applied to Darwin 27 only, stops kernelmanagerd from holding the root, so WindowServer starts at once. Liberator's debug boot switches have been removed from the boot arguments.
+      - Sign-in doesn't reopen the previous session's apps, so the desktop is ready sooner.
+      - Scrolling is real again. Mouse wheels used to report several notches in one USB report, which macOS took as a single 1-pixel scroll. WSM now sends one notch per report: in Finder, 3 notches went from 1 pixel to about 120. Sideways scrolling from a touchpad or tilt wheel now works too, sent as Shift + wheel.
+      - WSM Manager is lighter. Endless animations are gone, spinners move in steps, and motion pauses while the window is unfocused or hidden (#247).
+      - No memory leak in the guest. The window reporter now frees the window list on every poll. Before, it grew by about 3.5 MB a minute for as long as macOS ran (#228, #219).
+      macOS 27
+      - A new GPU stack draws Liquid Glass correctly. WSM now uses reims-vgpu 26fbaaa67 with QEMU c143c2f437 and metal2vulkan 2b45a18, and WSM's own patches are carried over. The previous stack drew toolbar buttons and title bars as black shapes and damaged the windows around them.
+      - Full 1920 × 1080 screen. The graphics device now has one display, sized like the VM. With four displays, macOS 27 settled on 1744 × 984.
+      - Menus show only the menu. macOS 27 draws each menu in a window 75 points larger on every side, to make room for its glass shadow, and that margin is see-through. WSM now cuts the window to the menu panel, so a File menu no longer brings along whatever was behind it.
+      - GPU loss is handled safely. If the GPU is lost, WSM restarts macOS 27 up to 3 times a day. After that it shuts macOS down cleanly instead of leaving it running on a lost device (#225). WSM now searches the whole QEMU log for GPU losses, not just its last 64 KB.
+      - New memory guard. If QEMU's own memory use runs away, WSM shuts macOS down cleanly before Windows ends QEMU in the middle of a write. This protects the APFS disk from the corruption reported in #225, and probably #234.
+      - The macOS 27 build is more robust. The collections step no longer stops when the work disk is writable by group or others (#222), and the build's storage handling is fixed (#219–#222, #235).
+      Windows and app windows
+      - Windows keeps macOS's window order. Before, Windows kept the old order when an app opened a window, another app quit, or you switched apps from the Dock or inside macOS. The window macOS had covered stayed on top, showing frozen or grey parts. Now WSM's windows follow macOS's order within about a second, and the front one takes focus while WSM has it. WSM never puts its windows above other Windows programs, and it leaves switches you make on Windows as they are.
+      - No ghost copies of windows (#248). A copy of the focused window used to appear inside the window behind it. The cause was that a window's own pixels were saved at the moment macOS had already swapped the windows but the window list had not caught up. WSM now saves them only after a later window list confirms the order. It also redraws every window once an order change settles, and keeps an app's own pop-ups out of its saved pixels.
+      - Title-bar dragging works with swapped mouse buttons (left-handed setups) (#244).
+      - Real app icons. Apps with an empty placeholder icon, such as Books, get their real icon, and placeholder icons already saved are repaired (#252). The library and the System Apps preview retry quickly. When a .ico file is missing, WSM serves the guest's PNG instead, and .ico files are written in one step so they can't be left half-written.
+      - macOS uses the Windows time zone (#229).
+      - Keyboard focus goes into WSM Manager's page when its window is focused (#187).
+      Setup and first sign-in
+      - No more getting stuck at 92 % after a black first boot (#243, #139). The fallback was meant to continue from Recovery after 45 quiet minutes, but it measured disk growth from the installer's own dark screen at about 20 GB, so it never fired. It now measures from the latest 100 MB step.
+      - First sign-in watchdogs act on time (#243). macOS writes elapsed times with a zero in front (04:12), so the checks for 4 and 2 minutes never matched, and stuck processes were only ended after 10 minutes. The macOS 26 watchdog also no longer restarts at every boot.
+      - Retry after garbled typing works (#243). If the install command arrived garbled three times, Retry used to wait 4 hours at 58 % for an installation that had never started.
+      - Automatic switch to compatible graphics:
+        - when the GPU driver crashes twice during first sign-in (setup then finishes on VMware SVGA graphics) (#250);
+        - when metal2vulkan refuses the GPU (#246);
+        - at the first GPU loss on AMD integrated graphics; the GPU drivers are put back when you switch to GPU acceleration again (#184, #169).
+      - First sign-in logs SSH's answer every minute, so a stuck sign-in can be diagnosed (#249).
+      - Installer: RedirectionGuard is turned off for WSM, so junctions you made yourself work (#168). An installer picked from a folder whose name has characters outside the Windows code page is refused with a clear message instead of crashing wsmd at every start (#241).
+      Stability
+      - wsmd keeps running (#241, #148) after:
+        - turning the Start menu folder setting on or off (a lock taken twice crashed wsmd every time);
+        - a malformed % escape in a URL;
+        - a cache or runtime\reims-ctl folder that points at a drive that is gone, which used to crash wsmd at every start.
+      - Updating from 0.2.7 keeps macOS 27 working. The first start after the update replaces only the three GPU drivers inside macOS 27's own OpenCore image. Without this, the image was rebuilt as a standard one without macOS 27's drivers, and macOS 27 no longer started.
+      - WSM Manager no longer floods wsmd with requests (#244). During a long macOS 27 build, every 60-second check used to start one more polling chain, so after a few hours the Manager sent many requests a second. An older, slower status answer also no longer overwrites a newer one.
+      - No false "app crashed" messages (#244). When there was no crash report, the check could mistake a file in the home folder for one. Crash reports with spaces in their names are now read whole.
+      - Update settings stick (#244). Turning automatic updates off while an update check was running used to be undone, and two installers could start at once.
+      - Removing macOS 26 gives the space back (#244). The compaction it promised never ran. The warning about hard disks and USB drives now shows as intended.
+      - Diagnostic export reads only the end of each log, so a very large log can no longer exhaust memory (#253).
+      Security and data safety
+      - The local API answers only WSM's own pages and programs (#135). WSM no longer sends Access-Control-Allow-Origin: *. Requests are refused when the Host isn't local (this blocks DNS rebinding), when the Origin isn't WSM's own, or when the browser marks them as cross-site. Websites you visit while WSM is running can no longer start, stop or delete your runtime.
+      - Windows files are kept when macOS renames or saves them (#240).
+        - Renaming a shared folder only by letter case (photos → Photos) used to delete the folder and everything in it.
+        - An upload that stopped mid-save used to leave the Windows file empty. Files are now written to a temporary file and only then replace the original.
+      - VNC lengths are bounded (#242). A VNC server could send 255 security types into a 64-byte buffer or announce a clipboard of up to 4 GB. Both are now limited.
+      - App IDs can't reach outside WSM's icon folder (#242). An app's bundle ID is chosen by whoever made the app. An ID such as ..\..\.. could make WSM write files outside its icons folder, and now it can't.
+      - CI uses actions/checkout 7.0.1 (#146).
+      WSM Manager in 12 languages
+      WSM Manager and the setup wizard are available in:
+      - English
+      - Simplified Chinese (#132, @yangyishuo1124)
+      - Croatian
+      - German
+      - Spanish
+      - French
+      - Italian
+      - Brazilian Portuguese
+      - Polish
+      - Russian
+      - Japanese
+      - Korean
+      WSM follows Windows' display language until you choose one in the language menu, which lists every language in its own name. Counts such as "38 apps" are translated, and so are short words between links that were missed before. The translations are plain text files in packaging/i18n, one line per string, and corrections from native speakers are welcome.
+      Updating
+      1. Save your Mac documents and quit WSM from the system tray.
+      2. Run WSM-Setup-0.2.8.exe.
+      3. Start WSM. The first macOS start after the update brings the new GPU drivers into the runtime:
+         - macOS Tahoe (26): WSM makes a new OpenCore image with the new drivers.
+         - macOS 27: WSM replaces only the three GPU drivers in macOS 27's own OpenCore image and keeps everything else. The original image stays in the runtime folder as opencore-27.qcow2.
+      macOS 27: what to expect
+      macOS 27 support is an experimental first phase. WSM manages the build and brings its app windows to the Windows desktop; application compatibility and performance are still being explored.
+      Apple ships macOS 27 for Apple silicon only. Liberator by nullmoth makes it run on an Intel or AMD processor by translating Apple's ARM code (arm64e) to x86-64 as it runs. In macOS 27, WindowServer, Safari's page process and most of the system run through this translator. Speed therefore depends on two parts: WSM's own part, and the translator.
+      The following measurements were taken on the same SSD-equipped x64 test PC with an NVIDIA GPU:
+
+      | Measurement                                                  | Result                                                             |
+      | ------------------------------------------------------------ | ------------------------------------------------------------------ |
+      | Animation in Safari (Blur Busters UFO test)                  | 59–60 fps, shown in Windows at 60 updates a second                 |
+      | GPU stack work per frame (reims-vgpu)                        | 1–3 ms per command buffer, 0.1–0.6 ms of that on the graphics card |
+      | Frames lost between QEMU and the Windows window              | none                                                               |
+      | A single mouse-wheel notch in Safari until the picture moves | 33–57 ms                                                           |
+      | Continuous scrolling of a large web page in Safari           | 10–15 fps                                                          |
+
+      WSM, the GPU stack and the stream keep up with 60 fps. Scrolling large pages is slower because, while the page scrolls, translated macOS code takes 30–100 ms before it hands over the next frame. Simple animations, such as the UFO test, stay at 60 fps. The new GPU stack is not the cause: the same scrolling test on 0.2.7's GPU stack gave about 10 fps, against 12 fps on 0.2.8's.
+      In these workloads, the WSM streaming and GPU paths kept up with 60 fps; translation remained the main bottleneck for large-page scrolling. Improvements to the translator may therefore help macOS 27 performance. We will evaluate compatible translation improvements as they become available.
+      Until then:
+      - Use macOS Tahoe (26) for speed. It runs as native Intel code at about 60 fps.
+      - Use macOS Tahoe for Xcode and the iOS Simulator. On macOS 27, Xcode, its compilers and the Simulator's iOS would all run through the translator. That has not been tested yet and would be much slower.
+      Known limitations
+      - Slow menus on macOS 27. Opening a menu from the menu bar can still take 2–4 seconds in macOS 27. The delay comes from macOS 27's own menu bar process timing out, not from WSM or the GPU. macOS Tahoe is not affected.
+      - Scrolling large pages on macOS 27 runs at about 10–15 fps because of the translation described above. macOS Tahoe is not affected.
+      - kernelmanagerd can use most of one processor core for the first few minutes after macOS 27 starts. It settles down by itself.
+      - macOS 27 remains experimental and has been fully tested on one NVIDIA-equipped PC.
+      - WSM is not code-signed yet, so Windows SmartScreen may show a warning. Download release files only from this official repository.
+      How this release was tested
+      - All 13 automated test suites pass, including the new time zone test. reims-ctl's OpenCore and QEMU tests pass (46 of 46 and 49 of 49).
+      - Updating from 0.2.7 with macOS 27:
+        - Started from a 0.2.7 macOS 27 runtime: its original qcow2 OpenCore image with the old GPU drivers and MaxKernel 99.99.99.
+        - WSM's first start replaced only the three GPU drivers.
+        - macOS 27.2 booted in about 84 seconds with Metal 3 at 1920 × 1080, and the new driver builds were loaded.
+      - Black glass: a stress test switched between Finder, Safari and System Settings while scrolling, over five rounds. It counted black pixels in the toolbar bands: about 1,450 on the old GPU stack, against 7–117 per app on the new one.
+      - Window order: apps were switched from inside macOS (Safari, Finder, System Settings). Windows' order followed within a second, 6 times out of 6.
+      - GPU stacks compared: we swapped the old and new GPU stacks on the same macOS 27 runtime and ran the same Safari scrolling test on both.
+      - Under the hood: the 0.2.8 installer packages QEMU c143c2f437 with WSM's WHPX patches, reims-vgpu 26fbaaa67 and its new GPU ROM, and a reims-ctl with WSM's patches. The patches are in packaging/patches, and packaging/patches/QEMU-SOURCES.txt describes how they are built.
+      Thank you
+      Thanks to the contributors whose pull requests are part of this release:
+      - @thirawat27: #228, #229, #240, #241, #242, #243, #244
+      - @drosman: #135
+      - @yangyishuo1124: #132
+      - @linxMeng23: #253
+      - @nordbyte: #178
+      Thanks also to everyone who reported issues with logs and steps to reproduce them, and to the Discord testers.
+      If a problem remains, search existing reports before opening a new one, and include a WSM diagnostic report.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/mxhm11cr/WSM/releases/tag/v0.2.8
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/mxhm11cr/WSM/releases/tag/v0.2.8
+  ReleaseTime: 2026-12-14T17:38:06.0000000Z

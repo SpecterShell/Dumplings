@@ -1,0 +1,79 @@
+StateFormat: 2
+State:
+  Version: 0.48.1
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/BytePioneer-AI/codex-host/releases/download/v0.48.1/codexhost-0.48.1-windows-x64.exe
+  - Architecture: arm64
+    InstallerType: inno
+    InstallerUrl: https://github.com/BytePioneer-AI/codex-host/releases/download/v0.48.1/codexhost-0.48.1-windows-arm64.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      本次更新重点修复侧边聊天文件预览、自定义分组草稿归属、会话状态同步与 Windows 图片预览，并补齐多项 Harness 兼容与用量统计问题。
+      💬 侧边聊天与工作区交互修复
+      侧边聊天里的文件链接重新支持直接在应用内预览；自定义分组下新建草稿切换工作区时不再丢失分组归属；远程访问设置页的中转协议选择器不再溢出，侧边栏未读红点也更准确。
+      — @NymphPhysics · @iruriQ · @Coco422 · @YanYunCY
+      🪟 Windows 图片预览与远程连接更稳
+      Windows 目录联接项目里的原生回复图片和悬停预览现在可正常显示；共享库模式下远程控制不再重复注册，桌面端断连重连后的状态同步更稳。
+      — @paiwoo · @koeria
+      🔄 会话历史与状态同步修复
+      外部 Harness 对话运行中切页或后台刷新时，不再丢失待确认轮次的顺序；新建原生 Codex 会话读取历史偶发空记录报错时会自动重试。
+      — @bwndlct · @devvv33
+      🔌 多 Harness 兼容与用量统计补齐
+      在外部切换系统账号后 Antigravity 会自动重建会话；ZCode 自主子代理轮次的结束状态与通知展示已修复；适配 DeepSeek DSH 0.3.0-rc.2 与 rc.3；修复 Omp 缓存 Token 遗漏与带 BOM 的价格配置读取问题。
+      — @9heart1111 · @liuxxxu · @omsd512-W · @alialrikabi313 · @ArthurWarlop
+      📋 完整更新清单
+      展开查看全部修复（13 项）
+      🐛 修复
+      - 侧边聊天：点击消息里的本地文件链接无法在应用内打开预览 (#2384)
+      - 侧边栏分组：自定义分组内新建草稿后切换工作区会丢失所属分组 (#2371)
+      - 远程访问：设置页中转协议选择器标签文字溢出裁切 (#2357)
+      - 侧边栏：未读状态指示偶发绑定异常 (#2347)
+      - Windows：目录联接项目里的原生回复图片与链接悬停预览无法加载 (#2361)
+      - 远程控制：共享库模式下重复注册及桌面端状态变更后的恢复异常 (#2208)
+      - 会话同步：外部 Harness 运行中切页或后台刷新后待确认轮次顺序丢失 (#2358)
+      - Codex：新建会话读取历史遇到空记录报错时未自动重试 (#2351)
+      - Antigravity：在外部切换系统账号后未自动重建会话 (#2367)
+      - ZCode：子代理自主轮次结束状态与通知显示异常 (#2374)
+      - DeepSeek：适配 DSH 0.3.0-rc.2 与 0.3.0-rc.3 版本变更 (#2369)
+      - Omp：会话用量统计遗漏缓存 Token (#2348)
+      - 用量统计：带 UTF-8 BOM 的自定义 pricing.json 无法读取 (#2341)
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      This release fixes Side Chat file previews, custom section draft assignment, session turn ordering, and Windows project image previews, along with several Harness compatibility and usage tracking fixes.
+      💬 Side Chat & Workspace Fixes
+      File links inside Side Chat open in the in-app preview again; switching workspaces on a custom-section draft keeps its section; the Remote Access relay protocol selector no longer overflows, and sidebar unread indicators stay accurate.
+      — @NymphPhysics · @iruriQ · @Coco422 · @YanYunCY
+      🪟 Windows Image Previews & Remote Control
+      Native reply images and link hover previews now load inside Windows directory junctions; Remote Control avoids duplicate registrations in shared-home setups and reconciles cleanly across Desktop connection changes.
+      — @paiwoo · @koeria
+      🔄 Session History & Turn Ordering
+      External Harness threads preserve pending turn identities and order across view switches and background refreshes; newly created native Codex threads retry automatically when history loading hits an empty rollout.
+      — @bwndlct · @devvv33
+      🔌 Harness Compatibility & Usage Fixes
+      Antigravity automatically respawns when the Keyring account changes outside codexhost; ZCode autonomous subagent turn completion and notifications display properly; DeepSeek DSH 0.3.0-rc.2 and rc.3 are supported; Omp cache tokens and BOM-prefixed pricing.json files are handled accurately.
+      — @9heart1111 · @liuxxxu · @omsd512-W · @alialrikabi313 · @ArthurWarlop
+      📋 Full Changelog
+      Show all fixes (13)
+      🐛 Fixes
+      - Side Chat: clicking local file links failed to open in-app previews (#2384)
+      - Sidebar sections: switching workspaces on a custom-section draft lost its section assignment (#2371)
+      - Remote Access: relay protocol selector labels overflowed in Settings (#2357)
+      - Sidebar: unread state tracking could occasionally bind to the wrong atom (#2347)
+      - Windows: native reply images and link hover previews failed inside directory junctions (#2361)
+      - Remote Control: duplicate registration and reconnection glitches in shared-home mode (#2208)
+      - Session sync: pending external turn order could be lost across cold reads and background refreshes (#2358)
+      - Codex: history loading on new threads failed without retrying on empty rollouts (#2351)
+      - Antigravity: did not respawn automatically after an external Keyring account switch (#2367)
+      - ZCode: autonomous subagent turn completion and notifications displayed incorrectly (#2374)
+      - DeepSeek: updated compatibility for DSH 0.3.0-rc.2 and 0.3.0-rc.3 (#2369)
+      - Omp: cache tokens were omitted from session input token statistics (#2348)
+      - Usage: custom pricing.json files starting with a UTF-8 BOM failed to parse (#2341)
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/BytePioneer-AI/codex-host/releases/tag/v0.48.1
+  ReleaseTime: 2026-12-16T17:37:00.0000000Z

@@ -1,0 +1,121 @@
+StateFormat: 2
+State:
+  Version: 1.60.0
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://downloads.reliantlabs.io/Reliant-1.60.0-win-x64.exe
+  - Architecture: arm64
+    InstallerType: nullsoft
+    InstallerUrl: https://downloads.reliantlabs.io/Reliant-1.60.0-win-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/reliant-labs/reliant/releases
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      11 new features, 25 fixes and 10 other changes
+      Every pull request merged since v1.59.0, grouped by its conventional-commit type.
+      Added
+      - integrations: workflow-only github ref.create and content.put, scoped to the activation's repo; blog-pr-publisher seed #4432
+      - connections: one-click Reliant Cloud connection — Reliant mints the vuln:read token, revokes it on delete #4512
+      - trigger: bind an activation to a machine pool with trigger activate --machine-pool #4546
+      - gtm: cross-provider voice passes in the drafting seed templates #4603
+      - engine: slice-1 integration — StartRun runs published versions in a hidden app project, end-to-end exit-criteria test, SDK approvals #4160
+      - web: every console page shows all of a group's apps at once, blended #4553
+      - chat: a group chat works from its own folder of links to its projects' checkouts #4566
+      - web: setting to open dev links in the default browser instead of the built-in one #4616
+      - genai-judge: an internal route that reads one LLM call's text from an org-shared chat, under the chat's ACL #4570
+      - agent: a group chat names its project only where a call needs one #4619
+      - serveraction: enable action groups independently #4622
+      Changed
+      - db: ListChatProjects, AttachChatProject and the tool-call emitters leave the facade; callers use the chat-project store and db.EmitToolCall*Update #4549
+      - hosting: reliability, regions, data residency and backups; hosted cron is live #4519
+      - db: ListPendingQuestionsInThreadSubtree and WithdrawAsyncQuestion leave the facade; the question tools call questions.Service #4516
+      - db: DetachChatProject and CopyChatProjects leave the facade; the move and the branch use Deps.ChatProjects #4555
+      - web: refresh the visual baselines main drifted from #4605
+      - delete the dead merge-queue and visual-recapture Actions workflows #4599
+      - db: EmitChatActivityIfChanged, SyncProjectConfigSnapshot and GetProjectMachineCatalogPushedAt leave the facade; callers use internal/chatactivity and internal/machinecatalog #4569
+      - db: tool-call methods leave the facade; consumers use rowreads and the generated tool-call stores #4550
+      - db: plan and task methods leave the facade; callers use planning.Service #4580
+      - readme: list every install option (web, desktop incl. .deb, CLI-only, forge) #4626
+      Fixed
+      - auth: one procedure→scope table for every rpc, and an API key is signed out only when the api-server rejects it #4588
+      - rc: test pools wait out a full shared pgtest server; regenerate stale store contract #4593
+      - chat: a message, answer or approval into a running chat refreshes the run's sign-in, so tools that act as the user keep working #4592
+      - daemon: restarts read as restarting, drains keep reads working, agents opt in to pausing other chats #4501
+      - web: render markdown in questions (inbox and chat) #4554
+      - auth: CreateReliantTokenConnection gets its procedure-scope row (ScopeReliantAPI) #4597
+      - integrations: block executable GitHub paths and attribute repository writes #4594
+      - workflow: a run step dispatched again reattaches to the command it may have left running instead of running it twice #4586
+      - projects: deleting a project keeps an app it owns that another live project still names #4579
+      - merge-gate: honour go-test-budgets.txt in the merge gate's Go lane #4568
+      - daemon: machines stay usable under load — gateway stream handoff, in-flight budget share, scoped ensure admission, reconnect grace, sweep budget, memory reservation, shell_wait runtime #4510
+      - release-gate: a scenario cut off by its wall-clock budget with no loop spinning is rerun once, like a timeout #4513
+      - golangci-changed: a parent's heavy slot drops the machine lock, and the deadline scales with the host's load #4602
+      - engine: usage rpcs resolve their caller in the handler; deflake the shell_kill grandchild probe #4613
+      - chat: Resume hands a running chat the owner's sign-in too, and a member-started run moves to the owner's #4600
+      - web: every message keeps copy, branch and its time; long-press opens a phone message's actions #4551
+      - prompt: route a site-speed question to forge's real-user Core Web Vitals, not Lighthouse #4615
+      - ghdelegated: a service account's GitHub App mint refusals are final preconditions, not a retried outage #4609
+      - merge-gate: compile once, first, so the gate's phases stop compiling the same packages side by side #4601
+      - web: put Button icons in their slots so they never wrap under the label #4611
+      - web: hosted GitHub connect dialog shows the linked account or links one #4612
+      - dev tooling and tests from the 2026-12-15 sweep #4503
+      - credsandbox: daemons sharing a home stop moving each others cred-scratch aside #4641
+      - Link GitHub icon in rightIcon; worktree force test expects repo.discover #4647
+      - daemon: survive and explain a machine that thrashes for memory; say why a daemon cannot connect #4590
+      What's Changed
+      📦 Other Changes
+      - feat(integrations): workflow-only github ref.create and content.put, scoped to the activation's repo; blog-pr-publisher seed by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4432
+      - fix(auth): one procedure→scope table for every rpc, and an API key is signed out only when the api-server rejects it by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4588
+      - fix(rc): test pools wait out a full shared pgtest server; regenerate stale store contract by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4593
+      - refactor(db): ListChatProjects, AttachChatProject and the tool-call emitters leave the facade; callers use the chat-project store and db.EmitToolCall*Update by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4549
+      - docs(hosting): reliability, regions, data residency and backups; hosted cron is live by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4519
+      - fix(chat): a message, answer or approval into a running chat refreshes the run's sign-in, so tools that act as the user keep working by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4592
+      - feat(connections): one-click Reliant Cloud connection — Reliant mints the vuln:read token, revokes it on delete by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4512
+      - refactor(db): ListPendingQuestionsInThreadSubtree and WithdrawAsyncQuestion leave the facade; the question tools call questions.Service by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4516
+      - fix(daemon): restarts read as restarting, drains keep reads working, agents opt in to pausing other chats by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4501
+      - fix(web): render markdown in questions (inbox and chat) by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4554
+      - feat(trigger): bind an activation to a machine pool with trigger activate --machine-pool by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4546
+      - fix(auth): CreateReliantTokenConnection gets its procedure-scope row by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4597
+      - fix(integrations): block executable GitHub paths and attribute repository writes by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4594
+      - fix(workflow): a run step dispatched again reattaches to the command it may have left running instead of running it twice by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4586
+      - fix(projects): deleting a project keeps an app it owns that another live project still names by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4579
+      - fix(merge-gate): honour go-test-budgets.txt in the merge gate's Go lane by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4568
+      - fix(daemon): machines stay usable under load — gateway stream handoff, in-flight budget share, scoped ensure admission, reconnect grace, sweep budget, memory reservation, shell_wait runtime by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4510
+      - fix(release-gate): a scenario cut off by its wall-clock budget with no loop spinning is rerun once, like a timeout by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4513
+      - refactor(db): DetachChatProject and CopyChatProjects leave the facade; the move and the branch use Deps.ChatProjects by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4555
+      - fix(golangci-changed): a parent's heavy slot drops the machine lock, and the deadline scales with the host's load by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4602
+      - test(web): refresh the visual baselines main drifted from (#4036 plan badge, #4493, #4413, GTM) by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4605
+      - feat(gtm): cross-provider voice passes in the drafting seed templates by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4603
+      - feat(engine): slice-1 integration — StartRun runs published versions in a hidden app project, end-to-end exit-criteria test, SDK approvals by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4160
+      - feat(web): every console page shows all of a group's apps at once, blended by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4553
+      - feat(chat): a group chat works from its own folder of links to its projects' checkouts by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4566
+      - ci: delete the dead merge-queue and visual-recapture Actions workflows by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4599
+      - fix(engine): usage rpcs resolve their caller in the handler; deflake the shell_kill grandchild probe by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4613
+      - fix(chat): Resume hands a running chat the owner's sign-in too, and a member-started run moves to the owner's by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4600
+      - fix(web): every message keeps copy, branch and its time; long-press opens a phone message's actions by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4551
+      - fix(prompt): route a site-speed question to forge's real-user Core Web Vitals, not Lighthouse by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4615
+      - fix(ghdelegated): a service account's GitHub App mint refusals are final preconditions, not a retried outage by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4609
+      - fix(merge-gate): compile once, first, so the gate's phases stop compiling the same packages side by side by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4601
+      - feat(web): setting to open dev links in the default browser instead of the built-in one by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4616
+      - refactor(db): EmitChatActivityIfChanged, SyncProjectConfigSnapshot and GetProjectMachineCatalogPushedAt leave the facade; callers use internal/chatactivity and internal/machinecatalog by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4569
+      - refactor(db): tool-call methods leave the facade; consumers use rowreads and the generated tool-call stores by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4550
+      - refactor(db): plan and task methods leave the facade; callers use planning.Service by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4580
+      - fix(web): put Button icons in their slots so they never wrap under the label by @nunoo in https://github.com/reliant-labs/reliant/pull/4611
+      - feat(genai-judge): an internal route that reads one LLM call's text from an org-shared chat, under the chat's ACL by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4570
+      - docs(readme): list every install option (web, desktop incl. .deb, CLI-only, forge) by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4626
+      - feat(agent): a group chat names its project only where a call needs one by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4619
+      - fix(web): hosted GitHub connect dialog shows the linked account or links one by @nunoo in https://github.com/reliant-labs/reliant/pull/4612
+      - feat(serveraction): enable action groups independently by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4622
+      - fix: dev tooling and tests from the 2026-12-15 sweep by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4503
+      - fix(credsandbox): daemons sharing a home stop moving each other's cred-scratch aside by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4641
+      - fix: Link GitHub icon in rightIcon; worktree force test expects repo.discover by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4647
+      - fix(daemon): survive and explain a machine that thrashes for memory; say why a daemon cannot connect by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4590
+      Full Changelog: https://github.com/reliant-labs/reliant/compare/v1.59.0...v1.60.0
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/reliant-labs/reliant/releases/tag/v1.60.0
+  ReleaseTime: 2026-12-16T14:32:42.0000000Z

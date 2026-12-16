@@ -1,0 +1,73 @@
+StateFormat: 2
+State:
+  Version: 0.2.33
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/Niko1221/Strata/releases/download/v0.2.33/Strata-0.2.33-windows-x64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Strata 0.2.33
+      Strata 0.2.33 moves Qwen4-35B-A3B onto the main strata engine on AMD cards, with prompts up to three times faster on some cards. DFlash2 now shows in every Qwen4 Drafting menu, on every kind of card, and starts for real on the .strata tiers. With it come app 0.2.33, Control 0.1.83 and new 0.1.83 engines for every model. Strata updates itself: press Update in the app or run strata update.
+      New: Qwen4-35B-A3B on the main engine on AMD
+      On these AMD cards, the .strata tiers of Qwen4-35B-A3B now run on the main strata engine instead of strata-q4-lite:
+      - Radeon AI PRO R9700 and the RX 9000 cards (RDNA4, gfx1200 / gfx1201);
+      - RX 7900 class and Strix Halo (RDNA3 / 3.5, gfx1100 / 1101 / 1102 / 1151);
+      - RX 6000 class (RDNA2, gfx1030 / 1031 / 1032).
+      Any other AMD card keeps strata-q4-lite, and so does Parallel above 1 (several requests at once). The first Load after the update moves the tier once ("Preparing the model for the faster engine"), made from the files on your PC; nothing is downloaded. The main engine reads prompts with the card's matrix units (WMMA) on RDNA3 and RDNA4.
+      Speed against 0.2.32's strata-q4-lite, tokens per second, median of 3 interleaved rounds. "Prompt" is reading a 4K / 16K prompt. "Writing" is at the start of a chat / after 4K / after 16K.
+
+      | card, tier                         | prompt 4K / 16K                     | writing start / 4K / 16K                      |
+      | ---------------------------------- | ----------------------------------- | --------------------------------------------- |
+      | R9700, Ultra                       | 3,334 / 3,583 (×1.14 / ×1.29)       | 145.1 / 146.2 / 124.5 (×0.94 / ×1.02 / ×0.89) |
+      | R9700, Balanced                    | 3,387 / 3,609 (×1.15 / ×1.29)       | 156.0 / 154.2 / 138.7 (×1.02 / ×1.01 / ×0.96) |
+      | RX 7900 XT, Compact                | 2,353 / 2,678 (×1.15 / ×1.40)       | 151.9 / 150.9 / 125.7 (×1.09 / ×0.99 / ×1.00) |
+      | RX 7900 XT, Balanced (part in RAM) | 1,951 / 2,117 (×1.74 / ×2.00)       | 51.3 / 71.6 / 79.1 (×1.00 / ×1.45 / ×1.78)    |
+      | RX 6700 XT, Compact                | 441.9 / 461.8 (×2.87 / ×3.13)       | 32.9 / 50.6 / 36.7 (×1.27 / ×2.02 / ×2.29)    |
+      | Strix Halo, Ultra (Windows)        | about 1,180 / 1,195 (×1.36 / ×1.48) | 84.3 / 78.2 / 72.6 (×1.03 / ×1.08 / ×0.98)    |
+      | Strix Halo, Compact                | 1,283 / 1,252 (×1.44 / ×1.50)       | 86.8 / 85.8 / 68.2 (×0.93 / ×1.05 / ×0.92)    |
+
+      - Answers: on the RX 7900 XT, RX 6700 XT and Strix Halo the words are the same with and without the draft layer (3 rounds at 1.2K, 4K and 16K). On the R9700 Ultra one 16K case differs between the draft layer and plain, as it already did in 0.2.32. Against the 36-probe golden set (5,760 tokens, compared with the full model), the prompt kernel changes top-1 agreement by -0.0010 on the R9700 Ultra, +0.0002 on the RX 7900 XT and +0.0002 on Strix Halo. The RX 6000 cards give the same words as 0.2.32.
+      - Draft layer (MTP): it now drafts 4 tokens on RDNA3 and RDNA4 (3 before), and the depth follows the card the engine runs on. On the RX 6700 XT, Drafting Auto stays plain where the tier does not fit with the draft layer.
+      - Pictures work on the main engine on every card tested ("CODE 4217", the red square and the blue circle, 17 × 23 = 391). The app's Read pictures box now turns on for these tiers too.
+      - Stability: 20 fresh starts with 4K and 16K prompts, 20 of 20 on the R9700, RX 7900 XT, RX 6700 XT and Strix Halo.
+      - GSQ-RCO and Unsloth GGUF builds on AMD keep their settings. On an R9700 with GSQ-RCO-Q4_K_S, speed is the same as 0.2.32 or up to 5% faster, with the same words.
+      New: DFlash2 for everyone
+      - Every Qwen4 Drafting menu lists DFlash2: the Unsloth GGUF builds, the K-quants, GSQ-RCO-IQ3_S and the .strata tiers, on every backend. Where your PC can run it, you can pick it. Where it can't yet, the entry is shown greyed out with a one-line reason, never hidden. Auto does not change.
+      - AMD: DFlash2 by name on RDNA4, RDNA3 / 3.5 and RDNA2 cards, at the widest draft window that keeps the words exactly the same as without it:
+        - R9700: window 6; the same words in 60 of 60 tests (windows 4 to 8);
+        - RX 7900 and Strix Halo: window 5; 24 of 24 on each;
+        - RX 6000: window 6; 48 of 48.
+        - Speed against the MTP: RX 7900 XT ×1.02 / 1.05 / 1.03 / 0.99 (start / 4K / 8K / 16K); Strix Halo about ×1.07 at the start and ×0.97 after 16K; RX 6700 XT 1 to 9% slower, so the menu says it was slower.
+      - Mac: DFlash2 by name for every Qwen4 build: the .strata tiers, the Unsloth UD builds and the four GSQ-RCO K-quants. It needs the 0.2.33 Mac engine. It drafts 4 tokens at confidence 0.35, one request at a time. The drafter downloads once: 0.79 GB, 0.22 GB on disk after packing on the Mac (under a minute).
+        - On an M5 Max the words are the same as the MTP's and the plain engine's: 0 differences on GSQ-RCO-Q4_K_S (9 prompts, 5 runs each at windows 4, 5 and 6) and on Compact (9 prompts, 6 runs at window 4).
+        - Speed is about the same as the MTP: 0.88 to 1.15 times, depending on the text. A 400-token answer: 166 tokens per second on Q4_K_S, 137 on Compact.
+      - NVIDIA Pascal and Volta (Tesla P40, P100, V100; sm_60 / 61 / 70), on the CUDA 12 engine: DFlash2 by name. The words are the same as the MTP's and the plain engine's on six cases on each card.
+        - V100: +3% at 4K, 8% slower after 16K, so the menu says it was tested.
+        - P40: 16% slower at 4K and 24% slower after 16K, so the menu says it was slower.
+        - P100 (sm_60) was not run.
+      - "Download & load" with DFlash2 chosen now fetches the drafter in the same step; before, the first load fell back to the MTP. After the drafter is downloaded on a loaded model, the page offers "Reload to use DFlash2".
+      What's new
+      - DFlash2 on .strata tiers now really starts. If you chose DFlash2 for a Compact, Balanced or Ultra build on an NVIDIA or AMD card, 0.2.32 quietly used MTP instead: it looked for the drafter in the wrong folder and logged "the DFlash2 drafter isn't downloaded yet", although the drafter was on the disk (checked on an RTX 3090 with Compact). 0.2.33 looks in the right folder.
+      - The wrong "qwen4_ple" message is gone. After installing a GSQ-RCO build, the Models page no longer says "qwen4_ple" is not a setting Strata reads.
+      - Several requests on AMD tiers that moved to the main engine: the several-requests choice you made is kept when a tier moves.
+      - Windows: stopping a model no longer ends with a wrong "the server didn't stop" message after a 12-second wait.
+      - PCs with two different AMD cards: on a Linux PC with an RX 7900 XT and an RX 6700 XT, 0.2.32 installed the RX 7900 engine but started it on the RX 6700 XT, where it crashed. 0.2.33 starts it on the RX 7900 XT, and the model loads and answers (tested on one such PC).
+      - Drafting Auto on the RX 6700 XT: in 0.2.32, a fresh "Download & load" of Compact with Drafting Auto started the draft layer, although Auto there means plain. In 0.2.33, "Download & load" and "Load model" both start plain.
+      - RTX 30 cards with 20 GB or more: on RTX 3090, 3090 Ti and RTX A5000 / A6000, Qwen4 now starts with the engine's bit-exact RTX 30 kernels on (Control sets STRATA_RTX30_Q4_EXACT=1). On our 3090 the GSQ-RCO-Q4_K_S K-quant gave the same words as before and wrote 4 to 5% faster in every run. UD-Q4_K_XL showed no steady gain, and because the freed video memory holds more experts, a few answers can differ slightly (one of three test prompts changed after 170 tokens). Each start pays about 0.05 s once, on the first request. Smaller RTX 30 cards (3060 12 GB, 3080 10 GB, A4000), RTX 40 and 50 cards and other makers: no change. To turn it off, set STRATA_RTX30_Q4_EXACT=0 in the run config's env or your environment.
+      - A calibrated expert order for the Qwen4 GGUF builds on NVIDIA: new installs get the same calibrated expert order the .strata builds already use, instead of a flat one, and setup, strata update or Load replaces an unmodified flat one once. Against the full model, top-1 agreement went from 97.66 to 97.73% on an RTX 3060. On a card that cannot hold the model (RTX 3060 12 GB), writing is 4 to 30% faster, and a short first prompt starts 13 to 28% faster everywhere; on 24 GB cards we saw no steady writing gain. Answers change slightly: about 1.5% of positions pick another top word, so output is not identical to 0.2.32. To keep the flat order, set STRATA_QWEN4_STRP_PROFILE=0 in the environment before setup or strata update; a profile already written is never touched.
+      - Every engine is new (0.1.83). Flash-Next, Inkling-2-Mini, Hy4-Flash, Ling-3.2-Air and the Qwen4 engines are built from the 0.2.33 source. Inkling-2-Mini, Hy4-Flash and Ling-3.2-Air have no code change from 0.1.81 (only their version number), so they answer as before. With fixed test settings, Flash-Next and Qwen4 give the same answers as 0.1.81 word for word (the first 128 tokens, for prompts of 1,200, 4,096 and 16,384 tokens) on an RTX 3090 (Linux, CUDA 12 and 13) and on an Arc Pro B70 (Windows). On an M5 Max, Qwen4 gives the same answers with MTP or DFlash2 as without drafting (9 of 9 prompts, GSQ-RCO-Q4_K_S and Compact).
+      Known issues
+      - R9700 Ultra writes slower than in 0.2.32. Prompts are 14% / 29% faster (4K / 16K), but answers start 6% slower and run 11% slower after a 16K prompt than on 0.2.32's strata-q4-lite. A fix is planned for a later update.
+      - RX 7000 and Strix Halo: a draft depth set above 5 by hand can change the words slightly. Strata's own settings there are a DFlash2 window of 5 and an MTP depth of 4.
+      - RX 6000 cards: DFlash2 works but is 1 to 9% slower than the MTP, and Drafting Auto there is plain.
+      - Loop on Intel Arc: not in this release; it comes back in a later update.
+      - Intel Windows: the Windows Intel package is built for the Arc Pro B70 / B65 only (no fallback for other Arc cards); other cards keep the previous engine.
+      - Several long chats on a 24 GB card: with 3 to 4 chats and 8K prompts, the main engine is 2 to 8% behind strata-q4-lite (prompt time).
+      - Many chats at once with the per-chat draft layer (STRATA_BATCH_MTP=1; the app does not set it): at 128K context, 32 or 64 chats do not fit on a 24 GB card (RTX 3090), and 64 do not fit on a 32 GB RTX 5090 (measured with GSQ-RCO-Q4_K_S). The engine stops at load with "the GPU has too little free VRAM for the prompt path" and suggests a shorter context rather than fewer chats. The app's own setting, up to 8 chats at once, is not affected.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/Niko1221/Strata/releases/tag/v0.2.33
+  ReleaseTime: 2026-12-16T14:00:51.0000000Z

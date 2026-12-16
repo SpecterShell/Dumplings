@@ -1,0 +1,31 @@
+StateFormat: 2
+State:
+  Version: 0.6.0
+  Installer:
+  - Architecture: x64
+    InstallerUrl: https://github.com/zuoxinyu/xrose/releases/download/v0.6.0/Xrose-0.6.0-windows-amd64-full.zip
+  - Architecture: arm64
+    InstallerUrl: https://github.com/zuoxinyu/xrose/releases/download/v0.6.0/Xrose-0.6.0-windows-arm64-full.zip
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      重点更新
+      组网端口转发 HTTP/HTTPS Header 重写与 TailRemote 集成
+      - 组网端口转发（本机 → 组网 与 组网 → 本机，覆盖 EasyTier 与 Tailscale）新增流式 HTTP/1.1 重写模式：支持转发至 HTTP 或 HTTPS 上游（自动设置 SNI，可选跳过自签名证书校验）、自定义 Host、同源 Origin / Referer 与 3xx Location 同步、自定义请求/响应 Header 覆盖与移除（Name: Value / -Name）、按规则隔离 Cookie，以及 chunked、Keep-Alive、100-continue 与 101 WebSocket 透传，热重载修改规则即刻生效。
+      - 新增可选远程桌面组件 TailRemote（v2.1.0）集成，支持按需从 GitHub Release 下载并校验 SHA-256、独立启停与面板入口、EasyTier / Tailscale 直连模式以及离线设备唤醒（WOL）。打开非回环 HTTP 远程桌面地址时，自动建立本地 127.0.0.1 重写桥接并隔离多设备 Cookie，在无 HTTPS 证书环境下也可于浏览器 Secure Context 正常使用。
+      快捷终端 SSH、Taildrop 进度通知与统一后台任务中心
+      - 组网设备支持一键唤起系统默认终端连接 SSH，并支持按设备保存 SSH 用户名、端口及远程桌面地址。
+      - 完善 Tailscale Taildrop 文件收发：支持通过系统文件选择器发送文件、对端接收通知、实时字节/速率进度展示与中途取消，并修复大文件与多设备流式发送卡顿及进度停滞问题。
+      - 标题栏新增「后台任务」浮窗，统一承载 Taildrop 收发、内核、规则集、地理数据、组网组件及 TailRemote 的下载与更新进度，支持取消任务、打开目录与清理记录。
+      组网界面重构与交互体验优化
+      - 组网卡片基础信息区重构为无边框凹底指标瓦片网格（宽屏三等分、窄屏自适应重排），清晰呈现本机设备、虚拟地址、网段与路由、MagicDNS、本机 NAT 与 Taildrop 状态。
+      - 设备列表重构为与节点页一致的 64px 单开手风琴行样式，点击原地展开三列「设备信息」「链路状态」详情及快捷操作栏；连接方式胶囊移至延迟左侧，窄窗下自动将出口节点、子网路由、Tailscale SSH、远程桌面标签压缩为带提示的语义图标胶囊。
+      - 端口转发页签的「添加转发」入口调整为列表下方独立通栏居中行，并支持在规则编辑弹窗中配置 HTTP 重写参数。
+      底层依赖升级与稳定性修复
+      - 升级核心依赖：sing-box 预置升级至 1.14.9、EasyTier 升级至 2.7.1、gpui-kit 升级至 1.0.0（gpui 0.3.0）。
+      - 修复 IPv4-only 组网出口下的 AAAA 解析干扰，并提升 EasyTier 并发容量。
+      - 增强提权助手构建指纹识别与 Windows 提权助手更新流程，修复升级过程中的文件占用竞态与错误回传问题；已安装旧版提权助手的设备升级后会自动提示更新提权助手。
+  - Key: ReleaseNotesUrl
+    Value: https://github.com/zuoxinyu/xrose/releases/tag/v0.6.0
+  ReleaseTime: 2026-12-15T17:29:39.0000000Z

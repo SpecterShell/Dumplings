@@ -1,0 +1,38 @@
+StateFormat: 2
+State:
+  Version: 1.0.1
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/razecrs/windissect/releases/download/v1.0.1/Windissect-v1.0.1-setup-x64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Windissect 1.0.1 fixes the first two bugs reported after launch, and Windissect now runs on Linux.
+      Download
+
+      | File                               | What it is                                                                                                              |
+      | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+      | Windissect-v1.0.1-setup-x64.exe    | Windows installer. Installs per user with no admin prompt. Adds a Start menu shortcut and, optionally, the CLI to PATH. |
+      | Windissect-v1.0.1-windows-x64.zip  | Windows portable. Unzip anywhere and run Windissect-GUI.exe.                                                            |
+      | Windissect-v1.0.1-linux-x64.tar.gz | Linux x64. CLI, PDB downloader, terminal UI and desktop app. Run ./install.sh for a per-user install with a menu entry. |
+
+      "Windows protected your PC"? These builds aren't code-signed yet, so SmartScreen warns on first run. Click More info → Run anyway. To check a download, compare its SHA-256 with the .sha256 file next to it.
+      Fixed
+      - A PDB next to the binary is used instead of downloaded again. The pull step only looked in its own cache. It now checks next to the binary and in the working directory first, and uses that PDB only if its GUID and age match the binary. Thanks to u/pfak on r/ReverseEngineering.
+      - windissect with no arguments works on an installed copy. It failed with "TUI is not built", because the terminal UI only existed in a source checkout. The TUI now ships as windissect-tui, a standalone executable that needs no Node.js. Thanks to w.y.d.
+      New: Linux
+      - The CLI and the PDB downloader run on any x86-64 distro. They pass the same verify checks as on Windows.
+      - The desktop app runs on Wayland and X11. It has its own title bar and resizable edges, file dialogs with a zenity or kdialog fallback, and Discord status (including Flatpak and Snap Discord). The DLL list can read a mounted Windows install, such as WSL's /mnt/c, or a folder you choose.
+      - Windows-only for now: runtime semantic probing, and finding IDA automatically for decompile.
+      Also
+      - Filenames are matched case-insensitively wherever Windows binaries meet a case-sensitive disk.
+      - Cancelling a run stops everything it started, on Linux too.
+      - The installer and zip are bigger than 1.0.0's because the terminal UI carries its own runtime.
+      Questions, bug reports or something cool you found? Join the Windissect Discord.
+      Licensed under AGPL-3.0. Pre-generated headers and Rust bindings for 170+ Windows DLLs are in the ReWindows organization.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/razecrs/windissect/releases/tag/v1.0.1
+  ReleaseTime: 2026-11-21T20:48:09.0000000Z

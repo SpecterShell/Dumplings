@@ -1,0 +1,39 @@
+StateFormat: 2
+State:
+  Version: 1.2.3
+  Installer:
+  - Architecture: x64
+    InstallerUrl: https://github.com/Tesget512/Kurako/releases/download/v1.2.3/Kurako-Setup-1.2.3.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      Kurako 1.2.3 Release Note
+      新功能
+      Bangumi 反向代理迁移
+      - 首选地址更新为站点 bgm.lat、API api.bgm.lat 与图片
+        lain.bgm.lat。旧 bangumi.lat 系列只保留为发现入口。
+      - 开启或恢复反向代理（Mirrox）时，应用先执行无 Cookie、无 Bearer 的 HTTPS
+        探索，最多跟随 3 次重定向，并在 API 条目与真实图片校验通过后固定当前主机。
+      - 旧发现域名不会接收账号令牌、Cookie 或 OAuth 表单；需要 Anubis 验证时，
+        应用不会把旧 proof 迁移到新主机。
+      更新检查与下载
+      - 安装包优先通过 ghfast.top、gh-proxy.com 下载，全部第三方线路失败后
+        回退 GitHub 官方附件。
+      - 每条线路均校验 2xx、重定向、响应大小、实际字节数、完整性与 SHA-256；
+        用户取消后立即停止。
+      - macOS Debug 与 Release 增加 Downloads 写入 entitlement，更新包可以保存到
+        ~/Downloads/Kurako Updates。
+      Markdown 更新说明
+      - 更新提示支持 Markdown 标题、列表、粗体、引用、代码、表格和 HTTP(S)
+        链接。
+      - 链接只允许通过外部浏览器打开；远程或本地图片不会加载，只显示替代文本。
+      修复
+      macOS 更新下载
+      - 修复 App Sandbox 无法创建 Kurako Updates 下载目录的问题。
+      - 文件系统写入失败不再显示为“检查网络或代理”，现在会提示检查磁盘空间或
+        应用权限。
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/Tesget512/Kurako/releases/tag/v1.2.3
+  ReleaseTime: 2026-11-30T17:41:57.0000000Z

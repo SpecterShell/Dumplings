@@ -1,0 +1,79 @@
+StateFormat: 2
+State:
+  Version: 0.6.4
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    ArchiveBinariesDependOnPath: true
+    InstallerUrl: https://github.com/mystiqpilot/show-me/releases/download/v0.6.4/show-me-0.6.4-windows-x86_64-winget.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/mystiqpilot/show-me/releases/tag/v0.6.4
+  - Locale: uk-UA
+    Key: ReleaseNotesUrl
+    Value: https://github.com/mystiqpilot/show-me/releases/tag/v0.6.4
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Show Me 0.6.4: on Windows, a window that cannot be drawn no longer ends the program without a word: Show Me tries the next graphics adapter and says so when none can draw. Everything else works as in 0.6.3.
+      What is new
+      Windows: no silent exit when the window cannot be drawn
+      Until now Show Me closed without a word when its window could not be drawn, for example in a virtual machine without a graphics card. Now it tries the next graphics adapter: the other graphics cards, then WARP (the software renderer that comes with Windows: slow, but it needs no graphics card), then OpenGL. When none of them can draw the window, a message says what Show Me needs and what was tried. A PC that worked before keeps drawing through the same adapter. SHOWME_GPU=software starts Show Me on WARP straight away, and the log now also shows the warnings and errors of the graphics libraries. The README says what graphics Show Me needs: DirectX 12, Vulkan or OpenGL 3.3.
+      Android
+      0.6.4 installs over 0.6.0 to 0.6.3. Coming from 0.5.0 or earlier, uninstall the old app once first: recordings in Movies/FPV stay, the settings start over.
+      Everything else is as in 0.6.3. The detection sound is on the 0.6.3 page, and what 0.6.0 brought (anti-haze, focus assist, motion, object detection) is on its page.
+      What has been tested
+      These release files themselves were tested, not only the sources:
+      - Graphics fallback: the portable Windows zip under Wine on Linux (not on real Windows), with the first graphics adapter forced to fail: Show Me went on to the next ones (Wine's DirectX 12 also failed there on its own) and drew the window with a software renderer. With every adapter forced to fail it showed the message and ended with exit code 1; with SHOWME_GPU=software it started on the software renderer. The Linux archive passed a custom-shader run with its first adapter forced to fail. WARP itself has not run: Wine has none.
+      - Windows: the portable zip under Wine records a complete MP4 with its ffmpeg.exe. The winget zip holds the same show-me.exe.
+      - Linux AppImage: in a clean Ubuntu 24.04 container without network: with detection off, ONNX Runtime is not in the program's memory; with it on, it is loaded and boxes the objects. Both recordings are complete MP4s.
+      - Linux archive: the program from the .tar.gz in a hidden desktop session: manual recording and splitting, recording by signal (a hard kill still leaves a playable file), the RTMPS stream with a bitrate change, object detection with boxes in the stream.
+      - Android: the APK installs over 0.6.3 on an Android 15 emulator, keeps the earlier recordings, shows the picture and records an MP4.
+      - The checksums match the files, and no file holds a path of the machine that built it.
+      Every recording and stream was checked with ffprobe.
+      If you try it with real hardware, an issue with what you saw (device, system, what worked and what did not) is very welcome. To see the app without any hardware: SHOWME_TEST_SOURCE=pattern ./show-me.
+      Known limits
+      - The AppImage has been tried on one Linux desktop and in a clean Ubuntu 24.04 container so far. Where FUSE is missing, start it with --appimage-extract-and-run.
+      - Object detection runs on the processor: with the default model about a second per picture on a desktop processor and several seconds on a phone; smaller models such as D-FINE are faster. It has not run on real Windows or on a real phone yet. The model needs the internet once.
+      - The detection sound has been checked in automated runs only (on Linux through a silent sound device); it has not been heard on real Windows or a real phone yet.
+      - The fallback to another graphics adapter has run under Wine and on Linux only. WARP itself has not drawn Show Me yet: Wine has no WARP, and nothing was tried on real Windows or in a Windows virtual machine.
+      - With zoom, images or the OSD burned into recordings, recordings are re-encoded rather than copied as they arrive.
+      - Resizing an image with two fingers has not been tried on a real touch screen yet.
+      - On Wayland: no state in the window icon (the title carries it) and no Always on top.
+      - Android: recordings have no sound yet, recording is only reliable while the app is in front, and only the shaders that come with the app can be picked. The OSD subtitle file is not written next to recordings: Android allows only media files in the Movies folder.
+      - A device that offers only H.264 is not supported (MJPEG, YUYV, UYVY and NV12 are).
+      - Interlaced analog video is shown as it arrives.
+  - Locale: uk-UA
+    Key: ReleaseNotes
+    Value: |-
+      Show Me 0.6.4: на Windows програма більше не закривається мовчки, коли не може намалювати вікно: Show Me пробує наступний графічний адаптер, а якщо жоден не впорається, повідомляє про це. Решта працює, як у 0.6.3. Українською — нижче.
+      Що нового
+      Windows: жодного мовчазного закриття, коли вікно не вдається намалювати
+      Досі Show Me закривався без жодного повідомлення, коли не міг намалювати своє вікно, наприклад на віртуальній машині без відеокарти. Тепер він пробує наступний графічний адаптер: інші відеокарти, потім WARP (програмне малювання, що є у Windows: повільне, зате відеокарта йому не потрібна), потім OpenGL. Якщо жоден не може намалювати вікно, зʼявляється повідомлення про те, що потрібно Show Me і що вже спробовано. Компʼютер, на якому все працювало, малює через той самий адаптер, що й раніше. SHOWME_GPU=software одразу запускає Show Me на WARP, а в журналі тепер видно ще й попередження та помилки графічних бібліотек. У README написано, яка графіка потрібна Show Me: DirectX 12, Vulkan або OpenGL 3.3.
+      Android
+      0.6.4 встановлюється поверх версій від 0.6.0 до 0.6.3. Якщо у вас 0.5.0 чи старіша версія, спершу один раз видаліть старий застосунок: записи в Movies/FPV лишаться, а налаштування доведеться задати знову.
+      Решта така сама, як у 0.6.3. Про звук під час виявлення написано на сторінці 0.6.3, а що принесла 0.6.0 (проти туману, допомога з фокусом, рух, виявлення обʼєктів) — на сторінці її випуску.
+      Що перевірено
+      Перевіряли самі файли випуску, а не лише вихідний код:
+      - Перехід на інший графічний адаптер: портативний zip для Windows під Wine на Linux (не на справжній Windows), перший графічний адаптер навмисно змушено відмовити. Show Me перейшов до наступних (DirectX 12 у Wine там відмовив і сам) і намалював вікно програмним рендерером. Коли змушено відмовити всі адаптери, він показав повідомлення й завершився з кодом 1, а з SHOWME_GPU=software запустився на програмному рендерері. Архів для Linux пройшов прогін із власним шейдером, коли перший адаптер відмовляв. Сам WARP не запускали: у Wine його немає.
+      - Windows: портативний zip під Wine записує повний MP4 своїм ffmpeg.exe. У zip для winget той самий show-me.exe.
+      - AppImage для Linux: у чистому контейнері Ubuntu 24.04 без мережі. Коли виявлення вимкнене, ONNX Runtime у памʼяті програми немає; коли ввімкнене, бібліотека завантажується й обводить обʼєкти рамками. Обидва записи — повні MP4.
+      - Архів для Linux: програма з .tar.gz у прихованому сеансі робочого столу: запис вручну й поділ файлу, запис за сигналом (навіть після жорсткого завершення файл лишається придатним), трансляція RTMPS зі зміною бітрейту, виявлення обʼєктів із рамками в трансляції.
+      - Android: APK встановлюється поверх 0.6.3 на емуляторі Android 15, зберігає попередні записи, показує зображення й записує MP4.
+      - Контрольні суми збігаються з файлами, і жоден файл не містить шляхів машини, на якій його зібрано.
+      Кожен запис і потік перевірено ffprobe.
+      Якщо спробуєте зі справжнім обладнанням, напишіть issue про те, що побачили: пристрій, система, що спрацювало, а що ні. Подивитися застосунок без обладнання: SHOWME_TEST_SOURCE=pattern ./show-me.
+      Відомі обмеження
+      - AppImage поки що пробували на одній системі Linux і в чистому контейнері Ubuntu 24.04. Якщо FUSE немає, запускайте з --appimage-extract-and-run.
+      - Виявлення обʼєктів працює на процесорі: з типовою моделлю це близько секунди на кадр на настільному процесорі й кілька секунд на телефоні. Менші моделі, як-от D-FINE, швидші. На справжньому Windows і на справжньому телефоні виявлення ще не запускали. Для моделі один раз потрібен інтернет.
+      - Звук під час виявлення перевірено лише в автоматичних прогонах (на Linux через беззвучний пристрій); на справжній Windows і справжньому телефоні його ще не чули.
+      - Перехід на інший графічний адаптер перевірено лише під Wine і на Linux. Сам WARP ще не малював Show Me: у Wine його немає, а на справжній Windows чи віртуальній машині з Windows нічого не пробували.
+      - Якщо в записи вшито масштаб, зображення чи OSD, записи перекодовуються, а не копіюються як є.
+      - Зміну розміру зображення двома пальцями ще не пробували на справжньому сенсорному екрані.
+      - На Wayland значок вікна не показує стан (його видно в заголовку), і немає пункту Поверх інших вікон.
+      - Android: записи поки без звуку, запис надійний, лише коли застосунок на екрані, і вибрати можна лише шейдери, що йдуть із застосунком. Файл субтитрів з OSD поруч із записами не пишеться: Android дозволяє в теці Movies лише медіафайли.
+      - Пристрої, що віддають лише H.264, не підтримуються (MJPEG, YUYV, UYVY і NV12 підтримуються).
+      - Аналогове відео з черезрядковою розгорткою показується як є.
+  ReleaseTime: 2026-12-16T18:14:36.0000000Z

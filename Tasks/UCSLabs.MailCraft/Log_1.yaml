@@ -1,0 +1,68 @@
+StateFormat: 2
+State:
+  Version: 0.18.0
+  Installer:
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/UCSLabs/mailcraft/releases/download/v0.18.0/mailcraft-0.18.0-windows-x64.msi
+  - Architecture: x86
+    InstallerType: wix
+    InstallerUrl: https://github.com/UCSLabs/mailcraft/releases/download/v0.18.0/mailcraft-0.18.0-windows-x86.msi
+  - Architecture: arm64
+    InstallerType: wix
+    InstallerUrl: https://github.com/UCSLabs/mailcraft/releases/download/v0.18.0/mailcraft-0.18.0-windows-arm64.msi
+  Locale:
+  - Locale: en-GB
+    Key: ReleaseNotes
+    Value: |-
+      MailCraft 0.18.0 in short: new features and fixes for the public beta (testers welcome; sign up in #11)
+      - Preview: see calendars from a CalDAV server and contacts from a CardDAV server, such as iCloud, Fastmail or Nextcloud, on the desktop. Read-only for now (#209).
+      - Personal Microsoft accounts (Outlook.com, Hotmail, Live) send through Outlook.com's mail server, after Microsoft began bouncing mail sent the old way. You are asked once for the permission; for many newer accounts Microsoft has this switched off, and their mail stays in the Outbox and says so (#2603).
+      - JMAP accounts whose server stores every message encrypted can be read, with your key, on the desktop (#1520).
+      - In those accounts, pictures you ask for can come through the server, so the sender doesn't see your internet address (#1524).
+      - HTML signatures show and send their embedded pictures (#2215).
+      - The browser version lists every file's SHA-256, so whoever hosts it can check it (#1525).
+      - Sturdier: mail rules that wait while much mail arrives no longer miss messages (#2616).
+      - And more fixes, listed below.
+      What's new
+      - In a JMAP account whose server stores every message encrypted and offers to fetch pictures, the pictures you ask for in a message come through that server, so the sender doesn't see your internet address. If the server can't fetch one, it stays a placeholder (#1524).
+      - The browser version is now a .tar.gz that holds a manifest.json listing every file's SHA-256; the release notes give the manifest's own hash, so whoever hosts it can rebuild the tag, compare, and sign it. The page needs no inline script or style, so it runs under a strict Content-Security-Policy (#1525).
+      - JMAP accounts on a server that stores every message encrypted (it says so in its session) are read: the list shows what the server keeps readable, and the first words, paperclip and Cc of a message once you have opened it with your key, in the desktop app. In the browser build, a bar above the message says that it is encrypted and can't be opened there (#1520).
+      - Preview: calendars and contacts from a server of your own choice. MailCraft on the desktop can show calendars kept on a CalDAV server, and an IMAP account's contacts kept on a CardDAV one, such as iCloud's, Fastmail's or Nextcloud's. Set it up in File › Info › Calendars and Contacts; until you do, nothing is sent to any server. Both are read-only for now: changes can't be made to them in MailCraft. Invitations are answered by mail, as before; a meeting you accept may then show twice, once from this computer and once from the server. iCloud needs an app-specific password. Google's calendars and contacts aren't included (#209).
+      - An HTML signature with embedded pictures (PNG, JPEG, GIF or WebP written into the signature) now shows up to 32 supported pictures in its preview and while writing, and includes them in HTML messages and drafts; additional or unsupported pictures are omitted. Plain-text drafts keep the pictures for switching back to HTML, while plain-text messages leave them out and retain the signature's text, including a picture-only signature's description (#2215).
+      Fixes
+      - On an Exchange server account, Send/Receive no longer says at every run that it couldn't make the folder "Archive" because one is there already: when the server's list of mail folders has that Archive and it is clearly the same one, it is used, and mail waiting in the Archive here goes up into it. Nothing is made, renamed or deleted on the server (#2797).
+      - Forwarding a meeting, or one day of a series, from a JMAP account's calendar now sends it as mail from the Outbox, with the item attached as an iCalendar file, and the window says so; it used to say it was forwarded while nothing was sent. A forward an earlier version noted for a JMAP account, which was never sent, is given up with a note that nobody was written to (#1090).
+      - A recurring item that came from an iCalendar file, an invitation or a calendar server and is forwarded by mail now takes its moved or changed occurrences along: the people it went to used to be told only that those days are skipped (#209).
+      - A click on a link in a message opens it even while MailCraft is busy. A click that took the window more than a moment to see was taken for a drag: it selected a letter of the link, or did nothing (#2050).
+      - The question of keeping a Microsoft account's To Do lists and settings in step with Outlook has "Not Now" (this run only) and "No, Don't Ask Again" (kept with the account, so it is not asked at every start); Account Settings has a switch to turn it back on, and File › Info › Ask again still asks (#1129).
+      - A folder renamed or deleted on an IMAP server (a Gmail label renamed or deleted on the web, say) no longer stays in the folder pane under its old name. Once two Send/Receives in a row find it gone, and every other folder has been read in full, it is removed when all its mail is still in the account under another folder; mail that only this computer still has is kept, in a folder on this computer under "Kept from" and the account's address. Rules that filed into such a folder are turned off, and Send/Receive says what it did (#2208).
+      - A Gmail label whose "Show in IMAP" box is unticked in Gmail's settings is a folder the server no longer lists: after two Send/Receives it goes from the folder pane too, or, when it holds mail only this computer has, it is kept on this computer under "Kept from" and the account's address (#2208).
+      - A mail rule that waits its turn while much mail arrives no longer misses a message whose content went back to disk meanwhile, or that was still waiting when MailCraft was closed: rules for meeting invitations, words in the header, automatic replies and attachments now file it as they would have when it arrived (#2616).
+      - An IMAP account's Sent, Deleted Items and Junk Email are the folders the server marks for them, also on a server that marks them only when asked, and a standard folder that follows none yet takes the one the server has for its job instead of having a second one made beside it; an account set up before keeps the folders it uses (#1700).
+      - Mail sent from a personal Microsoft account (Outlook.com, Hotmail, Live) kept in step through Microsoft Graph no longer goes out through Graph, where Microsoft had started to bounce it after accepting it. Such an account now sends through Outlook.com's mail server; one that signed in before is asked once for the permission, and its Outbox waits until then. Microsoft has turned that way of sending off for many newer accounts, and MailCraft can't turn it on: mail from one stays in the Outbox and says so, and has to be sent from Outlook.com in a web browser. Meeting mail from these accounts (answers, invitations, cancellations and forwards) still goes the old way for now (#2603).
+      - On an IMAP account, the copy of a sent message that couldn't be put in the server's Sent folder (the server refused it, the connection went before or while it was on its way, or MailCraft was closed after the message showed as sent and before its copy went up) is no longer forgotten: it waits, and the next Send/Receive looks for it in Sent before putting it there, so it is there once, also when the message was moved to another folder meanwhile. A server that can't take it just now (busy, over its quota, or dropping the connection) is tried again with the next few Send/Receives, and new mail still comes in meanwhile. A copy the server refuses outright when it is tried again, or still can't take after a few tries, is said once, and the copy isn't tried again; if one shows up in Sent later all the same, it is taken for the message, not added again. A Digitally signed message's copy goes up only as the signed message that went, never without its signature or with a file removed since; when that can't be, the message stays on this computer only and that is said once. Messages whose copy was dropped before this release aren't uploaded again (#2657).
+      - A move a Microsoft 365 or Exchange server refuses, for a message whose folder there isn't one this program has (such as one in the online archive), is said once and no longer asked again at every Send/Receive; the message stays where you put it, and moving it again tries again (#1928).
+      - A long background download of an Exchange server, Microsoft, JMAP or IMAP account, the new mail an IMAP account's Send/Receive brings down, and the copies rules make of it, no longer keep every message they brought in memory: once saved, what is past the memory budget is read from disk again when wanted, so memory stays steady however large the backlog (#2616).
+      - A mail server that refuses the account's domain as MailCraft's greeting ("550 Bad HELO - Host impersonating domain name") is greeted with an address literal instead, so adding and sending from such an account works (#2632).
+      - Gmail labels now appear under their parent paths in the folder pane even when some parent labels are missing (#2202). Thanks to @fgc-cell for reporting it.
+      - In file mailboxes, calendar attachments and meeting invitations keep the correct paperclip when their bytes are unloaded (#2290). Thanks to @benandez for reporting it.
+      - Mail rules spread saved message loads across timer intervals so waiting rules are less likely to stall the window (#2146).
+      - Waiting mail rules respect mailbox server confirmation from the first desktop frame (#2140).
+      - Waiting mail rules stop when MailCraft's local data is removed (#2141).
+      - Tell apart why Gmail refused a category move (API disabled, missing permission, rate limit, or account refusal) instead of blaming the account for every 403 (#1961).
+      - Leave ad-hoc macOS .dmg images unsigned until Developer ID signing is in place so Gatekeeper lets them mount; on macOS 15+, use System Settings › Privacy & Security › Open Anyway on first launch (#1618, part of #979).
+      - Outlook signatures in narrow wrapper tables have room to show their nested tables in the reading pane (#2272).
+      - The Linux RPM resolves its library dependencies on openSUSE as well as Fedora (#2591).
+      - Server search can be retried after a Microsoft account address changes during sign-in renewal (#2404).
+      - Confirmation links and other content in HTML mail table cells remain visible when the cell has only max-width: 0 (#2497).
+      - Opening older mail no longer rebuilds the message list, folder counts or conversations just to make stored header lines available, when the list in view is unaffected (#2432).
+      - The folder pane and the message list keep the widths you set when the window is made small and large again (#2547).
+      Public beta. For Microsoft accounts (personal, or work or school) MailCraft is a working mail, calendar and contacts program, kept in step with Outlook on the web; keep Outlook to hand while you try it, and tell us in an issue if anything is lost or out of step. Much of what a daily mail program needs is still to come, and other kinds of account are welcome but not part of the beta. What works is in the README.
+      MailCraft keeps your mailbox in its settings folder and saves as you go; one window per mailbox. With a Microsoft 365 or Outlook.com account you sign in on Microsoft's page, and the sign-in is kept by the system's credential store (Windows, macOS, and the Secret Service of GNOME Keyring or KWallet on Linux). What works, and how far each part is from Outlook, is in the README and in docs/gaps.md.
+      The Windows builds are signed by UCS Care Group Limited; SmartScreen may still ask at first. The macOS builds are not signed with an Apple certificate yet, so Gatekeeper will ask before running them.
+      Web build manifest SHA-256: 28d4003323f61783eba14400ace4521f006fb50d771a153b5ee5579f644a26a0
+  - Locale: en-GB
+    Key: ReleaseNotesUrl
+    Value: https://github.com/UCSLabs/mailcraft/releases/tag/v0.18.0
+  ReleaseTime: 2026-12-14T02:31:37.0000000Z

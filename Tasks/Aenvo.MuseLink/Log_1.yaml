@@ -1,0 +1,45 @@
+StateFormat: 2
+State:
+  Version: 0.6.6
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/Aenvo/MuseLink/releases/download/v0.6.6/MuseLink-0.6.6-windows-x64-setup.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      新增功能
+      - 开放搜索引擎选择与受控外部搜索命令（JSON v1 协议）（#56，感谢 @Dusk541 建议）：在「设置 → 数据」新增搜索引擎选项，支持「自动」「仅内置索引」（切换后立即停止并回收托管 Everything 进程，释放常驻内存）与「外部搜索命令」，让已有 Arke、Listary 等全盘搜索工具的用户可直接接入本机搜索程序，并提供一键「测试搜索」与失败自动回退内置索引开关。
+        - 新增 core/external_search.rs 实现跨平台 JSON v1 stdin/stdout 协议（stdin 传 {"version":1,"query","regex":false,"case_sensitive":false,"extensions":[...],"limit","roots"}，stdout 支持 {"paths":[...],"complete":true}、{"entries":[{"path":...}]}、纯路径数组及结构化错误 {"error":{"code","message"}}），严格以无 Shell argv 数组启动、复用 env_scrub 剥离敏感凭证与 MUSE_* 变量、绑定 Windows ChildJob / Unix setsid+killpg 进程树清理并强制 2.5 秒超时与 8 MiB 输出上限。
+        - 配置仅限本机桌面端修改（不暴露任何 /agent/v1 或 /approval 写入口）；AccessRuntime 动态将已配置的外部可执行文件与参数中引用的本地脚本纳入 write_protected 写保护防 AI 篡改提权，外部返回路径统一经 search.rs::external_entry 完成授权根、敏感目录、子目录令牌与符号链接/重解析点二次过滤。
+      修复
+      - 修复 git -C <目录> 与子命令 -c/-C 参数被误判为配置注入并加固 Git 策略校验（#57，感谢 @quinnmacro 反馈）：直调命令模式现严格区分大小写与全局/子命令参数位置，工作区内的 git -C <dir> status、git switch -c、git commit -C、git grep -c 等常规操作不再触发每次强制单次确认，同时补齐紧贴写法 -c<key>=<val>、--config-env 与 --upload-pack 等配置注入防护。
+        - 在 core/exec_policy.rs 新增共享原始大小写解析器 parse_git_invocation 与工作区边界校验 evaluate_in_workspace（接入 core/exec_runtime.rs）：全局 -C 支持相对子路径及经 canonicalize_direct + within 确认位于当前授权工作区内的绝对路径，同时拦截 ..、前缀碰撞、工作区外目录、符号链接/目录联结逃逸及 .git/hooks 等敏感目录；正确消费 -C 参数以防目录名伪装子命令，同步让 is_read_only_direct 对 git -C <dir> status 等只读命令走只读沙箱快路径，并拦截紧贴写法 -c<k>=<v>、--config-env、--upload-pack、--receive-pack、clone --config/-c 与 archive --exec。
+      - 启动失败退出码规范化与 Linux 图形环境前置预检（#55，感谢 @julian-lin-labs 反馈）：启动配置发现失败、桌面应用初始化失败或 Linux 缺少可用图形会话 / GTK 初始化失败时，进程现会向标准错误输出与运行日志写入清晰报错并以非零状态码干净退出，避免静默返回 0 或反复触发 SIGABRT core-dump，使 systemd Restart=on-failure 等服务拉起机制正常工作。
+        - 在 lib.rs 中将 RuntimeProfile::discover() 与 tauri::Builder::build() 失败改为写入运行日志与 stderr 后返回退出码 1，在 RunEvent::ExitRequested 中透传原始退出码而不再硬编码 0；在 Linux 侧进入 Tauri 之前新增 DISPLAY / WAYLAND_DISPLAY 检查及基于 RTLD_DEFAULT / libgtk-3.so.0 的 gtk_init_check 预检（符号不可用时静默跳过，不阻塞正常桌面启动）。
+      完整变更见 CHANGELOG.md，使用说明见 中文使用指南。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Added
+      - Configurable search engine & controlled external search command (JSON v1) (#56, thanks to @Dusk541): Added a Search engine selector under Settings → Data supporting Automatic, Built-in index only (immediately stopping and reclaiming managed Everything processes to free memory), and External search command, enabling users running tools such as Arke or Listary to plug in a local search command with a built-in Test search action and optional automatic fallback to the built-in index.
+        - Added core/external_search.rs implementing the cross-platform JSON v1 stdin/stdout protocol (stdin: {"version":1,"query","regex":false,"case_sensitive":false,"extensions":[...],"limit","roots"}; stdout: {"paths":[...],"complete":true}, {"entries":[{"path":...}]}, a path array, or structured {"error":{"code","message"}}), invoked directly via an argv array without a shell, scrubbing sensitive and MUSE_* environment variables via env_scrub, enforcing a 2.5 s timeout and 8 MiB stdout cap, and reclaiming child process trees via Windows ChildJob / Unix setsid+killpg.
+        - Restricted configuration strictly to local desktop IPC (no /agent/v1 or /approval write surface); AccessRuntime dynamically adds the configured executable and any referenced local script paths to write_protected to prevent tampering by write-capable Muses, and filters all returned candidates through search.rs::external_entry for authorized roots, sensitive exclusions, subfolder tokens, and symlink/reparse checks.
+      Fixes
+      - Fix git -C <dir> and subcommand -c/-C misclassification & harden Git policy checks (#57, thanks to @quinnmacro): Direct command classification now parses Git arguments case-sensitively and positionally so ordinary invocations inside the workspace such as git -C <dir> status, git switch -c, git commit -C, and git grep -c no longer prompt for single-use approval every time, while closing config/exec injection bypasses via attached -c<key>=<val>, --config-env, and --upload-pack.
+        - Added a shared case-preserving parse_git_invocation parser and workspace-scoped evaluate_in_workspace in core/exec_policy.rs (wired through core/exec_runtime.rs): global -C accepts relative subpaths and absolute paths verified via canonicalize_direct + within inside the authorized workspace while escalating .., prefix collisions, out-of-workspace targets, symlink/junction escapes, and sensitive paths (including .git/hooks); properly consumes -C directory arguments to prevent subcommand spoofing, aligns is_read_only_direct so read-only git -C commands take the read-only sandbox fast path, and blocks attached -c<k>=<v>, --config-env, --upload-pack, --receive-pack, clone --config/-c, and archive --exec.
+      - Non-zero startup failure exit codes & Linux display/GTK preflight (#55, thanks to @julian-lin-labs): Startup profile discovery failures, desktop app initialization errors, and missing/unreachable Linux X11/Wayland/GTK sessions now log a clear error to stderr and runtime logs and exit cleanly with a non-zero status code instead of returning 0 or aborting with SIGABRT core dumps, allowing service managers such as systemd Restart=on-failure to recover properly.
+        - Updated lib.rs so RuntimeProfile::discover() and tauri::Builder::build() failures write to runtime logs and stderr before exiting with code 1, preserved incoming exit codes in RunEvent::ExitRequested instead of hardcoding 0, and added a Linux preflight check before Tauri initialization covering DISPLAY / WAYLAND_DISPLAY and a dynamic gtk_init_check probe via RTLD_DEFAULT / libgtk-3.so.0 (silently skipped if symbols cannot be resolved so normal desktop launches are never blocked).
+      ⚠️ Important note for macOS first launch: macOS packages are ad-hoc signed and not notarized with an Apple Developer ID. On first launch:
+      1. Try opening MuseLink.app once, then open System Settings → Privacy & Security → Security and click Open Anyway.
+      2. If macOS Sequoia (15+) still reports that the app "is damaged and can't be opened", run once in Terminal:
+         xattr -dr com.apple.quarantine /Applications/MuseLink.app
+      See CHANGELOG.en.md and the English quick start.
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/Aenvo/MuseLink/releases/tag/v0.6.6
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/Aenvo/MuseLink/releases/tag/v0.6.6
+  ReleaseTime: 2026-12-15T09:50:52.0000000Z

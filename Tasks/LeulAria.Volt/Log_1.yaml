@@ -1,0 +1,241 @@
+StateFormat: 2
+State:
+  Version: 0.0.7
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    Scope: user
+    InstallerUrl: https://github.com/LeulAria/volt/releases/download/v0.0.7/volt-stable-0.0.7-win32-x64-user-setup.exe
+  - Architecture: x64
+    InstallerType: inno
+    Scope: machine
+    InstallerUrl: https://github.com/LeulAria/volt/releases/download/v0.0.7/volt-stable-0.0.7-win32-x64-system-setup.exe
+  - Architecture: arm64
+    InstallerType: inno
+    Scope: user
+    InstallerUrl: https://github.com/LeulAria/volt/releases/download/v0.0.7/volt-stable-0.0.7-win32-arm64-user-setup.exe
+  - Architecture: arm64
+    InstallerType: inno
+    Scope: machine
+    InstallerUrl: https://github.com/LeulAria/volt/releases/download/v0.0.7/volt-stable-0.0.7-win32-arm64-system-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Volt 0.0.7 | Dec 16, 2026 | aec98f0b
+      Volt 0.0.7 is released: a sandbox around every new chat, agents you can check and steer, Volt Studio, Canvas documents, live components in replies, Notes, voice chat and Volt Client.
+      ✦ https://github.com/LeulAria/volt
+      - new chats run in an OS sandbox on macOS and Linux
+      - a Turn audit checks an agent's "done" against what it ran
+      - Volt Studio: a video and audio editor you share with agents
+      - documents, slides and posts as canvas pages, exported to PDF
+      - 29 live components agents draw and update in a reply
+      - Notes with rich text and drawings, which agents read and write
+      - realtime voice chat, and Read Aloud with 38 voices on your computer
+      - Volt Client: collections, load tests and security scans
+      - a new sidebar with an icon column, chat groups and multi-select
+      - plugin buttons and views in 12 places, laid out by drag and drop
+      - 2.5x less idle CPU
+      - and much more
+
+      Highlights
+      - A sandbox around every new chat. On macOS and Linux a new chat starts in a workspace-write OS sandbox (Seatbelt, or bubblewrap with seccomp and Landlock), with its terminals, checks, workflows and MCP servers inside it. Third-party extensions run in a sandboxed host, their files are checked against their install-time hashes, and an update that changes publisher or adds permissions waits for your approval.
+      - Check and steer your agents. A Turn audit under each reply matches its claims ("tests pass", "committed") against what the turn ran and lists what no checkpoint undoes. Fleet shows every agent and a Needs you inbox you answer in place, rules you state are pinned to the chat, "every 10 minutes" becomes a standing order, and a chat budget asks before it is overspent.
+      - Volt Studio. A video and audio editor you share with agents: a timeline with ripple, roll, slip and slide, keyframes, transitions, colour, audio effects and loudness meters, with every change recorded so you can undo, review or revert an agent's edits.
+      - Canvas documents. Proposals, reports, decks and posts as A4, Letter, 16:9 slide or square pages on the canvas, with kept versions and PDF or PNG export.
+      - Live components in replies. Agents show their work as 29 native components (progress, stages, tables, logs, approvals, media) that update in place while they work and tell the agent what you clicked.
+      - Notes. A Notes page with rich text, checklists, tables, images and drawings. Send a note to a chat, edit an agent's plan in Notes, and let agents write and read notes.
+      - Voice chat and Read Aloud. A realtime call with your agents on desktop, web and the phone app, with or without an API key, and replies read aloud by 38 voices that run on your computer.
+      - Volt Client. The HTTP client becomes an API tool: collections in .http files, ten request kinds, tests, automations, load tests and security scans, all usable by agents.
+      - A new sidebar. A Linear-style icon column for Chats, Usage, Pull Requests, Automations, Skills & Plugins and Extensions, chat groups you drag chats into, and multi-select with one menu for many chats.
+      - Make Volt yours. Looks and layouts are files that apply live, plugins can put buttons and views in 12 places in the window, and you can drag any button, Volt's own too, to where you want it.
+      Performance
+
+      |                                | 0.0.6        | 0.0.7       |
+      | ------------------------------ | ------------ | ----------- |
+      | Idle CPU                       | 1.70%        | 0.69%       |
+      | Relaunch to Ready              | 944 ms       | 773 ms      |
+      | Prompt tokens for "hi"         | 14.1K        | 12.2K       |
+      | Agent sandbox startup on macOS | about 510 ms | about 40 ms |
+
+      Measured on dev builds during the orchestration and performance rounds; the reports are in docs/reports/2026-11-12-orch-devenv. With a downloaded fast voice, a voice call's greeting starts 0.19 s after the click (M4 Max).
+      Added
+      Sandbox and security
+      - New chats on macOS and Linux start in a workspace-write sandbox. A chat's sandbox is fixed at its first agent start, so chats that already ran stay as they were until you change them.
+      - Commands Volt runs for a chat (terminals, checks, workflows, MCP servers, test runs, job checks) run inside that chat's sandbox, under a supervisor shown in Settings > Security.
+      - One Policy Authority makes every permission decision, with grants kept in ~/.volt/trust/grants.json. Permission screens: a denial card, an install sheet, an Access page.
+      - A network broker per chat: a route and token for each, DNS-rebinding and private-address blocks, budgets, and tunnels that close when access is revoked.
+      - A sandboxed chat cannot plant files that unsandboxed tools run later (skills, MCP and editor configs, git config and hooks). With the network on, only ssh's config, known hosts and public keys are readable in ~/.ssh; with it off, nothing there is.
+      - Packaged builds flip Electron's fuses, and a paired device is pinned by its certificate fingerprint, which the Add Device window shows. Plain HTTP to other devices is refused.
+      Agent oversight
+      - Turn audit: under each finished reply, a card matches the answer's claims ("tests pass", "committed", "updated x.ts") against what the turn ran: backed, failed, ran before the last edit, or no evidence. A row opens the tool call it rests on.
+      - The Turn audit also lists what no checkpoint undoes (pushes, deploys, publishes, database writes, deletes outside the project, requests that write), and destructive commands ask in every access mode, with the reason and no Always.
+      - Pinned rules: a rule you state in a prompt ("never touch the migrations folder") shows above the composer, is sent to the agent again after a compaction, and each turn is checked against it.
+      - Standing orders: "send a status here every 10 minutes" becomes an automation that targets the chat, shown in a strip with the schedule, next run, last result, Pause, Run Now and Stop.
+      - Fleet: a page that takes the whole window, with one row per agent (task, project, changed files, state), a warning when two chats change the same file, and a Needs you inbox of approvals, questions and failed runs, longest wait first, answered in place. A sidebar button carries the count.
+      - Session Usage has By agent and By tool sections, and volt.agent.chatBudgetUsd sets a chat budget: once the chat has spent it, the next message waits and asks.
+      - attach_proof puts a screenshot or clip and the page's console errors on the reply as a proof card. Comment on Frame drops a frame into the composer.
+      - The Keep/Undo widget names the turn and the agent's reason for each hunk, and pull request descriptions get a "Why (by agent turn)" section.
+      Volt Studio and media
+      - Volt Studio projects (.voltstudio): a timeline with ripple, roll, slip and slide tools, blade, snapping, markers, keyframes, transitions, waveforms with fade handles, and track mute, solo and lock.
+      - A monitor with safe-area guides, loop, speed, before/after and full screen; an inspector for transform, crop, speed, colour wheels, curves, LUTs and effect stacks; a media library, and an Activity log with a revert for each change.
+      - Sound: a live mix with peak, LUFS and spectrum meters, audio effects (EQ, filters, compressor, limiter, gate, reverb, delay, noise reduction, pitch) and a master bus with a loudness target.
+      - Agents edit the same project through the studio_* tools, with proposals you accept or reject, and studio_analyze measures loudness, peaks, silences and scene cuts. Renders run through ffmpeg.
+      - Footage the app cannot play (ProRes, HEVC) gets a preview copy, so agent-made clips show in the monitor.
+      - A Video tab (cuts, crop, export, Add Frame/Clip to Chat) and a PDF tab, and media_inspect for agents.
+      Canvas documents
+      - Document (A4, Letter), slide (16:9) and square pages, laid out as a spread on light paper and printable at their size. Pages stream in as sheets while the agent writes them.
+      - Export a PDF of every page or this page, or PNGs of one page or each page. Agents export with canvas_export, which saves into the project by default.
+      - A Versions menu lists every kept version; an older one opens read-only with Restore, and a restore lands as a new version so nothing newer is lost.
+      - A Pages menu, All Pages or One Page with previous and next (arrow keys), and Fit or Fill.
+      Live components in replies
+      - 29 components in six groups (layout, text and facts, progress, data, actions and approvals, media and files) that agents draw with ui_render, update in place with ui_update and ui_activity, and read your clicks from with ui_await.
+      - ui_ask asks a question in the reply as a pick, a form or a confirmation, with what it is about shown above it.
+      - Long logs and tables stay fast (a 2,000-line log keeps a few dozen rows on screen), and a component that fails to draw becomes one line while the rest stays.
+      - Agents send no markup or script, buttons open only web links and files, and an approval is decided only by your click.
+      - Volt: Show Live Workspace Demos plays five examples: disk cleanup, a deployment, a test run with fixes, a video export and an automation.
+      Notes
+      - A Notes page: headings, lists, checklists, quotes, tables, code, links, colours and highlights, images and drawings, with pinned notes and search.
+      - Send a note to a new chat or into the chat beside it, or copy and export it as Markdown.
+      - Edit in Notes opens a chat's plan as a note: what you change there changes the plan, and Approve & Implement starts it.
+      - Agents write and read notes with note_write and note_read, and the chat shows a note card that opens the note beside it.
+      Sidebar and chats
+      - The agent window's sidebar has an icon column: Chats, Usage, Pull Requests, Automations, Skills & Plugins and Extensions, with Check for Updates and Settings at the bottom. Extensions' side bars sit in it too.
+      - Each icon swaps the chat list for its own list: Pull Requests with search and filters, Automations with New Automation, Usage (providers, Activity, Breakdown, Insights, Accounts), a Skills & Plugins tree of plugins, MCP servers, skills, rules and hooks that open beside the page, and Extensions with popular ones when none are installed.
+      - Chat groups: right-click to create one, name it inline, drag chats in and out, Move to Group, rename and delete. The list can group by two levels, and groups reorder by drag.
+      - Shift-click and Cmd-click (Ctrl-click on Windows and Linux) select several chats. One right-click menu replies to all of them, opens them in a new window, pins, archives (with one Undo) and more, and dragging the selection into a composer mentions them all.
+      - Open Project Chats in New Window on a chat row moves the chat's project and all its chats to a new window.
+      - The chat's side toolbar has System (CPU, memory, disk), Context, Progress and Background sections, and a chat's Open Tabs lists only that chat's tabs.
+      Agents and chats
+      - Agents see the rest of Volt: fleet_status lists every project with its chats, dev servers, ports, browser pages and running commands; fleet_find finds the chats that changed or discussed something; thread_inspect reads one chat's record and environment; thread_group names groups of chats.
+      - A chat launched from other chats gets a digest of them, and a chat tagged with @ tells the agent how to read and continue it.
+      - Timers: timer_set shows a live countdown and sends the agent its note when it fires (once, repeating, or after a list of waits). A progress tool shows how far long work has got.
+      - Tag pull requests with # in the composer.
+      - The queued messages and questions trays fold into a chip, and a queued message can be edited in place.
+      - Add to Chat on a line of a review diff (drag for several lines).
+      - Large sends show an Uploading state, and the agent's own terminal commands come first in the Run menu.
+      - Job waits: with watch_job an idle agent hands Volt a check for a long build, benchmark or deploy. Volt runs it on a timer, shows a "Watching job" row and wakes the agent when the job ends.
+      - The queued messages card has Pause and Resume. A paused queue sends nothing when the turn ends.
+      - Related Chats: a tab in the Explorer sidebar with the chats of the open chat's project, the same groups as the left list, search and New Chat.
+      - One window per chat, Select Chats, and Open Project in New Window.
+      - A next-message suggestion with a Tab chip, and "N subagents running" at the end of the transcript.
+      - A turn that was running when the agent server stopped continues its own agent session after the restart.
+      - Orchestra works in sandboxed chats: team members start sandboxed at least as strictly as their lead.
+      - Code intelligence for agents: code_nav impact, body and structural search on a tree-sitter index, and errors returned with each edit.
+      - Chat backgrounds in Settings > Appearance > Chat Background: Orbit (animated), Volt, Halftone, four photos or your own image, with Dim, Pixel Grid and Behind Conversations.
+      - A settled chat's row has Move Out of Settled.
+      - A failed MCP server says why on hover, and a server that wants a sign-in reads "Needs sign-in" instead of "Error".
+      Voice
+      - Voice chat: an empty composer shows a mic and a waveform button. A call has a tray with a clock, live waveform, Mute, Settings, View transcript and Hang up, and the thread shows a card for each call.
+      - The voice agent sends work to the chat's agent, steers a running turn, starts a chat from an empty composer, and speaks results when a turn finishes or needs a decision.
+      - "On This Computer": voice chat without a key. Dictation hears you, the chat's own agent answers, and a downloaded voice reads the reply. Automatic uses it when neither xAI nor OpenAI has a key.
+      - Read Aloud under each reply reads the prose, skips code blocks, and says file names and paths the way a developer does.
+      - Two optional voice downloads into ~/.volt/voices: fast voices (85 MB, 10 voices, a sentence in 60 to 220 ms) and expressive voices (132 MB, 28 American and British voices).
+      - One Voice page in Settings for voice chat, Read Aloud, the downloads and dictation, with a sample for every voice.
+      - Pressing Send while dictating waits for the last words and sends one message. Only you end a dictation.
+      Volt Client
+      - Collections in .http files: folders, environments, variables, 14 auth types (OAuth 2.0, Digest, Hawk, AWS, NTLM and more), cookies, and Postman, OpenAPI and cURL import.
+      - Request kinds: HTTP, GraphQL, WebSocket, SSE, Socket.IO, MQTT, gRPC, MCP and more, with code snippets in many languages.
+      - Scripts and tests with per-test detail, plus AI-written tests, docs and edits using the chat's model. Edit with AI sits on top, names its model and can send the request.
+      - Automations: ordered request flows with conditions, repeats, data rows and teardown.
+      - Performance: load tests over HTTP, WebSocket and SSE with profiles, limits, charts and history.
+      - Security: passive checks and opt-in active probes, only for hosts you tick, with findings, AI triage and reports.
+      - Requests are sent from the main process, so local APIs without CORS headers answer and every response header shows.
+      - Agents use all of it through ide http. A sandboxed chat follows its network rules and cannot run a scan.
+      Extensions and plugins
+      - Third-party extensions run in a sandboxed extension host by default on macOS and Linux. One that cannot be sandboxed asks once before it runs without it.
+      - The install scan flags invisible code (GlassWorm, Trojan Source) as high risk.
+      - Integrity lock: an extension whose files changed since install does not start.
+      - Updates are held for approval when the publisher changes, the verified or signature status gets worse, or the update adds permissions or high-risk code.
+      - 30 Volt features are built-in extensions that turn on or off without a reload, and third-party extensions get a vscode.volt API with declared capabilities and one-time consent.
+      - A sandboxed host for Volt-native plugins; Memory is the first plugin.
+      - Plugins can put buttons, chips and menus in 12 slots (the title bars, the sidebar header and footer, the activity bar, the chat's side toolbar, the composer chips, the right panel launcher and more), and views as a right panel tab, a page, a popover, a card above the composer or a sidebar section.
+      - Drag any button to another slot, or right-click it for Move To, Open In and Hide. Settings > Plugin Layout lists every button and view with a place and an icon picker.
+      - Settings > Plugins draws each plugin's settings as Volt's own rows, and plugin views get the Volt kit, so they look like Volt unless they opt out.
+      Customize Volt
+      - A look (look.json) sets sizes and theme colors; a layout (layout.json) sets the sidebars, chat width, right-panel tabs and slots. Files live in ~/.volt/customize, and a bad file never breaks the window.
+      - The agent sidebar's header and footer buttons are slot items a layout can move, reorder or hide, and there is an optional VS Code-style activity bar.
+      - Playground: each draft is an extension folder with its own git repo. A flask in the title bar has Develop, Preview, Review Changes, Apply to My Volt and Install as Extension.
+      - A Devtools tab beside the Playground chat: Layers, Variables and an Inspect element picker. Drag a layer into the chat to hand the agent that part.
+      - Volt: Reset Customizations (Cmd+Option+Shift+Escape) undoes everything.
+      Browser
+      - Import Cookies from Another Browser, in the browser's menu: pick a Chrome, Arc, Brave, Edge, Safari or Firefox profile and tick its sites. Only the ticked sites' cookies are copied, and listing the sites asks for no keychain access.
+      - Agents ask for a sign-in with browser_import_cookies: the same dialog names the sites and why, and the agent gets only site names and counts, never cookie values. volt.browser.agentCookieImport sets ask, allow or off, and sandboxed chats are refused.
+      Right panel, terminals, devices and Scratch
+      - The right panel's expand button opens a layout menu: Fill Window, Arrange Beside Chat, move to the left, right, top or bottom (kept for every chat), and Open in New Window, each with a Ctrl+Option+Cmd shortcut.
+      - The empty right panel lists what it can open.
+      - A chip for a command an agent runs in the background opens it in the chat's Terminals tab as a read-only terminal that follows the output. The tab opens by itself once when an agent starts a terminal.
+      - Device previews open only beside the chat whose agent used the device. /device lists iOS Simulators, Android Emulators and connected devices, and "Run the app on iOS" asks which device as the turn starts.
+      - Android emulators boot without their window, and Simulator.app stays hidden while Volt shows the simulator.
+      - Excalidraw drawings on the Scratch board, and Scratch boards as files and in @ mentions.
+      Git and pull requests
+      - Hovering an open pull request shows Merge, or Fix Conflicts when it has conflicts.
+      - Squash and Merge shows its spinner inside the button.
+      - Labels are a colored dot and the name, and the row's second line shows one thing between the author and the age.
+      - The pull request list loads more as you scroll and tries again when GitHub answers with a gateway error.
+      Web and mobile
+      - The phone app is the real workbench in a shell, with phone navigation, sheets and phone-sized rows.
+      - Voice chat in the browser and on the phone: the phone runs only the audio, and the agent server runs the tools.
+      - Volt Client in the browser workbench and the phone app sends through the computer, so WebSocket, SSE, Socket.IO, MQTT, gRPC and load tests work there too.
+      - On a phone, Providers & Models is a list, and each provider or model opens as its own page.
+      - The browser workbench shows Volt's icon in the tab and on the home screen, and its sign-in page looks like the phone app's Connect screen.
+      IDE layout
+      - The empty editor lists everything the agent window's tools pane lists (New Agent, File, Terminal, Browser, Device, Changes, Git Graph, Scratch, Canvas, Automations, Workflows), each with its shortcut.
+      - The activity bar has 16px icons without highlight boxes.
+      Changed
+      - Breaking: GitHub Copilot and VS Code's built-in AI are removed (about 178,000 lines), with vscode.chat, vscode.lm, vscode.ai and vscode.interactive. A third-party extension that calls them without checking fails to activate. Volt's own agent and MCP support are not affected.
+      - Supervised is the default access mode for new profiles and new chats. A default you already picked stays.
+      - Cmd+, (Ctrl+, on Windows and Linux) opens Volt Settings. VS Code's settings are under All Settings.
+      - The sidebar's bottom row of buttons moved into the icon column, and Usage is its own page instead of a Settings section. Settings keeps the icon column beside it.
+      - Volt compacts a chat only when its context is full or you ask. volt.agent.compactOldThreads is off by default, so an old chat no longer gets a /compact turn before your next prompt.
+      - When you steer a running chat, its Tasks card shows that the agent is updating the list until the new list arrives.
+      - A task the agent marks as independent has Run in subagent and Run in new chat: another agent takes it with a brief and the chat's context, and the card shows who is running it and when it is done. Lists in free order reorder by drag or Alt+Up/Down, and the agent is told the new order.
+      - The phone app groups settings and lists into rounded cards, ripples on every tap target, and moves menus into bottom sheets.
+      - The files sidebar is now the Explorer sidebar. Its tabs run Explorer, Search, Source Control, Pull Requests, Related Chats (Ctrl+Option+1 to 5).
+      - Pull request rows and a new chat's pickers show no tooltips on hover.
+      - Merge moved from the side panel's Pull requests group to hover in the list.
+      - Several chats can share one worktree checkout, and the worktree limits never remove the checkout of an open chat used in the last three days.
+      - The release notes page draws each release in its own blueprint colour.
+      - The README opens with a demo video, and the website has photo backdrops and a release rail on its changelog.
+      - CI: main's failing checks are fixed, and the release build no longer fails on macOS runners with an older SDK or when GitHub throttles a download.
+      Fixed
+      - Claude Code's own background subagents never showed as running in the chat's side toolbar; they now do, and move to Previous agents when they finish.
+      - Installing Claude Code, Cursor, Antigravity or Kimi from Settings on Windows failed with 'irm' is not recognized: the PowerShell install commands now run in PowerShell from any shell, and Volt finds agy in %LOCALAPPDATA%\agy\bin (#110).
+      - Answering an agent's question sent the message you were drafting in the composer as the answer's note and cleared it. A draft that was there before the question now stays.
+      - A tab moved into its own window had an empty status bar and a title bar you could not drag.
+      - Undo after archiving, pinning, settling or snoozing a chat did nothing when the agent server keeps chat history.
+      - Codex chats could be named after one of Volt's own prompt notes ("[Volt] If this depends on current or external facts..."). Such a name is refused, and chats saved with one show their first prompt instead.
+      - A terminal could get its login or run command before its shell was ready.
+      - Run targets and terminal folders were lost on restart.
+      - Close to the Right was missing from the right panel's tab menu.
+      - Starring a model in the model picker moved the rows under the pointer.
+      - Usage listed only the providers with usage in the chosen range, not every signed-in one.
+      - An agent waiting on another chat could get "(no reply text)", dev servers were missed on a busy machine, and Volt's own processes were listed as dev servers.
+      - A chat could open as an empty new-chat screen after one failed history read. The read is now tried again, and the first screen stays.
+      - A chat whose worktree folder was deleted failed with git's "already used by worktree". It now works in the checkout that holds its branch.
+      - The worktree limits removed a chat's clean checkout minutes after its last message.
+      - Device previews could open in another project's window.
+      - In full screen the title bar kept a gap for traffic lights that were not there.
+      - After switching from Agent to IDE, the title and status bars stayed see-through until the next theme change.
+      - In a narrow tab, the Changes header's controls overlapped and ran into the next pane, and the workflows library's title was squeezed into a thin column.
+      - A prompt from the browser's "Message Volt" in a chat with no project had no folder.
+      - Claude Code chats on Opus 5.5 could stall for six minutes at a time while thinking.
+      - A table in an earlier chat answer lost its right border.
+      - Tooltips stayed open after their anchor moved away, and menus with no room on the right ran off the window.
+      - The PR chip could fall back to Source Control instead of the Pull Requests tab.
+      Known limitations
+      - macOS is the platform Volt is developed and tested on. Windows and Linux builds come from CI and have had little testing; computer use on Windows has not yet run on a real Windows machine.
+      - The sandbox is off on Windows, and Windows has no sandboxed extension host. Git Bash is refused inside a sandbox there.
+      - Native models' web_fetch and web_search do not yet follow a chat's network rules.
+      - Sandboxed chats cannot create standing orders, or search and read other chats.
+      - The destructive-command confirm applies when the agent asks Volt before it runs a command. A harness that runs commands without asking is not stopped; its commands still show in the Turn audit afterwards.
+      - Volt Studio does not render on Windows. Its gate, pitch, noise reduction and loudness target apply on export only, and its meters show sample peak, not true peak.
+      - The web and phone apps do not draw live components in replies yet.
+      - The downloaded voices have only been run on macOS.
+      - Update-signing checks are in the code but not enforced until keys are pinned.
+      - The iOS app is a simulator build (it runs in the iOS Simulator on Apple silicon) until iOS release signing is set up. The Android app is signed for release, with an .aab for Google Play.
+      The same list is in the changelog.
+      Full Changelog: https://github.com/LeulAria/volt/compare/v0.0.6...v0.0.7
+  - Key: ReleaseNotesUrl
+    Value: https://github.com/LeulAria/volt/releases/tag/v0.0.7
+  ReleaseTime: 2026-12-16T02:33:23.0000000Z

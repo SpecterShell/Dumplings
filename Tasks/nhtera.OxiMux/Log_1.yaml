@@ -1,0 +1,30 @@
+StateFormat: 2
+State:
+  Version: 0.1.45
+  Installer:
+  - Architecture: x64
+    InstallerUrl: https://github.com/nhtera/OxiMux/releases/download/v0.1.45/OxiMux-0.1.45-x64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Agents that delegate to helper agents
+      An agent OxiMux started can now start its own helper agents, wait on them, and hear from them when they finish or get stuck. Plus: Search results open in the editor.
+      - Delegation tools for agents. Claude, Codex and ACP chats get nine delegation tools: spawn, wait, send, read, cancel, list children, answer a permission, and a small shared state. The chat's credential is passed as a file path, never in argv. Turn them off with the Delegation tools for agents setting.
+      - Helpers open beside their parent as ↳ tabs, with a "Spawned by" tooltip.
+        - Limits: caps on depth, working children and lifetime budget. Hitting one shows a notice.
+        - Postures: default, review and verify, each self-checked when the agent starts.
+      - The parent hears from its helpers on its own. Events like finished and needs_permission arrive as a message, delivered exactly once, even across closing and reopening the tab or quitting and relaunching.
+        - They wait while you are typing a send or have stopped the chat.
+        - With Claude 2.1.310 or later they steer into a running turn, and a Stop takes back lines that have not started.
+        - A turn started by helper events cannot leave plan mode.
+      - CLI: oximux delegate spawn|children|cancel and oximux whoami.
+      - Search results open in the editor (#73). Clicking a match opens the file in a preview tab at that line with the match selected. A markdown file in Preview switches to Split so the line shows. Before, a click did nothing.
+      - Fixes:
+        - A chatty Codex app-server (for example with RUST_LOG set) no longer stalls a new chat.
+        - A spawn reply names a Codex helper by its real id.
+        - A Codex MCP approval answered from the CLI or a phone now closes its card.
+      Full changes: #72, #74 · v0.1.44...v0.1.45
+  - Key: ReleaseNotesUrl
+    Value: https://github.com/nhtera/OxiMux/releases/tag/v0.1.45
+  ReleaseTime: 2026-11-05T17:35:23.0000000Z

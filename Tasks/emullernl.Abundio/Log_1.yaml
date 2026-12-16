@@ -1,0 +1,26 @@
+StateFormat: 2
+State:
+  Version: 4.4.0
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/emullernl/abundio/releases/download/v4.4.0/Abundio_4.4.0_x64-setup.exe
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/emullernl/abundio/releases/download/v4.4.0/Abundio_4.4.0_x64_en-US.msi
+  Locale:
+  - Locale: en-GB
+    Key: ReleaseNotes
+    Value: |-
+      ✨ New Features & Improvements
+      - See how many subagents an Agent has running. A small number on the status icon counts the helpers an Agent has sent off to work. It shows in pane title bars, the Agents list, the Fleet Console and the Orchestrator graph, and Tabs and Workspaces add theirs up. When the Agent is done but its helpers aren't, the ring keeps spinning and the number pulses: the boss has gone home, the office hasn't. (#312, #316)
+      - The count follows the real work, not a stopwatch. Where an Agent keeps track of its running subagents, Abundio goes by that, so a long job stays counted however long it takes. The others get a two-hour limit. If a subagent ever leaves without saying goodbye, Forget Running Subagents in the pane's ⋯ menu clears the count. (#312, #316)
+      - Mistral Vibe 3 now speaks for itself. Vibe 3 announces its own status on the terminal, so Abundio shows Working, Waiting, Ready or Error right away instead of reading the tea leaves in its title. Any other Agent that announces its status the same way is understood too. From Vibe 3.1.1, a pane also keeps track of its session after /clear, so it resumes the right one. (#315)
+      - Containers now get OpenCode 2. New containers install it, and existing ones move over when you choose Update Agents or reset the container; until then they stay happily on version 1. Abundio sets up the matching status plugin for whichever version it finds inside. (#314)
+      - Mistral Vibe can install itself in Allow list containers. While Vibe is on, the allow list also lets in the sites it installs from: GitHub, astral.sh and PyPI. This applies even if you left those groups unticked, so take note if you like your fence tight. (#314)
+      🐛 Bug Fixes
+      - Agents in Allow list containers no longer go silent. In some Docker setups, such as Colima, the container couldn't find its way back to Abundio, so Agent status never arrived. Now it always knows the way home, and the fence is still up for every other port on your computer. (#314)
+      - Updating Agents in a container keeps their status working. Abundio now sets up the status hooks again after every Update Agents, even one that stopped halfway, and tells you in the Container tab if that fails. One Agent's broken config file no longer spoils it for the rest. (#314)
+  - Key: ReleaseNotesUrl
+    Value: https://github.com/emullernl/abundio/releases/tag/v4.4.0
+  ReleaseTime: 2026-12-13T23:53:33.0000000Z

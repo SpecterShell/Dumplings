@@ -1,0 +1,23 @@
+StateFormat: 2
+State:
+  Version: 1.4.1
+  Installer:
+  - InstallerType: inno
+    InstallerUrl: https://github.com/bingjuu/anonGameTools/releases/download/v1.4.1/anonGameTools-Setup-1.4.1.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      - 修复代码裁剪（Managed Code Stripping）游戏启动后卡在启动页的问题：修复开启代码裁剪的 Unity Mono / IL2CPP 游戏加载 UnityToolsBridge 时，因 Application.runInBackground、Application.quitting、Time.fixedDeltaTime、Resources.FindObjectsOfTypeAll<T>、Renderer.sharedMaterials、Scene.name 等成员被裁剪而触发 MissingMethodException 崩溃、导致启动后停留在启动页无法切入控制页的问题。
+      - 易裁剪 UnityEngine API 全面改走 O(1) 缓存反射并新增 IL 守卫：引入共享 UnityCoreReflect 将全部易裁剪 UnityEngine 调用替换为 O(1) 缓存反射并优雅降级，同时新增基于 Mono.Cecil 的编译后防裁剪 IL 守卫测试，防止未来回退。
+      - 补充 Unity Player.log 桥接加载异常诊断：启动后若 15 秒内未收到桥接握手，自动扫描 Unity Player.log 定位桥接加载异常并直接在界面提示，不再静默卡死。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      - Fixed launcher getting stuck on Managed Code Stripping Unity games: Fixed Unity Mono/IL2CPP games built with Managed Code Stripping crashing UnityToolsBridge with MissingMethodException (Application.runInBackground, Application.quitting, Time.fixedDeltaTime, Resources.FindObjectsOfTypeAll<T>, Renderer.sharedMaterials, Scene.name), which previously prevented the bridge handshake and left the app stuck on the launcher page instead of switching to the control panel.
+      - Cached O(1) reflection + Mono.Cecil IL guard: Replaced all strippable UnityEngine API calls with shared cached O(1) reflection (UnityCoreReflect) with graceful fallback, and added a post-build Mono.Cecil IL guard test to prevent regressions.
+      - Unity Player.log bridge load diagnostics: Automatically inspects Unity's Player.log to surface bridge load crashes if no handshake arrives within 15 seconds, instead of waiting silently.
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/bingjuu/anonGameTools/releases/tag/v1.4.1
+  ReleaseTime: 2026-12-14T17:46:52.0000000Z

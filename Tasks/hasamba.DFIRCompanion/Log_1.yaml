@@ -1,0 +1,90 @@
+StateFormat: 2
+State:
+  Version: 0.50.0
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/hasamba/DFIR-Companion/releases/download/v0.50.0/dfir-companion-v0.50.0-win-x64.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Added
+      - On CISA KEV in event details — a CVE a matched Sigma rule names is marked "on CISA KEV" (with known ransomware use) in the event's details, with a small KEV badge on its timeline row (closes #3601)
+      - KAPE imports carry a host — the Import button asks once per import which machine its hostless KAPE CSVs came from, and a KAPE output folder named after a host the case already knows supplies it; USN-only webshell writes now reach Possible Entry Points (closes #3610)
+      - SharePoint LAYOUTS webshell writes — a page dropped in SharePoint's LAYOUTS folder by the IIS worker or a script host, or a ToolShell page name (spinstall0.aspx), is graded High/Medium, and the Possible Entry Points (KEV) panel now lists SharePoint (closes #3603)
+      - KEV product coverage check — a weekly job opens one issue when KEV entries arrive for server products the Possible Entry Points panel does not recognise yet (closes #3606)
+      - Possible Entry Points (KEV) — exploitation-shaped activity on a host running Exchange, Confluence or MOVEit Transfer lists that product's KEV CVEs as unverified candidates, with a collect-the-build step (closes #3598)
+      - KEV match from Sigma CVE rules — a matched Sigma rule written for a CVE now links it to CISA KEV in the AI digest and report, even when no log line names the CVE (closes #3597)
+      - Case password in the New case dialog — optional, typed twice; the case is created already locked and opens unlocked in the creator's browser for that session
+      - GUID temp folders shortened in the Client Baseline confirm list — \temp\{GUID} instead of the full random folder name
+      - Client Baseline confirm list layout — the table fits the screen with set column widths, wrapped paths and a compact Hosts cell
+      - Temp-file grouping in the Client Baseline confirm list — Group by program folds randomly named .tmp files under one heading per prefix
+      - Client Baseline confirm list sort — order by fewest or most hosts, or by name; Group by program no longer adds a heading for a one-file group
+      - Attack Path out-of-scope labels — hosts marked out of scope are labelled in the hop line, steps and Hosts view, with a button to hide their Hosts rows (closes #3436)
+      - Bundle CPU limit — each Velociraptor bundle carries a hunt CPU limit (10–100%), changeable per run on Fleet Collection
+      - Refresh labels button — the bundle run form re-reads the client list on demand; one "no labels" note instead of two
+      - Hunt Workbench time limit setting — DFIR_HUNT_QUERY_TIMEOUT_MS (default 5000, max 60000) and a timeout message that shows how to narrow the query (closes #3457)
+      - Copy as VQL — a bundle's hunt or offline collector as VQL to paste into a Velociraptor notebook, for when DFIR Companion cannot reach the server
+      Changed
+      - Windows bundle names — the built-in Best Practice and Big Hogs bundles are now "Best Practice - Windows" and "Best Practice - Windows - Big Hogs", matching the Linux and macOS bundles
+      - Client Baseline confirm list — one row per file (session temp folders and evidence families folded, no .lnk), extension/evidence/text filters, Group by program, faster load (closes #3427)
+      - Athar rules re-synced — 92 more fingerprints for C2, offensive-tool, remote-access, AI-infrastructure and phishing hosts in Shodan enrichment; ARTEX brand lines kept (closes #3405)
+      Fixed
+      - KEV match from Sigma reads only the rules that matched — text in a record that merely looks like a Sigma rule line no longer links a CVE to CISA KEV; older imports switch over on a Sigma re-grade (closes #3613)
+      - KEV entry points: Exchange spelling — the panel now lists Exchange CVEs CISA files as plain "Exchange", such as ransomware-linked CVE-2021-42321 (part of #3606)
+      - Large Hayabusa timelines import from the drop folder — a Hayabusa JSON Lines file over the size cap (such as a held Velociraptor hunt result after Import anyway) is read line by line instead of moved to _failed/ (closes #3594)
+      - Saved imports stay imported — an import whose save landed is no longer reported failed when its notice or store reply fails, so a retry does not import it twice (closes #3587)
+      - Tagger run records match their grading — the automatic tagger takes its rules hash, rule-pack label and rules from one read (closes #3588)
+      - Run tagger records match their grading — the manual Run tagger takes its rules hash, label and rules from one read (closes #3590)
+      - Tagger replay refuses changed rules — a replay grades with the rules it records and refuses when the rules changed since the check (closes #3592)
+      - Cloud-stream imports name their starting rules — a streamed cloud import's history entry names the rules that pre-graded its rows (closes #3591)
+      - Rolled-back import tag cleanup retries — a failed batched import retries its tag cleanup, and its log no longer advises a button that clears other imports' tags (closes #3589)
+      - Faster synthesis context with many flagged IOCs — synthesis, Watson, reports and the intel-only cap search the timeline once instead of once per IOC (closes #3571)
+      - Faster Duplicate hosts actions — Merge, Dismiss and Undo read only the logon rows instead of the whole case (closes #3562)
+      - Cancelling the password prompt closes the open case — after a password is set, Cancel no longer leaves the case readable on screen
+      - Panels say "Loading" on a case's first open — Attacker Sessions and 37 other case panels show "Loading this case's data…" instead of a bare "—" while a big case loads
+      - Case password asks you to type it twice — a mistyped password can no longer lock you out of the case
+      - IOC provenance on large cases — the chain panel fetches only the IOC you open, the badges read only graded rows and stay cached until the case changes, and the all-chains answer no longer fails with a 500 (closes #3503)
+      - Provenance chain for a very common IOC — an IOC named in nearly every row opens in seconds instead of over a minute; same 25 rows and "more not shown" count (closes #3528)
+      - Version numbers read as extensions — the Client Baseline confirm list no longer shows ".37029" for an installed program named "… - 14.52.37029"
+      - HijackLibs import hardening — a forged ExpectedLocation pattern can no longer stall the import; unsafe patterns grade Medium (closes #3482)
+      - Host Scope loading placeholder — the panel shows "Not loaded" instead of "Loading scope…" forever when the first case load stops early (closes #3480)
+      - Now panel refresh cost — the Host Scope view is built once and shared with the Now panel until case data or a scope decision changes (closes #3479)
+      - Host Scope decision speed — a decision reads the case once instead of twice, and not at all right after the panel loaded (closes #3448)
+      - Attack Phases loading message — lifts under fast live updates instead of staying on "Loading this case's data…" (closes #3471)
+      - Held upload names — two held uploads whose names clash keep separate copies; a small upload no longer deletes a held one (closes #3475)
+      - Import note for held uploads — no longer says none could be imported when some uploads were only held over the size limit (closes #3476)
+      - Client Baseline loading line — shows "Loading client baseline…" instead of a blank box; the panel request queue reports running/waiting counts (closes #3450)
+      - Host Scope retry — a decision retried after a lost answer is recorded once in the decision log (closes #3449)
+      - Hunt Workbench host and source lookups — host.name = finds hosts known only from the event target and event.source = matches every source; existing cases re-index on the first such hunt, and the timeout hint suggests both again (closes #3470)
+      - Now story leaves out out-of-scope hosts — the story is built without hosts ruled out of scope and says how many events it left out (closes #3469)
+      - Now story card names the right machine — a stage card's time and host come from its headline event, not the stage's earliest one (closes #3455)
+      - Hunt Workbench ioc= finds text indicators — IPs, hashes and domains named only in an event's description or message match ioc= in both timelines, index-backed; older cases index them on the first such hunt (closes #3456)
+      - Hunt Workbench ioc= follows IOC source events — ioc= also returns the events a case IOC was extracted from when the saved text no longer names it (SIEM message past the 600-character cut), in both timelines (closes #3460)
+      - Super-timeline on a big case — draws an answer even while a newer identical request is on its way, and the list says it is loading instead of showing "—" (closes #3453)
+      - Now panel: out-of-scope hosts labelled — a host marked out of scope is labelled on the Story so far cards and span strip, AI on or off (closes #3447)
+      - Settings save keeps .env lines apart — the file now ends in a line break, so a line added later can no longer merge into the last saved setting
+      - Server, storage & logs heading — disk-space, log, bind and undo settings no longer appear under "Evidence drop folder"
+      - Host Scope decisions while saving — the pressed host shows Saving… until the board reflects it, and a second press no longer records the decision twice (closes #3443)
+      - AI pill after a restart — a job a server restart stopped (e.g. an import with AI off) no longer shows a red "AI: error"; the pill names the job and says to resume or re-run it
+      - Client Baseline confirm list: one row per program name — every folder of a program on one row, NUL-padded .lnk names left off (closes #3435)
+      - Client answer cap — a save or CSV import past 20 000 client answers is refused with how many were not saved, instead of silently dropping the newest; CSV rows past the read limit are reported (closes #3430)
+      - Hunt export via Import — a Velociraptor hunt export zip imported with the Import button goes to the drop folder instead of a SO-CRATES prompt (closes #3424)
+      - Size holds for Velociraptor imports by id or link — a pasted hunt id, flow id or Uploaded Files link, and a bundle hunt's uploaded reports, now hold results over the hunt artifact size limits for Import anyway / Skip
+      - Athar dash before a character class — a rule with a range dash right before a named class is now read the way the rule engine reads it, or refused, never silently narrowed (closes #3421)
+      - Per-run CPU limit below 1 — over the API, any per-run CPU limit below 1 (negatives included) means no limit instead of the bundle's saved limit (closes #3422)
+      - Out-of-scope hosts stay hidden — a scope-window change or an unrelated finding no longer flags out-of-scope host decisions for review; the review badge shows why (closes #3419)
+      - Run with no case — Run and Create collector on Fleet Collection say "Connect to a case first" instead of doing nothing
+      - Beacon grading with unrecorded sources — a public destination reached by rows with no source host reads Medium "source not recorded", not High "rare" (closes #3411)
+      - Installed mobile app offline — opens offline instead of a blank page; the sanitizer script is kept with the offline shell (closes #3414)
+      - Relative-time parity — a test keeps the mobile and dashboard "how long ago" rules in step (closes #3412)
+      - Dashboard at 1024 px — no sideways scroll, long hashes wrap in timeline rows and cockpit cards, issue numbers gone from labels, raw-only uploads update the status line, no misleading restart hint in Query Translator errors (closes #3408)
+      - Watson header on screen — expand and close buttons stay reachable with Velociraptor connected (closes #3410)
+      - Raw-evidence banner readable in the light theme — its background now follows the theme instead of a fixed dark brown
+      - Scope panel loading text — Scope & Clearance says "Loading scope…" while it waits its turn, not a bare "—"
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/hasamba/DFIR-Companion/releases/tag/v0.50.0
+  ReleaseTime: 2026-12-13T09:19:20.0000000Z

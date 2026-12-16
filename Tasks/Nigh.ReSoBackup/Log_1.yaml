@@ -1,0 +1,69 @@
+StateFormat: 2
+State:
+  Version: 3.0.0
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/Nigh/ReSoBackup/releases/download/v3.0.0/ReSo.Backup.Setup.3.0.0.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      ReSo Backup v3.0.0
+      🎉 新功能 / New Features
+      - 全新原生界面 / Native UI：桌面界面迁移至 mygo Native UI，完全由 Go 绘制，无需 HTML、JavaScript 或 WebView。
+      - 主题与双语 / Themes & Languages：采用 Xianii 暗色 / 浅色主题，保留中文 / 英文切换，支持系统字体、文字缩放和高对比度偏好。
+      - 桌面安装包 / Desktop Packages：除 Windows、macOS、Linux 原始可执行文件外，新增对应平台的桌面安装包。
+      🔧 改进 / Improvements
+      - 升级至 mygo v0.3.7，使用上游 Wayland 启动窗口尺寸修复，移除应用内延迟和重试。
+      - 根据首次布局测量表单高度，将标题栏与边框计入屏幕工作区限制；支持定位的平台会在启动调整后竖直居中，后续手动调整不受影响。
+      - 备份 / 恢复切换支持键盘操作；优化滚动布局、密码显示切换和操作中的禁用状态。
+      - GUI 使用主题化风险确认弹窗，CLI 使用终端确认；加密操作支持交互式密码输入。
+      - 更新应用图标与中英文 README；WebP 为图标源，桌面打包使用保留像素和透明度的 PNG 导出。
+      🔄 兼容性 / Compatibility
+      - CLI 继续支持 backup / restore；无需参数时启动 GUI。
+      - 备份元数据格式仍为 v2，继续兼容 v1 恢复。 / Metadata remains v2, with backward-compatible v1 recovery.
+      - 默认备份不加密；加密备份请显式使用 --encrypt，文件名加密还需 --encrypt-filename。
+      📦 下载 / Downloads
+
+      | 平台 / Platform       | 原始可执行文件 / Raw Executable |
+      | --------------------- | ------------------------------- |
+      | Windows (amd64)       | rsbackup_windows_amd64.exe      |
+      | macOS (Apple Silicon) | rsbackup_darwin_arm64           |
+      | Linux (amd64)         | rsbackup_linux_amd64            |
+
+      | 平台 / Platform                         | 桌面包 / Desktop Package             |
+      | --------------------------------------- | ------------------------------------ |
+      | Windows 安装程序 / Installer            | ReSo.Backup.Setup.3.0.0.exe          |
+      | Windows GUI 可执行文件 / GUI Executable | ReSo.Backup.exe                      |
+      | macOS (Apple Silicon)                   | ReSo.Backup.3.0.0.dmg                |
+      | Linux Debian / Ubuntu                   | reso-backup_3.0.0_amd64.deb          |
+      | Linux 通用压缩包 / Archive              | reso-backup-3.0.0-linux-amd64.tar.gz |
+
+      Windows 原始可执行文件保留控制台，方便使用 CLI；桌面使用可选择安装包。Linux GUI 需要 GTK 3、Cairo、GDK-Pixbuf 和可用的桌面显示环境。
+      🚀 使用方法 / Usage
+      图形界面 / GUI：安装桌面包后启动应用，或运行原始可执行文件，不传入参数。
+      命令行 / CLI：以下以 rsbackup 为可执行文件名；使用下载的原始文件时，请替换为对应平台文件名。
+      # 普通备份（不加密）/ Plaintext backup
+      rsbackup backup --input <file> --shares 8 --threshold 5
+
+      # 加密备份（交互式输入密码）/ Encrypted backup (password prompt)
+      rsbackup backup --input <file> --shares 8 --threshold 5 --encrypt
+
+      # 同时加密文件名 / Also encrypt the filename
+      rsbackup backup --input <file> --shares 8 --threshold 5 --encrypt --encrypt-filename
+
+      # 恢复（加密备份会提示输入密码）/ Restore (prompts for encrypted backups)
+      rsbackup restore --input <any .rs.NNN or .rsmeta file>
+      ⚠️ 已知问题 / Known Issues
+      - Linux 原生 Wayland：启动调高后，窗口可能不再竖直居中。窗口位置由合成器控制，应用的移动请求不会生效；保留原生 Wayland，需要时请手动移动。/ Native Wayland may leave the window off-center after startup resizing; move it manually if needed.
+      - mygo v0.3.7 的 Linux .deb 和安装脚本仍声明 / 检查 WebKitGTK 依赖，尽管原生界面本身不加载 WebKitGTK。
+      📝 完整更新日志 / Full Changelog
+      https://github.com/Nigh/ReSoBackup/compare/v2.0.2...v3.0.0
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/Nigh/ReSoBackup/releases/tag/v3.0.0
+  ReleaseTime: 2026-10-10T10:57:02.0000000Z

@@ -1,0 +1,36 @@
+StateFormat: 2
+State:
+  Version: 3.0.3
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/mizorewww/course2md/releases/download/v3.0.3/course2md-desktop-windows-x64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      course2md 3.0.3: the GPU/CPU speech model downloads again. The program pinned the size and SHA-256 of the Qwen3-ASR GGUF files in its source. ggml-org republished them on 2026-11-21 with a new chat template and metadata (same weights), and every download host switched to the new files, so each download failed its check, was deleted and started over (#99, thanks @xiaominglei001). The program now asks the download host for each file's size, SHA-256 and revision and verifies against those, so a republished model no longer breaks downloads. Models already on disk stay valid. Exported HTML notes read better in light and dark mode (#98), the note library loads faster with a scan cache (#96), and the desktop moves to gpui-kit-material 0.6.0 (#95, #97).
+      What's Changed
+      - Update gpui-kit-material to material-v0.5.0 by @mizorewww in https://github.com/mizorewww/course2md/pull/95
+      - docs: refresh README screenshots for desktop v3.0.2 by @ObsidianArch02 in https://github.com/mizorewww/course2md/pull/94
+      - perf, fix, refactor: library/export/UI optimizations, reliability & security hardening, and deduplication by @mizorewww in https://github.com/mizorewww/course2md/pull/96
+      - chore(deps): update gpui-kit-material to material-v0.6.0 by @mizorewww in https://github.com/mizorewww/course2md/pull/97
+      - fix(artifact): improve exported HTML reading theme and summary heading by @ObsidianArch02 in https://github.com/mizorewww/course2md/pull/98
+      - build(deps): update serde to 1.0.230, replacing yanked 1.0.229 by @mizorewww in https://github.com/mizorewww/course2md/pull/100
+      - asr: verify gpu/cpu model files against what the hub publishes by @mizorewww in https://github.com/mizorewww/course2md/pull/101
+      - Release v3.0.3 by @mizorewww in https://github.com/mizorewww/course2md/pull/102
+      Full Changelog: https://github.com/mizorewww/course2md/compare/v3.0.2...v3.0.3
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      3.0.3 是 3.0.2 的修复版。
+      修复
+      - GPU/CPU 识别模型一直“下完 → 校验失败 → 删掉重下”：程序原先在代码里写死了 Qwen3-ASR GGUF 模型的大小和 SHA-256。模型发布方 ggml-org 在 2026-11-21 重新上传了这两个文件（更新了 chat template 和元数据，模型权重没变），Hugging Face、hf-mirror 和 ModelScope 随后都换成了新文件。从那以后，所有新下载都过不了校验，GPU/CPU 识别模型没法准备（#99，感谢 @xiaominglei001 报告）。现在程序不再内置这些值：下载前先向下载地址查询文件的大小、SHA-256 和版本，再按查到的值校验，上游重新发布时不会再全部失败。已经下载好的模型不受影响，也不用重新下载。
+      其他
+      - 导出的 HTML 笔记在浅色和深色模式下都更易读：正文栏收窄、标题层级更清楚，摘要标题去掉了图标（#98）。
+      - 笔记库加载更快：扫描结果会缓存，大量截图的笔记不再逐张重复解析路径；同时加强了导出与存储的可靠性（#96）。
+      - 界面组件库升级到 gpui-kit-material 0.6.0（#95、#97）。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/mizorewww/course2md/releases/tag/v3.0.3
+  ReleaseTime: 2026-12-10T10:22:48.0000000Z

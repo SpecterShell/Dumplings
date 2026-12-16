@@ -1,0 +1,162 @@
+StateFormat: 2
+State:
+  Version: 0.4.0
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/lawkitt/mdoc/releases/download/v0.4.0/mdoc_0.4.0_x64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      - An AI reply in the box keeps naming the same people after a Project
+        move. The move numbers a document's names anew, and the box could take
+        one name's alias for another's, so the reply showed and copied the wrong
+        name. Deleting the Project did the same (fixes #1453).
+      - Headless renders check as they go. A screen in the wrong state fails
+        the run where its scene builds it, with the theme and the screen named, and
+        just headless-renders --asserts checks every screen in both themes without
+        drawing (fixes #1477).
+      - Headless renders of a few screens. just headless-renders <dir> '<globs>'
+        draws only the screens whose names match, in both themes, and fails before
+        drawing when a glob matches none. The rest of the story still runs, so the
+        pictures are a full run's (fixes #1476).
+      - Cancel on a name marked by hand leaves its word as it was. In an
+        Unfiled document the word no longer counts as a name that is not replaced,
+        so Copy for AI does not refuse it. A document already left that way comes
+        right once it is opened, unless a saved reply uses the word's alias
+        (#1451).
+      - A text box in an RTF table stays in its cell. It used to break the
+        table: cells before it in the row were lost, and in a cell deleted as a
+        tracked change its text, and the cell's, could reach the AI (fixes #1446).
+      - Deleted text in a Word or RTF table no longer reaches the AI. With
+        tracked changes, a deleted cell's footnote, a cell merged into a deleted
+        one, a link whose whole text was deleted, and an RTF cell marked deleted
+        after its text could still show a name in the import. They are now left
+        out, and an RTF row below a deleted cell keeps its text (#1330).
+      - Russian register codes in scanned forms are proposed. An ОКПО is
+        found when a scan breaks its label or a digit ("0КПО", "418Д7365") or the
+        code stands in the next cell, on the next line or in groups, and so is a
+        company's register code after its label ("регистрационным кодом
+        418Д7265", "реестровый код 72943816")
+        (ADR 0092, #1336).
+      - Addresses spread over table cells are proposed. A street address
+        that a scanned form's table cuts into the cells of one row ("27 Marsh",
+        "Avenue,", "Flat 6,", …) is proposed cell by cell, up to its ZIP; its
+        words repeat only as a cell's whole text, so "Iowa" in a sentence stays. A
+        margin line number glued to an address's city ("Unit 7 9Ostrand, Iowa
+        50999") and a Hong Kong building with its own number stay inside one
+        address (part of #498).
+      - More English indictment numbers are proposed. A Crown Court
+        indictment's "T" number is a case number after "indictment" with a
+        comma, a dash, a bracket or "numbered" between, in a list
+        ("indictments T… and T…"), and in the bracketed list after the Crown
+        Court or a judge, in a heading or in a sentence of the case at hand. A
+        case number labelled once is a case number everywhere, though another
+        mention was read as a tax number. A New York index number is found with
+        a tag at its label and a two-digit year. A part's code of the same shape
+        and a precedent's number stay unmarked
+        (ADR 0092; part of
+        #364).
+      - More street addresses are proposed whole. An address opens at a
+        floor named without a number ("Upper Ground", "Mezzanine", "Basement"),
+        at a Malaysian list of lot numbers, at a house number before a Brazilian
+        farm and at a Washington street with no type before its quadrant ("1999
+        Kestrel, NW, …"); a Hong Kong district after the road with no comma, an
+        "Off Jalan" street and "Cep" in mixed case stay inside. A building and
+        its street with only a space between, a Bislama "Haus" or underline
+        tags closed and reopened between them, are one address. A letterhead
+        body's last words ("… Inspectorate", "…, International") stay outside
+        the city after them. A city and its state with no ZIP, and a plant's
+        fire areas, elevations, switchboards and parking lots, are no address
+        (ADR 0108; part of #498, #792,
+        #386).
+      - Undo after Move to New Project takes the new Project away. The
+        sidebar no longer lists the deleted Project; if its page showed, mdoc
+        shows the document again, now Unfiled, or Home. An import into a
+        Project gone meanwhile says so in words, not by its id (fixes #1337).
+      - A deleted table cell's text no longer reaches the AI. In a Word file
+        from a program that tracks deleted table cells, the deleted cells' text was
+        imported, so a name in one could reach Copy for AI. Those cells are now
+        empty, and a footnote only deleted text refers to is left out too
+        (fixes #395).
+      - Move into an existing Project from the document. The Share tab's
+        Move to Project…, the document's ⋯ menu and the Project menu open the
+        sidebar's move menu, which now lists every Project, and each move is
+        undoable as from the sidebar. Ask on an Unfiled document offers the
+        Project you share first, then a new Project (fixes #1312).
+      - Deleted text in an RTF file no longer reaches the AI. With tracked
+        changes, a link's deleted old address, a table cell marked deleted and a
+        deleted list label kept their text in the import, so a name in them could
+        reach Copy for AI. They are now left out (fixes #373).
+      - A moved document's shelf row says it moved. A Ready document moved
+        into another Project, or to Unfiled by deleting its Project, read "Not
+        reviewed" on the shelf. It now reads "Moved · open it to share", and it is
+        Ready again once opened, with no new scan (fixes #1292).
+      - Move to New Project leaves the new name ready to edit. The document
+        still moves in one click, with Undo, and the new Project's name is then
+        ready to edit in the document's header, its name selected: typing
+        replaces it, and Enter or Esc keeps what is there. Moved from the sidebar
+        while another page shows, the Project's page opens with the name ready
+        (fixes #1313).
+      - Model downloads resume after a network error. A download that fails
+        partway keeps what it has and goes on from there, on an automatic retry
+        of a dropped connection or the next Download or Repair; the whole file's
+        digest is still checked. A slow connection no longer fails a large file
+        after 10 minutes, and a stalled one fails within a minute or so rather
+        than holding setup (fixes #1288).
+      - Counts of names agree side by side. The Review tab, the Share status
+        and the header's Apply all count names, and the status says how many
+        places they appear in ("2 names in 3 places still to replace"); after
+        Apply it counts the names replaced. The AI connector's delivery answer
+        counts restored values as the Reply page does (fixes #1314).
+      - "AI connector (preview)" off means off. A model check finishing, or
+        another setting saving, while the switch shows off and its save hasn't
+        landed no longer restarts the connector from the setting still stored
+        (fixes #1273).
+      - "Alias", never "placeholder". The note Copy for AI and the AI
+        connector put before a document's text now asks the AI to keep every
+        alias exactly as written, and the Share tab's hint and the selection
+        menu's "Replace with alias" use the same word as the rest of the app
+        (fixes #1315).
+      - The AI connector starts from a profile with a long path. On macOS
+        and Linux, when the connector's usual socket path is too long for the
+        system, mdoc and mdoc-mcp use a short owner-only folder of the
+        profile's own; if even that can't fit, Settings says the path is too long
+        in plain words instead of "SUN_LEN" and a retry (fixes #1311).
+      - A scan with no text says so plainly. When text recognition finds
+        nothing in a scan, mdoc says "No text found in this scan. Try a clearer
+        photo." instead of the recognition engine's message (fixes #1295).
+      - Review in the companion. Behind "AI connector (preview)", a review
+        request in the companion lists the document's proposals, shown only
+        while the pointer is over them, with Replace all: it runs the document's
+        own review in mdoc's window, which stays behind, and the save makes it
+        Ready by the same rules, so the AI app's next read gets it. Anything
+        else goes through Open in mdoc, which opens the review in front
+        (Milestone 2 item 16, #1164).
+      - The recovery-key reminder waits behind the bell. After the first
+        Project, and at each launch until it is answered, the reminder to save
+        the recovery key no longer opens the notices popover over the page's
+        header: the bell counts it, and a click on the bell shows it. Locked
+        Projects, crash reports and other notices still open it
+        (#1286).
+      - A shortcut for the companion. Behind "AI connector (preview)", off by
+        default, ⌥M shows or hides the companion window from any app on macOS,
+        as the menu bar icon does, without taking focus from the app you are in.
+        Settings › AI connector records another shortcut or turns it off; one
+        that another app or macOS already holds is named there, and the menu bar
+        icon still opens the companion (Milestone 2 item 15,
+        #1164).
+      - The Window menu lists the open documents. On macOS, Window lists
+        each live view by title, and choosing one brings mdoc forward to it. The
+        list follows documents as they open, are evicted or retitled
+        (#1160).
+      - A file picker keeps deliveries waiting. With "Open deliveries when
+        they arrive" on, a delivery that arrives while a system file or folder
+        picker is open no longer opens behind it: it waits on the AI badge with
+        its notification, as it does under a dialog
+        (#1251).
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/lawkitt/mdoc/releases/tag/v0.4.0
+  ReleaseTime: 2026-12-01T08:28:51.0000000Z

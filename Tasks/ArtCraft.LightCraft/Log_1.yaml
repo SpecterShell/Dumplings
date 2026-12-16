@@ -1,0 +1,419 @@
+StateFormat: 2
+State:
+  Version: 0.23.0
+  Installer:
+  - Query:
+      Architecture: x64
+    InstallerUrl: https://github.com/storytold/lightcraft/releases/download/v0.23.0/lightcraft-0.23.0-windows-x64.msi
+  - Query:
+      Architecture: arm64
+    InstallerUrl: https://github.com/storytold/lightcraft/releases/download/v0.23.0/lightcraft-0.23.0-windows-arm64.msi
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Before you update
+      - Your library is upgraded and older versions can't open it. Once v0.23.0 has upgraded a library, v0.22.0 and earlier refuse it. The desktop app keeps a copy of the old library files beside the library as a way back, but changes made after the upgrade are not in that copy; the web version keeps none. See Going back to an older version.
+      - The interface has been rebuilt on the shared Craft framework (#4750). Please report anything that looks or behaves differently from v0.22.0.
+      - Photos you already edited keep their look. New photos use the updated tone curves, Whites, brush Flow and Feather, and Apple ProRAW rendering. Choose Photo ▸ Update to Current Process to use them on an edited photo.
+      The full list of changes is in What's New.
+      What's Changed
+      - ci: pin storytold/craft-common-actions to @main universally by @dylanmtaylor in https://github.com/storytold/lightcraft/pull/4872
+      - ci(nightly): omit arch format until package.sh tar layout aligns with arch side-by-side test by @dylanmtaylor in https://github.com/storytold/lightcraft/pull/4882
+      - ci(nightly): publish standard nightly first while aligning Linux distro package layout by @dylanmtaylor in https://github.com/storytold/lightcraft/pull/4885
+      - fix(packaging): align Linux nightly tarball and Arch handoff and re-enable all 6 Linux formats by @dylanmtaylor in https://github.com/storytold/lightcraft/pull/4888
+      - ci(nightly): enable automated 04:00 UTC schedule and Stage 2 signer dispatch by @dylanmtaylor in https://github.com/storytold/lightcraft/pull/4867
+      - feat(nightly): adopt craft-nightly for self-isolating nightly startup by @dylanmtaylor in https://github.com/storytold/lightcraft/pull/4910
+      - Camera look: refuse a fitted matrix led by another channel (#3973) by @Bruno-Alumn in https://github.com/storytold/lightcraft/pull/3992
+      - LR-EDIT-CURVE: show the selected Tone Curve's sampled input histogram (#987) by @AlexChambers in https://github.com/storytold/lightcraft/pull/2531
+      - LR-UI-DROPDOWNS: Settings Language and "When importing a Lightroom catalog" changed to Dropdown by @P2Hdontusegithub in https://github.com/storytold/lightcraft/pull/4890
+      - LR-FILT-RATING: = or ≤ no stars shows the unrated photos instead of every photo (#3417) by @Bruno-Alumn in https://github.com/storytold/lightcraft/pull/3433
+      - LR-LIB-CAPTURETIME: give every selected photo the same capture time (#4205) by @Bruno-Alumn in https://github.com/storytold/lightcraft/pull/4206
+      - Import: optional backup copy that mirrors the destination (#4840) by @P2Hdontusegithub in https://github.com/storytold/lightcraft/pull/4847
+      - LR-MERGE-PANO: report omitted photos and pair verification outcomes by @AlexChambers in https://github.com/storytold/lightcraft/pull/2492
+      - Desktop: the panic log is kept in the settings folder, never the shared temp folder (#2572) by @Bruno-Alumn in https://github.com/storytold/lightcraft/pull/2633
+      - LR-EDIT-DETAIL-DENOISE: Choose and remember the denoiser per photo by @r3d42-git in https://github.com/storytold/lightcraft/pull/4905
+      - Fix escaped-path assertions in native curve histogram tests by @Terra854 in https://github.com/storytold/lightcraft/pull/4996
+      - LR-PROF-CAMERACOLOR: align CR3 calibration through resolved lens profiles by @r3d42-git in https://github.com/storytold/lightcraft/pull/3138
+      - LR-MASK-BRUSH: a brush stroke is feathered as one dab is (process V16) by @john01px2022 in https://github.com/storytold/lightcraft/pull/4517
+      - LR-MASK-BRUSH: Flow as in Lightroom (process V15): coverage per brush radius travelled by @dim in https://github.com/storytold/lightcraft/pull/4047
+      - perf(catalog,cull): look photo ids up in hash sets instead of lists by @wanikhawar in https://github.com/storytold/lightcraft/pull/4961
+      - fix(merge): write 16-bit integer merge DNGs as lossless JPEG tiles (#4838) by @wanikhawar in https://github.com/storytold/lightcraft/pull/4969
+      - Vignette: separate the CPU distance into column and row terms (#4950) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5002
+      - BM3D (CPU): transform each block once per plane, not once per group (#4951) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5004
+      - GPU: readbacks reuse staging buffers and wait only for their own submission (#4958) by @wanikhawar in https://github.com/storytold/lightcraft/pull/4999
+      - GPU render: V14 heal spots read back only what each spot reads (#4960) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5007
+      - perf(lens-blur): one pass for the four blur levels, and no full-image copy (#4949) by @wanikhawar in https://github.com/storytold/lightcraft/pull/4967
+      - perf(merge): grid ring search for ANMS point thinning (#4953) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5003
+      - Share one GPU device in the thumbnail tests by @skylartaylor in https://github.com/storytold/lightcraft/pull/4992
+      - Wait for the GPU warm-up before a test or headless process ends (#620) by @skylartaylor in https://github.com/storytold/lightcraft/pull/4697
+      - LightCraft: port the UI to the Craft framework by @skylartaylor in https://github.com/storytold/lightcraft/pull/4750
+      - Wait for a GPU warm-up still in the driver when quitting by @skylartaylor in https://github.com/storytold/lightcraft/pull/5033
+      - LR-BEHAV-RENDER-FIDELITY: process V17, Apple ProRAW in Lightroom's tone chain (#613 rebased) by @LPFchan in https://github.com/storytold/lightcraft/pull/4196
+      - Polish the Library sidebar on the SDK port by @skylartaylor in https://github.com/storytold/lightcraft/pull/5035
+      - LRC-MAP-VIEW: [GAP 16] Map view with geotagging, location filter, saved locations, track logs and the Info panel map by @bd78 in https://github.com/storytold/lightcraft/pull/4243
+      - LR-FILT-LABEL: a No label choice in the filter bar shows the photos without a colour label (#5028) by @BuonBreda in https://github.com/storytold/lightcraft/pull/5055
+      - LR-FILT-TYPE: an Originals / Virtual copies choice in the filter bar (#5029) by @BuonBreda in https://github.com/storytold/lightcraft/pull/5059
+      - perf(gpu): bounded box-blur work at any radius; wide horizontal passes run transposed (#4956, #4812) by @wanikhawar in https://github.com/storytold/lightcraft/pull/4963
+      - Lightroom import: a capture time that isn't a date is left out, not a failed import (#5001) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5005
+      - AI Defringe makes 25% fewer model calls by @vangel76 in https://github.com/storytold/lightcraft/pull/5032
+      - ui: import several Lightroom catalogs at once, one after another into… by @aquinox in https://github.com/storytold/lightcraft/pull/4704
+      - Process bursts of thumbnail preview requests faster by @vangel76 in https://github.com/storytold/lightcraft/pull/5023
+      - perf(merge): match features with one distance pass per pair (#4946) by @wanikhawar in https://github.com/storytold/lightcraft/pull/4962
+      - perf(merge): verify only shortlisted panorama pairs beyond seven frames (#4946) by @wanikhawar in https://github.com/storytold/lightcraft/pull/4965
+      - LR-PROF-CAMERACOLOR: bundled Nikon D780, D750 and D90 camera profiles by @robmdunn in https://github.com/storytold/lightcraft/pull/2093
+      - Make two sidebar tests wait for their real inputs on slower runners by @skylartaylor in https://github.com/storytold/lightcraft/pull/5083
+      - MENU-APP-UPDATES: --no-update-check skips the startup update check by @nledford in https://github.com/storytold/lightcraft/pull/3171
+      - Check MCP helper arguments for type and required keys (#5045) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5054
+      - Docs: state FreeBSD 15.1 requirement for prebuilt packages by @dylanmtaylor in https://github.com/storytold/lightcraft/pull/5101
+      - MCP: mark the cmd_* tools of read-only commands read-only (#5042) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5052
+      - Announce the MCP command tools once a --connect server reaches the app by @wanikhawar in https://github.com/storytold/lightcraft/pull/5051
+      - xtask: ci --lint and ci --shard k/N for the gate's lint leg and test shards by @benandez in https://github.com/storytold/lightcraft/pull/5095
+      - MCP: resource templates for photos by id, output schemas, structured image metadata (#5046) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5056
+      - ci: gate lint leg and 4 test shards by @benandez in https://github.com/storytold/lightcraft/pull/5096
+      - Release the Linux Nightly session lease when its owner drops by @skylartaylor in https://github.com/storytold/lightcraft/pull/5124
+      - packaging(macos): ship lightcraft-cli inside LightCraft.app by @davidmann4 in https://github.com/storytold/lightcraft/pull/5142
+      - Synchronize Folder: refresh scans after user region edits by @Terra854 in https://github.com/storytold/lightcraft/pull/4995
+      - Integration batch integration-lightcraft-20261206-2 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5161
+      - LR-IMP-LOCAL: untouched Local raws browsed before fingerprints existed are forgotten again when their white balance is relative by @wanikhawar in https://github.com/storytold/lightcraft/pull/5102
+      - Issue #4017: raws develop on the web again (the hot-pixel timer panicked on wasm32) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5127
+      - Integration batch integration-lightcraft-20261206-4 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5163
+      - MCP: list one tool per duplicate pair; keep the older names as aliases (#5044) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5081
+      - LR-IMP-PREVIEW-READ: untouched raws keep their camera preview whether Remove Hot Pixels is on or off by @wanikhawar in https://github.com/storytold/lightcraft/pull/5097
+      - Integration batch integration-lightcraft-20261206-3 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5162
+      - LR-PROF-CAMERACOLOR: refuse a conditional-median tone curve pooled over more than half a stop by @wanikhawar in https://github.com/storytold/lightcraft/pull/5099
+      - MCP: list only the helper tools by default (#5043) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5082
+      - feat(automation): agents in the open window through the ArtCraft Launcher's switch by @davidmann4 in https://github.com/storytold/lightcraft/pull/5140
+      - security(fetch): a TLS close without close_notify is not a clean end; no spaces or line breaks in the request line or host by @dylanmtaylor in https://github.com/storytold/lightcraft/pull/3719
+      - Integration batch integration-lightcraft-20261206-10 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5187
+      - security: MCP save path is made absolute before it is checked and written by @dylanmtaylor in https://github.com/storytold/lightcraft/pull/4157
+      - Reject invalid background preparation settings before reset by @dotCooCoo in https://github.com/storytold/lightcraft/pull/3816
+      - Library: the empty-folder hint names Include subfolders only while it is off by @dotCooCoo in https://github.com/storytold/lightcraft/pull/4887
+      - XMP: files sharing a stem share it whatever their path separators (#4466) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5125
+      - XMP: files sharing a stem share it whatever their path separators (#4466) by @Bruno-Alumn in https://github.com/storytold/lightcraft/pull/4467
+      - Catalog: refuse a library with an unknown layout before anything overwrites it by @wanikhawar in https://github.com/storytold/lightcraft/pull/5130
+      - Catalog: refuse a library with an unknown layout before anything overwrites it by @chamber074 in https://github.com/storytold/lightcraft/pull/3989
+      - body_corpus compares the X100VI mosaic with its camera JPEG unrotated by @THEtheChad in https://github.com/storytold/lightcraft/pull/4490
+      - Do not download online-only originals on Lightroom import, background preparation or grid by @wanikhawar in https://github.com/storytold/lightcraft/pull/5136
+      - LRC-LIB-LIBFOLDERS: Local lists the photos in folders inside the library's folder (carries #4500) by @dotCooCoo in https://github.com/storytold/lightcraft/pull/4886
+      - LRC-LIB-LIBFOLDERS: Synchronize Folder finds new photos in folders beside the catalog by @egegl in https://github.com/storytold/lightcraft/pull/4500
+      - preset.create gives every new preset an id of its own; a preset file with two presets under one id keeps both by @anthonyessaye in https://github.com/storytold/lightcraft/pull/4924
+      - A refused Lightroom photo with id 0 no longer skips every master by @THEtheChad in https://github.com/storytold/lightcraft/pull/4072
+      - Lens refresh: search the database once per camera and lens pair in a sweep by @chamber074 in https://github.com/storytold/lightcraft/pull/4007
+      - Issue #4351: keywords panel: selecting a photo stalls the UI for seconds by @asorgejr in https://github.com/storytold/lightcraft/pull/4358
+      - Issue #3533: an export overwrite checks only its own target, not every original by @alexdrl in https://github.com/storytold/lightcraft/pull/3567
+      - Don't persist clipping warnings across launches (#3888) by @radialmonster in https://github.com/storytold/lightcraft/pull/3909
+      - LR-FILT-TYPE: raws imported before Remove Hot Pixels no longer count as edited by @wanikhawar in https://github.com/storytold/lightcraft/pull/5098
+      - perf(catalog): keyword matching without allocating for ASCII, and a linear purge (#5013, #5014) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5017
+      - perf(catalog): search camera, lens and file names without lowercasing every photo (#5015) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5018
+      - LR-EXP-COMPRESSION: a PNG compression choice in export (#5068) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5080
+      - gpu: keep buffers under 4 GiB, so a very large photo renders on the CPU instead of half blue (#5086) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5090
+      - A failed Lightroom import takes back the photos it added by @THEtheChad in https://github.com/storytold/lightcraft/pull/4087
+      - fix(shortcuts): Delete, X and the other tool keys act only on a tool that is on screen by @Berschi in https://github.com/storytold/lightcraft/pull/4132
+      - LRC-LIB-LIBFOLDERS: copies to another volume in 1 MiB writes (#3561) by @alexdrl in https://github.com/storytold/lightcraft/pull/3586
+      - fix(ci): simplify culling, panel and brush predicates (#4897) by @lostwald in https://github.com/storytold/lightcraft/pull/4922
+      - Issue #4159: expect Kelvin white balance for the X-T2 and X-T20 RAF corpus files by @cbram in https://github.com/storytold/lightcraft/pull/4178
+      - Unbounded waits in preview, gpu and ui-egui tests get a time limit by @THEtheChad in https://github.com/storytold/lightcraft/pull/4482
+      - Headless test waits leave the CPU to the work they wait for by @THEtheChad in https://github.com/storytold/lightcraft/pull/4201
+      - Issue #3617: Edit in Other Editor opens the existing copy when the render is unchanged by @x-labb in https://github.com/storytold/lightcraft/pull/3628
+      - Window start-up: a second copy no longer reports a false renderer failure by @nledford in https://github.com/storytold/lightcraft/pull/3877
+      - LR-MASK-BRUSH: a Density slider for the brush by @dim in https://github.com/storytold/lightcraft/pull/4006
+      - test(gpu): preserve active markers across nested panics by @haranishi in https://github.com/storytold/lightcraft/pull/1159
+      - chore: add bug, feature, and performance issue forms by @haranishi in https://github.com/storytold/lightcraft/pull/1048
+      - LR-EDIT-LIGHT-CURVE-TAT: the targeted-adjustment glyph is a ring with a dot, as in Lightroom by @lucasegen in https://github.com/storytold/lightcraft/pull/3661
+      - develop.auto {ids} works without a selection; background-tasks row for the Auto Settings task by @wstock in https://github.com/storytold/lightcraft/pull/3850
+      - LRC-LIB-FOLDERS: a folder criterion of the filter follows its folder when it moves (test) by @nledford in https://github.com/storytold/lightcraft/pull/3905
+      - ci(deps): bump step-security/harden-runner from 2.22.4 to 2.24.0 in the actions group across 1 directory by @dependabot[bot] in https://github.com/storytold/lightcraft/pull/4873
+      - test(ui): wait for rename preview before clicking (#5158) by @Zaxaerith in https://github.com/storytold/lightcraft/pull/5159
+      - fix(denoise): redact the token in ServerOptions Debug output by @Silvertree2010 in https://github.com/storytold/lightcraft/pull/5173
+      - Integration batch integration-lightcraft-20261207-3 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5206
+      - fix(web): log errors that were silently dropped by @Silvertree2010 in https://github.com/storytold/lightcraft/pull/5171
+      - mcp: test that a relative save path is written where it was checked (#5189) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5194
+      - Integration batch integration-lightcraft-20261207-4 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5227
+      - fix(mcp): plain mcp lists window-only tools only while a window can answer them by @wanikhawar in https://github.com/storytold/lightcraft/pull/5181
+      - Integration batch integration-lightcraft-20261207-5 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5228
+      - LR-FILT-SORT: an album sorted by Capture Date follows capture dates (#4411, #5143) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5165
+      - Wait for the renders the Compare and Slideshow tests need by @skylartaylor in https://github.com/storytold/lightcraft/pull/5121
+      - ui: run the Denoise work and cache tests, which no module reached (#5237) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5240
+      - ui: cut two never-compiled copies of the Denoise work tests (#5237) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5238
+      - Lightroom import: a new virtual copy doesn't inherit its master's zeroed capture date by @parallaxintelligencepartnership in https://github.com/storytold/lightcraft/pull/5241
+      - Fix locked crop edge drags stopping short on unrotated images by @teo-nex in https://github.com/storytold/lightcraft/pull/5196
+      - fix(cull-bench): validate --size before connecting to the desktop by @teo-nex in https://github.com/storytold/lightcraft/pull/5195
+      - Import: the Unreadable cell's tooltip says why (#3342) by @radialmonster in https://github.com/storytold/lightcraft/pull/3952
+      - KEY-DELETE: Delete in Recently Deleted deletes permanently (#4425) by @darthnut in https://github.com/storytold/lightcraft/pull/5183
+      - fix(engine): fit a camera look at unit gain, so X-T50 skies stay neutral by @rbulboaca in https://github.com/storytold/lightcraft/pull/5000
+      - LR-EDIT-COLOR-WB-PICKER: the White Balance Selector samples the pixel under the pointer on a corrected photo by @darthnut in https://github.com/storytold/lightcraft/pull/4971
+      - Imported LUT profiles are found in a moved library's Profiles folder; one that can't be loaded is refused instead of rendering as no profile by @anthonyessaye in https://github.com/storytold/lightcraft/pull/4939
+      - Update album and stack membership once per virtual-copy batch by @kafka4711 in https://github.com/storytold/lightcraft/pull/5270
+      - Reuse preview preparation signatures across unchanged frames by @kafka4711 in https://github.com/storytold/lightcraft/pull/5267
+      - Limit filmstrip drawing to the padded viewport by @kafka4711 in https://github.com/storytold/lightcraft/pull/5266
+      - Resolve album counts and target once per sidebar pass by @kafka4711 in https://github.com/storytold/lightcraft/pull/5265
+      - Index duplicate import fallbacks once per batch by @kafka4711 in https://github.com/storytold/lightcraft/pull/5264
+      - Reserve distinct temporary directories for concurrent denoise tests by @kafka4711 in https://github.com/storytold/lightcraft/pull/5263
+      - Bound scratch space for display profile conversion by @kafka4711 in https://github.com/storytold/lightcraft/pull/5262
+      - Reuse the linear-time square max filter for HDR deghost masks by @kafka4711 in https://github.com/storytold/lightcraft/pull/5261
+      - Borrow import dates and names when sorting Recently Added by @kafka4711 in https://github.com/storytold/lightcraft/pull/5260
+      - Avoid repeated selection scans when selecting photos by attribute by @kafka4711 in https://github.com/storytold/lightcraft/pull/5259
+      - Keep range selection linear in the view and selection sizes by @kafka4711 in https://github.com/storytold/lightcraft/pull/5258
+      - Fix edge dragging for rotated, aspect-locked crops by @kafka4711 in https://github.com/storytold/lightcraft/pull/5252
+      - codecs: reuse the decoded 8-bit pixel buffer by @kafka4711 in https://github.com/storytold/lightcraft/pull/5245
+      - KEY-LABEL: a second 6-9 takes the colour label off (#3081) by @darthnut in https://github.com/storytold/lightcraft/pull/5192
+      - Keep folder reveal requests through sizing passes by @FredApps in https://github.com/storytold/lightcraft/pull/5105
+      - Test nested MCP output schema fields by @skylartaylor in https://github.com/storytold/lightcraft/pull/5119
+      - Show recovery guidance for missing photos on temporary KDE mounts by @kafka4711 in https://github.com/storytold/lightcraft/pull/5254
+      - pipeline: render brush strokes within their filter bounds by @kafka4711 in https://github.com/storytold/lightcraft/pull/5247
+      - LR-EXP-METADATA: set the creator, copyright, status, terms and URL per export without changing the library (#5067) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5085
+      - engine: move a shared stem XMP sidecar only with the photo that owns it (#4713) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5126
+      - Print preview shows each photo with its current edits by @anthonyessaye in https://github.com/storytold/lightcraft/pull/4986
+      - LR-META-XMP: an older process version's untouched defaults are not an edit by @mmrtxd in https://github.com/storytold/lightcraft/pull/4729
+      - profile.import returns the LUT profile already there when the same .cube is imported again by @anthonyessaye in https://github.com/storytold/lightcraft/pull/4927
+      - Include the source path in catalog query results by @kafka4711 in https://github.com/storytold/lightcraft/pull/5273
+      - Show the manual connection instructions when AI-MCP is unavailable by @kafka4711 in https://github.com/storytold/lightcraft/pull/5279
+      - Capture Alt plus a digit while recording a shortcut by @kafka4711 in https://github.com/storytold/lightcraft/pull/5280
+      - Show library picker commands only in hosts that provide the picker by @kafka4711 in https://github.com/storytold/lightcraft/pull/5284
+      - Parallelize the CPU defringe conversion and filter transposes by @kafka4711 in https://github.com/storytold/lightcraft/pull/5274
+      - Apply EXIF orientations in a single tiled raster pass by @kafka4711 in https://github.com/storytold/lightcraft/pull/5277
+      - Reuse owned decoded pixels for working-space conversion by @kafka4711 in https://github.com/storytold/lightcraft/pull/5276
+      - Parallelize panorama seam, blend input and output rows by @kafka4711 in https://github.com/storytold/lightcraft/pull/5278
+      - Configure the snapshot session once for all input modes by @kafka4711 in https://github.com/storytold/lightcraft/pull/5287
+      - Validate explicit snapshot demo input and share optional address parsing by @kafka4711 in https://github.com/storytold/lightcraft/pull/5288
+      - Share JSON-lines script input between run and snapshot by @kafka4711 in https://github.com/storytold/lightcraft/pull/5282
+      - Document how to reconnect missing network photos on KDE by @kafka4711 in https://github.com/storytold/lightcraft/pull/5253
+      - Masking: a radial's outline on a warped photo draws no stray lines, and stays on the After pane (#5144) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5167
+      - Masking: adding a component disarms the brush and Object tool (supersedes #3475) by @dim in https://github.com/storytold/lightcraft/pull/4431
+      - Keep the Rename dialog still while preview names load by @skylartaylor in https://github.com/storytold/lightcraft/pull/5129
+      - Detail view: zoom past 100% shows the photo's pixels instead of a bilinear blur (#2643) by @radialmonster in https://github.com/storytold/lightcraft/pull/2645
+      - AI Defringe corrects about 1.6x as fast by @vangel76 in https://github.com/storytold/lightcraft/pull/5118
+      - Document temporary embedded web libraries and their lifetime by @kafka4711 in https://github.com/storytold/lightcraft/pull/5275
+      - Document extracting only the CLI from a Linux release tarball by @kafka4711 in https://github.com/storytold/lightcraft/pull/5286
+      - Hide object and prompt mask creation in builds without segmentation by @kafka4711 in https://github.com/storytold/lightcraft/pull/5283
+      - Honor luminance noise-reduction contrast. by @vbasky in https://github.com/storytold/lightcraft/pull/1259
+      - Print the completed render result as JSON on stdout by @kafka4711 in https://github.com/storytold/lightcraft/pull/5281
+      - Page through grid thumbnails without changing selection by @kafka4711 in https://github.com/storytold/lightcraft/pull/5285
+      - ui-egui: add OS on-demand font fallback for Indic and other scripts by @ruchirguitar in https://github.com/storytold/lightcraft/pull/5166
+      - LR-PROF-CAMERACOLOR: Apple ProRAW starts with the camera local tone mapping on by @minecraft3mania in https://github.com/storytold/lightcraft/pull/4818
+      - What's New: a wrapped line continues its bullet, and links show their text by @Hamza0101 in https://github.com/storytold/lightcraft/pull/4384
+      - KEY-DELETE: the Delete key leaves photos already in Recently Deleted alone outside it, and the dialog counts only the photos that move by @wanikhawar in https://github.com/storytold/lightcraft/pull/5248
+      - merge: a Boundary Warp drag no longer runs out of memory on cancelled previews (#3967) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5246
+      - Replay settled Edit slider rows instead of rebuilding them each frame by @wanikhawar in https://github.com/storytold/lightcraft/pull/5297
+      - fix(cli): render refuses a folder input instead of rendering its first photo (#5036) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5226
+      - Export warns when in the subfolder has no album to expand to by @wanikhawar in https://github.com/storytold/lightcraft/pull/5193
+      - Desktop: opening a link no longer waits for the browser launcher by @wanikhawar in https://github.com/storytold/lightcraft/pull/5134
+      - LRC-PERF-PREP: don't go over a library's photos again when its previews were all prepared (#5138) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5145
+      - LR-LIB-PEOPLE: a setting reads face boxes as drawn on the photo as stored (#4935) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5104
+      - KEY-DELETE: toast how many photos the Delete key deletes permanently, and show the key on Delete Permanently in Recently Deleted (#4425) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5249
+      - Copy to and from GPU staging memory on fewer threads (#5289) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5315
+      - Remember a lens lookup that found nothing, so opening a library stops rescanning (#3767) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5132
+      - fix(#4652, #4658): Select revealed photos in the Linux file manager by @wanikhawar in https://github.com/storytold/lightcraft/pull/5137
+      - fix(keywords): whole-name chips stop after eight lines with "+N more" (#4352) by @sandrum in https://github.com/storytold/lightcraft/pull/4748
+      - Denoise: a slow GPU no longer gets a whole tile in one submission, past the Windows watchdog by @wanikhawar in https://github.com/storytold/lightcraft/pull/5244
+      - rename: file-name tokens come from craft-naming by @davidmann4 in https://github.com/storytold/lightcraft/pull/5303
+      - Synchronize Folder: refresh the saved scan after detected-region edits (#5160) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5168
+      - Add a vectorscope and pixel values under the histogram by @erikhuettenhain in https://github.com/storytold/lightcraft/pull/5328
+      - Integration batch integration-lightcraft-20261210-2 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5357
+      - Keep queued changes across a library switch; Tracklog menu fits stick; replaced tracklog loads stop by @bd78 in https://github.com/storytold/lightcraft/pull/5304
+      - Import Move: the stem sidecar goes only with the photo that owns it by @posticka256 in https://github.com/storytold/lightcraft/pull/5335
+      - Export: photos of one batch with the same name never overwrite or skip each other by @posticka256 in https://github.com/storytold/lightcraft/pull/5331
+      - Import: later batches rank stem sidecars against the library, not only the batch by @posticka256 in https://github.com/storytold/lightcraft/pull/5333
+      - Offline originals: a mark on the tile and a pill in the loupe by @posticka256 in https://github.com/storytold/lightcraft/pull/5321
+      - Integration batch integration-lightcraft-20261210-3 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5364
+      - Issue #3636: the GPU compute devices read wgpu's flag variables by @JonRC in https://github.com/storytold/lightcraft/pull/3637
+      - Tests: match quoted path in Curve Histogram worker errors by @FredApps in https://github.com/storytold/lightcraft/pull/4966
+      - UI-STRIP: the tool strip's buttons no longer overlap in a short window (#4711) by @darthnut in https://github.com/storytold/lightcraft/pull/5306
+      - RW2: read ISO and other missing Exif from the JpgFromRaw (#3508) by @radialmonster in https://github.com/storytold/lightcraft/pull/3518
+      - docs: parity checklist row for two-field Coolpix NEFs (E5400, E5700 CYGM, E8400, E8800); decoder is craft-libs #2235 by @radialmonster in https://github.com/storytold/lightcraft/pull/672
+      - Integration batch integration-lightcraft-20261210-6 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5371
+      - Handle HTTP Early Hints before final responses by @TheGalitube in https://github.com/storytold/lightcraft/pull/3372
+      - Integration batch integration-lightcraft-20261210-7 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5374
+      - Allow JPEGs with large Extended XMP by stripping it before decoding by @eliets2 in https://github.com/storytold/lightcraft/pull/5296
+      - Integration batch integration-lightcraft-20261210-8 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5387
+      - LR-CACHE: account for retained camera-color tables by @trufae in https://github.com/storytold/lightcraft/pull/4544
+      - Report originals whose file size changed during a folder scan by @kafka4711 in https://github.com/storytold/lightcraft/pull/5291
+      - Tests: serialize lens database offer tests (#4933) by @Zaxaerith in https://github.com/storytold/lightcraft/pull/4938
+      - LR-MERGE-HDR: JPEG brackets merge in linear light once the camera's tone curve is recovered by @anthonyessaye in https://github.com/storytold/lightcraft/pull/4854
+      - denoise-serve: wait after a failed accept instead of retrying at once by @oracola91 in https://github.com/storytold/lightcraft/pull/5155
+      - Integration batch integration-lightcraft-20261210-10 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5398
+      - LR-EDIT-LIGHT-CURVE-POINT: no point is added closer to another than a drag can put two by @lucasegen in https://github.com/storytold/lightcraft/pull/3662
+      - Add a scope menu to the histogram, usable from the keyboard by @wanikhawar in https://github.com/storytold/lightcraft/pull/5373
+      - Integration batch integration-lightcraft-20261210-12 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5401
+      - LR-EDIT-OPTICS-PROFILE: a camera JPEG or HEIF isn't "no lens profile found" (#5071) by @kkilchrist in https://github.com/storytold/lightcraft/pull/5072
+      - Integration batch integration-lightcraft-20261210-13 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5402
+      - test: await GPU warm-up before gesture timeout test exits by @dylanmtaylor in https://github.com/storytold/lightcraft/pull/4436
+      - Integration batch integration-lightcraft-20261210-15 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5404
+      - Codecs: PQ/HLG PNG and HEIF decode to linear Rec. 2020 by @posticka256 in https://github.com/storytold/lightcraft/pull/5337
+      - XMP auto-write: write the sidecar after Edit Capture Time by @posticka256 in https://github.com/storytold/lightcraft/pull/5339
+      - Export dialog: show Remove Location Info for Original and DNG too by @posticka256 in https://github.com/storytold/lightcraft/pull/5389
+      - Integration batch integration-lightcraft-20261210-14 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5403
+      - Integration batch integration-lightcraft-20261210-16 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5405
+      - Issue #2570: curve.importPresets reads its files under a byte cap by @bd78 in https://github.com/storytold/lightcraft/pull/4974
+      - Integration batch integration-lightcraft-20261210-19 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5412
+      - mcp: continue exports after missing originals (#4714) by @acebear17 in https://github.com/storytold/lightcraft/pull/4737
+      - Scrolling back in the import review shows the thumbnails already made instead of making them again by @posticka256 in https://github.com/storytold/lightcraft/pull/5318
+      - XMP: write a reject as xmp:Rating="-1" instead of 0 by @posticka256 in https://github.com/storytold/lightcraft/pull/5384
+      - Integration batch integration-lightcraft-20261210-17 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5408
+      - Integration batch integration-lightcraft-20261210-18 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5409
+      - Integration batch integration-lightcraft-20261210-21 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5415
+      - Find Missing Photos: a content match takes its file before a name-only match by @posticka256 in https://github.com/storytold/lightcraft/pull/5386
+      - XMP: a reject another app wrote is not undone by an older lc:flag by @posticka256 in https://github.com/storytold/lightcraft/pull/5399
+      - Integration batch integration-lightcraft-20261210-20 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5414
+      - Integration batch integration-lightcraft-20261210-22 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5421
+      - LR-IMP-PREVIEW-READ: untouched raws keep their camera preview when their as-shot white is unknown or still on the relative scale by @dev-null-undefined in https://github.com/storytold/lightcraft/pull/4260
+      - Make saved camera profiles apply without a restart by @eliets2 in https://github.com/storytold/lightcraft/pull/3938
+      - Integration batch integration-lightcraft-20261210-23 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5424
+      - Add a luma waveform under the histogram by @wanikhawar in https://github.com/storytold/lightcraft/pull/5407
+      - Integration batch integration-lightcraft-20261210-25 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5427
+      - Contributors: add my entry (DAnaeto) by @DAnaeto in https://github.com/storytold/lightcraft/pull/3497
+      - Integration batch integration-lightcraft-20261210-27 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5434
+      - docs: whats-new says earlier RW2/RWL imports get ISO from Reload from Disk by @THEtheChad in https://github.com/storytold/lightcraft/pull/4683
+      - Integration batch integration-lightcraft-20261211-1 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5435
+      - Fetch: refuse a response after 16 interim (1xx) heads by @posticka256 in https://github.com/storytold/lightcraft/pull/5417
+      - Integration batch integration-lightcraft-20261211-2 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5436
+      - Develop: Sync and Paste with no photo to change add no undo step by @posticka256 in https://github.com/storytold/lightcraft/pull/5419
+      - Integration batch integration-lightcraft-20261211-3 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5440
+      - Missing Photos count ignores a photo moved while it was counting by @THEtheChad in https://github.com/storytold/lightcraft/pull/4030
+      - Integration batch integration-lightcraft-20261211-4 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5442
+      - mcp: a headless batch where every photo fails is an error by @posticka256 in https://github.com/storytold/lightcraft/pull/5430
+      - DNG: a converted photo records the DNG's size by @posticka256 in https://github.com/storytold/lightcraft/pull/5432
+      - Integration batch integration-lightcraft-20261211-5 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5443
+      - LR-MASK-PANEL: deleting another mask keeps the selected one by @lucasegen in https://github.com/storytold/lightcraft/pull/3863
+      - LR-EDIT-LENSBLUR: copying Lens Blur brings back its fields at their defaults; Lens Blur off in the default copy groups by @Gradivis in https://github.com/storytold/lightcraft/pull/5191
+      - Export: names of one batch that differ only in Unicode form never replace each other by @posticka256 in https://github.com/storytold/lightcraft/pull/5446
+      - Export: names of one batch that differ only in case never replace each other by @posticka256 in https://github.com/storytold/lightcraft/pull/5426
+      - Curve presets: an import past the limit is not reported as an unreadable file (#5410) by @praveenkrishna16n-sys in https://github.com/storytold/lightcraft/pull/5441
+      - Grid: Move to Folder… from the context menu prunes the selection by @posticka256 in https://github.com/storytold/lightcraft/pull/5423
+      - fix(import): resize checked vec before Check All indexing by @bimboooo55 in https://github.com/storytold/lightcraft/pull/5378
+      - Integration batch integration-lightcraft-20261211-12 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5456
+      - security(engine): Lightroom catalog reading is linear and bounded in total by @dylanmtaylor in https://github.com/storytold/lightcraft/pull/3674
+      - Lightroom masks: an inverted radial written with Flipped="false" stays inverted (#3592) by @Bruno-Alumn in https://github.com/storytold/lightcraft/pull/3866
+      - Integration batch integration-lightcraft-20261211-14 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5460
+      - pipeline, gpu: stage caches no longer keep evicted photos in memory by @wanikhawar in https://github.com/storytold/lightcraft/pull/5319
+      - Show several scopes at once, as tabs under the histogram by @wanikhawar in https://github.com/storytold/lightcraft/pull/5452
+      - fix(keywords): the Keyword List builds only the rows in view (#4353) by @sandrum in https://github.com/storytold/lightcraft/pull/4700
+      - Integration batch integration-lightcraft-20261211-16 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5462
+      - engine: report final slideshow PDF bytes (#4715) by @acebear17 in https://github.com/storytold/lightcraft/pull/4730
+      - Integration batch integration-lightcraft-20261211-17 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5463
+      - Recognise all library files when resolving a library path by @eliets2 in https://github.com/storytold/lightcraft/pull/3876
+      - Keep the crop frame level while rotating the photo (rebase of #2344) by @brian890809 in https://github.com/storytold/lightcraft/pull/4981
+      - Integration batch integration-lightcraft-20261211-19 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5469
+      - LR-FILT-SORT: File Name sorts the numbers in names by value (IMG_2 before IMG_10) by @anthonyessaye in https://github.com/storytold/lightcraft/pull/4904
+      - Integration batch integration-lightcraft-20261211-20 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5471
+      - Detail view: zoom to 1600 % (#2652) by @radialmonster in https://github.com/storytold/lightcraft/pull/2653
+      - Make arrow keys consistent over Develop slider values by @ViktorBystrov72 in https://github.com/storytold/lightcraft/pull/4694
+      - Masking: the wheel scrolls the mask settings down to the Lens Blur sliders by @mmrtxd in https://github.com/storytold/lightcraft/pull/5395
+      - LR-EDIT-CHANNEL-MIXER: an RGB channel mixer with a neutral picker and red/blue swap (#2158) by @darthnut in https://github.com/storytold/lightcraft/pull/3579
+      - LR-META-XMP: sidecar crop fields without HasCrop import like the catalog's (#3426) by @radialmonster in https://github.com/storytold/lightcraft/pull/3431
+      - packaging(macos): guard cross-arch CLI execution by @jasiek in https://github.com/storytold/lightcraft/pull/5169
+      - Integration batch integration-lightcraft-20261211-31 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5502
+      - LR-BEHAV-RENDER-FIDELITY: process V18, Whites and the tone curves measured against Lightroom (#523) by @smi-leonivkovic in https://github.com/storytold/lightcraft/pull/4076
+      - Integration batch integration-lightcraft-20261211-32 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5503
+      - test(ui): one coverage allowance for every headless settle and wait by @skylartaylor in https://github.com/storytold/lightcraft/pull/4705
+      - Show the waveform's red, green and blue channels, together or alone by @wanikhawar in https://github.com/storytold/lightcraft/pull/5485
+      - Move to Folder: a refused move names its clashes once, and only a few by @Hamza0101 in https://github.com/storytold/lightcraft/pull/4454
+      - Issue #1337: restart instead of stopping when the window's GPU device is lost by @RobertSchneider2 in https://github.com/storytold/lightcraft/pull/3231
+      - Integration batch integration-lightcraft-20261211-40 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5515
+      - Draw in-window menu titles on macOS when no native menu bar is installed by @skylartaylor in https://github.com/storytold/lightcraft/pull/5073
+      - Don't ask again for a failed thumbnail at another size by @wanikhawar in https://github.com/storytold/lightcraft/pull/5454
+      - Integration batch integration-lightcraft-20261211-39 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5514
+      - Integration batch integration-lightcraft-20261211-41 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5516
+      - security: bounded opened-regular-file reads for catalog, LUT, denoise, faces cache and thumbnails by @dylanmtaylor in https://github.com/storytold/lightcraft/pull/3728
+      - Integration batch integration-lightcraft-20261211-42 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5519
+      - LRC-PERF-PREP: opening and stepping the loupe no longer freezes a big library by @nledford in https://github.com/storytold/lightcraft/pull/3936
+      - Integration batch integration-lightcraft-20261211-43 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5520
+      - Empty Recently Deleted asks first and says the files stay on disk (#4894) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5250
+      - Integration batch integration-lightcraft-20261211-44 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5524
+      - security(pipeline): bound the alpha planes a render retains for masks by @dylanmtaylor in https://github.com/storytold/lightcraft/pull/3699
+      - Docs: cross-link the public Craft apps by @dylanmtaylor in https://github.com/storytold/lightcraft/pull/5530
+      - Docs: correct Launcher and LoopCraft links by @dylanmtaylor in https://github.com/storytold/lightcraft/pull/5531
+      - Import: a file too big for memory fails on its own instead of crashing the app (#5483) by @anthonyessaye in https://github.com/storytold/lightcraft/pull/5518
+      - fix(catalog): metadata that leaves the keywords keeps the keyword index and tree (#5465) by @sandrum in https://github.com/storytold/lightcraft/pull/5529
+      - What's New: a window wide enough to read the notes (#4382) by @praveenkrishna16n-sys in https://github.com/storytold/lightcraft/pull/5479
+      - Export: names from the file naming don't start with a dot or hold characters a name can't by @posticka256 in https://github.com/storytold/lightcraft/pull/5418
+      - Find Missing Photos: search off the UI thread when asked over the control port (#5329) by @praveenkrishna16n-sys in https://github.com/storytold/lightcraft/pull/5481
+      - Raw: binned previews read a NaN or infinite float sample as black by @posticka256 in https://github.com/storytold/lightcraft/pull/5385
+      - Correct HDR histogram counts, percentile ranks, and resampling by @teo-nex in https://github.com/storytold/lightcraft/pull/5010
+      - A panorama merge is no longer planned past its memory budget by @THEtheChad in https://github.com/storytold/lightcraft/pull/3714
+      - LR-EDIT-OPTICS-PROFILE: choose a raw's lens profile by hand (#1049) by @Bruno-Alumn in https://github.com/storytold/lightcraft/pull/4215
+      - Integration batch integration-lightcraft-20261212-8 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5550
+      - LR-MASK-LINEAR / LR-MASK-RADIAL: gradients are drawn by dragging on the photo (#2311) by @Bruno-Alumn in https://github.com/storytold/lightcraft/pull/3988
+      - Convert to DNG reuses the DNG it already wrote instead of writing -2.dng (#5251) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5271
+      - Integration batch integration-lightcraft-20261212-7 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5549
+      - Integration batch integration-lightcraft-20261212-9 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5551
+      - Bound smart-preview pixels and preserve matte metadata by @dylanmtaylor in https://github.com/storytold/lightcraft/pull/4162
+      - Choose the colour space the scopes measure in by @wanikhawar in https://github.com/storytold/lightcraft/pull/5517
+      - LR-EDIT-OPTICS-PROFILE: find a compact's built-in lens when the raw names no lens by @DonPavlov in https://github.com/storytold/lightcraft/pull/4470
+      - Integration batch integration-lightcraft-20261212-10 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5556
+      - test(ui): coverage allowance for the waits tests run themselves by @FredApps in https://github.com/storytold/lightcraft/pull/5555
+      - Fix/Crop rotate follows the pointer and keeps the drawn crop. by @squareSphere29 in https://github.com/storytold/lightcraft/pull/1876
+      - ci(sonar): run 16 coverage shards with a 150-minute limit by @FredApps in https://github.com/storytold/lightcraft/pull/5578
+      - ci(release): push Flatpak OCI images only when the release is published by @FredApps in https://github.com/storytold/lightcraft/pull/5438
+      - MCP: explain a busy library in the initialize reply instead of exiting silently (#579) by @radialmonster in https://github.com/storytold/lightcraft/pull/5570
+      - Auto Tone and Auto B&W measure with the render's white balance and scene colours (#5380) by @radialmonster in https://github.com/storytold/lightcraft/pull/5572
+      - Apply the local mask budget before selecting Lens Blur masks (#5528) by @radialmonster in https://github.com/storytold/lightcraft/pull/5580
+      - Keep library and preview reads from hanging on Unix FIFOs (#5521) by @radialmonster in https://github.com/storytold/lightcraft/pull/5581
+      - Point Color and targeted colour tools sample at their render stage (#5506) by @radialmonster in https://github.com/storytold/lightcraft/pull/5567
+      - Find Missing Photos: don't relink stale matches after Undo (#5539) by @radialmonster in https://github.com/storytold/lightcraft/pull/5562
+      - Albums: keep navigation in displayed order after Delete, Undo and Redo (#5538) by @radialmonster in https://github.com/storytold/lightcraft/pull/5573
+      - Integration batch integration-lightcraft-20261212-12 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5597
+      - Name the keyword-set keys Alt+1–Alt+9 off macOS (#5588) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5591
+      - Integration batch integration-lightcraft-20261212-13 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5598
+      - docking: a window too narrow for every dock column shows the photo-side column as tabs instead of overlapping (#5587) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5592
+      - Automation: a slider thumb can be dragged by its id, and ui.text refuses text that is not a string (#5589) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5590
+      - MENU-BAR: ⌘V, ⌘C, ⌘X, ⌘A and ⌘Z work in macOS Open and Save panels by @lenlo in https://github.com/storytold/lightcraft/pull/5594
+      - Integration batch integration-lightcraft-20261213-1 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5616
+      - Light theme: the filmstrip's top edge is a theme divider, not a near-black band (#5595) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5609
+      - Integration batch integration-lightcraft-20261213-2 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5618
+      - Draw the toast below an open dialog or popup (#5596) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5614
+      - Crop & Rotate: let the system move the rotation pointer between redraws (#1643) by @radialmonster in https://github.com/storytold/lightcraft/pull/5565
+      - Copy the paths kept when emptying Recently Deleted by @kafka4711 in https://github.com/storytold/lightcraft/pull/5292
+      - Colour NR: keep signed RAW shadow noise until after filtering (#840) by @radialmonster in https://github.com/storytold/lightcraft/pull/2598
+      - Kelvin white balance for more raws without colour matrices (#730, depends on #2514) by @radialmonster in https://github.com/storytold/lightcraft/pull/2527
+      - Integration batch integration-lightcraft-20261213-4 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5631
+      - Camera look: keep grey neutral when a one-hue frame tints the fitted matrix (#5230) by @wanikhawar in https://github.com/storytold/lightcraft/pull/5627
+      - Integration batch integration-lightcraft-20261213-5 by @autocraft-bot[bot] in https://github.com/storytold/lightcraft/pull/5632
+      - Convert Negative 2/4: settings and the pipeline stage by @manueldeprada in https://github.com/storytold/lightcraft/pull/5617
+      - test(ui): at most 4 tests hold the 24 MP render fixture at once by @benandez in https://github.com/storytold/lightcraft/pull/5628
+      - Release: bump to 0.23.0 by @benandez in https://github.com/storytold/lightcraft/pull/5641
+      New Contributors
+      - @dim made their first contribution in https://github.com/storytold/lightcraft/pull/4047
+      - @wanikhawar made their first contribution in https://github.com/storytold/lightcraft/pull/4961
+      - @LPFchan made their first contribution in https://github.com/storytold/lightcraft/pull/4196
+      - @vangel76 made their first contribution in https://github.com/storytold/lightcraft/pull/5032
+      - @aquinox made their first contribution in https://github.com/storytold/lightcraft/pull/4704
+      - @benandez made their first contribution in https://github.com/storytold/lightcraft/pull/5095
+      - @davidmann4 made their first contribution in https://github.com/storytold/lightcraft/pull/5142
+      - @chamber074 made their first contribution in https://github.com/storytold/lightcraft/pull/3989
+      - @anthonyessaye made their first contribution in https://github.com/storytold/lightcraft/pull/4924
+      - @asorgejr made their first contribution in https://github.com/storytold/lightcraft/pull/4358
+      - @alexdrl made their first contribution in https://github.com/storytold/lightcraft/pull/3567
+      - @lucasegen made their first contribution in https://github.com/storytold/lightcraft/pull/3661
+      - @dependabot[bot] made their first contribution in https://github.com/storytold/lightcraft/pull/4873
+      - @parallaxintelligencepartnership made their first contribution in https://github.com/storytold/lightcraft/pull/5241
+      - @teo-nex made their first contribution in https://github.com/storytold/lightcraft/pull/5196
+      - @rbulboaca made their first contribution in https://github.com/storytold/lightcraft/pull/5000
+      - @kafka4711 made their first contribution in https://github.com/storytold/lightcraft/pull/5270
+      - @mmrtxd made their first contribution in https://github.com/storytold/lightcraft/pull/4729
+      - @ruchirguitar made their first contribution in https://github.com/storytold/lightcraft/pull/5166
+      - @minecraft3mania made their first contribution in https://github.com/storytold/lightcraft/pull/4818
+      - @sandrum made their first contribution in https://github.com/storytold/lightcraft/pull/4748
+      - @erikhuettenhain made their first contribution in https://github.com/storytold/lightcraft/pull/5328
+      - @posticka256 made their first contribution in https://github.com/storytold/lightcraft/pull/5335
+      - @JonRC made their first contribution in https://github.com/storytold/lightcraft/pull/3637
+      - @oracola91 made their first contribution in https://github.com/storytold/lightcraft/pull/5155
+      - @kkilchrist made their first contribution in https://github.com/storytold/lightcraft/pull/5072
+      - @acebear17 made their first contribution in https://github.com/storytold/lightcraft/pull/4737
+      - @Gradivis made their first contribution in https://github.com/storytold/lightcraft/pull/5191
+      - @praveenkrishna16n-sys made their first contribution in https://github.com/storytold/lightcraft/pull/5441
+      - @bimboooo55 made their first contribution in https://github.com/storytold/lightcraft/pull/5378
+      - @brian890809 made their first contribution in https://github.com/storytold/lightcraft/pull/4981
+      - @ViktorBystrov72 made their first contribution in https://github.com/storytold/lightcraft/pull/4694
+      - @jasiek made their first contribution in https://github.com/storytold/lightcraft/pull/5169
+      - @smi-leonivkovic made their first contribution in https://github.com/storytold/lightcraft/pull/4076
+      - @RobertSchneider2 made their first contribution in https://github.com/storytold/lightcraft/pull/3231
+      - @DonPavlov made their first contribution in https://github.com/storytold/lightcraft/pull/4470
+      - @lenlo made their first contribution in https://github.com/storytold/lightcraft/pull/5594
+      - @manueldeprada made their first contribution in https://github.com/storytold/lightcraft/pull/5617
+      Full Changelog: https://github.com/storytold/lightcraft/compare/v0.22.0...v0.23.0
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/storytold/lightcraft/releases/tag/v0.23.0
+  ReleaseTime: 2026-12-13T22:58:14.0000000Z
