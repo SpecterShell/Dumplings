@@ -1,10 +1,14 @@
-# Local-first, remote-later WinGet manifest read chain.
+# Local-first, fork-backed remote-later WinGet manifest read chain.
 #
 # Resolves manifests from a sibling winget-pkgs checkout (../../winget-pkgs relative
-# to this file) first without contacting GitHub, falling back to upstream GitHub
-# (microsoft/winget-pkgs) only on typed absence (MissingLocalRoot, PackageNotFound,
-# VersionNotFound). AllowMissing: true lets tokenless dry runs activate cleanly;
-# any actual GitHub request still fails closed if GH_DUMPLINGS_TOKEN is unset.
+# to this file) first without contacting GitHub, falling back to the fork on GitHub
+# (SpecterShell/winget-pkgs) only on typed absence (MissingLocalRoot, PackageNotFound,
+# VersionNotFound). Reading the fork avoids GitHub's cross-repo ref-not-found API
+# issue; SyncUpstream: true enables write-authorized callers (non-dry publication)
+# to lazily merge upstream at most once per run before the first remote read while
+# keeping dry runs and standalone reads strictly side-effect-free. AllowMissing: true
+# lets tokenless dry runs activate cleanly; actual GitHub requests fail closed if
+# GH_DUMPLINGS_TOKEN is unset.
 - id: winget-github-token
   name: Credentials.Token
   config:
@@ -16,13 +20,15 @@
   config:
     Path: ../../winget-pkgs
     ManifestPath: manifests
-- id: winget-upstream-repo
+    StaleWarningDays: 7
+- id: winget-origin-repo
   name: WinGet.Repository.GitHub
   config:
-    Owner: microsoft
+    Owner: SpecterShell
     Repository: winget-pkgs
     Ref: master
     ManifestPath: manifests
+    SyncUpstream: true
   bind:
     credential.token: winget-github-token
 - id: winget-read-chain
@@ -36,4 +42,4 @@
   bind:
     sources:
     - winget-local-repo
-    - winget-upstream-repo
+    - winget-origin-repo

@@ -4,7 +4,7 @@
 
 Declare `param($Context)` in `Script.ps1`. The worker passes a fresh data context from the `Task.Package` provider. Describe the release in task state and use the task commands for comparison, persistence, messaging, and submission. Do not call legacy class methods or merge manifest YAML from the task.
 
-Use `Write-DumplingsTaskLog -Context $Context -Message 'Checking the update source'` for task messages. Omit `-Level` for a normal log or specify `Info`, `Verbose`, `Warning`, or `Error`. Logging an error does not stop the task. Throw when continuing would publish an invalid update. For a recoverable exception use `Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_`.
+Use `Write-DumplingsTaskLog -Context $Context -Message 'Checking the update source'` for task messages. Omit `-Level` for a normal log or specify `Info`, `Verbose`, `Warning`, or `Error`. Both `PackageTask` and `SimpleTask` contexts initialize `Logs` so entries (and failure errors) surface in `Outputs/Status/status.json` via `Host.StatusReport`. Logging an error does not stop the task. Throw when continuing would publish an invalid update. For a recoverable exception use `Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_`.
 
 Read these implementations when behavior is unclear:
 
@@ -126,3 +126,7 @@ git diff --check
 ```
 
 Use explicit `-Dry` on both runs and override inherited write and message preferences to false. The legacy state writer and messaging use their own gates, so `-Dry` alone is not a general read-only switch. `-PassThru` only returns detached results. The second command forces manifest generation under the configured download, hash, and analysis policy. Inspect `Outputs/WinGet/<PackageIdentifier>/<PackageVersion>/` for the existing submission path. A scoped publication service places its output under the task and publisher IDs instead.
+
+To validate against unmerged local manifests, note the two delivery routes:
+- Legacy `WinGet.Submission` (`Send-WinGetManifest`): pass `-LocalRepoPath <path-to-winget-pkgs>` (or set `LocalRepoPath` in `Preference.yaml`) to read local manifests first before falling back to GitHub.
+- Cordis `WinGet.Publication`: uses the configured `winget-read-chain` in `Presets/winget-repository.yaml`, which reads `WinGet.Repository.Local` (`../../winget-pkgs`, warning locally once if Git `HEAD` is older than `StaleWarningDays: 7`) first and falls back to `SpecterShell/winget-pkgs` (`SyncUpstream: true` lazily syncs the fork at most once per non-dry run while keeping `-Dry` and standalone reads side-effect-free).

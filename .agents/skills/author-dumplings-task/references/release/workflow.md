@@ -116,4 +116,14 @@ try {
 
 The first entry prevents a URL from the previous version surviving when the request or parser fails. Add a version-specific replacement only after confirming that it belongs to the current desktop release. Use the exact locale of the existing locale manifest. A fallback must point to the package's current desktop changelog or release-notes page; avoid generic support pages.
 
+## Preview Ice metadata without installer downloads
+
+For `StateFormat: 2` tasks with `Ice` configured, preview extracted `ReleaseNotes`, `ReleaseNotesUrl`, `ReleaseTime`, and WinGet schema limits (`ReleaseNotes` 10,000 chars, `ReleaseNotesUrl` 2,048 chars) without executing `Script.ps1` or downloading installers:
+
+```powershell
+.\Utilities\Testing\Test-TaskMetadataPreview.ps1 -Name Vendor.Package -PackageVersion 1.2.3
+```
+
+Pass `-AsJson` for machine-readable output, or `-OfflineOnly -Response $Release` to test built-in `GitHubReleaseBody` extraction strictly offline. Note that custom `Ice.ps1` and `TaskDependency` handlers run as trusted local PowerShell code and are not network-sandboxed.
+
 See [Task example index](../example-index.md) for current release-metadata implementations.

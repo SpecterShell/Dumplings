@@ -42,7 +42,8 @@ Every write, message and submission still respects task and runner settings. Reb
 
 | Option | Contract |
 | --- | --- |
-| `Validator` | `Auto` (default), `ETag`, `LastModified`, `ContentLength`, `Header`, or `Hash`. |
+| `Validator` | `Auto` (default), `ETag`, `LastModified`, `ContentLength`, `Header`, `Hash`, or `Value`. |
+| `ValidatorValue` | Required non-secret scalar string (no control characters, max 4096 chars) when `Validator = 'Value'`. Skips HTTP probes and reacts whenever the passed string changes (ordinal comparison). |
 | `ReadVersion` | Required synchronous scriptblock receiving `(Path, Installer)`. Return one nonempty string or `{ Version; RealVersion }`. Select the actual package version; the engine does not guess a parser property. |
 | `HeaderName`, `SelectValue` | Custom checksum header and optional scriptblock receiving its value array and returning one opaque value. Used by `Header`, or first in `Auto`. Return null for unavailable evidence. |
 | `Method` | Probe `HEAD` (default) or `GET` without reading a body. The built-in probe retries HEAD responses 405/501 with GET. |
@@ -67,7 +68,16 @@ $Result = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
 Complete-DumplingsTaskUpdate -Context $Context -Update $Result
 ```
 
-Unchanged dates and lengths do not prove unchanged bytes. `Hash` downloads and verifies SHA256 every run but can reuse the version if the bytes and reader identity match. `-Force` also bypasses version reuse. The probe requires HTTP 200 before accepting headers. Authentication and transport failures stop the check. The workflow sends no conditional HTTP requests.
+Unchanged dates and lengths do not prove unchanged bytes. `Hash` downloads and verifies SHA256 every run but can reuse the version if the bytes and reader identity match. `Value` skips HTTP header probes and compares the caller-supplied `ValidatorValue` (for example an upstream release JSON SHA-256 digest or build ID) with ordinal string equality; values are stored verbatim in state and must be non-secret. If a new `ValidatorValue` arrives while downloaded installer bytes still match the prior SHA256 (such as during CDN propagation lag or migration from another validator), the unconfirmed token is not cached until installer bytes actually update; first-observation tasks have no prior byte baseline to verify against. `-Force` also bypasses version reuse. The probe requires HTTP 200 before accepting headers. Authentication and transport failures stop the check. The workflow sends no conditional HTTP requests.
+
+```powershell
+$Result = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
+  Validator      = 'Value'
+  ValidatorValue = [string]$Release.sha256
+  ReadVersion    = { param($Path, $Installer) Read-ProductVersionFromExe -Path $Path }
+}
+Complete-DumplingsTaskUpdate -Context $Context -Update $Result
+```
 
 Delivery Optimization may complete a valid download without exposing HTTP status. That file can still supply SHA256/version evidence, but no header validator is accepted. For its completed ranged transfers, partial-response Content-Length is excluded from tracking.
 

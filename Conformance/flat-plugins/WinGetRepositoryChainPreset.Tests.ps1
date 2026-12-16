@@ -98,6 +98,10 @@ Describe 'Root Preset.yaml local-first repository chain, dispatch arguments, and
       if (-not ($RootPlan.Instances.Contains('winget-read-chain'))) { throw 'winget-read-chain not selected in Preset.yaml.' }
       if ($RootPlan.Instances['winget-read-chain'].Config['ListingMode'] -cne 'FirstFound') { throw 'winget-read-chain ListingMode is not FirstFound.' }
       if ($RootPlan.Instances['winget-github-token'].Config['AllowMissing'] -ne $true) { throw 'winget-github-token AllowMissing is not true.' }
+      if ($RootPlan.Instances['winget-local-repo'].Config['StaleWarningDays'] -ne 7) { throw 'winget-local-repo StaleWarningDays is not 7.' }
+      if (-not ($RootPlan.Instances.Contains('winget-origin-repo'))) { throw 'winget-origin-repo not selected in Preset.yaml.' }
+      if ($RootPlan.Instances['winget-origin-repo'].Config['Owner'] -cne 'SpecterShell') { throw 'winget-origin-repo Owner is not SpecterShell.' }
+      if ($RootPlan.Instances['winget-origin-repo'].Config['SyncUpstream'] -ne $true) { throw 'winget-origin-repo SyncUpstream is not true.' }
       # 2. Activate Presets/winget-repository.yaml + Host.StatusReport offline via exported store (avoids parser NuGet downloads)
       $Stage = Join-Path $EmptyCwd 'StageRepo'
       $null = Export-DumplingsPluginStore -StorePath @((Join-Path $Root 'Modules/Dumplings.Plugins/Plugins')) -Plugin @('Host.StatusReport', 'Credentials.Token', 'WinGet.Repository.Local', 'WinGet.Repository.GitHub', 'WinGet.Repository.ReadChain') -Destination $Stage
@@ -142,6 +146,8 @@ Describe 'Root Preset.yaml local-first repository chain, dispatch arguments, and
       # 1. Validate full Preset.yaml + Presets/winget-publication.yaml load plan
       $RootPubPlan = Get-DumplingsPluginLoadPlan -Path (Join-Path $Root 'Preset.yaml') -PatchPath (Join-Path $Root 'Presets/winget-publication.yaml')
       if (-not ($RootPubPlan.Instances.Contains('winget-publication'))) { throw 'winget-publication not selected in overlay plan.' }
+      if (-not ($RootPubPlan.Instances.Contains('winget-upstream-repo'))) { throw 'winget-upstream-repo not selected in overlay plan.' }
+      if ($RootPubPlan.Instances['winget-upstream-repo'].Config['Owner'] -cne 'microsoft') { throw 'winget-upstream-repo Owner is not microsoft.' }
       # 2. Activate offline with Presets/winget-repository.yaml + Presets/winget-publication.yaml
       $Stage = Join-Path $EmptyCwd 'StagePub'
       $null = Export-DumplingsPluginStore -StorePath @((Join-Path $Root 'Modules/Dumplings.Plugins/Plugins')) -Plugin @('Credentials.Token', 'WinGet.Repository.Local', 'WinGet.Repository.GitHub', 'WinGet.Repository.ReadChain', 'WinGet.Publication') -Destination $Stage

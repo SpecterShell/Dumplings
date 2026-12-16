@@ -7,7 +7,7 @@ description: Create, review, or debug Dumplings tasks, including provider config
 
 ## Runtime
 
-Use PowerShell 7.4 or later (`pwsh`). Core loads the task provider and command modules selected through `Preset.yaml` and task configuration. For standalone checks or missing commands, use [Load Dumplings plugins](../use-dumplings-functions/references/plugin-loading.md). Do not add imports or a PackageModule bootstrap to task scripts.
+Use PowerShell 7.6 or later (`pwsh`). Core loads the task provider and command modules selected through `Preset.yaml` and task configuration. For standalone checks or missing commands, use [Load Dumplings plugins](../use-dumplings-functions/references/plugin-loading.md). Do not add imports or a PackageModule bootstrap to task scripts.
 
 ## Workflow
 
@@ -26,13 +26,13 @@ Run a dry submission once the task produces the required version and installer s
 
 Keep package-specific discovery in `Script.ps1` and reusable mechanics in the owning plugin. Create a shared provider when at least three tasks fetch the same source. Declare every dependency in `Config.yaml`.
 
-Use the context commands in [Task lifecycle](references/task/lifecycle.md), with `param($Context)` in `Script.ps1`. Compare a candidate with `Get-DumplingsTaskUpdate`, enrich its returned `CandidateState`, then complete that decision once. Use `-InstallerTracking` when the version is available only from installer bytes. Keep required downloads and version parsing outside recoverable `try`/`catch` blocks. Isolate optional release metadata sources in separate `try`/`catch` blocks. Use the [state and Ice workflow](references/task/state-version-cache.md) when missing metadata needs a later retry.
+Use the context commands in [Task lifecycle](references/task/lifecycle.md), with `param($Context)` in `Script.ps1`. Compare a candidate with `Get-DumplingsTaskUpdate`, enrich its returned `CandidateState`, then complete that decision once. `Register-DumplingsTaskIce` automatically targets an active uncompleted `PendingTaskUpdate.CandidateState` (or accepts explicit `-Update $Update`). Use `-InstallerTracking` when the version is available only from installer bytes. Keep required downloads and version parsing outside recoverable `try`/`catch` blocks. Isolate optional release metadata sources in separate `try`/`catch` blocks. Use the [state and Ice workflow](references/task/state-version-cache.md) when missing metadata needs a later retry.
 
 Select full installers. Exclude updater, delta, and electron-builder portable artifacts. Use unambiguous asset filters and verify architecture from package or binary evidence. Cache reused downloads in `$Context.InstallerFiles`.
 
 Delegate ordinary installer metadata updates to the manifest pipeline. When discovery needs installer bytes, retain the download for reuse and prefer an aggregate parser over repeated individual `Read-Product*` calls. Follow the [manifest update contract](references/manifest/update-contract.md) for analysis controls and hash-only entries. External `7z.exe` extraction is a task-local last resort for an unsupported custom wrapper and must never become parser or CI infrastructure.
 
-Use response validators only when official pages, feeds, APIs, redirects, and browser access cannot expose the version. Prefer checksum/hash headers, then `ETag`, `Last-Modified`, and `Content-Length`. Confirm changed content with SHA256. Leave the `Last-Modified` fallback for `ReleaseTime` to the framework.
+Use response validators only when official pages, feeds, APIs, redirects, and browser access cannot expose the version. Prefer checksum/hash headers or an explicit upstream change token (`Validator = 'Value'` with `ValidatorValue`), then `ETag`, `Last-Modified`, and `Content-Length`. Confirm changed content with SHA256. Leave the `Last-Modified` fallback for `ReleaseTime` to the framework.
 
 Set `ReleaseNotesUrl` only to a human-readable HTTP(S), text, or Markdown source. An API, JSON response, XML appcast, or other machine feed may supply content but not the public URL.
 
@@ -45,8 +45,9 @@ If host or VM security software flags an executable as a virus or malware, stop 
 ```powershell
 .\Core\Index.ps1 -Name Vendor.Package -Dry -ThrottleLimit 1 -PassThru -EnableWrite $false -EnableMessage $false -EnableSubmit $false
 .\Core\Index.ps1 -Name Vendor.Package -Force -EnableSubmit -Dry -ThrottleLimit 1 -EnableWrite $false -EnableMessage $false
+.\Utilities\Testing\Test-TaskMetadataPreview.ps1 -Name Vendor.Package
 Invoke-ScriptAnalyzer .\Tasks\Vendor.Package\Script.ps1
 git diff --check
 ```
 
-Review the result before enabling state writes. `-Dry` controls submission behavior, while legacy state writes and messaging have independent gates. Use the explicit overrides above during initial validation. They do not sandbox arbitrary code in a task script.
+Review the result before enabling state writes. `-Dry` controls submission behavior, while legacy state writes and messaging have independent gates. Use the explicit overrides above during initial validation. They do not sandbox arbitrary code in a task script. For unmerged local drafts on the legacy `WinGet.Submission` route, pass `-LocalRepoPath <path-to-winget-pkgs>`; Cordis `WinGet.Publication` uses the configured `winget-read-chain` (`WinGet.Repository.Local` first, then `SpecterShell/winget-pkgs`). Use `Utilities/Testing/Test-TaskMetadataPreview.ps1` (add `-OfflineOnly` with `-Response` for built-in `GitHubReleaseBody` offline checks) to preview Ice metadata and WinGet length limits without running `Script.ps1` or downloading installers.
