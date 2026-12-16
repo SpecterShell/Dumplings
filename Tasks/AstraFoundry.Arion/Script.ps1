@@ -21,16 +21,16 @@ if ($TaskUpdate.NeedsMetadata) {
     if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
       $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
 
-      $ReleaseNotesTitleNode = $ReleaseNotesObject.ChildNodes[0]
-      $ReleaseNotesCNTitleNode = $ReleaseNotesObject.SelectNodes('./hr')
+      $ReleaseNotesTitleNode = $ReleaseNotesObject.SelectNodes('./h2|./h3').Where({ $_.InnerText.Trim() -ceq 'English' }, 'First')
+      $ReleaseNotesCNTitleNode = $ReleaseNotesObject.SelectNodes('./h2|./h3').Where({ $_.InnerText.Trim() -ceq '中文' }, 'First')
       if ($ReleaseNotesTitleNode -and $ReleaseNotesCNTitleNode) {
         $Skip = $false
         $SkippedHeadingLevel = 0
-        $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode[0]; $Node -and $Node.Name -ne 'hr'; $Node = $Node.NextSibling) {
+        $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode[0].NextSibling; $Node -and -not ($Node.Name -match '^h([1-6])$' -and $Node.InnerText.Trim() -ceq '中文'); $Node = $Node.NextSibling) {
           if ($Node.Name -match '^h([1-6])$') {
             $HeadingLevel = [int]$Matches[1]
             if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-              $Skip = $Node.InnerText -match 'Install'
+              $Skip = $Node.InnerText -match '^\s*Downloads?\s*$'
               if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
             }
           }
@@ -43,17 +43,9 @@ if ($TaskUpdate.NeedsMetadata) {
           Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
         }
 
-        $Skip = $false
-        $SkippedHeadingLevel = 0
-        $ReleaseNotesCNNodes = for ($Node = $ReleaseNotesCNTitleNode[0].NextSibling; $Node -and $Node.Name -ne 'hr'; $Node = $Node.NextSibling) {
-          if ($Node.Name -match '^h([1-6])$') {
-            $HeadingLevel = [int]$Matches[1]
-            if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-              $Skip = $Node.InnerText -match '安装'
-              if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
-            }
-          }
-          if (-not $Skip) { $Node }
+        $ReleaseNotesCNNodes = for ($Node = $ReleaseNotesCNTitleNode[0].NextSibling; $Node; $Node = $Node.NextSibling) {
+          if ($Node.Name -match '^h([1-6])$' -and [int]$Matches[1] -le 2) { break }
+          $Node
         }
         # ReleaseNotes (zh-CN)
         $TaskUpdate.CandidateState.Locale += [ordered]@{
