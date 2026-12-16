@@ -1,0 +1,82 @@
+Version: 0.1.9.010
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.010/KuKu-Remote-windows-x64-setup.exe
+- Architecture: x64
+  InstallerType: wix
+  InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.010/KuKu-Remote-windows-x64.msi
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.9.010
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.9.010
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    修复 Android 滚轮误触点击、仅局域网状态/Tailscale 多地址池与虚拟组网控制、横屏控件重叠、加密状态显示及 Windows 隐私屏预览穿透（Issues #24–#30）、Windows 分辨率必还原与虚拟屏适配选项、文件传输分块及任务栏进度条、Win 键透传与双光标修复、Lite 云信令重连增强、设备绑定会话持有证明（RFC 9449 DPoP）、时钟偏差自动校准与内网端口映射安全域等 9 项更新
+    📋 中文更新说明
+    - [修复 · android] 修复 Android 滚轮滑动偶发误触点击：改用系统 ViewConfiguration.scaledTouchSlop 与最小滑动位移约束，并在取消/越界/超时释放时清空 SCROLL_SLOT（Issue #24）
+    - [修复 · net] 修复开启“仅局域网模式”后多端局域网设备仍显示离线的问题：排除本机回环提前截断发现、合并局域网广播节点并同步离线缓存视图、补齐 Android MulticastLock 与强制直连拨号（Issue #25）
+    - [修复 · ui] 优化移动端远程横屏工具栏与侧边唤醒控件布局：右侧工具栏改为紧凑纯图标按钮、左侧唤醒触发器紧贴边缘半透明停靠并支持折叠持久化（Issue #26）
+    - [修复 · ui] 修正控屏状态栏与详情面板中的“传输加密”真实状态展示：移除硬编码假加密文案，按实际直连与本地中继链路真实显示加密/不加密状态（Issue #27）
+    - [优化 · net] 支持同设备多直连地址池（LAN/虚拟组网自动采集与手动增删）及“仅局域网下允许虚拟组网直连”子开关与计量网络提示（Issue #28）
+    - [修复 · windows] 修复 Windows 隐私屏在任务栏缩略图悬停/Aero Peek/Alt+Tab 实时预览时穿透暴露桌面与图标的问题，并增强 TokenUIAccess 诊断日志（Issue #30）
+    - [修复 · full-stack] 1. 修复 Windows 断开/OTA 更新/提权重启/Lite 退出及带 DPI 缩放参数时物理屏分辨率未还原的问题（落盘完整原始分辨率与缩放比并在还原后校验）；并在设置页新增「适配当前分辨率目标」（默认物理显示器 / 可选实验性虚拟显示器，启用后者时绝不改动物理屏）。\n2. 修复拖放与剪贴板 Ctrl+C/Ctrl+V 传输文件进度长期卡在 0% 的问题：打通端到端分块进度回调与节流上报、修复下载侧缺少 size 跳 100% 与结束竞态、在悬浮条内展示可视化进度条与字节计数，并接入系统任务栏/Dock 原生进度条。\n3. 修复部分 Windows 安全软件拦截前景键盘钩子导致 Win / Alt+Tab 漏回主控的问题：恢复模块句柄归属并叠加内核级 RIDEV_NOHOTKEYS 拦截双保险与按键看门狗；同时禁用全屏 WebView2 引发 WDDM MPO 双鼠标冻结的 DCompPresenter，修复 DXGI/WGC 软件光标标记与静态残留，恢复纯悬停 UDP 快路径并将桌面硬解在途缓冲降至 2 帧。\n4. 增强极速版（Lite）云信令：点击「重连云端」同时唤醒离线信令句柄、启动同步云端网络配置、离线态定时刷新界面，并区分仅局域网模式与信令离线状态。
+    - [修复 · auth-net] 新增设备绑定会话持有证明（RFC 9449 DPoP）与服务端单调时钟偏差自动校准，防止本地会话凭据被跨机窃取重放，同时兼容系统时钟偏差、U 盘便携零残留模式与 Windows 预登录服务；新增端口映射内网安全作用域（lan_private_only），在完整放行回环与局域网/虚拟组网地址的同时阻断公网开放代理滥用。
+    - [修复 · ui] 修复点击人工紧急暂停后顶部出现多条「人工已接管并暂停 AI」重复横幅且点击「恢复 AI 操作」无法解除卡住的问题：全局暂停时不再为空闲已连接设备堆叠重复横幅，点击任意恢复按钮或全局开关均同步解除全局与单机暂停态并清理空闲状态项。
+    - [修复 · ui] 为全局 SelectTrigger 增加 min-w-0/max-w-full/overflow-hidden 与单行截断约束，避免超长选项文本撑破多列网格并遮挡相邻控件；将 PowerWebhookModal 触发策略与 HTTP 方法行改为自适应 minmax(0,1fr) + 8.5rem 列宽，补齐内部容器 min-w-0、弹出层对齐（position=popper）、关闭按钮及桌面/移动端响应式排版；为端口映射 .kr-pm-field 补充 min-width: 0 防溢出保护。
+    - [修复 · mobile-ui] 在 SettingsCenterView 中排除移动端误渲染 macOS 文件夹权限卡片，并将文件范围、剪贴板、语言行与动态网络配置头部改为 flex: 1 1 200px 与 flexWrap: wrap 以消除窄屏竖排挤压；在 workspace.css 与 PowerWebhookModal 中为应用顶栏、确认弹窗、端口映射弹窗及 Termux 扩展键栏统一接入 --kuku-safe-top/bottom/left/right 与弹窗工具栏按钮换行。
+    - [优化 · ui] 1. 移动端鼠标指针模式下支持长按鼠标滚轮旁的中键按钮连同右侧竖轴滚轮作为一个整体自由拖动移位（短按与静止长按保持原有中键点击/拖拽语义，拖动时双控件同步高亮并按横/竖屏独立持久化位置，防越界裁切）；\n2. 补全移动端控制抽屉与连接信息面板/复制详情中的动态传输加密状态展示，按实际协商链路区分完全加密（X25519 + ChaCha20-Poly1305）、弱加密与不加密。
+    - [优化 · qos] 深度优化动态平衡（Auto）画质与帧率闭环自适应算法、静止画面精修与多端硬件编码码控策略，修复固定清晰度档位在动态帧率下的码率与画质跳变问题，并在桌面端、移动端、极速版（Lite）与设置中心新增独立的「省流模式」开关。
+    - [优化 · remote-ui] 在设备管理「操作」菜单与首页右侧设备快捷操作区新增「端口映射」入口；点击后若目标设备在线且尚未连接，将自动静默建立无桌面隧道（含已保存直连书签）并直接打开该设备的端口映射管理面板，无需打开远程桌面窗口。
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    KuKu Remote v0.1.9.010 (2026-12-17)
+    Fix Android scroll false taps, LAN-only discovery & Tailscale multi-endpoint/overlay policy, mobile overlay layout, encryption badge, and Windows privacy curtain DWM Peek (Issues #24–#30), Windows display restore & virtual display fit option, chunked file transfer & taskbar progress bar, Win-key/double-cursor fixes, and Lite signaling polish, Device-bound session Proof-of-Possession (RFC 9449 DPoP), server clock calibration, and private-LAN port mapping scope & 6 More Updates
+    🐛 Bug Fixes
+    - android: Fix intermittent false taps when scrolling Android targets by enforcing ViewConfiguration.scaledTouchSlop, minimum swipe distance invariants, and clean SCROLL_SLOT reset on cancel/bounds/idle release (Issue #24)
+    - net: Fix LAN devices staying offline in LAN-only mode by filtering self-loopback before closing scan deadline, merging discovered LAN peers onto cards/offline mesh cache, acquiring Android WifiManager.MulticastLock, and enforcing direct-only dialing (Issue #25)
+    - ui: Refine mobile landscape remote stage controls: compact icon-only right rail buttons and flush-left translucent collapsible edge triggers with persisted preference (Issue #26)
+    - ui: Show real media encryption state in DesktopStageBar and RemoteStageView by removing hardcoded encryption strings and labeling local P2P / unencrypted relay links accurately (Issue #27)
+    - windows: Prevent Windows taskbar Aero Peek / live preview from fading the privacy curtain via DWMWA_EXCLUDED_FROM_PEEK / DWMWA_DISALLOW_PEEK / TaskListThumbnailWnd z-order refresh and log TokenUIAccess failures (Issue #30)
+    - full-stack: 1. Fix Windows display resolution failing to restore across DPI-scaled restore calls, disconnects, OTA updates, UAC elevation relaunches, and Lite exits (persisting full mode+DPI recovery metadata with verification), and add a Settings selector for Adapt-Resolution Target (Physical Display default vs Experimental Virtual Display that never mutates physical screens).\n2. Fix clipboard and drag-and-drop file transfers stalling at 0%: add per-chunk upload progress streaming and throttled window-scoped events, fix download size fallback/completion race, render a visual progress bar with byte counters in the transfer overlay, and wire native OS taskbar/Dock progress bars.\n3. Fix Windows Win/Alt+Tab leaks under foreground hook blocking by restoring module attribution, adding kernel-level RIDEV_NOHOTKEYS suppression + hotkey watchdog, disabling WebView2 DCompPresenter MPO frozen ghost cursor, fixing DXGI/WGC software cursor state, restoring UDP fast-path for pure hover, and lowering desktop decoder buffering to 2 frames.\n4. Strengthen Lite cloud signaling: wake offline handles on Reconnect Cloud, sync cloud network profile on boot, auto-refresh offline state in UI, distinguish LAN-only mode, and record suspend diagnostics.
+    - auth-net: Add RFC 9449 device-bound session Proof-of-Possession (DPoP) with automatic monotonic server clock-skew calibration to protect persisted cloud session tokens against cross-machine replay across desktop, mobile, Windows pre-login service, and zero-host-trace USB portable mode; add lan_private_only port mapping scope allowing loopback and private/overlay LAN targets while preventing open public-WAN proxy abuse.
+    - ui: Fix stacked duplicate AI-paused top banners and stuck Resume AI controls after human emergency pause by suppressing redundant idle-host banners during global pause, synchronizing global and per-host resume cleanup, and avoiding per-host fan-out duplication on pause toggle.
+    - ui: Add min-w-0, max-w-full, overflow-hidden, and single-line truncation constraints to global SelectTrigger so long option labels never overflow multi-column grids onto adjacent controls; update PowerWebhookModal Trigger Mode / HTTP Method row to responsive minmax(0,1fr) + 8.5rem columns with min-w-0 containers, popper positioning, close button, and preset wrap styling; add min-width: 0 safety to .kr-pm-field.
+    - mobile-ui: Hide the macOS Finder Files & Folders card on mobile and add flex: 1 1 200px / flexWrap: wrap across permissions, language, and dynamic network profile headers in SettingsCenterView to prevent vertical text ribbon squeezing; complete --kuku-safe-* Android inset support and mobile toolbar button wrapping in workspace.css and PowerWebhookModal.
+    ✨ Improvements & Architecture
+    - net: Add multi-endpoint pool per saved host (auto-harvested from LAN beacons/Welcome plus manual management), LAN-only overlay-mesh direct policy toggle, and virtual mesh metered badge (Issue #28)
+    - ui: 1. Support long-press dragging the floating middle mouse button together with its paired vertical scroll wheel strip as a single composite unit in mobile trackpad mode (preserving tap and stationary hold middle-click semantics, zero-jump initial anchor resolution, viewport-safe bounds clamping, and per-orientation persistence);\n2. Unify dynamic transport encryption detail display across mobile connection diagnostics and copied telemetry reports for Full E2EE, Light Enc, and Unencrypted links.
+    - qos: Deeply optimized the Dynamic Balance (Auto) closed-loop quality and frame-rate adaptation algorithm, static-frame refinement, and cross-platform hardware encoder rate control; fixed bitrate and quality oscillation in fixed clarity presets; and added an independent Data Saver toggle across Desktop, Mobile, Lite, and Settings.
+    - remote-ui: Added a Port Mapping shortcut to the Device Manager Actions menu and the Home quick-action panel; clicking it on an online disconnected device (including saved direct bookmarks) now silently establishes a tunnel-only connection and opens the device's Port Mapping panel without launching a remote desktop window.
+RealVersion: 0.1.9
+ReleaseTime: 2026-12-16T17:39:41.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A687A9AC483B7130D5D4615CD2CA5EFE51A380F21C20EBC95F436D025A4B95B9:
+      Observation:
+        ObservedAt: 2026-12-16T18:19:46.7458858+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-16T18:19:46.7458858+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    8F3BAEBD4DAEA2030853E64A8539AA6596D81F0DE128F21D268FE7F0E82F8D0C:
+      Observation:
+        ObservedAt: 2026-12-16T18:19:49.2228978+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-16T18:19:49.2228978+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
