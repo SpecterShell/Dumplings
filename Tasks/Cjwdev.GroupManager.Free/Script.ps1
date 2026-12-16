@@ -15,10 +15,6 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
   Validator     = 'ETag'
-  Installers    = @(
-    @{ InstallerIndex = 0; LegacyState = @{ ValidatorField = 'ETag'; InstallerIndex = 0 } }
-    @{ InstallerIndex = 1; LegacyState = @{ ValidatorField = 'ETag'; InstallerIndex = 1 } }
-  )
   ReadVersion   = {
     param($Path)
     $Extracted = Expand-TempArchive -Path $Path -RelativeFilePath 'GroupManagerFreeSetup.exe' -CollisionAction Rename

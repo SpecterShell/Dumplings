@@ -11,7 +11,8 @@ $Context.CurrentState.Installer += [ordered]@{
 # Version
 $Context.CurrentState.Version = [regex]::Match($Context.CurrentState.Installer[0].InstallerUrl, 'cryptainer(\d+(?:\.\d+)+)').Groups[1].Value
 
-switch -Regex (Get-DumplingsTaskStatus -Context $Context) {
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+switch -Regex ($TaskUpdate.StatusFlags -join '|') {
   'New|Changed|Updated' {
     Show-DumplingsTaskState -Context $Context
     Write-DumplingsTaskState -Context $Context

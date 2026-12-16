@@ -6,7 +6,6 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -InstallerTracking @{
   Validator   = 'ETag'
-  LegacyState = @{ ValidatorField = 'ETag' }
   Method      = 'GET'
   UserAgent   = $WinGetUserAgent
   ReadVersion = { param($Path) Read-ProductVersionFromExe -Path $Path }

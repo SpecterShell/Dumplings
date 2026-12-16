@@ -20,7 +20,6 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $Result = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -InstallerTracking @{
   Validator   = 'ETag'
-  LegacyState = @{ ValidatorField = 'ETag' }
   ReadVersion = {
     param($Path)
     $Extracted = Expand-TempArchive -Path $Path -RelativeFilePath 'ImpulseSetup.msi' -CollisionAction Rename

@@ -9,7 +9,6 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
   Validator     = 'Hash'
-  LegacyState   = @{ InstallerIndex = 0 }
   AllowRollback = $true
   VersionKey    = $Version
   ReadVersion   = { $Version }.GetNewClosure()

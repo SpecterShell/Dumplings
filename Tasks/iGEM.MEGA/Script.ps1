@@ -28,37 +28,27 @@ $Context.CurrentState.Installer += [ordered]@{
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-switch -Regex ($TaskUpdate.StatusFlags -join '|') {
-  'New|Changed|Updated' {
-    try {
-      $Object2 = Invoke-WebRequest -Uri 'https://megasoftware.net/history' | ConvertFrom-Html
+if ($TaskUpdate.NeedsMetadata) {
+  try {
+    $Object2 = Invoke-WebRequest -Uri 'https://megasoftware.net/history' | ConvertFrom-Html
 
-      $ReleaseNotesTitleNode = $Object2.SelectSingleNode("//div[@class='qi-question' and contains(., '$($Context.CurrentState.Version)')]")
-      if ($ReleaseNotesTitleNode) {
-        # ReleaseNotes (en-US)
-        $Context.CurrentState.Locale += [ordered]@{
-          Locale = 'en-US'
-          Key    = 'ReleaseNotes'
-          Value  = $ReleaseNotesTitleNode.SelectSingleNode('./following-sibling::div[@class="qi-answer"]') | Get-TextContent | Format-Text
-        }
-      } else {
-        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+    $ReleaseNotesTitleNode = $Object2.SelectSingleNode("//div[@class='qi-question' and contains(., '$($TaskUpdate.CandidateState.Version)')]")
+    if ($ReleaseNotesTitleNode) {
+      # ReleaseNotes (en-US)
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotes'
+        Value  = $ReleaseNotesTitleNode.SelectSingleNode('./following-sibling::div[@class="qi-answer"]') | Get-TextContent | Format-Text
       }
-    } catch {
-      Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
-    }
-
-    Show-DumplingsTaskState -Context $Context
-    Write-DumplingsTaskState -Context $Context
-  }
-  'Changed|Updated' {
-    Send-DumplingsTaskMessage -Context $Context -FollowLog
-  }
-  'Updated' {
-    if ($Context.CurrentState.Version.Split('.')[0] -ne $Context.Config.WinGetIdentifier.Split('.')[-1]) {
-      Write-DumplingsTaskLog -Context $Context -Level Error -Message 'Major version update. The WinGet package needs to be updated'
     } else {
-      Submit-DumplingsTaskManifest -Context $Context
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
+}
+$SkipMajorMismatch = $TaskUpdate.ShouldSubmit -and ($TaskUpdate.CandidateState.Version.Split('.')[0] -ne $Context.Config.WinGetIdentifier.Split('.')[-1])
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -SkipSubmit:$SkipMajorMismatch
+if ($SkipMajorMismatch) {
+  Write-DumplingsTaskLog -Context $Context -Level Error -Message 'Major version update. The WinGet package needs to be updated'
 }

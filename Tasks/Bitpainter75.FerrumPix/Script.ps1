@@ -83,7 +83,7 @@ if ($TaskUpdate.ShouldSubmit -and $TaskUpdate.LastState -and $TaskUpdate.LastSta
     -ScriptBlock {
       param($Context)
       try {
-        Submit-DumplingsTaskManifest -Context $Context -SubmissionOptions @{ IgnorePRCheck = $true }
+        Submit-DumplingsTaskManifest -Context $Context -SubmissionOptions @{ IgnorePRCheck = $true; HistoricalUpdate = $true }
       } catch {
         Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
       }

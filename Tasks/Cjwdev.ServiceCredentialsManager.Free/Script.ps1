@@ -9,7 +9,6 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
   Validator     = 'ETag'
-  LegacyState   = @{ ValidatorField = 'ETag'; InstallerIndex = 0 }
   ReadVersion   = {
     param($Path)
     $Extracted = Expand-TempArchive -Path $Path -RelativeFilePath 'ServiceCredentialsManagerFreeInstaller.exe' -CollisionAction Rename

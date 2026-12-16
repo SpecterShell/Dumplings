@@ -39,40 +39,31 @@ $Context.CurrentState.Installer += [ordered]@{
   InstallerUrl = $Object2.data.version.download_url
 }
 
-switch -Regex (Get-DumplingsTaskStatus -Context $Context) {
-  'New|Changed|Updated' {
-    try {
-      if ($Object1.data.version.short_desc -match '(20\d{2}-\d{1,2}-\d{1,2})') {
-        # ReleaseTime
-        $Context.CurrentState.ReleaseTime = $Matches[1] | Get-Date -Format 'yyyy-MM-dd'
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+if ($TaskUpdate.NeedsMetadata) {
+  try {
+    if ($Object1.data.version.short_desc -match '(20\d{2}-\d{1,2}-\d{1,2})') {
+      # ReleaseTime
+      $TaskUpdate.CandidateState.ReleaseTime = $Matches[1] | Get-Date -Format 'yyyy-MM-dd'
 
-        # ReleaseNotes (en-US)
-        $Context.CurrentState.Locale += [ordered]@{
-          Locale = 'en-US'
-          Key    = 'ReleaseNotes'
-          Value  = ($Object1.data.version.short_desc -split '20\d{2}-\d{1,2}-\d{1,2}')[1] | Format-Text
-        }
-      } else {
-        # ReleaseNotes (en-US)
-        $Context.CurrentState.Locale += [ordered]@{
-          Locale = 'en-US'
-          Key    = 'ReleaseNotes'
-          Value  = $Object1.data.version.short_desc | Format-Text
-        }
-
-        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime for version $($Context.CurrentState.Version)"
+      # ReleaseNotes (en-US)
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotes'
+        Value  = ($Object1.data.version.short_desc -split '20\d{2}-\d{1,2}-\d{1,2}')[1] | Format-Text
       }
-    } catch {
-      Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
-    }
+    } else {
+      # ReleaseNotes (en-US)
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotes'
+        Value  = $Object1.data.version.short_desc | Format-Text
+      }
 
-    Show-DumplingsTaskState -Context $Context
-    Write-DumplingsTaskState -Context $Context
-  }
-  'Changed|Updated' {
-    Send-DumplingsTaskMessage -Context $Context -FollowLog
-  }
-  'Updated' {
-    Submit-DumplingsTaskManifest -Context $Context
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime for version $($TaskUpdate.CandidateState.Version)"
+    }
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

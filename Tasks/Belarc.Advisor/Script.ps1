@@ -7,7 +7,6 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $Result = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
   Validator             = 'LastModified'
-  LegacyState           = @{ ValidatorField = 'LastModified' }
   AllowRollback         = $true
   SkipOlderLastModified = $true
   ReadVersion           = { param($Path) ($Path | Read-FileVersionRawFromExe).ToString() }

@@ -56,7 +56,6 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $DirectETagUpdate = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
   Validator     = 'ETag'
-  LegacyState   = @{ ValidatorField = 'ETag' }
   Method        = 'GET'
   RequestKey    = "browser-ua-get-v1:$DumplingsBrowserUserAgent"
   Probe         = { param($Uri, $Options) Get-WebResponseHeader -Uri $Uri -Method $Options.Method -UserAgent $DumplingsBrowserUserAgent }

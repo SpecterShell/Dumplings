@@ -22,26 +22,16 @@ $Context.CurrentState.Installer = @(
 )
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-switch -Regex ($TaskUpdate.StatusFlags -join '|') {
-  'New|Changed|Updated' {
-    try {
-      # Format HTML content
-      $Context.CurrentState.Locale.Where({ $_.Key -eq 'ReleaseNotes' }).ForEach({ $_.Value = $_.Value | ConvertFrom-Html | Get-TextContent | Format-Text })
-    } catch {
-      Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
-    }
-
-    Show-DumplingsTaskState -Context $Context
-    Write-DumplingsTaskState -Context $Context
+if ($TaskUpdate.NeedsMetadata) {
+  try {
+    # Format HTML content
+    $TaskUpdate.CandidateState.Locale.Where({ $_.Key -eq 'ReleaseNotes' }).ForEach({ $_.Value = $_.Value | ConvertFrom-Html | Get-TextContent | Format-Text })
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
-  'Changed|Updated' {
-    Send-DumplingsTaskMessage -Context $Context -FollowLog
-  }
-  'Updated' {
-    if ($Context.CurrentState.Version.Split('.')[0] -ne $Context.Config.WinGetIdentifier.Split('.')[-1]) {
-      Write-DumplingsTaskLog -Context $Context -Level Error -Message 'Major version update. The WinGet package needs to be updated'
-    } else {
-      Submit-DumplingsTaskManifest -Context $Context
-    }
-  }
+}
+$SkipMajorMismatch = $TaskUpdate.ShouldSubmit -and ($TaskUpdate.CandidateState.Version.Split('.')[0] -ne $Context.Config.WinGetIdentifier.Split('.')[-1])
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -SkipSubmit:$SkipMajorMismatch
+if ($SkipMajorMismatch) {
+  Write-DumplingsTaskLog -Context $Context -Level Error -Message 'Major version update. The WinGet package needs to be updated'
 }

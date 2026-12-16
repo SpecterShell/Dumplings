@@ -24,7 +24,8 @@ $Context.CurrentState.Installer += [ordered]@{
   InstallerUrl = $Object3.url
 }
 
-switch -Regex (Get-DumplingsTaskStatus -Context $Context) {
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+switch -Regex ($TaskUpdate.StatusFlags -join '|') {
   'New|Changed|Updated' {
     try {
       # ReleaseTime

@@ -7,7 +7,8 @@ $PseudoInstallerUrl = $Object1.SelectSingleNode('//*[@id="bannerCon_new"]/a').At
 # Version
 $Context.CurrentState.Version = [regex]::Match($PseudoInstallerUrl, '.+?/pc/dl/gzindex/.+?/sogou_wubi_(.+?)\.exe').Groups[1].Value
 
-switch -Regex (Get-DumplingsTaskStatus -Context $Context) {
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+switch -Regex ($TaskUpdate.StatusFlags -join '|') {
   'New|Changed|Updated' {
     try {
       # ReleaseTime

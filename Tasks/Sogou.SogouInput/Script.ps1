@@ -9,7 +9,8 @@ $Object3 = $Object2.data.downloadConfig | ConvertFrom-Json
 # Version
 $Context.CurrentState.Version = [regex]::Match($Object3.windows.normal, '(\d+(?:\.\d+)+[a-zA-Z]?)').Groups[1].Value
 
-switch -Regex (Get-DumplingsTaskStatus -Context $Context) {
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+switch -Regex ($TaskUpdate.StatusFlags -join '|') {
   'New|Changed|Updated' {
     $InstallerFile = Get-TempFile -Uri $Object3.windows.normal
     # RealVersion

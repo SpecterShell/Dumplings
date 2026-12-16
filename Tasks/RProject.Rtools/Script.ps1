@@ -36,7 +36,8 @@ if ($FullVersionX64 -ne $FullVersionARM64) {
 # Version
 $Context.CurrentState.Version = $FullVersionX64
 
-switch -Regex (Get-DumplingsTaskStatus -Context $Context) {
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+switch -Regex ($TaskUpdate.StatusFlags -join '|') {
   'New|Changed|Updated' {
     try {
       # PackageUrl

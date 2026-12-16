@@ -25,53 +25,43 @@ if ($VersionX64 -ne $VersionARM64) {
 $Context.CurrentState.Version = $VersionX64
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-switch -Regex ($TaskUpdate.StatusFlags -join '|') {
-  'New|Changed|Updated' {
-    try {
-      # ReleaseNotesUrl (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
-        Locale = 'en-US'
-        Key    = 'ReleaseNotesUrl'
-        Value  = 'https://docs.tabulareditor.com/references/release-notes'
-      }
-
-      $ReleaseNotesUrl = "https://docs.tabulareditor.com/en/references/release-notes/$($Context.CurrentState.Version.Replace('.', '_')).html"
-      $Object2 = Invoke-WebRequest -Uri $ReleaseNotesUrl | ConvertFrom-Html
-
-      $ReleaseNotesTitleNode = $Object2.SelectSingleNode('//*[@id="conceptual-content"]/h2[1]')
-      if ($ReleaseNotesTitleNode) {
-        # ReleaseNotes (en-US)
-        $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode; $Node -and $Node.Name -ne 'hr'; $Node = $Node.NextSibling) { $Node }
-        $Context.CurrentState.Locale += [ordered]@{
-          Locale = 'en-US'
-          Key    = 'ReleaseNotes'
-          Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
-        }
-      } else {
-        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
-      }
-
-      # ReleaseNotesUrl (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
-        Locale = 'en-US'
-        Key    = 'ReleaseNotesUrl'
-        Value  = $ReleaseNotesUrl
-      }
-    } catch {
-      Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
+if ($TaskUpdate.NeedsMetadata) {
+  try {
+    # ReleaseNotesUrl (en-US)
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
+      Locale = 'en-US'
+      Key    = 'ReleaseNotesUrl'
+      Value  = 'https://docs.tabulareditor.com/references/release-notes'
     }
 
-    Show-DumplingsTaskState -Context $Context
-    Write-DumplingsTaskState -Context $Context
-  }
-  'Changed|Updated' {
-    Send-DumplingsTaskMessage -Context $Context -FollowLog
-  }
-  'Updated' {
-    if ($Context.CurrentState.Version.Split('.')[0] -ne $Context.Config.WinGetIdentifier.Split('.')[-1]) {
-      Write-DumplingsTaskLog -Context $Context -Level Error -Message 'Major version update. The WinGet package needs to be updated'
+    $ReleaseNotesUrl = "https://docs.tabulareditor.com/en/references/release-notes/$($TaskUpdate.CandidateState.Version.Replace('.', '_')).html"
+    $Object2 = Invoke-WebRequest -Uri $ReleaseNotesUrl | ConvertFrom-Html
+
+    $ReleaseNotesTitleNode = $Object2.SelectSingleNode('//*[@id="conceptual-content"]/h2[1]')
+    if ($ReleaseNotesTitleNode) {
+      # ReleaseNotes (en-US)
+      $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode; $Node -and $Node.Name -ne 'hr'; $Node = $Node.NextSibling) { $Node }
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotes'
+        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+      }
     } else {
-      Submit-DumplingsTaskManifest -Context $Context
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
+
+    # ReleaseNotesUrl (en-US)
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
+      Locale = 'en-US'
+      Key    = 'ReleaseNotesUrl'
+      Value  = $ReleaseNotesUrl
+    }
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
+}
+$SkipMajorMismatch = $TaskUpdate.ShouldSubmit -and ($TaskUpdate.CandidateState.Version.Split('.')[0] -ne $Context.Config.WinGetIdentifier.Split('.')[-1])
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -SkipSubmit:$SkipMajorMismatch
+if ($SkipMajorMismatch) {
+  Write-DumplingsTaskLog -Context $Context -Level Error -Message 'Major version update. The WinGet package needs to be updated'
 }

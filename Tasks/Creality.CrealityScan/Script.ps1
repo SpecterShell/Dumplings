@@ -57,63 +57,53 @@ $Context.CurrentState.Installer += [ordered]@{
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-switch -Regex ($TaskUpdate.StatusFlags -join '|') {
-  'New|Changed|Updated' {
-    try {
-      # ReleaseTime
-      $Context.CurrentState.ReleaseTime = $Object1.result.list[0].createTime | ConvertFrom-UnixTimeSeconds
+if ($TaskUpdate.NeedsMetadata) {
+  try {
+    # ReleaseTime
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.result.list[0].createTime | ConvertFrom-UnixTimeSeconds
 
-      # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
-        Locale = 'en-US'
-        Key    = 'ReleaseNotes'
-        Value  = $Object1.result.list[0].description | Format-Text
-      }
-    } catch {
-      Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
+    # ReleaseNotes (en-US)
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
+      Locale = 'en-US'
+      Key    = 'ReleaseNotes'
+      Value  = $Object1.result.list[0].description | Format-Text
     }
-
-    foreach ($Installer in $Context.CurrentState.Installer) {
-      $Context.InstallerFiles[$Installer.InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Installer.InstallerUrl
-      # RealVersion
-      $Context.CurrentState.RealVersion = $InstallerFile | Read-ProductVersionFromExe
-    }
-
-    try {
-      # Global zh-CN
-      $Object3 = Invoke-RestMethod -Uri 'https://api.crealitycloud.com/api/cxy/search/softwareSearch' -Headers @{
-        __CXY_APP_CH_   = 'creality'
-        __CXY_APP_ID_   = 'creality_model'
-        __CXY_APP_VER_  = $Context.Status.Contains('New') ? '6.2.0.2828' : $Context.LastState.Version
-        __CXY_BRAND_    = 'creality'
-        __CXY_DUID_     = '00:00:00:00:00:00'
-        __CXY_OS_LANG_  = '1'
-        __CXY_OS_VER_   = 'win'
-        __CXY_PLATFORM_ = '11'
-        __CXY_TIMEZONE_ = '0'
-      } @Params
-
-      # ReleaseNotes (zh-CN)
-      $Context.CurrentState.Locale += [ordered]@{
-        Locale = 'zh-CN'
-        Key    = 'ReleaseNotes'
-        Value  = $Object3.result.list[0].description | Format-Text
-      }
-    } catch {
-      Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
-    }
-
-    Show-DumplingsTaskState -Context $Context
-    Write-DumplingsTaskState -Context $Context
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
-  'Changed|Updated' {
-    Send-DumplingsTaskMessage -Context $Context -FollowLog
+
+  foreach ($Installer in $TaskUpdate.CandidateState.Installer) {
+    $Context.InstallerFiles[$Installer.InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Installer.InstallerUrl
+    # RealVersion
+    $TaskUpdate.CandidateState.RealVersion = $InstallerFile | Read-ProductVersionFromExe
   }
-  'Updated' {
-    if ($Context.CurrentState.Version.Split('.')[0] -ne $Context.Config.WinGetIdentifier.Split('.')[-1]) {
-      Write-DumplingsTaskLog -Context $Context -Level Error -Message 'Major version update. The WinGet package needs to be updated'
-    } else {
-      Submit-DumplingsTaskManifest -Context $Context
+
+  try {
+    # Global zh-CN
+    $Object3 = Invoke-RestMethod -Uri 'https://api.crealitycloud.com/api/cxy/search/softwareSearch' -Headers @{
+      __CXY_APP_CH_   = 'creality'
+      __CXY_APP_ID_   = 'creality_model'
+      __CXY_APP_VER_  = $Context.Status.Contains('New') ? '6.2.0.2828' : $Context.LastState.Version
+      __CXY_BRAND_    = 'creality'
+      __CXY_DUID_     = '00:00:00:00:00:00'
+      __CXY_OS_LANG_  = '1'
+      __CXY_OS_VER_   = 'win'
+      __CXY_PLATFORM_ = '11'
+      __CXY_TIMEZONE_ = '0'
+    } @Params
+
+    # ReleaseNotes (zh-CN)
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
+      Locale = 'zh-CN'
+      Key    = 'ReleaseNotes'
+      Value  = $Object3.result.list[0].description | Format-Text
     }
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
+}
+$SkipMajorMismatch = $TaskUpdate.ShouldSubmit -and ($TaskUpdate.CandidateState.Version.Split('.')[0] -ne $Context.Config.WinGetIdentifier.Split('.')[-1])
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -SkipSubmit:$SkipMajorMismatch
+if ($SkipMajorMismatch) {
+  Write-DumplingsTaskLog -Context $Context -Level Error -Message 'Major version update. The WinGet package needs to be updated'
 }

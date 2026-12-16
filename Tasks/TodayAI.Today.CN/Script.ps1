@@ -27,20 +27,12 @@ $Context.CurrentState.Installer += [ordered]@{
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-switch -Regex ($TaskUpdate.StatusFlags -join '|') {
-  'New|Changed|Updated' {
-    try {
-      # ReleaseTime
-      $Context.CurrentState.ReleaseTime = $Object1.releaseDate | Get-Date -AsUTC
-    } catch {
-      Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
-    }
-
-    Show-DumplingsTaskState -Context $Context
-    Write-DumplingsTaskState -Context $Context
-  }
-  'Changed|Updated' {
-    Send-DumplingsTaskMessage -Context $Context -FollowLog
-    Submit-DumplingsTaskManifest -Context $Context
+if ($TaskUpdate.NeedsMetadata) {
+  try {
+    # ReleaseTime
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.releaseDate | Get-Date -AsUTC
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -ForceSubmit:($TaskUpdate.ShouldMessage -and -not $TaskUpdate.ShouldSubmit)

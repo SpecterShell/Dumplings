@@ -14,10 +14,6 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $Result = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -InstallerTracking @{
   Validator   = 'ETag'
-  Installers  = @(
-    @{ InstallerIndex = 0; LegacyState = @{ ValidatorField = 'ETag'; InstallerIndex = 0 } }
-    @{ InstallerIndex = 1; LegacyState = @{ ValidatorField = 'ETag'; InstallerIndex = 1 } }
-  )
   ReadVersion = {
     param($Path, $Installer)
     $Extracted = Expand-TempArchive -Path $Path -RelativeFilePath 'AccountResetInstaller.exe' -CollisionAction Rename

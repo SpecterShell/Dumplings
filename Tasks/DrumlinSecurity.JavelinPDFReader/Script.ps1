@@ -13,28 +13,17 @@ $Context.CurrentState.Version = [regex]::Match($Context.CurrentState.Installer[0
 $MatchesPackageMajor = $Context.CurrentState.Version.Split('.')[0] -eq $Context.Config.WinGetIdentifier.Split('.')[2]
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-switch -Regex ($TaskUpdate.StatusFlags -join '|') {
-  'New|Changed|Updated' {
-    if ($MatchesPackageMajor) {
-      $null = Register-DumplingsTaskIce -Context $Context -Target @{
-        PackageIdentifier = $Context.Config.WinGetIdentifier
-        PackageVersion    = $Context.CurrentState.Version
-        SourceVersion     = $Context.CurrentState.Version
-        PackageLocale     = $Context.Config.Ice.Locale
-      } -Lookup @{}
-    }
-
-    Show-DumplingsTaskState -Context $Context
-    Write-DumplingsTaskState -Context $Context
+if ($TaskUpdate.NeedsMetadata) {
+  if ($MatchesPackageMajor) {
+    $null = Register-DumplingsTaskIce -Context $Context -Target @{
+      PackageIdentifier = $Context.Config.WinGetIdentifier
+      PackageVersion    = $TaskUpdate.CandidateState.Version
+      SourceVersion     = $TaskUpdate.CandidateState.Version
+      PackageLocale     = $Context.Config.Ice.Locale
+    } -Lookup @{}
   }
-  'Changed|Updated' {
-    Send-DumplingsTaskMessage -Context $Context -FollowLog
-  }
-  'Updated' {
-    if (-not $MatchesPackageMajor) {
-      Write-DumplingsTaskLog -Context $Context -Level Error -Message 'Major version update. The WinGet package needs to be updated'
-    } else {
-      Submit-DumplingsTaskManifest -Context $Context
-    }
-  }
+}
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -SkipSubmit:(-not $MatchesPackageMajor)
+if ($TaskUpdate.ShouldSubmit -and -not $MatchesPackageMajor) {
+  Write-DumplingsTaskLog -Context $Context -Level Error -Message 'Major version update. The WinGet package needs to be updated'
 }

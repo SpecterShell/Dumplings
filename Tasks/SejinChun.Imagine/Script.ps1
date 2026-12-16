@@ -37,51 +37,43 @@ foreach ($Arch in @('x86', 'x64', 'arm64')) {
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-switch -Regex ($TaskUpdate.StatusFlags -join '|') {
-  'New|Changed|Updated' {
-    try {
-      $Object2 = [System.IO.StreamReader]::new((Invoke-WebRequest -Uri 'https://www.nyam.pe.kr/dev/imagine/whatsnew/').RawContentStream)
+if ($TaskUpdate.NeedsMetadata) {
+  try {
+    $Object2 = [System.IO.StreamReader]::new((Invoke-WebRequest -Uri 'https://www.nyam.pe.kr/dev/imagine/whatsnew/').RawContentStream)
 
+    while (-not $Object2.EndOfStream) {
+      $String = $Object2.ReadLine()
+      if ($String -match "^v$([regex]::Escape($TaskUpdate.CandidateState.Version))") {
+        try {
+          # ReleaseTime
+          $TaskUpdate.CandidateState.ReleaseTime = [regex]::Match($String, '([a-zA-Z]+\W+\d{1,2}\W+20\d{2})').Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
+        } catch {
+          Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime for version $($TaskUpdate.CandidateState.Version)"
+        }
+        break
+      }
+    }
+    if (-not $Object2.EndOfStream) {
+      $ReleaseNotesObjects = [System.Collections.Generic.List[string]]::new()
       while (-not $Object2.EndOfStream) {
         $String = $Object2.ReadLine()
-        if ($String -match "^v$([regex]::Escape($Context.CurrentState.Version))") {
-          try {
-            # ReleaseTime
-            $Context.CurrentState.ReleaseTime = [regex]::Match($String, '([a-zA-Z]+\W+\d{1,2}\W+20\d{2})').Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
-          } catch {
-            Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime for version $($Context.CurrentState.Version)"
-          }
+        if ($String -notmatch '^v\d+(\.\d+)+,') {
+          $ReleaseNotesObjects.Add($String)
+        } else {
           break
         }
       }
-      if (-not $Object2.EndOfStream) {
-        $ReleaseNotesObjects = [System.Collections.Generic.List[string]]::new()
-        while (-not $Object2.EndOfStream) {
-          $String = $Object2.ReadLine()
-          if ($String -notmatch '^v\d+(\.\d+)+,') {
-            $ReleaseNotesObjects.Add($String)
-          } else {
-            break
-          }
-        }
-        # ReleaseNotes (en-US)
-        $Context.CurrentState.Locale += [ordered]@{
-          Locale = 'en-US'
-          Key    = 'ReleaseNotes'
-          Value  = $ReleaseNotesObjects | Format-Text
-        }
-      } else {
-        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      # ReleaseNotes (en-US)
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotes'
+        Value  = $ReleaseNotesObjects | Format-Text
       }
-    } catch {
-      Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
+    } else {
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
-
-    Show-DumplingsTaskState -Context $Context
-    Write-DumplingsTaskState -Context $Context
-  }
-  'Changed|Updated' {
-    Send-DumplingsTaskMessage -Context $Context -FollowLog
-    Submit-DumplingsTaskManifest -Context $Context
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -ForceSubmit:($TaskUpdate.ShouldMessage -and -not $TaskUpdate.ShouldSubmit)

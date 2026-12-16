@@ -17,7 +17,8 @@ $Context.CurrentState.Installer += [ordered]@{
   InstallerUrl  = "https://build_archives.s3.amazonaws.com/Wireframes-Windows/Balsamiq_Wireframes_$($Context.CurrentState.Version)_x64_Setup.exe"
 }
 
-switch -Regex (Get-DumplingsTaskStatus -Context $Context) {
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+switch -Regex ($TaskUpdate.StatusFlags -join '|') {
   'New|Changed|Updated' {
     try {
       # ReleaseTime

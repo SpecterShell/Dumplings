@@ -39,10 +39,6 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $Result = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -InstallerTracking @{
   Validator   = 'LastModified'
-  Installers  = @(
-    @{ InstallerIndex = 0; LegacyState = @{ ValidatorField = 'LastModified'; InstallerIndex = 0 } }
-    @{ InstallerIndex = 1; LegacyState = @{ ValidatorField = 'LastModifiedX64'; InstallerIndex = 1 } }
-  )
   ReadVersion = {
     param($Path)
     $Version = (Read-ProductVersionRawFromExe -Path $Path).ToString()

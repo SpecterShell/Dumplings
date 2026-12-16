@@ -236,4 +236,28 @@ Describe 'Repository governance guards' -Tag Unit {
     }
     $Violations | Should -BeNullOrEmpty
   }
+
+  It 'bans Get-DumplingsTaskStatus in active tracked primary Tasks/*/Script.ps1' {
+    $Tracked = @(& git -c core.quotepath=false -C $Script:RepoRoot ls-files -- 'Tasks/*/Script.ps1' 2>$null)
+    if ($LASTEXITCODE -ne 0 -or $Tracked.Count -eq 0) {
+      Set-ItResult -Skipped -Because 'Tracked Tasks/*/Script.ps1 are not present in this checkout'
+      return
+    }
+    $Violations = [Collections.Generic.List[string]]::new()
+    $Checked = 0
+    foreach ($Rel in $Tracked) {
+      $FullPath = Join-Path $Script:RepoRoot $Rel
+      if (-not (Test-Path -LiteralPath $FullPath)) { continue }
+      $Checked++
+      $Text = [IO.File]::ReadAllText($FullPath)
+      if ($Text -match '\bGet-DumplingsTaskStatus\b') {
+        $Violations.Add($Rel)
+      }
+    }
+    if ($Checked -eq 0) {
+      Set-ItResult -Skipped -Because 'Tasks directory is omitted in this copy'
+      return
+    }
+    $Violations | Should -BeNullOrEmpty
+  }
 }

@@ -9,7 +9,6 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $Result = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -InstallerTracking @{
   Validator   = 'ContentLength'
-  LegacyState = @{ ValidatorField = 'ContentLength' }
   ReadVersion = { param($Path) Read-ProductVersionFromExe -Path $Path }
 }
 Complete-DumplingsTaskUpdate -Context $Context -Update $Result

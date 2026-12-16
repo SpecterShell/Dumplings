@@ -16,7 +16,8 @@ $Context.CurrentState.Installer += [ordered]@{
   InstallerUrl = "${Prefix}${Version}/x86_64_nt/ECLiPSe_${Version}_x86_64_nt.exe"
 }
 
-switch -Regex (Get-DumplingsTaskStatus -Context $Context) {
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+switch -Regex ($TaskUpdate.StatusFlags -join '|') {
   'New|Changed|Updated' {
     Show-DumplingsTaskState -Context $Context
     Write-DumplingsTaskState -Context $Context

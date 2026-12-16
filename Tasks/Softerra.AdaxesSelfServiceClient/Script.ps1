@@ -6,7 +6,6 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
   Validator     = 'ETag'
-  LegacyState   = @{ ValidatorField = 'ETag' }
   ReadVersion   = { param($Path) Read-ProductVersionFromMsi -Path $Path }
   AllowRollback = $true
 }

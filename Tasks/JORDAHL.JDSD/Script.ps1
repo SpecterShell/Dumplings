@@ -15,7 +15,6 @@ $Context.CurrentState.Installer += [ordered]@{
 # The server re-stamps every file nightly while the bytes stay identical, so no fast validator is reliable here.
 $Result = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -InstallerTracking @{
   Validator   = 'Hash'
-  LegacyState = @{ ValidatorField = 'LastModified'; InstallerIndex = 0 }
   ReadVersion = {
     param($Path)
     $Extracted = Expand-TempArchive -Path $Path -Name 'EXPERT_Software_JDSD.exe'

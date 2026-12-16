@@ -11,7 +11,8 @@ $Context.CurrentState.Installer += [ordered]@{
   # InstallerUrl = Join-Uri $Object1.enclosure.url.Replace('//s3.amazonaws.com/polleverywhere-app/', '//polleverywhere-app.s3.amazonaws.com/') 'PollEverywhere.PowerPointAddInSetup.msi'
 }
 
-switch -Regex (Get-DumplingsTaskStatus -Context $Context) {
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+switch -Regex ($TaskUpdate.StatusFlags -join '|') {
   'New|Changed|Updated' {
     try {
       # ReleaseTime

@@ -18,15 +18,8 @@ $Context.CurrentState.Installer += [ordered]@{
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-if ($TaskUpdate.NeedsMetadata) {
-  Show-DumplingsTaskState -Context $Context
-  Write-DumplingsTaskState -Context $Context
-}
 $SubmissionOptions = [ordered]@{}
 if ('Changed' -in $TaskUpdate.StatusFlags -and 'Updated' -notin $TaskUpdate.StatusFlags) {
   $SubmissionOptions['IgnorePRCheck'] = $true
 }
-if ($TaskUpdate.ShouldMessage) {
-  Send-DumplingsTaskMessage -Context $Context -FollowLog
-  Submit-DumplingsTaskManifest -Context $Context -SubmissionOptions $SubmissionOptions
-}
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -ForceSubmit:($TaskUpdate.ShouldMessage -and -not $TaskUpdate.ShouldSubmit) -SubmissionOptions $SubmissionOptions

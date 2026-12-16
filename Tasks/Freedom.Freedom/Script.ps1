@@ -196,7 +196,8 @@ if ([datetime]$Context.CurrentState.LastModified -le [datetime]$Context.LastStat
     }
   }
 
-  switch -Regex (Get-DumplingsTaskStatus -Context $Context) {
+  $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+  switch -Regex ($TaskUpdate.StatusFlags -join '|') {
     # Case 8: The installer URL has changed
     'Changed|Updated|Rollbacked' {
       Show-DumplingsTaskState -Context $Context

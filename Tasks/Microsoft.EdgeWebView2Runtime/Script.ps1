@@ -108,7 +108,8 @@ $Context.CurrentState.ETag = @($ETag)
 $Context.CurrentState.ETagX64 = @($ETagX64)
 $Context.CurrentState.ETagARM64 = @($ETagARM64)
 
-switch -Regex (Get-DumplingsTaskStatus -Context $Context) {
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+switch -Regex ($TaskUpdate.StatusFlags -join '|') {
   # Case 6: The ETag, the SHA256 and the version have changed
   'Updated|Rollbacked' {
     Show-DumplingsTaskState -Context $Context

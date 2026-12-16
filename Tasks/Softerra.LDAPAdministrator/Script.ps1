@@ -29,7 +29,8 @@ $Context.CurrentState.Installer += [ordered]@{
   InstallerUrl    = "https://downloads.softerra.com/ldapadmin/ldapadmin-$($Context.CurrentState.Version)-x64-deu.msi"
 }
 
-switch -Regex (Get-DumplingsTaskStatus -Context $Context) {
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+switch -Regex ($TaskUpdate.StatusFlags -join '|') {
   'New|Changed|Updated' {
     try {
       # ReleaseTime

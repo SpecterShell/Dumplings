@@ -24,16 +24,7 @@ $Context.CurrentState.Version = $VersionX86
 # }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-switch -Regex ($TaskUpdate.StatusFlags -join '|') {
-  'New|Changed|Updated' {
-
-    Show-DumplingsTaskState -Context $Context
-    Write-DumplingsTaskState -Context $Context
-  }
-  'Changed|Updated' {
-    Send-DumplingsTaskMessage -Context $Context -FollowLog
-  }
-  'Updated' {
-    Write-DumplingsTaskLog -Context $Context -Level Warning -Message 'This package requires manual submission. Get the installer from the website.'
-  }
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -SkipSubmit
+if ($TaskUpdate.ShouldSubmit) {
+  Write-DumplingsTaskLog -Context $Context -Level Warning -Message 'This package requires manual submission. Get the installer from the website.'
 }

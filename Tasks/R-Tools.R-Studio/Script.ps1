@@ -14,7 +14,6 @@ $Context.CurrentState.Installer += [ordered]@{
 $PageText = $Page.Content -replace '(?s)<[^>]+>', ' '
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -InstallerTracking @{
   Validator   = 'ETag'
-  LegacyState = @{ ValidatorField = 'ETag' }
   ReadVersion = {
     param($Path)
     $Info = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($Path)

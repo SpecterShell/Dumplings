@@ -95,7 +95,8 @@ if ($Context.CurrentState.Installer[0].InstallerSha256 -eq $Context.LastState.In
   return
 }
 
-switch -Regex (Get-DumplingsTaskStatus -Context $Context) {
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+switch -Regex ($TaskUpdate.StatusFlags -join '|') {
   # Case 6: The Last Modified, the SHA256 and the version have changed
   'Updated|Rollbacked' {
     Show-DumplingsTaskState -Context $Context

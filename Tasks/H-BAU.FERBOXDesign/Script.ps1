@@ -22,7 +22,6 @@ $Context.CurrentState.Installer += [ordered]@{
 # The wrapper only exposes its product version through files.txt, and the server re-stamps bytes nightly without changing them.
 $Result = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -InstallerTracking @{
   Validator   = 'Hash'
-  LegacyState = @{ ValidatorField = 'LastModified'; InstallerIndex = 0 }
   ReadVersion = {
     param($Path)
     $Extracted = Expand-TempArchive -Path $Path -Name $InnerName

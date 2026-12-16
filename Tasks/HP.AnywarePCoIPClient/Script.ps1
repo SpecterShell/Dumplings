@@ -209,7 +209,8 @@ if ($ETag -in $Context.LastState.ETag) {
     }
   }
 
-  switch -Regex (Get-DumplingsTaskStatus -Context $Context) {
+  $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+  switch -Regex ($TaskUpdate.StatusFlags -join '|') {
     # Case 8: The installer URL has changed
     'Changed|Updated|Rollbacked' {
       Show-DumplingsTaskState -Context $Context

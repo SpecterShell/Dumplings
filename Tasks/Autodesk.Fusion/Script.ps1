@@ -61,7 +61,8 @@ if ($Context.Status.Contains('New')) {
 }
 
 # Case 2: The version has changed
-switch -Regex (Get-DumplingsTaskStatus -Context $Context) {
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+switch -Regex ($TaskUpdate.StatusFlags -join '|') {
   'Updated|Rollbacked' {
     # ETag
     $Context.CurrentState.ETag = @($ETag)

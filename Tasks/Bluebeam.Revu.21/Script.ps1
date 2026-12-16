@@ -16,7 +16,8 @@ $Context.CurrentState.Installer += [ordered]@{
   InstallerUrl = "https://downloads.bluebeam.com/software/downloads/$($Context.CurrentState.Version)/MSIBluebeamRevu$($Context.CurrentState.Version)x64.zip"
 }
 
-switch -Regex (Get-DumplingsTaskStatus -Context $Context) {
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+switch -Regex ($TaskUpdate.StatusFlags -join '|') {
   'New|Changed|Updated' {
     try {
       # ReleaseNotes (en-US)

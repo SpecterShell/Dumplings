@@ -70,7 +70,8 @@ if ([string]::IsNullOrWhiteSpace($Context.CurrentState.Version)) {
   throw 'The current state has an invalid version'
 }
 
-switch -Regex (Get-DumplingsTaskStatus -Context $Context) {
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+switch -Regex ($TaskUpdate.StatusFlags -join '|') {
   'New|Changed|Updated|Rollbacked' {
     Show-DumplingsTaskState -Context $Context
     Write-DumplingsTaskState -Context $Context

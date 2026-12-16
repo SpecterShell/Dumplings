@@ -11,7 +11,8 @@ $Context.CurrentState.Version = [regex]::Match($Context.CurrentState.Installer[0
 # RealVersion
 $Context.CurrentState.RealVersion = "GeoTSOL $($Context.CurrentState.Version.Split('.')[0])"
 
-switch -Regex (Get-DumplingsTaskStatus -Context $Context) {
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+switch -Regex ($TaskUpdate.StatusFlags -join '|') {
   'New|Changed|Updated' {
     try {
       $Object2 = Invoke-WebRequest -Uri 'https://valentin-software.com/en/products/geotsol/' | ConvertFrom-Html

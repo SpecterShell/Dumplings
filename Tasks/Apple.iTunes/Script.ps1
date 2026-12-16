@@ -60,43 +60,35 @@ if ($VersionX86 -ne $VersionX64) {
 $Context.CurrentState.Version = $VersionX64
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-switch -Regex ($TaskUpdate.StatusFlags -join '|') {
-  'New|Changed|Updated' {
-    try {
-      $Object1 = $ExportAppleProducts.Products.GetEnumerator().Where({ $_.Value.Contains('ServerMetadataURL') -and $_.Value.ServerMetadataURL.Contains('WINDOWS64_iTunes.smd') })[-1].Value
-      $Object2 = Invoke-RestMethod -Uri $Object1.Distributions.English
+if ($TaskUpdate.NeedsMetadata) {
+  try {
+    $Object1 = $ExportAppleProducts.Products.GetEnumerator().Where({ $_.Value.Contains('ServerMetadataURL') -and $_.Value.ServerMetadataURL.Contains('WINDOWS64_iTunes.smd') })[-1].Value
+    $Object2 = Invoke-RestMethod -Uri $Object1.Distributions.English
 
-      if ($Object2.'installer-gui-script'.choice.'pkg-ref'.Where({ $_.id -eq 'iTunes64' }, 'First')[0].version) {
-        # ReleaseTime
-        $Context.CurrentState.ReleaseTime = $Object1.PostDate.ToUniversalTime()
+    if ($Object2.'installer-gui-script'.choice.'pkg-ref'.Where({ $_.id -eq 'iTunes64' }, 'First')[0].version) {
+      # ReleaseTime
+      $TaskUpdate.CandidateState.ReleaseTime = $Object1.PostDate.ToUniversalTime()
 
-        # ReleaseNotes (en-US)
-        $Context.CurrentState.Locale += [ordered]@{
-          Locale = 'en-US'
-          Key    = 'ReleaseNotes'
-          Value  = [regex]::Match($Object2.'installer-gui-script'.localization.strings.'#cdata-section', "(?s)`"SU_DESCRIPTION`"\s*=\s*'(.+)'").Groups[1].Value | ConvertFrom-Html | Get-TextContent | Format-Text
-        }
-
-        # $Object3 = Invoke-RestMethod -Uri $Object1.Distributions.zh_CN
-
-        # # ReleaseNotes (zh-CN)
-        # $Context.CurrentState.Locale += [ordered]@{
-        #   Locale = 'zh-CN'
-        #   Key    = 'ReleaseNotes'
-        #   Value  = [regex]::Match($Object3.'installer-gui-script'.localization.strings.'#cdata-section', "(?s)`"SU_DESCRIPTION`"\s*=\s*'(.+)'").Groups[1].Value | ConvertFrom-Html | Get-TextContent | Format-Text
-        # }
-      } else {
-        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      # ReleaseNotes (en-US)
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotes'
+        Value  = [regex]::Match($Object2.'installer-gui-script'.localization.strings.'#cdata-section', "(?s)`"SU_DESCRIPTION`"\s*=\s*'(.+)'").Groups[1].Value | ConvertFrom-Html | Get-TextContent | Format-Text
       }
-    } catch {
-      Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
-    }
 
-    Show-DumplingsTaskState -Context $Context
-    Write-DumplingsTaskState -Context $Context
-  }
-  'Changed|Updated' {
-    Send-DumplingsTaskMessage -Context $Context -FollowLog
-    Submit-DumplingsTaskManifest -Context $Context
+      # $Object3 = Invoke-RestMethod -Uri $Object1.Distributions.zh_CN
+
+      # # ReleaseNotes (zh-CN)
+      # $TaskUpdate.CandidateState.Locale += [ordered]@{
+      #   Locale = 'zh-CN'
+      #   Key    = 'ReleaseNotes'
+      #   Value  = [regex]::Match($Object3.'installer-gui-script'.localization.strings.'#cdata-section', "(?s)`"SU_DESCRIPTION`"\s*=\s*'(.+)'").Groups[1].Value | ConvertFrom-Html | Get-TextContent | Format-Text
+      # }
+    } else {
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
+    }
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -ForceSubmit:($TaskUpdate.ShouldMessage -and -not $TaskUpdate.ShouldSubmit)

@@ -54,7 +54,8 @@ $Context.CurrentState.Installer += [ordered]@{
 #   $Context.CurrentState.Modules[$Module.id] = $Module.url
 # }
 
-switch -Regex (Get-DumplingsTaskStatus -Context $Context) {
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+switch -Regex ($TaskUpdate.StatusFlags -join '|') {
   'New|Changed|Updated' {
     try {
       # ReleaseTime

@@ -7,7 +7,6 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
   Validator     = 'ContentLength'
-  LegacyState   = @{ ValidatorField = 'ContentLength' }
   AllowRollback = $true
   ReadVersion   = { param($Path) Read-ProductVersionFromExe -Path $Path }
 }

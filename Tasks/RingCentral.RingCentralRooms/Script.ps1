@@ -32,7 +32,6 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $DirectETagUpdate = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
   Validator     = 'ETag'
-  LegacyState   = @{ ValidatorField = 'ETag' }
   ReadVersion   = {
     param($InstallerFile)
     $Version = $InstallerFile | Read-FileVersionFromExe
