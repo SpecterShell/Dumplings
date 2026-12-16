@@ -19,6 +19,18 @@ if ($TaskUpdate.NeedsMetadata) {
     # ReleaseTime
     $TaskUpdate.CandidateState.ReleaseTime = $Object1.published_at.ToUniversalTime()
 
+    if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
+      $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+      $DesktopHeading = $ReleaseNotesObject.SelectSingleNode("./*[(self::h1 or self::h2 or self::h3 or self::h4) and contains(., 'Desktop app (macOS)')]")
+      $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node -and $Node -ne $DesktopHeading; $Node = $Node.NextSibling) { $Node }
+      # ReleaseNotes (en-US)
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotes'
+        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+      }
+    }
+
     # ReleaseNotesUrl (en-US)
     $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
@@ -28,7 +40,5 @@ if ($TaskUpdate.NeedsMetadata) {
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
-
-  $null = Register-DumplingsTaskIce -Context $Context -GitHubRelease $Object1 -CurrentState $TaskUpdate.CandidateState
 }
 Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate
