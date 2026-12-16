@@ -1,0 +1,44 @@
+Version: 0.9.3
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/Ciao1019/ArcMD/releases/download/v0.9.3/arcmd-setup-0.9.3-amd64.exe
+Locale:
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    本次版本新增独立双模命令行 arcmd-cli、行内数学计算器预览胶囊、==highlight== 高亮语法、表格单元格垂直对齐与多格复制粘贴，以及侧边栏与源码分屏预览状态记忆；同时大幅优化了多文档切换的内存回收、空闲动画功耗与资料库空间过渡稳定性。
+    新增功能
+    - 独立双模命令行 arcmd-cli（#358）：
+      - 新增零窗口依赖的纯命令行二进制 arcmd-cli：桌面端在线时自动走本机 IPC 实时同步已打开编辑器并保留撤销栈，桌面端未启动或无图形环境时直接离线读写空间磁盘。
+      - 新增 schema 命令自省、ctl 控制总线直调与全局 --dry-run 变更预演，方便脚本与本地编码 Agent 安全编排；cliinstall 优先探测并注册伴随 Console CLI 二进制。
+    - 行内数学计算器预览胶囊（#332）：在正文中输入算术表达式（如 3.14*2.5+(144)^0.5 或 128*3=，支持隐式乘法、百分数、阶乘、千分位、全角符号及 sqrt/round/min/max/pow 等常见函数）时，光标下方自动浮现毛玻璃结果胶囊；支持 Enter/Tab 填入、Shift+Tab 替换为纯结果与一键复制，在表格单元格与自动配对符号内自动让位 Tab 键。
+    - ==highlight== 高亮语法与菜单快捷键（#355）：支持输入 ==文字== 实时编译为文字高亮，完整支持 Markdown 导入导出、源码模式语法着色与自动配对，并在菜单栏与快捷键设置中新增高亮切换快捷键（⇧⌘H / Ctrl+Shift+H）。
+    - 表格垂直对齐、矩形批量样式与多格复制粘贴：
+      - 支持单元格顶部 / 垂直居中 / 底部对齐，合并单元格光标处悬浮一键「取消合并」与垂直对齐/底色快捷栏，跨表头合并行导出 HTML 保持单一 <tbody> 防止浏览器截断。
+      - 支持矩形多单元格选区与整行/整列的批量对齐、行内格式快捷键切换与清除样式；跨多格复制粘贴完整保留网格结构、样式与底色，并自动按需扩展目标表格。
+    - 侧边栏收起与源码分屏预览跨启动记忆（#356 · #361）：自动记住左侧边栏折叠状态，以及源码模式分栏实时预览开关与左右对调状态，下次启动原样恢复。
+    修复与体验优化
+    - 文档导航内存回收与空闲动画功耗优化（#353）：切换文档后及时释放已关闭编辑器实例，常驻文档在视图卸载后同步挂起排版与位图缓存（保留滚动位置、光标与撤销栈）并限制单文档位图内存预算；光标与桌宠静止 15 秒后进入零重绘稳态休眠，灯箱支持异步连按跳图与平滑过渡。
+    - 资料库空间卡片切空间防塌缩抖动（#366 · #367）：修复在资料库「空间」页滑动切换深浅色空间时，空间卡片每帧重挂载导致高度塌缩闪烁的问题。
+    - 批注筛选、公式 \mathrm、废纸篓恢复与书签复制修复（#357 · #359 · #360 · #363）：修复批注面板切换到「已解决」标签时列表与空态未刷新的问题；修复 LaTeX 公式 \mathrm{...} 内上下标与运算符渲染错误；从应用「最近删除」恢复文档时同步清理系统废纸篓同名副本；复制文档到其他位置时完整保留书签锚点。
+    Tip
+
+    感谢 @tajiaoyezi、@loveRyujin、@Lightcode-devi、@gnehzh、@vs-vss 和 @JIeJ-bao 贡献本版本的功能、修复与问题反馈。
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/Ciao1019/ArcMD/releases/tag/v0.9.3
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-16T01:05:31.1304316+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-16T01:05:31.1304316+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
