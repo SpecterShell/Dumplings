@@ -31,7 +31,7 @@ if ($TaskUpdate.NeedsMetadata) {
   $TaskUpdate.CandidateState.Locale += [ordered]@{
     Locale = 'en-US'
     Key    = 'ReleaseNotesUrl'
-    Value  = 'https://antigravity.google/docs/changelog/'
+    Value  = 'https://antigravity.google/docs/changelog/?tab=cli'
   }
 }
 Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

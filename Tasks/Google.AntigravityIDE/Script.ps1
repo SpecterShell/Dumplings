@@ -36,11 +36,18 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 
+  # ReleaseNotesUrl (en-US)
+  $TaskUpdate.CandidateState.Locale += [ordered]@{
+    Locale = 'en-US'
+    Key    = 'ReleaseNotesUrl'
+    Value  = 'https://antigravity.google/docs/changelog/?tab=ide'
+  }
+
   try {
     $ReleaseNotesHtml = Use-PlaywrightPage -Stealth -Headless {
       param($Page)
 
-      $null = Open-PlaywrightPage -Page $Page -Uri 'https://antigravity.google/changelog'
+      $null = Open-PlaywrightPage -Page $Page -Uri 'https://antigravity.google/docs/changelog/?tab=ide'
       Read-PlaywrightLocator -Page $Page -Selector "xpath=//div[contains(@class, 'rn-version-col') and contains(., '$($TaskUpdate.CandidateState.Version)')]/following-sibling::div[contains(@class, 'rn-card')]" -Optional -TimeoutMilliseconds 10000
     }
     $ReleaseNotesObject = if ($ReleaseNotesHtml) { $ReleaseNotesHtml | ConvertFrom-Html }
