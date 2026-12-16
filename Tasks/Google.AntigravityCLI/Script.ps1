@@ -26,4 +26,12 @@ $Context.CurrentState.Installer += [ordered]@{
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+if ($TaskUpdate.NeedsMetadata) {
+  # ReleaseNotesUrl (en-US)
+  $TaskUpdate.CandidateState.Locale += [ordered]@{
+    Locale = 'en-US'
+    Key    = 'ReleaseNotesUrl'
+    Value  = 'https://antigravity.google/docs/changelog/'
+  }
+}
 Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate
