@@ -20,7 +20,7 @@ if ($Update.NeedsMetadata) {
 
     if ($Release.body) {
       # ReleaseNotes (zh-CN, en-US)
-      $Sections = $Release.body -split '(?m)^(?=### New Features\s*$)', 2
+      $Sections = $Release.body -split '(?m)^(?=### [^\p{IsCJKUnifiedIdeographs}])', 2
       foreach ($Index in 0..($Sections.Count - 1)) {
         $Update.CandidateState.Locale += [ordered]@{
           Locale = if ($Sections[$Index] -match '[\p{IsCJKUnifiedIdeographs}]') { 'zh-CN' } else { 'en-US' }
