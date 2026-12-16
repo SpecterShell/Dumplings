@@ -14,7 +14,7 @@ $Context.CurrentState.Version = [regex]::Match($Context.CurrentState.Installer[0
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
-    $ChangeLog = Invoke-RestMethod -Uri 'https://invent.kde.org/education/labplot/-/raw/master/ChangeLog'
+    $ChangeLog = Invoke-RestMethod -Uri 'https://raw.githubusercontent.com/KDE/labplot/master/ChangeLog'
     $ReleaseNotesMatch = [regex]::Match($ChangeLog, "(?ms)^-----" + [regex]::Escape($TaskUpdate.CandidateState.Version) + "\s*\(([^)]+)\)\s*-----\r?\n(.*?)(?=^-----|\z)")
 
     if ($ReleaseNotesMatch.Success) {
