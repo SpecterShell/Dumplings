@@ -1,0 +1,235 @@
+Version: 5.1.135
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.135/omo-windows-x64-baseline.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    A device that cannot serve a call answers device_unavailable. The thread tools, omo thread, omo remote, omo daemon adopt, the remote module and the omo SDK now name this refusal device_unavailable, the code FAP uses, instead of host_unavailable; its reasons, details and exit code 3 are unchanged. There is no alias: a caller that branched on host_unavailable reads device_unavailable. The task engine's own start-failure kind of the old spelling (the local task host, shown in task_output notices and kept in task records) is a different value and keeps its name. (#16510)
+    Changed
+    - Bundled Senpi 2026.12.16-5:
+      - A turn stopped at its deadline settles and shows the stopped state, and a compaction invalidated by the stop runs again (senpi#8811, re-landing senpi#8808; refs senpi#8804).
+      - RPC session writes are cheaper to persist (senpi#8801), and tool cards are rebuilt less often while a turn streams (senpi#8802).
+      - A child session's identity is checked before the parent routes to it (senpi#8448), and the routes of an ended predecessor are forgotten (senpi#8551).
+      - The model catalog is refreshed (senpi#8798).
+        (#16995)
+    - A computer-use cell now stops at the first action whose effect did not hold and reports where it stopped. (#16971)
+    - Bundled Senpi 2026.12.16-3:
+      - Provider wait timing is reported correctly while a request waits on the provider (senpi#8788).
+      - Shared sessions redact secrets (senpi#7552).
+      - A settings file that fails to load now fails closed instead of starting with defaults (senpi#7555).
+      - File tools refuse protected items, and shell and terminal output redacts values that must stay hidden (senpi#7528).
+        (#16958)
+    Fixed
+    - Release binaries for Linux x64 build again: the per-binary size budget is 275 MiB, after 5.1.134's linux-x64 binary came in 0.07% over the old 260 MiB budget. (#16994)
+    - Releases no longer leave oh-my-openagent unpublished when npm is slow to propagate the oh-my-opencode payload. The wrapper publish now downloads the exact payload tarball the registry confirmed, checks it against its published integrity hash, and retries for up to 10 minutes instead of failing silently in npm pack. (#16740)
+    - With task.allowedProviders set, a delegated task now starts limited to the listed providers' models, so its model picks and completion() tiers stay on the list. A list that matches no available model refuses the task instead of leaving it unlimited. (#16715)
+    - The device service's local-api client no longer keeps work its owner never finishes for the life of the connection: a timed-out request is forgotten at once, and an abandoned read or listing is released when its caller aborts. (#16705, refs #16582)
+    - Closing the terminal window or stopping omo sync enable / omo sync recover with a signal during the recovery-phrase step no longer leaves the shell in raw mode with echo off on the alternate screen, and finishing the step no longer leaves a terminal descriptor open. (#13719)
+    Internal
+    - Computer Use window listings now show whether a window is on another desktop and whether another session has reserved it. (#16970)
+    Added
+    - The new computer-use engine reports approved cursor targets before the final safety check. Session hosts can read drawn frames separately with presence.cursorTrace, so a proposed move never counts as a frame on screen. (#16968)
+    - 051cf00cf7 Merge pull request #16994 from code-yeongyu/fix/release-binary-budget-275
+    - 85a3200814 Merge pull request #16989 from code-yeongyu/fix/test-home-audit-oh-my-openagent
+    - c21b57d8b2 docs(changes): note the 275 MiB release binary budget (#16994)
+    - 835890ac01 fix(release): raise the per-binary size budget to 275 MiB
+    - ca37c6e0b9 Merge pull request #16705 from code-yeongyu/chore/revendor-relay-client-1645
+    - 07b2154ae6 Merge pull request #16993 from code-yeongyu/auto-revert/a118e531ea03eeaef94239800f21e3f07e1061fc
+    - 2219feda5c Revert "Merge pull request #16981 from code-yeongyu/cu-v4-c6"
+    - b9ef4a07ff Merge pull request #16715 from code-yeongyu/fix/child-scoped-models-from-allowed-providers
+    - fe96a53c8b Merge dev into chore/revendor-relay-client-1645 (#16705)
+    - 9f4c244222 Merge pull request #13719 from code-yeongyu/fix/a3-phrase-tty-signal-restore
+    - a118e531ea Merge pull request #16981 from code-yeongyu/cu-v4-c6
+    - 259e37f5d1 chore(omo-native): regenerate omo-sdk bundle after the dev merge (#16705)
+    - 73f3b9fb33 fix(test): isolate XDG paths before package-local OpenCode cleanup (#16987)
+    - 6094b1544b Merge dev into lane-16705 (#16705)
+    - 66a0599a75 Merge dev into lane-16715 (#16715)
+    - 79107060bf chore(bundles): regenerate generated bundles after dev merge (#13719)
+    - 15d8bee066 fix(computer): keep backend citations on their lines after adding reduced_motion (v4 C6)
+    - e7584fa650 Merge pull request #16977 from code-yeongyu/fix/16975-eval-smoke-wait-notice
+    - d7beb71d10 Merge origin/dev into fix/16975-eval-smoke-wait-notice
+    - 859331ef6a Merge pull request #16982 from code-yeongyu/fix/16980-extension-modules-cache-leak
+    - 09a6f0f00c Merge pull request #13311 from surlymochan/fix/12957-tripwire-stage-timeout-2
+    - 4d037c7b81 Merge origin/dev into PR #13719 (take dev generated bundles)
+    - ba131e6ea4 chore(changes): name the C6 fragment after #16981
+    - 3314387e08 feat(computer): send input after the cursor lands on visible targets (v4 C6)
+    - d69eedcf8c Merge pull request #16970 from code-yeongyu/feat/computer-v4-c1-placement-inuse
+    - 8fd618f938 fix(release): wait for the large cell notice before ending the eval smoke engine
+    - 6962bf625f Merge pull request #16968 from code-yeongyu/feat/cu-v4-c4-presence
+    - fbb9cb0d98 Merge pull request #16740 from code-yeongyu/fix/16224-wrapper-stage-tarball-race
+    - 3c8c399e8b Merge pull request #16971 from code-yeongyu/cu-v4-c7
+    - 648a226829 test(computer): compile the cursor fixture before running timed scenarios
+    - f1b8f969ad build(computer): pin arc-swap to the locked version for native contracts
+    - dab6537739 docs(changes): note C7 cell stop
+    - 7fd284e0a6 feat(computer-sdk): C7 stop the cell at the first step whose effect did not hold
+    - 4298373020 chore(changes): name the C1 entry after its PR
+    - bd2b1eb703 feat(computer): window placement and inUse in the window listing (C1)
+    - ec688a2530 test(computer): run the five cursor scenarios through the presence QA entry
+    - c5fc19298a docs(computer): describe the cursor feeds in the release notes
+    - e005f50213 feat(computer): offer approved intent before last pass and trace drawn frames
+    - 43e7955e26 refactor(computer): share protected runtime lock opening with the palette
+    - f1880b3a2f build(computer): add arc-swap for latest-value cursor snapshots
+    - 3792da9bef test(computer): pin the five D7 cursor scenarios before implementation
+    - f362396e24 Merge pull request #16967 from code-yeongyu/release/v5.1.132-source-state
+    - 757fe7b2e3 fix(knip): keep script ignoreFiles sorted after dev merge
+    - ee5f5ff772 Land release v5.1.132 on dev
+    - 3256c418b9 Merge pull request #16965 from code-yeongyu/fix/auto-beta-guard-inflight-release
+    - 58472fb422 Merge pull request #16510 from code-yeongyu/fap-device-unavailable
+    - 1c27c21906 Merge pull request #16954 from code-yeongyu/feat/generated-artifacts-check
+    - 834281f41d Merge remote-tracking branch 'origin/dev' into fix/16224-wrapper-stage-tarball-race
+    - 36d7bd5ef9 Merge dev into fap-device-unavailable (#16510)
+    - 8d96c7bafd fix(release): do not auto-dispatch a beta from dev while a pinned stable release is in flight
+    - 643eacd8fb fix(knip): keep the regenerate-generated entry in sorted order
+    - f4aeb37599 fix(ci): pass the PR head ref through env, list the new jobs where the CI contracts require them
+    - 1271aabe80 feat(ci): check the #9903 release-train set on dev pushes only until #13192
+    - 209268070b feat(ci): regenerate every generated artifact and fail on any diff (generated-artifacts job)
+    - a6afc43137 Merge dev into fap-device-unavailable (#16510)
+    - 38c4774a7f Merge origin/dev into fix/16224-wrapper-stage-tarball-race
+    - 5d1ae59408 test(omo-native): read the pty's final mode from the master side
+    - 4d70d5ba79 Merge dev into fap-device-unavailable (#16510)
+    - 9211be9498 test(omo-native): show the pty driver's stderr when it exits non-zero
+    - 216b689235 Merge dev (503838863f) into #13719 and regenerate the generated outputs
+    - e2b72eb9e8 fix(omo-native): list the terminal-restore module in the custody kept set; drop the signal tests' timeout overrides
+    - bf188b8eff Merge dev into chore/revendor-relay-client-1645 (#16705)
+    - 72cf8774a8 Merge dev into fix/child-scoped-models-from-allowed-providers (#16715)
+    - eefa087c32 Merge dev (756013ba1b) into #13719 and regenerate the generated outputs
+    - 857782ae9c Merge dev into fap-device-unavailable (#16510)
+    - 13d5be1d73 Merge dev into #13719 and regenerate the bundles that carry the phrase terminal
+    - b12a5b2ba2 Merge dev into #13719 to run the required dev checks
+    - a7027abac8 build(remote): regenerate device refusal bundles for 5.1.118 (#16510)
+    - 3afd71a083 build(remote): sync device refusals with expired wake recovery (#16510)
+    - 08db9464fa build(remote): regenerate device refusal and Bunshin bundles for 5.1.112 (#16510)
+    - 54d5b23761 build: merge dev with the Codex dispatcher fix (#16510)
+    - 41f016bfb7 Merge dev into fap-device-unavailable (#16510)
+    - 7e114c55dd Merge dev into chore/revendor-relay-client-1645
+    - 2e994f6025 Merge dev into fix/child-scoped-models-from-allowed-providers
+    - 25ce12e772 fix(publish): format the tarball fetch files and keep probeTarball module-private (#16224)
+    - 8dbb9ee945 fix(knip): list fetch-registry-tarball.mjs as an entry and its declarations as ignored (#16224)
+    - 96767738ec chore(changes): fragment for #16740
+    - 28608495dd fix(publish): stage the wrapper from the verified payload tarball, not npm pack (#16224)
+    - acb61f8a46 Merge dev into chore/revendor-relay-client-1645; regenerate bundles
+    - 81c0adb38e Merge remote-tracking branch 'origin/dev' into HEAD
+    - e00e71d96a fix(task): keep the child-scope refusal classes module-private (knip)
+    - f8145435fe docs(changes): note the task.allowedProviders child scope (#16712)
+    - 14b5584e31 fix(task): scope delegated children to task.allowedProviders models, failing closed on an empty scope (#16712)
+    - 96e6b2d849 build: list host-refusal.ts in the committed SDK shared-chunk module set (#16510)
+    - 2fa65a3f55 build: regenerate shipped bundles and bundle-inputs for the receipt code replay fix (#16510)
+    - 4f8c1c689f fix(thread): replay pre-upgrade receipts with device_unavailable (#16510)
+    - 0a8382e4ac build: regenerate shipped bundles and bundle-inputs for the handshake refusal fix (#16510)
+    - 1fa78b3b4b fix(thread): translate the host's wire host_unavailable refusal to device_unavailable (#16510)
+    - 7cd8c6ef03 build: regenerate shipped bundles and bundle-inputs on current dev (#16509)
+    - 14e50ede87 Merge dev into chore/revendor-relay-client-1645; regenerate bundles
+    - d803a17ff2 Merge remote-tracking branch 'origin/dev' into fap-device-unavailable
+    - bd2fc37614 docs(changes): fragment for #16705
+    - ac2efb533d chore(device-service-core): re-vendor local-api client at omo-relay-daemon 23f50ae4 (relay-daemon#1645, fixes #1643)
+    - 50a3a42e56 Merge remote-tracking branch 'origin/dev' into HEAD
+    - 4e38403a56 Merge remote-tracking branch 'origin/dev' into HEAD
+    - 5726519349 Merge remote-tracking branch 'origin/dev' into HEAD
+    - 9efb4b73df Merge remote-tracking branch 'origin/dev' into HEAD
+    - d49dfc737e Merge remote-tracking branch 'origin/dev' into HEAD
+    - 2f32d8291a build: regenerate shipped bundles and bundle-inputs on current dev (#16509)
+    - 9f20d0af72 Merge remote-tracking branch 'origin/dev' into land-fap-device-unavailable
+    - f5d149b36c build: regenerate shipped bundles and bundle-inputs on current dev (#16509)
+    - b268fcc9f4 Merge remote-tracking branch 'origin/dev' into land-fap-device-unavailable
+    - a675327248 build: regenerate shipped bundles and bundle-inputs on current dev (#16509)
+    - 6411b9ec16 Merge remote-tracking branch 'origin/dev' into land-fap-device-unavailable
+    - f038efdb3f build: regenerate shipped bundles and bundle-inputs on current dev (#16509)
+    - d531fbe1d3 refactor(thread): rename the device-facing host_unavailable code to device_unavailable (#16509)
+    - b101392a9b changes: #13719 fragment
+    - 22c189b168 fix(omo-native): a signal mid phrase ceremony restores the terminal; release closes the tty write descriptor (#13718)
+    Thank you to 1 community contributor:
+    - @doribot-ai:
+      - Merge dev into #13719 to run the required dev checks
+      - Merge origin/dev into fix/16932-pin-pr-guards
+      - Merge dev into #13719 and regenerate the bundles that carry the phrase terminal
+      - Merge dev into fix/laneb-15674-resume-refusal (#16542)
+      - Merge dev into fap-device-unavailable (#16510)
+      - Merge dev (756013ba1b) into #13719 and regenerate the generated outputs
+      - Merge dev into fix/child-scoped-models-from-allowed-providers (#16715)
+      - Merge dev into chore/revendor-relay-client-1645 (#16705)
+      - fix(omo-native): list the terminal-restore module in the custody kept set; drop the signal tests' timeout overrides
+      - Merge dev (503838863f) into #13719 and regenerate the generated outputs
+      - test(omo-native): show the pty driver's stderr when it exits non-zero
+      - Merge dev into fap-device-unavailable (#16510)
+      - test(omo-native): read the pty's final mode from the master side
+      - Merge origin/dev into fix/16224-wrapper-stage-tarball-race
+      - Merge dev into fap-device-unavailable (#16510)
+      - feat(ci): regenerate every generated artifact and fail on any diff (generated-artifacts job)
+      - feat(ci): check the #9903 release-train set on dev pushes only until #13192
+      - fix(ci): pass the PR head ref through env, list the new jobs where the CI contracts require them
+      - fix(knip): keep the regenerate-generated entry in sorted order
+      - fix(release): do not auto-dispatch a beta from dev while a pinned stable release is in flight
+      - Merge dev into fap-device-unavailable (#16510)
+      - Merge remote-tracking branch 'origin/dev' into fix/16224-wrapper-stage-tarball-race
+      - fix(knip): keep script ignoreFiles sorted after dev merge
+      - test(computer): pin the five D7 cursor scenarios before implementation
+      - build(computer): add arc-swap for latest-value cursor snapshots
+      - refactor(computer): share protected runtime lock opening with the palette
+      - feat(computer): offer approved intent before last pass and trace drawn frames
+      - docs(computer): describe the cursor feeds in the release notes
+      - test(computer): run the five cursor scenarios through the presence QA entry
+      - feat(computer): window placement and inUse in the window listing (C1)
+      - chore(changes): name the C1 entry after its PR
+      - feat(computer-sdk): C7 stop the cell at the first step whose effect did not hold
+      - docs(changes): note C7 cell stop
+      - build(computer): pin arc-swap to the locked version for native contracts
+      - test(computer): compile the cursor fixture before running timed scenarios
+      - Merge pull request #16971 from code-yeongyu/cu-v4-c7
+      - Merge pull request #16740 from code-yeongyu/fix/16224-wrapper-stage-tarball-race
+      - Merge pull request #16968 from code-yeongyu/feat/cu-v4-c4-presence
+      - fix(release): wait for the large cell notice before ending the eval smoke engine
+      - feat(computer): send input after the cursor lands on visible targets (v4 C6)
+      - chore(changes): name the C6 fragment after #16981
+      - Merge origin/dev into PR #13719 (take dev generated bundles)
+      - Merge dev into feat/o10-omo-hand-headless-modes
+      - Merge origin/dev into fix/16975-eval-smoke-wait-notice
+      - fix(computer): keep backend citations on their lines after adding reduced_motion (v4 C6)
+      - chore(bundles): regenerate generated bundles after dev merge (#13719)
+      - Merge dev into lane-16715 (#16715)
+      - Merge dev into lane-16705 (#16705)
+      - fix(memory-core): release only the matching failed launch under the scheduler lock
+      - docs(changes): record reflection launch recovery in #16988
+      - fix(test): isolate XDG paths before package-local OpenCode cleanup (#16987)
+      - Merge dev into #16542 and preserve resume refusal semantics
+      - chore(omo-native): regenerate omo-sdk bundle after the dev merge (#16705)
+      - Merge pull request #16981 from code-yeongyu/cu-v4-c6
+      - fix(thread): answer an unserved host's resume refusal as device_unavailable without naming the retired code
+      - style(thread): format resume-host-refusal.ts
+      - Merge dev into chore/revendor-relay-client-1645 (#16705)
+      - Merge origin/dev into fix/16932-pin-pr-guards
+      - Merge origin/dev and rebuild reflection extensions for #16988
+      - fix(ci): check the root bun.lock resolution in the pin guard and fix its CI reds
+      - Merge dev into #16542 again; regenerate the bundles
+      - Merge origin/dev and regenerate the device account extension for #16988
+      - fix(release): raise the per-binary size budget to 275 MiB
+      - docs(changes): note the 275 MiB release binary budget (#16994)
+      - Merge dev into #16542 (b9ef4a07); regenerate the bundles
+      - Merge dev into #16542 (generated bundles: dev's copy; remote SDK and service auth regenerated)
+      - fix(ci): satisfy the publish-graph, InstaBox timeout and knip contracts for the pin guard
+      - Merge dev into #16542; rebuild the plugin bundles, SDK and bundle inputs
+      - test(thread): a free plan reading a session file here answers the paid-plan refusal (#16579)
+      - fix(thread): a session file here answers on a plan with no relay (#16579)
+      - docs(changes): fragment for #17005
+      - test(ci): count only credentials Git sends as workflow push credentials
+      - Merge pull request #17005 from code-yeongyu/fix/16579-thread-paid-plan
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.135
+ReleaseTime: 2026-12-16T16:18:26.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-16T17:17:06.0955432+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-16T17:17:06.0955432+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
