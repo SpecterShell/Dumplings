@@ -1,6 +1,6 @@
 param($Context)
 
-$Object1 = Invoke-GitHubApi -Uri 'https://api.github.com/repos/lollipopkit/flutter_server_box/releases/latest'
+$Object1 = Invoke-GitHubApi -Uri 'https://api.github.com/repos/lollipopkit/ServerBox/releases/latest'
 
 # Version
 $Context.CurrentState.Version = $Object1.tag_name -replace '^v'
