@@ -1,0 +1,64 @@
+StateFormat: 2
+State:
+  Version: 2.1.4
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/nyakang/nyaterm/releases/download/v2.1.4/NyaTerm_2.1.4_windows_x64-setup.exe
+  - Architecture: arm64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/nyakang/nyaterm/releases/download/v2.1.4/NyaTerm_2.1.4_windows_arm64-setup.exe
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/nyakang/nyaterm/releases/download/v2.1.4/NyaTerm_2.1.4_windows_x64.msi
+  - Architecture: arm64
+    InstallerType: wix
+    InstallerUrl: https://github.com/nyakang/nyaterm/releases/download/v2.1.4/NyaTerm_2.1.4_windows_arm64.msi
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/nyakang/nyaterm/releases/tag/v2.1.4
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      NyaTerm v2.1.4
+      本次版本重点完善资源监控体验，新增概览与趋势视图，同时修复 Dropbear SSH 连接、macOS 终端键盘输入及加密备份密码交互问题。
+      ✨ 新增功能
+      - 资源监控： 新增概览与趋势视图切换，支持查看 CPU、内存、磁盘使用率及网络速率历史曲线，并可选择磁盘挂载点与网卡。
+      - 资源监控： 历史曲线时间窗口随采样间隔自动调整，最短为 60 秒。
+      🐛 问题修复
+      - SSH： 修复 Dropbear 设备在资源监控采集时可能断开 SSH 连接的问题，改用标准输入传递采集脚本。
+      - macOS 终端： 修复 Caps Lock 大写锁定状态处理，完善终端输入及 Kitty 键盘协议状态报告。
+      - macOS 终端： 修复 Option 作为 Meta 的设置未被正确遵循的问题，区分 Meta 快捷键与原生 Option 字符组合输入。
+      - 备份恢复： 修复加密备份导入或导出时空密码经回车或点击确认提交后错误提示不稳定的问题；保留对话框、输入焦点和已选导入文件，重新输入时清除错误。
+      - 资源监控： 区分无效内存、磁盘采样与真实零使用率，缺失采样时在曲线上保留断点。
+      🎨 界面与交互优化
+      - 连接编辑器： 导航按钮悬停时显示手型光标。
+      - 资源监控： 优化资源卡片与趋势图坐标对齐，在工作区布局中记住所选视图模式。
+      📚 文档与国际化
+      - 更新七种语言的资源监控界面及加密备份密码提示文案。
+      👥 贡献者
+      - @cpf23333: 修复加密备份空密码的行内错误提示（PR #1550）。
+  ReleaseTime: 2026-12-16T06:20:21.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: nyakang.NyaTerm
+    PackageVersion: 2.1.4
+    SourceVersion: 2.1.4
+    PackageLocale: zh-CN
+    Repository:
+      UpstreamOwner: microsoft
+      UpstreamName: winget-pkgs
+      UpstreamBranch: master
+      OriginOwner: spectershell
+      OriginName: winget-pkgs
+      OriginBranch: master
+      RootPath: manifests
+  Lookup:
+    Repository: nyakang/nyaterm
+    Tag: v2.1.4
+    ReleaseId: "484135762"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []

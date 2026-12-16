@@ -1,0 +1,159 @@
+Version: 1.11.0
+Installer:
+- Architecture: x64
+  InstallerUrl: https://github.com/voidzero-dev/vite-plus/releases/download/v1.11.0/vp-x86_64-pc-windows-msvc.zip
+- Architecture: arm64
+  InstallerUrl: https://github.com/voidzero-dev/vite-plus/releases/download/v1.11.0/vp-aarch64-pc-windows-msvc.zip
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Vite+ 1.11.0 adds vp run --no-bail, which keeps independent tasks running after a task fails, and vp run --if-present, which skips a task that no selected package has. vp create --transition re-applies a Bingo generator to an existing package, vp dev suggests the framework's own dev command, and vp env default installs the versions that it saves.
+    Features
+    - vp run --no-bail keeps running tasks after a task fails, instead of stopping the running tasks and starting no new ones. Tasks that succeed are cached, tasks that depend on a failed task do not run, and the run still exits with a non-zero status when the other tasks finish. The option also applies to vp run commands in the scripts of the tasks that it runs. VP_RUN_BAIL=false, or bail: false in the run block of the workspace root's vite.config.*, turns it on without the flag, and --bail turns it off again (vite-task#898), by @jasonkuhrt.
+    - vp run --if-present <task> exits with code 0 and runs nothing when no selected package has the task, instead of failing with Task "<task>" not found, like pnpm run --if-present. It works with -r, --filter, and package#task. A task that exists and fails still fails (vite-task#1076), by @kshanxs.
+    - vp create <template> --transition re-applies a Bingo generator to an existing package in Bingo's transition mode. The template can be a path, a create.templates entry, a workspace package, or an installed generator package, and the target is --directory or the package that contains the current directory. After the run, vp create lists the changed files and lets you keep them, show the diff, or restore the previous files. A failed or interrupted run restores the previous files. The create guide shows how to update an older generator (#3704), by @fengmk2:
+      vp create base --transition --directory packages/web
+    - With no arguments, vp dev prints a hint before Vite starts when the package has its own dev command: vpr dev for a dev script or task, or a framework command such as vp exec astro dev, vp exec nuxt dev, or vp exec vitepress dev docs. In a workspace, the hint names the selected package's command (#3104), by @fengmk2.
+    - vp env default installs the selected Node.js and package manager before it saves them, so vp env list shows them right away. A failed download exits with an error and keeps the previous defaults. Pass --no-install to save without installing (#3788), by @jong-kyung.
+    - Enter . at the package name prompt of vp create to create the project in the current directory, for built-in and bundled @org templates outside a monorepo. The package name comes from the directory name when npm accepts it, and otherwise Vite+ generates one (#3791), by @kshanxs.
+    - vp run --json gives each task's source: "config" for a task in run.tasks of its package's vite.config.*, and "script" for a script in its package.json (vite-task#1144), by @wan9chi.
+    - loadUserConfig from vite-plus/config accepts skipStaticExtraction: true, which loads the config through Vite without the literal read first. vp run and vp check use it after the Rust static read could not read the config, so they no longer parse the file a second time (#3827), by @liangmiQwQ.
+    - Upgrade the bundled tools (#3777, #3821, #3844, #3880, #3884, #3900), by @voidzero-guard[bot] and @fengmk2:
+
+      | Tool     | Version                 | What changes for you                                                                                                                                      |
+      | -------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+      | Vite     | 8.4.2 → 8.4.4           | Supports Rolldown's chunkImportMap.include, and errors for import.meta.glob arguments, worker options, and /public imports point at their source position |
+      | Rolldown | 1.4.0 → 1.5.0           | Builds faster with less memory, and output.codeSplitting.inlineChunks is no longer experimental                                                           |
+      | tsdown   | 0.23.9 → 0.23.10        | Uses Rolldown 1.5                                                                                                                                         |
+      | oxc-node | 1.0.3 → 1.0.4           | Uses Oxc 0.162                                                                                                                                            |
+      | Oxlint   | 1.97.0 → 1.98.0         | A bare --no-ignore turns off every ignore source, and --no-ignore=\<KIND> turns off one                                                                   |
+      | Oxfmt    | 0.82.0 → 0.83.0         | Formats .astro files itself, without prettier-plugin-astro                                                                                                |
+      | tsrs     | 7.1.0-rc.1 → 7.1.0-rc.5 | Uses less memory and checks faster, and six typed lint rules report fewer false positives                                                                 |
+
+      - If your CI runs vp check, run vp check --fix --continue-on-error after you upgrade: the new Oxlint, tsrs, and Oxfmt versions can report or reformat code that passed before.
+      - Oxfmt 0.83 always formats .astro files, so vp fmt and vp check now cover them. The Oxfmt astro: false option no longer skips them. List them in fmt.ignorePatterns instead (oxc#31008).
+      - A bare vp lint --no-ignore now also turns off .gitignore and the ignorePatterns of the lint config. Pass --no-ignore=<KIND> to turn off only one source (oxc#25357).
+      - Oxlint now applies no-unused-private-class-members to TypeScript private members too, so it can report members that passed before (oxc#29845).
+      - Rolldown 1.5 deprecates output.codeSplitting.experimentalInlineCommonChunks. Rename it to output.codeSplitting.inlineChunks (rolldown#12104).
+      - Rolldown 1.5 adds a required phase property to the options of the load hook. If your code calls a plugin's load hook directly, pass phase: 'evaluation', or the type check reports an error (rolldown#12176).
+    Fixes & Enhancements
+    - On Linux, vp run tracks every program that a cached task runs in the same way, whether it is dynamically or statically linked, against glibc or musl. Before, programs linked to glibc were tracked through LD_PRELOAD, which saw only the calls that they made through glibc. File accesses that Bun makes with direct system calls are now recorded, and statically linked programs, such as esbuild and tsgo, run much faster when tracked (vite-task#1028, vite-task#1029, vite-task#1104, vite-task#1113, vite-task#1132), by @wan9chi.
+    - A task that vp run starts in another directory, as with vp run -r, vp run pkg#task, a task's cwd, or a cd in its command, sees PWD set to that directory, so tools that compare PWD with the working directory, such as workerd, no longer warn (vite-task#1063, vite-task#1146), by @konaito.
+    - Searching in the vp run task picker on a narrow terminal no longer leaves old prompts on screen (vite-task#1066), by @CoderSerio.
+    - Scripts that vp run runs, and vp preview, pass -- and the arguments after it to Vite, as direct vp dev and vp build already do. Before, a vp build -- --app web script built the root instead of web/, and vp dev -- --app web failed with Unknown option `--app` (#3811), by @hyfdev.
+    - vp test --coverage run runs vitest run --coverage. Before, it ran vitest run --coverage run, and Vitest read the second run as a file filter. vp migrate writes this command from the common script vitest --coverage run (#3800), by @hyfdev.
+    - In a monorepo, vp staged in a package without its own staged rules uses the nearest vite.config.* that defines staged, up to the workspace root, and runs lint-staged from that directory, as the commit hook does (#3787), by @CoderSerio.
+    - When git is not installed, as in alpine or node:*-slim images, vp config prints a note and skips the hooks step. Before, a prepare: vp config script failed the install, and vp create then exited with code 1 (#3786), by @fengmk2.
+    - On Windows, setup saves the PATH entries in the user environment before it configures optional shells, so a failing Nushell query or a missing Windows PowerShell no longer leaves vp off PATH. A failed registry write stops setup so that you can retry it, and vp env doctor shows the expected fallback directory (#3012), by @fengmk2.
+    - The install.sh and install.ps1 installers and the vp create @org download replace the user name and password in registry URLs with *** in their errors (#3776), by @jong-kyung.
+    - vp install -g, vp uninstall -g, and vp update -g keep global package paths inside the global packages directory. A package name such as ../x or an absolute path is rejected, also when it comes from a stored package record (#3816), by @jong-kyung.
+    - vp upgrade and setup check that a version directory belongs to Vite+ before they reuse or remove it, and they refuse symlinked version directories (#3864), by @jong-kyung.
+    - vp update -g installs the exact version that it resolves. Before, npm resolved the spec again and could install an older release whose engines fit the current Node.js, and the update reported it as updated (#3877), by @voidzero-bot[bot] and @fengmk2.
+    - vp upgrade --rollback checks that the previous vp runs before it switches to it, and vp upgrade --check --rollback fails instead of rolling back (#3868, #3829), by @jong-kyung.
+    - With a pnpm range in devEngines.packageManager, such as ^12.0.0, Vite+ runs the pnpm version that pnpm-lock.yaml locks, so pnpm no longer downloads that version a second time (#3792), by @voidzero-bot[bot] and @fengmk2.
+    - In a project without a packageManager field, a package manager that the lockfile selects uses the version set with vp env default. Before, only npm lockfiles did, so with vp env default pnpm@10.18.0 the pnpm shim ran the latest pnpm (#3819), by @jong-kyung.
+    - vp env list marks the installed version that a floating default such as lts, latest, or pnpm@latest resolves to. It reads only local caches to do this (#3806), by @jong-kyung.
+    - vp env pin takes the default answer instead of waiting when stdin is not a terminal, such as in a coding agent's shell (#3837), by @hyfdev.
+    - The node shim picks up a change to .node-version, .nvmrc, engines.node, or devEngines.runtime made within the same second as the previous change. Before, it kept running the old Node.js version (#3838), by @hyfdev.
+    - vp env unpin removes devEngines when the package manager was its last field (#3842), by @liangmiQwQ.
+    - When vp env pin writes devEngines.runtime and a .node-version takes precedence, it prints an info line when .node-version satisfies the new pin, and a warning only when they conflict (#3849), by @liangmiQwQ.
+    - The cached Node.js version index honors max-age on 304 Not Modified responses, so max-age=0 makes the next lookup check the mirror again (#3854), by @jong-kyung.
+    - Commands that need the same package manager at the same time download it once, and the package manager dist-tag cache is replaced atomically (#3883, #3846), by @jong-kyung.
+    - Bash completion for vpr -C <dir> offers the tasks of <dir> (#3841), by @SaKaNa-Y.
+    - The Zed settings that vp create --editor zed and vp migrate --editor zed write run Oxlint fixes before Oxfmt formats a file, and for TypeScript, TSX, JSX, and Vue files too. They no longer set fmt.configPath, so Zed also finds a vite.config.mts or vite.config.js. Merging into existing settings keeps custom formatter sequences (#3836, #3822, #3823), by @hyunbinseo, @jong-kyung, and @fengmk2.
+    - In a pnpm monorepo, vp create with a third-party template, such as @tanstack/start, create-cloudflare, or create-hono, removes the app's standalone pnpm files, so the app uses the root workspace and its catalog. --approve-builds also offers the builds that the template declares, such as esbuild and workerd (#3851, #3862), by @hyfdev.
+    - vp create stops when you cancel a workspace dependency, generator description, file conflict, or build approval prompt. Before, it could continue to installation and print a success summary (#3856), by @liangmiQwQ.
+    - TanStack Router's generated src/routeTree.gen.ts no longer fails vp check after a build. vp create @tanstack/start and vp migrate add it to fmt.ignorePatterns, and in a monorepo to the root fmt and lint ignore patterns with the app's path (#3843, #3861), by @hyfdev, @voidzero-bot[bot], and @fengmk2.
+    - In a project that already uses Vite+, vp migrate --hooks moves a standalone .lintstagedrc.json into staged and creates the pre-commit hook. Before, it left the file, created no hook, and still reported "Git hooks configured". It keeps the file when vite.config.ts imports it (#3808, #3839), by @CoderSerio and @hyfdev.
+    - vp migrate keeps a standalone JSON config for pack, fmt, or lint that vite.config.ts imports, instead of deleting it as a redundant copy (#3778), by @jong-kyung.
+    - When vp migrate merges a JSONC config that ends with a line comment, it keeps the comment and the settings after it. If the merged config does not parse, the original file stays (#3828), by @jong-kyung.
+    - vp migrate reads the workspace package.json files once for its Oxlint plugin checks, instead of once for each Oxlint config, and looks only for .oxlintrc.json and .oxlintrc.jsonc when it searches for Oxlint configs (#3850, #3885), by @jong-kyung.
+    - Vite+ pins @oxc-project/types and @oxc-project/runtime to the versions of the bundled Rolldown release, so a project whose rolldown matches that release installs one copy of @oxc-project/types (#3794), by @fengmk2.
+    Refactor
+    - Share prompt cancellation handling and config file removal in the migrators, and rename the bundled agent instructions template to AGENTS.template.md. Projects still get the same AGENTS.md (#3855, #3888, #3795), by @liangmiQwQ.
+    - Reuse the shared Vite config lookup when vp lint and vp fmt initialize their config (#3882), by @jong-kyung.
+    Docs
+    - Document how to use vp in Cloudflare Workers Builds, which now includes the global vp CLI. Call vp in your build, deploy, and preview commands, and install dependencies with vp install --frozen-lockfile (#3691), by @fengmk2. Thanks to @TheAlexLichter for helping make this happen.
+    - Document that vp env list also shows the Node.js and pnpm versions that setup downloaded, and that vp env current --json shows whether the selected tools are installed (#3848), by @voidzero-bot[bot] and @fengmk2.
+    - Document the setup-vp CircleCI orb. In GitHub Actions, setup-vp can remove unused packages from the cached pnpm store. Set cache-prune: false to skip this (#3881), by @naokihaba.
+    - Fix two links to the "Using Node.js Directly" section of the vpx guide (#3886), by @CoderSerio.
+    Chore
+    - Build with stable Rust 1.100.1. The vite-task crates come from a prebuilt release tag (ddfa02ff → 1411dfa4), the tokio_unstable cfg is removed, and the Windows shim builds with the precompiled standard library. Each Windows shim is now about 110 KB instead of 14 KB and loads the Visual C++ runtime, which vp.exe already needs (#3887, #3894, #3896, #3892, #3901), by @wan9chi.
+    - Update npm, Rust, and GitHub Actions dependencies, and let Renovate update exact pins and Cargo.toml requirements (#3798, #3799, #3815, #3825, #3857, #3858, #3859, #3865, #3866, #3867), by @fengmk2 and @renovate[bot].
+    - Publish preview builds of upstream upgrade PRs, install git in the musl installer test, pass the dedupe check on metadata-only lockfile drift, and use upstream fixes in the vinext ecosystem test (#3820, #3785, #3814, #3873), by @fengmk2.
+    - Fix three tests that failed rarely: a parallel test's VP_HOME, a file lock release, and ETXTBSY on linked script fixtures (#3782, #3789, #3879), by @fengmk2.
+    - Share CLI snapshot fixtures, support case-specific files in them, and document when to share a fixture (#3801, #3802, #3803, #3804, #3805), by @liangmiQwQ.
+    - Document package manager selection in vp create and the installation paths in the RFCs, and recommend forkstack for stacked PRs from forks (#3852, #3853, #3878), by @liangmiQwQ.
+    - Add agent evals for config migration to Vite+ (#3871), by @Brooooooklyn.
+    - Update the Homebrew formula to vp@1.10.0 (#3783), by @voidzero-guard[bot].
+    Bundled Versions
+
+    | Tool     | Version    | Source  | Changelog                                      |
+    | -------- | ---------- | ------- | ---------------------------------------------- |
+    | vite     | 8.4.4      | c88b7c4 | 8.4.3, 8.4.4                                   |
+    | rolldown | 1.5.0      | 8f03933 | 1.5.0                                          |
+    | oxc-node | 1.0.4      | 41c81c3 | 1.0.4                                          |
+    | tsdown   | 0.23.10    | npm     | 0.23.10                                        |
+    | vitest   | 5.1.2      | npm     | unchanged                                      |
+    | oxlint   | 1.98.0     | npm     | 1.98.0                                         |
+    | tsrs     | 7.1.0-rc.5 | npm     | 7.1.0-rc.2, 7.1.0-rc.3, 7.1.0-rc.4, 7.1.0-rc.5 |
+    | oxfmt    | 0.83.0     | npm     | 0.83.0                                         |
+
+    Upgrade
+    vp upgrade
+    In each project, run vp migrate to update vite-plus and the vite alias to @voidzero-dev/vite-plus-core@8.4.4000 together (guide).
+    New Contributors
+    @konaito
+    Full Changelog: https://github.com/voidzero-dev/vite-plus/compare/v1.10.0...v1.11.0
+    Published Packages
+    - @voidzero-dev/vite-plus-core@8.4.4000
+    - vite-plus@1.11.0
+    - create-vite-plus@1.11.0
+    Installation
+    macOS/Linux:
+    curl -fsSL https://vite.plus | bash
+    Homebrew (macOS/Linux):
+    brew tap voidzero-dev/vite-plus https://github.com/voidzero-dev/vite-plus
+    brew install voidzero-dev/vite-plus/vp
+    See the Homebrew guide to switch from the script installer or the Homebrew Core vite-plus formula.
+    Windows:
+    irm https://vite.plus/ps1 | iex
+    Or download and run vp-setup.exe from the assets below.
+    Docker:
+    docker run --rm -it -v "$PWD:/app" -w /app ghcr.io/voidzero-dev/vite-plus:1.11.0 vp build
+    Run any vp command without installing it; see the Docker guide for more.
+    Create a New App
+    Start a project without installing the global vp: create-vite-plus runs vp create through your package manager.
+    pnpm create vite-plus vite:application --directory my-app
+    cd my-app && pnpm exec vp dev
+    Run the command without arguments to pick a template interactively, and see the create guide for other package managers, templates, and options.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/voidzero-dev/vite-plus/releases/tag/v1.11.0
+ReleaseTime: 2026-12-16T06:48:58.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    378B3BC45C1781AC0F8AA4CF87196D277636B5A5C8A2D929C751BFF6A831B75C:
+      Observation:
+        ObservedAt: 2026-12-16T07:14:54.6811510+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-16T07:14:54.6811510+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    39802069B69D4287F5E03958B66095861CFF0275C1115AC31B08705A16D46F8D:
+      Observation:
+        ObservedAt: 2026-12-16T07:14:56.4437081+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-16T07:14:56.4437081+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
