@@ -1,0 +1,859 @@
+Version: 0.5.17
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/ovis-sh/ovis/releases/download/v0.5.17/Ovis-win-x64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    New features
+    - Chat shows Gemini CLI conversations, including tool output and thinking summaries.
+    - Assign shortcuts to move between agents across workspaces and PCs.
+    - Use the SDK, CLI or MCP to read a running session and answer prompts.
+    Improvements
+    - Codex keeps its native launch and resume behavior by default.
+    - Chat can show Codex replies before the conversation file updates.
+    - Chat can send queued follow-ups after your phone locks or the browser disconnects.
+    - Fresh Linux and macOS installs without herdr now use herdr-core.
+    - The built-in browser and Memory are gone. Existing profiles and notes stay on disk.
+    Bug fixes
+    - Terminal restores the full herdr-core screen after reconnecting.
+    - With Direct typing, Enter sends a word to Codex as the keyboard finishes composing it.
+    - Claude Code replies appear in Chat while the transcript catches up.
+    - Interrupted runtime moves let you reopen agents that have stopped.
+    Full changelog
+    Added
+    - Previous agent and Next agent shortcuts step through the agents in the Agents list's order
+      (working and waiting agents, plus resting ones when shown), across workspaces and PCs. They have
+      no default key: pick one in Settings → Shortcuts (by @najy97).
+      (#6840)
+    - On Linux and macOS, use View Codex history by ID in Chat to read a loaded local
+      conversation without switching your terminal. Find its ID in Codex's /status session tab.
+      (#6805)
+    - The Ovis host can follow Codex conversations started in a new local Bash or zsh terminal
+      on herdr-core. Enable this with OVIS_CODEX_SHELL=1 on the host.
+      (#6573)
+    - On Linux and macOS, enable thread-id in Codex's /statusline to help Chat follow a local
+      conversation when panes look alike or a long reply scrolls the question away. For a shorter
+      marker, register the optional ovis mcp --codex-statusline provider.
+      (#6870)
+    - The connection map in Settings → PCs & devices shows what each of your account's PCs has of
+      its own: its SSH and address PCs and the browsers paired with it by code hang off it as small
+      nodes, the same from whichever PC you look. More than three fold into "+N"; the ones that are on
+      keep their places first, and none is drawn over another mark or name. A device of your account
+      has a green dot while a PC that is on has it connected, and a browser paired by code that is also
+      one of your account's devices is drawn once, as that device. The map's top line counts the green
+      dots it draws.
+      (#5732)
+    - The desktop app brings the work of herdr's TUI running on the same PC into the app, once: its window
+      suggests it a single time, and Settings → Runtime offers "Bring in…" on the herdr TUI row. The same
+      plan, wait and rollback as the move to herdr-core rebuild herdr's workspaces, tabs, splits and shells
+      on the app's own herdr-core, with no runtime switch. Agents reopen on their conversations once you
+      close them in herdr; herdr itself keeps running as it is. Not on Windows.
+      (#6459)
+    - Paired watch devices can now connect to /ws/fap in server-enforced read-only mode, limited to
+      workspace-scoped thread_list, thread_read, harnesses, and subscribe, while refusing
+      mutating operations, all_scope expansion, and open or Portal visitors.
+      (#6453)
+    - GET /api/session now serves a passive roster projection for ?passive=1 and watch-role
+      callers without entering the pending-input delivery path.
+      (#6453)
+    - Chat View now shows Gemini CLI conversations, including thinking summaries and tool output.
+      Type / to find commands and skills from your project, your account, or installed extensions.
+      (by @adhamlucas)
+      (#6786)
+    - A PC that serves Ovis on herdr, where the move to herdr-core is offered, suggests it once: one line
+      says herdr-core uses several times less CPU and keys respond faster, with Move… and Not now.
+      Move… shows what moves, what stays behind and what switching back in Settings does before the
+      move starts. Any answer is kept on the PC, so its other devices do not ask again, and a PC where a
+      move was ever tried is not asked; Settings → Runtime keeps the move.
+      (#6391)
+    - Use sessions.* in ovis sdk and ovis mcp to read a running agent's chat, send messages,
+      list commands and skills, change models and resume earlier sessions on this PC or a connected PC.
+      The same operations are available in @ovis/sdk/core without FAP. Existing agents.* tools
+      continue to control FAP threads.
+      (#6544)
+    - The SDK, CLI and MCP can read and answer a live agent's prompt, pin a send to the selected
+      conversation and pass the displayed choices back with a model or effort change. SDK clients
+      can also watch one pane for conversation, prompt and status changes.
+      (#6564)
+    - Added @ovis/sdk (packages/sdk, plus the Bun-only @ovis/sdk/local subpath) providing a typed,
+      browser- and Bun-compatible client over Ovis host HTTP/WebSocket APIs, local /ws/fap agent links
+      with abortable handshakes and read-only mode negotiation, passive /api/session/passive roster
+      reads, and declarative surface dispatch.
+      (#6481)
+    - Added ovis sdk (list, describe, call) and ovis mcp (stdio and loopback-only HTTP with
+      Bearer auth and Origin checks) commands in apps/cli, backed by OVIS_SDK_SURFACE with
+      fail-closed --read-only filtering, monotonic option parsing, origin-bound credentials and
+      bounded input.
+      (#6481)
+    - Wired apps/web/src/lib/fap/ to @ovis/sdk for local /ws/fap link creation and cancellable
+      support probing.
+      (#6481)
+    - You can paste a full pairing link on the Ovis relay tab in Connect a PC. The local confirmation
+      page on Linux now refreshes the list of pending requests automatically.
+      (#6611)
+    - Move everything can reopen an idle Antigravity (Agy) conversation on herdr-core. It waits for
+      background tasks and leaves drafts and unverified conversations for you to handle. (by @Yoonwoo-Ha)
+      (#6772)
+    - Move everything can reopen an idle OmO on its own session, even when herdr calls the pane
+      pi or claude. It waits for active turns, questions and background jobs. (by @Yoonwoo-Ha)
+      (#6772)
+    - When a move to herdr-core stops partway, its result now says of each agent whether it still runs on
+      herdr-core, has ended there, or could not be checked, from the very terminal the move started it in.
+      An ended agent the move had ended in herdr can be reopened in its own herdr pane with one click,
+      once, and only where a launch would take it; Settings > Runtime keeps that result reachable.
+      (#6458)
+    - Added client.files.text() (backed by the host's existing GET /api/fs/text route) to
+      @ovis/sdk and exposed files.stat, files.read, and files.text on OVIS_SDK_SURFACE
+      (ovis sdk and ovis mcp) as drive-only read tools (readOnly: false), matching the host's
+      /api/fs/* watch refusal rules and using strict UTF-8 / base64 encoding for files.read.
+      (#6522)
+    - Predictive echo (experimental), off by default: when turned on in Settings > Terminal (Auto draws only on a slow
+      link, Always draws on any), the letters you type at a shell prompt show at once, before the PC sends them back,
+      with a faint underline until it does. It works only while the shell's line editor reads a line (bash 5.1 or
+      later, zsh and fish, which turn on bracketed paste then) and this page seems to be the only one typing; never at
+      a password prompt outside the line editor, and not in shells without bracketed paste. Settings says why it is
+      paused when it is.
+      (#6340)
+    - Lazy-loaded FAP agent link thread surface (FapThreadView), thread directory and stream hooks
+      (useFapThreads and useFapThread), and URL-driven activation (?fap=1 / ?fap_thread=...)
+      that keep ordinary terminal and chat views free of eager agent-link loading and sockets.
+      (#6482)
+    - V2 event timeline rendering (messages, streaming chunks, tool calls, plans, usage, subagent
+      cancellation, and interactive approval cards), model and reasoning pickers, composer with
+      optimistic interrupt, and read-only watch mode presentation.
+      (#6482)
+    Changed
+    - Chat can now show Codex replies before the conversation file updates. It uses
+      the running Codex server when available and can preview visible terminal text
+      when the server can't supply the reply. The saved answer replaces the preview.
+      (#6887)
+    - Chat now sends ordinary follow-ups to the working agent's own queue when supported.
+      If the agent cannot take the message yet, Ovis keeps it in order. Turn off
+      Send queued messages automatically to keep follow-ups for Send now.
+      (#6841)
+    - A pi, OmO or omp pane that Ovis started reports its context, and OmO its runs, straight to Ovis:
+      the agent no longer starts a separate Ovis process for each report after a turn or a model switch.
+      (#5988)
+    - Switching from Terminal to Chat starts reading a known conversation while Chat loads.
+      As the last reply grows, the chat list can keep earlier messages in place with less CPU work.
+      (#6810)
+    - Add PC and Earlier sessions now load when you open them, reducing the initial download.
+      (#6810)
+    - New Codex panes on herdr-core now use Codex's usual server by default, so you can use
+      Codex's own remote control. For direct Chat turns and approvals through a private server,
+      set OVIS_CODEX_APP_SERVER=1 on the Ovis host and restart it.
+      (#6805)
+    - One PC has one word everywhere: an SSH, address or relay entry of a PC that is also one of your
+      account's PCs says what the account says of that PC in the sidebar, the list, Manage account and
+      the map. A route that fails, or a saved pairing that PC refused, shows as a detail of that route
+      ("SSH: could not connect"), so a PC that is on through another route reads On.
+      (#5732)
+    - On a phone, a map with more PCs and devices than fit keeps this device first, then the ones that
+      are on, and folds the ones that are off or failed first.
+      (#5732)
+    - Every device of your account shows the same "Last used" date for another device, in Manage
+      account and on the map, taken from whichever of your PCs or the account knows it; only the device
+      you are using reads "In use now".
+      (#5732)
+    - A new desktop app install runs on herdr-core's shared session, so the terminals the hc command and
+      the Herdr app open show in Ovis too. An existing install stays on its own session and can switch
+      from Settings → Runtime → Shared terminals; its terminals there keep running, and Settings offers
+      the way back. Where another Ovis already serves the shared session, nothing changes and Settings
+      says which. On the shared session the app never updates, restarts or stops the core, writes
+      nothing into hc's settings by itself, and removing the app leaves the core running.
+      (#6466)
+    - On a Linux or macOS PC with no herdr and no earlier Ovis plugin, the one-line installer now runs Ovis
+      on herdr-core instead of installing herdr: the herdr-core already there (the Herdr app's included),
+      or herdr-core 0.1.23 installed into ~/.local/bin, pinned and checked against its SHA-256. The Herdr
+      app with no answering herdr-core keeps herdr and never makes it download one. On supported releases
+      the installer's own first start, before any service, has the server save herdr-core as Settings >
+      Runtime's choice, which Settings changes, so it no longer locks the runtime with OVIS_RUNTIME; one
+      an earlier install wrote is left as it is. A PC set up this way stays on herdr-core when herdr shows
+      up later: herdr's traces are the fresh-install rule. --no-service now also holds on
+      herdr-core: Ovis starts once and no service is set up.
+      (#6390)
+    - A PC where Ovis ran as a herdr plugin now keeps herdr, with the installer and when Ovis picks the
+      runtime by itself, even where a herdr-core answers; Settings > Runtime switches to herdr-core. A PC
+      that already has herdr keeps it, and Windows is unchanged.
+      (#6390)
+    - Ovis started on a PC with no herdr and no earlier plugin now picks herdr-core by itself when one
+      answers, as Settings > Runtime's default says.
+      (#6390)
+    - On a Linux or Mac PC that runs herdr-core, Ovis now has herdr-core keep 10 MB of history for each
+      terminal (herdr-core's own default is 5 MB) when your herdr-core settings file names no
+      history_mb; a value you set stays. It applies to terminals started afterwards.
+      (#5939)
+    - When several clients refresh the same session together, Ovis can answer them with one read.
+      Opening a tab in a Git workspace on herdr-core also skips a separate lookup for each pane.
+      (#6795)
+    - Opening a terminal downloads less JavaScript. When you switch to Chat, the conversation view
+      and timeline load together. Long conversations use less CPU as replies stream in.
+      (#6790)
+    - On a phone, hold a word in Terminal to copy, paste or adjust the selection. The default Lean
+      key bar now puts Input line beside Esc. Open the arrow pad to read output without typing.
+      (#6830)
+    - Terminal asks before pasting line breaks that could run commands while typing directly on a
+      touch screen. The preview marks each line break, including one at the end.
+      (#6830)
+    - The SDK's machinePath(machineId, path) now takes the machine ID first, matching the protocol
+      helper. Use "local" for this PC. A relative machines/... route follows the selected PC.
+      (#6564)
+    - No Ovis server restarts the herdr-core it reaches to clear an agent's NO_COLOR any more: no
+      process of Ovis starts a core as its own child, so none can prove which core a restart would
+      reach. Settings > Runtime says instead that terminals pick up the login environment the next time
+      the engine starts; Ovis still turns colour back on in the terminals it opens.
+      (#6350)
+    - When an older Ovis helper is still running on a PC, the note on that PC's row now also says that
+      an Ovis on another computer may be out of date and should be updated.
+      (#6484)
+    - Predictive echo (experimental, still off by default) now asks the PC for the pane's typing lease where the PC and
+      every PC in between offer it, and draws typing early only while it holds it. While it does, other Ovis writers wait
+      until the early typing is erased. A PC that does not offer the lease keeps the earlier checks.
+      (#6514)
+    - Chat can now send queued follow-ups after your phone locks or your browser disconnects.
+      Ovis checks your access and the original agent session before sending. Messages you put
+      on hold still wait for Send now.
+      (#6781)
+    - Settings from before Ovis took its name are moved for you: the first start through the plugin or
+      the ovis command after this update renames each HERDR_WEB_* setting to its OVIS_* name in the
+      plugin's env and .env files (the old file stays beside it as .bak), and one set in a shell or
+      a service unit is used for that start and written to the plugin's env file, so an install whose
+      access token had the old name keeps it. A server started directly reads an old name it is started
+      with but writes nothing. Besides that, only the installers and the Windows app still read an old
+      name, for an install that has not started since the update.
+      (#5748)
+    - A command that needs an argument, sent without one (such as Claude's /fast), opens the
+      agent's own picker in the pane: its chip now says it runs in the terminal and offers
+      Open Terminal.
+      (#5766)
+    - An older app (0.5.16 or earlier, including the Android 1.0.13 app) that sends a bare /resume
+      is answered with "use the terminal" instead: the PC no longer types it into the agent, where its
+      session picker would take the next message.
+      (#5766)
+    - A phone keeps its PC list up to date with far less traffic while agents work: a change that only moves a
+      context meter, a status clock or a title's spinner reaches it at most every 30 seconds, and any other change
+      at once.
+      (#6673)
+    - On a PC serving herdr TUI where the move to herdr-core is offered, Settings > Runtime's herdr-core
+      row now opens the move (or the herdr-core install before it) instead of a plain switch that left
+      the work behind in herdr. Switching the view without moving stays one step away, inside the move.
+      (#6276)
+    - The desktop app's Settings > Runtime says herdr TUI's terminals keep running on this PC while
+      herdr runs there, and that Ovis in the browser (the herdr plugin) shows them; with herdr installed
+      but stopped, it says so and how to see its terminals.
+      (#6276)
+    - The terminal uses less CPU as output scrolls past. WebGL2 also skips empty parts of the screen
+      when you type or switch tabs.
+      (#6770)
+    - The terminal draws on the GPU (WebGL2) on a desktop computer with a real graphics chip, so many panes
+      of output stay smooth at lower CPU. Phones, tablets and software GPUs keep drawing with the page's
+      own text, and so does a tab whose GPU keeps failing. Switch back in Settings > Terminal > Terminal
+      drawing.
+      (#6480)
+    - The terminal now sends ordinary compressed text and colors to the renderer as bytes, avoiding
+      extra conversions during long bursts of output.
+      (#6585)
+    - A terminal pane on herdr-core now keeps its history by size, 10 MB by default (as Ghostty does),
+      not its last 2,000 lines: about 9,000 rows of 120 columns, more in a narrow pane. Settings >
+      Terminal > Scrollback picks 2 to 50 MB on each device, for terminals opened after the change. The
+      Ovis TUI keeps 10 MB too.
+      (#5953)
+    - Terminal links open faster on slower connections. Ovis waits to download the chat timeline
+      until you switch to Chat. WebGL2 also uses less CPU as text scrolls through multiple panes.
+      (#6782)
+    - Sped up opening, removing, and switching Git worktrees and creating, closing, and switching sessions across both host and web UI: atomic rename-and-background-delete worktree removal, cached Git/PR/diff/log/favicon and command lookups, parallel inventory and summary queries, optimistic create/close UI updates, settled font and dialog caches, and reduced render and layout work during sidebar switching.
+      (#6824)
+    Removed
+    - Unused alt-runtime runtime stub (OVIS_RUNTIME now accepts herdr or herdr-core).
+      (#5748)
+    - The built-in browser (desktop app browser tabs, PC-hosted browser and phone/web view, own-browser
+      driving, ovis browser / ovis_browser_* agent tools, the per-agent browser MCP setting, and the
+      Settings → Browser page). Web link settings moved back to Settings → Chat → Files, and any saved
+      choice to open links in the built-in browser falls back to the system default.
+      What it left on disk stays until you delete it: the desktop app's browser profile (its cookies and
+      sign-ins, the ovis-browser-mine partition in the app's data folder), and in Ovis's state folder the
+      browser folder (the browser Ovis downloaded, its profile, and what agents saved from pages),
+      browser tools and browser-tokens. The /api/browser/* routes, the browser-control and
+      browser-input messages and the ovis_browser_* calls are gone on purpose, an exception to the API
+      only growing: an older app's or agent's call to a removed route or tool is refused cleanly, and a
+      removed message is ignored (refused with browser_refused when it would reach another PC).
+      (#5744)
+    - The superseded ovis-join:1: PC invite CLI (ovis join), installer flags (--join,
+      --join-file, OVIS_JOIN), and test vectors; add PCs with ovis login (ovis add).
+      (#5759)
+    - Pre-rename herdr-web-ui browser storage, cookie, and state-directory migration shims.
+      (#5759)
+    - A browser signed in or paired before the herdr-web-ui rename (old cookie) is signed out, and
+      signs in or pairs again.
+      (#5759)
+    - The old agent-to-agent calling feature, including the ovis agent command, the tools an agent
+      got at launch, the ACP keeper and Settings → Agent calls. The new /ws/fap interface
+      supports background threads through the SDK and the agents.* tools. Agents you
+      start yourself keep their chat, live replies, cards, model picker and Stop as before. A called agent
+      an earlier version left running in its own pane is ended when Ovis next starts, and Ovis removes the
+      acp and agent-tools folders it kept in its state folder. /api/fap, /api/agent-tools/always,
+      /api/pane/turn/cancel, /api/pane/turn/release, /api/pane/turn/cancel-children and the
+      fap-events message are gone on purpose, an exception to the API only growing: an older app sees
+      the feature missing and uses the Stop key as before, and an older PC's agent asking this PC is told
+      it does not take agent calls.
+      (#5758)
+    - Retired the legacy Ovis for Mac app (app/mac) and Ovis for Windows setup app (app/windows) and
+      their release workflows in favor of the desktop app. Installed copies keep working and their server
+      keeps updating; /Ovis.exe now downloads the desktop installer, and /Ovis.dmg opens the home page,
+      whose download button picks the build for the Mac's CPU.
+      (#5760)
+    - Removed the legacy herdrweb.dev root redirect stubs from site/ while keeping site/demo/.
+      (#5760)
+    - Ovis Memory (the on-PC memory store under server/memory, the /api/memory routes, the
+      Settings → Memory page, its Experimental toggle, and the demo /api/memory handler). Any notes
+      already stored under <stateDir>/memory stay on disk until you delete them. The /api/memory
+      routes are removed on purpose, an exception to the API only growing.
+      (#5763)
+    - Terminal-only slash commands and the Terminal commands group are no longer listed in the
+      Chat / menu; disk-discovered skills, Chat-usable built-ins, dialog-backed commands, and
+      /resume (for agents with Earlier sessions) remain available, and hand-typed slash commands
+      still send as text. Copilot and Letta have no Earlier sessions, so /resume is gone from their
+      Chat menus.
+      (#5766)
+    - Sending a slash command from Chat no longer opens the terminal over the chat.
+      (#5766)
+    Fixed
+    - With Direct typing in Terminal, Enter now sends a short word to Codex even when
+      the keyboard finishes composing it at the same time. Shift+Enter inserts a line break.
+      (#6889)
+    - Chat can follow the Codex thread-id status item or the Ovis Chat MCP marker even
+      when more than 32 conversations are loaded.
+      (#6885)
+    - The herdr plugin now checks the Ovis state folder before changing its saved port. If the folder
+      is a link, belongs to another user or is held by another Ovis serving herdr-core, the plugin
+      leaves the saved port alone and explains why it cannot start.
+      (#6872)
+    - A PC connected through Add to this PC loses access when you remove the receiving PC
+      from the account, even if you rolled that PC back to Ovis 0.5.16 first.
+      (#6877)
+    - When you remove the Linux desktop app's .deb package, the uninstaller checks the connected
+      herdr-core server before asking it to stop. If another session takes over the socket, its
+      terminals keep running. Without Python 3, the uninstaller gives you manual steps instead.
+      (#6875)
+    - On macOS, Ovis now checks the folders and links leading to the herdr-core lock, including
+      their access lists. It refuses to start if another account could redirect the lock and let
+      two Ovis servers manage the same core.
+      (#6876)
+    - If the state folder moves while Ovis starts, Ovis refuses to start in the replacement folder.
+      (#6880)
+    - Chat keeps an OpenCode follow-up on hold if it can no longer confirm which conversation is open.
+      The warning about the last session stays visible until Chat loads the new conversation.
+      (#6879)
+    - On herdr-core, Terminal now warns when the connection disappears before the core confirms
+      typing or named keys. Check the terminal before entering the text again.
+      (#6878)
+    - When you move a PC to another account, Ovis now limits the delay requested by the account
+      service to 60 seconds. A large Retry-After value could stall the move for hours or cause
+      immediate retries. (by @lostxiaoq)
+      (#6836)
+    - Add to this PC for another PC of your account now finishes. That PC lets this one in on the
+      account's admission with nothing to approve, as it lets in a device of the account. Before, it
+      waited 90 seconds for an approval no app could give and then said nobody approved it.
+      (#6410)
+    - After you add this PC, Ovis closes its pairing window even if you reopened the dialog or two
+      requests to refresh the window overlapped. A separate pairing link stays open.
+      (#6721)
+    - A pi or OmO reply no longer starts with leftover text from the previous message when Ovis
+      restarts while the agent is writing: after reconnecting, the agent's live text resumes with
+      only the message still being written.
+      (#5971)
+    - An Agy back at its prompt while a background command it started still runs no longer shows as working: its
+      screen's status row is read while herdr-core reports it working, and ? for shortcuts ends its turn there (by @Yoonwoo-Ha).
+      (#6828)
+    - An Agy chat whose turn Agy ended on an error (a model request answered 404 or 503) no longer stays working:
+      Agy keeps that end only in its conversation database, as it does a stopped reply.
+      (#6713)
+    - An Agy turn the person stopped (Esc, shown as
+      Interrupted · What should Antigravity CLI do instead? above its prompt) no longer stays working
+      in Chat when nothing else records the stop, such as a stop before any reply or right after a
+      tool, on herdr and on herdr-core.
+      (by @Yoonwoo-Ha)
+      (#6739)
+    - Agy's Send now no longer leaves a message looking unsent when its native conversation already
+      accepted it while a background timer keeps the terminal marked working.
+      (by @Kinetic27)
+      (#6661)
+    - Antigravity Chat now requires the pane's process to hold the conversation's exclusive lock.
+      When ownership cannot be verified, including on Windows, use the terminal instead.
+      (#6577)
+    - An Agy chat shows "The conversation could not be read" less often while Agy writes during a read: a ledger
+      that changed while its read prefix was checked is checked again, and a database copy that met an in-place
+      write is taken again, a few times each. (by @Yoonwoo-Ha)
+      (#6813)
+    - An Agy background command, timer or subagent that Agy's restart stopped no longer stays running in the background
+      tasks list when it started within a minute of the restarted process: Agy's own restart notice ends it as lost. (by @Yoonwoo-Ha)
+      (#6826)
+    - An Agy in a kept herdr-core terminal can come back on the conversation it showed when herdr-core brings the
+      lost terminal back, for example after a reboot, as Claude Code and Codex can, instead of as a bare shell. Ovis
+      reports agy --conversation <id> with the options it ran with that mean the same again (such as --sandbox,
+      --mode, --model). A one-shot run (-p, --print, --prompt), or an Agy whose options cannot be carried as
+      they ran (a remote agent, permissions skipped, inline settings, a settings file gone since, a relative path, an
+      option Ovis does not know), comes back as a shell.
+      (by @Yoonwoo-Ha)
+      (#6738)
+    - On herdr-core, Chat for an Agy started in a terminal shows its empty start, as it does for Claude Code, instead
+      of saying it has not recorded a conversation yet. (by @Yoonwoo-Ha)
+      (#6812)
+    - An Agy background command past its notification timeout ("Background command is still running after …") no longer
+      shows as completed in the background tasks list while it runs, and a command the model killed ("was canceled")
+      shows as cancelled, not completed. (by @Yoonwoo-Ha)
+      (#6827)
+    - On Android, opening the soft keyboard no longer double-counts the keyboard inset or leaves a
+      keyboard-tall blank band under the terminal, and fractional-density phones keep keyboard
+      detection active while typing so the terminal grid stays held and the cursor row remains visible
+      above the key bar and keyboard.
+      (#6625)
+    - On a PC's page, a PC you just added to your account no longer sits on Checking… with Check again in
+      the sidebar, the PC switch, Settings and its My PCs list once its first check has answered: those rows
+      now say On (or Off) at the same moment the connection map does.
+      (#5743)
+    - Arrow keys and other named keys move the cursor at once again on herdr. Since session resume
+      arrived, about half of them could take a tenth of a second longer to show.
+      (#6378)
+    - A malformed message from another PC you added, or from any connected app, no longer stops Ovis on
+      this PC. That connection alone ends: the other PC shows as lost and reconnects.
+      (#6392)
+    - Chat Markdown shows the heading text in ## Release ## and recognizes indented and empty headings.
+      (#6678)
+    - Chat now counts edits far apart in a large file correctly. Changing the first and last lines
+      used to make the whole file appear deleted and added again.
+      (#6773)
+    - A chat that follows the newest output keeps following it while the window's height changes,
+      instead of showing Jump to latest on its own.
+      (#6431)
+    - Chat keeps the unchanged lines around a small edit to a large file as context in the diff and
+      counts only the lines that changed.
+      (#6686)
+    - Chat search finds literal text inside fenced code blocks, including shell comments, backticks and
+      exponentiation operators.
+      (#6688)
+    - A literal pipe in a Markdown table stays in its cell in Chat, including in code such as a shell
+      pipeline. The cells after it stay under their own headings.
+      (#6687)
+    - Releasing a scrollbar drag in chat keeps the place you dragged to when the agent starts working.
+      (#5821)
+    - A finger on the chat stops it following new output at once, even while a scroll to the newest
+      message is under way, and lifting it no longer pulls a reader who scrolled up back to the end.
+      (#6022)
+    - Claude Code 2.1.340's questions show their options on the card again, with their tabs and the review
+      of the answers, instead of a "Waiting for input" card that offers only ↑, ↓, Enter and Esc.
+      (by @todor-a and @Noobear)
+      (#6724)
+    - Chat now previews Claude Code replies as they appear in the terminal, even with a
+      follow-up queued. The saved reply replaces the preview in place.
+      (#6869)
+    - Claude Code approvals, sends, and Send now recovery now re-verify the exact displayed
+      command panel, foreground process group, and live input draft before each write, refuse stale
+      permission hooks that arrive out of order, and keep held invisible-character drafts whole when
+      they contain horizontal divider lines.
+      (#6850)
+    - Claude Code Chat follows the foreground conversation after /resume and /clear. A hook from
+      a child Claude can no longer take over its approval cards.
+      (#6576)
+    - Chat shows Claude Code conversations again when ~/.claude is a directory root owns, such as a
+      volume mounted into a container. It stayed empty, with the sent message pending and no model.
+      (by @edkief)
+      (#6743)
+    - Subscription usage names a Claude Ultra plan (formerly Max 20x) Ultra, not Max.
+      (#6689)
+    - ovis logout now checks that the PC and account you confirmed still match before it
+      revokes any devices. A conflicting port setting can no longer remove another PC from
+      the account. Update both the CLI and the host to use this check.
+      (#6632)
+    - When a pane closes with the keyboard in it, the pane shown in its place now takes the keyboard, whoever
+      closed it: this device, another one, an agent, or a shell that exits. The pane was drawn as the current
+      one while the focus stayed on the page, so typing went nowhere until the pane was clicked.
+      (#6681)
+    - Codex Chat keeps showing the finished reply when Codex draws one of its tips above the turn
+      footer.
+      (by @lvuping)
+      (#6744)
+    - On Linux, Codex Chat now recovers the pane's Codex process from shell_pid and its active
+      terminal foreground process group when pane.process_info reports an empty foreground_processes
+      list (both for direct Codex launches and shell-launched Codex sessions), failing closed when the
+      foreground process cannot be unambiguously verified.
+      (#6848)
+    - Chat can follow a local Codex session across multiple panes, late connections and
+      side chats when the live screen uniquely identifies the conversation.
+      (#6805)
+    - Ovis leaves local Codex's own terminal recovery reports intact when it cannot identify
+      the conversation. Local Codex versions that send no report can return to a shell after
+      a lost terminal.
+      (#6805)
+    - In fullscreen Codex, a phone swipe keeps scrolling the conversation when your finger reaches the
+      pinned prompt or input box. On herdr, it also moves one row per row swiped when Codex handles scrolling.
+      (#6803)
+    - Ovis recognizes Codex on a remote Linux machine when herdr-core omits its foreground program.
+      Ovis holds the first message for review when it cannot verify that Codex still has the terminal.
+      (#6600)
+    - On Linux, Chat can show a resumed Codex conversation on a separately started local app server
+      when the pane is its only connected client and the server holds one conversation.
+      (#6606)
+    - Chat finds a Codex conversation resumed as codex resume -s <sandbox> <id> (options before the
+      id), and no longer reports it unavailable while that conversation's own subagents stay loaded.
+      (#6715)
+    - Switching Codex conversations retires the previous selection's approvals and pending
+      sends. Chat keeps an unsent draft with its original conversation until you edit it.
+      (#6573)
+    - Chat follows the selected Codex conversation again after an Ovis restart or a dropped
+      connection in terminals with OVIS_CODEX_SHELL=1. New conversations open with an empty Chat
+      before the first message.
+      (#6838)
+    - Chat can find more Codex answers when the terminal hides link destinations or code fences,
+      or keeps the question visible while the beginning of a long reply scrolls away.
+      (#6714)
+    - A long text that reaches the message box as one typed insertion, with no paste event (as a
+      phone keyboard's clipboard can put it in), now attaches as a text file like any other long paste
+      instead of filling the box. (by @Yoonwoo-Ha)
+      (#6814)
+    - An account check of a PC that could not be made (on the page of a PC that runs Ovis 0.5.15, or
+      when the relay closes before the PC answers) no longer makes it read "Could not reach this
+      machine". The PC reads Unknown until the page's own check starts, Checking… while it runs, and
+      then On or Off as that check finds it.
+      (#5732)
+    - A PC that answered and was then stopped reads Off on the map as soon as the list does, and the
+      map's count drops with it.
+      (#5732)
+    - On herdr-core, an arrow, Home or End key pressed right after typing no longer waits about 3 seconds once the
+      terminal view has caught up after falling behind on output.
+      (#6369)
+    - On herdr-core, a full mouse wheel step now scrolls three rows in fullscreen Codex and Claude Code
+      at the default speed. Smaller trackpad movements still scroll one row at a time.
+      (#6535)
+    - A device you disconnect in the desktop app is now let go by your other PCs at once, as on the web,
+      instead of at their next account read up to five minutes later.
+      (#5736)
+    - The desktop app closes the pairing window when you add this PC to your account or select
+      Stop waiting. It could previously prompt you to approve new devices for up to ten more minutes.
+      (#6601)
+    - Removing the desktop app (the .deb, or the Windows uninstaller) stops only the herdr-core server
+      of the hc session the app recorded as its own at its last launch (hc-session in its data
+      folder), and only when it can tell that server serves that session. It stops nothing for an
+      install on the shared default session or with no record, while hc's config names a socket, when
+      nothing (or only a stale socket file) is on the session, or, on Linux, when the listening process
+      serves another session by its own settings. Before, it ran hc server stop for session ovis
+      whatever the install used, which also reached a core a socket in hc's config named and could
+      start a core when none ran. The removal now says why it stopped nothing, and how to stop a core by
+      hand.
+      (#6343)
+    - The diff viewer shows an untracked file as binary when Git marks it that way in .gitattributes,
+      even when the file starts with printable text.
+      (#6685)
+    - An hc-only machine proxy (machine-entry.ts) now refuses /ws/fap with 400 unsupported before
+      touching the local FAP bridge.
+      (#6453)
+    - Cancelling a browser FAP connect() or hello() handshake immediately closes the in-progress
+      WebSocket and skips the compatibility probe without caching not_offered.
+      (#6453)
+    - In Firefox on macOS, a period or comma typed right after a Korean syllable reaches the terminal
+      again instead of being dropped.
+      (#6627)
+    - Shared file routes (/api/fs/*) and directory listing (/api/workspace/directories) now walk
+      segments without following symlinks or reparse points, verify device, mount-table, link-count,
+      file-type, protected-root, and final-path invariants directly on the opened handle across Linux,
+      macOS, and Windows, and serve directly from that verified handle instead of re-opening by path.
+      (#6856)
+    - Error answers, including legacy herdr socket connection errors forwarded between PCs, no longer
+      disclose absolute host filesystem paths.
+      (#6856)
+    - A truncated Git commit message in History ends on a complete character, including when the limit falls inside an emoji.
+      (#6680)
+    - Chat opens Grok Build 2.0 conversations on Linux when the foreground process holds the
+      matching session lease.
+      (#6602)
+    - On herdr-core, a key bar key or Ctrl/Alt chord pressed right after typing (a custom Ctrl+C, Esc, an arrow) no
+      longer waits about 3 seconds when Ovis can type it in the program's current keyboard mode. After that terminal
+      view was paused, while the program asks for every key as a code (kitty's report-all-keys mode), or for a key Ovis
+      does not type itself, the key still waits behind your typing as before.
+      (#6315)
+    - If Ovis cannot find or start a saved or automatically selected herdr-core, it falls back to
+      the herdr TUI for that run. Settings → Runtime explains why. Ovis can show an existing herdr
+      session but does not start herdr. A state folder error or an explicit OVIS_RUNTIME=herdr-core
+      setting still stops startup.
+      (#6272)
+    - A herdr-core whose hc answers --version but whose core never answers at startup no longer
+      keeps serving a dead herdr-core: startup now fails as a core start failure, so a found or saved
+      herdr-core falls back to herdr TUI (with Settings explaining why) while OVIS_RUNTIME=herdr-core
+      still stops. An answering core that only omits its PID continues serving herdr-core as before.
+      (#6849)
+    - Chat can send a message while Hermes is working, even on narrow terminals or while the spinner
+      redraws. Text you typed in Hermes still blocks the send.
+      (#6669)
+    - A managed Ovis (started by the herdr plugin or as a service) no longer makes its update folder or
+      its launcher's lock in a state folder the server will refuse: the launcher and the supervisor
+      check the folder first and stop with the reason and what to change when the folder is a link,
+      belongs to another account, is spelled with a .., or another Ovis serving herdr-core holds it.
+      (#6388)
+    - Recovering an interrupted ovis logout no longer signs this PC out of an account it joined later.
+      If you add the PC again while Ovis requests proof for logout, Ovis keeps the new listing.
+      (#6722)
+    - Requests routed through the /api/machines/local/... alias no longer bypass the
+      other-machine file refusal when localFiles is disabled, keeping file, directory, diff,
+      git, PR, and pane-file endpoints off the host's local disk.
+      (#6843)
+    - Bounded concurrent mirrored terminal pane.read requests with per-pane single-flight
+      coalescing, adaptive backoff, and macrotask yielding, and stopped polling paused or unwatched
+      mirrored panes so screen mirroring no longer starves HTTP requests or WebSocket reconnects.
+      (#6851)
+    - Mobile terminal key bar now stays cleanly separated from the terminal viewport when the soft keyboard opens: .pane-terminal isolates and clips its positioned layers, .key-bar paints above the terminal stacking context, and the floating key bar keeps a small top gap clear of the cursor row.
+      (#6829)
+    - Korean Cheonjiin vowel strokes stay with the consonant while composing a syllable on WebKit.
+      (#6830)
+    - Session creation, launch and restore check that the terminal runtime still matches the one that received the request.
+      (#6563)
+    - The model picker rejects stale choices. Claude keeps the confirmed model while its updated transcript is pending.
+      (#6563)
+    - On macOS, Ovis finds the Codex control socket even when the file watcher misses its creation.
+      (#6563)
+    - Chat refreshes the command list when a pane switches sessions during a move, even before
+      the next roster check. A replacement terminal no longer shows the previous conversation.
+      (#6565)
+    - The desktop app no longer updates or restarts a running herdr-core. Each hc it bundles goes whole
+      (with Windows' ConPTY files) into a folder of its own in its data folder, and hc-current names
+      the one its next start of a core runs. No folder a core or a start may run from is moved, changed
+      or deleted; the copy from before (bin/herdr-core) is left as it is. A core that keeps running
+      keeps its hc until it stops, and Settings > Runtime says when a newer engine waits for it.
+      (#6350)
+    - The app records its session in hc-session only once its core has started at the address its
+      removal will look at, before and after the start, so a launch that fails, reaches a core through
+      HC_SOCKET or hc's config, or runs under another runtime folder no longer points the app's
+      removal at another core. The record also names the address that core listened at, and removal
+      stops a core only there: a record without one, or a core of the same name at another address, is
+      left running. The uninstallers run the hc hc-current names.
+      (#6350)
+    - An Ovis 0.5.15 or older app (a phone app or app.ovis.sh tab not yet updated) opening this PC
+      now shows its SSH PC that waits on a Tailscale approval as reconnecting, with Tailscale's link to
+      approve it, instead of "needs web access setup" and a setup button that cannot help.
+      (#5739)
+    - An OmO background command or monitor that OmO writes no end notice for no longer stays running in the
+      background tasks list, where OmO's own list of what it still runs names it: Ovis now also reads that list,
+      and a job it identified there ends once a later complete list leaves it out. One whose result OmO never told
+      is listed as ended, not as done, and a late notice for a reused job id no longer ends the newer job of that
+      id. An OmO that writes no complete list (older engines omit its items) still leaves such a job running. (by @Yoonwoo-Ha)
+      (#6815)
+    - Chat shows the Yes and No choices for a pi permission dialog when OmO displays both usage
+      and team information below it.
+      (#6570 by @lvuping)
+      (#6660)
+    - A second Ovis server no longer serves a herdr-core another Ovis already serves (each on its own
+      state folder), which sent approval cards to one of them only and every push alert twice. It
+      stops at startup, before it reaches the core, and names the Ovis that serves it and where to open
+      it. The first one holds the core for as long as it runs, so a server that was killed lets the
+      next one start at once. Both Ovis servers on a PC need this version: an older one does not take
+      the lock and still starts beside a newer one.
+      (#6347)
+    - OpenCode file mentions show your original prompt in Earlier sessions and, on OpenCode 1.x, in Chat.
+      (#6683)
+    - When OpenCode sessions share a title on herdr-core, Chat can show the last session the pane
+      reported. A warning explains that the terminal may now show a different session.
+      (#6604)
+    - Folder search in the command palette finds names with equivalent Unicode spellings in the directory listing, pins and recent folders.
+      (#6679)
+    - On a slow phone, closing a diff no longer closes the next Files sheet you open: when the
+      browser takes a while to step back from the closed diff, the app still recognises that step
+      as its own instead of treating it as your Back.
+      (#6000)
+    - Chat follows Pi's selected branch after /tree, even before another reply is written.
+      Reinstall the Ovis Pi integration and restart Pi to enable live branch tracking.
+      (#6575)
+    - Fullscreen pi and its gentle-shell launcher on herdr-core now scroll three rows per full mouse
+      wheel step at the default speed. A swipe moves one row per row of finger travel.
+      (#6543)
+    - Switching apps to check a PC's pairing request keeps the same fingerprint on your phone.
+      Leaving the pairing page while it waits for approval cancels that request.
+      (#6609)
+    - Going back before the pairing fingerprint appears on your phone now clears the approval
+      request on your PC.
+      (#6720)
+    - Add PC keeps an unfinished code when you go back to My PCs. Paste pairing link opens
+      on the first tap during a code lookup. Editing a link or switching methods stops a
+      delayed network check from opening the previous link or QR code.
+      (#6723)
+    - On Linux, the pending approvals list keeps refreshing if the socket table briefly
+      omits the browser connection.
+      (#6723)
+    - With an account service that says why a sign-in ended, a desktop whose device was removed from the account now reads the account's other PCs as Removed instead of On, stops trying its account key and offers sign-in again. A PC still paired by code keeps working. This needs the account service update that reports the removal; until then the desktop says its sign-in ended, as before.
+      (#5727)
+    - Settings → Runtime can preview another import from herdr once every terminal from the previous import has ended.
+      (#6675)
+    - Settings > Runtime now marks as Default the runtime Ovis picks by itself on this PC (herdr TUI on
+      Windows, and wherever herdr is installed) instead of always herdr-core.
+      (#6271)
+    - Moving everything to herdr-core no longer rolls back the whole move when an agent reads transiently busy for a moment
+      right before Ovis ends it: the pane gets a brief settle window (up to ~2.5 s) before aborting. When a pane still reads
+      busy, or another check that names one stops the move, the move journal records which pane and which check it was.
+      (#6718)
+    - After a move to herdr-core and a switch back to herdr, Ovis no longer offers a move that would
+      build a second copy beside the terminals an earlier move left running on herdr-core, nor one while
+      herdr-core cannot be checked. Settings > Runtime lists what is left and, after a confirm that names
+      each one, ends the shells this PC's own moves left where only the shell is in front; anything with
+      a program or agent in front, and anything another Ovis left, is only listed, for you to end on
+      herdr-core.
+      (#6279)
+    - A write the agent host may already have run is never reported as safe to send again. @ovis/sdk
+      reports delivery_unknown, or an unavailable reply marked prior_effect, as outcome_unknown and
+      not retryable, so ovis sdk and ovis mcp tell the caller to read the thread first. The host now
+      marks a write the agent host failed after taking it, and a write whose link failed mid-call, that way.
+      (#6495)
+    - A sibling state folder whose relay identity file cannot be read or parsed (or when this folder's
+      own relay identity file cannot be read or parsed) is no longer treated as the same install: it is
+      neither repaired, migrated, nor merged, and paired devices and Tailscale sign-ins stay out with
+      guidance until the identity file is restored or the unrelated folder is removed.
+      (#6844)
+    - The sidebar resize handle no longer reports a width above its maximum to screen readers when
+      the window is an odd number of pixels wide.
+      (#6807)
+    - Sidebar agent rows (both Agents and Agents under workspaces), two-line workspace subtitles, and
+      sidebar filtering now sync with TabStrip's learned first-message titles (autoTabNames) and
+      single-pane custom tab renames when an agent does not report a conversation title of its own.
+      (#6682)
+    - Ovis now trusts a PC's bridge registration only when no other account on that PC could have changed it: not the file,
+      not any folder above it, not through a link, a shared group or an access list. If anything is off, Ovis tells you
+      which path to fix and connects to nothing. On Windows, an access list Ovis can't read counts as unsafe too.
+      (#6484)
+    - Ovis no longer forgets that a PC has used the encrypted connection when two Ovis windows save at the same moment.
+      (#6484)
+    - Connecting to a PC over SSH can no longer hand that PC's access key to another program on your
+      computer that grabbed the connection's port first (most likely on Windows). Everything Ovis sends
+      to the PC's bridge now travels in an encrypted connection that only that bridge can open, and Ovis
+      tells you when another program answered instead. A bridge Ovis can update is updated before it
+      connects; Ovis never stops a program on that PC unless it is sure it is the old bridge. A PC whose
+      bridge is too old for this, and that Ovis can't update, still connects as before and shows a short
+      note asking you to update Ovis there. Once a bridge on a PC has used the encrypted connection, Ovis
+      won't connect to that bridge any other way.
+      (#6353)
+    - On Linux and macOS, Ovis checks its state folder before it writes anything there at startup,
+      whichever runtime it serves: a folder that is a link (however it is spelled, a trailing slash
+      included), belongs to another account, or is held by another Ovis serving herdr-core now stops
+      Ovis with nothing written, and so does a state path with a . or .. in it, which could name
+      one folder to the check and another to the files written. Before, telemetry could write its file
+      through a linked folder, or into a folder another Ovis held, before the server refused it. A
+      server serving herdr and one serving herdr-core no longer share a state folder, whichever starts
+      first; servers serving herdr still share one.
+      (#6288)
+    - SSH and machine bridges, the machine profile and the fleet preview no longer write into a state
+      folder that is a link, belongs to another account, or another Ovis serving herdr-core holds; a
+      server also leaves the install's other state folder alone when it is such a folder, and says why.
+      (#6423)
+    - A table cell's <br> (also <br/>, <br />) breaks the line in Chat, as on GitHub, instead of showing
+      as text; bold, links and other marks around it stay. A code span, math and an escaped \<br> keep it as
+      written, and a file's Preview draws its tables as before. Copying the table as Markdown writes the break
+      back as <br>; as CSV it stays a line inside the cell.
+      (#6674)
+    - Copying a Markdown table as CSV or Markdown preserves the displayed text of local file links.
+      (#6676)
+    - After herdr restarts, Ovis checks whether the new server supports direct terminal attachment
+      before deciding how to send input.
+      (#6542)
+    - Text after a symbol drawn from a fallback font, such as Claude Code's ⎿, stays in its
+      terminal columns in panes drawn with DOM rows; it used to slide right until the next styled
+      word, leaving the space before a bold number too narrow.
+      (#6668)
+    - Reopening a busy herdr-core terminal now restores the whole screen, including parts of a
+      prompt or status bar that the program has not redrawn recently.
+      (#6567)
+    - Korean (and other input method) text no longer changes look one syllable late in the GPU (WebGL2)
+      terminal: a committed syllable waiting for its echo is drawn by the terminal's own renderer, so the
+      echo replaces it without a visible change, and a TUI's own cursor no longer shows as a thin bar
+      beside it.
+      (#6578)
+    - In the terminal, the first Korean syllable typed over a dim prompt such as Codex's no longer
+      appears faint and then brightens when the program echoes it.
+      (#6788)
+    - Korean syllables no longer vanish on a slow connection: a syllable you commit in the terminal
+      stays drawn until the program echoes it, for up to 2.5 seconds. Text a program never prints
+      is still let go, and nothing is drawn at a password prompt. Scrolling back on a phone no longer
+      leaves the syllable drawn over the history.
+      (#5964)
+    - When a terminal holds keys while taking back an idle pane or resuming a provisional connection,
+      Ovis now records resume_held and resume_released connection trace events (with wait duration,
+      held key count and outcome) and shows a subtle holding status banner once keys have waited past
+      250 ms instead of stalling silently.
+      (#6855)
+    - Returning focus to the Ovis window now refreshes the idle-release timer, and an active pane is no
+      longer idle-released before the server confirms read-only watch support.
+      (#6855)
+    - Typing in the terminal with predictive echo off no longer schedules an extra empty redraw before
+      the server's echo arrives, removing a one-frame (~16 ms) typing latency regression and an extra
+      WebGL2 draw pass per key.
+      (#6587)
+    - Web links in wrapped terminal output stay clickable on the right row when the start of the line
+      has scrolled away or is too far back to read.
+      (#6684)
+    - ovis tui no longer enters a CSI I / DECSET 1004h focus-report loop on focused Ghostty and
+      foot terminals, which locked panes in Painting and caused high CPU/GPU usage.
+      (#6847)
+    - In the terminal screen, the navigate mode bar shows the workspace keys from your [keys]
+      config instead of always showing the arrow keys.
+      (#6338)
+    - In the terminal screen, a navigate-mode key written twice in a way that arrives as one key
+      (shift+meta+' and alt+", since herdr reads meta as Alt) now shows a note that the
+      second one is taken, as other actions already do, instead of vanishing from the key help
+      without a word.
+      (#6247)
+    - Ovis now uses the full-color navy sheep icon consistently across the README, web favicons, PWA
+      and in-app marks, and Windows/Linux desktop app and window icons, while keeping system tray icons
+      and the Android notification badge monochrome.
+      (#6801)
+    - A held first message for an unverified remote Codex launch no longer offers Send now when the
+      starting page leaves or the target changes. Edit and Discard remain available. (by @lvuping)
+      (#6811)
+    - The usage popover opened while the page is still loading stays open: a terminal that finishes
+      loading its font no longer takes the keyboard from a control you pressed meanwhile.
+      (#6030)
+    - Abort mid-handshake FAP sockets immediately on unmount without probing or caching not_offered,
+      preserve composer drafts when message sends fail, reuse useAddressBar for popstate handling,
+      and keep cold replay of historical thread failures silent without browser notifications or alerts.
+      (#6482)
+    - On Windows PCs running herdr-core, installing the Pi integration
+      (bun scripts/install-pi-integration.ts) now enables native Chat transcripts, model and thinking
+      level switching, extension slash commands, and pi-ask question cards in pi panes instead of
+      falling back to the terminal.
+      (by @kyop21)
+      (#6740)
+    - On Windows, direct-mode SSH port forwards using Windows' own ssh.exe now write stderr to a private temporary file
+      (with LogLevel=ERROR and without -v so the file stays bounded) instead of a Bun pipe, detect bind failures even
+      when ssh.exe hangs without exiting, cleanly stop the lingering process, and retry up to 3 times on a fresh local
+      port before failing.
+      (#6854)
+    - On Windows, starting Ovis no longer waits on WMI: the start, its supervisor and the server read each process's
+      start time straight from Windows instead of running a PowerShell query for it, which on a busy PC could take
+      10 seconds each and made the start give up with "server did not answer".
+      (#6534)
+    - The app and SDK refuse new tabs in workspaces managed by the Herdr app. A split that
+      cannot save its layout reports a conflict instead of a missing pane.
+      (#6574)
+    Maintenance
+    - Removed unused dev, media-capture, trial-join, agent-matrix, and one-off QA/benchmark scripts,
+      the weekly OMP 19.4 legacy-scraping workflow, orphaned app icon/splash PNGs, and dead legacy
+      test fixtures.
+      (#5759)
+    - The terminal screen's key help now settles two bindings that arrive as one key (shift+2 and
+      @) the same way the input matching does, and says which binding keeps the key.
+      (#6338)
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/ovis-sh/ovis/releases/tag/v0.5.17
+ReleaseTime: 2026-12-16T10:23:31.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-16T11:15:32.7312267+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-16T11:15:32.7312267+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
