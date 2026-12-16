@@ -68,12 +68,23 @@ if ($TaskUpdate.NeedsMetadata) {
           Value  = $ReleaseNotesNLNodes | Get-TextContent | Format-Text
         }
       } else {
-        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (nl-NL) for version $($TaskUpdate.CandidateState.Version)"
+        $Skip = $false
+        $SkippedHeadingLevel = 0
+        $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+          if ($Node.Name -match '^h([1-6])$') {
+            $HeadingLevel = [int]$Matches[1]
+            if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
+              $Skip = $Node.InnerText -match 'Downloads'
+              if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
+            }
+          }
+          if (-not $Skip) { $Node }
+        }
         # ReleaseNotes (en-GB)
         $TaskUpdate.CandidateState.Locale += [ordered]@{
           Locale = 'en-GB'
           Key    = 'ReleaseNotes'
-          Value  = $ReleaseNotesObject | Get-TextContent | Format-Text
+          Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
         }
       }
     } else {
