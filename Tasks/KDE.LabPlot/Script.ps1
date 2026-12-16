@@ -14,28 +14,23 @@ $Context.CurrentState.Version = [regex]::Match($Context.CurrentState.Installer[0
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
-    # ReleaseNotesUrl
-    $TaskUpdate.CandidateState.Locale += [ordered]@{
-      Key   = 'ReleaseNotesUrl'
-      Value = 'https://labplot.org/news/'
-    }
+    $ChangeLog = Invoke-RestMethod -Uri 'https://invent.kde.org/education/labplot/-/raw/master/ChangeLog'
+    $ReleaseNotesMatch = [regex]::Match($ChangeLog, "(?ms)^-----" + [regex]::Escape($TaskUpdate.CandidateState.Version) + "\s*\(([^)]+)\)\s*-----\r?\n(.*?)(?=^-----|\z)")
 
-    $Object2 = (Invoke-RestMethod -Uri 'https://labplot.org/feed/').Where({ $_.title.Contains($TaskUpdate.CandidateState.Version.Split('.')[0..1] -join '.') }, 'First')
-
-    if ($Object2) {
+    if ($ReleaseNotesMatch.Success) {
       # ReleaseTime
-      $TaskUpdate.CandidateState.ReleaseTime = $Object2[0].pubDate | Get-Date -AsUTC
+      $TaskUpdate.CandidateState.ReleaseTime = $ReleaseNotesMatch.Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
 
       # ReleaseNotes (en-US)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $Object2[0].encoded.'#cdata-section' | ConvertFrom-Html | Get-TextContent | Format-Text
+        Value  = $ReleaseNotesMatch.Groups[2].Value.Trim() | Format-Text
       }
       # ReleaseNotesUrl
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Key   = 'ReleaseNotesUrl'
-        Value = $Object2[0].link
+        Value = 'https://invent.kde.org/education/labplot/-/blob/master/ChangeLog'
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime, ReleaseNotes (en-US) and ReleaseNotesUrl for version $($TaskUpdate.CandidateState.Version)"
