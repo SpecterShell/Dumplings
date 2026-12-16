@@ -32,11 +32,40 @@ if ($TaskUpdate.NeedsMetadata) {
         }
         if (-not $Skip) { $Node }
       }
-      # ReleaseNotes (zh-CN)
-      $TaskUpdate.CandidateState.Locale += [ordered]@{
-        Locale = 'zh-CN'
-        Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+      $ReleaseNotesText = $ReleaseNotesNodes | Get-TextContent | Format-Text
+      $ChineseLines = [System.Collections.Generic.List[string]]::new()
+      $EnglishLines = [System.Collections.Generic.List[string]]::new()
+      foreach ($Line in ($ReleaseNotesText -split '\r?\n')) {
+        if ([string]::IsNullOrWhiteSpace($Line)) { continue }
+        if ($Line -match '[\p{IsCJKUnifiedIdeographs}]') {
+          if ($Line -match '\s+·\s+') {
+            $Parts = $Line -split '\s+·\s+', 2
+            $ChineseLines.Add($Parts[0].Trim())
+            $EnglishLines.Add($Parts[1].Trim())
+          } else {
+            $ChineseLines.Add($Line.TrimEnd())
+          }
+        } else {
+          $Trimmed = $Line.Trim()
+          if ($Trimmed -notmatch '^-\s' -and $Line -match '^\s+') { $Trimmed = '- ' + $Trimmed }
+          $EnglishLines.Add($Trimmed)
+        }
+      }
+      if ($ChineseLines.Count) {
+        # ReleaseNotes (zh-CN)
+        $TaskUpdate.CandidateState.Locale += [ordered]@{
+          Locale = 'zh-CN'
+          Key    = 'ReleaseNotes'
+          Value  = $ChineseLines -join "`n"
+        }
+      }
+      if ($EnglishLines.Count) {
+        # ReleaseNotes (en-US)
+        $TaskUpdate.CandidateState.Locale += [ordered]@{
+          Locale = 'en-US'
+          Key    = 'ReleaseNotes'
+          Value  = $EnglishLines -join "`n"
+        }
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
