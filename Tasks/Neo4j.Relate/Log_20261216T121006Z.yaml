@@ -1,0 +1,33 @@
+Version: 1.7.0
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/relatedb/relate/releases/download/v1.7.0/relate-windows-amd64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: 
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Highlights
+    - Open a store from its bytes — a .rl bundle's bytes open as an ephemeral read-only view — no temp file, no lock, nothing written to the source — and clone into a new writable store, on every surface: Rust, Python, Go, Java, JavaScript, Swift, .NET, the C ABI and the browser package. Example:
+      data = open("snapshot.rl", "rb").read()
+      view = relate.Database.open_bytes(data)            # read-only view of the bytes
+      relate.Database.clone_from_bytes(data, "copy.rl")  # a writable store: relate.connect("copy.rl")
+    - A folder of files is a live store — folder codec extensions let an installed package open a folder of foreign files as a writable graph, and the first-party structured codec maps CSV, line (.env, CODEOWNERS), JSON and YAML folders through the store ontology's data source mappings — writes go back as minimal edits: one cell, one appended or removed row, untouched rows byte-identical. Example:
+      relate -d ./csv-people --snapshot-format structured \
+        "MATCH (p:Person {id: 3}) SET p.name = 'Grace Hopper'"
+    - Heads-up: a few source-breaking changes — nothing here loses data, but some code recompiles or re-fails:
+      - Rust: Node and Relationship expose labels, type and properties through accessors instead of public fields, the plan metric types are no longer Copy, and two orphaned methods are gone.
+      - The graduated coll-zip and chronological-comparisons preview names fail the open as unknown features — the functions and operators run with no opt-in now.
+      - The SIMPLE path mode needs the simple-path-mode opt-in, and the system_ontologies namespace is hidden for good (its client constants are removed).
+    - Faster, and lighter on memory — the big wins, measured:
+      - Filtered vector search pre-filters candidates before scoring: ≈35–80× faster at 1% / 0.1% selectivity, ≈28–106× on the default binary companion — same results.
+      - The engine's value representation is 32 bytes: a 5.4M-node store holds 9.0 GB steady after open, down from 10.8 GB.
+      - Generator chains stream their rows: UNWIND / LOAD CSV / CALL shapes that peaked at 236–451 MB now peak around 20 MB.
+      - Full-text queries rank through one streaming merge of posting lists — warm top-10 queries run several times faster at a million documents.
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/relatedb/relate/releases/tag/v1.7.0
+ReleaseTime: 2026-12-15T19:20:08.0000000Z
