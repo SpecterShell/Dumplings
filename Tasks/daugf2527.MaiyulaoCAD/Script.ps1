@@ -29,9 +29,23 @@ if ($Update.NeedsMetadata) {
 
     if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
       $Document = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+      $Skip = $false
+      $SkippedHeadingLevel = 0
       $Notes = for ($Node = $Document.FirstChild; $Node; $Node = $Node.NextSibling) {
-        if ($Node.Name -eq 'h1' -and $Node.InnerText.Trim() -eq $Release.tag_name) { continue }
-        $Node
+        if ($Node.Name -match '^h([1-6])$') {
+          $HeadingLevel = [int]$Matches[1]
+          if ($Skip -and $HeadingLevel -le $SkippedHeadingLevel) { $Skip = $false }
+          if (-not $Skip) {
+            if ($Node.Name -eq 'h1' -and $Node.InnerText.Trim() -eq $Release.tag_name) { continue }
+            # Drop the SHA-256 Checksums section, which lists release artifact hashes.
+            if ($Node.InnerText.Trim() -eq 'SHA-256 Checksums') {
+              $Skip = $true
+              $SkippedHeadingLevel = $HeadingLevel
+              continue
+            }
+          }
+        }
+        if (-not $Skip) { $Node }
       }
       $FormattedNotes = $Notes | Get-TextContent | Format-Text
       if ($FormattedNotes) {
