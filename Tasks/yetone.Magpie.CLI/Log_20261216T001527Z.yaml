@@ -1,0 +1,68 @@
+Version: 0.1.6604
+Installer:
+- Architecture: x64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6604/magpie-cli-windows-amd64.exe
+- Architecture: arm64
+  InstallerType: portable
+  InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6604/magpie-cli-windows-arm64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Changes
+    - Various improvements and bug fixes
+    Performance
+    Performance: a streamed reply's text is no longer copied as it grows
+    magpie gathered each translated reply's text twice (once for the reply it hands back, once to resume a cut reply) in buffers that copied everything so far each time they grew. Text now goes into blocks that are filled once and never moved, so a long Chat Completions reply allocates 7% less memory, with CPU unchanged.
+
+    | Measure                                          | Before  | After   | Change    |
+    | ------------------------------------------------ | ------- | ------- | --------- |
+    | Memory allocated per long Chat Completions reply | 2.32 MB | 2.16 MB | −7%       |
+    | CPU time per long Chat Completions reply         | 19.0 ms | 19.0 ms | unchanged |
+
+    Measured on mote (18 cores), 40 replies × 10 rounds, both orders.
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    变更
+    - 各种改进和错误修复
+    性能
+    性能：流式回复的文本不再随增长反复复制
+    magpie 为每个转换协议的回复把文本存两份（一份用于返回结果，一份用于中断后续写），原来的缓冲区每次扩容都要把已有内容全部复制一遍。现在文本写进只填一次、从不搬动的分块里，一个长的 Chat Completions 回复少分配 7% 内存，CPU 不变。
+
+    | 指标                                    | 优化前  | 优化后  | 变化 |
+    | --------------------------------------- | ------- | ------- | ---- |
+    | 每个长 Chat Completions 回复分配的内存  | 2.32 MB | 2.16 MB | −7%  |
+    | 每个长 Chat Completions 回复的 CPU 时间 | 19.0 ms | 19.0 ms | 不变 |
+
+    在 mote（18 核）上测量，40 个回复 × 10 轮，两种顺序各跑一遍。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/yetone/magpie/releases/tag/v0.1.6604
+ReleaseTime: 2026-12-16T00:08:08.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    A2CC0C50E8A16F47935238F895A5E854ABA0729F9DB1F7E4033847096337E49D:
+      Observation:
+        ObservedAt: 2026-12-16T00:15:31.4688914+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-16T00:15:31.4688914+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    3D1E851FD5140A44363D315A160089D00A4C204827F53CE56518C32222345023:
+      Observation:
+        ObservedAt: 2026-12-16T00:15:36.1920313+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-16T00:15:36.1920313+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
