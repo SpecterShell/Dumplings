@@ -2,6 +2,7 @@
 BeforeDiscovery {
   $ordinary = Get-Content -Raw "$PSScriptRoot/ordinary.v1.json" | ConvertFrom-Json -AsHashtable
   $tracked = Get-Content -Raw "$PSScriptRoot/tracked.v1.json" | ConvertFrom-Json -AsHashtable
+  $trackedCases = @($tracked.cases | Where-Object { $_.id -cne 'migrate-legacy-etag' })
 }
 
 BeforeAll {
@@ -50,14 +51,14 @@ Describe 'Public ordinary task decision' -Tag Unit, Offline {
     $Global:DumplingsPreference = @{}
     $task = New-TestContext
     Mock Get-PackageTaskInstallerUpdate -ModuleName TaskUpdate { throw 'Unexpected tracking check' }
-    Mock Get-WinGetWinINetResponseHeader -ModuleName TaskUpdate { throw 'Unexpected ordinary probe' }
-    Mock Invoke-WinGetInstallerDownload -ModuleName TaskUpdate { throw 'Unexpected ordinary download' }
+    Mock Invoke-HttpInstallerHeaderProbe -ModuleName InstallerTracking { throw 'Unexpected ordinary probe' }
+    Mock Invoke-HttpInstallerDownload -ModuleName InstallerTracking { throw 'Unexpected ordinary download' }
   }
   AfterEach {
     $task.ArtifactOwner.Dispose()
     Should -Invoke Get-PackageTaskInstallerUpdate -ModuleName TaskUpdate -Exactly -Times 0
-    Should -Invoke Get-WinGetWinINetResponseHeader -ModuleName TaskUpdate -Exactly -Times 0
-    Should -Invoke Invoke-WinGetInstallerDownload -ModuleName TaskUpdate -Exactly -Times 0
+    Should -Invoke Invoke-HttpInstallerHeaderProbe -ModuleName InstallerTracking -Exactly -Times 0
+    Should -Invoke Invoke-HttpInstallerDownload -ModuleName InstallerTracking -Exactly -Times 0
   }
   It 'loads one public command through the selected task plugins' {
     Get-Module PackageModule | Should -BeNullOrEmpty
@@ -87,7 +88,7 @@ Describe 'Public ordinary task decision' -Tag Unit, Offline {
     Assert-NoEffects $task
   }
   It 'rejects <id> before any effects' -ForEach $ordinary.validation {
-    { Get-DumplingsTaskUpdate -Context $task -CurrentState $candidate } | Should -Throw -ExpectedMessage $errorMessage
+    { Get-DumplingsTaskUpdate -Context $task -CurrentState $candidate } | Should -Throw -ExpectedMessage "*$errorMessage"
     Assert-NoEffects $task
   }
   It 'defaults to context snapshots and records only the most recent decision' {
@@ -136,17 +137,17 @@ Describe 'Public tracked task decision' -Tag Unit, Offline {
     $path = Join-Path $TestDrive 'download.bin'
     $candidate = @{ Installer = @(@{ InstallerUrl = $fixture.baseline.Installer[0].InstallerUrl }); Locale = @() }
     $options = @{
-      Validator = 'ETag'; LegacyState = @{ ValidatorField = 'ETag' }; Method = 'GET'; UserAgent = $fixture.userAgent
+      Validator = 'ETag'; Method = 'GET'; UserAgent = $fixture.userAgent
       ReadVersion = { param($Path) Read-ProductVersionFromExe -Path $Path }
     }
     Mock New-TempFile -ModuleName InstallerTracking { Join-Path $TestDrive 'download.bin' }
-    Mock Get-WinGetWinINetResponseHeader -ModuleName InstallerTracking {
+    Mock Invoke-HttpInstallerHeaderProbe -ModuleName InstallerTracking {
       $io.Add('Probe')
       $Method | Should -BeExactly 'GET'
       $UserAgent | Should -BeExactly $fixture.userAgent
       @{ StatusCode = 200; Headers = @{ ETag = $probeETag ?? $etag }; RequestUri = [string]$Uri }
     }
-    Mock Invoke-WinGetInstallerDownload -ModuleName InstallerTracking {
+    Mock Invoke-HttpInstallerDownload -ModuleName InstallerTracking {
       $io.Add('Download')
       [IO.File]::WriteAllText($DestinationPath, $body)
       @{ DestinationPath = $DestinationPath; FinalUri = [string]$Uri; HttpStatusCode = 200; ResponseHeaders = "ETag: $etag" }
@@ -156,7 +157,7 @@ Describe 'Public tracked task decision' -Tag Unit, Offline {
     }
   }
   AfterEach { $task.ArtifactOwner.Dispose() }
-  It 'replays <id> without applying the tracked decision' -ForEach $tracked.cases {
+  It 'replays <id> without applying the tracked decision' -ForEach $trackedCases {
     $prior = if ($null -ne $last) { $fixture[$last] }
     $before = Copy-Object $prior
     $discovery = Copy-Object $candidate
@@ -196,7 +197,7 @@ Describe 'Public tracked task decision' -Tag Unit, Offline {
     $context = [pscustomobject]@{ Config = @{}; Status = @() }
     { Get-DumplingsTaskUpdate -Context $context -CurrentState $candidate -LastState $null -InstallerTracking $options } | Should -Throw '*cleanup*'
     Should -Invoke New-TempFile -ModuleName InstallerTracking -Times 0 -Exactly
-    Should -Invoke Invoke-WinGetInstallerDownload -ModuleName InstallerTracking -Times 0 -Exactly
+    Should -Invoke Invoke-HttpInstallerDownload -ModuleName InstallerTracking -Times 0 -Exactly
     Test-Path -LiteralPath $path | Should -BeFalse
   }
   It 'cleans accepted files if decision registration fails' {

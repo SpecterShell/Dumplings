@@ -22,7 +22,11 @@ function Get-ReleaseListIceTail ($Fixture, [switch]$Migrated) {
   }
   $start = $tail.IndexOf('    if (-not [string]', [StringComparison]::Ordinal)
   $end = $tail.IndexOf('    # ReleaseNotesUrl', [StringComparison]::Ordinal)
-  return $tail.Substring(0, $start) + $notes.ReplaceLineEndings("`n") + "`n`n" + $tail.Substring($end)
+  $result = $tail.Substring(0, $start) + $notes.ReplaceLineEndings("`n") + "`n`n" + $tail.Substring($end)
+  $result = $result.Replace('-Update $TaskUpdate -CurrentState $Context.CurrentState', '-Update $TaskUpdate')
+  $result = $result.Replace('$Context.CurrentState.ReleaseTime', '$TaskUpdate.CandidateState.ReleaseTime').Replace('$Context.CurrentState.Locale', '$TaskUpdate.CandidateState.Locale')
+  $result = $result.Replace('$Context.CurrentState.Version', '$TaskUpdate.CandidateState.Version').Replace('-GitHubRelease $Object1', '-GitHubRelease $Object1 -CurrentState $TaskUpdate.CandidateState')
+  return $result
 }
 
 function Get-ReleaseListIceConfig ($Fixture, [string]$Legacy) {

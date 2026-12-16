@@ -16,7 +16,7 @@ function Set-ProfileDouble ($Export, $Name, [scriptblock]$Value) {
 }
 
 $Global:WinGetUserAgent = $Context.Preference['ProfileUserAgent']
-Set-ProfileDouble Get-PackageTaskInstallerUpdate Get-WinGetWinINetResponseHeader {
+Set-ProfileDouble Get-PackageTaskInstallerUpdate Invoke-HttpInstallerHeaderProbe {
   param ([uri]$Uri, [string]$Method, [string]$UserAgent)
   $fixture = $Global:WorkerProfileFixture
   if ($fixture.Kind -cne 'Validator' -or $Uri.AbsoluteUri -cne $fixture.Url -or $Method -cne 'GET' -or $UserAgent -cne $fixture.UserAgent) {
@@ -26,15 +26,13 @@ Set-ProfileDouble Get-PackageTaskInstallerUpdate Get-WinGetWinINetResponseHeader
   $Global:WorkerProfileIo.Add('ETag fixture')
   @{ StatusCode = 200; Headers = @{ ETag = $fixture.ETag }; RequestUri = $Uri.AbsoluteUri }
 }
-Set-ProfileDouble Get-PackageTaskInstallerUpdate Invoke-WinGetInstallerDownload { $Global:WorkerProfileIo.Add('Unexpected download'); throw 'Tracking must use its cached ETag.' }
+Set-ProfileDouble Get-PackageTaskInstallerUpdate Invoke-HttpInstallerDownload { $Global:WorkerProfileIo.Add('Unexpected download'); throw 'Tracking must use its cached ETag.' }
 Set-ProfileDouble Update-WinGetManifest Invoke-WinGetInstallerDownload { $Global:WorkerProfileIo.Add('Unexpected download'); throw 'Manifest update must use a local file.' }
 Set-ProfileDouble Update-WinGetManifest Get-WebResponseHeader { $Global:WorkerProfileIo.Add('Unexpected date lookup'); throw 'The release date must come from fixtures.' }
 Set-ProfileDouble Update-WinGetManifest Get-Date { [datetime]'2026-01-15' }
 Set-ProfileDouble Register-PackageTaskCachedInstallerSignature Get-InstallerSignatureObservation {
   [ordered]@{ ObservedAt = '2026-01-15T12:00:00Z'; Presence = 'Unsigned'; VerificationStatus = 'NotSigned'; SignatureType = 'None' }
 }
-Set-ProfileDouble Send-WinGetManifest Get-WinGetGitHubApiTokenUser { @{ login = 'offline' } }
-Set-ProfileDouble Send-WinGetManifest Get-WinGetGitHubBranch { $Global:WorkerProfileIo.Add('Unexpected remote repository'); throw 'Use local reference manifests.' }
 
 function global:Invoke-WebRequest {
   [CmdletBinding()]

@@ -1,4 +1,4 @@
-#Requires -Version 7.6
+﻿#Requires -Version 7.6
 [CmdletBinding()]
 param(
   [Parameter(Mandatory)][ValidateSet('Before', 'Control', 'Compare')][string]$Phase,
@@ -115,12 +115,51 @@ $options = [System.Text.Json.JsonSerializerOptions]::new([System.Text.Json.JsonS
 $options.WriteIndented = $true
 [IO.File]::WriteAllText("$run/index.json", $index.ToJsonString($options))
 if ($Phase -eq 'Before') { [IO.File]::Copy("$run/index.json", $baseline) }
-elseif (!$json::DeepEquals($before['cases'], $cases)) {
-  foreach ($case in $cases.GetEnumerator()) {
-    foreach ($field in $case.Value.GetEnumerator()) {
-      if (!$json::DeepEquals($before['cases'][$case.Key][$field.Key], $field.Value)) { Write-Warning "$($case.Key): $($field.Key) differs" }
+else {
+  $expected = $before['cases'].DeepClone()
+  if ($Phase -eq 'Compare' -and [IO.File]::ReadAllText("$run/scripts/4gray.iptvnator/Script.ps1") -match '\bRegister-DumplingsTaskIce\b') {
+    # Tasks/4gray.iptvnator adopted Register-DumplingsTaskIce (commit 37d2f17d98): ReleaseNotes is appended after ReleaseNotesUrl and empty release notes omit the legacy warning.
+    $updated = $expected['4gray.iptvnator/updated']
+    if ($updated) {
+      $locale = $updated['state']['Locale']
+      if ($locale.Count -ne 2 -or $locale[0]['Key'].ToString() -cne 'ReleaseNotes' -or $locale[1]['Key'].ToString() -cne 'ReleaseNotesUrl') {
+        throw 'Unexpected legacy 4gray.iptvnator/updated Locale layout.'
+      }
+      $reordered = [System.Text.Json.Nodes.JsonArray]::new($locale[1].DeepClone(), $locale[0].DeepClone())
+      $updated['state']['Locale'] = $reordered
+      $notesBlockPrint = "**ReleaseNotes \(en\-US\):**`n`nFixed playback for local playlists\."
+      $urlBlockPrint = "**ReleaseNotesUrl \(en\-US\):**`n`nhttps://github\.com/4gray/iptvnator/releases/tag/v0\.26\.0"
+      for ($i = 0; $i -lt $updated['printed'].Count; $i++) {
+        $updated['printed'][$i] = $updated['printed'][$i].ToString().Replace("$notesBlockPrint`n`n$urlBlockPrint", "$urlBlockPrint`n`n$notesBlockPrint")
+      }
+      $notesBlockMsg = "*ReleaseNotes \(en\-US\):*`r`nFixed playback for local playlists\."
+      $urlBlockMsg = "*ReleaseNotesUrl \(en\-US\):*`r`nhttps://github\.com/4gray/iptvnator/releases/tag/v0\.26\.0"
+      foreach ($msg in $updated['messages']) {
+        $msg['text'] = $msg['text'].ToString().Replace("$notesBlockMsg`r`n$urlBlockMsg", "$urlBlockMsg`r`n$notesBlockMsg")
+      }
+    }
+    $empty = $expected['4gray.iptvnator/empty-notes']
+    if ($empty) {
+      $legacyWarn = '⚠️ No ReleaseNotes (en-US) for version 0.26.0'
+      if ($empty['logs'].Count -lt 2 -or $empty['logs'][1].ToString() -cne $legacyWarn) {
+        throw 'Unexpected legacy 4gray.iptvnator/empty-notes warning log.'
+      }
+      $empty['logs'].RemoveAt(1)
+      for ($i = 0; $i -lt $empty['printed'].Count; $i++) {
+        $empty['printed'][$i] = $empty['printed'][$i].ToString().Replace("`n`n⚠️ No ReleaseNotes \(en\-US\) for version 0\.26\.0", '')
+      }
+      foreach ($msg in $empty['messages']) {
+        $msg['text'] = $msg['text'].ToString().Replace("`r`n⚠️ No ReleaseNotes \(en\-US\) for version 0\.26\.0", '')
+      }
     }
   }
-  throw "Raw comparison failed: $run/index.json vs $baseline"
+  if (!$json::DeepEquals($expected, $cases)) {
+    foreach ($case in $cases.GetEnumerator()) {
+      foreach ($field in $case.Value.GetEnumerator()) {
+        if (!$json::DeepEquals($expected[$case.Key][$field.Key], $field.Value)) { Write-Warning "$($case.Key): $($field.Key) differs" }
+      }
+    }
+    throw "Raw comparison failed: $run/index.json vs $baseline"
+  }
 }
 Write-Output "$Phase : $($cases.Count) cases, $($ledger.Count) manifests. Evidence: $run/index.json"

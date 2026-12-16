@@ -93,7 +93,7 @@ function Get-PublisherInputInventory ($Project) {
 }
 
 function Assert-PublisherManifestSet ($Project, $Fixture, $InstallerUrl) {
-  $path = "$Project/Outputs/WinGet/$id/$($Fixture.Version)"
+  $path = "$Project/Outputs/WinGet/$taskName/offline-pub"
   $docs = @{}
   foreach ($file in Get-ChildItem -LiteralPath "$Project/Outputs" -File -Filter '*.yaml' -Recurse) {
     if ($file.DirectoryName -ne [IO.Path]::GetFullPath($path)) { throw "Unexpected dry manifest path: $($file.FullName)" }
@@ -125,7 +125,7 @@ foreach ($name in $cases.Keys) {
   $task = (New-Item -ItemType Directory -Path "$project/Tasks/$taskName" -Force).FullName
   Copy-Item -LiteralPath "$repo/Tasks/$taskName/Config.yaml", "$repo/Tasks/$taskName/Script.ps1", "$repo/Tasks/$taskName/Ice.ps1" -Destination $task
   if ($snapshot) { $snapshot | ConvertTo-Yaml -OutFile "$task/Log_1.yaml" }
-  else { @{ Version = $prior; Installer = @(@{ InstallerUrl = Get-PublisherInstallerUrl $prior }); Locale = @() } | ConvertTo-Yaml -OutFile "$task/State.yaml" }
+  else { @{ StateFormat = 2; State = @{ Version = $prior; Installer = @(@{ InstallerUrl = Get-PublisherInstallerUrl $prior }); Locale = @() } } | ConvertTo-Yaml -OutFile "$task/Log_1.yaml" }
   Write-PublisherReference $project
   $url = Get-PublisherInstallerUrl $case.Version
   @{ Installer = $url; Html = $case.Html } | ConvertTo-Json | Set-Content -LiteralPath "$project/responses.json"

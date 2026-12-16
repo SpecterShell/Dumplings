@@ -59,7 +59,7 @@ function Assert-CrystalNote ($Text, $Language, $Label, $Edition) {
 }
 
 function Assert-CrystalManifestSet ($Project, $Name, $Version, $Asset, $Date, $Label, $Edition) {
-  $dir = [IO.Path]::GetFullPath("$Project/Outputs/WinGet/$Name/$Version")
+  $dir = [IO.Path]::GetFullPath("$Project/Outputs/WinGet/$Name/offline-pub")
   $docs = @{}
   foreach ($f in Get-ChildItem -LiteralPath "$Project/Outputs/WinGet/$Name" -Filter '*.yaml' -File -Recurse) {
     $doc = Get-Content -LiteralPath $f.FullName -Raw | ConvertFrom-Yaml -Ordered
@@ -111,7 +111,7 @@ foreach ($phase in 'Initial', 'Backfill', 'WrongVersion', 'UnverifiedAsset') {
     $reference = Get-CrystalFixtureAsset $p.Product $prior $p.Edition
     Write-CrystalReference $project $name $prior $reference
     if ($phase -cin 'Initial', 'UnverifiedAsset') {
-      @{ Version = $prior; Installer = @(@{ InstallerUrl = $reference.Url }); Locale = @() } | ConvertTo-Yaml -OutFile "$task/State.yaml"
+      @{ StateFormat = 2; State = @{ Version = $prior; Installer = @(@{ InstallerUrl = $reference.Url }); Locale = @() } } | ConvertTo-Yaml -OutFile "$task/Log_1.yaml"
     } else { $snapshots[$name] | ConvertTo-Yaml -OutFile "$task/Log_1.yaml" }
     $suffix = $phase -ceq 'UnverifiedAsset' ? 'Legacy' : ''
     $asset = Get-CrystalFixtureAsset $p.Product $version $p.Edition $suffix

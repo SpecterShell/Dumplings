@@ -59,7 +59,7 @@ Describe 'Mp3tag Sparkle migration under Core' -Tag Offline -Skip:(-not $IsWindo
     $legacyProject = Join-Path $root "$Case-before-checkout"
     $legacy = Invoke-DryRunLayout $replay checkout $legacyProject $fixture -TaskSource $baseline
     $fixture.provider = $true
-    $paths = if ($Emits) { '', '.installer', '.locale.en-US', '.locale.zh-CN' | ForEach-Object { "$name/$version/$name$_.yaml" } }
+    $paths = if ($Emits) { '', '.installer', '.locale.en-US', '.locale.zh-CN' | ForEach-Object { "$name/offline-pub/$name$_.yaml" } }
     foreach ($layout in 'checkout', 'staged') {
       $project = Join-Path $root "$Case-after-$layout"
       $observation = Invoke-DryRunLayout $replay $layout $project $fixture
@@ -88,7 +88,7 @@ Describe 'Mp3tag Sparkle migration under Core' -Tag Offline -Skip:(-not $IsWindo
     if ($WithoutPubDate) { $result.state.ReleaseTime | Should -BeExactly '2026-11-06' }
     else { ([datetime]$result.state.ReleaseTime).ToUniversalTime() | Should -Be ([datetime]'2026-11-06T10:30:00Z').ToUniversalTime() }
 
-    $manifestRoot = Join-Path $legacyProject "Outputs/WinGet/$name/$version"
+    $manifestRoot = Join-Path $legacyProject "Outputs/WinGet/$name/offline-pub"
     foreach ($file in Get-ChildItem -LiteralPath $manifestRoot -File -Filter '*.yaml') {
       $yaml = Get-Content -LiteralPath $file.FullName -Raw | ConvertFrom-Yaml
       $yaml.PackageIdentifier | Should -BeExactly $name

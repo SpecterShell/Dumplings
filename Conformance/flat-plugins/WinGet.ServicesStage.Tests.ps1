@@ -4,39 +4,12 @@ Describe 'Standalone WinGet services' -Skip:(-not $IsWindows) {
   BeforeAll {
     $Repo = (Get-Item "$PSScriptRoot/../..").FullName
     . "$Repo/Modules/Dumplings.Plugins/Tests/Support/TestFixture.ps1"
-    $Built = & "$Repo/Utilities/Testing/New-DumplingsPluginStage.ps1" -Destination "$TestDrive/WinGet build" -Plugin WinGet.Submission, WinGet.Authoring, WinGet.Inventory
+    $Built = & "$Repo/Utilities/Testing/New-DumplingsPluginStage.ps1" -Destination "$TestDrive/WinGet build" -Plugin WinGet.Publication, WinGet.Repository.Local, WinGet.Authoring, WinGet.Inventory -IncludeCore
     $Stage = Join-Path $TestDrive 'relocated WinGet services'
     [IO.Directory]::Move($Built.FullName, $Stage)
   }
 
-  It 'finds a sibling WinGet repository from both checkout and deployed paths' {
-    $CheckoutParent = Join-Path $TestDrive 'checkout parent'
-    $Checkout = Join-Path $CheckoutParent 'Dumplings/Modules/Dumplings.Plugins'
-    $CheckoutModule = Join-Path $Checkout 'Plugins/WinGet.Submission/Libraries/WinGet/WinGetSubmission.psm1'
-    $null = New-Item -ItemType Directory -Path (Split-Path -Parent $CheckoutModule) -Force
-    Copy-Item -LiteralPath "$Repo/Modules/Dumplings.Plugins/PluginStore.psd1" -Destination $Checkout
-    Copy-Item -LiteralPath "$Repo/Modules/Dumplings.Plugins/Plugins/WinGet.Submission/Libraries/WinGet/WinGetSubmission.psm1" -Destination $CheckoutModule
-    $StagedModule = Join-Path $Stage 'Plugins/WinGet.Submission/Libraries/WinGet/WinGetSubmission.psm1'
-    $CheckoutManifests = (New-Item -ItemType Directory -Path "$CheckoutParent/offline winget-pkgs/manifests" -Force).FullName
-    $StagedManifests = (New-Item -ItemType Directory -Path "$TestDrive/offline winget-pkgs/manifests" -Force).FullName
-
-    foreach ($Case in @(
-        @{ Module = $CheckoutModule; Manifests = $CheckoutManifests }
-        @{ Module = $StagedModule; Manifests = $StagedManifests }
-      )) {
-      $Output = & "$PSHOME/pwsh.exe" -NoProfile -NonInteractive -Command {
-        param($Module)
-        $ErrorActionPreference = 'Stop'
-        $env:GITHUB_WORKSPACE = $null
-        Import-Module -Name $Module -ErrorAction Stop
-        (Get-WinGetLocalRepoPath -RepoName 'offline winget-pkgs' -RootPath 'manifests').ProviderPath
-      } -args $Case.Module 2>&1
-      $LASTEXITCODE | Should -Be 0 -Because ($Output -join "`n")
-      $Output | Should -BeExactly $Case.Manifests
-    }
-  }
-
-  It 'binds service exports, updates a cached installer, and writes a dry submission from a local repository' {
+  It 'binds service exports, updates a cached installer, and writes a dry publication from a local repository' {
     $Burn = Resolve-DumplingsTestFixturePath -RelativePath 'Installers/Burn/Python.Python.3.14/3.14.6/python-3.14.6-amd64.exe'
     Push-Location $TestDrive
     try {
@@ -44,8 +17,8 @@ Describe 'Standalone WinGet services' -Skip:(-not $IsWindows) {
         param($Stage, $Work, $Burn)
         $ErrorActionPreference = 'Stop'
         Import-Module "$Stage/PluginLayout.psm1"
-        $null = & "$Stage/Import-Plugins.ps1"
-        foreach ($Id in 'WinGet.Repository', 'WinGet.Manifest', 'WinGet.Authoring', 'WinGet.Update', 'WinGet.Download', 'WinGet.Submission', 'WinGet.Analysis', 'WinGet.Inventory') {
+        $null = & "$Stage/Import-Plugins.ps1" -Runtime
+        foreach ($Id in 'WinGet.Repository', 'WinGet.Manifest', 'WinGet.Authoring', 'WinGet.Update', 'WinGet.Download', 'WinGet.Analysis', 'WinGet.Inventory') {
           $null = New-DumplingsPluginServiceDefinition "$Stage" $Id
         }
         foreach ($Owner in @{ 'Copy-Object' = 'Data.Conversion'; 'Test-YamlObject' = 'Data.YamlSchema'; 'Get-WebResponseHeader' = 'Network.Web'; 'ConvertTo-WinGetNormalizedNameAndPublisher' = 'WinGet.Manifest' }.GetEnumerator()) {
@@ -78,36 +51,37 @@ Describe 'Standalone WinGet services' -Skip:(-not $IsWindows) {
           throw 'The local repository did not sort WinGet versions correctly.'
         }
 
-        $Global:DumplingsPreference = @{ LocalRepoPath = (Split-Path -Parent $Repo); Dry = $true }
-        $Global:DumplingsOutput = Join-Path $Work 'output'
-        $Global:OfflineGitHubCalls = 0
         function global:Invoke-WebRequest { throw 'Unexpected HTTP request in offline service test.' }
         function global:Invoke-RestMethod { throw 'Unexpected REST request in offline service test.' }
-        function global:Invoke-GitHubApi {
-          param([uri]$Uri, [string]$Method = 'Get')
-          if ($Uri.AbsoluteUri -cne 'https://api.github.com/user' -or $Method -ne 'Get') { throw "Unexpected GitHub request: $Method $Uri" }
-          $Global:OfflineGitHubCalls++
-          [pscustomobject]@{ login = 'offline-user' }
-        }
         $Cached = Join-Path $Work 'installer fixture.bin'
         [IO.File]::WriteAllBytes($Cached, [byte[]](0, 4, 5, 6))
         $Hash = (Get-FileHash -LiteralPath $Cached).Hash
         $Entry = [ordered]@{ InstallerUrl = $Url; ReleaseDate = '2026-01-01' }
         $Task = [pscustomobject]@{
-          Config         = @{ WinGetIdentifier = $Identifier; WinGetOriginRepoOwner = 'offline-origin' }
+          Name           = $Identifier
+          Config         = @{ WinGetIdentifier = $Identifier }
           CurrentState   = @{ Version = '1.11.0'; Installer = @($Entry); Locale = @() }
           InstallerFiles = @{ $Url = $Cached }
         }
-        $Task | Add-Member ScriptMethod Log { param($Message, $Level) }
-        $Updated = Update-WinGetManifest $Model -PackageVersion '1.11.0' -InstallerEntries $Entry -InstallerFiles $Task.InstallerFiles -SkipInstallerAnalysis -Logger $Task.Log
+        $Logger = { param($Message, $Level) }
+        $Updated = Update-WinGetManifest $Model -PackageVersion '1.11.0' -InstallerEntries $Entry -InstallerFiles $Task.InstallerFiles -SkipInstallerAnalysis -Logger $Logger
         if ($Updated.Installers[0].InstallerSha256 -cne $Hash -or $Model.Installers[0].InstallerSha256 -cne ('A' * 64)) { throw 'The updater did not produce a detached manifest with the cached hash.' }
-        $null = Send-WinGetManifest -Task $Task -SkipInstallerAnalysis
-        $OutputPath = Join-Path $Global:DumplingsOutput "WinGet/$Identifier/1.11.0"
-        $Written = Read-WinGetManifest -Path $OutputPath
-        if ($Written.Installers[0].InstallerSha256 -cne $Hash -or $Global:OfflineGitHubCalls -ne 1 -or !(Test-Path -LiteralPath $Cached)) {
-          throw 'Dry submission did not preserve the cache or write the expected installer hash.'
-        }
-        if (Get-Module PackageModule, InstallerParsers) { throw 'Unexpected legacy bootstrap.' }
+        $Runtime = Start-DumplingsPluginRuntime -Plugin @(New-WinGetLocalRepositoryDefinition -Id 'local-read' -Path (Split-Path -Parent $Repo) -ManifestPath 'manifests')
+        try {
+          $Reader = $Runtime.Registry.Resolve('winget.repository.read', 'local-read')
+          $FakeWriter = [pscustomobject]@{}
+          $FakeWriter | Add-Member ScriptMethod GetDescriptor { @{ Kind = 'GitHub'; Owner = 'offline-origin'; Repository = 'winget-pkgs'; ManifestPath = 'manifests' } }
+          $FakeWriter | Add-Member ScriptMethod GetIdentity { @{ Kind = 'GitHub'; Owner = 'offline-origin'; Repository = 'winget-pkgs'; RepositoryId = 1; ManifestPath = 'manifests' } }
+          $FakeWriter | Add-Member ScriptMethod GetHead { param($Ref) @{ Sha = '1' * 40; TreeSha = '2' * 40 } }
+          $Pub = [pscustomobject]@{ Id = 'local-dry'; Reader = $Reader; Writer = $FakeWriter; PullRequest = $null; Config = @{ Mode = 'Commit'; Branch = 'master' } }
+          $OutputPath = Join-Path $Work "output/WinGet/$Identifier/1.11.0"
+          $Res = Invoke-WinGetManifestPublication -Publication $Pub -Task $Task -Dry -OutputPath $OutputPath -SkipInstallerAnalysis -Logger $Logger
+          $Written = Read-WinGetManifest -Path $OutputPath
+          if ($Res.Status -cne 'Planned' -or $Written.Installers[0].InstallerSha256 -cne $Hash -or !(Test-Path -LiteralPath $Cached)) {
+            throw 'Dry publication did not preserve the cache or write the expected installer hash.'
+          }
+        } finally { $Runtime.Dispose() }
+        if (Get-Module PackageModule, InstallerParsers, WinGetSubmission) { throw 'Unexpected legacy bootstrap.' }
         'verified: WinGet services'
       } -args $Stage, $TestDrive, $Burn 2>&1
       $LASTEXITCODE | Should -Be 0 -Because ($Output -join "`n")

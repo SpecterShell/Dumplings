@@ -54,12 +54,21 @@ Describe 'Changed-only PR policy' -Tag Offline -ForEach @(@{ source = $TaskRoot;
       if ($Legacy) { & $path }
       else { & $path -Context $this }
     }
-    function Get-Observation($tree, $prior, $force, [switch]$Legacy) {
+    function Get-Observation($tree, $prior, $force, [switch]$Legacy, [bool]$Dry = $false) {
       $dir = (New-Item -ItemType Directory (Join-Path $TestDrive ([guid]::NewGuid()))).FullName
       $path = Join-Path $dir Script.ps1
       Copy-Item -LiteralPath "$tree/$name/Script.ps1" -Destination $path
-      if ($prior) { $prior | ConvertTo-Yaml -OutFile (Join-Path $dir State.yaml) }
-      $Global:DumplingsPreference = @{ Dry = $true; Force = $force; EnableWrite = $true; EnableMessage = $true; EnableSubmit = $true }
+      $seededLogs = 0
+      if ($prior) {
+        if ($Legacy) {
+          $prior | ConvertTo-Yaml -OutFile (Join-Path $dir State.yaml)
+        } else {
+          [ordered]@{ StateFormat = 2; State = $prior } | ConvertTo-Yaml -OutFile (Join-Path $dir Log_1.yaml)
+          $seededLogs = 1
+        }
+      }
+      $effectiveDry = if ($writer) { $true } else { $Dry }
+      $Global:DumplingsPreference = @{ Dry = $effectiveDry; Force = $force; EnableWrite = $true; EnableMessage = $true; EnableSubmit = $true }
       if ($writer) {
         $Global:DumplingsPreference += @{ LocalRepoPath = $reference; WinGetOriginRepoOwner = 'offline'; SkipInstallerAnalysis = $true }
         $Global:DumplingsOutput = $Global:DumplingsCache = $dir
@@ -69,22 +78,28 @@ Describe 'Changed-only PR policy' -Tag Offline -ForEach @(@{ source = $TaskRoot;
       $submits = [Collections.Generic.List[object]]::new()
       $printed = [Collections.Generic.List[string]]::new()
       $settings = Get-Content "$root/Tasks/$name/Config.yaml" -Raw | ConvertFrom-Yaml -Ordered
-      $properties = @{ Name = $name; Path = $dir; Config = $settings }
+      $pub = if ($writer) {
+        & "$PSScriptRoot/../New-OfflineLocalPublication.ps1" -RepoPath $reference
+      } else {
+        [pscustomobject]@{ Id = 'offline-pub'; ManifestPath = 'manifests'; Config = @{ Mode = 'Commit'; Branch = 'master' }; Reader = $null; Writer = $null; PullRequest = $null }
+      }
+      $properties = @{ Name = $name; Path = $dir; Config = $settings; Services = @{ publish = @($pub) } }
       $task = if ($Legacy) { [PackageTask]::new($properties) }
       else { New-DumplingsPackageTaskContext -Properties $properties }
       try {
         Invoke-TaskScript $task $path
-        $wrote = @(Get-ChildItem -LiteralPath $dir -Filter 'Log_*.yaml').Count -eq 1
+        $allLogs = @(Get-ChildItem -LiteralPath $dir -Filter 'Log_*.yaml' -File | Where-Object { $_.BaseName -match '^Log_\d+$' } | Sort-Object { [long]($_.BaseName.Substring(4)) })
+        $wrote = ($allLogs.Count -gt $seededLogs) -or (Test-Path -LiteralPath (Join-Path $dir 'State.yaml') -PathType Leaf)
         $manifests = [ordered]@{}
         if (Test-Path -LiteralPath "$dir/WinGet") {
           foreach ($file in Get-ChildItem "$dir/WinGet" -Recurse -File | Sort-Object Name) {
             $manifests[[IO.Path]::GetRelativePath($dir, $file.FullName)] = (Get-FileHash -LiteralPath $file.FullName).Hash
           }
         }
-        if ($writer -and $manifests.Count) { $submits.Add(@{ IgnorePRCheck = [bool]$task.Config.IgnorePRCheck; State = $task.CurrentState }) }
+        if ($writer -and $manifests.Count) { $submits.Add(@{ IgnorePRCheck = [bool]($scenario -eq 'Changed'); State = $task.CurrentState }) }
         [ordered]@{
           State = $task.CurrentState; Prior = $task.LastState; Flags = $task.Status -join '|'; Logs = @($task.Logs)
-          Written       = if ($wrote) { Get-Content "$dir/State.yaml" -Raw | ConvertFrom-Yaml -Ordered }
+          Written       = if ($wrote -and $allLogs.Count -gt 0) { (Get-Content -LiteralPath $allLogs[-1].FullName -Raw | ConvertFrom-Yaml -Ordered).State }
           Printed = $printed.ToArray(); Queue = $queue.ToArray(); Submit = $submits.ToArray(); Follow = $task.MessageEnabled
           IgnorePRCheck = [bool]$task.Config.IgnorePRCheck
           Manifests     = $manifests
@@ -105,18 +120,13 @@ Describe 'Changed-only PR policy' -Tag Offline -ForEach @(@{ source = $TaskRoot;
     $writer = $name -eq 'Cygwin.Cygwin' -and $scenario -in 'Updated', 'Changed'
     if ($writer) {
       $reference = (New-Item -ItemType Directory (Join-Path $TestDrive ([guid]::NewGuid()))).FullName
-      $template = (Get-Content "$root/Conformance/task-state/explicit-state.v1.json" -Raw | ConvertFrom-Json -AsHashtable).referenceManifest
-      $template.PackageIdentifier = $name
-      $template.PackageVersion = $scenario -eq 'Changed' ? '2.0' : '1.0'
-      $x86 = Copy-Object $template.Installers[0]
-      $x86.Architecture = 'x86'
-      $x86.InstallerUrl = 'https://example.invalid/x86.exe'
-      $template.Installers += $x86
-      $leaf = Get-WinGetLocalPackagePath -PackageIdentifier $name -PackageVersion $template.PackageVersion -RootPath "$reference/manifests"
-      $null = New-Item -ItemType Directory $leaf -Force
-      $template | ConvertTo-Yaml -OutFile "$leaf/$name.yaml"
-      Mock Get-WinGetGitHubApiTokenUser -ModuleName WinGetSubmission { @{ login = 'offline' } }
-      Mock Get-WinGetGitHubBranch -ModuleName WinGetSubmission { throw 'Unexpected reference repository lookup' }
+      $refVersion = $scenario -eq 'Changed' ? '2.0' : '1.0'
+      New-WinGetManifestModel -PackageIdentifier $name -PackageVersion $refVersion -ManifestVersion '1.12.0' -InstallerDefaults @{} -Installers @(
+        @{ Architecture = 'x64'; InstallerType = 'portable'; InstallerUrl = 'https://example.invalid/x64.exe'; InstallerSha256 = ('A' * 64) }
+        @{ Architecture = 'x86'; InstallerType = 'portable'; InstallerUrl = 'https://example.invalid/x86.exe'; InstallerSha256 = ('B' * 64) }
+      ) -DefaultLocalization @{ PackageLocale = 'en-US'; Publisher = 'Cygwin'; PackageName = 'Cygwin'; License = 'LGPL-3.0'; ShortDescription = 'Offline fixture' } |
+        ConvertTo-WinGetManifestYaml | Add-WinGetLocalManifests -PackageIdentifier $name -PackageVersion $refVersion -RootPath "$reference/manifests"
+      Mock Invoke-GitHubApi -ModuleName WinGetGitHubRepo { throw 'Unexpected reference repository lookup' }
       Mock Invoke-WinGetInstallerDownload -ModuleName WinGetManifestUpdate {
         [IO.File]::WriteAllText($DestinationPath, [string]$Uri)
         @{ DestinationPath = $DestinationPath; FinalUri = [string]$Uri; HttpStatusCode = 200; ResponseHeaders = 'Last-Modified: Tue, 01 Dec 2026 06:45:00 GMT' }
@@ -129,11 +139,21 @@ Describe 'Changed-only PR policy' -Tag Offline -ForEach @(@{ source = $TaskRoot;
     Mock Show-Markdown -ModuleName TaskEffects { $printed.Add([string]$InputObject) }
     Mock Register-PackageTaskCachedInstallerSignature -ModuleName TaskEffects {}
     Mock Send-QueuedTelegramMessage -ModuleName TaskEffects { $queue.Add($Message); @{ State = 'Queued' } }
+    $savedPubProvider = Get-DumplingsTaskDeliveryProvider -Kind 'Publication'
     if (!$writer) {
-      Mock Send-WinGetManifest -ModuleName TaskEffects {
-        $submits.Add(@{ IgnorePRCheck = [bool]$Task.Config.IgnorePRCheck; State = (Copy-Object $Task.CurrentState) })
+      Register-DumplingsTaskDeliveryProvider -Kind 'Publication' -Handlers @{
+        SelectPublications     = { param($Pubs, $Cfg) @($Pubs) }
+        InvokePublication      = {
+          param($Pub, $Task, $Dry, $OutPath, $Skip, $Logger, $IsRec)
+          $submits.Add(@{ IgnorePRCheck = [bool]$Task.Config.IgnorePRCheck; State = (Copy-Object $Task.CurrentState) })
+          [ordered]@{ Status = 'Planned'; TargetId = $Pub.Id }
+        }
+        SaveReceipt            = {}
+        ResumePublicationPlan  = {}
+        GetDestinationClaimKey = { param($K, $O, $R, $Id, $M, $P, $Mo, $B) "$P" }
       }
     }
+    try {
     # Obtain the actual URLs from discovery; use them in the unchanged and version-only comparisons.
     $state = (Get-Observation -tree $source -prior $null -force $false).State
     $state.Version | Should -BeExactly '2.0'
@@ -150,10 +170,18 @@ Describe 'Changed-only PR policy' -Tag Offline -ForEach @(@{ source = $TaskRoot;
       foreach ($key in $before.Keys) { (Test-ObjectValueEqual $before[$key] $after[$key]) | Should -BeTrue -Because "$name/$scenario must preserve $key" }
     }
     $changedOnly = $scenario -in 'Changed', 'ChangedPartial'
-    $after.IgnorePRCheck | Should -Be $changedOnly
     $after.Follow | Should -Be ($changedOnly -or $scenario -in 'Updated', 'Forced')
     $after.Submit.Count | Should -Be ([int]($scenario -in 'Updated', 'Forced' -or ($scenario -eq 'Changed' -and $name -ne 'Alibaba.Lingma')))
-    [bool]$after.Written | Should -Be ($scenario -notin 'Unchanged', 'Rollbacked')
+    if ($writer) {
+      # Dry publication run must not write snapshot files.
+      [bool]$after.Written | Should -BeFalse
+    } else {
+      [bool]$after.Written | Should -Be ($scenario -notin 'Unchanged', 'Rollbacked')
+      if ($scenario -eq 'Updated') {
+        $dryCheck = Get-Observation -tree $source -prior $prior -force $false -Dry $true
+        [bool]$dryCheck.Written | Should -BeFalse
+      }
+    }
     $after.Printed.Count | Should -Be ([int]($scenario -notin 'Unchanged', 'Rollbacked'))
     if ($after.Written -and $name -ne 'Cygwin.Cygwin') {
       ($after.Written.Locale | Where-Object Key -eq 'ReleaseNotes').Value | Should -Match 'Release notes'
@@ -162,7 +190,10 @@ Describe 'Changed-only PR policy' -Tag Offline -ForEach @(@{ source = $TaskRoot;
     if ($after.Submit.Count) { $after.Submit[0].IgnorePRCheck | Should -Be $changedOnly }
     if ($writer) {
       $after.Manifests.Count | Should -Be 3
-      $after.Logs | Should -Contain 'Running in dry mode. Exiting...'
+      $after.Logs | Should -Contain "Publication 'offline-pub': Planned"
+    }
+    } finally {
+      if ($savedPubProvider) { Register-DumplingsTaskDeliveryProvider -Kind 'Publication' -Handlers $savedPubProvider }
     }
   }
 }

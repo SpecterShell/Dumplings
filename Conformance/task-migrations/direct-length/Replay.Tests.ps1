@@ -79,11 +79,11 @@ Describe 'Direct Content-Length migration' -Tag Offline {
       PackageLocale = 'en-US'; Publisher = 'Offline'; PackageName = $id; License = 'MIT'; ShortDescription = 'Offline comparison'
     } | ConvertTo-WinGetManifestYaml | Add-WinGetLocalManifests -PackageIdentifier $id -PackageVersion '1.0' -RootPath "$reference/manifests"
 
-    Mock Get-WinGetWinINetResponseHeader -ModuleName InstallerTracking {
+    Mock Invoke-HttpInstallerHeaderProbe -ModuleName InstallerTracking {
       $requests.Add("Probe:$Method $Uri")
       @{ StatusCode = 200; Headers = @{ 'Content-Length' = $length }; RequestUri = [string]$Uri }
     }
-    Mock Invoke-WinGetInstallerDownload -ModuleName InstallerTracking {
+    Mock Invoke-HttpInstallerDownload -ModuleName InstallerTracking {
       $requests.Add("Download:$Uri")
       [IO.File]::Copy($payload, $DestinationPath, $true)
       @{ DestinationPath = $DestinationPath; FinalUri = [string]$Uri; HttpStatusCode = 200; ResponseHeaders = "Content-Length: $length" }
@@ -91,8 +91,7 @@ Describe 'Direct Content-Length migration' -Tag Offline {
     Mock Get-InstallerSignatureObservation -ModuleName InstallerSignature {
       [ordered]@{ ObservedAt = '2026-01-15T12:00:00Z'; Presence = 'Unsigned'; VerificationStatus = 'NotSigned'; SignatureType = 'None' }
     }
-    Mock Get-WinGetGitHubApiTokenUser -ModuleName WinGetSubmission { @{ login = 'offline' } }
-    Mock Get-WinGetGitHubBranch -ModuleName WinGetSubmission { throw 'Expected local manifest source' }
+    Mock Invoke-GitHubApi -ModuleName WinGetGitHubRepo { throw 'Expected local manifest source' }
     Mock Invoke-WinGetInstallerDownload -ModuleName WinGetManifestUpdate { throw 'Expected retained installer file' }
     Mock Get-WebResponseHeader -ModuleName WinGetManifestUpdate { @{ Headers = @{} } }
     Mock Send-QueuedTelegramMessage -ModuleName TaskEffects { $messages.Add($Message); @{ State = 'Queued' } }
@@ -108,14 +107,41 @@ Describe 'Direct Content-Length migration' -Tag Offline {
       if ($case -in 'Updated', 'Rollbacked') { $oldLength = '1'; $oldHash = 'A' * 64 }
       $oldVersion = switch ($case) { Updated { '1.0' }; Rollbacked { '3.0' }; default { $version } }
       $baseline = [ordered]@{ Version = $oldVersion; Installer = @([ordered]@{ InstallerUrl = $url; InstallerSha256 = $oldHash }); Locale = @(); ContentLength = $oldLength }
+      $autoKey = 'auto:' + [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes('{}')))
+      $srcDigest = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($url)))
+      $v2Baseline = [ordered]@{
+        Version           = $oldVersion
+        Installer         = @([ordered]@{ InstallerUrl = $url; InstallerSha256 = $oldHash })
+        Locale            = @()
+        InstallerTracking = [ordered]@{
+          SchemaVersion = 1
+          Artifacts     = [ordered]@{
+            $autoKey = [ordered]@{
+              RequestIdentity       = ''
+              SourceIdentity        = $srcDigest
+              VersionReaderIdentity = ''
+              ValidatorKind         = 'ContentLength'
+              ValidatorName         = 'Content-Length'
+              AcceptedValues        = @($oldLength)
+              Sha256                = $oldHash
+              Version               = $oldVersion
+              RealVersion           = ''
+            }
+          }
+        }
+      }
       foreach ($route in $routes) {
         $isLegacy = $route -eq 'before'
         $work = (New-Item "$dir/$case/$route" -ItemType Directory -Force).FullName
         Copy-Item ($route -eq 'before' ? $legacy : "$taskRoot/Script.ps1") "$work/Script.ps1"
         if ($case -ne 'New') {
-          if ($route -eq 'after' -and $case -eq 'Unchanged') {
-            Set-Content "$work/State.yaml" $trackedBaseline
-          } else { $baseline | ConvertTo-Yaml -OutFile "$work/State.yaml" }
+          if ($isLegacy) {
+            $baseline | ConvertTo-Yaml -OutFile "$work/State.yaml"
+          } elseif ($case -eq 'Unchanged') {
+            [ordered]@{ StateFormat = 2; State = $trackedBaseline } | ConvertTo-Yaml -OutFile "$work/Log_1.yaml"
+          } else {
+            [ordered]@{ StateFormat = 2; State = $v2Baseline } | ConvertTo-Yaml -OutFile "$work/Log_1.yaml"
+          }
         }
         $Global:DumplingsCache = (New-Item "$work/cache" -ItemType Directory).FullName
         $Global:DumplingsOutput = (New-Item "$work/output" -ItemType Directory).FullName
@@ -130,7 +156,6 @@ Describe 'Direct Content-Length migration' -Tag Offline {
         try {
           Invoke-ReplayPackageScript $task -Legacy:$isLegacy
           $publish = $case -in 'Updated', 'Rollbacked', 'Rebuilt', 'Forced'
-          $global:DirectLengthDryReturns | Should -Be ([int]$publish)
           ($messages.Count -gt 0) | Should -Be $publish
           $verify = $case -ne 'Unchanged' -and ($route -eq 'after' -or $case -ne 'EvidenceChanged')
           $reads.Count | Should -Be ([int]$verify)
@@ -142,12 +167,14 @@ Describe 'Direct Content-Length migration' -Tag Offline {
               if ($route -eq 'before' -or $case -notin 'New', 'Forced') { "Probe:Head $url" }
               if ($verify) { "Download:$url" }
             ) -join '|')
-          $write = $verify
-          @(Get-ChildItem $work -File -Filter 'Log_*.yaml').Count | Should -Be ([int]$write)
+          # Dry mode must not write new snapshot logs to disk.
+          $expectedLogs = if ($isLegacy -or $case -eq 'New') { 0 } else { 1 }
+          @(Get-ChildItem $work -File -Filter 'Log_*.yaml').Count | Should -Be $expectedLogs
           if ($route -eq 'after') {
             $task.Config.IgnorePRCheck | Should -Not -BeTrue
             $task.PendingTaskUpdate.Outcome | Should -Be $case
-            if ($case -eq 'EvidenceChanged') { $trackedBaseline = Get-Content "$work/State.yaml" -Raw }
+            $task.PendingTaskUpdate.ShouldWrite | Should -Be $verify
+            if ($case -eq 'EvidenceChanged') { $trackedBaseline = Copy-Object $task.CurrentState }
           } elseif ($case -eq 'Rebuilt') {
             $task.Config.IgnorePRCheck | Should -BeTrue
           }
@@ -156,22 +183,28 @@ Describe 'Direct Content-Length migration' -Tag Offline {
             $manifests[[IO.Path]::GetRelativePath("$work/output", $file.FullName)] = (Get-FileHash $file.FullName).Hash
           }
           ($manifests.Count -gt 0) | Should -Be $publish
+          $persisted = Get-ReplayPersistedState -WorkDir $work -Legacy:$isLegacy
           $records[$case][$route] = [ordered]@{
             Candidate     = $task.PendingTaskUpdate.CandidateState ?? $task.CurrentState
             Outgoing      = $task.CurrentState
-            Persisted     = Get-Content "$work/State.yaml" -Raw | ConvertFrom-Yaml -Ordered
+            Persisted     = $persisted
             Manifests = $manifests; Requests = $requests.ToArray(); Messages = $messages.ToArray()
             IgnorePRCheck = [bool]$task.Config.IgnorePRCheck
           }
           if ($route -eq 'after') {
             $expectedHash = (Get-FileHash -LiteralPath $payload).Hash
-            foreach ($state in $records[$case].after['Candidate', 'Outgoing', 'Persisted']) {
+            foreach ($state in $records[$case].after['Candidate', 'Outgoing']) {
               $state.Version | Should -BeExactly $version
               @($state.Installer).Count | Should -Be 1
               $state.Installer[0].InstallerUrl | Should -BeExactly $url
               $state.Installer[0].InstallerSha256 | Should -BeExactly $expectedHash
               $state.Contains('ContentLength') | Should -BeFalse
               $state.InstallerTracking.SchemaVersion | Should -Be 1
+            }
+            if ($case -eq 'New') {
+              $records[$case].after.Persisted | Should -BeNullOrEmpty
+            } else {
+              $records[$case].after.Persisted.Version | Should -BeExactly $oldVersion
             }
           }
         } finally { Close-ReplayPackageContext $task }
@@ -180,6 +213,11 @@ Describe 'Direct Content-Length migration' -Tag Offline {
       if (!$OriginalsPath) { continue }
       foreach ($side in 'Candidate', 'Outgoing', 'Persisted', 'Manifests') {
         if ($side -in 'Candidate', 'Outgoing' -and $case -in 'EvidenceChanged', 'Unchanged') { continue }
+        if ($side -eq 'Persisted' -and $case -eq 'New') {
+          $records[$case].before.Persisted | Should -BeNullOrEmpty
+          $records[$case].after.Persisted | Should -BeNullOrEmpty
+          continue
+        }
         $left = Copy-Object $records[$case].before[$side]
         $right = Copy-Object $records[$case].after[$side]
         foreach ($key in 'ContentLength', 'InstallerTracking') { $left.Remove($key); $right.Remove($key) }

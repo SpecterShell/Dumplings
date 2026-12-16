@@ -99,13 +99,17 @@ if ($ParserHeavy) {
 }
 
 $rows = @(
-  @{ name = 'Task.Package' }
+  @{ name = 'Task.Package'; id = 'Task.Package'; bind = @{ publish = @('offline-pub') } }
+  @{ name = 'WinGet.Repository.Local'; id = 'offline-reference-repo'; config = @{ Path = $reference; ManifestPath = 'manifests' } }
+  @{ name = 'WinGet.Publication'; id = 'offline-pub'; config = @{ Mode = 'Commit'; Branch = 'master' }; bind = @{ read = 'offline-reference-repo'; write = 'Probe.WorkerProfile' } }
   @{ name = 'Content.Html' }
   @{ name = 'Content.Format' }
-  @{ name = 'Installer.AdvancedInstaller' }
-  @{ id = 'inno'; name = 'Installer.Inno.InProcess' }
-  @{ id = 'nsis'; name = 'Installer.NSIS.InProcess' }
-  @{ id = 'advanced'; name = 'Installer.AdvancedInstaller.InProcess'; bind = @{ 'advanced-installer-msi' = 'Installer.AdvancedInstaller' } }
+  @{ id = 'Installer.Toolkit'; name = 'Installer.Toolkit' }
+  @{ id = 'Installer.PE'; name = 'Installer.PE' }
+  @{ id = 'msi'; name = 'Installer.MSI' }
+  @{ id = 'Installer.Inno'; name = 'Installer.Inno' }
+  @{ id = 'Installer.NSIS'; name = 'Installer.NSIS' }
+  @{ id = 'Installer.AdvancedInstaller'; name = 'Installer.AdvancedInstaller'; bind = @{ 'installer.msi' = 'msi' } }
 )
 $plugins = @($rows | ForEach-Object { $_.name })
 $stage = (& "$repo/Utilities/Testing/New-DumplingsPluginStage.ps1" -Plugin $plugins -Destination (Join-Path $root stage)).FullName
@@ -132,9 +136,31 @@ foreach ($name in 'WorkerStarting', 'BeforeTask', 'TaskCompleted') {
 #Requires -Version 7.6
 $HookDir = Join-Path $PSScriptRoot 'Hooks'
 @{
+  Provides = @('winget.repository.write')
+  Requires = @{ read = @{ Capability = 'winget.repository.read' } }
   Apply = {
     param($Context)
     $Dir = $HookDir
+    $Reader = $Context.Services['read']
+    $Desc = @{ Kind = 'GitHub'; Owner = 'offline'; Repository = 'winget-pkgs'; RepositoryId = 1; ManifestPath = 'manifests' }
+    $Writer = [pscustomobject]@{}
+    $Writer | Add-Member -MemberType ScriptMethod -Name GetDescriptor -Value { $Desc.Clone() }.GetNewClosure() -Force
+    $Writer | Add-Member -MemberType ScriptMethod -Name GetIdentity -Value { $Desc.Clone() }.GetNewClosure() -Force
+    $Writer | Add-Member -MemberType ScriptMethod -Name GetHead -Value { param($Ref) @{ Sha = '1' * 40; TreeSha = '2' * 40 } } -Force
+    $Writer | Add-Member -MemberType ScriptMethod -Name ReadManifestsAt -Value { param($Id, $Ver, $Rev) $Reader.ReadManifests($Id, $Ver) }.GetNewClosure() -Force
+    $Writer | Add-Member -MemberType ScriptMethod -Name GetVersionsAt -Value { param($Id, $Rev) $Reader.GetVersions($Id) }.GetNewClosure() -Force
+    $Writer | Add-Member -MemberType ScriptMethod -Name ReadVersionFiles -Value {
+      param($Id, $Ver, $Rev)
+      $Res = $Reader.ReadManifests($Id, $Ver)
+      if ($Res.Status -cne 'Found') { return [string[]]@() }
+      $Leaf = Get-WinGetGitHubPackagePath -PackageIdentifier $Id -PackageVersion $Ver -RootPath 'manifests'
+      $Paths = [Collections.Generic.List[string]]::new()
+      $Paths.Add("$Leaf/$Id.yaml")
+      if ($Res.Documents.Installer) { $Paths.Add("$Leaf/$Id.installer.yaml") }
+      foreach ($Loc in $Res.Documents.Locale.get_Keys()) { $Paths.Add("$Leaf/$Id.locale.$Loc.yaml") }
+      return [string[]]$Paths.ToArray()
+    }.GetNewClosure() -Force
+    $Context.Provide('winget.repository.write', $Writer)
     $Context.On('worker:starting', { param($EventContext) & (Join-Path $Dir 'WorkerStarting.ps1') -Context $EventContext }.GetNewClosure())
     $Context.On('task:before', { param($EventContext) & (Join-Path $Dir 'BeforeTask.ps1') -Context $EventContext }.GetNewClosure())
     $Context.On('task:completed', { param($EventContext) & (Join-Path $Dir 'TaskCompleted.ps1') -Context $EventContext }.GetNewClosure())
@@ -143,7 +169,7 @@ $HookDir = Join-Path $PSScriptRoot 'Hooks'
 '@ + [Environment]::NewLine)
 Copy-Item -LiteralPath (Join-Path $repo 'LICENSE'), (Join-Path $PSScriptRoot 'README.md') -Destination $owner
 $stores = [ordered]@{ stage = $stage; probe = $probeRoot }
-$rows += @{ name = 'Probe.WorkerProfile' }
+$rows += @{ id = 'Probe.WorkerProfile'; name = 'Probe.WorkerProfile'; bind = @{ read = 'offline-reference-repo' } }
 $runnerPreset = & "$repo/Utilities/Testing/New-DumplingsTestPreset.ps1" -Path (Join-Path $root 'Runner.yaml') -Store $stores -Row $rows
 Import-Module "$repo/Core/Libraries/PluginStore.psm1" -ErrorAction Stop
 $plan = Get-DumplingsPluginLoadPlan -Path $runnerPreset
@@ -153,7 +179,7 @@ $parserPins = [ordered]@{}
 foreach ($entry in $plan.Entries) {
   $path = Join-Path $entry.Directory 'Plugin.psd1'
   $descriptorPins[[IO.Path]::GetRelativePath($root, $path).Replace('\', '/')] = (Get-FileHash -LiteralPath $path).Hash
-  if ($entry.Id -in 'Installer.Inno.InProcess', 'Installer.NSIS.InProcess', 'Installer.AdvancedInstaller.InProcess', 'Installer.AdvancedInstaller', 'Installer.MSI') {
+  if ($entry.Id -in 'Installer.Inno', 'Installer.NSIS', 'Installer.AdvancedInstaller', 'Installer.MSI') {
     foreach ($file in Get-ChildItem -LiteralPath $entry.Directory -File -Recurse | Sort-Object FullName) {
       $parserPins[[IO.Path]::GetRelativePath($root, $file.FullName).Replace('\', '/')] = (Get-FileHash -LiteralPath $file.FullName).Hash
     }
@@ -186,8 +212,8 @@ function Invoke-Profile ([string]$Label, [string[]]$Names, [int]$Workers) {
     else { Copy-Item -LiteralPath (Join-Path $repo "Tasks/$name/Script.ps1") -Destination $task }
     @{ Type = 'PackageTask'; WinGetIdentifier = $name; SkipInstallerAnalysis = !$case.Parser } |
       ConvertTo-Yaml -OutFile (Join-Path $task 'Config.yaml')
-    $state = Join-Path $task 'State.yaml'
-    $case.Prior | ConvertTo-Yaml -OutFile $state
+    $state = Join-Path $task 'Log_1.yaml'
+    @{ StateFormat = 2; State = $case.Prior } | ConvertTo-Yaml -OutFile $state
     $states[$state] = (Get-FileHash -LiteralPath $state).Hash
     $cached = if ($case.Kind -ne 'Validator') {
       $path = Join-Path $task 'cached-setup.exe'
@@ -227,7 +253,7 @@ function Invoke-Profile ([string]$Label, [string[]]$Names, [int]$Workers) {
 
   foreach ($state in $states.Keys) {
     if ((Get-FileHash -LiteralPath $state).Hash -cne $states[$state]) { throw "State changed: $state" }
-    if (Get-ChildItem -LiteralPath (Split-Path -Parent $state) -File -Filter 'Log_*.yaml') { throw "State log written: $state" }
+    if (@(Get-ChildItem -LiteralPath (Split-Path -Parent $state) -File -Filter 'Log_*.yaml').Count -ne 1) { throw "State log written: $state" }
   }
   $outputs = Join-Path $project Outputs
   $performance = Get-Content -LiteralPath "$outputs/performance.json" -Raw | ConvertFrom-Json
@@ -245,7 +271,7 @@ function Invoke-Profile ([string]$Label, [string[]]$Names, [int]$Workers) {
   foreach ($row in $tasks) {
     $case = $cases[$row.Task]
     $emit = $case.Decision -eq 'Updated'
-    $manifestRoot = Join-Path $outputs "WinGet/$($row.Task)/$($row.Version)"
+    $manifestRoot = Join-Path $outputs "WinGet/$($row.Task)/offline-pub"
     $files = @(if (Test-Path -LiteralPath $manifestRoot) { Get-ChildItem -LiteralPath $manifestRoot -File -Filter '*.yaml' })
     if ($row.Task -notin $Names -or $row.Outcome -cne 'Succeeded' -or $row.Decision -cne $case.Decision -or $row.Version -cne $case.ExpectedVersion -or
       ($row.Io -join '|') -cne ($case.Io -join '|') -or $row.DryReturns -ne [int]$emit -or $files.Count -ne (($case.ManifestCount ?? 4) * [int]$emit) -or

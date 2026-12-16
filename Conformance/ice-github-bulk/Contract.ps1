@@ -73,16 +73,21 @@ Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState
     $tail = $tail.Replace('-Update $TaskUpdate -CurrentState $Context.CurrentState', '-Update $Update').Replace('$TaskUpdate.NeedsMetadata', '$Update.NeedsMetadata')
     $tail = $tail.Replace('$Context.CurrentState.ReleaseTime', '$Update.CandidateState.ReleaseTime').Replace('$Context.CurrentState.Locale', '$Update.CandidateState.Locale')
     $tail = $tail.Replace('$($Context.CurrentState.Version)', '$($Update.CandidateState.Version)').Replace('-GitHubRelease $Object1', '-GitHubRelease $Object1 -CurrentState $Update.CandidateState')
+  } elseif ($Migrated) {
+    $tail = $tail.Replace('-Update $TaskUpdate -CurrentState $Context.CurrentState', '-Update $TaskUpdate')
+    $tail = $tail.Replace('$Context.CurrentState.ReleaseTime', '$TaskUpdate.CandidateState.ReleaseTime').Replace('$Context.CurrentState.Locale', '$TaskUpdate.CandidateState.Locale')
+    $tail = $tail.Replace('$($Context.CurrentState.Version)', '$($TaskUpdate.CandidateState.Version)').Replace('-GitHubRelease $Object1', '-GitHubRelease $Object1 -CurrentState $TaskUpdate.CandidateState')
   }
   return $tail
 }
 
-function Get-GitHubIceLegacyConfig ($Task, $Repository, [switch]$DeclaredSource) {
+function Get-GitHubIceLegacyConfig ($Task, $Repository, [switch]$DeclaredSource, [switch]$Skip) {
   $config = "Type: PackageTask`nWinGetIdentifier: $Task`n"
   if ($DeclaredSource) {
     $config += "Source:`n  Provider: github-release`n  Options:`n    Repository: $Repository`n"
   }
-  return $config + "Skip: false`n"
+  $skipText = $Skip ? 'true' : 'false'
+  return $config + "Skip: $skipText`n"
 }
 
 function Get-GitHubIceConfig ($LegacyConfig, $Repository, $Locale, [string]$TagPrefix) {

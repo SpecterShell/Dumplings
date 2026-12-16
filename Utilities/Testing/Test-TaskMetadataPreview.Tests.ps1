@@ -158,15 +158,13 @@ Ice:
   It 'enforces production Ice policy validation parity, discovers v2 Comparison.Version, and runs in a fresh subprocess without -NoPluginImport' {
     $TasksRoot = Join-Path $TestDrive 'tasks-v2-parity'
     $V2Dir = Join-Path $TasksRoot 'Vendor.V2App'
-    $BadFmtDir = Join-Path $TasksRoot 'Vendor.BadFormat'
     $BadRetryDir = Join-Path $TasksRoot 'Vendor.BadRetry'
     $BadGhDir = Join-Path $TasksRoot 'Vendor.BadGitHub'
-    $null = New-Item -Path $V2Dir, $BadFmtDir, $BadRetryDir, $BadGhDir -ItemType Directory -Force
+    $null = New-Item -Path $V2Dir, $BadRetryDir, $BadGhDir -ItemType Directory -Force
 
     Set-Content -LiteralPath (Join-Path $V2Dir 'Config.yaml') -Value @'
 Type: PackageTask
 WinGetIdentifier: Vendor.V2App
-StateFormat: 2
 Ice:
   Locale: en-US
   Fields:
@@ -196,20 +194,15 @@ State:
 '@
     Set-Content -LiteralPath (Join-Path $V2Dir 'Ice.ps1') -Value 'param($Target, $Lookup, $Fields, $Response) return @{ ReleaseNotes = "Notes for $($Target.SourceVersion) / $($Target.PackageVersion)" }'
 
-    $BadBoolDir = Join-Path $TasksRoot 'Vendor.BadBoolFormat'
     $BadGhLocDir = Join-Path $TasksRoot 'Vendor.BadGitHubLocale'
     $BadGhArrLocDir = Join-Path $TasksRoot 'Vendor.BadGitHubArrLocale'
-    $null = New-Item -Path $BadBoolDir, $BadGhLocDir, $BadGhArrLocDir -ItemType Directory -Force
-    Set-Content -LiteralPath (Join-Path $BadFmtDir 'Config.yaml') -Value "Type: PackageTask`nStateFormat: 1`nIce:`n  Fields: [ReleaseNotes]`n  RetryRuns: 1`n"
-    Set-Content -LiteralPath (Join-Path $BadBoolDir 'Config.yaml') -Value "Type: PackageTask`nStateFormat: true`nIce:`n  Fields: [ReleaseNotes]`n  RetryRuns: 1`n"
-    Set-Content -LiteralPath (Join-Path $BadRetryDir 'Config.yaml') -Value "Type: PackageTask`nStateFormat: 2`nIce:`n  Fields: [ReleaseNotes]`n  RetryRuns: -1`n"
-    Set-Content -LiteralPath (Join-Path $BadGhDir 'Config.yaml') -Value "Type: PackageTask`nStateFormat: 2`nIce:`n  Handler: GitHubReleaseBody`n  Repository: example/app`n  Locale: en-US`n  Fields: [ReleaseNotes, ReleaseNotesUrl]`n  RetryRuns: 1`n"
-    Set-Content -LiteralPath (Join-Path $BadGhLocDir 'Config.yaml') -Value "Type: PackageTask`nStateFormat: 2`nIce:`n  Handler: GitHubReleaseBody`n  Repository: example/app`n  Locales: [en-US]`n  Fields: [ReleaseNotes]`n  RetryRuns: 1`n"
-    Set-Content -LiteralPath (Join-Path $BadGhArrLocDir 'Config.yaml') -Value "Type: PackageTask`nStateFormat: 2`nIce:`n  Handler: GitHubReleaseBody`n  Repository: example/app`n  Locale: [en-US, fr-FR]`n  Fields: [ReleaseNotes]`n  RetryRuns: 1`n"
+    $null = New-Item -Path $BadGhLocDir, $BadGhArrLocDir -ItemType Directory -Force
+    Set-Content -LiteralPath (Join-Path $BadRetryDir 'Config.yaml') -Value "Type: PackageTask`nIce:`n  Fields: [ReleaseNotes]`n  RetryRuns: -1`n"
+    Set-Content -LiteralPath (Join-Path $BadGhDir 'Config.yaml') -Value "Type: PackageTask`nIce:`n  Handler: GitHubReleaseBody`n  Repository: example/app`n  Locale: en-US`n  Fields: [ReleaseNotes, ReleaseNotesUrl]`n  RetryRuns: 1`n"
+    Set-Content -LiteralPath (Join-Path $BadGhLocDir 'Config.yaml') -Value "Type: PackageTask`nIce:`n  Handler: GitHubReleaseBody`n  Repository: example/app`n  Locales: [en-US]`n  Fields: [ReleaseNotes]`n  RetryRuns: 1`n"
+    Set-Content -LiteralPath (Join-Path $BadGhArrLocDir 'Config.yaml') -Value "Type: PackageTask`nIce:`n  Handler: GitHubReleaseBody`n  Repository: example/app`n  Locale: [en-US, fr-FR]`n  Fields: [ReleaseNotes]`n  RetryRuns: 1`n"
 
-    # Validation parity rejects invalid policies (including Boolean StateFormat and non-scalar GitHubReleaseBody Locale) and unconfigured -Fields
-    { & $Script:PreviewScript -Name 'Vendor.BadFormat' -TasksRoot $TasksRoot -NoPluginImport } | Should -Throw '*StateFormat: 2*'
-    { & $Script:PreviewScript -Name 'Vendor.BadBoolFormat' -TasksRoot $TasksRoot -NoPluginImport } | Should -Throw '*StateFormat: 2*'
+    # Validation parity rejects invalid policies (including non-scalar GitHubReleaseBody Locale) and unconfigured -Fields
     { & $Script:PreviewScript -Name 'Vendor.BadRetry' -TasksRoot $TasksRoot -NoPluginImport } | Should -Throw '*RetryRuns*'
     { & $Script:PreviewScript -Name 'Vendor.BadGitHub' -TasksRoot $TasksRoot -NoPluginImport } | Should -Throw '*GitHubReleaseBody*'
     { & $Script:PreviewScript -Name 'Vendor.BadGitHubLocale' -TasksRoot $TasksRoot -NoPluginImport } | Should -Throw '*GitHubReleaseBody*'
@@ -224,5 +217,23 @@ State:
     $Parsed.SourceVersion | Should -BeExactly '2.3.4'
     $Parsed.PackageVersion | Should -BeExactly '2.3.4.0'
     $Parsed.Locales[0].ReleaseNotesPreview | Should -BeExactly 'Notes for 2.3.4 / 2.3.4.0'
+
+    # Newer numeric head omitting RealVersion is authoritative as a unit (does NOT inherit stale RealVersion from State.yaml or Log_2.yaml)
+    Set-Content -LiteralPath (Join-Path $V2Dir 'State.yaml') -Value "StateFormat: 2`nSnapshotId: 2`nComparison:`n  Version: '2.3.4'`n  RealVersion: '2.3.4.99'`n"
+    Set-Content -LiteralPath (Join-Path $V2Dir 'Log_3.yaml') -Value "StateFormat: 2`nSnapshotId: 3`nState:`n  Version: '2.4.0'`n"
+    $NoReal = & $Script:PreviewScript -Name 'Vendor.V2App' -TasksRoot $TasksRoot -NoPluginImport
+    $NoReal.SourceVersion | Should -BeExactly '2.4.0'
+    $NoReal.PackageVersion | Should -BeExactly '2.4.0'
+
+    # Unwrapped numeric log and orphan State.yaml are rejected just like the v2 runner
+    $UnwrappedDir = Join-Path $TasksRoot 'Vendor.Unwrapped'
+    $OrphanDir = Join-Path $TasksRoot 'Vendor.OrphanCheckpoint'
+    $null = New-Item -Path $UnwrappedDir, $OrphanDir -ItemType Directory -Force
+    Set-Content -LiteralPath (Join-Path $UnwrappedDir 'Config.yaml') -Value "Type: PackageTask`nWinGetIdentifier: Vendor.Unwrapped`nIce:`n  Locale: en-US`n  Fields: [ReleaseNotes]`n  RetryRuns: 1`n"
+    Set-Content -LiteralPath (Join-Path $UnwrappedDir 'Log_1.yaml') -Value "Version: '1.0.0'`n"
+    Set-Content -LiteralPath (Join-Path $OrphanDir 'Config.yaml') -Value "Type: PackageTask`nWinGetIdentifier: Vendor.OrphanCheckpoint`nIce:`n  Locale: en-US`n  Fields: [ReleaseNotes]`n  RetryRuns: 1`n"
+    Set-Content -LiteralPath (Join-Path $OrphanDir 'State.yaml') -Value "Version: '1.0.0'`n"
+    { & $Script:PreviewScript -Name 'Vendor.Unwrapped' -TasksRoot $TasksRoot -NoPluginImport } | Should -Throw '*Invalid v2 task snapshot*'
+    { & $Script:PreviewScript -Name 'Vendor.OrphanCheckpoint' -TasksRoot $TasksRoot -NoPluginImport } | Should -Throw '*has no numeric release snapshots*'
   }
 }

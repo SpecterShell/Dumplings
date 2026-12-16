@@ -72,7 +72,7 @@ Describe 'Redisant bilingual Ice offline manifests' -Tag Offline -Skip:(-not $Is
       Copy-Item -LiteralPath "$repo/Tasks/$Package/Ice.ps1" -Destination $dir
       Copy-Item -LiteralPath "$repo/Tasks/Redisant.Changelog" -Destination $root -Recurse
     }
-    @{ Version = $oldVersion; Installer = @(); Locale = @() } | ConvertTo-Yaml -OutFile "$dir/State.yaml"
+    @{ StateFormat = 2; State = @{ Version = $oldVersion; Installer = @(); Locale = @() } } | ConvertTo-Yaml -OutFile "$dir/Log_1.yaml"
     $Global:DumplingsPreference = New-CursorDryPreference $dir -Force
     $Global:DumplingsPreference.EnableWrite = $true
     Add-CursorReference $dir $Package $oldVersion @(@{
@@ -127,9 +127,6 @@ Describe 'Redisant bilingual Ice offline manifests' -Tag Offline -Skip:(-not $Is
       }
       $responses[$Uri.AbsoluteUri].Content
     }
-    Mock Get-WinGetGitHubApiTokenUser -ModuleName WinGetSubmission { @{ login = 'offline' } }
-    Mock Invoke-GitHubApi -ModuleName WinGetSubmission { throw 'Unexpected remote GitHub request' }
-    Mock New-WinGetGitHubPullRequest -ModuleName WinGetSubmission { throw 'No publishing allowed' }
     Mock Register-PackageTaskCachedInstallerSignature -ModuleName TaskEffects {}
     Mock Invoke-WinGetInstallerDownload -ModuleName WinGetManifestUpdate { throw 'Expected the supplied ZIP to be reused.' }
 
@@ -138,7 +135,7 @@ Describe 'Redisant bilingual Ice offline manifests' -Tag Offline -Skip:(-not $Is
     Compare-Object $before @(Get-CursorReplayFiles $dir) -Property Path, Hash | Should -BeNullOrEmpty
     Should -Invoke Invoke-GitHubApi -Times 1 -Exactly
     $installerRequests | Should -HaveCount 1
-    $task.Logs | Should -Contain 'Running in dry mode. Exiting...'
+    $task.Logs | Should -Contain "Publication 'offline-pub': Planned"
     $task.PendingTaskUpdate.Outcome | Should -BeExactly 'Forced'
     if ($Fixture.StateOnly) {
       Should -Invoke Invoke-WebRequest -Times 1 -Exactly -ParameterFilter { $Uri.AbsoluteUri -ceq $englishUri }
@@ -171,7 +168,7 @@ Describe 'Redisant bilingual Ice offline manifests' -Tag Offline -Skip:(-not $Is
     $manifest.Installers[0].NestedInstallerFiles[0].RelativeFilePath | Should -BeExactly $Fixture.Nested
     ([datetime]$manifest.Installers[0].ReleaseDate).ToString('yyyy-MM-dd') | Should -BeExactly '2026-07-17'
     $manifest.DefaultLocalization.ReleaseNotes | Should -BeExactly "- $english"
-    $cnManifest = Get-Content "$Global:DumplingsOutput/WinGet/$Package/$version/$Package.locale.zh-CN.yaml" -Raw | ConvertFrom-Yaml -Ordered
+    $cnManifest = Get-Content "$Global:DumplingsOutput/WinGet/$Package/offline-pub/$Package.locale.zh-CN.yaml" -Raw | ConvertFrom-Yaml -Ordered
     $expectedChinese = "- $([Net.WebUtility]::HtmlDecode($chinese))"
     if ($Scenario -ceq 'Exact') {
       $cnManifest.ReleaseNotes | Should -BeExactly $expectedChinese
@@ -179,11 +176,11 @@ Describe 'Redisant bilingual Ice offline manifests' -Tag Offline -Skip:(-not $Is
       $cnManifest.ReleaseNotes | Should -BeNullOrEmpty
     }
     if ($Fixture.StateOnly) {
-      # A real write still upgrades the legacy snapshot without scheduling Ice.
+      # A real write persists the new numbered snapshot without scheduling Ice.
       $Global:DumplingsPreference.Dry = $Global:DumplingsPreference.EnableSubmit = $Global:DumplingsPreference.Force = $false
       New-RedisantArchive $archive $Fixture.Nested
       $null = Invoke-CursorFixtureTask $dir $Package
-      $snapshot = Get-Content "$dir/Log_1.yaml" -Raw | ConvertFrom-Yaml -Ordered
+      $snapshot = Get-Content "$dir/Log_2.yaml" -Raw | ConvertFrom-Yaml -Ordered
       $snapshot.StateFormat | Should -Be 2
       $snapshot.State.Version | Should -BeExactly $version
       $snapshot.IceSnapshot | Should -BeNullOrEmpty
@@ -198,11 +195,12 @@ Describe 'Redisant bilingual Ice offline manifests' -Tag Offline -Skip:(-not $Is
     $before = @(Get-CursorReplayFiles $dir)
     $responses[$chineseUri].Content = New-RedisantHistory $version $Fixture.ProductPath $true $chinese Exact
     $Global:DumplingsPreference.Dry = $Global:DumplingsPreference.EnableSubmit = $true
-    Mock Submit-DumplingsIceMetadata -ModuleName WinGetSubmission {
+    Mock Submit-DumplingsPublicationIceMetadata -ModuleName WinGetPublicationIce {
       if (!$Global:DumplingsPreference.Dry) { throw 'Unexpected live Ice delivery' }
       'DryRun'
     }
-    $retry = New-DumplingsPackageTaskContext -Properties @{ Path = $dir; Name = $Package }
+    $pub = & "$PSScriptRoot/../New-OfflineLocalPublication.ps1" -RepoPath "$dir/repo"
+    $retry = New-DumplingsPackageTaskContext -Properties @{ Path = $dir; Name = $Package; Services = @{ publish = @($pub) } }
     try {
       $data = Get-DumplingsTaskData -Context $retry
       $data.PendingMetadata | Should -HaveCount 1
@@ -212,7 +210,7 @@ Describe 'Redisant bilingual Ice offline manifests' -Tag Offline -Skip:(-not $Is
       & $retry.ScriptPath -Context $retry
       $retry.PendingTaskUpdate.Outcome | Should -BeExactly 'Unchanged'
     } finally { $retry.ArtifactOwner.Dispose() }
-    Should -Invoke Submit-DumplingsIceMetadata -ModuleName WinGetSubmission -Times 1 -Exactly -ParameterFilter {
+    Should -Invoke Submit-DumplingsPublicationIceMetadata -ModuleName WinGetPublicationIce -Times 1 -Exactly -ParameterFilter {
       $Item.Target.PackageIdentifier -ceq $Package -and $Item.Target.PackageVersion -ceq $version -and
       $Item.Target.SourceVersion -ceq $version -and $Item.Target.PackageLocale -ceq 'zh-CN' -and
       $Values.Count -eq 1 -and $Values.ReleaseNotes -ceq $expectedChinese

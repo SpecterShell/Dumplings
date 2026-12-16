@@ -77,7 +77,7 @@ jobs:
             './Conformance/flat-plugins/CodebergReleaseSourceProvider.Tests.ps1'
             './Conformance/flat-plugins/AtomGitReleaseSourceProvider.Tests.ps1'
             './Conformance/flat-plugins/GiteeReleaseSourceProvider.Tests.ps1'
-            './Conformance/flat-plugins/WinGet.SubmissionStage.Tests.ps1'
+            './Conformance/flat-plugins/WinGet.PublicationStage.Tests.ps1'
             './Conformance/flat-plugins/WinGetRepositoryChainPreset.Tests.ps1'
             './Conformance/task-migrations/abc-dry-run'
             './Conformance/task-migrations/html-dry-run'
@@ -111,7 +111,7 @@ jobs:
       - name: Replay GitHub release metadata migrations offline
         run: |
           $config = New-PesterConfiguration
-          $config.Run.Path = @('./Conformance/ice-github-bulk', './Conformance/ice-github-next', './Conformance/ice-github-quoted')
+          $config.Run.Path = @('./Conformance/ice-github-bulk', './Conformance/ice-github-next', './Conformance/ice-github-quoted', './Conformance/ice-github-lists')
           $config.Run.PassThru = $true
           $config.TestResult.Enabled = $false
           $result = Invoke-Pester -Configuration $config
@@ -151,7 +151,7 @@ jobs:
           ./Conformance/manifest-sdk/Invoke-StagedDifferential.ps1 -CliPath ./Toolkits/manifest/Dumplings.ManifestSdk.Cli/bin/Release/net10.0/Dumplings.ManifestSdk.Cli.dll
       - name: Package and relocate the Prism plugin installation
         run: |
-          $stage = ./Utilities/Testing/New-DumplingsPluginStage.ps1 -Destination (Join-Path $env:RUNNER_TEMP 'build') -Plugin Task.Package, Host.StatusReport, Source.GitHubRelease, Content.Html, Content.Format
+          $stage = ./Utilities/Testing/New-DumplingsPluginStage.ps1 -Destination (Join-Path $env:RUNNER_TEMP 'build') -Plugin Task.Package, WinGet.Repository.Local, Host.StatusReport, Source.GitHubRelease, Content.Html, Content.Format
           $zip = Join-Path $env:RUNNER_TEMP 'prism-runtime.zip'
           [IO.Compression.ZipFile]::CreateFromDirectory($stage.FullName, $zip)
           [IO.Compression.ZipFile]::ExtractToDirectory($zip, (Join-Path $env:RUNNER_TEMP 'installed'))

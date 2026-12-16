@@ -4,6 +4,7 @@ param([object[]]$Policies = (& "$PSScriptRoot/RepresentativePolicies.ps1"))
 Describe 'Custom guarded real effects replay' {
   BeforeAll {
     $root = (Resolve-Path "$PSScriptRoot/../../..").Path
+    Import-Module "$root/Core/Libraries/Execution.psm1" -Global
     . "$root/Utilities/Testing/Import-DumplingsTestPlugins.ps1" -Plugin Task.Package, Content.Html, Content.Format
     . "$root/Modules/Dumplings.Plugins/Tests/Support/LegacyTaskModels/Import.ps1"
     . "$PSScriptRoot/../custom/NativeReplay.ps1"
@@ -15,14 +16,19 @@ Describe 'Custom guarded real effects replay' {
       $Context.CurrentState.Locale += @{ Locale = 'en-US'; Key = 'ReleaseNotes'; Value = 'offline notes' }
     }
     function Invoke-Code($this, $Code) { & $Code }
-    function Observe($Code, $Case, $Gate, $Enabled, $Failure, [switch]$Legacy) {
+    function Observe($Code, $Case, $Gate, $Enabled, $Failure, [switch]$Legacy, [bool]$Dry = $false) {
       $directory = Join-Path $TestDrive ([guid]::NewGuid().ToString())
       $null = New-Item $directory -ItemType Directory
       $null = New-Item (Join-Path $directory Script.ps1) -ItemType File
-      $Global:DumplingsPreference = @{ Dry = $true; Force = [bool]$Case.force; EnableWrite = $Enabled; EnableMessage = $Enabled; EnableSubmit = $Enabled }
+      $Global:DumplingsPreference = @{ Dry = $Dry; Force = [bool]$Case.force; EnableWrite = $Enabled; EnableMessage = $Enabled; EnableSubmit = $Enabled }
       $claims = [Collections.Concurrent.ConcurrentDictionary[string, string]]::new([StringComparer]::OrdinalIgnoreCase)
       $Global:DumplingsStorage = @{ __DumplingsWinGetSubmissionClaims = $claims }
-      $properties = @{ Name = 'Fixture'; Path = $directory; Config = @{ WinGetIdentifier = 'Example.2.2.2'; CheckVersionOnly = [bool]$Case.checkVersionOnly } }
+      $pubClaims = [Collections.Concurrent.ConcurrentDictionary[string, string]]::new([StringComparer]::OrdinalIgnoreCase)
+      $Global:DumplingsSessionStorage = [ordered]@{
+        ClaimNamespaces = [Collections.Concurrent.ConcurrentDictionary[string, Collections.Concurrent.ConcurrentDictionary[string, string]]]::new([StringComparer]::Ordinal)
+      }
+      $Global:DumplingsSessionStorage.ClaimNamespaces['winget.publication.destination'] = $pubClaims
+      $properties = @{ Name = 'Fixture'; Path = $directory; Config = @{ WinGetIdentifier = 'Example.2.2.2'; CheckVersionOnly = [bool]$Case.checkVersionOnly }; Services = @{ publish = @($stubPub) } }
       $task = if ($Legacy) { [PackageTask]::new($properties) }
       else { New-DumplingsPackageTaskContext -Properties $properties }
       if ($null -ne $Case.last) {
@@ -34,7 +40,11 @@ Describe 'Custom guarded real effects replay' {
       # Every supported index (2 or -1) matches 2; Snagit prefixes the major with 20.
       if ($Gate -eq 'year') { $task.Config.WinGetIdentifier = 'Example.202.202.202' }
       if ($Gate -eq 'reject') { $task.Config.WinGetIdentifier = 'Example.9.9.9' }
-      if ($Failure -eq 'claim') { $claims[$task.Config.WinGetIdentifier] = 'Other' }
+      if ($Failure -eq 'claim') {
+        $pubClaims[$task.Config.WinGetIdentifier] = 'Other'
+        $pubClaims['Example.202.202.202'] = 'Other'
+        $pubClaims['Example.2.2.2'] = 'Other'
+      }
       $script:submitted = [Collections.Generic.List[string]]::new()
       $script:queued = [Collections.Generic.List[string]]::new()
       $script:failure = $Failure
@@ -46,12 +56,13 @@ Describe 'Custom guarded real effects replay' {
         if ($Legacy) { $task.Dispose() }
         else { $task.ArtifactOwner.Dispose() }
       }
-      $statePath = Join-Path $directory State.yaml
-      $written = if (Test-Path $statePath) { Get-Content $statePath -Raw } else { $null }
+      $logPath = Join-Path $directory Log_1.yaml
+      $written = if (Test-Path $logPath) { Get-Content $logPath -Raw } else { $null }
       $observation = @{
         State = $task.CurrentState; Prior = $task.LastState; Flags = $task.Status.ToArray(); Logs = $task.Logs.ToArray()
         MessageEnabled = $task.MessageEnabled; Queue = $script:queued.ToArray(); Submitted = $script:submitted.ToArray()
-        Written = $written; Error = $errorText; Claims = @($claims.Keys | Sort-Object)
+        Written = $written; Error = $errorText; Claims = @($pubClaims.Keys | Sort-Object)
+        DiskFiles = @(Get-ChildItem -LiteralPath $directory -File -Filter '*.yaml' | Select-Object -ExpandProperty Name)
       }
       return $observation
     }
@@ -60,16 +71,26 @@ Describe 'Custom guarded real effects replay' {
       if ($script:failure -eq 'message') { throw 'transport failed' }
       [pscustomobject]@{ State = 'Pending' }
     }
-    Mock Send-WinGetManifest -ModuleName TaskEffects {
-      $script:submitted.Add($Task.CurrentState.Version)
-      if ($script:failure -eq 'submit') { throw 'submission failed' }
-      if ($script:failure -eq 'archive-second' -and $script:submitted.Count -eq 2) { throw 'archive submission failed' }
+    $savedPubProvider = Get-DumplingsTaskDeliveryProvider -Kind 'Publication'
+    $stubPub = [pscustomobject]@{ Id = 'offline-pub'; ManifestPath = 'manifests'; Config = @{ Mode = 'Commit'; Branch = 'master' }; Reader = $null; Writer = $null; PullRequest = $null }
+    Register-DumplingsTaskDeliveryProvider -Kind 'Publication' -Handlers @{
+      SelectPublications     = { param($Pubs, $Cfg) @($Pubs) }
+      InvokePublication      = {
+        param($Pub, $Task, $Dry, $OutPath, $Skip, $Logger, $IsRec)
+        $claimRes = Request-DumplingsClaim -Namespace 'winget.publication.destination' -Key $Task.Config.WinGetIdentifier -Owner $Task.Name
+        if (-not $claimRes.Acquired) { return [ordered]@{ Status = 'SkippedClaim'; TargetId = $Pub.Id } }
+        $script:submitted.Add($Task.CurrentState.Version)
+        if ($script:failure -eq 'submit') { throw 'submission failed' }
+        if ($script:failure -eq 'archive-second' -and $script:submitted.Count -eq 2) { throw 'archive submission failed' }
+        [ordered]@{ Status = 'Planned'; TargetId = $Pub.Id }
+      }
+      SaveReceipt            = {}
+      ResumePublicationPlan  = {}
+      GetDestinationClaimKey = { param($K, $O, $R, $Id, $M, $P, $Mo, $B) "$P" }
     }
-    Mock Get-Date -ModuleName TaskEffects {
+    Mock Register-PackageTaskCachedInstallerSignature -ModuleName TaskEffects {
       if ($script:failure -eq 'write') { throw 'write preparation failed' }
-      '20261203T000000Z'
     }
-    Mock Register-PackageTaskCachedInstallerSignature -ModuleName TaskEffects {}
     Mock Invoke-WebRequest { throw 'Network forbidden in offline replay' }
     Mock Invoke-RestMethod { throw 'Network forbidden in offline replay' }
   }
@@ -126,9 +147,14 @@ Describe 'Custom guarded real effects replay' {
       $old.Submitted.Count | Should -Be 0
       $count++
     }
+    $dryCase = $fixture.cases.Where({ $_.id -eq 'updated-and-changed' })[0]
+    $dryObs = Observe -Code $AfterReplay -Case $dryCase -Gate $MatchingGate -Enabled $true -Failure '' -Dry $true
+    $dryObs.DiskFiles.Count | Should -Be 0
+    $dryObs.Written | Should -BeNullOrEmpty
     $count | Should -Be (42 + $fixture.validation.Count)
   }
   AfterAll {
+    if ($savedPubProvider) { Register-DumplingsTaskDeliveryProvider -Kind 'Publication' -Handlers $savedPubProvider }
     Remove-Item Function:\Write-Log, Function:\Show-Markdown -ErrorAction Ignore
   }
 }

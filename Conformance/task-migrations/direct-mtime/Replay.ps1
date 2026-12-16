@@ -55,7 +55,13 @@ function Invoke-Observation($id, $code, $prior, $stamp, $version, $payload, $for
 
   $work = (New-Item -ItemType Directory "$scratch/$([guid]::NewGuid())").FullName
   [IO.File]::WriteAllText("$work/Script.ps1", $code)
-  if ($prior) { $prior | ConvertTo-Yaml -OutFile "$work/State.yaml" }
+  if ($prior) {
+    if ($Legacy) {
+      $prior | ConvertTo-Yaml -OutFile "$work/State.yaml"
+    } else {
+      [ordered]@{ StateFormat = 2; State = $prior } | ConvertTo-Yaml -OutFile "$work/Log_1.yaml"
+    }
+  }
   Initialize-ReplayPreference $force $work
   $global:CustomSingleEvents = [Collections.Generic.List[object]]::new()
   $requests = [Collections.Generic.List[string]]::new()
@@ -110,13 +116,13 @@ Initialize-SingleReplay $scratch
   }
 }
 & (Get-Module InstallerTracking -All | Select-Object -First 1) {
-  function script:Get-WinGetWinINetResponseHeader([uri]$Uri, $Method, $Header) {
+  function script:Invoke-HttpInstallerHeaderProbe([uri]$Uri, $Method, $Header) {
     if ($Header.Count) { throw 'Unexpected probe headers' }
     $fixture = $global:DirectMtimeFixture
     $fixture.Requests.Add("$Method $($Uri.AbsoluteUri)")
     @{ StatusCode = 200; RequestUri = $Uri.AbsoluteUri; Headers = @{ 'Last-Modified' = $fixture.Stamp } }
   }
-  function script:Invoke-WinGetInstallerDownload([uri]$Uri, $DestinationPath, $Header) {
+  function script:Invoke-HttpInstallerDownload([uri]$Uri, $DestinationPath, $Header) {
     if ($Header.Count) { throw 'Unexpected download headers' }
     $fixture = $global:DirectMtimeFixture
     $fixture.Requests.Add("GET $($Uri.AbsoluteUri)")
@@ -176,7 +182,6 @@ foreach ($id in $ids) {
 
 $Result = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
   Validator             = 'LastModified'
-  LegacyState           = @{ ValidatorField = 'LastModified' }
   AllowRollback         = $true
   SkipOlderLastModified = $true
   ReadVersion           = { param($Path) __READER__ }

@@ -72,12 +72,12 @@ Describe 'Eudic provider and consumer' -Tag Offline -Skip:(-not $IsWindows) {
     $newest = (Get-EudicFixtureRelease $fixtureLatest '2026-11-24' 'Fresh fixture notes.')
     $newer = Get-EudicFixtureRelease $next '2026-12-03' 'Newer fixture notes.'
     $previous = Get-EudicFixtureRelease $prior '2026-11-23' 'Old notes must not replace a newer catalog entry.'
-    @{ Version = $fixtureLatest; Installer = @(@{ InstallerUrl = $newest.url }); Locale = @() } |
-      ConvertTo-Yaml -OutFile "$p/State.yaml"
-    @{ Version = $prior; Installer = @(@{ InstallerUrl = $previous.url }); Locale = @() } |
-      ConvertTo-Yaml -OutFile "$p/Log_20261123T180200Z.yaml"
-    @{ Version = "$prior.0"; Installer = @(@{ InstallerUrl = $installer }); Locale = @() } |
-      ConvertTo-Yaml -OutFile "$c/State.yaml"
+    @{ StateFormat = 2; State = @{ Version = $prior; Installer = @(@{ InstallerUrl = $previous.url }); Locale = @() } } |
+      ConvertTo-Yaml -OutFile "$p/Log_1.yaml"
+    @{ StateFormat = 2; State = @{ Version = $fixtureLatest; Installer = @(@{ InstallerUrl = $newest.url }); Locale = @() } } |
+      ConvertTo-Yaml -OutFile "$p/Log_2.yaml"
+    @{ StateFormat = 2; State = @{ Version = "$prior.0"; Installer = @(@{ InstallerUrl = $installer }); Locale = @() } } |
+      ConvertTo-Yaml -OutFile "$c/Log_1.yaml"
     $catalog = [ordered]@{ $prior = @{ ReleaseTime = '2026-11-23'; ReleaseNotesCN = 'Historical fixture notes.' } }
     if (!$Missing) { $catalog[$fixtureLatest] = @{ ReleaseTime = '2026-11-24'; ReleaseNotesCN = 'Saved fixture notes.' } }
     $catalog | ConvertTo-Yaml -OutFile "$p/Releases.yaml"
@@ -104,27 +104,25 @@ Describe 'Eudic provider and consumer' -Tag Offline -Skip:(-not $IsWindows) {
     }
     $calls.ToArray() | Should -Be @($fixtureLatest; if ($Force -and $First -notin 'Next', 'Text') { $prior })
     if ($Persist) {
-      $written = Get-Content "$p/Log_1.yaml" -Raw | ConvertFrom-Yaml -Ordered
+      $written = Get-Content "$p/Log_3.yaml" -Raw | ConvertFrom-Yaml -Ordered
       $written.State.Version | Should -BeExactly $next
       $written.SourceInputCursor | Should -BeExactly $fixtureLatest
     } else { Compare-Object $pBefore @(Get-CursorReplayFiles $p) -Property Path, Hash | Should -BeNullOrEmpty }
     if ($Reject) { return }
     if ($Replay -eq 'Old') {
       $providerTask.PendingTaskUpdate | Should -BeNullOrEmpty
-      $Global:DumplingsStorage.Eudic[$prior].ReleaseNotesCN | Should -BeExactly 'Historical fixture notes.'
+      $providerTask.PublishedExports.Eudic[$prior].ReleaseNotesCN | Should -BeExactly 'Historical fixture notes.'
     }
     $selected = ($First -eq 'Next' -or $Replay -eq 'Next') ? $next : $fixtureLatest
-    $Global:DumplingsStorage.Eudic[$selected].ReleaseNotesCN | Should -BeExactly ($ExpectedNotes ?? 'Saved fixture notes.')
+    $providerTask.PublishedExports.Eudic[$selected].ReleaseNotesCN | Should -BeExactly ($ExpectedNotes ?? 'Saved fixture notes.')
 
     Add-CursorReference $c $package "$prior.0" @(@{ InstallerType = 'nullsoft'; Scope = 'machine' }) -ChineseLocale
     $Global:DumplingsPreference.Force = $Global:DumplingsPreference.Dry = $Global:DumplingsPreference.EnableSubmit = $true
     $Global:DumplingsPreference.EnableWrite = $false
-    Mock Get-WinGetGitHubApiTokenUser -ModuleName WinGetSubmission { @{ login = 'offline' } }
     Mock Register-PackageTaskCachedInstallerSignature -ModuleName TaskEffects {}
-    Mock New-WinGetGitHubPullRequest -ModuleName WinGetSubmission { throw 'No publishing allowed' }
     Mock Invoke-WinGetInstallerDownload -ModuleName WinGetManifestUpdate { throw 'Unexpected installer download after the consumer supplied a hash' }
-    $consumerTask = Invoke-CursorFixtureTask $c $package
-    $consumerTask.Logs | Should -Contain 'Running in dry mode. Exiting...'
+    $consumerTask = Invoke-CursorFixtureTask $c $package -DependencyExports @{ '#EuSoft.Eudic' = $providerTask.PublishedExports }
+    $consumerTask.Logs | Should -Contain "Publication 'offline-pub': Planned"
     Compare-Object $cBefore @(Get-CursorReplayFiles $c) -Property Path, Hash | Should -BeNullOrEmpty
     $manifest = Read-CursorManifest $c $package "$selected.0"
     $manifest.PackageVersion | Should -BeExactly "$selected.0"
@@ -132,7 +130,7 @@ Describe 'Eudic provider and consumer' -Tag Offline -Skip:(-not $IsWindows) {
     $manifest.Installers[0].InstallerUrl | Should -Match "^$([regex]::Escape($installer))\?t=\d{8}$"
     $manifest.Installers[0].InstallerSha256 | Should -BeExactly $sha
     ([datetime]$manifest.Installers[0].ReleaseDate).ToString('yyyy-MM-dd') | Should -BeExactly ($selected -eq $next ? '2026-12-03' : '2026-11-24')
-    $locale = Get-Content "$c/Outputs/WinGet/$package/$selected.0/$package.locale.zh-CN.yaml" -Raw | ConvertFrom-Yaml -Ordered
+    $locale = Get-Content "$c/Outputs/WinGet/$package/offline-pub/$package.locale.zh-CN.yaml" -Raw | ConvertFrom-Yaml -Ordered
     $locale.ReleaseNotes | Should -BeExactly ($ExpectedNotes ?? 'Saved fixture notes.')
   }
 }

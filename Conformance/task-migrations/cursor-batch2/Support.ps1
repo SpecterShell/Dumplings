@@ -3,20 +3,18 @@
 function Enter-CursorReplayScope ([string]$Root) {
   Import-Module PowerHTML, powershell-yaml -ErrorAction Stop
   Import-Module "$Root/Core/Libraries/Logging.psm1" -Global
+  Import-Module "$Root/Core/Libraries/Execution.psm1" -Global
   . "$Root/Utilities/Testing/Import-DumplingsTestPlugins.ps1" -Plugin Task.Package, Content.Html, Content.Format, Source.GitHubRelease
-  $module = (Get-Command Send-WinGetManifest -ErrorAction Stop).Module
-  $login = & $module { $Script:GitHubTokenUsername; $Script:GitHubTokenUsername = $null }
-  $names = 'DumplingsCache', 'DumplingsStorage', 'DumplingsOutput', 'DumplingsPreference'
+  $names = 'DumplingsCache', 'DumplingsStorage', 'DumplingsSessionStorage', 'DumplingsOutput', 'DumplingsPreference'
   $saved = @{}
   foreach ($name in $names) {
     $var = Get-Variable -Name $name -Scope Global -ErrorAction Ignore
     if ($var) { $saved[$name] = $var.Value }
   }
-  @{ Module = $module; Login = $login; Globals = $names; Saved = $saved }
+  @{ Globals = $names; Saved = $saved }
 }
 
 function Exit-CursorReplayScope ($Scope) {
-  & $Scope.Module { param ($Login) $Script:GitHubTokenUsername = $Login } $Scope.Login
   foreach ($name in $Scope.Globals) {
     if ($Scope.Saved.ContainsKey($name)) { Set-Variable -Name $name -Scope Global -Value $Scope.Saved[$name] }
     else { Remove-Variable -Name $name -Scope Global -ErrorAction Ignore }
@@ -32,12 +30,10 @@ function New-CursorReplayDirectory ($Root, $Repo, $Name) {
 function New-CursorDryPreference ($Directory, [switch]$Force) {
   $Global:DumplingsOutput = "$Directory/Outputs"
   $Global:DumplingsCache = [IO.Directory]::CreateDirectory("$Directory/cache").FullName
-  $Global:DumplingsStorage = [hashtable]::Synchronized(@{
-      __DumplingsWinGetSubmissionClaims = [Collections.Concurrent.ConcurrentDictionary[string, string]]::new([StringComparer]::OrdinalIgnoreCase)
-    })
+  $Global:DumplingsStorage = [hashtable]::Synchronized(@{})
   $preference = @{
     Dry = $true; EnableSubmit = $true; EnableWrite = $false; EnableMessage = $false
-    SkipInstallerAnalysis = $true; WinGetOriginRepoOwner = 'offline'; LocalRepoPath = "$Directory/repo"
+    SkipInstallerAnalysis = $true
   }
   if ($Force) { $preference.Force = $true }
   $preference
@@ -59,10 +55,15 @@ function Add-CursorReference ($Directory, $Package, $Version, [hashtable[]]$Vari
   }
 }
 
-function Invoke-CursorFixtureTask ($Directory, $Name) {
-  $task = New-DumplingsPackageTaskContext -Properties @{ Path = $Directory; Name = $Name }
-  try { & $task.ScriptPath -Context $task; $task }
-  finally { $task.ArtifactOwner.Dispose() }
+function Invoke-CursorFixtureTask ($Directory, $Name, [hashtable]$DependencyExports = @{}) {
+  $pub = & "$PSScriptRoot/../New-OfflineLocalPublication.ps1" -RepoPath "$Directory/repo"
+  $Global:DumplingsSessionStorage = @{ TaskExports = [ordered]@{}; TaskDependencyExports = $DependencyExports }
+  $task = New-DumplingsPackageTaskContext -Properties @{ Path = $Directory; Name = $Name; Services = @{ publish = @($pub) } }
+  try {
+    & $task.ScriptPath -Context $task
+    $task | Add-Member -NotePropertyName PublishedExports -NotePropertyValue $Global:DumplingsSessionStorage.TaskExports -Force
+    $task
+  } finally { $task.ArtifactOwner.Dispose() }
 }
 
 function Get-CursorReplayFiles ($Directory) {
@@ -70,5 +71,5 @@ function Get-CursorReplayFiles ($Directory) {
 }
 
 function Read-CursorManifest ($Directory, $Package, $Version) {
-  Read-WinGetLocalManifests -PackageIdentifier $Package -Path "$Directory/Outputs/WinGet/$Package/$Version" | ConvertFrom-WinGetManifestYaml
+  Read-WinGetLocalManifests -PackageIdentifier $Package -Path "$Directory/Outputs/WinGet/$Package/offline-pub" | ConvertFrom-WinGetManifestYaml
 }

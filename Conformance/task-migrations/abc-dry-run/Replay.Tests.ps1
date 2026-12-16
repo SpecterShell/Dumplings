@@ -38,7 +38,7 @@ Describe 'ABC.PowerExtension checkout and relocated dry-run parity' -Tag Offline
     $observed.state.Installer[0].InstallerSha256 | Should -BeExactly $hash
     $observed.dryReturns | Should -Be ([int]$emit)
 
-    $files = @(if ($emit) { '', '.installer', '.locale.en-US', '.locale.zh-CN' | ForEach-Object { "$TaskName/$version/$TaskName$_.yaml" } })
+    $files = @(if ($emit) { '', '.installer', '.locale.en-US', '.locale.zh-CN' | ForEach-Object { "$TaskName/offline-pub/$TaskName$_.yaml" } })
     Assert-DryRunManifestParity $run $files
     foreach ($file in $files) {
       $yaml = Get-Content -LiteralPath "$($run.Staged)/Outputs/WinGet/$file" -Raw | ConvertFrom-Yaml

@@ -64,9 +64,16 @@ if ($descriptorText -notmatch '(?m)^\s*Runtime\s*=') {
 #Requires -Version 7.6
 $HookDir = Join-Path $PSScriptRoot 'Hooks'
 @{
+  Provides = @('winget.repository.write')
   Apply = {
     param($Context, $Config)
     $Dir = $HookDir
+    $Desc = @{ Kind = 'GitHub'; Owner = 'offline'; Repository = 'winget-pkgs'; RepositoryId = 1; ManifestPath = 'manifests' }
+    $Writer = [pscustomobject]@{}
+    $Writer | Add-Member -MemberType ScriptMethod -Name GetDescriptor -Value { $Desc.Clone() }.GetNewClosure() -Force
+    $Writer | Add-Member -MemberType ScriptMethod -Name GetIdentity -Value { $Desc.Clone() }.GetNewClosure() -Force
+    $Writer | Add-Member -MemberType ScriptMethod -Name GetHead -Value { param($Ref) @{ Sha = '1' * 40; TreeSha = '2' * 40 } } -Force
+    $Context.Provide('winget.repository.write', $Writer)
     $Context.On('worker:starting', { param($EventContext) & (Join-Path $Dir 'WorkerStarting.ps1') -Context $EventContext }.GetNewClosure())
     $Context.On('task:after', { param($EventContext) & (Join-Path $Dir 'AfterTask.ps1') -Context $EventContext }.GetNewClosure())
   }.GetNewClosure()
@@ -119,7 +126,7 @@ foreach ($item in $cases) {
           $actual.candidate.Locale[0].Value -cne 'Fixed offline replay.') { throw "Prism enrichment mismatch: $file" }
       } elseif ($actual.candidate.Contains('ReleaseTime')) { throw "Unexpected enrichment: $file" }
       if ($submit) {
-        $installerFile = Join-Path $project 'Outputs/WinGet/qyzhg.Prism/2.0/qyzhg.Prism.installer.yaml'
+        $installerFile = Join-Path $project 'Outputs/WinGet/qyzhg.Prism/offline-pub/qyzhg.Prism.installer.yaml'
         $installerManifest = Get-Content -LiteralPath $installerFile -Raw | ConvertFrom-Yaml -Ordered
         if ($installerManifest.Installers.Count -ne $installerHashes.Count -or
           @($installerManifest.Installers.InstallerUrl | Sort-Object -Unique).Count -ne $installerHashes.Count) {

@@ -17,8 +17,6 @@ Describe 'Previous-cursor replay (<Package>)' -Tag Offline -Skip:(-not $IsWindow
     Import-Module PowerHTML, powershell-yaml -ErrorAction Stop
     Import-Module "$root/Core/Libraries/Logging.psm1" -Global
     . "$root/Utilities/Testing/Import-DumplingsTestPlugins.ps1" -Plugin Task.Package, Content.Html, Content.Format, Source.GitHubRelease
-    $submission = (Get-Command Send-WinGetManifest -ErrorAction Stop).Module
-    $savedLogin = & $submission { $Script:GitHubTokenUsername; $Script:GitHubTokenUsername = $null }
     $globals = 'DumplingsPreference', 'DumplingsStorage', 'DumplingsOutput', 'DumplingsCache'
     $saved = @{}
     foreach ($name in $globals) {
@@ -91,14 +89,14 @@ Describe 'Previous-cursor replay (<Package>)' -Tag Offline -Skip:(-not $IsWindow
     }
 
     function Invoke-FixtureRelease ($Directory) {
-      $task = New-DumplingsPackageTaskContext -Properties @{ Path = $Directory; Name = $Package }
+      $pub = & "$PSScriptRoot/../New-OfflineLocalPublication.ps1" -RepoPath "$Directory/repo"
+      $task = New-DumplingsPackageTaskContext -Properties @{ Path = $Directory; Name = $Package; Services = @{ publish = @($pub) } }
       try { & $task.ScriptPath -Context $task; $task }
       finally { $task.ArtifactOwner.Dispose() }
     }
   }
 
   AfterAll {
-    & $submission { param ($Login) $Script:GitHubTokenUsername = $Login } $savedLogin
     foreach ($name in $globals) {
       if ($saved.ContainsKey($name)) { Set-Variable -Name $name -Scope Global -Value $saved[$name] }
       else { Remove-Variable -Name $name -Scope Global -ErrorAction Ignore }
@@ -107,21 +105,21 @@ Describe 'Previous-cursor replay (<Package>)' -Tag Offline -Skip:(-not $IsWindow
 
   It '<Scenario>' -ForEach @(
     @{ Scenario = 'ordinary update'; Initial = 'Prior'; First = 'Latest'; Accept = 'Latest' }
-    @{ Scenario = 'no update without Force'; Mode = 'Legacy' }
-    @{ Scenario = 'force replays exact release through legacy history'; Mode = 'Legacy'; Force = $true; Replay = 'Latest'; Accept = 'Latest' }
-    @{ Scenario = 'force prefers recorded input over legacy history'; Mode = 'Recorded'; Force = $true; Replay = 'Latest'; Accept = 'Latest' }
-    @{ Scenario = 'newer release wins over history'; Mode = 'Legacy'; Force = $true; First = 'Next'; Accept = 'Next' }
+    @{ Scenario = 'no update without Force'; Mode = 'PriorLog' }
+    @{ Scenario = 'force replays exact release through prior snapshot history'; Mode = 'PriorLog'; Force = $true; Replay = 'Latest'; Accept = 'Latest' }
+    @{ Scenario = 'force prefers recorded input over prior snapshot history'; Mode = 'Recorded'; Force = $true; Replay = 'Latest'; Accept = 'Latest' }
+    @{ Scenario = 'newer release wins over history'; Mode = 'PriorLog'; Force = $true; First = 'Next'; Accept = 'Next' }
     @{ Scenario = 'same-version 200 keeps the recorded input'; Mode = 'Recorded'; Force = $true; First = 'Latest'; Accept = 'Latest' }
-    @{ Scenario = 'previous cursor yields a newer release'; Mode = 'Legacy'; Force = $true; Replay = 'Next'; Accept = 'Next' }
-    @{ Scenario = 'older replay is rejected'; Mode = 'Legacy'; Force = $true; Replay = 'Prior' }
-    @{ Scenario = 'older initial response is rejected even with Force'; Mode = 'Legacy'; Force = $true; First = 'Prior' }
-    @{ Scenario = 'no release from previous cursor'; Mode = 'Legacy'; Force = $true }
+    @{ Scenario = 'previous cursor yields a newer release'; Mode = 'PriorLog'; Force = $true; Replay = 'Next'; Accept = 'Next' }
+    @{ Scenario = 'older replay is rejected'; Mode = 'PriorLog'; Force = $true; Replay = 'Prior' }
+    @{ Scenario = 'older initial response is rejected even with Force'; Mode = 'PriorLog'; Force = $true; First = 'Prior' }
+    @{ Scenario = 'no release from previous cursor'; Mode = 'PriorLog'; Force = $true }
     @{ Scenario = 'no earlier history'; Force = $true }
     @{ Scenario = 'malformed recorded input is rejected'; Mode = 'InvalidCursor'; Force = $true }
     @{ Scenario = 'missing checkpoint and history'; Initial = 'Bootstrap'; Force = $true }
     @{ Scenario = 'first discovery records its bootstrap input'; Initial = 'Bootstrap'; Force = $true; First = 'Latest'; Accept = 'Latest' }
-    @{ Scenario = 'transport error must not trigger replay'; Mode = 'Legacy'; Force = $true; First = 'Error' }
-    @{ Scenario = 'malformed replay cannot prepare a manifest'; Mode = 'Legacy'; Force = $true; Replay = 'Latest'; BadResponse = $true }
+    @{ Scenario = 'transport error must not trigger replay'; Mode = 'PriorLog'; Force = $true; First = 'Error' }
+    @{ Scenario = 'malformed replay cannot prepare a manifest'; Mode = 'PriorLog'; Force = $true; Replay = 'Latest'; BadResponse = $true }
     @{ Scenario = 'saved cursor survives a write-only run and exact dry replay'; RoundTrip = $true; Initial = 'Prior'; First = 'Latest'; Accept = 'Latest' }
   ) {
     $dir = [IO.Directory]::CreateDirectory((Join-Path $TestDrive ([guid]::NewGuid()))).FullName
@@ -135,11 +133,14 @@ Describe 'Previous-cursor replay (<Package>)' -Tag Offline -Skip:(-not $IsWindow
       }
       if ($Mode -in 'Recorded', 'InvalidCursor') {
         $recorded = $Mode -eq 'Recorded' ? $Bootstrap : 'not-a-version'
-        @{ StateFormat = 2; State = $priorState; SourceInputCursor = $recorded } | ConvertTo-Yaml -OutFile "$dir/Log_1.yaml"
+        @{ StateFormat = 2; State = @{ Version = $Prior; Installer = @(); Locale = @() } } | ConvertTo-Yaml -OutFile "$dir/Log_1.yaml"
+        @{ StateFormat = 2; State = $priorState; SourceInputCursor = $recorded } | ConvertTo-Yaml -OutFile "$dir/Log_2.yaml"
+      } elseif ($Mode -eq 'PriorLog') {
+        @{ StateFormat = 2; State = @{ Version = $Prior; Installer = @(); Locale = @() } } | ConvertTo-Yaml -OutFile "$dir/Log_1.yaml"
+        @{ StateFormat = 2; State = $priorState } | ConvertTo-Yaml -OutFile "$dir/Log_2.yaml"
       } else {
-        $priorState | ConvertTo-Yaml -OutFile "$dir/State.yaml"
+        @{ StateFormat = 2; State = $priorState } | ConvertTo-Yaml -OutFile "$dir/Log_1.yaml"
       }
-      if ($Mode) { @{ Version = $Prior } | ConvertTo-Yaml -OutFile "$dir/Log_20250101T000000Z.yaml" }
     }
     $Global:DumplingsOutput = "$dir/Outputs"
     $Global:DumplingsCache = [IO.Directory]::CreateDirectory("$dir/cache").FullName
@@ -159,9 +160,6 @@ Describe 'Previous-cursor replay (<Package>)' -Tag Offline -Skip:(-not $IsWindow
     $leaf = Get-WinGetLocalPackagePath -PackageIdentifier $Package -PackageVersion $Prior -RootPath "$dir/repo/manifests"
     $null = New-Item -ItemType Directory $leaf -Force
     $manifest | ConvertTo-Yaml -OutFile "$leaf/$Package.yaml"
-    Mock Get-WinGetGitHubApiTokenUser -ModuleName WinGetSubmission { @{ login = 'offline' } }
-    Mock Find-WinGetGitHubPullRequest -ModuleName WinGetSubmission { throw 'No GitHub search allowed' }
-    Mock New-WinGetGitHubPullRequest -ModuleName WinGetSubmission { throw 'No publishing allowed' }
     Mock Register-PackageTaskInstallerSignature -ModuleName WinGetManifestUpdate {}
     Mock Register-PackageTaskCachedInstallerSignature -ModuleName TaskEffects {}
     Mock Invoke-WinGetInstallerDownload -ModuleName WinGetManifestUpdate {
@@ -180,7 +178,7 @@ Describe 'Previous-cursor replay (<Package>)' -Tag Offline -Skip:(-not $IsWindow
     if ($Mode) { $responses[$replayCursor] = switch ($Replay) { 'Latest' { $Latest }; 'Next' { $Next }; 'Prior' { $Prior } } }
     $Expected = switch ($Accept) { 'Latest' { $Latest }; 'Next' { $Next } }
     $expectedDate = $Accept -eq 'Next' ? $NextDate : $Date
-    $expectedCalls = @($initialCursor; if ($Force -and !$First -and $Mode -in 'Recorded', 'Legacy') { $replayCursor })
+    $expectedCalls = @($initialCursor; if ($Force -and !$First -and $Mode -in 'Recorded', 'PriorLog') { $replayCursor })
     $fixtureFiles = @(Get-ChildItem -LiteralPath $dir -Filter '*.yaml' | Get-FileHash | Sort-Object Path)
     if ($First -eq 'Error') {
       { Invoke-FixtureRelease $dir } | Should -Throw '*Frozen transport error*'
@@ -194,7 +192,7 @@ Describe 'Previous-cursor replay (<Package>)' -Tag Offline -Skip:(-not $IsWindow
     }
     if ($RoundTrip) {
       $calls.ToArray() | Should -Be @($Prior)
-      $log = Get-Content "$dir/Log_1.yaml" -Raw | ConvertFrom-Yaml -Ordered
+      $log = Get-Content "$dir/Log_2.yaml" -Raw | ConvertFrom-Yaml -Ordered
       $log.SourceInputCursor | Should -BeExactly $Prior
       $log.State.Version | Should -BeExactly $Latest
       $fixtureFiles = @(Get-ChildItem -LiteralPath $dir -Filter '*.yaml' | Get-FileHash | Sort-Object Path)
@@ -216,8 +214,8 @@ Describe 'Previous-cursor replay (<Package>)' -Tag Offline -Skip:(-not $IsWindow
     $task.CurrentState.Installer[0].InstallerUrl | Should -BeExactly (Get-FixtureInstallerUrl $Expected)
     $expectedCursor = if ($First -eq 'Latest' -and $Mode -eq 'Recorded') { $Bootstrap } else { $expectedCalls[-1] }
     $task.SourceInputCursor | Should -BeExactly $expectedCursor
-    $task.Logs | Should -Contain 'Running in dry mode. Exiting...'
-    $output = "$dir/Outputs/WinGet/$Package/$Expected"
+    $task.Logs | Should -Contain "Publication 'offline-pub': Planned"
+    $output = "$dir/Outputs/WinGet/$Package/offline-pub"
     $model = Read-WinGetLocalManifests -PackageIdentifier $Package -Path $output | ConvertFrom-WinGetManifestYaml
     $model.PackageIdentifier | Should -BeExactly $Package
     $model.PackageVersion | Should -BeExactly $Expected

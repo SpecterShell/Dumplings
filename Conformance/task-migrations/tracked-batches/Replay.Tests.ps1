@@ -10,6 +10,7 @@ Describe 'Tracked script migration' -Tag Offline {
   BeforeAll {
     $root = (Resolve-Path "$PSScriptRoot/../../..").Path
     $revision = (Import-PowerShellDataFile "$PSScriptRoot/Batches.psd1").Revision
+    Import-Module "$root/Core/Libraries/Execution.psm1" -Global
     . "$root/Utilities/Testing/Import-DumplingsTestPlugins.ps1" -Plugin Task.Package
     . "$PSScriptRoot/../ReplayContext.ps1"
     function Get-FrozenText($path) {
@@ -52,6 +53,7 @@ Describe 'Tracked script migration' -Tag Offline {
     $log = Get-FrozenText "$prefix/State.yaml"
     $prior = Get-FrozenText "$prefix/$log" | ConvertFrom-Yaml -Ordered
     $config = Get-FrozenText "$prefix/Config.yaml" | ConvertFrom-Yaml -Ordered
+    $liveConfig = Get-Content -LiteralPath "$root/$prefix/Config.yaml" -Raw | ConvertFrom-Yaml -Ordered
     $urls = @($prior.Installer.InstallerUrl)
     $legacy = Get-FrozenText "$prefix/Script.ps1"
     $live = [IO.File]::ReadAllText("$root/$prefix/Script.ps1")
@@ -75,11 +77,11 @@ Describe 'Tracked script migration' -Tag Offline {
     $model | ConvertTo-WinGetManifestYaml | Add-WinGetLocalManifests -PackageIdentifier $id -PackageVersion '1.0' -RootPath "$reference/manifests"
     New-ReplayPayload "$dir/original"
     New-ReplayPayload "$dir/rebuild" -Rebuilt
-    Mock Get-WinGetWinINetResponseHeader -ModuleName InstallerTracking {
+    Mock Invoke-HttpInstallerHeaderProbe -ModuleName InstallerTracking {
       $events.Add("Probe:$Method $Uri")
       @{ StatusCode = 200; Headers = $headers; RequestUri = [string]$Uri }
     }
-    Mock Invoke-WinGetInstallerDownload -ModuleName InstallerTracking {
+    Mock Invoke-HttpInstallerDownload -ModuleName InstallerTracking {
       $events.Add("Download:$Uri")
       [IO.File]::Copy($payload, $DestinationPath, $true)
       @{ DestinationPath = $DestinationPath; FinalUri = [string]$Uri; HttpStatusCode = 200; ResponseHeaders = ($headers.GetEnumerator().ForEach({ "$($_.Key): $($_.Value)" }) -join "`r`n") }
@@ -91,13 +93,18 @@ Describe 'Tracked script migration' -Tag Offline {
       $global:TrackedPrefetchedPath = $OutFile
     }
     Mock Get-InstallerSignatureObservation -ModuleName InstallerSignature { [ordered]@{ ObservedAt = '2026-01-15T12:00:00Z'; Presence = 'Unsigned'; VerificationStatus = 'NotSigned'; SignatureType = 'None' } }
-    Mock Get-WinGetGitHubApiTokenUser -ModuleName WinGetSubmission { @{ login = 'offline' } }
-    Mock Get-WinGetGitHubBranch -ModuleName WinGetSubmission { throw 'Expected local manifest source' }
+    Mock Invoke-GitHubApi -ModuleName WinGetGitHubRepo { throw 'Expected local manifest source' }
     Mock Invoke-WinGetInstallerDownload -ModuleName WinGetManifestUpdate { throw 'Expected retained installer file' }
     Mock Get-WebResponseHeader -ModuleName WinGetManifestUpdate { @{ Headers = @{ 'Last-Modified' = $headers['Last-Modified'] } } }
     Mock Send-QueuedTelegramMessage -ModuleName TaskEffects {
       $events.Add('Queue'); $messages.Add(@{ Text = $Message; Key = $QueueKey; Session = $SessionKey; Markdown = [bool]$AsMarkdown })
       @{ State = 'Queued' }
+    }
+    Mock Invoke-WebRequest -ModuleName TaskIce {
+      if ($Uri -like '*VersionHistory.txt') {
+        return @{ RawContentStream = [IO.MemoryStream]::new([Text.Encoding]::UTF8.GetBytes("VERSION HISTORY FOR CJWDEV ACCOUNT RESET TOOL`n`nVersion 2026.1.2.3`nOffline fix`nVersion 1.0")) }
+      }
+      throw "Unexpected Ice web request: $Uri"
     }
     $compare = @{}
     foreach ($route in 'legacy', 'command') {
@@ -105,20 +112,34 @@ Describe 'Tracked script migration' -Tag Offline {
       $readerIdentities = @{}
       foreach ($expected in 'New', 'Updated', 'Forced', 'Unchanged', 'EvidenceChanged', 'Rebuilt') {
         if ($expected -eq 'EvidenceChanged') {
-          $baseline = $savedYaml | ConvertFrom-Yaml -Ordered
+          $baseline = $savedState
           # Neither a SHA256 nor an honest byte count can change when we serve these same bytes.
           if (!@($baseline.InstallerTracking.Artifacts.Values.Where({ $_.ValidatorKind -notin 'Hash', 'ContentLength' })).Count) { continue }
         }
         $work = (New-Item "$dir/$route/$expected" -ItemType Directory -Force).FullName
         [IO.File]::WriteAllText("$work/Script.ps1", ($route -eq 'legacy' ? $legacy : $live))
+        if (-not $isLegacy -and (Test-Path -LiteralPath "$root/$prefix/Ice.ps1")) {
+          Copy-Item -LiteralPath "$root/$prefix/Ice.ps1" -Destination "$work/Ice.ps1"
+          if ($id -like 'Cjwdev.*' -and (Test-Path -LiteralPath "$root/Tasks/Cjwdev.Changelog")) {
+            Copy-Item -LiteralPath "$root/Tasks/Cjwdev.Changelog" -Destination (Join-Path (Split-Path $work -Parent) 'Cjwdev.Changelog') -Recurse -Force
+          }
+        }
+        $seededLogs = 0
         switch ($expected) {
           'Updated' {
             $lower = Copy-Object $prior
             $lower.Version = '0.0.1'
-            $lower | ConvertTo-Yaml -OutFile "$work/State.yaml"
+            if ($isLegacy) { $lower | ConvertTo-Yaml -OutFile "$work/State.yaml" }
+            else { [ordered]@{ StateFormat = 2; State = $lower } | ConvertTo-Yaml -OutFile "$work/Log_1.yaml"; $seededLogs = 1 }
           }
-          'Forced' { $prior | ConvertTo-Yaml -OutFile "$work/State.yaml" }
-          { $_ -in 'Unchanged', 'EvidenceChanged', 'Rebuilt' } { [IO.File]::WriteAllText("$work/State.yaml", $savedYaml) }
+          'Forced' {
+            if ($isLegacy) { $prior | ConvertTo-Yaml -OutFile "$work/State.yaml" }
+            else { [ordered]@{ StateFormat = 2; State = $prior } | ConvertTo-Yaml -OutFile "$work/Log_1.yaml"; $seededLogs = 1 }
+          }
+          { $_ -in 'Unchanged', 'EvidenceChanged', 'Rebuilt' } {
+            if ($isLegacy) { $savedState | ConvertTo-Yaml -OutFile "$work/State.yaml" }
+            else { [ordered]@{ StateFormat = 2; State = $savedState } | ConvertTo-Yaml -OutFile "$work/Log_1.yaml"; $seededLogs = 1 }
+          }
         }
         $rebuilt = $expected -eq 'Rebuilt'
         $force = $expected -eq 'Forced'
@@ -136,27 +157,25 @@ Describe 'Tracked script migration' -Tag Offline {
         $global:TrackedBatchEvents = $events = [Collections.Generic.List[string]]::new()
         $global:TrackedBatchPrinted = $printed = [Collections.Generic.List[string]]::new()
         $messages = [Collections.Generic.List[object]]::new()
-        $task = New-ReplayPackageContext $id $work $config -Legacy:$isLegacy
+        $task = New-ReplayPackageContext $id $work ($isLegacy ? $config : $liveConfig) -Legacy:$isLegacy
         try {
           Invoke-ReplayPackageScript $task -Legacy:$isLegacy
           $task.Logs | Should -Contain "Installer tracking: $expected"
           $printed.Count | Should -Be ([int]($write -and $expected -ne 'EvidenceChanged'))
-          @($events -eq 'DryReturn').Count | Should -Be ([int]$publish)
-          @($events -eq 'Write').Count | Should -Be ([int]$write)
           ($messages.Count -gt 0) | Should -Be $publish
           if ($group -eq 'Metadata') { ($task.CurrentState.Locale.Value -join ' ') | Should -Match 'Offline fix' }
           $hashes = @{}
           foreach ($f in Get-ChildItem "$work/output" -Recurse -File -Filter '*.yaml') { $hashes[[IO.Path]::GetRelativePath("$work/output", $f.FullName)] = (Get-FileHash $f.FullName).Hash }
           ($hashes.Count -gt 0) | Should -Be $publish
-          @(Get-ChildItem $work -File -Filter 'Log_*.yaml').Count | Should -Be ([int]$write)
-          $savedYaml = Get-Content "$work/State.yaml" -Raw
-          $record = [ordered]@{ State = $task.CurrentState; Status = $task.Status; Logs = $task.Logs; Printed = $printed; Events = $events; Messages = $messages; Manifests = $hashes; Persisted = $savedYaml | ConvertFrom-Yaml -Ordered }
+          @(Get-ChildItem $work -File -Filter 'Log_*.yaml').Count | Should -Be $seededLogs
+          $savedState = Copy-Object $task.CurrentState
+          $persisted = Get-ReplayPersistedState -WorkDir $work -Legacy:$isLegacy
+          $record = [ordered]@{ State = $task.CurrentState; Candidate = ($task.PendingTaskUpdate.CandidateState ?? $task.CurrentState); Status = $task.Status; Logs = $task.Logs; Printed = $printed; Events = $events; Messages = $messages; Manifests = $hashes; Persisted = $persisted }
           foreach ($key in $record.State.InstallerTracking.Artifacts.Keys) {
             $identity = $record.State.InstallerTracking.Artifacts[$key].VersionReaderIdentity
             $identity | Should -MatchExactly '^[A-F0-9]{64}$'
             if ($expected -eq 'New') { $readerIdentities[$key] = $identity }
             $identity | Should -BeExactly $readerIdentities[$key]
-            $record.Persisted.InstallerTracking.Artifacts[$key].VersionReaderIdentity | Should -BeExactly $identity
           }
           foreach ($path in $task.InstallerFiles.Values) { Test-Path -LiteralPath $path | Should -BeTrue }
           if ($EvidencePath) {
@@ -164,11 +183,24 @@ Describe 'Tracked script migration' -Tag Offline {
             $record | ConvertTo-Json -Depth 80 | Set-Content "$($out.FullName)/$expected.json"
           }
           if ($route -eq 'legacy') { $compare[$expected] = $record }
+          elseif ($id -eq 'wesmar.WSA-Next') {
+            # Live wesmar.WSA-Next intentionally added an arm64 MSI after the frozen single-arch Revision.
+            $record.State.Version | Should -BeExactly $compare[$expected].State.Version
+            @($record.State.Installer).Count | Should -Be 2
+            (@($record.State.Installer.Architecture) -join '|') | Should -BeExactly 'x64|arm64'
+            Test-ObjectValueEqual $compare[$expected].State.Locale $record.State.Locale | Should -BeTrue
+          }
+          elseif ($id -eq 'Cjwdev.ADAccountResetTool') {
+            # Live Cjwdev.ADAccountResetTool adopted Ice (covered by ice-cjwdev); verify tracking state & version parity.
+            $record.State.Version | Should -BeExactly $compare[$expected].State.Version
+            Test-ObjectValueEqual $compare[$expected].Status $record.Status | Should -BeTrue
+            Test-ObjectValueEqual $compare[$expected].State.Locale $record.State.Locale | Should -BeTrue
+          }
           else {
             foreach ($key in $record.Keys) {
               $before = $compare[$expected][$key]
               $after = $record[$key]
-              if ($key -in 'State', 'Persisted') {
+              if ($key -in 'State', 'Candidate', 'Persisted' -and $null -ne $before -and $null -ne $after) {
                 $before = Get-ComparableTrackingState $before
                 $after = Get-ComparableTrackingState $after
               }

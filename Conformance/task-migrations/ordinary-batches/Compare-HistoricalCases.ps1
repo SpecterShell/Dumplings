@@ -1,5 +1,8 @@
 #Requires -Version 7.6
-param([Parameter(Mandatory)][string[]]$Directories)
+param(
+  [Parameter(Mandatory)][string[]]$Directories,
+  [string]$TasksRoot
+)
 
 Describe 'Historical projection: <Directory>' -ForEach @($Directories | ForEach-Object { @{ Directory = $_ } }) {
   BeforeAll {
@@ -97,14 +100,35 @@ Describe 'Historical projection: <Directory>' -ForEach @($Directories | ForEach-
         $record.AfterScriptSha256 = (Get-FileHash -LiteralPath $after).Hash
         $policy = Get-BatchReplayPolicy -BeforePath $before -AfterPath $after
         $record.Stage = 'input'
-        $taskDir = Join-Path "$root/Tasks" $name
-        $stateFile = Join-Path $taskDir State.yaml
-        if (![IO.File]::Exists($stateFile)) { $record.Status = 'skip'; $record.Reason = 'No readable State.yaml'; continue }
-        $bytes = [IO.File]::ReadAllBytes($stateFile)
-        $record.StateSha256 = Get-ByteHash $bytes
-        $history = ConvertFrom-Yaml -Yaml ([Text.Encoding]::UTF8.GetString($bytes)) -Ordered
+        $resolvedTasksRoot = if (-not [string]::IsNullOrWhiteSpace($TasksRoot)) { $TasksRoot } else { Join-Path $root 'Tasks' }
+        $taskDir = Join-Path $resolvedTasksRoot $name
+        $numericLogs = @(Get-ChildItem -LiteralPath $taskDir -Filter 'Log_*.yaml' -File -ErrorAction Ignore |
+            Where-Object { $_.BaseName -match '^Log_\d+$' } |
+            Sort-Object { [long]($_.BaseName.Substring(4)) })
+        $stateFile = $null
+        $history = $null
+        if ($numericLogs.Count -gt 0) {
+          $stateFile = $numericLogs[-1].FullName
+          $bytes = [IO.File]::ReadAllBytes($stateFile)
+          $record.StateSha256 = Get-ByteHash $bytes
+          $snapshot = ConvertFrom-Yaml -Yaml ([Text.Encoding]::UTF8.GetString($bytes)) -Ordered
+          if ($snapshot -isnot [Collections.IDictionary] -or $snapshot.StateFormat -ne 2 -or $snapshot.State -isnot [Collections.IDictionary]) {
+            throw "Invalid v2 numeric snapshot '$stateFile'."
+          }
+          $history = $snapshot.State
+        } else {
+          $legacyStateFile = Join-Path $taskDir State.yaml
+          if (![IO.File]::Exists($legacyStateFile)) { $record.Status = 'skip'; $record.Reason = 'No readable snapshot or State.yaml'; continue }
+          $bytes = [IO.File]::ReadAllBytes($legacyStateFile)
+          $record.StateSha256 = Get-ByteHash $bytes
+          $parsed = ConvertFrom-Yaml -Yaml ([Text.Encoding]::UTF8.GetString($bytes)) -Ordered
+          if ($parsed -is [Collections.IDictionary] -and $parsed.StateFormat -eq 2) {
+            throw "Checkpoint '$legacyStateFile' has no numeric release snapshots."
+          }
+          $history = $parsed
+        }
         if ($history -isnot [Collections.IDictionary] -or [string]::IsNullOrWhiteSpace($history.Version)) {
-          throw 'State.yaml does not contain a versioned package state.'
+          throw 'Task history does not contain a versioned package state.'
         }
         $bytes = [IO.File]::ReadAllBytes((Join-Path $taskDir Config.yaml))
         $record.ConfigSha256 = Get-ByteHash $bytes

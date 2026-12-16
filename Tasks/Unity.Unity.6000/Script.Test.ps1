@@ -1,4 +1,4 @@
-param($Context)
+﻿param($Context)
 
 $Object1 = (Invoke-RestMethod -Uri 'https://services.api.unity.com/unity/editor/release/v1/releases?platform=WINDOWS&stream=TECH&stream=LTS&version=6000').results[0]
 
@@ -55,53 +55,45 @@ $Context.CurrentState.Locale += [ordered]@{
   )
 }
 
-switch -Regex (Get-DumplingsTaskStatus -Context $Context) {
-  'New|Changed|Updated' {
-    try {
-      $OldLocale = $Context.CurrentState.Locale
-      # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
-        Locale = 'en-US'
-        Key    = 'ReleaseNotes'
-        Value  = Invoke-RestMethod -Uri $Object1.releaseNotes.url | Convert-MarkdownToHtml | Get-TextContent | Format-Text
+$Update = Get-DumplingsTaskUpdate -Context $Context
+$OldLocale = @($Update.CandidateState.Locale)
+if ($Update.NeedsMetadata) {
+  try {
+    # ReleaseNotes (en-US)
+    $Update.CandidateState.Locale += [ordered]@{
+      Locale = 'en-US'
+      Key    = 'ReleaseNotes'
+      Value  = Invoke-RestMethod -Uri $Object1.releaseNotes.url | Convert-MarkdownToHtml | Get-TextContent | Format-Text
+    }
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
+  }
+}
+Complete-DumplingsTaskUpdate -Context $Context -Update $Update
+if ($Update.ShouldSubmit) {
+  # Also submit manifests for sub modules
+  $BaseWinGetIdentifier = $Context.Config.WinGetIdentifier
+  foreach ($KVP in $Context.Config.WinGetIdentifierModules.GetEnumerator()) {
+    Write-DumplingsTaskLog -Context $Context -Level Info -Message "Handling $($KVP.Value)..."
+    $SubState = Copy-Object $Context.CurrentState
+    $SubState.Locale = $OldLocale
+    $SubState.Installer = @(
+      [ordered]@{
+        InstallerUrl = $Context.CurrentState.Modules[$KVP.Key]
+        Dependencies = [ordered]@{
+          PackageDependencies = @(
+            [ordered]@{
+              PackageIdentifier = $BaseWinGetIdentifier
+              MinimumVersion    = $Context.CurrentState.Version
+            }
+          )
+        }
       }
+    )
+    try {
+      Submit-DumplingsTaskManifest -Context $Context -CurrentState $SubState -SubmissionOptions @{ WinGetIdentifier = $KVP.Value }
     } catch {
       Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
-    }
-
-    Show-DumplingsTaskState -Context $Context
-    Write-DumplingsTaskState -Context $Context
-  }
-  'Changed|Updated' {
-    Send-DumplingsTaskMessage -Context $Context -FollowLog
-  }
-  'Updated' {
-    Submit-DumplingsTaskManifest -Context $Context
-
-    # Also submit manifests for sub modules
-    $OldWinGetIdentifier = $Context.Config.WinGetIdentifier
-    $Context.CurrentState.Locale = $OldLocale
-    foreach ($KVP in $Context.Config.WinGetIdentifierModules.GetEnumerator()) {
-      Write-DumplingsTaskLog -Context $Context -Level Info -Message "Handling $($KVP.Value)..."
-      $Context.Config.WinGetIdentifier = $KVP.Value
-      $Context.CurrentState.Installer = @(
-        [ordered]@{
-          InstallerUrl = $Context.CurrentState.Modules[$KVP.Key]
-          Dependencies = [ordered]@{
-            PackageDependencies = @(
-              [ordered]@{
-                PackageIdentifier = $OldWinGetIdentifier
-                MinimumVersion    = $Context.CurrentState.Version
-              }
-            )
-          }
-        }
-      )
-      try {
-        Submit-DumplingsTaskManifest -Context $Context
-      } catch {
-        Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
-      }
     }
   }
 }

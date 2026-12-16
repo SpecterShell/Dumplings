@@ -40,21 +40,30 @@ Describe 'Custom action offline replay' -Tag Offline {
       $replayTask.Effects.Add('P')
       $replayTask.Printed = [string]$InputObject
     }
-    Mock Write-Log -ModuleName TaskEffects {
-      if ($Object -like 'Writing current state to log file *') { $replayTask.Effects.Add('W') }
+    Mock Register-PackageTaskCachedInstallerSignature -ModuleName TaskEffects {
+      $replayTask.Effects.Add('W')
     }
     Mock Send-QueuedTelegramMessage -ModuleName TaskEffects {
       $replayTask.Effects.Add('M')
       $messages.Add($Message)
       [pscustomobject]@{ State = 'Pending' }
     }
-    Mock Send-WinGetManifest -ModuleName TaskEffects {
-      if (!$Global:DumplingsPreference.Dry) { throw 'Replay must run in dry mode.' }
-      $Task.Effects.Add('S')
-      $submissions.Add((Copy-Object $Task.CurrentState))
-      # A submission log must refresh the queue even after the explicit message call.
-      if ($Legacy) { $Task.Log('Offline manifest transport boundary', 'Info') }
-      else { Write-DumplingsTaskLog -Context $Task -Message 'Offline manifest transport boundary' -Level Info }
+    $savedPubProvider = Get-DumplingsTaskDeliveryProvider -Kind 'Publication'
+    $stubPub = [pscustomobject]@{ Id = 'offline-pub'; ManifestPath = 'manifests'; Config = @{ Mode = 'Commit'; Branch = 'master' }; Reader = $null; Writer = $null; PullRequest = $null }
+    Register-DumplingsTaskDeliveryProvider -Kind 'Publication' -Handlers @{
+      SelectPublications     = { param($Pubs, $Cfg) @($Pubs) }
+      InvokePublication      = {
+        param($Pub, $Task, $Dry, $OutPath, $Skip, $Logger, $IsRec)
+        $Task.Effects.Add('S')
+        $submissions.Add((Copy-Object $Task.CurrentState))
+        # A submission log must refresh the queue even after the explicit message call.
+        if ($Legacy) { $Task.Log('Offline manifest transport boundary', 'Info') }
+        else { Write-DumplingsTaskLog -Context $Task -Message 'Offline manifest transport boundary' -Level Info }
+        [ordered]@{ Status = 'Planned'; TargetId = $Pub.Id }
+      }
+      SaveReceipt            = {}
+      ResumePublicationPlan  = {}
+      GetDestinationClaimKey = { param($K, $O, $R, $Id, $M, $P, $Mo, $B) "$P" }
     }
 
     function Invoke-FixtureEnrichment($Context) {
@@ -66,20 +75,24 @@ Describe 'Custom action offline replay' -Tag Offline {
     }
     function Invoke-PolicySuffix($this, $Code) { & $Code }
 
-    function Get-CustomObservation($Code, $Case, [bool]$Enabled, [bool]$FailEnrichment, [switch]$Legacy) {
+    function Get-CustomObservation($Code, $Case, [bool]$Enabled, [bool]$FailEnrichment, [switch]$Legacy, [bool]$Dry = $false) {
       $ErrorActionPreference = 'Stop'
       $Global:DumplingsPreference = @{
-        Force = [bool]$Case.force; Dry = $true; EnableWrite = $Enabled; EnableMessage = $Enabled; EnableSubmit = $Enabled
+        Force = [bool]$Case.force; Dry = $Dry; EnableWrite = $Enabled; EnableMessage = $Enabled; EnableSubmit = $Enabled
       }
       $Global:DumplingsStorage = @{
         __DumplingsWinGetSubmissionClaims = [Collections.Concurrent.ConcurrentDictionary[string, string]]::new([StringComparer]::OrdinalIgnoreCase)
       }
       $dir = New-Item (Join-Path $TestDrive ([guid]::NewGuid())) -ItemType Directory
       $null = New-Item (Join-Path $dir.FullName 'Script.ps1')
-      $replayTask = if ($Legacy) { [CustomActionReplayTask]::new($dir.FullName, [bool]$Case.checkVersionOnly) }
+      $replayTask = if ($Legacy) {
+        $legacyTask = [CustomActionReplayTask]::new($dir.FullName, [bool]$Case.checkVersionOnly)
+        $legacyTask.Services = @{ publish = @($stubPub) }
+        $legacyTask
+      }
       else {
         New-DumplingsPackageTaskContext -Properties @{
-          Name = 'CustomAction'; Path = $dir.FullName
+          Name = 'CustomAction'; Path = $dir.FullName; Services = @{ publish = @($stubPub) }
           Config = @{ WinGetIdentifier = 'Example.CustomAction'; CheckVersionOnly = [bool]$Case.checkVersionOnly }
         } | Add-Member -PassThru -NotePropertyMembers @{
           Effects = [Collections.Generic.List[string]]::new(); Printed = $null
@@ -101,18 +114,23 @@ Describe 'Custom action offline replay' -Tag Offline {
         else { $replayTask.ArtifactOwner.Dispose() }
       }
       $wantedError = $FailEnrichment ? 'Fixture enrichment failed.' : $Case.errorMessage
-      if ($errorText -cne $wantedError) { throw "$($Case.id): expected error '$wantedError', got '$errorText'." }
-      $statePath = Join-Path $dir.FullName 'State.yaml'
+      if (($null -eq $wantedError -and $null -ne $errorText) -or ($null -ne $wantedError -and $errorText -notlike "*$wantedError*")) {
+        throw "$($Case.id): expected error '$wantedError', got '$errorText'."
+      }
+      $logPath = Join-Path $dir.FullName 'Log_1.yaml'
+      $savedSnapshot = if (Test-Path -LiteralPath $logPath) { (Get-Content -LiteralPath $logPath -Raw | ConvertFrom-Yaml -Ordered).State }
       @{
         Effects = $replayTask.Effects -join ''; Printed = $replayTask.Printed
         Status = $replayTask.Status -join '|'; Logs = $replayTask.Logs.ToArray()
         State = $replayTask.CurrentState; Prior = $replayTask.LastState
         FollowLog = $replayTask.MessageEnabled; Queued = $messages.ToArray(); Submitted = $submissions.ToArray()
-        Saved = if (Test-Path -LiteralPath $statePath) { Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Yaml -Ordered }
+        Saved = $savedSnapshot
+        DiskFiles = @(Get-ChildItem -LiteralPath $dir.FullName -File -Filter '*.yaml' | Select-Object -ExpandProperty Name)
       }
     }
   }
   AfterAll {
+    if ($savedPubProvider) { Register-DumplingsTaskDeliveryProvider -Kind 'Publication' -Handlers $savedPubProvider }
     if ($savedPreference) { $Global:DumplingsPreference = $oldPreference }
     else { Remove-Variable DumplingsPreference -Scope Global -ErrorAction Ignore }
     if ($savedStorage) { $Global:DumplingsStorage = $oldStorage }
@@ -137,7 +155,7 @@ Describe 'Custom action offline replay' -Tag Offline {
             throw "$($case.id), enabled=$enabled : before/after difference in ${field}."
           }
         }
-        $effects = $enabled ? ($scheduled -creplace 'MS$', 'MMSM') : ($scheduled -creplace '[WMS]', '')
+        $effects = $enabled ? ($scheduled -creplace 'MS$', 'MSMM') : ($scheduled -creplace '[WMS]', '')
         if ($afterResult.Status -cne $status -or $afterResult.Effects -cne $effects -or
           $afterResult.FollowLog -ne $scheduled.Contains('M') -or
           [bool]$afterResult.Saved -ne ($enabled -and $scheduled.Contains('W'))) {
@@ -164,5 +182,9 @@ Describe 'Custom action offline replay' -Tag Offline {
         throw 'Required enrichment failure lost diagnostics or allowed an effect.'
       }
     }
+    $dryCase = $fixture.cases.Where({ $_.id -eq 'updated-and-changed' })[0]
+    $dryObs = Get-CustomObservation $newCode $dryCase $true $false -Dry $true
+    $dryObs.DiskFiles.Count | Should -Be 0
+    $dryObs.Saved | Should -BeNullOrEmpty
   }
 }

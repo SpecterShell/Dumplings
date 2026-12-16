@@ -8,12 +8,19 @@
   Force the observed version through both verified lifecycle suffixes. Replace enrichment with historical data and record the state, messages and action inputs in memory. This is a submission-input projection, not WinGet manifest generation or a signer or provider replay. Skips are not passes.
 #>
 [CmdletBinding()]
-param([Parameter(Mandatory)][string[]]$InputDirectory)
+param(
+  [Parameter(Mandatory)][string[]]$InputDirectory,
+  [Alias('TaskRoot')][string]$TasksRoot
+)
 
 $ErrorActionPreference = 'Stop'
 $directories = @(foreach ($path in $InputDirectory) { (Resolve-Path -LiteralPath $path).ProviderPath })
+$data = @{ Directories = $directories }
+if (-not [string]::IsNullOrWhiteSpace($TasksRoot)) {
+  $data['TasksRoot'] = (Resolve-Path -LiteralPath $TasksRoot).ProviderPath
+}
 $config = New-PesterConfiguration
-$config.Run.Container = New-PesterContainer -Path "$PSScriptRoot/Compare-HistoricalCases.ps1" -Data @{ Directories = $directories }
+$config.Run.Container = New-PesterContainer -Path "$PSScriptRoot/Compare-HistoricalCases.ps1" -Data $data
 $config.Run.PassThru = $true
 $config.TestResult.Enabled = $false
 $config.Output.Verbosity = 'Detailed'

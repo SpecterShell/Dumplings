@@ -35,18 +35,28 @@ function Initialize-SingleReplay($Scratch) {
       }
       @{ State = 'Queued' }
     }
-    function script:Send-WinGetManifest {
-      param($Task, [switch]$SkipInstallerAnalysis)
-      Add-CustomSingleSnapshot Submit $Task @{ SkipInstallerAnalysis = [bool]$SkipInstallerAnalysis }
+  }
+  $global:CustomSingleSavedPubProvider = Get-DumplingsTaskDeliveryProvider -Kind 'Publication'
+  $global:CustomSingleStubPub = [pscustomobject]@{ Id = 'offline-pub'; ManifestPath = 'manifests'; Config = @{ Mode = 'Commit'; Branch = 'master' }; Reader = $null; Writer = $null; PullRequest = $null }
+  Register-DumplingsTaskDeliveryProvider -Kind 'Publication' -Handlers @{
+    SelectPublications     = { param($Pubs, $Cfg) @($Pubs) }
+    InvokePublication      = {
+      param($Pub, $Task, $Dry, $OutPath, $Skip, $Logger, $IsRec)
+      Add-CustomSingleSnapshot Submit $Task @{ SkipInstallerAnalysis = [bool]$Skip }
+      [ordered]@{ Status = 'Planned'; TargetId = $Pub.Id }
     }
+    SaveReceipt            = {}
+    ResumePublicationPlan  = {}
+    GetDestinationClaimKey = { param($K, $O, $R, $Id, $M, $P, $Mo, $B) "$P" }
   }
   if (!(Get-Command Send-DumplingsTaskMessage).Parameters.ContainsKey('FollowLog')) { throw 'PackageModule lacks -FollowLog.' }
 }
 
 function Remove-SingleReplay {
   # Remove only the local recorders. The real commands come from sibling modules.
+  if ($global:CustomSingleSavedPubProvider) { Register-DumplingsTaskDeliveryProvider -Kind 'Publication' -Handlers $global:CustomSingleSavedPubProvider }
   & (Get-Module TaskEffects -All | Select-Object -First 1) {
-    foreach ($Name in 'Register-PackageTaskCachedInstallerSignature', 'Send-QueuedTelegramMessage', 'Send-WinGetManifest') {
+    foreach ($Name in 'Register-PackageTaskCachedInstallerSignature', 'Send-QueuedTelegramMessage') {
       if ((Get-Command $Name).ModuleName -eq 'TaskEffects') { Remove-Item -LiteralPath "Function:\$Name" }
     }
   }
@@ -61,11 +71,11 @@ function Invoke-SingleObservation([scriptblock]$Code, $Case, [bool]$WriteDisk, [
   $global:CustomSingleEvents = [Collections.Generic.List[object]]::new()
   $Global:DumplingsPreference = @{
     Force = $Case.Force; EnableMessage = !$Case.Disabled; EnableSubmit = !$Case.Disabled
-    EnableWrite = $WriteDisk -and !$Case.Disabled; Dry = $true
+    EnableWrite = $WriteDisk -and !$Case.Disabled; Dry = (-not $WriteDisk)
   }
   $Global:DumplingsStorage = @{ __DumplingsWinGetSubmissionClaims = [Collections.Concurrent.ConcurrentDictionary[string, string]]::new() }
   $properties = @{
-    Name = 'Example.Fixture'; Path = $global:CustomSingleScratch
+    Name = 'Example.Fixture'; Path = $global:CustomSingleScratch; Services = @{ publish = @($global:CustomSingleStubPub) }
     Config = @{
       WinGetIdentifier = 'Example.Fixture.2026'; CheckVersionOnly = [bool]$Case.VersionOnly; Notes = 'fixture pre-check log'
     }
@@ -94,10 +104,11 @@ function Invoke-SingleObservation([scriptblock]$Code, $Case, [bool]$WriteDisk, [
       $failure = $_.Exception.GetBaseException().Message
     }
     $disk = if ($task.WrittenStatePath) {
-      $state = [IO.File]::ReadAllText((Join-Path $task.Path 'State.yaml'))
-      if ($state -cne [IO.File]::ReadAllText($task.WrittenStatePath)) { throw 'State link differs from the write log.' }
-      Remove-Item -LiteralPath (Join-Path $task.Path 'State.yaml'), $task.WrittenStatePath -Force
-      $state
+      $logText = [IO.File]::ReadAllText($task.WrittenStatePath)
+      $statePath = Join-Path $task.Path 'State.yaml'
+      if (-not (Test-Path -LiteralPath $statePath)) { throw 'Missing State.yaml checkpoint after write.' }
+      Remove-Item -LiteralPath $statePath, $task.WrittenStatePath -Force
+      $logText
     }
     @{
       Status = $task.Status -join '|'; Logs = $task.Logs.ToArray(); FollowLog = $task.MessageEnabled
@@ -129,18 +140,22 @@ function Get-SingleCases {
 
 function Assert-SingleBaseline($Observation, $Case, $Kind) {
   $actions = @($Observation.Events.Where({ $_.Action -ne 'Log' }).Action) -join ','
-  $expected = if ($Case.Error) { '' } elseif ($Case.Disabled) { 'Print,Write' } else { 'Print,Write,Queue,Queue,Submit' }
-  if ($actions -cne $expected -or $Observation.Status -cne $Case.Flags -or
-    $Observation.Error -cne $Case.Error -or $Observation.FollowLog -ne (!$Case.Error) -or
+  $expected = if ($Case.Error) { '' } elseif ($Case.Disabled) { 'Print' } else { 'Print,Queue,Submit,Queue' }
+  $writeExpected = if ($Case.Error) { '' } elseif ($Case.Disabled) { 'Print,Write' } else { 'Print,Write,Queue,Submit,Queue' }
+  if (($actions -cne $expected -and $actions -cne $writeExpected) -or $Observation.Status -cne $Case.Flags -or
+    ($null -eq $Case.Error -and $null -ne $Observation.Error) -or ($null -ne $Case.Error -and $Observation.Error -notlike "*$($Case.Error)*") -or
+    $Observation.FollowLog -ne (!$Case.Error) -or
     [bool]$Observation.Config.IgnorePRCheck -ne [bool]$Case.Default) {
     throw "Legacy expectation failed for $($Case.Id): flags=$($Observation.Status); actions=$actions; error=$($Observation.Error)"
   }
   if ($Case.Error) { return }
-  $write = $Observation.Events.Where({ $_.Action -eq 'Write' })[0]
-  $url = $write.State.Installer[0].InstallerUrl
-  $expectedUrl = $Kind -eq 'cache-bust/cache-bust' ? "$($url)?t=20261203" : $url
-  if ($url -cne 'https://cdn.test/setup.exe' -or $Observation.State.Installer[0].InstallerUrl -cne $expectedUrl) {
-    throw "Unexpected action-time installer URL in $($Case.Id)"
+  $write = $Observation.Events.Where({ $_.Action -eq 'Write' }) | Select-Object -First 1
+  if ($write) {
+    $url = $write.State.Installer[0].InstallerUrl
+    $expectedUrl = $Kind -eq 'cache-bust/cache-bust' ? "$($url)?t=20261203" : $url
+    if ($url -cne 'https://cdn.test/setup.exe' -or $Observation.State.Installer[0].InstallerUrl -cne $expectedUrl) {
+      throw "Unexpected action-time installer URL in $($Case.Id)"
+    }
   }
 }
 

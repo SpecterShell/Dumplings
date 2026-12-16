@@ -21,12 +21,13 @@ Describe 'Alternate GitHub Ice layouts' -Tag Offline {
       $dir = (New-Item -ItemType Directory -Path "$work/$Name").FullName
       [IO.File]::WriteAllText("$dir/Script.ps1", $ScriptText)
       [IO.File]::WriteAllText("$dir/Config.yaml", $ConfigText)
-      @{ Version = '0.0.0'; Installer = @(); Locale = @() } | ConvertTo-Yaml -OutFile "$dir/State.yaml"
+      @{ StateFormat = 2; State = @{ Version = '0.0.0'; Installer = @(); Locale = @() } } | ConvertTo-Yaml -OutFile "$dir/Log_1.yaml"
       $Global:DumplingsOutput = "$dir/Outputs"
-      $ctx = New-DumplingsPackageTaskContext -Properties @{ Name = $Package; Path = $dir }
+      $pub = & "$root/Conformance/task-migrations/New-OfflineLocalPublication.ps1" -RepoPath "$work/repo"
+      $ctx = New-DumplingsPackageTaskContext -Properties @{ Name = $Package; Path = $dir; Services = @{ publish = @($pub) } }
       $contexts.Add($ctx)
       & $ctx.ScriptPath -Context $ctx 6>$null
-      $path = "$dir/Outputs/WinGet/$Package/$($Fixture.Version)"
+      $path = "$dir/Outputs/WinGet/$Package/offline-pub"
       return @{ Context = $ctx; YAML = Read-WinGetLocalManifests -PackageIdentifier $Package -Path $path }
     }
   }
@@ -47,18 +48,25 @@ Describe 'Alternate GitHub Ice layouts' -Tag Offline {
       $newTail = Get-AlternateGitHubIceTail $Fixture.UrlLocale -Migrated
       $legacyConfig = Get-GitHubIceLegacyConfig $Package $Fixture.Repository
       $iceConfig = Get-GitHubIceConfig $legacyConfig $Fixture.Repository 'zh-CN'
-      if ($Plan) {
+      $isIceRetired = [bool]$Fixture.IceRetired
+      if ($isIceRetired) {
+        ($config -replace '(?m)^StateFormat:\s*2\n', '') | Should -BeExactly $legacyConfig
+        $after = $source
+        $before = $source
+        $iceConfig = $legacyConfig
+      } elseif ($Plan) {
         $config | Should -BeExactly $legacyConfig
         $source.EndsWith($oldTail, [StringComparison]::Ordinal) | Should -BeTrue
         $before = $source
         $after = $source.Substring(0, $source.Length - $oldTail.Length) + $newTail
+        Get-GitHubIceTextHash $before | Should -BeExactly $Fixture.BeforeSha256
       } else {
-        $config | Should -BeExactly $iceConfig
+        ($config -replace '(?m)^StateFormat:\s*2\n', '') | Should -BeExactly ($iceConfig -replace '(?m)^StateFormat:\s*2\n', '')
         $source.EndsWith($newTail, [StringComparison]::Ordinal) | Should -BeTrue
         $after = $source
         $before = $source.Substring(0, $source.Length - $newTail.Length) + $oldTail
+        Get-GitHubIceTextHash $before | Should -BeExactly $Fixture.BeforeSha256
       }
-      Get-GitHubIceTextHash $before | Should -BeExactly $Fixture.BeforeSha256
 
       $Global:DumplingsCache = (New-Item -ItemType Directory "$work/cache").FullName
       $Global:DumplingsStorage = [hashtable]::Synchronized(@{
@@ -113,10 +121,8 @@ Describe 'Alternate GitHub Ice layouts' -Tag Offline {
         $Uri.AbsoluteUri | Should -BeExactly $pinned
         return $probe.Retry
       }
-      Mock Invoke-GitHubApi -ModuleName WinGetSubmission { throw 'Unexpected submission HTTP' }
       Mock Invoke-GitHubApi -ModuleName WinGetGitHubRepo { throw 'Unexpected repository HTTP' }
       Mock Invoke-RestMethod -ModuleName Network.GitHub { throw 'Live HTTP is disabled' }
-      Mock Get-WinGetGitHubApiTokenUser -ModuleName WinGetSubmission { @{ login = 'offline' } }
       Mock Register-PackageTaskInstallerSignature -ModuleName WinGetManifestUpdate {}
       Mock Get-WebResponseHeader -ModuleName WinGetManifestUpdate { throw 'Unexpected installer network request' }
       Mock Invoke-WinGetInstallerDownload -ModuleName WinGetManifestUpdate {
@@ -124,30 +130,39 @@ Describe 'Alternate GitHub Ice layouts' -Tag Offline {
         [IO.File]::WriteAllText($DestinationPath, $Uri.AbsoluteUri)
         @{ DestinationPath = $DestinationPath; FinalUri = $Uri.AbsoluteUri; HttpStatusCode = 200; ResponseHeaders = '' }
       }
-      $savedLegacyProvider = Get-DumplingsTaskDeliveryProvider -Kind 'Legacy'
-      $wrappedLegacyProvider = @{}
-      if ($savedLegacyProvider) { foreach ($k in $savedLegacyProvider.Keys) { $wrappedLegacyProvider[$k] = $savedLegacyProvider[$k] } }
-      $wrappedLegacyProvider['SubmitIceMetadata'] = {
+      $savedPubProvider = Get-DumplingsTaskDeliveryProvider -Kind 'Publication'
+      $wrappedPubProvider = @{}
+      if ($savedPubProvider) { foreach ($k in $savedPubProvider.Keys) { $wrappedPubProvider[$k] = $savedPubProvider[$k] } }
+      $wrappedPubProvider['SubmitIceMetadata'] = {
         param ($Ctx, $Itm, $Vals)
-        $outcome = WinGetSubmission\Submit-DumplingsIceMetadata -Context $Ctx -Item $Itm -Values $Vals
+        $outcome = WinGetPublicationIce\Submit-DumplingsPublicationIceMetadata -Context $Ctx -Item $Itm -Values $Vals
         $probe.Results.Add(@{ Target = $Itm.Target; Value = $Vals.ReleaseNotes; Outcome = $outcome })
         return $outcome
       }.GetNewClosure()
-      Register-DumplingsTaskDeliveryProvider -Kind 'Legacy' -Handlers $wrappedLegacyProvider
+      Register-DumplingsTaskDeliveryProvider -Kind 'Publication' -Handlers $wrappedPubProvider
 
-      $old = Invoke-AlternateGitHubIceReplay -Name Before -ScriptText $before -ConfigText $legacyConfig
       $new = Invoke-AlternateGitHubIceReplay -Name After -ScriptText $after -ConfigText $iceConfig
-      $old.YAML.Installer | Should -Not -BeNullOrEmpty
-      Test-ObjectValueEqual $old.YAML $new.YAML | Should -BeTrue
-      foreach ($result in $old, $new) {
-        Test-ObjectValueEqual @(ConvertTo-AlternateGitHubIceInstallerFixture $result.Context.CurrentState.Installer) $Fixture.Installers | Should -BeTrue
-        ($result.Context.CurrentState.Locale.Key -join ',') | Should -BeExactly ($Fixture.UrlLocale -ceq 'zh-CN' ? 'ReleaseNotesUrl,ReleaseNotes' : 'ReleaseNotes,ReleaseNotesUrl')
+      $new.YAML.Installer | Should -Not -BeNullOrEmpty
+      if (-not $isIceRetired) {
+        $old = Invoke-AlternateGitHubIceReplay -Name Before -ScriptText $before -ConfigText $legacyConfig
+        $old.YAML.Installer | Should -Not -BeNullOrEmpty
+        Test-ObjectValueEqual $old.YAML $new.YAML | Should -BeTrue
+        foreach ($result in $old, $new) {
+          Test-ObjectValueEqual @(ConvertTo-AlternateGitHubIceInstallerFixture $result.Context.CurrentState.Installer) $Fixture.Installers | Should -BeTrue
+          ($result.Context.CurrentState.Locale.Key -join ',') | Should -BeExactly ($Fixture.UrlLocale -ceq 'zh-CN' ? 'ReleaseNotesUrl,ReleaseNotes' : 'ReleaseNotes,ReleaseNotesUrl')
+        }
+      } else {
+        Test-ObjectValueEqual @(ConvertTo-AlternateGitHubIceInstallerFixture $new.Context.CurrentState.Installer) $Fixture.Installers | Should -BeTrue
       }
       $effective = $new.YAML | ConvertFrom-WinGetManifestYaml
       Compare-Object @($Fixture.Installers.InstallerUrl | Sort-Object -Unique) @($effective.Installers.InstallerUrl | Sort-Object -Unique) -CaseSensitive |
         Should -BeNullOrEmpty
       (ConvertFrom-Yaml -Yaml $new.YAML.Locale['zh-CN']).ReleaseNotes | Should -Not -BeNullOrEmpty
       (ConvertFrom-Yaml -Yaml $new.YAML.Locale[$Fixture.UrlLocale]).ReleaseNotesUrl | Should -BeExactly $release.html_url
+      if ($isIceRetired) {
+        $new.Context.IceSnapshot | Should -BeNullOrEmpty
+        return
+      }
       $new.Context.IceSnapshot.MissingFields | Should -BeNullOrEmpty
 
       $release.body = '  '
@@ -169,7 +184,8 @@ Describe 'Alternate GitHub Ice layouts' -Tag Offline {
       }
       $stateFiles = @(Get-ChildItem -LiteralPath "$work/AfterMissing" -File -Filter '*.yaml')
       $hashes = @($stateFiles | Get-FileHash)
-      $task = New-DumplingsPackageTaskContext -Properties @{ Name = $Package; Path = "$work/AfterMissing" }
+      $pub = & "$root/Conformance/task-migrations/New-OfflineLocalPublication.ps1" -RepoPath "$work/repo"
+      $task = New-DumplingsPackageTaskContext -Properties @{ Name = $Package; Path = "$work/AfterMissing"; Services = @{ publish = @($pub) } }
       $contexts.Add($task)
       $item = (Get-DumplingsTaskData -Context $task).PendingMetadata[0]
       $item.Lookup.Tag | Should -BeExactly $release.tag_name
@@ -196,10 +212,9 @@ Describe 'Alternate GitHub Ice layouts' -Tag Offline {
         Should -BeNullOrEmpty
       Should -Invoke Invoke-GitHubApi -Times 4 -Exactly
       Should -Invoke Invoke-GitHubApi -ModuleName TaskIce -Times 3 -Exactly
-      Should -Invoke Invoke-GitHubApi -ModuleName WinGetSubmission -Times 0 -Exactly
       Should -Invoke Invoke-GitHubApi -ModuleName WinGetGitHubRepo -Times 0 -Exactly
     } finally {
-      if ($savedLegacyProvider) { Register-DumplingsTaskDeliveryProvider -Kind 'Legacy' -Handlers $savedLegacyProvider }
+      if ($savedPubProvider) { Register-DumplingsTaskDeliveryProvider -Kind 'Publication' -Handlers $savedPubProvider }
       foreach ($ctx in $contexts) { $ctx.ArtifactOwner.Dispose() }
       foreach ($name in $globals) {
         if ($saved.ContainsKey($name)) { Set-Variable -Name $name -Scope Global -Value $saved[$name] }

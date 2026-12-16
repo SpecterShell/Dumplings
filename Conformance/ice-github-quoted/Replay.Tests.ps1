@@ -23,14 +23,15 @@ Describe 'GitHub quoted discovery parity' -Tag Offline {
       $dir = (New-Item -ItemType Directory "$work/$Name").FullName
       [IO.File]::WriteAllText("$dir/Script.ps1", $ScriptText)
       [IO.File]::WriteAllText("$dir/Config.yaml", $ConfigText)
-      @{ Version = '0.0.0'; Installer = @(); Locale = @() } | ConvertTo-Yaml -OutFile "$dir/State.yaml"
+      @{ StateFormat = 2; State = @{ Version = '0.0.0'; Installer = @(); Locale = @() } } | ConvertTo-Yaml -OutFile "$dir/Log_1.yaml"
       $Global:DumplingsOutput = "$dir/Outputs"
-      $ctx = New-DumplingsPackageTaskContext -Properties @{ Name = $Package; Path = $dir }
+      $pub = & "$root/Conformance/task-migrations/New-OfflineLocalPublication.ps1" -RepoPath "$work/repo"
+      $ctx = New-DumplingsPackageTaskContext -Properties @{ Name = $Package; Path = $dir; Services = @{ publish = @($pub) } }
       $contexts.Add($ctx)
       & $ctx.ScriptPath -Context $ctx 6>$null
       return @{
         Context = $ctx
-        YAML    = Read-WinGetLocalManifests -PackageIdentifier $Package -Path "$dir/Outputs/WinGet/$Package/$($Fixture.Version)"
+        YAML    = Read-WinGetLocalManifests -PackageIdentifier $Package -Path "$dir/Outputs/WinGet/$Package/offline-pub"
       }
     }
   }
@@ -101,10 +102,8 @@ Describe 'GitHub quoted discovery parity' -Tag Offline {
         $Uri.AbsoluteUri | Should -BeExactly $pinned
         return $probe.Retry
       }
-      Mock Invoke-GitHubApi -ModuleName WinGetSubmission { throw 'Unexpected submission HTTP' }
       Mock Invoke-GitHubApi -ModuleName WinGetGitHubRepo { throw 'Unexpected repository HTTP' }
       Mock Invoke-RestMethod -ModuleName Network.GitHub { throw 'Live HTTP is disabled' }
-      Mock Get-WinGetGitHubApiTokenUser -ModuleName WinGetSubmission { @{ login = 'offline' } }
       Mock Register-PackageTaskInstallerSignature -ModuleName WinGetManifestUpdate {}
       Mock Get-WebResponseHeader -ModuleName WinGetManifestUpdate { throw 'Unexpected installer network request' }
       Mock Invoke-WinGetInstallerDownload -ModuleName WinGetManifestUpdate {
@@ -112,16 +111,16 @@ Describe 'GitHub quoted discovery parity' -Tag Offline {
         [IO.File]::WriteAllText($DestinationPath, $Uri.AbsoluteUri)
         @{ DestinationPath = $DestinationPath; FinalUri = $Uri.AbsoluteUri; HttpStatusCode = 200; ResponseHeaders = '' }
       }
-      $savedLegacyProvider = Get-DumplingsTaskDeliveryProvider -Kind 'Legacy'
-      $wrappedLegacyProvider = @{}
-      if ($savedLegacyProvider) { foreach ($k in $savedLegacyProvider.Keys) { $wrappedLegacyProvider[$k] = $savedLegacyProvider[$k] } }
-      $wrappedLegacyProvider['SubmitIceMetadata'] = {
+      $savedPubProvider = Get-DumplingsTaskDeliveryProvider -Kind 'Publication'
+      $wrappedPubProvider = @{}
+      if ($savedPubProvider) { foreach ($k in $savedPubProvider.Keys) { $wrappedPubProvider[$k] = $savedPubProvider[$k] } }
+      $wrappedPubProvider['SubmitIceMetadata'] = {
         param ($Ctx, $Itm, $Vals)
-        $outcome = WinGetSubmission\Submit-DumplingsIceMetadata -Context $Ctx -Item $Itm -Values $Vals
+        $outcome = WinGetPublicationIce\Submit-DumplingsPublicationIceMetadata -Context $Ctx -Item $Itm -Values $Vals
         $probe.Results.Add(@{ Target = $Itm.Target; Notes = $Vals.ReleaseNotes; Outcome = $outcome })
         return $outcome
       }.GetNewClosure()
-      Register-DumplingsTaskDeliveryProvider -Kind 'Legacy' -Handlers $wrappedLegacyProvider
+      Register-DumplingsTaskDeliveryProvider -Kind 'Publication' -Handlers $wrappedPubProvider
 
       $old = Invoke-QuotedGitHubIceReplay -Name Before -ScriptText $files.Before -ConfigText $files.LegacyConfig
       $new = Invoke-QuotedGitHubIceReplay -Name After -ScriptText $files.After -ConfigText $files.IceConfig
@@ -154,7 +153,8 @@ Describe 'GitHub quoted discovery parity' -Tag Offline {
         $Global:DumplingsPreference.EnableSubmit = $true
       }
       $hashes = @(Get-ChildItem -LiteralPath "$work/AfterMissing" -Filter '*.yaml' | Get-FileHash)
-      $task = New-DumplingsPackageTaskContext -Properties @{ Name = $Package; Path = "$work/AfterMissing" }
+      $pub = & "$root/Conformance/task-migrations/New-OfflineLocalPublication.ps1" -RepoPath "$work/repo"
+      $task = New-DumplingsPackageTaskContext -Properties @{ Name = $Package; Path = "$work/AfterMissing"; Services = @{ publish = @($pub) } }
       $contexts.Add($task)
       $pending = (Get-DumplingsTaskData -Context $task).PendingMetadata[0]
       $pending.Lookup.Tag | Should -BeExactly $release.tag_name
@@ -179,10 +179,9 @@ Describe 'GitHub quoted discovery parity' -Tag Offline {
         Should -BeNullOrEmpty
       Should -Invoke Invoke-GitHubApi -Times 4 -Exactly
       Should -Invoke Invoke-GitHubApi -ModuleName TaskIce -Times 3 -Exactly
-      Should -Invoke Invoke-GitHubApi -ModuleName WinGetSubmission -Times 0 -Exactly
       Should -Invoke Invoke-GitHubApi -ModuleName WinGetGitHubRepo -Times 0 -Exactly
     } finally {
-      if ($savedLegacyProvider) { Register-DumplingsTaskDeliveryProvider -Kind 'Legacy' -Handlers $savedLegacyProvider }
+      if ($savedPubProvider) { Register-DumplingsTaskDeliveryProvider -Kind 'Publication' -Handlers $savedPubProvider }
       foreach ($ctx in $contexts) { $ctx.ArtifactOwner.Dispose() }
       foreach ($name in $names) {
         if ($saved.ContainsKey($name)) { Set-Variable -Name $name -Scope Global -Value $saved[$name] }

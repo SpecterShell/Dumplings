@@ -15,8 +15,6 @@ Describe 'Claude Code Latest offline Ice replay' -Tag Offline -Skip:(-not $IsWin
     $changelogUrl = 'https://raw.githubusercontent.com/anthropics/claude-code/HEAD/CHANGELOG.md'
     $hashes = @{ x64 = 'a' * 64; arm64 = 'b' * 64 }
     $reference = (Get-Content "$root/Conformance/task-state/explicit-state.v1.json" -Raw | ConvertFrom-Json -AsHashtable).referenceManifest
-    $submission = (Get-Command Send-WinGetManifest).Module
-    $savedLogin = & $submission { $Script:GitHubTokenUsername }
     $savedGlobals = @{}
     foreach ($name in 'DumplingsPreference', 'DumplingsStorage', 'DumplingsOutput', 'DumplingsCache') {
       $variable = Get-Variable -Name $name -Scope Global -ErrorAction Ignore
@@ -25,7 +23,6 @@ Describe 'Claude Code Latest offline Ice replay' -Tag Offline -Skip:(-not $IsWin
   }
 
   AfterAll {
-    & $submission { param($Login) $Script:GitHubTokenUsername = $Login } $savedLogin
     foreach ($name in 'DumplingsPreference', 'DumplingsStorage', 'DumplingsOutput', 'DumplingsCache') {
       if ($savedGlobals.ContainsKey($name)) { Set-Variable -Name $name -Scope Global -Value $savedGlobals[$name] }
       else { Remove-Variable -Name $name -Scope Global -ErrorAction Ignore }
@@ -40,7 +37,7 @@ Describe 'Claude Code Latest offline Ice replay' -Tag Offline -Skip:(-not $IsWin
   ) {
     $dir = (New-Item -ItemType Directory (Join-Path $TestDrive ([guid]::NewGuid()))).FullName
     Copy-Item -LiteralPath "$source/Config.yaml", "$source/Script.ps1", "$source/Ice.ps1" -Destination $dir
-    @{ Version = ($Pending ? '2.1.5' : '2.1.4'); Installer = @(); Locale = @() } | ConvertTo-Yaml -OutFile "$dir/State.yaml"
+    @{ StateFormat = 2; State = @{ Version = ($Pending ? '2.1.5' : '2.1.4'); Installer = @(); Locale = @() } } | ConvertTo-Yaml -OutFile "$dir/Log_1.yaml"
 
     $Global:DumplingsOutput = "$dir/output"
     $Global:DumplingsCache = (New-Item -ItemType Directory "$dir/cache").FullName
@@ -59,11 +56,11 @@ Describe 'Claude Code Latest offline Ice replay' -Tag Offline -Skip:(-not $IsWin
     $null = New-Item -ItemType Directory $leaf -Force
     $template | ConvertTo-Yaml -OutFile "$leaf/$package.yaml"
 
+    $pub = & "$PSScriptRoot/../New-OfflineLocalPublication.ps1" -RepoPath "$dir/repo"
     if ($Pending) {
-      $taskConfig = Get-Content -LiteralPath "$dir/Config.yaml" -Raw | ConvertFrom-Yaml
       $target = @{
         PackageIdentifier = $package; PackageVersion = '2.1.5'; SourceVersion = '2.1.5'; PackageLocale = 'en-US'
-        Repository = Get-WinGetSubmissionRepository -Config $taskConfig -IceBinding
+        PublicationBindings = @(Get-WinGetPublicationIceBinding -Publication $pub)
       }
       @{ PendingMetadata = @(@{
             SnapshotId = 1; Target = $target; Lookup = @{}; PendingFields = @('ReleaseNotes')
@@ -71,7 +68,7 @@ Describe 'Claude Code Latest offline Ice replay' -Tag Offline -Skip:(-not $IsWin
           }) 
       } | ConvertTo-Yaml -OutFile "$dir/Data.yaml"
     }
-    $task = New-DumplingsPackageTaskContext -Properties @{ Name = $taskName; Path = $dir }
+    $task = New-DumplingsPackageTaskContext -Properties @{ Name = $taskName; Path = $dir; Services = @{ publish = @($pub) } }
 
     $changelog = @('# Changelog', '## 2.1.50', '- Notes for **2.1.50**.')
     if ($HasShortHeading) { $changelog += '## 2.1.5', '- Notes for **2.1.5**.' }
@@ -96,14 +93,11 @@ Describe 'Claude Code Latest offline Ice replay' -Tag Offline -Skip:(-not $IsWin
       if ($ChangelogUnavailable) { throw 'Frozen changelog request failure' }
       $changelog -join "`n"
     }
-    Mock Submit-DumplingsIceMetadata -ModuleName WinGetSubmission {
+    Mock Submit-DumplingsPublicationIceMetadata -ModuleName WinGetPublicationIce {
       if (!$Global:DumplingsPreference.Dry) { throw 'Pending delivery is not dry.' }
       $calls.Add('delivery')
       'DryRun'
     }
-    Mock Get-WinGetGitHubApiTokenUser -ModuleName WinGetSubmission { @{ login = 'offline' } }
-    Mock Get-WinGetGitHubBranch -ModuleName WinGetSubmission { throw 'Unexpected remote repository lookup' }
-    Mock Invoke-GitHubApi -ModuleName WinGetSubmission { throw 'Unexpected GitHub request' }
     Mock Invoke-WinGetInstallerDownload -ModuleName WinGetManifestUpdate { throw 'A declared checksum must not trigger a download' }
     Mock Get-WebResponseHeader -ModuleName WinGetManifestUpdate { throw 'Unexpected release date lookup' }
 
@@ -114,7 +108,7 @@ Describe 'Claude Code Latest offline Ice replay' -Tag Offline -Skip:(-not $IsWin
     } finally { $task.ArtifactOwner.Dispose() }
 
     $calls.ToArray() | Should -Be @(if ($Pending) { 'changelog'; 'delivery' }; 'latest'; 'manifest'; 'changelog')
-    Should -Invoke Submit-DumplingsIceMetadata -ModuleName WinGetSubmission -Times ([int][bool]$Pending) -Exactly -ParameterFilter {
+    Should -Invoke Submit-DumplingsPublicationIceMetadata -ModuleName WinGetPublicationIce -Times ([int][bool]$Pending) -Exactly -ParameterFilter {
       $Item.Target.SourceVersion -ceq '2.1.5' -and $Values.Count -eq 1 -and $Values.ReleaseNotes -ceq '- Notes for 2.1.5.'
     }
     Should -Invoke Invoke-WinGetInstallerDownload -ModuleName WinGetManifestUpdate -Times 0 -Exactly
@@ -139,10 +133,9 @@ Describe 'Claude Code Latest offline Ice replay' -Tag Offline -Skip:(-not $IsWin
     $expected = (New-Item -ItemType Directory "$dir/expected").FullName
     $template | ConvertTo-Yaml | ConvertFrom-WinGetManifestYaml | ConvertTo-WinGetManifestYaml |
       Add-WinGetLocalManifests -PackageIdentifier $package -Path $expected | Out-Null
-    $dry = "$Global:DumplingsOutput/WinGet/$package/$Version"
+    $dry = "$Global:DumplingsOutput/WinGet/$taskName/offline-pub"
     $files = @(Get-ChildItem -LiteralPath $expected -Name -Filter '*.yaml' | Sort-Object)
     @(Get-ChildItem -LiteralPath $dry -Name -Filter '*.yaml' | Sort-Object) | Should -Be $files
-    Test-Path -LiteralPath "$Global:DumplingsOutput/WinGet/$package/2.1.5" | Should -Be ($Version -ceq '2.1.5')
     foreach ($file in $files) {
       (Get-FileHash -LiteralPath "$dry/$file").Hash | Should -BeExactly (Get-FileHash -LiteralPath "$expected/$file").Hash
     }

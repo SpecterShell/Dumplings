@@ -58,10 +58,10 @@ function Assert-FeedNote ($Notes, $Marker) {
     $Marker -eq 'Recovered pending fixture notes.' -and $Notes -like '*New release fixture*') { throw "Notes crossed releases: $Notes" }
 }
 
-function Assert-FeedManifest ($Project, $Id, $Version, $ExpectedInstallers, $ExpectedNotes, $ExpectedDate, $ExpectedLink, $CheckLink) {
-  $dir = "$Project/Outputs/WinGet/$Id/$Version"
+function Assert-FeedManifest ($Project, $TaskName, $Id, $Version, $ExpectedInstallers, $ExpectedNotes, $ExpectedDate, $ExpectedLink, $CheckLink) {
+  $dir = "$Project/Outputs/WinGet/$TaskName/offline-pub"
   $docs = @{}
-  foreach ($file in Get-ChildItem -LiteralPath "$Project/Outputs/WinGet/$Id" -Filter '*.yaml' -File -Recurse) {
+  foreach ($file in Get-ChildItem -LiteralPath "$Project/Outputs/WinGet/$TaskName" -Filter '*.yaml' -File -Recurse) {
     $doc = Get-Content -LiteralPath $file.FullName -Raw | ConvertFrom-Yaml -Ordered
     if ($file.DirectoryName -ne [IO.Path]::GetFullPath($dir) -or $doc.PackageIdentifier -cne $Id -or $doc.PackageVersion -cne $Version) { throw "Wrong manifest identity: $file" }
     $docs[$doc.ManifestType] = $doc
@@ -99,7 +99,7 @@ foreach ($phase in 'Initial', 'Backfill', 'WrongVersion') {
     $reference = @(Get-FixtureInstaller $name $prior)
     Write-FeedReference $project $id $prior $reference ([bool]$p.Link)
     if ($phase -eq 'Initial') {
-      @{ Version = $prior; Installer = $reference; Locale = @() } | ConvertTo-Yaml -OutFile "$task/State.yaml"
+      @{ StateFormat = 2; State = @{ Version = $prior; Installer = $reference; Locale = @() } } | ConvertTo-Yaml -OutFile "$task/Log_1.yaml"
     } else { $snapshots[$name] | ConvertTo-Yaml -OutFile "$task/Log_1.yaml" }
     $installers = @(Get-FixtureInstaller $name $version)
     $discovery = Get-FixtureDiscovery $name $version $installers
@@ -145,7 +145,7 @@ foreach ($phase in 'Initial', 'Backfill', 'WrongVersion') {
       $note = if ($phase -eq 'Backfill') { 'New release fixture notes.' }
       $date = if ($phase -eq 'Backfill' -and $p.Dated) { '2026-12-04' } else { $p.DiscoveryDate }
       $link = if ($phase -eq 'Backfill' -and $p.Link) { "$($p.Link)$($want.Version)" }
-      Assert-FeedManifest -Project $project -Id $want.Id -Version $want.Version -ExpectedInstallers $want.Installers -ExpectedNotes $note -ExpectedDate $date -ExpectedLink $link -CheckLink ([bool]$p.Link)
+      Assert-FeedManifest -Project $project -TaskName $name -Id $want.Id -Version $want.Version -ExpectedInstallers $want.Installers -ExpectedNotes $note -ExpectedDate $date -ExpectedLink $link -CheckLink ([bool]$p.Link)
       if ($phase -eq 'Backfill') {
         $delivery = $actual.Deliveries | Select-Object -First 1
         $pending = $p.Versions[1]

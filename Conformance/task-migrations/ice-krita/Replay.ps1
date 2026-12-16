@@ -86,7 +86,7 @@ function Get-KritaInputInventory ($Project) {
 
 function Assert-KritaManifestSet ($Project, $Case, $Url) {
   $version = "$($Case.Version).0"
-  $path = [IO.Path]::GetFullPath("$Project/Outputs/WinGet/KDE.Krita/$version")
+  $path = [IO.Path]::GetFullPath("$Project/Outputs/WinGet/KDE.Krita/offline-pub")
   $docs = @{}
   foreach ($f in Get-ChildItem -LiteralPath "$Project/Outputs" -Filter '*.yaml' -File -Recurse) {
     $doc = Get-Content -LiteralPath $f.FullName -Raw | ConvertFrom-Yaml -Ordered
@@ -133,7 +133,7 @@ foreach ($name in $cases.Keys) {
   foreach ($file in 'Config.yaml', 'Script.ps1', 'Ice.ps1', 'Read-ReleaseItem.ps1') { Copy-Item -LiteralPath "$repo/Tasks/KDE.Krita/$file" -Destination $task }
   Write-KritaReference $project
   if ($snapshot) { $snapshot | ConvertTo-Yaml -OutFile "$task/Log_1.yaml" }
-  else { @{ Version = $prior; RealVersion = "$prior.0"; Installer = @(@{ InstallerUrl = "https://downloads.example.invalid/krita/$prior/setup.exe" }); Locale = @() } | ConvertTo-Yaml -OutFile "$task/State.yaml" }
+  else { @{ StateFormat = 2; State = @{ Version = $prior; RealVersion = "$prior.0"; Installer = @(@{ InstallerUrl = "https://downloads.example.invalid/krita/$prior/setup.exe" }); Locale = @() } } | ConvertTo-Yaml -OutFile "$task/Log_1.yaml" }
 
   $url = "https://downloads.example.invalid/krita/$($case.Version)/setup.exe"
   $pageDate = if ($case.PageDate) { "<p>Released on: $($case.PageDate) | Release Notes</p>" }

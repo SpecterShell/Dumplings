@@ -31,9 +31,9 @@ Describe 'Staged GitHub release body handler' -Tag Offline -Skip:(-not $IsWindow
           Handler = 'GitHubReleaseBody'; Repository = 'example/project'; Locale = 'en-US'; Fields = @('ReleaseNotes'); RetryRuns = 3
         } 
       }
-      $context = [pscustomobject]@{ Config = $config; CurrentState = @{ Version = '1.2.3'; Locale = @() }; IceSnapshot = $null }
+      $context = [pscustomobject]@{ Config = $config; Services = @{ publish = @() }; CurrentState = @{ Version = '1.2.3'; Locale = @() }; IceSnapshot = $null }
       $response = [pscustomobject]@{ tag_name = 'v1.2.3'; body = $null }
-      Register-DumplingsTaskIce -Context $context -GitHubRelease $response
+      Register-DumplingsTaskIce -Context $context -GitHubRelease $response -CurrentState $context.CurrentState
       if ($context.IceSnapshot.Lookup.Contains('ReleaseId') -or $Global:OfflineCalls.Count) { throw 'Discovery unexpectedly used the transport.' }
 
       $handler = {
@@ -54,7 +54,7 @@ Describe 'Staged GitHub release body handler' -Tag Offline -Skip:(-not $IsWindow
       $config.Ice.Repository = 'example/project'
       $config.Ice.TagPrefix = 'release.+'
       $response = [pscustomobject]@{ id = 42; tag_name = 'release.+1.2.3'; body = $null }
-      Register-DumplingsTaskIce -Context $context -GitHubRelease $response
+      Register-DumplingsTaskIce -Context $context -GitHubRelease $response -CurrentState $context.CurrentState
       $Global:OfflineReply.tag_name = $response.tag_name
       $Global:OfflineReply.id = $response.id
       $result = & $module $handler $context

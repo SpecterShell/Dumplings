@@ -46,12 +46,12 @@ Describe 'Direct vendor ETag migration' -Tag Offline {
     . "$root/Utilities/Testing/Import-DumplingsTestPlugins.ps1" -Plugin Task.Package, Content.Html, Content.Format
     . "$PSScriptRoot/../ReplayContext.ps1"
     . "$PSScriptRoot/../custom-single/Replay.ps1"
-    Mock Get-WinGetWinINetResponseHeader -ModuleName InstallerTracking {
+    Mock Invoke-HttpInstallerHeaderProbe -ModuleName InstallerTracking {
       $io.Add("HEAD:$Uri")
       $Method | Should -Be 'HEAD'
       @{ StatusCode = 200; Headers = @{ ETag = $etag }; RequestUri = [string]$Uri }
     }
-    Mock Invoke-WinGetInstallerDownload -ModuleName InstallerTracking {
+    Mock Invoke-HttpInstallerDownload -ModuleName InstallerTracking {
       $io.Add("GET:$Uri")
       [IO.File]::Copy($payload, $DestinationPath, $true)
       @{ DestinationPath = $DestinationPath; FinalUri = [string]$Uri; HttpStatusCode = 200; ResponseHeaders = "ETag: $etag" }
@@ -163,7 +163,7 @@ Describe 'Direct vendor ETag migration' -Tag Offline {
         $io = [Collections.Generic.List[string]]::new()
         $work = (New-Item "$dir/$case/$route" -ItemType Directory -Force).FullName
         $Global:DumplingsCache = (New-Item "$work/cache" -ItemType Directory).FullName
-        $Global:DumplingsPreference = @{ Dry = $true; EnableWrite = $true; EnableSubmit = $true; EnableMessage = $false }
+        $Global:DumplingsPreference = @{ Dry = $false; EnableWrite = $true; EnableSubmit = $true; EnableMessage = $false }
         if ($case -eq 'Forced') { $Global:DumplingsPreference.Force = $true }
         $Global:DumplingsStorage = @{ __DumplingsWinGetSubmissionClaims = [Collections.Concurrent.ConcurrentDictionary[string, string]]::new() }
         $version = switch ($case) { Updated { '9999.0' } Rollback { '0.0.1' } default { $prior.Version } }
@@ -181,14 +181,71 @@ Describe 'Direct vendor ETag migration' -Tag Offline {
         if ($case -ne 'New') {
           $state = if ($route -eq 'Tracking' -and $case -in 'Fast', 'Refresh') { Copy-Object $records.Verify.Tracking.State } else { Copy-Object $prior }
           if ($case -notin 'Fast', 'Refresh' -or $route -eq 'Legacy') {
-            foreach ($entry in $state.Installer) { $entry.InstallerSha256 = (Get-FileHash -LiteralPath "$dir/Verify.payload").Hash }
+            $verifyHash = (Get-FileHash -LiteralPath "$dir/Verify.payload").Hash
+            foreach ($entry in $state.Installer) { $entry.InstallerSha256 = $verifyHash }
             if ($case -eq 'MissingHash') { $state.Installer[-1].Remove('InstallerSha256') }
+            if (-not $isLegacy) {
+              $state.Remove('ETag')
+              $state.Remove('InstallerSignatures')
+              $artifacts = [ordered]@{}
+              for ($idx = 0; $idx -lt @($state.Installer).Count; $idx++) {
+                $inst = $state.Installer[$idx]
+                $sel = [ordered]@{}
+                foreach ($sn in 'InstallerLocale', 'Architecture', 'InstallerType', 'NestedInstallerType', 'Scope') {
+                  if ($inst.Contains($sn)) { $sel[$sn] = $inst[$sn] }
+                }
+                $k = 'auto:' + [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes(($sel | ConvertTo-Json -Compress))))
+                $artifacts[$k] = [ordered]@{
+                  RequestIdentity       = ''
+                  SourceIdentity        = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes([string]$inst.InstallerUrl)))
+                  VersionReaderIdentity = ''
+                  ValidatorKind         = 'ETag'
+                  ValidatorName         = 'ETag'
+                  AcceptedValues        = @($historicalTag)
+                  Sha256                = if ($inst.Contains('InstallerSha256')) { [string]$inst.InstallerSha256 } else { '' }
+                  Version               = [string]$state.Version
+                  RealVersion           = [string]$state['RealVersion']
+                }
+              }
+              $state['InstallerTracking'] = [ordered]@{ SchemaVersion = 1; Artifacts = $artifacts }
+            }
           }
-          $state | ConvertTo-Yaml -OutFile "$work/State.yaml"
+          if ($isLegacy) {
+            $state | ConvertTo-Yaml -OutFile "$work/State.yaml"
+          } else {
+            [ordered]@{ StateFormat = 2; State = $state } | ConvertTo-Yaml -OutFile "$work/Log_1.yaml"
+          }
         }
         $etag = if ($case -in 'Verify', 'Fast', 'MissingHash') { $historicalTag } else { '"' + $case + '"' }
         Copy-Item -LiteralPath "$root/$taskPath/Script.ps1" -Destination $work
+        if (-not $isLegacy -and (Test-Path -LiteralPath "$root/$taskPath/Ice.ps1")) {
+          Copy-Item -LiteralPath "$root/$taskPath/Ice.ps1" -Destination "$work/Ice.ps1"
+          if ($Id -like 'Cjwdev.*' -and (Test-Path -LiteralPath "$root/Tasks/Cjwdev.Changelog")) {
+            Copy-Item -LiteralPath "$root/Tasks/Cjwdev.Changelog" -Destination (Join-Path (Split-Path $work -Parent) 'Cjwdev.Changelog') -Recurse -Force
+          }
+        }
         $task = New-ReplayPackageContext $Id $work $config -Legacy:$isLegacy
+        if ($Id -like 'Cjwdev.*') {
+          Mock Invoke-WebRequest -ModuleName TaskIce {
+            if ($notes -and $Uri -eq $notes -and $notes.EndsWith('.txt')) {
+              $io.Add("Notes:$Uri")
+              if ($case -eq 'NotesFailure') { throw 'Fixture notes unavailable' }
+              $productTitle = [regex]::Match((Get-Content -LiteralPath "$root/$taskPath/Ice.ps1" -Raw), "-Product '([^']+)'").Groups[1].Value
+              return @{ RawContentStream = [IO.MemoryStream]::new([Text.Encoding]::UTF8.GetBytes("$productTitle`n`nVersion $version`n`tOffline release notes`nVersion 0.0`nIgnore")) }
+            }
+            throw "Unexpected Ice web request: $Uri"
+          }
+          Mock Invoke-RestMethod -ModuleName TaskIce {
+            if (!$notes -or $Uri -cne $notes -or !$notes.EndsWith('.xml')) { throw "Unexpected Ice XML request: $Uri" }
+            $io.Add("Notes:$Uri")
+            if ($case -eq 'NotesFailure') { throw 'Fixture notes unavailable' }
+            $productTitle = [regex]::Match((Get-Content -LiteralPath "$root/$taskPath/Ice.ps1" -Raw), "-Product '([^']+)'").Groups[1].Value
+            if ($Uri -eq 'https://cjwdev.com/Software/ADPhotoEdit/LatestVersionFree.xml') {
+              return [xml]"<UpdateInformation><ProductName>$productTitle</ProductName><VersionString>$version</VersionString><NewFeatures><string>Offline release notes</string></NewFeatures></UpdateInformation>"
+            }
+            return [xml]"<UpdateInformation><ProductName>$productTitle</ProductName><VersionString>$version</VersionString><NewFeatures><NewFeature><Version>$version</Version><Details>Offline release notes</Details></NewFeature></NewFeatures></UpdateInformation>"
+          }
+        }
         $acceptedBefore = Copy-Object $task.LastState
         $global:CustomSingleTask = $task
         try {

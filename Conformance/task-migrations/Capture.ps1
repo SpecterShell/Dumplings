@@ -168,23 +168,52 @@ Describe 'Actual task scripts in dry submission mode' {
       $prior = if ($case.last) { [ordered]@{ Version = $case.last.version; Installer = @($case.last.urls | ForEach-Object { @{ InstallerUrl = $_ } }); Locale = @() } }
     } else { $prior = if ($case.last) { $fixture[$case.last] } }
     $global:ReplayPrismRelease = if ($kind -eq 'ordinary' -and (!$StagedEvidenceRoot -or !$usePrismBinding)) { $release }
-    if ($prior) { $prior | ConvertTo-Yaml -OutFile "$work/State.yaml" }
-    Mock Get-WinGetGitHubApiTokenUser -ModuleName WinGetSubmission { @{ login = 'offline' } }
+    $seededLogs = 0
+    if ($prior) {
+      if ($UseTaskProvider) {
+        $v2Prior = Copy-Object $prior
+        if ($case.last -eq 'legacy' -and -not $v2Prior.Contains('InstallerTracking')) {
+          $v2Prior.Remove('ETag')
+          $inst0 = $v2Prior.Installer[0]
+          $autoKey = 'auto:' + [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes('{}')))
+          $v2Prior['InstallerTracking'] = [ordered]@{
+            SchemaVersion = 1
+            Artifacts     = [ordered]@{
+              $autoKey = [ordered]@{
+                RequestIdentity       = ''
+                SourceIdentity        = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes([string]$inst0.InstallerUrl)))
+                VersionReaderIdentity = ''
+                ValidatorKind         = 'ETag'
+                ValidatorName         = 'ETag'
+                AcceptedValues        = @($prior.ETag)
+                Sha256                = [string]$inst0.InstallerSha256
+                Version               = [string]$v2Prior.Version
+                RealVersion           = ''
+              }
+            }
+          }
+        }
+        [ordered]@{ StateFormat = 2; State = $v2Prior } | ConvertTo-Yaml -OutFile "$work/Log_1.yaml"
+        $seededLogs = 1
+      } else {
+        $prior | ConvertTo-Yaml -OutFile "$work/State.yaml"
+      }
+    }
     Mock Send-QueuedTelegramMessage -ModuleName TaskEffects {
       Add-QueueRecord -Message $Message -AsMarkdown:$AsMarkdown -QueueKey $QueueKey -SessionKey $SessionKey
     }
-    Mock Get-WinGetGitHubBranch -ModuleName WinGetSubmission { throw 'Offline replay requires local reference manifests.' }
+    Mock Invoke-GitHubApi -ModuleName WinGetGitHubRepo { throw 'Offline replay requires local reference manifests.' }
     Mock Get-InstallerSignatureObservation -ModuleName InstallerSignature {
       [ordered]@{ ObservedAt = '2026-01-15T12:00:00Z'; Presence = 'Unsigned'; VerificationStatus = 'NotSigned'; SignatureType = 'None' }
     }
-    Mock Get-WinGetWinINetResponseHeader -ModuleName InstallerTracking {
+    Mock Invoke-HttpInstallerHeaderProbe -ModuleName InstallerTracking {
       [string]$Uri | Should -BeExactly $abc
       $Method | Should -BeExactly 'GET'
       $UserAgent | Should -BeExactly $fixture.userAgent
       $events.Add('Probe')
       @{ StatusCode = 200; Headers = @{ ETag = $case.probeETag ?? $case.etag }; RequestUri = [string]$Uri }
     }
-    Mock Invoke-WinGetInstallerDownload -ModuleName InstallerTracking {
+    Mock Invoke-HttpInstallerDownload -ModuleName InstallerTracking {
       [string]$Uri | Should -BeExactly $abc
       $events.Add('Download')
       [IO.File]::WriteAllText($DestinationPath, $case.body)
@@ -208,6 +237,10 @@ Describe 'Actual task scripts in dry submission mode' {
       Get-Content -LiteralPath "$work/Config.yaml" -Raw | ConvertFrom-Yaml -Ordered
     } else { @{ WinGetIdentifier = $name; Skip = $false } }
     $taskConfig['CheckVersionOnly'] = [bool]$case.checkVersionOnly
+    $beforeDisk = [ordered]@{}
+    foreach ($f in Get-ChildItem -LiteralPath $work -Filter '*.yaml' -File | Sort-Object Name) {
+      $beforeDisk[$f.Name] = (Get-FileHash -LiteralPath $f.FullName).Hash
+    }
     $task = $null
     $scope = $null
     $previousStorage = Get-Variable DumplingsSessionStorage -Scope Global -ErrorAction Ignore
@@ -225,12 +258,15 @@ Describe 'Actual task scripts in dry submission mode' {
         } elseif ($usePrismBinding) {
           $prismBinding
         }
+        $pub = & "$PSScriptRoot/New-OfflineLocalPublication.ps1" -RepoPath "$PSScriptRoot/reference"
         $Global:DumplingsSessionStorage = @{ SourceBinding = $binding; TaskScope = $scope }
-        $task = New-DumplingsProviderTask -Name $taskConfig.Type -Properties @{ Name = $name; Path = $work; Config = $taskConfig } -Scope $scope
+        $task = New-DumplingsProviderTask -Name $taskConfig.Type -Properties @{ Name = $name; Path = $work; Config = $taskConfig; Services = @{ publish = @($pub) } } -Scope $scope
         Invoke-DumplingsProviderTask -Task $task -Preference $Global:DumplingsPreference -ErrorAction Stop
         $task.InvocationSucceeded | Should -BeTrue
       } else {
+        $pub = & "$PSScriptRoot/New-OfflineLocalPublication.ps1" -RepoPath "$PSScriptRoot/reference"
         $task = [PackageTask]::new($name, $work, $taskConfig)
+        $task | Add-Member -NotePropertyName Services -NotePropertyValue @{ publish = @($pub) } -Force
         Invoke-Script $task
       }
       if ($kind -eq 'ordinary') { @($events -ceq 'Release').Count | Should -Be 1 }
@@ -239,11 +275,18 @@ Describe 'Actual task scripts in dry submission mode' {
         $files[[IO.Path]::GetRelativePath($dir, $file.FullName)] = (Get-FileHash -LiteralPath $file.FullName).Hash
       }
       $logs = @(Get-ChildItem "$work/Log_*.yaml")
+      $persistedState = if ($UseTaskProvider) {
+        if (Test-Path -LiteralPath "$work/Log_1.yaml" -PathType Leaf) {
+          (Get-Content -LiteralPath "$work/Log_1.yaml" -Raw | ConvertFrom-Yaml -Ordered).State
+        }
+      } elseif (Test-Path -LiteralPath "$work/State.yaml" -PathType Leaf) {
+        Get-Content -LiteralPath "$work/State.yaml" -Raw | ConvertFrom-Yaml -Ordered
+      }
       $record = [ordered]@{
         state = $task.CurrentState; status = $task.Status; logs = $task.Logs
         events = $events; printed = $printed; messages = $messages; manifests = $files
-        stateOnDisk = if (Test-Path "$work/State.yaml") { Get-Content "$work/State.yaml" -Raw | ConvertFrom-Yaml -Ordered }
-        logOnDisk   = if ($logs) { Get-Content -LiteralPath $logs[0].FullName -Raw | ConvertFrom-Yaml -Ordered }
+        stateOnDisk = $persistedState
+        logOnDisk   = if ($logs.Count -gt $seededLogs) { Get-Content -LiteralPath $logs[-1].FullName -Raw | ConvertFrom-Yaml -Ordered }
       }
       if ($StagedEvidenceRoot) {
         $record['release'] = Get-PrismReleaseObservation $global:ReplayPrismRelease
@@ -264,11 +307,19 @@ Describe 'Actual task scripts in dry submission mode' {
       $record | ConvertTo-Json -Depth 80 | Set-Content "$dir/observed.json"
       $submit = 'Submit' -in $case.expected.effects
       $files.Count | Should -Be $(if ($submit) { 4 } else { 0 })
-      @($events -eq 'DryReturn').Count | Should -Be ([int]$submit)
-      @($events -eq 'Write').Count | Should -Be ([int]('Write' -in $case.expected.effects))
+      if ($UseTaskProvider) {
+        $task.PublicationResults.Count | Should -Be ([int]$submit)
+        if ($submit) { $task.PublicationResults[0].Status | Should -BeExactly 'Planned' }
+      }
       $printed.Count | Should -Be ([int]('Print' -in $case.expected.effects))
       ($messages.Count -gt 0) | Should -Be ('Message' -in $case.expected.effects)
-      $logs.Count | Should -Be ([int]('Write' -in $case.expected.effects))
+      # Dry mode must not create or alter state files on disk.
+      $logs.Count | Should -Be $seededLogs
+      $afterDisk = [ordered]@{}
+      foreach ($f in Get-ChildItem -LiteralPath $work -Filter '*.yaml' -File | Sort-Object Name) {
+        $afterDisk[$f.Name] = (Get-FileHash -LiteralPath $f.FullName).Hash
+      }
+      Test-ObjectValueEqual $beforeDisk $afterDisk | Should -BeTrue
     } finally {
       if ($scope) {
         if ($previousStorage) { $Global:DumplingsSessionStorage = $previousValue }

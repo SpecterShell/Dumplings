@@ -47,19 +47,43 @@ function New-ReplayPayload($Path, [switch]$Rebuilt) {
 }
 
 function Initialize-ReplaySources {
+  $depExports = @{}
   switch -Wildcard ($id) {
-    'Digiarty.WinxvideoAI' { $Global:DumplingsStorage.DigiartyWinxvideoAI = @{ '2026.1.2.3' = @{ ReleaseTime = '2026-01-15'; ReleaseNotesEn = 'Offline fix'; ReleaseNotesZh = 'Offline fix ZH' } } }
-    'KIR.*' {
-      $Global:DumplingsStorage.KIRDownloadPage = "<div class='drivers__text'>SzafirHost 32-bit</div><a class='drivers__link' href='$($urls[0])'>x86</a><div class='drivers__text'>SzafirHost 64-bit</div><a class='drivers__link' href='$($urls[1])'>x64</a>" | ConvertFrom-Html
+    'Digiarty.WinxvideoAI' {
+      $val = @{ '2026.1.2.3' = @{ ReleaseTime = '2026-01-15'; ReleaseNotesEn = 'Offline fix'; ReleaseNotesZh = 'Offline fix ZH' } }
+      $Global:DumplingsStorage.DigiartyWinxvideoAI = $val
+      $depExports['#Digiarty.WinxvideoAI'] = @{ DigiartyWinxvideoAI = $val }
     }
-    'H-BAU.*' { $Global:DumplingsStorage.PohlConDownloadPage = "<a class='figure__cover-link' href='$($urls[0])'>file</a>" | ConvertFrom-Html }
-    'JORDAHL.*' { $Global:DumplingsStorage.PohlConDownloadPage = "<a class='figure__cover-link' href='$($urls[0])'>file</a>" | ConvertFrom-Html }
+    'KIR.*' {
+      $html = "<div class='drivers__text'>SzafirHost 32-bit</div><a class='drivers__link' href='$($urls[0])'>x86</a><div class='drivers__text'>SzafirHost 64-bit</div><a class='drivers__link' href='$($urls[1])'>x64</a>"
+      $Global:DumplingsStorage.KIRDownloadPage = $html | ConvertFrom-Html
+      $depExports['#KIR'] = @{ KIRDownloadPage = $html }
+    }
+    'H-BAU.*' {
+      $html = "<a class='figure__cover-link' href='$($urls[0])'>file</a>"
+      $Global:DumplingsStorage.PohlConDownloadPage = $html | ConvertFrom-Html
+      $depExports['#PohlCon'] = @{ PohlConDownloadPage = $html }
+    }
+    'JORDAHL.*' {
+      $html = "<a class='figure__cover-link' href='$($urls[0])'>file</a>"
+      $Global:DumplingsStorage.PohlConDownloadPage = $html | ConvertFrom-Html
+      $depExports['#PohlCon'] = @{ PohlConDownloadPage = $html }
+    }
     'VictronEnergy.*' {
-      $Global:DumplingsStorage.VictronEnergySoftwareCatalog = @(@{ title = 'Impulse PC software'; id = 'fixture' })
-      $Global:DumplingsStorage.VictronEnergySoftwareApiPrefix = 'https://example.invalid/'
-      $Global:DumplingsStorage.VictronEnergyWebsitePrefix = 'https://www.victronenergy.com/'
+      $cat = @(@{ title = 'Impulse PC software'; id = 'fixture' })
+      $api = 'https://example.invalid/'
+      $web = 'https://www.victronenergy.com/'
+      $Global:DumplingsStorage.VictronEnergySoftwareCatalog = $cat
+      $Global:DumplingsStorage.VictronEnergySoftwareApiPrefix = $api
+      $Global:DumplingsStorage.VictronEnergyWebsitePrefix = $web
+      $depExports['#VictronEnergy'] = @{
+        VictronEnergySoftwareCatalog   = $cat
+        VictronEnergySoftwareApiPrefix = $api
+        VictronEnergyWebsitePrefix     = $web
+      }
     }
   }
+  $Global:DumplingsSessionStorage = @{ TaskDependencyExports = $depExports }
 }
 
 function Get-RedirectedUrl($Uri) { if ($id -eq 'KIR.SzafirHost') { return $Uri }; $urls[0] }

@@ -31,13 +31,14 @@ Describe 'Eigent GitHub Ice offline dry replay' -Tag Offline -Skip:(-not $IsWind
     }
 
     function New-EigentReplayContext {
-      $task = New-DumplingsPackageTaskContext -Properties @{ Name = 'Eigent.Eigent'; Path = $dir }
+      $pub = & "$PSScriptRoot/../New-OfflineLocalPublication.ps1" -RepoPath "$dir/repo"
+      $task = New-DumplingsPackageTaskContext -Properties @{ Name = 'Eigent.Eigent'; Path = $dir; Services = @{ publish = @($pub) } }
       $contexts.Add($task)
       return $task
     }
 
     function Get-EigentDryManifest ($Version) {
-      Read-WinGetLocalManifests -PackageIdentifier 'Eigent.Eigent' -Path "$Global:DumplingsOutput/WinGet/Eigent.Eigent/$Version" |
+      Read-WinGetLocalManifests -PackageIdentifier 'Eigent.Eigent' -Path "$Global:DumplingsOutput/WinGet/Eigent.Eigent/offline-pub" |
         ConvertFrom-WinGetManifestYaml
     }
 
@@ -63,8 +64,6 @@ Describe 'Eigent GitHub Ice offline dry replay' -Tag Offline -Skip:(-not $IsWind
       $variable = Get-Variable -Name $name -Scope Global -ErrorAction Ignore
       if ($variable) { $saved[$name] = $variable.Value }
     }
-    $submission = (Get-Command Send-WinGetManifest).Module
-    $savedLogin = & $submission { $Script:GitHubTokenUsername }
     $contexts = [Collections.Generic.List[object]]::new()
     $requests = [Collections.Generic.List[string]]::new()
     $deliveries = [Collections.Generic.List[object]]::new()
@@ -73,9 +72,12 @@ Describe 'Eigent GitHub Ice offline dry replay' -Tag Offline -Skip:(-not $IsWind
 
     $oldRelease = Get-EigentReleaseFixture '1.0.7' $previousNotes
     @{
-      Version = '1.0.7'; Installer = @(@{ InstallerUrl = $oldRelease.assets[0].browser_download_url })
-      Locale = @(@{ Locale = 'en-US'; Key = 'ReleaseNotes'; Value = $previousNotes })
-    } | ConvertTo-Yaml -OutFile "$dir/State.yaml"
+      StateFormat = 2
+      State = @{
+        Version = '1.0.7'; Installer = @(@{ InstallerUrl = $oldRelease.assets[0].browser_download_url })
+        Locale = @(@{ Locale = 'en-US'; Key = 'ReleaseNotes'; Value = $previousNotes })
+      }
+    } | ConvertTo-Yaml -OutFile "$dir/Log_1.yaml"
 
     $Global:DumplingsOutput = "$dir/Outputs"
     $Global:DumplingsCache = (New-Item -ItemType Directory "$dir/cache").FullName
@@ -108,10 +110,8 @@ Describe 'Eigent GitHub Ice offline dry replay' -Tag Offline -Skip:(-not $IsWind
       $requests.Add('tags/v1.0.8')
       return $retry
     }
-    Mock Invoke-GitHubApi -ModuleName WinGetSubmission { throw 'Unexpected GitHub submission transport' }
     Mock Invoke-GitHubApi -ModuleName WinGetGitHubRepo { throw 'Unexpected GitHub repository transport' }
     Mock Invoke-RestMethod -ModuleName Network.GitHub { throw 'Live HTTP is disabled for this replay' }
-    Mock Get-WinGetGitHubApiTokenUser -ModuleName WinGetSubmission { @{ login = 'offline' } }
     Mock Register-PackageTaskInstallerSignature -ModuleName WinGetManifestUpdate {}
     Mock Get-WebResponseHeader -ModuleName WinGetManifestUpdate { throw 'Unexpected installer network request' }
     Mock Invoke-WinGetInstallerDownload -ModuleName WinGetManifestUpdate {
@@ -119,24 +119,23 @@ Describe 'Eigent GitHub Ice offline dry replay' -Tag Offline -Skip:(-not $IsWind
       [IO.File]::WriteAllText($DestinationPath, $installerContent)
       @{ DestinationPath = $DestinationPath; FinalUri = $Uri.AbsoluteUri; HttpStatusCode = 200; ResponseHeaders = '' }
     }
-    $savedLegacyProvider = Get-DumplingsTaskDeliveryProvider -Kind 'Legacy'
-    $wrappedLegacyProvider = @{}
-    if ($savedLegacyProvider) {
-      foreach ($k in $savedLegacyProvider.Keys) { $wrappedLegacyProvider[$k] = $savedLegacyProvider[$k] }
+    $savedPubProvider = Get-DumplingsTaskDeliveryProvider -Kind 'Publication'
+    $wrappedPubProvider = @{}
+    if ($savedPubProvider) {
+      foreach ($k in $savedPubProvider.Keys) { $wrappedPubProvider[$k] = $savedPubProvider[$k] }
     }
-    $wrappedLegacyProvider['SubmitIceMetadata'] = {
+    $wrappedPubProvider['SubmitIceMetadata'] = {
       param ($Ctx, $Itm, $Vals)
-      $outcome = WinGetSubmission\Submit-DumplingsIceMetadata -Context $Ctx -Item $Itm -Values $Vals
+      $outcome = WinGetPublicationIce\Submit-DumplingsPublicationIceMetadata -Context $Ctx -Item $Itm -Values $Vals
       $deliveries.Add(@{ Target = $Itm.Target; Values = $Vals; Outcome = $outcome })
       return $outcome
     }.GetNewClosure()
-    Register-DumplingsTaskDeliveryProvider -Kind 'Legacy' -Handlers $wrappedLegacyProvider
+    Register-DumplingsTaskDeliveryProvider -Kind 'Publication' -Handlers $wrappedPubProvider
   }
 
   AfterEach {
-    if ($savedLegacyProvider) { Register-DumplingsTaskDeliveryProvider -Kind 'Legacy' -Handlers $savedLegacyProvider }
+    if ($savedPubProvider) { Register-DumplingsTaskDeliveryProvider -Kind 'Publication' -Handlers $savedPubProvider }
     foreach ($context in $contexts) { $context.ArtifactOwner.Dispose() }
-    & $submission { param($login) $Script:GitHubTokenUsername = $login } $savedLogin
     foreach ($name in 'DumplingsPreference', 'DumplingsStorage', 'DumplingsOutput', 'DumplingsCache') {
       if ($saved.ContainsKey($name)) { Set-Variable -Name $name -Scope Global -Value $saved[$name] }
       else { Remove-Variable -Name $name -Scope Global -ErrorAction Ignore }
@@ -164,12 +163,12 @@ Describe 'Eigent GitHub Ice offline dry replay' -Tag Offline -Skip:(-not $IsWind
       $manifest.DefaultLocalization.ReleaseNotes | Should -BeNullOrEmpty
       $task.IceSnapshot.MissingFields | Should -Be @('ReleaseNotes')
       $task.IceSnapshot.Lookup.Tag | Should -BeExactly 'v1.0.8'
-      $task.IceSnapshot.Target.Repository.OriginOwner | Should -BeExactly 'offline'
+      $task.IceSnapshot.Target.PublicationBindings[0].Writer.Kind | Should -BeExactly 'GitHub'
+      $task.IceSnapshot.Target.PublicationBindings[0].Writer.RepositoryId | Should -Be 1
     }
     $requests.ToArray() | Should -Be @('latest')
     $deliveries.Count | Should -Be 0
     Compare-Object $before @(Get-EigentInputHash) -Property Path, Hash | Should -BeNullOrEmpty
-    Should -Invoke Invoke-GitHubApi -ModuleName WinGetSubmission -Times 0 -Exactly
     Should -Invoke Invoke-GitHubApi -ModuleName WinGetGitHubRepo -Times 0 -Exactly
   }
 
@@ -181,6 +180,8 @@ Describe 'Eigent GitHub Ice offline dry replay' -Tag Offline -Skip:(-not $IsWind
     $first = New-EigentReplayContext
     & $first.ScriptPath -Context $first
     if ($WrongLookup) { $first.IceSnapshot.Lookup.Tag = 'v1.0.9' }
+    $firstManifest = Get-EigentDryManifest '1.0.8'
+    $firstManifest.DefaultLocalization.ReleaseNotes | Should -BeNullOrEmpty
     Register-EigentAcceptedFixture $first
     $before = @(Get-EigentInputHash)
     $requests.Clear()
@@ -209,30 +210,18 @@ Describe 'Eigent GitHub Ice offline dry replay' -Tag Offline -Skip:(-not $IsWind
       $deliveries[0].Values.ReleaseNotes | Should -BeExactly $lateNotes
       $deliveries[0].Outcome | Should -BeExactly 'DryRun'
     }
-    (Get-EigentDryManifest '1.0.8').DefaultLocalization.ReleaseNotes | Should -BeNullOrEmpty
     (Get-EigentDryManifest '1.0.9').DefaultLocalization.ReleaseNotes | Should -BeExactly $newNotes
     $next.IceSnapshot.MissingFields | Should -BeNullOrEmpty
     $next.TaskData.PendingMetadata[0].RemainingRuns | Should -Be 3
     Compare-Object $before @(Get-EigentInputHash) -Property Path, Hash | Should -BeNullOrEmpty
-    Should -Invoke Invoke-GitHubApi -ModuleName WinGetSubmission -Times 0 -Exactly
     Should -Invoke Invoke-GitHubApi -ModuleName WinGetGitHubRepo -Times 0 -Exactly
   }
 
-  It 'does not register or resubmit an unchanged complete release with <Checkpoint>' -ForEach @(
-    @{ Checkpoint = 'a v2 snapshot'; Legacy = $false }
-    @{ Checkpoint = 'legacy state at rollout'; Legacy = $true }
-  ) {
+  It 'does not register or resubmit an unchanged complete release with a v2 snapshot' {
     $latest.body = $lateBody
-    if ($Legacy) {
-      @{
-        Version = '1.0.8'; Installer = @(@{ InstallerUrl = $latest.assets[0].browser_download_url })
-        Locale = @(@{ Locale = 'en-US'; Key = 'ReleaseNotes'; Value = $lateNotes })
-      } | ConvertTo-Yaml -OutFile "$dir/State.yaml" -Force
-    } else {
-      $first = New-EigentReplayContext
-      & $first.ScriptPath -Context $first
-      Register-EigentAcceptedFixture $first
-    }
+    $first = New-EigentReplayContext
+    & $first.ScriptPath -Context $first
+    Register-EigentAcceptedFixture $first
     $before = @(Get-EigentInputHash)
     $requests.Clear()
 

@@ -33,7 +33,19 @@ foreach ($case in $plans) {
   foreach ($variant in 'Frozen', 'Provider') {
     $project = Join-Path $ModeRoot $case.id $variant
     $task = (New-Item -ItemType Directory -Path (Join-Path $project 'Tasks/qyzhg.Prism') -Force).FullName
-    $preset = & (Join-Path $Repository 'Utilities/Testing/New-DumplingsTestPreset.ps1') -Path "$project/Runner.yaml" -Store @{ stage = $Stage } -Plugin Task.Package, Host.StatusReport, Messaging.Core, Source.Core, Source.GitHubRelease, Content.Html, Content.Format
+    $refPath = Join-Path (Split-Path $Plan) 'reference'
+    $rows = @(
+      [ordered]@{ name = 'Host.StatusReport' }
+      [ordered]@{ name = 'Messaging.Core' }
+      [ordered]@{ name = 'Source.Core' }
+      [ordered]@{ name = 'Source.GitHubRelease' }
+      [ordered]@{ id = 'Content.Html'; name = 'Content.Html' }
+      [ordered]@{ name = 'Content.Format' }
+      [ordered]@{ id = 'offline-reference-repo'; name = 'WinGet.Repository.Local'; config = [ordered]@{ Path = $refPath; ManifestPath = 'manifests' } }
+      [ordered]@{ id = 'offline-pub'; name = 'WinGet.Publication'; config = [ordered]@{ Mode = 'Commit'; Branch = 'master' }; bind = [ordered]@{ read = 'offline-reference-repo'; write = 'Content.Html' } }
+      [ordered]@{ id = 'Task.Package'; name = 'Task.Package'; bind = [ordered]@{ publish = @('offline-pub') } }
+    )
+    $preset = & (Join-Path $Repository 'Utilities/Testing/New-DumplingsTestPreset.ps1') -Path "$project/Runner.yaml" -Store @{ stage = $Stage } -Row $rows
     Copy-Item -LiteralPath (Join-Path (Split-Path $Plan) 'release-input.json') -Destination $project
     $legacyTrap = (New-Item -ItemType Directory -Path (Join-Path $project 'Modules/Forbidden') -Force).FullName
     Set-Content -LiteralPath (Join-Path $legacyTrap 'Index.ps1') -Value "throw 'A flat Prism worker entered the legacy module loader.'"
@@ -47,8 +59,10 @@ foreach ($case in $plans) {
     $config['CheckVersionOnly'] = [bool]$case.checkVersionOnly
     $config | ConvertTo-Yaml -OutFile (Join-Path $task 'Config.yaml')
     if ($case.last) {
-      [ordered]@{ Version = $case.last.version; Installer = @($case.last.urls | ForEach-Object { @{ InstallerUrl = $_ } }); Locale = @() } |
-        ConvertTo-Yaml -OutFile (Join-Path $task 'State.yaml')
+      [ordered]@{
+        StateFormat = 2
+        State       = [ordered]@{ Version = $case.last.version; Installer = @($case.last.urls | ForEach-Object { @{ InstallerUrl = $_ } }); Locale = @() }
+      } | ConvertTo-Yaml -OutFile (Join-Path $task 'Log_1.yaml')
     }
     $beforeYaml = @(Get-ReplayTaskYaml $task)
     [ordered]@{

@@ -13,7 +13,13 @@ function Get-AlternateGitHubIceTail ([string]$UrlLocale, [switch]$Migrated) {
   } else { $tail.Substring($notesStart, $urlStart - $notesStart).TrimEnd() }
   $url = $tail.Substring($urlStart, $catchStart - $urlStart).TrimEnd().Replace('zh-CN', $UrlLocale)
   $blocks = if ($UrlLocale -ceq 'zh-CN') { $url, $notes } else { $notes, $url }
-  return $tail.Substring(0, $notesStart) + ($blocks -join "`n`n") + "`n" + $tail.Substring($catchStart)
+  $result = $tail.Substring(0, $notesStart) + ($blocks -join "`n`n") + "`n" + $tail.Substring($catchStart)
+  if ($Migrated) {
+    $result = $result.Replace('-Update $TaskUpdate -CurrentState $Context.CurrentState', '-Update $TaskUpdate')
+    $result = $result.Replace('$Context.CurrentState.ReleaseTime', '$TaskUpdate.CandidateState.ReleaseTime').Replace('$Context.CurrentState.Locale', '$TaskUpdate.CandidateState.Locale')
+    $result = $result.Replace('$($Context.CurrentState.Version)', '$($TaskUpdate.CandidateState.Version)').Replace('-GitHubRelease $Object1', '-GitHubRelease $Object1 -CurrentState $TaskUpdate.CandidateState')
+  }
+  return $result
 }
 
 function ConvertTo-AlternateGitHubIceInstallerFixture ($Entries, [switch]$Reference) {

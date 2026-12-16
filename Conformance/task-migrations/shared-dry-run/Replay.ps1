@@ -205,7 +205,7 @@ function Add-DryRunReplayHooks ($Replay, [string]$Owner) {
 function New-DryRunReplay ([string]$Root, [string]$CasePath, [string]$ReferencePath, [string]$HookOwner, [string[]]$Plugin = @()) {
   Import-Module powershell-yaml -ErrorAction Stop
   $repo = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../..'))
-  $basePlugins = @('Task.Package', 'Host.StatusReport', 'Messaging.Core')
+  $basePlugins = @('Task.Package', 'WinGet.Repository.Local', 'Host.StatusReport', 'Messaging.Core')
   $selectedPlugins = @($basePlugins + $Plugin)
   if ($HookOwner -and $selectedPlugins -cnotcontains $HookOwner) { $selectedPlugins += $HookOwner }
   if (@($selectedPlugins | Where-Object { $_ -like 'Source.*' }).Count -gt 0 -and $selectedPlugins -cnotcontains 'Source.Core') {
@@ -229,8 +229,8 @@ function Invoke-DryRunLayout ($Replay, [string]$Mode, [string]$Project, [hashtab
   $task = [IO.Directory]::CreateDirectory((Join-Path $Project "Tasks/$name")).FullName
   if (!$TaskSource) { $TaskSource = "$repo/Tasks/$name" }
   Copy-Item -LiteralPath "$TaskSource/Script.ps1", "$TaskSource/Config.yaml" -Destination $task
-  $state = Join-Path $task 'State.yaml'
-  $Fixture.prior | ConvertTo-Yaml -OutFile $state
+  $state = Join-Path $task 'Log_1.yaml'
+  @{ StateFormat = 2; State = $Fixture.prior } | ConvertTo-Yaml -OutFile $state
   $initialState = (Get-FileHash -LiteralPath $state).Hash
   $Fixture | ConvertTo-Json -Depth 30 | Set-Content -LiteralPath "$Project/fixture.json"
   $pages = Join-Path $Replay.CasePath 'pages'
@@ -258,7 +258,82 @@ function Invoke-DryRunLayout ($Replay, [string]$Mode, [string]$Project, [hashtab
     $trap = [IO.Directory]::CreateDirectory((Join-Path $Project 'Modules/Forbidden')).FullName
     Set-Content -LiteralPath "$trap/Index.ps1" -Value 'throw "The staged replay entered the checkout loader."'
   }
-  $preset = & "$repo/Utilities/Testing/New-DumplingsTestPreset.ps1" -Path "$Project/Runner.yaml" -Store $stores -Plugin $plugins
+  $writerStore = Join-Path $Project 'WriterStore'
+  $writerDir = [IO.Directory]::CreateDirectory((Join-Path $writerStore 'OfflineWriter')).FullName
+  $writerRuntime = @'
+#Requires -Version 7.6
+@{
+  Provides = @('winget.repository.write')
+  Requires = @{ read = @{ Capability = 'winget.repository.read' } }
+  Apply = {
+    param($Context, $Config)
+    $Reader = $Context.Services['read']
+    $Desc = @{ Kind = 'GitHub'; Owner = 'offline'; Repository = 'winget-pkgs'; RepositoryId = 1; ManifestPath = 'manifests' }
+    $Writer = [pscustomobject]@{}
+    $Writer | Add-Member -MemberType ScriptMethod -Name GetDescriptor -Value { $Desc.Clone() }.GetNewClosure() -Force
+    $Writer | Add-Member -MemberType ScriptMethod -Name GetIdentity -Value { $Desc.Clone() }.GetNewClosure() -Force
+    $Writer | Add-Member -MemberType ScriptMethod -Name GetHead -Value { param($Ref) @{ Sha = '1' * 40; TreeSha = '2' * 40 } } -Force
+    $Writer | Add-Member -MemberType ScriptMethod -Name ReadManifestsAt -Value { param($Id, $Ver, $Rev) $Reader.ReadManifests($Id, $Ver) }.GetNewClosure() -Force
+    $Writer | Add-Member -MemberType ScriptMethod -Name GetVersionsAt -Value { param($Id, $Rev) $Reader.GetVersions($Id) }.GetNewClosure() -Force
+    $Writer | Add-Member -MemberType ScriptMethod -Name ReadVersionFiles -Value {
+      param($Id, $Ver, $Rev)
+      $Res = $Reader.ReadManifests($Id, $Ver)
+      if ($Res.Status -cne 'Found') { return [string[]]@() }
+      $Leaf = Get-WinGetGitHubPackagePath -PackageIdentifier $Id -PackageVersion $Ver -RootPath 'manifests'
+      $Paths = [Collections.Generic.List[string]]::new()
+      $Paths.Add("$Leaf/$Id.yaml")
+      if ($Res.Documents.Installer) { $Paths.Add("$Leaf/$Id.installer.yaml") }
+      foreach ($Loc in $Res.Documents.Locale.get_Keys()) { $Paths.Add("$Leaf/$Id.locale.$Loc.yaml") }
+      return [string[]]$Paths.ToArray()
+    }.GetNewClosure() -Force
+    $Context.Provide('winget.repository.write', $Writer)
+  }
+}
+'@
+  [IO.File]::WriteAllText((Join-Path $writerDir 'Runtime.ps1'), ($writerRuntime -replace "`r?`n", "`r`n") + "`r`n")
+  $writerDesc = @'
+@{
+  Id                = 'OfflineWriter'
+  Version           = '0.1.0'
+  Description       = 'Offline dry-run replay fake repository writer.'
+  License           = 'MIT'
+  PowerShellVersion = '7.6'
+  Dependencies      = @()
+  Modules           = @()
+  Runtime           = 'Runtime.ps1'
+}
+'@
+  [IO.File]::WriteAllText((Join-Path $writerDir 'Plugin.psd1'), ($writerDesc -replace "`r?`n", "`r`n") + "`r`n")
+  [IO.File]::WriteAllText((Join-Path $writerDir 'README.md'), "# OfflineWriter`r`n")
+  [IO.File]::WriteAllText((Join-Path $writerDir 'LICENSE'), "MIT`r`n")
+  $stores.Add('writer', $writerStore)
+  $rows = [Collections.Generic.List[Collections.IDictionary]]::new()
+  foreach ($pluginName in $plugins) {
+    if ($pluginName -cin 'Task.Package', 'WinGet.Repository.Local', 'WinGet.Publication') { continue }
+    $rows.Add([ordered]@{ name = $pluginName })
+  }
+  $rows.Add([ordered]@{
+      id     = 'offline-reference-repo'
+      name   = 'WinGet.Repository.Local'
+      config = [ordered]@{ Path = $Replay.Reference; ManifestPath = 'manifests' }
+    })
+  $rows.Add([ordered]@{
+      id   = 'OfflineWriter'
+      name = 'OfflineWriter'
+      bind = [ordered]@{ read = 'offline-reference-repo' }
+    })
+  $rows.Add([ordered]@{
+      id     = 'offline-pub'
+      name   = 'WinGet.Publication'
+      config = [ordered]@{ Mode = 'Commit'; Branch = 'master' }
+      bind   = [ordered]@{ read = 'offline-reference-repo'; write = 'OfflineWriter' }
+    })
+  $rows.Add([ordered]@{
+      id   = 'Task.Package'
+      name = 'Task.Package'
+      bind = [ordered]@{ publish = @('offline-pub') }
+    })
+  $preset = & "$repo/Utilities/Testing/New-DumplingsTestPreset.ps1" -Path "$Project/Runner.yaml" -Store $stores -Row $rows.ToArray()
 
   $log = Join-Path $Project 'runner.log'
   & (Join-Path $PSHOME 'pwsh.exe') -NoProfile -NonInteractive -WorkingDirectory $Project -Command {
@@ -278,7 +353,7 @@ function Invoke-DryRunLayout ($Replay, [string]$Mode, [string]$Project, [hashtab
   } -args "$repo/Core/Index.ps1", $preset, $name *> $log
   $LASTEXITCODE | Should -Be 0 -Because (Get-Content -LiteralPath $log -Raw)
   (Get-FileHash -LiteralPath $state).Hash | Should -BeExactly $initialState
-  @(Get-ChildItem -LiteralPath $task -Filter 'Log_*.yaml' -File) | Should -HaveCount 0
+  @(Get-ChildItem -LiteralPath $task -Filter 'Log_*.yaml' -File) | Should -HaveCount 1
   $report = Get-Content -LiteralPath "$Project/Outputs/Status/status.json" -Raw | ConvertFrom-Json
   $report.stopReason | Should -BeExactly 'Completed'
   $report.summary.succeeded | Should -Be 1

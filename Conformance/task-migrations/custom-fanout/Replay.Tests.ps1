@@ -16,6 +16,7 @@ Describe 'Custom fanout offline dry replay' -Tag Offline {
     Import-Module powershell-yaml -Global
     Import-Module "$root/Core/Libraries/Logging.psm1" -Global
     Import-Module "$root/Core/Libraries/Synchronization.psm1" -Global
+    Import-Module "$root/Core/Libraries/Execution.psm1" -Global
     . "$root/Utilities/Testing/Import-DumplingsTestPlugins.ps1" -Plugin Task.Package, Content.Html, Content.Format
     . "$root/Modules/Dumplings.Plugins/Tests/Support/LegacyTaskModels/Import.ps1"
     $savedPreference = Get-Variable DumplingsPreference -Scope Global -ErrorAction Ignore
@@ -28,25 +29,34 @@ Describe 'Custom fanout offline dry replay' -Tag Offline {
     Mock Write-Host -ModuleName Logging {}
     Mock Out-Host {}
     Mock Show-Markdown -ModuleName TaskEffects { Add-Observation 'Print' $InputObject }
-    Mock Write-Log -ModuleName TaskEffects {
-      if ($Object -like 'Writing current state to log file *') { Add-Observation 'Write' }
+    Mock Register-PackageTaskCachedInstallerSignature -ModuleName TaskEffects {
+      Add-Observation 'Write'
     }
     Mock Send-QueuedTelegramMessage -ModuleName TaskEffects {
       Add-Observation 'Queue' @{ Key = $QueueKey; Session = $SessionKey; Text = $Message }
       [pscustomobject]@{ State = 'Pending' }
     }
-    Mock Send-WinGetManifest -ModuleName TaskEffects {
-      if (!$Global:DumplingsPreference.Dry) { throw 'Replay must run in dry mode.' }
-      Add-Observation 'Submit' (Copy-Object $Task.CurrentState)
-      if ($scenario -eq 'submit-failure' -and $trace.Where({ $_.Kind -eq 'Submit' }).Count -eq 2) {
-        throw 'Injected submission failure'
+    $savedPubProvider = Get-DumplingsTaskDeliveryProvider -Kind 'Publication'
+    $stubPub = [pscustomobject]@{ Id = 'offline-pub'; ManifestPath = 'manifests'; Config = @{ Mode = 'Commit'; Branch = 'master' }; Reader = $null; Writer = $null; PullRequest = $null }
+    Register-DumplingsTaskDeliveryProvider -Kind 'Publication' -Handlers @{
+      SelectPublications     = { param($Pubs, $Cfg) @($Pubs) }
+      InvokePublication      = {
+        param($Pub, $Task, $Dry, $OutPath, $Skip, $Logger, $IsRec)
+        Add-Observation 'Submit' (Copy-Object $Task.CurrentState) -Identifier $Task.Config.WinGetIdentifier
+        if ($scenario -eq 'submit-failure' -and $trace.Where({ $_.Kind -eq 'Submit' }).Count -eq 2) {
+          throw 'Injected submission failure'
+        }
+        if ($Legacy) { $Task.Log('Offline manifest transport boundary', 'Info') }
+        else { Write-DumplingsTaskLog -Context $Task -Message 'Offline manifest transport boundary' -Level Info }
+        [ordered]@{ Status = 'Planned'; TargetId = $Pub.Id }
       }
-      if ($Legacy) { $Task.Log('Offline manifest transport boundary', 'Info') }
-      else { Write-DumplingsTaskLog -Context $Task -Message 'Offline manifest transport boundary' -Level Info }
+      SaveReceipt            = {}
+      ResumePublicationPlan  = {}
+      GetDestinationClaimKey = { param($K, $O, $R, $Id, $M, $P, $Mo, $B) "$P" }
     }
 
-    function Add-Observation($Kind, $Detail) {
-      $trace.Add([ordered]@{ Kind = $Kind; Identifier = $task.Config.WinGetIdentifier; FollowLog = $task.MessageEnabled; Detail = $Detail })
+    function Add-Observation($Kind, $Detail, [string]$Identifier = $task.Config.WinGetIdentifier) {
+      $trace.Add([ordered]@{ Kind = $Kind; Identifier = $Identifier; FollowLog = $task.MessageEnabled; Detail = $Detail })
     }
 
     function Invoke-FixtureTask($this, $Path) {
@@ -113,19 +123,24 @@ Describe 'Custom fanout offline dry replay' -Tag Offline {
       else { & $Path -Context $this }
     }
 
-    function Get-Observation($Path, $Name, $Scenario, $Seed, $LocalesForFixture, [switch]$Legacy) {
+    function Get-Observation($Path, $Name, $Scenario, $Seed, $LocalesForFixture, [switch]$Legacy, [bool]$Dry = $false) {
       $ErrorActionPreference = 'Stop'
       $Global:DumplingsPreference = @{
-        Force = $Scenario -in 'force', 'force-new'; Dry = $true; EnableWrite = $Scenario -ne 'disabled'
+        Force = $Scenario -in 'force', 'force-new'; Dry = $Dry; EnableWrite = $Scenario -ne 'disabled'
         EnableMessage = $Scenario -ne 'disabled'; EnableSubmit = $Scenario -ne 'disabled'
       }
       $Global:DumplingsStorage = @{
         __DumplingsWinGetSubmissionClaims = [Collections.Concurrent.ConcurrentDictionary[string, string]]::new([StringComparer]::OrdinalIgnoreCase)
       }
-      if ($Scenario -eq 'publisher-denied') { $Global:DumplingsStorage['Mozilla-ToWrite'] = $true }
+      $Global:DumplingsSessionStorage = [ordered]@{
+        ClaimNamespaces = [Collections.Concurrent.ConcurrentDictionary[string, Collections.Concurrent.ConcurrentDictionary[string, string]]]::new([StringComparer]::Ordinal)
+      }
+      if ($Scenario -eq 'publisher-denied') {
+        $null = Request-DumplingsClaim -Namespace 'task.mozilla' -Key 'write-slot' -Owner 'Other'
+      }
       $dir = New-Item (Join-Path $TestDrive ([guid]::NewGuid())) -ItemType Directory
       $null = New-Item (Join-Path $dir.FullName 'Script.ps1')
-      $properties = @{ Name = $Name; Path = $dir.FullName; Config = @{ WinGetIdentifier = $Name } }
+      $properties = @{ Name = $Name; Path = $dir.FullName; Config = @{ WinGetIdentifier = $Name }; Services = @{ publish = @($stubPub) } }
       $task = if ($Legacy) { [PackageTask]::new($properties) }
       else { New-DumplingsPackageTaskContext -Properties $properties }
       $trace = [Collections.Generic.List[object]]::new()
@@ -145,19 +160,22 @@ Describe 'Custom fanout offline dry replay' -Tag Offline {
         if ($Legacy) { $task.Dispose() }
         else { $task.ArtifactOwner.Dispose() }
       }
-      $statePath = Join-Path $dir.FullName 'State.yaml'
+      $logPath = Join-Path $dir.FullName 'Log_1.yaml'
+      $savedSnapshot = if (Test-Path -LiteralPath $logPath) { (Get-Content -LiteralPath $logPath -Raw | ConvertFrom-Yaml -Ordered).State }
       [ordered]@{
         Error = $errorText; Status = $task.Status -join '|'; Trace = $trace.ToArray()
         Identifier = $task.Config.WinGetIdentifier; FollowLog = $task.MessageEnabled
         State = $task.CurrentState; Logs = $task.Logs.ToArray()
         Claims           = @($Global:DumplingsStorage['__DumplingsWinGetSubmissionClaims'].Keys | Sort-Object)
-        PublisherClaimed = $Global:DumplingsStorage.Contains('Mozilla-ToWrite')
-        Saved            = if (Test-Path -LiteralPath $statePath) { Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Yaml -Ordered }
+        PublisherClaimed = $Global:DumplingsSessionStorage.ClaimNamespaces.ContainsKey('task.mozilla')
+        Saved            = $savedSnapshot
+        DiskFiles        = @(Get-ChildItem -LiteralPath $dir.FullName -File -Filter '*.yaml' | Select-Object -ExpandProperty Name)
       }
     }
   }
 
   AfterAll {
+    if ($savedPubProvider) { Register-DumplingsTaskDeliveryProvider -Kind 'Publication' -Handlers $savedPubProvider }
     foreach ($pair in @(@('DumplingsPreference', $savedPreference, $oldPreference), @('DumplingsStorage', $savedStorage, $oldStorage))) {
       if ($pair[1]) { Set-Variable -Name $pair[0] -Scope Global -Value $pair[2] }
       else { Remove-Variable -Name $pair[0] -Scope Global -ErrorAction Ignore }
@@ -231,7 +249,7 @@ Describe 'Custom fanout offline dry replay' -Tag Offline {
         ($b.Saved.Installer.InstallerUrl -join '|') | Should -BeExactly ($seed.State.Installer.InstallerUrl -join '|') -Because $scenario
       }
       $b.FollowLog | Should -Be $notify -Because $scenario
-      $b.Identifier | Should -BeExactly ($fanout ? $targets[-1] : $Name) -Because $scenario
+      $b.Identifier | Should -BeExactly $Name -Because $scenario
       $wantedTargets = if ($fanout -and $scenario -ne 'disabled') { $targets }
       $submits = @($b.Trace.Where({ $_.Kind -eq 'Submit' }))
       ($submits.Identifier -join '|') | Should -BeExactly ($wantedTargets -join '|') -Because $scenario
@@ -262,8 +280,7 @@ Describe 'Custom fanout offline dry replay' -Tag Offline {
       }
       $queues = @($b.Trace.Where({ $_.Kind -eq 'Queue' }))
       if ($notify -and $scenario -ne 'disabled') {
-        $endIdentifier = $fanout ? $targets[-1] : $Name
-        $keys = if ($fanout) { @("PackageState:${Name}:0", "PackageState:${endIdentifier}:0") } else { "PackageState:${Name}:0" }
+        $keys = if ($fanout) { @("PackageState:${Name}:0", "PackageState:${Name}:0") } else { "PackageState:${Name}:0" }
         ($queues.Detail.Key -join '|') | Should -BeExactly ($keys -join '|') -Because $scenario
         foreach ($queue in $queues) {
           $queue.Detail.Session | Should -BeExactly $queue.Detail.Key
@@ -280,17 +297,15 @@ Describe 'Custom fanout offline dry replay' -Tag Offline {
       }
       if ($mozilla -and $fanout) {
         $lockEvents = $b.Trace.Where({ $_.Kind -in 'Lock', 'Unlock', 'Submit', 'Sleep' })
-        $wantedOrder = @('Lock', 'Unlock', 'Lock') + @(foreach ($target in $targets) {
+        $wantedOrder = @('Lock') + @(foreach ($target in $targets) {
             if ($scenario -ne 'disabled') { 'Submit' }
             'Sleep'
           }) + 'Unlock'
         ($lockEvents.Kind -join '|') | Should -BeExactly ($wantedOrder -join '|') -Because $scenario
-        $lockEvents[0].Detail.Name | Should -BeExactly 'DumplingsWriteLockMozilla'
-        $lockEvents[0].Detail.Timeout | Should -Be 30000
-        $lockEvents[2].Detail.Name | Should -BeExactly 'DumplingsSubmitLockMozilla'
-        $lockEvents[2].Detail.Timeout | Should -Be 10800000
+        $lockEvents[0].Detail.Name | Should -BeExactly 'DumplingsSubmitLockMozilla'
+        $lockEvents[0].Detail.Timeout | Should -Be 10800000
         $sleeps = $lockEvents.Where({ $_.Kind -eq 'Sleep' })
-        ($sleeps.Identifier -join '|') | Should -BeExactly ($targets -join '|')
+        $sleeps.Count | Should -Be $targets.Count
         $sleeps.Where({ $_.Detail -ne 60 }).Count | Should -Be 0
       } else {
         $b.Trace.Where({ $_.Kind -eq 'Sleep' }).Count | Should -Be 0 -Because $scenario
@@ -305,5 +320,8 @@ Describe 'Custom fanout offline dry replay' -Tag Offline {
         }
       }
     }
+    $dryObs = Get-Observation $after $Name 'updated' $seed.State $locales -Dry $true
+    $dryObs.DiskFiles.Count | Should -Be 0
+    $dryObs.Saved | Should -BeNullOrEmpty
   }
 }

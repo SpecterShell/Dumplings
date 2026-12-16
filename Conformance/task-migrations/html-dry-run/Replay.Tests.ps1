@@ -46,9 +46,9 @@ Describe 'HP.HPCMSL checkout and relocated HTML dry-run parity' -Tag Offline -Sk
     $locale = $observed.state.Locale | Where-Object { $_.Locale -ceq 'en-US' -and $_.Key -ceq 'ReleaseNotes' }
     $locale.Value | Should -BeExactly $notes
 
-    $paths = '', '.installer', '.locale.en-US', '.locale.zh-CN' | ForEach-Object { "$name/$version/$name$_.yaml" }
+    $paths = '', '.installer', '.locale.en-US', '.locale.zh-CN' | ForEach-Object { "$name/offline-pub/$name$_.yaml" }
     Assert-DryRunManifestParity $run $paths
-    $dir = Join-Path $run.Staged "Outputs/WinGet/$name/$version"
+    $dir = Join-Path $run.Staged "Outputs/WinGet/$name/offline-pub"
     foreach ($file in Get-ChildItem -LiteralPath $dir -File -Filter '*.yaml') {
       $yaml = Get-Content -LiteralPath $file.FullName -Raw | ConvertFrom-Yaml
       $yaml.PackageIdentifier | Should -BeExactly $name

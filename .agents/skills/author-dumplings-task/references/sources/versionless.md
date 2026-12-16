@@ -53,7 +53,6 @@ Every write, message and submission still respects task and runner settings. Reb
 | `VersionKey` | Optional stable revision for the reader's external dependencies. Change it when captured values or helper semantics change without changing the reader scriptblock. |
 | `AllowRollback` | Explicit opt-in to publishing a lower parsed package version. |
 | `SkipOlderLastModified` | With `Validator = 'LastModified'`, skip the entire update if a timestamp goes backwards at the same source URL. Force bypasses this guard. Use it for tasks that already reject older timestamps, independently of their version rollback policy. |
-| `LegacyState` | Explicit legacy mapping described below. |
 | `Probe`, `Download`, `RequestKey` | Custom endpoint callbacks and a required non-secret request identity revision. |
 
 `Auto` tries a configured checksum header, ETag, Last-Modified, Content-Length, then downloaded SHA256. Explicit modes never silently switch to a weaker fast validator: missing, multiple, or malformed values require a download. ETags and checksum values compare exactly, including case. Dates normalize to UTC and lengths to nonnegative integers. Base64 MD5, CRC64, multipart ETags, and other checksum encodings remain opaque. They are never assigned to `InstallerSha256`.
@@ -81,27 +80,25 @@ Complete-DumplingsTaskUpdate -Context $Context -Update $Result
 
 Delivery Optimization may complete a valid download without exposing HTTP status. That file can still supply SHA256/version evidence, but no header validator is accepted. For its completed ranged transfers, partial-response Content-Length is excluded from tracking.
 
-## Multiple installers and state migration
+## Multiple installers and tracking evidence
 
 Every selected installer must resolve to the same `Version` and `RealVersion`. Shared requests download and hash once, but each architecture/scope-specific reader still runs when its bytes or reader change. A staged architecture rollout fails without advancing accepted state. Default keys derive from literal locale, architecture, type, nested type, and scope selectors, excluding URL and list order. Duplicate selectors and query/scriptblock selectors require explicit keys. Changing request settings invalidates fast reuse. Differing requests for the same URL are rejected because the existing `InstallerFiles` cache is URL-keyed.
 
-Migrate old fields only through verified mappings. Specify the old installer index when more than one old entry exists. Legacy state has no request or reader identity, so the first migrated check downloads and reads every artifact even if it has a SHA256. The old hash still distinguishes unchanged bytes from rebuilds. Subsequent checks can use the new fast path. Missing hashes or ambiguous associations never establish equivalence. Migration requires an explicit validator; avoid `Auto`.
-
-Replace direct comparisons of ETag, Last-Modified, checksum headers, file hashes or Content-Length with this template when they track the submitted artifact. For a locally computed SHA256 already stored in `LastState.Installer[0].InstallerSha256`, use `Validator = 'Hash'` with `LegacyState = @{ InstallerIndex = 0 }`. No root validator field is needed. A vendor checksum header uses `Header` instead. Keep custom logic when the old comparison gates multiple artifacts together, tracks a discovery file separately from the submitted file, or controls additional submission conditions that the template does not express.
+Replace direct comparisons of ETag, Last-Modified, checksum headers, file hashes or Content-Length with this template when they track the submitted artifact. Use `Validator = 'Hash'` when tracking by SHA256, or `Validator = 'Header'` for a vendor checksum header. Keep custom logic when the old comparison gates multiple artifacts together, tracks a discovery file separately from the submitted file, or controls additional submission conditions that the template does not express.
 
 ```powershell
 $Result = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
   Validator = 'LastModified'
   Installers = @(
-    @{ InstallerIndex = 0; LegacyState = @{ ValidatorField = 'LastModified'; InstallerIndex = 0 } }
-    @{ InstallerIndex = 1; LegacyState = @{ ValidatorField = 'LastModifiedX64'; InstallerIndex = 1 } }
+    @{ InstallerIndex = 0 }
+    @{ InstallerIndex = 1 }
   )
   ReadVersion = { param($Path, $Installer) $Version = (Read-ProductVersionRawFromExe -Path $Path).ToString(); @{ Version = $Version; RealVersion = $Version.Split('.')[0] } }
 }
 Complete-DumplingsTaskUpdate -Context $Context -Update $Result
 ```
 
-Accepted evidence is stored under `InstallerTracking.SchemaVersion = 1` and `InstallerTracking.Artifacts`, keyed by artifact identity. Records contain digests of request/source/reader identity, validator kind/name, up to 16 accepted values for the current SHA256, and resolved versions. Changed bytes reset validator history. Only actual download-response validators are added. Missing download validators disable subsequent fast reuse. The explicitly mapped old keys are removed only from the candidate state and persisted through normal enabled writes. Do not rewrite `State.yaml` or historical logs during a script migration.
+Accepted evidence is stored under `InstallerTracking.SchemaVersion = 1` and `InstallerTracking.Artifacts`, keyed by artifact identity. Records contain digests of request/source/reader identity, validator kind/name, up to 16 accepted values for the current SHA256, and resolved versions. Changed bytes reset validator history. Only actual download-response validators are added. Missing download validators disable subsequent fast reuse. Do not rewrite `State.yaml` or historical logs during a script migration.
 
 ## Custom endpoints and ownership
 

@@ -32,12 +32,12 @@ Describe 'Direct ETag migration' -Tag Offline {
     . "$root/Utilities/Testing/Import-DumplingsTestPlugins.ps1" -Plugin Task.Package
     . "$PSScriptRoot/../ReplayContext.ps1"
     . "$PSScriptRoot/../custom-single/Replay.ps1"
-    Mock Get-WinGetWinINetResponseHeader -ModuleName InstallerTracking {
+    Mock Invoke-HttpInstallerHeaderProbe -ModuleName InstallerTracking {
       $io.Add("HEAD:$Uri")
       $Method | Should -Be 'HEAD'
       @{ StatusCode = 200; Headers = @{ ETag = $etag }; RequestUri = [string]$Uri }
     }
-    Mock Invoke-WinGetInstallerDownload -ModuleName InstallerTracking {
+    Mock Invoke-HttpInstallerDownload -ModuleName InstallerTracking {
       $io.Add("GET:$Uri")
       [IO.File]::Copy($payload, $DestinationPath, $true)
       @{ DestinationPath = $DestinationPath; FinalUri = [string]$Uri; HttpStatusCode = 200; ResponseHeaders = "ETag: $etag" }
@@ -150,7 +150,14 @@ function METADATA {
         Installer = @([ordered]@{ InstallerUrl = 'https://fixture.invalid/setup' })
         Locale    = @([ordered]@{ Locale = 'en-US'; Key = 'ReleaseNotes'; Value = 'Previously accepted notes' })
       }
-    } else { Get-Content -LiteralPath "$root/$taskPath/State.yaml" -Raw | ConvertFrom-Yaml -Ordered }
+    } else {
+      $latestLog = Get-ChildItem -LiteralPath "$root/$taskPath" -Filter 'Log_*.yaml' -File |
+        Where-Object { $_.BaseName -match '^Log_\d+$' } |
+        Sort-Object { [long]($_.BaseName.Substring(4)) } |
+        Select-Object -Last 1
+      if ($latestLog) { (Get-Content -LiteralPath $latestLog.FullName -Raw | ConvertFrom-Yaml -Ordered).State }
+      else { Get-Content -LiteralPath "$root/$taskPath/State.yaml" -Raw | ConvertFrom-Yaml -Ordered }
+    }
     if ($Bulk.Reader -match '; \$Version.Split') { $prior.RealVersion = '2026.1.2' }
     elseif ($Bulk.Reader -match '; .*Read-ProductVersionFromExe') { $prior.RealVersion = '2026.1.2.9' }
     $multi = !$Bulk -and $Id -eq 'Cjwdev.ADPermissionsReporter.Free'
@@ -166,8 +173,41 @@ function METADATA {
       [IO.File]::WriteAllText($original, 'prior bytes')
       [IO.File]::WriteAllText($changed, 'changed bytes')
     }
-    $prior.Installer | ForEach-Object { $_.InstallerSha256 = (Get-FileHash -LiteralPath $original).Hash }
+    $originalHash = (Get-FileHash -LiteralPath $original).Hash
+    $prior.Installer | ForEach-Object { $_.InstallerSha256 = $originalHash }
     $prior.ETag = @('"original"')
+    $trackedPrior = Copy-Object $prior
+    $trackedPrior.Remove('ETag')
+    $trackedPrior.Remove('InstallerSignatures')
+    if (-not $trackedPrior.Contains('InstallerTracking') -or -not $trackedPrior.InstallerTracking) {
+      $artifacts = [ordered]@{}
+      foreach ($inst in @($trackedPrior.Installer)) {
+        $sel = [ordered]@{}
+        foreach ($sn in 'InstallerLocale', 'Architecture', 'InstallerType', 'NestedInstallerType', 'Scope') {
+          if ($inst.Contains($sn)) { $sel[$sn] = $inst[$sn] }
+        }
+        $k = 'auto:' + [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes(($sel | ConvertTo-Json -Compress))))
+        $artifacts[$k] = [ordered]@{
+          RequestIdentity       = ''
+          SourceIdentity        = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes([string]$inst.InstallerUrl)))
+          VersionReaderIdentity = ''
+          ValidatorKind         = 'ETag'
+          ValidatorName         = 'ETag'
+          AcceptedValues        = @('"original"')
+          Sha256                = $originalHash
+          Version               = [string]$trackedPrior.Version
+          RealVersion           = [string]$trackedPrior['RealVersion']
+        }
+      }
+      $trackedPrior['InstallerTracking'] = [ordered]@{ SchemaVersion = 1; Artifacts = $artifacts }
+    } else {
+      foreach ($art in $trackedPrior.InstallerTracking.Artifacts.Values) {
+        $art.Sha256 = $originalHash
+        $art.RequestIdentity = ''
+        $art.VersionReaderIdentity = ''
+        $art.AcceptedValues = @('"original"')
+      }
+    }
     $records = [ordered]@{}
     foreach ($case in 'Verify', 'Fast', 'Refresh', 'New', 'Updated', 'Rollback', 'Rebuilt', 'Forced') {
       $records[$case] = @{}
@@ -177,12 +217,16 @@ function METADATA {
         $io = [Collections.Generic.List[string]]::new()
         $work = (New-Item "$dir/$case/$route" -ItemType Directory -Force).FullName
         $Global:DumplingsCache = (New-Item "$work/cache" -ItemType Directory).FullName
-        $Global:DumplingsPreference = @{ Dry = $true; EnableWrite = $true; EnableSubmit = $true; EnableMessage = [bool]$Bulk }
+        $Global:DumplingsPreference = @{ Dry = $false; EnableWrite = $true; EnableSubmit = $true; EnableMessage = [bool]$Bulk }
         if ($case -eq 'Forced') { $Global:DumplingsPreference.Force = $true }
         $Global:DumplingsStorage = @{ __DumplingsWinGetSubmissionClaims = [Collections.Concurrent.ConcurrentDictionary[string, string]]::new() }
         if ($case -ne 'New') {
-          $state = if ($route -eq 'Tracking' -and $case -in 'Fast', 'Refresh') { $records.Verify.Tracking.State } else { $prior }
-          $state | ConvertTo-Yaml -OutFile "$work/State.yaml"
+          $state = if ($route -eq 'Tracking' -and $case -in 'Fast', 'Refresh') { $records.Verify.Tracking.State } elseif ($route -eq 'Tracking') { $trackedPrior } else { $prior }
+          if ($isLegacy) {
+            $state | ConvertTo-Yaml -OutFile "$work/State.yaml"
+          } else {
+            [ordered]@{ StateFormat = 2; State = $state } | ConvertTo-Yaml -OutFile "$work/Log_1.yaml"
+          }
         }
         $version = switch ($case) { Updated { '9999.0' } Rollback { '0.0.1' } default { $prior.Version } }
         $fixtureVersion = if ($Bulk) {
@@ -192,7 +236,19 @@ function METADATA {
         $payload = $case -in 'Verify', 'Fast', 'Refresh' ? $original : $changed
         $etag = if ($case -in 'Verify', 'Fast') { '"original"' } else { '"' + $case + '"' }
         Copy-Item -LiteralPath "$root/Tasks/$scriptFile" -Destination "$work/Script.ps1"
+        if (-not $isLegacy -and (Test-Path -LiteralPath "$root/$taskPath/Ice.ps1")) {
+          Copy-Item -LiteralPath "$root/$taskPath/Ice.ps1" -Destination "$work/Ice.ps1"
+          if ($Id -like 'Cjwdev.*' -and (Test-Path -LiteralPath "$root/Tasks/Cjwdev.Changelog")) {
+            Copy-Item -LiteralPath "$root/Tasks/Cjwdev.Changelog" -Destination (Join-Path (Split-Path $work -Parent) 'Cjwdev.Changelog') -Recurse -Force
+          }
+        }
         $task = New-ReplayPackageContext $Id $work $config -Legacy:$isLegacy
+        if ($Id -eq 'Cjwdev.ADPermissionsReporter.Free') {
+          Mock Invoke-RestMethod -ModuleName TaskIce {
+            if ($Uri -ne 'https://cjwdev-pub.s3.amazonaws.com/AdPermissionsReporter/LatestVersion.xml') { throw "Unexpected Ice source: $Uri" }
+            [xml]"<UpdateInformation><ProductName>AD Permissions Reporter</ProductName><VersionString>$version</VersionString><NewFeatures><NewFeature><Version>$version</Version><Details>Offline release notes</Details></NewFeature></NewFeatures></UpdateInformation>"
+          }
+        }
         $acceptedBefore = Copy-Object $task.LastState
         $global:CustomSingleTask = $task
         try {

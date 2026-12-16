@@ -18,8 +18,6 @@ Describe 'Cjwdev offline Ice manifests' -Tag Offline -Skip:(-not $IsWindows) {
     Import-Module PowerHTML, powershell-yaml -ErrorAction Stop
     Import-Module "$root/Core/Libraries/Logging.psm1" -Global
     . "$root/Utilities/Testing/Import-DumplingsTestPlugins.ps1" -Plugin Task.Package, Content.Html, Content.Format
-    $submission = (Get-Command Send-WinGetManifest).Module
-    $savedLogin = & $submission { $Script:GitHubTokenUsername }
     $globalNames = 'DumplingsPreference', 'DumplingsStorage', 'DumplingsOutput', 'DumplingsCache', 'LASTEXITCODE'
     $savedGlobals = @{}
     foreach ($name in $globalNames) {
@@ -33,7 +31,6 @@ Describe 'Cjwdev offline Ice manifests' -Tag Offline -Skip:(-not $IsWindows) {
   }
 
   AfterAll {
-    & $submission { param($Login) $Script:GitHubTokenUsername = $Login } $savedLogin
     foreach ($name in $globalNames) {
       if ($savedGlobals.ContainsKey($name)) { Set-Variable -Name $name -Scope Global -Value $savedGlobals[$name] }
       else { Remove-Variable -Name $name -Scope Global -ErrorAction Ignore }
@@ -45,7 +42,7 @@ Describe 'Cjwdev offline Ice manifests' -Tag Offline -Skip:(-not $IsWindows) {
     $source = "$root/Tasks/$Id"
     if (!(Test-Path -LiteralPath "$TestDrive/Cjwdev.Changelog")) { Copy-Item -LiteralPath "$root/Tasks/Cjwdev.Changelog" -Destination $TestDrive -Recurse }
     Copy-Item -LiteralPath "$source/Config.yaml", "$source/Script.ps1", "$source/Ice.ps1" -Destination $dir
-    @{ Version = '0.1.0'; Installer = @(); Locale = @() } | ConvertTo-Yaml -OutFile "$dir/State.yaml"
+    @{ StateFormat = 2; State = @{ Version = '0.1.0'; Installer = @(); Locale = @() } } | ConvertTo-Yaml -OutFile "$dir/Log_1.yaml"
     $Global:DumplingsOutput = "$dir/output"
     $Global:DumplingsCache = (New-Item -ItemType Directory "$dir/cache").FullName
     $Global:DumplingsStorage = [hashtable]::Synchronized(@{
@@ -117,14 +114,12 @@ Describe 'Cjwdev offline Ice manifests' -Tag Offline -Skip:(-not $IsWindows) {
     Mock Get-AdvancedInstallerMsiInfo { @{ DisplayVersion = $version } }
     Mock Read-ProductVersionFromMsi { $version }
     Mock Get-InstallerSignatureObservation -ModuleName InstallerSignature { @{ Presence = 'Unsigned'; VerificationStatus = 'NotSigned'; SignatureType = 'None' } }
-    Mock Get-WinGetGitHubApiTokenUser -ModuleName WinGetSubmission { @{ login = 'offline' } }
-    Mock Get-WinGetGitHubBranch -ModuleName WinGetSubmission { throw 'Unexpected remote repository lookup' }
-    Mock Invoke-GitHubApi -ModuleName WinGetSubmission { throw 'Unexpected GitHub request' }
     Mock Invoke-WinGetInstallerDownload -ModuleName WinGetManifestUpdate { throw 'Expected the tracked installer file to be reused.' }
     Mock Get-WebResponseHeader -ModuleName WinGetManifestUpdate { @{ Headers = @{ 'Last-Modified' = @($modified) } } }
 
     $before = @(Get-ChildItem -LiteralPath $dir -Filter '*.yaml' -Recurse | Get-FileHash)
-    $task = New-DumplingsPackageTaskContext -Properties @{ Name = $Id; Path = $dir }
+    $pub = & "$PSScriptRoot/../New-OfflineLocalPublication.ps1" -RepoPath "$dir/repo"
+    $task = New-DumplingsPackageTaskContext -Properties @{ Name = $Id; Path = $dir; Services = @{ publish = @($pub) } }
     try { & $task.ScriptPath -Context $task }
     finally { $task.ArtifactOwner.Dispose() }
 
@@ -139,7 +134,7 @@ Describe 'Cjwdev offline Ice manifests' -Tag Offline -Skip:(-not $IsWindows) {
     $after = @(Get-ChildItem -LiteralPath $dir -Filter '*.yaml' -Recurse | Where-Object FullName -NotLike "$dir*output*" | Get-FileHash)
     Compare-Object $before $after -Property Path, Hash | Should -BeNullOrEmpty
 
-    $dry = "$Global:DumplingsOutput/WinGet/$Id/$version"
+    $dry = "$Global:DumplingsOutput/WinGet/$Id/offline-pub"
     $model = Read-WinGetLocalManifests -PackageIdentifier $Id -Path $dry | ConvertFrom-WinGetManifestYaml
     $model.PackageVersion | Should -BeExactly $version
     $model.Installers.Architecture | Should -Be $architectures
@@ -163,14 +158,14 @@ Describe 'Cjwdev offline Ice manifests' -Tag Offline -Skip:(-not $IsWindows) {
         }) 
     } | ConvertTo-Yaml -OutFile $dataPath
     $dataHash = (Get-FileHash -LiteralPath $dataPath).Hash
-    Mock Submit-DumplingsIceMetadata -ModuleName WinGetSubmission {
+    Mock Submit-DumplingsPublicationIceMetadata -ModuleName WinGetPublicationIce {
       if (!$Global:DumplingsPreference.Dry) { throw 'Pending delivery is not dry.' }
       'DryRun'
     }
-    $retry = New-DumplingsPackageTaskContext -Properties @{ Name = $Id; Path = $dir }
+    $retry = New-DumplingsPackageTaskContext -Properties @{ Name = $Id; Path = $dir; Services = @{ publish = @($pub) } }
     try { Invoke-DumplingsTaskIce -Context $retry -RunId 'dry-retry' }
     finally { $retry.ArtifactOwner.Dispose() }
-    Should -Invoke Submit-DumplingsIceMetadata -ModuleName WinGetSubmission -Times 1 -Exactly -ParameterFilter {
+    Should -Invoke Submit-DumplingsPublicationIceMetadata -ModuleName WinGetPublicationIce -Times 1 -Exactly -ParameterFilter {
       $Item.Target.PackageIdentifier -ceq $Id -and $Item.Target.PackageVersion -ceq $version -and
       $Item.Target.PackageLocale -ceq 'en-US' -and $Values.Count -eq 1 -and $Values.ReleaseNotes -ceq $expectedNotes
     }

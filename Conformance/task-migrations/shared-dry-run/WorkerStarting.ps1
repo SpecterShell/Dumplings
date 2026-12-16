@@ -6,7 +6,7 @@ param ([Parameter(Mandatory)][Collections.IDictionary]$Context)
 $Global:DryRunFixture = Get-Content -LiteralPath (Join-Path $Context.RootPath 'fixture.json') -Raw | ConvertFrom-Json
 $Global:DryRunIo = [Collections.Generic.List[string]]::new()
 $moduleRoot = [IO.Path]::GetFullPath($Context.Preference['ReplayModuleRoot']) + [IO.Path]::DirectorySeparatorChar
-$commands = @('Complete-DumplingsTaskUpdate', 'Send-WinGetManifest', 'Update-WinGetManifest', 'Test-WinGetManifest') + $Global:DryRunFixture.commands
+$commands = @('Complete-DumplingsTaskUpdate', 'Invoke-WinGetManifestPublication', 'Update-WinGetManifest', 'Test-WinGetManifest') + $Global:DryRunFixture.commands
 foreach ($name in $commands) {
   $path = (Get-Command -Name $name -ErrorAction Stop).Module.Path
   if (!$path -or !$path.StartsWith($moduleRoot, [StringComparison]::OrdinalIgnoreCase)) {
@@ -28,6 +28,4 @@ Set-ReplayDouble Update-WinGetManifest Get-Date { [datetime]'2026-01-15' }
 Set-ReplayDouble Register-PackageTaskCachedInstallerSignature Get-InstallerSignatureObservation {
   [ordered]@{ ObservedAt = '2026-01-15T12:00:00Z'; Presence = 'Unsigned'; VerificationStatus = 'NotSigned'; SignatureType = 'None' }
 }
-Set-ReplayDouble Send-WinGetManifest Get-WinGetGitHubApiTokenUser { @{ login = 'offline' } }
-Set-ReplayDouble Send-WinGetManifest Get-WinGetGitHubBranch { throw 'The dry run must use local reference manifests.' }
 . (Join-Path $PSScriptRoot 'Configure.ps1')

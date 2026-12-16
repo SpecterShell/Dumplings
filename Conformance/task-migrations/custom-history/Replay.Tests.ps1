@@ -44,8 +44,8 @@ Describe 'Custom history ordered replay' -Tag Offline {
       # Exercise FollowLog after the switch, including disabled message transport.
       if ($Legacy) { $this.Log('post-switch log', 'Info') }
       else { Write-DumplingsTaskLog -Context $this -Message 'post-switch log' -Level Info }
-      $statePath = Join-Path $this.Path 'State.yaml'
-      $state = if (Test-Path -LiteralPath $statePath) { Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Yaml -Ordered }
+      $logPath = Join-Path $this.Path 'Log_1.yaml'
+      $state = if (Test-Path -LiteralPath $logPath) { (Get-Content -LiteralPath $logPath -Raw | ConvertFrom-Yaml -Ordered).State }
       $history = if (Test-Path -LiteralPath $OldReleasesPath) { Get-Content -LiteralPath $OldReleasesPath -Raw | ConvertFrom-Yaml -Ordered }
       return [ordered]@{
         Events = $events.ToArray(); Status = $this.Status.ToArray(); State = $this.CurrentState
@@ -118,7 +118,7 @@ Describe 'Custom history ordered replay' -Tag Offline {
     foreach ($scenario in $scenarios) {
       foreach ($known in $false, $true) {
         foreach ($gate in 0..4) {
-          $Global:DumplingsPreference = @{ EnableWrite = [bool]($gate -band 1); EnableMessage = [bool]($gate -band 2); EnableSubmit = $gate -ne 0; Dry = $true; Force = [bool]$scenario.Force }
+          $Global:DumplingsPreference = @{ EnableWrite = [bool]($gate -band 1); EnableMessage = [bool]($gate -band 2); EnableSubmit = $gate -ne 0; Dry = $false; Force = [bool]$scenario.Force }
           if ($gate -eq 4) { $Global:DumplingsPreference.Remove('EnableWrite'); $Global:DumplingsPreference.Remove('EnableMessage') }
           $a = New-HistoryContext "$taskRoot/$count/a" $scenario -Legacy
           $b = New-HistoryContext "$taskRoot/$count/b" $scenario
@@ -181,7 +181,7 @@ Describe 'Custom history ordered replay' -Tag Offline {
       }
     }
     foreach ($failure in 'Metadata', 'HistoryWrite', 'Return') {
-      $Global:DumplingsPreference = @{ EnableWrite = $true; EnableMessage = $true; Dry = $true }
+      $Global:DumplingsPreference = @{ EnableWrite = $true; EnableMessage = $true; Dry = $false }
       $a = New-HistoryContext "$taskRoot/failure-$failure/a" $scenarios[4] -Legacy
       $b = New-HistoryContext "$taskRoot/failure-$failure/b" $scenarios[4]
       try {
@@ -195,6 +195,14 @@ Describe 'Custom history ordered replay' -Tag Offline {
         $observations.Add([ordered]@{ File = $File; Batch = $Batch; Failure = $failure; Pass = $true; Expected = $expected; Actual = $actual })
       } finally { $a.Dispose(); $b.ArtifactOwner.Dispose() }
     }
+    # Verify Dry = $true suppresses snapshot disk writes even when EnableWrite is true.
+    $Global:DumplingsPreference = @{ EnableWrite = $true; EnableMessage = $false; EnableSubmit = $false; Dry = $true }
+    $dryCtx = New-HistoryContext "$taskRoot/dry-check" $scenarios[3]
+    try {
+      $dryRes = Invoke-Policy $dryCtx $modern $false ''
+      $dryRes.WrittenState | Should -BeNullOrEmpty
+      @(Get-ChildItem -LiteralPath $dryCtx.Path -Filter 'Log_*.yaml' -File).Count | Should -Be 0
+    } finally { $dryCtx.ArtifactOwner.Dispose() }
     $observations.Add([ordered]@{ File = $File; Batch = $Batch; Comparisons = $count + 3; Pass = $true; Metadata = 'opaque ordered statements, unchanged source' })
     Should -Invoke Submit-DumplingsTaskManifest -Exactly -Times 0
     Should -Invoke Invoke-WebRequest -Exactly -Times 0

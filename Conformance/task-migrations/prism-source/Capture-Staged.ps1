@@ -31,9 +31,15 @@ Describe 'Offline Prism task replay' {
     Copy-Item -LiteralPath "$source/Script.ps1", "$source/Config.yaml" -Destination $work
     $config = Get-Content -LiteralPath "$work/Config.yaml" -Raw | ConvertFrom-Yaml -Ordered
     $config['CheckVersionOnly'] = [bool]$Case.checkVersionOnly
+    $seededLogs = 0
     if ($Case.last) {
-      [ordered]@{ Version = $Case.last.version; Installer = @($Case.last.urls | ForEach-Object { @{ InstallerUrl = $_ } }); Locale = @() } |
-        ConvertTo-Yaml -OutFile "$work/State.yaml"
+      $priorState = [ordered]@{ Version = $Case.last.version; Installer = @($Case.last.urls | ForEach-Object { @{ InstallerUrl = $_ } }); Locale = @() }
+      [ordered]@{ StateFormat = 2; State = $priorState } | ConvertTo-Yaml -OutFile "$work/Log_1.yaml"
+      $seededLogs = 1
+    }
+    $beforeDisk = [ordered]@{}
+    foreach ($f in Get-ChildItem -LiteralPath $work -Filter '*.yaml' -File | Sort-Object Name) {
+      $beforeDisk[$f.Name] = (Get-FileHash -LiteralPath $f.FullName).Hash
     }
 
     $global:ReplayEvents = $events = [Collections.Generic.List[string]]::new()
@@ -66,8 +72,7 @@ Describe 'Offline Prism task replay' {
       $messages.Add([ordered]@{ text = $Message; markdown = [bool]$AsMarkdown; queue = $QueueKey; session = $SessionKey })
       @{ State = 'Queued' }
     }
-    Mock Get-WinGetGitHubApiTokenUser -ModuleName WinGetSubmission { @{ login = 'offline' } }
-    Mock Get-WinGetGitHubBranch -ModuleName WinGetSubmission { throw 'Offline replay requires local reference manifests.' }
+    Mock Invoke-GitHubApi -ModuleName WinGetGitHubRepo { throw 'Offline replay requires local reference manifests.' }
     Mock Get-InstallerSignatureObservation -ModuleName InstallerSignature {
       [ordered]@{ ObservedAt = '2026-01-15T12:00:00Z'; Presence = 'Unsigned'; VerificationStatus = 'NotSigned'; SignatureType = 'None' }
     }
@@ -83,7 +88,8 @@ Describe 'Offline Prism task replay' {
     }
     Mock Get-Date -ModuleName WinGetManifestUpdate -ParameterFilter { !$PSBoundParameters.Count } { [datetime]'2026-01-15' }
 
-    $task = New-DumplingsPackageTaskContext -Properties @{ Name = 'qyzhg.Prism'; Path = $work; Config = $config }
+    $pub = & "$PSScriptRoot/../New-OfflineLocalPublication.ps1" -RepoPath "$PSScriptRoot/../reference"
+    $task = New-DumplingsPackageTaskContext -Properties @{ Name = 'qyzhg.Prism'; Path = $work; Config = $config; Services = @{ publish = @($pub) } }
     $scope = [Dumplings.Core.ResourceScope]::new('Prism replay')
     $scope.Own($task.ArtifactOwner)
     try {
@@ -119,12 +125,18 @@ Describe 'Offline Prism task replay' {
       } else { $candidate.Contains('ReleaseTime') | Should -BeFalse }
       $submit = 'Submit' -in $Case.expected.effects
       $manifests.Count | Should -Be $(if ($submit) { 4 } else { 0 })
-      @($events -eq 'DryReturn').Count | Should -Be ([int]$submit)
+      $task.PublicationResults.Count | Should -Be ([int]$submit)
+      if ($submit) { $task.PublicationResults[0].Status | Should -BeExactly 'Planned' }
       @($events -eq 'Write').Count | Should -Be 0
       $task.PendingTaskUpdate.ShouldWrite | Should -Be ('Write' -in $Case.expected.effects)
       $printed.Count | Should -Be ([int]('Print' -in $Case.expected.effects))
       ($messages.Count -gt 0) | Should -Be ('Message' -in $Case.expected.effects)
-      $logs.Count | Should -Be 0
+      $logs.Count | Should -Be $seededLogs
+      $afterDisk = [ordered]@{}
+      foreach ($f in Get-ChildItem -LiteralPath $work -Filter '*.yaml' -File | Sort-Object Name) {
+        $afterDisk[$f.Name] = (Get-FileHash -LiteralPath $f.FullName).Hash
+      }
+      Test-ObjectValueEqual $beforeDisk $afterDisk | Should -BeTrue
       $state = Copy-Object $task.CurrentState
       if ($Phase -ceq 'Before') {
         # V1 mirrors signer history into release state; V2 keeps it separate.

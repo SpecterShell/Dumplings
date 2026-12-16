@@ -16,7 +16,7 @@ $stageModules = [IO.Path]::GetFullPath($Context.Preference['PrismStageModules'])
 $commands = [ordered]@{}
 foreach ($name in @(
     'Invoke-GitHubApi', 'New-DumplingsPackageTaskContext', 'Get-DumplingsTaskUpdate', 'Complete-DumplingsTaskUpdate',
-    'Write-DumplingsTaskState', 'Send-QueuedTelegramMessage', 'Send-WinGetManifest', 'Update-WinGetManifest',
+    'Write-DumplingsTaskState', 'Send-QueuedTelegramMessage', 'Invoke-WinGetManifestPublication', 'Update-WinGetManifest',
     'Test-WinGetManifest', 'Convert-MarkdownToHtml', 'Get-TextContent', 'Format-Text', 'ConvertTo-UnescapedUri'
   )) {
   $command = Get-Command -Name $name -ErrorAction Stop
@@ -61,8 +61,6 @@ Set-FlatCommandDouble Invoke-GitHubApi Invoke-GitHubApi {
   $global:PrismFlatReplay.Events.Add('Release')
   $global:PrismFlatReplay.Release
 }
-Set-FlatCommandDouble Send-WinGetManifest Get-WinGetGitHubApiTokenUser { @{ login = 'offline' } }
-Set-FlatCommandDouble Send-WinGetManifest Get-WinGetGitHubBranch { throw 'Offline replay requires local reference manifests.' }
 Set-FlatCommandDouble Update-WinGetManifest Invoke-WinGetInstallerDownload {
   param ([uri]$Uri, [string]$DestinationPath)
   if ($Uri.AbsoluteUri -cnotin 'https://cdn.test/setup.exe', 'https://cdn.test/setup.msi') {
@@ -87,8 +85,10 @@ Set-FlatCommandDouble Register-PackageTaskCachedInstallerSignature Get-Installer
 Set-FlatCommandDouble Write-DumplingsTaskLog Write-Log {
   param ($Object, $Level)
   if ($Object -like 'Writing current state to log file *') { $global:PrismFlatReplay.Events.Add('Write') }
-  if ($Object -ceq 'Submitting WinGet manifests') { $global:PrismFlatReplay.Events.Add('Submit') }
-  if ($Object -ceq 'Running in dry mode. Exiting...') { $global:PrismFlatReplay.Events.Add('DryReturn') }
+  if ($Object -ceq "Publication 'offline-pub': Planned") {
+    $global:PrismFlatReplay.Events.Add('Submit')
+    $global:PrismFlatReplay.Events.Add('DryReturn')
+  }
 }
 Set-FlatCommandDouble Show-DumplingsTaskState Show-Markdown {
   param ([Parameter(ValueFromPipeline)]$InputObject)

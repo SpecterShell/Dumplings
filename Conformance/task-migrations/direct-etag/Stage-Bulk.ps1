@@ -250,7 +250,6 @@ function Stage-Task($row, $baseline) {
   }
   $stateDir = Split-Path $configPath
   $saved = Get-Item -LiteralPath "$stateDir/State.yaml" -ErrorAction SilentlyContinue
-  $legacy = "  LegacyState = @{ ValidatorField = 'ETag' }"
   if (!$saved -and !(Get-ChildItem -LiteralPath $stateDir -Filter 'Log_*.yaml' -File)) {
     $result.Mapping = 'No accepted state'
   } elseif (!$saved) {
@@ -268,7 +267,6 @@ function Stage-Task($row, $baseline) {
   $lines = @(
     '$DirectETagUpdate = Get-DumplingsTaskUpdate -Context $this -InstallerTracking @{'
     "  Validator = 'ETag'"
-    $legacy
     if ($probeKind -eq 'GET browser UA') {
       "  Method = 'GET'"
       '  RequestKey = "browser-ua-get-v1:$DumplingsBrowserUserAgent"'

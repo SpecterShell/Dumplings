@@ -62,7 +62,7 @@ Describe 'LibreWolf Codeberg release migration under Core' -Tag Offline -Skip:(-
     }
     $before = Join-Path $root "$case-before-checkout"
     $legacy = Invoke-DryRunLayout $replay checkout $before $fixture -TaskSource "$PSScriptRoot/baseline"
-    $paths = if ($emits) { '', '.installer', '.locale.en-US', '.locale.zh-CN' | ForEach-Object { "$name/$version/$name$_.yaml" } }
+    $paths = if ($emits) { '', '.installer', '.locale.en-US', '.locale.zh-CN' | ForEach-Object { "$name/offline-pub/$name$_.yaml" } }
     $fixture.provider = $true
     foreach ($layout in 'checkout', 'staged') {
       $after = Join-Path $root "$case-after-$layout"

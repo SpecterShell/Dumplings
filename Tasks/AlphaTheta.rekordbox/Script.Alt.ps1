@@ -18,40 +18,33 @@ $Context.CurrentState.Installer += [ordered]@{
 # RealVersion
 $Context.CurrentState.RealVersion = [regex]::Match($Context.CurrentState.Installer[0].InstallerUrl, 'x64_(\d+(?:_\d+)+)').Groups[1].Value.Replace('_', '.')
 
-switch -Regex (Get-DumplingsTaskStatus -Context $Context) {
-  'New|Changed|Updated' {
-    try {
-      $Object2 = Invoke-WebRequest -Uri 'https://rekordbox.com/support/releasenote/' | ConvertFrom-Html
+$Update = Get-DumplingsTaskUpdate -Context $Context
+if ($Update.NeedsMetadata) {
+  try {
+    $Object2 = Invoke-WebRequest -Uri 'https://rekordbox.com/support/releasenote/' | ConvertFrom-Html
 
-      $ReleaseNotesNode = $Object2.SelectSingleNode("//li[contains(@class, 'rb-g-list-item') and contains(./h2, '$($Context.CurrentState.Version)')]")
-      if ($ReleaseNotesNode) {
-        # ReleaseNotes (en-US)
-        $Context.CurrentState.Locale += [ordered]@{
-          Locale = 'en-US'
-          Key    = 'ReleaseNotes'
-          Value  = $ReleaseNotesNode.SelectSingleNode('./*[contains(@id, "content")]') | Get-TextContent | Format-Text
-        }
-
-        # ReleaseTime
-        if ($ReleaseNotesNode.SelectSingleNode('./h2') -and [regex]::Match($ReleaseNotesNode.SelectSingleNode('./h2').InnerText, '(20\d{2}\W+\d{1,2}\W+\d{1,2})').Groups[1].Value) {
-          $Context.CurrentState.ReleaseTime = $Matches[1] | Get-Date -Format 'yyyy-MM-dd'
-        } else {
-          Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime for version $($Context.CurrentState.Version)"
-        }
-      } else {
-        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+    $ReleaseNotesNode = $Object2.SelectSingleNode("//li[contains(@class, 'rb-g-list-item') and contains(./h2, '$($Update.CandidateState.Version)')]")
+    if ($ReleaseNotesNode) {
+      # ReleaseNotes (en-US)
+      $Update.CandidateState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotes'
+        Value  = $ReleaseNotesNode.SelectSingleNode('./*[contains(@id, "content")]') | Get-TextContent | Format-Text
       }
-    } catch {
-      Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
-    }
 
-    Show-DumplingsTaskState -Context $Context
-    Write-DumplingsTaskState -Context $Context
-  }
-  'Changed|Updated' {
-    Send-DumplingsTaskMessage -Context $Context -FollowLog
-  }
-  'Updated' {
-    Submit-DumplingsTaskManifest -Context $Context
+      # ReleaseTime
+      $HeadingNode = $ReleaseNotesNode.SelectSingleNode('./h2')
+      $DateMatch = if ($HeadingNode) { [regex]::Match($HeadingNode.InnerText, '(20\d{2}\W+\d{1,2}\W+\d{1,2})') } else { $null }
+      if ($DateMatch -and $DateMatch.Success) {
+        $Update.CandidateState.ReleaseTime = $DateMatch.Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
+      } else {
+        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime for version $($Update.CandidateState.Version)"
+      }
+    } else {
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Update.CandidateState.Version)"
+    }
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
+Complete-DumplingsTaskUpdate -Context $Context -Update $Update

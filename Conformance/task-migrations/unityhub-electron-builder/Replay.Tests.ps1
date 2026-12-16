@@ -61,7 +61,7 @@ Describe 'Unity Hub electron-builder migration under Core' -Tag Offline -Skip:(-
     }
     $before = Join-Path $root "$case-before-checkout"
     $legacy = Invoke-DryRunLayout $replay checkout $before $fixture -TaskSource "$PSScriptRoot/baseline"
-    $paths = if ($Emits) { '', '.installer', '.locale.en-US', '.locale.zh-CN' | ForEach-Object { "$name/$manifestVersion/$name$_.yaml" } }
+    $paths = if ($Emits) { '', '.installer', '.locale.en-US', '.locale.zh-CN' | ForEach-Object { "$name/offline-pub/$name$_.yaml" } }
     $fixture.provider = $true
     foreach ($layout in 'checkout', 'staged') {
       $after = Join-Path $root "$case-after-$layout"

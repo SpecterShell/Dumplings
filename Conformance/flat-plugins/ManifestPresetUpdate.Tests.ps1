@@ -4,7 +4,7 @@
 Describe 'Manifest update with injected staged services' -Tag Offline -Skip:(-not $IsWindows) {
   It 'reads and updates a model without the checkout bootstrap or repository writes' {
     $root = (Get-Item "$PSScriptRoot/../..").FullName
-    $built = & "$root/Utilities/Testing/New-DumplingsPluginStage.ps1" -Destination "$TestDrive/build" -Plugin WinGet.Update, WinGet.Repository.Local, WinGet.Submission -IncludeCore
+    $built = & "$root/Utilities/Testing/New-DumplingsPluginStage.ps1" -Destination "$TestDrive/build" -Plugin WinGet.Update, WinGet.Repository.Local -IncludeCore
     $stage = Join-Path $TestDrive 'relocated updater'
     [IO.Directory]::Move($built.FullName, $stage)
     $fixtures = Join-Path $TestDrive 'manifests'

@@ -79,7 +79,13 @@ function Write-ReplayReference ($Project, $Package) {
 }
 
 function Write-ReplayTaskState ($TaskPath, $Package, $AcceptedCursor) {
-  $target = [ordered]@{ PackageIdentifier = $Package.Id; PackageVersion = $pending; SourceVersion = $pending; PackageLocale = 'en-US' }
+  $target = [ordered]@{
+    PackageIdentifier   = $Package.Id
+    PackageVersion      = $pending
+    SourceVersion       = $pending
+    PackageLocale       = 'en-US'
+    PublicationBindings = @([ordered]@{ TargetId = 'offline-pub' })
+  }
   $lookup = [ordered]@{ channel = 'stable'; platform = $Package.Platform; currentVersion = $cursor }
   $fields = @('ReleaseTime', 'ReleaseNotes')
   foreach ($version in $pending, $accepted) {

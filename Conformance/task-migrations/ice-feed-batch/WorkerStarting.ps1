@@ -7,7 +7,7 @@ if (!$Context.Preference.Dry -or !$Context.Preference.EnableSubmit -or $Context.
 $global:IceFeedReplay = @{
   Plan   = Get-Content -LiteralPath "$($Context.RootPath)/http.json" -Raw | ConvertFrom-Json -AsHashtable
   Requests = [Collections.Generic.List[string]]::new(); Denied = [Collections.Generic.List[string]]::new(); Deliveries = [Collections.Generic.List[object]]::new()
-  Submit = Get-Command Submit-DumplingsIceMetadata -ErrorAction Stop
+  Submit = Get-Command Submit-DumplingsPublicationIceMetadata -ErrorAction Stop
 }
 
 function global:Get-IceFeedFixture ([uri]$Uri) {
@@ -49,18 +49,18 @@ $github = {
   $global:IceFeedReplay.Denied.Add("GitHub $Method $Uri")
   throw "Unexpected GitHub request: $Method $Uri"
 }
-foreach ($owner in 'Get-WinGetGitHubApiTokenUser', 'Submit-DumplingsIceMetadata') { Set-FeedBoundary $owner Invoke-GitHubApi $github }
-$legacyHandlers = @{}
-$existingLegacy = Get-DumplingsTaskDeliveryProvider -Kind 'Legacy'
-if ($existingLegacy) { foreach ($k in $existingLegacy.Keys) { $legacyHandlers[$k] = $existingLegacy[$k] } }
-$legacyHandlers['SubmitIceMetadata'] = {
+Set-FeedBoundary Invoke-GitHubApi Invoke-GitHubApi $github
+$pubHandlers = @{}
+$existingPub = Get-DumplingsTaskDeliveryProvider -Kind 'Publication'
+if ($existingPub) { foreach ($k in $existingPub.Keys) { $pubHandlers[$k] = $existingPub[$k] } }
+$pubHandlers['SubmitIceMetadata'] = {
   param ($Context, $Item, [Collections.IDictionary]$Values)
   $delivery = [ordered]@{ Target = $Item.Target; Values = $Values; Outcome = $null }
   $global:IceFeedReplay.Deliveries.Add($delivery)
   $delivery.Outcome = & $global:IceFeedReplay.Submit -Context $Context -Item $Item -Values $Values
   $delivery.Outcome
 }
-Register-DumplingsTaskDeliveryProvider -Kind 'Legacy' -Handlers $legacyHandlers
+Register-DumplingsTaskDeliveryProvider -Kind 'Publication' -Handlers $pubHandlers
 Set-FeedBoundary Send-DumplingsTaskMessage Send-QueuedTelegramMessage {
   [CmdletBinding()]
   param ($Message, [switch]$AsMarkdown, $QueueKey, $SessionKey)

@@ -34,7 +34,6 @@ Describe 'Repository governance guards' -Tag Unit {
         'Modules/Dumplings.Plugins/Plugins/WinGet.Manifest/Libraries/WinGet/WinGetManifestValidation.psm1',
         'Modules/Dumplings.Plugins/Plugins/WinGet.Repository/Libraries/WinGet/WinGetGitHubRepo.psm1',
         'Modules/Dumplings.Plugins/Plugins/WinGet.Repository/Libraries/WinGet/WinGetLocalRepo.psm1',
-        'Modules/Dumplings.Plugins/Plugins/WinGet.Submission/Libraries/WinGet/WinGetSubmission.psm1',
         'Modules/Dumplings.Plugins/Plugins/WinGet.Update/Libraries/WinGet/WinGetManifestUpdate.psm1'
       ),
       [StringComparer]::OrdinalIgnoreCase

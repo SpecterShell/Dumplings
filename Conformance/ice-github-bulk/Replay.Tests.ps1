@@ -21,9 +21,10 @@ Describe 'GitHub Ice parity' -Tag Offline {
       $dir = (New-Item -ItemType Directory -Path "$work/$Mode").FullName
       [IO.File]::WriteAllText("$dir/Script.ps1", ($Mode -eq 'Before' ? $before : $after))
       [IO.File]::WriteAllText("$dir/Config.yaml", ($Mode -eq 'Before' ? $legacyConfig : $iceConfig))
-      @{ Version = '0.0.0'; Installer = @(); Locale = @() } | ConvertTo-Yaml -OutFile "$dir/State.yaml"
+      @{ StateFormat = 2; State = @{ Version = '0.0.0'; Installer = @(); Locale = @() } } | ConvertTo-Yaml -OutFile "$dir/Log_1.yaml"
       $Global:DumplingsOutput = "$dir/Outputs"
-      $task = New-DumplingsPackageTaskContext -Properties @{ Name = $Package; Path = $dir }
+      $pub = & "$root/Conformance/task-migrations/New-OfflineLocalPublication.ps1" -RepoPath "$work/repo"
+      $task = New-DumplingsPackageTaskContext -Properties @{ Name = $Package; Path = $dir; Services = @{ publish = @($pub) } }
       $contexts.Add($task)
       if ($Fixture.DeclaredSource) {
         $binding = Resolve-DumplingsTaskSource -Registry $registry -TaskName $Package -Source $task.Config.Source
@@ -64,19 +65,32 @@ Describe 'GitHub Ice parity' -Tag Offline {
       $source = [IO.File]::ReadAllText("$root/Tasks/$Package/Script.ps1").ReplaceLineEndings("`n").TrimEnd()
       $oldTail = Get-GitHubIceTail $Fixture.Locale $Fixture.DefaultUrlLocale -DeclaredSource:$Fixture.DeclaredSource -LeadingNotesComment:([bool]$Fixture.LeadingNotesComment)
       $newTail = Get-GitHubIceTail $Fixture.Locale $Fixture.DefaultUrlLocale -DeclaredSource:$Fixture.DeclaredSource -Migrated
-      $legacyConfig = Get-GitHubIceLegacyConfig $Package $Fixture.Repository -DeclaredSource:$Fixture.DeclaredSource
+      $legacyConfig = Get-GitHubIceLegacyConfig $Package $Fixture.Repository -DeclaredSource:$Fixture.DeclaredSource -Skip:([bool]$Fixture.Skip)
       $iceConfig = Get-GitHubIceConfig $legacyConfig $Fixture.Repository $Fixture.Locale $Fixture.TagPrefix
-      if ($ProbePlan) {
+      $isCustomNotes = [bool]$Fixture.CustomNotes
+      $isIceRetired = [bool]$Fixture.IceRetired
+      if ($isIceRetired) {
+        $after = $source
+        $before = $source
+        $rawCfg = [IO.File]::ReadAllText("$root/Tasks/$Package/Config.yaml").ReplaceLineEndings("`n")
+        ($rawCfg -replace '(?m)^StateFormat:\s*2\n', '') | Should -BeExactly $legacyConfig
+        $iceConfig = $legacyConfig
+      } elseif ($isCustomNotes) {
+        $after = $source
+        $before = $source
+        ([IO.File]::ReadAllText("$root/Tasks/$Package/Config.yaml").ReplaceLineEndings("`n") -replace '(?m)^StateFormat:\s*2\n', '') | Should -BeExactly ($iceConfig -replace '(?m)^StateFormat:\s*2\n', '')
+      } elseif ($ProbePlan) {
         $source.EndsWith($oldTail, [StringComparison]::Ordinal) | Should -BeTrue
         $before = $source
         $after = $source.Substring(0, $source.Length - $oldTail.Length) + $newTail
+        Get-GitHubIceTextHash $before | Should -BeExactly $Fixture.BeforeSha256
       } else {
         $source.EndsWith($newTail, [StringComparison]::Ordinal) | Should -BeTrue
         $after = $source
         $before = $source.Substring(0, $source.Length - $newTail.Length) + $oldTail
-        [IO.File]::ReadAllText("$root/Tasks/$Package/Config.yaml").ReplaceLineEndings("`n") | Should -BeExactly $iceConfig
+        ([IO.File]::ReadAllText("$root/Tasks/$Package/Config.yaml").ReplaceLineEndings("`n") -replace '(?m)^StateFormat:\s*2\n', '') | Should -BeExactly ($iceConfig -replace '(?m)^StateFormat:\s*2\n', '')
+        Get-GitHubIceTextHash $before | Should -BeExactly $Fixture.BeforeSha256
       }
-      Get-GitHubIceTextHash $before | Should -BeExactly $Fixture.BeforeSha256
 
       $Global:DumplingsCache = (New-Item -ItemType Directory "$work/cache").FullName
       $Global:DumplingsStorage = [hashtable]::Synchronized(@{
@@ -108,6 +122,8 @@ Describe 'GitHub Ice parity' -Tag Offline {
       }
 
       $version = Get-GitHubIceSourceVersion $Fixture.Tag $Fixture.TagPrefix
+      $discoveryRepo = $Fixture.DiscoveryRepository ?? $Fixture.Repository
+      $discoveryReleases = "https://api.github.com/repos/$discoveryRepo/releases"
       $releases = "https://api.github.com/repos/$($Fixture.Repository)/releases"
       $html = "https://github.com/$($Fixture.Repository)/releases/tag/$($Fixture.Tag)"
       $assets = @([pscustomobject]@{ name = 'fixture-decoy-checksums.txt'; browser_download_url = 'https://example.invalid/decoy' })
@@ -117,7 +133,7 @@ Describe 'GitHub Ice parity' -Tag Offline {
       $frozen = [pscustomobject]@{
         id = 713001; url = "$releases/713001"; tag_name = $Fixture.Tag; html_url = $html; draft = $false
         published_at = [datetimeoffset]'2026-01-04T01:23:00+02:00'
-        body = 'Publisher **notes** for this version.'; assets = $assets
+        body = ($Fixture.Body ?? 'Publisher **notes** for this version.'); assets = $assets
       }
       $probe = @{ Latest = $frozen; Retry = $null; Results = [Collections.Generic.List[object]]::new() }
       if ($Fixture.DeclaredSource) {
@@ -149,17 +165,15 @@ Export-ModuleMember -Function Invoke-GitHubApi
       }
       Mock Invoke-GitHubApi {
         if ($Fixture.DeclaredSource) { throw 'The declared source task bypassed its bound client.' }
-        $Uri.AbsoluteUri | Should -BeExactly "$releases/latest"
+        $Uri.AbsoluteUri | Should -BeExactly "$discoveryReleases/latest"
         return $probe.Latest
       }
       Mock Invoke-GitHubApi -ModuleName TaskIce {
         $Uri.AbsoluteUri | Should -BeExactly "$releases/713001"
         return $probe.Retry
       }
-      Mock Invoke-GitHubApi -ModuleName WinGetSubmission { throw 'Unexpected submission HTTP' }
       Mock Invoke-GitHubApi -ModuleName WinGetGitHubRepo { throw 'Unexpected repository HTTP' }
       Mock Invoke-RestMethod -ModuleName Network.GitHub { throw 'Live HTTP is disabled' }
-      Mock Get-WinGetGitHubApiTokenUser -ModuleName WinGetSubmission { @{ login = 'offline' } }
       Mock Register-PackageTaskInstallerSignature -ModuleName WinGetManifestUpdate {}
       Mock Get-WebResponseHeader -ModuleName WinGetManifestUpdate { throw 'Unexpected installer network request' }
       Mock Invoke-WinGetInstallerDownload -ModuleName WinGetManifestUpdate {
@@ -167,24 +181,26 @@ Export-ModuleMember -Function Invoke-GitHubApi
         [IO.File]::WriteAllText($DestinationPath, $Uri.AbsoluteUri)
         @{ DestinationPath = $DestinationPath; FinalUri = $Uri.AbsoluteUri; HttpStatusCode = 200; ResponseHeaders = '' }
       }
-      $savedLegacyProvider = Get-DumplingsTaskDeliveryProvider -Kind 'Legacy'
-      $wrappedLegacyProvider = @{}
-      if ($savedLegacyProvider) { foreach ($k in $savedLegacyProvider.Keys) { $wrappedLegacyProvider[$k] = $savedLegacyProvider[$k] } }
-      $wrappedLegacyProvider['SubmitIceMetadata'] = {
+      $savedPubProvider = Get-DumplingsTaskDeliveryProvider -Kind 'Publication'
+      $wrappedPubProvider = @{}
+      if ($savedPubProvider) { foreach ($k in $savedPubProvider.Keys) { $wrappedPubProvider[$k] = $savedPubProvider[$k] } }
+      $wrappedPubProvider['SubmitIceMetadata'] = {
         param ($Ctx, $Itm, $Vals)
-        $outcome = WinGetSubmission\Submit-DumplingsIceMetadata -Context $Ctx -Item $Itm -Values $Vals
+        $outcome = WinGetPublicationIce\Submit-DumplingsPublicationIceMetadata -Context $Ctx -Item $Itm -Values $Vals
         $probe.Results.Add(@{ Target = $Itm.Target; Value = $Vals.ReleaseNotes; Outcome = $outcome })
         return $outcome
       }.GetNewClosure()
-      Register-DumplingsTaskDeliveryProvider -Kind 'Legacy' -Handlers $wrappedLegacyProvider
+      Register-DumplingsTaskDeliveryProvider -Kind 'Publication' -Handlers $wrappedPubProvider
 
-      $tasks = @((Get-ReplayTask Before), (Get-ReplayTask After))
+      $tasks = if ($isIceRetired -or $isCustomNotes) { @((Get-ReplayTask After)) } else { @((Get-ReplayTask Before), (Get-ReplayTask After)) }
       foreach ($task in $tasks) {
         Test-ObjectValueEqual @(Get-FrozenInstallers $task.CurrentState.Installer) $Fixture.Installers | Should -BeTrue
       }
-      $beforeYaml = Read-WinGetLocalManifests -PackageIdentifier $Package -Path "$work/Before/Outputs/WinGet/$Package/$version"
-      $afterYaml = Read-WinGetLocalManifests -PackageIdentifier $Package -Path "$work/After/Outputs/WinGet/$Package/$version"
-      Test-ObjectValueEqual $beforeYaml $afterYaml | Should -BeTrue
+      $afterYaml = Read-WinGetLocalManifests -PackageIdentifier $Package -Path "$work/After/Outputs/WinGet/$Package/offline-pub"
+      if (-not ($isIceRetired -or $isCustomNotes)) {
+        $beforeYaml = Read-WinGetLocalManifests -PackageIdentifier $Package -Path "$work/Before/Outputs/WinGet/$Package/offline-pub"
+        Test-ObjectValueEqual $beforeYaml $afterYaml | Should -BeTrue
+      }
       $effective = $afterYaml | ConvertFrom-WinGetManifestYaml
       Compare-Object @($Fixture.Installers.InstallerUrl | Sort-Object -Unique) @($effective.Installers.InstallerUrl | Sort-Object -Unique) -CaseSensitive |
         Should -BeNullOrEmpty
@@ -192,11 +208,15 @@ Export-ModuleMember -Function Invoke-GitHubApi
       $notes.ReleaseNotes | Should -BeExactly 'Publisher notes for this version.'
       $urlLocale = $Fixture.DefaultUrlLocale ? $Fixture.ReferenceLocale : $Fixture.Locale
       (ConvertFrom-Yaml -Yaml $afterYaml.Locale[$urlLocale]).ReleaseNotesUrl | Should -BeExactly $html
-      $tasks[1].IceSnapshot.MissingFields | Should -BeNullOrEmpty
+      if ($isIceRetired) {
+        $tasks[0].IceSnapshot | Should -BeNullOrEmpty
+        return
+      }
+      $tasks[-1].IceSnapshot.MissingFields | Should -BeNullOrEmpty
 
       $frozen.body = $null
       $task = Get-ReplayTask Missing
-      $dryYaml = Read-WinGetLocalManifests -PackageIdentifier $Package -Path "$work/Missing/Outputs/WinGet/$Package/$version"
+      $dryYaml = Read-WinGetLocalManifests -PackageIdentifier $Package -Path "$work/Missing/Outputs/WinGet/$Package/offline-pub"
       $dryYaml.Locale.Values | ForEach-Object { (ConvertFrom-Yaml -Yaml $_).ReleaseNotes | Should -BeNullOrEmpty }
       $dryYaml.Installer | Should -BeExactly $afterYaml.Installer
       $task.IceSnapshot.MissingFields | Should -Be @('ReleaseNotes')
@@ -218,7 +238,8 @@ Export-ModuleMember -Function Invoke-GitHubApi
           $Global:DumplingsPreference.Dry = $true
         }
         $stateBefore = @(Get-ChildItem -LiteralPath "$work/Missing" -File -Filter '*.yaml' | Get-FileHash)
-        $task = New-DumplingsPackageTaskContext -Properties @{ Name = $Package; Path = "$work/Missing" }
+        $pub = & "$root/Conformance/task-migrations/New-OfflineLocalPublication.ps1" -RepoPath "$work/repo"
+        $task = New-DumplingsPackageTaskContext -Properties @{ Name = $Package; Path = "$work/Missing"; Services = @{ publish = @($pub) } }
         $contexts.Add($task)
         $item = (Get-DumplingsTaskData -Context $task).PendingMetadata[0]
         $item.Lookup.Tag | Should -BeExactly $Fixture.Tag
@@ -243,7 +264,6 @@ Export-ModuleMember -Function Invoke-GitHubApi
       $item.RemainingRuns | Should -Be 3
       $item.Values.Count | Should -Be 0
       Should -Invoke Invoke-GitHubApi -ModuleName TaskIce -Times ($Fixture.TagPrefix ? 3 : 2) -Exactly
-      Should -Invoke Invoke-GitHubApi -ModuleName WinGetSubmission -Times 0 -Exactly
       Should -Invoke Invoke-GitHubApi -ModuleName WinGetGitHubRepo -Times 0 -Exactly
       if ($Fixture.DeclaredSource) {
         $Global:GitHubIceProviderReplay.Calls | Should -Be 3
@@ -253,7 +273,7 @@ Export-ModuleMember -Function Invoke-GitHubApi
         Get-ChildItem -LiteralPath "$work/Missing" -Filter 'Data.yaml' | Should -BeNullOrEmpty
       }
     } finally {
-      if ($savedLegacyProvider) { Register-DumplingsTaskDeliveryProvider -Kind 'Legacy' -Handlers $savedLegacyProvider }
+      if ($savedPubProvider) { Register-DumplingsTaskDeliveryProvider -Kind 'Publication' -Handlers $savedPubProvider }
       foreach ($task in $contexts) { $task.ArtifactOwner.Dispose() }
       foreach ($name in $names) {
         if ($saved.ContainsKey($name)) { Set-Variable -Name $name -Scope Global -Value $saved[$name] }

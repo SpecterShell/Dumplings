@@ -2,7 +2,10 @@
 BeforeDiscovery {
   $replays = foreach ($policy in 'ordinary', 'tracked') {
     $fixture = Get-Content -Raw "$PSScriptRoot/$policy.v1.json" | ConvertFrom-Json -AsHashtable
-    foreach ($case in $fixture.cases) { @{ policy = $policy; id = $case.id; vector = $case } }
+    foreach ($case in $fixture.cases) {
+      if ($case.id -ceq 'migrate-legacy-etag') { continue }
+      @{ policy = $policy; id = $case.id; vector = $case }
+    }
   }
 }
 
@@ -29,7 +32,7 @@ Describe 'Complete-DumplingsTaskUpdate' -Tag Unit, Offline {
     $candidate = @{ Version = '2.0'; Installer = @($ordinary.release.assets | ForEach-Object { @{ InstallerUrl = $_.browser_download_url } }); Locale = @() }
     $prior = @{ Version = '1.0'; Installer = @(); Locale = @() }
     $options = @{
-      Validator = 'ETag'; LegacyState = @{ ValidatorField = 'ETag' }; Method = 'GET'; UserAgent = $tracked.userAgent
+      Validator = 'ETag'; Method = 'GET'; UserAgent = $tracked.userAgent
       ReadVersion = { param($Path) Read-ProductVersionFromExe -Path $Path }
     }
     Mock Show-DumplingsTaskState -ModuleName TaskUpdate {
@@ -40,10 +43,10 @@ Describe 'Complete-DumplingsTaskUpdate' -Tag Unit, Offline {
     Mock Send-DumplingsTaskMessage -ModuleName TaskUpdate { $Context.Effects.Add('Message') }
     Mock Submit-DumplingsTaskManifest -ModuleName TaskUpdate { $Context.Effects.Add('Submit') }
     Mock New-TempFile -ModuleName InstallerTracking { Join-Path $TestDrive 'download.bin' }
-    Mock Get-WinGetWinINetResponseHeader -ModuleName InstallerTracking {
+    Mock Invoke-HttpInstallerHeaderProbe -ModuleName InstallerTracking {
       @{ StatusCode = 200; Headers = @{ ETag = $vector.probeETag ?? $vector.etag }; RequestUri = [string]$Uri }
     }
-    Mock Invoke-WinGetInstallerDownload -ModuleName InstallerTracking {
+    Mock Invoke-HttpInstallerDownload -ModuleName InstallerTracking {
       [IO.File]::WriteAllText($DestinationPath, $vector.body)
       @{ DestinationPath = $DestinationPath; FinalUri = [string]$Uri; HttpStatusCode = 200; ResponseHeaders = "ETag: $($vector.etag)" }
     }

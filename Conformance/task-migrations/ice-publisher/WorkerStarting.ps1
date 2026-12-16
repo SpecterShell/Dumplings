@@ -9,7 +9,7 @@ $global:PublisherIceReplay = @{
   Requests   = [Collections.Generic.List[string]]::new()
   Denied     = [Collections.Generic.List[string]]::new()
   Deliveries = [Collections.Generic.List[object]]::new()
-  Submit     = Get-Command Submit-DumplingsIceMetadata -ErrorAction Stop
+  Submit     = Get-Command Submit-DumplingsPublicationIceMetadata -ErrorAction Stop
 }
 
 function global:Invoke-WebRequest {
@@ -42,20 +42,18 @@ $github = {
   $global:PublisherIceReplay.Denied.Add("GitHub $Method $Uri")
   throw "Unexpected GitHub request: $Method $Uri"
 }
-foreach ($command in 'Get-WinGetGitHubApiTokenUser', 'Submit-DumplingsIceMetadata') {
-  Set-PublisherReplayBoundary $command Invoke-GitHubApi $github
-}
-$legacyHandlers = @{}
-$existingLegacy = Get-DumplingsTaskDeliveryProvider -Kind 'Legacy'
-if ($existingLegacy) { foreach ($k in $existingLegacy.Keys) { $legacyHandlers[$k] = $existingLegacy[$k] } }
-$legacyHandlers['SubmitIceMetadata'] = {
+Set-PublisherReplayBoundary Invoke-GitHubApi Invoke-GitHubApi $github
+$pubHandlers = @{}
+$existingPub = Get-DumplingsTaskDeliveryProvider -Kind 'Publication'
+if ($existingPub) { foreach ($k in $existingPub.Keys) { $pubHandlers[$k] = $existingPub[$k] } }
+$pubHandlers['SubmitIceMetadata'] = {
   param ($Context, $Item, [Collections.IDictionary]$Values)
   $delivery = [ordered]@{ Target = $Item.Target; Values = $Values; Outcome = $null }
   $global:PublisherIceReplay.Deliveries.Add($delivery)
   $delivery.Outcome = & $global:PublisherIceReplay.Submit -Context $Context -Item $Item -Values $Values
   $delivery.Outcome
 }
-Register-DumplingsTaskDeliveryProvider -Kind 'Legacy' -Handlers $legacyHandlers
+Register-DumplingsTaskDeliveryProvider -Kind 'Publication' -Handlers $pubHandlers
 Set-PublisherReplayBoundary Send-DumplingsTaskMessage Send-QueuedTelegramMessage {
   [CmdletBinding()]
   param ($Message, [switch]$AsMarkdown, $QueueKey, $SessionKey)

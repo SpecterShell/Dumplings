@@ -67,13 +67,13 @@ Describe 'Build cursor replay (<Package>)' -Tag Offline -Skip:(-not $IsWindows) 
 
   It '<Scenario>' -ForEach @(
     @{ Scenario = 'normal upgrade uses the exact input build'; Ordinary = $true; Accept = $true }
-    @{ Scenario = 'legacy previous cursor is read from the opaque field'; History = 'Legacy'; Force = $true; Accept = $true }
+    @{ Scenario = 'previous cursor is read from the prior numbered snapshot opaque field'; History = 'PriorLog'; Force = $true; Accept = $true }
     @{ Scenario = 'numbered snapshot uses its recorded input'; History = 'Recorded'; Force = $true; Accept = $true }
-    @{ Scenario = 'no update without force'; History = 'Legacy' }
+    @{ Scenario = 'no update without force'; History = 'PriorLog' }
     @{ Scenario = 'missing opaque history never falls back to display version'; History = 'MissingField'; Force = $true }
-    @{ Scenario = 'previous cursor returns an older release'; History = 'Legacy'; Force = $true; Older = $true }
-    @{ Scenario = 'same display version with different build is refused'; History = 'Legacy'; Force = $true; OtherBuild = $true }
-    @{ Scenario = 'same build keeps the accepted digest'; History = 'Legacy'; Force = $true; BadDigest = $true }
+    @{ Scenario = 'previous cursor returns an older release'; History = 'PriorLog'; Force = $true; Older = $true }
+    @{ Scenario = 'same display version with different build is refused'; History = 'PriorLog'; Force = $true; OtherBuild = $true }
+    @{ Scenario = 'same build keeps the accepted digest'; History = 'PriorLog'; Force = $true; BadDigest = $true }
   ) {
     $dir = New-CursorReplayDirectory $TestDrive $repo $Package
     $calls = [Collections.Generic.List[string]]::new()
@@ -81,12 +81,14 @@ Describe 'Build cursor replay (<Package>)' -Tag Offline -Skip:(-not $IsWindows) 
     $state[$Field] = $Ordinary ? $Previous : $Current
     $recordedCursor = $Package -eq '8x8.Work' ? 'v0.0.0-0-0' : '507dabb43c68dc48d32ba20158801b2f94aa7c2b'
     if ($History -eq 'Recorded') {
-      @{ StateFormat = 2; State = $state; SourceInputCursor = $recordedCursor } | ConvertTo-Yaml -OutFile "$dir/Log_1.yaml"
-    } else { $state | ConvertTo-Yaml -OutFile "$dir/State.yaml" }
-    if ($History) {
-      $legacy = @{ Version = $Prior }
-      if ($History -ne 'MissingField') { $legacy[$Field] = $Previous }
-      $legacy | ConvertTo-Yaml -OutFile "$dir/Log_20260501T000000Z.yaml"
+      @{ StateFormat = 2; State = $state; SourceInputCursor = $recordedCursor } | ConvertTo-Yaml -OutFile "$dir/Log_2.yaml"
+    } elseif ($History) {
+      $priorSnap = [ordered]@{ Version = $Prior; Installer = @(); Locale = @() }
+      if ($History -ne 'MissingField') { $priorSnap[$Field] = $Previous }
+      @{ StateFormat = 2; State = $priorSnap } | ConvertTo-Yaml -OutFile "$dir/Log_1.yaml"
+      @{ StateFormat = 2; State = $state } | ConvertTo-Yaml -OutFile "$dir/Log_2.yaml"
+    } else {
+      @{ StateFormat = 2; State = $state } | ConvertTo-Yaml -OutFile "$dir/Log_1.yaml"
     }
     $referenceVersion = $Package -eq '8x8.Work' ? '8.38.4' : $Prior
     $variants = if ($Package -eq '8x8.Work') {
@@ -94,9 +96,6 @@ Describe 'Build cursor replay (<Package>)' -Tag Offline -Skip:(-not $IsWindows) 
       @{ InstallerType = 'wix'; Scope = 'machine' }
     } else { @{ InstallerType = 'inno'; Scope = 'user' } }
     Add-CursorReference $dir $Package $referenceVersion $variants
-    Mock Get-WinGetGitHubApiTokenUser -ModuleName WinGetSubmission { @{ login = 'offline' } }
-    Mock Find-WinGetGitHubPullRequest -ModuleName WinGetSubmission { throw 'No GitHub queries expected in dry mode' }
-    Mock New-WinGetGitHubPullRequest -ModuleName WinGetSubmission { throw 'No remote writes' }
     Mock Register-PackageTaskInstallerSignature -ModuleName WinGetManifestUpdate {}
     Mock Invoke-WinGetInstallerDownload -ModuleName WinGetManifestUpdate {
       if ($Package -ne '8x8.Work' -or $Uri.AbsoluteUri -cnotin $exe, $msi) { throw "Unexpected download $Uri" }
@@ -121,7 +120,7 @@ Describe 'Build cursor replay (<Package>)' -Tag Offline -Skip:(-not $IsWindows) 
     $task.CurrentState.Version | Should -BeExactly $Latest
     $task.CurrentState[$Field] | Should -BeExactly $Current
     $task.SourceInputCursor | Should -BeExactly $inputCursor
-    $task.Logs | Should -Contain 'Running in dry mode. Exiting...'
+    $task.Logs | Should -Contain "Publication 'offline-pub': Planned"
     $model = Read-CursorManifest $dir $Package $ManifestVersion
     $model.PackageVersion | Should -BeExactly $ManifestVersion
     foreach ($entry in $model.Installers) {

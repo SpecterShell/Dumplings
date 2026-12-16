@@ -29,14 +29,15 @@ $files = [ordered]@{}
 foreach ($file in Get-ChildItem -LiteralPath (Join-Path $Context.OutputPath 'WinGet') -Filter '*.yaml' -File -Recurse -ErrorAction SilentlyContinue) {
   $files[[IO.Path]::GetRelativePath($Context.OutputPath, $file.FullName)] = (Get-FileHash -LiteralPath $file.FullName).Hash
 }
-$logs = @(Get-ChildItem -LiteralPath $task.Path -Filter 'Log_*.yaml')
+$logs = @(Get-ChildItem -LiteralPath $task.Path -Filter 'Log_*.yaml' | Sort-Object Name)
 $statePath = Join-Path $task.Path 'State.yaml'
+$newLog = $logs | Where-Object { $_.Name -cne 'Log_1.yaml' } | Select-Object -First 1
 [ordered]@{
   state = $state; signatures = $task.InstallerSignatureRecords; status = $task.Status; logs = $task.Logs
   events = $global:PrismFlatReplay.Events; printed = $global:PrismFlatReplay.Printed; messages = $global:PrismFlatReplay.Messages
   manifests                = $files
   stateOnDisk              = if (Test-Path -LiteralPath $statePath) { Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Yaml -Ordered }
-  logOnDisk                = if ($logs.Count -eq 1) { Get-Content -LiteralPath $logs[0].FullName -Raw | ConvertFrom-Yaml -Ordered }
+  logOnDisk                = if ($null -ne $newLog) { Get-Content -LiteralPath $newLog.FullName -Raw | ConvertFrom-Yaml -Ordered }
   release                  = Get-PrismReleaseObservation $global:PrismFlatReplay.Release
   candidate = $candidate; shouldWrite = [bool]$task.PendingTaskUpdate.ShouldWrite
   candidateReleaseTimeType = if ($null -ne $date) { $date.GetType().FullName }

@@ -124,7 +124,8 @@ if ($Config -isnot [Collections.IDictionary]) {
 
 $StateVersion = $null
 $StateRealVersion = $null
-# For StateFormat 2, prefer the latest numbered Log_<N>.yaml snapshot (even when WriteCheckpoint: false left State.yaml older).
+# Align with the v2-only task state reader: require a valid numeric Log_<N>.yaml (StateFormat: 2 + State mapping)
+# and treat that head as authoritative as a unit (never fall back to unwrapped logs or merge RealVersion from State.yaml).
 $LatestLogFile = Get-ChildItem -LiteralPath $ResolvedTaskPath -Filter 'Log_*.yaml' -File -ErrorAction SilentlyContinue |
   ForEach-Object {
     if ($_.Name -cmatch '\ALog_([1-9][0-9]*)\.yaml\z') {
@@ -132,41 +133,22 @@ $LatestLogFile = Get-ChildItem -LiteralPath $ResolvedTaskPath -Filter 'Log_*.yam
     }
   } | Sort-Object Num -Descending | Select-Object -First 1
 if ($null -ne $LatestLogFile) {
-  try {
-    $SnapDoc = ConvertFrom-Yaml -Yaml (Get-Content -LiteralPath $LatestLogFile.Path -Raw -ErrorAction Stop) -Ordered -ErrorAction Stop
-    if ($SnapDoc -is [Collections.IDictionary]) {
-      $SnapState = if ($SnapDoc.Contains('State') -and $SnapDoc['State'] -is [Collections.IDictionary]) { $SnapDoc['State'] } else { $SnapDoc }
-      if ($SnapState.Contains('Version') -and -not [string]::IsNullOrWhiteSpace([string]$SnapState['Version'])) {
-        $StateVersion = [string]$SnapState['Version']
-      }
-      if ($SnapState.Contains('RealVersion') -and -not [string]::IsNullOrWhiteSpace([string]$SnapState['RealVersion'])) {
-        $StateRealVersion = [string]$SnapState['RealVersion']
-      }
-    }
-  } catch { $null = $_ }
-}
-$StatePath = Join-Path $ResolvedTaskPath 'State.yaml'
-if ((-not $StateVersion -or -not $StateRealVersion) -and (Test-Path -LiteralPath $StatePath -PathType Leaf)) {
-  try {
-    $StateDoc = ConvertFrom-Yaml -Yaml (Get-Content -LiteralPath $StatePath -Raw -ErrorAction Stop) -Ordered -ErrorAction Stop
-    if ($StateDoc -is [Collections.IDictionary]) {
-      if ($StateDoc.Contains('Comparison') -and $StateDoc['Comparison'] -is [Collections.IDictionary]) {
-        $Comp = $StateDoc['Comparison']
-        if (-not $StateVersion -and $Comp.Contains('Version') -and -not [string]::IsNullOrWhiteSpace([string]$Comp['Version'])) {
-          $StateVersion = [string]$Comp['Version']
-        }
-        if (-not $StateRealVersion -and $Comp.Contains('RealVersion') -and -not [string]::IsNullOrWhiteSpace([string]$Comp['RealVersion'])) {
-          $StateRealVersion = [string]$Comp['RealVersion']
-        }
-      }
-      if (-not $StateVersion -and $StateDoc.Contains('Version') -and -not [string]::IsNullOrWhiteSpace([string]$StateDoc['Version'])) {
-        $StateVersion = [string]$StateDoc['Version']
-      }
-      if (-not $StateRealVersion -and $StateDoc.Contains('RealVersion') -and -not [string]::IsNullOrWhiteSpace([string]$StateDoc['RealVersion'])) {
-        $StateRealVersion = [string]$StateDoc['RealVersion']
-      }
-    }
-  } catch { $null = $_ }
+  $SnapDoc = ConvertFrom-Yaml -Yaml (Get-Content -LiteralPath $LatestLogFile.Path -Raw -ErrorAction Stop) -Ordered -ErrorAction Stop
+  if ($SnapDoc -isnot [Collections.IDictionary] -or $SnapDoc['StateFormat'] -ne 2 -or $SnapDoc['State'] -isnot [Collections.IDictionary]) {
+    throw "Invalid v2 task snapshot '$($LatestLogFile.Path)'."
+  }
+  $SnapState = $SnapDoc['State']
+  if ($SnapState.Contains('Version') -and -not [string]::IsNullOrWhiteSpace([string]$SnapState['Version'])) {
+    $StateVersion = [string]$SnapState['Version']
+  }
+  if ($SnapState.Contains('RealVersion') -and -not [string]::IsNullOrWhiteSpace([string]$SnapState['RealVersion'])) {
+    $StateRealVersion = [string]$SnapState['RealVersion']
+  }
+} else {
+  $StatePath = Join-Path $ResolvedTaskPath 'State.yaml'
+  if (Test-Path -LiteralPath $StatePath -PathType Leaf) {
+    throw "Task checkpoint '$StatePath' has no numeric release snapshots."
+  }
 }
 
 $EffectiveSourceVersion = if (-not [string]::IsNullOrWhiteSpace($SourceVersion)) {

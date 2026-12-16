@@ -36,14 +36,22 @@ CheckVersionOnly: false
 Notes: Offline runner fixture
 '@
       Set-Content -LiteralPath "$simple/Config.yaml" -Value 'Type: SimpleTask'
+      Set-Content -LiteralPath "$package/Log_1.yaml" -Value @'
+StateFormat: 2
+SnapshotId: 1
+State:
+  Version: '1.2.3'
+  Installer:
+  - Architecture: x64
+    InstallerUrl: https://example.invalid/previous-x64.exe
+  - Architecture: arm64
+    InstallerUrl: https://example.invalid/previous-arm64.exe
+  Locale: []
+'@
       Set-Content -LiteralPath "$package/State.yaml" -Value @'
-Version: '1.2.3'
-Installer:
-- Architecture: x64
-  InstallerUrl: https://example.invalid/previous-x64.exe
-- Architecture: arm64
-  InstallerUrl: https://example.invalid/previous-arm64.exe
-Locale: []
+SnapshotId: 1
+Comparison:
+  Version: '1.2.3'
 '@
       Copy-Item -LiteralPath "$fixture/Package.ps1" -Destination "$package/Script.ps1"
       Copy-Item -LiteralPath "$fixture/Simple.ps1" -Destination "$simple/Script.ps1"
@@ -76,7 +84,7 @@ Locale: []
       if ($exitCode) { throw "$Mode/$Workers runner failed:`n$(Get-Content -LiteralPath $runnerLog -Raw)" }
 
       (Get-FileHash -LiteralPath $statePath).Hash | Should -BeExactly $initialHash
-      @(Get-ChildItem -LiteralPath "$root/Tasks/Offline.Package" -Filter 'Log_*.yaml') | Should -HaveCount 0
+      @(Get-ChildItem -LiteralPath "$root/Tasks/Offline.Package" -Filter 'Log_*.yaml') | Should -HaveCount 1
       Test-Path -LiteralPath "$root/Outputs/WinGet" | Should -BeFalse
       Get-Content -LiteralPath $runnerLog -Raw | Should -Match 'Simple task received its context'
       @{
@@ -181,6 +189,8 @@ PendingMetadata:
     PackageVersion: 1.0.0
     SourceVersion: 1.0.0
     PackageLocale: en-US
+    PublicationBindings:
+    - TargetId: offline-pub
   Lookup: {}
   PendingFields:
   - ReleaseNotes
@@ -220,6 +230,8 @@ PendingMetadata:
     PackageVersion: 1.0.0
     SourceVersion: 1.0.0
     PackageLocale: en-US
+    PublicationBindings:
+    - TargetId: offline-pub
   Lookup: {}
   PendingFields:
   - ReleaseNotes

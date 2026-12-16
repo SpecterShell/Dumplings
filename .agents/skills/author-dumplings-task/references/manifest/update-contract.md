@@ -19,7 +19,7 @@ Script.ps1
           |
           v
 Submit-DumplingsTaskManifest
-  `-- Send-WinGetManifest (ordinary submission)
+  `-- WinGet.Publication (bound publication service)
         +-- read latest reference manifest
         +-- Update-WinGetManifest
         |    +-- match installer entries
@@ -33,7 +33,7 @@ Submit-DumplingsTaskManifest
 
 Task state describes an update to apply on top of the existing manifest. Existing author intent remains the baseline unless an entry explicitly overrides it or a trusted parser refreshes a field that already exists.
 
-An explicitly bound publication service can select its own repository and destination. It shares manifest projection but is not the default. See [task-scoped publication](../task/lifecycle.md#create-the-task-files). For legacy submission, task `WinGetManifestVersion` overrides the runner preference, which overrides the packaged manifest schema default. Follow [manifest format and validation](../../../author-winget-manifest/references/manifest/formatting-and-validation.md) and omit schema versions from task state.
+Manifest publication runs through the task's bound `WinGet.Publication` service, which selects its repository, destination, and manifest schema version (an explicit publication `ManifestVersion` wins; otherwise task `WinGetManifestVersion` applies, falling back to the packaged manifest schema default). See [task-scoped publication](../task/lifecycle.md#create-the-task-files). Follow [manifest format and validation](../../../author-winget-manifest/references/manifest/formatting-and-validation.md) and omit schema versions from task state.
 
 ## Installer entry matching
 

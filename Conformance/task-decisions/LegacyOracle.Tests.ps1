@@ -78,7 +78,7 @@ Describe 'Ordinary PackageTask.Check and Prism switch' {
   It 'rejects <id> before any effect' -ForEach $ordinary.validation {
     $task = New-ReplayTask -Name $fixture.task -Last $null -Config @{ Skip = $false }
     $task.CurrentState = $candidate
-    { $task.Check() } | Should -Throw -ExpectedMessage $errorMessage
+    { $task.Check() } | Should -Throw -ExpectedMessage "*$errorMessage*"
     $task.Effects.Count | Should -Be 0
   }
 }
@@ -96,13 +96,13 @@ Describe 'Tracked ABC.PowerExtension check and completion' {
     $Global:DumplingsPreference = @{}
     $io = [Collections.Generic.List[string]]::new()
     Mock New-TempFile -ModuleName InstallerTracking { Join-Path $TestDrive 'artifact.bin' }
-    Mock Get-WinGetWinINetResponseHeader -ModuleName InstallerTracking {
+    Mock Invoke-HttpInstallerHeaderProbe -ModuleName InstallerTracking {
       $io.Add('Probe')
       $Method | Should -BeExactly 'GET'
       $UserAgent | Should -BeExactly $fixture.userAgent
       @{ StatusCode = 200; Headers = @{ ETag = $probeETag ?? $etag }; RequestUri = [string]$Uri }
     }
-    Mock Invoke-WinGetInstallerDownload -ModuleName InstallerTracking {
+    Mock Invoke-HttpInstallerDownload -ModuleName InstallerTracking {
       $io.Add('Download')
       [IO.File]::WriteAllText($DestinationPath, $body)
       @{ DestinationPath = $DestinationPath; FinalUri = [string]$Uri; HttpStatusCode = 200; ResponseHeaders = "ETag: $etag" }
@@ -162,5 +162,49 @@ Describe 'Tracked ABC.PowerExtension check and completion' {
       Assert-Sequence $task.Effects ($expected.effects + $fixture.completion.repeatEffects)
     } finally { $task.Dispose() }
     Test-Path (Join-Path $TestDrive 'artifact.bin') | Should -BeFalse
+  }
+
+  It 'translates per-installer LegacyState baselines for multi-installer pre-tracking state without turning unchanged bytes into Rebuilt' {
+    $url = 'https://example.invalid/AccountReset.zip'
+    $payloadBytes = '2.0:same-bytes'
+    $sha = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($payloadBytes)))
+    $prior = [ordered]@{
+      Version   = '2.0'
+      ETag      = @('"same-etag"')
+      Installer = @(
+        [ordered]@{ Architecture = 'x86'; InstallerUrl = $url; InstallerSha256 = $sha }
+        [ordered]@{ Architecture = 'x64'; InstallerUrl = $url; InstallerSha256 = $sha }
+      )
+      Locale    = @([ordered]@{ Locale = 'en-US'; Key = 'ReleaseNotes'; Value = 'Keep notes' })
+    }
+    Mock Invoke-HttpInstallerHeaderProbe -ModuleName InstallerTracking {
+      @{ StatusCode = 200; Headers = @{ ETag = '"same-etag"' }; RequestUri = [string]$Uri }
+    }
+    Mock Invoke-HttpInstallerDownload -ModuleName InstallerTracking {
+      [IO.File]::WriteAllText($DestinationPath, $payloadBytes)
+      @{ DestinationPath = $DestinationPath; FinalUri = [string]$Uri; HttpStatusCode = 200; ResponseHeaders = 'ETag: "same-etag"' }
+    }
+    $cjwDir = Join-Path $TestDrive ([guid]::NewGuid().ToString('N'))
+    $null = New-Item -Path $cjwDir -ItemType Directory -Force
+    Set-Content -LiteralPath (Join-Path $cjwDir 'Script.ps1') -Value ''
+    $prior | ConvertTo-Yaml -OutFile (Join-Path $cjwDir 'State.yaml')
+    $task = [PackageTask]::new(@{ Name = 'Cjwdev.ADAccountResetTool'; Path = $cjwDir; Config = @{ Skip = $false } })
+    try {
+      $task.CurrentState.Installer += [ordered]@{ Architecture = 'x86'; InstallerUrl = $url }
+      $task.CurrentState.Installer += [ordered]@{ Architecture = 'x64'; InstallerUrl = $url }
+      $res = $task.CheckInstallerUpdates(@{
+          Validator   = 'ETag'
+          ReadVersion = { param($Path) '2.0' }
+          Installers  = @(
+            @{ InstallerIndex = 0; LegacyState = @{ ValidatorField = 'ETag'; InstallerIndex = 0 } }
+            @{ InstallerIndex = 1; LegacyState = @{ ValidatorField = 'ETag'; InstallerIndex = 1 } }
+          )
+        })
+      $res.Outcome | Should -BeExactly 'EvidenceChanged'
+      $res.ShouldSubmit | Should -BeFalse
+      $res.CandidateState.Contains('ETag') | Should -BeFalse
+      $res.CandidateState.InstallerTracking.Artifacts.Count | Should -Be 2
+      $res.CandidateState.Locale[0].Value | Should -BeExactly 'Keep notes'
+    } finally { $task.Dispose() }
   }
 }

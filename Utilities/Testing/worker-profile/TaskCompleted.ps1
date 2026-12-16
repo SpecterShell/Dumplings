@@ -16,5 +16,5 @@ $parse = if (!$Context.IsParallel) {
   Position = $Global:DumplingsSessionStorage['ProfileOrdinal']; Ms = $elapsed; Outcome = $Context.Outcome
   Decision = $Context.Task.PendingTaskUpdate.Outcome; Version = [string]$Context.Task.CurrentState.Version
   Io = @($Global:WorkerProfileIo); Parsing = $parse
-  DryReturns = @($Context.Task.Logs -ceq 'Running in dry mode. Exiting...').Count
+  DryReturns = @($Context.Task.Logs | Where-Object { $_ -like "Publication 'offline-pub': Planned*" }).Count
 } | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $Context.OutputPath "task-$($Context.TaskName).json")

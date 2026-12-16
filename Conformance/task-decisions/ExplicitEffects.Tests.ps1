@@ -30,18 +30,18 @@ Describe 'Explicit task effects' -Tag Unit, Offline {
     $claims = [Collections.Concurrent.ConcurrentDictionary[string, string]]::new([StringComparer]::OrdinalIgnoreCase)
     $Global:DumplingsStorage = [hashtable]::Synchronized(@{ __DumplingsWinGetSubmissionClaims = $claims })
     $Global:DumplingsOutput = Join-Path $dir 'out'
+    $repo = Join-Path $dir 'repo'
+    $pub = & "$root/Conformance/task-migrations/New-OfflineLocalPublication.ps1" -RepoPath $repo
+    $task.Services = @{ publish = @($pub) }
     $Global:DumplingsPreference = @{
       EnableWrite = $true; EnableMessage = $true; EnableSubmit = $true; Dry = $true; SkipInstallerAnalysis = $true
-      WinGetOriginRepoOwner = 'offline'; LocalRepoPath = Join-Path $dir 'repo'
+      WinGetOriginRepoOwner = 'offline'; LocalRepoPath = $repo
     }
     Mock Add-MessageQueueRequest -ModuleName MessageQueue {
       [object]::ReferenceEquals($task.CurrentState, $a) | Should -BeTrue
       $queue.Add(@{ Text = $Payload.Message; Markdown = [bool]$Payload.AsMarkdown; Key = $QueueKey; Session = $SessionKey })
       [pscustomobject]@{ State = 'Queued' }
     }
-    Mock Get-WinGetGitHubApiTokenUser -ModuleName WinGetSubmission { @{ login = $null } }
-    Mock Get-WinGetGitHubBranch -ModuleName WinGetSubmission { throw 'Unexpected remote repository lookup' }
-    Mock Find-WinGetGitHubPullRequest -ModuleName WinGetSubmission { throw 'Unexpected pull request lookup in dry mode' }
     Mock Invoke-WinGetInstallerDownload -ModuleName WinGetManifestUpdate { throw 'Unexpected installer download' }
     Mock Get-WebResponseHeader -ModuleName WinGetManifestUpdate { throw 'Unexpected release date probe' }
     # Exercise the real hash/manifest path without consulting Windows certificate services.
@@ -51,8 +51,6 @@ Describe 'Explicit task effects' -Tag Unit, Offline {
   }
   AfterEach {
     $task.ArtifactOwner.Dispose()
-    Should -Invoke Get-WinGetGitHubBranch -ModuleName WinGetSubmission -Exactly -Times 0
-    Should -Invoke Find-WinGetGitHubPullRequest -ModuleName WinGetSubmission -Exactly -Times 0
     Should -Invoke Invoke-WinGetInstallerDownload -ModuleName WinGetManifestUpdate -Exactly -Times 0
     Should -Invoke Get-WebResponseHeader -ModuleName WinGetManifestUpdate -Exactly -Times 0
   }
@@ -66,7 +64,8 @@ Describe 'Explicit task effects' -Tag Unit, Offline {
   }
 
   Context 'State writes' {
-    It 'persists <id> in the linked log without replacing ambient state' -ForEach $cases {
+    It 'persists <id> in the v2 log snapshot and checkpoint without replacing ambient state' -ForEach $cases {
+      $Global:DumplingsPreference.Dry = $false
       Mock Write-Log -ModuleName TaskEffects {
         [object]::ReferenceEquals($task.CurrentState, $a) | Should -BeTrue
       }
@@ -79,12 +78,12 @@ Describe 'Explicit task effects' -Tag Unit, Offline {
       }
       Write-DumplingsTaskState @argsForWrite
       $state = Get-Item -LiteralPath "$dir/State.yaml"
-      $state.LinkType | Should -Be 'SymbolicLink'
+      $state.LinkType | Should -BeNullOrEmpty
       $logs = @(Get-ChildItem -LiteralPath $dir -Filter 'Log_*.yaml')
       $logs.Count | Should -Be 1
-      $state.ResolveLinkTarget($true).FullName | Should -BeExactly $logs[0].FullName
-      $written = Get-Content -LiteralPath $state.FullName -Raw | ConvertFrom-Yaml -Ordered
-      (Test-ObjectValueEqual $written $expected) | Should -BeTrue
+      $writtenDoc = Get-Content -LiteralPath $logs[0].FullName -Raw | ConvertFrom-Yaml -Ordered
+      $writtenDoc.StateFormat | Should -Be 2
+      (Test-ObjectValueEqual $writtenDoc.State $expected) | Should -BeTrue
       [object]::ReferenceEquals($task.CurrentState, $a) | Should -BeTrue
       (Test-ObjectValueEqual $a $spec.contextState) | Should -BeTrue
       (Test-ObjectValueEqual $b $spec.overrideState) | Should -BeTrue
@@ -174,8 +173,7 @@ Describe 'Explicit task effects' -Tag Unit, Offline {
       }
       Submit-DumplingsTaskManifest @argsForSubmit
       if ($inputState) { $inputState.Installer[0].Contains('InstallerSha256') | Should -BeFalse }
-      $claims[$package] | Should -BeExactly $task.Name
-      $out = Join-Path $Global:DumplingsOutput 'WinGet' $package $packageVersionExpected
+      $out = Join-Path $Global:DumplingsOutput 'WinGet' $task.Name 'offline-pub'
       $model = Read-WinGetLocalManifests -PackageIdentifier $package -Path $out | ConvertFrom-WinGetManifestYaml
       $model.PackageVersion | Should -BeExactly $packageVersionExpected
       $model.Installers.Count | Should -Be 1

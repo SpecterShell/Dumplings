@@ -42,8 +42,8 @@ if ('Direct' -in $Route) {
 if ('Provider' -in $Route) {
   . "$samples/../shared-dry-run/Replay.ps1"
   Import-Module powershell-yaml -ErrorAction Stop
-  $stage = & "$repo/Utilities/Testing/New-DumplingsPluginStage.ps1" -Destination "$run/provider-stage" -Plugin Task.Package, Host.StatusReport, Messaging.Core, Source.Core, Source.ElectronBuilder, Content.ElectronBuilderFeed
-  $replay = @{ Repository = $repo; CasePath = $PSScriptRoot; Stage = $stage.FullName; Reference = "$samples/reference"; Plugins = @('Task.Package', 'Host.StatusReport', 'Messaging.Core', 'Source.Core', 'Source.ElectronBuilder', 'Content.ElectronBuilderFeed') }
+  $stage = & "$repo/Utilities/Testing/New-DumplingsPluginStage.ps1" -Destination "$run/provider-stage" -Plugin Task.Package, WinGet.Repository.Local, Host.StatusReport, Messaging.Core, Source.Core, Source.ElectronBuilder, Content.ElectronBuilderFeed
+  $replay = @{ Repository = $repo; CasePath = $PSScriptRoot; Stage = $stage.FullName; Reference = "$samples/reference"; Plugins = @('Task.Package', 'WinGet.Repository.Local', 'Host.StatusReport', 'Messaging.Core', 'Source.Core', 'Source.ElectronBuilder', 'Content.ElectronBuilderFeed') }
   $hookOwner = Join-Path $replay.Stage 'Plugins/Content.ElectronBuilderFeed'
   Add-DryRunReplayHooks $replay $hookOwner
   $sourceOwner = Join-Path $replay.Stage 'Plugins/Source.ElectronBuilder'
@@ -66,7 +66,7 @@ if ('Provider' -in $Route) {
   $frozen = @(Get-ChildItem -LiteralPath "$PSScriptRoot/frozen" -File -Filter '*.yaml' | Sort-Object Name)
   $frozen.Count | Should -Be 4
   $out = Join-Path $project 'Outputs/WinGet'
-  $versionPath = Join-Path $name $fixture.version
+  $versionPath = Join-Path $name 'offline-pub'
   $files = @(Get-ChildItem -LiteralPath $out -Recurse -File | ForEach-Object { [IO.Path]::GetRelativePath($out, $_.FullName) } | Sort-Object)
   $expected = @($frozen | ForEach-Object { Join-Path $versionPath $_.Name } | Sort-Object)
   ($files -join '|') | Should -BeExactly ($expected -join '|')

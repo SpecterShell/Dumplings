@@ -11,7 +11,7 @@ $global:PostmanIceReplay = @{
   Requests   = [Collections.Generic.List[string]]::new()
   Deliveries = [Collections.Generic.List[object]]::new()
   Denied     = [Collections.Generic.List[string]]::new()
-  Submit     = Get-Command -Name Submit-DumplingsIceMetadata -ErrorAction Stop
+  Submit     = Get-Command -Name Submit-DumplingsPublicationIceMetadata -ErrorAction Stop
 }
 
 # Keep the replacement unbound so StatusCodeVariable targets the caller's scope,
@@ -58,12 +58,11 @@ $github = {
   $global:PostmanIceReplay.Denied.Add("GitHub $Method $Uri")
   throw "Unexpected GitHub request: $Method $Uri"
 }
-Set-ReplayBoundary Get-WinGetGitHubApiTokenUser Invoke-GitHubApi $github
-Set-ReplayBoundary Submit-DumplingsIceMetadata Invoke-GitHubApi $github
-$legacyHandlers = @{}
-$existingLegacy = Get-DumplingsTaskDeliveryProvider -Kind 'Legacy'
-if ($existingLegacy) { foreach ($k in $existingLegacy.Keys) { $legacyHandlers[$k] = $existingLegacy[$k] } }
-$legacyHandlers['SubmitIceMetadata'] = {
+Set-ReplayBoundary Invoke-GitHubApi Invoke-GitHubApi $github
+$pubHandlers = @{}
+$existingPub = Get-DumplingsTaskDeliveryProvider -Kind 'Publication'
+if ($existingPub) { foreach ($k in $existingPub.Keys) { $pubHandlers[$k] = $existingPub[$k] } }
+$pubHandlers['SubmitIceMetadata'] = {
   param ($Context, $Item, [Collections.IDictionary]$Values)
   # The real delivery Dry gate runs; only its input and outcome are observed.
   $proof = [ordered]@{
@@ -80,7 +79,7 @@ $legacyHandlers['SubmitIceMetadata'] = {
     throw
   }
 }
-Register-DumplingsTaskDeliveryProvider -Kind 'Legacy' -Handlers $legacyHandlers
+Register-DumplingsTaskDeliveryProvider -Kind 'Publication' -Handlers $pubHandlers
 Set-ReplayBoundary Send-DumplingsTaskMessage Send-QueuedTelegramMessage {
   [CmdletBinding()]
   param ($Message, [switch]$AsMarkdown, $QueueKey, $SessionKey)

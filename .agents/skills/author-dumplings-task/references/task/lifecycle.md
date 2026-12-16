@@ -9,7 +9,7 @@ Use `Write-DumplingsTaskLog -Context $Context -Message 'Checking the update sour
 Read these implementations when behavior is unclear:
 
 - `Modules/Dumplings.Plugins/Plugins/Task.Package/Task.Package.psm1` and `Modules/Dumplings.Plugins/Plugins/Task.Commands/Libraries/Tasks/TaskUpdate.psm1` define the context and update decision. `TaskEffects.psm1` in the latter directory implements the separate state, message, and submission commands.
-- `Modules/Dumplings.Plugins/Plugins/WinGet.Submission/Libraries/WinGet/WinGetSubmission.psm1`
+- `Modules/Dumplings.Plugins/Plugins/WinGet.Publication/WinGet.Publication.psm1`
 - `Modules/Dumplings.Plugins/Plugins/WinGet.Update/Libraries/WinGet/WinGetManifestUpdate.psm1`
 - `Core/README.md`
 - `Modules/Dumplings.Plugins/README.md`
@@ -51,7 +51,7 @@ Skip: false
 
 The root preset selects the `Task.Package` provider. Its `Plugin.psd1` declares `TaskType = 'PackageTask'` for use with a flat config. An opted-in task can use [task-scoped preset rows](../../../../../Core/README.md#scoped-task-presets) instead. Put task settings in the provider row's `config`. Config maps merge recursively, while arrays replace existing values without appending. Command dependencies make modules available, while runtime bindings select named service instances. See [preset composition](../../../use-dumplings-functions/references/plugin-loading.md#compose-the-root-preset).
 
-A missing `publish` binding inherits any configured binding. With no effective binding, submission uses the existing `Send-WinGetManifest` path. An explicit `bind.publish: []` disables publication without falling back. Keep ordinary tasks on the existing path unless a migration is intended and dry replay passes.
+A missing `publish` binding inherits any configured `WinGet.Publication` binding from the root preset. An explicit `bind.publish: []` disables publication for that task. With no effective `publish` binding, submission fails closed.
 
 For a bound publisher, configure author blocking, PR replacement and `RemoveLastVersion` on [WinGet.Publication](../../../../../Modules/Dumplings.Plugins/Plugins/WinGet.Publication/README.md). Do not duplicate those settings in the task. StateFormat 2 receipts retain the original snapshot and target for delayed `Ice.ps1` delivery. Changing the active repository does not redirect old metadata retries to the new target.
 
@@ -68,7 +68,6 @@ Common configuration fields:
 | `WinGetReplaceMode` | Replace the effective installer set from task entries without updating every existing installer. Use only after reading the matching rules. |
 | `RemoveLastVersion` | Explicitly control removal of the previous manifest version. |
 | `SkipInstallerAnalysis` | Preserve existing parser-managed metadata while still downloading, hashing, formatting, and validating. Use only for a reviewed parser limitation. |
-| `WinGetPackageIdentifier` | Override the reference identifier from `WinGetIdentifier`. This also supplies the destination unless a separate new identifier is configured. |
 | `WinGetNewPackageIdentifier` | Submit to a new identifier, such as a deliberate major-version namespace migration. |
 | `WinGetPendingPackageFallback` | Opt in to trusted PR references when no repository version exists. See [pending-package configuration](../../../author-winget-manifest/references/submission/pending-packages.md#configuration) for the action, author allowlist, and search limit. |
 | `Notes` | Add a short operational note to task output. |
@@ -97,9 +96,9 @@ if ($Update.NeedsMetadata) {
 Complete-DumplingsTaskUpdate -Context $Context -Update $Update
 ```
 
-Custom tasks can still use the accumulated status string from `Get-DumplingsTaskStatus` and invoke effects themselves. In an existing `switch -Regex` cascade, each matching clause runs. Adding `break` after a write branch would skip later notification and submission branches.
+Custom tasks that inspect `$Update = Get-DumplingsTaskUpdate -Context $Context -RecordCheck` (or `$Update.Status` / `$Update.Outcome`) can still run custom effect sequences using `Write-DumplingsTaskState`, `Send-DumplingsTaskMessage`, and `Submit-DumplingsTaskManifest`. In a `switch -Regex ($Update.Status)` cascade, each matching clause runs. Adding `break` after a write branch would skip later notification and submission branches.
 
-`Get-DumplingsTaskStatus` returns these status tokens:
+`Get-DumplingsTaskUpdate` records these status tokens on `$Update.Status` and `$Context.Status`:
 
 | Status | Meaning | Ordinary action |
 | --- | --- | --- |
@@ -125,8 +124,6 @@ Invoke-ScriptAnalyzer .\Tasks\Vendor.Package\Script.ps1
 git diff --check
 ```
 
-Use explicit `-Dry` on both runs and override inherited write and message preferences to false. The legacy state writer and messaging use their own gates, so `-Dry` alone is not a general read-only switch. `-PassThru` only returns detached results. The second command forces manifest generation under the configured download, hash, and analysis policy. Inspect `Outputs/WinGet/<PackageIdentifier>/<PackageVersion>/` for the existing submission path. A scoped publication service places its output under the task and publisher IDs instead.
+Use explicit `-Dry` on both runs and override inherited write and message preferences to false. `-Dry` prevents task state writes and manifest publication mutations, while messaging uses its own gate (`-EnableMessage`), so `-Dry` alone is not a general read-only switch. `-PassThru` only returns detached results. The second command forces manifest generation under the configured download, hash, and analysis policy. Scoped `WinGet.Publication` places its dry-run output under `Outputs/WinGet/Publications/<PublicationId>/<PackageIdentifier>/<PackageVersion>/`.
 
-To validate against unmerged local manifests, note the two delivery routes:
-- Legacy `WinGet.Submission` (`Send-WinGetManifest`): pass `-LocalRepoPath <path-to-winget-pkgs>` (or set `LocalRepoPath` in `Preference.yaml`) to read local manifests first before falling back to GitHub.
-- Cordis `WinGet.Publication`: uses the configured `winget-read-chain` in `Presets/winget-repository.yaml`, which reads `WinGet.Repository.Local` (`../../winget-pkgs`, warning locally once if Git `HEAD` is older than `StaleWarningDays: 7`) first and falls back to `SpecterShell/winget-pkgs` (`SyncUpstream: true` lazily syncs the fork at most once per non-dry run while keeping `-Dry` and standalone reads side-effect-free).
+To validate against unmerged local manifests, `WinGet.Publication` uses the configured `winget-read-chain` in `Presets/winget-repository.yaml`, which reads `WinGet.Repository.Local` (`../../winget-pkgs`, warning locally once if Git `HEAD` is older than `StaleWarningDays: 7`) first and falls back to `SpecterShell/winget-pkgs` (`SyncUpstream: true` lazily syncs the fork at most once per non-dry run while keeping `-Dry` and standalone reads side-effect-free).

@@ -52,7 +52,7 @@ foreach ($path in $paths) {
   $shape = $layouts.Where({
       $source.EndsWith($_.BeforeTail, [StringComparison]::Ordinal) -or
       ($Task -and $source.EndsWith($_.AfterTail, [StringComparison]::Ordinal) -and
-      $config -ceq (Get-GitHubIceConfig $legacy $repo $_.Locale))
+      (Test-QuotedGitHubIceConfigEqual $config (Get-GitHubIceConfig $legacy $repo $_.Locale)))
     }, 'First')
   if (!$shape) { continue }
   $counts.MatchingTail++
@@ -153,5 +153,12 @@ foreach ($path in $paths) {
     $cases.Add($item)
     $counts.Qualified++
   } catch { $excluded.Add([ordered]@{ Task = $name; Stage = $stage; Reason = $_.Exception.Message }) }
+}
+if ($Task) {
+  $collectedNames = @($cases | ForEach-Object { $_.Task })
+  $missingTasks = @($Task | Where-Object { $_ -cnotin $collectedNames })
+  if ($missingTasks.Count -gt 0) {
+    throw "Requested quoted GitHub Ice task(s) produced no fixture case: $($missingTasks -join ', ')"
+  }
 }
 [ordered]@{ ReferenceRevision = $revision; Counts = $counts; Excluded = $excluded.ToArray(); Cases = $cases.ToArray() }

@@ -11,8 +11,6 @@ Describe 'Qoder CLI Ice dry manifest replay (<Package>)' -Tag Offline -Skip:(-no
     Import-Module "$root/Core/Libraries/Logging.psm1" -Global
     . "$root/Utilities/Testing/Import-DumplingsTestPlugins.ps1" -Plugin Task.Package
     $source = "$root/Tasks/$Package"
-    $submission = (Get-Command Send-WinGetManifest).Module
-    $savedLogin = & $submission { $Script:GitHubTokenUsername }
     $globalNames = 'DumplingsPreference', 'DumplingsStorage', 'DumplingsOutput', 'DumplingsCache'
     $savedGlobals = @{}
     foreach ($name in $globalNames) {
@@ -26,7 +24,6 @@ Describe 'Qoder CLI Ice dry manifest replay (<Package>)' -Tag Offline -Skip:(-no
   }
 
   AfterAll {
-    & $submission { param($Login) $Script:GitHubTokenUsername = $Login } $savedLogin
     foreach ($name in $globalNames) {
       if ($savedGlobals.ContainsKey($name)) { Set-Variable -Name $name -Scope Global -Value $savedGlobals[$name] }
       else { Remove-Variable -Name $name -Scope Global -ErrorAction Ignore }
@@ -41,7 +38,7 @@ Describe 'Qoder CLI Ice dry manifest replay (<Package>)' -Tag Offline -Skip:(-no
   ) {
     $dir = (New-Item -ItemType Directory (Join-Path $TestDrive ([guid]::NewGuid()))).FullName
     Copy-Item -LiteralPath "$source/Config.yaml", "$source/Script.ps1", "$source/Ice.ps1" -Destination $dir
-    @{ Version = ($Pending ? '1.1.10' : '1.1.9'); Installer = @(); Locale = @() } | ConvertTo-Yaml -OutFile "$dir/State.yaml"
+    @{ StateFormat = 2; State = @{ Version = ($Pending ? '1.1.10' : '1.1.9'); Installer = @(); Locale = @() } } | ConvertTo-Yaml -OutFile "$dir/Log_1.yaml"
     $Global:DumplingsOutput = "$dir/output"
     $Global:DumplingsCache = (New-Item -ItemType Directory "$dir/cache").FullName
     $Global:DumplingsStorage = [hashtable]::Synchronized(@{
@@ -66,18 +63,18 @@ Describe 'Qoder CLI Ice dry manifest replay (<Package>)' -Tag Offline -Skip:(-no
     New-WinGetManifestModel -PackageIdentifier $Package -PackageVersion '1.1.9' -ManifestVersion '1.28.0' -InstallerDefaults ([ordered]@{}) -Installers $installers -DefaultLocalization $default -Localizations $locales |
       ConvertTo-WinGetManifestYaml | Add-WinGetLocalManifests -PackageIdentifier $Package -Path $leaf | Out-Null
 
+    $pub = & "$PSScriptRoot/../New-OfflineLocalPublication.ps1" -RepoPath "$dir/repo"
     if ($Pending) {
-      $taskConfig = Get-Content -LiteralPath "$dir/Config.yaml" -Raw | ConvertFrom-Yaml
       $target = @{
         PackageIdentifier = $Package; PackageVersion = '1.1.10'; SourceVersion = '1.1.10'; PackageLocale = $Locale
-        Repository = Get-WinGetSubmissionRepository -Config $taskConfig -IceBinding
+        PublicationBindings = @(Get-WinGetPublicationIceBinding -Publication $pub)
       }
       @{ PendingMetadata = @(@{
             SnapshotId = 1; Target = $target; Lookup = @{}; PendingFields = @('ReleaseNotes'); RemainingRuns = 2; Values = @{}; LastRunId = 'previous'
           }) 
       } | ConvertTo-Yaml -OutFile "$dir/Data.yaml"
     }
-    $task = New-DumplingsPackageTaskContext -Properties @{ Name = $Package; Path = $dir }
+    $task = New-DumplingsPackageTaskContext -Properties @{ Name = $Package; Path = $dir; Services = @{ publish = @($pub) } }
 
     $oldNotes = "Notes for $Package 1.1.10."
     $newNotes = "Notes for $Package 1.1.100."
@@ -106,14 +103,11 @@ Describe 'Qoder CLI Ice dry manifest replay (<Package>)' -Tag Offline -Skip:(-no
       $calls.Add('notes')
       @{ Content = "<html lang='$htmlLanguage'><body>$($cards -join '')</body></html>" }
     }
-    Mock Submit-DumplingsIceMetadata -ModuleName WinGetSubmission {
+    Mock Submit-DumplingsPublicationIceMetadata -ModuleName WinGetPublicationIce {
       if (!$Global:DumplingsPreference.Dry) { throw 'Pending delivery is not dry.' }
       $calls.Add('delivery')
       'DryRun'
     }
-    Mock Get-WinGetGitHubApiTokenUser -ModuleName WinGetSubmission { @{ login = 'offline' } }
-    Mock Get-WinGetGitHubBranch -ModuleName WinGetSubmission { throw 'Unexpected remote repository lookup' }
-    Mock Invoke-GitHubApi -ModuleName WinGetSubmission { throw 'Unexpected GitHub request' }
     Mock Get-WebResponseHeader -ModuleName WinGetManifestUpdate { throw 'Unexpected release date lookup' }
     Mock Register-PackageTaskInstallerSignature -ModuleName WinGetManifestUpdate {}
     Mock New-TempFile -ModuleName WinGetManifestUpdate { Join-Path $Global:DumplingsCache ([guid]::NewGuid().ToString()) }
@@ -130,7 +124,7 @@ Describe 'Qoder CLI Ice dry manifest replay (<Package>)' -Tag Offline -Skip:(-no
     } finally { $task.ArtifactOwner.Dispose() }
 
     $calls.ToArray() | Should -Be @(if ($Pending) { 'notes'; 'delivery' }; 'manifest'; 'notes')
-    Should -Invoke Submit-DumplingsIceMetadata -ModuleName WinGetSubmission -Times ([int][bool]$Pending) -Exactly -ParameterFilter {
+    Should -Invoke Submit-DumplingsPublicationIceMetadata -ModuleName WinGetPublicationIce -Times ([int][bool]$Pending) -Exactly -ParameterFilter {
       $Item.Target.PackageLocale -ceq $Locale -and $Item.Target.SourceVersion -ceq '1.1.10' -and $Values.Count -eq 1 -and $Values.ReleaseNotes -ceq $oldNotes
     }
     Should -Invoke Invoke-WinGetInstallerDownload -ModuleName WinGetManifestUpdate -Times 2 -Exactly
@@ -142,8 +136,8 @@ Describe 'Qoder CLI Ice dry manifest replay (<Package>)' -Tag Offline -Skip:(-no
     Compare-Object $before $after -Property Path, Hash | Should -BeNullOrEmpty
 
     $dry = "$Global:DumplingsOutput/WinGet/$Package"
-    @(Get-ChildItem -LiteralPath $dry -Directory -Name) | Should -Be @($Version)
-    $manifest = Read-WinGetLocalManifests -PackageIdentifier $Package -Path "$dry/$Version" | ConvertFrom-WinGetManifestYaml
+    @(Get-ChildItem -LiteralPath $dry -Directory -Name) | Should -Be @('offline-pub')
+    $manifest = Read-WinGetLocalManifests -PackageIdentifier $Package -Path "$dry/offline-pub" | ConvertFrom-WinGetManifestYaml
     $manifest.PackageVersion | Should -BeExactly $Version
     $manifest.Installers | Should -HaveCount 2
     foreach ($entry in $manifest.Installers) {

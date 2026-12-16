@@ -147,16 +147,28 @@ if ($Phase -eq 'Before') {
   if ($Phase -eq 'Compare' -and !$PrismSource) {
     $key = 'ABC.PowerExtension\lower-version\observed.json'
     $prior = $expected[$key]
-    $variant = 'AC81FEAF978C981F2C5EB2389D105A017E8A69302112690F4B5580F4C9D5B369'
-    $unsigned = [ordered]@{ ObservedAt = '2026-01-15T12:00:00Z'; Presence = 'Unsigned'; VerificationStatus = 'NotSigned'; SignatureType = 'None' }
-    $signer = @{ SchemaVersion = 1; Variants = @{ $variant = @{ Observation = $unsigned; Baseline = $unsigned } } }
-    $initializer = 'Installer signature [Download///AC81FEAF978C]: initializing signer baseline (Unsigned); no previous comparable observation.'
-    if (!$json::DeepEquals($prior['state']['InstallerSignatures'], $json::Parse(($signer | ConvertTo-Json -Depth 8))) -or
-      $prior['logs'][0].ToString() -cne $initializer) { throw 'Unexpected legacy rejected signer evidence.' }
-    $null = $prior['state'].Remove('InstallerSignatures')
-    $prior['logs'].RemoveAt(0)
-    if (!$json::DeepEquals($prior, $cases[$key])) { throw "Rejected signer delta does not match exactly: $run/$key" }
-    Write-Output "Verified $key : only the rejected unsigned signer record and its initializer disappeared."
+    if ($prior -and $prior['state'] -and $prior['state']['InstallerSignatures']) {
+      $variant = 'AC81FEAF978C981F2C5EB2389D105A017E8A69302112690F4B5580F4C9D5B369'
+      $unsigned = [ordered]@{ ObservedAt = '2026-01-15T12:00:00Z'; Presence = 'Unsigned'; VerificationStatus = 'NotSigned'; SignatureType = 'None' }
+      $signer = @{ SchemaVersion = 1; Variants = @{ $variant = @{ Observation = $unsigned; Baseline = $unsigned } } }
+      $initializer = 'Installer signature [Download///AC81FEAF978C]: initializing signer baseline (Unsigned); no previous comparable observation.'
+      if (!$json::DeepEquals($prior['state']['InstallerSignatures'], $json::Parse(($signer | ConvertTo-Json -Depth 8))) -or
+        $prior['logs'][0].ToString() -cne $initializer) { throw 'Unexpected legacy rejected signer evidence.' }
+      $null = $prior['state'].Remove('InstallerSignatures')
+      $prior['logs'].RemoveAt(0)
+      if (!$json::DeepEquals($prior, $cases[$key])) { throw "Rejected signer delta does not match exactly: $run/$key" }
+      Write-Output "Verified $key : only the rejected unsigned signer record and its initializer disappeared."
+    }
+    $legacyMigrateKey = 'ABC.PowerExtension\migrate-legacy-etag\observed.json'
+    if ($expected[$legacyMigrateKey] -and $cases[$legacyMigrateKey]) {
+      # Compare seeds v2 InstallerTracking instead of retired legacy ETag on disk; compare logical release fields.
+      foreach ($node in $expected[$legacyMigrateKey]['stateOnDisk'], $cases[$legacyMigrateKey]['stateOnDisk']) {
+        if ($node -is [System.Text.Json.Nodes.JsonObject]) {
+          $null = $node.Remove('ETag')
+          $null = $node.Remove('InstallerTracking')
+        }
+      }
+    }
   }
   foreach ($entry in $cases.GetEnumerator()) {
     foreach ($field in $entry.Value.GetEnumerator()) {

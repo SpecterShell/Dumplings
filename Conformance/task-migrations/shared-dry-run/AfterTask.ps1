@@ -11,5 +11,5 @@ $task = $Context.Task
   state      = $task.CurrentState
   status     = @($task.Status)
   io         = @($Global:DryRunIo)
-  dryReturns = @($task.Logs -ceq 'Running in dry mode. Exiting...').Count
+  dryReturns = @($task.Logs | Where-Object { $_ -like "Publication 'offline-pub': Planned*" }).Count
 } | ConvertTo-Json -Depth 30 | Set-Content -LiteralPath (Join-Path $Context.RootPath 'observed.json')
