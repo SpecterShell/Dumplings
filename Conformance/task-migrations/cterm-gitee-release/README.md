@@ -1,6 +1,6 @@
 # CTerm Gitee release dry-run replay
 
-The replay runs the frozen authenticated REST task through the checkout loader, then runs the configured source in checkout and a relocated `Task.Package` + `Source.GiteeRelease` + `Content.Format` stage. The checkout must still bootstrap PackageModule. The stage must not.
+The replay runs the frozen authenticated REST task through the checkout plugin store, then runs the configured source in checkout and a relocated `Task.Package` + `Source.GiteeRelease` + `Content.Format` stage. Neither layout loads the removed PackageModule umbrella.
 
 Run on Windows with PowerShell 7.6 or later, Pester, and powershell-yaml 0.4.12:
 

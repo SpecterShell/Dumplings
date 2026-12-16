@@ -90,7 +90,6 @@ $result = @{
 $result | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $Context.RootPath 'scheduler.json')
 '@
 }
-$hookNames = "'" + ($definitions.Keys -join "', '") + "'"
 [IO.File]::WriteAllText((Join-Path $probePath 'Plugin.psd1'), @"
 @{
   Id = 'Probe.TaskMemory'
@@ -100,12 +99,28 @@ $hookNames = "'" + ($definitions.Keys -join "', '") + "'"
   PowerShellVersion = '7.6'
   Dependencies = @('$provider')
   Modules = @()
-  Hooks = @($hookNames)
+  Runtime = 'Runtime.ps1'
 }
 "@ + [Environment]::NewLine)
 foreach ($hook in $definitions.GetEnumerator()) { [IO.File]::WriteAllText((Join-Path $hooks "$($hook.Key).ps1"), $hook.Value) }
+[IO.File]::WriteAllText((Join-Path $probePath 'Runtime.ps1'), @'
+#Requires -Version 7.6
+$HookDir = Join-Path $PSScriptRoot 'Hooks'
+@{
+  Apply = {
+    param($Context)
+    $Dir = $HookDir
+    $Context.On('runner:starting', { param($EventContext) & (Join-Path $Dir 'RunnerStarting.ps1') -Context $EventContext }.GetNewClosure())
+    $Context.On('worker:starting', { param($EventContext) & (Join-Path $Dir 'WorkerStarting.ps1') -Context $EventContext }.GetNewClosure())
+    $Context.On('task:before', { param($EventContext) & (Join-Path $Dir 'BeforeTask.ps1') -Context $EventContext }.GetNewClosure())
+    $Context.On('task:completed', { param($EventContext) & (Join-Path $Dir 'TaskCompleted.ps1') -Context $EventContext }.GetNewClosure())
+    $Context.On('worker:stopping', { param($EventContext) & (Join-Path $Dir 'WorkerStopping.ps1') -Context $EventContext }.GetNewClosure())
+    $Context.On('runner:stopping', { param($EventContext) & (Join-Path $Dir 'RunnerStopping.ps1') -Context $EventContext }.GetNewClosure())
+  }.GetNewClosure()
+}
+'@ + [Environment]::NewLine)
 Copy-Item -LiteralPath (Join-Path $repo 'LICENSE'), (Join-Path $PSScriptRoot 'README.md') -Destination $probePath
-$plugins = @('Probe.TaskMemory')
+$plugins = @($provider, 'Probe.TaskMemory')
 if ($Layout -eq 'Checkout') { $plugins += @('Host.StatusReport', 'Messaging.Core') }
 $stores = [ordered]@{ plugins = $moduleRoot; probe = $probeRoot }
 $null = & (Join-Path $PSScriptRoot '../New-DumplingsTestPreset.ps1') -Path (Join-Path $root 'Runner.yaml') -Store $stores -Plugin $plugins

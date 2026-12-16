@@ -70,7 +70,7 @@ Describe 'ADInstruments exact-release metadata' -Tag Offline {
     Mock Get-WinGetGitHubApiTokenUser -ModuleName WinGetSubmission { @{ login = 'offline' } }
     Mock Invoke-GitHubApi -ModuleName WinGetSubmission { throw 'Unexpected submission request' }
     Mock Invoke-GitHubApi -ModuleName WinGetGitHubRepo { throw 'Unexpected repository request' }
-    Mock Submit-DumplingsIceMetadata -ModuleName TaskIce {
+    Mock Submit-DumplingsIceMetadata -ModuleName WinGetSubmission {
       $deliveries.Add(@{ Target = $Item.Target; Value = $Values[$Field] })
       'DryRun'
     }

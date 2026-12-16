@@ -14,11 +14,8 @@ Describe 'Mp3tag Sparkle migration under Core' -Tag Offline -Skip:(-not $IsWindo
       $hooks = Join-Path $Owner 'Hooks'
       Move-Item -LiteralPath "$hooks/AfterTask.ps1" -Destination "$hooks/CaptureAfterTask.ps1"
       Copy-Item -LiteralPath "$PSScriptRoot/BeforeTask.ps1", "$PSScriptRoot/AfterTask.ps1" -Destination $hooks
-      $modules = Split-Path -Parent $Owner
-      $provider = if ((Split-Path -Leaf $Owner) -eq 'Z.Replay') { 'Dumplings.Plugins/Plugins/Source.Sparkle' } else { 'Source.Sparkle' }
-      $startup = Join-Path $modules "$provider/Hooks"
-      Move-Item -LiteralPath "$startup/RunnerStarting.ps1" -Destination "$startup/OriginalRunnerStarting.ps1"
-      Copy-Item -LiteralPath "$PSScriptRoot/RunnerStarting.ps1" -Destination $startup
+      Update-DryRunReplayDescriptor $Owner
+      Install-DryRunSourceStartupWrapper -Owner $Owner -ProviderId 'Source.Sparkle' -InjectScript "$PSScriptRoot/RunnerStarting.ps1"
     }
 
     $root = if ($EvidencePath) {

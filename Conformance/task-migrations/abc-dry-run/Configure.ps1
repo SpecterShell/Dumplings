@@ -11,7 +11,7 @@ function global:Read-ProductVersionFromExe ($Path) {
   if ($body -cne $Global:DryRunFixture.body) { throw 'Unexpected version-reader input.' }
   $body.Split(':')[0]
 }
-Set-ReplayDouble Get-PackageTaskInstallerUpdate Get-WinGetWinINetResponseHeader {
+Set-ReplayDouble Get-PackageTaskInstallerUpdate Invoke-HttpInstallerHeaderProbe {
   param ([uri]$Uri, [string]$Method, [string]$UserAgent)
   $fixture = $Global:DryRunFixture
   if ($Uri.AbsoluteUri -cne $fixture.url -or $Method -cne 'GET' -or $UserAgent -cne $fixture.userAgent) {
@@ -20,7 +20,7 @@ Set-ReplayDouble Get-PackageTaskInstallerUpdate Get-WinGetWinINetResponseHeader 
   $Global:DryRunIo.Add('Probe')
   @{ StatusCode = 200; Headers = @{ ETag = $fixture.etag }; RequestUri = $Uri.AbsoluteUri }
 }
-Set-ReplayDouble Get-PackageTaskInstallerUpdate Invoke-WinGetInstallerDownload {
+Set-ReplayDouble Get-PackageTaskInstallerUpdate Invoke-HttpInstallerDownload {
   param ([uri]$Uri, [string]$DestinationPath)
   $fixture = $Global:DryRunFixture
   if ($Uri.AbsoluteUri -cne $fixture.url) { throw "Unexpected download: $Uri" }

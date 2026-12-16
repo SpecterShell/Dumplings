@@ -56,10 +56,22 @@ foreach ($hook in 'WorkerStarting.ps1', 'AfterTask.ps1') {
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'ReleaseObservation.ps1') -Destination $hookDir
 $contentHtmlDescriptor = Join-Path $contentHtmlDir 'Plugin.psd1'
 $descriptorText = [IO.File]::ReadAllText($contentHtmlDescriptor)
-if ($descriptorText -notmatch '(?m)^\s*Hooks\s*=') {
-  $descriptorText = [regex]::Replace($descriptorText, '\r?\n\}\s*$', "`r`n  Hooks             = @('WorkerStarting', 'AfterTask')`r`n}`r`n")
+if ($descriptorText -notmatch '(?m)^\s*Runtime\s*=') {
+  $descriptorText = [regex]::Replace($descriptorText, '\r?\n\}\s*$', "`r`n  Runtime           = 'Runtime.ps1'`r`n}`r`n")
   [IO.File]::WriteAllText($contentHtmlDescriptor, $descriptorText)
 }
+[IO.File]::WriteAllText((Join-Path $contentHtmlDir 'Runtime.ps1'), (@'
+#Requires -Version 7.6
+$HookDir = Join-Path $PSScriptRoot 'Hooks'
+@{
+  Apply = {
+    param($Context, $Config)
+    $Dir = $HookDir
+    $Context.On('worker:starting', { param($EventContext) & (Join-Path $Dir 'WorkerStarting.ps1') -Context $EventContext }.GetNewClosure())
+    $Context.On('task:after', { param($EventContext) & (Join-Path $Dir 'AfterTask.ps1') -Context $EventContext }.GetNewClosure())
+  }.GetNewClosure()
+}
+'@ -replace "`r?`n", "`r`n") + "`r`n")
 Copy-Item -LiteralPath "$PSScriptRoot/../reference" -Destination (Join-Path $run 'reference') -Recurse
 foreach ($variant in 'Frozen', 'Provider') {
   $source = if ($variant -eq 'Frozen') { "$PSScriptRoot/baseline" } else { "$repo/Tasks/qyzhg.Prism" }

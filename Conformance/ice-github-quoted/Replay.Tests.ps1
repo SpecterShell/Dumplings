@@ -112,11 +112,16 @@ Describe 'GitHub quoted discovery parity' -Tag Offline {
         [IO.File]::WriteAllText($DestinationPath, $Uri.AbsoluteUri)
         @{ DestinationPath = $DestinationPath; FinalUri = $Uri.AbsoluteUri; HttpStatusCode = 200; ResponseHeaders = '' }
       }
-      Mock Submit-DumplingsIceMetadata -ModuleName TaskIce {
-        $outcome = WinGetSubmission\Submit-DumplingsIceMetadata -Context $Context -Item $Item -Values $Values
-        $probe.Results.Add(@{ Target = $Item.Target; Notes = $Values.ReleaseNotes; Outcome = $outcome })
+      $savedLegacyProvider = Get-DumplingsTaskDeliveryProvider -Kind 'Legacy'
+      $wrappedLegacyProvider = @{}
+      if ($savedLegacyProvider) { foreach ($k in $savedLegacyProvider.Keys) { $wrappedLegacyProvider[$k] = $savedLegacyProvider[$k] } }
+      $wrappedLegacyProvider['SubmitIceMetadata'] = {
+        param ($Ctx, $Itm, $Vals)
+        $outcome = WinGetSubmission\Submit-DumplingsIceMetadata -Context $Ctx -Item $Itm -Values $Vals
+        $probe.Results.Add(@{ Target = $Itm.Target; Notes = $Vals.ReleaseNotes; Outcome = $outcome })
         return $outcome
-      }
+      }.GetNewClosure()
+      Register-DumplingsTaskDeliveryProvider -Kind 'Legacy' -Handlers $wrappedLegacyProvider
 
       $old = Invoke-QuotedGitHubIceReplay -Name Before -ScriptText $files.Before -ConfigText $files.LegacyConfig
       $new = Invoke-QuotedGitHubIceReplay -Name After -ScriptText $files.After -ConfigText $files.IceConfig
@@ -177,6 +182,7 @@ Describe 'GitHub quoted discovery parity' -Tag Offline {
       Should -Invoke Invoke-GitHubApi -ModuleName WinGetSubmission -Times 0 -Exactly
       Should -Invoke Invoke-GitHubApi -ModuleName WinGetGitHubRepo -Times 0 -Exactly
     } finally {
+      if ($savedLegacyProvider) { Register-DumplingsTaskDeliveryProvider -Kind 'Legacy' -Handlers $savedLegacyProvider }
       foreach ($ctx in $contexts) { $ctx.ArtifactOwner.Dispose() }
       foreach ($name in $names) {
         if ($saved.ContainsKey($name)) { Set-Variable -Name $name -Scope Global -Value $saved[$name] }

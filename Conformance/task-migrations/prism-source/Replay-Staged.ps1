@@ -17,12 +17,11 @@ $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path "$PSScriptRoot/../../..").ProviderPath
 $stage = (Resolve-Path -LiteralPath $StageRoot).ProviderPath
 foreach ($file in @(
-    'Modules/Network.GitHub/Network.GitHub.psm1'
-    'Modules/Source.GitHubRelease/Plugin.psd1'
-    'Modules/Source.GitHubRelease/Hooks/RunnerStarting.ps1'
-    'Modules/Source.GitHubRelease/Validate.ps1'
-    'Modules/Source.GitHubRelease/Read.ps1'
-    'Modules/Source.GitHubRelease/ReadRelease.ps1'
+    'Plugins/Network.GitHub/Network.GitHub.psm1'
+    'Plugins/Source.GitHubRelease/Plugin.psd1'
+    'Plugins/Source.GitHubRelease/Runtime.ps1'
+    'Plugins/Source.GitHubRelease/Libraries/Test-GitHubReleaseOptions.ps1'
+    'Plugins/Source.GitHubRelease/Libraries/Read-GitHubRelease.ps1'
   )) {
   if (!(Test-Path -LiteralPath (Join-Path $stage $file) -PathType Leaf)) { throw "Missing staged file: $stage/$file" }
 }

@@ -10,31 +10,43 @@ $ErrorActionPreference = 'Stop'
 $env:GH_DUMPLINGS_TOKEN = ''
 $root = (Resolve-Path "$PSScriptRoot/../../..").ProviderPath
 . "$PSScriptRoot/ReleaseObservation.ps1"
+$StageRoot = (Get-Item -LiteralPath $StageRoot -ErrorAction Stop).FullName
 $framework = Import-Module "$root/Core/Libraries/Framework.psm1" -PassThru
-$null = Import-Module "$root/Modules/Dumplings.Plugins/Plugins/Source.Core/Libraries/Source/SourceProvider.psm1" -ErrorAction Stop
-$provider = Join-Path $StageRoot 'Modules/Source.GitHubRelease'
-$hook = Join-Path $provider 'Hooks/RunnerStarting.ps1'
-$clientSource = Join-Path $StageRoot 'Modules/Network.GitHub/Network.GitHub.psm1'
+$null = Import-Module "$root/Core/Libraries/PluginRuntime.psm1" -ErrorAction Stop
+$null = Import-Module (Join-Path $StageRoot 'Plugins/Source.Core/Libraries/Source/SourceProvider.psm1') -Global -ErrorAction Stop
+$provider = (Get-Item -LiteralPath (Join-Path $StageRoot 'Plugins/Source.GitHubRelease') -ErrorAction Stop).FullName
+$runtimePath = (Get-Item -LiteralPath (Join-Path $provider 'Runtime.ps1') -ErrorAction Stop).FullName
+$clientSource = (Get-Item -LiteralPath (Join-Path $StageRoot 'Plugins/Network.GitHub/Network.GitHub.psm1') -ErrorAction Stop).FullName
+$null = Import-Module -Name $clientSource -Global -ErrorAction Stop
+$null = Import-Module -Name (Get-Item -LiteralPath (Join-Path $provider 'Source.GitHubRelease.psm1') -ErrorAction Stop).FullName -Global -ErrorAction Stop
 $registry = [Dumplings.Core.ProviderRegistry]::new()
 $scope = [Dumplings.Core.ResourceScope]::new('staged Prism lookup')
 $scope.Own($registry)
 try {
-  $null = & $hook -Context @{ Registry = $registry }
+  $ghDef = & $runtimePath
+  $ghDef.Id = 'Source.GitHubRelease'
+  $ghRuntime = Start-DumplingsPluginRuntime -Plugin @($ghDef) -Scope $scope
+  try {
+    Invoke-DumplingsPluginHook -Runtime $ghRuntime -Name 'providers:register' -Context @{ Registry = $registry; Scope = $scope }
+  } finally {
+    $ghRuntime.Dispose()
+  }
   $registry.Seal()
   $descriptor = $registry.Resolve('source', 'github-release')
   $source = Get-Content -LiteralPath "$Evidence/source-config.json" -Raw | ConvertFrom-Json -AsHashtable
   $binding = Resolve-DumplingsTaskSource -Registry $registry -TaskName 'qyzhg.Prism' -Source $source
-  if ($binding.ScriptPath -cne (Join-Path $provider 'Read.ps1') -or
-    $descriptor.ValidateOptionsPath -cne (Join-Path $provider 'Validate.ps1') -or
-    $binding.Services.Count -ne 1 -or $binding.Services['github-api'] -cne $clientSource) {
+  $expectedReader = [IO.Path]::GetFullPath((Join-Path $provider 'Libraries/Read-GitHubRelease.ps1'))
+  $expectedValidator = [IO.Path]::GetFullPath((Join-Path $provider 'Libraries/Test-GitHubReleaseOptions.ps1'))
+  if ([IO.Path]::GetFullPath($binding.ScriptPath) -cne $expectedReader -or
+    [IO.Path]::GetFullPath($descriptor.ValidateOptionsPath) -cne $expectedValidator -or
+    $binding.Services.Count -ne 1 -or [IO.Path]::GetFullPath($binding.Services['github-api']) -cne [IO.Path]::GetFullPath($clientSource)) {
     throw 'Core did not bind the staged GitHub reader, validator and client.'
   }
   $release = Get-Content -LiteralPath $Fixture -Raw | ConvertFrom-Json
   $calls = [Collections.Generic.List[string]]::new()
   $client = Import-Module -Name $binding.Services['github-api'] -PassThru
   $command = $client.ExportedFunctions['Invoke-GitHubApi']
-  if ($command.ScriptBlock.File -cne $clientSource) { throw 'The GitHub client is not the staged implementation.' }
-  $expectedReader = [IO.Path]::GetFullPath((Join-Path $provider 'ReadRelease.ps1'))
+  if ([IO.Path]::GetFullPath($command.ScriptBlock.File) -cne [IO.Path]::GetFullPath($clientSource)) { throw 'The GitHub client is not the staged implementation.' }
   $fixtureCommand = {
     [CmdletBinding()]
     param ([uri]$Uri)
@@ -67,7 +79,7 @@ try {
   [ordered]@{
     pid                 = $PID
     framework           = $framework.Path
-    registration        = $hook
+    registration        = $runtimePath
     validator           = $descriptor.ValidateOptionsPath
     reader              = $binding.ScriptPath
     githubClient        = $clientSource

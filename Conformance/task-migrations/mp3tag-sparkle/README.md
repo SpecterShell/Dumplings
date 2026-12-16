@@ -11,7 +11,7 @@ $config.TestResult.Enabled = $false
 Invoke-Pester -Configuration $config
 ```
 
-The test runs the frozen pre-Sparkle task in the normal checkout loader. It runs the replacement with Core's source binding in both that loader and a relocated flat stage with `Task.Package`, `Source.Sparkle`, `Content.Html`, and `Content.Format`. All runs use the real task update commands, HTML parser, and WinGet manifest pipeline. The checkout must still load PackageModule; the staged runner must not load it.
+The test runs the frozen pre-Sparkle task in the checkout plugin store. It runs the replacement with Core's source binding in both that store and a relocated flat stage with `Task.Package`, `Source.Sparkle`, `Content.Html`, and `Content.Format`. All runs use the real task update commands, HTML parser, and WinGet manifest pipeline. Neither layout loads the removed PackageModule umbrella.
 
 The RSS fixture preserves the publisher's ordering, versions, dates, and release URLs. The shortened changelog, prior WinGet reference documents, and installer bodies are offline test data. The test substitutes network responses and signature observations and skips static installer analysis. It still runs the real manifest hash computation and validation. It checks the task's write, message, and submission decisions without writing state, sending messages, or submitting anything. The persisted state file must stay unchanged and manifest generation must reach the dry-run return.
 

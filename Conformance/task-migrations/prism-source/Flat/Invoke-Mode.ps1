@@ -33,7 +33,7 @@ foreach ($case in $plans) {
   foreach ($variant in 'Frozen', 'Provider') {
     $project = Join-Path $ModeRoot $case.id $variant
     $task = (New-Item -ItemType Directory -Path (Join-Path $project 'Tasks/qyzhg.Prism') -Force).FullName
-    $preset = & (Join-Path $Repository 'Utilities/Testing/New-DumplingsTestPreset.ps1') -Path "$project/Runner.yaml" -Store @{ stage = $Stage } -Plugin Task.Package, Host.StatusReport, Messaging.Core, Source.GitHubRelease, Content.Html, Content.Format
+    $preset = & (Join-Path $Repository 'Utilities/Testing/New-DumplingsTestPreset.ps1') -Path "$project/Runner.yaml" -Store @{ stage = $Stage } -Plugin Task.Package, Host.StatusReport, Messaging.Core, Source.Core, Source.GitHubRelease, Content.Html, Content.Format
     Copy-Item -LiteralPath (Join-Path (Split-Path $Plan) 'release-input.json') -Destination $project
     $legacyTrap = (New-Item -ItemType Directory -Path (Join-Path $project 'Modules/Forbidden') -Force).FullName
     Set-Content -LiteralPath (Join-Path $legacyTrap 'Index.ps1') -Value "throw 'A flat Prism worker entered the legacy module loader.'"

@@ -30,8 +30,6 @@ Describe 'Native installer packaging and runtime boundaries' -Tag Offline -Skip:
       $ErrorActionPreference = 'Stop'
       $Global:DumplingsPreference = @{}
       . "$Repo/Utilities/Testing/Import-DumplingsTestPlugins.ps1" -Plugin Installer.Toolkit
-      Import-Module "$Repo/Core/Libraries/ModuleHooks.psm1"
-      $Plan = Get-DumplingsModuleHookPlan -ModuleDirectory @("$Repo/Modules/Dumplings.Plugins/Plugins/Installer.Toolkit")
       foreach ($Id in $Selection.Split(',')) {
         try {
           $null = Import-InstallerFamilyPlugin -Path "$Repo/Modules/Dumplings.Plugins/Plugins/$Id/Plugin.psd1"
@@ -40,9 +38,6 @@ Describe 'Native installer packaging and runtime boundaries' -Tag Offline -Skip:
           if ($_.Exception.Message -notlike '*Invalid installer plugin descriptor*') { throw }
         }
         if (Get-Module -All -Name $Id) { throw "Checkout loaded $Id as a standalone module." }
-        if ($Plan.Hooks.Values | ForEach-Object { $_ } | Where-Object { $_ -match "[\\/]$([regex]::Escape($Id))[\\/]" }) {
-          throw "Checkout discovered an ambient hook for $Id."
-        }
       }
       if ((Get-EnabledInstallerFamilyRegistry).Plugins.Count) { throw 'Checkout enabled a family without a preset.' }
       'checkout isolated'

@@ -3,9 +3,9 @@
 param ([Parameter(Mandatory)][Collections.IDictionary]$Context)
 
 $fixture = Get-Content -LiteralPath (Join-Path $Context.RootPath 'fixture.json') -Raw | ConvertFrom-Json
-$original = Join-Path $PSScriptRoot 'OriginalRunnerStarting.ps1'
-if (!$fixture.provider) { return & $original -Context $Context }
+if (!$fixture.provider) { return }
 
+if (-not ('UnityHubReplayHandler' -as [type])) {
 Add-Type -TypeDefinition @'
 using System;
 using System.Net;
@@ -31,7 +31,8 @@ public sealed class UnityHubReplayHandler : HttpMessageHandler {
   }
 }
 '@
+}
 
 $handler = [UnityHubReplayHandler]::new($fixture.source, $fixture.feed)
 $Context.Storage['UnityHubReplayHandler'] = $handler
-& $original -Context $Context -HttpClient ([Net.Http.HttpClient]::new($handler))
+$Context['HttpClient'] = [Net.Http.HttpClient]::new($handler)

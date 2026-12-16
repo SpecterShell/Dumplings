@@ -37,7 +37,7 @@ $Analysis.SuggestedManifestVariants
 $Analysis.SuggestedNextSteps
 ```
 
-Use `DetectedFamilies` for confirmed outer-family evidence. `RoutingHints` contains bounded text or incomplete structural clues used only to choose parsers. `RejectedCandidates` records hints whose parser rejected the surrounding layout. Neither collection proves an installer family, scope, silent switches, visible ARP type, or installed architecture. `FamilyCandidates` is retained as a compatibility projection of `DetectedFamilies` and excludes unvalidated hints.
+Use `DetectedFamilies` for confirmed outer-family evidence. `RoutingHints` contains bounded text or incomplete structural clues used only to choose parsers. `RejectedCandidates` records hints whose parser rejected the surrounding layout. Neither collection proves an installer family, scope, silent switches, visible ARP type, or installed architecture.
 
 `SuggestedManifestFields` contains only nonempty installer-level keys accepted by the WinGet 1.28 schema. `SuggestedManifestVariants` contains complete alternative partial shapes for scope, architecture, subtype, or command-route decisions. Each item has `Name`, `ManifestFields`, and supporting `Evidence`. Each variant stores scope-selecting arguments in `InstallerSwitches.Custom`. `SuggestedNextSteps` contains review guidance and never appears inside manifest fields. A generic family keeps `Family` as its human-readable identity and uses schema value `InstallerType: exe`.
 

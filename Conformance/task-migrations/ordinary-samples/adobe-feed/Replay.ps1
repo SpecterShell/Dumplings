@@ -42,8 +42,8 @@ if ('Direct' -in $Route) {
 if ('Provider' -in $Route) {
   . "$samples/../shared-dry-run/Replay.ps1"
   Import-Module powershell-yaml -ErrorAction Stop
-  $stage = & "$repo/Utilities/Testing/New-DumplingsPluginStage.ps1" -Destination "$run/provider-stage" -Plugin Task.Package, Host.StatusReport, Messaging.Core, Source.ElectronBuilder
-  $replay = @{ Repository = $repo; CasePath = $PSScriptRoot; Stage = $stage.FullName; Reference = "$samples/reference"; Plugins = @('Task.Package', 'Host.StatusReport', 'Messaging.Core', 'Source.ElectronBuilder') }
+  $stage = & "$repo/Utilities/Testing/New-DumplingsPluginStage.ps1" -Destination "$run/provider-stage" -Plugin Task.Package, Host.StatusReport, Messaging.Core, Source.Core, Source.ElectronBuilder, Content.ElectronBuilderFeed
+  $replay = @{ Repository = $repo; CasePath = $PSScriptRoot; Stage = $stage.FullName; Reference = "$samples/reference"; Plugins = @('Task.Package', 'Host.StatusReport', 'Messaging.Core', 'Source.Core', 'Source.ElectronBuilder', 'Content.ElectronBuilderFeed') }
   $hookOwner = Join-Path $replay.Stage 'Plugins/Content.ElectronBuilderFeed'
   Add-DryRunReplayHooks $replay $hookOwner
   $sourceOwner = Join-Path $replay.Stage 'Plugins/Source.ElectronBuilder'

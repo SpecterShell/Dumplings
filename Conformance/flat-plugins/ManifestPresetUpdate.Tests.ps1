@@ -22,7 +22,7 @@ Describe 'Manifest update with injected staged services' -Tag Offline -Skip:(-no
 - id: preview
   name: Preview
   bind:
-    winget.manifest-repository: disk
+    winget.repository.read: disk
     WinGet.Manifest: schema
     WinGet.Update: engine
 '@ | Set-Content -LiteralPath $preset
@@ -35,23 +35,26 @@ Describe 'Manifest update with injected staged services' -Tag Offline -Skip:(-no
       $null = & "$stage/Import-Plugins.ps1" -Plugin WinGet.Repository.Local, WinGet.Update -Runtime
       if (Get-Module PackageModule, WinGetSubmission) { throw 'Unexpected checkout or submission module.' }
       $preview = @{
-        Id = 'Preview'; Requires = @{ 'winget.manifest-repository' = $null; 'WinGet.Manifest' = $null; 'WinGet.Update' = $null }
+        Id = 'Preview'; Requires = @{ 'winget.repository.read' = $null; 'WinGet.Manifest' = $null; 'WinGet.Update' = $null }
         Apply = {
           param($context)
           $context.On('preview', {
               param($request, $instance)
-              $repo = $instance.Services['winget.manifest-repository']
+              $repo = $instance.Services['winget.repository.read']
               $parse = $instance.Services['WinGet.Manifest']['ConvertFrom-WinGetManifestYaml']
               $update = $instance.Services['WinGet.Update']['Update-WinGetManifest']
-              $raw = $repo.ReadManifests($request.Id, $repo.GetVersions($request.Id)[-1])
-              $model = & $parse -Content $raw
+              $listing = $repo.GetVersions($request.Id)
+              if ($listing.Status -cne 'Found') { throw "Unexpected version listing status: $($listing.Status)" }
+              $read = $repo.ReadManifests($request.Id, $listing.Versions[-1], $listing.Snapshot)
+              if ($read.Status -cne 'Found') { throw "Unexpected manifest read status: $($read.Status)" }
+              $model = & $parse -Content $read.Documents
               & $update -Manifest $model -PackageVersion $request.Version -InstallerEntries $request.InstallerEntries -SkipInstallerAnalysis -Logger { }
             })
         }
       }
       $catalog = @(
         $preview
-        New-WinGetLocalManifestRepositoryDefinition -RootPath $fixtures
+        New-WinGetLocalRepositoryDefinition -Path $fixtures -ManifestPath ''
         New-DumplingsPluginServiceDefinition "$stage" 'WinGet.Manifest'
         New-DumplingsPluginServiceDefinition "$stage" 'WinGet.Update'
       )

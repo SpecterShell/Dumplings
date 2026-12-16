@@ -106,7 +106,7 @@ Describe 'Qoder CLI Ice dry manifest replay (<Package>)' -Tag Offline -Skip:(-no
       $calls.Add('notes')
       @{ Content = "<html lang='$htmlLanguage'><body>$($cards -join '')</body></html>" }
     }
-    Mock Submit-DumplingsIceMetadata -ModuleName TaskIce {
+    Mock Submit-DumplingsIceMetadata -ModuleName WinGetSubmission {
       if (!$Global:DumplingsPreference.Dry) { throw 'Pending delivery is not dry.' }
       $calls.Add('delivery')
       'DryRun'
@@ -130,7 +130,7 @@ Describe 'Qoder CLI Ice dry manifest replay (<Package>)' -Tag Offline -Skip:(-no
     } finally { $task.ArtifactOwner.Dispose() }
 
     $calls.ToArray() | Should -Be @(if ($Pending) { 'notes'; 'delivery' }; 'manifest'; 'notes')
-    Should -Invoke Submit-DumplingsIceMetadata -ModuleName TaskIce -Times ([int][bool]$Pending) -Exactly -ParameterFilter {
+    Should -Invoke Submit-DumplingsIceMetadata -ModuleName WinGetSubmission -Times ([int][bool]$Pending) -Exactly -ParameterFilter {
       $Item.Target.PackageLocale -ceq $Locale -and $Item.Target.SourceVersion -ceq '1.1.10' -and $Values.Count -eq 1 -and $Values.ReleaseNotes -ceq $oldNotes
     }
     Should -Invoke Invoke-WinGetInstallerDownload -ModuleName WinGetManifestUpdate -Times 2 -Exactly

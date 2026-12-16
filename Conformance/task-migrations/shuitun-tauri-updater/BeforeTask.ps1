@@ -2,12 +2,11 @@
 
 param ([Parameter(Mandatory)][Collections.IDictionary]$Context)
 
-$checkout = $Context.Preference['ReplayMode'] -eq 'checkout'
-if ($checkout -ne [bool](Get-Module -All -Name PackageModule)) { throw 'Unexpected PackageModule bootstrap state.' }
+if (Get-Module -All -Name PackageModule) { throw 'Unexpected PackageModule bootstrap state.' }
 $binding = $Context.SourceBinding
 if ($Global:DryRunFixture.provider) {
-  $owner = if ($checkout) { 'Dumplings.Plugins/Plugins/Source.TauriUpdater' } else { 'Source.TauriUpdater' }
-  if (!$binding -or $binding.ScriptPath -ne (Join-Path $Context.ModulePath "$owner/Read.ps1") -or
+  $expectedReader = [IO.Path]::GetFullPath((Join-Path $Context.Preference['ReplayModuleRoot'] 'Source.TauriUpdater' 'Libraries' 'Read-TauriUpdater.ps1'))
+  if (!$binding -or [IO.Path]::GetFullPath($binding.ScriptPath) -ne $expectedReader -or
     $binding.Options['Uri'] -cne $Global:DryRunFixture.source -or $binding.Services['http'] -isnot [Net.Http.HttpClient]) {
     throw 'Core did not bind Shuitun to the expected Tauri updater reader.'
   }

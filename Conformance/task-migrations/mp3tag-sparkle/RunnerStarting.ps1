@@ -3,8 +3,9 @@
 param ([Parameter(Mandatory)][Collections.IDictionary]$Context)
 
 $fixture = Get-Content -LiteralPath (Join-Path $Context.RootPath 'fixture.json') -Raw | ConvertFrom-Json
-if (!$fixture.provider) { return & (Join-Path $PSScriptRoot 'OriginalRunnerStarting.ps1') -Context $Context }
+if (!$fixture.provider) { return }
 
+if (-not ('Mp3tagReplayHandler' -as [type])) {
 Add-Type -TypeDefinition @'
 using System;
 using System.Net;
@@ -31,6 +32,7 @@ public sealed class Mp3tagReplayHandler : HttpMessageHandler {
   }
 }
 '@
+}
 $handler = [Mp3tagReplayHandler]::new($fixture.feed)
 $Context.Storage['Mp3tagReplayHandler'] = $handler
-& (Join-Path $PSScriptRoot 'OriginalRunnerStarting.ps1') -Context $Context -HttpClient ([Net.Http.HttpClient]::new($handler))
+$Context['HttpClient'] = [Net.Http.HttpClient]::new($handler)

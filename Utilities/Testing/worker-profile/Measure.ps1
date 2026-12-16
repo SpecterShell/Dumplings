@@ -122,12 +122,25 @@ $descriptor = Join-Path $owner 'Plugin.psd1'
   PowerShellVersion = '7.6'
   Dependencies = @('WinGet.Update')
   Modules = @()
-  Hooks = @('WorkerStarting', 'BeforeTask', 'TaskCompleted')
+  Runtime = 'Runtime.ps1'
 }
 '@ + [Environment]::NewLine)
-foreach ($name in (Import-PowerShellDataFile -LiteralPath $descriptor).Hooks) {
+foreach ($name in 'WorkerStarting', 'BeforeTask', 'TaskCompleted') {
   Copy-Item -LiteralPath (Join-Path $PSScriptRoot "$name.ps1") -Destination $hooks
 }
+[IO.File]::WriteAllText((Join-Path $owner 'Runtime.ps1'), @'
+#Requires -Version 7.6
+$HookDir = Join-Path $PSScriptRoot 'Hooks'
+@{
+  Apply = {
+    param($Context)
+    $Dir = $HookDir
+    $Context.On('worker:starting', { param($EventContext) & (Join-Path $Dir 'WorkerStarting.ps1') -Context $EventContext }.GetNewClosure())
+    $Context.On('task:before', { param($EventContext) & (Join-Path $Dir 'BeforeTask.ps1') -Context $EventContext }.GetNewClosure())
+    $Context.On('task:completed', { param($EventContext) & (Join-Path $Dir 'TaskCompleted.ps1') -Context $EventContext }.GetNewClosure())
+  }.GetNewClosure()
+}
+'@ + [Environment]::NewLine)
 Copy-Item -LiteralPath (Join-Path $repo 'LICENSE'), (Join-Path $PSScriptRoot 'README.md') -Destination $owner
 $stores = [ordered]@{ stage = $stage; probe = $probeRoot }
 $rows += @{ name = 'Probe.WorkerProfile' }

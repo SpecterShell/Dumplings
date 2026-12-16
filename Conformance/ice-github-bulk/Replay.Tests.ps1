@@ -167,11 +167,16 @@ Export-ModuleMember -Function Invoke-GitHubApi
         [IO.File]::WriteAllText($DestinationPath, $Uri.AbsoluteUri)
         @{ DestinationPath = $DestinationPath; FinalUri = $Uri.AbsoluteUri; HttpStatusCode = 200; ResponseHeaders = '' }
       }
-      Mock Submit-DumplingsIceMetadata -ModuleName TaskIce {
-        $outcome = WinGetSubmission\Submit-DumplingsIceMetadata -Context $Context -Item $Item -Values $Values
-        $probe.Results.Add(@{ Target = $Item.Target; Value = $Values.ReleaseNotes; Outcome = $outcome })
+      $savedLegacyProvider = Get-DumplingsTaskDeliveryProvider -Kind 'Legacy'
+      $wrappedLegacyProvider = @{}
+      if ($savedLegacyProvider) { foreach ($k in $savedLegacyProvider.Keys) { $wrappedLegacyProvider[$k] = $savedLegacyProvider[$k] } }
+      $wrappedLegacyProvider['SubmitIceMetadata'] = {
+        param ($Ctx, $Itm, $Vals)
+        $outcome = WinGetSubmission\Submit-DumplingsIceMetadata -Context $Ctx -Item $Itm -Values $Vals
+        $probe.Results.Add(@{ Target = $Itm.Target; Value = $Vals.ReleaseNotes; Outcome = $outcome })
         return $outcome
-      }
+      }.GetNewClosure()
+      Register-DumplingsTaskDeliveryProvider -Kind 'Legacy' -Handlers $wrappedLegacyProvider
 
       $tasks = @((Get-ReplayTask Before), (Get-ReplayTask After))
       foreach ($task in $tasks) {
@@ -248,6 +253,7 @@ Export-ModuleMember -Function Invoke-GitHubApi
         Get-ChildItem -LiteralPath "$work/Missing" -Filter 'Data.yaml' | Should -BeNullOrEmpty
       }
     } finally {
+      if ($savedLegacyProvider) { Register-DumplingsTaskDeliveryProvider -Kind 'Legacy' -Handlers $savedLegacyProvider }
       foreach ($task in $contexts) { $task.ArtifactOwner.Dispose() }
       foreach ($name in $names) {
         if ($saved.ContainsKey($name)) { Set-Variable -Name $name -Scope Global -Value $saved[$name] }

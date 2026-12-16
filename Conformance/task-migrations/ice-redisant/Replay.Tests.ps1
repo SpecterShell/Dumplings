@@ -198,7 +198,7 @@ Describe 'Redisant bilingual Ice offline manifests' -Tag Offline -Skip:(-not $Is
     $before = @(Get-CursorReplayFiles $dir)
     $responses[$chineseUri].Content = New-RedisantHistory $version $Fixture.ProductPath $true $chinese Exact
     $Global:DumplingsPreference.Dry = $Global:DumplingsPreference.EnableSubmit = $true
-    Mock Submit-DumplingsIceMetadata -ModuleName TaskIce {
+    Mock Submit-DumplingsIceMetadata -ModuleName WinGetSubmission {
       if (!$Global:DumplingsPreference.Dry) { throw 'Unexpected live Ice delivery' }
       'DryRun'
     }
@@ -212,7 +212,7 @@ Describe 'Redisant bilingual Ice offline manifests' -Tag Offline -Skip:(-not $Is
       & $retry.ScriptPath -Context $retry
       $retry.PendingTaskUpdate.Outcome | Should -BeExactly 'Unchanged'
     } finally { $retry.ArtifactOwner.Dispose() }
-    Should -Invoke Submit-DumplingsIceMetadata -ModuleName TaskIce -Times 1 -Exactly -ParameterFilter {
+    Should -Invoke Submit-DumplingsIceMetadata -ModuleName WinGetSubmission -Times 1 -Exactly -ParameterFilter {
       $Item.Target.PackageIdentifier -ceq $Package -and $Item.Target.PackageVersion -ceq $version -and
       $Item.Target.SourceVersion -ceq $version -and $Item.Target.PackageLocale -ceq 'zh-CN' -and
       $Values.Count -eq 1 -and $Values.ReleaseNotes -ceq $expectedChinese

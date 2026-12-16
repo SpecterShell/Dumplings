@@ -150,4 +150,123 @@ Locale: []
       }
     }
   }
+
+  It 'runs real Task.Package Cordis lifecycle hooks in Process isolation with package-only selection, Ice retry, signature observation, and Skip handling' {
+    if ($missing.Count) {
+      Set-ItResult -Skipped -Because "Offline runner prerequisites are missing: $($missing -join ', ')."
+      return
+    }
+    $root = Join-Path $TestDrive 'process-package-only'
+    Initialize-RunnerFixture -Root $root -Mode 'staged'
+    # Enable StateFormat: 2 + Ice + cached installer file on a dedicated package task so BOTH task:before (Ice) and task:after (signature observation) are directly observable.
+    $iceDir = (New-Item -ItemType Directory -Path "$root/Tasks/Offline.Ice" -Force).FullName
+    $iceMarker = Join-Path $iceDir 'ice-before-hook-ran.txt'
+    $dummyExe = Join-Path $iceDir 'after-hook.exe'
+    [IO.File]::WriteAllText($dummyExe, 'synthetic-unsigned-exe')
+    Set-Content -LiteralPath "$iceDir/Config.yaml" -Value @"
+Type: PackageTask
+WinGetIdentifier: Offline.Ice
+StateFormat: 2
+Skip: false
+Ice:
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 2
+"@
+    Set-Content -LiteralPath "$iceDir/Data.yaml" -Value @"
+PendingMetadata:
+- SnapshotId: 1
+  Target:
+    PackageIdentifier: Offline.Ice
+    PackageVersion: 1.0.0
+    SourceVersion: 1.0.0
+    PackageLocale: en-US
+  Lookup: {}
+  PendingFields:
+  - ReleaseNotes
+  RemainingRuns: 2
+  Values: {}
+  LastRunId: previous
+"@
+    Set-Content -LiteralPath "$iceDir/Ice.ps1" -Value @"
+param(`$Target, `$Lookup, `$Fields, `$Response)
+Set-Content -LiteralPath '$($iceMarker.Replace("'", "''"))' -Value "ran:`$(`$Target.PackageVersion)"
+@{ ReleaseNotes = 'Recovered in task:before' }
+"@
+    Set-Content -LiteralPath "$iceDir/Script.ps1" -Value @"
+param(`$Context)
+`$Context.CurrentState.Version = '1.0.0'
+`$Context.CurrentState.Installer = @([ordered]@{ Architecture = 'x64'; InstallerUrl = 'https://example.invalid/after-hook.exe' })
+`$Context.InstallerFiles['https://example.invalid/after-hook.exe'] = '$($dummyExe.Replace("'", "''"))'
+"@
+
+    $skippedDir = (New-Item -ItemType Directory -Path "$root/Tasks/Offline.Skipped" -Force).FullName
+    $skippedIceMarker = Join-Path $skippedDir 'ice-skipped-marker.txt'
+    Set-Content -LiteralPath "$skippedDir/Config.yaml" -Value @"
+Type: PackageTask
+WinGetIdentifier: Offline.Skipped
+StateFormat: 2
+Skip: true
+Ice:
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 2
+"@
+    Set-Content -LiteralPath "$skippedDir/Data.yaml" -Value @"
+PendingMetadata:
+- SnapshotId: 1
+  Target:
+    PackageIdentifier: Offline.Skipped
+    PackageVersion: 1.0.0
+    SourceVersion: 1.0.0
+    PackageLocale: en-US
+  Lookup: {}
+  PendingFields:
+  - ReleaseNotes
+  RemainingRuns: 2
+  Values: {}
+  LastRunId: previous
+"@
+    Set-Content -LiteralPath "$skippedDir/Ice.ps1" -Value @"
+param(`$Target, `$Lookup, `$Fields, `$Response)
+Set-Content -LiteralPath '$($skippedIceMarker.Replace("'", "''"))' -Value 'should-not-run'
+@{ ReleaseNotes = 'Should never be fetched for skipped task' }
+"@
+    Set-Content -LiteralPath "$skippedDir/Script.ps1" -Value "param(`$Context)`nthrow 'Skipped Task.Package task must not execute its script.'"
+    $preset = & "$repo/Utilities/Testing/New-DumplingsTestPreset.ps1" -Path "$root/Runner.yaml" -Store @{ plugins = $stage } -Plugin Task.Package, Host.StatusReport
+    $runnerLog = Join-Path $root 'runner.log'
+    $outJson = Join-Path $root 'proc-result.json'
+    Push-Location -LiteralPath $root
+    try {
+      & (Join-Path $PSHOME 'pwsh.exe') -NoProfile -NonInteractive -Command {
+        param($Runner, $Preset, $OutPath)
+        $ErrorActionPreference = 'Stop'
+        $res = @(& $Runner -PresetPath $Preset -Name 'Offline.Package', 'Offline.Ice', 'Offline.Skipped' -ThrottleLimit 2 -WorkerIsolation Process -PassThru)
+        $res | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $OutPath
+      } -args $runner, $preset, $outJson *> $runnerLog
+      $exitCode = $LASTEXITCODE
+    } finally { Pop-Location }
+    $exitCode | Should -Be 0 -Because (Get-Content -LiteralPath $runnerLog -Raw)
+    $report = Get-Content -LiteralPath "$root/Outputs/Status/status.json" -Raw | ConvertFrom-Json
+    $report.stopReason | Should -BeExactly 'Completed'
+    $report.summary.total | Should -Be 3
+    $report.summary.succeeded | Should -Be 2
+    $report.summary.skipped | Should -Be 1
+    $results = @(Get-Content -LiteralPath $outJson -Raw | ConvertFrom-Json)
+    $pkg = $results | Where-Object Name -CEQ 'Offline.Package'
+    $pkg.InvocationSucceeded | Should -BeTrue
+    $pkg.CurrentState.Version | Should -BeExactly '2.0.0'
+    $pkg.Status | Should -Be @('Updated', 'Changed')
+    # Direct proof that Task.Package/Runtime.ps1 task:before ran Invoke-DumplingsTaskIce
+    Test-Path -LiteralPath $iceMarker -PathType Leaf | Should -BeTrue
+    (Get-Content -LiteralPath $iceMarker -Raw).Trim() | Should -BeExactly 'ran:1.0.0'
+    # Direct proof that Task.Package/Runtime.ps1 task:after ran Register-PackageTaskCachedInstallerSignature
+    $ice = $results | Where-Object Name -CEQ 'Offline.Ice'
+    $ice.InvocationSucceeded | Should -BeTrue
+    ($ice.Logs -join "`n") | Should -Match 'Installer signature'
+    $skipped = $results | Where-Object Name -CEQ 'Offline.Skipped'
+    $skipped.InvocationSkipped | Should -BeTrue
+    # Direct proof that Task.Package/Runtime.ps1 task:before honored Skip: true and did not run Ice.ps1
+    Test-Path -LiteralPath $skippedIceMarker -PathType Leaf | Should -BeFalse
+  }
 }

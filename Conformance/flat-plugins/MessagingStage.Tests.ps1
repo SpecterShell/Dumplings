@@ -4,7 +4,7 @@ Describe 'Messaging owners in a standalone store' -Tag Unit {
   BeforeAll {
     $Root = (Resolve-Path "$PSScriptRoot/../..").Path
     $Build = Join-Path $Root 'Utilities/Testing/New-DumplingsPluginStage.ps1'
-    $HookModule = Join-Path $Root 'Core/Libraries/ModuleHooks.psm1'
+    $RuntimeModule = Join-Path $Root 'Core/Libraries/PluginRuntime.psm1'
   }
 
   It 'keeps the same queue runtime when transport commands are imported repeatedly' {
@@ -46,12 +46,12 @@ Describe 'Messaging owners in a standalone store' -Tag Unit {
     $Destination = Join-Path $TestDrive $Selection
     $Stage = & $Build -Destination $Destination -Plugin $Plugins
     $Output = pwsh -NoProfile -NonInteractive -Command {
-      param ($StageRoot, $Selection, $Hooks)
+      param ($StageRoot, $Selection, $RuntimeMod)
       $ErrorActionPreference = 'Stop'
       Set-Location ([IO.Path]::GetTempPath())
       $env:HTTPS_PROXY = 'http://127.0.0.1:1'
       $env:NO_PROXY = '127.0.0.1'
-      Import-Module $Hooks
+      Import-Module $RuntimeMod -ErrorAction Stop
       $Global:DumplingsStorage = [hashtable]::Synchronized(@{})
       $Context = @{
         Storage = $Global:DumplingsStorage; TaskName = 'Offline.Test'; InvocationError = $null
@@ -60,16 +60,18 @@ Describe 'Messaging owners in a standalone store' -Tag Unit {
       }
       Import-Module "$StageRoot/PluginLayout.psm1"
       $Layout = Read-DumplingsPluginStore -Path $StageRoot
-      $Plan = Get-DumplingsModuleHookPlan -ModuleDirectory @($Layout.Order | ForEach-Object { $Layout.Plugins[$_].Directory })
-      foreach ($Phase in 'RunnerStarting', 'TaskCompleted', 'BeforeForcedWorkerStop', 'RunnerStopping') {
-        if ($Plan.Hooks[$Phase].Count -ne 1) { throw "Wrong messaging hook count for $Phase." }
-      }
+      & "$StageRoot/Import-Plugins.ps1"
+      $CoreDir = $Layout.Plugins['Messaging.Core'].Directory
+      $MsgDef = & (Join-Path $CoreDir 'Runtime.ps1')
+      $MsgDef.Id = 'Messaging.Core'
+      $MsgDef.Config = Import-PowerShellDataFile -LiteralPath (Join-Path $CoreDir 'Defaults.psd1')
+      $PluginRuntime = Start-DumplingsPluginRuntime -Plugin $MsgDef -Confirm:$false
       try {
-        Invoke-DumplingsModuleHook -Name RunnerStarting -Plan $Plan -Context $Context
+        Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'runner:starting' -Context $Context
         $Runtime = $Context.Storage['__DumplingsMessageQueueRuntime']
         1..2 | ForEach-Object {
           & "$StageRoot/Import-Plugins.ps1"
-          Invoke-DumplingsModuleHook -Name RunnerStarting -Plan $Plan -Context $Context
+          Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'runner:starting' -Context $Context
         }
         if (-not [object]::ReferenceEquals($Runtime, $Context.Storage['__DumplingsMessageQueueRuntime'])) {
           throw 'Repeated startup registered a second queue runtime.'
@@ -132,16 +134,17 @@ Describe 'Messaging owners in a standalone store' -Tag Unit {
           }
         }
         if ($Runtime.Workers.Count -ne ([int]$Telegram + [int]$Matrix)) { throw 'Wrong active target worker count.' }
-        Invoke-DumplingsModuleHook -Name TaskCompleted -Plan $Plan -Context $Context
-        Invoke-DumplingsModuleHook -Name BeforeForcedWorkerStop -Plan $Plan -Context $Context
+        Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'task:completed' -Context $Context -Reverse
+        Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'worker:before-forced-stop' -Context $Context -Reverse
         if ($Runtime.Broker.IsAccepting -or $Runtime.Stopped) { throw 'Forced-stop hook did more or less than stopping acceptance.' }
         if (Get-Module -Name PackageModule, InstallerParsers, Playwright, WebDriver -All) { throw 'An unrelated capability was imported.' }
       } finally {
-        1..2 | ForEach-Object { Invoke-DumplingsModuleHook -Name RunnerStopping -Plan $Plan -Context $Context }
+        1..2 | ForEach-Object { Invoke-DumplingsPluginHook -Runtime $PluginRuntime -Name 'runner:stopping' -Context $Context -Reverse }
+        $PluginRuntime.Dispose()
       }
       if ($Context.Storage.Contains('__DumplingsMessageQueueRuntime') -or $Runtime.Workers.Count) { throw 'Runner shutdown did not drain and remove the runtime.' }
       'Standalone messaging verified'
-    } -args $Stage.FullName, $Selection, $HookModule
+    } -args $Stage.FullName, $Selection, $RuntimeModule
     $LASTEXITCODE | Should -Be 0
     $Output | Should -Contain 'Standalone messaging verified'
   }

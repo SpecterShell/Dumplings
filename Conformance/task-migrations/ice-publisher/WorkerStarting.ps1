@@ -45,14 +45,17 @@ $github = {
 foreach ($command in 'Get-WinGetGitHubApiTokenUser', 'Submit-DumplingsIceMetadata') {
   Set-PublisherReplayBoundary $command Invoke-GitHubApi $github
 }
-Set-PublisherReplayBoundary Invoke-DumplingsTaskIce Submit-DumplingsIceMetadata {
-  [CmdletBinding()]
+$legacyHandlers = @{}
+$existingLegacy = Get-DumplingsTaskDeliveryProvider -Kind 'Legacy'
+if ($existingLegacy) { foreach ($k in $existingLegacy.Keys) { $legacyHandlers[$k] = $existingLegacy[$k] } }
+$legacyHandlers['SubmitIceMetadata'] = {
   param ($Context, $Item, [Collections.IDictionary]$Values)
   $delivery = [ordered]@{ Target = $Item.Target; Values = $Values; Outcome = $null }
   $global:PublisherIceReplay.Deliveries.Add($delivery)
-  $delivery.Outcome = & $global:PublisherIceReplay.Submit @PSBoundParameters
+  $delivery.Outcome = & $global:PublisherIceReplay.Submit -Context $Context -Item $Item -Values $Values
   $delivery.Outcome
 }
+Register-DumplingsTaskDeliveryProvider -Kind 'Legacy' -Handlers $legacyHandlers
 Set-PublisherReplayBoundary Send-DumplingsTaskMessage Send-QueuedTelegramMessage {
   [CmdletBinding()]
   param ($Message, [switch]$AsMarkdown, $QueueKey, $SessionKey)

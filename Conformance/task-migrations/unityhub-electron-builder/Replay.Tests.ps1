@@ -13,11 +13,8 @@ Describe 'Unity Hub electron-builder migration under Core' -Tag Offline -Skip:(-
       $hooks = Join-Path $Owner 'Hooks'
       Move-Item -LiteralPath "$hooks/AfterTask.ps1" -Destination "$hooks/CaptureAfterTask.ps1"
       Copy-Item -LiteralPath "$PSScriptRoot/BeforeTask.ps1", "$PSScriptRoot/AfterTask.ps1" -Destination $hooks
-      $modules = Split-Path -Parent $Owner
-      $provider = if ((Split-Path -Leaf $Owner) -eq 'Z.Replay') { 'Dumplings.Plugins/Plugins/Source.ElectronBuilder' } else { 'Source.ElectronBuilder' }
-      $startup = Join-Path $modules "$provider/Hooks"
-      Move-Item -LiteralPath "$startup/RunnerStarting.ps1" -Destination "$startup/OriginalRunnerStarting.ps1"
-      Copy-Item -LiteralPath "$PSScriptRoot/RunnerStarting.ps1" -Destination $startup
+      Update-DryRunReplayDescriptor $Owner
+      Install-DryRunSourceStartupWrapper -Owner $Owner -ProviderId 'Source.ElectronBuilder' -InjectScript "$PSScriptRoot/RunnerStarting.ps1"
     }
 
     $root = if ($EvidencePath) {

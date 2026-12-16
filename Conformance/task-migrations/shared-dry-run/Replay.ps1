@@ -2,18 +2,84 @@
 # SPDX-License-Identifier: MIT
 
 function Update-DryRunReplayDescriptor ([string]$Owner) {
-  $validHooks = @('RunnerStarting', 'WorkerStarting', 'BeforeTask', 'AfterTask', 'TaskCompleted', 'WorkerStopping', 'BeforeForcedWorkerStop', 'RunnerStopping')
+  $hookPhaseMap = [ordered]@{
+    RunnerStarting         = 'runner:starting'
+    WorkerStarting         = 'worker:starting'
+    BeforeTask             = 'task:before'
+    AfterTask              = 'task:after'
+    TaskCompleted          = 'task:completed'
+    WorkerStopping         = 'worker:stopping'
+    BeforeForcedWorkerStop = 'worker:before-forced-stop'
+    RunnerStopping         = 'runner:stopping'
+  }
   $hooksDir = Join-Path $Owner 'Hooks'
   $hookNames = @(if (Test-Path -LiteralPath $hooksDir -PathType Container) {
       Get-ChildItem -LiteralPath $hooksDir -File -Filter '*.ps1' |
-        ForEach-Object BaseName | Where-Object { $_ -cin $validHooks } | Sort-Object -Unique
+        ForEach-Object BaseName | Where-Object { $hookPhaseMap.Contains($_) } | Sort-Object -Unique
     })
+  $runtimePath = Join-Path $Owner 'Runtime.ps1'
+  $baseRuntimePath = Join-Path $Owner 'DryRunBaseRuntime.ps1'
+  $marker = '# dumplings-dryrun-replay-wrapper'
+  if ((Test-Path -LiteralPath $runtimePath -PathType Leaf) -and -not (Test-Path -LiteralPath $baseRuntimePath -PathType Leaf)) {
+    $existingRuntime = [IO.File]::ReadAllText($runtimePath)
+    if ($existingRuntime -notlike "*$marker*") {
+      Move-Item -LiteralPath $runtimePath -Destination $baseRuntimePath
+    }
+  }
+  $hasBase = Test-Path -LiteralPath $baseRuntimePath -PathType Leaf
+  $registrations = @(foreach ($hookName in $hookNames) {
+      $eventName = $hookPhaseMap[$hookName]
+      "    `$Context.On('$eventName', { param(`$EventContext) & (Join-Path `$Dir '$hookName.ps1') -Context `$EventContext }.GetNewClosure())"
+    }) -join "`r`n"
+  $needsSourceCore = $hasBase -and ($hookNames -contains 'BeforeTask') -and
+    ((Split-Path -Leaf $Owner) -like 'Source.*') -and
+    (Test-Path -LiteralPath (Join-Path (Split-Path -Parent $Owner) 'Source.Core') -PathType Container)
+  $requiresBlock = if ($needsSourceCore) {
+    if ($hasBase) {
+      @"
+if (`$null -eq `$Base['Requires']) { `$Base['Requires'] = @{} }
+`$Base['Requires']['source.core'] = `$null
+"@
+    } else {
+      "  Requires = @{ 'source.core' = `$null }"
+    }
+  } else { '' }
+  if ($hasBase) {
+    $runtimeText = @"
+#Requires -Version 7.6
+$marker
+`$Base = & (Join-Path `$PSScriptRoot 'DryRunBaseRuntime.ps1')
+`$BaseApply = `$Base.Apply
+`$HookDir = Join-Path `$PSScriptRoot 'Hooks'
+$requiresBlock
+`$Base.Apply = {
+  param(`$Context, `$Config)
+  if (`$null -ne `$BaseApply) { & `$BaseApply `$Context `$Config }
+  `$Dir = `$HookDir
+$registrations
+}.GetNewClosure()
+`$Base
+"@
+  } else {
+    $runtimeText = @"
+#Requires -Version 7.6
+$marker
+`$HookDir = Join-Path `$PSScriptRoot 'Hooks'
+@{
+$requiresBlock
+  Apply = {
+    param(`$Context, `$Config)
+    `$Dir = `$HookDir
+$registrations
+  }.GetNewClosure()
+}
+"@
+  }
+  [IO.File]::WriteAllText($runtimePath, ($runtimeText -replace "`r?`n", "`r`n") + "`r`n")
+
   $descriptorPath = Join-Path $Owner 'Plugin.psd1'
-  $hasRuntime = Test-Path -LiteralPath (Join-Path $Owner 'Runtime.ps1') -PathType Leaf
-  $hookLiteral = if ($hookNames.Count) { '@(' + (($hookNames | ForEach-Object { "'$_'" }) -join ', ') + ')' } else { '@()' }
   if (-not (Test-Path -LiteralPath $descriptorPath -PathType Leaf)) {
     $id = Split-Path -Leaf $Owner
-    $runtimeLine = if ($hasRuntime) { "`r`n  Runtime           = 'Runtime.ps1'" } else { '' }
     $content = @"
 @{
   Id                = '$id'
@@ -22,8 +88,8 @@ function Update-DryRunReplayDescriptor ([string]$Owner) {
   License           = 'MIT'
   PowerShellVersion = '7.6'
   Dependencies      = @()
-  Modules           = @()$runtimeLine
-  Hooks             = $hookLiteral
+  Modules           = @()
+  Runtime           = 'Runtime.ps1'
 }
 "@
     [IO.File]::WriteAllText($descriptorPath, ($content -replace "`r?`n", "`r`n") + "`r`n")
@@ -32,26 +98,21 @@ function Update-DryRunReplayDescriptor ([string]$Owner) {
     return
   }
   $text = [IO.File]::ReadAllText($descriptorPath)
-  if ($hasRuntime -and $text -notmatch '(?m)^\s*Runtime\s*=') {
+  $text = [regex]::Replace($text, '(?m)^\s*Hooks\s*=\s*@?\([^\)]*\)\r?\n?', '')
+  if ($text -notmatch '(?m)^\s*Runtime\s*=') {
     $text = [regex]::Replace($text, '\r?\n\}\s*$', "`r`n  Runtime           = 'Runtime.ps1'`r`n}`r`n")
-  }
-  if ($text -match '(?m)^\s*Hooks\s*=') {
-    $text = [regex]::Replace($text, '(?m)^(\s*Hooks\s*=\s*)@?\([^\)]*\)', "`$1$hookLiteral")
-  } else {
-    $text = [regex]::Replace($text, '\r?\n\}\s*$', "`r`n  Hooks             = $hookLiteral`r`n}`r`n")
   }
   [IO.File]::WriteAllText($descriptorPath, $text)
 }
 
 function Install-DryRunSourceStartupWrapper ([string]$Owner, [string]$ProviderId, [string]$InjectScript, [string[]]$ExtraFiles = @()) {
-  $isCheckout = (Split-Path -Leaf $Owner) -eq 'A.Replay'
-  $targetDir = if ($isCheckout) { $Owner } else { Join-Path (Split-Path -Parent $Owner) $ProviderId }
-  Copy-Item -LiteralPath $InjectScript -Destination (Join-Path $targetDir 'InjectRunnerStarting.ps1') -Force
-  foreach ($extra in $ExtraFiles) {
-    Copy-Item -LiteralPath $extra -Destination $targetDir -Force
-  }
-  $runtimePath = Join-Path $targetDir 'Runtime.ps1'
+  $isCheckout = (Split-Path -Leaf $Owner) -eq 'Z.Replay'
   if ($isCheckout) {
+    $bootstrapDir = [IO.Directory]::CreateDirectory((Join-Path (Split-Path -Parent $Owner) 'A.ReplayBootstrap')).FullName
+    Copy-Item -LiteralPath $InjectScript -Destination (Join-Path $bootstrapDir 'InjectRunnerStarting.ps1') -Force
+    foreach ($extra in $ExtraFiles) {
+      Copy-Item -LiteralPath $extra -Destination $bootstrapDir -Force
+    }
     $wrapper = @'
 #Requires -Version 7.6
 $HookDir = $PSScriptRoot
@@ -59,20 +120,43 @@ $HookDir = $PSScriptRoot
   Apply = {
     param($Context, $Config)
     $Dir = $HookDir
-    $Context.On('runner:starting', {
+    $Context.On('providers:register', {
       param($EventContext)
       & (Join-Path $Dir 'InjectRunnerStarting.ps1') -Context $EventContext
     }.GetNewClosure())
   }.GetNewClosure()
 }
 '@
-    [IO.File]::WriteAllText($runtimePath, ($wrapper -replace "`r?`n", "`r`n") + "`r`n")
-    Update-DryRunReplayDescriptor $Owner
-  } else {
-    $origPath = Join-Path $targetDir 'OriginalRuntime.ps1'
-    if (-not (Test-Path -LiteralPath $origPath -PathType Leaf)) {
-      Move-Item -LiteralPath $runtimePath -Destination $origPath
-    }
+    [IO.File]::WriteAllText((Join-Path $bootstrapDir 'Runtime.ps1'), ($wrapper -replace "`r?`n", "`r`n") + "`r`n")
+    $desc = @"
+@{
+  Id                = 'A.ReplayBootstrap'
+  Version           = '0.1.0'
+  Description       = 'Offline dry-run replay provider bootstrap.'
+  License           = 'MIT'
+  PowerShellVersion = '7.6'
+  Dependencies      = @()
+  Modules           = @()
+  Runtime           = 'Runtime.ps1'
+}
+"@
+    [IO.File]::WriteAllText((Join-Path $bootstrapDir 'Plugin.psd1'), ($desc -replace "`r?`n", "`r`n") + "`r`n")
+    [IO.File]::WriteAllText((Join-Path $bootstrapDir 'README.md'), "# A.ReplayBootstrap`r`n")
+    [IO.File]::WriteAllText((Join-Path $bootstrapDir 'LICENSE'), "MIT`r`n")
+    return
+  }
+
+  $targetDir = Join-Path (Split-Path -Parent $Owner) $ProviderId
+  Copy-Item -LiteralPath $InjectScript -Destination (Join-Path $targetDir 'InjectRunnerStarting.ps1') -Force
+  foreach ($extra in $ExtraFiles) {
+    Copy-Item -LiteralPath $extra -Destination $targetDir -Force
+  }
+  $runtimePath = Join-Path $targetDir 'Runtime.ps1'
+  $origPath = Join-Path $targetDir 'OriginalRuntime.ps1'
+  if ((Test-Path -LiteralPath $runtimePath -PathType Leaf) -and -not (Test-Path -LiteralPath $origPath -PathType Leaf)) {
+    Move-Item -LiteralPath $runtimePath -Destination $origPath
+  }
+  if (Test-Path -LiteralPath $origPath -PathType Leaf) {
     $wrapper = @'
 #Requires -Version 7.6
 $Orig = & (Join-Path $PSScriptRoot 'OriginalRuntime.ps1')
@@ -81,16 +165,31 @@ $HookDir = $PSScriptRoot
 $Orig.Apply = {
   param($Context, $Config)
   $Dir = $HookDir
-  $Context.On('runner:starting', {
+  $Context.On('providers:register', {
     param($EventContext)
     & (Join-Path $Dir 'InjectRunnerStarting.ps1') -Context $EventContext
   }.GetNewClosure())
-  & $OrigApply $Context $Config
+  if ($null -ne $OrigApply) { & $OrigApply $Context $Config }
 }.GetNewClosure()
 $Orig
 '@
-    [IO.File]::WriteAllText($runtimePath, ($wrapper -replace "`r?`n", "`r`n") + "`r`n")
+  } else {
+    $wrapper = @'
+#Requires -Version 7.6
+$HookDir = $PSScriptRoot
+@{
+  Apply = {
+    param($Context, $Config)
+    $Dir = $HookDir
+    $Context.On('providers:register', {
+      param($EventContext)
+      & (Join-Path $Dir 'InjectRunnerStarting.ps1') -Context $EventContext
+    }.GetNewClosure())
+  }.GetNewClosure()
+}
+'@
   }
+  [IO.File]::WriteAllText($runtimePath, ($wrapper -replace "`r?`n", "`r`n") + "`r`n")
 }
 
 function Add-DryRunReplayHooks ($Replay, [string]$Owner) {
@@ -107,10 +206,15 @@ function New-DryRunReplay ([string]$Root, [string]$CasePath, [string]$ReferenceP
   Import-Module powershell-yaml -ErrorAction Stop
   $repo = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../..'))
   $basePlugins = @('Task.Package', 'Host.StatusReport', 'Messaging.Core')
-  $built = (& "$repo/Utilities/Testing/New-DumplingsPluginStage.ps1" -Plugin ($basePlugins + $Plugin) -Destination "$Root/assembled").FullName
+  $selectedPlugins = @($basePlugins + $Plugin)
+  if ($HookOwner -and $selectedPlugins -cnotcontains $HookOwner) { $selectedPlugins += $HookOwner }
+  if (@($selectedPlugins | Where-Object { $_ -like 'Source.*' }).Count -gt 0 -and $selectedPlugins -cnotcontains 'Source.Core') {
+    $selectedPlugins += 'Source.Core'
+  }
+  $built = (& "$repo/Utilities/Testing/New-DumplingsPluginStage.ps1" -Plugin $selectedPlugins -Destination "$Root/assembled").FullName
   $replay = @{
     Root = $Root; Repository = $repo; CasePath = $CasePath
-    Stage = Join-Path $Root 'relocated stage'; Plugins = $basePlugins + $Plugin
+    Stage = Join-Path $Root 'relocated stage'; Plugins = $selectedPlugins
     Reference = Join-Path $Root 'reference'
   }
   [IO.Directory]::Move($built, $replay.Stage)
@@ -134,7 +238,7 @@ function Invoke-DryRunLayout ($Replay, [string]$Mode, [string]$Project, [hashtab
   $store = if ($Mode -eq 'checkout') { "$repo/Modules/Dumplings.Plugins" } else { $Replay.Stage }
   $moduleRoot = Join-Path $store 'Plugins'
   @{
-    ReplayMode = $Mode; Dry = $true; EnableWrite = $false; EnableMessage = $false; EnableSubmit = $true
+    ReplayMode = $Mode; Dry = $true; EnableWrite = $false; EnableMessage = $false; EnableSubmit = $true; NoSkip = $true
     ReplayModuleRoot = $moduleRoot
     SkipInstallerAnalysis = $true; WinGetOriginRepoOwner = 'offline'; LocalRepoPath = $Replay.Reference; Timeout = 90
   } | ConvertTo-Yaml -OutFile "$Project/Preference.yaml"
@@ -142,10 +246,14 @@ function Invoke-DryRunLayout ($Replay, [string]$Mode, [string]$Project, [hashtab
   $plugins = $Replay.Plugins
   if ($Mode -eq 'checkout') {
     $fixtureStore = Join-Path $Project 'Modules'
-    $owner = Join-Path $fixtureStore 'A.Replay'
+    $owner = Join-Path $fixtureStore 'Z.Replay'
     Add-DryRunReplayHooks $Replay $owner
     $stores.Add('fixture', $fixtureStore)
-    $plugins = @('A.Replay') + @($plugins)
+    $fixturePlugins = @('Z.Replay')
+    if (Test-Path -LiteralPath (Join-Path $fixtureStore 'A.ReplayBootstrap') -PathType Container) {
+      $fixturePlugins = @('A.ReplayBootstrap') + $fixturePlugins
+    }
+    $plugins = $fixturePlugins + @($plugins)
   } else {
     $trap = [IO.Directory]::CreateDirectory((Join-Path $Project 'Modules/Forbidden')).FullName
     Set-Content -LiteralPath "$trap/Index.ps1" -Value 'throw "The staged replay entered the checkout loader."'

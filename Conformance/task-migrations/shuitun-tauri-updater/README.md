@@ -1,6 +1,6 @@
 # Shuitun Tauri updater dry-run replay
 
-The replay runs the frozen direct-JSON task through the normal checkout loader, then runs the configured source through both that loader and a relocated flat stage. The stage selects `Task.Package`, `Source.TauriUpdater`, `Content.Html`, and `Content.Format`. Checkout must still bootstrap PackageModule, and the stage must not.
+The replay runs the frozen direct-JSON task through the checkout plugin store, then runs the configured source through both that store and a relocated flat stage. The stage selects `Task.Package`, `Source.TauriUpdater`, `Content.Html`, and `Content.Format`. Neither layout loads the removed PackageModule umbrella.
 
 Run on Windows with PowerShell 7.6 or later, Pester, PowerHTML 0.2.0 and powershell-yaml 0.4.12 available locally:
 

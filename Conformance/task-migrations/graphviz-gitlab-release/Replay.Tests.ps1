@@ -14,11 +14,8 @@ Describe 'Graphviz GitLab release migration under Core' -Tag Offline -Skip:(-not
       $hooks = Join-Path $Owner 'Hooks'
       Move-Item -LiteralPath "$hooks/AfterTask.ps1" -Destination "$hooks/CaptureAfterTask.ps1"
       Copy-Item -LiteralPath "$PSScriptRoot/BeforeTask.ps1", "$PSScriptRoot/AfterTask.ps1" -Destination $hooks
-      $modules = Split-Path -Parent $Owner
-      $provider = if ((Split-Path -Leaf $Owner) -eq 'Z.Replay') { 'Dumplings.Plugins/Plugins/Source.GitLabRelease' } else { 'Source.GitLabRelease' }
-      $startup = Join-Path $modules "$provider/Hooks"
-      Move-Item -LiteralPath "$startup/RunnerStarting.ps1" -Destination "$startup/OriginalRunnerStarting.ps1"
-      Copy-Item -LiteralPath "$PSScriptRoot/RunnerStarting.ps1", $handler -Destination $startup
+      Update-DryRunReplayDescriptor $Owner
+      Install-DryRunSourceStartupWrapper -Owner $Owner -ProviderId 'Source.GitLabRelease' -InjectScript "$PSScriptRoot/RunnerStarting.ps1" -ExtraFiles @($handler)
     }
 
     $root = if ($EvidencePath) {

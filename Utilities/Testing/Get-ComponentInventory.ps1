@@ -222,7 +222,6 @@ foreach ($Repo in $Map.repositories.Keys) {
       owner = $Owner
       state = if ($Relative -in $Untracked) { 'untracked' } elseif ($Relative -in $Dirty) { 'modified' } else { 'tracked' }
       role  = switch -Regex ($Relative) {
-        '^Plugins/[^/]+/Hooks/' { 'lifecycle-support'; break }
         '^Plugins/[^/]+/Plugin[.]psd1$' { 'plugin-descriptor'; break }
         '^Plugins/[^/]+/[^/]+[.]psd1$' { 'external-plugin'; break }
         '^Utilities/' { 'standalone-utility'; break }
@@ -427,29 +426,7 @@ $SelectedDescriptors = @(foreach ($Entry in $PluginPlan.Entries) {
   })
 Add-ObservedRoute 'Core/Libraries/Host.psm1' 'Get-DumplingsPluginLoadPlan' preset-selection $SelectedDescriptors 'registered stores and selected plugins'
 Add-ObservedRoute 'Core/Worker.ps1' 'Import-DumplingsPluginLoadPlan' preset-import $SelectedDescriptors 'worker-runspace import'
-$HookOwners = @($PluginPlan.Directories | ForEach-Object { [IO.Path]::GetRelativePath($Root, $_).Replace('\', '/') })
-$HookPhases = [ordered]@{
-  RunnerStarting         = 'coordinator'
-  WorkerStarting         = 'worker-runspace'
-  BeforeTask             = 'worker-runspace'
-  AfterTask              = 'worker-runspace'
-  TaskCompleted          = 'worker-runspace'
-  WorkerStopping         = 'worker-runspace'
-  BeforeForcedWorkerStop = 'coordinator'
-  RunnerStopping         = 'coordinator'
-}
-for ($OwnerIndex = 0; $OwnerIndex -lt $HookOwners.Count; $OwnerIndex++) {
-  $RelativeOwner = $HookOwners[$OwnerIndex]
-  foreach ($Phase in $PluginPlan.Entries[$OwnerIndex].Hooks) {
-    $Path = "$RelativeOwner/Hooks/$Phase.ps1"
-    $Context = $HookPhases[$Phase]
-    $Caller = if ($Context -eq 'worker-runspace') { 'Core/Worker.ps1' } else { 'Core/Libraries/TaskLoop.psm1' }
-    $Files[$Path].role = 'lifecycle'
-    $Files[$Path].hook = [ordered]@{ phase = $Phase; context = $Context; ownerOrder = $OwnerIndex + 1 }
-    Add-InventoryEdge $PresetPath hook-owner dynamic $Path $RelativeOwner
-    Add-ObservedRoute $Caller "-Name $Phase\b" hook-dispatch @($Path) $Phase
-  }
-}
+$SelectedOwners = @($PluginPlan.Directories | ForEach-Object { [IO.Path]::GetRelativePath($Root, $_).Replace('\', '/') })
 
 $TaskModelProviders = [ordered]@{}
 foreach ($Entry in $PluginPlan.Entries) {
@@ -517,7 +494,7 @@ foreach ($Entry in $PluginPlan.Entries) {
   $Targets = @(foreach ($Script in $Definition.Reader, $Definition.Validator) {
       if ($Script) { "$Owner/$Script" }
     })
-  $RegistrationFile = if ($Files.Contains("$Owner/Runtime.ps1")) { "$Owner/Runtime.ps1" } else { "$Owner/Hooks/RunnerStarting.ps1" }
+  $RegistrationFile = "$Owner/Runtime.ps1"
   Add-ObservedRoute $RegistrationFile 'Register-DumplingsSourceProvider' provider-registration $Targets $Definition.Provider
 }
 $ReleaseSource = "$Package/Plugins/Source.GitHubRelease"
@@ -596,7 +573,7 @@ $TaskConfigCount = 0
 $TaskGitArguments = @('--', ':(glob)Tasks/**/*.ps1', ':(glob)Tasks/**/Config.yaml')
 $TaskPaths = @(Get-GitPaths '.' (@('ls-files', '-z', '--cached', '--others', '--exclude-standard') + $TaskGitArguments) |
     Where-Object { [IO.File]::Exists((Join-Path $Root $_)) })
-$CriticalPaths = @('Preset.yaml', 'Core/Libraries/PluginLayout.psm1', 'Core/Libraries/PluginStore.psm1', 'Core/Libraries/Import-DumplingsPluginLoadPlan.ps1', 'Core/Index.ps1', 'Core/Worker.ps1', 'Core/Libraries/ModuleHooks.psm1', $LockPath)
+$CriticalPaths = @('Preset.yaml', 'Core/Libraries/PluginLayout.psm1', 'Core/Libraries/PluginStore.psm1', 'Core/Libraries/Import-DumplingsPluginLoadPlan.ps1', 'Core/Index.ps1', 'Core/Worker.ps1', $LockPath)
 
 foreach ($Path in (Get-OrderedNames ($ProductionPaths + $TestPaths.ToArray() + $CoreConsumers + $RootConsumers + $TaskPaths + $CriticalPaths))) {
   $IsTask = $Path.StartsWith('Tasks/')
@@ -739,7 +716,6 @@ $Summary = [ordered]@{
     untracked        = @($Files.Values | Where-Object state -eq untracked).Count
     modules          = @($Files.Keys -like '*.psm1').Count
     functions        = ($Files.Values.exports.function | Measure-Object).Count
-    hooks            = @($Files.Values | Where-Object { $_.hook }).Count
     managedSources   = @($Files.Values | Where-Object { $_.managedSource }).Count
     assemblies       = @($Files.Values | Where-Object { $_.assembly }).Count
     edges            = $Edges.Count
@@ -750,7 +726,7 @@ $Summary = [ordered]@{
     taskConfigs      = $TaskConfigCount
     taskConsumerRows = $TaskRows.Count
   }
-  pluginLoadPlan         = [ordered]@{ preset = $PresetPath; plugins = @($PluginPlan.Entries.Id); hookOwners = $HookOwners }
+  pluginLoadPlan         = [ordered]@{ preset = $PresetPath; plugins = @($PluginPlan.Entries.Id); owners = $SelectedOwners }
   packageLoadOrder       = @($Edges | Where-Object kind -eq ordered-load | ForEach-Object to)
   moduleLock             = ConvertTo-OrderedInventoryData $ModuleLock
   consumerTextSha256     = $ConsumerFiles

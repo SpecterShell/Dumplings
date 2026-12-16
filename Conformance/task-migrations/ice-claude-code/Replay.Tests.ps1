@@ -96,7 +96,7 @@ Describe 'Claude Code Latest offline Ice replay' -Tag Offline -Skip:(-not $IsWin
       if ($ChangelogUnavailable) { throw 'Frozen changelog request failure' }
       $changelog -join "`n"
     }
-    Mock Submit-DumplingsIceMetadata -ModuleName TaskIce {
+    Mock Submit-DumplingsIceMetadata -ModuleName WinGetSubmission {
       if (!$Global:DumplingsPreference.Dry) { throw 'Pending delivery is not dry.' }
       $calls.Add('delivery')
       'DryRun'
@@ -114,7 +114,7 @@ Describe 'Claude Code Latest offline Ice replay' -Tag Offline -Skip:(-not $IsWin
     } finally { $task.ArtifactOwner.Dispose() }
 
     $calls.ToArray() | Should -Be @(if ($Pending) { 'changelog'; 'delivery' }; 'latest'; 'manifest'; 'changelog')
-    Should -Invoke Submit-DumplingsIceMetadata -ModuleName TaskIce -Times ([int][bool]$Pending) -Exactly -ParameterFilter {
+    Should -Invoke Submit-DumplingsIceMetadata -ModuleName WinGetSubmission -Times ([int][bool]$Pending) -Exactly -ParameterFilter {
       $Item.Target.SourceVersion -ceq '2.1.5' -and $Values.Count -eq 1 -and $Values.ReleaseNotes -ceq '- Notes for 2.1.5.'
     }
     Should -Invoke Invoke-WinGetInstallerDownload -ModuleName WinGetManifestUpdate -Times 0 -Exactly

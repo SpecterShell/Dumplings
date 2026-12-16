@@ -22,12 +22,12 @@ Describe 'Actual task scripts in dry submission mode' {
     }
     $root = (Resolve-Path "$PSScriptRoot/../..").Path
     if ($UseTaskProvider) {
-      Import-Module "$root/Core/Libraries/Framework.psm1", "$root/Core/Libraries/TaskProviders.psm1" -ErrorAction Stop
+      Import-Module "$root/Core/Libraries/Framework.psm1", "$root/Core/Libraries/PluginRuntime.psm1", "$root/Core/Libraries/TaskProviders.psm1" -ErrorAction Stop
       Import-Module "$root/Modules/Dumplings.Plugins/Plugins/Source.Core/Libraries/Source/SourceProvider.psm1" -ErrorAction Stop
       Initialize-DumplingsTaskProviders
       $runScope = [Dumplings.Core.ResourceScope]::new('task migration replay')
     }
-    . "$root/Utilities/Testing/Import-DumplingsTestPlugins.ps1" -Plugin Task.Package, Source.GitHubRelease
+    $pluginLoad = . "$root/Utilities/Testing/Import-DumplingsTestPlugins.ps1" -Plugin Task.Package, Source.GitHubRelease -PassThru
     if (!$UseTaskProvider) {
       . "$root/Modules/Dumplings.Plugins/Tests/Support/LegacyTaskModels/Import.ps1"
     }
@@ -47,13 +47,13 @@ Describe 'Actual task scripts in dry submission mode' {
       if (-not $StagedEvidenceRoot) {
         $registry = [Dumplings.Core.ProviderRegistry]::new()
         $runScope.Own($registry)
-        $null = & "$root/Modules/Dumplings.Plugins/Plugins/Source.GitHubRelease/Hooks/RunnerStarting.ps1" -Context @{ Registry = $registry }
+        Invoke-DumplingsPluginHook -Runtime $pluginLoad.Runtime -Name 'providers:register' -Context @{ Registry = $registry; Scope = $runScope }
         $registry.Seal()
         $prismBinding = Resolve-DumplingsTaskSource -Registry $registry -TaskName 'qyzhg.Prism' -Source $prismConfig.Source
         $client = Import-Module -Name $prismBinding.Services['github-api'] -Scope Local -PassThru -ErrorAction Stop
         $boundCommand = $client.ExportedFunctions['Invoke-GitHubApi']
         $originalClient = $boundCommand.ScriptBlock
-        $expectedReader = Join-Path (Split-Path -Parent $prismBinding.ScriptPath) 'ReadRelease.ps1'
+        $expectedReader = [IO.Path]::GetFullPath($prismBinding.ScriptPath)
         $fixtureClient = {
           [CmdletBinding()]
           param ([uri]$Uri)

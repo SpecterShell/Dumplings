@@ -146,29 +146,14 @@ Describe 'Component inventory artifacts' {
     @($Edges | Where-Object kind -CEQ 'restored-assembly').to | Should -Contain $Runtime
   }
 
-  It 'records only preset-selected hook owners in runtime order' {
+  It 'records only preset-selected plugin owners in runtime order' {
     $P = 'Modules/Dumplings.Plugins'
     Import-Module powershell-yaml -RequiredVersion 0.4.12 -Scope Local -ErrorAction Stop
     Import-Module (Join-Path $Root 'Core/Libraries/PluginStore.psm1') -Scope Local -ErrorAction Stop
-    Import-Module (Join-Path $Root 'Core/Libraries/ModuleHooks.psm1') -Scope Local -ErrorAction Stop
     $Selection = Get-DumplingsPluginLoadPlan -Path (Join-Path $Root $Summary.pluginLoadPlan.preset)
     $DeclaredOwners = @($Selection.Directories | ForEach-Object { [IO.Path]::GetRelativePath($Root, $_).Replace('\', '/') })
-    $Summary.pluginLoadPlan.hookOwners | Should -Be $DeclaredOwners
+    $Summary.pluginLoadPlan.owners | Should -Be $DeclaredOwners
     $Summary.pluginLoadPlan.plugins | Should -Be @($Selection.Entries.Id)
-    $Plan = Get-DumplingsModuleHookPlan -ModuleDirectory $Selection.Directories
-    $RecordedHooks = @($Files | Where-Object { $_.hook })
-    $RecordedHooks.Count | Should -Be $Summary.counts.hooks
-    @($Edges | Where-Object kind -eq hook-dispatch).Count | Should -Be $RecordedHooks.Count
-    @($Edges | Where-Object kind -eq hook-owner).Count | Should -Be $RecordedHooks.Count
-    foreach ($Phase in $Plan.Hooks.Keys) {
-      $Expected = @($Plan.Hooks[$Phase] | ForEach-Object { [IO.Path]::GetRelativePath($Root, $_).Replace('\', '/') })
-      $Recorded = @($RecordedHooks | Where-Object { $_.hook.phase -ceq $Phase } | Sort-Object { $_.hook.ownerOrder } | ForEach-Object path)
-      ($Recorded -join ',') | Should -BeExactly ($Expected -join ',')
-    }
-    foreach ($Hook in $RecordedHooks) {
-      $Owner = $DeclaredOwners[$Hook.hook.ownerOrder - 1]
-      $Hook.path | Should -BeExactly "$Owner/Hooks/$($Hook.hook.phase).ps1"
-    }
     @($Edges | Where-Object kind -eq module-discovery) | Should -HaveCount 0
     @($Files.path | Where-Object { $_ -like "$P/PackageModule.ps*" -or $_ -eq "$P/Index.ps1" -or $_ -eq "$P/HookOwners.psd1" }) | Should -HaveCount 0
   }

@@ -102,11 +102,11 @@ Describe 'Cjwdev offline Ice manifests' -Tag Offline -Skip:(-not $IsWindows) {
       if ($Uri.AbsoluteUri -cne $Package.Feed -or $Package.Format -ceq 'txt') { throw "Unexpected XML feed: $Uri" }
       [xml]$content
     }
-    Mock Get-WinGetWinINetResponseHeader -ModuleName InstallerTracking {
+    Mock Invoke-HttpInstallerHeaderProbe -ModuleName InstallerTracking {
       if ($Uri.AbsoluteUri -cne $Package.Installer) { throw "Unexpected installer probe: $Uri" }
       @{ StatusCode = 200; RequestUri = $Uri.AbsoluteUri; Headers = @{ ETag = '"frozen"'; 'Last-Modified' = $modified; 'Content-Length' = [string]$payload.Length } }
     }
-    Mock Invoke-WinGetInstallerDownload -ModuleName InstallerTracking {
+    Mock Invoke-HttpInstallerDownload -ModuleName InstallerTracking {
       if ($Uri.AbsoluteUri -cne $Package.Installer) { throw "Unexpected installer download: $Uri" }
       [IO.File]::WriteAllText($DestinationPath, $payload)
       @{ DestinationPath = $DestinationPath; FinalUri = $Uri.AbsoluteUri; HttpStatusCode = 200; ResponseHeaders = "Last-Modified: $modified" }
@@ -128,7 +128,7 @@ Describe 'Cjwdev offline Ice manifests' -Tag Offline -Skip:(-not $IsWindows) {
     try { & $task.ScriptPath -Context $task }
     finally { $task.ArtifactOwner.Dispose() }
 
-    Should -Invoke Invoke-WinGetInstallerDownload -ModuleName InstallerTracking -Times 1 -Exactly
+    Should -Invoke Invoke-HttpInstallerDownload -ModuleName InstallerTracking -Times 1 -Exactly
     Should -Invoke Invoke-WinGetInstallerDownload -ModuleName WinGetManifestUpdate -Times 0 -Exactly
     Should -Invoke Invoke-WebRequest -ModuleName TaskIce -Times ([int]($Package.Format -ceq 'txt')) -Exactly
     Should -Invoke Invoke-RestMethod -ModuleName TaskIce -Times ([int]($Package.Format -cne 'txt')) -Exactly
@@ -163,18 +163,18 @@ Describe 'Cjwdev offline Ice manifests' -Tag Offline -Skip:(-not $IsWindows) {
         }) 
     } | ConvertTo-Yaml -OutFile $dataPath
     $dataHash = (Get-FileHash -LiteralPath $dataPath).Hash
-    Mock Submit-DumplingsIceMetadata -ModuleName TaskIce {
+    Mock Submit-DumplingsIceMetadata -ModuleName WinGetSubmission {
       if (!$Global:DumplingsPreference.Dry) { throw 'Pending delivery is not dry.' }
       'DryRun'
     }
     $retry = New-DumplingsPackageTaskContext -Properties @{ Name = $Id; Path = $dir }
     try { Invoke-DumplingsTaskIce -Context $retry -RunId 'dry-retry' }
     finally { $retry.ArtifactOwner.Dispose() }
-    Should -Invoke Submit-DumplingsIceMetadata -ModuleName TaskIce -Times 1 -Exactly -ParameterFilter {
+    Should -Invoke Submit-DumplingsIceMetadata -ModuleName WinGetSubmission -Times 1 -Exactly -ParameterFilter {
       $Item.Target.PackageIdentifier -ceq $Id -and $Item.Target.PackageVersion -ceq $version -and
       $Item.Target.PackageLocale -ceq 'en-US' -and $Values.Count -eq 1 -and $Values.ReleaseNotes -ceq $expectedNotes
     }
-    Should -Invoke Invoke-WinGetInstallerDownload -ModuleName InstallerTracking -Times 1 -Exactly
+    Should -Invoke Invoke-HttpInstallerDownload -ModuleName InstallerTracking -Times 1 -Exactly
     (Get-FileHash -LiteralPath $dataPath).Hash | Should -BeExactly $dataHash
   }
 }

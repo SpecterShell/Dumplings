@@ -43,7 +43,7 @@ Describe 'Offline Prism task replay' {
     $global:DumplingsCache = $work
     $global:DumplingsStorage = @{ __DumplingsWinGetSubmissionClaims = [Collections.Concurrent.ConcurrentDictionary[string, string]]::new() }
     $global:DumplingsPreference = @{
-      Dry = $true; EnableWrite = $true; EnableMessage = $true; EnableSubmit = $true
+      Dry = $true; EnableWrite = ($Phase -eq 'Compare'); EnableMessage = $true; EnableSubmit = $true
       Force = [bool]$Case.force; SkipInstallerAnalysis = $true
       LocalRepoPath = "$PSScriptRoot/../reference"; WinGetOriginRepoOwner = 'offline'
     }
@@ -120,12 +120,18 @@ Describe 'Offline Prism task replay' {
       $submit = 'Submit' -in $Case.expected.effects
       $manifests.Count | Should -Be $(if ($submit) { 4 } else { 0 })
       @($events -eq 'DryReturn').Count | Should -Be ([int]$submit)
-      @($events -eq 'Write').Count | Should -Be ([int]('Write' -in $Case.expected.effects))
+      @($events -eq 'Write').Count | Should -Be 0
+      $task.PendingTaskUpdate.ShouldWrite | Should -Be ('Write' -in $Case.expected.effects)
       $printed.Count | Should -Be ([int]('Print' -in $Case.expected.effects))
       ($messages.Count -gt 0) | Should -Be ('Message' -in $Case.expected.effects)
-      $logs.Count | Should -Be ([int]('Write' -in $Case.expected.effects))
+      $logs.Count | Should -Be 0
+      $state = Copy-Object $task.CurrentState
+      if ($Phase -ceq 'Before') {
+        # V1 mirrors signer history into release state; V2 keeps it separate.
+        $null = $state.Remove('InstallerSignatures')
+      }
       [ordered]@{
-        state = $task.CurrentState; status = $task.Status; logs = $task.Logs
+        state = $state; status = $task.Status; logs = $task.Logs
         events = $events; printed = $printed; messages = $messages; manifests = $manifests
         stateOnDisk              = if (Test-Path -LiteralPath "$work/State.yaml") { Get-Content -LiteralPath "$work/State.yaml" -Raw | ConvertFrom-Yaml -Ordered }
         logOnDisk                = if ($logs) { Get-Content -LiteralPath $logs[0].FullName -Raw | ConvertFrom-Yaml -Ordered }

@@ -119,14 +119,22 @@ Describe 'Eigent GitHub Ice offline dry replay' -Tag Offline -Skip:(-not $IsWind
       [IO.File]::WriteAllText($DestinationPath, $installerContent)
       @{ DestinationPath = $DestinationPath; FinalUri = $Uri.AbsoluteUri; HttpStatusCode = 200; ResponseHeaders = '' }
     }
-    Mock Submit-DumplingsIceMetadata -ModuleName TaskIce {
-      $outcome = WinGetSubmission\Submit-DumplingsIceMetadata -Context $Context -Item $Item -Values $Values
-      $deliveries.Add(@{ Target = $Item.Target; Values = $Values; Outcome = $outcome })
-      return $outcome
+    $savedLegacyProvider = Get-DumplingsTaskDeliveryProvider -Kind 'Legacy'
+    $wrappedLegacyProvider = @{}
+    if ($savedLegacyProvider) {
+      foreach ($k in $savedLegacyProvider.Keys) { $wrappedLegacyProvider[$k] = $savedLegacyProvider[$k] }
     }
+    $wrappedLegacyProvider['SubmitIceMetadata'] = {
+      param ($Ctx, $Itm, $Vals)
+      $outcome = WinGetSubmission\Submit-DumplingsIceMetadata -Context $Ctx -Item $Itm -Values $Vals
+      $deliveries.Add(@{ Target = $Itm.Target; Values = $Vals; Outcome = $outcome })
+      return $outcome
+    }.GetNewClosure()
+    Register-DumplingsTaskDeliveryProvider -Kind 'Legacy' -Handlers $wrappedLegacyProvider
   }
 
   AfterEach {
+    if ($savedLegacyProvider) { Register-DumplingsTaskDeliveryProvider -Kind 'Legacy' -Handlers $savedLegacyProvider }
     foreach ($context in $contexts) { $context.ArtifactOwner.Dispose() }
     & $submission { param($login) $Script:GitHubTokenUsername = $login } $savedLogin
     foreach ($name in 'DumplingsPreference', 'DumplingsStorage', 'DumplingsOutput', 'DumplingsCache') {
@@ -180,9 +188,15 @@ Describe 'Eigent GitHub Ice offline dry replay' -Tag Offline -Skip:(-not $IsWind
     $retry = Get-EigentReleaseFixture $RetryVersion $lateBody
     $latest = Get-EigentReleaseFixture '1.0.9' $newBody
     $next = New-EigentReplayContext
-    & "$root/Modules/Dumplings.Plugins/Plugins/Task.Package/Hooks/BeforeTask.ps1" -Context @{
-      Task = $next; InvocationId = 'fixture-retry'; Preference = $Global:DumplingsPreference
-    }
+    Import-Module "$root/Core/Libraries/PluginRuntime.psm1" -ErrorAction Stop
+    $pkgDef = & "$root/Modules/Dumplings.Plugins/Plugins/Task.Package/Runtime.ps1"
+    $pkgDef.Id = 'Task.Package'
+    $pkgRuntime = Start-DumplingsPluginRuntime -Plugin $pkgDef -Confirm:$false
+    try {
+      Invoke-DumplingsPluginHook -Runtime $pkgRuntime -Name 'task:before' -Context @{
+        Task = $next; InvocationId = 'fixture-retry'; Preference = $Global:DumplingsPreference
+      }
+    } finally { $pkgRuntime.Dispose() }
     & $next.ScriptPath -Context $next
 
     $expectedRequests = @(if (!$WrongLookup) { 'tags/v1.0.8' }; 'latest')
@@ -224,9 +238,15 @@ Describe 'Eigent GitHub Ice offline dry replay' -Tag Offline -Skip:(-not $IsWind
 
     $Global:DumplingsOutput = "$dir/unchanged-output"
     $next = New-EigentReplayContext
-    & "$root/Modules/Dumplings.Plugins/Plugins/Task.Package/Hooks/BeforeTask.ps1" -Context @{
-      Task = $next; InvocationId = 'fixture-unchanged'; Preference = $Global:DumplingsPreference
-    }
+    Import-Module "$root/Core/Libraries/PluginRuntime.psm1" -ErrorAction Stop
+    $pkgDef = & "$root/Modules/Dumplings.Plugins/Plugins/Task.Package/Runtime.ps1"
+    $pkgDef.Id = 'Task.Package'
+    $pkgRuntime = Start-DumplingsPluginRuntime -Plugin $pkgDef -Confirm:$false
+    try {
+      Invoke-DumplingsPluginHook -Runtime $pkgRuntime -Name 'task:before' -Context @{
+        Task = $next; InvocationId = 'fixture-unchanged'; Preference = $Global:DumplingsPreference
+      }
+    } finally { $pkgRuntime.Dispose() }
     & $next.ScriptPath -Context $next
     $requests.ToArray() | Should -Be @('latest')
     $deliveries.Count | Should -Be 0

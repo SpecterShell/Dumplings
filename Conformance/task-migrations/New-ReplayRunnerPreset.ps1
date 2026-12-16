@@ -12,10 +12,34 @@ $Owner = Join-Path $Modules 'Replay'
 if (!(Test-Path -LiteralPath (Join-Path $Owner 'Hooks') -PathType Container)) {
   throw 'Install the replay hooks before creating the runner preset.'
 }
-$ValidHooks = @('RunnerStarting', 'WorkerStarting', 'BeforeTask', 'AfterTask', 'TaskCompleted', 'WorkerStopping', 'BeforeForcedWorkerStop', 'RunnerStopping')
+$HookPhaseMap = [ordered]@{
+  RunnerStarting         = 'runner:starting'
+  WorkerStarting         = 'worker:starting'
+  BeforeTask             = 'task:before'
+  AfterTask              = 'task:after'
+  TaskCompleted          = 'task:completed'
+  WorkerStopping         = 'worker:stopping'
+  BeforeForcedWorkerStop = 'worker:before-forced-stop'
+  RunnerStopping         = 'runner:stopping'
+}
 $HookNames = @(Get-ChildItem -LiteralPath (Join-Path $Owner 'Hooks') -File -Filter '*.ps1' |
-    ForEach-Object BaseName | Where-Object { $_ -cin $ValidHooks } | Sort-Object -Unique)
-$HookLiteral = if ($HookNames.Count) { '@(' + (($HookNames | ForEach-Object { "'$_'" }) -join ', ') + ')' } else { '@()' }
+    ForEach-Object BaseName | Where-Object { $HookPhaseMap.Contains($_) } | Sort-Object -Unique)
+$Registrations = @(foreach ($HookName in $HookNames) {
+    $EventName = $HookPhaseMap[$HookName]
+    "    `$Context.On('$EventName', { param(`$EventContext) & (Join-Path `$Dir '$HookName.ps1') -Context `$EventContext }.GetNewClosure())"
+  }) -join "`r`n"
+$Runtime = @"
+#Requires -Version 7.6
+`$HookDir = Join-Path `$PSScriptRoot 'Hooks'
+@{
+  Apply = {
+    param(`$Context, `$Config)
+    `$Dir = `$HookDir
+$Registrations
+  }.GetNewClosure()
+}
+"@
+[IO.File]::WriteAllText((Join-Path $Owner 'Runtime.ps1'), ($Runtime -replace "`r?`n", "`r`n") + "`r`n")
 $Descriptor = @"
 @{
   Id                = 'Replay'
@@ -25,7 +49,7 @@ $Descriptor = @"
   PowerShellVersion = '7.6'
   Dependencies      = @()
   Modules           = @()
-  Hooks             = $HookLiteral
+  Runtime           = 'Runtime.ps1'
 }
 "@
 [IO.File]::WriteAllText((Join-Path $Owner 'Plugin.psd1'), ($Descriptor -replace "`r?`n", "`r`n") + "`r`n")

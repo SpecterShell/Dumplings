@@ -60,8 +60,10 @@ $github = {
 }
 Set-ReplayBoundary Get-WinGetGitHubApiTokenUser Invoke-GitHubApi $github
 Set-ReplayBoundary Submit-DumplingsIceMetadata Invoke-GitHubApi $github
-Set-ReplayBoundary Invoke-DumplingsTaskIce Submit-DumplingsIceMetadata {
-  [CmdletBinding()]
+$legacyHandlers = @{}
+$existingLegacy = Get-DumplingsTaskDeliveryProvider -Kind 'Legacy'
+if ($existingLegacy) { foreach ($k in $existingLegacy.Keys) { $legacyHandlers[$k] = $existingLegacy[$k] } }
+$legacyHandlers['SubmitIceMetadata'] = {
   param ($Context, $Item, [Collections.IDictionary]$Values)
   # The real delivery Dry gate runs; only its input and outcome are observed.
   $proof = [ordered]@{
@@ -71,13 +73,14 @@ Set-ReplayBoundary Invoke-DumplingsTaskIce Submit-DumplingsIceMetadata {
   }
   $global:PostmanIceReplay.Deliveries.Add($proof)
   try {
-    $proof.Outcome = & $global:PostmanIceReplay.Submit @PSBoundParameters
+    $proof.Outcome = & $global:PostmanIceReplay.Submit -Context $Context -Item $Item -Values $Values
     $proof.Outcome
   } catch {
     $proof.Error = $_.Exception.Message
     throw
   }
 }
+Register-DumplingsTaskDeliveryProvider -Kind 'Legacy' -Handlers $legacyHandlers
 Set-ReplayBoundary Send-DumplingsTaskMessage Send-QueuedTelegramMessage {
   [CmdletBinding()]
   param ($Message, [switch]$AsMarkdown, $QueueKey, $SessionKey)

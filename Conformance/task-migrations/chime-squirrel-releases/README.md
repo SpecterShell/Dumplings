@@ -1,6 +1,6 @@
 # Chime Squirrel RELEASES dry-run replay
 
-The replay runs the frozen task with the checkout loader, then runs the configured source in checkout and a relocated `Task.Package` + `Source.SquirrelReleases` stage. Checkout must still bootstrap PackageModule. The stage must not.
+The replay runs the frozen task with the checkout plugin store, then runs the configured source in checkout and a relocated `Task.Package` + `Source.SquirrelReleases` stage. Neither layout loads the removed PackageModule umbrella.
 
 Run on Windows with PowerShell 7.6 or later, Pester and powershell-yaml 0.4.12:
 

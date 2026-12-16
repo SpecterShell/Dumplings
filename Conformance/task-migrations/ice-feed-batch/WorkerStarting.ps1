@@ -50,14 +50,17 @@ $github = {
   throw "Unexpected GitHub request: $Method $Uri"
 }
 foreach ($owner in 'Get-WinGetGitHubApiTokenUser', 'Submit-DumplingsIceMetadata') { Set-FeedBoundary $owner Invoke-GitHubApi $github }
-Set-FeedBoundary Invoke-DumplingsTaskIce Submit-DumplingsIceMetadata {
-  [CmdletBinding()]
+$legacyHandlers = @{}
+$existingLegacy = Get-DumplingsTaskDeliveryProvider -Kind 'Legacy'
+if ($existingLegacy) { foreach ($k in $existingLegacy.Keys) { $legacyHandlers[$k] = $existingLegacy[$k] } }
+$legacyHandlers['SubmitIceMetadata'] = {
   param ($Context, $Item, [Collections.IDictionary]$Values)
   $delivery = [ordered]@{ Target = $Item.Target; Values = $Values; Outcome = $null }
   $global:IceFeedReplay.Deliveries.Add($delivery)
-  $delivery.Outcome = & $global:IceFeedReplay.Submit @PSBoundParameters
+  $delivery.Outcome = & $global:IceFeedReplay.Submit -Context $Context -Item $Item -Values $Values
   $delivery.Outcome
 }
+Register-DumplingsTaskDeliveryProvider -Kind 'Legacy' -Handlers $legacyHandlers
 Set-FeedBoundary Send-DumplingsTaskMessage Send-QueuedTelegramMessage {
   [CmdletBinding()]
   param ($Message, [switch]$AsMarkdown, $QueueKey, $SessionKey)

@@ -25,7 +25,7 @@ Describe 'Simple native installer owner packaging' -ForEach @{ NativeOwnerCases 
     $Descriptor = Import-PowerShellDataFile -LiteralPath "$Module/Plugin.psd1"
     $Descriptor.Runtime | Should -BeExactly 'Runtime.ps1'
     $Descriptor.Dependencies | Should -Contain 'Installer.Toolkit'
-    $Descriptor.Hooks | Should -BeNullOrEmpty
+    $Descriptor.ContainsKey('Hooks') | Should -BeFalse
     (& $FileMap $Module -IncludeDevelopment) |
       Should -BeExactly (& $FileMap "$Root/Modules/Dumplings.Plugins/Plugins/$Id")
     (Import-PowerShellDataFile -LiteralPath "$Module/$Id.psd1").PrivateData.DumplingsInstallerPlugin.ContractVersion | Should -Be 1
@@ -59,8 +59,6 @@ Describe 'Simple native installer owner packaging' -ForEach @{ NativeOwnerCases 
       $ErrorActionPreference = 'Stop'
       $Global:DumplingsPreference = @{}
       . "$Root/Utilities/Testing/Import-DumplingsTestPlugins.ps1" -Plugin Installer.Toolkit
-      Import-Module "$Root/Core/Libraries/ModuleHooks.psm1"
-      $Plan = Get-DumplingsModuleHookPlan -ModuleDirectory @("$Root/Modules/Dumplings.Plugins/Plugins/Installer.Toolkit")
       $Ids = $Selection.Split(',')
       foreach ($Id in $Ids) {
         try {
@@ -69,8 +67,6 @@ Describe 'Simple native installer owner packaging' -ForEach @{ NativeOwnerCases 
         } catch {
           if ($_.Exception.Message -notlike '*Invalid installer plugin descriptor*') { throw }
         }
-        $Hooks = $Plan.Hooks.Values | ForEach-Object { $_ } | Where-Object { $_ -match "[\\/]$([regex]::Escape($Id))[\\/]" }
-        if ($Hooks) { throw "Checkout discovered an ambient hook for $Id." }
       }
       if ((Get-EnabledInstallerFamilyRegistry).Plugins.Count -or (Get-Module -All -Name $Ids)) {
         throw 'Checkout enabled a family without a preset.'
