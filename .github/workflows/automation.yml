@@ -222,12 +222,6 @@ jobs:
           path: Dumplings
           submodules: true
           persist-credentials: false
-          ref: main
-      - name: Setup PowerShell modules
-        uses: ./Dumplings/.github/actions/setup-powershell-modules
-        with:
-          cache-path: ${{ runner.temp }}/DumplingsPowerShellModules
-          cache-key: dumplings-pwsh-modules-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Dumplings/PowerShellModules.psd1') }}
       - name: Download current status report
         uses: actions/download-artifact@v8
         with:
@@ -260,18 +254,6 @@ jobs:
             -ArtifactName status-page `
             -LivePagesBaseUrl "${{ steps.pages.outputs.base_url }}" `
             -GitHubToken $env:GITHUB_TOKEN
-      # The merged pages-dist now carries the retained per-run status history; audit the
-      # union of submitted packages from that history instead of only the latest snapshot.
-      - name: Audit submitted packages
-        continue-on-error: true
-        shell: pwsh
-        run: |
-          & ./Dumplings/Utilities/GitHubActions/Invoke-SubmittedPackageAudit.ps1 `
-            -StatusDirectory ./pages-dist `
-            -TasksPath ./Dumplings/Tasks `
-            -OutputFile ./pages-dist/audit.json `
-            -MarkdownFile ./pages-dist/audit.md `
-            -StepSummaryPath $env:GITHUB_STEP_SUMMARY
       - name: Package status page
         uses: actions/upload-pages-artifact@v5
         with:
