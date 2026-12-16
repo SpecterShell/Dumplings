@@ -1,0 +1,179 @@
+StateFormat: 2
+State:
+  Version: 0.33.0
+  Installer:
+  - Architecture: x64
+    InstallerType: burn
+    InstallerUrl: https://releases.delta.dev/releases/stable/0.33.0/delta-windows-x86_64-setup.exe
+  - Architecture: arm64
+    InstallerType: burn
+    InstallerUrl: https://releases.delta.dev/releases/stable/0.33.0/delta-windows-aarch64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      ✨ New this release
+      - You can now use the Codex agent in Delta threads (Settings → LLM Providers → Codex).
+      - Experimental Node.js extensions (API v0.1) can now review tool calls and add slash commands on desktop, installed from Settings > Extensions, delta extension install, or by asking @Delta with confirmation. In Settings > Extensions, the Add Extension menu lets you choose between installing from npm and adding a local folder.
+      - On desktop, a new indicator next to the model picker shows your remaining ChatGPT, Grok, or Claude Agent usage. It displays up to two segmented gauges, with additional limits available on hover. You can also check your Claude plan usage in Settings → LLM Providers. When an agent provides a usage link, you can open it from either location.
+      - Threads now show the pull requests opened from their branches, with each one’s state, in the title bar and the sidebar.
+      - Threads with artifacts now have an Artifacts button in the header that lists the thread’s artifacts with the most recently updated first; click one to open it, or hover and click the link button to copy a link to it. Press ctrl-cmd-a on macOS or alt-shift-a on Windows and Linux to search the same artifacts, open one in a tab or full page, or copy its link.
+      - Desktop agents can now schedule recurring monitors to check on long-running work at fixed intervals until it finishes or expires.
+      - Turn on Automatically Archive Merged Threads in Settings → Thread to archive a thread and its parent once you merge it with Delta’s merge feature.
+      - Tell Delta how generated thread titles should read with Settings → Thread → Title Prompt, or right-click a thread’s title and choose Edit Title Prompt….
+      - You can now drag the top edge of the composer docked at the bottom of a thread to resize it.
+      - Type @agent (or the current model’s name, like @opus) to mention the thread’s agent; hovering the mention shows which model it refers to.
+      - Type /tag in a thread to add or remove its tags.
+      - In the thread picker (cmd-t on macOS or ctrl-t on Windows and Linux), choose Filters → Bookmarked to search just your bookmarked threads.
+      - Hovering a link to a thread’s messages now previews the linked message, with its author and when it was sent.
+      - Ask Delta now remembers earlier questions and answers for follow-ups until you close the command palette.
+      - You can now update or restart Delta on your other computers from the runner picker.
+      - Claude Agent can now be restarted from its section in Settings → LLM Providers, and open threads use the restarted agent from their next message.
+      - You can now use Compact Now in the context window menu when your ACP agent offers /compact.
+      - You can now select multiple threads in the sidebar, right-click, and choose Clear Merge Indicators to clear them all at once.
+      - Folders in the changes panel now have a right-click menu, with the same Reveal, Open in Default App, and copy-path actions that files have.
+      - Keep a thread’s checkouts after disconnecting with delta thread mount --keep-checkouts, or run delta thread release-checkouts while they’re mounted to clean them up on disconnect.
+      - Use delta worktree create --reuse-checkout to reuse the Delta worktree already linked to your checkout instead of creating a duplicate.
+      - Use delta thread create --fork-after-item to fork at a message from delta thread watch, including messages from Delta or a collaborator.
+      - delta thread show --format messages --from-item ID now lets you read a thread starting at the message containing an item from delta thread watch.
+      - Scripts can now match edits in delta blame --json=v2 to the tool calls and assistant turns reported by delta thread watch.
+      ⚡ Better than before
+      - Delta groups local clones of the same Git repository under one sidebar project and lets you choose which clones to work with in each thread.
+      - The runner picker no longer has a “Current Machine” option. The computer you’re on is listed by name with a screen icon, and your other computers have a server icon. Hover over an icon to see which is which. A thread keeps running on the runner you choose, or on the computer where it last ran, even when you open it on another device.
+      - Long threads now sync faster, especially after you’ve been offline.
+      - Threads created with this version of Delta open faster when they contain many tool calls.
+      - Copying from a thread now copies plain text without Markdown symbols such as > quote markers, and the new Copy as Markdown context-menu entry (cmd-shift-c on macOS) copies the Markdown source.
+      - On macOS, Delta now stores its credentials in an encrypted file unlocked by a single keychain item, so the keychain asks for access once instead of once for each saved credential.
+      - Message previews now lead with a short heading and summary, and you can enable Thread Chapters (experimental) in Settings to jump between topics in long threads.
+      - In shared threads, changing your agent or model no longer changes what other participants have selected.
+      - Opening a shared thread already on your computer now shows the conversation right away while Delta prepares it for editing.
+      - Choosing a Cloud Runner for a thread with many subthreads no longer waits minutes before the Runner starts.
+      - Cloud Runners are less likely to freeze when commands run out of memory.
+      - Previewing or merging a subthread’s worktree is now faster when the subthread checked out other commits.
+      - Notices and tool results in a thread no longer show instructions meant only for the agent, such as which tool to call next or how to page through output.
+      - External agents can follow the conversation more reliably after you edit or revert an earlier message.
+      - To choose which branch new worktrees start from, use Configure Starting Branch in the worktree branch picker instead of the diff comparison picker.
+      - You can switch between an artifact’s source and preview from the toolbar, with Copy HTML and zoom controls in More Actions.
+      - Copy Link in the artifact toolbar copies a direct link to the artifact or opens the thread’s sharing settings if the thread isn’t shared yet.
+      - Artifact links now open full page, and Zoom Out brings the conversation back alongside the artifact.
+      - Inline HTML widgets now have a foldable header showing their title, and their source view grows to fit the code instead of scrolling inside the reply.
+      - Message previews in the message rail and the past turns picker now read as formatted text, showing images as [Image] and mentions as names instead of raw Markdown.
+      - Hovering over a marker in the thread rail now shows messages and comments in separate shaded previews, with avatars next to each excerpt.
+      - Scheduled monitor updates now fold into grouped agent activity instead of staying expanded in the transcript.
+      - Fetch Models now fills in thinking options and token limits for more custom OpenAI-compatible providers, including OpenRouter.
+      - Keymap now shows which shortcuts apply to your current settings and where you can use them.
+      - Remove from Sidebar now removes a project only from its own organization, leaving other organizations’ copies of the same repository in their sidebars.
+      - Typing in long comments is more responsive, especially in threads with many comments.
+      - Hovering a command in the Background Terminals menu now shows its latest output.
+      - Thread summaries now call people by their real names instead of their usernames.
+      - You can now select and comment on participant names, messages, and notes in Mermaid sequence diagrams.
+      - The command palette no longer lists thread commands that would do nothing where the caret is, such as Turn Comment Into Note outside a comment.
+      - When you use Clone Git Project… in a thread, the project list now shows Cloning… and then Preparing… until the worktree is ready.
+      - Delta no longer shows a system notification for a mention you’re already looking at.
+      - When signing in to an external agent fails, Delta now shows the agent’s explanation.
+      - Delta now quits faster when there are no thread changes to upload.
+      🔧 Fixes and reliability
+      - Archiving an untitled thread that is shared or has replies or subthreads no longer deletes it as an empty thread.
+      - Collaborators in a shared thread no longer see different file contents after a subagent’s changes are merged.
+      - Threads no longer get stuck on “Loading Thread” after a brief network failure or when you open a shared thread on desktop before its messages have downloaded.
+      - If a shared thread stops loading on desktop, you can now retry instead of waiting indefinitely.
+      - Reopened shared threads no longer stay read-only after their attached projects finish syncing.
+      - Steering a running turn on a personal runner or Cloud Runner now takes effect at the next step instead of waiting until the turn finishes, including when you steer from another of your devices or steer a turn the agent started on its own.
+      - Merging or previewing a subthread’s changes no longer fails intermittently after the subthread has kept working.
+      - Delta no longer uses excessive CPU while idle in projects with Git’s filesystem monitor or split index enabled.
+      - Retrying a failed agent response no longer scrambles the reply.
+      - When a model gets stuck in a reasoning loop, Delta now stops the turn and offers to retry instead of leaving you waiting.
+      - You can now continue a thread even if an image in an earlier message or tool result fails to load.
+      - Delta no longer marks an agent’s work as complete when it can’t load an image needed for the response.
+      - You can now fork a thread with the available files even if an agent was interrupted before its changes finished syncing.
+      - Delta no longer crashes when reopening or scrolling through some threads after a model retry.
+      - Delta no longer crashes when syncing a shared thread after a worktree reset.
+      - Delta no longer crashes when checking whether a worktree is still attached to a thread.
+      - Delta no longer crashes if a thread recovers from a sync error while the agent is preparing a patch.
+      - Delta no longer crashes when an external agent’s background command finishes after its terminal card has disappeared from the thread.
+      - Delta no longer crashes when highlighting certain edits to JSON strings in diffs.
+      - Delta no longer crashes when undoing edits to selected text containing non-ASCII characters.
+      - Delta no longer crashes when you press enter and immediately switch tabs in the command palette.
+      - Delta no longer crashes when you press backspace twice after selecting text with shift-left and clearing the selection with shift-right.
+      - Cloud Runner turns now resume automatically instead of stopping with a model sign-in error when the Runner briefly loses authentication during a pause.
+      - Cloud Runners no longer pause while an external agent is still working between turns.
+      - Archiving a subthread no longer shuts down the Cloud Runner it shares with its parent.
+      - A Cloud Runner that has just started no longer takes minutes to reply in a thread with many subthreads.
+      - Claude Agent threads on a Cloud Runner no longer show “No models are available on this Runner” when your account has no other model provider.
+      - When Delta can’t check GitHub access for a Cloud Runner, the warning explains what failed, suggests a next step, and shows when a retry is in progress.
+      - Claude Code now sees review approvals and other thread events from earlier in the conversation, so Merge with Claude Code no longer misses an approval.
+      - Claude Code is now told when a subthread’s changes are merged into its thread, as Delta’s own agent is.
+      - A question or permission request Claude Agent was waiting on when Delta restarted now shows as interrupted, instead of waiting for an answer it can no longer take.
+      - On Windows, an interrupted download no longer leaves Claude Agent failing every turn with an internal error.
+      - When a proxy is set in Delta’s settings, Claude and other external agents can now reach servers on your computer, such as a local model gateway.
+      - When an MCP server needs to be authorized again, the agent now asks you to authorize it in Settings > MCP instead of working around the missing server.
+      - If MCP sign-in stalls, you can now cancel and try again or remove the server without waiting for a timeout.
+      - Subthreads running on a different model than their parent thread no longer compact their context far earlier than that model’s threshold.
+      - With Soft Compaction off, custom models without built-in compaction now summarize earlier messages during long turns instead of receiving a condensed transcript.
+      - Reasoning from custom OpenAI-compatible models no longer leaks into their replies in long conversations.
+      - External agents’ threads no longer show their thinking effort and other options as unset after Delta restarts.
+      - When a subthread resumes work on its own, Delta now delivers messages from the parent thread instead of incorrectly reporting that the task stopped.
+      - Finished ACP subagents no longer appear to start an empty turn when the agent updates session details.
+      - In ACP threads that support delegation, you can now type ^ or @model: to choose a model for a delegated task.
+      - Collaborators can now see edits in worktrees attached to shared subthreads with delta worktree attach.
+      - Opening a thread on the web now shows its newest messages.
+      - A project removed from the sidebar no longer comes back when you remove another project or restart Delta.
+      - Opening the same folder twice at the same time no longer creates duplicate projects in the sidebar.
+      - Add Project now respects the project’s New Thread Checkout setting in both new and existing threads.
+      - On desktop, Add Project and New Thread show Git remote details to distinguish projects with the same name.
+      - When Delta knows your selected personal runner is offline, it keeps your prompt in the composer and offers to switch runners.
+      - When your session expires, you can now run delta auth login on the personal runner’s machine to reconnect it without restarting it.
+      - Turning off “Run Turns on This Machine” no longer forgets the machine’s name. Turning it back on keeps the name you chose.
+      - Delta now loads your login shell’s environment, and Cloud Runners now start, when an environment variable isn’t valid UTF-8.
+      - Bringing a background shell inline no longer reveals the rest of a redacted credential whose start had scrolled off its screen.
+      - Delta now prompts you to choose a model provider the first time you open the desktop app after signing in through the CLI or the Claude Code plugin.
+      - Delta can generate thread titles again when your Helper Model uses the OpenAI API.
+      - Regenerate Thread Title now keeps message summaries aligned with their requests when a thread includes comment-only messages.
+      - Comments on web pages and HTML artifacts now stay in sync with the thread summary, render Markdown, and no longer trigger page clicks when placing a comment in Comment Mode.
+      - When you reply to a collaborator’s unsent comment, your reply no longer disappears as you type.
+      - Sending a comment to a subthread no longer stops a terminal running in your unsent draft.
+      - Agent replies and tool calls no longer appear inside the composer if you start a draft just as a background command finishes.
+      - Switching threads with cmd-shift-[ / cmd-shift-] (or ctrl-shift-[ / ctrl-shift-] on Linux and Windows) now works without waiting for a loading thread to finish.
+      - Pasting the path of a large non-image file no longer stalls Delta or uses a lot of memory.
+      - Joining a shared thread from a link no longer shows it as unread.
+      - In the desktop app, a mention in the Inbox now stays unread if its thread fails to load.
+      - Older notifications already loaded in the Inbox stay visible when a notification is marked read or updated.
+      - The ctrl-tab thread switcher no longer closes when it moves onto a thread where you’re following someone.
+      - Using Prefill Terminal or pressing ! in a shell code block now scrolls the thread to the command in the terminal.
+      - Delta no longer repeatedly writes unchanged data to disk when retrying a failed sync.
+      - Delta now remembers your window’s size, position, and display when it updates while your screens are asleep.
+      - On Windows, Delta now reopens in the right position when the taskbar is at the top or left of the screen.
+      - On mobile, the automatic compaction threshold in the context window sheet can now be changed by dragging its handle.
+      - Fixed cards in threads briefly showing their raw text while scrolling.
+      - Expanding a group of agent messages before the agent starts writing its reply no longer moves the group header or typing indicator.
+      - The sidebar no longer jumps when a thread you create with cmd-n already appears in view.
+      - Starting to type a reply in a comment box no longer shows a “1 more comment” link for the reply you are still writing.
+      - Selecting a page or section in the settings sidebar no longer makes the page flicker.
+      - Accents and italic letters are less likely to get cut off at the edges of a text area.
+      - On Windows, pressing an unassigned alt shortcut no longer triggers a system beep.
+      🗑️ Removed
+      - Unarchive Thread is no longer in the File menu or command palette; opening an archived thread restores it automatically.
+      - Delta now requires Windows 10 version 1809 (build 17763) or later.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://delta.dev/docs/whats-in-the-latest#0.33.0
+IceSnapshot:
+  Target:
+    PackageIdentifier: ZedIndustries.Delta
+    PackageVersion: 0.33.0
+    SourceVersion: 0.33.0
+    PackageLocale: en-US
+    Repository:
+      UpstreamOwner: microsoft
+      UpstreamName: winget-pkgs
+      UpstreamBranch: master
+      OriginOwner: spectershell
+      OriginName: winget-pkgs
+      OriginBranch: master
+      RootPath: manifests
+  Lookup: {}
+  Fields:
+  - ReleaseNotes
+  - ReleaseNotesUrl
+  RetryRuns: 3
+  MissingFields: []
