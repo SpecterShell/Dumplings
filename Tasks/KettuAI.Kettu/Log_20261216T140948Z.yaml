@@ -1,0 +1,72 @@
+Version: 0.1.78
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.1.78/Kettu-0.1.78-x64-setup.exe
+- Architecture: arm64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.1.78/Kettu-0.1.78-arm64-setup.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Desktop, Web, and Daemon stability and security release bundling 64 pure-logic fixes across security boundaries, Cloud Sync, session lifecycle serialization, Antigravity/Pi/Codex/ZCode/OpenCode agents, Workflows, Overview, Browser, and Daemon updates.
+    What changed
+    Fixed
+    - Security Hardened shell command parsing and Auto-mode / command-safety evaluators against arithmetic expansion, attached redirection, process substitution, unquoted heredoc, xargs, awk, sed, git --git-dir/--work-tree, and arbitrary python -m bypasses (#6373, #6386).
+    - Security Enforced caller permission ceilings on unranked harnesses in start_session, enabled Pi permission enforcement and PLUG-7 plugins for startedBy/remoteStartedBy sub-sessions, and fixed Pi bot_work false above_grant prompts when opt-in permission modes are off (#6374, #6375, #6390).
+    - Security Blocked untrusted plugin manifest url setting defaults from granting network.custom origins, validated SSH configFile paths and routed ssh-vault:open-config through openLocalFile, aborted unpinned SSH TOFU probes before authentication or OS exec, replaced direct archive extraction with path-contained streaming against Zip/Tar Slip, isolated remote MCP/OAuth redirects and custom secret headers against SSRF/DNS rebinding, enforced strictOrigins on delayed and max-tab window.open popups, and moved Daemon resume caches to private owner-verified directories (#6377, #6378, #6380, #6382, #6383, #6384, #6385).
+    - Sessions & Bots Serialized rewind(), putBack(), switchBranch(), fork(), and undoTurn() against concurrent prompt dispatch and teardown with TOCTOU rollback in applyTurnUndo, rejected circular retry_of + after bot dependencies, migrated stashed prompts when a Bot's empty composer creates its first session, and latched Swarm parent rows open in the sidebar (#6331, #6332, #6333, #6335, #6400, #6197).
+    - Agents Prevented agentProviders.setDefault from dropping active claude-code prepared sessions, exposed pre-init Claude Code terminal login on Windows, cached Antigravity prepared.commands, stopped temporary refreshModels ACP probes from unloading active Antigravity subagents, fixed Antigravity ask_question elicitation.form negotiation, prevented transient OAuth EOF -32000 errors from flipping global sign-in state, converged orphaned subagents on process exit, and fixed Asia/Shanghai CST usage reset timestamps and exhausted Gemini weekly pool summaries (#6303, #6304, #6100, #6392, #6419, #6327, #6122, #6420, #6371).
+    - Agents Made Pi custom model providers fail closed instead of silently falling back to defaults, prevented Pi/Codex prep-phase cancellations from dispatching turns or causing unhandled interrupt rejections, deduplicated concurrent Pi/DSH ready() startups and guarded stale process exits, prevented .pi/settings.json.lock from looping prewarm rebuilds, auto-unarchived restored Codex sessions on resumeThread, resolved @napi-rs/keyring inside ZCode Desktop app.asar, kept OpenCode built-in MCP folder grants alive across session closes, and enabled standalone Codex update checks without npm (#6425, #6426, #6336, #6357, #6369, #6396, #6422, #6423).
+    - Sync & Remote Added single-flight serialization and apply-before-commit staging in Cloud Sync so overlapping runs and unresolved delete-vs-modify conflicts never upload destructive DELETE tombstones or wipe single-host Bots, cleared stale relocatedTo when switching a relocated Bot to replica, adopted new vault generations cleanly on recovery-code/handoff import, wired agentProviders.handleProviderRemoved on synced provider deletion, hardened SystemSshTransport entry deduplication and revocation guards, and rejected pre-aborted relay fetch signals cleanly (#6329, #6391, #6401, #6416, #6322, #6334, #6330).
+    - Workflows Preserved completed sibling branch arrivals and active lanes when retriggering a step in parallel workflows, passed latest upstream ## Earlier steps handoffs into round 2+ reused step sessions, prevented invalid AI rewrites from wiping editor YAML, and scoped remote workflow editor projects to the target host (#6395, #6418, #6398, #6410).
+    - Overview, Browser & GenUI Scoped Overview "Archive reports", Panorama refresh, bots, and sign-in alerts to the selected host filter, prevented the Resolved tab from hijacking Review queue keyboard shortcuts, settled control_ask cards when answered without an in-flight waiter, tore down external browser overlays cleanly across engine transitions, flushed debounced GenUI state on unmount and before promoting to Artifacts, and unblocked MemoryService.setProviders when resetting layers around uninstalled plugins (#6397, #6408, #6421, #6325, #6338, #6409, #6399).
+    - Settings, Composer, Files & Terminal Preserved sessionMentions and delegateTarget in Prompt Stash, kept slash completion open when typing before existing text, fixed HostPlanLimits async used refresh triggers, kept the model picker open when right-clicking Effort, fixed Marketplace batch update failure/conflict reporting, excluded non-participating Kettu clients from single-harness retry progress, fixed Web About/Updates status and manual check controls, wired Daemon update channel switches and cleared phantom ready states, fixed Windows "This turn" file filtering, fixed Windows Win+V terminal paste, and waited for DECSET 2004h before injecting multi-line pwsh commands (#6318, #6165, #6321, #6324, #6319, #6131, #6149, #6411, #6403, #6344, #6415).
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    桌面端、网页端与守护进程稳定性与安全修复版本，共合入 64 项纯逻辑修复，覆盖安全与权限边界、云同步、会话生命周期串行化、Antigravity / Pi / Codex / ZCode / OpenCode 智能体、工作流、总览、浏览器与守护进程更新。
+    修复
+    - 安全 加固 Auto 模式与命令安全评估器的 Shell 解析，封堵算术展开、粘连重定向、进程替换、未加引号 heredoc、xargs、awk、sed、git --git-dir/--work-tree 与任意 python -m 绕过（#6373、#6386）。
+    - 安全 为 start_session 未分级 Harness 补齐调用方权限上限，为 startedBy/remoteStartedBy 的 Pi 子会话启用权限门控与 PLUG-7 插件，并修复默认关闭 Pi 权限模式时 bot_work 误报 above_grant 的问题（#6374、#6375、#6390）。
+    - 安全 禁止插件清单 url 默认值绕过 network.custom 授权、校验 SSH configFile 并经由 openLocalFile 打开配置文件、在 SSH TOFU 确认前中止提前认证与远端探测、以路径受控流式解压替代直接解压防护 Zip/Tar Slip、加固远程 MCP/OAuth 重定向与敏感请求头防 SSRF/DNS 重绑定、补齐内置浏览器延迟与满标签 window.open 的 strictOrigins 校验，并将 Daemon 断点续传目录隔离至用户私有目录（#6377、#6378、#6380、#6382、#6383、#6384、#6385）。
+    - 会话与 Bot 串行化 rewind()、putBack()、switchBranch()、fork() 与 undoTurn() 消除并发发送与销毁竞态，并为 applyTurnUndo 补齐 TOCTOU 校验回滚；拦截 Bot retry_of 与 after 循环依赖；Bot 空对话发首条消息时迁移暂存提示词；锁存侧边栏 Swarm 展开状态消除反复跳动（#6331、#6332、#6333、#6335、#6400、#6197）。
+    - 智能体 修复 agentProviders.setDefault 误删活跃 claude-code 预热会话、补齐 Windows 下 Claude Code 预初始化终端登录、缓存 Antigravity prepared.commands、避免 refreshModels 临时进程踩踏卸载活跃 Antigravity 子代理、补齐 Antigravity ask_question 的 elicitation.form 能力协商、防止瞬态 OAuth 刷新 EOF -32000 翻转全局登录态、进程退出时收敛残留子代理，并修复 Asia/Shanghai 下 CST 重置时间偏大 14 小时及 Gemini 主池周额度耗尽摘要显示错误（#6303、#6304、#6100、#6392、#6419、#6327、#6122、#6420、#6371）。
+    - 智能体 让 Pi 自定义模型服务商未生效时严格失败而非静默回退默认模型、修复 Pi/Codex 准备阶段停止仍发请求与延迟 interrupt 未处理拒绝、去重 Pi/DSH 并发启动并隔离过期进程退出、修复 .pi/settings.json.lock 触发预热死循环、恢复归档会话时同步并自动解归档 Codex 线程、修复 ZCode Desktop 内置 zcode.cjs 找不到 app.asar 中 @napi-rs/keyring、保持 OpenCode 内置 MCP 文件夹授权存活避免 401，以及支持无 npm 环境下独立版 Codex 更新检测（#6425、#6426、#6336、#6357、#6369、#6396、#6422、#6423）。
+    - 同步与远程 为云同步增加单飞锁与先落盘再提交状态机制，防止并发同步或未决删除/修改冲突上传破坏性 DELETE 墓碑并保护单实例宿主 Bot；接管后切为副本模式自动清除 relocatedTo；恢复码与密钥交接导入自动接纳新代次解除 generation_mismatch；云同步删除服务商时联动调用 agentProviders.handleProviderRemoved；加固 SystemSshTransport 控制项去重与撤销后禁止启动；正确拒绝预中止中继请求（#6329、#6391、#6401、#6416、#6322、#6334、#6330）。
+    - 工作流 修复并行分支单步重跑误废当前分支 lane 并清空兄弟分支汇合队列的问题，为第 2 轮及以后复用步骤会话补齐最新上游交接内容，拦截 AI 改写校验失败清空工作流，并按目标主机隔离远程工作流项目筛选（#6395、#6418、#6398、#6410）。
+    - 总览、浏览器与 GenUI 按总览顶栏所选主机严格隔离「归档汇报」、全景刷新、Bot 与登录告警；阻止「已处理」视图劫持待评审队列快捷键；结算无在途等待者的 control_ask 卡片；外部浏览器切换引擎前先释放覆盖层并校验 generation；GenUI 卡片卸载与升格为 Artifact 前刷盘最新草稿状态；解除 MemoryService.setProviders 存在未安装插件时的全量校验死锁与误报（#6397、#6408、#6421、#6325、#6338、#6409、#6399）。
+    - 设置、输入框、文件与终端 暂存提示词保留 sessionMentions 与 delegateTarget，在已有文本前键入 /cs 时保持斜杠补全弹窗，修复 HostPlanLimits 异步 used 触发限额刷新，右键模型选择器推理强度不再瞬间关闭选择器，准确汇总市场批量更新失败与主题冲突，重试单个失败 Harness 时不计入未参与更新的 Kettu 客户端，修复网页端关于/更新页状态与手动检查入口，Daemon 切换更新通道后自动检查广播并清理虚假 ready，修复 Windows 文件面板「本轮 AI」路径匹配、Win+V 终端粘贴及多行 pwsh 等待 DECSET 2004h 就绪（#6318、#6165、#6321、#6324、#6319、#6131、#6149、#6411、#6403、#6344、#6415）。
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/KettuAI/Kettu/releases/tag/v0.1.78
+- Locale: zh-CN
+  Key: ReleaseNotesUrl
+  Value: https://github.com/KettuAI/Kettu/releases/tag/v0.1.78
+ReleaseTime: 2026-12-16T11:33:02.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-16T14:10:07.8861922+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-16T14:10:07.8861922+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+    4DAE7A32D02995296B478E88FFC3530EB30CC9AB06EE1D8CBE55513121FCDBD3:
+      Observation:
+        ObservedAt: 2026-12-16T14:10:20.5058937+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-16T14:10:20.5058937+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None

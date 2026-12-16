@@ -1,0 +1,35 @@
+Version: 2.27.15
+Installer:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerUrl: https://github.com/lsjwzh/MultiCC/releases/download/v2.27.15/multicc-desktop-2.27.15-windows-x64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    v2.27.15 - Smart-routing detail inspector and borrowed-CLI relay observability (2026-12-14)
+    - Add a Smart Routing Details inspector to web chat: auto-routed messages gain a "Details" button that opens a panel (Overview / Request / Response / Raw JSON tabs) showing the request data, response data, and scoring behind each routing decision, with one-click copy-JSON. Decisions are labeled by mode (AI Direct, Rule Scored, Cache Locked, Failover Switch, Jev Judge, Fallback); records created before detailed traces were enabled fall back to a summary-only view.
+    - Add an Air provider local-login toggle: each account can be Enabled or Disabled for local login. Disabling removes that login from manual and smart selection (sessions pinned to it must pick a new route) while the underlying terminal stays signed in, plus new "select a default route" / "select an account" affordances in the provider sheet.
+    - Introduce borrowed-CLI (借道) relay observability: a dedicated append-only JSONL log (<data_root>/logs/relay-YYYY-MM-DD.jsonl, one file per UTC day) records relay turns, their dial timings, and tunnel reachability, separate from the copy-truncated 5 MB multicc.log tail, so "which hop failed at 07:12 three days ago" stays answerable. Retention folds into the existing log housekeeping.
+    - Add a continuous relay reachability probe: every configured relay host is dialled on a fixed interval and logged as tunnel_probe, stopping at the TCP/TLS handshake so it never sends the share token, opens a turn, or consumes remote CLI quota.
+    - Self-heal the Sakura tunnel: resolve SakuraLauncher 3.x's NatfrpService endpoint over the user-local socket and uniquely match the monitor address to a local tunnel before restarting it, skipping ambiguous or unmatched cases instead of restarting the wrong tunnel.
+    - Rework relay transport (cli_relay_client) and smart-routing scoring, and improve chat-history caching/indexing (chat_history_cache, chat_history_index_db, chat_replay_buffer), session-record ownership, turn classification, the provider catalog, and the trigger scheduler.
+    - Add scripts/benchmark-gateway-residency.py, a macOS A/B residency probe that compares two gateway binaries over idle, a fixed 720-request load schedule, and a 16-client burst.
+    - Upgrade Android and iOS to 2.50.21 (build 225).
+- Key: ReleaseNotesUrl
+  Value: https://github.com/lsjwzh/MultiCC/releases/tag/v2.27.15
+ReleaseTime: 2026-12-16T14:05:28.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    C22D601189AD6D4446D4C901A110F5494EDD1375E5A4A167C24EEDCD1E6EC284:
+      Observation:
+        ObservedAt: 2026-12-16T14:18:18.9026658+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
+      Baseline:
+        ObservedAt: 2026-12-16T14:18:18.9026658+00:00
+        Presence: Unsigned
+        VerificationStatus: NotSigned
+        SignatureType: None
