@@ -1,0 +1,54 @@
+Version: 0.22.1.20261216.1414
+Installer:
+- Architecture: x64
+  InstallerType: inno
+  InstallerUrl: https://github.com/yicheng47/runner/releases/download/v0.22.1/Runner-Setup-0.22.1.20261216.1414-x64.exe
+Locale:
+- Locale: en-US
+  Key: ReleaseNotes
+  Value: |-
+    Runner 0.22.1 is a bug-fix release for macOS, Windows and Linux on top of 0.22.0.
+    New
+    - Ordered terminal fallback fonts with drag-to-reorder. Configure up to 8 installed fallback fonts (including proportional typefaces) in priority order under Settings → Terminal → Text → Fallback fonts using the searchable Add font picker, drag chips to reorder them, or remove individual entries. Runner resolves missing glyphs across your primary font and fallback list in order while keeping bundled Nerd Font and Powerline icons and color emoji intact, and migrates any earlier single fallback font setting automatically. (#1579)
+    Bug fixes
+    - Restore Codex mission resume on Codex CLI 0.178.0. Codex 0.178.0 rejects --add-dir on resume whenever a sandbox mode is set. Because Codex mission slots already launch with --ask-for-approval never --sandbox danger-full-access, Runner now omits the automatic mission --add-dir flag on fresh launches, resumes and Settings → Agents → Codex command previews so mission members resume cleanly. Early resume exits also record a sanitized 1,024-byte terminal tail in runnerd.log to make startup failures easier to diagnose. (#1739)
+    - Stop repeating confirmed mission inbox notices. Once an inbox reminder is confirmed delivered to a mission member, Runner no longer re-sends repeated reminders for the same unread batch, notifying again only when a new addressed message arrives or the member restarts. (#1604)
+    - Isolate remote route changes per computer. Saving a manual LAN or Tailscale address, changing a per-computer route override, or clicking Retry now now wakes only that computer’s route instead of nudging unrelated computers and interrupting in-flight remote requests. (#1736)
+    - Remove the unused Missions settings pane. Removed Settings → Missions and its unused Default crew preference, which was saved but never applied when starting a mission. Older settings files still load cleanly, and crew selection in the New mission launcher and mission notification settings are unchanged. (#1727)
+    - Settings sidebar bottom padding. Increased bottom padding at the end of the scrollable Settings navigation list so the About selection highlight clears the bottom window edge in shorter windows. (#1728)
+- Locale: zh-CN
+  Key: ReleaseNotes
+  Value: |-
+    Runner 0.22.1 是 macOS、Windows 和 Linux 上基于 0.22.0 的修复版本。
+    新功能
+    - 支持按顺序配置多个终端回退字体并拖动排序。 在 Settings → Terminal → Text → Fallback fonts（回退字体）中，现可通过可搜索的 Add font 选择器按优先级添加最多 8 个已安装字体（支持非等宽字体），支持拖动标签调整顺序或单独移除。Runner 会依次在主字体与回退列表中解析缺失字形，同时保留内置 Nerd Font / Powerline 图标与彩色 Emoji，并自动迁移旧版单一回退字体配置。 (#1579)
+    问题修复
+    - 修复 Codex CLI 0.178.0 下任务成员无法恢复会话的问题。 Codex 0.178.0 在指定沙盒模式恢复会话时会拒绝 --add-dir。由于 Codex 任务成员启动时已固定带有 --ask-for-approval never --sandbox danger-full-access，Runner 现于全新启动、恢复会话及 Settings → Agents → Codex 命令预览中不再自动附加任务目录的 --add-dir 参数，使任务成员恢复正常工作；同时恢复阶段早期退出会在 runnerd.log 中记录最多 1,024 字节的清理后终端末尾输出，便于排查启动错误。 (#1739)
+    - 不再重复发送已确认送达的任务收件箱提醒。 任务成员确认收到收件箱通知后，Runner 不会再针对同一批未读消息反复唤醒提醒，仅在新定向消息到达或成员重启时再次通知。 (#1604)
+    - 按单台电脑隔离远程线路策略变更。 修改某台远程电脑的手动局域网或 Tailscale 地址、调整单机线路覆盖或点击 Retry now 时，现仅唤醒该电脑的连接，不再干扰其他远程电脑或中断其正在处理的请求。 (#1736)
+    - 移除未使用的 Missions 设置页。 移除 Settings → Missions 页面及未实际生效的 Default crew 选项；旧配置文件仍可正常加载，新建任务启动器中的团队选择与任务通知设置保持不变。 (#1727)
+    - 增加设置侧边栏底部留白。 调大可滚动设置导航栏的底部内边距，避免在较矮窗口中选中 About 时高亮紧贴窗口底边。 (#1728)
+- Locale: en-US
+  Key: ReleaseNotesUrl
+  Value: https://github.com/yicheng47/runner/releases/tag/v0.22.1
+ReleaseTime: 2026-12-16T15:49:50.0000000Z
+InstallerSignatures:
+  SchemaVersion: 1
+  Variants:
+    4E07E116803647E1A03DAE96CCD54DF58BF6C378BBF3074E20D25FC9762D8798:
+      Observation:
+        ObservedAt: 2026-12-16T16:16:15.9599373+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 33038855FFACC2C64FBD755C17321FD7D1E95AB83FC6AD56FD0134B38A327911
+        Subject: CN=Open Source Developer Yicheng Wang, O=Open Source Developer, L=Shanghai, S=Shanghai, C=CN
+        Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL
+      Baseline:
+        ObservedAt: 2026-12-16T16:16:15.9599373+00:00
+        Presence: Signed
+        VerificationStatus: Valid
+        SignatureType: Authenticode
+        CertificateSha256: 33038855FFACC2C64FBD755C17321FD7D1E95AB83FC6AD56FD0134B38A327911
+        Subject: CN=Open Source Developer Yicheng Wang, O=Open Source Developer, L=Shanghai, S=Shanghai, C=CN
+        Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL
