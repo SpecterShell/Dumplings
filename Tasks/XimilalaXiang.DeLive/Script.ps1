@@ -39,32 +39,57 @@ if ($TaskUpdate.NeedsMetadata) {
   }
 
   try {
-    # ReleaseNotesUrl (en-US)
-    $TaskUpdate.CandidateState.Locale += [ordered]@{
-      Locale = 'en-US'
-      Key    = 'ReleaseNotesUrl'
-      Value  = $ReleaseNotesUrl = 'https://github.com/XimilalaXiang/DeLive/blob/HEAD/CHANGELOG.md'
-    }
+    $ReleaseNotesUrl = 'https://github.com/XimilalaXiang/DeLive/blob/HEAD/CHANGELOG.md'
 
-    $Object2 = Invoke-RestMethod -Uri 'https://raw.githubusercontent.com/XimilalaXiang/DeLive/HEAD/CHANGELOG.md' | Convert-MarkdownToHtml
-
-    $ReleaseNotesTitleNode = $Object2.SelectSingleNode("/h2[contains(text(), '$($TaskUpdate.CandidateState.Version)')]")
-    if ($ReleaseNotesTitleNode) {
-      $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and $Node.Name -ne 'h2'; $Node = $Node.NextSibling) { $Node }
-      # ReleaseNotes (en-US)
-      $TaskUpdate.CandidateState.Locale += [ordered]@{
-        Locale = 'en-US'
-        Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+    $Changelog = Invoke-RestMethod -Uri 'https://raw.githubusercontent.com/XimilalaXiang/DeLive/HEAD/CHANGELOG.md'
+    $Version = [regex]::Escape($TaskUpdate.CandidateState.Version)
+    $SectionMatch = [regex]::Match($Changelog, "(?ms)^## \[$Version\][^\r\n]*\r?\n(.*?)(?=^## \[|\z)")
+    if ($SectionMatch.Success) {
+      $ReleaseNotesEN = [System.Collections.Generic.List[string]]::new()
+      $ReleaseNotesZH = [System.Collections.Generic.List[string]]::new()
+      foreach ($Line in $SectionMatch.Groups[1].Value -split '\r?\n') {
+        if ($Line -match '^\s*---\s*$') { continue }
+        if ($Line -match '^#{1,6}\s+.*\s/\s.+$' -and $Line -match '[\p{IsCJKUnifiedIdeographs}]') {
+          $Parts = $Line -split ' / ', 2
+          $ReleaseNotesEN.Add($Parts[0])
+          $ReleaseNotesZH.Add($Parts[1])
+        } elseif ($Line -match '[\p{IsCJKUnifiedIdeographs}]') {
+          $ReleaseNotesZH.Add($Line)
+        } else {
+          $ReleaseNotesEN.Add($Line)
+        }
+      }
+      if (($ReleaseNotesEN -join '').Trim()) {
+        # ReleaseNotes (en-US)
+        $TaskUpdate.CandidateState.Locale += [ordered]@{
+          Locale = 'en-US'
+          Key    = 'ReleaseNotes'
+          Value  = ($ReleaseNotesEN -join "`n") | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+        }
+      }
+      if (($ReleaseNotesZH -join '').Trim()) {
+        # ReleaseNotes (zh-CN)
+        $TaskUpdate.CandidateState.Locale += [ordered]@{
+          Locale = 'zh-CN'
+          Key    = 'ReleaseNotes'
+          Value  = ($ReleaseNotesZH -join "`n") | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+        }
       }
 
+      $TitleMatch = [regex]::Match($Changelog, "(?m)^(## \[$Version\][^\r\n]*)$")
       # ReleaseNotesUrl (en-US)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotesUrl'
-        Value  = $ReleaseNotesUrl + '#' + ($ReleaseNotesTitleNode.InnerText -replace '[^a-zA-Z0-9\-\s]+', '' -replace '\s+', '-').ToLower()
+        Value  = $ReleaseNotesUrl + '#' + (($TitleMatch.Groups[1].Value -replace '^## ', '') -replace '[^a-zA-Z0-9\-\s]+', '' -replace '\s+', '-').ToLower()
       }
     } else {
+      # ReleaseNotesUrl (en-US)
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotesUrl'
+        Value  = $ReleaseNotesUrl
+      }
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) and ReleaseNotesUrl for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
