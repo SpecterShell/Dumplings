@@ -22,7 +22,18 @@ if ($TaskUpdate.NeedsMetadata) {
       $EnTitleNode = $ReleaseNotesObject.SelectSingleNode('./h2[1]')
       $CnTitleNode = $ReleaseNotesObject.SelectSingleNode('./h2[contains(., "中文")]')
       if ($EnTitleNode -and $CnTitleNode) {
-        $ReleaseNotesNodes = for ($Node = $EnTitleNode; $Node -and $Node -ne $CnTitleNode; $Node = $Node.NextSibling) { $Node }
+        $Skip = $false
+        $SkippedHeadingLevel = 0
+        $ReleaseNotesNodes = for ($Node = $EnTitleNode; $Node -and $Node -ne $CnTitleNode; $Node = $Node.NextSibling) {
+          if ($Node.Name -match '^h([1-6])$') {
+            $HeadingLevel = [int]$Matches[1]
+            if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
+              $Skip = $Node.InnerText -match '^\s*Install\s*$'
+              if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
+            }
+          }
+          if (-not $Skip) { $Node }
+        }
         # ReleaseNotes (en-US)
         $TaskUpdate.CandidateState.Locale += [ordered]@{
           Locale = 'en-US'
@@ -30,7 +41,18 @@ if ($TaskUpdate.NeedsMetadata) {
           Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
         }
 
-        $ReleaseNotesCNNodes = for ($Node = $CnTitleNode; $Node; $Node = $Node.NextSibling) { $Node }
+        $Skip = $false
+        $SkippedHeadingLevel = 0
+        $ReleaseNotesCNNodes = for ($Node = $CnTitleNode; $Node; $Node = $Node.NextSibling) {
+          if ($Node.Name -match '^h([1-6])$') {
+            $HeadingLevel = [int]$Matches[1]
+            if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
+              $Skip = $Node.InnerText -match '^\s*安装\s*$'
+              if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
+            }
+          }
+          if (-not $Skip) { $Node }
+        }
         # ReleaseNotes (zh-CN)
         $TaskUpdate.CandidateState.Locale += [ordered]@{
           Locale = 'zh-CN'
@@ -39,11 +61,23 @@ if ($TaskUpdate.NeedsMetadata) {
         }
       } else {
         Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
+        $Skip = $false
+        $SkippedHeadingLevel = 0
+        $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+          if ($Node.Name -match '^h([1-6])$') {
+            $HeadingLevel = [int]$Matches[1]
+            if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
+              $Skip = $Node.InnerText -match '^\s*(?:Install|安装)\s*$'
+              if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
+            }
+          }
+          if (-not $Skip) { $Node }
+        }
         # ReleaseNotes (en-US)
         $TaskUpdate.CandidateState.Locale += [ordered]@{
           Locale = 'en-US'
           Key    = 'ReleaseNotes'
-          Value  = $ReleaseNotesObject | Get-TextContent | Format-Text
+          Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
         }
       }
     } else {
