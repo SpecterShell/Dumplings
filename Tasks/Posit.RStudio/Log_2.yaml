@@ -1,0 +1,260 @@
+StateFormat: 2
+State:
+  Version: 2026.12.0+298
+  Installer:
+  - InstallerUrl: https://download1.rstudio.org/electron/windows/RStudio-2026.12.0-298.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://docs.posit.co/ide/news/
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      New
+      RStudio
+      - (#1798): Experimental Julia support uses the JuliaConnectoR package to run Julia 1.10 or newer in the Console. Julia chunks in R Markdown and Quarto share that Console session.
+      - (#19661): RStudio Desktop lets you switch between installed R versions on macOS and Linux as well as Windows. Only the R session restarts.
+      - (#12622): The RStudio Desktop Console offers to switch to the project’s requested R version. If project packages are not installed, it offers to install them with renv::restore().
+      - (#17173): Open source RStudio Desktop offers Install and Restart on macOS and Windows. On Linux, update checks include daily and preview builds, and Quit and Download downloads the package directly.
+      - (#19403): On macOS, RStudio offers to become the default application for .R files, which Xcode otherwise claims. Global Options > General > Advanced also has a button for this.
+      - (#2846): The editor status bar shows Git changes and highlights the change at the cursor. Git pane files link to their first change.
+      - (#19208): Adds a Show Changes Side by Side toggle to the editor toolbar, with labeled sides and a revert action on change markers.
+      - (#19555): Adds a search box to the branch filter in the History view of the Review Changes window. Searches in the Git branch menus ignore case.
+      - (#19876): Supports mixed indentation: tabs followed by spaces when a tab character is wider than one indentation level. Set Tab character width with Insert spaces for Tab off.
+      - (#19819): Treats files named Containerfile as Dockerfiles, with the same syntax highlighting, icon, Go to File/Function results, and code assistant completions.
+      - (#19910): Detects Makefile projects from GNUmakefile, makefile, or, on macOS and Linux, configure with Makefile.in. Adds Run Configure, Test, Install, and Make Target build commands.
+      - (#16529): Lets you publish plumber2 APIs to Posit Connect from _server.yml or route files. Publishing requires rsconnect 1.4.2 or newer and reports missing Plumber entry points.
+      - (#19834): Posit Assistant reports when its code is waiting for a busy Console and offers to stop the Shiny app or interrupt R. Expired requests do not run later.
+      - (#19108): Application warnings appear in separate rows, each with its own action and dismiss button, and stay dismissed when you reconnect to the session.
+      - (#19241): The show_reduced_file_operations_notice preference controls the Console notice for reduced background file operations. Administrators can set it in rstudio-prefs.json.
+      Posit Workbench
+      - Adds verify-ssl-cert-name (load-balancer) and launcher-verify-ssl-cert-name (rserver.conf) to verify node and Launcher SSL certificates against a hostname other than the connection address.
+      - Adds chronicle-s3-* options to rserver.conf so the embedded Posit Chronicle can store its data in Amazon Simple Storage Service (Amazon S3) or an S3-compatible object store.
+      - Adds OpenTelemetry log events for sign-out, sign-in throttling and blocking, session expiry, cookie revocation, and administrator user changes. See OpenTelemetry for event details.
+      - Console audit logs for Positron sessions record whether an AI agent generated each console input and other attribution metadata.
+      - Adds OpenTelemetry metrics export over OpenTelemetry Protocol (OTLP) HTTP. Metrics export is off by default because Workbench does not emit metric instruments.
+      - rstudio-server upgrade positron --version accepts a YYYY.MM release and installs its latest patch.
+      - Adds a font size preference to the Workbench homepage settings.
+      - The preview homepage launcher starts each new session in a project folder. Use the picker to browse your home directory or choose a folder to create at launch.
+      - Administrators can download diagnostics for every node from the Server tab of the administrative dashboard, and download again or delete stored collections. Set admin-diagnostics-allow-admins=1 to allow non-superusers.
+      - Workbench gives Chronicle a hash of its license key, which Chronicle adds to all Workbench data as the product_id column. Workbench never sends the key itself.
+      - The experimental diagnostics tool (rstudio-server run-diagnostics --experimental) splits archives larger than 50 MB into numbered parts. Set --max-part-size to change the limit or 0 to disable splitting.
+      - Workbench enables Browser sign-in for mobile and desktop apps by default when you enable the Workbench API on Enhanced or Advanced. Revoke access under Settings > Apps and Devices.
+      - Adds claude-settings-*, codex-settings-*, and copilot-settings-* profile settings for default and enforced settings in Claude Code, Codex, and GitHub Copilot CLI.
+      - Workbench returns HTTP 413 without reading bodies over 1 MB from clients that are not signed in. Signed-in users, sessions, API tokens, and cluster nodes are unaffected.
+      - Workbench returns HTTP 431 for a request whose request line and headers are larger than 1 MB.
+      - Adds a startup warning when ssl-protocols lists protocols that the system OpenSSL library cannot use, and an error when it cannot use any of them.
+      - Adds the www-max-request-size-mb option, which limits the request bodies Workbench buffers in memory. Larger requests get HTTP 413. The default, 0, means no limit.
+      - Adds a searchable R version selector that groups installations by R version. Turn on Use searchable R version selector in Global Options > General. Administrators can set r_version_quick_pick to true in /etc/rstudio/rstudio-prefs.json to make it the site-wide default.
+      - The Messages tab in the Admin UI lists homepage messages and previews how they appear to users. The tab is read-only; manage messages through the Workbench API.
+      - Local plugin: verify-ssl-cert-name sets the Server Name Indication (SNI) name verified by load-balanced launchers, allowing node certificates valid only for that name.
+      - Kubernetes plugin: the admin guide documents Identity and Access Management (IAM) Roles Anywhere for authenticating Amazon Elastic Container Registry (ECR) image discovery from outside AWS.
+      - Kubernetes plugin: supports Kubernetes 1.37.
+      - In launcher.conf, all-jobs-group replaces admin-group (a deprecated alias). Members control all users’ jobs. Older Workbench releases cannot start the Job Launcher with the new setting.
+      - Kubernetes plugin: kubernetesConfigMapFiles mounts small read-only text files into job containers from per-job ConfigMaps. Requires create, list, patch, and delete permissions on configmaps.
+      Fixed
+      RStudio
+      - (#19848): The editor does not occasionally ignore a click on a gutter fold arrow shortly after you open a document.
+      - (#19614): With a code assistant selected, completion lists and function signatures near the top of the Source editor open below the current line if they do not fit above.
+      - (#19877): Fixes indentation when Shift+Return starts a new line with Continue comments on new lines enabled.
+      - (#19249): All in Find/Replace honors Regex. With Whole word enabled, Find Next, All, and Replace All match each regex alternative as a whole word.
+      - (#19415): Insert Pipe Operator no longer treats a call as part of a ggplot2 chain just because its name starts with theme_, scale_, or stat_.
+      - (#19406): Fixes an issue where Reformat Selection did nothing in an unsaved document when Air was the code formatter. Unsaved documents also use the open project’s air.toml.
+      - (#19896): Hides toolbar buttons and labels when the Source pane is too narrow.
+      - (#19674): File > New File commands (e.g., New R Script) respond correctly and show an error when RStudio fails to create the document.
+      - (#19435): Correctly opens renv.lock and other unmapped text files on systems without the file utility.
+      - (#19517): Fixes a resource leak in the editor that grew with each document save.
+      - (#19694): Preserves hierarchy for R section headers with matching leading and trailing # runs.
+      - (#17182): Nests section headers inside braces according to their heading level.
+      - (#9357): Fixes an issue where C++ functions declared with a trailing return type (e.g., auto f() -> int) were missing from the document outline.
+      - (#19559): Restores C/C++ completion, diagnostics, and navigation for Rcpp and cpp11 files compiled as C++20 or newer.
+      - (#19367): Reports all C/C++ diagnostics when more than 19 occur in a file. Accepts extra compiler flags in compile_flags.txt.
+      - (#19067): Diagnostics recognize package-local functions even when the build type is not Package. Package detection is consistent for projects with a PackagePath subdirectory.
+      - (#19934): Logs a message when RStudio cannot detach the .conflicts environment before linting an R document.
+      - (#19571, #19566): History > To Source commands insert into the open visual document instead of a new script.
+      - (#19768, #19776, #19774): Lists bookdown examples and named theorem blocks in Go to File/Function. Supports filtering labels after :.
+      - (#19837): Fixes an issue where RStudio froze in a bookdown project while indexing cross-references when pandoc was slow or never finished.
+      - (#19826): Fixes issues in managing keyboard shortcuts in Modify Keyboard Shortcuts on Linux.
+      - (#19466): The Keyboard Shortcut Quick Reference no longer scrolls past the end of the list in Safari on macOS.
+      - (#19820): Detects Quarto and R Markdown output formats correctly when YAML block indentation varies.
+      - (#19654): Restores chunk output text before errors and associates each error box with its own message.
+      - (#19454): The file chunk option handles carriage return and line feed (CRLF), resolves relative paths against the working directory, and concatenates files. Non-R chunks preserve all lines from file and read_chunk().
+      - (#19605): Keeps Python chunk output below the chunk when the Python read-eval-print loop (REPL) starts slowly.
+      - (#18924): Preserves text and existing styles after malformed or unsupported American National Standards Institute (ANSI) escape sequences.
+      - (#10086, #19645): Stops traceback links from flickering and updates Show Traceback to Hide Traceback while open.
+      - (#19784): Fixes an issue where the Find in Console button was missing when the Console was the only tab in its pane.
+      - (#19785): Shortens long working directory paths so Console and Terminal toolbar buttons stay visible. Point to the path to see it in full.
+      - (#19620): The R logo in the Console header is easier to see with dark themes.
+      - (#19362): Fixes an issue where the Console showed the warning “converting NULL pointer to R NULL” shortly after a session started.
+      - (#19246): RStudio no longer reprints startup warnings about the working directory or temporary session storage when a session resumes or R restarts while the Console still shows them.
+      - (#19035): Fixes an issue where backspace and form feed characters erased parts of marker and lint messages when ANSI Escape Codes was set to Ignore.
+      - (#19738): Allocates Console scrollback memory as output arrives, avoiding oversized reservations for large limits.
+      - (#19690): R_HISTSIZE caps saved history only. RStudio keeps at least 512 commands in memory, handles zero without crashing at startup, and ignores negative or invalid values.
+      - (#19686): Preserves the session’s command history when loadhistory() fails.
+      - (#19687): On Windows, savehistory() and loadhistory() report errors when they cannot write or read the history file.
+      - (#19736): Fixes an issue where, with S7 1.0.0, the R session stopped responding when you printed an S7 generic while one of its methods had a breakpoint set.
+      - (#19579, #19578): Show Changes Side by Side opens with both sides aligned and keeps the viewed line in place when staging, unstaging, or closing the comparison.
+      - (#19576): Overlay scrollbars no longer block the close button for Git changes opened from the editor gutter.
+      - (#19218): Computes Git change markers in the editor gutter faster after you replace a large block of lines.
+      - (#19956): RStudio no longer repeatedly adds .Rproj.user to .gitignore in repositories that use Secure Hash Algorithm 256 (SHA-256) object IDs, partial clones, or reftables.
+      - (#19493): The Files pane prevents selecting .. for deletion and protects the displayed, home, working, and project directories and their ancestors from deletion.
+      - (#18861, #15120): Fixes Files pane uploads over 1 MB or to paths containing double quotes, rejects uploads without a selected file, and removes partial files after failures.
+      - (#19593): Fixes an issue where a horizontal scrollbar flickered below the file list while you made a narrow Files pane narrower.
+      - (#18959): Web file dialogs report an error and stay in the current folder when they cannot open a typed path, instead of completing the action in a fallback folder.
+      - (#18960): Fixes an issue where quickly navigating between folders in web file dialogs opened, saved, or chose an item in the wrong folder.
+      - (#19427): Web file dialogs report an error when saving with no filename and support navigation with .. or relative paths.
+      - (#18958): Fixes an issue where selecting the .. row and clicking Choose in the web directory chooser returned .. instead of the parent directory’s path.
+      - (#19316): Scrolling a web file dialog preserves the typed filename and shows the correct row tooltips in folders with more than 500 entries.
+      - (#19325): Moving keyboard focus to the file list in a web file dialog scrolls the selected file into view, and screen readers announce it.
+      - (#19926): The Data Viewer displays an empty table rather than an error for data with vctrs-based columns when no rows exist or match a filter or search.
+      - (#19480): Loads SQL previews reliably and keeps them visible when Console tabs change.
+      - (#19098): Fixes an issue where rstudio <file> in the Terminal pane launched another Desktop instance after a shell startup file reset PATH.
+      - (#19386): Lists Ctrl+Shift+C and Ctrl+Shift+V for Copy and Paste in terminal context menus.
+      - (#19390): Choosing Select All from the Terminal right-click menu in RStudio Desktop correctly selects the terminal’s output.
+      - (#18386): Improves recovery of a terminal on RStudio Server whose connection stopped responding and left it unable to accept keyboard input.
+      - (#19542): Preserves character order when terminal input uses remote procedure call (RPC) fallback instead of WebSockets.
+      - (#19692): The Publish and Connect Account dialogs, and the publishing accounts list in Tools > Global Options > Publishing, show the current Connect and Posit Connect Cloud logos.
+      - (#19870): The Publish dialog and document publishing wizard disable Publish when no publishing account is connected.
+      - (#19416, #19428): Fixes the Republish dialog’s content link and the Configure Application command for Connect 2026.01.0 and later.
+      - (#19703): When a Posit Assistant code request times out, RStudio interrupts running code and discards requests still waiting for the Console.
+      - (#19795): Restricts assistant-run code to permitted working directories and file paths.
+      - (#19718): Interrupting a Posit Assistant code request no longer leaves its file-access restrictions applied to subsequent user-run Console code.
+      - (#19806): Keeps Posit Assistant file-access checks active after its code unloads the fs package.
+      - (#19794): unlink(NULL) no longer raises an error in R code run by Posit Assistant, so package cleanup does not mask the original error.
+      - (#19772): Reads long Console lines with characters outside the American Standard Code for Information Interchange (ASCII) and escape sequences correctly.
+      - (#19769): Reads Console output without delaying it when the scrollback limit is large.
+      - (#19695): Posit Assistant no longer leaves a connection-lost banner after session resume or a slow R restart. It shows a reconnect notice while an idle session is suspended.
+      - (#19699): Fixes an issue on RStudio Server where a suspended R session resumed on its own within a few seconds when Posit Assistant was open in a separate window.
+      - (#19525): Posit Assistant chat no longer stops handling its backend’s requests, such as to run code or edit files, after the backend sends a malformed message.
+      - (#19520): RStudio no longer occasionally drops messages from the Posit AI and GitHub Copilot code assistants, with errors such as “parsing response failed” in the log.
+      - (#19624, #19625): Fixes Posit Assistant installation and updates with non-ASCII hostnames. On Windows with R before 4.2, handles profile and data paths with non-ASCII characters in the system code page.
+      - (#17025): Posit Assistant and GitHub Copilot start when proxy URLs omit a scheme.
+      - (#19742, #19803): Global Options keeps the global code assistant preference separate from the current project’s setting, including when installing Posit Assistant.
+      - (#19867): RStudio excludes hidden R, R Markdown, and Quarto files, files of those types in hidden folders, and Rprofile.site from code assistant requests and completions.
+      - (#19304): Fixes an issue where RStudio showed and applied an assistant suggestion at the wrong location if you edited the document during the request.
+      - (#19810): Fixes session startup when .Rproj.user is on a filesystem that rejects chmod or access control list (ACL) changes.
+      - (#19697): Handles R errors while reading IDE data without stopping the session or leaving the IDE waiting.
+      - (#18962): Fixes a rare issue on RStudio Server where simultaneous launches of the same session left the session unreachable.
+      - (#19744): Serves help through RStudio when a server R session uses www-port=0.
+      - (#19800): Improves consistency of request validation for streamed file uploads.
+      - (#19754): Improves validation of local connections between RStudio Server and R sessions.
+      - (#19590): The New Project wizard rejects invalid package names for R Package, Rcpp, RcppArmadillo, RcppEigen, and devtools projects before creating them.
+      - (#19580): RStudio no longer warns that R 4.6.2 is newer than the latest R version Posit tested.
+      - (#19755): Fixes an issue where RStudio reported a failed encoding conversion as an unrelated error.
+      - (#19438): Fixes French UI links, bookdown builds, Quarto settings, wizard tooltips, and startup retry behavior. Fatal C++ diagnostics appear as errors in all languages.
+      - (#19440): Fixes an issue where, on non-English Windows, autosave reported an error when other software (such as backup or antivirus software) briefly held the file open.
+      - (#12235): Removes a roughly four-second delay when opening a second RStudio Desktop session and restores missing text on R startup and error pages.
+      - (#19496): RStudio Desktop moves a corrupted config.json aside, reports its new location, and starts with default options.
+      - (#19499): Reports when a found R installation fails to start, including its exit status and error output.
+      - (#17519): Fixes an issue where RStudio Desktop dropped the command-line switches used at launch (e.g., --user-data-dir or --log-level) when it restarted itself or opened a new session window.
+      - (#19728): On macOS, fixes an unresponsive RStudio Desktop window when a message box opens while another app is active.
+      - (#19592): macOS 27 no longer redraws the RStudio application icon with glass-style shading in the Dock and the application switcher.
+      - (#19874): Fixes slow Windows startup when a redirected Documents folder is unreachable, even with HOME or R_USER set to a local folder.
+      - (#19925): Reduces slowdowns on Windows network-share projects by detecting Universal Naming Convention (UNC) paths and reducing background file operations.
+      - (#19745): Fixes an issue on Windows where some error messages described an unrelated Windows error, e.g., a read or write error reported as “Access is denied”.
+      - (#19512): On Windows, RStudio correctly finds or lists an R installation whose path contains non-ASCII characters.
+      - (#19684, #19724): On Windows with R 4.1 and earlier, fixes ~ paths for history, file listing, and browseURL() when the home directory contains non-ASCII characters.
+      - (#19627): On Windows with R 4.1 and earlier, preserves non-ASCII paths when extracting uploaded ZIP files, saving plots with the Anti-Grain Geometry (AGG) device, or finding package tutorials.
+      - (#19680): Windows Smart App Control no longer blocks the RStudio Desktop installer and uninstaller.
+      - (#19631): Fixes an issue where the RStudio Desktop installer on Windows showed its Welcome page a second time after the User Account Control prompt when installing for all users.
+      - (#19647): Desktop and Server Red Hat Package Manager (RPM) packages require the OpenSSL libraries used to build them, including openssl3-libs on Fedora 45.
+      - (#4572): Pastes file paths copied in Linux file managers into the editor, Console, and visual editor.
+      - (#19908): On Linux, RStudio Desktop uses GIMP Toolkit (GTK) file dialogs when XDG_CURRENT_DESKTOP is unset. Use --xdg-portal-required-version=3 to request desktop portal dialogs instead.
+      - (#19979): Fixes session startup for projects on Common Internet File System (CIFS) or Server Message Block (SMB) mounts that report different inode numbers for hard-link names, such as mounts using noserverino.
+      - (#19981): Reports held file locks correctly on CIFS or SMB mounts that use server inode numbers and leases.
+      - (#15965): Builds using system dependencies fetch Hunspell, dtl, and websocketpp. Opt individual dependencies out of system lookup with -DRSTUDIO_USE_SYSTEM_<NAME>=OFF. Thanks to @Flamefire.
+      - (#9477): The spelling dictionary archives downloaded when building RStudio and when installing additional languages have dates in their file names, so packagers can safely pin them by checksum.
+      - (#19381): Gives screen readers descriptive labels for controls in manipulate(), chunk options, and several dialogs. Home and End on a manipulate() slider also redraw the plot.
+      - (#19917): Screen readers announce numeric fields in Accessibility options by name. Invalid-value errors also identify the field.
+      - (#19378): The Tutorial pane gives descriptive names to the links that install {learnr} or update {shiny}, for screen reader and voice control users.
+      - (#19332, #19471, #19470): Gives the Packages pane Help, Browse, and Remove buttons descriptive accessible names.
+      - (#6167, #19532, #6168): Screen readers announce the selected item in code completion and Console history lists as you move through the list.
+      - (#19533): Screen readers announce messages from code completion and Console history, such as “(No matches)”, as well as the type and help for the selected completion. To turn off messages, clear Completion messages in Accessibility Options.
+      - (#19254): Screen readers announce when suggestion lists open and which item is highlighted. Escape closes the list without closing its dialog.
+      - (#19765): Screen readers announce the kind of each Go to File/Function result, such as “Function”, “Method”, “Variable”, “Heading level 2”, or “Theorem”, before its name.
+      - (#19656): Fixes VoiceOver in Chrome announcing “group” after most menu items.
+      - (#19401): Removes hidden text fields from menus, trees, toolbar buttons, document outlines, and the manipulate() slider.
+      - (#19509): Removes an invisible keyboard stop that screen readers announced in Global Options and Project Options panes without sub-tabs.
+      - (#19324): Improves keyboard navigation, focus restoration, and screen reader announcements for the RStudio Server main menu. Arrow keys can reach disabled menu items throughout the IDE.
+      - (#5960): Arrow keys move between toolbar buttons, and Home and End jump to the first and last. Tab stops on the last-used button in each group and each box.
+      - (#19634): Escape returns focus to the button that opened a toolbar menu. Clicking elsewhere while the Help topic menu is open no longer moves focus back to its button.
+      - (#19552): The Addins menu preserves and announces the keyboard highlight. Typing a space in its search box no longer runs the highlighted add-in.
+      - (#19555): The Git branch menu accepts spaces in searches and announces the highlighted branch and current worktree. The History branch filter shows the current branch.
+      - (#19312, #19193): F6 and Shift+F6 move to the first or last pane when none has focus. They skip a hidden Source pane without creating an untitled document.
+      - (#19380): Screen readers announce minimized pane tabs, which support keyboard navigation and activation. Restoring or maximizing a pane by keyboard moves focus into it.
+      - (#19903): Arrow-key navigation to the History tab keeps focus on the tab. Show History still moves focus to the search box.
+      - (#19637): Focus Last Console Error provides keyboard access to traceback, debug, and source links. Screen readers announce whether the traceback is visible.
+      - (#19812): Console output has a visible focus outline. Focus Console Output reveals a minimized or hidden Console and announces when there is no output.
+      - (#19801): The Restricted Mode toolbar button opens project trust settings and is accessible by keyboard and screen reader. The dialog shows when a project remains restricted.
+      - (#19858): The Files pane truncates narrow text with ellipses and announces the list as File Browser. Tab focuses the first row’s name. Enter opens the focused item.
+      - (#19764, #19746, #19809): Improves text contrast for selected tabs, Go to File/Function results, History timestamps, Data Viewer summaries, Console error actions, and the project trust dialog.
+      - (#19611): Uses dark lettering on affected Git and Subversion (SVN) status icons so they are easier to read, especially with dark themes.
+      - (#19782, #19786): Enlarges click targets for pane controls, toolbar buttons, file dialog paths, and file and version control lists. Hover highlighting distinguishes the two halves of split buttons.
+      - (#13787): With screen reader support enabled, Enter in the Source editor gutter focuses a visible fold or diagnostic control. Arrow keys move between controls.
+      Posit Workbench
+      - SAML sign-in no longer fails behind a load balancer without sticky sessions. SAML authentication no longer requires sticky sessions.
+      - Fixes audit-database-config-file causing startup to fail.
+      - Workbench no longer ignores audit-db-connection-timeout.
+      - Fixes loss of recent VS Code and Positron settings, layout, and workspace trust changes made just before signing out from the homepage.
+      - Keyboard and screen reader users can reach or operate the advanced options toggle in the Environment section of the New Session dialog.
+      - The administrative dashboard no longer shows a blank page and logs an error for pages that do not exist.
+      - Fixes Positron sessions running an older installed Positron release failing to load with “Client refused: version mismatch” after a newer Positron install became active.
+      - Regular administrators can suspend and terminate sessions from the administrative dashboard. User impersonation still requires an administrator superuser.
+      - R sessions authenticate to Posit Package Manager when posit-package-manager-url includes a port.
+      - The list of a user’s Snowflake roles refreshes when Workbench runs in Snowpark Container Services with restricted caller’s rights.
+      - Fixes Workbench jobs sometimes showing as Waiting in the Workbench Jobs pane after they started running.
+      - Opening a project in RStudio no longer fails with the error “Invalid session scope” in certain environments that have session-use-file-storage=0 set.
+      - When session-use-file-storage=0, switching R versions in an RStudio session started through the Job Launcher now restarts the session with the selected version.
+      - Speeds up Positron and VS Code session startup by batching extension installations and repeating them only when configuration, local Visual Studio Extension (VSIX) files, the IDE build, or installation directories change.
+      - The Workbench API close_project method returns an error when it cannot close a project.
+      - Workbench API clients can resubscribe to job output through stream_events after the Job Launcher ends the output stream.
+      - The Workbench API get_audited_job_output method returns every output chunk for a completed audited job. It sets outputType to both if the job writes to stdout and stderr.
+      - Audited jobs store output on completion when server-user is not rstudio-server. That configured user owns the audit files.
+      - The Workbench API launch_session method marks a session as failed without starting it when it rejects a reserved environment variable or a hook outside session-hooks-path.
+      - Workbench logs an error and writes no keys when only one default audited-job signing-key file exists.
+      - RStudio sessions launched through the Workbench API attempt to open all documents previously open in that session. If a document fails to open, an error is logged.
+      - Validates the Workbench API launch_session open_file value for RStudio sessions as a comma-separated list of file paths. Returns an error for invalid values. See the launch_session reference.
+      - RStudio sessions launched through the Workbench API detect open_file types from filenames, as in the Files pane.
+      - Fixes an issue where Workbench briefly rejected some valid requests after locking another user.
+      - Improves validation of requests to applications running in RStudio Pro sessions started through the Job Launcher.
+      - Improves validation of the requests that Workbench signs for RStudio Pro sessions started through the Job Launcher.
+      - Improves protection of session credentials in Positron and VS Code sessions.
+      - Local plugin: with load-balancer-preference=nfs on Network File System version 4 (NFSv4) mounts, nodes no longer mark healthy peers’ jobs Failed with node offline: heartbeat stalled.
+      - Kubernetes plugin: the admin guide’s service account token steps create a token Secret, which Kubernetes 1.24 and later no longer create automatically.
+      - Kubernetes plugin: reliably resets template files with permissions such as group-writable 0664 to 644.
+      - The launcher creates its Unix socket directory before dropping privileges to server-user, so it starts when the directory is missing at boot.
+      - Kubernetes plugin: a log connection closing as a job reaches a terminal state no longer deadlocks the job’s output stream or other requests.
+      - Reduces the missing server-user home directory log entry from WARNING to INFO (DEBUG when every cluster is Local or Slurm) and explains when action is needed.
+      - The launcher and plugins create .active configuration copies even when server-user cannot write to the configuration directory, preventing permission errors at startup and reload.
+      - Workbench validates local HTTP socket clients before routing requests or reading their bodies.
+      Deprecated / Removed
+      RStudio
+      - (#19608, #12235): Removes the RStudio Desktop startup splash screen, made unnecessary by faster startup, and its related preference, command, environment variable, and CLI switch.
+      Upgrade instructions
+      Posit Workbench
+      - rstudio-server active-sessions reports each session’s type as RStudio, VS Code, JupyterLab, or Positron instead of rstudio-pro, vscode, jupyter, or positron. Update scripts that read this field.
+      - Console audit CSV files have three attribution columns. Workbench rotates existing files on first write after upgrading. Follow the upgrade instructions to preserve your audit history.
+      - Removes ai-providers-posit-connect-gateway-required. To route all Posit Assistant requests through the Posit Connect AI Gateway, set enabled: false on the default entry in ai-providers-enforced. See AI Provider Admin Controls.
+      - The default ssl-protocols is TLSv1.2 TLSv1.3. To allow TLS 1.0 or 1.1 where the system OpenSSL library supports them, set ssl-protocols in rserver.conf.
+      - In a Local plugin cluster with load-balancer-preference=nfs, upgrade every node. Upgraded nodes can still mark jobs on older peers Failed.
+      Dependencies
+      - (#18904): Uses cmark-gfm instead of Sundown for Markdown previews, help descriptions, tutorials, and R Presentations. Supports CommonMark and GitHub Flavored Markdown (GFM) tables, strikethrough, and autolinks while retaining superscripts and MathJax.
+      - (#19095): Building RStudio on macOS requires C++20. Linux still requires only C++17.
+      - Chronicle 1.10.0
+      - Copilot Language Server 1.570.0
+      - Electron 44.12.1
+      - Go 1.26.11
+      - Job Launcher Service 2.31.2
+      - Node.js 24.22.3 (GitHub Copilot, Posit Assistant)
+      - Posit Assistant for RStudio 1.16.1
+      - Posit Workbench Code Server 2026.12-b3511, Code OSS 1.143.0
+      - Positron 2026.12.0-353
+      - Quarto 1.11.9
+      - libgit2 1.9.7
+      - nginx 1.30.8
+      - rserver-openid 0.9.2
+      - rserver-saml 0.10.1
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://docs.posit.co/ide/news/#rstudio-2026.12.0
+  ReleaseTime: 2026-12-16
