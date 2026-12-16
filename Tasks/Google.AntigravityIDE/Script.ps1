@@ -48,7 +48,7 @@ if ($TaskUpdate.NeedsMetadata) {
       param($Page)
 
       $null = Open-PlaywrightPage -Page $Page -Uri 'https://antigravity.google/docs/changelog/?tab=ide'
-      Read-PlaywrightLocator -Page $Page -Selector "xpath=//div[contains(@class, 'rn-version-col') and contains(., '$($TaskUpdate.CandidateState.Version)')]/following-sibling::div[contains(@class, 'rn-card')]" -Optional -TimeoutMilliseconds 10000
+      Read-PlaywrightLocator -Page $Page -Selector "xpath=//div[@id='panel-ide']//div[contains(@class, 'rn-version-col')][.//a[normalize-space(.)='v$($TaskUpdate.CandidateState.Version)']]/following-sibling::div[contains(@class, 'rn-card')]" -Optional -TimeoutMilliseconds 10000
     }
     $ReleaseNotesObject = if ($ReleaseNotesHtml) { $ReleaseNotesHtml | ConvertFrom-Html }
 
@@ -60,7 +60,7 @@ if ($TaskUpdate.NeedsMetadata) {
         Value  = $ReleaseNotesObject | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_

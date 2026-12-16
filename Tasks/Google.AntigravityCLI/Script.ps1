@@ -33,5 +33,28 @@ if ($TaskUpdate.NeedsMetadata) {
     Key    = 'ReleaseNotesUrl'
     Value  = 'https://antigravity.google/docs/changelog/?tab=cli'
   }
+
+  try {
+    $ReleaseNotesHtml = Use-PlaywrightPage -Stealth -Headless {
+      param($Page)
+
+      $null = Open-PlaywrightPage -Page $Page -Uri 'https://antigravity.google/docs/changelog/?tab=cli'
+      Read-PlaywrightLocator -Page $Page -Selector "xpath=//div[@id='panel-cli']//div[contains(@class, 'rn-version-col')][.//a[normalize-space(.)='v$($TaskUpdate.CandidateState.Version)']]/following-sibling::div[contains(@class, 'rn-card')]" -Optional -TimeoutMilliseconds 10000
+    }
+    $ReleaseNotesObject = if ($ReleaseNotesHtml) { $ReleaseNotesHtml | ConvertFrom-Html }
+
+    if ($ReleaseNotesObject) {
+      # ReleaseNotes (en-US)
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotes'
+        Value  = $ReleaseNotesObject | Get-TextContent | Format-Text
+      }
+    } else {
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
+    }
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
+  }
 }
 Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate
