@@ -18,6 +18,13 @@ if ($TaskUpdate.NeedsMetadata) {
     # ReleaseTime
     $TaskUpdate.CandidateState.ReleaseTime = $Object1.published_at.ToUniversalTime()
 
+    # LicenseUrl (en-US)
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
+      Locale = 'en-US'
+      Key    = 'LicenseUrl'
+      Value  = 'https://github.com/openbot-hub/openbot/blob/HEAD/LICENSE'
+    }
+
     # ReleaseNotesUrl (en-US)
     $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'

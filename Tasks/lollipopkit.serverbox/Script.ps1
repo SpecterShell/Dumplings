@@ -18,6 +18,20 @@ if ($TaskUpdate.NeedsMetadata) {
     # ReleaseTime
     $TaskUpdate.CandidateState.ReleaseTime = $Object1.published_at.ToUniversalTime()
 
+    # PublisherSupportUrl (en-US)
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
+      Locale = 'en-US'
+      Key    = 'PublisherSupportUrl'
+      Value  = 'https://github.com/lollipopkit/ServerBox/issues'
+    }
+
+    # LicenseUrl (en-US)
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
+      Locale = 'en-US'
+      Key    = 'LicenseUrl'
+      Value  = 'https://github.com/lollipopkit/ServerBox/blob/main/LICENSE'
+    }
+
     if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
       # ReleaseNotes (en-US)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
