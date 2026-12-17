@@ -1,0 +1,43 @@
+StateFormat: 2
+State:
+  Version: 0.1.9.013
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.013/KuKu-Remote-windows-x64-setup.exe
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.013/KuKu-Remote-windows-x64.msi
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.9.013
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.9.013
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      安卓硬件证书路径对齐与物理指纹风控联动、优化 Linux KDE Wayland 4K60 零拷贝采集与局域网 UDP 步进性能、修复 macOS 滚轮中键与音频诊断、Windows 登录前离线与翻转屏、局域网帧率限制、设置搜索、自建设备分组及模拟器异常退出回收等 6 项更新
+      📋 中文更新说明
+      - [修复 · security] 修复安卓端 Kotlin KeyStore 证书桥梁（context.dataDir）与 Rust 核心（app_data_dir）路径错位导致的硬件证书链无法上报及冷启动指纹升级问题；五端客户端与 Web 控制端会话绑定及反馈请求附带脱敏硬件指纹（X-KuKu-Device-FP / hw_fp）。
+      - [优化 · linux-wayland-4k] 修复 Linux Wayland 4K60 远控帧率卡顿与单核打满问题：PipeWire 改为优先宣告 GPU 真实 DMA-BUF modifier（eglQueryDmaBufModifiersEXT + 单格式 pod 前置、SHM 兜底并带 800ms 超时回退）；采集流水线新增 LINUX_RGBA_POOL 内存池、Arc 零拷贝传递与 Tokio Notify 事件唤醒，跳过 PipeWire 重复 33MB clone 与全帧哈希并实现 AVX2/SSSE3/NEON RGBA 转换向量化；VA-API 优先复用预分配 VAImage + vaPutImage 并移除 12MB split_off，修复 libavcodec 直写标记；clean <10ms 局域网 4K UDP 跳过冗余强制 FEC 并启用 10ms/400Mbps 微步进且避免单次发送毛刺触发 tier=3 24fps 暴跌。
+      - [修复 · client] 1. 修复 PC 控 Mac 鼠标滚轮无响应与中键失效（补齐滚轮事件光标坐标与离散滚轮轴值、持久化私有 CGEventSource 并拦截主控端浏览器中键自动滚动），完善系统音频采集丢帧诊断；2. 修复 Windows 11 开机登录前（Winlogon 桌面）离线及进程快速重启循环，支持 DXGI 90°/180°/270° 旋转屏幕自动正向回正与远控端 4 向画面旋转；3. 修复 Windows 异步硬件 MFT 瞬时等待误降级及局域网自动模式下回退软编被锁 10 FPS 的问题；4. 修复 macOS 左下角账户与设置侧栏错位，新增设置中心跨标签实时搜索（Cmd/Ctrl+F），并支持自建中继保存设备在设备管理中自定义分组及显示可连接状态；5. 修复物理显示器 EDID 自动吸附或被控端拒绝改分辨率时误触发“外部虚拟屏冲突”提示并优化提示文案；6. 修复 KuKuVM 模拟器底层进程异常退出后前端状态卡在运行中的问题，自动回收实例并恢复为已停止。
+      - [修复 · macos-audio-clipboard] 1. 修复 macOS 专用系统音频 SCStream 解析非交错浮点 PCM（flags=0x29）时向 CMSampleBufferGetAudioBufferListWithRetainedBlockBuffer 传入超过 neededSize 的缓冲区长度并启用 16 字节对齐标志导致持续返回 -12737、frames_pushed=0 全丢包无声的问题，改为精确传入 neededSize（flags=0）并补充细分丢帧原因/状态码诊断及单元测试自检；2. 修复多个 tokio-rt-worker 与主线程并发无锁调用 NSPasteboard 引发 -[NSPasteboard _updateTypeCacheIfNeeded] SIGSEGV/SIGTRAP 及 ObjC 异常跨 FFI 触发 ___rust_foreign_exception abort 崩溃的问题，统一通过主线程限时调度（无 NSApp 时回退 pthread_mutex_t）+ @try/@catch 隔离异常，并在写入文件剪贴板后同步失效缓存。
+      - [修复 · mobile-host] 加强安卓风控管理。
+      - [修复 · crash-resilience] 串行化 Win32 剪贴板访问并先 Lock 后 GlobalSize、修正 WM_NCDESTROY 子类卸载顺序与 32 字节 PowerCreateRequest 上下文、拆分 Moved 冗余 WebView 重定位；新增 Windows VEH + RtlCaptureStackBackTrace 致命异常堆栈采样；防重入关闭远控窗口并清理 VideoToolbox 帧队列、主线程序列化 macOS 光标/无边框全屏收尾。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      KuKu Remote v0.1.9.013 (2026-12-17)
+      Android KeyStore Path Alignment & Hardware Fingerprint Security Integration, Optimize Linux KDE Wayland 4K60 Zero-Copy Capture and LAN UDP Pacing, Fix macOS Wheel/Middle-Click & Audio Diagnostics, Windows Pre-Login & Rotated Display, LAN FPS Cap, Settings Search, Self-Hosted Grouping & VM Crash Reaping & 3 More Updates
+      🐛 Bug Fixes
+      - security: Align Android KeyStore attestation path (context.dataDir) with Rust app_data_dir so hardware certificate chains and android_id fingerprints attach reliably, and attach X-KuKu-Device-FP / hw_fp across 5-OS clients and Web runtime.
+      - client: 1. Fixed PC-to-Mac mouse wheel scrolling and middle-click input (cursor location attachment, discrete wheel deltas, persistent private CGEventSource, and browser middle-click autoscroll suppression) plus audio drop diagnostics; 2. Fixed Windows 11 pre-login (Winlogon desktop) offline regression and worker restart loop, and added DXGI 90/180/270-degree display auto-upright plus 4-way controller stage rotation; 3. Fixed false Windows Async HW MFT stall demotion and the 10 FPS LAN Auto software-encoder cap; 4. Fixed macOS bottom-left Account/Settings rail layout, added cross-tab Settings Center search (Cmd/Ctrl+F), and enabled custom grouping and Ready status for saved self-hosted relay devices; 5. Fixed FitOscillationGuard false-positives on physical monitor EDID snaps and rejected resolution RPCs and refined the Chinese toast copy; 6. Fixed KuKuVM instance status sticking in Running after unexpected QEMU exit by automatically reaping exited processes.
+      - macos-audio-clipboard: 1. Fix macOS dedicated ScreenCaptureKit audio stream passing an oversized AudioBufferList capacity and alignment flag to CMSampleBufferGetAudioBufferListWithRetainedBlockBuffer for planar Float32 PCM (flags=0x29), which caused 100% OSStatus -12737 early drops (frames_pushed=0); pass exact neededSize with flags=0, add granular drop-reason diagnostics, and add a CoreMedia self-test; 2. Fix concurrent off-main-thread NSPasteboard FFI calls racing with AppKit/each other in -[NSPasteboard _updateTypeCacheIfNeeded] (causing SIGSEGV, SIGTRAP, and uncaught NSException unwinding across FFI into ___rust_foreign_exception abort) by serializing all NSPasteboard reads/writes onto the main queue with bounded timeout (or pthread_mutex_t when NSApp is not running), wrapping in @try/@catch, and invalidating the pasteboard cache on file writes.
+      - mobile-host: Strengthen Android risk control management.
+      - crash-resilience: Serialize Win32 clipboard access (GlobalLock before GlobalSize, invalidate bundle cache on text write), remove WM_NCDESTROY subclass before DefSubclassProc, pad 32-byte ReasonContextRaw for PowerCreateRequest, and skip redundant Moved WebView bounds sync; add Windows VEH + RtlCaptureStackBackTrace module+RVA crash diagnostics; guard re-entrant macOS window teardown, flush VTCompressionSessionCompleteFrames before invalidate, serialize NSCursor slow-path to main queue with @try/@catch, and fix pasteboard timeout allocation leak.
+      ✨ Improvements & Architecture
+      - linux-wayland-4k: Fix Linux KDE Wayland 4K60 stutter and single-core CPU saturation: prioritize per-FourCC PipeWire DMA-BUF pods with real eglQueryDmaBufModifiersEXT modifiers ahead of SHM (with 800ms unfixated fallback); add LINUX_RGBA_POOL + zero-copy Arc frame delivery + Notify wakeup on Linux host with AVX2/SSSE3/NEON BGRA->RGBA swizzle; reuse cached VAImage + vaPutImage ahead of vaDeriveImage and eliminate staging split_off in VAAPI while fixing lavc direct-slot tracking and adding defensive NVENC v11.1 fallback; exempt clean <10ms LAN 4K UDP frames from forced 25% FEC, raise LAN micro-pacing budget to 10ms@400Mbps, isolate TCP fallback timing, and require 2 consecutive stalls before emergency tier=3 drop.
+  RealVersion: 0.1.9
+  ReleaseTime: 2026-12-17T12:36:29.0000000Z

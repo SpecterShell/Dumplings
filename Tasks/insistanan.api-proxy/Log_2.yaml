@@ -1,0 +1,28 @@
+StateFormat: 2
+State:
+  Version: 1.2.6
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/insistanan/api-proxy/releases/download/v1.2.6/api-proxy-windows-amd64.exe
+  - Architecture: arm64
+    InstallerType: portable
+    InstallerUrl: https://github.com/insistanan/api-proxy/releases/download/v1.2.6/api-proxy-windows-arm64.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      新功能
+      - 内容安全放行与审计：放行条目迁入 blocked-logs.db，精确值（* 按普通字符）与通配模式分开管理，旧 config.json 条目在启动和热重载时合并迁移。拦截记录可查看仍然有效的最多 16 个不同原值，新摘要隐藏正文、自定义字段名与工具调用 ID；补齐 Images 入口审计和凭据误报过滤。
+      - 上游响应模型提示：「模型调用」按每次尝试记录实发模型，并对比上游响应声明的名称，提示声明冲突、疑似版本差异与模型不一致。
+      修复
+      - 修复同时修改放行条目与开关时意外退出会启用旧规则的问题：混合写入以配置文件中的提交标识判断生效方向，重启时原子恢复或清理旧规则，导出与新配置备份仍不含放行条目。
+      - 收拢模型映射、请求准备、限流重试与健康记账，修正 Responses 缓存用量校正；管理台按保存结果区分保留草稿、重读生效值和仅刷新关联数据，避免「请求成功但未返回分类」或连接中断时重复提交。
+      改进
+      - 拆分日志、渠道、客户端与扩展管理的前端组件，复用详情弹窗和分页。
+      - 重写根、后端与前端 AGENTS.md，按任务整理改动入口、失败语义和完成标准；新增《联网搜索》专题，并按源码修订架构、开发、运维、内容安全与代码风格文档。
+      完整变更：https://github.com/insistanan/api-proxy/compare/v1.2.5...v1.2.6
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/insistanan/api-proxy/releases/tag/v1.2.6
+  ReleaseTime: 2026-12-17T13:35:54.0000000Z

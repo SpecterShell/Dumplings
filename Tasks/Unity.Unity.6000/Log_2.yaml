@@ -1,0 +1,238 @@
+StateFormat: 2
+State:
+  Version: 6000.7.1f1
+  Installer:
+  - Architecture: x64
+    InstallerUrl: https://download.unity3d.com/download_unity/d6f3d73be958/Windows64EditorInstaller/UnitySetup64-6000.7.1f1.exe
+    ProductCode: Unity 6000.7.1f1
+  - Architecture: arm64
+    InstallerUrl: https://download.unity3d.com/download_unity/d6f3d73be958/WindowsArm64EditorInstaller/UnitySetupArm64-6000.7.1f1.exe
+    ProductCode: Unity 6000.7.1f1
+  Locale:
+  - Key: ReleaseNotesUrl
+    Value: https://unity.com/releases/editor/whats-new/6000.7.1
+  - Locale: en-US
+    Key: Documentations
+    Value:
+    - DocumentUrl: https://docs.unity3d.com/6000.7/Documentation/Manual/
+      DocumentLabel: Unity User Manual
+  - Locale: zh-CN
+    Key: Documentations
+    Value:
+    - DocumentLabel: Unity 用户手册
+      DocumentUrl: https://docs.unity3d.com/6000.7/Documentation/Manual/
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Known Issues in 6000.7.1f1
+      - Burst (Trunk): Burst compilation is force-disabled in MPPM Virtual Players when entering Play Mode (UUM-163863)
+      - Cache Server: Accelerator V2 Limitation: Currently, use of the Accelerator V2 is limited to users launching projects via the Hub. This excludes users launching the Editor in -batchmode, or launching the Unity Editor executable directly (UUM-165903)
+      - Content Build: Mesh vertex data needed by its material is stripped in Addressables builds when Optimize Mesh Data is enabled (UUM-167223)
+      - Content Directory: Editor closes without a crash report when entering Play Mode loads a content directory whose root asset references URP Global Settings (UUM-166252)
+      - CoreCLR: The custom curves of an animation clip are lost when saved with ModelImporter.clipAnimations (UUM-164737)
+      - Metal: [macOS] Memory leaks when Editor window is maximised and restored (UUM-164727)
+      - Mono: CS0433 "ApplicationSettingsBase exists in both" compile error when Api Compatibility Level is set to .NET Framework (UUM-167274)
+      - uGUI Framework: Custom ILayoutElement and LayoutGroup scripts written for 6000.3 fail to compile after upgrading to 6000.6 or later (UUM-168088)
+      6000.7.1f1 Release Notes
+      Features
+      - 2D: Added a Sample Light Texture node to Shader Graph that samples a 2D light texture at a screen position, including with single-pass instanced XR, for Sprite Custom Lit and Sprite Unlit graphs.
+      - Editor: Added the -skipSceneTemplateDialog command-line argument, which skips the scene template dialog when you first open a project.
+      - iOS: Added Minimum Window Width and Minimum Window Height Player Settings to set the minimum size an iPad app window can be resized to in windowed multitasking.
+      - Package Manager: Added support for the sampleFor manifest property, which lets a package declare itself a sample for the packages it lists.
+      - Package Manager: Deprecated version of UPM packages from the Asset Store are now installable from the Package Manager window.
+      - Package Manager: Users on closed network will be able to export UPM packages without a signature.
+      Improvements
+      - 2D: Improved the Outline Detail slider in the Custom Physics Outline module to shade the range that has no further effect at the sprite's Pixels Per Unit and to snap to where that range starts, and a sprite with no saved detail now starts no higher than that value.
+      - Text: Improved Advanced Text Generator performance when only the text color changes, and when UI Toolkit generates text on job worker threads. (UUM-163579)
+      - UI Toolkit: A warning is now logged when a USS filter references an asset that is not a filter definition.
+      Changes
+      - Package Manager: Changed Package Manager to use the production environment when the Editor's cloud environment is set to a value other than production or staging.
+      Fixes
+      - 2D: Changes to a Light2D's custom material are now applied to the lights that use it, without a domain reload or entering Play mode. (UUM-152882)
+      - 2D: Changing a 2D Light's Light Type from Provider no longer changes or clears the mesh returned by Light2DProvider.GetMesh. (UUM-163191)
+      - 2D: Fix case where Sprite keeps the previous sprite's normal-map when SpriteRenderer.sprite is changed to a sprite without secondary textures (UUM-161252)
+      - 2D: Fixed 2D Light shadows missing from a player built with BuildPipeline.BuildPlayer when the scene is not in the Build Profiles scene list and Strip Unused 2D Variants is on. (UUM-160655)
+      - 2D: Fixed a crash when performing Redo on a Tilemap that contains a Tile with an invalid collider type. (UUM-162880)
+      - 2D: Fixed a higher Outline Detail in the Custom Physics Outline module producing an outline with fewer vertices and large gaps from the sprite edge. (UUM-165082)
+      - 2D: Fixed Freeform and Sprite lights that use a Light2D Shader Graph material rendering too dark under the Alpha Blend overlap operation when HDR Emulation Scale is above 1. (UUM-161407)
+      - 2D: Fixed GridLayout.GetBoundsLocal, LocalToCell, LocalToCellInterpolated and WorldToCell logging an assertion for NaN or infinite arguments; they now throw an ArgumentException. (UUM-165146)
+      - 2D: Fixed sprite masks and 2D lights rendering for only one eye with single-pass instanced XR, which made masked sprites disappear or draw unmasked and lit sprites show misplaced lighting in the other eye. (UUM-164015)
+      - 2D: Fixed Tilemap Collider 2D shapes for Tiles with the Grid collider type not updating when the Grid Cell Size or Tilemap Tile Anchor changed. (UUM-164715)
+      - Accessibility: Fixed an issue where an Android app using the GameActivity entry point and the Accessibility module could stop responding (ANR) when sent to the background during startup. (UUM-162994)
+      - Android: Fixed Activity crash when app is relaunched with FLAG_ACTIVITY_CLEAR_TASK (UUM-162658)
+      - Android: Fixed an issue where a non-resizeable application with Run In Background enabled kept its landscape size on some devices after waking from sleep and unlocking in portrait. (UUM-155088)
+      - Android: Fixed an issue where Samsung Exynos devices could crash when attempting to present to an abandoned secondary display when using OpenGLES. (UUM-163428)
+      - Animation: Fixed a crash when AnimationUtility.ConstrainToPolynomialCurve was called with a null AnimationCurve. It now throws an ArgumentNullException. (UUM-164861)
+      - Animation: Fixed an Editor crash when a model's animation clip used in a PlayableGraph was reimported and then deleted. (UUM-164354)
+      - Animation: Fixed an Editor crash when AnimationUtility.GetEditorCurveValueType, GetFloatValue, GetObjectReferenceValue or GetDiscreteIntValue was called with an EditorCurveBinding whose type is not a UnityEngine.Object. (UUM-164058)
+      - Animation: Fixed an issue where AssetBundles containing an AnimatorController could have different content and CRCs between builds of unchanged assets, depending on previous Editor activity. (UUM-162601)
+      - Animation: Fixed integer and object reference properties so that they keep the value from the lower layers when an Override layer's Weight is 0.5 or less, instead of resetting to their value in the scene. (UUM-161002)
+      - Asset Import: Fixed an Editor crash when importing a model with Generate Lightmap UVs enabled while the UV unwrapper could not be launched, for example because Smart App Control blocked it. (UUM-164046)
+      - Asset Pipeline: Fixed a crash when selecting Cancel in the "Opening file failed" dialog while an asset was being imported. (UUM-160151)
+      - Asset Pipeline: Fixed an issue where AssetDatabase.ForceReserializeAssets became very slow when reserializing many assets that included Prefabs. (UUM-125054)
+      - Asset Pipeline: Fixed the AssetDatabase.SaveAssetIfDirty documentation, which incorrectly stated that AssetModificationProcessor.OnWillSaveAssets is not called. (UUM-162863)
+      - Build Pipeline: Fixed an issue where Loadable references were always null in player builds on instantiated objects. (UUM-161162)
+      - Build Pipeline: Fixed the Build Analysis window cutting off the Assets tab inspector and its Select button when the window is narrow. (UUM-155301)
+      - Burst: Fix Burst miscompilation of ILogB in deterministic mode (UUM-164461)
+      - Burst: Fixed the scalar compare intrinsics cmpgt, cmpge, cmpngt and cmpnge (_ss and _sd variants) in Sse and Sse2 returning the wrong upper elements in managed execution. (UUM-161682)
+      - Burst: Fixed the variable shift intrinsics Avx2.sllv_epi64, srlv_epi64 and srav_epi32 (including the 256-bit variants) returning incorrect results in managed execution when the shift count was larger than the element width or had its high bit set. (UUM-161684)
+      - Burst: Fixed the min and max intrinsics in Sse and Sse2 returning different results from the hardware instructions in managed execution when an input was NaN or signed zero. (UUM-161687)
+      - Burst: Fixed the Sse4_2 explicit-length string comparison intrinsics (cmpestrm, cmpestri and the cmpestr* flag variants) returning incorrect results in managed execution when negation was requested and a length was negative or larger than the vector, or the input contained a valid zero element. (UUM-161686)
+      - Burst: Fixed Avx.mm256_permute2f128_ps, mm256_permute2f128_pd, mm256_permute2f128_si256 and Avx2.mm256_permute2x128_si256 in managed execution ignoring the zeroing bits of the control value, which returned non-zero lanes where the hardware instruction returns zero. (UUM-161685)
+      - Burst: Fixed F16C.cvtph_ps and F16C.cvtps_ph returning incorrect results in managed execution for NaN, infinity and round-to-nearest-even inputs. (UUM-161681)
+      - Burst: Fixed Ssse3.alignr_epi8 and Avx2.mm256_alignr_epi8 reading out of bounds in managed execution when the byte shift count was 16 or greater. (UUM-161683)
+      - Editor: Fixed a "Mismatched state in DefaultScenario" assertion logged when scripts recompile in Play Mode after an EditorApplication.playModeStateChanged callback throws an exception. (UUM-164137)
+      - Editor: Fixed an Editor crash when a PreviewRenderUtility was cleaned up before EndStaticPreview() was called. (UUM-158966)
+      - Editor: Fixed an issue where a GameObject created with Create Empty Parent in the Hierarchy window did not enter rename mode. (UUM-163850)
+      - Editor: Fixed errors on duplicating an audio file quickly on Mac. (UUM-147840)
+      - Editor: Fixed Hierarchy window content shifting for a frame when selecting items while a search filter is active. (UUM-163845)
+      - Editor: Fixed Project Auditor reporting compiler warnings as errors when the MSBuild compilation pipeline is enabled and a csc.rsp file contains -warnaserror+. (UUM-163174)
+      - Editor: Project Auditor: report read/write mesh issues coming from VisualEffectAssets. (UUM-161609)
+      - Editor: Windows: Fixed the IME candidate window appearing away from the text cursor in Play Mode, especially when using custom UI scaling. (UUM-162381)
+      - Engine Diagnostics: Fixed tvOS and visionOS Xcode projects declaring Diagnostics data types in their privacy manifest when built from a script while an iOS build profile with Diagnostic Data Collection enabled was active. (UUM-163761)
+      - Entities: Reduce the amount of stack used in LocalToWorldSystem to avoid stack overflows with deep hierarchies (UUM-164217)
+      - Entities Graphics: Fixed high GPU frame time in Entities Graphics in D3D11 due to stall when mapping LockBufferForWrite Graphics Buffer in SparseUploader. (UUM-160399)
+      - GI: Fixed an Editor crash when calling Lightmapping.SetLightDirty with a null Light. (UUM-163803)
+      - Graphics: Added the boot.config setting vulkan-pso-max-size-mb to control the size limit of the persistent pipeline state cache (0 = unlimited; default remains 50 MB on Android and unlimited on other platforms). Now when the driver's pipeline cache exceeds the limit, the log now reports the cache size, the limit and the setting to change, instead of only "Failed to get pipeline cache data". (UUM-159420)
+      - Graphics: Ensured that GPU skinning intermediate buffers are in GPU memory to improve performance on discrete GPUs. (UUM-132599)
+      - Graphics: Fix a situation where HDRP ReflectionProbeTextureCache leaks temporary RenderTextures. One example is two RenderTexture objects leak every time cube probes are uploaded to the atlas and then go idle for 60 frames (E.g. level loads, and atlas churn during play). (UUM-164338)
+      - Graphics: Fix HDRP LocalVolumetricFog never destroys its texture material by releasing it in OnDestroy (UUM-164550)
+      - Graphics: Fixed a crash when calling ScriptableRenderContext.Cull on a default-constructed ScriptableRenderContext. The Editor now throws an InvalidOperationException instead. (UUM-163651)
+      - Graphics: Fixed an assertion failure in the scratch buffer when rendering with graphics jobs on the Unity Graphics Kernel device. (UUM-162213)
+      - Graphics: Fixed an issue where enabling a Mipmap Streaming debug view in the Rendering Debugger modified materials, which caused a warning about altered immutable package assets when saving the project. (UUM-161534)
+      - Graphics: Fixed AttachmentDescriptor constructor ignoring target, loadExistingContents, storeResults, and resolve parameters. Since is a missing implementation of the default constructor. Existing code might initialize correctly load/store parameters. (UUM-163434)
+      - Graphics: Fixed crash on Camera::StandaloneRenderToCubemap when EditorCameraUtils.RenderToCubemap is called with a null Camera. (UUM-164738)
+      - Graphics: Fixed Mesh.GetIndices returning incorrect indices when called with a List and a Mesh LOD level above 0. (UUM-162480)
+      - Graphics: Fixed rendering artifacts with URP on device rotation with Vulkan pre-transform enables. Render graph no longer merges render passes that have mismatched attachments. (UUM-157173)
+      - Graphics: Fixed Vulkan native plugins being unable to keep a mipmap-streamed texture alive without pipeline barriers. Use kUnityVulkanResourceAccess_MarkOnly with AccessTextureByID. (UUM-157492)
+      - IMGUI: Fixed an Editor crash when EditorGUIUtility.GetBuiltinSkin was called with an invalid EditorSkin value, which now throws an ArgumentOutOfRangeException. (UUM-164864)
+      - Input System: Fixed a NullReferenceException, and actions that missed their initial state check, when an action was disabled from an action callback right after actions were enabled. (UUM-111690)
+      - Input System: Fixed an ArgumentException when a custom processor, interaction or composite parameter was applied to a ushort or uint field. (UUM-163006)
+      - Input System: Fixed an issue where InputTestFixture teardown left project-wide actions unassigned and disabled, so tests that run after the first one stopped receiving input from test devices when a scene enabled the actions before the fixture was set up. (UUM-144337)
+      - Input System: Fixed AxisComposite returning an incorrect magnitude, such as 0.5 or Infinity at full actuation, when its minValue and maxValue are not centered on 0. (UUM-162991)
+      - Input System: Fixed InputAction.RemoveAllBindingOverrides not removing overrides from bindings that refer to the action by ID, such as bindings added with InputActionMap.AddBinding(path, action). (UUM-163426)
+      - Input System: Fixed NormalizeProcessor so that it maps its zero value to 0 when zero is not at the midpoint of min and max. (UUM-163385)
+      - Input System: Fixed the trigger values of a wired Xbox controller on macOS wrapping from 1 back to 0 several times during a single press. (UUM-131559)
+      - Input System: Fixed UI Toolkit buttons not responding to a tap made while another finger moves on the touchscreen, when using the Input System. (UUM-138638)
+      - Input System: Fixed UI Toolkit pointer events reporting Shift as pressed after typing a capital letter in the Device Simulator on macOS. (UUM-156797)
+      - iOS: Fixed the privacy manifest in iOS Xcode projects not declaring the data types collected when Diagnostic Data Collection is enabled. (UUM-159168)
+      - Kernel: TrimEnd() and Trim() on FixedString, UnsafeText and NativeText removing the wrong characters crashing the Editor. (UUM-163119)
+      - macOS: Editor: Fixed the crash stack trace not being printed when the macOS Editor logs to the console with -logFile -. (UUM-163704)
+      - Multiplayer: Fixed an issue where the deprecation notice in the Multiplayer Play Mode window named Unity 7.1 as the removal version instead of a future version of Unity. (UUM-166144)
+      - Package Manager: Fixed an issue where package lookups returned no versions for 30 seconds after a request for a package version that the registry doesn't have, such as an unpublished version.
+      - Physics: Fixed a crash with One Directional or Two Directional friction when Physics.ContactModifyEvent ignored some, but not all, contact points of a collision. (UUM-161320)
+      - Physics 2D: Fixed "ChainGeometry" and the chains returned by "PhysicsComposer.CreateChainGeometry" reading freed memory when used after their vertices are disposed; with collections checks enabled these now throw. (UUM-166129)
+      - Physics 2D: Fixed "PhysicsDestructor.SliceResult", "PhysicsDestructor.FragmentResult", "PhysicsQuery.WorldMoverResult" and the callback target results reading freed memory when used after "Dispose" or disposed twice; with collections checks enabled these now throw "ObjectDisposedException". (UUM-164844)
+      - Physics 2D: Fixed an assertion when calling "Physics2D.CircleCast" with a NaN radius; 2D physics queries now log a warning and return no results when given a NaN argument, or an infinite argument other than a distance. (UUM-161335)
+      - Physics 2D: Fixed the Layer Collision Matrix not recording Undo when a checkbox is toggled or Disable All or Enable All is clicked. (UUM-164391)
+      - Profiler: Fixed Jobs Profiler not showing all markers in frames where a single sample has more than 65535 children. (UUM-164032)
+      - Profiler: Fixed non-ASCII characters in Profiler sample metadata strings being returned garbled by RawFrameDataView.GetSampleMetadataAsString and HierarchyFrameDataView.GetItemMetadata. (UUM-164110)
+      - Profiler: Fixed NullReferenceException when passing a null stat name to ProfilerRecorder.StartNew. (UUM-164112)
+      - Profiler: Fixed the highlight on the open capture in the Profiler Captures list being narrower than the hover highlight. (UUM-133337)
+      - Profiler: Fixed the Profiler Screenshots timeline sometimes showing two thumbnails for the first frame of a capture started on entering Play mode. (UUM-152559)
+      - Scene Manager: Fixed memory growing on every scene change when a Content Directory scene was loaded with LoadSceneMode.Single, because unused assets were not unloaded. (UUM-161067)
+      - Scene/Game View: Fixed the first key press being ignored after right-clicking into the Scene view while a text field was still being edited, on Windows with the Korean IME in Hangul mode. This also fixes the first character typed into a runtime IMGUI text field in Play Mode. (UUM-147371)
+      - Scripting: Fixed a compilation error (CS1537) in the generated AutoStaticsCleanup code when a using alias was declared both above and inside a namespace. (UUM-164131)
+      - Scripting: Fixed a false positive assert in SerializableManagedRef::AssertKlassMeetsRequirements that caused a crash when entering Play Mode if a MonoBehaviour held a [SerializeReference] field whose concrete type carried the [ExtensionOfNativeClass] attribute directly rather than inheriting it from a parent class. (UUM-148726)
+      - Scripting: Fixed a possible freeze when the CancellationToken of an Awaitable was cancelled from another thread while the Awaitable was completing. (UUM-165325)
+      - Scripting: Fixed an InvalidOperationException when an Awaitable method with a cancellable CancellationToken was called inside an ExecutionContext.SuppressFlow block. (UUM-162760)
+      - Scripting: Fixed Code Coverage reporting no coverage for code that runs in jobs on worker threads. (UUM-151173)
+      - Scripting: Fixed empty stack traces in logged errors in non-development Players when the Stack Trace type is set to Script Only. (UUM-162758)
+      - Scripting: fixes assembly corruption in some scenarios when the assembly contains type references updated by ApiUpdater (UUM-164419)
+      - Serialization: Fixed an editor crash when using EditorJsonUtility.FromJsonOverwrite on an object whose SerializeReference data changed type from a struct to a class, or the reverse.
+      - Shadergraph: Fixed an issue where an input on a node created from an HLSL function ignored its Default value when the input was a dynamic vector with fewer than four components, or a float1 or int1. (UUM-162814)
+      - Shadergraph: Fixed an issue where Range and Default values on nodes created from HLSL functions were read incorrectly with a regional format that uses a comma as the decimal separator, such as German or French. (UUM-162813)
+      - Shadergraph: Fixed an issue where the Static and Referable hints on nodes created from HLSL functions were rejected when the related hint was written without the sg: prefix. (UUM-162812)
+      - Shadergraph: Fixed node previews in UI Toolkit Shader Graphs no longer rendering after entering Play mode. (UUM-163950)
+      - Shaders: Additional information about the enabled keywords of the shader variant causing the crash/timeout is added to the console log message. Extended details have been added to the editor.log file.
+      - Shaders: Fixed an issue where shader variants from Shader Variant Collections were incorrectly stripped from builds when using the built-in Standard shader. (UUM-146254)
+      - SRP Core: Fixed a "use of potentially uninitialized variable" shader warning logged on macOS when creating or opening a URP project. (UUM-157663)
+      - SRP Core: Fixed ArrayExtensions.ResizeArray throwing an ArgumentException when shrinking a NativeArray. (UUM-159070)
+      - SRP Core: Fixed CoreMatrixUtils.MultiplyProjectionMatrix and MultiplyOrthoMatrix returning an incorrect bottom row for orthographic matrices, and MultiplyOrthoMatrix using the centered code path when centered is false. (UUM-163462)
+      - SRP Core: Fixed FloatRangeParameter and NoInterpFloatRangeParameter storing a value outside their minimum and maximum, with the start greater than the end, when the assigned range was entirely above the maximum or below the minimum. (UUM-158894)
+      - SRP Core: Fixed looping TextureCurve evaluating to incorrect values near its bounds when neither bound was 0. (UUM-158632)
+      - SRP Core: Fixed ObservableList.ItemAdded reporting the index of an earlier equal item, instead of the new item's index, when adding an item that was already in the list. (UUM-163095)
+      - SRP Core: Fixed Rendering Debugger panels and widgets with the same order being displayed in a random order when there are more than 16 of them. (UUM-163096)
+      - SRP Core: Fixed Surface Cache indirect lighting being dark and blotchy for the first few dozen frames under single-sided geometry, such as a Plane used as a roof. (UUM-163517)
+      - SRP Core: Fixed TextureCurve.length returning the previous number of keys after calling AddKey or RemoveKey. (UUM-162859)
+      - SRP Core: Fixed VolumeComponent.GetStateHash not changing when toggling the override state of a texture parameter that has a texture assigned. (UUM-162811)
+      - Text: Fixed an issue where a line of text that contained a tab moved down and became taller when using the Advanced Text Generator. (UUM-162298)
+      - Text: Fixed the Advanced Text Generator breaking words in half inside a nobr rich text tag, which now keeps its text on one line like CSS white-space: nowrap. (UUM-162975)
+      - Text: Fixed the Advanced Text Generator ignoring the duospace attribute of the mspace tag when it has no value. (UUM-158349)
+      - TextMeshPro: Fixed a compiler error (CS0121) when calling TMP_Text.SetText with a format string and two integer arguments. (UUM-158930)
+      - TextMeshPro: Fixed a multi-line Input Field staying scrolled past the end of its text after lines were deleted. (UUM-107498)
+      - TextMeshPro: Fixed an error when saving a TextMeshPro font asset generated from a built-in or package font. (UUM-149516)
+      - TextMeshPro: Fixed an issue where a <font> tag rendered with the material named in an earlier tag in the same text. (UUM-158406)
+      - TextMeshPro: Fixed bold text inside a size tag or a text style with a size getting wider letter spacing as the component's Font Size increased. (UUM-136998)
+      - TextMeshPro: Fixed text using the Advanced Text Generator ignoring changes to a font asset's Spacing Offset and Tab Multiple made from a script. (UUM-162121)
+      - TextMeshPro: Fixed TextMesh Pro UI text becoming tiny after choosing Reset from its context menu in the Inspector. (UUM-130515)
+      - TextMeshPro: Fixed TextMeshPro Auto Size not settling on the right font size for some Width (WD%) values, such as 8, when running on Mono. (UUM-131645)
+      - Timeline: Fixed the mute button tooltip of a muted track showing "Umute" instead of "Unmute". (UUM-164142)
+      - Timeline: Fixes clips with identical start time could have their order swapped when new clips are added or existing clips start times are modified. (UUM-145582)
+      - uGUI: Fixed Horizontal and Vertical Layout Groups stretching children beyond their Layout Element Max Width or Max Height when Child Force Expand is enabled or the child has a flexible size. (UUM-147839)
+      - UI Toolkit: Fixed a cut UI Document element not being pasteable from the UI Viewport or Hierarchy after a domain reload. (UUM-164363)
+      - UI Toolkit: Fixed a NullReferenceException when editing a binding whose type has its own property drawer, such as a LocalizedString binding. (UUM-160734)
+      - UI Toolkit: Fixed a UI Toolkit element keeping the previous UI Animation Clip's animated values in a Player after switching to another clip. (UUM-158090)
+      - UI Toolkit: Fixed a world-space panel moving and resizing when children of a rotated element with a filter were translated along the Z axis. (UUM-163600)
+      - UI Toolkit: Fixed absolutely positioned elements getting invalid positions in a container with justify-content: space-around and no other children. (UUM-162866)
+      - UI Toolkit: Fixed absolutely positioned elements without offsets ignoring the padding and border of their parent and their own margins when centered or aligned to the end.
+      - UI Toolkit: Fixed an ArgumentNullException that left elements unstyled when a USS rule set transition-property to a value that is not a property name, such as a length. (UUM-163443)
+      - UI Toolkit: Fixed an ArgumentOutOfRangeException in the style update when a USS grid track used minmax() with one argument. The importer now reports a warning for this value. (UUM-163438)
+      - UI Toolkit: Fixed an exception thrown when a panel is disposed while a GenericDropdownMenu is open. (UUM-165123)
+      - UI Toolkit: Fixed an issue where a USS filter that referenced a Filter Shader Graph by name, without a file ID, was not applied. (UUM-163545)
+      - UI Toolkit: Fixed an issue where ScrollToItem and ScrollToItemById did not show the target item in a ListView, TreeView, MultiColumnListView or MultiColumnTreeView that uses DynamicHeight virtualization, when the row heights depend on the row content. (UUM-162969)
+      - UI Toolkit: Fixed an InvalidOperationException thrown by a component's [RegisterCallback] handler, or by its [StyleProperty] sync, when an earlier callback for the same event removed the component. (UUM-162717)
+      - UI Toolkit: Fixed Arabic Lam-Alef ligatures not rendering in the UXML Inspector preview and UI Builder canvas. (UUM-164006)
+      - UI Toolkit: Fixed AssetTableEntry keeping old data cached when it was added to the table again. (UUM-162826)
+      - UI Toolkit: Fixed background-image transitions starting when a linear gradient only changed its angle unit, such as from 90deg to 0.25turn. (UUM-163673)
+      - UI Toolkit: Fixed callbacks registered with an argument value through RegisterCallback being skipped after EventArg.Unregister removed an equal value from the same element.
+      - UI Toolkit: Fixed compilation error when a [VisualElementComponent] struct that declared [OnComponentChanged] method and a [UxmlObjectReference] field. (UUM-163936)
+      - UI Toolkit: Fixed CS0618 obsolete API warnings from RuntimeUITestFixture in projects that use the UI Test Framework package. (UUM-163958)
+      - UI Toolkit: Fixed edits to a style sheet imported by a theme not restyling panels until it is reimported. (UUM-160336)
+      - UI Toolkit: Fixed EventCallbackGroup.Unregister removing the wrong callbacks when one of its callbacks was also registered on its own, or when another registered group started with the same callback.
+      - UI Toolkit: Fixed filter and backdrop-filter transitions starting when a value only changed its unit, such as from 90deg to 0.25turn. (UUM-163622)
+      - UI Toolkit: Fixed FilterParameter equality returning false between a filter value authored in USS with a unit and a FilterParameter created from script with the same value. (UUM-163621)
+      - UI Toolkit: Fixed flex containers with flex-wrap not wrapping items that only overflow because of column-gap or row-gap. (UUM-162869)
+      - UI Toolkit: Fixed flex-wrap: wrap-reverse placing lines on the wrong side when the container has uneven cross-axis padding or border, or its children have uneven cross-axis margins. (UUM-162867)
+      - UI Toolkit: Fixed graphics memory growing each time an SVG thumbnail was rendered, which could exhaust memory when generating thumbnails for thousands of SVG files. (UUM-162582)
+      - UI Toolkit: Fixed import warnings on grid-column and grid-row values that use auto or start with span, such as span 2 / 4. (UUM-163903)
+      - UI Toolkit: Fixed InvalidCastException when two RegisterCallback calls on the same element pass the same object with different argument types. (UUM-165347)
+      - UI Toolkit: Fixed linear gradient backgrounds being drawn at a distorted angle on elements that are not square. (UUM-160804)
+      - UI Toolkit: Fixed Localization package breaking iOS projects on Xcode 27.2 by adding the Tests target's InfoPlist.strings group to the main group. (UUM-164807)
+      - UI Toolkit: Fixed Localization package throwing an exception when exporting an iOS project that uses the Swift Xcode project type. (UUM-164828)
+      - UI Toolkit: Fixed newly created TSS theme files missing from the UI Builder Theme dropdown after the toolbar was removed and re-added. (UUM-164023)
+      - UI Toolkit: Fixed pointer picking on curved world-space elements returning inconsistent results for rays that land on or next to an element's edge. (UUM-163561)
+      - UI Toolkit: Fixed single pixels of an element's background showing through the corners of a border that is thicker than its border radius. (UUM-159554)
+      - UI Toolkit: Fixed style sheet headers reading "<null>" in the Style Sheets window after the style sheet is reimported. (UUM-160335)
+      - UI Toolkit: Fixed text drawn with MeshGenerationContext.DrawText being half the size of a Label when the Panel Settings Scale is 2. (UUM-164240)
+      - UI Toolkit: Fixed text fields using the Advanced Text Generator sometimes showing a stale cursor position, selection or text after losing focus or being redrawn. (UUM-162431)
+      - UI Toolkit: Fixed text with a fractional width sometimes rendering a different number of lines than its layout box when using the Advanced Text Generator. (UUM-162742)
+      - UI Toolkit: Fixed the angle unit dropdown in the UI Builder Inspector listing the none and initial options, which had no effect when selected. (UUM-159103)
+      - UI Toolkit: Fixed the ListView drag hover bar being hidden behind alternating row backgrounds when dragging an item to the end of the list. (UUM-163103)
+      - UI Toolkit: Fixed the UI Builder Data Source Path field missing nested paths when the Data Source Type has a large number of paths. (UUM-163810)
+      - UI Toolkit: Fixed the UI Builder Template Columns and Template Rows lists showing a 1fr track after the track count was set to 0. (UUM-162948)
+      - UI Toolkit: Fixed UI Toolkit text disappearing and an "Unable to generate text" error appearing after reimporting the font file the text uses. (UUM-162073)
+      - UI Toolkit: Fixed UI Viewport Paste being unavailable when the document row of a scene UI Document is selected. (UUM-164360)
+      - UI Toolkit: Fixed UXML import errors and warnings not including the source asset path in the Console. (UUM-165227)
+      - UI Toolkit: Made the Z-Index pages of the UI Toolkit Samples window adapt to narrow window widths and fixed the Animated Z-Index sample's stacking order. (UUM-165124)
+      - Unity Physics: Fixed direct-solved bodies losing contacts, jumping or falling through colliders, and simulations not being repeatable, when a body pair has more than one contact manifold (for example a compound collider touching in two places). (UUM-162201)
+      - URP: Fixed the Render Pipeline Converter so that it no longer stops responding when it converts a Post-process Volume on a child object of a Prefab instance, which left the Project Auditor Migrate to URP Fix button stuck on Running Converter. (UUM-163940)
+      - URP: Fixed the ungrammatical tooltip of the Overdraw Mode setting in the Rendering Debugger. (UUM-164455)
+      - VFX Graph: Fixed Assets > Create > Visual Effects > Visual Effect Defaults silently overwriting an existing Visual Effects Defaults asset. The new asset is now created in the selected folder with a unique name. (UUM-163412)
+      - VFX Graph: Fixed edits to blackboard properties at times being undo-able but not redo-able. (UUM-162215)
+      - Video: VideoClip.width and VideoClip.height now reports full coded size in case of H.264 or H.265 clips with a container crop on Windows. The behaviour is now aligned with OSX. (UUM-150233)
+      - Windows: Fixed the Editor failing to start on Windows with Smart App Control enabled, because FreeImage.dll and the texture compression libraries shipped without a digital signature. (UUM-163633)
+      Package changes in 6000.7.1f1
+      Packages updated
+      - com.unity.ide.rider: 3.0.38 to 3.1.2
+      - com.unity.services.authentication: 3.9.0 to 3.9.1
+      - com.unity.services.leaderboards: 2.3.5 to 2.4.1
+      - com.unity.services.wire: 1.7.0 to 1.7.1
+      - com.unity.services.deployment: 1.8.0 to 1.8.1
+      - com.unity.services.tooling: 1.4.1 to 1.5.1
+      - com.unity.addressables.android: 1.1.1 to 1.1.2
+      - com.unity.services.levelplay: 9.5.0 to 9.7.0
+      - com.unity.services.multiplayer: 2.4.1 to 2.5.1
+      Packages added
+      - com.unity.ui.figma@1.0.0
+  ReleaseTime: 2026-12-17T13:32:51.7410000Z
