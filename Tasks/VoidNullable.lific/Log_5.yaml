@@ -1,0 +1,51 @@
+StateFormat: 2
+State:
+  Version: 3.1.0
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/VoidNullable/lific/releases/download/v3.1.0/lific-windows-x86_64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/VoidNullable/lific/releases/tag/v3.1.0
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      If you use login-free mode ([auth] required = false), upgrade and restart Lific now. A website you visited could read private data or permanently delete projects through your browser, even when Lific listened only on 127.0.0.1. Password mode was not affected by this flaw.
+      Security
+      Login-free instances now refuse requests from untrusted browser origins before granting administrator access or issuing an automatic session. An empty cors_origins list grants no cross-origin access in this mode. Thanks to the person who reported this privately.
+      Upgrading
+      - If you can't upgrade right away, stop the login-free server until you can. There is no database migration from 3.0.5.
+      - Leave [server] cors_origins empty unless you trust another site to administer the instance. Review existing entries: each listed site can read and change your data. The built-in web UI, CLI and native MCP clients need no entry.
+      - If you use a private reverse proxy for a login-free instance, set public_url to the address you open in your browser. Lific accepts login-free requests addressed to loopback or the host named in public_url.
+      Web UI
+      - Long issue identifiers now appear in full, and the label and module columns line up across rows. (#129, PR #130 by @solar0x)
+      - Pressing M on a narrow issue list opens the module picker beside the focused row, even when the module column is hidden.
+      - The Agent activity chart leaves enough room for its widest count.
+  ReleaseTime: 2026-12-17T09:49:33.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: VoidNullable.lific
+    PackageVersion: 3.1.0
+    SourceVersion: 3.1.0
+    PackageLocale: en-US
+    PublicationBindings:
+    - Mode: PullRequest
+      Writer:
+        Kind: GitHub
+        RepositoryId: "395891736"
+        ManifestPath: manifests
+      Destination:
+        Kind: GitHub
+        RepositoryId: "197275551"
+        ManifestPath: manifests
+      BaseRef: master
+  Lookup:
+    Repository: VoidNullable/lific
+    Tag: v3.1.0
+    ReleaseId: "486142577"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []
