@@ -1,0 +1,73 @@
+StateFormat: 2
+State:
+  Version: 0.1.9.012
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.012/KuKu-Remote-windows-x64-setup.exe
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.012/KuKu-Remote-windows-x64.msi
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.9.012
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.9.012
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      修复固定帧率误入静帧降频与悬浮球一键隐藏入口、修复极速版输入法候选框漂移左下角与远端输入法直传、优化 Windows WebView2 光标同步、升级 IPC ABI 至 14 与原生壳缺失命令自愈引导等 19 项更新
+      📋 中文更新说明
+      - [修复 · stream-fps] 修复手动选择固定帧率（60/90/120/144 FPS）在画面短暂静止 900ms 后仍被静帧节拍器降频至 4 FPS，且恢复操作时编码线程未即时唤醒导致 125-250ms 卡顿与帧率掉到个位数的问题；同时修复软件编码器将静帧 4 FPS 写入采集上限的隐患。
+      - [修复 · stream-fps] 悬浮球展开菜单新增一键「隐藏悬浮球」按钮，并在「控制中心 → 键鼠与操作」提供清晰的 ON/OFF 开关（顶栏处于锁定隐藏时自动保护防止误关无法恢复）。
+      - [修复 · ime-input] 修复极速版（统信 UOS / Linux / Windows / macOS Lite）远控画布无条件启用本地输入法且未上报光标矩形导致候选框固定弹出在窗口左下角，以及普通字母/标点未以物理键码直传而无法使用被控端输入法的问题：桌面被控端默认切换为「远端输入法」物理键码直传（顶部栏提供一键「远端输入法 / 本机输入法」切换），开启本机输入法时候选框自动锚定至最近点击坐标。
+      - [修复 · ime-input] 优化 Windows 完整版 WebView2 在分辨率切换（如 2560×1440 切 1920×1080）、DPI 变更、窗口缩放及重获焦点时主动同步 NotifyParentWindowPositionChanged，并将弹窗背景模糊隔离至伪元素层，降低反馈弹窗等输入框输入法候选框坐标偏移概率。
+      - [修复 · ota-ipc-abi] 递增 KUKU_REMOTE_IPC_ABI 至 14 并修复智能更新在热点版本相同但原生版本落后时的判断逻辑，避免旧版原生壳加载调用新 Tauri IPC 命令的界面热更包；当发生缺失命令报错时自动本地化提示并弹出完整包覆盖安装升级引导。
+      - [修复 · macos-capture] 修复 macOS 远控退出后 ScreenCaptureKit 视频/音频流异步启停竞态及主屏幕/音频闲置未回收导致系统菜单栏持续显示「当前正在共享」的问题，并在检测到系统「停止共享」(-3817) 时立即清理全部音视频捕获流并断开活跃远控会话。
+      - [修复 · session-pop] 新增 /v1/signal 长连接心跳轮换 PoP 续验与服务端时钟校准，以及 Web 控制端基于不可导出 SubtleCrypto ECDSA P-256 的请求级会话签名绑定。
+      - [修复 · mobile-ui] 修复不支持 color-mix(in lab) 的老版本安卓 WebView 将 Tailwind v4 的 bg-destructive/10、bg-destructive/15 回退渲染为不透明纯红导致手机端反诈确认弹窗倒计时角标、警示说明框与按钮文字被纯红遮挡的问题；改为兼容全版本 WebView 的 rgba 半透明警示底色变量并对确认主按钮强制高对比度白字。
+      - [优化 · self-hosted-relay] 未登录且未启用免登录私有云时，在添加/导入自建中继节点弹窗默认勾选「同时启用为免登录私有云（9 位 ID 跨网组网）」，并在已保存自建节点卡片新增一键「设为免登录私有云」按钮；首页「被控端 → 本机识别码」检测到仅配置了中继节点时改用精确提示并提供一键启用私有云与直达「私有网络」设置的引导，消除“已配自建节点仍提示未配置”的歧义。
+      - [优化 · file-transfer] 1. 桌面端默认开启完整文件系统（全部磁盘）访问并在「设置 → 权限 / 安全」新增文件访问范围切换（完整文件系统 / 仅用户目录 / 仅共享沙箱），修复 macOS/Linux/Android 完整目录与根目录浏览及 @drives 错误本地化，Android 官网版（full/agent）新增全部文件访问权限（MANAGE_EXTERNAL_STORAGE）授权引导；2. Windows 开启被控时弹窗提示建议提权为管理员并支持一键「提权到管理员并开启」，受限权限下持续警示 UAC 与登录界面不可用；3. 全部设备列表与自定义分组均按在线置顶排序并细分「在线 / 离线」子分组。
+      - [优化 · quality] 在桌面端与移动端「画面与帧率」画质选择中新增 1.5K（1260P）与 3K（1800P）档位，并将画质选项优化为 4×2 对称网格布局，同时补齐 Web/Rust 端预设解析、偏好持久化与码率阶梯适配。
+      - [修复 · private-cloud-auth] 1. 修复 kuku-relay 私有云静态房间中待命预连接在 90 秒未配对超时清理时误杀已配对活跃主会话及媒体子流的问题，改为仅清理当前未配对等待槽位；2. 修复使用 5 分钟动态安全码验证后重连缺失会话级临时重连凭据导致反复弹出安全码框的问题（仅签发最长 15 分钟内存态临时重连凭据，绝不永久信任设备），默认保持勾选并明确提示差异，同时在取消弹窗时立即终止自动重连循环。
+      - [修复 · lan-discovery] 修复开启 Tailscale/VPN（tun_active=true）时 172.19.. 物理网卡局域网 IP 被无条件当作虚拟网卡过滤的问题（区分真实物理网卡归属与真实 TUN/198.18 假 IP）；修复切换仅局域网模式时确保开启本地监听并保留账号绑定信息、被踢下线触发局域网扫描，并在识别码与设备列表连接（含云端离线或仅中继设置下）补全书签/缓存/UDP 局域网直连回退。
+      - [修复 · linux-video] 修复 Linux 进程内 NVENC 初始化预设配置时未设置内层 preset_cfg.version 及 P1/tuning_info/CUDA buffer_format 参数不匹配导致的 NV_ENC_ERR_UNSUPPORTED_PARAM (12) 降级失效问题（避免 GTX 1660 SUPER 等独显误退化至核显 VA-API）；同时固定 VA-API H.264 SPS VUI 时钟基准并在每个关键帧重载实时帧率码控参数，消除动态帧率切换触发客户端解码器频繁重建导致的卡顿。
+      - [修复 · ota-updater] 新增单飞更新协调器与全局单调进度状态库（get_app_update_state），修复切换设置标签页重头下载与 6 线程分段下载/镜像回退导致的进度条来回跳动、移除 20 秒误判卡死定时器与重复横幅；补齐镜像与失败诊断落盘及界面 Toast/失败详情展示；加固 Linux 更新临时文件 RAII 清理、sync_data 落盘、原子 rename 替换及 pkexec 提权取消保护。
+      - [优化 · self-hosted-relay] 移除独立私有云配置与中继目录发现，全面收敛为统一自建中继：输入 9 位识别码跨网直连并自动保存至本机书签；加固自建中继 URL 校验（拦截官方域名及 IMDS/链路本地地址）并强制至少 8 位访问密钥；新增测速验签与服务端 Ed25519 公钥一键固定、真实待命连接遥测状态栏；移动端（Android/iOS/HarmonyOS 手机）在自建中继下严格收敛为仅主控模式。
+      - [优化 · build] 为开源自托管构建新增编译期可选去云端开关（前端 KUKU_ENABLE_CLOUD=0、Rust --no-default-features 关闭 cloud 特性），官方发布包默认完整开启云端服务。
+      - [修复 · diag-crash] 1. 修复 kuku-proto 诊断日志脱敏按字节长度切片版本号前缀时切中多字节中文 UTF-8 字符边界引发 panic（并导致 Linux ARM64 极速版从磁盘重载旧告警日志时首帧秒退死循环）的严重问题，改为安全的原始字节后缀比对；2. 补齐同一行多个用户主目录路径与 Bearer 凭据脱敏循环；3. 极速版启动刷新仅在诊断标签页激活时按需预拉取日志快照，彻底阻断首帧启动崩溃链路。
+      - [修复 · lan-only-scope] 修复 0.1.9.010 起将本机被控端的「仅允许局域网连接」误扩展为主控端出站连接拦截（且将本机拦截提示与对端拒绝复用同一 lan_only_mode 错误码，导致界面误报“目标被控设备已开启仅允许局域网连接”）的问题：恢复本机仅局域网开关只约束入站被控防线，保留对离线/仅局域网目标的局域网直连回退，并为本机拦截分配独立错误码与准确文案。
+      - [修复 · macos-audio] 1. 修复 macOS 专用系统音频 SCStream 未注册 SCStreamOutputTypeScreen 虚拟接收器且 onScreenWindowsOnly=YES 导致 ScreenCaptureKit 丢包/断流无声的问题；2. 增加 CoreAudio 默认输出设备切换（扬声器/耳机/HDMI）监听与 3 秒零回调看门狗自动重绑，并补充 audio.macos 全链路诊断日志；3. 为 KuKu Remote 完整版与极速版新增 NSAudioCaptureUsageDescription 与屏幕/事件权限描述清单。
+      - [修复 · windows-session-vdd] 1. 修复无外接显示器主机通过 Windows 远程桌面（RDP）关闭连接进入 WTSDisconnected 状态后，OpenInputDesktop 返回空被误判为 UAC 安全桌面而永久卡在 0 帧等待的问题；2. 在 Session 0 系统服务新增受鉴权的控制管道（SVC_OP_REATTACH_SESSION_TO_CONSOLE），当有远控连接活跃时通过 WinStationConnectW/tscon 自动将断连 RDP 会话安全回迁至 Console 并拉起 MttVDD 虚拟显示器（同时排除 RDP 虚拟显示适配器对 MttVDD 探测的误导并订阅 WM_WTSSESSION_CHANGE 拓扑事件）。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      KuKu Remote v0.1.9.012 (2026-12-17)
+      Fix fixed-FPS still-mode throttling and add direct Floating Ball hide control, Fix Lite bottom-left IME box with remote-IME HID passthrough and harden Windows WebView2 IME bounds sync, Bump IPC ABI to 14 & Native Core Upgrade Prompt & 16 More Updates
+      🐛 Bug Fixes
+      - stream-fps: Fixed manually locked FPS (60/90/120/144 FPS) still dropping into 4 FPS still-mode throttling after 900ms and leaving the shared encode worker sleeping up to 250ms on resume; also prevented software-encoder still pacing from lowering the capture FPS ceiling.
+      - stream-fps: Added a direct Hide Ball action inside the expanded Floating Ball bar and upgraded the Control Center Input tab toggle to an explicit ON/OFF switch (protected while the top bar is locked hidden).
+      - ime-input: Fixed KuKu Remote Lite (UOS/Linux/Windows/macOS) unconditionally enabling local IME on the full remote canvas without a caret rect (anchoring candidates to the bottom-left corner) and withholding unmodified character keys from remote IMEs: desktop hosts now default to Remote IME raw HID passthrough with a 1-click Remote/Local IME HUD toggle, and Local IME anchors its caret to the last click position.
+      - ime-input: Triggered WebView2 NotifyParentWindowPositionChanged on Windows display/DPI/resize/focus events and isolated modal backdrop-filter onto a ::before layer to keep TSF/IME caret coordinates accurate inside desktop modals.
+      - ota-ipc-abi: Increment KUKU_REMOTE_IPC_ABI to 14 and fix smart-update native-version comparison when hot UI is ahead of native binary, preventing older native shells from loading UI bundles that invoke newer Tauri IPC commands; localize missing-command errors and automatically trigger the full-package upgrade prompt.
+      - macos-capture: Fix macOS ScreenCaptureKit video/audio teardown race and missing primary/dedicated-audio idle reaper that left the menu-bar 'Screen Sharing' indicator stuck after disconnect, and immediately tear down all capture streams and disconnect active sessions when macOS native 'Stop Sharing' (-3817) is clicked.
+      - session-pop: Add rolling /v1/signal keepalive Proof-of-Possession challenge verification with server clock calibration and non-extractable WebCrypto ECDSA P-256 session binding on the Web controller.
+      - mobile-ui: Fix Tailwind v4 bg-destructive/10 and bg-destructive/15 falling back to opaque red on older Android WebViews without color-mix(in lab), which made mobile anti-fraud warning boxes, countdown pills, and destructive button labels unreadable; migrate destructive surfaces to universal rgba CSS variables and enforce high-contrast white-on-red action buttons.
+      - private-cloud-auth: 1. Fix kuku-relay tearing down live paired primary sessions and media substreams when an unpaired standby socket times out at 90s in the same static room; 2. Issue an ephemeral 15-minute session-scoped reconnect ticket (without enrolling permanent device trust) on dynamic security code auth, clarify permanent trust vs session reconnect copy, and halt auto-reconnect loops immediately when the prompt is cancelled.
+      - lan-discovery: Check physical non-TUN interface ownership before treating 172.19.. addresses as proxy TUN IPs when tun_active is true, start the LAN listener and keep bound user ID when entering lan_only_mode, trigger LAN rescan on peer kick, and add bookmark/cached/UDP direct LAN fallbacks for cloud-offline or lan_only_mode hosts.
+      - linux-video: Initialize nested preset_cfg.version alongside matching P1 ultra-low-latency tuning, legacy HP fallback, and CUDA buffer_format in Linux NVENC to eliminate NV_ENC_ERR_UNSUPPORTED_PARAM (12) fallbacks on recent NVIDIA drivers; keep VA-API SPS VUI timing constant across dynamic FPS changes while re-asserting rate control on IDRs.
+      - ota-updater: Add single-flight OTA coordinator and persistent monotonic frontend progress store (get_app_update_state), eliminate tab-switch restarts and out-of-order 6-worker/failover progress jumps, remove false 20s stall timers, surface full mirror/failure diagnostics via Toast and UI card, and harden Linux OTA temp cleanup, sync_data, atomic rename, and post-pkexec handoff.
+      - diag-crash: 1. Fix UTF-8 char-boundary panic in kuku-proto diagnostic scrubbing when scanning version prefixes after multi-byte CJK text (which caused Linux ARM64 Lite to crash repeatedly on launch after persisting a Chinese warning log); 2. Fix multi-occurrence home-path and Bearer redaction loops on the same line; 3. Defer Lite startup diag_snapshot refresh until entering the Service/Diagnostics tab.
+      - lan-only-scope: Restore lan_only_mode to inbound hosting protection only so enabling LAN-only security on the local host no longer blocks outbound Cloud/WAN control from the same device, while preserving direct LAN fallback for offline/LAN-only remote peers and separating local vs. remote error localization codes.
+      - macos-audio: 1. Attach a lightweight dummy SCStreamOutputTypeScreen sink and set onScreenWindowsOnly=NO on the dedicated macOS audio SCStream so ScreenCaptureKit reliably delivers audio samples; 2. Add CoreAudio default-output route-change listener, 3s zero-callback watchdog rebind, and audio.macos telemetry diagnostics; 3. Add NSAudioCaptureUsageDescription/NSScreenCaptureUsageDescription/NSAppleEventsUsageDescription Info.plist entries for Full and Lite macOS bundles.
+      - windows-session-vdd: 1. Distinguish WTSDisconnected RDP sessions from UAC Secure Desktop so capture/input recovery runs instead of stalling with 0 frames when RDP closes; 2. Add authenticated Session-0 service pipe (WinStationConnectW/tscon fallback) to reattach disconnected RDP sessions to Console while an active controller is streaming, exclude ephemeral RDP display adapters from virtual display checks, and subscribe to WM_WTSSESSION_CHANGE to bring up MttVDD immediately.
+      ✨ Improvements & Architecture
+      - self-hosted-relay: Suggest and default-check 'Also enable as login-free Private Cloud (9-digit Peer ID mesh)' when adding or importing a self-hosted relay while signed out, add a one-click 'Use as Private Cloud' button on saved relay cards, and replace the misleading LAN-only notice on the home Receive tab with clear guidance and a one-click promotion action when a relay node is configured without Private Cloud.
+      - file-transfer: 1. Default desktop remote file transfer to full_filesystem, add a Remote File Access Scope selector (Full Filesystem / User Home / Shared Sandbox) in Settings → Permissions & Security, fix macOS/Linux/Android root & POSIX directory navigation plus @drives error localization, and add All-Files Storage Access (MANAGE_EXTERNAL_STORAGE) wizard/manifest support to Android website editions (full/agent); 2. Prompt for Administrator elevation when enabling Windows controlled mode with one-click 'Elevate to Admin & Enable', and display persistent limited-privilege warnings for UAC and Windows login/lock screen restrictions; 3. Sort all device lists online-first and partition every group into Online and Offline sub-groups.
+      - quality: Added 1.5K (1260p) and 3K (1800p) presets to desktop and mobile Stream & FPS quality selectors with a balanced 4x2 grid layout, plus preference persistence, Web/Rust preset parsing, and encoder bitrate tier tuning.
+      - self-hosted-relay: Removed standalone Private Cloud settings and relay peer directory discovery, converging onto unified Self-Hosted Relay: direct 9-digit Peer ID connection with automatic local bookmark saving; hardened relay URL validation (blocking official domains and IMDS/link-local addresses) with mandatory 8+ char Access Key; added relay probe & 1-click Ed25519 pubkey pinning plus live standby telemetry; enforced mobile controller-only policy on self-hosted relays across Android, iOS, and HarmonyOS phones.
+      - build: Added an optional compile-time cloud-free build switch for self-hosted OSS builds (frontend KUKU_ENABLE_CLOUD=0 and Rust --no-default-features without cloud), while official releases keep full cloud capabilities enabled by default.
+  RealVersion: 0.1.9
+  ReleaseTime: 2026-12-17T05:38:05.0000000Z
