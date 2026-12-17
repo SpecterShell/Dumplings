@@ -1,0 +1,110 @@
+StateFormat: 2
+State:
+  Version: 0.174.0
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://nuphos-releases.s3.amazonaws.com/desktop/Nuphos-0.174.0-x64.exe
+  - Architecture: arm64
+    InstallerType: nullsoft
+    InstallerUrl: https://nuphos-releases.s3.amazonaws.com/desktop/Nuphos-0.174.0-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/nuphos/nuphos/releases
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Highlights
+      - Bots. Owners can choose and change a Bot's personality (#7353) and upload a photo as the Bot avatar (#7397). Same-account Bots use one Bot DM per pair (#7458, #7473).
+      - Chat. Mermaid diagrams open in a fullscreen viewer with zoom (#7331), Bot chats show a working indicator while a Bot is thinking (#7417), and the image viewer has a context menu and side arrows (#7298).
+      - Connectors. Connect multiple Google accounts per team (#7197), connect your own Monid API key through the Vault (#7439), and add the Robinhood Trading connector (#7351). Supabase and Vercel write tools use per-binding write consent (#7371, #7349).
+      - Point and Ask. Send a selection to a Bot and remember the target (#7395).
+      - Mac. A Mac copy running from a read-only volume now offers to move itself, since it never updates there.
+      Compatibility
+      - Desktop 0.174.0 is intended for Backend 0.195.0. The Bot DM, Monid Vault key and write-consent changes rely on Backend changes shipped in 0.195.0; behavior against older Backends is not verified.
+      - Other components are independent of this release. The bundled local runtime is Runtime 0.1.111.
+      Upgrading from v0.173.0
+      No action needed. The app updates itself. To install manually, use the download links above.
+      What's Changed
+      - fix: list every Google tool in the OAuth client card, disconnect copy and agent prompts by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7344
+      - refactor(ios): read billing details from computer-usage by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7350
+      - feat(sonarqube): add controlled server-side proxy for issue and hotspot triage by @yuaanlin in https://github.com/nuphos/nuphos/pull/7385
+      - feat(bots): let owners choose and change a Bot's personality by @leechenghsiu in https://github.com/nuphos/nuphos/pull/7353
+      - feat(supabase): allow curated write tools with per-binding write consent by @yuaanlin in https://github.com/nuphos/nuphos/pull/7371
+      - docs(android): draw new UI from Nuphos components instead of Material by @leechenghsiu in https://github.com/nuphos/nuphos/pull/7391
+      - docs: explain the macOS 27.3 System & App Protection Override window by @pan93412 in https://github.com/nuphos/nuphos/pull/7405
+      - ci(ios): run only smoke and changed UI suites on pull requests by @yuaanlin in https://github.com/nuphos/nuphos/pull/7422
+      - docs: explain how to check a Bot's delegated Tasks by @pan93412 in https://github.com/nuphos/nuphos/pull/7408
+      - fix(backend): verify TaskReport in DB and notify parent when report_task fails by @yuaanlin in https://github.com/nuphos/nuphos/pull/7413
+      - feat(desktop): add fullscreen Mermaid viewer with zoom controls and fix wheel scroll capture by @yuaanlin in https://github.com/nuphos/nuphos/pull/7331
+      - feat(skills): allow Vault-gated write operations in the Teable skill by @yuaanlin in https://github.com/nuphos/nuphos/pull/7363
+      - fix(desktop): prevent sidebar history overflow and route Bot Task through surfaceHistory by @yuaanlin in https://github.com/nuphos/nuphos/pull/7415
+      - fix(android): check voice input access before recording by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7418
+      - feat(backend): add a script that retires per-binding member lists by @pan93412 in https://github.com/nuphos/nuphos/pull/7341
+      - feat(firebase): add project-scoped REST helper and expand Firebase skill by @yuaanlin in https://github.com/nuphos/nuphos/pull/7367
+      - fix(backend): give Antigravity every Nuphos tool by name by @yuaanlin in https://github.com/nuphos/nuphos/pull/7410
+      - test(e2e): wait for the parent's unreported-thread turn before turning fast mode off by @yuaanlin in https://github.com/nuphos/nuphos/pull/7438
+      - fix(mobile): say a secret asked for a connector is sealed, not saved on the runtime by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7291
+      - feat(desktop): show fallback working indicator in Bot chats by @yuaanlin in https://github.com/nuphos/nuphos/pull/7417
+      - docs(i18n): translate trigger Notifications section into Chinese by @pan93412 in https://github.com/nuphos/nuphos/pull/7423
+      - feat(sentry): allow optional write scopes when connecting a Sentry account by @yuaanlin in https://github.com/nuphos/nuphos/pull/7388
+      - fix(e2e): excuse the recovered resume 404 on POST /agent/chat by @yuaanlin in https://github.com/nuphos/nuphos/pull/7403
+      - feat(android): show fallback working indicator in Bot chats by @yuaanlin in https://github.com/nuphos/nuphos/pull/7420
+      - chore(deploy): pin self-hosting to backend 0.194.0 by @yuaanlin in https://github.com/nuphos/nuphos/pull/7434
+      - feat: add Managed Connectors (Monid) to catalog, detail view, and credential picker by @yuaanlin in https://github.com/nuphos/nuphos/pull/7393
+      - feat(vercel): allow write tools while keeping secret and grant guardrails by @yuaanlin in https://github.com/nuphos/nuphos/pull/7349
+      - docs: remove retired Database Connections pages and references by @yuaanlin in https://github.com/nuphos/nuphos/pull/7383
+      - fix(android): closing Team members reads the teams again from every entry by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7437
+      - feat(ios): live voice calls in 1:1 Bot chats by @yuaanlin in https://github.com/nuphos/nuphos/pull/7399
+      - fix(desktop): offer to move a Mac copy that runs from a read-only volume, since it never updates there by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7429
+      - docs(troubleshooting): check which runtime a Bot uses on a failed reply by @pan93412 in https://github.com/nuphos/nuphos/pull/7433
+      - fix(runtime): keep the Nuphos MCP tools behind a proxy or a symlinked path by @yuaanlin in https://github.com/nuphos/nuphos/pull/7401
+      - refactor(backend): retire specialized Database Connections feature by @yuaanlin in https://github.com/nuphos/nuphos/pull/7370
+      - fix(ios): keep Bots without a 1:1 chat listed when added to a group chat by @yuaanlin in https://github.com/nuphos/nuphos/pull/7361
+      - feat(ios): render Mermaid diagrams inline in a sandboxed local WebView by @yuaanlin in https://github.com/nuphos/nuphos/pull/7333
+      - fix(ios): stop a Trigger's details reopening after going back by @yuaanlin in https://github.com/nuphos/nuphos/pull/7435
+      - refactor(desktop): remove specialized Database Connections UI and IPC by @yuaanlin in https://github.com/nuphos/nuphos/pull/7381
+      - feat(ios): add Team Boards browsing and sandboxed viewer by @yuaanlin in https://github.com/nuphos/nuphos/pull/7430
+      - feat(mcp): add Robinhood Trading MCP personal OAuth 2.1 connector by @yuaanlin in https://github.com/nuphos/nuphos/pull/7351
+      - feat(ios): show fallback working indicator in Bot chats by @yuaanlin in https://github.com/nuphos/nuphos/pull/7419
+      - refactor(mobile): remove database query wording from Viewer role summary by @yuaanlin in https://github.com/nuphos/nuphos/pull/7384
+      - chore(release): ios 0.77.0 by @yuaanlin in https://github.com/nuphos/nuphos/pull/7446
+      - ci: pull Docker Hub images from mirror.gcr.io by @yuaanlin in https://github.com/nuphos/nuphos/pull/7447
+      - feat(ios): rebuild Connectors as one catalog with My connections (#6414, #6415) by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/6667
+      - fix: recognize three more out-of-usage notices as a usage limit by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7449
+      - fix(mobile): hide Bot-to-Bot chats from the Bots list by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7448
+      - test(ios): remove the launch race from the last-team Inbox test by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7400
+      - docs(boards): document window.nuphos.board in the nuphos-boards skill by @yuaanlin in https://github.com/nuphos/nuphos/pull/7456
+      - feat(agent): define the Bot DM by its members and give each Bot pair one by @yuaanlin in https://github.com/nuphos/nuphos/pull/7458
+      - docs: fix drift in inbox, helm, tasks, sonarqube, voice and triggers pages by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7460
+      - fix(backend): default Supabase and Vercel bindings to read-only unless write consent is sent by @yuaanlin in https://github.com/nuphos/nuphos/pull/7463
+      - test(ios): drop duplicate UI tests and move logic checks to unit tests by @yuaanlin in https://github.com/nuphos/nuphos/pull/7426
+      - fix(vercel): treat invalidToken 403 as reconnect and report permission errors by @yuaanlin in https://github.com/nuphos/nuphos/pull/7466
+      - docs: explain first-launch language and Bot templates with Group Chats by @pan93412 in https://github.com/nuphos/nuphos/pull/7444
+      - feat(desktop): image viewer context menu and side arrows by @leechenghsiu in https://github.com/nuphos/nuphos/pull/7298
+      - docs(cli): Docker stop switch is off by default on every computer by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7470
+      - feat(desktop): send Point and Ask to a Bot and remember the target by @yuaanlin in https://github.com/nuphos/nuphos/pull/7395
+      - fix(ios): validate board item ids and request paths before dispatch by @yuaanlin in https://github.com/nuphos/nuphos/pull/7478
+      - feat(monid): support connecting your own Monid API key via Nuphos Vault by @yuaanlin in https://github.com/nuphos/nuphos/pull/7439
+      - docs(skills): fix stale tailnet database and dashboard runtime notes by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7469
+      - feat(desktop): upload a photo as the Bot avatar in Edit Bot by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7397
+      - feat(bot-dm): same-account Bots use the Bot DM, with a deprecation note by @yuaanlin in https://github.com/nuphos/nuphos/pull/7473
+      - feat(desktop): connect multiple Google accounts per team by @rohitp30 in https://github.com/nuphos/nuphos/pull/7197
+      - ci(ios): boot the UI test simulator after the build, not beside it by @yuaanlin in https://github.com/nuphos/nuphos/pull/7468
+      - fix: default live voice to gemini-3.8-live and log socket close codes by @yuaanlin in https://github.com/nuphos/nuphos/pull/7479
+      - Add Vercel token client for direct short-lived token renewal by @yuaanlin in https://github.com/nuphos/nuphos/pull/7480
+      - fix(desktop): stop calling Supabase, Figma and Firebase read-only by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7471
+      - docs(sonarqube): narrow what a read-only token cannot do by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7472
+      - fix(cli): stop nuphos agent when its computer was removed while the tunnel was down by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7474
+      - refactor(sandbox): share subframe guard across desktop, ios and android webviews by @yuaanlin in https://github.com/nuphos/nuphos/pull/7477
+      - fix(agent): do not remind the agent of a turn that was stopped by @yuaanlin in https://github.com/nuphos/nuphos/pull/7491
+      - fix(ios): say when Google revokes the grant on disconnect by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7493
+      - refactor: save connection access only as private or team by @pan93412 in https://github.com/nuphos/nuphos/pull/7390
+      - chore(release): backend 0.195.0, runtime 0.1.111, cli 0.41.1 by @yuaanlin in https://github.com/nuphos/nuphos/pull/7496
+      - chore(release): desktop 0.174.0, ios 0.78.0, android 1.55.0 by @yuaanlin in https://github.com/nuphos/nuphos/pull/7502
+      Full Changelog: https://github.com/nuphos/nuphos/compare/v0.173.0...v0.174.0
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/nuphos/nuphos/releases/tag/v0.174.0
+  ReleaseTime: 2026-12-17T08:26:57.0000000Z

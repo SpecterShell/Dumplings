@@ -1,0 +1,69 @@
+StateFormat: 2
+State:
+  Version: 0.1.82
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.1.82/Kettu-0.1.82-x64-setup.exe
+  - Architecture: arm64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.1.82/Kettu-0.1.82-arm64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Desktop, Web, and Daemon v0.1.82 Beta release: fixes across DeepSeek Harness reasoning effort on custom providers, Flowchart AI refinement, docked DevTools freezing, Cursor ACP workspace trust and Windows sign-in, Antigravity rewind after subagents, CodeBuddy ACP model probing, Windows Codex updates, macOS settings watchers, remote session startup options, Bot settings and work logs, Git submodules, file editor fallbacks and batch closing, artifact sync stopping, Windows update file locks, Computer use crash recovery, and reserved .test proxy fetches.
+      What changed
+      Fixed
+      - DeepSeek Custom Model API providers in DeepSeek Harness now support adjusting reasoning effort, including between turns (#6706).
+      - Workflows Flowchart AI refinement no longer times out at 60 seconds once the agent starts replying, and switching sessions keeps your instructions, progress, and errors intact (#6705).
+      - Browser Opening menus or overlays over the built-in browser no longer causes docked DevTools to flash blank (#6701).
+      - Cursor Starting or resuming a Cursor session in an untrusted folder now handles ACP workspace trust errors automatically instead of failing (#6704).
+      - Cursor Cursor on Windows now reads sign-in credentials from auth.dpapi and Windows Credential Manager instead of staying marked signed out (#6689).
+      - Antigravity Editing and rewinding a later message after a subagent run no longer truncates the thread when upstream fork is unsupported (#6699).
+      - CodeBuddy CodeBuddy Code now probes and caches selectable ACP models after sign-in and account refresh without creating stray session transcripts (#6698).
+      - Codex Updating Codex on Windows now stops idle harness processes first, handles npm shims and standalone installs reliably, and treats Store-bundled CLIs as externally managed (#6693).
+      - Agents Settings watchers on macOS now reconcile right after attachment so newly created project config folders and immediate edits are not missed during startup (#6712).
+      - Sessions Remote and non-interactive session starts now deduplicate conflicting effort options, validate model and effort choices upfront, and pause repeated startup retries after consecutive failures (#6695).
+      - Sessions Transient failures while loading a session summary now show an error fallback with retry instead of a blank screen (#6680).
+      - Bots Settings › Bots now lists and scopes Bots on remote hosts instead of hiding them, and keeps the selected host when opening Marketplace or creating a Bot (#6694).
+      - Bots Checkboxes in the Bot work log list now respond on every row instead of being intercepted by the last row (#6690).
+      - Projects Git submodules whose .git file points into .git/modules/ are now discovered automatically and supported in multi-repository worktrees (#6697).
+      - Files Clicking Open in editor on macOS now prefers the system default app for regular files and falls back cleanly when an editor fails to launch (#6691).
+      - Files Batch-closing file tabs now prompts on dirty tabs with disk conflicts or failed auto-saves instead of silently skipping them (#6687).
+      - Artifacts Stopping artifact project file sync now waits for in-flight writes to finish before clearing sync state (#6678).
+      - Updates Windows updates now detect processes locking Kettu files and report the blocking file and process instead of failing with a generic uninstall error (#6686).
+      - Computer use Repeated cua-driver crashes now trigger a circuit breaker with screen-action fallback guidance and cleaner overlay recovery (#6683).
+      - Network Public proxy fetches for plugins and remote MCP servers now block RFC 6761 .test and other reserved non-public hostnames (#6685).
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      桌面端、网页端与 Daemon 的 v0.1.82 Beta 版本：修复 DeepSeek Harness 自定义模型供应商思考强度调节、流程图 AI 微调超时与切会话丢状态、内置浏览器停靠 DevTools 闪白、Cursor ACP 工作区信任与 Windows 登录态识别、Antigravity 子智能体后回溯、CodeBuddy ACP 模型探测、Windows Codex 更新、macOS 设置监听启动竞态、跨机与非交互会话启动校验、Bot 设置与工作记录多选、Git 子模块发现、文件编辑器打开与批量关闭、Artifact 同步停止竞态、Windows 更新文件占用提示、计算机操作崩溃熔断与 .test 保留域名代理拦截等问题。
+      修复
+      - DeepSeek DeepSeek Harness 使用自定义模型 API 供应商时现已支持调节思考强度，并支持在回合间切换（#6706）。
+      - 工作流 流程图 AI 微调在智能体开始回复后不再于 60 秒固定超时，切换会话也会保留微调指令、进度与错误状态（#6705）。
+      - 浏览器 在内置浏览器上打开菜单或浮层时，停靠的 DevTools 区域不再瞬间变白闪烁（#6701）。
+      - Cursor 在未信任目录启动或恢复 Cursor 会话时，会自动处理 ACP 工作区信任校验错误而不再直接失败（#6704）。
+      - Cursor Windows 端 Cursor 现已支持读取 auth.dpapi 与 Windows 凭据管理器中的登录凭据，不再一直显示未登录（#6689）。
+      - Antigravity 会话调用过子智能体后，编辑并回溯后续消息在不支持上游分叉时不再截断对话并给出清晰提示（#6699）。
+      - CodeBuddy CodeBuddy Code 在登录与刷新账号后会自动探测并缓存可选 ACP 模型列表，且不产生多余会话记录（#6698）。
+      - Codex Windows 端更新 Codex 前会先停止空闲进程、稳妥处理 npm shim 与独立安装形态，并将商店捆绑的 CLI 视为外部管理以避免破坏安装（#6693）。
+      - 智能体 macOS 设置目录监听在挂载后会短延迟复核，避免 FSEvents 异步启动窗口漏掉刚创建的项目配置目录或即时修改（#6712）。
+      - 会话 跨机与非交互启动会话时会自动去重冲突的思考强度选项、提前校验模型与参数，并在连续启动失败后暂停重试避免高频重连（#6695）。
+      - 会话 加载会话摘要遇到瞬时错误时改为展示带重试按钮的错误回退界面，不再白屏（#6680）。
+      - Bot 设置 › Bot 现已按所选主机正常列出并管理远端主机上的 Bot，从主机范围打开市场或新建 Bot 时也会保留目标主机（#6694）。
+      - Bot Bot 工作记录列表的每一行复选框均可正常多选与逐条取消，不再被最后一行拦截点击（#6690）。
+      - 项目 自动发现 .git 文件指向 .git/modules/ 的 Git 子模块，并在多仓工作树创建与管理中正常支持（#6697）。
+      - 文件 macOS 上点击「使用编辑器打开」普通文件时优先尊重系统默认应用，并在编辑器启动失败时依次优雅回退（#6691）。
+      - 文件 批量关闭文件标签页时，遇到磁盘冲突或自动保存失败的未保存标签会聚焦提示并逐个确认，不再静默跳过（#6687）。
+      - Artifacts 停止 Artifact 项目文件同步时会先等待在途写入完成，再清理同步状态（#6678）。
+      - 更新 Windows 更新现会检测占用 Kettu 文件的第三方进程，明确提示被锁文件与占用进程信息，不再仅报通用卸载错误码（#6686）。
+      - 计算机操作 cua-driver 连续崩溃时触发滑动窗口熔断并提示改用屏幕坐标操作，浮层轮询降级更稳健（#6683）。
+      - 网络 插件与远程 MCP 的公开代理请求现会拦截 RFC 6761 .test 及其他保留非公开域名（#6685）。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/KettuAI/Kettu/releases/tag/v0.1.82
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/KettuAI/Kettu/releases/tag/v0.1.82
+  ReleaseTime: 2026-12-17T06:50:49.0000000Z

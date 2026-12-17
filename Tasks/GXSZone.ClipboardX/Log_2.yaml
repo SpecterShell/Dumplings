@@ -1,0 +1,38 @@
+StateFormat: 2
+State:
+  Version: 0.8.14
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/GXSZone/ClipboardX/releases/download/v0.8.14/clipboardx-windows-x86_64-setup.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      全面统一设计系统 Token、双栏/单栏操作体验精简与窗口级零抖动交互根治版本：落地统一字阶/圆角/图标设计规范、四档全等高响应式右栏操作底栏、固定双槽位零抖动右键清洗二级菜单、超长 URL 预览自动换行，并从底层架构彻底根治冷启动双栏首帧过窄与拖动边框缩放误触发巨型白胶囊问题。
+      🎨 统一设计系统 Token、顶栏降噪与列表/预览视觉精修
+      - 参数级设计系统与架构公理守卫：在 cbx-model 与 cbx-ui-primitives 中统一字号/行高/字重阶梯、圆角体系、无边框卡片层次与精调细线 SVG 图标，新增 design_system 架构公理持续锁定视觉令牌一致性。
+      - 顶栏减负、搜索栏对齐与列表信息层级优化：精简单栏顶栏只保留高频核心控制并将「设置」移至双栏顶栏，工具聚合收敛至统一「工具箱」弹窗；双栏搜索栏与左侧列表栏严格等宽对齐；优化列表次行信息排布（来源应用紧跟相对时间流式追加）与右侧快捷键/快捷操作留白；修复右侧预览与悬停预览卡片中超长无空格 URL 横向溢出裁切操作栏的问题。
+      ⚡ 四档等高响应式右栏 Action Dock 与无溢出文本清洗卡片
+      - 全宽到极窄四档等高自适应底栏：将右栏底部操作栏拆分为独立宽度预算引擎（action_dock.rs），四档响应统一采用单一 control_height（26px / 24px / 22px），彻底消除窄栏下「粘贴」主按钮比同行图标高 2px 的视觉阶梯，并全宽保留 [贴图][置顶][收藏][分组][编辑][删除] 全部直达动作（取消遮挡预览区的溢出「更多」弹窗与冗余的双栏右键菜单）。
+      - 14 项文本清洗与转换浮窗防裁切：双栏点击清洗入口弹出共享 14 项清洗与命名转换卡片，按实时窗口与右栏宽度双向夹紧并自动浮于操作底栏上方 10px，杜绝右侧溢出与压盖底栏。
+      🪟 单栏右键菜单扁平化与固定双槽位零抖动二级清洗弹窗
+      - 扁平单行右键菜单与 0ms 悬停即收：去除单栏右键菜单中与列表行重复的「置顶/收藏」磁贴，全员改为清爽横向单行条目；鼠标从右键菜单滑向列表其他条目时 0ms 即时收起并切换。
+      - 固定双槽位透明画布 + 精确动态点击穿透：在 Windows / macOS 自定义阴影平台上，带文本清洗能力的右键弹窗打开时一次性预分配联合透明画布并将主菜单绝对坐标焊死在目标屏幕位置；Hover「清洗与转换」向外侧远离主面板展开二级清洗卡片时 0 次 window.resize、0 次 SetWindowPos、0 帧闪跳，通过 Windows WM_NCHITTEST -> HTTRANSPARENT 与 macOS 动态命中矩形透传未展开透明槽位，彻底根治二级菜单展开时主菜单跳动、右侧键帽裁切及与主面板间距拉宽问题。
+      🛡️ 冷启动双栏首帧尺寸保护与窗口边框缩放免疫胶囊折叠
+      - 冷启动双栏首帧 100% 精确到位：将主窗口几何放置令牌（window_bounds_gen）与焦点/置顶令牌（window_focus_gen）彻底解耦，防止 TopmostOnly / Activate 取消在途冷启动几何设置；加固 Windows 非激活冷启动无标题栏 WS_POPUP 窗口发现过滤器（精准排除 WS_OVERLAPPED 生命周期宿主与 0×0 热键泵窗），在 ShowWindow 后自动复检宽高偏差（> 4px 立即二次校正）并动态保护双栏最小宽度。
+      - 彻底隔离 OS 边框缩放与胶囊折叠：在 Win32 WNDPROC 中成对追踪 WM_ENTERSIZEMOVE / WM_EXITSIZEMOVE，并在缩放手柄按下、悬停折叠定时器、失焦轮询与胶囊动画交接全链路接入 is_main_window_user_resizing() 免疫保护，叠加渲染层超大 MiniCapsuleIdle 自愈守卫，彻底根治持续拖拉右边缘时面板消失变成巨型白胶囊的缺陷。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      🎨 Unified Design Tokens, Responsive Equal-Height Dock, Zero-Jitter Cascading Menu & Resize/Startup Hardening
+      Standardizes visual tokens and icon weights, introduces a 4-tier equal-height responsive Action Dock, eliminates jitter/clipping in cascading text-clean menus via a fixed dual-slot transparent canvas, wraps long URLs cleanly, and enforces cold-start geometry and border-resize invariants.
+      - Unified Design System Tokens, Top-Bar De-cluttering & Long URL Wrapping: Standardizes typography, radii, elevation, and refined SVG icon strokes guarded by a new design_system architecture axiom; streamlines the top bar (moving Settings into the dual-pane header and grouping utilities into a unified toolbox popover), aligns dual-pane search width with the list column, refines row secondary metadata with inline relative timestamps, and wraps unbroken long URLs cleanly in both right-pane and hover preview cards.
+      - 4-Tier Equal-Height Responsive Action Dock & Clamped Text-Clean Popover: Extracts a width-budgeted Action Dock (action_dock.rs) sharing a single control_height (26px / 24px / 22px) across the primary Paste button and every sibling icon button, keeps all actions reachable inline across narrow panes without overflow menus or redundant dual-pane right-click menus, and clamps the 14-action text-cleaning popover cleanly inside window bounds above the dock.
+      - Flat Slim Context Menu & Zero-Jitter Fixed Dual-Slot Cascading Submenu: Flattens slim-mode right-click menus to uniform single-row items without duplicating inline pin/favorite tiles and dismisses immediately on hovering another row; pre-allocates a fixed dual-slot transparent canvas on custom-shadow hosts (Windows & macOS) with absolute card coordinates and dynamic WM_NCHITTEST -> HTTRANSPARENT / hit-rect passthrough so hovering "Clean & Transform" expands outward away from the main panel with zero window resizes, zero moves, zero right-edge clipping, and constant 6px panel spacing.
+      - Cold-Start Dual-Pane Geometry & OS Border-Resize Invariants: Decouples window_bounds_gen and window_focus_gen so focus/topmost updates never cancel cold-start placement, hardens hidden borderless WS_POPUP discovery on Windows, reconciles post-show width/height drift (> 4px), and scales the dual-pane minimum width with effective_slim_width; tracks Win32 WM_ENTERSIZEMOVE/WM_EXITSIZEMOVE across all hover/blur/morph collapse paths and adds an oversized MiniCapsuleIdle render self-healing guard so edge resizing can never collapse into a stretched giant capsule.
+      Full Changelog: https://github.com/GXSZone/ClipboardX/compare/v0.8.13...v0.8.14
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/GXSZone/ClipboardX/releases/tag/v0.8.14
+  ReleaseTime: 2026-12-17T05:59:05.0000000Z

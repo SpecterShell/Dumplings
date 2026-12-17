@@ -1,0 +1,35 @@
+StateFormat: 2
+State:
+  Version: 1.18.29
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/sdcxb/codem/releases/download/v1.18.29/Codem_1.18.29_x64-setup.exe
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/sdcxb/codem/releases/download/v1.18.29/Codem_1.18.29_x64_en-US.msi
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      本版要点
+      1. 长会话里反复上传图片后，AI Code With 请求不再因为历史图片累积而触发“请求体积过大”的 413。
+      2. 超出图片预算时，只在本次请求中把最旧的图片替换成文字占位，保留最新图片；会话历史和界面里的图片不变。
+      3. 视觉代理生成的图片描述和记忆提取请求也使用同一预算，避免从其他链路再次超限。
+      变更
+      修复
+      - 为模型请求增加图片预算：默认单次最多 50 个图片出现、累计图片数据约 20 MB。
+      - 超出预算时按时间顺序省略最旧的图片，只在当前请求中替换为文字占位；最新图片优先保留。
+      - 修复长会话中历史图片反复进入请求、导致 AI Code With 返回 provider HTTP 413: 请求体积过大 的问题。
+      - 同一保护覆盖记忆提取等后台模型请求。
+      升级说明
+      - 可直接覆盖安装，无需手动操作；现有会话、项目、设置和本地数据都会保留。
+      - 历史消息中的图片仍正常显示；只有发给模型的请求在超过预算时会把部分最旧图片替换成文字占位。
+      - 如果需要让模型重点查看某张旧图片，可以在新消息里重新附上它，或新开一个会话继续任务。
+      已知问题 / 后续
+      - 图片预算是客户端保护上限，不是模型能力上限；单张图片过大、上下文过长或服务端网络断开时，提供方仍可能返回错误。
+      - 若某个会话包含大量必须同时查看的图片，建议分步处理或分批发送，避免旧图片被请求预算省略。
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/sdcxb/codem/releases/tag/v1.18.29
+  ReleaseTime: 2026-12-17T07:54:42.0000000Z
