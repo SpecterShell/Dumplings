@@ -137,8 +137,12 @@ switch -Regex ($FanoutUpdate.StatusFlags -join '|') {
           }
         }
 
+        $SubmissionOptions = [ordered]@{ WinGetIdentifier = $TargetIdentifier }
+        if ($Locale -ne 'multi') {
+          $SubmissionOptions['WinGetInstallerAcquisitionPolicy'] = 'CachedOnly'
+        }
         try {
-          Submit-DumplingsTaskManifest -Context $Context -SubmissionOptions @{ WinGetIdentifier = $TargetIdentifier }
+          Submit-DumplingsTaskManifest -Context $Context -SubmissionOptions $SubmissionOptions
         } catch {
           Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
         }

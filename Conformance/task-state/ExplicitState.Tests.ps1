@@ -18,12 +18,12 @@ Describe 'Detached state projection (existing rendering and manifest engines)' -
     foreach ($literal in $messageContains) { $message.Contains($literal) | Should -BeTrue -Because "the message must contain '$literal'" }
     foreach ($literal in $messageExcludes) { $message.Contains($literal) | Should -BeFalse -Because "the message must exclude '$literal'" }
 
-    # Replay the local projection used by submission. Supplying hashes avoids fetching installer bytes.
+    # Replay the local projection used by submission. CachedOnly with supplied hashes avoids fetching installer bytes.
     Mock Invoke-WinGetInstallerDownload -ModuleName WinGetManifestUpdate { throw 'Unexpected download during offline replay.' }
     Mock Get-WebResponseHeader -ModuleName WinGetManifestUpdate { throw 'Unexpected release date lookup during offline replay.' }
     $model = ConvertFrom-WinGetMergedManifest -Manifest $spec.referenceManifest
     $version = $state.Contains('RealVersion') ? $state.RealVersion : $state.Version
-    $result = Update-WinGetManifest -Manifest $model -PackageVersion $version -InstallerEntries $state.Installer -LocaleEntries $state.Locale -SkipInstallerAnalysis -Logger { $null = $args }
+    $result = Update-WinGetManifest -Manifest $model -PackageVersion $version -InstallerEntries $state.Installer -LocaleEntries $state.Locale -InstallerAcquisitionPolicy CachedOnly -SkipInstallerAnalysis -Logger { $null = $args }
     $result.PackageVersion | Should -BeExactly $packageVersionExpected
     $result.Installers.Count | Should -Be 1
     $result.Installers[0].InstallerUrl | Should -BeExactly $installerUrlExpected

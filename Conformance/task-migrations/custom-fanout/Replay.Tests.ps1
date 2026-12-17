@@ -43,6 +43,12 @@ Describe 'Custom fanout offline dry replay' -Tag Offline {
       InvokePublication      = {
         param($Pub, $Task, $Dry, $OutPath, $Skip, $Logger, $IsRec)
         Add-Observation 'Submit' (Copy-Object $Task.CurrentState) -Identifier $Task.Config.WinGetIdentifier
+        if (-not $Legacy) {
+          $policyVal = if ($Task.Config -is [Collections.IDictionary] -and ([Collections.IDictionary]$Task.Config).Contains('WinGetInstallerAcquisitionPolicy')) {
+            [string]$Task.Config['WinGetInstallerAcquisitionPolicy']
+          } else { $null }
+          $submitPolicies[$Task.Config.WinGetIdentifier] = $policyVal
+        }
         if ($scenario -eq 'submit-failure' -and $trace.Where({ $_.Kind -eq 'Submit' }).Count -eq 2) {
           throw 'Injected submission failure'
         }
@@ -144,6 +150,7 @@ Describe 'Custom fanout offline dry replay' -Tag Offline {
       $task = if ($Legacy) { [PackageTask]::new($properties) }
       else { New-DumplingsPackageTaskContext -Properties $properties }
       $trace = [Collections.Generic.List[object]]::new()
+      $submitPolicies = [ordered]@{}
       $product = $Name -like 'Mozilla.Thunderbird*' ? 'Thunderbird' : 'Firefox'
       if ($Scenario -notin 'new', 'force-new') {
         $task.Status.Clear()
@@ -170,6 +177,7 @@ Describe 'Custom fanout offline dry replay' -Tag Offline {
         PublisherClaimed = $Global:DumplingsSessionStorage.ClaimNamespaces.ContainsKey('task.mozilla')
         Saved            = $savedSnapshot
         DiskFiles        = @(Get-ChildItem -LiteralPath $dir.FullName -File -Filter '*.yaml' | Select-Object -ExpandProperty Name)
+        SubmitPolicies   = $submitPolicies
       }
     }
   }
@@ -236,6 +244,7 @@ Describe 'Custom fanout offline dry replay' -Tag Offline {
       if ($before) {
         $a = Get-Observation $before $Name $scenario $seed.State $locales -Legacy
         foreach ($field in $a.Keys) {
+          if ($field -ceq 'SubmitPolicies') { continue }
           if (!(Test-ObjectValueEqual -Left $a[$field] -Right $b[$field])) { throw "${scenario}: mismatch in $field" }
         }
       }
@@ -264,6 +273,11 @@ Describe 'Custom fanout offline dry replay' -Tag Offline {
           $extension = $locale -eq 'multi' ? 'msix' : 'exe'
           foreach ($entry in $installers) {
             $entry.InstallerUrl | Should -BeLike "*/$locale/*.$extension"
+          }
+          if ($locale -eq 'multi') {
+            $b.SubmitPolicies[$submission.Identifier] | Should -BeNullOrEmpty
+          } else {
+            $b.SubmitPolicies[$submission.Identifier] | Should -BeExactly 'CachedOnly'
           }
         } else {
           $suffix = $submission.Identifier.Substring($Name.Length + 1)

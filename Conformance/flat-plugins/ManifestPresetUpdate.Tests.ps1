@@ -48,7 +48,7 @@ Describe 'Manifest update with injected staged services' -Tag Offline -Skip:(-no
               $read = $repo.ReadManifests($request.Id, $listing.Versions[-1], $listing.Snapshot)
               if ($read.Status -cne 'Found') { throw "Unexpected manifest read status: $($read.Status)" }
               $model = & $parse -Content $read.Documents
-              & $update -Manifest $model -PackageVersion $request.Version -InstallerEntries $request.InstallerEntries -SkipInstallerAnalysis -Logger { }
+              & $update -Manifest $model -PackageVersion $request.Version -InstallerEntries $request.InstallerEntries -InstallerAcquisitionPolicy CachedOnly -SkipInstallerAnalysis -Logger { }
             })
         }
       }
@@ -118,7 +118,7 @@ Describe 'Manifest update with injected staged services' -Tag Offline -Skip:(-no
             $Update = $Instance.Services['WinGet.Update']['Update-WinGetManifest']
             $Updated = & $Update -Manifest $Request.Model -ManifestVersion $Version -PackageVersion '2.0' -InstallerEntries @(@{
                 InstallerUrl = 'https://example.test/new.exe'; InstallerSha256 = 'B' * 64; ReleaseDate = '2026-12-05'
-              }) -SkipInstallerAnalysis -Logger {}
+              }) -InstallerAcquisitionPolicy CachedOnly -SkipInstallerAnalysis -Logger {}
             $Bundle = ConvertTo-WinGetManifestYaml -Manifest $Updated
             [pscustomobject]@{ Version = $Updated.ManifestVersion; Headers = @($Bundle.Version, $Bundle.Installer) + @($Bundle.Locale.Values) }
           }.GetNewClosure()
