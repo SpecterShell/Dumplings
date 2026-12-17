@@ -1,0 +1,155 @@
+StateFormat: 2
+State:
+  Version: 12.22.0
+  Installer:
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/tlbx-ai/tlbx/releases/download/v12.22.0/tlbx-setup-win-x64.msi
+  - Architecture: x86
+    InstallerType: wix
+    InstallerUrl: https://github.com/tlbx-ai/tlbx/releases/download/v12.22.0/tlbx-setup-win-x86.msi
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/tlbx-ai/tlbx/releases/tag/v12.22.0
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      What's Changed
+      All changes since v12.5.16:
+      v12.5.17-dev: Bypass Proxy for Loopback MCP Stdio & Surface Adapter Startup Errors
+      - Disabled HTTP proxy routing (UseProxy = false) for loopback origins (localhost, 127.0.0.1, ::1) in TlbxMcpStdioCommand.CreateHttpHandler so corporate HTTPS_PROXY/system proxy settings cannot break Claude Code or ACP native MCP discovery
+      - Skipped Windows EventLog initialization for CLI/worker subcommands (mcp, mcp-process-worker, connect-worker, board) to avoid non-admin SecurityException overhead during MCP stdio startup
+      - Persisted MCP stdio startup failure diagnostics into startup-error.txt inside the private credentials directory and surfaced them (plus recent stderr) in ClaudeBridge TLBX_MCP_PROVIDER_DISCOVERY errors
+      v12.5.18-dev: Fix Antigravity Working Indicator & Notifications and Full-Area Animated File Drop
+      - Fixed ACP v2 HandleV2State dropping turn completion when state_update idle arrives with a stopReason before a running state update was observed
+      - Emitted StateChanged and idle notifications in SessionAppServerControlHostRuntimeService when Antigravity background replies (acp-background:*) finish or when UpdateCachedHistoryWindow settles a busy turn
+      - Updated applyOptimisticAppServerControlTurns to match Antigravity segmented assistant IDs (acp-msg::*) and settled turn states so optimistic WORKING rows cannot get stuck
+      - Enabled full-area flicker-free animated drag-and-drop file upload zones across both ACP session panels (.agent-view-panel), terminal containers (.terminal-container), and the Smart Input footer, routing dropped files through the unified composer upload workflow so files appear as attachment chips
+      v12.5.19-dev: Use Stable tlbx Launcher Path in MCP Install Configs & Setup Scripts
+      - Added TlbxMcpInstallation.ResolveStableLauncherCommand so tlbx mcp install/bootstrap and generated .tlbx/install-mcp.{ps1,sh} scripts resolve versioned /versions//tlbx-server(.exe) paths to the stable supervisor binary /tlbx(.exe), preventing Codex/Claude TUI MCP bootstrap failures after version pruning
+      v12.5.20-dev: System Health Panel with Defensive MCP Repair & Redesigned Header Buttons
+      - Added GET /api/system-health and defensive POST /api/system-health/repair-mcp endpoints inspecting all supported agent harnesses (installed versions, npm update availability, Node.js dependencies, and tlbx MCP wiring in .codex/config.toml and .mcp.json)
+      - Defensive MCP repair creates a timestamped backup before modifying configs, preserves unrelated sections, rewires to the stable tlbx supervisor launcher with fresh credentials, and rolls back automatically on failure
+      - Redesigned the sidebar header toolbar into cohesive 28x28 SVG icon buttons (System Health with live green/amber/red status dot, Search magnifying glass, and Collapse panel icon) and added the interactive System Health modal
+      v12.5.21-dev: System Health Harness Updates, Service-Safe MCP ACL & Opaque Modal Alignment
+      - Aligned System Health dialog, File Viewer modal, Command Palette, and generic modals to the solid opaque New Session dialog surface (--bg-dialog, 12px radius, unified header and shadow) so background content never bleeds through
+      - Added allowlisted one-click harness update endpoint POST /api/system-health/update-harness and Update buttons in System Health for all supported harnesses (Codex, Claude Code, Gemini CLI, GitHub Copilot CLI, Antigravity, Grok Build, OpenCode)
+      - Fixed Windows .cmd/.bat version probing (8s timeout + cmd.exe wrapper + user profile env) so Gemini CLI and Copilot CLI versions are detected reliably
+      - Fixed Windows Service (LocalSystem) false-positive missing credentials.json check and ensured Repair MCP assigns interactive-user + SYSTEM ACLs so repaired credentials work immediately for both the user and service
+      v12.5.22-dev: Real-Time Cross-Frontend Prompt Box Draft & Attachment Sync
+      - Added SessionDraftSyncService and GET /api/sessions/drafts, PUT/DELETE /api/sessions//draft endpoints with monotonic revisions and source-client echo filtering
+      - Broadcasted prompt-drafts-snapshot on /ws/state connect and prompt-draft-updated in real time to all connected browsers, tabs, and the Android app
+      - Wired Smart Input composer (including rich inline chips and uploaded image/file attachments with server-backed thumbnail preview URLs) to sync debounced text edits and immediate attachment/submit clears across every frontend opening the session
+      v12.7.0-dev: ACP /fork, /btw, Usage History, /rewind & Harness Controls
+      - Added /fork slash command and POST /api/sessions//agent-control/fork with native branching for Codex (thread/fork), Claude SDK (forkSession), OpenCode (/session/:id/fork), and ACP (session/fork), plus automatic compact-handoff fallback
+      - Added ephemeral /btw side-question overlay powered by Ai.Tlbx.Inference against cached session context without mutating main conversation history or blocking active turns
+      - Added persistent cross-session Usage History ledger (usage-history.jsonl, GET /api/usage/history) and History tab in the session details modal with Today/7d/30d/90d totals, daily token chart, harness/model breakdowns, and segmented context-usage bar
+      - Added /compact [focus instructions], /rewind [redo] (Codex thread/revert, OpenCode revert/unrevert, Claude/ACP passthrough), /rename, /clear, and /model, /effort, /fast slash shortcuts
+      - Unlocked FastMode toggle for ACP providers advertising speed, exposed Codex summary and approvalsReviewer configOptions, mapped accept-edits permission mode for Claude and Antigravity, and brought slash-command autocomplete and execution to tiled composers
+      v12.7.1-dev: Parallel Upload/Paste Performance, Compact Overlay Image Chips & Auto-Scroll
+      - Parallelized multi-file uploads via Promise.all across RichComposer, Smart Input, and Tiled Composer and enabled async thumbnail decoding (decoding='async') for faster paste and drop staging
+      - Redesigned inline image chips in the prompt box with a floating top-right close overlay button, compact floating bottom-left caption pill, and inline-flex side-by-side flow to eliminate wasted horizontal and vertical space
+      - Added post-layout and post-image-load auto-scroll in RichComposer so pasted or dropped images are immediately scrolled into view without manual scrolling
+      v12.7.2-dev: Lightweight Git Sidebar & Lazy On-Demand File Browser Diff Viewer
+      - Rewrote the Git sidebar to render only changed files with +/- line counts via keyed DOM reconciliation (domReconcile.ts), bounded per-section pagination, and zero retained diffs or HTML caches in RAM when open or closed.
+      - Moved file diff viewing out of the Git sidebar into a lazy, on-demand File Browser diff preview (with Diff/Preview/Edit switching, side-by-side and line-wrap toggles, and abort-on-switch cleanup) and routed commit hash links to a lazy File Viewer modal.
+      - Added bounded maxFiles and includeCommits query projection on GET /api/git/status and forced details=false on repository list/refresh calls so large repositories never flood browser RAM or DOM.
+      - Removed 12 superseded Git sidebar modules (~3,120 lines of dead DOM/inspector/babysitting code).
+      v12.7.3-dev: Instant Git Sidebar Load, 1st-Click Diff Open & 40/60 Diff Split
+      - Made Git sidebar opening instant by serving warm cached status from GET /api/git/status with non-blocking background refresh (blocking only on explicit refresh=true), switching git status to --untracked-files=normal (10x faster on large repos), and skipping git log when HEAD is unchanged.
+      - Fixed first-click diff open from the Git sidebar so initial File Browser folder hydration no longer clears the active git-diff preview.
+      - Adjusted the File Browser split to 40/60 (tree 40%, min 220px; diff 60%) when opening a diff from the Git sidebar and routed untracked directory clicks to open the folder in the File Browser.
+      - Added multi-repo fallback to the File Viewer commit diff modal so commit links from extra watched repositories open directly in the popup.
+      v12.7.5-dev: Fix Caret Height After Image Paste and Redesign System Health Dialog
+      - Fixed oversized cursor/caret height after inline image chips in RichComposer using a ProseMirror zero-width caret anchor widget
+      - Added live progress bar, button spinners, and forced post-action re-evaluation (clearing version and registry caches) to System Health updates and MCP repairs
+      - Redesigned System Health modal to a flatter, cleaner list layout without green pill clutter, removed deprecated Gemini CLI, and hid the unnecessary Wire MCP button when MCP Auto is active
+      v12.7.6-dev: Integrate File Viewer Navigation Into Unified Header Bar
+      - Integrated Back, Forward, and Up navigation as compact 28x28 SVG icon buttons directly into the File Viewer header bar (modal, fullscreen, and docked) instead of a separate second bar
+      - Aligned File Viewer header chrome, typography, and action buttons with the opaque tlbx dialog style (--bg-dialog-chrome, 28x28 rounded icon buttons)
+      v12.7.7-dev: Reorganized 7-Tab Settings Menu, Fixed Settings Search & Cleanup
+      - Reorganized the Settings menu from 11 tabs down to 7 logical tabs (General & Appearance, AI & Voice, Terminal, Sessions & Workflow, Security & Remote, Updates & About, Advanced & Diagnostics) with legacy tab normalization, full 10-locale i18n for AI & Voice, explicit This browser badges on client-only toggles, and a visible Auto-send voice dictation toggle.
+      - Upgraded Settings Search and Command Palette settings search to index Keyboard Shortcuts, Connected Hosts (tlbx Hub), Workspace Save/Restore, Custom Color Scheme Editor, and sibling hint text while excluding hidden platform rows and read-only status displays.
+      - Fixed #code-signing-value being overwritten to Unsigned on openSettings(), completed SettingsService.ApplyMissingDefaults for 5 true-default booleans, and cleaned up per-session File Browser localStorage keys on session close.
+      - Removed dead settings remnants (#setting-claude-env, #btn-apply-update, write-only midterm.chatPanelOpen, and unused TerminalColorSchemeSetting enum).
+      v12.7.8-dev: Diff Preview Scroll/Borders, Instant Optimistic Image Paste & Inline Chat Images
+      - Fixed missing vertical scrolling in File Browser Git diff preview (.preview-git-diff-body flex:1 min-height:0 overflow:auto) and removed nested borders/padding on .git-inspector-patch and .git-diff-hunk-block
+      - Added instant optimistic clipboard image paste in RichComposer using local blob preview URLs with background server upload, subtle uploading indicator, submit-queue guard, and automatic draft sync upon completion
+      - Rendered [Image N] references in user chat messages inline as clickable thumbnail chips matching the prompt box while keeping the canonical [Image N] text sent to the model unchanged
+      v12.7.9-dev: Draggable Floating /btw Side-Chat Hover Control with Compact Prompt Box
+      - Replaced the static /btw banner with a draggable floating side-chat hover widget (position: fixed, viewport-clamped pointer drag, opaque tlbx dialog chrome, minimize-to-pill, clear, and close)
+      - Added a compact auto-sizing prompt box inside the /btw hover widget with multi-turn ephemeral follow-up support and Markdown answer rendering; /btw now opens the widget directly even without an initial question
+      v12.8.0-dev: Link v3 Scopes, localhost Swarm Diagnostics & HubService Removal
+      - Replaced Link v2 single-PSK with Link v3 isolated Scopes, individual P-256 node identities, one-time invites, and instant signed revocation.
+      - Completely removed legacy HubService, Hub endpoints, HubMachine settings/secrets, and Hub UI.
+      - Added localhost-only Link v3 Swarm & Scope Diagnostics panel with configurable same-scope Peer MCP Dispatch policy and swarm_diagnostics MCP tool.
+      v12.8.1-dev: Link v3 Post-Quantum Hybrid Key Agreement (ECDH || 256-bit Scope PQ-PSK)
+      - Hardened Link v3 peer handshake with hybrid P-256 ECDH || 256-bit Scope PQ-PSK key derivation (HKDF-SHA-256 → AES-256-GCM) for post-quantum HNDL confidentiality.
+      - Added dual peer authentication combining per-node P-256 ECDSA signatures with 256-bit HMAC-SHA-256 over the scope PQ-PSK.
+      v12.8.2-dev: Link v3 NativeAOT Signaling Fix & Localhost UX Cleanup
+      - Fixed NativeAOT JsonSerializerIsReflectionDisabled crash in Link v3 WebSocket signaling by switching all signaling frames to source-generated ConnectV3JsonContext.
+      - Added 1-click tlbx Link status button in the sidebar header, full-panel local password unlock (10 min), automatic box name prefill, and simplified Join/Enrolled states.
+      v12.8.3-dev: Fix ACP interview elicitation pairing and optional questions
+      - Paired optional *_other free-form companion fields (e.g. Antigravity ask_question q1 + q1_other) with their parent choice question so multi-question interviews no longer double into unskippable steps.
+      - Parsed multi-select array elicitation options from items.oneOf / items.anyOf / items.enum and surfaced each question's title as the prompt.
+      - Added optional question support to the interview protocol and UI so optional fields can advance cleanly, plus step progress indicators (e.g. 1 / 4) and live draft-token updates.
+      v12.8.4-dev: Fix Link v3 tunnel frame encryption
+      - Wire ConnectV3PeerAuthentication.SealOutgoing, OpenIncoming, and SealBulk into ConnectV3Service so authOk and all post-auth tunnel frames are AES-256-GCM encrypted.
+      v12.9.0-dev: Cross-platform Computer Use MCP framework
+      - Added cross-platform Computer Use MCP tools (computer_status, computer_windows, computer_capture, computer_ocr, computer_batch) across Windows (Win32 + Service-Mode interactive session helper), macOS (screencapture + CoreGraphics/AppKit JXA), and Linux (X11/Wayland).
+      - Added full-screen, monitor, region, named section, arbitrary grid-cell, and window-scoped captures returning both allowlisted filePath/artifactUrl and scaled native MCP ImageContentBlock payloads.
+      - Added chained batch execution (activate_window, click, double_click, right_click, middle_click, move, drag, mousewheel, text_input, hotkey, ocr, click_text, capture, wait) with window-relative coordinate scoping and external Tesseract CLI OCR.
+      - Added 3-layer security controls: global opt-in toggle in Settings → Security & Remote (default off), unskippable user-only per-session approval banner, and live STOP/Kill switch above the prompt box.
+      v12.9.6-dev: Computer Use live approval wait, launch_app action, and slim kill bar
+      - Computer Use MCP tools now wait asynchronously for user approval when pending and resume immediately once Allow for session is clicked.
+      - Added launch_app action (cross-platform) with optional titleContains/processName window wait and automatic batch window scoping, plus titleContains/processName lookup on activate_window.
+      - Fixed approval buttons remaining visible after switching to active state and made the Computer Use control bar slimmer.
+      v12.9.7-dev: Fix Computer Use Windows Service IPC permissions for non-admin users
+      - Fixed UnauthorizedAccessException on C:\WINDOWS\SystemTemp\ when tlbx-server runs as a Windows Service (LocalSystem) and spawns computer-use-helper under a non-admin RunAsUser account.
+      - Moved Windows Service-mode Computer Use IPC and capture directories under \computer-use-{ipc,captures} with explicit protected ACLs for SYSTEM, Administrators, and RunAsUserSid (falling back to InteractiveSid).
+      v12.9.8-dev: Pending prompt queue for non-steering harnesses
+      - Queue mid-turn prompts as Pending above the composer for harnesses without native mid-turn steer (ACP v1 harnesses like Antigravity/Gemini/Copilot and OpenCode) instead of cancelling active work; auto-send when the active turn completes, with explicit Send now (cancels current), Edit, and Discard buttons.
+      v12.9.9-dev: Keep agent settings bar stable during startup, reconnect and resume
+      - Fixed vertical prompt box jumping during startup, reconnect and resume by keeping the agent settings bar mounted with locked controls and an inline startup indicator at a constant height, and stopping sheet-close actions from hiding the desktop settings bar.
+      v12.10.0-dev: Computer Use V2: Persistent Worker, UIA Set-of-Marks, Preferred Monitor & Kill Hotkey
+      - Added persistent Service-Mode Named-Pipe interactive desktop worker (computer-use-worker) with instant hotkey event push and automatic one-shot fallback
+      - Added NativeAOT-safe Windows UI Automation (computer_ui_tree, Set-of-Marks drawMarks, and cursor-less click_mark invoke) plus macOS Accessibility support
+      - Added global Ctrl+Alt+Esc kill-switch hotkey and human mouse-takeover detection during multi-step batches
+      - Added per-session Preferred Monitor selector in the approval bar (auto-moves windows on write actions while preserving cross-monitor read visibility)
+      - Added Protected-Window filter (default ON with opt-out toggle in approval bar) blocking direct access and redacting password managers/banking/credential windows on full-screen captures
+      - Added clipboard integration (computer_clipboard, clipboard_read/clipboard_write, auto-paste for long text), dark-UI OCR preprocessing, drawCursor/drawGrid overlays, and wait_for_text/wait_for_screen_change
+      v12.11.0-dev: Computer Use V2.1: UIA ValuePattern, Semantic Chaining, Diff-Crop & Compact UI Tree
+      - Added UIA IUIAutomationValuePattern support (SetValue/GetValue) and Text control inspection for cursor-less form filling and exact value reading without OCR
+      - Added semantic chained actions in computer_batch: click_control, fill_control, read_control, scroll_to_control, scroll_to_text, window_action (close/minimize/maximize/restore/wait_for_window), and draw_path (smooth single-stroke polyline drawing)
+      - Added fault-tolerant optional:true steps and waitTimeoutMs retry polling on control actions
+      - Added token-saving onlyChanged diff-crop on post-batch captures, uiTreeAfter/uiTreeDiffOnly with compact single-line compactTree format, and tuned default image size to 1024px / quality 72
+      v12.11.1-dev: Dedicated Link settings tab with redesigned scope and machines UX
+      - Moved tlbx Link to its own top-level Settings tab (3rd position), fixed locked/unlocked/enrolled panel visibility using native hidden attributes, aligned the Machines list 1:1 with lnk.tlbx.ai (showing this machine plus box peers while summarizing connected browsers quietly), and added confirmation before leaving a scope.
+      v12.11.2-dev: Polish Link settings tab icons, dropdown chevron and unlocked visibility
+      - Replaced the Unicode external-link arrow with an inline SVG icon, added a properly padded custom chevron on the Peer MCP Dispatch select, preserved Scope title casing, and ensured the read-only policy row hides when unlocked.
+      v12.11.3-dev: Computer Use: Stale-Window Re-Resolution & Fast-Model Delegation Nudge
+      - Automatically re-resolve stale scopedWindow references by their original titleContains/processName when a launched app hands off from a splash/launcher window to its main window
+      - Added concise delegation nudge to computer_batch MCP tool description recommending smaller/faster lower-reasoning models for longer multi-step UI workflows
+      v12.11.4-dev: Android app Link v3 overhaul and flush mobile keyboard composer
+      - Overhauled the Android app (v3.0.0) for tlbx Link v3 (direct launch into lnk.tlbx.ai, pushState deep-link persistence, trusted workspace origin permissions/cookies, removed obsolete v2 PSK flow) and removed the 16-24px empty bottom gap between the mobile prompt box and on-screen keyboard.
+      v12.12.0-dev: iOS Simulator Bridge: Boot/Shutdown, Zero-IDB Native Touch/Text/Keys, UI Tree, Screenrecord & Logs
+      - List both booted and available shutdown macOS iOS Simulators in the Device dock and android_devices MCP tool with 1-click Boot Simulator support (POST /api/android/devices//boot and /shutdown, plus boot/shutdown batch actions)
+      - Added zero-dependency native macOS Simulator.app fallback for tap, swipe, text (simctl pbcopy + Cmd+V), and hardware keys (HOME, LOCK, ENTER, DEL, SHAKE) when fb-idb is not installed
+      - Added full iOS Simulator support for android_ui_tree (idb or Simulator.app Accessibility), android_screenrecord (simctl io recordVideo MP4), and android_logcat (simctl spawn log show)
+      v12.13.0-dev: Link v3 Box-to-Box E2EE Peer Tunnels, Direct Peer MCP Control & Scope Boxes Embed
+      - Implemented outgoing box-to-box Link v3 WebRTC E2EE initiator tunnels (ConnectOutgoingTunnel, ConnectNativeApi/ConnectNativePeer initiator support, ConnectV3Service outgoing tunnel routing)
+      - Added direct Peer MCP tools (peer_list, peer_sessions_list, peer_request) and /api/connect/v3/peers endpoints to inspect and control remote Link v3 scope boxes (e.g. jomacneo) directly over E2EE without Computer Use
+      - Added Scope Boxes sidebar section and embedded remote box workspace view (remotePeerEmbed.ts) so remote peer sessions can be displayed and used directly inside the local tlbx window
+      v12.13.1-dev: Parallel System Health updates, backgroundable dialog, and agent self-heal
+      - Allowed multiple System Health update and repair operations to run concurrently, made the dialog closable while operations continue in the background with live state restored on reopen, detected updates that exit 0 without advancing the installed version, and added automatic/manual Self-Heal that launches a session with the most recently used agent and a structured diagnostic prompt.
+      v12.14.0-dev: Link v3 Native Federated Sessions, Origin Chip & New Session Origin Picker
+      - Federated Link v3 remote sessions appear directly in the main session list with a compact Origin chip instead of a separate Scope Boxes embed.
+      - Transparent E2EE HTTP proxy and WebSocket relay (/ws/state, /ws/mux, /ws/app-server-control) allow remote terminal and agent sessions to behave identically to local sessions.
+      - New Session dialog now includes an Origin selector (Local default plus all online Link v3 scope machines) supporting both Terminal and ACP/agent session launches.
+      v12.15.0-dev: Prompt-driven UI mods, style overrides, and local mod packs
+      - Added forkless UI modding and styling system served from tlbx's own origin (/api/mods/assets/...) without weakening CSP or breaking Link
+      - Added host-side mod pack storage (mod.json, CSS, ESM JS, HTML slots, terminalTheme overrides, declarative settings knobs, .tlbxmod.zip import/export, and download-once HTTPS asset vendoring with SSRF guards)
+      - Added Tier-2 MCP 'mods' domain (mods_spec, mods_list, mods_status, mods_upsert, mods_write_file, mods_delete_file, mods_set_state, mods_config, mods_fetch_asset, mods_import_path, mods_delete) for prompt-driven mod creation and live hot-reload over /ws/settings
+      - Moved canonical CSS theme variables into a head
+  ReleaseTime: 2026-12-17T01:33:30.0000000Z

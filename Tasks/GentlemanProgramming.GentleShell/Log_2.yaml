@@ -1,0 +1,78 @@
+StateFormat: 2
+State:
+  Version: 0.1.37
+  Installer:
+  - Architecture: x64
+    InstallerUrl: https://github.com/Gentleman-Programming/gentle-shell-gpui/releases/download/v0.1.37/gentle-shell-gpui-0.1.37-windows-x86_64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Gentle Shell 0.1.37 puts idle sessions to sleep and cuts what the app costs at rest, replaces the terminal engine so it can show images and take pasted pictures, makes the macOS screen tool work in the background and up to 25× faster, and lets you edit queued messages, continue your last session and dictate by voice. Alongside it: long conversations load on demand, workspaces group under collapsible projects, the app offers to report its own crashes, and a new Gentle Panda theme. 81 changes (including the release: 0.1.37 PR), from 27 contributors.
+      Release facts: version 0.1.37, tag target fec27f8227e69c4211b998340baa6372f25ca11c, release workflow run 49949190282.
+      Highlights
+      Idle sessions sleep, and the app costs less at rest
+      After a configurable idle time (default 30 minutes, 0 turns it off, never before 5 minutes) the server stops an idle session's agent and every MCP server it started. The session stays listed everywhere and resumes the same conversation as soon as you use it; a sleeping session also shows its history at once while its agent wakes. A session never sleeps while a turn or a pending request needs it. This addresses the memory pressure behind #825, where 8 idle sessions on a 7 GB Linux server held about 5 GB. On the drawing side, the caret stops blinking after 10 s without typing, an inactive window draws at 15 fps, streams repaint at most 30 times a second, and every theme scene keeps inside a CPU and shape budget, bringing an animated theme to about 10% of one core. The app's Git no longer starts fsmonitor--daemon processes that outlive it.
+      Included work: #963, #977, #990, #991 (the combined branch that merged these with #995).
+      A new terminal engine, with images
+      The terminal pane now runs on rio-vt instead of alacritty_terminal: box-drawing and block characters join across rows, the default cursor is a thin line, and macOS Option dead keys (such as Option+Ñ on Spanish layouts) work. On top of it the pane paints the images programs print (Kitty graphics, sixel, iTerm2, Kitty Unicode placeholders), so chafa, timg, yazi, viu, kitten icat and img2sixel work. Pasting an image types the path of a PNG it saved (hover to preview it); dropping files from Finder or the Files panel types their shell-escaped paths. Follow-ups tightened the edges: quoting that is right for POSIX, PowerShell and cmd, a line end in a pasted path can no longer run as Return, images convert off the UI thread with a 128 MiB budget per pane, and a failed image save tells you.
+      Included work: #902, #903, #1220, #951.
+      Desktop control that does not take over your Mac
+      On macOS the screen tool now acts in the background first: it presses controls and focuses inputs through Accessibility and posts keys straight to the launched app, falling back to the foreground path only when it cannot act. Every answer says which mode ran (--foreground forces the old path). Every action is also much faster, 3–25× on macOS (click 465 → 125 ms, typing 100 characters 3060 → 120 ms), with the window picture returned in the same answer. Input is only sent when the launched app is really in front. On Windows, launched apps no longer inherit the tool's pipes, which left launch hanging and Stop stuck on "stopping…".
+      Included work: #1273, #1286, #1185, #994.
+      Queue, resume and dictate
+      Messages sent while the agent works now show as rows above the composer: click one to edit it without stopping the turn, and use Send now on the activity line to interrupt and send them together. Continue last session reopens a workspace's latest conversation in one step. Desktop dictation adds a mic button and Ctrl+Shift+Space, live partial text in the draft, send-while-recording, and local-model install with progress. The composer learns Ctrl+U, Ctrl+K and Ctrl+C line editing, the model picker groups models by provider with each model's price, and a background question now shows a toast instead of taking the keyboard from the session you are typing in.
+      Included work: #1271, #1189, #1231, #870, #1055, #1269, #1157.
+      Long conversations load on demand
+      A history with big screenshots used to make a tab unusable: the server sent one line over the 32 MB connection limit and every tab dropped. Images over 256 KB now travel by reference and load only when drawn (a real 58 MB session now sends a 1.9 MB snapshot), and Workspace, Machines and /resume page older messages in (up to 50 messages or 1 MiB per page) instead of stopping at a partial-history notice.
+      Included work: #1193, #1238.
+      Git and Review counts that stay in sync
+      Local Files and Review share one Git inventory per worktree and scope, so several tabs no longer multiply expensive status reads, at most two heavy inventories run at once, and an unindexed ancestor no longer expands a scan to every sibling project. An edit made in another editor now updates the Files badges and the Review counts together, even with overlapping refreshes. The change shipped as a three-part stack merged through #1256.
+      Included work: #1256, with its stacked parts #1257, #1258 and #1259 (issue #1254).
+      Projects, browser and the rest of Desktop
+      - Workspace groups: group workspaces under named, collapsible projects in the sidebar, with an icon, color or logo, a + to start a workspace inside the group, and drag into a group. Nothing stops or moves when you collapse or ungroup (#563).
+      - Browser address bar: click the address to edit and copy it; example.com opens over https, localhost and IPs over http, and bad ports are refused (#1270).
+      - Crash reports: when the last run did not quit, the app offers to report its crash as a GitHub issue, from crash.log and the system report, with a review of the title and body before anything leaves the machine (#1244).
+      - RDD prompts: the RDD picker and the host-owned session action follow the Desktop interface language (#1213).
+      - Review shortcuts: a and r decide a hunk and move to the next pending one (#1107), YOLO modes only open a new hunk review when you ask (#1109), and Accept all stays visible in long reviews (#1142).
+      - Fast mode: Fast is offered for GPT-6.3 Astra on OpenAI and Codex (#1156).
+      - Windows Phone access: a local Windows PC can use Make host when no other host or server is configured, and Phone access verifies a private HTTPS Tailscale Serve route before showing a QR code and Copy link (#899; part of #362). The app does not configure or remove Serve routes.
+      Gentle Panda, and themes that move smoothly
+      Gentle Panda and Gentle Panda Yozakura: the Panda character in a Gentle hoodie waving under cherry trees on a spring night in Japan. Rosefall petals now glide instead of falling in steps, and rain scenes keep their direct pace while focused.
+      Included work: #995, #1187, #1155.
+      Built on GPUI Kit 1.0, and ready for agents to drive
+      The app moves to GPUI Kit 1.0.0 and Zed's published gpui 0.3.0, and requires Rust 1.100 (#1214). A new driver feature lets a person or coding agent use a debug build's real windows (windows, find, click, type, key, drag, scroll, screenshot, record) without moving the system pointer (#1218), and the main controls now expose a role, a name and their state to screen readers and the driver (#1219).
+      Included work: #1214, #1218, #1219.
+      Spanish where it was still English
+      The remaining app strings go through the catalogs (51 new keys: consent cards, explorer, copy toast, diagnostics, usage tables), the folder explorer and the effort level names are translated.
+      Included work: #957, #635, #876.
+      Fixes
+      Sessions, composer and forms
+      - A pending question gets the keyboard when its pane is focused (#888), and a plain click in the transcript hands focus back to the composer (#807).
+      - The task panel stays beside a full-width chat (#916), board columns stack independently (#542), blocked tasks stay in the list without a warning (#1108), and the task drawer covers the Working indicator (#1020).
+      - Extension messages render as selectable Markdown (#950); the helper activity thread follows the end of its output (#658).
+      - An Esc that closed a screen no longer cancels the agent's question (#1180), the quit confirmation stays opaque on glass themes (#1153), the floating terminal stays solid at any transparency (#1268), and the keyboard is kept after the last-tab dialog and in empty workspaces (#898, #1186).
+      - Browser: a card is never handed a URL the web view cannot parse, which aborted the app on macOS (#1297; issue #1296).
+      - Remote: one session record over the 32 MiB relay line limit no longer ends the tab; it resyncs and shows a warning that one record was dropped (#1307; issue #1306).
+      Files, Git and Memory
+      - The file find bar takes more than one character (#774), and .dart files highlight as Dart (#911).
+      - The docked Memory panel follows the active folder instead of the launch folder (#798), and an Engram failure says why it did not answer instead of "not running" (#1018).
+      - A WSL distro's Engram moves off a port another installation holds (#1084).
+      Setup, sign-in and backends
+      - Sign-in finds the Pi the launcher runs (GENTLE_SHELL_PI, PATH) and Pi in a managed install (#910, #800); Unix managed gentle-ai installs are detected (#611); non-standard cloned-repo launchers pass Setup (#1129).
+      - Install and Remove desktop-entry notices report what happened, and a failed cache refresh is a warning (#481).
+      - Providers name each Z.AI region and hint on the balance error (#621); Settings shows the selected environment's update status after a runs-on switch (#1016); agent controls and the section icon align (#482).
+      - A backend's login PATH is probed without a controlling terminal (#1070); a WSL distro's notifications.json keeps its Linux tone paths on Windows (#1057).
+      - gentle-shell-gpui --version and --help print instead of opening a folder (#327).
+      Server, phone and Tailscale
+      - The systemd user unit carries the resolved PATH (#955); a server started over SSH keeps none of that session's SSH_* variables (#1052).
+      - The macOS Tailscale app binary runs as a CLI (#743), and the Tailscale CLI spawns without a console window on Windows (#710).
+      - On the phone, a photo attached while the agent works makes Stop into Send (#1147).
+      Release plumbing and tests (not features)
+      - Tests only: #956, #942, #1288, #1313 (five app tests no longer read the user's real settings.json and the bots tests wait out a socket race).
+      - #991 merged #963, #977, #990 and #995 as one branch; #989 (streams, banner and scene painting) shipped inside it.
+      - release: 0.1.37 (#1316) bumps the workspace version.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/Gentleman-Programming/gentle-shell-gpui/releases/tag/v0.1.37
+  ReleaseTime: 2026-12-17T01:44:40.0000000Z
