@@ -24,7 +24,7 @@ if ($Asset = $Object1.assets.Where({ $_.name.EndsWith('.msi') -and $_.name.Conta
   }
 }
 
-$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck -SubmitOnChanged
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
@@ -76,4 +76,4 @@ $SubmissionOptions = [ordered]@{}
 if ('Changed' -in $TaskUpdate.StatusFlags -and 'Updated' -notin $TaskUpdate.StatusFlags) {
   $SubmissionOptions['IgnorePRCheck'] = $true
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -ForceSubmit:($TaskUpdate.ShouldMessage -and -not $TaskUpdate.ShouldSubmit) -SubmissionOptions $SubmissionOptions
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -SubmissionOptions $SubmissionOptions

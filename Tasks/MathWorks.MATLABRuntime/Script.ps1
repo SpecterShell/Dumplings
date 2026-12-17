@@ -17,5 +17,5 @@ $Context.CurrentState.Installer += [ordered]@{
   ProductCode  = "MATLAB Runtime $($VersionMatches.Groups[1].Value)"
 }
 
-$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -ForceSubmit:($TaskUpdate.ShouldMessage -and -not $TaskUpdate.ShouldSubmit)
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck -SubmitOnChanged
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

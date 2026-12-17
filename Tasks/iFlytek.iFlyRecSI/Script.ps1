@@ -11,7 +11,7 @@ $Context.CurrentState.Installer += [ordered]@{
 # Version
 $Context.CurrentState.Version = [regex]::Match($InstallerUrl, '_(\d+\.\d+\.\d+)[_.]').Groups[1].Value
 
-$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck -SubmitOnChanged
 if ($TaskUpdate.NeedsMetadata) {
   try {
     if (($null -ne $ExportiFlyRecSI1) -and $ExportiFlyRecSI1.Contains($TaskUpdate.CandidateState.Version)) {
@@ -35,4 +35,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -ForceSubmit:($TaskUpdate.ShouldMessage -and -not $TaskUpdate.ShouldSubmit)
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

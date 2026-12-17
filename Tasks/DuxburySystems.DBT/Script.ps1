@@ -10,7 +10,7 @@ $Context.CurrentState.Installer += [ordered]@{
 # Version
 $Context.CurrentState.Version = [regex]::Match($Context.CurrentState.Installer[0].InstallerUrl, '(\d+(?:\.\d+)+)').Groups[1].Value
 
-$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck -SubmitOnChanged
 if ($TaskUpdate.NeedsMetadata) {
   $Context.InstallerFiles[$TaskUpdate.CandidateState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $TaskUpdate.CandidateState.Installer[0].InstallerUrl
   # RealVersion
@@ -37,4 +37,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -ForceSubmit:($TaskUpdate.ShouldMessage -and -not $TaskUpdate.ShouldSubmit)
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

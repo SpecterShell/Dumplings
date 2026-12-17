@@ -17,7 +17,7 @@ $Context.CurrentState.Installer += [ordered]@{
 # Version
 $Context.CurrentState.Version = [regex]::Matches($Context.CurrentState.Installer[0].InstallerUrl, '(\d+(?:\.\d+)+)')[-1].Groups[1].Value
 
-$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck -SubmitOnChanged
 if ($TaskUpdate.NeedsMetadata) {
   try {
     $Object2 = Invoke-WebRequest -Uri 'https://www.archimatetool.com/version-history/' | ConvertFrom-Html
@@ -45,4 +45,4 @@ $SubmissionOptions = [ordered]@{}
 if ('Changed' -in $TaskUpdate.StatusFlags -and 'Updated' -notin $TaskUpdate.StatusFlags) {
   $SubmissionOptions['IgnorePRCheck'] = $true
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -ForceSubmit:($TaskUpdate.ShouldMessage -and -not $TaskUpdate.ShouldSubmit) -SubmissionOptions $SubmissionOptions
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -SubmissionOptions $SubmissionOptions

@@ -55,89 +55,53 @@ $Context.CurrentState.Installer += [ordered]@{
 # }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-switch -Regex ($TaskUpdate.StatusFlags -join '|') {
-  'New|Changed|Updated' {
-    try {
-      # ReleaseTime
-      $Context.CurrentState.ReleaseTime = $Object1.releaseDate.ToUniversalTime()
+if ($TaskUpdate.NeedsMetadata) {
+  try {
+    # ReleaseTime
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.releaseDate.ToUniversalTime()
 
-      # ReleaseNotesUrl
-      $Context.CurrentState.Locale += [ordered]@{
-        Key   = 'ReleaseNotesUrl'
-        Value = "https://unity.com/releases/editor/whats-new/$($Version -creplace 'f\d+', '')"
-      }
-
-      # Documentations
-      $Context.CurrentState.Locale += [ordered]@{
-        Locale = 'en-US'
-        Key    = 'Documentations'
-        Value  = @(
-          @{
-            DocumentLabel = 'Unity User Manual'
-            DocumentUrl   = "https://docs.unity3d.com/$($Version.Split('.')[0..1] -join '.')/Documentation/Manual/"
-          }
-        )
-      }
-      $Context.CurrentState.Locale += [ordered]@{
-        Locale = 'zh-CN'
-        Key    = 'Documentations'
-        Value  = @(
-          [ordered]@{
-            DocumentLabel = 'Unity 用户手册'
-            DocumentUrl   = "https://docs.unity3d.com/$($Version.Split('.')[0..1] -join '.')/Documentation/Manual/"
-            # DocumentUrl   = "https://docs.unity3d.com/cn/$($Version.Split('.')[0..1] -join '.')/Manual/"
-          }
-        )
-      }
-    } catch {
-      Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
+    # ReleaseNotesUrl
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
+      Key   = 'ReleaseNotesUrl'
+      Value = "https://unity.com/releases/editor/whats-new/$($Version -creplace 'f\d+', '')"
     }
 
-    try {
-      # $OldLocale = $Context.CurrentState.Locale
-      # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
-        Locale = 'en-US'
-        Key    = 'ReleaseNotes'
-        Value  = Invoke-RestMethod -Uri $Object1.releaseNotes.url | Convert-MarkdownToHtml | Get-TextContent | Format-Text
-      }
-    } catch {
-      Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
+    # Documentations
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
+      Locale = 'en-US'
+      Key    = 'Documentations'
+      Value  = @(
+        @{
+          DocumentLabel = 'Unity User Manual'
+          DocumentUrl   = "https://docs.unity3d.com/$($Version.Split('.')[0..1] -join '.')/Documentation/Manual/"
+        }
+      )
     }
-
-    Show-DumplingsTaskState -Context $Context
-    Write-DumplingsTaskState -Context $Context
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
+      Locale = 'zh-CN'
+      Key    = 'Documentations'
+      Value  = @(
+        [ordered]@{
+          DocumentLabel = 'Unity 用户手册'
+          DocumentUrl   = "https://docs.unity3d.com/$($Version.Split('.')[0..1] -join '.')/Documentation/Manual/"
+          # DocumentUrl   = "https://docs.unity3d.com/cn/$($Version.Split('.')[0..1] -join '.')/Manual/"
+        }
+      )
+    }
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
-  'Changed|Updated' {
-    Send-DumplingsTaskMessage -Context $Context -FollowLog
-  }
-  'Updated' {
-    Submit-DumplingsTaskManifest -Context $Context
 
-    # # Also submit manifests for sub modules
-    # $OldWinGetIdentifier = $Context.Config.WinGetIdentifier
-    # $Context.CurrentState.Locale = $OldLocale
-    # foreach ($KVP in $Context.Config.WinGetIdentifierModules.GetEnumerator()) {
-    #   Write-DumplingsTaskLog -Context $Context -Level Info -Message "Handling $($KVP.Value)..."
-    #   $Context.Config.WinGetIdentifier = $KVP.Value
-    #   $Context.CurrentState.Installer = @(
-    #     [ordered]@{
-    #       InstallerUrl = $Context.CurrentState.Modules[$KVP.Key]
-    #       Dependencies = [ordered]@{
-    #         PackageDependencies = @(
-    #           [ordered]@{
-    #             PackageIdentifier = $OldWinGetIdentifier
-    #             MinimumVersion    = $Context.CurrentState.Version
-    #           }
-    #         )
-    #       }
-    #     }
-    #   )
-    #   try {
-    #     Submit-DumplingsTaskManifest -Context $Context
-    #   } catch {
-    #     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
-    #   }
-    # }
+  try {
+    # $OldLocale = $TaskUpdate.CandidateState.Locale
+    # ReleaseNotes (en-US)
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
+      Locale = 'en-US'
+      Key    = 'ReleaseNotes'
+      Value  = Invoke-RestMethod -Uri $Object1.releaseNotes.url | Convert-MarkdownToHtml | Get-TextContent | Format-Text
+    }
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

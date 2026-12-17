@@ -11,16 +11,5 @@ $Context.CurrentState.Installer += [ordered]@{
   InstallerUrl  = 'https://toggl.com/track/toggl-desktop/downloads/windows/stable/TogglTrack-windows64.exe'
 }
 
-$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-switch -Regex ($TaskUpdate.StatusFlags -join '|') {
-  'New|Changed|Updated|Rollbacked' {
-    Show-DumplingsTaskState -Context $Context
-    Write-DumplingsTaskState -Context $Context
-  }
-  'Changed|Updated|Rollbacked' {
-    Send-DumplingsTaskMessage -Context $Context -FollowLog
-  }
-  'Updated|Rollbacked' {
-    Submit-DumplingsTaskManifest -Context $Context
-  }
-}
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck -AllowRollback
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

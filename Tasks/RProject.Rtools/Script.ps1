@@ -37,54 +37,44 @@ if ($FullVersionX64 -ne $FullVersionARM64) {
 $Context.CurrentState.Version = $FullVersionX64
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-switch -Regex ($TaskUpdate.StatusFlags -join '|') {
-  'New|Changed|Updated' {
-    try {
-      # PackageUrl
-      $Context.CurrentState.Locale += [ordered]@{
-        Key   = 'PackageUrl'
-        Value = "${Prefix}rtools${MainVersionShort}/rtools.html"
-      }
-
-      # ReleaseNotesUrl
-      $Context.CurrentState.Locale += [ordered]@{
-        Key   = 'ReleaseNotesUrl'
-        Value = $ReleaseNotesUrl = "${Prefix}rtools${MainVersionShort}/news.html"
-      }
-    } catch {
-      Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
+if ($TaskUpdate.NeedsMetadata) {
+  try {
+    # PackageUrl
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
+      Key   = 'PackageUrl'
+      Value = "${Prefix}rtools${MainVersionShort}/rtools.html"
     }
 
-    try {
-      $Object3 = Invoke-WebRequest -Uri $ReleaseNotesUrl | ConvertFrom-Html
-
-      $ReleaseNotesTitleNode = $Object3.SelectSingleNode("/html/body/h3[contains(text(), '${BuildX64}')]")
-      if ($ReleaseNotesTitleNode) {
-        # ReleaseNotes (en-US)
-        $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and $Node.Name -ne 'h3'; $Node = $Node.NextSibling) { $Node }
-        $Context.CurrentState.Locale += [ordered]@{
-          Locale = 'en-US'
-          Key    = 'ReleaseNotes'
-          Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
-        }
-      } else {
-        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
-      }
-    } catch {
-      Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
+    # ReleaseNotesUrl
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
+      Key   = 'ReleaseNotesUrl'
+      Value = $ReleaseNotesUrl = "${Prefix}rtools${MainVersionShort}/news.html"
     }
-
-    Show-DumplingsTaskState -Context $Context
-    Write-DumplingsTaskState -Context $Context
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
-  'Changed|Updated' {
-    Send-DumplingsTaskMessage -Context $Context -FollowLog
-  }
-  'Updated' {
-    $SubmissionOptions = [ordered]@{}
-    if ($Context.Status.Contains('New') -and ($Context.LastState.Version.Split('.')[0..1] -join '.') -eq $MainVersion) {
-      $SubmissionOptions['RemoveLastVersion'] = $true
+
+  try {
+    $Object3 = Invoke-WebRequest -Uri $ReleaseNotesUrl | ConvertFrom-Html
+
+    $ReleaseNotesTitleNode = $Object3.SelectSingleNode("/html/body/h3[contains(text(), '${BuildX64}')]")
+    if ($ReleaseNotesTitleNode) {
+      # ReleaseNotes (en-US)
+      $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and $Node.Name -ne 'h3'; $Node = $Node.NextSibling) { $Node }
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotes'
+        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+      }
+    } else {
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
-    Submit-DumplingsTaskManifest -Context $Context -SubmissionOptions $SubmissionOptions
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
+$SubmissionOptions = [ordered]@{}
+if ('Updated' -in $TaskUpdate.StatusFlags -and $Context.Status.Contains('New') -and $Context.LastState.Version -and ($Context.LastState.Version.Split('.')[0..1] -join '.') -eq $MainVersion) {
+  $SubmissionOptions['RemoveLastVersion'] = $true
+}
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -SubmissionOptions $SubmissionOptions

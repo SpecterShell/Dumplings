@@ -59,7 +59,7 @@ if ($VersionX86 -ne $VersionX64) {
 # Version
 $Context.CurrentState.Version = $VersionX64
 
-$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck -SubmitOnChanged
 if ($TaskUpdate.NeedsMetadata) {
   try {
     $Object1 = $ExportAppleProducts.Products.GetEnumerator().Where({ $_.Value.Contains('ServerMetadataURL') -and $_.Value.ServerMetadataURL.Contains('WINDOWS64_iTunes.smd') })[-1].Value
@@ -91,4 +91,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -ForceSubmit:($TaskUpdate.ShouldMessage -and -not $TaskUpdate.ShouldSubmit)
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

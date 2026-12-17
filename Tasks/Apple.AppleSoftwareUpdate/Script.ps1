@@ -18,5 +18,5 @@ $Context.CurrentState.Installer += [ordered]@{
 # # ReleaseTime
 # $Context.CurrentState.ReleaseTime = $Object5.PostDate.ToUniversalTime()
 
-$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -ForceSubmit:($TaskUpdate.ShouldMessage -and -not $TaskUpdate.ShouldSubmit)
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck -SubmitOnChanged
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

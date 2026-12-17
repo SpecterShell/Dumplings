@@ -15,16 +15,5 @@ $Context.CurrentState.Installer += [ordered]@{
   InstallerUrl  = $Object1.AppInstaller.MainPackage.Uri -replace '\.msix$', '.msi'
 }
 
-$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-switch -Regex ($TaskUpdate.StatusFlags -join '|') {
-  'New|Changed|Updated|Rollbacked' {
-    Show-DumplingsTaskState -Context $Context
-    Write-DumplingsTaskState -Context $Context
-  }
-  'Changed|Updated|Rollbacked' {
-    Send-DumplingsTaskMessage -Context $Context -FollowLog
-  }
-  'Updated|Rollbacked' {
-    Submit-DumplingsTaskManifest -Context $Context
-  }
-}
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck -AllowRollback
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

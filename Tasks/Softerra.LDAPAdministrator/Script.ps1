@@ -30,32 +30,22 @@ $Context.CurrentState.Installer += [ordered]@{
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-switch -Regex ($TaskUpdate.StatusFlags -join '|') {
-  'New|Changed|Updated' {
-    try {
-      # ReleaseTime
-      $Context.CurrentState.ReleaseTime = $Object1.latestversion.releasedate | Get-Date -Format 'yyyy-MM-dd'
+if ($TaskUpdate.NeedsMetadata) {
+  try {
+    # ReleaseTime
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.latestversion.releasedate | Get-Date -Format 'yyyy-MM-dd'
 
-      # ReleaseNotesUrl
-      $Context.CurrentState.Locale += [ordered]@{
-        Key   = 'ReleaseNotesUrl'
-        Value = $Object1.latestversion.releasenotesurl | ConvertTo-Https
-      }
-    } catch {
-      Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
+    # ReleaseNotesUrl
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
+      Key   = 'ReleaseNotesUrl'
+      Value = $Object1.latestversion.releasenotesurl | ConvertTo-Https
     }
-
-    Show-DumplingsTaskState -Context $Context
-    Write-DumplingsTaskState -Context $Context
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
-  'Changed|Updated' {
-    Send-DumplingsTaskMessage -Context $Context -FollowLog
-  }
-  'Updated' {
-    if ($Object1.latestversion.productversion -ne $Context.Config.WinGetIdentifier.Split('.')[-1]) {
-      Write-DumplingsTaskLog -Context $Context -Level Error -Message 'Major version update. The WinGet package needs to be updated'
-    } else {
-      Submit-DumplingsTaskManifest -Context $Context
-    }
-  }
+}
+$MajorVersionMismatch = ('Updated' -in $TaskUpdate.StatusFlags) -and ($Object1.latestversion.productversion -ne $Context.Config.WinGetIdentifier.Split('.')[-1])
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -SkipSubmit:$MajorVersionMismatch
+if ($MajorVersionMismatch) {
+  Write-DumplingsTaskLog -Context $Context -Level Error -Message 'Major version update. The WinGet package needs to be updated'
 }

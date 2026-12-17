@@ -15,5 +15,5 @@ $Context.CurrentState.Installer += [ordered]@{
   InstallerUrl = $Object2.Packages.GetEnumerator().Where({ $_.URL.Contains('AppleApplicationSupport.msi') }, 'First')[0].URL | ConvertTo-Https
 }
 
-$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -ForceSubmit:($TaskUpdate.ShouldMessage -and -not $TaskUpdate.ShouldSubmit)
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck -SubmitOnChanged
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

@@ -17,24 +17,14 @@ $Context.CurrentState.Installer += [ordered]@{
   InstallerUrl = $Object3.url
 }
 
-$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-switch -Regex ($TaskUpdate.StatusFlags -join '|') {
-  # DATEV's portal version string is not monotonic under WinGet chunk comparison
-  # (e.g. "5.5" sorts below "5.49" because chunk 5 < 49), so a genuine update can be
-  # classified as "Rollbacked". Treat rollbacks like updates, matching the other DATEV
-  # tasks. DATEV does not publish real downgrades on this channel.
-  'New|Changed|Updated|Rollbacked' {
-    $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Context.CurrentState.Installer[0].InstallerUrl
-    # RealVersion
-    $Context.CurrentState.RealVersion = $InstallerFile | Read-ProductVersionFromExe
-
-    Show-DumplingsTaskState -Context $Context
-    Write-DumplingsTaskState -Context $Context
-  }
-  'Changed|Updated|Rollbacked' {
-    Send-DumplingsTaskMessage -Context $Context -FollowLog
-  }
-  'Updated|Rollbacked' {
-    Submit-DumplingsTaskManifest -Context $Context
-  }
+# DATEV's portal version string is not monotonic under WinGet chunk comparison
+# (e.g. "5.5" sorts below "5.49" because chunk 5 < 49), so a genuine update can be
+# classified as "Rollbacked". Treat rollbacks like updates, matching the other DATEV
+# tasks. DATEV does not publish real downgrades on this channel.
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck -AllowRollback
+if ($TaskUpdate.NeedsMetadata) {
+  $Context.InstallerFiles[$TaskUpdate.CandidateState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $TaskUpdate.CandidateState.Installer[0].InstallerUrl
+  # RealVersion
+  $TaskUpdate.CandidateState.RealVersion = $InstallerFile | Read-ProductVersionFromExe
 }
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

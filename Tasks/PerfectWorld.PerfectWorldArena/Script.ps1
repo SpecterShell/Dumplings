@@ -12,7 +12,7 @@ $Context.CurrentState.Installer += [ordered]@{
   InstallerUrl = Join-Uri $Prefix $Object1.files[0].url
 }
 
-$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck -SubmitOnChanged
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
@@ -38,4 +38,4 @@ if ($TaskUpdate.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -ForceSubmit:($TaskUpdate.ShouldMessage -and -not $TaskUpdate.ShouldSubmit)
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

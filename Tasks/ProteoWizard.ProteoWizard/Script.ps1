@@ -21,5 +21,5 @@ $Context.CurrentState.Installer += [ordered]@{
   InstallerUrl  = "https://mc-tca-01.s3.us-west-2.amazonaws.com/ProteoWizard/$InstallerConfig/$InstallerBuildId/$Artifact"
 }
 
-$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -ForceSubmit:($TaskUpdate.ShouldMessage -and -not $TaskUpdate.ShouldSubmit)
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck -SubmitOnChanged
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

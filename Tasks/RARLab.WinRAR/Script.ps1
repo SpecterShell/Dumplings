@@ -25,7 +25,7 @@ $Object1.Links |
     }
   }
 
-$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck -SubmitOnChanged
 if ($TaskUpdate.NeedsMetadata) {
   $Context.InstallerFiles[$TaskUpdate.CandidateState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $TaskUpdate.CandidateState.Installer[0].InstallerUrl
   # RealVersion
@@ -53,11 +53,11 @@ $SubmissionOptions = [ordered]@{}
 if ('Changed' -in $TaskUpdate.StatusFlags -and 'Updated' -notin $TaskUpdate.StatusFlags) {
   $SubmissionOptions['IgnorePRCheck'] = $true
 }
-if ($TaskUpdate.ShouldMessage -and $HasEnoughInstallers) {
-  Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -ForceSubmit:(-not $TaskUpdate.ShouldSubmit) -SubmissionOptions $SubmissionOptions
+if ($TaskUpdate.ShouldSubmit -and $HasEnoughInstallers) {
+  Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -SubmissionOptions $SubmissionOptions
 } else {
   Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -SkipSubmit
-  if ($TaskUpdate.ShouldMessage) {
+  if ($TaskUpdate.ShouldSubmit) {
     Write-DumplingsTaskLog -Context $Context -Level Warning -Message "Only $($TaskUpdate.CandidateState.Installer.Count) installer(s) found, waiting for more before submitting."
   }
 }

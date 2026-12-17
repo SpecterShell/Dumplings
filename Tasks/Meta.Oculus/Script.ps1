@@ -13,7 +13,7 @@ $Context.CurrentState.Installer += [ordered]@{
   InstallerUrl = $InstallerUrlBuilder.ToString().Replace(':443', '')
 }
 
-$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck -SubmitOnChanged
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
@@ -26,4 +26,4 @@ if ($TaskUpdate.NeedsMetadata) {
   # RealVersion
   $TaskUpdate.CandidateState.RealVersion = ($InstallerFile | Read-ProductVersionFromExe).Split('.')[0..2] -join '.'
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -ForceSubmit:($TaskUpdate.ShouldMessage -and -not $TaskUpdate.ShouldSubmit)
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate
