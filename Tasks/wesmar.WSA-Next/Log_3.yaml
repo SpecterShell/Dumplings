@@ -1,0 +1,50 @@
+StateFormat: 2
+State:
+  Version: 0.4.9
+  Installer:
+  - Architecture: x64
+    InstallerType: msi
+    InstallerUrl: https://github.com/wesmar/wsa-next/releases/download/latest/WSA-Next.msi
+    InstallerSha256: 93593599D065273AB446006E7813132184B5F20264BEC207C36A4FD331F23F0F
+  - Architecture: arm64
+    InstallerType: msi
+    InstallerUrl: https://github.com/wesmar/wsa-next/releases/download/latest/WSA-Next-arm64.msi
+    InstallerSha256: FB6A0FF0521BF513277249BE55308A98465F4159AC17ECE7A579121A73BD94ED
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      - Android data on another drive, discussion #235, asked for by @jklhjc: File › Move Android data to another drive, or data-folder <folder>, moves Android's data to a folder on any local NTFS or ReFS drive: the whole LocalCache with apps, accounts and files. A junction stays in its usual place, so WSA, Windows and WSA-Next's backups find the data as before. WSA stops while it is copied and starts again if it was running; on the same drive it is a rename and takes seconds. The disks keep their sparse layout, a WSA started by an Android app cannot write to them while they are copied, and a failed move puts everything back as it was. File › Move Android data back to its usual place, or data-folder default, undoes it, and status shows where the data is.
+      - WSA's leftover copies of verified APKs are deleted: LocalCache\SharedTemp\quarantine is Microsoft's own WSA folder for checking APKs before they are installed. When Android verifies an app it installs, WSA copies each APK there as qua*.tmp; those files are the app's own APKs, not viruses or malware. WSA leaves every copy of an app split into several APKs, which is nearly every app from Google Play: 1,847 files and 10.6 GB in two weeks on a test PC. The background host deletes them when it starts and each time WSA's VM ends.
+      - Mouse buttons held through a capture, #232, reported by @rbmagalhaes2: a game that let the mouse go and took it again while you held a button lost the button, and the held buttons go back to the game as held now. With Android 15.0.20261217 a captured mouse is still a mouse to Android, so a game that counts mice, Counter Flame for one, no longer lets the mouse go every three seconds.
+      - Standard and domain users, #231, asked for by @JohnnyLove007: a Windows account without administrator rights runs Android, Google Play and the Bluetooth, Windows Hello, NFC and root bridges as usual, and the window opens without a UAC prompt. Installing, updating, removing, backups, moving Android's data and turning on Magisk or KernelSU-Next still need an administrator; the window greys them out and says so.
+      Everything except the mouse fix for games like Counter Flame works with WSA-Next 0.4.9 alone; that one needs Android 15.0.20261217 too.
+      Tip
+      Moved Android's data to another drive? Keep that drive connected: Android does not start without it. Moving it back takes one click.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/wesmar/wsa-next/releases/tag/latest
+  InstallerTracking:
+    SchemaVersion: 1
+    Artifacts:
+      auto:F2DD096E0E4C74E31B3246ABC6AB75F1DDE0DAB7EAAB7DAE63B6AE1563B94BD4:
+        RequestIdentity: 9E5858A6D12A09F05809974CA85DFA7F8E686692686784FA1A97257D20BCF13D
+        SourceIdentity: 30EE50609E0D68D2B8830196792D7212A6ECCB00CA3BA2A7960AE5AF0175B62C
+        VersionReaderIdentity: 062CFF72EB3C630DD5CDD2D028B6111BF538FBA80AFF4777B3AF068A5C83D863
+        ValidatorKind: Hash
+        ValidatorName: SHA256
+        AcceptedValues: []
+        Sha256: 93593599D065273AB446006E7813132184B5F20264BEC207C36A4FD331F23F0F
+        Version: 0.4.9
+        RealVersion: ""
+      auto:08687646397C498B21F09838722CDEAFBE0A025E39136634378563D12BFF2D8D:
+        RequestIdentity: 2E0D657377C46BFFA2641D65A1B31DF9F99F82BFBD80070CB3B23433E9AF7CB3
+        SourceIdentity: 317946CA3E58B6831BB54932153D0D9454E63B873B7D64982AFF84C30736627E
+        VersionReaderIdentity: 062CFF72EB3C630DD5CDD2D028B6111BF538FBA80AFF4777B3AF068A5C83D863
+        ValidatorKind: Hash
+        ValidatorName: SHA256
+        AcceptedValues: []
+        Sha256: FB6A0FF0521BF513277249BE55308A98465F4159AC17ECE7A579121A73BD94ED
+        Version: 0.4.9
+        RealVersion: ""
+  ReleaseTime: 2026-12-17T13:08:21.0000000Z
