@@ -33,18 +33,25 @@ if ($TaskUpdate.NeedsMetadata) {
 
     $Object2 = Invoke-WebRequest -Uri $ReleaseNotesUrl | ConvertFrom-Html
 
-    if ($ReleaseNotesNode = $Object2.SelectSingleNode("//div[contains(@class, 'entry-content-wrapper') and contains(.//header[contains(@class, 'entry-content-header')], '$($TaskUpdate.CandidateState.RealVersion -replace '(\.0+)+$')')]")) {
+    $ReleaseNotesLinkNode = $Object2.SelectSingleNode("//a[contains(@href, '/emeditor-core/') and contains(normalize-space(.), '$($TaskUpdate.CandidateState.RealVersion -replace '(\.0+)+$')')]")
+    if ($ReleaseNotesLinkNode) {
+      $ReleaseNotesPostUrl = Join-Uri $ReleaseNotesUrl $ReleaseNotesLinkNode.Attributes['href'].Value
+      $Object3 = Invoke-WebRequest -Uri $ReleaseNotesPostUrl | ConvertFrom-Html
+      $ReleaseNotesNode = $Object3.SelectSingleNode("//div[contains(concat(' ', normalize-space(@class), ' '), ' page-content ')]")
+    }
+    if ($ReleaseNotesNode) {
       # ReleaseNotes (en-US)
+      $ReleaseNotesNodes = $ReleaseNotesNode.SelectNodes('./*[not(self::h1)]') | Where-Object { -not ($_.Name -eq 'p' -and $_.SelectSingleNode('./time')) }
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesNode.SelectSingleNode('.//div[contains(@class, "entry-content")]') | Get-TextContent | Format-Text
+        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
       }
       # ReleaseNotesUrl (en-US)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotesUrl'
-        Value  = Join-Uri $ReleaseNotesUrl $ReleaseNotesNode.SelectSingleNode('.//header[contains(@class, "entry-content-header")]//a').Attributes['href'].Value
+        Value  = $ReleaseNotesPostUrl
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) and ReleaseNotesUrl (en-US) for version $($TaskUpdate.CandidateState.Version)"
@@ -63,18 +70,25 @@ if ($TaskUpdate.NeedsMetadata) {
 
     $Object3 = Invoke-WebRequest -Uri $ReleaseNotesUrlCN | ConvertFrom-Html
 
-    if ($ReleaseNotesCNNode = $Object3.SelectSingleNode("//div[contains(@class, 'entry-content-wrapper') and contains(.//header[contains(@class, 'entry-content-header')], '$($TaskUpdate.CandidateState.RealVersion -replace '(\.0+)+$')')]")) {
+    $ReleaseNotesLinkNode = $Object3.SelectSingleNode("//a[contains(@href, '/emeditor-core/') and contains(normalize-space(.), '$($TaskUpdate.CandidateState.RealVersion -replace '(\.0+)+$')')]")
+    if ($ReleaseNotesLinkNode) {
+      $ReleaseNotesPostUrl = Join-Uri $ReleaseNotesUrlCN $ReleaseNotesLinkNode.Attributes['href'].Value
+      $Object4 = Invoke-WebRequest -Uri $ReleaseNotesPostUrl | ConvertFrom-Html
+      $ReleaseNotesCNNode = $Object4.SelectSingleNode("//div[contains(concat(' ', normalize-space(@class), ' '), ' page-content ')]")
+    }
+    if ($ReleaseNotesCNNode) {
       # ReleaseNotes (zh-CN)
+      $ReleaseNotesCNNodes = $ReleaseNotesCNNode.SelectNodes('./*[not(self::h1)]') | Where-Object { -not ($_.Name -eq 'p' -and $_.SelectSingleNode('./time')) }
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesCNNode.SelectSingleNode("//div[contains(@class, 'entry-content-wrapper') and contains(.//header[contains(@class, 'entry-content-header')], '$($TaskUpdate.CandidateState.RealVersion -replace '(\.0+)+$')')]//div[contains(@class, 'entry-content')]") | Get-TextContent | Format-Text
+        Value  = $ReleaseNotesCNNodes | Get-TextContent | Format-Text
       }
       # ReleaseNotesUrl (zh-CN)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotesUrl'
-        Value  = Join-Uri $ReleaseNotesUrlCN $ReleaseNotesCNNode.SelectSingleNode('.//header[contains(@class, "entry-content-header")]//a').Attributes['href'].Value
+        Value  = $ReleaseNotesPostUrl
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) and ReleaseNotesUrl (zh-CN) for version $($TaskUpdate.CandidateState.Version)"

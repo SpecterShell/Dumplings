@@ -4,7 +4,7 @@ function Get-ReleaseNotes {
   try {
     $Object3 = Invoke-WebRequest -Uri $Object1.DEFAULT.DOWNLOAD_NOTICE_URL | ConvertFrom-Html
 
-    $ReleaseNotesTitleNode = $Object3.SelectSingleNode("//h2[contains(., '$($Context.CurrentState.Version.Split('.')[0..2] -join '.')')]")
+    $ReleaseNotesTitleNode = $Object3.SelectSingleNode("//h3[contains(., '$($Context.CurrentState.Version.Split('.')[0..2] -join '.')')]")
     if ($ReleaseNotesTitleNode) {
       # ReleaseTime
       $Context.CurrentState.ReleaseTime = [datetime]::ParseExact(
@@ -29,7 +29,7 @@ function Get-ReleaseNotes {
   try {
     $Object3 = Invoke-WebRequest -Uri "$($Object1.DEFAULT.DOWNLOAD_NOTICE_URL)&lang=zh" | ConvertFrom-Html
 
-    $ReleaseNotesTitleNode = $Object3.SelectSingleNode("//h2[contains(., '$($Context.CurrentState.Version)')]")
+    $ReleaseNotesTitleNode = $Object3.SelectSingleNode("//h3[contains(., '$($Context.CurrentState.Version)')]")
     if ($ReleaseNotesTitleNode) {
       # ReleaseTime
       $Context.CurrentState.ReleaseTime = [regex]::Matches($ReleaseNotesTitleNode.InnerText, '(20\d{2}/\d{1,2}/\d{1,2})')[-1].Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
