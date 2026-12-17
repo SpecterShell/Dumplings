@@ -11,6 +11,10 @@ $Context.CurrentState.Installer += [ordered]@{
   InstallerUrl = Join-Uri 'https://download.kde.org/stable/digikam/' $Object1.win.b64.file.Replace('.mirrorlist', '')
 }
 
+foreach ($Installer in $Context.CurrentState.Installer) {
+  Register-DumplingsInstallerVerification -Context $Context -InstallerUrl $Installer.InstallerUrl -ChecksumUrl "$($Installer.InstallerUrl).sha256"
+}
+
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
@@ -47,15 +51,6 @@ if ($TaskUpdate.NeedsMetadata) {
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime, ReleaseNotes (en-US) and ReleaseNotesUrl for version $($TaskUpdate.CandidateState.Version)"
-    }
-  } catch {
-    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
-  }
-
-  try {
-    foreach ($Installer in $TaskUpdate.CandidateState.Installer) {
-      # InstallerSha256
-      $Installer['InstallerSha256'] = (Invoke-RestMethod -Uri "$($Installer.InstallerUrl).sha256").Split()[0].ToUpper()
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_

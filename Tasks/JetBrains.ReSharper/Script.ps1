@@ -8,9 +8,11 @@ $Object1 = $ExportJetBrainsApps.RS.release
 $Context.CurrentState.Version = $Object1.version
 
 # Installer
-$Context.CurrentState.Installer += $Installer = [ordered]@{
+$Context.CurrentState.Installer += [ordered]@{
   InstallerUrl = $Object1.downloads.windowsWeb.link
 }
+
+Register-DumplingsInstallerVerification -Context $Context -InstallerUrl $Object1.downloads.windowsWeb.link -ChecksumUrl $Object1.downloads.windowsWeb.checksumLink
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
@@ -37,8 +39,5 @@ if ($TaskUpdate.NeedsMetadata) {
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
-
-  # InstallerSha256
-  $Installer['InstallerSha256'] = (Invoke-RestMethod -Uri $Object1.downloads.windowsWeb.checksumLink).Split()[0].ToUpper()
 }
 Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

@@ -8,16 +8,19 @@ $Object1 = $ExportJetBrainsApps.AIR.preview
 $Context.CurrentState.Version = $Object1.build
 
 # Installer
-$Context.CurrentState.Installer += $InstallerX64 = [ordered]@{
+$Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'msix'
   InstallerUrl  = $Object1.downloads.windows_msix_x64.link
 }
-$Context.CurrentState.Installer += $InstallerARM64 = [ordered]@{
+$Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'arm64'
   InstallerType = 'msix'
   InstallerUrl  = $Object1.downloads.windows_msix_aarch64.link
 }
+
+Register-DumplingsInstallerVerification -Context $Context -InstallerUrl $Object1.downloads.windows_msix_x64.link -ChecksumUrl $Object1.downloads.windows_msix_x64.checksumLink
+Register-DumplingsInstallerVerification -Context $Context -InstallerUrl $Object1.downloads.windows_msix_aarch64.link -ChecksumUrl $Object1.downloads.windows_msix_aarch64.checksumLink
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {

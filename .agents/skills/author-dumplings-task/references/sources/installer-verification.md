@@ -84,6 +84,23 @@ $Update = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
 
 When paired with `Validator = 'Value'` and `Mode = 'Enforce'` during a legacy snapshot migration whose downloaded bytes match the prior SHA-256 (`ConfirmedSameBytes`), a matching SHA-256 `ValidatorValue` caches immediately so subsequent unchanged polls skip downloading the installer while still fetching the checksum sidecar.
 
+For ordinary versioned tasks whose upstream API or mirror publishes a `.sha256` sidecar or inline digest (such as `JetBrains.*` `checksumLink`, `JetBrains.Junie` `sha256`, or `KDE.*` `${InstallerUrl}.sha256`), **do not** manually fetch `.sha256` text and assign `$Installer['InstallerSha256']` without verifying the bytes. Instead, call `Register-DumplingsInstallerVerification` right after building `$Context.CurrentState.Installer`:
+
+```powershell
+$Context.CurrentState.Installer += [ordered]@{
+  Architecture = 'x64'
+  InstallerUrl = $Object1.downloads.windows.link
+}
+Register-DumplingsInstallerVerification -Context $Context `
+  -InstallerUrl $Object1.downloads.windows.link `
+  -ChecksumUrl $Object1.downloads.windows.checksumLink
+```
+
+- No extra checksum or installer download requests happen on `Unchanged` polls (only normal upstream discovery runs).
+- On an accepted update, `Complete-DumplingsTaskUpdate` downloads each registered installer once (or reuses an already-downloaded file in `$Context.InstallerFiles`, such as `JetBrains.Toolbox` / `JetBrains.LicenseService`), verifies its SHA-256 against the sidecar in `Enforce` mode, automatically stamps the verified `InstallerSha256` onto the snapshot, and passes the cached file to `Update-WinGetManifest` with no second download.
+
+For dual-identity `ResolveInstallerUrl` tasks (such as `Oracle.JDK.25` / `Oracle.JDK.27`), attach destination verification via the resolver's returned dictionary (`Verification = @{ ExpectedHash = $ArchiveSha256; ChecksumAlgorithm = 'SHA256'; Mode = 'Enforce' }`). Only set `ReuseProbeOnMatchingDestinationChecksum = $true` when `ExpectedHash` is an exact 64-hex SHA-256 fetched independently from the destination's own checksum endpoint (never copied from the probe URL's checksum). `Complete-DumplingsTaskUpdate` automatically replaces `$Context.InstallerVerifications` with the authoritative submitted-URL obligations so satisfied probe registrations never block downstream manifest generation.
+
 ## 3. Implementation & test references
 
 - Verifier: `Modules/Dumplings.Plugins/Plugins/Network.InstallerTracking/Libraries/Infrastructure/InstallerVerification.psm1`

@@ -12,6 +12,8 @@ $Context.CurrentState.Installer += [ordered]@{
   InstallerUrl = $Object1.downloads.windows.link
 }
 
+Register-DumplingsInstallerVerification -Context $Context -InstallerUrl $Object1.downloads.windows.link -ChecksumUrl $Object1.downloads.windows.checksumLink
+
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {

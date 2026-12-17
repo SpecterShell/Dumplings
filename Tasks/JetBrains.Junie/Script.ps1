@@ -31,6 +31,9 @@ $Context.CurrentState.Installer += [ordered]@{
   InstallerUrl        = $Object3.downloadUrl
 }
 
+Register-DumplingsInstallerVerification -Context $Context -InstallerUrl $Object2.downloadUrl -ExpectedHash $Object2.sha256 -ChecksumAlgorithm SHA256
+Register-DumplingsInstallerVerification -Context $Context -InstallerUrl $Object3.downloadUrl -ExpectedHash $Object3.sha256 -ChecksumAlgorithm SHA256
+
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {

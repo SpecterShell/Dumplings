@@ -8,14 +8,17 @@ $Object1 = $ExportJetBrainsApps.TBA.release
 $Context.CurrentState.Version = $Object1.build
 
 # Installer
-$Context.CurrentState.Installer += $InstallerX64 = [ordered]@{
+$Context.CurrentState.Installer += [ordered]@{
   Architecture = 'x64'
   InstallerUrl = $Object1.downloads.windows.link
 }
-$Context.CurrentState.Installer += $InstallerARM64 = [ordered]@{
+$Context.CurrentState.Installer += [ordered]@{
   Architecture = 'arm64'
   InstallerUrl = $Object1.downloads.windowsARM64.link
 }
+
+Register-DumplingsInstallerVerification -Context $Context -InstallerUrl $Object1.downloads.windows.link -ChecksumUrl $Object1.downloads.windows.checksumLink
+Register-DumplingsInstallerVerification -Context $Context -InstallerUrl $Object1.downloads.windowsARM64.link -ChecksumUrl $Object1.downloads.windowsARM64.checksumLink
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
@@ -47,9 +50,5 @@ if ($TaskUpdate.NeedsMetadata) {
   $Context.InstallerFiles[$TaskUpdate.CandidateState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $TaskUpdate.CandidateState.Installer[0].InstallerUrl
   # RealVersion
   $TaskUpdate.CandidateState.RealVersion = $InstallerFile | Read-FileVersionFromExe
-
-  # InstallerSha256
-  # $InstallerX64['InstallerSha256'] = (Invoke-RestMethod -Uri $Object1.downloads.windows.checksumLink).Split()[0].ToUpper()
-  $InstallerARM64['InstallerSha256'] = (Invoke-RestMethod -Uri $Object1.downloads.windowsARM64.checksumLink).Split()[0].ToUpper()
 }
 Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

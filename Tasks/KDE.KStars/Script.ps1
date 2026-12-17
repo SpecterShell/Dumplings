@@ -10,6 +10,10 @@ $Context.CurrentState.Installer += [ordered]@{
 # Version
 $Context.CurrentState.Version = [regex]::Match($Object1.Content, 'Version (\d+(?:\.\d+)+)').Groups[1].Value
 
+foreach ($Installer in $Context.CurrentState.Installer) {
+  Register-DumplingsInstallerVerification -Context $Context -InstallerUrl $Installer.InstallerUrl -ChecksumUrl "$($Installer.InstallerUrl).sha256"
+}
+
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
@@ -28,15 +32,6 @@ if ($TaskUpdate.NeedsMetadata) {
       Locale = 'en-US'
       Key    = 'ReleaseNotes'
       Value  = $Object2.SelectSingleNode('//div[starts-with(@id, "post-body")]') | Get-TextContent | Format-Text
-    }
-  } catch {
-    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
-  }
-
-  try {
-    foreach ($Installer in $TaskUpdate.CandidateState.Installer) {
-      # InstallerSha256
-      $Installer['InstallerSha256'] = (Invoke-RestMethod -Uri "$($Installer.InstallerUrl).sha256").Split()[0].ToUpper()
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
