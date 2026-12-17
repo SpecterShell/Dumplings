@@ -1,0 +1,41 @@
+StateFormat: 2
+State:
+  Version: 0.1.18
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/markverse-app/markverse/releases/download/v0.1.18/MarkVerse-v0.1.18-windows-x64-setup.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      MarkVerse v0.1.18 — 更新日志 / Release Notes
+      中文更新日志
+      新增与优化
+      - 侧边栏目录解绑、空态与交互统一：支持点击目录标题行右侧 × 关闭当前已打开目录（保留本地文件与已打开标签页，对应 #87）；未打开目录时自动隐藏空目录树，并在侧边栏留白中央居中展示「打开文件夹」主按钮；统一「已打开」「本地目录」「最近打开」三组标题行为整行一体悬停高亮 + 右侧紧凑操作图标，并新增「清空最近打开」一键操作 @xddcode
+      - 左上角主菜单重构与「最近打开」二级菜单：按高频使用顺序重排主菜单为「新建与打开 / 保存与导出 / 视图模式 / 专注与效率工具」4 组，补齐新建文档（Ctrl+N）、新建窗口（Ctrl+Shift+N）、打开文件夹（Ctrl+Shift+O）入口；「最近打开 ›」改为与「导出 ›」一致的右侧悬停二级菜单，内置一键清空入口 @xddcode
+      - Windows 文件夹右键菜单识别与本地化优化：设置页可正确识别安装器写入的系统级（HKLM）右键菜单项并给出明确提示；Windows 安装器写入右键菜单文案按系统语言自动区分中文（「使用 MarkVerse 打开」）与英文（「Open with MarkVerse」） @xddcode
+      补丁修复
+      - 行内 Markdown 自动配对离开选区即提交：输入 **...**、*...*、`...`、~~...~~、==...== 后，无论按 End、方向键还是鼠标点击离开自动配对区域，都会自动提交为对应富文本样式，不再仅限于按右方向键或回车 @xddcode
+      - Windows 原生 Win32 回收站删除：以原生 Win32 SHFileOperationW 替代旧版 PowerShell + VisualBasic.NET 删除方式，彻底消除中文路径或系统编码导致的删除报错与乱码弹窗 @xddcode
+      - 修复中文句中「下划线 + 加粗」落盘样式丢失：序列化嵌套行内标记时将 HTML 包裹标记（<u>）稳定排在 Markdown 定界符（**）外侧，输出 <u>**文本**</u>，确保无空格中文上下文中保存重开不丢样式 @xddcode
+      - 修复多窗口下关闭收进托盘误藏全部窗口：当同时打开多个窗口时，关闭非最后一个窗口将仅正常关闭当前窗口，仅在关闭最后一个窗口时收进系统托盘 @xddcode
+      - 修复语音听写时输入框光标停留在最前面：在语音听写实时增量与结束写入时自动将光标移动到文本末尾 @xddcode
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      English Release Notes
+      New & Improved
+      - Sidebar Folder Close, Cleaner Empty State & Unified Header Actions: Added a one-click × action on the folder header to close/unbind the opened folder without touching local files or open tabs (#87); hides the empty folder tree when no folder is open and presents a centered "Open Folder" primary action; unified all three sidebar section headers with full-row integrated hover highlights, compact hover-revealed action icons, and one-click "Clear recent history" @xddcode
+      - Reorganized Main App Menu & Hover Recent Submenu: Reordered the top-left menu by frequency into 4 groups (New/Open, Save/Export, View Modes, Focus & Tools), adding New Document (Ctrl+N / ⌘N), New Window (Ctrl+Shift+N / ⌘⇧N), and Open Folder (Ctrl+Shift+O / ⌘⇧O); converted "Recent ›" into a right-expanding hover submenu matching "Export ›" with a built-in clear action @xddcode
+      - Windows Folder Context Menu HKLM Detection & Localized Installer Label: Settings now detects installer-managed HKLM folder context menu entries cleanly, and the Windows installer writes a localized label ("使用 MarkVerse 打开" on Chinese Windows, "Open with MarkVerse" otherwise) @xddcode
+      Bug Fixes
+      - Commit Auto-Paired Inline Markdown on Selection Leave: Auto-paired inline syntax (**...**, *...*, `...`, ~~...~~, ==...==) now commits whenever the caret leaves the pair via End, arrow keys, or mouse clicks—not only on Right or Enter @xddcode
+      - Native Win32 Recycle Bin Deletion: Replaced PowerShell + VisualBasic.NET trash invocation on Windows with native Win32 SHFileOperationW, eliminating encoding/path errors when deleting files @xddcode
+      - Fixed Underline + Bold Roundtrip in CJK Sentences: Orders HTML wrapper marks (<u>) outside Markdown delimiter marks (**) during serialization (<u>**text**</u>) so combined styles survive save/reopen in spaceless CJK text @xddcode
+      - Fixed Multi-Window Close-to-Tray Hiding All Windows: Closing a window when multiple windows are open now closes only that window; minimizing to the system tray now applies only when closing the last remaining window @xddcode
+      - Fixed Voice Dictation Caret Staying at Start: Moves the textarea caret to the end of text during partial/final voice dictation updates @xddcode
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/markverse-app/markverse/releases/tag/v0.1.18
+  ReleaseTime: 2026-12-17T03:48:07.0000000Z
