@@ -27,23 +27,47 @@ if ($Update.NeedsMetadata) {
 
     if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       $ReleaseNotesDocument = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+      $LocaleMap = @{
+        '简体中文' = 'zh-CN'
+        'English'  = 'en-US'
+        '日本語'   = 'ja-JP'
+        'Русский'  = 'ru-RU'
+      }
+      $SkipHeadingPattern = '^\s*(?:Before you install|Mirror downloads|Downloads?|Hash(?:es)?|Checksums?|SHA-256)\s*:?\s*$'
+      $LocaleNodes = [ordered]@{}
+      $CurrentLocale = 'en-US'
       $Skip = $false
       $SkippedHeadingLevel = 0
-      $ReleaseNotesNodes = for ($Node = $ReleaseNotesDocument.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+      for ($Node = $ReleaseNotesDocument.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
         if ($Node.Name -match '^h([1-6])$') {
           $HeadingLevel = [int]$Matches[1]
+          $HeadingText = $Node.InnerText.Trim()
+          if ($LocaleMap.ContainsKey($HeadingText)) {
+            $CurrentLocale = $LocaleMap[$HeadingText]
+            $Skip = $false
+            continue
+          }
           if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-            $Skip = $Node.InnerText -match '^\s*(?:Mirror downloads|Downloads?|Hash(?:es)?|Checksums?|SHA-256)\s*:?\s*$'
+            $Skip = $HeadingText -match $SkipHeadingPattern
             if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
           }
         }
-        if (-not $Skip) { $Node }
+        if (-not $Skip) {
+          if (-not $LocaleNodes.Contains($CurrentLocale)) {
+            $LocaleNodes[$CurrentLocale] = [Collections.Generic.List[object]]::new()
+          }
+          $LocaleNodes[$CurrentLocale].Add($Node)
+        }
       }
-      # ReleaseNotes (en-US)
-      $Update.CandidateState.Locale += [ordered]@{
-        Locale = 'en-US'
-        Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+      foreach ($Locale in $LocaleNodes.Keys) {
+        $ReleaseNotes = $LocaleNodes[$Locale] | Get-TextContent | Format-Text
+        if (-not [string]::IsNullOrWhiteSpace($ReleaseNotes)) {
+          $Update.CandidateState.Locale += [ordered]@{
+            Locale = $Locale
+            Key    = 'ReleaseNotes'
+            Value  = $ReleaseNotes
+          }
+        }
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No meaningful release body for version $($Update.CandidateState.Version)"
