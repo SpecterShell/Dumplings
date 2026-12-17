@@ -17,24 +17,16 @@ $Context.CurrentState.Installer += [ordered]@{
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-switch -Regex ($TaskUpdate.StatusFlags -join '|') {
-  'New|Changed|Updated' {
-    Show-DumplingsTaskState -Context $Context
-    Write-DumplingsTaskState -Context $Context
-  }
-  'Changed|Updated' {
-    Send-DumplingsTaskMessage -Context $Context -FollowLog
-  }
-  'Updated' {
-    $SubmissionOptions = [ordered]@{}
-    if ($MainVersion -ne ($Context.Config.WinGetIdentifier.Split('.')[-2..-1] -join '.')) {
-      $SubmissionOptions['WinGetNewPackageIdentifier'] = "Coninfer.ECLiPSeCLP.${MainVersion}"
-      $Context.CurrentState.Locale += [ordered]@{
-        Locale = 'en-US'
-        Key    = 'PackageName'
-        Value  = { $_ -replace '(\d+(?:\.\d+)+)', $MainVersion }
-      }
-    }
-    Submit-DumplingsTaskManifest -Context $Context -SubmissionOptions $SubmissionOptions
+if ($TaskUpdate.NeedsMetadata) {
+  # PackageName
+  $Context.CurrentState.Locale += [ordered]@{
+    Key   = 'PackageName'
+    Value = "ECLiPSe Constraint Logic Programming System Version ${MainVersion}"
   }
 }
+
+$SubmissionOptions = [ordered]@{}
+if ($MainVersion -ne ($Context.Config.WinGetIdentifier.Split('.')[-2..-1] -join '.')) {
+  $SubmissionOptions['WinGetNewPackageIdentifier'] = "Coninfer.ECLiPSeCLP.${MainVersion}"
+}
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState -SubmissionOptions $SubmissionOptions

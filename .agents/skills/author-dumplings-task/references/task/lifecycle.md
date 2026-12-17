@@ -110,6 +110,26 @@ Custom tasks that inspect `$Update = Get-DumplingsTaskUpdate -Context $Context -
 
 `-Force` adds both `Changed` and `Updated` flags, even when a task also has `New`. It does not bypass the validation of required state or enable submission on its own.
 
+For packages split by year or major version (where one upstream source serves the latest release and a major/year bump submits under a new `WinGetNewPackageIdentifier`), emit the deterministic literal `PackageName` entry directly inside `if ($Update.NeedsMetadata)` alongside `ReleaseNotes` and `ReleaseNotesUrl`, and pass `WinGetNewPackageIdentifier` via `-SubmissionOptions` only when the major/year segment changes:
+
+```powershell
+if ($Update.NeedsMetadata) {
+  # PackageName (en-US)
+  $Update.CandidateState.Locale += [ordered]@{
+    Locale = 'en-US'
+    Key    = 'PackageName'
+    Value  = "Product 20$($Update.CandidateState.Version.Split('.')[0])"
+  }
+}
+$SubmissionOptions = [ordered]@{}
+if ($Update.CandidateState.Version.Split('.')[0] -ne $Context.Config.WinGetIdentifier.Split('.')[-1]) {
+  $SubmissionOptions['WinGetNewPackageIdentifier'] = "Vendor.Product.$($Update.CandidateState.Version.Split('.')[0])"
+}
+Complete-DumplingsTaskUpdate -Context $Context -Update $Update -SubmissionOptions $SubmissionOptions
+```
+
+Because the literal `PackageName` string is plain YAML data (unlike `[scriptblock]` in-place transforms), it works natively with `Complete-DumplingsTaskUpdate`, `Log_*.yaml`, and `-RecoverableSubmission`, and travels safely inside saved snapshots alongside `Ice` (`Ice.Fields` itself only accepts `ReleaseNotes`, `ReleaseNotesUrl`, and `ReleaseTime`).
+
 Follow the [release metadata failure boundary](../release/workflow.md#failure-boundary-and-ordering). Keep required downloads and version parsing outside the recoverable blocks and before completion.
 
 ## Validate the task

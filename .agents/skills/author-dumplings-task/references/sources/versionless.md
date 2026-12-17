@@ -54,7 +54,9 @@ Every write, message and submission still respects task and runner settings. Reb
 | `AllowRollback` | Explicit opt-in (`[bool]`, also available as top-level `-AllowRollback` on `Get-DumplingsTaskUpdate`) to publishing a lower parsed package version. |
 | `SubmitOnChanged` | Explicit opt-in (`[bool]`, also available as top-level `-SubmitOnChanged` on `Get-DumplingsTaskUpdate`) to submitting when `Outcome` is `Changed` (URL changed with identical bytes). |
 | `Verification` | Optional detached checksum/signature specification for tracked installers; see [installer verification](installer-verification.md). |
-| `SkipOlderLastModified` | With `Validator = 'LastModified'`, skip the entire update if a timestamp goes backwards at the same source URL. Force bypasses this guard. Use it for tasks that already reject older timestamps, independently of their version rollback policy. |
+| `SkipOlderLastModified` | Strict `[bool]`. With `Validator = 'LastModified'`, skip the entire update if a timestamp goes backwards on the same artifact key (same URL by default). Force bypasses this guard. Use it for tasks that already reject older timestamps, independently of their version rollback policy. |
+| `SkipOlderLastModifiedScope` | `'SameUrl'` (default) or `'AnyUrl'` (requires `SkipOlderLastModified = $true`). Use `'AnyUrl'` for dynamic-URL `LastModified` tasks so an older timestamp on a different URL still vetoes per artifact key (requiring an unambiguous historical row match on legacy bootstrap). Equal timestamps on a new URL proceed to download and inspect. The accepted timestamp is persisted separately in `LastAcceptedLastModified` so the guard survives even if a download response omits `Last-Modified` (while fast-matching still requires a download-response validator). |
+| `LegacyBaseline` | Optional selector-keyed list of legacy HTTP validator baselines (`ETag`, `LastModified`, `ContentLength`, or `Header`) for migrating snapshots without `InstallerTracking` or per-row `InstallerSha256`. |
 | `Probe`, `Download`, `RequestKey` | Custom endpoint callbacks and a required non-secret request identity revision. |
 
 `Auto` tries a configured checksum header, ETag, Last-Modified, Content-Length, then downloaded SHA256. Explicit modes never silently switch to a weaker fast validator: missing, multiple, or malformed values require a download. ETags and checksum values compare exactly, including case. Dates normalize to UTC and lengths to nonnegative integers. Base64 MD5, CRC64, multipart ETags, and other checksum encodings remain opaque. They are never assigned to `InstallerSha256`.
@@ -69,12 +71,18 @@ $Result = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
 Complete-DumplingsTaskUpdate -Context $Context -Update $Result
 ```
 
-Unchanged dates and lengths do not prove unchanged bytes. `Hash` downloads and verifies SHA256 every run but can reuse the version if the bytes and reader identity match. `Value` skips HTTP header probes and compares the caller-supplied `ValidatorValue` (for example an upstream release JSON SHA-256 digest or build ID) with ordinal string equality; values are stored verbatim in state and must be non-secret. If a new `ValidatorValue` arrives while downloaded installer bytes still match the prior SHA256 (such as during CDN propagation lag or migration from another validator), the unconfirmed token is not cached until installer bytes actually update; first-observation tasks have no prior byte baseline to verify against. `-Force` also bypasses version reuse. The probe requires HTTP 200 before accepting headers. Authentication and transport failures stop the check. The workflow sends no conditional HTTP requests.
+Unchanged dates and lengths do not prove unchanged bytes. `Hash` downloads and verifies SHA256 every run but can reuse the version if the bytes and reader identity match. `Value` skips HTTP header probes and compares the caller-supplied `ValidatorValue` (for example an upstream release JSON SHA-256 digest or build ID) with ordinal string equality; values are stored verbatim in state and must be non-secret. If a new `ValidatorValue` arrives while downloaded installer bytes still match the prior SHA256 (such as during CDN propagation lag or migration from another validator), the unconfirmed token is not cached until installer bytes actually update; first-observation tasks have no prior byte baseline to verify against. Exception: when migrating a legacy snapshot whose bytes are confirmed unchanged (`ConfirmedSameBytes`) AND the same row enforces `Verification = @{ ExpectedHash = ...; ChecksumAlgorithm = 'SHA256'; Mode = 'Enforce' }` with `ValidatorValue` matching the verified SHA256, the digest token caches immediately so the next poll fast-matches without re-downloading the installer. `-Force` also bypasses version reuse. The probe requires HTTP 200 before accepting headers. Authentication and transport failures stop the check. The workflow sends no conditional HTTP requests.
 
 ```powershell
+$Sha256Sum = (Invoke-RestMethod -Uri "${InstallerUrl}.sha256sum").Split()[0].ToUpperInvariant()
 $Result = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
   Validator      = 'Value'
-  ValidatorValue = [string]$Release.sha256
+  ValidatorValue = $Sha256Sum
+  Verification   = [ordered]@{
+    ExpectedHash      = $Sha256Sum
+    ChecksumAlgorithm = 'SHA256'
+    Mode              = 'Enforce'
+  }
   ReadVersion    = { param($Path, $Installer) Read-ProductVersionFromExe -Path $Path }
 }
 Complete-DumplingsTaskUpdate -Context $Context -Update $Result

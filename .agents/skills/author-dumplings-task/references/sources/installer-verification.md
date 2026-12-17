@@ -66,7 +66,23 @@ Common parameters on `Register-DumplingsInstallerVerification`:
 | `-Headers`, `-AllowHttpSignedSidecar` | Optional HTTP headers or explicit opt-in for plain-HTTP signed sidecars (unsigned HTTP checksums are rejected). |
 | `-Mode` | `Enforce` or `Warn` (cannot weaken a static `Config.yaml` `Enforce` policy). |
 
-For versionless tracked tasks using `Get-DumplingsTaskUpdate -InstallerTracking`, you may either call `Register-DumplingsInstallerVerification` before `Get-DumplingsTaskUpdate` or pass `Verification = @{ ... }` inside `-InstallerTracking` (globally or per `Installers[]` override).
+For versionless tracked tasks using `Get-DumplingsTaskUpdate -InstallerTracking`, you may either call `Register-DumplingsInstallerVerification` before `Get-DumplingsTaskUpdate` or pass a flat `Verification` dictionary inside `-InstallerTracking` (globally or per `Installers[]` override), using the same flat keys (`ExpectedHash`, `ChecksumAlgorithm`, `ChecksumUrl`, `SignatureUrl`, `Mode`, etc.):
+
+```powershell
+$Sha256Sum = (Invoke-RestMethod -Uri "${InstallerUrl}.sha256sum").Split()[0].ToUpperInvariant()
+$Update = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
+  Validator      = 'Value'
+  ValidatorValue = $Sha256Sum
+  Verification   = [ordered]@{
+    ExpectedHash      = $Sha256Sum
+    ChecksumAlgorithm = 'SHA256'
+    Mode              = 'Enforce'
+  }
+  ReadVersion    = { param($Path, $Installer) Read-ProductVersionFromExe -Path $Path }
+}
+```
+
+When paired with `Validator = 'Value'` and `Mode = 'Enforce'` during a legacy snapshot migration whose downloaded bytes match the prior SHA-256 (`ConfirmedSameBytes`), a matching SHA-256 `ValidatorValue` caches immediately so subsequent unchanged polls skip downloading the installer while still fetching the checksum sidecar.
 
 ## 3. Implementation & test references
 

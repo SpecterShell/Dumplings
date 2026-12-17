@@ -14,43 +14,36 @@ $Context.CurrentState.Installer += [ordered]@{
 $Context.CurrentState.Version = [regex]::Match($Context.CurrentState.Installer[0].InstallerUrl, '(\d+(?:-\d+)+)').Groups[1].Value.Replace('-', '.') -replace '^20'
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-switch -Regex ($TaskUpdate.StatusFlags -join '|') {
-  'New|Changed|Updated' {
-    try {
-      # ReleaseNotesUrl (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
-        Locale = 'en-US'
-        Key    = 'ReleaseNotesUrl'
-        Value  = $ReleaseNotesUrl
-      }
+if ($TaskUpdate.NeedsMetadata) {
+  # PackageName (en-US)
+  $Context.CurrentState.Locale += [ordered]@{
+    Locale = 'en-US'
+    Key    = 'PackageName'
+    Value  = "Pathfinder 20$($Context.CurrentState.Version.Split('.')[0])"
+  }
 
-      $Object3 = $Object2 | ConvertFrom-Html
-      # ReleaseNotes (en-US)
-      $Context.CurrentState.Locale += [ordered]@{
-        Locale = 'en-US'
-        Key    = 'ReleaseNotes'
-        Value  = $Object3.SelectSingleNode('//main') | Get-TextContent | Format-Text
-      }
-    } catch {
-      Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
+  try {
+    # ReleaseNotesUrl (en-US)
+    $Context.CurrentState.Locale += [ordered]@{
+      Locale = 'en-US'
+      Key    = 'ReleaseNotesUrl'
+      Value  = $ReleaseNotesUrl
     }
 
-    Show-DumplingsTaskState -Context $Context
-    Write-DumplingsTaskState -Context $Context
-  }
-  'Changed|Updated' {
-    Send-DumplingsTaskMessage -Context $Context -FollowLog
-  }
-  'Updated' {
-    $SubmissionOptions = [ordered]@{}
-    if ("20$($Context.CurrentState.Version.Split('.')[0])" -ne $Context.Config.WinGetIdentifier.Split('.')[-1]) {
-      $SubmissionOptions['WinGetNewPackageIdentifier'] = $Context.Config.WinGetIdentifier -replace '20\d{2}', "20$($Context.CurrentState.Version.Split('.')[0])"
-      $Context.CurrentState.Locale += [ordered]@{
-        Locale = 'en-US'
-        Key    = 'PackageName'
-        Value  = { $_ -replace '20\d{2}', "20$($Context.CurrentState.Version.Split('.')[0])" }
-      }
+    $Object3 = $Object2 | ConvertFrom-Html
+    # ReleaseNotes (en-US)
+    $Context.CurrentState.Locale += [ordered]@{
+      Locale = 'en-US'
+      Key    = 'ReleaseNotes'
+      Value  = $Object3.SelectSingleNode('//main') | Get-TextContent | Format-Text
     }
-    Submit-DumplingsTaskManifest -Context $Context -SubmissionOptions $SubmissionOptions
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
+
+$SubmissionOptions = [ordered]@{}
+if ("20$($Context.CurrentState.Version.Split('.')[0])" -ne $Context.Config.WinGetIdentifier.Split('.')[-1]) {
+  $SubmissionOptions['WinGetNewPackageIdentifier'] = $Context.Config.WinGetIdentifier -replace '20\d{2}', "20$($Context.CurrentState.Version.Split('.')[0])"
+}
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -CurrentState $Context.CurrentState -SubmissionOptions $SubmissionOptions
