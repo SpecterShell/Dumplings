@@ -1,0 +1,21 @@
+StateFormat: 2
+State:
+  Version: 2.27.18
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/lsjwzh/MultiCC/releases/download/v2.27.18/multicc-desktop-2.27.18-windows-x64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      v2.27.18 - Antigravity missing-conversation recovery (2026-12-17)
+      - Recover when an Antigravity native conversation is gone: if an agy turn resumes a conversation (--conversation <id>) that no longer exists on the active account or remote host (for example after switching or deleting an AGY account, or pruning remote brain state), the gateway clears the stale conversation id, builds a bounded checkpoint from the MultiCC chat history (the active turn is excluded), and retries the same message once as a fresh native conversation. A system warning says that the context was rebuilt and the message was retried.
+      - If the turn can no longer be replayed safely inside the same turn, the dead conversation id is still cleared, so the next user message starts cleanly instead of failing with conversation not found forever.
+      - Do not count a missing native conversation against route health: it is a stale session reference, not a provider or account fault.
+      - Clear stale native session ids when an AGY or CodeBuddy account changes: changing the account of a session, or deleting an account that sessions still reference, now clears that CLI lane's stored native session ids even when the lane is not the active one, and also clears the prompt ledger together with the session ids when it is the active CLI, so a session never resumes a conversation that belongs to a different account.
+      - Keep failed-turn error text readable: stderr that only echoes the error line already reported on stdout (such as error: conversation "<id>" not found) is no longer appended a second time.
+      - Add a regression test for the missing-conversation recovery.
+  - Key: ReleaseNotesUrl
+    Value: https://github.com/lsjwzh/MultiCC/releases/tag/v2.27.18
+  ReleaseTime: 2026-12-17T17:38:43.0000000Z
