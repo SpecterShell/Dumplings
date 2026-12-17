@@ -1,0 +1,31 @@
+StateFormat: 2
+State:
+  Version: 0.34.5
+  Installer:
+  - Architecture: x64
+    NestedInstallerFiles:
+    - RelativeFilePath: hadron-v0.34.5-x86_64-pc-windows-msvc\hadron.exe
+    - RelativeFilePath: hadron-v0.34.5-x86_64-pc-windows-msvc\hadron-forge-mcp.exe
+    - RelativeFilePath: hadron-v0.34.5-x86_64-pc-windows-msvc\hadron-gluon.exe
+    InstallerUrl: https://github.com/s0lda/hadron/releases/download/v0.34.5/hadron-v0.34.5-x86_64-pc-windows-msvc.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Added
+      - SSOT run_bounded_with_stdin & Shared wsl_sh_script_command (hadron-lattice, hadron-forge, hadron-gluon, hadron-gatekeeper):
+        - Added hadron_lattice::sys::process::run_bounded_with_stdin (sharing process-group, priority, draining, and deadline enforcement with run_bounded, re-exported from hadron_lattice::sys and hadron_forge::exec) and replaced the 75-line hand-rolled try_wait() loop in crates/hadron-gluon/src/statusline.rs (chain_to_with_timeout).
+        - Removed crates/hadron-gluon/src/statusline.rs from InvariantLinter's is_backend_wait_exempt_path allowlist (crates/hadron-gatekeeper/src/invariant_linter.rs) so all statusline.rs subprocess waits are structurally guarded at the merge gate.
+        - Added SSOT hadron_lattice::wsl::wsl_sh_script_command (enforcing CREATE_NO_WINDOW on Windows and direct sh -c in linux_cwd on Unix), adopted it across crates/hadron-gluon/src/snapshot.rs and crates/hadron-gluon/src/worktree.rs, delegated hadron-forge/src/exec.rs::parse_wsl_unc_path to hadron_lattice::wsl::parse_wsl_unc_path, and applied CREATE_NO_WINDOW on wsl.exe in exec.rs and snapshot.rs::git_with_env.
+      Changed
+      - Modularized hadron-gluon/src/cli/ (hadron-gluon):
+        - Split the 3,725-line crates/hadron-gluon/src/cli.rs monolith into cohesive submodules crates/hadron-gluon/src/cli/{mod,eval,audit_diff,rules,tests}.rs with zero behavioral change, preserving all pub (run, run_eval_cli, run_audit_diff_cli, run_rules_cli, run_hook_cli) and pub(crate) entrypoints.
+      - Pruned Superseded Canvas include_str! Source Guards (hadron-chamber):
+        - Removed redundant had_canvas_mouse_down include_str! assertions in crates/hadron-chamber/src/app/render/{features_graph,nucleus_graph}.rs now structurally enforced by InvariantLinter::lint_diff, while retaining overlay/toolbar stop_propagation() and double-click reset tests.
+      Fixed
+      - Duplicate Spec Task ID Rejection & Workspace Production .unwrap()/.expect() Panic Elimination (hadron-forge, hadron-lattice, hadron-gluon, hadron-gatekeeper, hadron-chamber):
+        - Fixed validate_task_dag (crates/hadron-forge/src/spec_compiler.rs) to explicitly reject duplicate task IDs (Duplicate task ID: Task N) instead of misclassifying them as cycles, and eliminated all .unwrap() calls across spec_compiler.rs and TaskGraph::compute_waves (crates/hadron-lattice/src/task_graph.rs).
+        - Replaced avoidable production .expect() calls across crates/hadron-gluon/src/{engine.rs,engine/run.rs,adapter/acp/session.rs,rpc_server/dispatcher.rs} and crates/hadron-gatekeeper/src/liveness.rs, plus the final 2 non-test .expect() calls in hadron-chamber (headless_runner.rs::cargo_install_argv with compile-time length assertion + split_last guard, and app/settings/providers.rs::unique_seat_id with a checked u64 loop), leaving 0 production .expect( calls across crates/hadron-chamber/src/.
+  - Key: ReleaseNotesUrl
+    Value: https://github.com/s0lda/hadron/releases/tag/v0.34.5
+  ReleaseTime: 2026-12-17T16:41:17.0000000Z
