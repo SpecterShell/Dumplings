@@ -1,0 +1,46 @@
+StateFormat: 2
+State:
+  Version: 4.0.3
+  Installer:
+  - InstallerType: nullsoft
+    InstallerUrl: https://github.com/incldue/CineFlow/releases/download/V4.0.3/CineFlow-4.0.3-Setup.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/incldue/CineFlow/releases/tag/V4.0.3
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      本次 v4.0.3 更新了以下内容：
+      1. 统一 IPC 契约：13 个高频通道统一登记在一张契约表里，每项声明 kind / cacheTtl / negativeTtl / dedupe / priority
+      2. 渲染层统一客户端：供 cf-play-fast.js 与后续模块复用，避免每个模块各写一套 invoke
+      3. 架构模块化：模块职责分开：模型（cfsub-model）/ 面板（cfsub-panel）/ 菜单（cfplayer-more）/ 详情性能（cfdetail-perf）/ IPC 客户端（cf-ipc-client）
+      4. Linux 的 Wayland 硬件加速编排：在既有「Wayland + NVIDIA 自动关 GPU」守卫之上，补一层主动编排
+      5. Linux 的外部播放器优先走本机播放器：自动探测顺序：mpv → VLC → Celluloid → Haruna → SMPlayer → Totem → ffplay → xdg-open（浏览器兜底）
+      6. 修复 mac 版打包的"已损坏"问题：更多操作环节处理 Hardened Runtime 打开，并启用专用 entitlements（JIT / unsigned-executable-memory / disable-library-validation / 网络 / 麦克风）代码签名有证书走 Developer ID Application；无证书由 scripts/mac-after-pack.cjs 对 .app 做 ad-hoc 签名，arm64 不再被系统判为“已损坏”公证 mac.notarize=true，CI 从 APPLE_ID / APPLE_APP_SPECIFIC_PASSWORD / APPLE_TEAM_ID 读取凭据，缺凭据自动跳过产物校验 npm run verify:mac 检查签名、签名主体、Gatekeeper、公证票据，任一失败即构建失败
+  ReleaseTime: 2026-12-17T11:53:32.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: incldue.CineFlow
+    PackageVersion: 4.0.3
+    SourceVersion: 4.0.3
+    PackageLocale: zh-CN
+    PublicationBindings:
+    - Mode: PullRequest
+      Writer:
+        Kind: GitHub
+        RepositoryId: "395891736"
+        ManifestPath: manifests
+      Destination:
+        Kind: GitHub
+        RepositoryId: "197275551"
+        ManifestPath: manifests
+      BaseRef: master
+  Lookup:
+    Repository: incldue/CineFlow
+    Tag: V4.0.3
+    ReleaseId: "486292348"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []
