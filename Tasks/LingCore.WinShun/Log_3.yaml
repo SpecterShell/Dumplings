@@ -1,0 +1,30 @@
+StateFormat: 2
+State:
+  Version: 0.98.1
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/LingCore/WinShun/releases/download/v0.98.1/WinShun-0.98.1-x64-offline-setup.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      Win 顺 0.98.1 修复了“截图与录屏”组件在 0.98.0 首次安装副本中的启动崩溃问题，并修复了插件因旧版崩溃被停用后更新到新版未自动恢复运行的问题。
+      新功能
+      - ✨ 截图识别蓝框升级为速度感知与落点预测节奏（截图与录屏 1.1.91）：光标高速扫过屏幕时暂不跟随路过的杂项元素乱跳，手一减速停在目标上就用一条沉稳顺滑的阻尼曲线直达落点，慢速细看依然即时跟手；同时修复了 1.1.89 在首次安装自带副本中的启动崩溃（0xc0000409）。
+      - 🔄 插件因旧版崩溃被停用后，更新到新版自动恢复运行：通过插件库、本地包或命令行更新插件时，不再需要手动点“重新加载”或重启 Win 顺，旧版本的崩溃停用记录会自动清除并立即启动新版常驻插件。
+      改进与修复
+      - 离线安装包内的插件库补齐“窗内定位”插件的分类信息（windows、search）。
+      - 发布脚本新增构建依赖完整性检查：打包前自动检查 .ninja_deps 防止增量构建头文件依赖丢失引发运行期 ABI 崩溃。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      What's new
+      - Velocity-aware, predictive hover outline rhythm in Capture (Screenshot and recording 1.1.91): suppresses frantic resizing over transient elements during fast pointer sweeps, glides directly to your landing target as the pointer slows down, stays instant during deliberate browsing, and fixes the 1.1.89 startup crash (0xc0000409) in the bundled copy.
+      - Updating a crash-disabled plugin now clears its crash state and restarts it automatically: installing an update via the plugin library, local package or CLI no longer leaves a previously crash-disabled plugin stopped until manual reload or restart.
+      Improvements and fixes
+      - Offline installer's bundled plugin library now includes category metadata for “Find in window” (windows, search).
+      - Release script now validates .ninja_deps header dependency integrity before packaging to prevent stale object ABI mismatches.
+  - Key: ReleaseNotesUrl
+    Value: https://github.com/LingCore/WinShun/releases/tag/v0.98.1
+  ReleaseTime: 2026-12-17T11:09:33.0000000Z
