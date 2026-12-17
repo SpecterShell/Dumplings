@@ -37,7 +37,7 @@ if ($TaskUpdate.NeedsMetadata) {
       $TaskUpdate.CandidateState.ReleaseTime = $Object5.date | Get-Date -Format 'yyyy-MM-dd'
 
       # ReleaseNotes (en-US)
-      $Task.CurrentState.Locale += [ordered]@{
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = @($Object5.platforms.windows.intro.text, $Object5.platforms.windows.items.ForEach({ "$($_.title)`n$($_.body.text)" })) | Join-String -Separator "`n`n" | Format-Text
