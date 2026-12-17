@@ -1,0 +1,64 @@
+StateFormat: 2
+State:
+  Version: 0.16.2
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/moeru-ai/airi/releases/download/v0.16.2/AIRI-0.16.2-windows-x64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/moeru-ai/airi/releases/tag/v0.16.2
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      v0.16.2 Highlights
+      Product updates
+      Chat and cards
+      - Recipes can now bring interactive cards right into chat bubbles—timers, trackers, small games, and more—that keep their state even after you close or reopen the window. When a recipe update would drop stored data, AIRI asks for your approval first.
+      - Tool cards are now tracked per result shape instead of one card per tool, so a tool that returns different kinds of results (such as a list vs. an error) no longer overwrites its own card. Image journal results and terminal or background task notices now render as cards too, and Settings > Tool Cards groups cards by tool in a cleaner multi-column layout.
+      Mobile voice input
+      - On mobile web and AIRI Pocket, tapping the microphone switches straight into a hold-to-talk bar. Holding opens a full-screen waveform overlay where you can release to send (with live speech-to-text transcription streaming inside the voice bubble), slide up-left to cancel, or slide up-right to turn your speech into editable text in the input box.
+      Characters, memory, and imports
+      - Long-term character memories now sync across devices under your account (including saved dates and imported memories) when sync is turned on. Resetting local data or restoring a backup will not accidentally delete synced memories.
+      - Chat and memory migration now supports DeepSeek, Grok, and SillyTavern (.jsonl, including Character.AI chats exported in SillyTavern format), while preserving original single-file names on import.
+      - When importing memories from another AI app, your chat model now checks the split before saving so headings, closing lines, and entries with nested lists stay intact instead of splitting into scattered memories.
+      Desktop
+      - Command and Computer Use approvals now happen directly inside chat bubbles as approval cards rather than popping up separate windows. The desktop tools menu explains each mode in place and remembers your chosen grant mode by default. When no chat window is focused, a system notification takes you straight to the pending approval card.
+      Performance
+      - Live2D rendering now shares WebGL buffers and shader setup across adjacent meshes with matching state, lowering per-frame rendering cost while preserving draw order and translucent edges.
+      Bug fixes
+      - When a desktop Computer Use action or MCP tool call is interrupted and its outcome is unknown, AIRI no longer assumes it failed before running or blindly replays it. It keeps the outcome unknown and surfaces the available evidence so you can review before retrying.
+      - Computer Use task memory now retains partial updates (such as an initial plan, assumption, or failure reason) instead of falling back to the previously completed task.
+      - Voice message waveforms now redraw properly when switching between light and dark themes.
+      To contributors
+      - Intel macOS desktop release builds now skip Homebrew (avoiding 6-hour source compilations of canvas dependencies) and cap stuck build jobs at 120 minutes.
+      - Shared action checks and simplified screenshot handling in computer-use-mcp.
+      - Updated the Nix pnpmDeps hash and README stable download links for v0.16.1.
+      Full Changelog: https://github.com/moeru-ai/airi/compare/v0.16.1...v0.16.2
+  ReleaseTime: 2026-12-15T09:17:56.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: MoeruAI.AIRI
+    PackageVersion: 0.16.2
+    SourceVersion: 0.16.2
+    PackageLocale: en-US
+    PublicationBindings:
+    - Mode: PullRequest
+      Writer:
+        Kind: GitHub
+        RepositoryId: "395891736"
+        ManifestPath: manifests
+      Destination:
+        Kind: GitHub
+        RepositoryId: "197275551"
+        ManifestPath: manifests
+      BaseRef: master
+  Lookup:
+    Repository: moeru-ai/airi
+    Tag: v0.16.2
+    ReleaseId: "482943743"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []

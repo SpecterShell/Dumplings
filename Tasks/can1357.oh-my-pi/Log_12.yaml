@@ -1,0 +1,145 @@
+StateFormat: 2
+State:
+  Version: 19.7.1
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/can1357/oh-my-pi/releases/download/v19.7.1/omp-windows-x64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/can1357/oh-my-pi/releases/tag/v19.7.1
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      @oh-my-pi/pi-ai
+      Added
+      - Added the xiaomi-tts speech API for Xiaomi MiMo text-to-speech (#22940 by @Golden0Voyager).
+      - Antigravity CLI now checks daily for saved conversations that have been idle for 14 days and deletes them. To disable this cleanup, call configureAgyConversationSweep(false) from providers/antigravity-cli/conversation-store.
+      - Managed agy updates now free disk space by removing downloaded releases older than the previous version.
+      Fixed
+      - Antigravity CLI now resumes saved conversations after an account rotation or restart, even when the conversation exceeds agy's roughly 150 KB replay limit.
+      - Fixed Antigravity CLI turns failing when tool call notifications arrive late.
+      - OpenAI usage-policy refusals now end the request without retrying, even when a gateway reports them as a 5xx error (#23151 by @Xytronix).
+      - Fixed Z.ai Coding Plan sign-in after Z.ai retired its API key-copy endpoint. Sign-in now uses short-lived project tokens that renew automatically (#22712 by @rico-vz).
+      @oh-my-pi/browser-relay
+      Fixed
+      - Fixed a lagging cursor in the browser relay during clicks and drags, including after a drop (#22967 by @will-bogusz).
+      @oh-my-pi/pi-catalog
+      Added
+      - Added support for Xiaomi MiMo text-to-speech (mimo-v2.5-tts) through the xiaomi-tts speech API (#22940 by @Golden0Voyager).
+      @oh-my-pi/pi-coding-agent
+      Breaking Changes
+      - Replace /reload-plugins with /reload keep to reload the same sources without invalidating the prompt cache.
+      - Import splitBtwInject and BtwInjectParts from @oh-my-pi/pi-coding-agent/session/btw-inject instead of @oh-my-pi/pi-coding-agent/session/btw-history-model. RPC hosts can bundle the new module without native or Bun-only dependencies (#22962 by @pasquale95).
+      Added
+      - Click a Tern composer attachment to edit text in place or open it in an editor, annotate images, or play audio and video.
+      - Review your year in omp with omp Wrapped, a card-by-card recap with a soundtrack. omp offers it once at startup during the December 1–January 15 window; /wrapped [year] and omp wrapped [year] open it anytime.
+      - RPC tool approval requests include toolCallId and, for calls from Eval or a bash tool command, parentToolCallId, so hosts can display each approval on the call it controls (#22870 by @pasquale95).
+      - Use xiaomi-tts models such as Xiaomi MiMo TTS with tts and cloud speech vocalization (#22940 by @Golden0Voyager).
+      - Batch background task results into one follow-up with wake: "all", set for the whole call or per item. Results wait briefly for one another without letting a slow agent hold up the rest (#21446 by @Xytronix).
+      - Set providers.antigravity-cli.conversationSweep: false in the config file to keep Antigravity CLI conversations beyond the default 14 idle days.
+      - On Linux, the agent's workstation context now reports container memory and CPU limits when they are lower than the host's available resources.
+      Changed
+      - /refresh is now /reload, with /refresh retained as an alias. Reload updates system prompt files (including those supplied on the command line), skills, task agents, custom commands, plugins, and TUI MCP servers. It also updates skills and custom commands in print mode. Run /reload from a subagent's view, or use /reload tree to include all live descendant subagents. The completion message tells you when context changes are held back to preserve the prompt cache.
+      Fixed
+      - History search (Ctrl+R) no longer lags while you type in a large history: results update once you pause, and the sheet keeps its height as the matches narrow.
+      - Fixed the browser relay cursor lagging during drags and showing “Dragging” after a drag was canceled (#22967 by @will-bogusz).
+      - Spawning an m<N> agent for a model tagged with ^ no longer silently falls back to the session model when the requested model is unavailable. The error names the model and tells you which /login to run if sign-in has expired.
+      - Fixed Tern push-to-talk so holding Space doesn't type repeated spaces during transcription and rapid taps don't start dictation.
+      - Clarified in the Eval tool description that images returned by nested tool calls attach automatically, without being printed (#23189 by @alphastorm).
+      - read now renders PDF pages as images without external tools for supported documents, including on Linux arm64 and in minimal containers. It still tries external renderers when needed and reports the document's page count for out-of-range requests. When Chromium is needed but missing, read and the browser explain what to install and detect it once installed without restarting omp.
+      - Snapcompact now works on systems without installed fonts, including minimal Linux containers.
+      - On Linux, omp gives its Bash commands, Eval kernels, and debug adapters higher priority for termination under memory pressure, reducing the risk of losing the session.
+      - Daemon upgrades can proceed with sessions open and no longer stall when an omp process is suspended or stops responding. /new, /fork, and /wt can open sessions during a restart, and existing sessions keep saving without losing ownership or allowing another process to write to the same session if the daemon disconnects or stops responding. The daemon log explains when an upgrade must wait (#23152, #22857, #22868).
+      - Repeated repair failures no longer make the session persistence warning grow (#22866).
+      - A malformed discovered SYSTEM_TEMPLATE.md now triggers a warning and falls back to the bundled prompt. If omp cannot inspect a path passed to --system-prompt or --append-system-prompt, startup fails instead of treating the path as prompt text.
+      - read now honors ?q= JSON selectors for git://show and other internal file URLs such as skill://. Bash ls can now list git://show directories (#23187 by @alphastorm).
+      - An Eval cell ending in a commit draft operation now prints the output once, or not at all when silent is set (#23188 by @alphastorm).
+      - Reduced memory use in long sessions after compaction (#23077 by @wolfiesch).
+      - Large rich-text pastes with images now prompt once for all the text. Attaching the text as a local file keeps every message and marks image positions, while the actual images attach separately and unloaded placeholders are skipped (#22490 by @Xytronix).
+      - Long pastes beginning with ! or $ are now sent as messages instead of being executed as shell or Python commands (#23149 by @Xytronix).
+      - In Tern, prompts that arrive while a sheet is open no longer steal keyboard input. Esc closes the sheet before the prompt takes focus.
+      - OpenAI-compatible endpoints now receive the configured maxTokens from models.yml or modelOverrides without a silent 64,000-token cap (#23190).
+      - With --no-session, messages to agent://<id> can wake parked subagents. In Eval, write() now throws when a tool write fails, including when a message cannot be delivered to a subagent.
+      - Composer chips survive prompt rewrites by custom slash commands, slash-command files, and prompt templates, including in steered and queued messages. Model chips retain the exact model selected.
+      - Model mentions now resolve next to closing punctuation, and URI mentions such as agent:// and git:// exclude unmatched trailing brackets or quotes.
+      - Composer predictions, /btw, recaps, handoff, and auto-learn now reuse the conversation's prompt cache in Persistent mode without inheriting its deadline, even when extensions rewrite context. Side requests honor the conversation's thinking budgets, Kimi API format, and sampling settings. Handoff keeps the active system prompt and reasoning effort, and auto-learn preserves mid-session reasoning effort changes on GPT-6 Codex. With External Thinking enabled, side requests and native compaction keep native reasoning disabled; native compaction also respects conversation reasoning effort and configured thinking budgets (#22767).
+      - In Persistent mode, /fork, cut forks, and /tan clones preserve the conversation's request settings so their first request can reuse its prompt cache.
+      - Todo replanning no longer replaces a session title with an example copied from the title-generation prompt.
+      @oh-my-pi/pi-metaharness
+      Added
+      - Harbor runs can use custom providers defined in the host’s models.yml without exposing their credentials to task containers. OAuth providers and per-model headers or baseUrl overrides are rejected at startup.
+      - Use metaharness harbor --spotlight to enable omp’s Spotlight experiment in task containers. Ranking uses the host’s stencil.so login through the auth gateway, and --resume preserves the setting.
+      - Harbor tells the agent its effective wall-clock limit when it differs from the task’s configured timeout, such as when a timeout multiplier is applied.
+      Changed
+      - Harbor now stops at startup if the auth gateway is unreachable instead of warning and continuing.
+      Fixed
+      - Harbor now grades tasks that restrict access to /logs/verifier consistently across Linux, macOS, OrbStack, and Docker Desktop. Use --isolate-verifier-logs auto|on|off to control verifier log isolation.
+      - Fixed Harbor source installs (--install source) under DOCKER_DEFAULT_PLATFORM=linux/amd64 on ARM hosts and restored compatibility with the repository’s Bun 1.4.4 minimum across source, published, and local installs.
+      - Harbor no longer automatically passes host PI_* variables, including secrets and prompt overrides loaded from omp’s .env files, into task containers. Use --env to pass values explicitly.
+      @oh-my-pi/pi-natives
+      Fixed
+      - The agent cursor now stops when a drag is released, refused, or canceled on macOS, Windows, and X11 (#22964 by @will-bogusz).
+      - On Windows and X11, moving the agent cursor over a window no longer hides existing annotations or prevents new ones from appearing. On X11, it also no longer causes presentCanvas to fail with WindowUnavailable (#22965 by @will-bogusz, #23063 by @will-bogusz).
+      - The diff builtin now accepts options between its two file operands (#23186 by @alphastorm).
+      - On Windows, computer can now click a WPF button in a background window without bringing the window forward or switching to takeover mode, as long as the click point is unobstructed. This matches press() behavior (#21900 by @will-bogusz).
+      @oh-my-pi/omp-stats
+      Added
+      - Generate a year-in-review report for a calendar year, with stats on time spent, activity streaks, prompting patterns, voice usage, models, agents, and projects. Prompt counts include only prompts typed by people.
+      @oh-my-pi/pi-tui
+      Added
+      - Overlays can anchor directly to a node, even in another region, using anchor={{ node, side }}. In Tern, an overlay child keyed end appears at the end of the title row.
+      - Editors and inputs now emit a hold UI event and call onHold when TSP reports a held key listed in the component’s hold prop.
+      @oh-my-pi/pi-wire
+      Added
+      - TSP overlays now accept meta for muted text after the title and end for a child at the end of the title row.
+      - TSP editor and input components can now use the hold prop to specify which keys to track. The terminal emits a hold event when a tracked key hold begins and again when it ends.
+      What's Changed
+      - feat(ai,catalog): add the xiaomi-tts speech API (Xiaomi MiMo TTS) by @Golden0Voyager in https://github.com/can1357/oh-my-pi/pull/22940
+      - fix(coding-agent): release old tool output after compaction by @wolfiesch in https://github.com/can1357/oh-my-pi/pull/23077
+      - fix(builtins): accept options between diff operands by @alphastorm in https://github.com/can1357/oh-my-pi/pull/23186
+      - fix(eval): say nested tool images attach when the call returns by @alphastorm in https://github.com/can1357/oh-my-pi/pull/23189
+      - fix(eval): keep silent commit draft calls from echoing the summary by @alphastorm in https://github.com/can1357/oh-my-pi/pull/23188
+      - fix(read): apply JSON selectors to git://show and located file reads by @alphastorm in https://github.com/can1357/oh-my-pi/pull/23187
+      - fix(coding-agent): stop a pasted !-led text from running every line in the shell by @Xytronix in https://github.com/can1357/oh-my-pi/pull/23149
+      - fix(ai): treat explicit prompt-policy refusals as terminal by @Xytronix in https://github.com/can1357/oh-my-pi/pull/23151
+      - refactor(coding-agent): moved splitBtwInject into an import-free module by @pasquale95 in https://github.com/can1357/oh-my-pi/pull/22962
+      - feat(rpc): carry tool call ids on approval select requests by @pasquale95 in https://github.com/can1357/oh-my-pi/pull/22870
+      - fix(natives): click WPF buttons behind other windows through their default action by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/21900
+      - fix(natives): keep window annotations visible under the agent cursor on Windows by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/23063
+      - fix(natives): keep X11 window annotations visible under the agent cursor by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/22965
+      - fix(natives): keep the agent cursor on the drag points sent to the desktop by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/22964
+      - fix(browser-relay): keep the pointer on acknowledged presses and drags by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/22967
+      - fix(ai): issue Z.ai project access tokens instead of copying key secrets by @rico-vz in https://github.com/can1357/oh-my-pi/pull/22712
+      - feat(task): deliver a batch call's background results together with wake: "all" by @Xytronix in https://github.com/can1357/oh-my-pi/pull/21446
+      - fix(coding-agent): ask once for a large rich paste and leave out blank placeholder images by @Xytronix in https://github.com/can1357/oh-my-pi/pull/22490
+      New Contributors
+      - @rico-vz made their first contribution in https://github.com/can1357/oh-my-pi/pull/22712
+      Full Changelog: https://github.com/can1357/oh-my-pi/compare/v19.7.0...v19.7.1
+  ReleaseTime: 2026-12-17T05:31:50.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: can1357.oh-my-pi
+    PackageVersion: 19.7.1
+    SourceVersion: 19.7.1
+    PackageLocale: en-US
+    PublicationBindings:
+    - Mode: PullRequest
+      Writer:
+        Kind: GitHub
+        RepositoryId: "395891736"
+        ManifestPath: manifests
+      Destination:
+        Kind: GitHub
+        RepositoryId: "197275551"
+        ManifestPath: manifests
+      BaseRef: master
+  Lookup:
+    Repository: can1357/oh-my-pi
+    Tag: v19.7.1
+    ReleaseId: "485883782"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []

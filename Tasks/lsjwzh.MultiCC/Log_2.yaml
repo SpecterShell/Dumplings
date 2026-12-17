@@ -1,0 +1,17 @@
+StateFormat: 2
+State:
+  Version: 2.27.16
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/lsjwzh/MultiCC/releases/download/v2.27.16/multicc-desktop-2.27.16-windows-x64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      v2.27.16 - Paired-machine client TLS reuse (2026-12-17)
+      - Load the OS root certificate store once per process for paired-machine HTTPS clients instead of re-reading and re-parsing every root certificate each time a client is built; the shared copy is loaded off the async workers, and the client falls back to reqwest's built-in native roots if the shared load fails or comes back empty.
+      - Reuse the pooled machine client for stream requests: streams no longer build a fresh reqwest client (and a new rustls root store) per call, so they share one TLS configuration and connection pool while request deadlines stay per-request. Together these remove a large share of the gateway's CPU spent on certificate parsing under paired-machine traffic.
+  - Key: ReleaseNotesUrl
+    Value: https://github.com/lsjwzh/MultiCC/releases/tag/v2.27.16
+  ReleaseTime: 2026-12-17T05:16:33.0000000Z
