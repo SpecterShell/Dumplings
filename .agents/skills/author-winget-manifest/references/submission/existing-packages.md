@@ -2,22 +2,25 @@
 
 ## When to use
 
-Use this on the legacy `WinGet.Submission` route when a package already exists in the reference repository and its next version is awaiting review. Updating an eligible PR preserves its number and review history. The default is to use the published reference and create a new PR. These settings do not configure a [bound publisher](workflow.md#repository-and-publication-services).
+Configure `ExistingPackage` on a [WinGet.Publication](../../../../../Modules/Dumplings.Plugins/Plugins/WinGet.Publication/README.md#pr-policy) instance when a package already exists in the reference repository and its next version is awaiting review. Updating an eligible PR preserves its number and review history. The default is `NewPullRequest`, which uses the published reference and creates a new PR.
 
 ## Configuration
 
-Set these keys in `Preference.yaml` or the task's `Config.yaml`:
+Set `ExistingPackage` on the publication instance in `Presets/winget-publication.yaml`:
 
 ```yaml
-WinGetExistingPackageAction: UpdatePullRequest
-WinGetExistingPackageTrustedUsers:
-- trusted-maintainer
-WinGetExistingPackageSearchLimit: 30
+ExistingPackage:
+  Action: UpdatePullRequest
+  TrustedAuthors:
+  - trusted-maintainer
+  SearchLimit: 30
 ```
 
-`WinGetExistingPackageAction` accepts `NewPullRequest` and `UpdatePullRequest`. The default, `NewPullRequest`, uses the published reference and the normal submission path without searching for a PR template. `UpdatePullRequest` searches trusted open PRs and uses the selected manifests as the template. If none qualifies, normal new-PR submission continues.
+An individual task can also override the action in its `Config.yaml` via `WinGetExistingPackageAction: UpdatePullRequest` or `NewPullRequest` (while trusted authors and search limits stay owned by the publication instance).
 
-Task values override global preferences. An explicit empty trusted-user list does not inherit global trust and is rejected in update mode. The library defaults to an empty allowlist and a search limit of 30 results per account, with a supported range of 1 through 100. Missing packages continue to use the separate [pending-package settings](pending-packages.md).
+`Action` accepts `NewPullRequest` and `UpdatePullRequest`. The default, `NewPullRequest`, uses the published reference and the normal submission path without searching for a PR template. `UpdatePullRequest` searches trusted open PRs and uses the selected manifests as the template. If none qualifies, normal new-PR submission continues.
+
+The search limit defaults to 30 results per account, with a supported range of 1 through 100. Missing packages use the separate [pending-package policy](pending-packages.md).
 
 ## Eligible PRs
 
@@ -41,6 +44,6 @@ The PR title stays a `New version` title when the version is newer than the publ
 
 ## Validation
 
-Use the [legacy dry-run recipe](pending-packages.md#validate-before-enabling-writes). Review the selected PR, generated manifests, title, and removal plan before enabling writes.
+Use the [dry-run recipe](pending-packages.md#validate-before-enabling-writes). Review the selected PR, generated manifests, title, and removal plan before enabling writes.
 
-`WinGet.Submission/Libraries/WinGet/WinGetPendingPackage.psm1` owns the shared selector and updater. `WinGetSubmission.psm1` in the same owner applies the existing-package policy.
+`WinGet.Publication/Libraries/WinGetPublicationReference.psm1` owns the shared selector and verification checks. `WinGet.Publication/WinGet.Publication.psm1` applies the existing-package policy and durable in-place updates.

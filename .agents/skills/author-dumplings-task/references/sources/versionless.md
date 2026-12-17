@@ -51,7 +51,9 @@ Every write, message and submission still respects task and runner settings. Reb
 | `Installers` | Array of overrides, each with `InstallerIndex` and its changed options. Index selects today's entry; it is not its persistent identity. |
 | `Key` | Explicit stable artifact identity for ambiguous or scriptblock/query-based selectors. Use a non-secret label such as `machine-x64`; never pass a URL or credential. |
 | `VersionKey` | Optional stable revision for the reader's external dependencies. Change it when captured values or helper semantics change without changing the reader scriptblock. |
-| `AllowRollback` | Explicit opt-in to publishing a lower parsed package version. |
+| `AllowRollback` | Explicit opt-in (`[bool]`, also available as top-level `-AllowRollback` on `Get-DumplingsTaskUpdate`) to publishing a lower parsed package version. |
+| `SubmitOnChanged` | Explicit opt-in (`[bool]`, also available as top-level `-SubmitOnChanged` on `Get-DumplingsTaskUpdate`) to submitting when `Outcome` is `Changed` (URL changed with identical bytes). |
+| `Verification` | Optional detached checksum/signature specification for tracked installers; see [installer verification](installer-verification.md). |
 | `SkipOlderLastModified` | With `Validator = 'LastModified'`, skip the entire update if a timestamp goes backwards at the same source URL. Force bypasses this guard. Use it for tasks that already reject older timestamps, independently of their version rollback policy. |
 | `Probe`, `Download`, `RequestKey` | Custom endpoint callbacks and a required non-secret request identity revision. |
 

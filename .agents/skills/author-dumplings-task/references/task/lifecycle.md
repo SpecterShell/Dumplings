@@ -69,7 +69,8 @@ Common configuration fields:
 | `RemoveLastVersion` | Explicitly control removal of the previous manifest version. |
 | `SkipInstallerAnalysis` | Preserve existing parser-managed metadata while still downloading, hashing, formatting, and validating. Use only for a reviewed parser limitation. |
 | `WinGetNewPackageIdentifier` | Submit to a new identifier, such as a deliberate major-version namespace migration. |
-| `WinGetPendingPackageFallback` | Opt in to trusted PR references when no repository version exists. See [pending-package configuration](../../../author-winget-manifest/references/submission/pending-packages.md#configuration) for the action, author allowlist, and search limit. |
+| `WinGetExistingPackageAction` | Optional per-task override (`NewPullRequest` or `UpdatePullRequest`) for `WinGet.Publication`'s `ExistingPackage` policy. |
+| `InstallerVerification` | Static trust roots and verification mode for detached checksum files and OpenPGP/Minisign/PEM signatures. See [installer verification](../sources/installer-verification.md). |
 | `Notes` | Add a short operational note to task output. |
 
 Do not set `IgnorePRCheck`, `SkipPRCheck`, or repository overrides as routine boilerplate. They change submission safety and require a package-specific reason.
@@ -103,9 +104,9 @@ Custom tasks that inspect `$Update = Get-DumplingsTaskUpdate -Context $Context -
 | Status | Meaning | Ordinary action |
 | --- | --- | --- |
 | `New` | No prior state exists. | Review and write a baseline; do not submit. |
-| `Changed` | Installer URLs changed while the version did not. | Write and notify; investigate before a same-version manifest update. |
+| `Changed` | Installer URLs changed while the version did not. | Write and notify; pass `-SubmitOnChanged` to `Get-DumplingsTaskUpdate` when URL-only same-version updates should submit (for example adding new localized installers at the same version). |
 | `Updated` | `[ChunkVersion]` says the version increased. | Write, notify, and submit. |
-| `Rollbacked` | The discovered version is lower. | Warn and investigate; do not submit unless rollback handling is intentional. |
+| `Rollbacked` | The discovered version is lower. | Warn and retain prior state; pass `-AllowRollback` to `Get-DumplingsTaskUpdate` when rollback updates should be accepted and submitted. |
 
 `-Force` adds both `Changed` and `Updated` flags, even when a task also has `New`. It does not bypass the validation of required state or enable submission on its own.
 

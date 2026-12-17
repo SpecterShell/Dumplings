@@ -2,27 +2,26 @@
 
 ## When to use
 
-The root preset's `WinGet.Submission` path requires reference manifests in the configured local checkout or origin repository. If a new package's PR is still awaiting review, this path can opt into a pending-package fallback with a narrow, explicitly reviewed author allowlist. The [bound publication service](workflow.md#repository-and-publication-services) has its own `PendingPackage` policy. Its settings belong to the publication instance and never read the legacy task or preference keys described below. See [publication policy](../../../../../Modules/Dumplings.Plugins/Plugins/WinGet.Publication/README.md#pr-policy) for that path.
+`WinGet.Publication` normally requires reference manifests from its bound read chain (`WinGet.Repository.ReadChain`). If a new package's first PR is still awaiting review, enable `PendingPackage` on the [publication instance](../../../../../Modules/Dumplings.Plugins/Plugins/WinGet.Publication/README.md#pr-policy) with a narrow, explicitly reviewed author allowlist.
 
-The fallback runs only when no reference version exists. A confirmed remote HTTP 404 can trigger it; authentication errors, rate limits, and transport failures do not count as a missing package. Existing packages have separate [PR update settings](existing-packages.md).
+The fallback runs only when the reader returns typed package absence (`PackageNotFound` or `MissingLocalRoot`). Authentication errors, rate limits, and transport failures do not count as a missing package. Existing packages have separate [PR update settings](existing-packages.md).
 
 ## Configuration
 
-Set these fields in the task's `Config.yaml`:
+Configure `PendingPackage` on the `WinGet.Publication` instance (for example in `Presets/winget-publication.yaml`):
 
 ```yaml
-Type: PackageTask
-WinGetIdentifier: Vendor.Package
-WinGetPendingPackageFallback: true
-WinGetPendingPackageTrustedUsers:
-- trusted-maintainer
-WinGetPendingPackageAction: UpdatePullRequest
-WinGetPendingPackageSearchLimit: 30
+PendingPackage:
+  Enabled: true
+  Action: UpdatePullRequest
+  TrustedAuthors:
+  - trusted-maintainer
+  SearchLimit: 30
 ```
 
-The same keys are available in `Preference.yaml`. Task values override global values, including `false` to disable the fallback and `[]` to remove inherited trust. Defaults are `false`, an empty trusted-user list, `UpdatePullRequest`, and 30 recent search results per account. The search limit accepts 1 through 100. A truncated search produces a warning; increase the limit when more candidates need review.
+Defaults are disabled (`Enabled: false`), an empty trusted-author list, `Action: UpdatePullRequest`, and `SearchLimit: 30` (range `1..100`). `TrustedAuthors` is required when `Enabled: true` or `Action: UpdatePullRequest`.
 
-`WinGetBlockingPullRequestUsers` remains a separate conflict policy. Trust permits using the selected PR as a reference; it does not exempt every PR from that author from duplicate checks. The selected reference is excluded from those checks because the configured action handles it explicitly.
+`BlockingAuthors` remains a separate conflict policy on the publication instance. Trust permits using the selected PR as a reference; it does not exempt every PR from that author from duplicate checks. The selected reference is excluded from those checks because the configured action handles it explicitly.
 
 ## Reference selection
 
@@ -59,19 +58,19 @@ Identity verification does not prove upstream title-edit permission. Follow [Git
 
 ## Create a separate PR
 
-Set `WinGetPendingPackageAction: NewPullRequest` to use the selected PR's manifests as the template for a separate submission. The new branch starts from the normal origin reference revision and ignores the pending head, so it contains only the new package version and does not inherit the old pending version or stack a PR on an unmerged branch.
+Set `PendingPackage.Action: NewPullRequest` to use the selected PR's manifests as the template for a separate submission. The new branch starts from the normal origin reference revision and ignores the pending head, so it contains only the new package version and does not inherit the old pending version or stack a PR on an unmerged branch.
 
-The new PR body records the source PR, version, and head SHA. The selected PR remains open and is excluded from automatic closure. Decide separately whether to close it after reviewing the new PR. Other duplicate-PR policies remain active. Identical content still preserves the original PR without creating another one.
+The new PR body records the source PR, version, and head SHA. The selected PR remains open and is excluded from automatic closure (and its coordinates are revalidated on resume). Decide separately whether to close it after reviewing the new PR. Other duplicate-PR policies remain active. Identical content still preserves the original PR without creating another one.
 
 ## Validate before enabling writes
 
-Run the task's ordinary read-only check, then generate the dry manifests:
+Run the task's ordinary read-only check, then generate dry manifests:
 
 ```powershell
-.\Core\Index.ps1 -Name Vendor.Package -ThrottleLimit 1 -Params @('-Force', '-EnableSubmit', '-Dry')
+.\Core\Index.ps1 -Name Vendor.Package -Force -EnableSubmit -Dry -ThrottleLimit 1 -EnableWrite $false -EnableMessage $false
 ```
 
-Review the generated version leaf under `Outputs/WinGet`, the selected reference, installer and locale mappings, and all warnings before enabling writes. `-Params` supplies runner preference overrides. Dry mode can query reference PRs, acquire installer evidence, and write local candidates, but does not modify remote branches or PRs.
+Review the generated version leaf under `Outputs/WinGet/Publications/<PublicationId>/<PackageIdentifier>/<PackageVersion>/`, the selected reference, installer and locale mappings, and all warnings before enabling writes. Dry mode can query reference PRs, acquire installer evidence, and write local candidates, but does not modify remote branches or PRs.
 
 ## Existing-package PR references
 
@@ -79,4 +78,4 @@ Use [existing-package PR updates](existing-packages.md) for packages already pre
 
 ## Implementation and API references
 
-`WinGet.Submission/Libraries/WinGet/WinGetPendingPackage.psm1` owns selection and in-place replacement. `WinGetSubmission.psm1` in the same owner chooses the reference and action. `WinGet.Repository/Libraries/WinGet/WinGetGitHubRepo.psm1` supplies the [PR API](https://docs.github.com/en/rest/pulls/pulls) and guarded manifest commits.
+`WinGet.Publication/Libraries/WinGetPublicationReference.psm1` owns reference discovery and verification. `WinGet.Publication/WinGet.Publication.psm1` chooses the reference, applies policy, and persists durable `PendingPublicationPlans`. `WinGet.Repository/Libraries/WinGet/WinGetGitHubRepo.psm1` supplies the [PR API](https://docs.github.com/en/rest/pulls/pulls) and guarded manifest commits.
