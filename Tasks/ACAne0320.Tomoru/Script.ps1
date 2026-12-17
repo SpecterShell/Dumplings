@@ -38,7 +38,19 @@ if ($Update.NeedsMetadata) {
 
     if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
       $Document = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-      $Notes = $Document | Get-TextContent | Format-Text
+      $Skip = $false
+      $SkippedHeadingLevel = 0
+      $ReleaseNotesNodes = for ($Node = $Document.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+        if ($Node.Name -match '^h([1-6])$') {
+          $HeadingLevel = [int]$Matches[1]
+          if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
+            $Skip = $Node.InnerText -match '^\s*(?:Downloads?|Install(?:ation)?)\s*$'
+            if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
+          }
+        }
+        if (-not $Skip) { $Node }
+      }
+      $Notes = $ReleaseNotesNodes | Get-TextContent | Format-Text
       if (-not [string]::IsNullOrWhiteSpace($Notes)) {
         # ReleaseNotes (en-US)
         $Update.CandidateState.Locale += [ordered]@{
