@@ -33,7 +33,7 @@ if ($TaskUpdate.NeedsMetadata) {
         if ($Node.Name -match '^h([1-6])$') {
           $HeadingLevel = [int]$Matches[1]
           if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-            $Skip = $Node.InnerText -match 'Installers'
+            $Skip = $Node.InnerText -match '^\s*(?:Installers?|Downloads?|Docker\b.*)\s*$'
             if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
           }
         }
