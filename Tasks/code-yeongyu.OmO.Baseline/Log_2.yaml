@@ -1,0 +1,564 @@
+StateFormat: 2
+State:
+  Version: 5.1.139
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.139/omo-windows-x64-baseline.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Ultrawork keeps its notepad after a compaction. After every compaction, the agent gets a hidden notice naming this session's ultrawork notepad (the file from mktemp -t ulw-...), so the "re-read the notepad" rule still works when the summary dropped the path. If the file was deleted, the notice says so and never points at another session's ulw-*.md. Thanks to @surlymochan for tracing the cause (code-yeongyu/senpi#8800). (#16972)
+      Fixed. Geeky · Normal offers GPT-6.1 Sol on all four GPT provider lanes, including GitHub Copilot and OpenCode Zen, while preserving the newer Astra preferences and GPT-5.6 Sol fallback. (#14702)
+      Fixed. A sign-in whose credential cannot be stored on the computer (for example a locked macOS Keychain) no longer leaves the new device linked to the account; omo login unlinks it and says so. (#14690)
+      Changed
+      - Bundled Senpi 2026.12.16-10:
+        - A transcript lock left behind by a killed process is reclaimed when its owner is provably gone, so a session whose host died mid-write opens again instead of being refused forever (senpi#8827).
+        - Provider request refusal is back, with completion() on a hand fixed (senpi#8828).
+          (#17022)
+      - Bundled Senpi 2026.12.16-8:
+        - Claude Session and Weekly limit windows are read from rate_limit_info.unifiedWindows, so ordinary turns record them, and a reading past the cap is kept instead of dropped (senpi#8822, part of senpi#6361).
+          (#17019)
+      - Bundled Senpi 2026.12.16-7:
+        - edit, write and read refuse non-regular targets such as FIFOs and devices (senpi#3244, fixes senpi#2888).
+        - --session <path> with a missing file tracked internally the missing path instead of starting a new session (senpi#3146, fixes senpi#2889).
+        - A Claude session replayed on Google drops foreign reasoning, and Interactions effort is clamped to the target model (senpi#8813).
+        - RPC admits the first durable session on Windows (senpi#8819).
+        - Tool cards keep their content box across rebuilds, and apply_patch and write cards stream incrementally (senpi#8806, re-landing senpi#8803).
+          (#17014)
+      - With OMO_MACOS_RUNNER=instabox-macos, CI's macOS legs now fall back to GitHub-hosted macOS automatically once InstaBox macOS spend reaches $3,000 in a month or 24 Mac-hours in a UTC day, both measured from GitHub's own job history; spend that cannot be read also falls back (#17009, refs #16672, #16742, #16412).
+      - omo --hand and omo --headless (the engine's hand and headless host modes) start with omo's extension and agent dir but without the version banner, the sibling-credential hint or a herdr agent name, because no one reads their terminal. (#12458)
+      Fixed
+      - Custody log: when several custody-bearing calls (sign-in, sign-out, store changes) run at once and the process is briefly stalled, as on a loaded Windows machine, a call no longer gives up waiting for the log's lock and answers that the audit was unavailable. A wait now counts only its own retries toward its patience, so a pause of the whole process is not mistaken for another call holding the lock; the overall cap on a wait is unchanged (#17012, fixes #16623)
+      - A sign-in refresh the OmO service refuses because the account has not accepted the current Terms no longer leaves the sign-in stuck at "Refresh recovery can no longer be proved safe". The stored sign-in is kept, omo asks you to accept the current Terms on your OmO account page and retry, and omo account exits 12 with {"terms":"not_accepted"}. The next refresh after accepting works without signing in again. (#16998)
+      - Release binaries for Linux x64 build again: the per-binary size budget is 275 MiB, after 5.1.134's linux-x64 binary came in 0.07% over the old 260 MiB budget. (#16994)
+      - omo account forget no longer says "Cannot access macOS Keychain. Unlock or enable ..." (exit 9) when an unlocked keychain refuses the delete, for example from a build whose code identity differs from the item's creator. It exits 11 with {"keychain":"delete-refused","osStatus":<code>}, names the OSStatus on stderr, and says to delete the omo-cli item in Keychain Access. A locked keychain (-25308) still exits 7. (#16991)
+      - If an extension reload interrupts memory reflection before the worker starts, the next reflection can now run without restarting the session. Queued work stays intact. (#16988)
+      - If a session refresh response is lost, OmO can now retrieve the result from a service that confirms support for recovery. It never repeats the original rotation. If recovery is unsafe, OmO asks you to sign in again. (#16979)
+      - Thread discovery skips exited terminals when both their registered process and socket are gone. (#16773)
+      - thread_read replaces a stale attachment when a session moves to a new host instead of repeatedly returning not_attached. (#16770)
+      - Thread listings distinguish parked sessions from live ones and use their original file times when the host supplies them. (#16770)
+      - The reminder to use the built-in github skill after a gh call now appears only when the session lists that skill, so a session that hides it with disabled_skills or an enabled_skills allow-list is no longer told to load a skill it does not have (#16602, #16607). (#16609)
+      - Memory: cancelling the facts extractor now also stops its drain between batches, so a cancel that lands after one batch finished (or before the next child published its cancel handle) no longer lets another batch launch and write into a runtime tree its owner already released. (#16595)
+      - Thread resume (thread_create({ thread, resume: true })): a host that is stopping, has stopped answering new connections, is busy, or refused the client's authentication no longer answers "unsupported" with advice to update the engine. The resume now answers host_unavailable or overloaded with the host's state in details.reason and says nothing was sent, including when the host refuses get_state or resume_session after the handshake (#16542, part of #15674)
+      - Memory sync on Windows: when several processes open the same device state directory at once, the ones that lose the race now read the winner's device identity straight away instead of waiting out about 0.8 s of rename retries. A real permission error on that rename still fails with its own error. (#16541, fixes #16540)
+      - Ultrawork directives now say that RUN_TMP is disposable scratch, removed at task end and possibly on reboot, so scripts, data files, tracked internally records and tracked internally the user wants afterwards are kept in a lasting directory outside it and outside every cleanup target. (#14747)
+      - The side panel's goal tokens row now reads <n> excl. cache: the goal's count is non-cached input plus output, so the bare number read as an all-token total on cache-heavy sessions. The stored count and the budget percentage are unchanged. (#14694)
+      - Senpi edition: skill pointers, binding mode blocks, companion pointers and the init-deep advisor now name the built-in skill instead of embedding the absolute install path, so identical builds produce identical model context and the install layout is no longer exposed. A same-name user or project skill, or a disabled built-in, still gets the bundled file path so the model is never sent to a different copy. (#14688)
+      - omo login: when the sign-in cannot reach a running OmO device service (it left its endpoint behind, refused the client, or its state files are missing or unreadable), the sign-in now says so on the terminal with the cause and the step that fixes it (omo remote enable, then start omo once), instead of a line that read as if nothing were wrong. The sign-in itself still succeeds. (#14473)
+      - Release notes no longer publish references to private repositories. Two layers apply to commit subjects, contributor titles and fragment text in the published release body: an allowlist keeps references and GitHub URLs to allowlisted public repositories and replaces every other repository reference or GitHub URL (including unknown third-party repositories, by design) with "tracked internally"; then a name-based deny pass, fed by the RELEASE_NOTES_PRIVATE_NAMES secret, replaces any link, URL, reference or plain word in which a listed repository name or owner/name occurs, however it is written (percent-encoding, HTML entities, markdown or backslash escapes, repeated slashes or dot segments, a .git suffix, trailing-dot hosts, zero-width characters, HTML comments or tags, fullwidth forms). A name that is also an ordinary word is redacted too, on purpose. A final check re-reads the finished body and the release step refuses to publish when any line still names a listed repository. The scanner is single-pass and linear. The release job and the draft "next" release now refuse to publish or generate notes when that secret is missing or empty. (#13162)
+      - A delegated task whose model is not served by its route now moves on to the next model designated for it. When the provider answers that it does not serve the configured model (model_not_found, OpenAI's "The model <id> does not exist", unknown provider for model, Anthropic's not_found_error naming the model, or Google's models/<id> is not found), the next entry of the task's own category or agent chain takes over, a model on the same provider included. Each designated model is tried at most once: a missing model is not retried, no model is skipped, and the walk never returns to an earlier model. It never switches to the parent session's model or a default model. When no designated model is left, the task fails with failure_kind: "model_chain_exhausted" and lists each model with the reason model not found. (#11355) (#11356)
+      Internal
+      - tracked internally runs now refuse the real account's agent directory: a tracked internally, or a launcher a tracked internally starts, that resolves ~/.omo/agent (or an agent dir the run inherited) stops with RealAgentDirInTestError before anything is written (#16911).
+        (#17010)
+      Added
+      - thread_restart moves a thread onto the installed engine. thread_restart({ thread, interrupt? }), threads.restart in the SDK and omo thread restart <thread> [--interrupt] restart a live thread onto the newest engine installed on its device, under the same id, from its own transcript; the messages held for it are kept and it reads them once when it starts again. A thread mid-turn is refused unless interrupt is passed, a thread in an interactive terminal is refused naming that terminal, and a thread already on the installed engine is left alone. (#15901) (#16547)
+      - 5579848571 Merge pull request #17023 from code-yeongyu/fix/reland-release-binary-budget-275
+      - bd7c678622 fix(release): re-land the 275 MiB per-binary size budget (#16994)
+      - b71d5eabe4 fix(qa): keep the recording commit out of the committed EQ.omo baseline
+      - bb2fb40fe6 Merge pull request #16609 from code-yeongyu/fix/16602-github-skill-runtime
+      - f795f825c6 Merge origin/dev into fix/16602-github-skill-runtime
+      - b3f62a3546 Merge pull request #14702 from code-yeongyu/fix/9225-geeky-normal-sol-lanes
+      - 9147fe4531 chore(bundles): regenerate generated bundles after dev merge (#14702)
+      - 06d7fc7947 Merge origin/dev into PR #14702 (take dev generated bundles)
+      - 8d62465fca Merge pull request #16677 from code-yeongyu/release/v5.1.109-source-state
+      - 816bccafd2 Merge dev into release/v5.1.109-source-state
+      - b9c6579474 Merge pull request #16773 from code-yeongyu/fix/16772-skip-dead-terminals
+      - 3c2a7e1a8c Merge remote-tracking branch 'origin/dev' into fix/16772-skip-dead-terminals
+      - 2f09f728db Merge pull request #16770 from code-yeongyu/fix/16767-thread-rehost
+      - bac1720265 Regenerate generated artifacts after merging dev
+      - ef0b916ea1 Regenerate generated artifacts after merging dev; assert read retry count and mutation error
+      - f92408ade3 Merge origin/dev into fix/16772-skip-dead-terminals
+      - bad693ca41 Merge origin/dev into fix/16767-thread-rehost
+      - 8a19866b0c Merge pull request #17018 from code-yeongyu/fix/release-proof-contract-instabox
+      - 563cb8f202 fix(release): allow push CI to skip the InstaBox macOS spend-cap steps in the proof contract
+      - 9a186d18c6 chore(bundles): regenerate generated bundles after dev merge (#14702)
+      - ac94693882 Merge origin/dev into PR #14702 (take dev generated bundles)
+      - 59df0c9867 Merge pull request #16991 from code-yeongyu/fix/keystore-delete-osstatus
+      - a6df9072ce Merge origin/dev 0180251a80 into fix/keystore-delete-osstatus
+      - 7500a1b864 Merge origin/dev 162fe2f9fb into fix/keystore-delete-osstatus
+      - 0180251a80 Merge pull request #16998 from code-yeongyu/fix/terms-not-accepted-16992
+      - 36fa6960af style(account): format the terms_not_accepted lookup tracked internally
+      - e2aba8882a chore(generated): regenerate bundles and goldens after the dev merge
+      - 980d80b006 chore(bundles): regenerate generated bundles after dev merge (#14702)
+      - c69245fbef Merge origin/dev into PR #14702 (take dev generated bundles)
+      - 38f2e82c8d Merge origin/dev into fix/terms-not-accepted-16992
+      - 162fe2f9fb Merge pull request #17017 from code-yeongyu/fix/regen-after-17012
+      - bde9fe0515 chore(bundles): regenerate generated bundles after dev merge (#14702)
+      - 53e06527b3 Merge origin/dev into PR #14702 (take dev generated bundles)
+      - 0bb851995f Merge pull request #17012 from code-yeongyu/fix/16623-custody-prune-windows
+      - 0fcfc3e48d Merge origin/dev 3c66105572 into fix/keystore-delete-osstatus
+      - e7d2ff614c Merge origin/dev f4fa2f855c into fix/keystore-delete-osstatus
+      - 8b502713e8 Merge origin/dev b5841e8315 into fix/keystore-delete-osstatus
+      - f4fa2f855c Merge pull request #16547 from code-yeongyu/feat/laneb-15901-thread-restart
+      - 62b5c16bf3 Merge pull request #13162 from code-yeongyu/fix/release-notes-neutralize-private-refs
+      - da6c81289d chore(bundles): regenerate generated bundles after dev merge (#14702)
+      - 9c70be9869 Merge origin/dev into PR #14702 (take dev generated bundles)
+      - 834c47d03a fix(account-core): a custody-lock wait counts its own retries, so a stalled process does not give up the record (#16623)
+      - 12d5894a37 Merge origin/dev into feat/laneb-15901-thread-restart
+      - 5e1e59cfb3 Scope the release-notes deny list to its one step
+      - 226c426913 Merge dev into fix/release-notes-neutralize-private-refs
+      - b5841e8315 Merge pull request #16917 from code-yeongyu/release/v5.1.129-source-state
+      - 4a9cf41cb8 Merge pull request #16541 from code-yeongyu/fix/16540-win-sync-timeouts
+      - e611f6d7ab Merge dev into fix/16540-win-sync-timeouts
+      - 84f6b446d8 Merge origin/dev into feat/laneb-15901-thread-restart
+      - 7ca27fa631 chore(bundles): regenerate generated bundles after dev merge (#14702)
+      - f5b2869f2a Merge origin/dev c16f92d1cd into fix/keystore-delete-osstatus
+      - bc5921e872 Merge origin/dev into PR #14702 (take dev generated bundles)
+      - c16f92d1cd Merge pull request #14694 from code-yeongyu/fix/14658-label-goal-token-basis
+      - e6855203b0 Merge dev into fix/14658-label-goal-token-basis
+      - e498557d3f Merge pull request #16595 from code-yeongyu/fix/13319-facts-drain-teardown
+      - 375925e089 Merge dev into fix/13319-facts-drain-teardown
+      - a078c01f9f Merge pull request #17010 from code-yeongyu/fix/16911-real-agent-dir-guard
+      - 468270f4e0 Merge dev into fix/16911-real-agent-dir-guard
+      - ea58ecaf57 Merge pull request #14473 from code-yeongyu/fix/14471-signin-handover-failure
+      - 8613371e38 Merge dev into release/v5.1.129-source-state
+      - 26f84c5e42 Merge dev into fix/14471-signin-handover-failure
+      - b356d466ee Merge pull request #14747 from code-yeongyu/fix/11005-durable-outputs
+      - a3586d472d Merge origin/dev into feat/laneb-15901-thread-restart
+      - 07c22ebe39 docs(changelog): add the #16541 fragment
+      - 662445262c Merge dev into fix/11005-durable-outputs
+      - bba3b489ba Merge pull request #11356 from code-yeongyu/fix/11355-runtime-fallback-config-error
+      - 217d81819c Merge remote-tracking branch 'origin/dev' into local-11356
+      - 296125dead Merge pull request #16972 from code-yeongyu/fix/ulw-notepad-path-compaction
+      - ea4eb572f4 Merge dev into fix/ulw-notepad-path-compaction
+      - e27bbb1d58 Merge pull request #14688 from code-yeongyu/fix/12549-stable-skill-pointers
+      - 41928b7dba Merge origin/dev into feat/laneb-15901-thread-restart
+      - eeeda66c71 Merge pull request #14690 from code-yeongyu/fix/14190-unlink-unsaved-device
+      - 20cef8c55b Merge dev into fix/12549-stable-skill-pointers
+      - f526a0b09f Merge dev into fix/14190-unlink-unsaved-device
+      - 4701a16683 Merge dev into fix/13319-facts-drain-teardown
+      - fad92c9171 Merge origin/dev into feat/laneb-15901-thread-restart
+      - fbb8d90f01 Merge pull request #16979 from code-yeongyu/fix/account-legacy-keyed-refresh-QRWfs
+      - b52d02e789 Merge origin/dev and regenerate the SDK and recovery bundles after the v5.1.135 release
+      - 083d71be97 tracked internally): regenerate bundles for the real agent dir guard (#16911)
+      - 27a4df0156 Merge pull request #17009 from code-yeongyu/ci/github-spend-cap
+      - a0726f69f7 Merge dev into the macOS spend cap branch
+      - 58e12e7f9c Merge pull request #17008 from code-yeongyu/fix/11709-planted-exit-by-connection
+      - 39d424b67e Merge pull request #17006 from code-yeongyu/fix/16744-refresh-release-landing
+      - cb78a3c18c Merge pull request #16985 from code-yeongyu/fix/beta-trigger-release-outcome
+      - bf99447a1c Merge pull request #12207 from code-yeongyu/bw-gg-ciyml/ci-service-password
+      - 5cf7dcdce3 build(omo): regenerate generated outputs for #14473\n\nCo-authored-by: YeonGyu-Kim code.yeon.gyu@gmail.com
+      - 5a93c182e5 fix(omo-native): omo login fails when the key handover did not reach the device service (#14471)\n\nA sign-in whose keys did not reach the installed device service (a connect failure, a\nrefused device.adopt, or a failed account read) now exits 1 with the cause and the step\nthat clears it, and never prints the Signed in line. The handoff keeps the failure line in\nnotHanded(); omo login reads it on both editions.\n\nCo-authored-by: YeonGyu-Kim code.yeon.gyu@gmail.com
+      - 47e6e564ed tracked internally): pin the two Windows publish-rename refusals separately (#16540)
+      - 6f5aafcb07 Merge origin/dev into fix/16540-win-sync-timeouts
+      - 604d20726c Merge origin/dev into fix/11005-durable-outputs
+      - a964fafea7 Merge origin/dev into fix/11355-runtime-fallback-config-error
+      - 21685ebab2 Merge remote-tracking branch 'origin/dev' into fix/ulw-notepad-path-compaction
+      - 17c204bec6 Merge origin/dev 7a8ffcb2d6 into fix/keystore-delete-osstatus
+      - 01502ed2eb tracked internally): the twenty-caller prune tracked internally says whether a record went unwritten or was lost (#16623)
+      - fd36e09c66 Merge dev into #14473 (generated files: dev's copy, regenerated next)
+      - 8bcb5b1e42 chore(bundles): regenerate generated bundles after dev merge (#14702)
+      - 27ae22a6e3 Merge origin/dev into PR #14702 (take dev generated bundles)
+      - 939e8a6801 Merge origin/dev into feat/laneb-15901-thread-restart
+      - ff1843d262 chore(bundles): regenerate generated bundles after dev merge (#14702)
+      - 7a8ffcb2d6 Merge pull request #17011 from code-yeongyu/release/v5.1.135-source-state
+      - 0ecfebd621 Merge origin/dev into PR #14702 (take dev generated bundles)
+      - 468b8f5b12 Land release v5.1.135 on dev
+      - 7e1aca454c Merge origin/dev into feat/laneb-15901-thread-restart
+      - 27e59742ee docs(changes): note the real agent dir tracked internally guard (#16911)
+      - 8210fdc933 tracked internally): refuse the real agent dir in omo tracked internally runs (#16911)
+      - 94be9a802d tracked internally): resolve the refresh-plan script path with fileURLToPath so Windows finds it
+      - 591b4631cb docs(changes): #17009 InstaBox macOS spend cap on the OMO_MACOS_RUNNER switch
+      - dc2ba84270 Merge pull request #16983 from code-yeongyu/fix/pin-bump-goldens-app-token
+      - 4e91152576 fix(release): report a parent cancelled before its handoff and name the cancelled job (#16984)
+      - ed1618e083 Merge origin/dev and regenerate the SDK and recovery bundles after the thread plan revert
+      - 37accfb6a5 tracked internally): stop planted processes over their own connection, never by pid (#11709)
+      - 9b1f08336d Merge origin/dev and regenerate the SDK and recovery bundles for the thread plan update
+      - 7ee6109957 Merge remote-tracking branch 'origin/dev' into fix/beta-trigger-release-outcome
+      - db971e317b Merge pull request #17007 from code-yeongyu/auto-revert/419fc58aa1d3d82b260a211d9cdc0e35ae22f685
+      - 9aac9ccef0 Merge origin/dev 419fc58aa1 into fix/keystore-delete-osstatus
+      - 2e76155f64 fix(omo-sdk): project a refused keychain delete to exit 11 like omo account
+      - 70f26cff0d chore(bundles): regenerate generated bundles after dev merge (#14702)
+      - e3e5c5d31f Revert "Merge pull request #17005 from code-yeongyu/fix/16579-thread-paid-plan"
+      - ae22c7cc03 Merge origin/dev into PR #14702 (take dev generated bundles)
+      - 7386981552 Merge origin/dev into feat/laneb-15901-thread-restart
+      - 419fc58aa1 Merge pull request #17005 from code-yeongyu/fix/16579-thread-paid-plan
+      - e412caa8b1 ci(release): refresh a release-state landing that dev's bundle regeneration conflicted (#16744)
+      - 8eaa9fce40 Merge origin/dev into feat/laneb-15901-thread-restart
+      - 6eb5bf93ba Merge dev into bw-gg-ciyml/ci-service-password
+      - 37699b53a9 Merge dev and regenerate the Windows DACL proof fixture
+      - 6dc966f31e tracked internally): count only credentials Git sends as workflow push credentials
+      - d4ce91a6d7 chore(bundles): regenerate generated bundles after dev merge (#14702)
+      - f89e8d3aa8 Merge origin/dev into PR #14702 (take dev generated bundles)
+      - f0e38bbbe6 Merge pull request #12458 from code-yeongyu/feat/o10-omo-hand-headless-modes
+      - 9e4157f153 Merge origin/dev 23c55f7350 into fix/keystore-delete-osstatus
+      - 16b086645b docs(changes): fragment for #17005
+      - 6fa4af42c2 fix(thread): a session file here answers on a plan with no relay (#16579)
+      - 218a1795bc Merge origin/dev e46210099c into fix/keystore-delete-osstatus
+      - 21e767269e tracked internally): a free plan reading a session file here answers the paid-plan refusal (#16579)
+      - 23c55f7350 Merge pull request #17003 from code-yeongyu/auto-revert/051cf00cf783824d5cc9fd0984e708fe00dd7c4a
+      - d9316809e7 Merge origin/dev and regenerate recovery bundles after the resume update
+      - e46210099c Merge pull request #16542 from code-yeongyu/fix/laneb-15674-resume-refusal
+      - 52ffdd6735 Merge pull request #16988 from code-yeongyu/fix/16886-reflection-launch-release
+      - 5408d803f6 Revert "Merge pull request #16994 from code-yeongyu/fix/release-binary-budget-275"
+      - cd39ff2ff9 Merge pull request #16934 from code-yeongyu/fix/16932-pin-pr-guards
+      - da54c397eb Merge origin/dev c44ce9aa7b into fix/keystore-delete-osstatus
+      - 08f408efcf chore(bundles): regenerate generated bundles after dev merge (#14702)
+      - 0d96a13c55 Merge origin/dev into PR #14702 (take dev generated bundles)
+      - 18c979cb04 Merge origin/dev into feat/laneb-15901-thread-restart
+      - 6b8ba01d3c fix(sdk-parity): keep the restart row's kept lists and scenario in step with the in-use check (#15901)
+      - fe8b52130b Merge dev into #16542; rebuild the plugin bundles, SDK and bundle inputs
+      - cd43b70c0f fix(account): move terms_not_accepted to omo account exit 12
+      - 3bc31fada8 docs(changes): add the #16998 changelog fragment
+      - 8dd7c94b7e fix(account): treat a 403 terms_not_accepted refresh as a definitive refusal
+      - 1092f27897 Merge origin/dev 051cf00cf7 into fix/keystore-delete-osstatus
+      - 73c3371336 Merge origin/dev b9ef4a07ff into fix/keystore-delete-osstatus
+      - 53a6ab383e build(remote-sdk): raise the ceiling to #16547's measured 385,081 B + 2 KB (#15901)
+      - 48e1ce5308 Merge origin/dev into feat/laneb-15901-thread-restart
+      - 6678dc3220 fix(ci): satisfy the publish-graph, InstaBox timeout and knip contracts for the pin guard
+      - 6b6820c409 Merge dev into #16542 (generated bundles: dev's copy; remote SDK and service auth regenerated)
+      - 0e1d6ef2fa chore(bundles): regenerate generated bundles after dev merge (#14702)
+      - 6f75b2358d Merge dev into #16542 (b9ef4a07); regenerate the bundles
+      - 0cfb46d5f8 Merge origin/dev into feat/laneb-15901-thread-restart
+      - 56e993080b Merge origin/dev into PR #14702 (take dev generated bundles)
+      - c9e1bb0564 Merge origin/dev and regenerate the native and plugin bundles after the relay update
+      - 21e47f1ce3 Merge origin/dev and regenerate the device account extension for #16988
+      - 67cfd8f52f chore(changes): name the changelog fragment for PR #16547
+      - 3a97adb4ed feat(thread): refuse thread_restart while the thread is in use, abort first on interrupt (#15901)
+      - 0fc47ffae1 Merge origin/dev into feat/laneb-15901-thread-restart
+      - c41c4f8014 chore(bundles): regenerate generated bundles after dev merge (#14702)
+      - 3e279f6877 tracked internally): retain the upstream hermetic-home cleanup for owned agent directories
+      - aba1239cb0 Merge dev into #16542 again; regenerate the bundles
+      - 19e9c48625 Merge origin/dev into PR #14702 (take dev generated bundles)
+      - 150abb25f7 Merge dev into fix/16772-skip-dead-terminals (#16773)
+      - 5a7d779bcb fix(ci): check the root bun.lock resolution in the pin guard and fix its CI reds
+      - 853b1f142c Merge origin/dev including the child model scope changes
+      - 65bff8b18b tracked internally): wait for startup teardown before removing host key roots
+      - 4fb63e7c59 Merge origin/dev and rebuild reflection extensions for #16988
+      - 41a6c92e49 docs(changes): fragment for #16991
+      - 8350d4a15d fix(account-core): a keychain delete refused while unlocked is its own failure with the OSStatus
+      - 0c3c77c87b Merge origin/dev into fix/16932-pin-pr-guards
+      - ae9becf4da Merge origin/dev and refresh generated SDK chunks with the terminal restore changes
+      - 1a5dd35ca1 chore(bundles): regenerate generated bundles after dev merge (#14702)
+      - ccf4f673f1 Merge origin/dev into PR #14702 (take dev generated bundles)
+      - ced09057a7 style(thread): format resume-host-refusal.ts
+      - 96329d18f8 fix(thread): answer an unserved host's resume refusal as device_unavailable without naming the retired code
+      - c694e68510 Merge dev into fix/16772-skip-dead-terminals (#16773)
+      - e59488eedc build(account): ship lookup-only recovery in all native runtimes
+      - 2308d82186 build(omo): regenerate plugin bundles for #16595
+      - 8bf1baa392 build: regenerate bundles after the dev merge (#16609)
+      - bc01fb95cf fix(account-core): confirm origin support and only look up lost renewals
+      - b3406b29d1 tracked internally): clean up recreated extension caches at worker teardown
+      - 9e89f76c06 Merge origin/dev into fix/16602-github-skill-runtime
+      - dd3d104d98 Merge dev into #16542 and preserve resume refusal semantics
+      - 9de37fba46 build(omo): refresh bundles and reflection lock
+      - 356d983396 docs(changes): record reflection launch recovery in #16988
+      - 5814c7cbae fix(memory-core): release only the matching failed launch under the scheduler lock
+      - 4f7934ca38 build(omo): regenerate plugin bundles for #14473
+      - 675c245b48 build(omo): regenerate plugin bundles for #14747
+      - 5f95268d86 chore(bundles): regenerate generated bundles after dev merge (#14702)
+      - 417872d37f build: regenerate bundles after the dev merge (#16770)
+      - fbabdd32a3 fix(release): report the auto beta's outcome on its dev commit (#16984)
+      - 27b4071bdc Merge origin/dev into fix/16767-thread-rehost
+      - 060b4c67cb build: regenerate bundles after the dev merge (#14694)
+      - f0867e06b9 Merge origin/dev to include the extension cache cleanup fix
+      - 334e6eced0 build: regenerate bundles after the dev merge (#14688)
+      - 3bf75df3db build: regenerate bundles after the dev merge (#14690)
+      - b9bc3fc8e1 style: bun fmt the tracked internally the typecheck job flagged
+      - fb0253330b Merge dev into fix/13319-facts-drain-teardown
+      - 097cfc2115 Merge dev into fix/16540-win-sync-timeouts
+      - c74960c229 Merge dev into fix/11005-durable-outputs
+      - 5ea710cb84 Merge dev into fix/release-notes-neutralize-private-refs
+      - 5a44d38730 Merge dev into fix/14471-signin-handover-failure
+      - 6d586b046c Merge dev into feat/o10-omo-hand-headless-modes
+      - 2c5d7ee5d3 Merge dev into fix/11355-runtime-fallback-config-error
+      - 7719683693 Merge origin/dev into PR #14702 (take dev generated bundles)
+      - b8f17fa38f Merge origin/dev into fix/14658-label-goal-token-basis
+      - a56a5e43e8 Merge origin/dev into fix/12549-stable-skill-pointers
+      - 235bef150c Merge origin/dev into fix/14190-unlink-unsaved-device
+      - 187e21485d Merge remote-tracking branch 'origin/dev' into fix/ulw-notepad-path-compaction
+      - 841b862ab1 build(account): refresh native and plugin bundles for keyed recovery
+      - 513179853c tracked internally): verify the durable refresh key during native logout
+      - 229dd9fe34 docs: note session refresh recovery (#16979)
+      - f58a6bd4db fix(account-core): recover a lost session refresh with the original key
+      - 836e36bcda tracked internally): pass the full-notes URL in the private-reference composeReleaseBody cases
+      - 482badcf96 Merge branch 'dev' into fix/release-notes-neutralize-private-refs
+      - 5536ae7dc2 Merge dev (503838863f) into #14473 and regenerate the generated outputs
+      - 08b0ea7ea3 Merge dev (503838863f) into #16773 and regenerate the generated outputs
+      - 80f4bdea9b Merge dev (756013ba1b) into #14473 and regenerate the generated outputs
+      - c85e0749a1 Merge dev (756013ba1b) into #16773 and regenerate the generated outputs
+      - fb096b3e1a Merge dev into fix/16767-thread-rehost (#16770)
+      - 145c2825b4 Merge branch 'dev' into fix/release-notes-neutralize-private-refs
+      - 6f985f922c Merge dev into fix/laneb-15674-resume-refusal (#16542)
+      - f84835c5ab fix(device-service-core): handDeviceKeys returns the typed connect failure (#14471); merge dev, regenerate
+      - f86adee187 Merge remote-tracking branch 'origin/dev' into HEAD
+      - 527791f578 docs(changes): fragment for #16595
+      - 5564ccb4d2 Merge origin/dev into fix/16932-pin-pr-guards
+      - 1f5cb3707b Merge dev into #16773 again and regenerate the discovery bundles
+      - 8066247c96 Merge remote-tracking branch 'origin/dev' into HEAD
+      - a9067332bc Merge remote-tracking branch 'origin/dev' into HEAD
+      - 17b8a536dd Merge remote-tracking branch 'origin/dev' into fix/12549-stable-skill-pointers
+      - 4049958e6c Merge remote-tracking branch 'origin/dev' into fix/11005-durable-outputs
+      - 4730ec184a Merge remote-tracking branch 'origin/dev' into fix/9225-geeky-normal-sol-lanes
+      - 3e7deaa583 Merge remote-tracking branch 'origin/dev' into fix/11005-durable-outputs
+      - 4671c79121 docs(changes): fragment for #14747
+      - 62c40b4d65 Merge dev into #16773 and regenerate the discovery bundles
+      - fd43afd81c Merge remote-tracking branch 'origin/dev' into fix/9225-geeky-normal-sol-lanes
+      - a3f14a7ea7 Merge remote-tracking branch 'origin/dev' into fix/11005-durable-outputs
+      - 1266302d3e Merge remote-tracking branch 'origin/dev' into fix/13319-facts-drain-teardown
+      - cf3b93ca41 Land release v5.1.129 on dev
+      - f65f7cd0db Merge dev and preserve durable ultrawork outputs through cleanup
+      - c9c89e0473 Merge dev and validate four-lane GPT-6.1 Sol fallback
+      - 2c0640d369 Merge dev into missing-model fallback fix and reconcile chain fixtures
+      - 4a77a5af25 Merge dev into #14688 and refresh generated bundles
+      - 6fb0805a97 Merge dev and verify both facts drain cancellation paths
+      - d5517b8753 merge dev after #16832 and regenerate the discovery bundles (#16773)
+      - 9d85ea5821 merge dev 5.1.118 and regenerate affected bundles (#16773)
+      - 754fb80560 merge dev 5.1.116 and regenerate the registry consumers (#16773)
+      - 92dbe6024f merge dev to pick up controlled receipt deadlines for Windows (#16773)
+      - a60f8ab6d5 merge dev and rebuild terminal discovery for 5.1.112 (#16773)
+      - 9006980390 Merge dev and regenerate v5.1.112 resume bundles
+      - 477850b2be build(sdk): include parked session times (#16770)
+      - f5d0772002 merge dev for the corrected hook dispatch (#16770)
+      - fc3977f1fc merge dev for the corrected hook dispatch (#16773)
+      - 0b2fe23b84 Merge branch 'dev' into fix/laneb-15674-resume-refusal
+      - fd067cb091 docs(changes): record terminal discovery fix (#16773)
+      - f35ccdef5f docs(changes): describe original times on parked sessions (#16770)
+      - a0431ccf06 fix(thread): retire dead terminal registrations from the probe set (#16772)
+      - 50de217e8d tracked internally): plant 31 stale terminal registrations alongside live endpoints (#16772)
+      - cc56340d04 fix(thread): keep parked sessions resumable with their original file times (#16767)
+      - 726e691937 tracked internally): reproduce missing file times and live parked handles after rehost (#16767)
+      - 956dd7cd51 fix(thread): preserve busy host retry delays
+      - 2b6038fbd6 docs(changes): record stale attachment recovery (#16770)
+      - e3338a4e0d fix(thread): replace the rejected attachment generation before reading again (#16767)
+      - c534067444 tracked internally): reproduce a lost pooled attachment after rehost (#16767)
+      - fcce979573 Merge dev into #16542 and wire the split resume caller
+      - 03e5cc16b9 Land release v5.1.109 on dev
+      - 375cbd10df Merge remote-tracking branch 'origin/dev' into fix/16602-github-skill-runtime
+      - 45dd495467 Merge remote-tracking branch 'origin/dev' into fix/16602-github-skill-runtime
+      - 7cc3f42f9b Merge remote-tracking branch 'origin/dev' into fix/16602-github-skill-runtime
+      - 5e8b99803c Merge remote-tracking branch 'origin/dev' into fix/16602-github-skill-runtime
+      - fc4e82e3ac Merge remote-tracking branch 'origin/dev' into HEAD
+      - 02ebfcdb8f Merge remote-tracking branch 'origin/dev' into fix/16602-github-skill-runtime
+      - 3e03c10c87 Merge remote-tracking branch 'origin/dev' into fix/16602-github-skill-runtime
+      - 58043cff96 Merge remote-tracking branch 'origin/dev' into fix/16602-github-skill-runtime
+      - 9231065d3c tracked internally): pack the github skill in the verifier fixture and refuse a payload without it (#16602)
+      - 0ff7894660 docs(changes): add the #16609 fragment
+      - 09b67eb030 Merge remote-tracking branch 'origin/dev' into HEAD
+      - 3ca07c8d17 tracked internally): drop flake-masking timeouts from the #13319 tests and format the facts tracked internally files
+      - 9800f17768 fix(memory-core): publish the device peer with renameToPublish so racing opens stop waiting out the retry budget (#16540)
+      - 546785c3d1 fix(memory-core): fail a lost publish-once rename at once on Windows instead of retrying it as contention (#16540)
+      - 291c32fb74 fix(memory): cancelActive stops the facts drain between batches (#13319)
+      - ca6a9265bd Merge remote-tracking branch 'origin/dev' into fix/laneb-15674-resume-refusal
+      - 1ba8219776 chore(omo-native): regenerate the shipped omo-ai SDK bundles and declarations (#15901)
+      - e5803cf5f3 chore(bundles): rewrite the bundle-inputs map and kept lists over the committed bundles (#15901)
+      - 0d422913e4 fix(thread): a restart of a thread no engine runs answers by the ended kind dev now names (#15901)
+      - 0b46c373ef chore(bundles): rewrite the bundle-inputs map over the committed SDK runtime chunks (#15901)
+      - 06ef12c5f2 chore(bundles): rewrite the bundle-inputs map after the SDK runtime chunks were renamed (#15901)
+      - 5abba87043 fix(omo-sdk): omo thread restart exits by the thread surface's codes (#15901)
+      - 4217826420 tracked internally): an out-of-workspace restart is scope_denied, pairing all_scope (#15901)
+      - aaa170fc51 tracked internally): regenerate goldens for thread_restart and the omo thread usage (#15901)
+      - 5dbcd91e57 tracked internally): restart scenarios state the reads and effects they make, and P1b drives the row (#15901)
+      - 79980b5d1f tracked internally): threads.restart scenarios per input and device, its fill owner and its rendered section 6 row (#15901)
+      - fa60155c5c tracked internally): restart fixtures carry the session header timestamp and the root fakes name threads.restart (#15901)
+      - 1d8e2452f0 tracked internally): name thread_restart in the tool, SDK and root inventories (#15901)
+      - 486a7cf7f9 fix(thread): list thread_restart beside thread_interrupt and name thread_list in its eval form (#15901)
+      - 7a8422d98a style(thread): format the restart and CLI tests (#15901)
+      - 7badd39cbb tracked internally): threads.restart row and its effect, refusal and authority scenarios (#15901)
+      - 8ce4dac3b3 docs(thread): document thread_restart, threads.restart and omo thread restart (#15901)
+      - 36cee09f5a tracked internally): restart contract sample and one start drain of the held message (#15901)
+      - 0f4ee55f3d feat(omo-native): omo thread restart [--interrupt] (#15901)
+      - cd994eedab feat(thread): thread_restart moves a thread onto the engine installed on its device (#15901)
+      - eed477d58e tracked internally): thread_restart keeps id, transcript and held messages, refuses busy and terminal-held (#15901)
+      - 1af4a98639 Merge branch 'dev' into fix/laneb-15674-resume-refusal
+      - 5b509682ae fix(thread): format the resume refusal files; name thread_read with its eval-cell form (#15674)
+      - fc190ecb15 changes: fragment for #16542
+      - ec40576957 fix(thread): answer a refused or stopping host's resume as its host state, not an unsupported engine (#15674)
+      - 818bda7ac9 style(ci): format the secret-shape tracked internally with dev's formatter
+      - 19c37656c0 Merge dev into bw-gg-ciyml/ci-service-password
+      - c96a16aea8 style(omo-native): format launcher.js with dev's formatter
+      - e208d19c3a Merge dev into feat/o10-omo-hand-headless-modes
+      - d5ec3c416f Merge dev into this branch: the release body is fitted (dev, fitReleaseBody) and then checked for private names (this PR); tracked internally covers both
+      - 875ce86055 fix(ultrawork): keep user-wanted outputs out of RUN_TMP and name where they are (#11005)
+      - 78544a1c4d docs(changelog): record the four-lane 6.1 Sol rung
+      - b92b176b33 fix(model-profile): serve geeky-normal gpt-6.1-sol on all four GPT lanes (#9225)
+      - bc8a86e512 Merge #11356 onto dev
+      - a38d2e7de3 docs(changes): fragment for #14694
+      - 08b008a023 docs(changelog): record the unlinked unsaved sign-in
+      - 37e6eeae8c fix(service-auth): unlink a device whose sign-in cannot be stored (#14190)
+      - 83c6d63dbe docs(changes): record stable skill pointers for #14688
+      - 2fb69b336c fix(omo-native): notHandedLine is module-private (knip)
+      - 1688ca0128 changes: fragment for #14473
+      - 99baf7f6b9 fix(omo-native): a sign-in whose key handover failed says so, with the cause and the fix (#14471)
+      - 8d84778e85 Merge remote-tracking branch 'origin/dev' into fix/release-notes-neutralize-private-refs
+      - 366c634eca fix(release-notes): deny by name without context, scan in linear time, verify the final body
+      - 9472d874ca ci(release-notes): fail closed without the private-name deny list
+      - 627b988314 feat(release-notes): add a name-based deny pass after the allowlist
+      - af66c6cabc fix(release-notes): normalize tokens before detecting private references
+      - 0b285eb6f3 fix(release-notes): flag a GitHub host after a URL path slash
+      - 8b49d89dc4 refactor(release-notes): judge whole tokens with one private-reference detector
+      - bafc2d5a11 fix(release-notes): neutralize api/raw GitHub URLs, reserved pages and nested URLs
+      - 0aa88b4e62 fix(release-notes): match scheme URLs anywhere and keep non-repo and clone URLs
+      - c4df4524ca fix(release-notes): neutralize every GitHub repo URL form and whole private autolinks
+      - 72782e2d6e tracked internally): cover URL, owner and shorthand neutralization
+      - f25b8014d6 fix(release-notes): neutralize private GitHub URLs and tighten reference allowlist
+      - 85df684995 fix(release-notes): keep release-stamp links intact
+      - 399d2f66a6 docs(changes): name the fragment for its PR
+      - 9e99daaf9b fix(release-notes): neutralize private cross-repo references
+      - 6081b7e94a Merge remote-tracking branch 'origin/dev' into afl-rh6-11356
+      - ef08dbb1fa Merge remote-tracking branch 'origin/dev' into afl-rh6-11356
+      - 27bde2d4f9 Merge remote-tracking branch 'origin/dev' into afl-rh6-11356
+      - 58599f0736 Merge remote-tracking branch 'origin/dev' into afl-rh6-11356
+      - 4ecd0be883 Merge remote-tracking branch 'origin/dev' into feat/o10-omo-hand-headless-modes
+      - a750e1dd17 tracked internally): prove the mode-flags extension by identity, not by path spelling (#12458)
+      - f4f44c6fe1 fix(omo-native): canonicalize the mode-flags sandbox so the launch argv tracked internally is platform-stable (#12458)
+      - 12ef8dd529 Merge commit '443efbcc9dd709c170e481db5a43f44b88a7b9ef' into feat/o10-omo-hand-headless-modes
+      - 4876d1a84b docs(changes): fragment for #12458 (O10)
+      - 877b023d21 feat(omo-native): --hand and --headless are protocol modes in the launcher (O10)
+      - f6fcbde5e6 tracked internally): omo --hand and --headless launch without banner, setup hint or herdr name (O10, RED)
+      - fde9643ab7 Merge remote-tracking branch 'origin/dev' into afl-omo-11356-on-12010
+      Thank you to 1 community contributor:
+      - @doribot-ai:
+        - Merge origin/dev into fix/16602-github-skill-runtime
+        - tracked internally): clean up recreated extension caches at worker teardown
+        - fix(account-core): confirm origin support and only look up lost renewals
+        - build: regenerate bundles after the dev merge (#16609)
+        - build(omo): regenerate plugin bundles for #16595
+        - build(account): ship lookup-only recovery in all native runtimes
+        - Merge dev into fix/16772-skip-dead-terminals (#16773)
+        - fix(thread): answer an unserved host's resume refusal as device_unavailable without naming the retired code
+        - style(thread): format resume-host-refusal.ts
+        - Merge origin/dev into PR #14702 (take dev generated bundles)
+        - chore(bundles): regenerate generated bundles after dev merge (#14702)
+        - Merge origin/dev and refresh generated SDK chunks with the terminal restore changes
+        - Merge origin/dev into fix/16932-pin-pr-guards
+        - fix(account-core): a keychain delete refused while unlocked is its own failure with the OSStatus
+        - docs(changes): fragment for #16991
+        - Merge origin/dev and rebuild reflection extensions for #16988
+        - tracked internally): wait for startup teardown before removing host key roots
+        - Merge origin/dev including the child model scope changes
+        - fix(ci): check the root bun.lock resolution in the pin guard and fix its CI reds
+        - Merge dev into fix/16772-skip-dead-terminals (#16773)
+        - Merge origin/dev into PR #14702 (take dev generated bundles)
+        - Merge dev into #16542 again; regenerate the bundles
+        - tracked internally): retain the upstream hermetic-home cleanup for owned agent directories
+        - chore(bundles): regenerate generated bundles after dev merge (#14702)
+        - Merge origin/dev into feat/laneb-15901-thread-restart
+        - feat(thread): refuse thread_restart while the thread is in use, abort first on interrupt (#15901)
+        - chore(changes): name the changelog fragment for PR #16547
+        - Merge origin/dev and regenerate the device account extension for #16988
+        - Merge origin/dev and regenerate the native and plugin bundles after the relay update
+        - Merge origin/dev into PR #14702 (take dev generated bundles)
+        - Merge origin/dev into feat/laneb-15901-thread-restart
+        - Merge dev into #16542 (b9ef4a07); regenerate the bundles
+        - chore(bundles): regenerate generated bundles after dev merge (#14702)
+        - Merge dev into #16542 (generated bundles: dev's copy; remote SDK and service auth regenerated)
+        - fix(ci): satisfy the publish-graph, InstaBox timeout and knip contracts for the pin guard
+        - Merge origin/dev into feat/laneb-15901-thread-restart
+        - build(remote-sdk): raise the ceiling to #16547's measured 385,081 B + 2 KB (#15901)
+        - Merge origin/dev b9ef4a07ff into fix/keystore-delete-osstatus
+        - Merge origin/dev 051cf00cf7 into fix/keystore-delete-osstatus
+        - fix(account): treat a 403 terms_not_accepted refresh as a definitive refusal
+        - docs(changes): add the #16998 changelog fragment
+        - fix(account): move terms_not_accepted to omo account exit 12
+        - Merge dev into #16542; rebuild the plugin bundles, SDK and bundle inputs
+        - fix(sdk-parity): keep the restart row's kept lists and scenario in step with the in-use check (#15901)
+        - Merge origin/dev into feat/laneb-15901-thread-restart
+        - Merge origin/dev into PR #14702 (take dev generated bundles)
+        - chore(bundles): regenerate generated bundles after dev merge (#14702)
+        - Merge origin/dev c44ce9aa7b into fix/keystore-delete-osstatus
+        - Merge origin/dev and regenerate recovery bundles after the resume update
+        - tracked internally): a free plan reading a session file here answers the paid-plan refusal (#16579)
+        - Merge origin/dev e46210099c into fix/keystore-delete-osstatus
+        - fix(thread): a session file here answers on a plan with no relay (#16579)
+        - docs(changes): fragment for #17005
+        - Merge origin/dev 23c55f7350 into fix/keystore-delete-osstatus
+        - Merge origin/dev into PR #14702 (take dev generated bundles)
+        - chore(bundles): regenerate generated bundles after dev merge (#14702)
+        - tracked internally): count only credentials Git sends as workflow push credentials
+        - Merge dev and regenerate the Windows DACL proof fixture
+        - Merge dev into bw-gg-ciyml/ci-service-password
+        - Merge origin/dev into feat/laneb-15901-thread-restart
+        - ci(release): refresh a release-state landing that dev's bundle regeneration conflicted (#16744)
+        - Merge pull request #17005 from code-yeongyu/fix/16579-thread-paid-plan
+        - Merge origin/dev into feat/laneb-15901-thread-restart
+        - Merge origin/dev into PR #14702 (take dev generated bundles)
+        - chore(bundles): regenerate generated bundles after dev merge (#14702)
+        - fix(omo-sdk): project a refused keychain delete to exit 11 like omo account
+        - Merge origin/dev 419fc58aa1 into fix/keystore-delete-osstatus
+        - Merge remote-tracking branch 'origin/dev' into fix/beta-trigger-release-outcome
+        - Merge origin/dev and regenerate the SDK and recovery bundles for the thread plan update
+        - tracked internally): stop planted processes over their own connection, never by pid (#11709)
+        - Merge origin/dev and regenerate the SDK and recovery bundles after the thread plan revert
+        - fix(release): report a parent cancelled before its handoff and name the cancelled job (#16984)
+        - docs(changes): #17009 InstaBox macOS spend cap on the OMO_MACOS_RUNNER switch
+        - tracked internally): resolve the refresh-plan script path with fileURLToPath so Windows finds it
+        - tracked internally): refuse the real agent dir in omo tracked internally runs (#16911)
+        - docs(changes): note the real agent dir tracked internally guard (#16911)
+        - Merge origin/dev into feat/laneb-15901-thread-restart
+        - Merge origin/dev into PR #14702 (take dev generated bundles)
+        - chore(bundles): regenerate generated bundles after dev merge (#14702)
+        - Merge origin/dev into feat/laneb-15901-thread-restart
+        - Merge origin/dev into PR #14702 (take dev generated bundles)
+        - chore(bundles): regenerate generated bundles after dev merge (#14702)
+        - Merge dev into #14473 (generated files: dev's copy, regenerated next)
+        - tracked internally): the twenty-caller prune tracked internally says whether a record went unwritten or was lost (#16623)
+        - Merge origin/dev 7a8ffcb2d6 into fix/keystore-delete-osstatus
+        - Merge remote-tracking branch 'origin/dev' into fix/ulw-notepad-path-compaction
+        - Merge origin/dev into fix/11355-runtime-fallback-config-error
+        - Merge origin/dev into fix/11005-durable-outputs
+        - Merge origin/dev into fix/16540-win-sync-timeouts
+        - tracked internally): pin the two Windows publish-rename refusals separately (#16540)
+        - fix(omo-native): omo login fails when the key handover did not reach the device service (#14471)\n\nA sign-in whose keys did not reach the installed device service (a connect failure, a\nrefused device.adopt, or a failed account read) now exits 1 with the cause and the step\nthat clears it, and never prints the Signed in line. The handoff keeps the failure line in\nnotHanded(); omo login reads it on both editions.\n\nCo-authored-by: YeonGyu-Kim code.yeon.gyu@gmail.com
+        - build(omo): regenerate generated outputs for #14473\n\nCo-authored-by: YeonGyu-Kim code.yeon.gyu@gmail.com
+        - Merge dev into the macOS spend cap branch
+        - tracked internally): regenerate bundles for the real agent dir guard (#16911)
+        - Merge origin/dev and regenerate the SDK and recovery bundles after the v5.1.135 release
+        - Merge origin/dev into feat/laneb-15901-thread-restart
+        - Merge dev into fix/13319-facts-drain-teardown
+        - Merge dev into fix/14190-unlink-unsaved-device
+        - Merge dev into fix/12549-stable-skill-pointers
+        - Merge origin/dev into feat/laneb-15901-thread-restart
+        - Merge dev into fix/ulw-notepad-path-compaction
+        - Merge remote-tracking branch 'origin/dev' into local-11356
+        - Merge dev into fix/11005-durable-outputs
+        - docs(changelog): add the #16541 fragment
+        - Merge origin/dev into feat/laneb-15901-thread-restart
+        - Merge dev into fix/14471-signin-handover-failure
+        - Merge dev into release/v5.1.129-source-state
+        - Merge dev into fix/16911-real-agent-dir-guard
+        - Merge dev into fix/13319-facts-drain-teardown
+        - Merge dev into fix/14658-label-goal-token-basis
+        - Merge origin/dev into PR #14702 (take dev generated bundles)
+        - Merge origin/dev c16f92d1cd into fix/keystore-delete-osstatus
+        - chore(bundles): regenerate generated bundles after dev merge (#14702)
+        - Merge origin/dev into feat/laneb-15901-thread-restart
+        - Merge dev into fix/16540-win-sync-timeouts
+        - Merge dev into fix/release-notes-neutralize-private-refs
+        - Scope the release-notes deny list to its one step
+        - Merge origin/dev into feat/laneb-15901-thread-restart
+        - fix(account-core): a custody-lock wait counts its own retries, so a stalled process does not give up the record (#16623)
+        - Merge origin/dev into PR #14702 (take dev generated bundles)
+        - chore(bundles): regenerate generated bundles after dev merge (#14702)
+        - Merge origin/dev b5841e8315 into fix/keystore-delete-osstatus
+        - Merge origin/dev f4fa2f855c into fix/keystore-delete-osstatus
+        - Merge origin/dev 3c66105572 into fix/keystore-delete-osstatus
+        - Merge origin/dev into PR #14702 (take dev generated bundles)
+        - chore(bundles): regenerate generated bundles after dev merge (#14702)
+        - Merge origin/dev into fix/terms-not-accepted-16992
+        - Merge origin/dev into PR #14702 (take dev generated bundles)
+        - chore(bundles): regenerate generated bundles after dev merge (#14702)
+        - chore(generated): regenerate bundles and goldens after the dev merge
+        - style(account): format the terms_not_accepted lookup tracked internally
+        - Merge origin/dev 162fe2f9fb into fix/keystore-delete-osstatus
+        - Merge origin/dev 0180251a80 into fix/keystore-delete-osstatus
+        - Merge origin/dev into PR #14702 (take dev generated bundles)
+        - chore(bundles): regenerate generated bundles after dev merge (#14702)
+        - fix(release): allow push CI to skip the InstaBox macOS spend-cap steps in the proof contract
+        - Merge origin/dev into fix/16767-thread-rehost
+        - Merge origin/dev into fix/16772-skip-dead-terminals
+        - Regenerate generated artifacts after merging dev; assert read retry count and mutation error
+        - Regenerate generated artifacts after merging dev
+        - Merge remote-tracking branch 'origin/dev' into fix/16772-skip-dead-terminals
+        - Merge dev into release/v5.1.109-source-state
+        - Merge origin/dev into PR #14702 (take dev generated bundles)
+        - chore(bundles): regenerate generated bundles after dev merge (#14702)
+        - Merge origin/dev into fix/16602-github-skill-runtime
+        - fix(qa): keep the recording commit out of the committed EQ.omo baseline
+        - fix(release): re-land the 275 MiB per-binary size budget (#16994)
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.139
+  ReleaseTime: 2026-12-17T02:50:30.0000000Z
