@@ -26,7 +26,7 @@ if ($Update.NeedsMetadata) {
         if ($Node.Name -match '^h([1-6])$') {
           $HeadingLevel = [int]$Matches[1]
           if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-            $Skip = $Node.InnerText -match '^\s*(Quick Install|One-Command Install|Native Linux Distro Packages.*|Verification(?:\s+Summary)?|Downloads?|Hash(?:es)?|Checksums?|SHA-256)\s*$'
+            $Skip = $Node.InnerText -match '^\s*(Quick Install|One-Command Install|Native Linux Distro Packages.*|Verification(?:\s+Summary)?|Downloads?|Install(?:ation)?|Hash(?:es)?|Checksums?|SHA-256)\s*$'
             if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
           }
         }
@@ -36,7 +36,7 @@ if ($Update.NeedsMetadata) {
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+        Value  = ($ReleaseNotesNodes | Get-TextContent | Format-Text) -replace '(?m)^.*SHA256SUMS.*\r?\n?', ''
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Update.CandidateState.Version)"
