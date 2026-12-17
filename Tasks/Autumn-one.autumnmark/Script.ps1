@@ -27,17 +27,52 @@ if ($Update.NeedsMetadata) {
         if ($Node.Name -match '^h([1-6])$') {
           $HeadingLevel = [int]$Matches[1]
           if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-            $Skip = $Node.InnerText -match '^\s*(Downloads?|Hash(es)?|Checksums?|SHA-?256|Verifying downloads?)\s*$'
+            $Skip = $Node.InnerText -match '^\s*(Downloads?|Hash(es)?|Checksums?|SHA-?256|Verifying downloads?|First installation)\b'
             if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
           }
         }
         if (-not $Skip) { $Node }
       }
-      # ReleaseNotes (en-US)
-      $Update.CandidateState.Locale += [ordered]@{
-        Locale = 'en-US'
-        Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+      $NotesNodes = @($ReleaseNotesNodes | Where-Object { $_.Name -ne '#text' -and -not [string]::IsNullOrWhiteSpace($_.InnerText) })
+      $EnglishHeadingIndex = -1
+      $ChineseHeadingIndex = -1
+      for ($i = 0; $i -lt $NotesNodes.Count; $i++) {
+        $Node = $NotesNodes[$i]
+        if ($Node.Name -match '^h[1-6]$') {
+          if ($EnglishHeadingIndex -lt 0 -and $Node.InnerText -notmatch '[一-鿿]') { $EnglishHeadingIndex = $i }
+          if ($ChineseHeadingIndex -lt 0 -and $Node.InnerText -match '[一-鿿]') { $ChineseHeadingIndex = $i }
+        }
+      }
+      if ($ChineseHeadingIndex -ge 0 -and $EnglishHeadingIndex -ge 0) {
+        if ($ChineseHeadingIndex -lt $EnglishHeadingIndex) {
+          $ChineseNodes = @($NotesNodes[0..($EnglishHeadingIndex - 1)])
+          $EnglishNodes = @($NotesNodes[$EnglishHeadingIndex..($NotesNodes.Count - 1)])
+        } else {
+          $EnglishNodes = @($NotesNodes[0..($ChineseHeadingIndex - 1)])
+          $ChineseNodes = @($NotesNodes[$ChineseHeadingIndex..($NotesNodes.Count - 1)])
+        }
+      } elseif ($ChineseHeadingIndex -ge 0) {
+        $ChineseNodes = $NotesNodes
+        $EnglishNodes = @()
+      } else {
+        $EnglishNodes = $NotesNodes
+        $ChineseNodes = @()
+      }
+      if ($EnglishNodes.Count -gt 0) {
+        # ReleaseNotes (en-US)
+        $Update.CandidateState.Locale += [ordered]@{
+          Locale = 'en-US'
+          Key    = 'ReleaseNotes'
+          Value  = $EnglishNodes | Get-TextContent | Format-Text
+        }
+      }
+      if ($ChineseNodes.Count -gt 0) {
+        # ReleaseNotes (zh-CN)
+        $Update.CandidateState.Locale += [ordered]@{
+          Locale = 'zh-CN'
+          Key    = 'ReleaseNotes'
+          Value  = $ChineseNodes | Get-TextContent | Format-Text
+        }
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No meaningful ReleaseNotes (en-US) body for version $($Update.CandidateState.Version)"
