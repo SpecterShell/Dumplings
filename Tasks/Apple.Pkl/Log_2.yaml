@@ -1,0 +1,73 @@
+StateFormat: 2
+State:
+  Version: 0.33.2
+  Installer:
+  - Architecture: x64
+    InstallerUrl: https://github.com/apple/pkl/releases/download/0.33.2/pkl-windows-amd64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://pkl-lang.org/main/current/release-notes/changelog.html
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Fixes
+      - Fix YAML parsing of minimum int value (#2016).
+      - Fix rendering of Maps whose values are all null (#2017).
+      - Fix typechecking of generic method type arguments inside generators (#2022).
+      - Fix instrumentation of let exprs inside type constraints (#2035).
+      - Fix an issue where a nested generator cannot read outer generator values (#2041).
+      - Fix an issue where a class property can possibly skip typechecks (#2045).
+      - libpkl: Add clang nullability modifiers, and fix an issue where error->message is never freed (#2047, #2058, #2061).
+      - Keep comment lines inside netrc macdef from ending the macro (#2069).
+      - Fix issue where pkl.shell#escapeWithSingleQuotes() returns an empty string when given an empty string, causing shell interpreters to skip the argument entirely (#2071).
+      - Fix issue where pkl.semver#parseOrNull() may throw instead of returning null (#2072).
+
+      Miscellaneous
+      - Document trailing empty fields in String.split (#2042).
+      - Improve website documentation (#2043, #2062).
+      - Change CLI documentation links to use minor version (#2040).
+
+      Breaking Changes 💔
+      We try to avoid breaking changes in a patch release, but the following two items address important bugs.
+      - pkl.reflect#Module.uri now produces percent-encoded URI strings (#2037).
+        Currently, a URI produced by pkl.reflect#Module.uri can possibly return non-ascii text, which is considered invalid according to String.isValidUrl. As a consequence, this is breaking things like local project dependencies. To address this, the URI returned by reflection is now percent-encoded.
+      - The archive structure for libpkl has changed (#2048).
+        swiftc rejects positional arguments when applying a package config. Because of this, package config shipped by libpkl fails to correctly configure the swiftc compiler. To address this, the archive structure of libpkl has changed slightly. The statically linked file is published at subpath lib/static/libpkl.<static library extension>.
+
+      Security Fixes 🔒
+      - pkl-codegen-java: Fix an issue where a Pkl doc comment can possibly terminate a doc comment, allowing Java code to be injected (#2059).
+      - pkl-core: Fix an issue where the jar file’s real path is not checked when loading a module from a jar:file URI, thus escaping a configured --root-dir (#2063).
+
+      Contributors ❤️
+      Thank you to all the contributors for this release!
+      - @0x5t4l1n
+      - @amazon-yu
+      - @anttikotajarvi
+      - @bioball
+      - @Cosmess
+      - @eska-ntt
+      - @HT154
+      - @Inf1mum
+      - @Rabbi-1
+      - @seslo82
+      - @Siddheshshhinde
+      - @shu-chen-dot-ca
+      - @stackoverflow
+      - @swrjks
+      - @ws
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://pkl-lang.org/main/current/release-notes/changelog.html#release-0.33.2
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://pkl-lang.org/main/current/release-notes/0.33.html
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Pkl 0.33 was released on November 5th, 2026.
+      The latest bugfix release is 0.33.2. (All Versions)
+      The next release (0.34) is scheduled for February 2027. To see what’s coming in the future, follow the Pkl Roadmap.
+      Please send feedback and questions to GitHub Discussions, or submit an issue on GitHub.
+      Pkl is hosted on GitHub. To get started, follow Installation.
+  ReleaseTime: 2026-12-17T19:58:00.0000000Z
