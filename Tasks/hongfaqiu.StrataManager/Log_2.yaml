@@ -1,0 +1,24 @@
+StateFormat: 2
+State:
+  Version: 0.2.69
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/hongfaqiu/strata-manager/releases/download/v0.2.69/Strata.Manager_0.2.69_x64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      - Engine updates no longer fail on the kpack/ folder of official HIP packages (#295): official HIP engine packages (such as strata-engine-0.1.83-linux-x86_64-hip-halo) ship kpack/blas_lib_gfx1151.kpack, listed in the signed manifest, while the engine file allow-list used during an update had no kpack/ entry, so extraction stopped with "the engine contains an unrecognised runtime file" and updates failed on those AMD machines for good. kpack/ is now allowed like kernels/, rocm/ and the other folder prefixes, and the q4-lite and DSV4.1 packages share that check, so they are fixed too.
+      - The release shown after an official strata update no longer stays stale (#300): strata update installs the newer Control into <components>/control/<version>/ and writes active.json, without touching the old terminal folder, so the app kept reading the release from that folder and showed something like "Release v0.2.30 · engine 0.1.83", with the engine right and the release wrong, and kept offering an update to an installation that was current. The app now reads the Control that active.json points at (falling back to the newest control subfolder when the pointer is missing or malformed) and takes whichever of that and the folder's own release is newer, which matches upstream's "hand over only to a newer Control" rule and never downgrades an installation pinned to an older release.
+      - The Mac engine stays pinned at 0.1.47.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      - 引擎更新不再因官方 HIP 包里的 kpack/ 目录被拒（#295）：官方 HIP 引擎包（如 strata-engine-0.1.83-linux-x86_64-hip-halo）会带上登记在签名清单里的 kpack/blas_lib_gfx1151.kpack，而更新时的引擎文件白名单里没有 kpack/，解包到该文件就报「引擎包含未识别的运行文件」并中止，这类 AMD 机器上引擎更新永远失败。现在 kpack/ 与 kernels/、rocm/ 等目录同类放行，q4-lite 与 DSV4.1 引擎包共用这条检查，也一并修好。
+      - 用官方 strata update 升级后，界面显示的版本不再停留在旧值（#300）：strata update 把新版 Control 装进 <components>/control/<版本>/ 并写 active.json，不动旧的 terminal 文件夹，所以界面仍读旧文件夹里的版本号，出现「Release v0.2.30 · engine 0.1.83」这种引擎对、版本错的情况，更新检查也一直提示有新版。现在会读 active.json 指向的 Control（缺失或格式不对时退到最新的 control 子目录），取它与旧文件夹版本里较新的那个，和上游「只在 Control 更新时交接」的规则一致，固定旧版的用户不会被降级。
+      - Mac 引擎仍固定 0.1.47。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/hongfaqiu/strata-manager/releases/tag/v0.2.69
+  ReleaseTime: 2026-12-18T09:51:49.0000000Z

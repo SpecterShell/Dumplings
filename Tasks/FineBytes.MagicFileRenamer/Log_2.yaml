@@ -1,0 +1,108 @@
+StateFormat: 2
+State:
+  Version: 8.1.6
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://www.finebytes.com/mfr/downloads/setup_mfr_8.1.6-win-x64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Added Delete from disk to the Rename List (Recycle Bin; Shift+Del permanent).
+      Added Select next / previous error (F8 / Shift+F8) to jump between Rename List rows with a load, preview, or rename error.
+      Status bar Errors (was Preview errors) now counts load, preview, and rename errors; click to jump to the next error row.
+      Added Keep only rename errors to remove rows that did not fail the last GO so you can fix and retry.
+      Added TrueType and OpenType font name metadata (family, style, PostScript name, version, copyright, and more). See Font tokens and fields.
+      Added Windows executable and DLL version info (product name, versions, company, description, copyright, and more). See Executable tokens and fields.
+      Added HTML page title, language, and common head metas (including Open Graph). See HTML Document tokens and fields.
+      Added EPUB Info Setter to write or clear title, author, and other book details from the Filter Chain, with preview before GO.
+      EPUB Info columns in the Rename List are now editable.
+      Path Mover now includes a Copy mode alongside Move.
+      Path Mover can now start from each file's own folder (Each item's folder), then an optional Sub-folder.
+      Added the <parent-path> formatter token for the absolute parent folder path (optional level). See Parent Path.
+      Console mode now accepts several -p / --preset names. Their Filter Chains run in order as one chain for a single preview and commit (see Console Mode).
+      Console mode (mfrc) now shows a live progress line on long runs in an interactive window (see Console Mode).
+      Added winget installation: winget install -e --id FineBytes.MagicFileRenamer (see Installation).
+      Added the <guid> format token to insert a unique GUID (see GUID).
+      Added Copy path to the Rename List to copy selected full paths.
+      Size format token can now omit the unit label (number only).
+      Parent Directory field is now named Parent Path. See File Name fields.
+      Rename Log history files are now saved as readable .mfrlog.json text.
+      Sample presets now handle missing tags more cleanly (placeholders, optional suffixes, skip empty folder moves). Re-import from Presets.
+      New File Name or Full File Name values that contain \, /, or a drive letter like A: now show a preview error instead of quietly dropping that text. Use Path Mover to move files into folders.
+      Show in Explorer now scrolls the selected file into view in large folders.
+      File List Mask accepts several patterns separated by ;. Quick filter buttons set common file types.
+      If/Else filter picks one name pattern or another based on a simple test.
+      Filter Chain steps can Run when a simple test matches. The test is a format string, checked on the current preview.
+      Format strings gain a Logic group (If, Default, Is Empty, Equals, Contains, Starts With) for inline choices inside one pattern.
+      Office Info Setter filter - write or clear Title, Author, and other document properties on Word, Excel, and PowerPoint files.
+      Office Info columns in the Rename List are now editable.
+      Drag a token from the token picker, a Rename List cell, or an Explorer file onto a Format Editor field - a marker shows the landing spot while you drag, then the drop inserts there.
+      Auto-Preview off shows a bar above the Rename List with Turn on Auto-Preview so stale results are easier to notice.
+      Office and PDF date tokens no longer swap day and month on PCs that put the day first.
+      Rename List - status bar Item Preview Error clears when the preview succeeds again (no need to re-click the cell).
+      Rename List - hiding a metadata column that does not apply (for example PDF Title on a text file) clears the row error mark without Refresh.
+      Camera RAW - Rename List and formatter read size, Date Taken, and EXIF (camera, exposure, GPS when present) from .cr2, .cr3, .nef, .arw, .dng, .orf, .rw2, .raf, .pef, .srw, .kdc, and .3fr (read-only). See Supported Formats.
+      Formatting tokens for camera folder and file number <exif-camera-folder-number> / <exif-camera-file-number> (and matching Rename List columns)
+      Rename List and Apply To now include Apple, ASF, APEv2, and RIFF INFO tag fields - show and edit those tags before GO. See Audio Tag Fields.
+      Format tokens for APEv2, RIFF INFO, ASF, and Apple - the same values as those Rename List columns.
+      Options - UI scale makes MFR bigger on high-resolution screens.
+      Setup Additional Tasks - on upgrade or reinstall, desktop shortcut and Integrate in Windows Explorer context menu stay checked when they are already present (unchecked no longer the default just because MFR is installed; see File Explorer right-click menu)
+      Help → Check for updates - after you install with the setup program over an older Chocolatey install, a leftover Chocolatey package no longer hides newer website releases. Details: Installation → Updates.
+      Rename List and File List - a file you select explicitly or drop is always added, even when only Folder itself is checked in Options, or when the file is hidden. Add all and items found inside a folder still follow the settings. The include mask matches files only. Add all skips a listed folder whose name matches an exclude mask, and everything inside that folder.
+      Options - when adding a folder, choose Files inside and Folder itself. Files you select explicitly are always added. Subfolders also includes nested folders.
+      Rename List - Add all after changing the File List Mask adds on the first click.
+      Rename List - when only Folder itself is checked in Options, dragging files from Explorer no longer leaves a red insert line on the list.
+      Rename List - when the list is empty, the drag insert line shows under the column headers (not on the header bar).
+      Rename List and File List - the last row stays fully visible when a horizontal scrollbar is shown.
+      Format Editor token picker - Search tokens… gets keyboard focus when the popup opens.
+      Update check - Help → Check for updates, plus a quiet daily check you can turn off in Options. Details: Installation → Updates.
+      Rename videos by Media Created and Media Modified - recording and last-changed dates on MP4/QuickTime in the Rename List and as <media-created:format> / <media-modified:format>. See Media Tokens and Media Properties fields.
+      Image Tag Date Taken works on PNG, HEIC, TIFF, and WebP; <image-date-taken:yyyy-MM-dd> takes a date format. Sample Date Taken presets use that token. See Image Tag Tokens.
+      Date/Time Setter filter Date and Time boxes accept formatter tokens (for example copy Date Taken onto creation / last write / last access).
+      Sample preset Image: File Date from Date Taken sets file creation and last write dates from Image Tag Date Taken without renaming (via Date/Time Setter filter). Import it with Import samples… in Presets.
+      Tokens with options show a trailing … in the Format Editor token picker (for example Track Number …)
+      <checksum> format token - checksum of the file's contents (MD5, SHA-1, SHA-256, or CRC-32); see Checksum
+      Optional pad width on track-number tokens (for example <audio-track:2> turns 7 into 07). Set Pad width in the Format Editor; see Audio Tag Tokens.
+      Right-click the File List to switch view mode (Large icons, Small icons, Report, List, Tiles, Thumbnails) - same choices as File List → File List type
+      Image Tag Setter filter updates every place a photo already stores a field, and only adds a new tag where the photo has none.
+      Image Tag Setter filter has a Comment field for JPEG, GIF, and PNG comments. It replaces Image Comment Setter.
+      File List - returning to the window shows the not-found message if the current folder was deleted, or reloads it if it comes back (no F5 needed).
+      File List Report view - dragging a file no longer flickers the drop cursor when the pointer sits on the line between rows
+      Drop a file or folder from Explorer onto the File List to locate it (same idea as F4 on the Rename List). Does not copy, move, or add items.
+      If you already unlocked Pro, you need a new license file. Use Help → Unlock Pro…, Activate 8 again, and open the file. This is not a new purchase.
+      Rename List toolbar - list actions on the left; columns and view toggles on the right. Before/After is one AB button (click to enable or flip; arrow menu for side-by-side vs toggle).
+      Before/After mode - leaving the toggle restores remembered column widths when Options remember is on; otherwise both side-by-side columns keep the Before/After width instead of jumping back to defaults
+      Dates you read in the app now follow your Windows date and time format
+      File List Thumbnails - photos with camera rotation (EXIF Orientation) now match Explorer instead of appearing sideways
+      Format string highlighting stays on the parameter text when a formatting parameter wraps to the next line (no full-row wash)
+      Photo tag editing
+      - Image Tag filters: Image Tag Setter filter (including Comment for JPEG, GIF, and PNG), XMP Tag Setter filter, EXIF Tag Setter filter, PNG Tag Setter filter, Image Tag Remover filter, Date Taken Shifter filter (Match clocks fills the shift from two photos)
+      - Rename List columns and format tokens: Image Tag, EXIF (was Jpeg Tag), XMP, PNG, JPEG Comment, and GIF Comment
+      Tools → Command Line Builder builds a ready-to-run mfrc line
+      Rename List Field Selector now shows Audio, Image, and Document groups. Apply To now shows Audio and Image groups.
+      Nested Rename List column headers can include the parent group (Make (EXIF)). Toggle Show group names in headers from the Rename List menu, the row context menu, or Options.
+      Format tokens for ID3v1, ID3v2, and Xiph fields, matching the Rename List groups. Common fields stay under Audio Tag. ID3v2 Custom Field sits with the other ID3v2 tokens.
+      Install from the Microsoft Store or with Chocolatey: choco install magic-file-renamer (see Installation)
+      Stable release
+      Unlocking Pro - Free renames up to 20 items per GO; unlock Pro via Help → Unlock Pro… (see Unlocking Pro)
+      Setup - Rename with MFR 8 in File Explorer (right-click did not open the app after a fresh install; see File Explorer right-click menu)
+      Undo Last - undoing a folder rename no longer adds the folder's files as extra items
+      <clipboard> - line breaks and other control characters become spaces; empty, whitespace-only, or image-only clipboard content contributes nothing (see Clipboard Text)
+      Formatter filter option - format string is single-line (multi-line paste no longer opens a tall field; see Format Editor)
+      <clipboard> format token - insert clipboard text (or the first clipboard file path); see Clipboard Text
+      Format tokens for audio, images, PDF, EPUB, and Office show a clear preview error when the file type does not match (for example an audio token on a JPEG), instead of leaving the name blank (see Format Editor)
+      MP3-only tokens require a .mp3 file, and report an error when the file is not real MPEG audio (see MP3 Properties Tokens)
+      Console mode (mfrc) - optional clearer log lines and a switch to turn off per-file preview detail (see Console Mode)
+      Help menu - Web Site opens the product page in your browser (see Website & Updates)
+      Audio and ID3 format tokens show a preview error on file types that cannot hold those tags (for example ID3 on an MP4 or JPEG), instead of leaving the name blank (see Audio Tag Tokens and Audio ID3 Tokens)
+      Installer - unchecking Explorer integration (or uninstalling) fully removes the Rename with MFR 8 right-click menu item (see File Explorer right-click menu)
+      Import from MFR 7 - one-time offer to bring in classic .mps presets, with a result summary; offered again after Reset Configuration - see Migrating from MFR 7
+      Audio Tag Remover filter - some remove-all / whole-tag operations cannot be undone (preview shows them as unrestorable)
+      Undo Last - canceling the undo prepare step no longer clears the Rename List; nothing is written until you press GO
+      Filter Options - OK with no changes no longer refreshes the preview unnecessarily
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://www.finebytes.com/mfr/help/intro/whats-new.html#version-history
+  ReleaseTime: 2026-12-18

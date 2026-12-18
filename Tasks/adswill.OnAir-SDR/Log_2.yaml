@@ -1,0 +1,117 @@
+StateFormat: 2
+State:
+  Version: "5.3"
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/adswill/OnAir-SDR/releases/download/v5.3/OnAir-5.3-windows-x64-setup.exe
+  Locale:
+  - Locale: en-GB
+    Key: ReleaseNotes
+    Value: |-
+      OnAir 5.3
+      5.3 is a clean-up release. The interface has been rebuilt so that every control is in one place, OnAir uses less memory, and the Android app has the same new look and runs more smoothly. It also adds RDS2, HD Radio transmit with real sound and amateur TV transmit.
+      New interface
+      - One interface for everyone: there is no Simple and Advanced any more. Every mode shows its controls in the same order, under plain headings.
+      - One place for every control: one volume and mute, one sound pop-up, one record button, one zoom. The copies are gone.
+      - Modes in one list, with search, instead of buttons, groups and windows.
+      - Five menus without submenus. Tools that belong together share one window with tabs: Frequencies, Alerts, Recordings, Messages, Signals in view, Signal Lab and others.
+      - A flat, quieter look: grey panes without outlines. Amber now only means a warning.
+      Removed
+      Signal check and the reception doctor, Insights, Voice scout, the guided tours and lessons, Get me listening, Auto setup, My station, Surprise me, the hint rows, and the separate recording library (Recordings has its tags now). The first-run setup, automatic gain and "Reset this mode" stay.
+      Lighter
+      Measured on the same Linux computer, 5.2 and then 5.3. 100 % is one processor core. The computer has no graphics card, so it draws in software; with a graphics card that part is far smaller.
+
+      |                 | Memory (MB) | Processor, receiving | Processor, drawing |
+      | --------------- | ----------- | -------------------- | ------------------ |
+      | Nothing running | 508 → 414   | 2 % → 1 %            | 55 % → 3 %         |
+      | FM              | 620 → 495   | 58 % → 53 %          | 170 % → 108 %      |
+      | DVB-T2          | 739 → 605   | 134 % → 120 %        | 201 % → 150 %      |
+      | ADS-B           | 621 → 492   | 40 % → 38 %          | 181 % → 121 %      |
+      | FT8             | 652 → 522   | 109 % → 100 %        | 173 % → 108 %      |
+
+      - Only the receivers that run are set up. Before, every start prepared about 200 of them, and every retune reset them all.
+      - On Linux, the memory of a mode goes back to the system when it stops.
+      - The sample buffer fits the radio's rate: 8 to 32 MB up to 2.8 Msps, where it was always 128 MB.
+      - An unchanged picture is not drawn again, and nothing is painted under the waterfall.
+      Android
+      - The same flat look with four pages: Listen, Modes, Found and Radio.
+      - Long result lists, the spectrum and tuning no longer stutter: only the rows on the screen are built, and only the new line of the waterfall goes to the graphics chip.
+      - The power saver and a dark screen lower the update rate.
+      New
+      - RDS2 on FM: the station logo, name and text from the three extra RDS2 subcarriers, shown on the FM screen. The FM transmitter sends RDS2 too: switch it on in its settings and choose a small PNG or JPEG as the logo.
+      - AMSS transmit: AM can now carry the station's name and ID, as OnAir already receives them. In the General receiver's AM, AM broadcast, and AM stereo set to mono.
+      - Wide AM, both ways: AM filters of 20, 30 and 44 kHz with one click, and Auto quality no longer cuts the sound at 10 kHz when the filter is set wide. The transmitter sends AM with sound up to 20 kHz (40 kHz on the air). AM stereo: 15 kHz on receive, 15 and 20 kHz on transmit.
+      - HD Radio transmit with real sound: the microphone, a sound file or a tone now goes out in all forms (MP1, MP3, MA1, MA3 and the new MP11), on the analog signal with stereo and RDS, and on the digital programmes when you add an HDC encoder you build yourself (how). Also new: slogan, call sign and the digital level. MA3 could already be received and sent.
+      - Amateur TV transmit: a new signal in the transmitter's list. FM-ATV for 23 cm and above, with colour (PAL or NTSC), sound on a subcarrier and the usual pre-emphasis; AM-TV for 70 cm; and narrow band TV with 24 to 300 lines and 1 to 30 pictures a second, from about 20 kHz wide. The picture is the test card with your callsign, a video file or a camera.
+      - FM television sound: Analog TV set to FM video now plays the sound. It finds the subcarrier by itself, and the pre-emphasis amateur stations use can be switched on.
+      - Narrow band TV at low sample rates: receiving it no longer needs an 8 Msps radio. A rate as wide as the picture is enough, so it also works with SimTX.
+      - Transmit-only SoapySDR radios, such as FL2000 adapters, are offered for transmit and no longer sit in the receive list.
+      - PlutoSDR fast streaming: an optional faster network stream for Plutos whose firmware has it. Off by default, in the radio's settings.
+      - PlutoSDR with libiio 1.x: its compatibility library now works.
+      - TETRA voice on Android: with the voice decoder you install yourself, as on the desktop. There is a "Voice decoder" tile that says whether it was found.
+      - ATSC 3.0 on Android: the service list with a choice of service, and AC-4 sound through an optional decoder.
+      - DVB picture subtitles on Android.
+      - LoRa raw: more transmit options and narrow bandwidths.
+      Fixed
+      - HD Radio: no sound and no station name on real stations in 5.2. Short name and slogan now show on real stations, and the "needs at least 1.5 Msps" warning no longer appears when the sample rate is enough.
+      - Band buttons: 80 m, 20 m and the other bands in Shortwave opened the wrong frequency when a wrong one had been remembered.
+      - Maps: the mouse wheel zooms the map and no longer resizes the panes around it.
+      - Spectrum: the button to show or hide the spectrum is back in the Receiver layout, also on F6.
+      - OOK/ASK: the table and the CSV file have the whole frame, not only its start.
+      - DRM: the buttons to choose a service are in the Radio tab.
+      - DRM recordings: the search for stations no longer tunes away from a station that is already playing.
+      - Modes button: its arrow no longer covers the name of the mode.
+      - Recordings: large recordings (RF64) can be trimmed.
+      - Weather fax from a clean sound input.
+      - RSPdx HDR mode below 2 MHz: stations were on the wrong frequency or broken up. The RSP filter also follows a sample rate you choose yourself. Without HDR mode, long and medium wave no longer fill with noise at some gains.
+      - PlutoSDR: the sample format shows before the first rescan.
+      - Fast radios: a larger sample buffer above 32 Msps, so short bursts lose nothing.
+      - FM: the station filter at 500 kHz, and tuning after the spectrum had been moved.
+      - DTMB and CMMB: channel width detected correctly, and less processor use.
+      - CMMB on a radio whose clock is off by 50 ppm: the station was not read at all.
+      - Pagers: transmitters with a wrong baud rate and weak ones are read again.
+      - NAVTEX: wrong figures and letters in a fading signal.
+      - Aircraft and marine beacons (NDB): noise clicks no longer show up as idents, and the mode needs far less processor time.
+      - Mobitex off frequency, Sidewalk at any sample rate, and false GOES sensor data on noise.
+      - Windows: a crash at start on some PCs.
+      - Windows: a crash on closing OnAir while a scan or a download was still running.
+      - Hunt and Sweep: the waterfall could crash when it was the first thing opened.
+      - Closing OnAir: it could crash when an antenna rotator was connecting, or while a lab or planning tool was still working.
+      - Closing OnAir while a Signal Lab or Protocol lab calculation runs: it closes at once and no longer waits for the calculation.
+      - Rare crashes when two receivers, or a receiver and the transmitter, used the same decoder for the first time at the same moment.
+      - NAVTEX: a message in a fade no longer collects random letters after its end.
+      - Beacons: noise on very weak beacons is no longer shown as a name.
+      - Weather satellites: Meteor HRPT, MDL and NOAA GAC no longer count frames that are only noise.
+      - QZSS and SBAS satellites: weak ones are found, also with a radio whose clock is off.
+      - DVB-S2X at very low signal levels: the receiver no longer follows false frames in the noise instead of the real ones.
+      - Two radios combined (diversity): a weak pair could stay badly combined, worse than the better radio alone. It now keeps the frequency and delay it found.
+      - Spectrum sweep: on radios that step through the band, signals were shown at the wrong frequency and a false overload was reported.
+      - USRP B200 and B210: 35 Msps without losses on Windows. Before, about half the samples were lost at 30 Msps.
+      - HF FSK: searching for a signal used more and more memory, about 230 MB an hour.
+      - 433 MHz sensors: "Work out this sensor" repeated its whole search for every picture drawn, which made the window slow.
+      - ATSC 3.0 on Windows: reception stopped after about five minutes.
+      - DJI test signal on Windows: OnAir crashed after a minute or two of it at a high sample rate.
+      - Narrow band TV: pictures of 60 lines and more with large plain areas were shown turned over or lost.
+      - Scanning for AM: a plain carrier next to a strong signal is no longer taken for an AM station.
+      - Linux: the packages bring a newer window library, with Wayland.
+      - Analog TV transmit: the microphone or file sound was dull, and a long transmission used more and more memory.
+      - SimTX sound gaps: a larger sound buffer while SimTX is the source, because its data arrives unevenly.
+      - AM broadcast transmit: the microphone and file settings are now those of AM, not of NFM.
+      Thanks
+      - MUSTARDTIGERFPV: PlutoSDR fast streaming, the larger sample buffer, the Windows start crash (#875-#879).
+      - PWxDev: ATSC 3.0, AC-4 and DVB subtitles on Android, DTMB and CMMB, DRM sound.
+      - viamarit: RSPdx HDR mode and filter, long wave gain, FM filter and tuning fixes (#932, #935).
+      - venglin: USRP B200/B210 at high rates, the stepped spectrum sweep (#950, #952).
+      - aeburriel: transmit-only SoapySDR radios (#910).
+      - Sasasu: PlutoSDR with libiio 1.x (#934).
+      - konodoki: LoRa raw transmit options.
+      - Gianluca Boiano: the newer window library in the Linux packages.
+      - mariuszkrzaczkowski: Polish translations (#914).
+      Thanks also to everyone who reported the issues above.
+      Known issue
+      - GOES-R GRB: the receiver can crash when it is started and stopped many times in quick succession on a heavily loaded computer. It was seen twice in our stress tests and never in normal use; the fix comes in 5.4.
+  - Locale: en-GB
+    Key: ReleaseNotesUrl
+    Value: https://github.com/adswill/OnAir-SDR/releases/tag/v5.3
+  ReleaseTime: 2026-12-18T09:57:27.0000000Z

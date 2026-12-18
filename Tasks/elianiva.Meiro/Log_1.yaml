@@ -1,0 +1,35 @@
+StateFormat: 2
+State:
+  Version: 0.9.4
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/elianiva/meiro/releases/download/desktop-v0.9.4/Meiro-0.9.4-windows-amd64-setup.exe
+  Locale:
+  - Locale: en-GB
+    Key: ReleaseNotes
+    Value: |-
+      What's new
+      Added
+      - See the time before you seek. Point at the position bar and a tooltip shows the time under the pointer, in the player bar, Now Playing and the mini player.
+      Changed
+      - Pull to refresh follows your fingers on a touchpad. On macOS and Windows precision touchpads, the refresh disc stays while your fingers rest and goes as soon as they lift short of the threshold, instead of after a short wait.
+      - The global shortcut has a name. On Wayland, the desktop's shortcut dialog and settings show Meiro's play/pause shortcut as "Play or pause" instead of its keys.
+      - Smaller app. Meiro no longer includes the web engine loader it never used: about 500 KB smaller on Windows, and no WebKit code on macOS and Linux.
+      - Tracks start faster when YouTube holds back the audio link. Meiro now solves YouTube's challenges itself, in a few milliseconds, instead of running yt-dlp, which took 2 to 6 seconds a track. It prepares each new YouTube player once, with Node.js or the bundled QuickJS, and keeps it, so only the first track after YouTube changes its player waits a few seconds more. yt-dlp is still there when this fails.
+      - Tracks start faster with "Audio from account" on. Meiro asks for the audio as your account and solves YouTube's challenges itself, instead of running yt-dlp with your cookies for every track. yt-dlp still takes over when this fails.
+      - Opus audio in the original language. When YouTube offers a track in several formats, Meiro plays the Opus stream before AAC, and plays the original recording before a dubbed track, even when YouTube's default for your region is the dub.
+      Fixed
+      - The Library always shows the New playlist card, so you can make a playlist when your library is empty or only holds songs.
+      - Removing a song you added between recommendations moves the divider back above all of them. Before, one recommendation stayed above the divider until the next song started, and a song you added next went in after it.
+      - A track that YouTube stops serving comes back sooner. When YouTube refuses the audio of a track partway through, Meiro now gets a new link from another source instead of asking for the same kind of link again.
+      - Replayed tracks start sooner. Meiro keeps a track's audio link until 10 minutes before YouTube says it expires, usually several hours, instead of asking for a new one after 30 minutes.
+      - Space types in text fields again. Space in the search bar, or any other text field, now types a space instead of doing nothing.
+      - Volume is kept between launches. Meiro starts at the volume you left it at instead of going back to 70%.
+      - A song whose artist has no link keeps its album in the credits.
+      - Dragging a song in the queue stops at the recommendations divider, so a song you chose never ends up under it and a recommendation never ends up above it.
+      Full changelog: https://github.com/elianiva/meiro/blob/desktop-v0.9.4/CHANGELOG.md
+  - Locale: en-GB
+    Key: ReleaseNotesUrl
+    Value: https://github.com/elianiva/meiro/releases/tag/desktop-v0.9.4
+  ReleaseTime: 2026-12-15T17:39:16.0000000Z

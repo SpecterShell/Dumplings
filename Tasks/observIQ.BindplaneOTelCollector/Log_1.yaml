@@ -1,0 +1,79 @@
+StateFormat: 2
+State:
+  Version: v1.115.0
+  Installer:
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/observIQ/bindplane-otel-collector/releases/download/v1.115.0/observiq-otel-collector.msi
+  - Architecture: arm64
+    InstallerType: wix
+    InstallerUrl: https://github.com/observIQ/bindplane-otel-collector/releases/download/v1.115.0/observiq-otel-collector-arm64.msi
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      v1.115.0 Changelog
+      This release is built using OTel v0.167.0/v1.6.0/v1.73.0 and DBDOT Contrib v1.6.0.
+      BDOT Changelog
+      Bug Fixes
+      - 290b11ec33b2f5d7700672b9ab0dd21bbb117784: fix(ci): Unpack WiX with Expand-Archive in the MSI build (#3850) (@dpaasman00)
+      Dependencies
+      - 2b6c188c6fe6152e25130e0e63f3fff9f440eb29: deps: Dependabot PRs 12.17.26 (#3849) (@dpaasman00)
+      Other
+      - c0d455b1320af1f12a45d318a0a7774a06f2b398: chore: v1.115.0 release prep (#3847) (@dpaasman00)
+        - This PR added the new Dynatrace Edge receiver and exporter.
+      DBDOT Contrib Changelog
+      This release updates DBDOT Contrib dependencies to v1.6.0.
+      - feat(lookupprocessor): mirror the converged upstream lookup processor (BP-1882) by @Dylan-M in https://github.com/Dynatrace/dynatrace-bindplane-otel-contrib/pull/84
+      - feat(puppetdbsource): PuppetDB lookup source for the lookup processor (BP-1597) by @Dylan-M in https://github.com/Dynatrace/dynatrace-bindplane-otel-contrib/pull/85
+      - feat(puppetdbsource): on-demand per-host lookups as the default mode (BP-1648) by @Dylan-M in https://github.com/Dynatrace/dynatrace-bindplane-otel-contrib/pull/86
+      - feat(puppetdbsource): persist the bulk inventory to a storage extension (BP-1649) by @Dylan-M in https://github.com/Dynatrace/dynatrace-bindplane-otel-contrib/pull/87
+      - feat(pkg): add dt-protocols by @pirgeo in https://github.com/Dynatrace/dynatrace-bindplane-otel-contrib/pull/89
+      - feat(receiver): add dtedgeprocessingreceiver by @pirgeo in https://github.com/Dynatrace/dynatrace-bindplane-otel-contrib/pull/90
+      - feat(exporter): add dtedgeprocessingexporter by @pirgeo in https://github.com/Dynatrace/dynatrace-bindplane-otel-contrib/pull/92
+      - test: add dtedgeprocessinge2e end-to-end tests by @pirgeo in https://github.com/Dynatrace/dynatrace-bindplane-otel-contrib/pull/93
+      - feat(dtedgeprocessingexporter): route dynatrace-operator SFM metrics by @pirgeo in https://github.com/Dynatrace/dynatrace-bindplane-otel-contrib/pull/94
+      - deps: update module github.com/klauspost/compress to v1.20.2 [security] by @renovate[bot] in https://github.com/Dynatrace/dynatrace-bindplane-otel-contrib/pull/95
+      - deps: update ghcr.io/dynatrace/dynatrace-bindplane-otel-collector docker tag to v1.5.1 by @renovate[bot] in https://github.com/Dynatrace/dynatrace-bindplane-otel-contrib/pull/96
+      - deps: update github-actions deps by @renovate[bot] in https://github.com/Dynatrace/dynatrace-bindplane-otel-contrib/pull/82
+      - deps: update go non-major deps by @renovate[bot] in https://github.com/Dynatrace/dynatrace-bindplane-otel-contrib/pull/83
+      - chore: v1.6.0 release prep by @dpaasman00 in https://github.com/Dynatrace/dynatrace-bindplane-otel-contrib/pull/103
+      OTel Changelog
+      This release updates OTel dependencies to v0.167.0/v1.6.0/v1.73.0. The following are important, user-affecting changes from this release to components included in BDOT. Please reference the upstream changelog for more information.
+      - [pkg/configtls] A server (receiver) TLS block that sets ca_file or ca_pem without client_ca_file no longer starts. Servers never used ca_file, so those listeners were not verifying client certificates. To require client certs, rename the key to client_ca_file; otherwise remove it. --feature-gates=-pkg.configtls.ValidateServerCAFile restores the old behavior for now. #16445
+      - [pkg/configgrpc] On 32-bit ARM collectors, a gRPC server max_recv_msg_size_mib above 2047 now fails validation. Values from 4096 up used to start while silently applying a wrapped size or the default. Set 2047 or lower. #16498
+      - [exporter/awskinesis] compression: flate and compression: noop no longer load. Use deflate, and none (or omit the key). #53390
+      - [exporter/prometheus] add_metric_suffixes was removed. Replace add_metric_suffixes: false with translation_strategy: UnderscoreEscapingWithoutSuffixes, and true with UnderscoreEscapingWithSuffixes. Also remove exporter.prometheusexporter.DisableAddMetricSuffixes from --feature-gates, or the collector will not start. #53366
+      - [exporter/signalfx] The signalfx exporter no longer accepts traces; a traces pipeline that uses it fails to start. Send traces with the OTLP exporter. #53988
+      - [processor/filter] The legacy spans, metrics.include, metrics.exclude, metrics.regexp, logs.include and logs.exclude settings no longer load. Rewrite them as OTTL conditions (metrics.metric, logs.log_record, traces.span). BDOT keeps the filter processor at v0.166.0 for this release; the change arrives with the next release. #47233
+      - [extension/google_client_auth] A credentials file whose universe_domain is not googleapis.com now fails at startup. Set universe_domain (or GOOGLE_CLOUD_UNIVERSE_DOMAIN) to the same value. #54036
+      - [processor/batch] The batch processor still works but logs a deprecation warning at startup. Plan to move to exporter-level batching (sending_queue::batch) or the queue_batch processor. No removal version is announced yet. #12022
+      - [connector/routing] connector.routing.defaultErrorModeIgnore was removed; drop it from --feature-gates or the collector will not start. error_mode still defaults to ignore. #52859
+      - [receiver/kubelet_stats] receiver.kubeletstats.cpuUsageScrapeBased is now stable. CPU usage is always computed from *.cpu.time samples (already the default), and -receiver.kubeletstats.cpuUsageScrapeBased now stops the collector from starting. #49477
+      - [exporter/prometheus, exporter/prometheus_remote_write, pkg/prometheus] target_info now carries service.name, service.namespace and service.instance.id labels. With remote write, it is also emitted for resources that have only identifying attributes. Check target_info joins and label-cardinality alerts. --feature-gates=-pkg.prometheus.KeepIdentifyingResourceAttributes restores the old behavior for now. #48890
+      - [receiver/apache] apache.connection.status and apache.worker.status change unit from 1 to {connection} and {worker}. Names and values are unchanged; check unit-aware dashboards. #34143
+      - [receiver/postgresql] postgresql.backends, postgresql.bgwriter.maxwritten, postgresql.blocks_read, postgresql.commits, postgresql.operations, postgresql.rollbacks and postgresql.rows change unit from 1 to annotations such as {commit}. Names and values are unchanged; check unit-aware dashboards. #34143
+      - [exporter/datadog] container.cpu.usage is sent without a unit. If Metrics Summary shows a unit conflict, set it to nanocore there. #53811
+      - [exporter/elasticsearch] In OTel mapping mode (the default), sum documents carry a temporality field, and delta and cumulative sums with the same name and attributes are stored as separate documents. Check queries and aggregations over sums. #52674
+      - [processor/gen_ai_normalizer] OpenInference CHAIN/PROMPT spans and OpenLLMetry task spans no longer get gen_ai.operation.name, and gen_ai.agent.name is set only for agent and workflow spans. Check GenAI dashboards that count operations. #53595
+      - [exporter/awsxray] For database spans from current SDKs, the X-Ray sql.url is built from server.address/server.port (the real host and port, not localhost/...). Check X-Ray queries on sql.url. #46537
+      - [processor/resource_detection] On GCE, host.type holds only the machine type (e2-standard-2) instead of projects/<n>/machineTypes/e2-standard-2. Update dashboards and alerts that match the old value. BDOT keeps the Resource Detection processor at v0.166.0 for this release; the change arrives with the next release. #50604
+      - [processor/resource_detection] Cloud Functions 2nd gen reports cloud.platform: gcp_cloud_run instead of gcp_cloud_functions. Check filters and dashboards keyed on the platform. BDOT keeps the Resource Detection processor at v0.166.0 for this release; the change arrives with the next release. #48159
+      - [processor/resource_detection] The gcp detector adds cloud.resource_id on Cloud Run and Cloud Functions, enabled by default; backends that key series on resource attributes will start new series. With fail_on_missing_metadata: true, the gcp detector fails startup when not running on GCP. BDOT keeps the Resource Detection processor at v0.166.0 for this release; the change arrives with the next release. #48159
+      - [processor/resource_detection] The docker detector stops reporting host.name and os.type when it finds no matching container. Check anything that relies on those attributes from hosts outside containers. BDOT keeps the Resource Detection processor at v0.166.0 for this release; the change arrives with the next release. #48159
+      - [processor/resource_detection] The heroku detector reports attributes only when HEROKU_APP_ID or HEROKU_DYNO_ID is set. BDOT keeps the Resource Detection processor at v0.166.0 for this release; the change arrives with the next release. #48159
+      - [receiver/prometheus] Upstream now takes server.address, server.port and url.scheme from the scraped target after relabeling instead of from instance, and omits server.address for localhost, loopback and 0.0.0.0 targets. BDOT disables receiver.prometheus.UseTargetUrlForServerAddress for this release, so collectors keep taking them from instance. To get the new behavior, start the collector with --feature-gates=+receiver.prometheus.UseTargetUrlForServerAddress. #52565
+      - [receiver/prometheus_remote_write] Upstream now maps a job label such as ns/app to service.name: ns/app instead of service.namespace: ns + service.name: app. BDOT disables receiver.prometheus_remote_write.disableJobSplit for this release, so collectors keep splitting job. To map job directly to service.name, start the collector with --feature-gates=+receiver.prometheus_remote_write.disableJobSplit. #53277
+      - [exporter/clickhouse] Exporter-level batching (sending_queue::batch) is now on by default, so the exporter groups data into batches before inserting it. Check insert sizes and latency after upgrading. #53588
+      - [exporter/clickhouse] With create_schema on (the default), trace tables created on ClickHouse 26.2 or newer get text indices and a different compression and ORDER BY. Upstream benchmarks show about 44% more disk and 24% higher insert latency. Existing tables are unchanged. Check disk capacity before the exporter creates new trace tables. #50878
+      - [receiver/k8s_cluster] The default collection_interval is now 60s (was 10s), so configs that omit it get a sixth of the data points. Set collection_interval: 10s to keep the old rate. #52726
+      - [receiver/aws_s3] Held back in v1.114.1, this change ships in this release: non-streaming decoders now cap a decompressed object at s3downloader::max_unmarshal_size, 256 MiB by default. Raise it to read larger objects; streaming decoders are not limited. #53137
+      - [receiver/azure_monitor] Held back in v1.114.1, this change ships in this release: metric units are converted to UCUM, for example Bytes becomes By. Values are unchanged; check unit-aware dashboards, and Prometheus metric names if unit suffixes are on. #52325
+      - [receiver/prometheus_remote_write] Held back in v1.114.1, this change ships in this release: compression_algorithms now defaults to ["snappy"], framed Snappy streams are rejected with 400, and requests must be HTTP POST with a valid Content-Type. Senders that use another encoding need it listed in compression_algorithms; for framed Snappy, enable x-snappy-framed. #53273
+      - [receiver/prometheus_remote_write] Held back in v1.114.1, this change ships in this release: labels with empty values are dropped instead of becoming empty attributes, and series with an empty label name are refused. Check queries that match on empty attribute values. #52829 #52864
+      - [processor/resource_detection] Held back in v1.114.1, this change ships in this release: the gcp detector emits gcp.cloud_run.job.task_index as an integer instead of a string. Check filters and queries that compare it as a string. #52807
+      - [processor/resource_detection] Held back in v1.114.1, this change ships in this release: the env detector keeps a literal + in OTEL_RESOURCE_ATTRIBUTES values instead of decoding it as a space. Check attribute values that contain +. #53094
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/observIQ/bindplane-otel-collector/releases/tag/v1.115.0
+  ReleaseTime: 2026-12-17T17:04:44.0000000Z
