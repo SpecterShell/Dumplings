@@ -54,7 +54,7 @@ Never execute an unknown installer on the host. Complete the documented VM valid
 
 ## Development
 
-Core and the plugin store are independently versioned submodules. Review their diffs separately from this repository. See [AGENTS.md](AGENTS.md) for contribution constraints.
+Core and the plugin store are independently versioned submodules. Review their diffs separately from this repository. See [AGENTS.md](AGENTS.md) for contribution constraints and [Develop Core and plugins](.agents/skills/develop-dumplings-core-and-plugins/SKILL.md) for framework, plugin, preset, and release workflows.
 
 Run offline plugin regressions without task execution or fixture downloads:
 

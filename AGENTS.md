@@ -12,6 +12,7 @@ Read the matching skill before domain work:
 | Manifest research, authoring, localization, validation, or submission | [Author manifests](.agents/skills/author-winget-manifest/SKILL.md) |
 | Task creation, source discovery, state, Ice, debugging, or dry runs | [Author tasks](.agents/skills/author-dumplings-task/SKILL.md) |
 | Plugin loading and shared networking, file, content, feed, browser, HTML, or YAML APIs | [Use functions](.agents/skills/use-dumplings-functions/SKILL.md) |
+| Core framework (`Core/`), plugins (`Modules/Dumplings.Plugins/`), presets, testing, or releases | [Develop Core and plugins](.agents/skills/develop-dumplings-core-and-plugins/SKILL.md) |
 | WinGet PR errors, installer availability, hash failures, or cleanup PRs | Both installer analysis and manifest authoring |
 
 ## Safety and evidence
