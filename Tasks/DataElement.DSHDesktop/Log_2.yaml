@@ -1,0 +1,67 @@
+StateFormat: 2
+State:
+  Version: 0.16.0
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/dataelement/dsh-desktop/releases/download/v0.16.0/dsh-desktop-windows-x64-setup.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      本版本升级 Harness，并带来原生 PPTX 模式、Windows Office 引擎回退，以及安装更新、工作台和插件市场等方面的改进。
+      新增功能
+      - 演示文稿：新增原生 PPTX 双模式运行时、语言切换和 16 款内置模板，并随应用提供 PPT Master 往返处理脚本。
+      - Office 文档：Windows 上 dsoffice 启动失败时可回退到内置 WASM 引擎；随包压缩 WASM 资源，并在首次回退时校验解压结果。
+      体验优化
+      - 更新体验：确认手动下载后关闭居中的检查更新弹窗，改由右下角卡片显示进度；下载和安装期间隐藏“忽略”操作。
+      - 侧栏与工作台：工作台和会话列表分别滚动，工作区占满可用高度，工作台菜单在侧栏内滚动；调整侧栏入口间距。
+      - 界面细节：优化安全模式与预设管理界面；对齐工作模式输入区的缩略图与正文；让浅色模式悬浮提示适配主题，并修正模型菜单标题背景透字。
+      - 手机配对：端口被占用时自动改用空闲端口，支持多个桌面端同时配对；端口占用提示改为侧栏说明，配对等待层适配主题，同时保留便于扫描的二维码留白。
+      - 插件市场：按市场自身的入口开关决定是否显示设置和侧栏入口；达到推荐版本时隐藏更新按钮，并说明安装的是不低于指定版本的最新版本。
+      问题修复
+      - Windows 覆盖安装：安装器等待本安装目录中的进程退出，超时后只结束归属该目录的进程，并在失败提示中列出占用进程；改进目录改名重试、错误诊断和 Unicode 路径处理，减少短暂占用导致的安装失败。
+      - 更新下载：为目录包补写 electron-updater 所需的更新配置，修复手动更新无法开始下载的问题。
+      - Profile 与插件恢复：修复官方插件被遮蔽、多 Profile 检查与安全模式维修遗漏、插件卸载受 pnpm 虚拟商店检查阻止，以及 Windows 迁移时旧模块投影链接未重建等问题；清理失效 generation 指针并收窄插件恢复范围。
+      - 模型与配置迁移：启动时恢复已保存的外观设置，并将旧 settings.yaml 中的模型列表补入 Desktop Profile；配置按 ID 更新，避免重复项。手机桥和维修自检改用新的模型目录接口，修复模型选择 404。
+      - 工作区与会话：保留含未归档空白草稿的项目文件夹，避免未聊天就切换项目后文件夹从侧栏消失；移除重复的桌面端“标为未读”菜单项，并保留官方菜单入口。
+      - 更新与桌面进程：修复窗口销毁后回环 WebSocket 请求头改写导致主进程崩溃的问题；延长宿主启动等待期限，避免插件导入期间被提前终止。
+      - 输入交互：行内引用按退格时先高亮再删除。
+      其他变更
+      - Harness 与桌面插件：将 Harness 升级至 0.3.0-rc.2 并重放桌面补丁，继续保持官方远程连接关闭、手机桥使用桌面端口，且安全模式不挂载 DeepSeek 会话导入；设置页使用官方模型界面，并将维修和手机配对入口整合到官方侧栏插槽。
+      - 打包与发布：修复 Windows Office 运行时重复打入 app.asar、PPT Master 脚本未正确解包等问题；补建 Windows CUA 原生载荷，并改进 macOS 签名清单对非 Mach-O 签名文件的处理。
+      - 发布与安装工具：调整 Windows 原生构建和安装验证流程，修复安装脚本变量定义顺序问题，并延长安装目录短暂占用时的自动重试。
+      - 依赖与测试：更新 Harness 及相关依赖和补丁基线，完善 Windows 安装、Office 打包、插件市场、Profile 恢复与更新流程的回归覆盖。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      This release upgrades Harness and adds a native PPTX workflow and a Windows Office fallback, alongside improvements to updates, installation, workbenches, and plugin management.
+      Features
+      - Presentations: Add a dual-mode native PPTX runtime, a language toggle, 16 built-in templates, and bundled PPT Master round-trip scripts.
+      - Office documents: Fall back to the bundled WASM engine when dsoffice fails to start on Windows; compress the bundled WASM resources and verify extraction on first use.
+      Improvements
+      - Updates: Close the centered update dialog after confirming a manual download and show progress in the bottom-right card; hide the Ignore action during download and installation.
+      - Sidebar & workbenches: Give workbench and session lists independent scrolling, let the workspace fill the available height, and keep the workbench menu scrolling within the sidebar; refine sidebar entry spacing.
+      - UI details: Improve Safe Mode and preset management; align thumbnails and text in the work-mode input; adapt light-mode tooltips to the theme and fix text showing through the model menu header.
+      - Mobile pairing: Switch to an available port when the configured one is occupied, allowing multiple desktop instances to pair; show port conflicts in the sidebar, adapt the pairing overlay to the theme, and retain a clear QR-code margin for scanning.
+      - Plugin market: Respect the market’s own setting for its settings and sidebar entries, hide the update button when the recommended version is already met, and clarify that installation selects the latest version at or above the stated minimum.
+      Bug Fixes
+      - Windows upgrades: Wait for processes in the installation directory to exit and, if necessary, terminate only processes belonging to that directory. Report remaining processes on failure and improve rename retries, diagnostics, and Unicode path handling to reduce failures caused by temporary file locks.
+      - Update downloads: Write the update configuration required by electron-updater for directory packages, fixing manual downloads that could not start.
+      - Profiles & plugin recovery: Fix official plugin shadowing, restore missing multi-profile checks and Safe Mode repair, address pnpm virtual-store checks blocking plugin removal, and recreate old module projection links during Windows migration. Clean up stale generation pointers and narrow plugin recovery scope.
+      - Models & settings migration: Restore saved appearance on startup and migrate models from legacy settings.yaml into the Desktop Profile; update settings by ID to prevent duplicates. Use the current model catalog endpoint in the mobile bridge and repair checks to fix model-selection 404s.
+      - Workspaces & sessions: Keep project folders containing unarchived blank drafts when switching projects before chatting; remove the duplicate desktop Mark as unread action while retaining the official menu entry.
+      - Updates & desktop processes: Prevent loopback WebSocket header rewriting from crashing the main process after a window is destroyed; extend the host startup deadline so plugin imports are not terminated prematurely.
+      - Input interaction: Highlight inline citations before deleting them with Backspace.
+      Chores
+      - Harness & desktop plugins: Upgrade Harness to 0.3.0-rc.2 and replay desktop patches. Keep official remote connections disabled, retain the desktop-owned mobile bridge port, and exclude DeepSeek session import from Safe Mode. Use the official model settings UI and place repair and mobile-pairing entries in the official sidebar slot.
+      - Packaging & release: Fix duplicate inclusion of the Windows Office runtime in app.asar and ensure PPT Master scripts are unpacked; build the Windows CUA native payload and support non-Mach-O signed files in macOS signing manifests.
+      - Release & installer tooling: Update Windows native build and installer validation flows, fix installer script variable ordering, and extend automatic retries for temporary installation-directory locks.
+      - Dependencies & tests: Update Harness, related dependencies, and patch baselines; expand regression coverage for Windows installation, Office packaging, the plugin market, profile recovery, and updates.
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/dataelement/dsh-desktop/releases/tag/v0.16.0
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/dataelement/dsh-desktop/releases/tag/v0.16.0
+  ReleaseTime: 2026-12-18T15:16:03.0000000Z
