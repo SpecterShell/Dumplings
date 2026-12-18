@@ -1,0 +1,358 @@
+StateFormat: 2
+State:
+  Version: 1.14.0
+  Installer:
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/langflow-ai/langflow/releases/download/v1.14.0/Langflow_1.14.0_x64_en-US.msi
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Component compatibility changes
+      ALTK Agent retirement in langflow
+      Saved component ext:altk:ALTKAgentComponent@official is retired in the target contract. The compatibility identity remains available for inspection, while execution requires manual replacement.
+      Replace the saved ALTK node manually with the Agent component. Reconfigure its model and tools from the retained settings, reconnect its edges, and test the flow. Review the former tool-validation and post-tool reflection requirements before enabling it. The Agent component does not automatically reproduce those ALTK behaviors.
+      Release comparison langflow 1.13.5 to 1.14.0.
+      - Break identity 9892bb6df3c4ef762a3e4a9a96e224d3fefeda2d144a29879aff4153fb70d736
+      - Previous contract 784047b3a3ce9e40583c677f76b0690b38a9db6ec4ad4bf67386d62580254ece
+      - Target contract 7a2cf766b1ddc25ce32c1253fe0b4c5443e53eedd226d9cdd8b292ece9d414d5
+      Chroma Vector Store retirement in langflow
+      Saved component ext:chroma:ChromaVectorStoreComponent@official is retired in the target contract. The compatibility identity remains available for inspection, while execution requires manual replacement.
+      Replace this saved node manually with a supported Knowledge Base or remote vector store, migrate its data as needed, reconnect its edges, and test the flow. Keep the original flow and source data until validation succeeds.
+      Supported local Knowledge Base and Memory Base storage upgrades are separate from replacing standalone Chroma nodes. Chroma Cloud requires administrator-led data migration. Neither path automatically replaces this node. Installing the Chroma SDK does not re-enable the retired integration.
+      Release comparison langflow 1.13.5 to 1.14.0.
+      - Break identity 8579fefbbf758ed944afdb98f22947ce966725e2e853993fff6790975c1bea74
+      - Previous contract 71d4f962ecb49bd505c192cded435c737169a21692da37d8301acf9af3a333b7
+      - Target contract 70bb4f4a726b4527d9ffa9b176cacf81d557f9f6412c49b594bc9cad3e911fb1
+      Local DB retirement in langflow
+      Saved component ext:chroma:LocalDBComponent@official is retired in the target contract. The compatibility identity remains available for inspection, while execution requires manual replacement.
+      Replace this saved node manually with a supported Knowledge Base or remote vector store, migrate its data as needed, reconnect its edges, and test the flow. Keep the original flow and source data until validation succeeds.
+      Supported local Knowledge Base and Memory Base storage upgrades are separate from replacing standalone Chroma nodes. Chroma Cloud requires administrator-led data migration. Neither path automatically replaces this node. Installing the Chroma SDK does not re-enable the retired integration.
+      Release comparison langflow 1.13.5 to 1.14.0.
+      - Break identity 0580e2ab8062f159f6f31c0a5fded5181f1c08a92bf16c214b70daf79f9b1310
+      - Previous contract 02f2cf302bcd204b65e3e2aaac44c8f5d7c6dd63c7e800411f69cb3cf0e9ab55
+      - Target contract c5dec403563d038a2118640a7dc1c61ef9eda86e8a4cee8fe101bb4903fc0406
+      What's Changed
+      ✨ New Features
+      - feat(triggers): add the settings-page API for TRG-7 (list, operator bulk, server-driven actions) by @erichare in https://github.com/langflow-ai/langflow/pull/15786
+      - feat(triggers): TRG-7 frontend (node badge, settings page, events drawer) by @keval718 in https://github.com/langflow-ai/langflow/pull/15940
+      - feat(triggers): support provider-owned connection and source runtimes by @erichare in https://github.com/langflow-ai/langflow/pull/15947
+      - feat(deployments): package a project flow from a saved flow version by @jordanrfrazier in https://github.com/langflow-ai/langflow/pull/15854
+      - feat: add GitHub App integrations and event triggers by @erichare in https://github.com/langflow-ai/langflow/pull/15957
+      - feat: add decision models with Smart Router decision mode and standalone evaluators by @jordanrfrazier in https://github.com/langflow-ai/langflow/pull/15861
+      - feat: support generic SCIM directory administration in CLI by @erichare in https://github.com/langflow-ai/langflow/pull/16025
+      - feat: report edition as productPlanName in telemetry by @tarciorodrigues in https://github.com/langflow-ai/langflow/pull/16029
+      - feat: add audited offline encryption key rotation by @erichare in https://github.com/langflow-ai/langflow/pull/15891
+      - feat: declare deployment variables and activate approved values atomically by @erichare in https://github.com/langflow-ai/langflow/pull/15892
+      - feat(jira): add Cloud issue actions and polling triggers by @erichare in https://github.com/langflow-ai/langflow/pull/15952
+      - feat(bundles): add Keenable web search and fetch bundle by @ilya-bogin-keenable in https://github.com/langflow-ai/langflow/pull/15992
+      - feat(batch-run): add rate-limit aware batching by @Aaravkhanal in https://github.com/langflow-ai/langflow/pull/16024
+      - feat(deploy): copy a project's documents to where it is deployed by @Jkavia in https://github.com/langflow-ai/langflow/pull/16051
+      - feat(decision-models): inspect decision evidence in results and traces (LE-3129) by @keval718 in https://github.com/langflow-ai/langflow/pull/16122
+      - feat: add scoped API keys and permission settings by @erichare in https://github.com/langflow-ai/langflow/pull/16000
+      - feat(connections): manage OAuth providers from Settings by @erichare in https://github.com/langflow-ai/langflow/pull/16251
+      - feat(servicenow): add ticket actions and observed change triggers by @erichare in https://github.com/langflow-ai/langflow/pull/15951
+      - feat(confluence): add Cloud page actions and polling triggers by @erichare in https://github.com/langflow-ai/langflow/pull/15953
+      - feat(gitlab): add project actions and signed triggers by @erichare in https://github.com/langflow-ai/langflow/pull/15954
+      - feat(api): DB-backed scaled background execution backend + langflow worker by @ogabrielluiz in https://github.com/langflow-ai/langflow/pull/13508
+      - feat: add Telegram bot triggers and messaging actions by @erichare in https://github.com/langflow-ai/langflow/pull/15949
+      - feat: add WhatsApp Business messaging and triggers by @erichare in https://github.com/langflow-ai/langflow/pull/15955
+      - feat(metrics): report the background worker fleet by @ogabrielluiz in https://github.com/langflow-ai/langflow/pull/15790
+      - feat(frontend): let a deployment block the new-project and Deploy buttons with a reason by @viktoravelino in https://github.com/langflow-ai/langflow/pull/16328
+      - feat: create connections inline and inspect trigger payload fields by @erichare in https://github.com/langflow-ai/langflow/pull/16332
+      - feat: enable tool mode for dedicated integration actions by @erichare in https://github.com/langflow-ai/langflow/pull/16315
+      - feat(triggers): enforce governance and report delivery health by @erichare in https://github.com/langflow-ai/langflow/pull/16333
+      - feat: add bounded Salesforce record integrations by @erichare in https://github.com/langflow-ai/langflow/pull/15948
+      - feat(discord): add bot actions and Gateway message triggers by @erichare in https://github.com/langflow-ai/langflow/pull/15958
+      - feat: add database maintenance mode by @erichare in https://github.com/langflow-ai/langflow/pull/16181
+      - feat(decisions): discover OpenRouter and TypeSafe decision models by @keval718 in https://github.com/langflow-ai/langflow/pull/16330
+      - feat: integrate administrator upgrade reports and repairs by @erichare in https://github.com/langflow-ai/langflow/pull/16255
+      - feat(evals): add datasets and flow evaluations by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/15999
+      - feat(bundles): add Olostep web search, scrape, answer, map and crawl bundle by @Olostep-devs in https://github.com/langflow-ai/langflow/pull/16279
+      - feat(bundles): add PopNow bundle component by @kyuminjo in https://github.com/langflow-ai/langflow/pull/16217
+      - feat(workflows): GA the v2 Workflow API (LE-3189) by @Jkavia in https://github.com/langflow-ai/langflow/pull/16350
+      - feat: record trusted represented audit identity by @HzaRashid in https://github.com/langflow-ai/langflow/pull/15755
+      - feat(authz): let an authorization plugin see share writes and new knowledge bases and variables by @dkaushik94 in https://github.com/langflow-ai/langflow/pull/16370
+      - feat(bundles): add SocialScrape bundle with transcript, profile and posts components by @chandlercasey13 in https://github.com/langflow-ai/langflow/pull/16421
+      - feat(triggers): pick a schedule without writing cron by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16322
+      - feat(knowledge-bases): count and read chunks per ingestion job by @Jkavia in https://github.com/langflow-ai/langflow/pull/16352
+      - feat: prepare resources during typed project activation by @erichare in https://github.com/langflow-ai/langflow/pull/16457
+      - feat: add opt-in scheduler snapshot history retention by @anishgurjar in https://github.com/langflow-ai/langflow/pull/16433
+      - feat(lfx): add opt-in dependency-ready DAG scheduling by @anishgurjar in https://github.com/langflow-ai/langflow/pull/16432
+      - feat(triggers): let hosts select the account for triggered runs by @erichare in https://github.com/langflow-ai/langflow/pull/16474
+      - feat(authz): let a plugin join a project replacement and let a flow run use a shared knowledge base by @dkaushik94 in https://github.com/langflow-ai/langflow/pull/16461
+      - feat(frontend): let a build replace the whole canvas Deploy button by @viktoravelino in https://github.com/langflow-ai/langflow/pull/16488
+      - feat(knowledge-bases): stage a deploy's chunks until it commits by @Jkavia in https://github.com/langflow-ai/langflow/pull/16454
+      - feat(authz): let a plugin widen what a flow run may use (files, memory bases, env import, triggers, child flows) and record who resumed it by @dkaushik94 in https://github.com/langflow-ai/langflow/pull/16482
+      - feat(evals): enable evals by default by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16591
+      - feat: manage maintenance from upgrade reports by @erichare in https://github.com/langflow-ai/langflow/pull/16583
+      - feat: run upgrade checks from Settings by @erichare in https://github.com/langflow-ai/langflow/pull/16584
+      - feat(authz): deletion hooks so a plugin can refuse a delete and clean up after it (S7) by @dkaushik94 in https://github.com/langflow-ai/langflow/pull/16523
+      - feat(frontend): mark protected flow versions instead of failing their delete by @viktoravelino in https://github.com/langflow-ai/langflow/pull/16578
+      - feat: show database maintenance at the top of upgrade reports by @ogabrielluiz in https://github.com/langflow-ai/langflow/pull/16634
+      - feat(upgrade-reports): match the upgrade compatibility page to the design review by @ogabrielluiz in https://github.com/langflow-ai/langflow/pull/16636
+      - feat(i18n): add Turkish frontend locale by @olayinkaadelakun in https://github.com/langflow-ai/langflow/pull/16595
+      - feat(deployments): deploy a project's own MCP servers like external ones by @Jkavia in https://github.com/langflow-ai/langflow/pull/16613
+      - feat(authz): owner-equivalence seam for webhook and memory-base capture; agentic variable and KB-name fixes by @dkaushik94 in https://github.com/langflow-ai/langflow/pull/16733
+      - feat(mcp): let coding agents put flows in a project by @ogabrielluiz in https://github.com/langflow-ai/langflow/pull/16722
+      🐛 Bug Fixes
+      - fix(deps): allow patched filelock 4 releases by @erichare in https://github.com/langflow-ai/langflow/pull/15965
+      - fix(initial-setup): apply falsy field edits when syncing flows from disk by @Lesereingrape in https://github.com/langflow-ai/langflow/pull/15227
+      - fix: treat Table contains filters as literal substrings by @LimbC-C in https://github.com/langflow-ai/langflow/pull/15570
+      - fix(frontend): keep file picker selections in Firefox by @tarciorodrigues in https://github.com/langflow-ai/langflow/pull/15993
+      - fix(triggers): address TRG-7 QA findings (LE-2485) by @keval718 in https://github.com/langflow-ai/langflow/pull/16064
+      - fix(triggers): address TRG-7 QA findings 7-9 (LE-2485) by @keval718 in https://github.com/langflow-ai/langflow/pull/16132
+      - fix: preserve completed-run events and timestamps by @Adam-Aghili in https://github.com/langflow-ai/langflow/pull/16059
+      - fix: enforce trigger canvas limits and preserve import errors by @erichare in https://github.com/langflow-ai/langflow/pull/16120
+      - fix(ci): repair IBM native and cold upload checks by @erichare in https://github.com/langflow-ai/langflow/pull/16157
+      - fix(api): show the owner versions others wrote by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16177
+      - fix(api): resolve others' versions by id too by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16182
+      - fix(api): open flow history to people it is shared with by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16184
+      - fix: allow pasted Slack tokens when reconnecting by @erichare in https://github.com/langflow-ai/langflow/pull/16172
+      - fix: refuse unsupported database revisions before startup by @erichare in https://github.com/langflow-ai/langflow/pull/16163
+      - fix: avoid MissingGreenlet when logging MCP startup failures by @vjgit96 in https://github.com/langflow-ai/langflow/pull/16185
+      - fix: harden release 1.14.0 image dependencies by @erichare in https://github.com/langflow-ai/langflow/pull/16197
+      - fix(processing): match text inputs against boolean table values by @MindOfqc in https://github.com/langflow-ai/langflow/pull/15996
+      - fix(frontend): keep tool selection on row click by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16190
+      - fix(playground): keep the reply in a new shared chat by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16191
+      - fix(integrations): support independent provider access by @deon-sanchez in https://github.com/langflow-ai/langflow/pull/16227
+      - fix(i18n): restore markdown in translated template notes by @pjw81226 in https://github.com/langflow-ai/langflow/pull/15721
+      - fix: replace connection and trigger tabs with filters by @erichare in https://github.com/langflow-ai/langflow/pull/16254
+      - fix: address scoped API key QA findings by @erichare in https://github.com/langflow-ai/langflow/pull/16269
+      - fix(frontend): explain play on an untaken branch by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16194
+      - fix(telemetry): use property names the IBM tracking plan accepts by @tarciorodrigues in https://github.com/langflow-ai/langflow/pull/16237
+      - fix(storage): stream uploads and survive S3 network errors by @Jkavia in https://github.com/langflow-ai/langflow/pull/16228
+      - fix(triggers): audit owner actions and subscription creation by @erichare in https://github.com/langflow-ai/langflow/pull/16271
+      - fix(settings): allow custom General sections and profile controls by @erichare in https://github.com/langflow-ai/langflow/pull/16324
+      - fix: enforce deployment variable readiness at runtime by @erichare in https://github.com/langflow-ai/langflow/pull/16334
+      - fix(frontend): mark sidebar triggers and drop the grip icon by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16278
+      - fix(api): apply run tweaks after resuming a paused run by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16296
+      - fix(frontend): name playground chat attachments by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16277
+      - fix(variables): let a new provider key replace one that no longer decrypts by @keval718 in https://github.com/langflow-ai/langflow/pull/16280
+      - fix(decisions): address LE-3117 decision model QA findings F1–F5 by @keval718 in https://github.com/langflow-ai/langflow/pull/16272
+      - fix(ci): reject multiple Alembic migration heads by @erichare in https://github.com/langflow-ai/langflow/pull/16337
+      - fix(api-modal): keep the v2 stream snippet visible and copyable by @keval718 in https://github.com/langflow-ai/langflow/pull/16325
+      - fix(ci): preserve grouped upgrades and published baseline checks by @erichare in https://github.com/langflow-ai/langflow/pull/16256
+      - fix(test): unmount generated editors before resource cleanup by @erichare in https://github.com/langflow-ai/langflow/pull/16342
+      - fix(test): wait for queued knowledge base rollback by @erichare in https://github.com/langflow-ai/langflow/pull/16349
+      - fix: guide admin upgrades through maintenance and recovery by @erichare in https://github.com/langflow-ai/langflow/pull/16356
+      - fix(ci): scope component break acknowledgments to release comparisons by @HzaRashid in https://github.com/langflow-ai/langflow/pull/16353
+      - fix: emit backend and MCP process lifecycle telemetry by @erichare in https://github.com/langflow-ai/langflow/pull/16358
+      - fix: record wrapped API run failures in telemetry by @erichare in https://github.com/langflow-ai/langflow/pull/16357
+      - fix: reject missing MCP variables before connecting by @erichare in https://github.com/langflow-ai/langflow/pull/16366
+      - fix: keep decision models disabled by default by @erichare in https://github.com/langflow-ai/langflow/pull/16371
+      - fix: preserve Salesforce trigger baselines by @erichare in https://github.com/langflow-ai/langflow/pull/16372
+      - fix: clarify migration setup and credential recovery by @erichare in https://github.com/langflow-ai/langflow/pull/16373
+      - fix: preserve canvas when creating connections by @erichare in https://github.com/langflow-ai/langflow/pull/16375
+      - fix(triggers): restore dispatch metrics and provider audit events by @erichare in https://github.com/langflow-ai/langflow/pull/16374
+      - fix: reject 0-byte uploads with one shared 400 message and show it in chat by @olayinkaadelakun in https://github.com/langflow-ai/langflow/pull/15788
+      - fix(triggers): correct audit failures and provider ingress by @erichare in https://github.com/langflow-ai/langflow/pull/16384
+      - fix: audit project replacement operations by @HzaRashid in https://github.com/langflow-ai/langflow/pull/15754
+      - fix(jobs): create the v1 run job row IN_PROGRESS so scaled workers can't claim it (LE-3302) by @Jkavia in https://github.com/langflow-ai/langflow/pull/16367
+      - fix(jobs): stamp the finish time on every cancel path by @ogabrielluiz in https://github.com/langflow-ai/langflow/pull/15433
+      - fix(datastax): make Cassandra Graph search work and run MMR traversal correctly by @olayinkaadelakun in https://github.com/langflow-ai/langflow/pull/16210
+      - fix(api): reject invalid run request fields by @erichare in https://github.com/langflow-ai/langflow/pull/16394
+      - fix(observability): isolate lfx serve request contexts by @erichare in https://github.com/langflow-ai/langflow/pull/16397
+      - fix: preserve username uniqueness after retirement rollback by @erichare in https://github.com/langflow-ai/langflow/pull/16413
+      - fix: assign startup imports to an active superuser by @erichare in https://github.com/langflow-ai/langflow/pull/16414
+      - fix: recover retired default superusers at startup by @erichare in https://github.com/langflow-ai/langflow/pull/16418
+      - fix: record finish time for canceled knowledge-base ingestion by @erichare in https://github.com/langflow-ai/langflow/pull/16393
+      - fix: isolate routing tests and restore ToolGuard on Python 3.15 by @HzaRashid in https://github.com/langflow-ai/langflow/pull/16400
+      - fix(lfx): run import-only try/except guards when building custom component scope by @ankit201 in https://github.com/langflow-ai/langflow/pull/16423
+      - fix(playground): send attachments from the shareable playground by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16327
+      - fix(frontend): reset flow list page when switching projects by @keval718 in https://github.com/langflow-ai/langflow/pull/16445
+      - fix(frontend): allow consecutive variable-list refetches by @jayfeng7 in https://github.com/langflow-ai/langflow/pull/16104
+      - fix(sdk): handle paginated flow list responses by @anishgurjar in https://github.com/langflow-ai/langflow/pull/16452
+      - fix(tests): stabilize public attachment collection across workers by @anishgurjar in https://github.com/langflow-ai/langflow/pull/16455
+      - fix: address upgrade workflow QA findings by @erichare in https://github.com/langflow-ai/langflow/pull/16458
+      - fix(workflow): preserve AG-UI background message replay by @erichare in https://github.com/langflow-ai/langflow/pull/16469
+      - fix(lfx): preserve datetime instants in Data JSON text by @anishgurjar in https://github.com/langflow-ai/langflow/pull/16465
+      - fix(workflow): handle fast AG-UI background streams and replay tool results by @erichare in https://github.com/langflow-ai/langflow/pull/16472
+      - fix(ci): repair shared checks on release 1.14 by @erichare in https://github.com/langflow-ai/langflow/pull/16479
+      - fix(worker): load the component registry before claiming jobs by @erichare in https://github.com/langflow-ai/langflow/pull/16481
+      - fix(upgrade): allow safe type changes for empty inputs by @erichare in https://github.com/langflow-ai/langflow/pull/16490
+      - fix(telemetry): send exception class and context under Common Schema names by @tarciorodrigues in https://github.com/langflow-ai/langflow/pull/16487
+      - fix(kb): keep knowledge-base operations working after a database failover by @vjgit96 in https://github.com/langflow-ai/langflow/pull/16484
+      - fix(playground): refuse custom components clearly in shared flows by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16467
+      - fix(models): detect tool calling on models that bind tools as kwargs by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16398
+      - fix(playground): keep emoji whole while typing by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16388
+      - fix(playground): keep the chat input above mobile system bars by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16391
+      - fix: enforce user admission hooks before identity writes by @Adam-Aghili in https://github.com/langflow-ai/langflow/pull/16471
+      - fix(lfx): align appended CSV rows with the file header by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16389
+      - fix(triggers): refuse grouping a trigger node by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16451
+      - fix(agentic): ship the Assistant's Keyword Search as a built-in component by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16401
+      - fix(processing): quote literal keys in JSON path selection by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16390
+      - fix(api): end AG-UI streams at RUN_ERROR by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16492
+      - fix(api): stop v2 workflow runs at Human Input by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16466
+      - fix(ci): stop false Biome failures for release-branch PRs in the merge queue by @viktoravelino in https://github.com/langflow-ai/langflow/pull/16489
+      - fix(frontend): keep the result of a quick second build on screen by @viktoravelino in https://github.com/langflow-ai/langflow/pull/16499
+      - fix(mcp): backport session-scoped tool caches to 1.14 by @erichare in https://github.com/langflow-ai/langflow/pull/16511
+      - fix: improve admin upgrade reports and repair diagnostics by @erichare in https://github.com/langflow-ai/langflow/pull/16510
+      - fix(sdk): read text from V1 add_message events by @erichare in https://github.com/langflow-ai/langflow/pull/16553
+      - fix: reject unresolved deployment variable bindings by @erichare in https://github.com/langflow-ai/langflow/pull/16561
+      - fix(deps): raise Python security floors for 1.14.0 by @Adam-Aghili in https://github.com/langflow-ai/langflow/pull/16568
+      - fix(worker): give a langflow worker the plane's service overrides and its worker lifespan by @dkaushik94 in https://github.com/langflow-ai/langflow/pull/16582
+      - fix: address upgrade check QA findings by @erichare in https://github.com/langflow-ai/langflow/pull/16602
+      - fix(auth): count API key usage atomically under concurrent requests by @erichare in https://github.com/langflow-ai/langflow/pull/16608
+      - fix(build): run side effects queued by detached /build jobs by @erichare in https://github.com/langflow-ai/langflow/pull/16609
+      - fix(datastax): release the retired Dotenv component on 1.14 by @erichare in https://github.com/langflow-ai/langflow/pull/16611
+      - fix(mcp): clean up Composer temp logs on cancel or failed start by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16509
+      - fix(deps): align LiteLLM with patched security line by @Adam-Aghili in https://github.com/langflow-ai/langflow/pull/16631
+      - fix: address upgrade report and editor QA findings by @erichare in https://github.com/langflow-ai/langflow/pull/16658
+      - fix: address upgrade editor and concurrent login regressions by @erichare in https://github.com/langflow-ai/langflow/pull/16668
+      - fix: explain failed runs in the shared playground by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16635
+      - fix(graph): start nested loop iterations at the inner loop by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16660
+      - fix(tracing): preserve spans for repeated component builds by @erichare in https://github.com/langflow-ai/langflow/pull/16692
+      - fix(skills): run ibm-a11y scanner commands as written by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16701
+      - fix(evals): keep live runs alive through loop stalls by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16664
+      - fix(variables): stop duplicating agentic placeholders on boot by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16599
+      - fix(database): drop the flow description index by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16598
+      - fix(database): keep per-flow history on startup cleanup by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16605
+      - fix(tracing): migrate Langfuse integration to v4 by @Adam-Aghili in https://github.com/langflow-ai/langflow/pull/16542
+      - fix(mcp): hide denied tools, accept a shared caller's own key, unblock the sidebar MCP node by @Jkavia in https://github.com/langflow-ai/langflow/pull/16679
+      - fix(deploy): carry or refuse every credential packaging would drop by @Jkavia in https://github.com/langflow-ai/langflow/pull/16706
+      - fix(upgrade-reports): keep pager focus across history pages and raise Needs repair contrast by @ogabrielluiz in https://github.com/langflow-ai/langflow/pull/16703
+      - fix(database): index variable lookups by owner and name by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16700
+      - fix(api): give a delegated caller a typed model policy denial by @Jkavia in https://github.com/langflow-ai/langflow/pull/16686
+      - fix(lfx): recover orphaned durable serve jobs by @erichare in https://github.com/langflow-ai/langflow/pull/16714
+      - fix(agents): read approval state only to resume by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16712
+      - fix(security): mask credential-carrying inputs in component traces by @ogabrielluiz in https://github.com/langflow-ai/langflow/pull/16016
+      - fix(deps): carry SoupSieve security updates into 1.14.0 by @Adam-Aghili in https://github.com/langflow-ai/langflow/pull/16705
+      - fix(frontend): keep the upgrade report pager focusable at the ends of the history by @ogabrielluiz in https://github.com/langflow-ai/langflow/pull/16719
+      - fix(security): mask credential headers in component traces by @ogabrielluiz in https://github.com/langflow-ai/langflow/pull/16017
+      - fix(security): only run flows with a Webhook component on the webhook route by @ogabrielluiz in https://github.com/langflow-ai/langflow/pull/16013
+      - fix(security): validate the merged MCP server config on PATCH by @ogabrielluiz in https://github.com/langflow-ai/langflow/pull/16019
+      - fix(frontend): show validation messages from the conflict dialog and every failed drop by @ogabrielluiz in https://github.com/langflow-ai/langflow/pull/16020
+      - fix(security): validate MCP server configs stored by flow saves by @ogabrielluiz in https://github.com/langflow-ai/langflow/pull/16021
+      - fix(deps): upgrade packaging and virtualenv for 1.14.0 by @Adam-Aghili in https://github.com/langflow-ai/langflow/pull/16543
+      - fix(packaging): cap Langflow stable support below Python 3.15 by @erichare in https://github.com/langflow-ai/langflow/pull/16726
+      - fix(pinecone): ingest documents when the query is blank by @Twiink in https://github.com/langflow-ai/langflow/pull/16737
+      - fix(pinecone): map Euclidean and Dot Product distance strategies by @Twiink in https://github.com/langflow-ai/langflow/pull/16738
+      - fix(lfx): extract text from Batch Run model responses by @erichare in https://github.com/langflow-ai/langflow/pull/16754
+      - fix(deps): constrain cryptography to 50.0.2 or newer by @erichare in https://github.com/langflow-ai/langflow/pull/16757
+      - fix(ci): tag nightlies with main's workflow files by @ogabrielluiz in https://github.com/langflow-ai/langflow/pull/16750
+      - fix(workflow-api): stable created_timestamp on status polls + docs for resume/errors/breaking changes by @Jkavia in https://github.com/langflow-ai/langflow/pull/16755
+      - fix: handle cycles in component error causes by @erichare in https://github.com/langflow-ai/langflow/pull/16759
+      - fix(lfx): restrict Parser templates to top-level fields by @erichare in https://github.com/langflow-ai/langflow/pull/16762
+      - fix(pinecone): filter unsupported metadata during ingest by @erichare in https://github.com/langflow-ai/langflow/pull/16758
+      - fix(frontend): redact literal credentials from conflict drafts by @erichare in https://github.com/langflow-ai/langflow/pull/16767
+      - fix(deps): upgrade Axios and Gunicorn security floors by @Adam-Aghili in https://github.com/langflow-ai/langflow/pull/16766
+      - fix: avoid materializing trace IDs during flow deletion by @deosiree in https://github.com/langflow-ai/langflow/pull/16440
+      - fix(deps): refresh the LFX production UBI image by @Adam-Aghili in https://github.com/langflow-ai/langflow/pull/16764
+      - fix(ci): restore release PR validation under Actions policy by @Adam-Aghili in https://github.com/langflow-ai/langflow/pull/16771
+      - fix(frontend): preserve saved keys when restoring conflict drafts by @erichare in https://github.com/langflow-ai/langflow/pull/16798
+      - fix(frontend): redact literal API keys from flow exports by @erichare in https://github.com/langflow-ai/langflow/pull/16797
+      - fix(mcp): scope variable resolution to managed servers by @erichare in https://github.com/langflow-ai/langflow/pull/16800
+      - fix(deploy): keep a model's api_key_param so a stock Language Model deploys by @Jkavia in https://github.com/langflow-ai/langflow/pull/16805
+      - fix(lfx): explain how to fix nested fields in Parser templates by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16795
+      - fix(triggers): say when a Once schedule's time has passed by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16794
+      - fix(frontend): remove the Decision Models subtitle by @erichare in https://github.com/langflow-ai/langflow/pull/16816
+      - fix(workflow-api): report component exceptions as run failures by @erichare in https://github.com/langflow-ai/langflow/pull/16820
+      - fix(lfx): preserve Smart Router connections when updating 1.13 flows by @erichare in https://github.com/langflow-ai/langflow/pull/16817
+      - fix(tracing): preserve Langfuse Agent spans and record stops by @erichare in https://github.com/langflow-ai/langflow/pull/16821
+      - fix(variables): raise a 404 ApiException when a Kubernetes secret key is missing by @ogabrielluiz in https://github.com/langflow-ai/langflow/pull/16745
+      - fix(auth): declare external_token on BaseAuthService.get_current_user_from_access_token by @ogabrielluiz in https://github.com/langflow-ai/langflow/pull/16747
+      - fix(workflow-api): UTC offset on SQLite timestamps, top-level 404 on backend-only by @Jkavia in https://github.com/langflow-ai/langflow/pull/16819
+      - fix: show integration error messages as text in the build error toast by @erichare in https://github.com/langflow-ai/langflow/pull/16866
+      - fix(connections): save Slack providers under the user or bot profile by @erichare in https://github.com/langflow-ai/langflow/pull/16867
+      - fix(whatsapp): return 409 when enabling a trigger without server settings by @erichare in https://github.com/langflow-ai/langflow/pull/16859
+      - fix(whatsapp): ask to reconnect when Meta rejects the token by @erichare in https://github.com/langflow-ai/langflow/pull/16862
+      - fix(connections): keep the verified account for pasted Slack tokens by @erichare in https://github.com/langflow-ai/langflow/pull/16865
+      - fix(lfx): restrict component templates to top-level fields by @erichare in https://github.com/langflow-ai/langflow/pull/16871
+      - fix(mcp): apply mcp_server_enabled to versioned MCP server transports by @erichare in https://github.com/langflow-ai/langflow/pull/16872
+      - fix(auth): return auto-login tokens only as cookies by @erichare in https://github.com/langflow-ai/langflow/pull/16870
+      - fix(connections): prefill the scopes a provider registration requires by @erichare in https://github.com/langflow-ai/langflow/pull/16868
+      - fix(triggers): say when an active trigger has no listener to feed it by @erichare in https://github.com/langflow-ai/langflow/pull/16861
+      - fix(triggers): refuse to arm a source on a connection with no stored credential by @erichare in https://github.com/langflow-ai/langflow/pull/16860
+      - fix(deployments): keep snapshot references to variables the execution account holds by @erichare in https://github.com/langflow-ai/langflow/pull/16885
+      - fix(workflow-api): show component errors again by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16823
+      - fix(triggers): let admins bulk pause schedule and webhook triggers by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16796
+      - fix(mcp): report the error reason from validate_flow and run_flow by @ogabrielluiz in https://github.com/langflow-ai/langflow/pull/16723
+      - fix(deps): require SQLAlchemy 2.0.59 for the aiosqlite cancellation fix by @ogabrielluiz in https://github.com/langflow-ai/langflow/pull/16882
+      - fix(lfx): return plain values from Message to Data by @erichare in https://github.com/langflow-ai/langflow/pull/16895
+      - fix(audit): stage locked project authorization decisions by @HzaRashid in https://github.com/langflow-ai/langflow/pull/16822
+      - fix(playground): let visitors attach files in the shareable playground by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16854
+      - fix(mcp): resolve approved variables for a deployed flow's server config by @erichare in https://github.com/langflow-ai/langflow/pull/16896
+      - fix(flows): report the winner's version token to a refused save by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16856
+      - fix(graph): refuse cycles that no Loop or If-Else controls by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16883
+      - fix(mcp): withhold deployment variables from an MCP server set by a tweak by @Jkavia in https://github.com/langflow-ai/langflow/pull/16894
+      - fix(deps): update release-1.14.0 frontend dependencies by @Adam-Aghili in https://github.com/langflow-ai/langflow/pull/16818
+      - fix(plivo): stop reading server credentials into component defaults by @erichare in https://github.com/langflow-ai/langflow/pull/16899
+      - fix(kb): check the folder allow-list before touching the filesystem by @erichare in https://github.com/langflow-ai/langflow/pull/16901
+      - fix(auth): make RSA key loading survive key rotation and read-only mounts by @ogabrielluiz in https://github.com/langflow-ai/langflow/pull/16824
+      📝 Documentation Updates
+      - docs(decisions): document decision models and add Message Classifier starter by @keval718 in https://github.com/langflow-ai/langflow/pull/16199
+      - docs: update Arize agent evaluation resource URL by @arizedatngo in https://github.com/langflow-ai/langflow/pull/16257
+      - docs: flag docs changes and snapshot model files at release by @mendonk in https://github.com/langflow-ai/langflow/pull/16057
+      - docs: jira and git integrations by @mendonk in https://github.com/langflow-ai/langflow/pull/16380
+      - docs: document LANGFLOW_WORKFLOW_EXECUTION_TIMEOUT by @TINGyu123644 in https://github.com/langflow-ai/langflow/pull/15450
+      - docs: fix stale package and path references in AGENTS.md by @viktoravelino in https://github.com/langflow-ai/langflow/pull/16447
+      - docs: evaluations feature by @mendonk in https://github.com/langflow-ai/langflow/pull/16494
+      - docs(lfx): document --check-dependencies and --human-input in lfx run by @jrlprost in https://github.com/langflow-ai/langflow/pull/16362
+      - docs: python 3.10 EOL by @mendonk in https://github.com/langflow-ai/langflow/pull/16061
+      - docs: v2 workflows API changes by @mendonk in https://github.com/langflow-ai/langflow/pull/16518
+      - docs: decision models by @mendonk in https://github.com/langflow-ai/langflow/pull/16594
+      - docs: upgrade-check and LFX scheduler by @mendonk in https://github.com/langflow-ai/langflow/pull/16571
+      - docs: bump version to 1.14 by @mendonk in https://github.com/langflow-ai/langflow/pull/16903
+      - docs: clarify Python support for Langflow 1.14 by @erichare in https://github.com/langflow-ai/langflow/pull/16908
+      🛠 Maintenance Tasks
+      - chore: add Python 3.15 preview support by @erichare in https://github.com/langflow-ai/langflow/pull/15723
+      - ci: drop Python 3.10 and improve 3.15 preview support by @erichare in https://github.com/langflow-ai/langflow/pull/16023
+      - refactor: make the default background path a first-class backend by @ogabrielluiz in https://github.com/langflow-ai/langflow/pull/15018
+      - perf: avoid unused flow loading on project pages by @anishgurjar in https://github.com/langflow-ai/langflow/pull/16434
+      - perf: index per-flow transaction timelines by @anishgurjar in https://github.com/langflow-ai/langflow/pull/16444
+      - perf(lfx): reuse validated component classes across flow builds by @ankit201 in https://github.com/langflow-ai/langflow/pull/16441
+      - perf: skip graph JSON for flow header listings by @anishgurjar in https://github.com/langflow-ai/langflow/pull/16442
+      - perf(frontend): cut Jest CI time about 8x with istanbul coverage by @viktoravelino in https://github.com/langflow-ai/langflow/pull/16491
+      - perf(ci): halve Playwright test time with a prebuilt frontend by @viktoravelino in https://github.com/langflow-ai/langflow/pull/16495
+      - chore: adopt ty as the Python type checker with a diagnostics baseline by @ogabrielluiz in https://github.com/langflow-ai/langflow/pull/16744
+      - chore(lfx): remove CustomBadRequestError, which could not be constructed by @ogabrielluiz in https://github.com/langflow-ai/langflow/pull/16746
+      - perf(lfx): call the agent's token callback on the event loop by @HzaRashid in https://github.com/langflow-ai/langflow/pull/15484
+      - perf(maintenance): reuse shared flag reads for up to three seconds by @HzaRashid in https://github.com/langflow-ai/langflow/pull/16864
+      ✅ Tests
+      - test: keep the lfx message tests out of the real Langflow cache folder by @ogabrielluiz in https://github.com/langflow-ai/langflow/pull/16001
+      - test: align dependency checks with supported Python versions by @erichare in https://github.com/langflow-ai/langflow/pull/16156
+      - test(gitlab): align policy refusal assertion with API response by @erichare in https://github.com/langflow-ai/langflow/pull/16300
+      - test: cover mixed outer and nested group compatibility by @erichare in https://github.com/langflow-ai/langflow/pull/16354
+      - test: reduce API fixture setup and log CI resources by @erichare in https://github.com/langflow-ai/langflow/pull/16377
+      - test(jobs): cover retention after cancellation by @erichare in https://github.com/langflow-ai/langflow/pull/16396
+      - test: fix snapshot deployment telemetry fixtures by @erichare in https://github.com/langflow-ai/langflow/pull/16395
+      - test: let the Playwright stack run on alternate ports by @viktoravelino in https://github.com/langflow-ai/langflow/pull/16448
+      - test(triggers): wait for each Slack socket to record its app by @erichare in https://github.com/langflow-ai/langflow/pull/16480
+      - test(triggers): remove timing races from three flaky tests by @viktoravelino in https://github.com/langflow-ai/langflow/pull/16475
+      - test(tracing): cover loop traces in build stream and nested loops by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16606
+      - test: keep the MCP route ceiling tests off the shared maintenance flag by @ogabrielluiz in https://github.com/langflow-ai/langflow/pull/16732
+      Others
+      - LE-3143: Add project home customization seam by @deon-sanchez in https://github.com/langflow-ai/langflow/pull/15881
+      - fix(api): accept a new session_id on the advanced run endpoint by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16295
+      - ci: stop pinning lfx to the langflow version in the migration test by @erichare in https://github.com/langflow-ai/langflow/pull/16340
+      - ci: fetch source release tags before LFX tests by @erichare in https://github.com/langflow-ai/langflow/pull/16348
+      - fix(triggers): block resume while the trigger config is invalid by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16450
+      - ci: cut the Docker image test from ~26 to ~10 minutes by @viktoravelino in https://github.com/langflow-ai/langflow/pull/16603
+      - ci: require upgrade-check to flag a retired witness node by @ogabrielluiz in https://github.com/langflow-ai/langflow/pull/16570
+      - fix(triggers): send webhook-shaped test events by @erichare in https://github.com/langflow-ai/langflow/pull/16783
+      - fix(triggers): attribute policy refresh pauses to the system by @erichare in https://github.com/langflow-ai/langflow/pull/16784
+      - fix(lfx): report unsupported approvals inside loops by @erichare in https://github.com/langflow-ai/langflow/pull/16785
+      - fix(workflow-api): run #971 bugs — non-fatal error, AG-UI step pairing, developer_api gate (BUG-01/02/04) by @Jkavia in https://github.com/langflow-ai/langflow/pull/16768
+      - fix(github): accept a connection for the issue or pull request number by @Cristhianzl in https://github.com/langflow-ai/langflow/pull/16799
+      - fix(playground): refuse a visitor attachment name too long to store by @erichare in https://github.com/langflow-ai/langflow/pull/16898
+      New Contributors
+      - @Lesereingrape made their first contribution in https://github.com/langflow-ai/langflow/pull/15227
+      - @ilya-bogin-keenable made their first contribution in https://github.com/langflow-ai/langflow/pull/15992
+      - @Aaravkhanal made their first contribution in https://github.com/langflow-ai/langflow/pull/16024
+      - @MindOfqc made their first contribution in https://github.com/langflow-ai/langflow/pull/15996
+      - @Olostep-devs made their first contribution in https://github.com/langflow-ai/langflow/pull/16279
+      - @kyuminjo made their first contribution in https://github.com/langflow-ai/langflow/pull/16217
+      - @anishgurjar made their first contribution in https://github.com/langflow-ai/langflow/pull/16434
+      - @ankit201 made their first contribution in https://github.com/langflow-ai/langflow/pull/16423
+      - @chandlercasey13 made their first contribution in https://github.com/langflow-ai/langflow/pull/16421
+      - @jayfeng7 made their first contribution in https://github.com/langflow-ai/langflow/pull/16104
+      - @jrlprost made their first contribution in https://github.com/langflow-ai/langflow/pull/16362
+      - @Twiink made their first contribution in https://github.com/langflow-ai/langflow/pull/16737
+      - @deosiree made their first contribution in https://github.com/langflow-ai/langflow/pull/16440
+      Full Changelog: https://github.com/langflow-ai/langflow/compare/v1.13.5...v1.14.0
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/langflow-ai/langflow/releases/tag/v1.14.0
+  ReleaseTime: 2026-12-08T23:48:04.0000000Z
