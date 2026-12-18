@@ -34,7 +34,7 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       # ReleaseNotes (en-US)
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'

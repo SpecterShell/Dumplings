@@ -1,4 +1,4 @@
-param($Context)
+﻿param($Context)
 
 $Release = Invoke-DumplingsTaskSource
 
@@ -6,8 +6,7 @@ $Release = Invoke-DumplingsTaskSource
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
-$Exe = $Release.assets | Where-Object { $_.name -like 'ReSo.Backup.Setup.*.exe' } | Select-Object -First 1
-
+$Exe = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.exe') -and $_.name -match 'Setup' } -Label 'Windows x64 NSIS setup installer'
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'nullsoft'
@@ -16,18 +15,11 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
 if ($Update.NeedsMetadata) {
-  $Candidate = $Update.CandidateState
-  $Candidate.Locale += [ordered]@{
-    Locale = 'zh-CN'
-    Key    = 'ReleaseNotesUrl'
-    Value  = $null
-  }
   try {
-    if ($Release.published_at) {
-      $Candidate.ReleaseTime = $Release.published_at.ToUniversalTime()
-    }
+    # ReleaseTime
+    $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       $ReleaseNotesDocument = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
       $Skip = $false
       $SkippedHeadingLevel = 0
@@ -41,25 +33,21 @@ if ($Update.NeedsMetadata) {
         }
         if (-not $Skip -and -not ($Node.Name -eq 'table' -and $Node.InnerText -match 'SHA-256')) { $Node }
       }
-      $Notes = if ($ReleaseNotesNodes) { $ReleaseNotesNodes | Get-TextContent | Format-Text } else { $null }
-      if (-not [string]::IsNullOrWhiteSpace($Notes)) {
-        $Candidate.Locale += [ordered]@{
-          Locale = 'zh-CN'
-          Key    = 'ReleaseNotes'
-          Value  = $Notes
-        }
-        if (-not [string]::IsNullOrWhiteSpace($Release.html_url)) {
-          $Candidate.Locale += [ordered]@{
-            Locale = 'zh-CN'
-            Key    = 'ReleaseNotesUrl'
-            Value  = $Release.html_url
-          }
-        }
-      } else {
-        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($Candidate.Version)"
+      # ReleaseNotes (zh-CN)
+      $Update.CandidateState.Locale += [ordered]@{
+        Locale = 'zh-CN'
+        Key    = 'ReleaseNotes'
+        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($Candidate.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($Update.CandidateState.Version)"
+    }
+
+    # ReleaseNotesUrl (zh-CN)
+    $Update.CandidateState.Locale += [ordered]@{
+      Locale = 'zh-CN'
+      Key    = 'ReleaseNotesUrl'
+      Value  = $Release.html_url
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_

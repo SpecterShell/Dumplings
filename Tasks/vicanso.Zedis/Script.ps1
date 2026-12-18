@@ -8,13 +8,15 @@ $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 # Installer
 $X64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.msi') -and $_.name.Contains('x86_64') -and $_.name -notmatch '-fast' } -Label 'Windows x64 WiX installer'
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'x64'
-  InstallerUrl = $X64Asset.browser_download_url | ConvertTo-UnescapedUri
+  Architecture  = 'x64'
+  InstallerType = 'wix'
+  InstallerUrl  = $X64Asset.browser_download_url | ConvertTo-UnescapedUri
 }
 $Arm64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.msi') -and $_.name.Contains('aarch64') -and $_.name -notmatch '-fast' } -Label 'Windows arm64 WiX installer'
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'arm64'
-  InstallerUrl = $Arm64Asset.browser_download_url | ConvertTo-UnescapedUri
+  Architecture  = 'arm64'
+  InstallerType = 'wix'
+  InstallerUrl  = $Arm64Asset.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
@@ -23,14 +25,7 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    # ReleaseNotesUrl (en-US)
-    $Update.CandidateState.Locale += [ordered]@{
-      Locale = 'en-US'
-      Key    = 'ReleaseNotesUrl'
-      Value  = $Release.html_url
-    }
-
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       $Version = $Update.CandidateState.Version
       $ReleaseNotesDocument = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
       $Skip = $false
@@ -53,7 +48,14 @@ if ($Update.NeedsMetadata) {
         Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No release body for version $($Update.CandidateState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No meaningful release body for version $($Update.CandidateState.Version)"
+    }
+
+    # ReleaseNotesUrl (en-US)
+    $Update.CandidateState.Locale += [ordered]@{
+      Locale = 'en-US'
+      Key    = 'ReleaseNotesUrl'
+      Value  = $Release.html_url
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_

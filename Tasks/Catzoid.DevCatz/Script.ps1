@@ -18,7 +18,7 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Object1.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
+    if (Test-HasMeaningfulReleaseBody -Body $Object1.body) {
       $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node -and -not ($Node.Name -eq 'p' -and $Node.InnerText -match '^Install:'); $Node = $Node.NextSibling) { $Node }
       # ReleaseNotes (en-US)

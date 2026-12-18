@@ -19,7 +19,7 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       # ReleaseNotes (en-US)
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
@@ -30,10 +30,11 @@ if ($Update.NeedsMetadata) {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Update.CandidateState.Version)"
     }
 
-    # ReleaseNotesUrl
+    # ReleaseNotesUrl (en-US)
     $Update.CandidateState.Locale += [ordered]@{
-      Key   = 'ReleaseNotesUrl'
-      Value = $Release.html_url
+      Locale = 'en-US'
+      Key    = 'ReleaseNotesUrl'
+      Value  = $Release.html_url
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_

@@ -10,7 +10,6 @@ $SetupAsset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'nullsoft'
-  ProductCode   = 'b2508caf-5672-5fce-b5f7-473fb0734a11'
   InstallerUrl  = $SetupAsset.browser_download_url | ConvertTo-UnescapedUri
 }
 
@@ -20,11 +19,11 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       $Hangul = '\p{IsHangulSyllables}'
       $ReleaseNotesHtml = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
       $ReleaseNotesLines = New-Object System.Collections.Generic.List[string]
-      foreach ($Node in $ReleaseNotesHtml.ChildNodes) {
+      for ($Node = $ReleaseNotesHtml.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
         if ($Node.Name -eq '#text') { continue }
         $NodeText = $Node | Get-TextContent | Format-Text
         if (-not $NodeText) { continue }

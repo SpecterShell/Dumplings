@@ -6,7 +6,7 @@ $Release = Invoke-DumplingsTaskSource
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
-$SetupAsset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('-setup.exe') } -Label 'Windows x64 Inno Setup installer'
+$SetupAsset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.exe') -and $_.name -match 'setup' } -Label 'Windows x64 Inno Setup installer'
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'inno'
@@ -26,7 +26,7 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       # ReleaseNotes (en-US)
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'

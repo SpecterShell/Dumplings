@@ -33,5 +33,52 @@ $Context.CurrentState.Installer += [ordered]@{
   InstallerUrl  = $InstallerArm64Url
 }
 
-$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate
+$Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
+if ($Update.NeedsMetadata) {
+  try {
+    # ReleaseNotesUrl (en-US)
+    $Update.CandidateState.Locale += [ordered]@{
+      Locale = 'en-US'
+      Key    = 'ReleaseNotesUrl'
+      Value  = $ReleaseNotesUrl = 'https://wireframesketcher.com/changelog.html'
+    }
+
+    $ChangelogDocument = (Invoke-WebRequest -Uri $ReleaseNotesUrl).Content | ConvertFrom-Html
+    $ReleaseAnchor = $ChangelogDocument.SelectSingleNode("//a[@id='$($Update.CandidateState.Version)']")
+    if ($ReleaseAnchor) {
+      $ReleaseHeading = $ReleaseAnchor.ParentNode.SelectSingleNode('following-sibling::h2[1]')
+      $ReleaseDateNode = $ReleaseHeading.SelectSingleNode(".//span[@class='entry-date']")
+      if ($ReleaseDateNode) {
+        # ReleaseTime
+        $Update.CandidateState.ReleaseTime = [datetime]::Parse($ReleaseDateNode.InnerText.Trim(), [System.Globalization.CultureInfo]::InvariantCulture)
+      }
+
+      $SummaryNode = $ReleaseHeading.SelectSingleNode(".//span[@class='small']")
+      $ReleaseNotesNodes = @(
+        if ($SummaryNode) { $SummaryNode }
+        for ($Node = $ReleaseHeading.NextSibling; $Node -and $Node.Name -ne 'h2' -and -not ($Node.Name -eq 'p' -and $Node.SelectSingleNode('./a[@id]')); $Node = $Node.NextSibling) {
+          $Node
+        }
+      )
+
+      # ReleaseNotes (en-US)
+      $Update.CandidateState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotes'
+        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+      }
+
+      # ReleaseNotesUrl (en-US)
+      $Update.CandidateState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotesUrl'
+        Value  = "https://wireframesketcher.com/changelog.html#$($Update.CandidateState.Version)"
+      }
+    } else {
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No changelog entry for version $($Update.CandidateState.Version)"
+    }
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
+  }
+}
+Complete-DumplingsTaskUpdate -Context $Context -Update $Update

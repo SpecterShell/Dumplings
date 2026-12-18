@@ -15,8 +15,9 @@ $Context.CurrentState.Version = $Matches[1]
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'x64'
-  InstallerUrl = $InstallerUrl
+  Architecture  = 'x64'
+  InstallerType = 'exe'
+  InstallerUrl  = $InstallerUrl
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck

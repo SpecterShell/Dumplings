@@ -1,17 +1,16 @@
-param($Context)
+﻿param($Context)
 
 $Object1 = Invoke-DumplingsTaskSource
 
-# Version: use the release tag, not the asset name — the Windows asset version lags behind the tag on hotfix releases
+# Version
 $Context.CurrentState.Version = $Object1.tag_name -replace '^v'
 
-# Installer: match the asset carrying the same version as the tag; fall back to the only setup asset when it does not exist yet
-$Object2 = $Object1.assets.Where({ $_.name.EndsWith('.exe') -and $_.name.Contains('Kortix-Setup') }, 'First')[0]
-$InstallerUrl = $Object2.browser_download_url | ConvertTo-UnescapedUri
+# Installer
+$Asset = $Object1.assets.Where({ $_.name.EndsWith('.exe') -and $_.name.Contains('Kortix-Setup') }, 'First')[0]
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'nullsoft'
-  InstallerUrl  = $InstallerUrl
+  InstallerUrl  = $Asset.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState
@@ -20,7 +19,7 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Object1.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
+    if (Test-HasMeaningfulReleaseBody -Body $Object1.body) {
       $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
       $Skip = $false
       $SkippedHeadingLevel = 0

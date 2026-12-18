@@ -1,4 +1,4 @@
-param($Context)
+﻿param($Context)
 
 $Release = Invoke-DumplingsTaskSource
 
@@ -6,59 +6,65 @@ $Release = Invoke-DumplingsTaskSource
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
-$Installer = $Release.assets | Where-Object { $_.name.EndsWith('-windows-x86_64-setup.exe') } | Select-Object -First 1
+$Asset = Select-DumplingsAsset -Assets $Release.assets -Label 'x64 setup' -Predicate { $_.name.EndsWith('.exe') -and $_.name.Contains('x86_64') -and $_.name -match 'setup' }
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'inno'
-  InstallerUrl  = $Installer.browser_download_url | ConvertTo-UnescapedUri
+  InstallerUrl  = $Asset.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
 if ($Update.NeedsMetadata) {
-  $Candidate = $Update.CandidateState
-  $Candidate.Locale += [ordered]@{
-    Locale = 'zh-CN'
-    Key    = 'ReleaseNotesUrl'
-    Value  = $null
-  }
   try {
-    if ($Release.published_at) {
-      $Candidate.ReleaseTime = $Release.published_at.ToUniversalTime()
-    }
+    # ReleaseTime
+    $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       $ReleaseNotesDocument = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
       $Skip = $false
       $SkippedHeadingLevel = 0
-      $ReleaseNotesNodes = for ($Node = $ReleaseNotesDocument.FirstChild; $Node; $Node = $Node.NextSibling) {
+      $ZhNodes = @()
+      $EnNodes = @()
+      for ($Node = $ReleaseNotesDocument.FirstChild; $Node; $Node = $Node.NextSibling) {
         if ($Node.Name -match '^h([1-6])$') {
           $HeadingLevel = [int]$Matches[1]
+          if ($Node.Name -eq 'h2' -and $Node.InnerText -match '^\s*\[\d') { continue }
           if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
             $Skip = $Node.InnerText -match '^\s*(Downloads?|Hash(?:es)?|Checksums?|SHA-256|Verification|下载|校验和)\s*$'
             if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
           }
         }
-        if (-not $Skip -and -not ($Node.Name -eq 'table' -and $Node.InnerText -match 'SHA-256')) { $Node }
+        if ($Skip -or ($Node.Name -eq 'table' -and $Node.InnerText -match 'SHA-256')) { continue }
+        if ($Node.Name -eq 'p' -and $Node.InnerText -match '^\s*Windows:\s*unsigned') { continue }
+        if ($Node.Name -eq 'p' -and $Node.InnerText -match '^\s*English:\s*') {
+          $EnNodes += $Node
+          continue
+        }
+        $ZhNodes += $Node
       }
-      $Notes = if ($ReleaseNotesNodes) { $ReleaseNotesNodes | Get-TextContent | Format-Text } else { $null }
-      if (-not [string]::IsNullOrWhiteSpace($Notes)) {
-        $Candidate.Locale += [ordered]@{
-          Locale = 'zh-CN'
+      # ReleaseNotes (zh-CN)
+      $Update.CandidateState.Locale += [ordered]@{
+        Locale = 'zh-CN'
+        Key    = 'ReleaseNotes'
+        Value  = $ZhNodes | Get-TextContent | Format-Text
+      }
+      if ($EnNodes) {
+        # ReleaseNotes (en-US)
+        $Update.CandidateState.Locale += [ordered]@{
+          Locale = 'en-US'
           Key    = 'ReleaseNotes'
-          Value  = $Notes
+          Value  = (($EnNodes | Get-TextContent | Format-Text) -replace '^English:\s*', '') | Format-Text
         }
-        if (-not [string]::IsNullOrWhiteSpace($Release.html_url)) {
-          $Candidate.Locale += [ordered]@{
-            Locale = 'zh-CN'
-            Key    = 'ReleaseNotesUrl'
-            Value  = $Release.html_url
-          }
-        }
-      } else {
-        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($Candidate.Version)"
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($Candidate.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes for version $($Update.CandidateState.Version)"
+    }
+
+    # ReleaseNotesUrl (zh-CN)
+    $Update.CandidateState.Locale += [ordered]@{
+      Locale = 'zh-CN'
+      Key    = 'ReleaseNotesUrl'
+      Value  = $Release.html_url
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_

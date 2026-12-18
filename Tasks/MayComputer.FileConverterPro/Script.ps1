@@ -3,8 +3,10 @@ param($Context)
 $Object1 = Invoke-WebRequest -Uri 'https://www.fileconverterpro.at/en/'
 
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'x64'
-  InstallerUrl = $Object1.Links.Where({ try { $_.href.EndsWith('/FileConverterPro.zip') } catch {} }, 'First')[0].href
+  Architecture        = 'x64'
+  InstallerType       = 'zip'
+  NestedInstallerType = 'exe'
+  InstallerUrl        = $Object1.Links.Where({ $_.href -and $_.href.EndsWith('/FileConverterPro.zip') }, 'First')[0].href
 }
 
 $Result = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -InstallerTracking @{

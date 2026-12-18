@@ -6,10 +6,11 @@ $Release = Invoke-DumplingsTaskSource
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
-$Asset = Select-DumplingsAsset -Assets $Release.assets -Label 'x86_64 setup' -Predicate { $_.name.EndsWith('.exe') -and $_.name.Contains('x86_64') -and $_.name -match 'panda-reader-\d' -and $_.name -match 'setup' -and $_.name -notmatch 'update|debug|portable' }
+$X64Asset = Select-DumplingsAsset -Assets $Release.assets -NamePattern '\.exe$' -Predicate { $_.name.Contains('x86_64') -and $_.name -match 'setup' -and $_.name -notmatch 'update|debug|portable' } -Label 'x64 setup installer'
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'x64'
-  InstallerUrl = $Asset.browser_download_url | ConvertTo-UnescapedUri
+  Architecture  = 'x64'
+  InstallerType = 'inno'
+  InstallerUrl  = $X64Asset.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
@@ -18,7 +19,7 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if ($Release.body) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       # ReleaseNotes (en-US)
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
@@ -26,7 +27,7 @@ if ($Update.NeedsMetadata) {
         Value  = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message 'No release notes.'
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No meaningful release body for version $($Update.CandidateState.Version)"
     }
 
     # ReleaseNotesUrl (en-US)

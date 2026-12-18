@@ -8,20 +8,22 @@ $Context.CurrentState.Version = $Release.tag_name
 # Installer
 $X64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.exe') -and $_.name.Contains('x86_64') -and $_.name -match 'Setup' } -Label 'Windows x64 Inno Setup installer'
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'x64'
-  InstallerUrl = $X64Asset.browser_download_url | ConvertTo-UnescapedUri
+  Architecture  = 'x64'
+  InstallerType = 'inno'
+  InstallerUrl  = $X64Asset.browser_download_url | ConvertTo-UnescapedUri
 }
 $Arm64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.exe') -and $_.name.Contains('aarch64') -and $_.name -match 'Setup' } -Label 'Windows arm64 Inno Setup installer'
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'arm64'
-  InstallerUrl = $Arm64Asset.browser_download_url | ConvertTo-UnescapedUri
+  Architecture  = 'arm64'
+  InstallerType = 'inno'
+  InstallerUrl  = $Arm64Asset.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
 if ($Update.NeedsMetadata) {
   $InstallerUrl = $Context.CurrentState.Installer[0].InstallerUrl
   $Context.InstallerFiles[$InstallerUrl] = $InstallerFile = Get-TempFile -Uri $InstallerUrl
-  $Update.CandidateState.RealVersion = (Get-InnoInfo -Path $InstallerFile).AppVersion
+  $Update.CandidateState.RealVersion = $InstallerFile | Read-ProductVersionFromInno
 
   try {
     # ReleaseTime
@@ -34,7 +36,7 @@ if ($Update.NeedsMetadata) {
       Value  = $Release.html_url
     }
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       $Version = $Update.CandidateState.Version
       $ReleaseNotesDocument = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
       $Skip = $false

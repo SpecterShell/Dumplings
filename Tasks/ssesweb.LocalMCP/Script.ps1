@@ -1,4 +1,4 @@
-param($Context)
+﻿param($Context)
 
 $Release = Invoke-DumplingsTaskSource
 
@@ -6,7 +6,7 @@ $Release = Invoke-DumplingsTaskSource
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
-$MsiAsset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name -match '^LocalMCP-[\d.]+-win-x64\.msi$' } -Label 'Windows x64 MSI installer'
+$MsiAsset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.msi') -and $_.name.Contains('x64') } -Label 'Windows x64 MSI installer'
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'wix'

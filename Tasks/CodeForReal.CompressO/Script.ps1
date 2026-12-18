@@ -8,8 +8,9 @@ $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 # Installer
 $SetupExe = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.exe') -and $_.name.Contains('_x64.') } -Label 'Windows x64 setup installer'
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'x64'
-  InstallerUrl = $SetupExe.browser_download_url | ConvertTo-UnescapedUri
+  Architecture  = 'x64'
+  InstallerType = 'nullsoft'
+  InstallerUrl  = $SetupExe.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
@@ -18,11 +19,12 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       $ReleaseNotesDocument = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-      # The body opens with the asset list and the upgrade instructions, so the notes are the
-      # changelog container that follows its heading, minus the summary that repeats that heading.
-      $ReleaseNotesNodes = $ReleaseNotesDocument.SelectNodes(".//h1[normalize-space(.)='Changelog']/following-sibling::details/*[not(self::summary)]")
+      $DetailsNode = $ReleaseNotesDocument.SelectSingleNode(".//h1[normalize-space(.)='Changelog']/following-sibling::details")
+      $ReleaseNotesNodes = for ($Node = $DetailsNode.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+        if ($Node.Name -ne 'summary') { $Node }
+      }
 
       # ReleaseNotes (en-US)
       $Update.CandidateState.Locale += [ordered]@{

@@ -6,10 +6,11 @@ $Release = Invoke-DumplingsTaskSource
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
-$Setup = Select-DumplingsAsset -Assets $Release.assets -Label 'x64 setup' -Predicate { $_.name -match '^OxiMux-\d' -and $_.name.EndsWith('-x64-setup.exe') }
+$Setup = Select-DumplingsAsset -Assets $Release.assets -Label 'x64 setup' -Predicate { $_.name.EndsWith('.exe') -and $_.name.Contains('x64') -and $_.name -match 'setup' }
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'x64'
-  InstallerUrl = $Setup.browser_download_url | ConvertTo-UnescapedUri
+  Architecture  = 'x64'
+  InstallerType = 'inno'
+  InstallerUrl  = $Setup.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
@@ -18,7 +19,6 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    # ReleaseNotes (en-US)
     if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       $Document = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
       $Skip = $false
@@ -33,22 +33,21 @@ if ($Update.NeedsMetadata) {
         }
         if (-not $Skip -and -not ($Node.Name -eq 'table' -and $Node.InnerText -match 'SHA-256')) { $Node }
       }
-      $Notes = $Nodes | Get-TextContent | Format-Text
-      if ($Notes) {
-        $Update.CandidateState.Locale += [ordered]@{
-          Locale = 'en-US'
-          Key    = 'ReleaseNotes'
-          Value  = $Notes
-        }
+      # ReleaseNotes (en-US)
+      $Update.CandidateState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotes'
+        Value  = $Nodes | Get-TextContent | Format-Text
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message 'No release notes in the GitHub body.'
     }
 
-    # ReleaseNotesUrl: the tag page is shared by both locales.
+    # ReleaseNotesUrl (en-US)
     $Update.CandidateState.Locale += [ordered]@{
-      Key   = 'ReleaseNotesUrl'
-      Value = $Release.html_url
+      Locale = 'en-US'
+      Key    = 'ReleaseNotesUrl'
+      Value  = $Release.html_url
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_

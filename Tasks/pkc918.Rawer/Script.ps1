@@ -6,13 +6,13 @@ $Release = Invoke-DumplingsTaskSource
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
-$SetupAsset = Select-DumplingsAsset -Assets $Release.assets -NamePattern '_x64-setup\.exe$' -Label 'Windows x64 setup installer'
+$SetupAsset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.exe') -and $_.name.Contains('x64') -and $_.name -match 'setup' } -Label 'Windows x64 setup installer'
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'nullsoft'
   InstallerUrl  = $SetupAsset.browser_download_url | ConvertTo-UnescapedUri
 }
-$MsiAsset = Select-DumplingsAsset -Assets $Release.assets -NamePattern '_x64_en-US\.msi$' -Label 'Windows x64 MSI installer'
+$MsiAsset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.msi') -and $_.name.Contains('x64') } -Label 'Windows x64 MSI installer'
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'wix'

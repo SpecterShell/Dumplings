@@ -6,7 +6,7 @@ $Object1 = Invoke-DumplingsTaskSource
 $Context.CurrentState.Version = $Object1.tag_name -replace '^v'
 
 # Installer
-$InstallerAsset = Select-DumplingsAsset -Assets $Object1.assets -NamePattern 'Setup\.exe$' -ExcludePattern 'portable|update' -Label 'x64 installer'
+$InstallerAsset = Select-DumplingsAsset -Assets $Object1.assets -Predicate { $_.name.EndsWith('.exe') -and $_.name -match 'Setup' -and $_.name -notmatch 'portable|update' } -Label 'x64 installer'
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'nullsoft'

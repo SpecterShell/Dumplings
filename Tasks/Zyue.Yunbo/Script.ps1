@@ -7,8 +7,9 @@ if ($Page.Content -notmatch 'href="(https://public\.zyue\.wiki/desktop/yunbo-set
 }
 $Context.CurrentState.Version = $Matches[2]
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'x64'
-  InstallerUrl = $Matches[1]
+  Architecture  = 'x64'
+  InstallerType = 'nullsoft'
+  InstallerUrl  = $Matches[1]
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState

@@ -6,15 +6,11 @@ $Release = Invoke-DumplingsTaskSource
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
-$X64Assets = @($Release.assets | Where-Object { $_.name -ceq "Windissect-$($Release.tag_name)-setup-x64.exe" })
-if ($X64Assets.Count -ne 1) {
-  throw "Expected one x64 Windows setup executable, found $($X64Assets.Count)."
-}
-
+$X64Asset = Select-DumplingsAsset -Assets $Release.assets -NamePattern '\.exe$' -Predicate { $_.name -match 'setup' -and $_.name.Contains('x64') } -Label 'x64 setup installer'
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'inno'
-  InstallerUrl  = $X64Assets[0].browser_download_url | ConvertTo-UnescapedUri
+  InstallerUrl  = $X64Asset.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
@@ -23,21 +19,28 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
-      $Document = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-      $Notes = $Document | Get-TextContent | Format-Text
-      if (-not [string]::IsNullOrWhiteSpace($Notes)) {
-        # ReleaseNotes (en-US)
-        $Update.CandidateState.Locale += [ordered]@{
-          Locale = 'en-US'
-          Key    = 'ReleaseNotes'
-          Value  = $Notes
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
+      $ReleaseNotesDocument = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+      $Skip = $false
+      $SkippedHeadingLevel = 0
+      $ReleaseNotesNodes = for ($Node = $ReleaseNotesDocument.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+        if ($Node.Name -match '^h([1-6])$') {
+          $HeadingLevel = [int]$Matches[1]
+          if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
+            $Skip = $Node.InnerText -match '^\s*(?:Downloads?|Install(?:ation)?|Hash(?:es)?|Checksums?|SHA-256)\s*:?\s*$'
+            if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
+          }
         }
-      } else {
-        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Update.CandidateState.Version)"
+        if (-not $Skip) { $Node }
+      }
+      # ReleaseNotes (en-US)
+      $Update.CandidateState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotes'
+        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Update.CandidateState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No meaningful release body for version $($Update.CandidateState.Version)"
     }
 
     # ReleaseNotesUrl (en-US)
@@ -50,5 +53,4 @@ if ($Update.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-
 Complete-DumplingsTaskUpdate -Context $Context -Update $Update

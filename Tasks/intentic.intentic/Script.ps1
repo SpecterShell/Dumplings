@@ -10,7 +10,6 @@ $SetupAsset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'nullsoft'
-  Scope         = 'user'
   InstallerUrl  = $SetupAsset.browser_download_url | ConvertTo-UnescapedUri
 }
 
@@ -27,7 +26,7 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       # ReleaseNotes (en-US)
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'

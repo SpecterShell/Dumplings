@@ -8,13 +8,17 @@ $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 # Installer
 $X64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.zip') -and $_.name.Contains('pc-windows-msvc') -and $_.name.Contains('x86_64') } -Label 'Windows x64 Vite+ CLI archive'
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'x64'
-  InstallerUrl = $X64Asset.browser_download_url | ConvertTo-UnescapedUri
+  Architecture        = 'x64'
+  InstallerType       = 'zip'
+  NestedInstallerType = 'portable'
+  InstallerUrl        = $X64Asset.browser_download_url | ConvertTo-UnescapedUri
 }
 $Arm64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.zip') -and $_.name.Contains('pc-windows-msvc') -and $_.name.Contains('aarch64') } -Label 'Windows arm64 Vite+ CLI archive'
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'arm64'
-  InstallerUrl = $Arm64Asset.browser_download_url | ConvertTo-UnescapedUri
+  Architecture        = 'arm64'
+  InstallerType       = 'zip'
+  NestedInstallerType = 'portable'
+  InstallerUrl        = $Arm64Asset.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
@@ -23,13 +27,28 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if ($Release.body) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
+      $ReleaseNotesDocument = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+      $Skip = $false
+      $SkippedHeadingLevel = 0
+      $ReleaseNotesNodes = for ($Node = $ReleaseNotesDocument.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+        if ($Node.Name -match '^h([1-6])$') {
+          $HeadingLevel = [int]$Matches[1]
+          if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
+            $Skip = $Node.InnerText -match '^\s*(?:Install(?:ation)?|Create a New App|Downloads?|Hash(?:es)?|Checksums?|SHA-256)\s*$'
+            if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
+          }
+        }
+        if (-not $Skip) { $Node }
+      }
       # ReleaseNotes (en-US)
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
       }
+    } else {
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No meaningful release body for version $($Update.CandidateState.Version)"
     }
 
     # ReleaseNotesUrl (en-US)

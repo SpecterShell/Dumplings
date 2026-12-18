@@ -6,13 +6,13 @@ $Release = Invoke-DumplingsTaskSource
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
-$X64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name -match '^api-proxy-windows-amd64\.exe$' } -Label 'Windows x64 portable executable'
+$X64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.exe') -and $_.name.Contains('amd64') } -Label 'Windows x64 portable executable'
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'portable'
   InstallerUrl  = $X64Asset.browser_download_url | ConvertTo-UnescapedUri
 }
-$Arm64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name -match '^api-proxy-windows-arm64\.exe$' } -Label 'Windows arm64 portable executable'
+$Arm64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.exe') -and $_.name.Contains('arm64') } -Label 'Windows arm64 portable executable'
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'arm64'
   InstallerType = 'portable'

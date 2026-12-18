@@ -3,22 +3,15 @@ param($Context)
 $Release = Invoke-DumplingsTaskSource
 
 # Installer
-$AssetPattern = '^lowcat_(?<Version>\d+(?:\.\d+)+)_x64_en-US\.msi$'
-$X64Assets = @($Release.assets | Where-Object { $_.name -cmatch $AssetPattern })
-if ($X64Assets.Count -ne 1) {
-  throw "Expected one x64 Windows MSI installer, found $($X64Assets.Count)."
-}
+$X64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.msi') -and $_.name.Contains('x64') } -Label 'Windows x64 MSI installer'
 
-if ($X64Assets[0].name -cnotmatch $AssetPattern) {
-  throw "Failed to parse version from MSI asset name '$($X64Assets[0].name)'."
-}
-
-# Version (release tag may differ from MSI package version)
-$Context.CurrentState.Version = $Matches.Version
+# Version
+$Context.CurrentState.Version = [regex]::Match($X64Asset.name, '(\d+(?:\.\d+)+)').Groups[1].Value
 
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'x64'
-  InstallerUrl = $X64Assets[0].browser_download_url | ConvertTo-UnescapedUri
+  Architecture  = 'x64'
+  InstallerType = 'wix'
+  InstallerUrl  = $X64Asset.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
@@ -27,18 +20,12 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
-      $Document = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-      $Notes = $Document | Get-TextContent | Format-Text
-      if (-not [string]::IsNullOrWhiteSpace($Notes)) {
-        # ReleaseNotes (en-US)
-        $Update.CandidateState.Locale += [ordered]@{
-          Locale = 'en-US'
-          Key    = 'ReleaseNotes'
-          Value  = $Notes
-        }
-      } else {
-        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Update.CandidateState.Version)"
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
+      # ReleaseNotes (en-US)
+      $Update.CandidateState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotes'
+        Value  = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Update.CandidateState.Version)"

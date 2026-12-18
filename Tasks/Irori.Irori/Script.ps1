@@ -6,28 +6,30 @@ $Release = Invoke-DumplingsTaskSource
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
-$X64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('-windows-setup.exe') } -Label 'Windows x64 Irori setup'
+$X64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.exe') -and $_.name -match 'setup' -and $_.name -notmatch 'arm64' } -Label 'Windows x64 Irori setup'
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'x64'
-  InstallerUrl = $X64Asset.browser_download_url | ConvertTo-UnescapedUri
+  Architecture  = 'x64'
+  InstallerType = 'inno'
+  InstallerUrl  = $X64Asset.browser_download_url | ConvertTo-UnescapedUri
 }
-$Arm64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('-windows-arm64-setup.exe') } -Label 'Windows arm64 Irori setup'
+$Arm64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.exe') -and $_.name.Contains('arm64') -and $_.name -match 'setup' } -Label 'Windows arm64 Irori setup'
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'arm64'
-  InstallerUrl = $Arm64Asset.browser_download_url | ConvertTo-UnescapedUri
+  Architecture  = 'arm64'
+  InstallerType = 'inno'
+  InstallerUrl  = $Arm64Asset.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
 if ($Update.NeedsMetadata) {
   $InstallerUrl = $Update.CandidateState.Installer[0].InstallerUrl
   $Context.InstallerFiles[$InstallerUrl] = $InstallerFile = Get-TempFile -Uri $InstallerUrl
-  $Update.CandidateState.RealVersion = (Get-InnoInfo -Path $InstallerFile).AppVersion
+  $Update.CandidateState.RealVersion = $InstallerFile | Read-ProductVersionFromInno
 
   try {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       $Version = $Update.CandidateState.Version
       $ReleaseNotesDocument = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
       $Skip = $false

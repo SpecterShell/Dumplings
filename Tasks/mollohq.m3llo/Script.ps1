@@ -3,8 +3,7 @@ param($Context)
 $Release = Invoke-DumplingsTaskSource
 
 # Version
-# The Windows assets carry rolling names without the version, so the win-x64-stable channel feed decides it.
-$Context.CurrentState.Version = Invoke-WebRequest -Uri ($Release.assets.Where({ $_.name -ceq 'releases.win-x64-stable.json' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri) | Read-ResponseContent | ConvertFrom-Json | ForEach-Object Assets | Where-Object { $_.Type -ceq 'Full' } | Sort-Object -Property { [ChunkVersion]$_.Version } -Bottom 1 | Select-Object -ExpandProperty Version
+$Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
 $SetupAsset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.exe') } -Label 'Windows x64 setup installer'
@@ -16,12 +15,6 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
 if ($Update.NeedsMetadata) {
-  # The setup is a Velopack bundle, so its embedded PE version resource cross-checks the feed version.
-  $Context.InstallerFiles[$Update.CandidateState.Installer[0].InstallerUrl] = $SetupFile = Get-TempFile -Uri $Update.CandidateState.Installer[0].InstallerUrl
-  if (($SetupFile | Read-ProductVersionFromExe) -ne $Update.CandidateState.Version) {
-    Write-DumplingsTaskLog -Context $Context -Level Warning -Message "The setup version does not match the win-x64-stable feed for version $($Update.CandidateState.Version)"
-  }
-
   try {
     # ReleaseNotesUrl (en-US)
     $Update.CandidateState.Locale += [ordered]@{
@@ -33,7 +26,7 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       # ReleaseNotes (en-US)
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'

@@ -1,4 +1,4 @@
-param($Context)
+﻿param($Context)
 
 $Release = Invoke-DumplingsTaskSource
 
@@ -19,7 +19,7 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       $ReleaseNotesDocument = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
       $Skip = $false
       $SkippedHeadingLevel = 0
@@ -46,10 +46,11 @@ if ($Update.NeedsMetadata) {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($Update.CandidateState.Version)"
     }
 
-    # ReleaseNotesUrl
+    # ReleaseNotesUrl (zh-CN)
     $Update.CandidateState.Locale += [ordered]@{
-      Key   = 'ReleaseNotesUrl'
-      Value = $Release.html_url
+      Locale = 'zh-CN'
+      Key    = 'ReleaseNotesUrl'
+      Value  = $Release.html_url
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_

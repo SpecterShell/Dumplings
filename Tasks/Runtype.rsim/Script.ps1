@@ -6,10 +6,11 @@ $Release = Invoke-DumplingsTaskSource
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
-$Asset = Select-DumplingsAsset -Assets $Release.assets -Label 'x64 exe' -Predicate { $_.name.EndsWith('-x86_64-pc-windows-msvc.exe') }
+$Asset = Select-DumplingsAsset -Assets $Release.assets -Label 'x64 exe' -Predicate { $_.name.EndsWith('.exe') -and $_.name.Contains('x86_64') }
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'x64'
-  InstallerUrl = $Asset.browser_download_url | ConvertTo-UnescapedUri
+  Architecture  = 'x64'
+  InstallerType = 'portable'
+  InstallerUrl  = $Asset.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
@@ -18,7 +19,7 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if ($Release.body) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       # ReleaseNotes (en-US)
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'

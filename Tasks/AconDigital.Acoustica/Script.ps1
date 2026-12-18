@@ -23,12 +23,14 @@ $Context.CurrentState.Version = $X64.Version
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'x64'
-  InstallerUrl = $X64.Url
+  Architecture  = 'x64'
+  InstallerType = 'inno'
+  InstallerUrl  = $X64.Url
 }
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'x86'
-  InstallerUrl = $X86.Url
+  Architecture  = 'x86'
+  InstallerType = 'inno'
+  InstallerUrl  = $X86.Url
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck

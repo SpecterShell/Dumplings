@@ -6,10 +6,11 @@ $Release = Invoke-DumplingsTaskSource
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
-$Asset = Select-DumplingsAsset -Assets $Release.assets -Label 'windows x64 setup' -Predicate { $_.name.EndsWith('-setup.exe') -and $_.name -match '^GeeTree_x64-' }
+$Asset = Select-DumplingsAsset -Assets $Release.assets -Label 'x64 setup' -Predicate { $_.name.EndsWith('.exe') -and $_.name -match 'x64' -and $_.name -match 'setup' }
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'x64'
-  InstallerUrl = $Asset.browser_download_url | ConvertTo-UnescapedUri
+  Architecture  = 'x64'
+  InstallerType = 'nullsoft'
+  InstallerUrl  = $Asset.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
@@ -18,53 +19,65 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    foreach ($Language in 'en-US', 'zh-CN') {
-      # ReleaseNotesUrl
-      $Update.CandidateState.Locale += [ordered]@{
-        Locale = $Language
-        Key    = 'ReleaseNotesUrl'
-        Value  = $Release.html_url
-      }
-    }
-
-    if ($Release.body) {
-      # The body is one language block per section: English first, then a 中文 heading. Each
-      # section ends with its own download table, requirements and checksum instructions.
-      $English, $Chinese = $Release.body -split '(?m)^## 中文\s*$'
-
-      $SkipPattern = '^\s*(Download and install|Downloads?|Verify.*|Requirements|Hash(?:es)?|Checksums?|下载与安装|下载.*|校验.*|系统要求)\s*$'
-      foreach ($Locale in @( @{ Tag = 'en-US'; Text = $English }, @{ Tag = 'zh-CN'; Text = $Chinese } )) {
-        if ([string]::IsNullOrWhiteSpace($Locale.Text)) { continue }
-        $Document = $Locale.Text | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-        $Skip = $false
-        $SkippedHeadingLevel = 0
-        $Nodes = for ($Node = $Document.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
-          if ($Node.Name -match '^h([1-6])$') {
-            $HeadingLevel = [int]$Matches[1]
-            if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-              $Skip = $Node.InnerText -match $SkipPattern
-              if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
-            }
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
+      $Document = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+      $SkipPattern = '^\s*(Download and install|Downloads?|Verify.*|Requirements|Hash(?:es)?|Checksums?|\u4E0B\u8F7D\u4E0E\u5B89\u88C5|\u4E0B\u8F7D.*|\u6821\u9A8C.*|\u7CFB\u7EDF\u8981\u6C42)\s*$'
+      $Lang = 'en-US'
+      $Skip = $false
+      $SkippedHeadingLevel = 0
+      $EnNodes = [System.Collections.Generic.List[object]]::new()
+      $ZhNodes = [System.Collections.Generic.List[object]]::new()
+      for ($Node = $Document.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+        if ($Node.Name -eq 'hr') { continue }
+        if ($Node.Name -match '^h([1-6])$') {
+          $HeadingLevel = [int]$Matches[1]
+          if ($Node.InnerText.Trim() -match '^\u4E2D\u6587$') {
+            $Lang = 'zh-CN'
+            $Skip = $false
+            $SkippedHeadingLevel = 0
+            continue
           }
-          if ($Skip -and $Node.InnerText -match '^\s*(Full Changelog|查看完整变更)') { $Skip = $false }
-          if (-not $Skip) { $Node }
+          if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
+            $Skip = $Node.InnerText -match $SkipPattern
+            if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
+          }
         }
-        $Notes = $Nodes | Get-TextContent | Format-Text
-        # Drop trailing support links and checksum instructions that are not change entries.
-        $Notes = ($Notes -split "`r?`n" | Where-Object { $_ -notmatch '^\s*(Found a problem|遇到问题|brew install|Get-FileHash|shasum|sha256sum|\*\*(Verify|校验))' }) -join "`n"
-        if ($Notes) {
-          # ReleaseNotes
-          $Update.CandidateState.Locale += [ordered]@{
-            Locale = $Locale.Tag
-            Key    = 'ReleaseNotes'
-            Value  = $Notes
-          }
-        } else {
-          Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes ($($Locale.Tag)) for version $($Update.CandidateState.Version)"
+        if (-not $Skip) {
+          if ($Lang -eq 'zh-CN') { $ZhNodes.Add($Node) } else { $EnNodes.Add($Node) }
+        }
+      }
+      if ($EnNodes.Count -gt 0) {
+        # ReleaseNotes (en-US)
+        $Update.CandidateState.Locale += [ordered]@{
+          Locale = 'en-US'
+          Key    = 'ReleaseNotes'
+          Value  = $EnNodes | Get-TextContent | Format-Text
+        }
+      }
+      if ($ZhNodes.Count -gt 0) {
+        # ReleaseNotes (zh-CN)
+        $Update.CandidateState.Locale += [ordered]@{
+          Locale = 'zh-CN'
+          Key    = 'ReleaseNotes'
+          Value  = $ZhNodes | Get-TextContent | Format-Text
         }
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message 'No release notes.'
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message 'No release notes in the GitHub body.'
+    }
+
+    # ReleaseNotesUrl (en-US)
+    $Update.CandidateState.Locale += [ordered]@{
+      Locale = 'en-US'
+      Key    = 'ReleaseNotesUrl'
+      Value  = $Release.html_url
+    }
+
+    # ReleaseNotesUrl (zh-CN)
+    $Update.CandidateState.Locale += [ordered]@{
+      Locale = 'zh-CN'
+      Key    = 'ReleaseNotesUrl'
+      Value  = $Release.html_url
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_

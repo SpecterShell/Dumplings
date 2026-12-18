@@ -6,10 +6,11 @@ $Release = Invoke-DumplingsTaskSource
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
-$SetupExe = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.exe') -and $_.name.Contains('win-x64') -and $_.name -notmatch 'delta|portable' } -Label 'Windows x64 installer'
+$SetupExe = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.exe') -and $_.name.Contains('x64') -and $_.name -notmatch 'delta|portable' } -Label 'Windows x64 installer'
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'x64'
-  InstallerUrl = $SetupExe.browser_download_url | ConvertTo-UnescapedUri
+  Architecture  = 'x64'
+  InstallerType = 'nullsoft'
+  InstallerUrl  = $SetupExe.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
@@ -18,20 +19,20 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
-      # ReleaseNotes (en-US)
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
+      # ReleaseNotes (en-GB)
       $Update.CandidateState.Locale += [ordered]@{
-        Locale = 'en-US'
+        Locale = 'en-GB'
         Key    = 'ReleaseNotes'
         Value  = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Update.CandidateState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-GB) for version $($Update.CandidateState.Version)"
     }
 
-    # ReleaseNotesUrl (en-US)
+    # ReleaseNotesUrl (en-GB)
     $Update.CandidateState.Locale += [ordered]@{
-      Locale = 'en-US'
+      Locale = 'en-GB'
       Key    = 'ReleaseNotesUrl'
       Value  = $Release.html_url
     }

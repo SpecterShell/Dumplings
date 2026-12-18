@@ -10,8 +10,6 @@ $SetupAsset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'nullsoft'
-  Scope         = 'user'
-  ProductCode   = 'bf06b156-6923-5cbc-ba9e-91f5996a94f1'
   InstallerUrl  = $SetupAsset.browser_download_url | ConvertTo-UnescapedUri
 }
 
@@ -21,12 +19,12 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       # The body ends with the download section and GitHub's generated pull-request and contributor lists; keep the authored changes and the closing Full Changelog line.
       $ReleaseNotesObject = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
       $Skip = $false
       $SkippedHeadingLevel = 0
-      $ReleaseNotesNodes = foreach ($Node in $ReleaseNotesObject.ChildNodes) {
+      $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
         if ($Node.Name -eq '#text') { continue }
         if ($Node.Name -match '^h([1-6])$') {
           $HeadingLevel = [int]$Matches[1]

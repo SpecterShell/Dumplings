@@ -6,20 +6,17 @@ $Release = Invoke-DumplingsTaskSource
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
-$Assets = @($Release.assets | Where-Object { $_.name.EndsWith('.exe') -and $_.name -match 'Setup' -and $_.name -notmatch 'debug|portable|update|arm64' })
-if ($Assets.Count -ne 1) {
-  throw "Expected one universal Windows NSIS installer, found $($Assets.Count)."
-}
-
+$SetupAsset = Select-DumplingsAsset -Assets $Release.assets -NamePattern '\.exe$' -Predicate { $_.name -match 'Setup' -and $_.name -notmatch 'debug|portable|update|arm64' } -Label 'Windows NSIS setup installer'
+$InstallerUrl = $SetupAsset.browser_download_url | ConvertTo-UnescapedUri
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'nullsoft'
-  InstallerUrl  = $Assets[0].browser_download_url | ConvertTo-UnescapedUri
+  InstallerUrl  = $InstallerUrl
 }
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'arm64'
   InstallerType = 'nullsoft'
-  InstallerUrl  = $Assets[0].browser_download_url | ConvertTo-UnescapedUri
+  InstallerUrl  = $InstallerUrl
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
@@ -28,16 +25,15 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
-      $Document = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       # ReleaseNotes (en-US)
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $Document | Get-TextContent | Format-Text
+        Value  = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Update.CandidateState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No meaningful release body for version $($Update.CandidateState.Version)"
     }
 
     # ReleaseNotesUrl (en-US)

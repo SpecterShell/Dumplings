@@ -5,19 +5,14 @@ $Release = Invoke-DumplingsTaskSource
 # Version
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
-# Installers
-$X64 = Select-DumplingsAsset -Assets $Release.assets -Label 'windows x64 setup' -Predicate {
-  $_.name.EndsWith('-windows-x64-setup.exe')
-}
-$Arm64 = Select-DumplingsAsset -Assets $Release.assets -Label 'windows arm64 setup' -Predicate {
-  $_.name.EndsWith('-windows-arm64-setup.exe')
-}
-
+# Installer
+$X64 = Select-DumplingsAsset -Assets $Release.assets -Label 'x64 setup' -Predicate { $_.name.EndsWith('.exe') -and $_.name.Contains('x64') -and $_.name -match 'setup' }
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'inno'
   InstallerUrl  = $X64.browser_download_url | ConvertTo-UnescapedUri
 }
+$Arm64 = Select-DumplingsAsset -Assets $Release.assets -Label 'arm64 setup' -Predicate { $_.name.EndsWith('.exe') -and $_.name.Contains('arm64') -and $_.name -match 'setup' }
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'arm64'
   InstallerType = 'inno'
@@ -30,10 +25,10 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if ($Release.body) {
-      # ReleaseNotes (zh-CN)
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
+      # ReleaseNotes (en-US)
       $Update.CandidateState.Locale += [ordered]@{
-        Locale = 'zh-CN'
+        Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
       }

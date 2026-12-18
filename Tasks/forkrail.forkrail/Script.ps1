@@ -8,13 +8,17 @@ $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 # Installer
 $X64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.zip') -and $_.name.Contains('pc-windows') -and $_.name.Contains('x86_64') } -Label 'Windows x64 agent-hardware archive'
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'x64'
-  InstallerUrl = $X64Asset.browser_download_url | ConvertTo-UnescapedUri
+  Architecture        = 'x64'
+  InstallerType       = 'zip'
+  NestedInstallerType = 'portable'
+  InstallerUrl        = $X64Asset.browser_download_url | ConvertTo-UnescapedUri
 }
 $Arm64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.zip') -and $_.name.Contains('pc-windows') -and $_.name.Contains('aarch64') } -Label 'Windows arm64 agent-hardware archive'
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'arm64'
-  InstallerUrl = $Arm64Asset.browser_download_url | ConvertTo-UnescapedUri
+  Architecture        = 'arm64'
+  InstallerType       = 'zip'
+  NestedInstallerType = 'portable'
+  InstallerUrl        = $Arm64Asset.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck

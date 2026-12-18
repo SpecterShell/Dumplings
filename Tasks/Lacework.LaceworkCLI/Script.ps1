@@ -6,14 +6,14 @@ $Release = Invoke-DumplingsTaskSource
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
-$Amd64Asset = Select-DumplingsAsset -Assets $Release.assets -NamePattern '-windows-amd64\.exe\.zip$' -Label 'Windows x64 command-line zip'
+$Amd64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.zip') -and $_.name -match 'windows' -and $_.name.Contains('amd64') } -Label 'Windows x64 command-line zip'
 $Context.CurrentState.Installer += [ordered]@{
   Architecture        = 'x64'
   InstallerType       = 'zip'
   NestedInstallerType = 'portable'
   InstallerUrl        = $Amd64Asset.browser_download_url | ConvertTo-UnescapedUri
 }
-$X86Asset = Select-DumplingsAsset -Assets $Release.assets -NamePattern '-windows-386\.exe\.zip$' -Label 'Windows x86 command-line zip'
+$X86Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.zip') -and $_.name -match 'windows' -and $_.name.Contains('386') } -Label 'Windows x86 command-line zip'
 $Context.CurrentState.Installer += [ordered]@{
   Architecture        = 'x86'
   InstallerType       = 'zip'

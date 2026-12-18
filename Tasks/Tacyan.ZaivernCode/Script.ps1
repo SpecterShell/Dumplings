@@ -16,7 +16,6 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($Update.NeedsMetadata) {
-  # The archive nests the binary under a directory named after the release, so read the executable path from it.
   $Context.InstallerFiles[$Update.CandidateState.Installer[0].InstallerUrl] = $ArchiveFile = Get-TempFile -Uri $Update.CandidateState.Installer[0].InstallerUrl
   $Archive = [System.IO.Compression.ZipFile]::OpenRead($ArchiveFile)
   try {
@@ -30,7 +29,7 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       # ReleaseNotes (ja-JP)
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'ja-JP'

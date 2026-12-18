@@ -1,4 +1,4 @@
-param($Context)
+﻿param($Context)
 
 $Release = Invoke-DumplingsTaskSource
 
@@ -21,7 +21,7 @@ if ($Update.NeedsMetadata) {
 
     if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       $ReleaseNotesDocument = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-      foreach ($Node in @($ReleaseNotesDocument.SelectNodes("//li[contains(., 'SHA256SUMS') or contains(., 'SHA-256')]"))) { $Node.Remove() }
+      $ReleaseNotesDocument.SelectNodes("//li[contains(., 'SHA256SUMS') or contains(., 'SHA-256')]") | ForEach-Object { $null = $_.Remove() }
       $Skip = $false
       $SkippedHeadingLevel = 0
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesDocument.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {

@@ -3,44 +3,32 @@ param($Context)
 $Release = Invoke-DumplingsTaskSource
 
 # Version
-$Version = $Release.tag_name -replace '^v'
-$Context.CurrentState.Version = $Version
-$EscapedVersion = [regex]::Escape($Version)
+$Context.CurrentState.Version = $Version = $Release.tag_name -replace '^v'
 
 # Installer
-$X64Assets = @($Release.assets | Where-Object { $_.name -cmatch "^kopermail-${EscapedVersion}-windows-amd64-setup\.zip$" })
-if ($X64Assets.Count -ne 1) {
-  throw "Expected one x64 Windows ZIP installer, found $($X64Assets.Count)."
-}
-
-$Arm64Assets = @($Release.assets | Where-Object { $_.name -cmatch "^kopermail-${EscapedVersion}-windows-arm64-setup\.zip$" })
-if ($Arm64Assets.Count -ne 1) {
-  throw "Expected one arm64 Windows ZIP installer, found $($Arm64Assets.Count)."
-}
-
+$X64Zip = Select-DumplingsAsset -Assets $Release.assets -Label 'x64 setup zip' -Predicate { $_.name -match '^kopermail-\d' -and $_.name.EndsWith('.zip') -and $_.name -match 'windows' -and $_.name -match 'amd64' -and $_.name -match 'setup' }
 $Context.CurrentState.Installer += [ordered]@{
   Architecture         = 'x64'
   InstallerType        = 'zip'
   NestedInstallerType  = 'exe'
-  Scope                = 'user'
   NestedInstallerFiles = @(
     [ordered]@{
-      RelativeFilePath = "kopermail-${Version}-windows-amd64-setup.exe"
+      RelativeFilePath = "kopermail-$Version-windows-amd64-setup.exe"
     }
   )
-  InstallerUrl         = $X64Assets[0].browser_download_url | ConvertTo-UnescapedUri
+  InstallerUrl         = $X64Zip.browser_download_url | ConvertTo-UnescapedUri
 }
+$Arm64Zip = Select-DumplingsAsset -Assets $Release.assets -Label 'arm64 setup zip' -Predicate { $_.name -match '^kopermail-\d' -and $_.name.EndsWith('.zip') -and $_.name -match 'windows' -and $_.name -match 'arm64' -and $_.name -match 'setup' }
 $Context.CurrentState.Installer += [ordered]@{
   Architecture         = 'arm64'
   InstallerType        = 'zip'
   NestedInstallerType  = 'exe'
-  Scope                = 'user'
   NestedInstallerFiles = @(
     [ordered]@{
-      RelativeFilePath = "kopermail-${Version}-windows-arm64-setup.exe"
+      RelativeFilePath = "kopermail-$Version-windows-arm64-setup.exe"
     }
   )
-  InstallerUrl         = $Arm64Assets[0].browser_download_url | ConvertTo-UnescapedUri
+  InstallerUrl         = $Arm64Zip.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
@@ -49,26 +37,20 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
-      $Document = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-      $Notes = $Document | Get-TextContent | Format-Text
-      if (-not [string]::IsNullOrWhiteSpace($Notes)) {
-        # ReleaseNotes (en-US)
-        $Update.CandidateState.Locale += [ordered]@{
-          Locale = 'en-US'
-          Key    = 'ReleaseNotes'
-          Value  = $Notes
-        }
-      } else {
-        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Update.CandidateState.Version)"
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
+      # ReleaseNotes (en-GB)
+      $Update.CandidateState.Locale += [ordered]@{
+        Locale = 'en-GB'
+        Key    = 'ReleaseNotes'
+        Value  = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Update.CandidateState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message 'No release notes in the GitHub body.'
     }
 
-    # ReleaseNotesUrl (en-US)
+    # ReleaseNotesUrl (en-GB)
     $Update.CandidateState.Locale += [ordered]@{
-      Locale = 'en-US'
+      Locale = 'en-GB'
       Key    = 'ReleaseNotesUrl'
       Value  = $Release.html_url
     }
@@ -76,5 +58,4 @@ if ($Update.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-
 Complete-DumplingsTaskUpdate -Context $Context -Update $Update

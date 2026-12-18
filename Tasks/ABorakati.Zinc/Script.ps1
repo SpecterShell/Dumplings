@@ -3,22 +3,14 @@ param($Context)
 $Release = Invoke-DumplingsTaskSource
 
 # Version
-if ($Release.tag_name -notmatch '^v(.+)$') {
-  throw "Unexpected GitHub release tag '$($Release.tag_name)'; expected a v-prefixed tag."
-}
-$Context.CurrentState.Version = $Matches[1]
+$Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
-$X64Assets = @($Release.assets | Where-Object { $_.name -ceq 'Zinc-win-Setup.exe' })
-if ($X64Assets.Count -ne 1) {
-  throw "Expected one x64 Windows Velopack setup executable (Zinc-win-Setup.exe), found $($X64Assets.Count)."
-}
-
+$Setup = Select-DumplingsAsset -Assets $Release.assets -Label 'x64 setup' -Predicate { $_.name.EndsWith('.exe') -and $_.name -match 'setup' }
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'exe'
-  Scope         = 'user'
-  InstallerUrl  = $X64Assets[0].browser_download_url | ConvertTo-UnescapedUri
+  InstallerUrl  = $Setup.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
@@ -27,28 +19,20 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
-      $Document = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-      $Notes = for ($Node = $Document.FirstChild; $Node; $Node = $Node.NextSibling) {
-        if ($Node.Name -eq 'h1' -and $Node.InnerText.Trim() -eq $Release.tag_name) { continue }
-        $Node
-      }
-      $FormattedNotes = $Notes | Get-TextContent | Format-Text
-      if ($FormattedNotes) {
-        # ReleaseNotes (en-US)
-        $Update.CandidateState.Locale += [ordered]@{
-          Locale = 'en-US'
-          Key    = 'ReleaseNotes'
-          Value  = $FormattedNotes
-        }
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
+      # ReleaseNotes (en-GB)
+      $Update.CandidateState.Locale += [ordered]@{
+        Locale = 'en-GB'
+        Key    = 'ReleaseNotes'
+        Value  = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Update.CandidateState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message 'No release notes in the GitHub body.'
     }
 
-    # ReleaseNotesUrl (en-US)
+    # ReleaseNotesUrl (en-GB)
     $Update.CandidateState.Locale += [ordered]@{
-      Locale = 'en-US'
+      Locale = 'en-GB'
       Key    = 'ReleaseNotesUrl'
       Value  = $Release.html_url
     }
@@ -56,5 +40,4 @@ if ($Update.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-
 Complete-DumplingsTaskUpdate -Context $Context -Update $Update

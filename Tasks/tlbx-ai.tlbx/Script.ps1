@@ -6,13 +6,13 @@ $Release = Invoke-DumplingsTaskSource
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
-$X64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name -eq 'tlbx-setup-win-x64.msi' } -Label 'Windows x64 MSI installer'
+$X64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.msi') -and $_.name.Contains('x64') } -Label 'Windows x64 MSI installer'
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'wix'
   InstallerUrl  = $X64Asset.browser_download_url | ConvertTo-UnescapedUri
 }
-$X86Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name -eq 'tlbx-setup-win-x86.msi' } -Label 'Windows x86 MSI installer'
+$X86Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.msi') -and $_.name.Contains('x86') } -Label 'Windows x86 MSI installer'
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x86'
   InstallerType = 'wix'
@@ -32,7 +32,7 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       # ReleaseNotes (en-US)
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'

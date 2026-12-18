@@ -6,14 +6,14 @@ $Release = Invoke-DumplingsTaskSource
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
-$X64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name -match '^windows-x64-vibe-kanban\.zip$' } -Label 'Windows x64 application zip'
+$X64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.zip') -and $_.name -match 'windows' -and $_.name.Contains('x64') } -Label 'Windows x64 application zip'
 $Context.CurrentState.Installer += [ordered]@{
   Architecture        = 'x64'
   InstallerType       = 'zip'
   NestedInstallerType = 'portable'
   InstallerUrl        = $X64Asset.browser_download_url | ConvertTo-UnescapedUri
 }
-$Arm64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name -match '^windows-arm64-vibe-kanban\.zip$' } -Label 'Windows arm64 application zip'
+$Arm64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.zip') -and $_.name -match 'windows' -and $_.name.Contains('arm64') } -Label 'Windows arm64 application zip'
 $Context.CurrentState.Installer += [ordered]@{
   Architecture        = 'arm64'
   InstallerType       = 'zip'

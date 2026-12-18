@@ -1,4 +1,4 @@
-param($Context)
+﻿param($Context)
 
 $Release = Invoke-DumplingsTaskSource
 
@@ -11,26 +11,12 @@ $X64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.E
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'nullsoft'
-  Scope         = 'user'
-  InstallerUrl  = $X64Asset.browser_download_url | ConvertTo-UnescapedUri
-}
-$Context.CurrentState.Installer += [ordered]@{
-  Architecture  = 'x64'
-  InstallerType = 'nullsoft'
-  Scope         = 'machine'
   InstallerUrl  = $X64Asset.browser_download_url | ConvertTo-UnescapedUri
 }
 $Arm64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.exe') -and $_.name.Contains('arm64') -and $_.name -match '^Pane-' -and $_.name -notmatch 'relay|portable|update|delta' } -Label 'Windows arm64 Electron NSIS installer'
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'arm64'
   InstallerType = 'nullsoft'
-  Scope         = 'user'
-  InstallerUrl  = $Arm64Asset.browser_download_url | ConvertTo-UnescapedUri
-}
-$Context.CurrentState.Installer += [ordered]@{
-  Architecture  = 'arm64'
-  InstallerType = 'nullsoft'
-  Scope         = 'machine'
   InstallerUrl  = $Arm64Asset.browser_download_url | ConvertTo-UnescapedUri
 }
 
@@ -40,7 +26,7 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       # The body ends with a "## Download" section of per-platform asset links, which is not release-note content.
       $ReleaseNotesDocument = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
       $Skip = $false
@@ -65,10 +51,11 @@ if ($Update.NeedsMetadata) {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Update.CandidateState.Version)"
     }
 
-    # ReleaseNotesUrl
+    # ReleaseNotesUrl (en-US)
     $Update.CandidateState.Locale += [ordered]@{
-      Key   = 'ReleaseNotesUrl'
-      Value = $Release.html_url
+      Locale = 'en-US'
+      Key    = 'ReleaseNotesUrl'
+      Value  = $Release.html_url
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_

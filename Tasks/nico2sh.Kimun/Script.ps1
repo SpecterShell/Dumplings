@@ -8,8 +8,10 @@ $Context.CurrentState.Version = $Release.tag_name -replace '^kimun-notes-v'
 # Installer
 $Asset = Select-DumplingsAsset -Assets $Release.assets -Label 'x64 CLI archive' -Predicate { $_.name.EndsWith('.zip') -and $_.name.Contains('x64') -and $_.name -match '^kimun-\d' -and $_.name.Contains('windows') -and $_.name -notmatch 'update|debug|portable' }
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'x64'
-  InstallerUrl = $Asset.browser_download_url | ConvertTo-UnescapedUri
+  Architecture        = 'x64'
+  InstallerType       = 'zip'
+  NestedInstallerType = 'portable'
+  InstallerUrl        = $Asset.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
@@ -18,7 +20,7 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if ($Release.body) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       # ReleaseNotes (en-US)
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'

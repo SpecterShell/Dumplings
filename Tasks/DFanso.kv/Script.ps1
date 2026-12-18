@@ -6,15 +6,12 @@ $Release = Invoke-DumplingsTaskSource
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
-$X64Assets = @($Release.assets | Where-Object { $_.name -cmatch '^kv-x86_64-pc-windows-msvc\.zip$' })
-if ($X64Assets.Count -ne 1) {
-  throw "Expected one x64 Windows ZIP archive, found $($X64Assets.Count)."
-}
-
+$X64Zip = Select-DumplingsAsset -Assets $Release.assets -Label 'x64 zip' -Predicate { $_.name.EndsWith('.zip') -and $_.name -match 'windows' -and $_.name -match 'x86_64' }
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture  = 'x64'
-  InstallerType = 'zip'
-  InstallerUrl  = $X64Assets[0].browser_download_url | ConvertTo-UnescapedUri
+  Architecture        = 'x64'
+  InstallerType       = 'zip'
+  NestedInstallerType = 'portable'
+  InstallerUrl        = $X64Zip.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
@@ -23,26 +20,33 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       $Document = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-      $Notes = $Document | Get-TextContent | Format-Text
-      if (-not [string]::IsNullOrWhiteSpace($Notes)) {
-        # ReleaseNotes (en-US)
-        $Update.CandidateState.Locale += [ordered]@{
-          Locale = 'en-US'
-          Key    = 'ReleaseNotes'
-          Value  = $Notes
+      $Skip = $false
+      $SkippedHeadingLevel = 0
+      $Nodes = for ($Node = $Document.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+        if ($Node.Name -match '^h([1-6])$') {
+          $Level = [int]$Matches[1]
+          if (-not $Skip -or $Level -le $SkippedHeadingLevel) {
+            $Skip = $Node.InnerText -match '^\s*(Downloads?|Install|Installation|Hash(?:es)?|Checksums?|SHA-256)\b'
+            if ($Skip) { $SkippedHeadingLevel = $Level }
+          }
         }
-      } else {
-        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Update.CandidateState.Version)"
+        if (-not $Skip) { $Node }
+      }
+      # ReleaseNotes (en-GB)
+      $Update.CandidateState.Locale += [ordered]@{
+        Locale = 'en-GB'
+        Key    = 'ReleaseNotes'
+        Value  = $Nodes | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Update.CandidateState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message 'No release notes in the GitHub body.'
     }
 
-    # ReleaseNotesUrl (en-US)
+    # ReleaseNotesUrl (en-GB)
     $Update.CandidateState.Locale += [ordered]@{
-      Locale = 'en-US'
+      Locale = 'en-GB'
       Key    = 'ReleaseNotesUrl'
       Value  = $Release.html_url
     }
@@ -50,5 +54,4 @@ if ($Update.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-
 Complete-DumplingsTaskUpdate -Context $Context -Update $Update

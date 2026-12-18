@@ -1,6 +1,6 @@
 param($Context)
 
-function Get-InterviewAiMateReleaseNotes {
+function Get-InterviewAiMateReleaseNote {
   param([string]$Uri, [string]$Version)
 
   $Document = Invoke-WebRequest -Uri $Uri | ConvertFrom-Html
@@ -16,10 +16,14 @@ function Get-InterviewAiMateReleaseNotes {
     $Body.SelectSingleNode('./p[1]') | Get-TextContent
     $Body.SelectSingleNode('./p[2]') | Get-TextContent
   )
-  foreach ($Item in $Body.SelectNodes('./ol/li')) {
-    $Category = $Item.SelectSingleNode('./span[2]') | Get-TextContent
-    $Text = $Item.SelectSingleNode('./span[3]') | Get-TextContent
-    $Lines += "- ${Category}: ${Text}"
+  $ListNode = $Body.SelectSingleNode('./ol')
+  if ($ListNode) {
+    for ($Item = $ListNode.ChildNodes[0]; $Item; $Item = $Item.NextSibling) {
+      if ($Item.Name -ne 'li') { continue }
+      $Category = $Item.SelectSingleNode('./span[2]') | Get-TextContent
+      $Text = $Item.SelectSingleNode('./span[3]') | Get-TextContent
+      $Lines += "- ${Category}: ${Text}"
+    }
   }
 
   return (($Lines | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }) -join "`n") | Format-Text
@@ -28,16 +32,16 @@ function Get-InterviewAiMateReleaseNotes {
 $Feed = Invoke-DumplingsTaskSource
 $FeedPrefix = $Context.Config.Source.Options.Uri -replace 'latest\.yml$', ''
 
-# Installer
-$SetupFiles = @($Feed.Files | Where-Object { $_.Url -like '*.exe' })
-if ($SetupFiles.Count -ne 1) { throw "Expected exactly one Windows setup installer in the feed, found $($SetupFiles.Count)." }
-
 # Version
 $Version = $Feed.Version
 $Context.CurrentState.Version = $Version
+
+# Installer
+$SetupFile = $Feed.Files.Where({ $_.Url -like '*.exe' }, 'First')[0]
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'x64'
-  InstallerUrl = Join-Uri $FeedPrefix $SetupFiles[0].Url
+  Architecture  = 'x64'
+  InstallerType = 'nullsoft'
+  InstallerUrl  = Join-Uri $FeedPrefix $SetupFile.Url
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
@@ -60,8 +64,15 @@ if ($Update.NeedsMetadata) {
     [ordered]@{ Locale = 'zh-CN'; Uri = 'https://interviewaimate.com/zh/releases' }
   )) {
     try {
-      # ReleaseNotes and ReleaseNotesUrl
-      $ReleaseNotes = Get-InterviewAiMateReleaseNotes -Uri $Target.Uri -Version $Version
+      # ReleaseNotesUrl
+      $Update.CandidateState.Locale += [ordered]@{
+        Locale = $Target.Locale
+        Key    = 'ReleaseNotesUrl'
+        Value  = $Target.Uri
+      }
+
+      # ReleaseNotes
+      $ReleaseNotes = Get-InterviewAiMateReleaseNote -Uri $Target.Uri -Version $Version
       if ([string]::IsNullOrWhiteSpace($ReleaseNotes)) {
         Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes ($($Target.Locale)) for version $Version"
         continue
@@ -70,11 +81,6 @@ if ($Update.NeedsMetadata) {
         Locale = $Target.Locale
         Key    = 'ReleaseNotes'
         Value  = $ReleaseNotes
-      }
-      $Update.CandidateState.Locale += [ordered]@{
-        Locale = $Target.Locale
-        Key    = 'ReleaseNotesUrl'
-        Value  = $Target.Uri
       }
     } catch {
       Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_

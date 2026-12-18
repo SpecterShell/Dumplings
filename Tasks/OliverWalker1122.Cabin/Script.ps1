@@ -1,4 +1,4 @@
-param($Context)
+﻿param($Context)
 
 $Release = Invoke-DumplingsTaskSource
 
@@ -19,13 +19,18 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       $ReleaseNotesObject = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-      $TitleNodes = $ReleaseNotesObject.SelectNodes('./h1|./h2|./h3|./h4|./h5|./h6')
-      $ReleaseNotesCNTitleNode = $TitleNodes.Where({ $_.InnerText -match '^\s*中文说明\s*$' }, 'First')
-      $ReleaseNotesENTitleNode = $TitleNodes.Where({ $_.InnerText -notmatch "[${CJK}]" }, 'First')
+      $ReleaseNotesCNTitleNode = $ReleaseNotesObject.SelectSingleNode("./*[self::h1 or self::h2 or self::h3 or self::h4 or self::h5 or self::h6][normalize-space(.)='中文说明']")
+      $ReleaseNotesENTitleNode = $null
+      for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+        if ($Node.Name -match '^h[1-6]$' -and $Node.InnerText -notmatch "[${CJK}]") {
+          $ReleaseNotesENTitleNode = $Node
+          break
+        }
+      }
       if ($ReleaseNotesCNTitleNode -and $ReleaseNotesENTitleNode) {
-        $ReleaseNotesENNodes = for ($Node = $ReleaseNotesENTitleNode[0]; $Node -and -not ($Node.Name -match '^h\d$' -and $Node.InnerText -match '^\s*中文说明\s*$'); $Node = $Node.NextSibling) { $Node }
+        $ReleaseNotesENNodes = for ($Node = $ReleaseNotesENTitleNode; $Node -and -not ($Node.Name -match '^h\d$' -and $Node.InnerText -match '^\s*中文说明\s*$'); $Node = $Node.NextSibling) { $Node }
         # ReleaseNotes (en-US)
         $Update.CandidateState.Locale += [ordered]@{
           Locale = 'en-US'
@@ -33,7 +38,7 @@ if ($Update.NeedsMetadata) {
           Value  = $ReleaseNotesENNodes | Get-TextContent | Format-Text
         }
 
-        $ReleaseNotesZhNodes = for ($Node = $ReleaseNotesCNTitleNode[0]; $Node -and -not ($Node.Name -match '^h\d$' -and $Node.InnerText -notmatch "[${CJK}]"); $Node = $Node.NextSibling) { $Node }
+        $ReleaseNotesZhNodes = for ($Node = $ReleaseNotesCNTitleNode; $Node -and -not ($Node.Name -match '^h\d$' -and $Node.InnerText -notmatch "[${CJK}]"); $Node = $Node.NextSibling) { $Node }
         # ReleaseNotes (zh-CN)
         $Update.CandidateState.Locale += [ordered]@{
           Locale = 'zh-CN'

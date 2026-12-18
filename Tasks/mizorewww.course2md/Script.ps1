@@ -1,4 +1,4 @@
-param($Context)
+﻿param($Context)
 
 $Release = Invoke-DumplingsTaskSource
 
@@ -6,7 +6,7 @@ $Release = Invoke-DumplingsTaskSource
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
-$SetupX64 = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.exe') -and $_.name -match 'desktop' -and $_.name -match 'windows' -and $_.name -match 'x64' -and $_.name -match 'setup' } -Label 'Windows x64 desktop setup installer'
+$SetupX64 = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.exe') -and $_.name -match 'desktop' -and $_.name -match 'x64' -and $_.name -match 'setup' } -Label 'Windows x64 desktop setup installer'
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'inno'
@@ -19,14 +19,20 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       $ReleaseNotesDocument = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-      $EnglishTitleNode = $ReleaseNotesDocument.SelectNodes('./h1|./h2').Where({ $_.InnerText -notmatch "[${CJK}]" }, 'First')
-      $ChineseTitleNode = $ReleaseNotesDocument.SelectNodes('./h1|./h2').Where({ $_.InnerText -match "[${CJK}]" }, 'First')
+      $EnglishTitleNode = $null
+      $ChineseTitleNode = $null
+      for ($Node = $ReleaseNotesDocument.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+        if ($Node.Name -in 'h1', 'h2') {
+          if (-not $EnglishTitleNode -and $Node.InnerText -notmatch "[${CJK}]") { $EnglishTitleNode = $Node }
+          if (-not $ChineseTitleNode -and $Node.InnerText -match "[${CJK}]") { $ChineseTitleNode = $Node }
+        }
+      }
 
       $Skip = $false
       $SkippedHeadingLevel = 0
-      $ReleaseNotesNodes = for ($Node = $EnglishTitleNode[0].NextSibling; $Node; $Node = $Node.NextSibling) {
+      $ReleaseNotesNodes = for ($Node = $EnglishTitleNode.NextSibling; $Node; $Node = $Node.NextSibling) {
         if ($Node.Name -match '^h([1-6])$') {
           $HeadingLevel = [int]$Matches[1]
           if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
@@ -46,7 +52,7 @@ if ($Update.NeedsMetadata) {
 
       $Skip = $false
       $SkippedHeadingLevel = 0
-      $ChineseReleaseNotesNodes = for ($Node = $ChineseTitleNode[0].NextSibling; $Node -and -not ($Node.Name -match '^h\d$' -and $Node.InnerText -match 'English'); $Node = $Node.NextSibling) {
+      $ChineseReleaseNotesNodes = for ($Node = $ChineseTitleNode.NextSibling; $Node -and -not ($Node.Name -match '^h\d$' -and $Node.InnerText -match 'English'); $Node = $Node.NextSibling) {
         if ($Node.Name -match '^h([1-6])$') {
           $HeadingLevel = [int]$Matches[1]
           if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {

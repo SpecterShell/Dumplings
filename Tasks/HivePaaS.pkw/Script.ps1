@@ -6,21 +6,17 @@ $Release = Invoke-DumplingsTaskSource
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
-$X64Assets = @($Release.assets | Where-Object { $_.name -cmatch "^pkw_$([regex]::Escape($Context.CurrentState.Version))_windows_x86_64\.zip$" })
-if ($X64Assets.Count -ne 1) {
-  throw "Expected one x64 Windows pkw ZIP archive, found $($X64Assets.Count)."
-}
-
+$X64Asset = Select-DumplingsAsset -Assets $Release.assets -Label 'Windows x64 ZIP' -Predicate { $_.name.EndsWith('.zip') -and $_.name.Contains('windows') -and $_.name.Contains('x86_64') -and $_.name -match '^pkw_' }
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture  = 'x64'
-  InstallerType = 'zip'
+  Architecture         = 'x64'
   NestedInstallerFiles = @(
     [ordered]@{
-      RelativeFilePath     = "pkw_$($Context.CurrentState.Version)_windows_x86_64\pkw.exe"
-      PortableCommandAlias = 'pkw'
+      RelativeFilePath = "pkw_$($Context.CurrentState.Version)_windows_x86_64\pkw.exe"
     }
   )
-  InstallerUrl  = $X64Assets[0].browser_download_url | ConvertTo-UnescapedUri
+  InstallerType        = 'zip'
+  NestedInstallerType  = 'portable'
+  InstallerUrl         = $X64Asset.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
@@ -29,18 +25,12 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
-      $Document = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-      $Notes = $Document | Get-TextContent | Format-Text
-      if (-not [string]::IsNullOrWhiteSpace($Notes)) {
-        # ReleaseNotes (en-US)
-        $Update.CandidateState.Locale += [ordered]@{
-          Locale = 'en-US'
-          Key    = 'ReleaseNotes'
-          Value  = $Notes
-        }
-      } else {
-        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Update.CandidateState.Version)"
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
+      # ReleaseNotes (en-US)
+      $Update.CandidateState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotes'
+        Value  = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Update.CandidateState.Version)"

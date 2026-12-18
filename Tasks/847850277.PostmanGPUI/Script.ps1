@@ -8,8 +8,9 @@ $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 # Installer
 $Asset = Select-DumplingsAsset -Assets $Release.assets -Label 'x64 setup' -Predicate { $_.name.EndsWith('.exe') -and $_.name.Contains('x64') -and $_.name -match 'setup' -and $_.name -notmatch 'update|debug|portable' }
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'x64'
-  InstallerUrl = $Asset.browser_download_url | ConvertTo-UnescapedUri
+  Architecture  = 'x64'
+  InstallerType = 'nullsoft'
+  InstallerUrl  = $Asset.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
@@ -18,10 +19,10 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if ($Release.body) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       $Document = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
       $SkipSection = $false
-      $Nodes = foreach ($Node in $Document.ChildNodes) {
+      $Nodes = for ($Node = $Document.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
         if ($Node.Name -eq 'h2') { $SkipSection = $Node.InnerText -match '^Download checksums' }
         if (-not $SkipSection) { $Node }
       }

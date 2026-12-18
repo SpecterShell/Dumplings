@@ -6,60 +6,47 @@ $Release = Invoke-DumplingsTaskSource
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
-$Installer = $Release.assets | Where-Object { $_.name.EndsWith('-windows-x86_64-setup.exe') } | Select-Object -First 1
+$X64Asset = Select-DumplingsAsset -Assets $Release.assets -NamePattern '\.exe$' -Predicate { $_.name.Contains('x86_64') -and $_.name -match 'setup' } -Label 'x64 setup installer'
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'inno'
-  InstallerUrl  = $Installer.browser_download_url | ConvertTo-UnescapedUri
+  InstallerUrl  = $X64Asset.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
 if ($Update.NeedsMetadata) {
-  $Candidate = $Update.CandidateState
-  $Candidate.Locale += [ordered]@{
-    Locale = 'en-US'
-    Key    = 'ReleaseNotesUrl'
-    Value  = $null
-  }
   try {
-    if ($Release.published_at) {
-      $Candidate.ReleaseTime = $Release.published_at.ToUniversalTime()
+    # ReleaseTime
+    $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
+
+    # ReleaseNotesUrl (en-US)
+    $Update.CandidateState.Locale += [ordered]@{
+      Locale = 'en-US'
+      Key    = 'ReleaseNotesUrl'
+      Value  = $Release.html_url
     }
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
-      $Body = $Release.body -replace '(?m) by @[\w-]+ in https://github.com/teng-lin/patina-iptv/pull/([0-9]+)\s*$', ' (#$1)'
-      $ReleaseNotesDocument = $Body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-      $Skip = $false
-      $SkippedHeadingLevel = 0
-      $ReleaseNotesNodes = for ($Node = $ReleaseNotesDocument.FirstChild; $Node; $Node = $Node.NextSibling) {
-        if ($Node.Name -match '^h([1-6])$') {
-          $HeadingLevel = [int]$Matches[1]
-          if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-            $Skip = $Node.InnerText -match '^\s*(Downloads?|Hash(?:es)?|Checksums?|SHA-256|Verification|下载|校验和)\s*$'
-            if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
-          }
-        }
-        if (-not $Skip -and -not ($Node.Name -eq 'table' -and $Node.InnerText -match 'SHA-256')) { $Node }
+    $ChangelogDocument = (Invoke-RestMethod -Uri 'https://raw.githubusercontent.com/teng-lin/patina-iptv/HEAD/CHANGELOG.md') | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis'
+    $ReleaseNotesHeading = $ChangelogDocument.SelectSingleNode("//h2[contains(., '$($Update.CandidateState.Version)')]")
+    if ($ReleaseNotesHeading) {
+      $ReleaseDateSlug = ($ReleaseNotesHeading.InnerText -replace '^.*-\s*(\d{4}-\d{2}-\d{2})\s*$', '$1')
+      $ReleaseNotesNodes = for ($Node = $ReleaseNotesHeading.NextSibling; $Node -and $Node.Name -ne 'h2'; $Node = $Node.NextSibling) { $Node }
+
+      # ReleaseNotes (en-US)
+      $Update.CandidateState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotes'
+        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
       }
-      $Notes = if ($ReleaseNotesNodes) { $ReleaseNotesNodes | Get-TextContent | Format-Text } else { $null }
-      if (-not [string]::IsNullOrWhiteSpace($Notes)) {
-        $Candidate.Locale += [ordered]@{
-          Locale = 'en-US'
-          Key    = 'ReleaseNotes'
-          Value  = $Notes
-        }
-        if (-not [string]::IsNullOrWhiteSpace($Release.html_url)) {
-          $Candidate.Locale += [ordered]@{
-            Locale = 'en-US'
-            Key    = 'ReleaseNotesUrl'
-            Value  = $Release.html_url
-          }
-        }
-      } else {
-        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Candidate.Version)"
+
+      # ReleaseNotesUrl (en-US)
+      $Update.CandidateState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotesUrl'
+        Value  = "https://github.com/teng-lin/patina-iptv/blob/HEAD/CHANGELOG.md#$($Update.CandidateState.Version.Replace('.', ''))---$ReleaseDateSlug"
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Candidate.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No CHANGELOG.md entry for version $($Update.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_

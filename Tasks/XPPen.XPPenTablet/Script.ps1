@@ -2,9 +2,7 @@ param($Context)
 
 $PageUri = 'https://www.xp-pen.jp/download/magic-pro-13.html'
 $Document = Invoke-WebRequest -Uri $PageUri | ConvertFrom-Html
-$Panels = $Document.SelectNodes('//div[@data-tab-group="windows"]//div[contains(@class, "driver_item_top")]')
-if ($Panels.Count -ne 1) { throw 'Expected one current Windows release.' }
-$Panel = $Panels[0]
+$Panel = $Document.SelectSingleNode('//div[@data-tab-group="windows"]//div[contains(@class, "driver_item_top")]')
 
 # Version
 $Title = $Panel.SelectSingleNode('.//h3').InnerText.Trim()
@@ -22,6 +20,8 @@ if ($InstallerUrl -notmatch '^https://[\w.-]+\.xp-pen\.com/' -or -not $Installer
 }
 $Context.CurrentState.Installer += [ordered]@{
   Architecture         = 'x64'
+  InstallerType        = 'zip'
+  NestedInstallerType  = 'inno'
   InstallerUrl         = $InstallerUrl
   NestedInstallerFiles = @([ordered]@{ RelativeFilePath = "$Title.exe" })
 }

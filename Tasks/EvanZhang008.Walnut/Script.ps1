@@ -3,10 +3,7 @@ param($Context)
 $Release = Invoke-DumplingsTaskSource
 
 # Version
-# The setup asset has a rolling name, so the electron-updater feed attached to the release decides the version.
-$FeedAsset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name -eq 'latest.yml' } -Label 'electron-updater feed'
-$Feed = Invoke-WebRequest -Uri ($FeedAsset.browser_download_url | ConvertTo-UnescapedUri) | Read-ResponseContent | ConvertFrom-Yaml
-$Context.CurrentState.Version = $Feed.version
+$Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
 $SetupAsset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.exe') } -Label 'Windows x64 installer'
@@ -18,12 +15,6 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
 if ($Update.NeedsMetadata) {
-  # Cross-check the feed version against the setup's PE version resource.
-  $Context.InstallerFiles[$Update.CandidateState.Installer[0].InstallerUrl] = $SetupFile = Get-TempFile -Uri $Update.CandidateState.Installer[0].InstallerUrl
-  if (($SetupFile | Read-ProductVersionFromExe) -ne $Update.CandidateState.Version) {
-    Write-DumplingsTaskLog -Context $Context -Level Warning -Message "The setup version does not match the latest.yml feed for version $($Update.CandidateState.Version)"
-  }
-
   try {
     # ReleaseNotesUrl (en-US)
     $Update.CandidateState.Locale += [ordered]@{
@@ -35,7 +26,7 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       # ReleaseNotes (en-US)
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'

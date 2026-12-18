@@ -1,4 +1,4 @@
-param($Context)
+﻿param($Context)
 
 $Release = Invoke-DumplingsTaskSource
 
@@ -60,13 +60,11 @@ if ($Update.NeedsMetadata) {
         }
       }
       foreach ($Locale in $LocaleNodes.Keys) {
-        $ReleaseNotes = $LocaleNodes[$Locale] | Get-TextContent | Format-Text
-        if (-not [string]::IsNullOrWhiteSpace($ReleaseNotes)) {
-          $Update.CandidateState.Locale += [ordered]@{
-            Locale = $Locale
-            Key    = 'ReleaseNotes'
-            Value  = $ReleaseNotes
-          }
+        # ReleaseNotes
+        $Update.CandidateState.Locale += [ordered]@{
+          Locale = $Locale
+          Key    = 'ReleaseNotes'
+          Value  = $LocaleNodes[$Locale] | Get-TextContent | Format-Text
         }
       }
     } else {

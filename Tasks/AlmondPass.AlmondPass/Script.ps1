@@ -1,11 +1,10 @@
 param($Context)
 
-$Object1 = Invoke-WebRequest -Uri 'https://almondpass.com/downloads/' | ConvertFrom-Html
+$Response1 = Invoke-WebRequest -Uri 'https://almondpass.com/downloads/'
+$Object1 = $Response1 | ConvertFrom-Html
 
 # Version
-$Versions = foreach ($Anchor in $Object1.SelectNodes('//a')) {
-  if ($Anchor.Attributes['href'].Value -match 'almondpass_(\d+(?:\.\d+)+)_x64\.msi/?$') { $Matches[1] }
-}
+$Versions = $Response1.Links | ForEach-Object { if ($_.href -match 'almondpass_(\d+(?:\.\d+)+)_x64\.msi/?$') { $Matches[1] } }
 $Context.CurrentState.Version = $Versions | Select-Object -Unique | Sort-Object -Property { [ChunkVersion]$_ } -Bottom 1
 
 # Installer

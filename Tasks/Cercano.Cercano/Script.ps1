@@ -7,15 +7,15 @@ $Version = $Release.tag_name -replace '^v'
 $Context.CurrentState.Version = $Version
 
 # Installer
-$Asset = Select-DumplingsAsset -Assets $Release.assets -Label 'windows x64 archive' -Predicate { $_.name.EndsWith('.zip') -and $_.name.Contains('windows-x64') }
-
-# The archive carries one version-named top-level folder, so both command paths change with the version.
+$Asset = Select-DumplingsAsset -Assets $Release.assets -Label 'windows x64 archive' -Predicate { $_.name.EndsWith('.zip') -and $_.name.Contains('windows') -and $_.name.Contains('x64') }
 $Context.CurrentState.Installer += [ordered]@{
   Architecture         = 'x64'
+  InstallerType        = 'zip'
+  NestedInstallerType  = 'portable'
   InstallerUrl         = $Asset.browser_download_url | ConvertTo-UnescapedUri
   NestedInstallerFiles = @(
     [ordered]@{ RelativeFilePath = "cercano-$Version-windows-x64\bin\cercano.exe" }
-    [ordered]@{ RelativeFilePath = "cercano-$Version-windows-x64\bin\cercano-cli.exe"; PortableCommandAlias = 'cercano-cli' }
+    [ordered]@{ RelativeFilePath = "cercano-$Version-windows-x64\bin\cercano-cli.exe" }
   )
 }
 
@@ -25,7 +25,7 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if ($Release.body) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       $Document = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
       $Skip = $false
       $SkippedHeadingLevel = 0
@@ -37,22 +37,16 @@ if ($Update.NeedsMetadata) {
             if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
           }
         }
-        if ($Skip -and $Node.InnerText -match '^\s*Full Changelog') { $Skip = $false }
         if (-not $Skip) { $Node }
       }
-      $Notes = $Nodes | Get-TextContent | Format-Text
-      if ($Notes) {
-        # ReleaseNotes (en-US)
-        $Update.CandidateState.Locale += [ordered]@{
-          Locale = 'en-US'
-          Key    = 'ReleaseNotes'
-          Value  = $Notes
-        }
-      } else {
-        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Update.CandidateState.Version)"
+      # ReleaseNotes (en-US)
+      $Update.CandidateState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotes'
+        Value  = $Nodes | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message 'No release notes.'
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message 'No release notes in the GitHub body.'
     }
 
     # ReleaseNotesUrl (en-US)

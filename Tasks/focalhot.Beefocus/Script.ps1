@@ -8,8 +8,9 @@ $Context.CurrentState.Version = $Asset.href.Split('/')[-1].Split('-')[1]
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'x64'
-  InstallerUrl = $Asset.href
+  Architecture  = 'x64'
+  InstallerType = 'inno'
+  InstallerUrl  = $Asset.href
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
@@ -17,6 +18,6 @@ if ($Update.NeedsMetadata) {
   # RealVersion
   $InstallerUrl = $Update.CandidateState.Installer[0].InstallerUrl
   $Context.InstallerFiles[$InstallerUrl] = $InstallerFile = Get-TempFile -Uri $InstallerUrl
-  $Update.CandidateState.RealVersion = (Get-InnoInfo -Path $InstallerFile).AppVersion
+  $Update.CandidateState.RealVersion = $InstallerFile | Read-ProductVersionFromInno
 }
 Complete-DumplingsTaskUpdate -Context $Context -Update $Update

@@ -19,7 +19,7 @@ if ($Update.NeedsMetadata) {
     $Update.CandidateState.ReleaseTime = $Object1.published_at.ToUniversalTime()
 
     # ReleaseNotes
-    if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
+    if (Test-HasMeaningfulReleaseBody -Body $Object1.body) {
       $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'

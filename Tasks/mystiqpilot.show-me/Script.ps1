@@ -1,4 +1,4 @@
-param($Context)
+﻿param($Context)
 
 $Release = Invoke-DumplingsTaskSource
 
@@ -6,13 +6,12 @@ $Release = Invoke-DumplingsTaskSource
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
-$SetupAsset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('-windows-x86_64-winget.zip') } -Label 'Windows x64 winget portable archive'
+$SetupAsset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.zip') -and $_.name -match 'windows' -and $_.name.Contains('x86_64') -and $_.name -match 'winget' } -Label 'Windows x64 winget portable archive'
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture                = 'x64'
-  InstallerType               = 'zip'
-  NestedInstallerType         = 'portable'
-  ArchiveBinariesDependOnPath = $true
-  InstallerUrl                = $SetupAsset.browser_download_url | ConvertTo-UnescapedUri
+  Architecture        = 'x64'
+  InstallerType       = 'zip'
+  NestedInstallerType = 'portable'
+  InstallerUrl        = $SetupAsset.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
@@ -35,31 +34,29 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       $ReleaseNotesDocument = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-      $Nodes = @($ReleaseNotesDocument.ChildNodes)
-      # The body repeats itself in Ukrainian after the "Українською" heading; the nodes before it are the English notes.
-      $BoundaryIndex = -1
-      for ($i = 0; $i -lt $Nodes.Count; $i++) {
-        if ($Nodes[$i].Name -match '^h([1-6])$' -and $Nodes[$i].InnerText -match '^\s*Українською\s*$') { $BoundaryIndex = $i; break }
-      }
+      $InUkrainian = $false
       $Skip = $false
       $SkippedHeadingLevel = 0
       $EnglishNodes = [System.Collections.Generic.List[object]]::new()
       $UkrainianNodes = [System.Collections.Generic.List[object]]::new()
-      for ($i = 0; $i -lt $Nodes.Count; $i++) {
-        $Node = $Nodes[$i]
+      for ($Node = $ReleaseNotesDocument.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
         if ($Node.Name -eq 'hr') { continue }
         if ($Node.Name -match '^h([1-6])$') {
           $HeadingLevel = [int]$Matches[1]
+          if ($Node.InnerText -match '^\s*Українською\s*$') {
+            $InUkrainian = $true
+            $Skip = $false
+            continue
+          }
           if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
             $Skip = $Node.InnerText -match '^\s*(Downloads?|Завантаження|Hash(?:es)?|Checksums?|SHA-256|Licen[cs]e|Ліцензія)\s*(?:·.*)?$'
             if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
           }
-          if ($i -eq $BoundaryIndex) { $Skip = $false; continue }
         }
         if ($Skip) { continue }
-        if ($i -lt $BoundaryIndex -and $Node.InnerText -notmatch '[\u0400-\u04FF]') { $EnglishNodes.Add($Node) } else { $UkrainianNodes.Add($Node) }
+        if (-not $InUkrainian -and $Node.InnerText -notmatch '[\u0400-\u04FF]') { $EnglishNodes.Add($Node) } else { $UkrainianNodes.Add($Node) }
       }
 
       # ReleaseNotes (en-US)

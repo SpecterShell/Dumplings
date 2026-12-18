@@ -1,41 +1,37 @@
 param($Context)
 
 $Release = Invoke-DumplingsTaskSource
-$Exe = @($Release.assets | Where-Object { $_.name.EndsWith('.exe') -and $_.name.Contains('x64') -and $_.name -match '^Pond-' -and $_.name -notmatch 'debug|portable|update' })
-if ($Exe.Count -ne 1) {
-  throw "Expected one x64 Pond installer EXE, found $($Exe.Count)."
-}
 
 # Version
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
+$X64Asset = Select-DumplingsAsset -Assets $Release.assets -NamePattern '\.exe$' -Predicate { $_.name.Contains('x64') -and $_.name -notmatch 'debug|portable|update' } -Label 'x64 setup installer'
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'nullsoft'
-  AppsAndFeaturesEntries = @(
-    [ordered]@{ DisplayName = "Pond $($Context.CurrentState.Version)" }
-  )
-  InstallerUrl  = $Exe[0].browser_download_url | ConvertTo-UnescapedUri
+  InstallerUrl  = $X64Asset.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
 if ($Update.NeedsMetadata) {
-  $Candidate = $Update.CandidateState
-  $Candidate.Locale += [ordered]@{
-    Locale = 'en-US'
-    Key    = 'ReleaseNotesUrl'
-    Value  = $null
-  }
-
   try {
     # ReleaseTime
-    $Candidate.ReleaseTime = $Release.published_at.ToUniversalTime()
+    $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    $null = Register-DumplingsTaskIce -Context $Context -GitHubRelease $Release -CurrentState $Candidate
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
+      # ReleaseNotes (en-US)
+      $Update.CandidateState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotes'
+        Value  = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+      }
+    } else {
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No meaningful release body for version $($Update.CandidateState.Version)"
+    }
 
     # ReleaseNotesUrl (en-US)
-    $Candidate.Locale += [ordered]@{
+    $Update.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = $Release.html_url

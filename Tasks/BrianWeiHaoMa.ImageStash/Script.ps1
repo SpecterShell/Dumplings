@@ -8,13 +8,9 @@ $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 # Installer
 $MsiAsset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.msi') } -Label 'Windows x64 MSI installer'
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture           = 'x64'
-  InstallerType          = 'wix'
-  Scope                  = 'machine'
-  ProductCode            = '{FD63330C-6514-4503-B8B7-0DCB51AD95EE}'
-  InstallerSwitches      = [ordered]@{ InstallLocation = 'INSTALLFOLDER="<INSTALLPATH>"' }
-  AppsAndFeaturesEntries = @([ordered]@{ UpgradeCode = '{63258392-F785-442F-8EF1-A2B363CDFBAC}' })
-  InstallerUrl           = $MsiAsset.browser_download_url | ConvertTo-UnescapedUri
+  Architecture  = 'x64'
+  InstallerType = 'wix'
+  InstallerUrl  = $MsiAsset.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
@@ -23,7 +19,7 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       # ReleaseNotes (en-US)
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'

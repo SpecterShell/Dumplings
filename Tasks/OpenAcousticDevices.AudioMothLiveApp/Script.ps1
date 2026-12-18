@@ -15,15 +15,6 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($Update.NeedsMetadata) {
-  # Preserve the copyright notice from the tagged license, not the release year.
-  $LicenseText = Invoke-RestMethod -Uri "https://raw.githubusercontent.com/OpenAcousticDevices/AudioMoth-Live-App/$($Release.tag_name)/LICENSE"
-  if ($LicenseText -notmatch '(?m)^(Copyright [^\r\n]+)') { throw 'Missing AudioMoth copyright notice' }
-  $Update.CandidateState.Locale += [ordered]@{
-    Locale = 'en-GB'
-    Key    = 'Copyright'
-    Value  = $Matches[1]
-  }
-
   try {
     # ReleaseNotesUrl (en-GB)
     $Update.CandidateState.Locale += [ordered]@{
@@ -35,7 +26,7 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       # ReleaseNotes (en-GB)
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'en-GB'

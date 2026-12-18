@@ -6,28 +6,17 @@ $Release = Invoke-DumplingsTaskSource
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
-$VersionPattern = [regex]::Escape($Context.CurrentState.Version)
-$X64Assets = @($Release.assets | Where-Object { $_.name -match "^tomoru-setup-${VersionPattern}-amd64\.exe$" })
-if ($X64Assets.Count -ne 1) {
-  throw "Expected one x64 Windows NSIS setup installer, found $($X64Assets.Count)."
-}
-
-$Arm64Assets = @($Release.assets | Where-Object { $_.name -match "^tomoru-setup-${VersionPattern}-arm64\.exe$" })
-if ($Arm64Assets.Count -ne 1) {
-  throw "Expected one arm64 Windows NSIS setup installer, found $($Arm64Assets.Count)."
-}
-
+$X64Setup = Select-DumplingsAsset -Assets $Release.assets -Label 'x64 setup' -Predicate { $_.name.EndsWith('.exe') -and $_.name -match 'setup' -and $_.name -match 'amd64' }
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'nullsoft'
-  Scope         = 'user'
-  InstallerUrl  = $X64Assets[0].browser_download_url | ConvertTo-UnescapedUri
+  InstallerUrl  = $X64Setup.browser_download_url | ConvertTo-UnescapedUri
 }
+$Arm64Setup = Select-DumplingsAsset -Assets $Release.assets -Label 'arm64 setup' -Predicate { $_.name.EndsWith('.exe') -and $_.name -match 'setup' -and $_.name -match 'arm64' }
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'arm64'
   InstallerType = 'nullsoft'
-  Scope         = 'user'
-  InstallerUrl  = $Arm64Assets[0].browser_download_url | ConvertTo-UnescapedUri
+  InstallerUrl  = $Arm64Setup.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
@@ -36,33 +25,28 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       $Document = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
       $Skip = $false
       $SkippedHeadingLevel = 0
-      $ReleaseNotesNodes = for ($Node = $Document.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+      $Nodes = for ($Node = $Document.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
         if ($Node.Name -match '^h([1-6])$') {
-          $HeadingLevel = [int]$Matches[1]
-          if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-            $Skip = $Node.InnerText -match '^\s*(?:Downloads?|Install(?:ation)?)\s*$'
-            if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
+          $Level = [int]$Matches[1]
+          if (-not $Skip -or $Level -le $SkippedHeadingLevel) {
+            $Skip = $Node.InnerText -match '^\s*(Downloads?|Install|Installation)\s*$'
+            if ($Skip) { $SkippedHeadingLevel = $Level }
           }
         }
         if (-not $Skip) { $Node }
       }
-      $Notes = $ReleaseNotesNodes | Get-TextContent | Format-Text
-      if (-not [string]::IsNullOrWhiteSpace($Notes)) {
-        # ReleaseNotes (en-US)
-        $Update.CandidateState.Locale += [ordered]@{
-          Locale = 'en-US'
-          Key    = 'ReleaseNotes'
-          Value  = $Notes
-        }
-      } else {
-        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Update.CandidateState.Version)"
+      # ReleaseNotes (en-US)
+      $Update.CandidateState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotes'
+        Value  = $Nodes | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Update.CandidateState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message 'No release notes in the GitHub body.'
     }
 
     # ReleaseNotesUrl (en-US)
@@ -75,5 +59,4 @@ if ($Update.NeedsMetadata) {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-
 Complete-DumplingsTaskUpdate -Context $Context -Update $Update

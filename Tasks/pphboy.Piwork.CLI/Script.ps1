@@ -1,4 +1,4 @@
-param($Context)
+﻿param($Context)
 
 $Release = Invoke-DumplingsTaskSource
 
@@ -8,8 +8,9 @@ $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 # Installer
 $Asset = Select-DumplingsAsset -Assets $Release.assets -Label 'x64 CLI executable' -Predicate { $_.name.EndsWith('.exe') -and $_.name.Contains('amd64') -and $_.name.Contains('cli') }
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'x64'
-  InstallerUrl = $Asset.browser_download_url | ConvertTo-UnescapedUri
+  Architecture  = 'x64'
+  InstallerType = 'portable'
+  InstallerUrl  = $Asset.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
@@ -18,20 +19,20 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
-      $Document = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
+      $ReleaseNotesDocument = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
       $Skip = $false
       $SkippedHeadingLevel = 0
       $IsChinese = $false
       $NodesEn = [System.Collections.Generic.List[object]]::new()
       $NodesZh = [System.Collections.Generic.List[object]]::new()
-      for ($Node = $Document.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+      for ($Node = $ReleaseNotesDocument.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
         if ($Node.Name -match '^h([1-6])$') {
-          $Level = [int]$Matches[1]
+          $HeadingLevel = [int]$Matches[1]
           if ($Node.InnerText -match '^\s*(中文|Chinese)\s*$') { $IsChinese = $true; $Skip = $false; $SkippedHeadingLevel = 0; continue }
-          if (-not $Skip -or $Level -le $SkippedHeadingLevel) {
+          if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
             $Skip = $Node.InnerText -match '^\s*(Downloads?|Install|Installation|Hash(?:es)?|Checksums?|SHA-256)\s*$'
-            if ($Skip) { $SkippedHeadingLevel = $Level }
+            if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
           }
         }
         if ($Skip) { continue }
@@ -47,7 +48,7 @@ if ($Update.NeedsMetadata) {
           Value  = $NodesEn | Get-TextContent | Format-Text
         }
       } else {
-        Write-DumplingsTaskLog -Context $Context -Level Warning -Message 'No ReleaseNotes (en-US) in the GitHub body.'
+        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Update.CandidateState.Version)"
       }
 
       if ($NodesZh.Count) {
@@ -59,13 +60,14 @@ if ($Update.NeedsMetadata) {
         }
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message 'No release notes in the GitHub body.'
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No meaningful release body for version $($Update.CandidateState.Version)"
     }
 
-    # ReleaseNotesUrl: the release tag page is shared by both locales.
+    # ReleaseNotesUrl (en-US)
     $Update.CandidateState.Locale += [ordered]@{
-      Key   = 'ReleaseNotesUrl'
-      Value = $Release.html_url
+      Locale = 'en-US'
+      Key    = 'ReleaseNotesUrl'
+      Value  = $Release.html_url
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_

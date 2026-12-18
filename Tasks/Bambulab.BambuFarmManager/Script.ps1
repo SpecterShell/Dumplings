@@ -1,7 +1,5 @@
 ﻿param($Context)
 
-$ReleaseNotesSkipHeading = '下载链接|Download Links'
-
 # Version and installer come from the official Bambu Lab wiki quick start page.
 $Object = Invoke-WebRequest -Uri 'https://wiki.bambulab.com/en/software/bambu-farm-manager'
 if ($Object.Content -notmatch 'bambu-farm-manager-client-v(\d+(?:\.\d+)+)-x64\.exe') {
@@ -54,9 +52,9 @@ if ($Update.NeedsMetadata) {
       $Update.CandidateState.ReleaseTime = $NotesEn.SelectSingleNode('//page').Attributes['created-at'].Value | Get-Date -AsUTC
 
       $NotesEn.SelectNodes("//a[@class='toc-anchor']") | ForEach-Object { $null = $_.Remove() }
-      $TitleNodes = $NotesEn.SelectNodes('//h2')
-      if ($TitleNodes.Count) {
-        $ReleaseNotesNodes = for ($Node = $TitleNodes.Where({ $_.InnerText -notmatch $ReleaseNotesSkipHeading }, 'First')[0]; $Node; $Node = $Node.NextSibling) { $Node }
+      $ReleaseNotesTitleNode = $NotesEn.SelectSingleNode("//h2[not(contains(., 'Download Links') or contains(., '下载链接'))]")
+      if ($ReleaseNotesTitleNode) {
+        $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode; $Node; $Node = $Node.NextSibling) { $Node }
         # ReleaseNotes (en-US)
         $Update.CandidateState.Locale += [ordered]@{
           Locale = 'en-US'
@@ -69,9 +67,9 @@ if ($Update.NeedsMetadata) {
 
       $NotesZh = Invoke-WebRequest -Uri $NotesZhUrl | ConvertFrom-Html
       $NotesZh.SelectNodes("//a[@class='toc-anchor']") | ForEach-Object { $null = $_.Remove() }
-      $ZhTitleNodes = $NotesZh.SelectNodes('//h2')
-      if ($ZhTitleNodes.Count) {
-        $ZhReleaseNotesNodes = for ($Node = $ZhTitleNodes.Where({ $_.InnerText -notmatch $ReleaseNotesSkipHeading }, 'First')[0]; $Node; $Node = $Node.NextSibling) { $Node }
+      $ZhReleaseNotesTitleNode = $NotesZh.SelectSingleNode("//h2[not(contains(., 'Download Links') or contains(., '下载链接'))]")
+      if ($ZhReleaseNotesTitleNode) {
+        $ZhReleaseNotesNodes = for ($Node = $ZhReleaseNotesTitleNode; $Node; $Node = $Node.NextSibling) { $Node }
         # ReleaseNotes (zh-CN)
         $Update.CandidateState.Locale += [ordered]@{
           Locale = 'zh-CN'

@@ -8,14 +8,16 @@ $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 # Installer
 $X64 = Select-DumplingsAsset -Assets $Release.assets -Label 'x86_64 setup' -Predicate { $_.name -match '^Kuana-\d' -and $_.name.EndsWith('.exe') -and $_.name.Contains('x86_64') -and $_.name -match 'setup' }
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'x64'
-  InstallerUrl = $X64.browser_download_url | ConvertTo-UnescapedUri
+  Architecture  = 'x64'
+  InstallerType = 'inno'
+  InstallerUrl  = $X64.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Arm64 = Select-DumplingsAsset -Assets $Release.assets -Label 'aarch64 setup' -Predicate { $_.name -match '^Kuana-\d' -and $_.name.EndsWith('.exe') -and $_.name.Contains('aarch64') -and $_.name -match 'setup' }
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'arm64'
-  InstallerUrl = $Arm64.browser_download_url | ConvertTo-UnescapedUri
+  Architecture  = 'arm64'
+  InstallerType = 'inno'
+  InstallerUrl  = $Arm64.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
@@ -24,7 +26,7 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if ($Release.body) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       $Document = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
       $Skip = $false
       $SkippedHeadingLevel = 0

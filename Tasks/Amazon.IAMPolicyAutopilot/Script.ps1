@@ -6,23 +6,19 @@ $Release = Invoke-DumplingsTaskSource
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
-$X64Assets = @($Release.assets | Where-Object { $_.name.EndsWith('.zip') -and $_.name.Contains('x86_64') -and $_.name -match 'windows' -and $_.name -match 'msvc' })
-$Arm64Assets = @($Release.assets | Where-Object { $_.name.EndsWith('.zip') -and $_.name.Contains('aarch64') -and $_.name -match 'windows' -and $_.name -match 'msvc' })
-if ($X64Assets.Count -ne 1 -or $Arm64Assets.Count -ne 1) {
-  throw "Expected one x64 and one arm64 Windows portable ZIP archive, found $($X64Assets.Count) x64 and $($Arm64Assets.Count) arm64."
-}
-
+$X64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.zip') -and $_.name.Contains('x86_64') -and $_.name -match 'windows' -and $_.name -match 'msvc' } -Label 'Windows x64 portable ZIP archive'
 $Context.CurrentState.Installer += [ordered]@{
   Architecture        = 'x64'
   InstallerType       = 'zip'
   NestedInstallerType = 'portable'
-  InstallerUrl        = $X64Assets[0].browser_download_url | ConvertTo-UnescapedUri
+  InstallerUrl        = $X64Asset.browser_download_url | ConvertTo-UnescapedUri
 }
+$Arm64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.zip') -and $_.name.Contains('aarch64') -and $_.name -match 'windows' -and $_.name -match 'msvc' } -Label 'Windows arm64 portable ZIP archive'
 $Context.CurrentState.Installer += [ordered]@{
   Architecture        = 'arm64'
   InstallerType       = 'zip'
   NestedInstallerType = 'portable'
-  InstallerUrl        = $Arm64Assets[0].browser_download_url | ConvertTo-UnescapedUri
+  InstallerUrl        = $Arm64Asset.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
@@ -31,7 +27,7 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       $Document = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
       # ReleaseNotes (en-US)
       $Update.CandidateState.Locale += [ordered]@{

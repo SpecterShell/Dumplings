@@ -6,13 +6,13 @@ $Release = Invoke-DumplingsTaskSource
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
-$X64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name -match '^PandaCode-Windows-x64-setup\.exe$' } -Label 'Windows x64 setup installer'
+$X64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.exe') -and $_.name.Contains('x64') -and $_.name -match 'setup' } -Label 'Windows x64 setup installer'
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'nullsoft'
   InstallerUrl  = $X64Asset.browser_download_url | ConvertTo-UnescapedUri
 }
-$Arm64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name -match '^PandaCode-Windows-arm64-setup\.exe$' } -Label 'Windows arm64 setup installer'
+$Arm64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.exe') -and $_.name.Contains('arm64') -and $_.name -match 'setup' } -Label 'Windows arm64 setup installer'
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'arm64'
   InstallerType = 'nullsoft'

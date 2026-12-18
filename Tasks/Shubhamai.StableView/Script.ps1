@@ -6,30 +6,20 @@ $Release = Invoke-DumplingsTaskSource
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
-$Asset = Select-DumplingsAsset -Assets $Release.assets -Label 'windows x86_64 msi' -Predicate {
-  $_.name.EndsWith('.msi') -and $_.name.Contains('x86_64') -and $_.name -match 'Windows' -and $_.name -match 'StableView' -and $_.name -notmatch 'debug|update'
-}
+$Asset = Select-DumplingsAsset -Assets $Release.assets -Label 'windows x86_64 msi' -Predicate { $_.name.EndsWith('.msi') -and $_.name.Contains('x86_64') -and $_.name -match 'StableView' -and $_.name -notmatch 'debug|update' }
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'x64'
-  InstallerUrl = $Asset.browser_download_url | ConvertTo-UnescapedUri
+  Architecture  = 'x64'
+  InstallerType = 'wix'
+  InstallerUrl  = $Asset.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
 if ($Update.NeedsMetadata) {
-  # Preserve the copyright notice from the tagged license, not the release year.
-  $LicenseText = Invoke-RestMethod -Uri "https://raw.githubusercontent.com/Shubhamai/StableView/$($Release.tag_name)/LICENSE"
-  if ($LicenseText -notmatch '(?m)^(Copyright [^\r\n]+)') { throw 'Missing StableView copyright notice' }
-  $Update.CandidateState.Locale += [ordered]@{
-    Locale = 'en-US'
-    Key    = 'Copyright'
-    Value  = $Matches[1]
-  }
-
   try {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if ($Release.body) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       # ReleaseNotes (en-US)
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'

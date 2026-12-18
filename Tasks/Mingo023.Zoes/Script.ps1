@@ -7,13 +7,12 @@ $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
 # The desktop archive is x64 only; the arm64 artifact in the same release is the standalone pocketd daemon.
-$DesktopAsset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.zip') -and $_.name.StartsWith('Zoes-') -and $_.name.Contains('windows') -and $_.name.Contains('amd64') } -Label 'Windows x64 Zoes desktop archive'
+$DesktopAsset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.zip') -and $_.name -match '^Zoes' -and $_.name.Contains('windows') -and $_.name.Contains('amd64') } -Label 'Windows x64 Zoes desktop archive'
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture                = 'x64'
-  InstallerType               = 'zip'
-  NestedInstallerType         = 'portable'
-  ArchiveBinariesDependOnPath = $true
-  InstallerUrl                = $DesktopAsset.browser_download_url | ConvertTo-UnescapedUri
+  Architecture        = 'x64'
+  InstallerType       = 'zip'
+  NestedInstallerType = 'portable'
+  InstallerUrl        = $DesktopAsset.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
@@ -22,7 +21,7 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       $ReleaseNotesDocument = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
       $Skip = $false
       $SkippedHeadingLevel = 0
@@ -47,10 +46,11 @@ if ($Update.NeedsMetadata) {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Update.CandidateState.Version)"
     }
 
-    # ReleaseNotesUrl
+    # ReleaseNotesUrl (en-US)
     $Update.CandidateState.Locale += [ordered]@{
-      Key   = 'ReleaseNotesUrl'
-      Value = $Release.html_url
+      Locale = 'en-US'
+      Key    = 'ReleaseNotesUrl'
+      Value  = $Release.html_url
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_

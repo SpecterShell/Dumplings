@@ -6,16 +6,18 @@ $Release = Invoke-DumplingsTaskSource
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
-$Asset = Select-DumplingsAsset -Assets $Release.assets -Label 'windows x64 setup' -Predicate { $_.name.EndsWith('.exe') -and $_.name.StartsWith('Regis-Setup-') -and $_.name -match 'x64' }
+$Asset = Select-DumplingsAsset -Assets $Release.assets -Label 'windows x64 setup' -Predicate { $_.name.EndsWith('.exe') -and $_.name -match 'Setup' -and $_.name -match 'x64' }
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'x64'
-  InstallerUrl = $Asset.browser_download_url | ConvertTo-UnescapedUri
+  Architecture  = 'x64'
+  InstallerType = 'exe'
+  InstallerUrl  = $Asset.browser_download_url | ConvertTo-UnescapedUri
 }
 
-$Asset = Select-DumplingsAsset -Assets $Release.assets -Label 'windows arm64 setup' -Predicate { $_.name.EndsWith('.exe') -and $_.name.StartsWith('Regis-Setup-') -and $_.name -match 'arm64' }
+$Asset = Select-DumplingsAsset -Assets $Release.assets -Label 'windows arm64 setup' -Predicate { $_.name.EndsWith('.exe') -and $_.name -match 'Setup' -and $_.name -match 'arm64' }
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'arm64'
-  InstallerUrl = $Asset.browser_download_url | ConvertTo-UnescapedUri
+  Architecture  = 'arm64'
+  InstallerType = 'exe'
+  InstallerUrl  = $Asset.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
@@ -24,16 +26,23 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if ($Release.body) {
-      # ReleaseNotes (zh-CN); keep the change sections and drop the trailing download tables, SHA-256 code block and usage tips by cutting at the first markdown table row, then removing any dangling section-heading line
-      $Body = ($Release.body -split '(?m)^\|')[0].TrimEnd()
-      $Lines = $Body -split "\r?\n"
-      while ($Lines.Count -and $Lines[-1] -match '^\s*#+\s') { $Lines = $Lines[0..($Lines.Count - 2)] }
-      $Body = $Lines -join "`n"
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
+      $ReleaseNotesDocument = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+      $ReleaseNotesNodes = [System.Collections.Generic.List[object]]::new()
+      for ($Node = $ReleaseNotesDocument.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+        if ($Node.Name -eq 'table') {
+          while ($ReleaseNotesNodes.Count -gt 0 -and ($ReleaseNotesNodes[$ReleaseNotesNodes.Count - 1].Name -eq '#text' -or $ReleaseNotesNodes[$ReleaseNotesNodes.Count - 1].Name -match '^h[1-6]$')) {
+            $ReleaseNotesNodes.RemoveAt($ReleaseNotesNodes.Count - 1)
+          }
+          break
+        }
+        $ReleaseNotesNodes.Add($Node)
+      }
+      # ReleaseNotes (zh-CN)
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
-        Value  = $Body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message 'No release notes.'

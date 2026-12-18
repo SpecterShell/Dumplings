@@ -6,10 +6,7 @@ $Release = Invoke-DumplingsTaskSource
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
-$Msi = Select-DumplingsAsset -Assets $Release.assets -Label 'windows x64 msi' -Predicate {
-  $_.name -eq 'nuhxboard-x86_64-pc-windows-msvc.msi'
-}
-
+$Msi = Select-DumplingsAsset -Assets $Release.assets -Label 'windows x64 msi' -Predicate { $_.name.EndsWith('.msi') -and $_.name.Contains('x86_64') }
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'wix'
@@ -22,7 +19,7 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if ($Release.body) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       $Document = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'pipetables', 'emojis', 'hardlinebreak'
       $Heading = $Document.SelectSingleNode('//h2')
       $Nodes = for ($Node = $Heading; $Node -and !($Node.Name -eq 'h2' -and $Node.InnerText -match '^Downloads?\b'); $Node = $Node.NextSibling) { $Node }

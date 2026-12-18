@@ -1,4 +1,4 @@
-param($Context)
+﻿param($Context)
 
 $Release = Invoke-DumplingsTaskSource
 
@@ -6,41 +6,42 @@ $Release = Invoke-DumplingsTaskSource
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
-$X64Exe = @($Release.assets | Where-Object { $_.name.EndsWith('.exe') -and $_.name -match 'mytwig' -and $_.name -match 'setup' -and $_.name -match '(?:amd64|x64|x86_64)' -and $_.name -notmatch 'debug|portable|update' })
-$Arm64Exe = @($Release.assets | Where-Object { $_.name.EndsWith('.exe') -and $_.name -match 'mytwig' -and $_.name -match 'setup' -and $_.name -match '(?:arm64|aarch64)' -and $_.name -notmatch 'debug|portable|update' })
-if ($X64Exe.Count -ne 1 -or $Arm64Exe.Count -ne 1) {
-  throw "Expected one x64 MyTwig setup EXE and one arm64 MyTwig setup EXE for $($Release.tag_name), found $($X64Exe.Count) x64 EXE and $($Arm64Exe.Count) arm64 EXE."
-}
-
+$X64Exe = Select-DumplingsAsset -Assets $Release.assets -Label 'x64 setup' -Predicate { $_.name.EndsWith('.exe') -and $_.name -match 'setup' -and $_.name -match '(?:amd64|x64|x86_64)' -and $_.name -notmatch 'debug|portable|update' }
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'nullsoft'
-  InstallerUrl  = $X64Exe[0].browser_download_url | ConvertTo-UnescapedUri
+  InstallerUrl  = $X64Exe.browser_download_url | ConvertTo-UnescapedUri
 }
+$Arm64Exe = Select-DumplingsAsset -Assets $Release.assets -Label 'arm64 setup' -Predicate { $_.name.EndsWith('.exe') -and $_.name -match 'setup' -and $_.name -match '(?:arm64|aarch64)' -and $_.name -notmatch 'debug|portable|update' }
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'arm64'
   InstallerType = 'nullsoft'
-  InstallerUrl  = $Arm64Exe[0].browser_download_url | ConvertTo-UnescapedUri
+  InstallerUrl  = $Arm64Exe.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
 if ($Update.NeedsMetadata) {
-  $Candidate = $Update.CandidateState
-  $Candidate.Locale += [ordered]@{
-    Locale = 'en-US'
-    Key    = 'ReleaseNotesUrl'
-    Value  = $null
-  }
   try {
-    if ($Release.published_at) {
-      $Candidate.ReleaseTime = $Release.published_at.ToUniversalTime()
-    }
+    # ReleaseTime
+    $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       $ReleaseNotesDocument = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+      $EnNodes = [System.Collections.Generic.List[object]]::new()
+      $ZhNodes = [System.Collections.Generic.List[object]]::new()
+      $InChinese = $false
       $Skip = $false
       $SkippedHeadingLevel = 0
-      $ReleaseNotesNodes = for ($Node = $ReleaseNotesDocument.FirstChild; $Node; $Node = $Node.NextSibling) {
+      for ($Node = $ReleaseNotesDocument.FirstChild; $Node; $Node = $Node.NextSibling) {
+        if (-not $InChinese -and ($Node.Name -eq 'hr' -or ($Node.Name -match '^(?:h[1-6]|p)$' -and $Node.InnerText.Trim() -match '^(?:中文|简体中文)$'))) {
+          $InChinese = $true
+          $Skip = $false
+          $SkippedHeadingLevel = 0
+          continue
+        }
+        if ($InChinese -and $Node.Name -match '^(?:h[1-6]|p)$' -and $Node.InnerText.Trim() -match '^(?:中文|简体中文)$') {
+          continue
+        }
         if ($Node.Name -match '^h([1-6])$') {
           $HeadingLevel = [int]$Matches[1]
           if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
@@ -48,27 +49,39 @@ if ($Update.NeedsMetadata) {
             if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
           }
         }
-        if (-not $Skip -and -not ($Node.Name -eq 'table' -and $Node.InnerText -match 'SHA-256')) { $Node }
+        if (-not $Skip -and -not ($Node.Name -eq 'table' -and $Node.InnerText -match 'SHA-256')) {
+          if ($InChinese) { $ZhNodes.Add($Node) } else { $EnNodes.Add($Node) }
+        }
       }
-      $Notes = if ($ReleaseNotesNodes) { $ReleaseNotesNodes | Get-TextContent | Format-Text } else { $null }
-      if (-not [string]::IsNullOrWhiteSpace($Notes)) {
-        $Candidate.Locale += [ordered]@{
+      if ($EnNodes.Count) {
+        # ReleaseNotes (en-US)
+        $Update.CandidateState.Locale += [ordered]@{
           Locale = 'en-US'
           Key    = 'ReleaseNotes'
-          Value  = $Notes
-        }
-        if (-not [string]::IsNullOrWhiteSpace($Release.html_url)) {
-          $Candidate.Locale += [ordered]@{
-            Locale = 'en-US'
-            Key    = 'ReleaseNotesUrl'
-            Value  = $Release.html_url
-          }
+          Value  = $EnNodes | Get-TextContent | Format-Text
         }
       } else {
-        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Candidate.Version)"
+        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Update.CandidateState.Version)"
+      }
+      if ($ZhNodes.Count) {
+        # ReleaseNotes (zh-CN)
+        $Update.CandidateState.Locale += [ordered]@{
+          Locale = 'zh-CN'
+          Key    = 'ReleaseNotes'
+          Value  = $ZhNodes | Get-TextContent | Format-Text
+        }
+      } else {
+        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($Update.CandidateState.Version)"
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Candidate.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes for version $($Update.CandidateState.Version)"
+    }
+
+    # ReleaseNotesUrl (en-US)
+    $Update.CandidateState.Locale += [ordered]@{
+      Locale = 'en-US'
+      Key    = 'ReleaseNotesUrl'
+      Value  = $Release.html_url
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_

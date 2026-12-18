@@ -6,10 +6,19 @@ $Release = Invoke-DumplingsTaskSource
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
-$Msi = Select-DumplingsAsset -Assets $Release.assets -Label 'x64 en-US msi' -Predicate { $_.name -match '^Lumia-\d' -and $_.name.EndsWith('.msi') -and $_.name.Contains('x64') -and $_.name.Contains('en-US') }
+$EnUsMsi = Select-DumplingsAsset -Assets $Release.assets -Label 'x64 en-US msi' -Predicate { $_.name.EndsWith('.msi') -and $_.name.Contains('x64') -and $_.name.Contains('en-US') }
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'x64'
-  InstallerUrl = $Msi.browser_download_url | ConvertTo-UnescapedUri
+  InstallerLocale = 'en-US'
+  Architecture    = 'x64'
+  InstallerType   = 'wix'
+  InstallerUrl    = $EnUsMsi.browser_download_url | ConvertTo-UnescapedUri
+}
+$ZhCnMsi = Select-DumplingsAsset -Assets $Release.assets -Label 'x64 zh-CN msi' -Predicate { $_.name.EndsWith('.msi') -and $_.name.Contains('x64') -and $_.name.Contains('zh-CN') }
+$Context.CurrentState.Installer += [ordered]@{
+  InstallerLocale = 'zh-CN'
+  Architecture    = 'x64'
+  InstallerType   = 'wix'
+  InstallerUrl    = $ZhCnMsi.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
@@ -18,7 +27,7 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if ($Release.body) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       $Document = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
       $Skip = $false
       $SkippedHeadingLevel = 0
@@ -47,6 +56,30 @@ if ($Update.NeedsMetadata) {
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = $Release.html_url
+    }
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
+  }
+
+  try {
+    $ZhDocument = Invoke-RestMethod -Uri 'https://raw.githubusercontent.com/iFence/Lumia/HEAD/Changelog-zh-CN.md' | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+    $ZhTitle = $ZhDocument.SelectSingleNode("//h2[normalize-space(.)='$($Release.tag_name)']")
+    if ($ZhTitle) {
+      $ZhNodes = for ($Node = $ZhTitle.NextSibling; $Node -and $Node.Name -ne 'h2' -and $Node.Name -ne 'hr'; $Node = $Node.NextSibling) { $Node }
+      # ReleaseNotes (zh-CN)
+      $Update.CandidateState.Locale += [ordered]@{
+        Locale = 'zh-CN'
+        Key    = 'ReleaseNotes'
+        Value  = $ZhNodes | Get-TextContent | Format-Text
+      }
+      # ReleaseNotesUrl (zh-CN)
+      $Update.CandidateState.Locale += [ordered]@{
+        Locale = 'zh-CN'
+        Key    = 'ReleaseNotesUrl'
+        Value  = "https://github.com/iFence/Lumia/blob/HEAD/Changelog-zh-CN.md#v$($Update.CandidateState.Version -replace '\.')"
+      }
+    } else {
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($Update.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_

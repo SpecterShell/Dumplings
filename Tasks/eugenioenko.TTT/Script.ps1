@@ -6,21 +6,17 @@ $Release = Invoke-DumplingsTaskSource
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
-$X64Assets = @($Release.assets | Where-Object { $_.name.EndsWith('.exe') -and $_.name.Contains('amd64') })
-$Arm64Assets = @($Release.assets | Where-Object { $_.name.EndsWith('.exe') -and $_.name.Contains('arm64') })
-if ($X64Assets.Count -ne 1 -or $Arm64Assets.Count -ne 1) {
-  throw "Expected one x64 and one arm64 Windows portable executable, found $($X64Assets.Count) x64 and $($Arm64Assets.Count) arm64."
-}
-
+$X64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.exe') -and $_.name.Contains('amd64') } -Label 'Windows x64 portable executable'
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'portable'
-  InstallerUrl  = $X64Assets[0].browser_download_url | ConvertTo-UnescapedUri
+  InstallerUrl  = $X64Asset.browser_download_url | ConvertTo-UnescapedUri
 }
+$Arm64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.exe') -and $_.name.Contains('arm64') } -Label 'Windows arm64 portable executable'
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'arm64'
   InstallerType = 'portable'
-  InstallerUrl  = $Arm64Assets[0].browser_download_url | ConvertTo-UnescapedUri
+  InstallerUrl  = $Arm64Asset.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
@@ -29,7 +25,7 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       $Document = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
       $Notes = for ($Node = $Document.FirstChild; $Node; $Node = $Node.NextSibling) {
         if ($Node.Name -eq 'h2' -and $Node.InnerText.Trim() -eq 'More') { break }

@@ -1,4 +1,4 @@
-param($Context)
+﻿param($Context)
 
 # Version and installer come from the official download page, which lists one current timestamp build.
 $Page = Invoke-WebRequest -Uri 'https://english.mingmeilab.com/download/'
@@ -41,12 +41,15 @@ if ($Update.NeedsMetadata) {
       # ReleaseTime
       $Update.CandidateState.ReleaseTime = $ReleaseItem.SelectSingleNode('.//time').GetAttributeValue('datetime', '') | Get-Date -Format 'yyyy-MM-dd'
 
-      $ReleaseNotes = $ReleaseItem.SelectNodes('./ul/li') | ForEach-Object { "- $($_.SelectNodes('./strong')[0].InnerText.Trim())：$($_.SelectNodes('./span')[0].InnerText.Trim())" }
+      $ListNode = $ReleaseItem.SelectSingleNode('./ul')
+      $ReleaseNotes = for ($Item = $ListNode.ChildNodes[0]; $Item; $Item = $Item.NextSibling) {
+        if ($Item.Name -eq 'li') { "$($Item.SelectSingleNode('./strong').InnerText.Trim())：$($Item.SelectSingleNode('./span').InnerText.Trim())" }
+      }
       # ReleaseNotes (zh-CN)
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotes | Format-Text
+        Value  = $ReleaseNotes | ConvertTo-UnorderedList | Format-Text
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No release notes entry for version $($Update.CandidateState.Version)"

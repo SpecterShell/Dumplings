@@ -21,7 +21,7 @@ $TrackingOptions = [ordered]@{
     } catch {
       $StatusCode = if ($_.Exception.Response) { [int]$_.Exception.Response.StatusCode } else { 0 }
       if ($StatusCode -in 404, 410) {
-        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "${ArchiveUrl} doesn't exist (HTTP $StatusCode), fallback to ${Uri1}"
+        Write-DumplingsTaskLog -Context $Context -Level Info -NoNotify -Message "${ArchiveUrl} doesn't exist (HTTP $StatusCode), fallback to ${Uri1}"
         return $null
       }
       throw

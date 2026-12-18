@@ -3,7 +3,6 @@ param($Context)
 $Release = Invoke-DumplingsTaskSource
 
 # Version
-if ($Release.tag_name -notmatch '^desktop-v') { throw "Unexpected release tag '$($Release.tag_name)'." }
 $Context.CurrentState.Version = $Release.tag_name -replace '^desktop-v'
 
 # Installer
@@ -14,11 +13,18 @@ $Context.CurrentState.Installer += [ordered]@{
   InstallerUrl  = $Asset.browser_download_url | ConvertTo-UnescapedUri
 }
 
-$Update = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+$Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState
 if ($Update.NeedsMetadata) {
   try {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
+
+    # ReleaseNotesUrl (en-US)
+    $Update.CandidateState.Locale += [ordered]@{
+      Locale = 'en-US'
+      Key    = 'ReleaseNotesUrl'
+      Value  = $Release.html_url
+    }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }

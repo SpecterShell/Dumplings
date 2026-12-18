@@ -8,12 +8,10 @@ $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 # Installer
 $ZipAsset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.zip') } -Label 'Windows x64 portable archive'
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture                = 'x64'
-  InstallerType               = 'zip'
-  NestedInstallerType         = 'portable'
-  ArchiveBinariesDependOnPath = $true
-  Commands                    = @('BillyPro')
-  InstallerUrl                = $ZipAsset.browser_download_url | ConvertTo-UnescapedUri
+  Architecture        = 'x64'
+  InstallerType       = 'zip'
+  NestedInstallerType = 'portable'
+  InstallerUrl        = $ZipAsset.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
@@ -22,7 +20,7 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (-not [string]::IsNullOrWhiteSpace($Release.body)) {
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       # ReleaseNotes (en-US)
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'

@@ -6,17 +6,18 @@ $Release = Invoke-DumplingsTaskSource
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
-$X64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('-installer.exe') -and $_.name.Contains('windows') -and $_.name.Contains('x86_64') } -Label 'Windows x64 Monocurl installer'
+$X64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.exe') -and $_.name.Contains('x86_64') -and $_.name -match 'installer' } -Label 'Windows x64 Monocurl installer'
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'x64'
-  InstallerUrl = $X64Asset.browser_download_url | ConvertTo-UnescapedUri
+  Architecture  = 'x64'
+  InstallerType = 'inno'
+  InstallerUrl  = $X64Asset.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
 if ($Update.NeedsMetadata) {
   $InstallerUrl = $Update.CandidateState.Installer[0].InstallerUrl
   $Context.InstallerFiles[$InstallerUrl] = $InstallerFile = Get-TempFile -Uri $InstallerUrl
-  $Update.CandidateState.RealVersion = (Get-InnoInfo -Path $InstallerFile).AppVersion
+  $Update.CandidateState.RealVersion = $InstallerFile | Read-ProductVersionFromInno
 
   try {
     # ReleaseTime

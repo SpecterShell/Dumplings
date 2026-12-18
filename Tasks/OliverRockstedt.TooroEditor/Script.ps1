@@ -3,25 +3,16 @@ param($Context)
 $Release = Invoke-DumplingsTaskSource
 
 # Version
-$Version = $Release.tag_name -replace '^release-'
-$Context.CurrentState.Version = $Version
+$Context.CurrentState.Version = $Release.tag_name -replace '^release-'
 
-# Installer: the Windows MSI is delivered inside a ZIP. The sibling .exe.zip holds the portable
-# binary instead of an installer and is left out of the manifest route.
-$Archive = Select-DumplingsAsset -Assets $Release.assets -Label 'windows x64 msi archive' -Predicate {
-  $_.name.EndsWith('-x86_64-windows.msi.zip')
-}
-
-# The archive member is named after the version, so it is derived from the selected asset name
-# rather than assumed: tooro-editor-<version>-x86_64-windows.msi.zip -> tooro-editor-<version>-x86_64.msi
-$NestedMsi = $Archive.name -replace '-windows\.msi\.zip$', '.msi'
-
+# Installer
+$Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.zip') -and $_.name.Contains('msi') -and $_.name.Contains('x86_64') -and $_.name.Contains('windows') } -Label 'Windows x64 MSI archive'
 $Context.CurrentState.Installer += [ordered]@{
   Architecture         = 'x64'
   InstallerType        = 'zip'
   NestedInstallerType  = 'wix'
-  NestedInstallerFiles = @([ordered]@{ RelativeFilePath = $NestedMsi })
-  InstallerUrl         = $Archive.browser_download_url | ConvertTo-UnescapedUri
+  NestedInstallerFiles = @([ordered]@{ RelativeFilePath = $Asset.name -replace '-windows\.msi\.zip$', '.msi' })
+  InstallerUrl         = $Asset.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
@@ -35,6 +26,27 @@ if ($Update.NeedsMetadata) {
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = $Release.html_url
+    }
+
+    $ReleaseNotesDocument = Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/sourcebox/tooro-editor/HEAD/CHANGELOG.md' | Read-ResponseContent | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+    $ReleaseNotesHeading = $ReleaseNotesDocument.SelectSingleNode("//h2[contains(., '$($Update.CandidateState.Version)')]")
+    if ($ReleaseNotesHeading) {
+      $ReleaseNotesNodes = for ($Node = $ReleaseNotesHeading.NextSibling; $Node -and $Node.Name -ne 'h2'; $Node = $Node.NextSibling) { $Node }
+      # ReleaseNotes (en-US)
+      $Update.CandidateState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotes'
+        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+      }
+      $Anchor = $ReleaseNotesHeading.InnerText.Trim().ToLowerInvariant() -replace '[^\w\s-]', '' -replace '\s', '-'
+      # ReleaseNotesUrl (en-US)
+      $Update.CandidateState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotesUrl'
+        Value  = "https://github.com/sourcebox/tooro-editor/blob/HEAD/CHANGELOG.md#$Anchor"
+      }
+    } else {
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Update.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_

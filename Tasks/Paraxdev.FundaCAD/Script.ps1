@@ -5,23 +5,19 @@ $Release = Invoke-DumplingsTaskSource
 # Version
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
-# Installers
-$Msi = Select-DumplingsAsset -Assets $Release.assets -Label 'windows x64 msi' -Predicate {
-  $_.name -eq 'FundaCAD-windows-x64.msi'
-}
-$Setup = Select-DumplingsAsset -Assets $Release.assets -Label 'windows x64 setup' -Predicate {
-  $_.name -eq 'FundaCAD-windows-x64-setup.exe'
-}
-
-$Context.CurrentState.Installer += [ordered]@{
-  Architecture  = 'x64'
-  InstallerType = 'wix'
-  InstallerUrl  = $Msi.browser_download_url | ConvertTo-UnescapedUri
-}
+# Installer
+$SetupAsset = Select-DumplingsAsset -Assets $Release.assets -NamePattern '\.exe$' -Predicate { $_.name -match 'x64' -and $_.name -match 'setup' } -Label 'x64 setup installer'
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'nullsoft'
-  InstallerUrl  = $Setup.browser_download_url | ConvertTo-UnescapedUri
+  InstallerUrl  = $SetupAsset.browser_download_url | ConvertTo-UnescapedUri
+}
+
+$MsiAsset = Select-DumplingsAsset -Assets $Release.assets -NamePattern '\.msi$' -Predicate { $_.name -match 'x64' } -Label 'x64 MSI installer'
+$Context.CurrentState.Installer += [ordered]@{
+  Architecture  = 'x64'
+  InstallerType = 'wix'
+  InstallerUrl  = $MsiAsset.browser_download_url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
@@ -30,23 +26,23 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if ($Release.body) {
-      $Document = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'pipetables', 'emojis', 'hardlinebreak'
-      $Heading = $Document.SelectSingleNode('//h2')
-      $Nodes = for ($Node = $Heading; $Node -and !($Node.Name -eq 'h2' -and $Node.InnerText -match '^Downloads?\b'); $Node = $Node.NextSibling) { $Node }
-      # ReleaseNotes (en-US)
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
+      $ReleaseNotesDocument = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'pipetables', 'emojis', 'hardlinebreak'
+      $ReleaseNotesHeading = $ReleaseNotesDocument.SelectSingleNode('//h2')
+      $ReleaseNotesNodes = for ($Node = $ReleaseNotesHeading; $Node -and !($Node.Name -eq 'h2' -and $Node.InnerText -match '^Downloads?\b'); $Node = $Node.NextSibling) { $Node }
+      # ReleaseNotes (en-GB)
       $Update.CandidateState.Locale += [ordered]@{
-        Locale = 'en-US'
+        Locale = 'en-GB'
         Key    = 'ReleaseNotes'
-        Value  = $Nodes | Get-TextContent | Format-Text
+        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message 'No release notes.'
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No meaningful release body for version $($Update.CandidateState.Version)"
     }
 
-    # ReleaseNotesUrl (en-US)
+    # ReleaseNotesUrl (en-GB)
     $Update.CandidateState.Locale += [ordered]@{
-      Locale = 'en-US'
+      Locale = 'en-GB'
       Key    = 'ReleaseNotesUrl'
       Value  = $Release.html_url
     }

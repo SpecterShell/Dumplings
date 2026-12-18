@@ -21,7 +21,6 @@ if ($Update.NeedsMetadata) {
 
     if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       $ReleaseNotesDocument = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-      foreach ($Node in @($ReleaseNotesDocument.SelectNodes("//p[contains(., 'SHA256SUMS') or contains(., 'attestation verify')]"))) { $Node.Remove() }
       $Skip = $false
       $SkippedHeadingLevel = 0
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesDocument.ChildNodes[0]; $Node -and $Node.Name -ne 'hr'; $Node = $Node.NextSibling) {
@@ -35,7 +34,7 @@ if ($Update.NeedsMetadata) {
           $Skip = $true
           $SkippedHeadingLevel = 6
         }
-        if (-not $Skip) { $Node }
+        if (-not $Skip -and -not ($Node.Name -eq 'p' -and $Node.InnerText -match 'SHA256SUMS|attestation verify')) { $Node }
       }
       # ReleaseNotes (en-US)
       $Update.CandidateState.Locale += [ordered]@{
