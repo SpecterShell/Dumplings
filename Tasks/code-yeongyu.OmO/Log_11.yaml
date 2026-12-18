@@ -1,0 +1,92 @@
+StateFormat: 2
+State:
+  Version: 5.1.152
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.152/omo-windows-x64.exe
+  - Architecture: arm64
+    InstallerType: portable
+    InstallerUrl: https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.152/omo-windows-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Read a saved local thread while the device service connects. An exact local session ID now returns the saved transcript instead of a device error. Known conflicts with another holder still require a device-qualified address. (#17115) (#17117)
+      Background memory jobs no longer leave Claude Code or Codex Desktop sessions or folder-trust prompts. Facts extraction now runs its child from one stable per-agent work directory on a session that keeps no transcript, so the Claude lane writes no ~/.claude/projects record for it (with senpi#8860) and Codex Desktop has nothing to import. Run artifacts still live in the per-run directory. (code-yeongyu/senpi#8850) (#17074)
+      Fixed
+      - The repository's own checks pass again on every pull request: the tracked internally skill's routing table no longer reads as pointing into the browser skill, and the two checks that list every tracked file no longer run out of buffer on a large checkout. (#17130)
+      Added
+      - Added the project-original Dribbble visual-direction guide (references/design/dribbble.md) to the tracked internally skill and wired it into greenfield research, grounding, and visual-inspiration routing alongside lazyweb.md and stylegallery.md. (#17129)
+      - Ported Impeccable's hover-layout-shift rule into tracked internally (page and source engines) and aligned craft-floor.md, detect.md, and visual-qa/SKILL.md to catch hover/focus geometry shifts on interactive controls. (#17129)
+      - Hardened ultimate-browsing with untrusted-content envelopes, URL credential masking, and raw-HTML field projection. Cherry-picked fivetaku/insane-search v0.16.1..v0.19.1 upgrades into packages/shared-skills/skills/ultimate-browsing/ while preserving Phase 2.5 surrogate retrieval, the Provenance/Trust result contract, and bias_check.py:
+        - Output-boundary URL credential masking (engine/url_masking.py) redacting user:pass@ userinfo and sensitive query params (token, key, api_key, apikey, secret, password, auth, sig, signature, access_token) in content_origin, final_url, --trace, and wrapped headers.
+        - Untrusted-content prompt-injection envelope (engine/content_safety.py) attaching untrusted_content: true, masked content_origin, prompt_injection_risk, and collision-free boundary delimiters to --json and --json-content outputs, paired with R8 untrusted-data defense rules in SKILL.md and references/insane-search/README.md.
+        - Deterministic, network-free raw-HTML --field NAME=SELECTOR extraction (engine/field_extract.py) for og:*, meta:<name>, and jsonld.<path> with line evidence, leaving default fetches unchanged.
+        - Updated X/Twitter reference with api.fxtwitter.com conditional fallback guidance for long-form posts and X Articles (v0.17.0), plus the Agent-Reach v1.6.2 baseline note in SKILL.md. (#17127)
+      - Upgraded ulw-research verification and prompt-injection defense gates (shared and senpi). Adopted fivetaku/insane-research v2.10.0..v2.14.0 patterns across packages/shared-skills/skills/ulw-research/ and packages/omo-senpi/skills/ulw-research/:
+        - Untrusted-content provenance preservation (untrusted_content: true, masked content_origin) and suspected prompt-injection reporting to $SESSION_DIR/injection_report.json without obeying embedded directives.
+        - High-risk non-code claim verification requiring verbatim quotes (20-300 chars) and Evidence ID (EV-###) line-range locators ([REF: EV-###:<start>-<end>]) traceable to snapshotted sources, plus verified-evidence-ratio grade ceilings (A >= 90%, B >= 75%, C >= 60%, D >= 40%, F < 40%).
+        - Updated concurrent wave batch width guidance (8-10 concurrent workers/lanes, 12 max per wave) with automatic backoff when HTTP 429 rate rises above 1%. (#17127)
+      Changed
+      - Upgraded open-design to cf58d385 (+83 brand and style systems; 152 upstream plus aside.md indexed in _INDEX.md), taste-skill to v2.6.0 (bada7b70, shipping taste-skill.md and taste-copywriting.md), and designpowers to 3870170c. (#17129)
+      - Updated references/design/clone-from-url.md with ai-website-cloner-template v0.6.1 rule-based multi-viewport/state fidelity guidance and v0.6.2 reference parity, and synced Impeccable (e27f603e) and StyleGallery (6359054d) attribution pins. (#17129)
+      - Updated the bundled programming skill's Hono backend reference (backend-hono.md) to Hono v5.0.3 (ESM-only, separated @hono/* runtime adapters, experimental hono/handler and hono/jsx/signal, Hono CLI 1.0, and GHSA-4g8q-x826-x59j / GHSA-j3r2-rrfw-mq2r security fixes), hono-openapi 1.6.0 (conditional OpenAPI 3.2.0 for HTTP QUERY, resolver() in headers/webhooks, closed output component sharing, and its hono ^4.11.2 peer-dependency caveat), @scalar/hono-api-reference 0.12.33 (Scalar.serve() and Hono v5 peer support), @hono/swagger-ui 0.6.3 (automatic standalone preset for urls), and Zod 4.6.7. (#17126)
+      - Updated the bundled programming skill's PydanticAI reference (pydantic-ai.md) to v2.82.0, covering the V2 capability-first Agent API (capabilities=[...], retries={'tools': ..., 'output': ...}, end_strategy='graceful'), unified MCPToolset, updated provider prefixes, ModelProfile as a TypedDict, InstructionDeltaPart source-derived authority, user_id run support, V2 streaming APIs, and V1-to-V2 migration pitfalls. (#17126)
+      - Synced the vendored surface library in the coding-agent-sessions skill (0c99880 to 131faf0), adding --pick output selection, kebab-case command resolution, and aligned schema/CLI helpers matching the github skill. (#17124)
+      - Updated the actions/setup-node commit pin in github skill workflow references to v7.2.0 (8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce). (#17124)
+      - Refreshed browser skill references for omowright ^0.5.1 and BrowserSkill 0.7.0 (protocol 2.1 compatible with 2.0, Firefox 153+ MV3 Standard Mode and WebDriver BiDi Enhanced Mode alongside Chrome and Edge, compact VOM diff syncs via --compact, and bsk plan action batching) and updated the dev-browser installation reference for upstream v1.0.0. (#17124)
+      - The bundled Senpi engine moves to 2026.12.18-4. A synchronous transcript append made while the same session's own tracked internally holds the lock is written right after that tracked internally instead of failing the turn with "Session file is busy" (#17070), while other writers are still refused. It also brings the session-path guard fixes and the other engine fixes released since 2026.12.18. (#17109)
+      - The computer-use engine now waits for the cursor to land before clicking a visible target. Pressing stop during the glide cancels the click. Hidden targets, typing and legacy calls skip the wait. (#17058)
+      - OmO Native telemetry sent to the collector now carries the same event names and properties as the direct PostHog rows (schema 5): providers and connected-account counts as named value lists, the UTC offset in minutes instead of a time-zone name, and the wave-size histogram as eight integer buckets. Unknown providers never leave the machine. (#15990, part of #15976)
+      Removed
+      - Removed the ui-ux-pro-max submodule and all ui-ux-db materialization scripts, manifest mappings, and skill references from tracked internally. (#17129)
+      - 59f8791813 Merge pull request #17130 from code-yeongyu/fix/dev-17129-followups
+      - 84efdd1dd4 fix(script): the other full-tree git ls-files readers get the same buffer
+      - 5695abfd2b Merge pull request #17132 from code-yeongyu/release/land-v5.1.141-master-into-dev
+      - 01f0efd5c4 fix(skills): sync the tracked internally builtin copy with its shared source
+      - 2e56305ff9 docs(changelog): fragment for #17130
+      - 48cade3257 style: format the maxBuffer calls
+      - 37047912f8 fix(dev): #17129 follow-ups that redden every PR's tracked internally job
+      - cfa6284972 Merge pull request #17128 from code-yeongyu/auto-revert/4964a34ecf1ee5c2a8e375ba85128ec06803aaa4
+      - 9ebd45c3b0 Merge pull request #17129 from code-yeongyu/feat/skill-upgrade-frontend
+      - a33b659bee docs(changelog): add fragment for tracked internally and visual-qa skill upgrades (#17129)
+      - d6cd0295df tracked internally): upgrade design upstreams, replace ui-ux-pro-max with Dribbble guide, and sync Impeccable parity
+      - 04c969b730 Merge pull request #17127 from code-yeongyu/feat/skill-upgrade-browsing-research
+      - 0b31d61f58 Revert "Merge pull request #17125 from code-yeongyu/feat/skill-upgrade-ast-grep"
+      - 32d0e9db3b docs(changelog): add changelog fragment for #17127
+      - 4e4f2ce0a8 feat(browsing,research): cherry-pick insane-search v0.19 defenses and insane-research v2.14 verification gates
+      - bdcdce3662 Merge pull request #17126 from code-yeongyu/feat/skill-upgrade-programming
+      - 4964a34ecf Merge pull request #17125 from code-yeongyu/feat/skill-upgrade-ast-grep
+      - 60c5e933b2 chore(changelog): add fragment for PR #17126
+      - 03d7ef50b3 feat(programming-skill): update Hono stack to v5.0.3 and Pydantic-AI reference to v2.82.0
+      - a7e535bf44 Merge pull request #17124 from code-yeongyu/feat/skill-upgrade-browser-gh-cas
+      - 3005bacf24 docs(changelog): add fragment for ast-grep 0.51.4 upgrade (#17125)
+      - fcc61c00f3 feat(ast-grep): upgrade pinned binary and vendored skill to 0.51.4
+      - a1e24cdcc1 docs(changelog): add unreleased fragment for #17124
+      - 2c19d723a3 feat(skills): sync coding-agent-sessions surface library, update github setup-node pin, and refresh browser skill for BrowserSkill 0.7
+      - 219ebb497c Merge pull request #17117 from code-yeongyu/fix/local-transcript-17115
+      - f97356437e docs: key the changelog fragment to PR #17117
+      - db1d54c497 chore(thread): refresh SDK bundle inputs for the local read fix
+      - 7289446b21 fix(thread): read a resumable local transcript when the device service is unavailable (#17115)
+      Thank you to 1 community contributor:
+      - @doribot-ai:
+        - feat(skills): sync coding-agent-sessions surface library, update github setup-node pin, and refresh browser skill for BrowserSkill 0.7
+        - docs(changelog): add unreleased fragment for #17124
+        - feat(ast-grep): upgrade pinned binary and vendored skill to 0.51.4
+        - docs(changelog): add fragment for ast-grep 0.51.4 upgrade (#17125)
+        - feat(programming-skill): update Hono stack to v5.0.3 and Pydantic-AI reference to v2.82.0
+        - chore(changelog): add fragment for PR #17126
+        - feat(browsing,research): cherry-pick insane-search v0.19 defenses and insane-research v2.14 verification gates
+        - docs(changelog): add changelog fragment for #17127
+        - tracked internally): upgrade design upstreams, replace ui-ux-pro-max with Dribbble guide, and sync Impeccable parity
+        - docs(changelog): add fragment for tracked internally and visual-qa skill upgrades (#17129)
+        - fix(dev): #17129 follow-ups that redden every PR's tracked internally job
+        - style: format the maxBuffer calls
+        - docs(changelog): fragment for #17130
+        - fix(skills): sync the tracked internally builtin copy with its shared source
+        - fix(script): the other full-tree git ls-files readers get the same buffer
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.152
+  ReleaseTime: 2026-12-18T11:33:19.0000000Z

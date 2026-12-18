@@ -250,12 +250,24 @@ PendingMetadata:
         ManifestPath: manifests
       BaseRef: master
   Lookup: {}
-  PendingFields:
-  - ReleaseNotes
-  RemainingRuns: 3
-  Values: {}
-  LastRunId: 
+  PendingFields: []
+  RemainingRuns: 2
+  Values:
+    ReleaseNotes: |-
+      提升长会话稳定性，优化 BYOK API 兼容性
+      - 改进 context: fork Skill 的执行，取消轮次限制，修复 Subagent 执行渲染问题
+      - 优化长会话中的模型选择机制，减少临时服务波动对后续对话体验的影响
+      - 修复在 BYOK 模式下使用 Anthropic Messages API 时，移除超出上限的旧图片后任务可能中断的问题
+      - 修复 BYOK 直连 OpenAI 官方 Chat Completions API 时，部分模型在连接校验或推理时返回 HTTP 400 的问题
+      - 优化企业账号开启 AI 代码统计后，积压历史提交的本地核算性能
+      - 修复 MCP OAuth 凭证自动续期失败的问题
+  LastRunId: c0e151b073574d268bc9a7c51115979a
   PublicationSnapshotId: 10
+  PublicationDelivery:
+    30d969cda3e1a1358728a462279510f3900c69d7487f67b7ed6a310786c1bb98:
+      Status: Pending
+      DeliveredFields: []
+  DeliveryStatus: Pending
 Publications:
   dfd8e5727d88ace3301c1473eec797ae7e96f98c76b46c126d787df79e616b60:
     TargetId: winget-publication
