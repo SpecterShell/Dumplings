@@ -1,0 +1,53 @@
+StateFormat: 2
+State:
+  Version: 0.1.9.016
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.016/KuKu-Remote-windows-x64-setup.exe
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.016/KuKu-Remote-windows-x64.msi
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.9.016
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.9.016
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      修复 macOS 全屏锁定模式下长按左右键移动被取消长按的问题、修复退出远控后被控端仍显示被控及状态文案误导的问题、修复文件传输切页丢失、目录重置、缺进度百分比与多选/重连/队列问题等 10 项更新
+      📋 中文更新说明
+      - [修复 · input] 修复 macOS 主控在全屏鼠标锁定模式下，原生相对位移监听未实时同步 Cocoa 按键掩码导致与异步 IPC 竞态覆盖按键、以及 WebKit 拖拽手势触发 pointercancel 与多键组合（左+右键）移动事件丢失按住状态的问题。
+      - [修复 · connection] 将「退出远控界面后保持后台连接」默认值调整为关闭（含旧配置自动迁移；仅在存在进行中的文件传输、终端或端口映射时保留连接），退出远控后即干净断开被控端连接；同时将后台保活未订阅画面的会话状态明确显示为「后台保活连接（未观看屏幕）」，避免被控端误显示为正在实时观看屏幕。
+      - [修复 · transfer] 重构文件传输队列为全局持久化存储并接入实时字节进度与百分比展示，修复切换 Tab 后传输记录与当前目录丢失及断线重连后远端目录被重置为默认目录的问题；补全文件选择器多选（multiple）、表头全选与逐项容错机制解决批量选择漏传，并修复阶段内 Staging 覆盖与远控复制粘贴传输在网络重连后停滞及无法传输中追加文件的问题。
+      - [修复 · linux] 修复 Linux 预登录服务以 O_RDONLY 打开 /dev/dri/card* 未调用 DRM_IOCTL_DROP_MASTER 导致抢占显示控制权并卡死在开机画面、同步白名单遗漏 cloud_authority_pubkey.txt/session_pop.key 及 curl 升级未重启 kuku-remote.service 的问题（#52）
+      - [修复 · ui] 修复 Linux 桌面被控端在 Wayland 门户空闲关闭或锁屏未捕获时被降级为 (0,0) 无头终端、以及打开或关闭终端后无法直接切回远程桌面的问题（#56）
+      - [修复 · stage-ui] 为桌面远控顶部工具栏新增 4 档响应式宽度预设，在 1240px 等中等及窄宽度下自动切换简洁传输标签并渐进折叠次要遥测项（悬停/点击保留完整信息），同时加固标签页徽章裁剪防止文字重叠。
+      - [修复 · windows-input] 为 Windows 预登录/锁屏 SYSTEM 代理新增专用活动输入桌面（WinSta0\Winlogon）独占线程绑定与自愈重试、扩充 OpenInputDesktop 回退权限掩码，并在锁屏点击与键鼠操作时触发显示器/锁屏帷幕唤醒脉冲，同步放宽 UAC/锁屏输入桥超时阈值。
+      - [优化 · account-ui] 为左下角用户栏及账号设置中的“退出”操作新增二次确认弹窗，提示退出后将断开云端连接且无法继续通过云端被远控，防止误触；同步明确“仅允许同一网络的设备连接（仅局域网模式）”关闭云端信令注册后本机将在云端列表显示离线的说明。
+      - [修复 · input-hook] 修复 macOS 主控端开启系统快捷键拦截时 Option+Space（Alt+Space）未纳入吞并透传列表导致无法在远端唤起 uTools 等快捷启动器的问题。
+      - [修复 · touch-vmouse] 移除触摸模式虚拟鼠标滚轮区域长按进入十字盘的阻碍，改为按住滚轮直接上下或左右拖动即可顺畅滚动，同时保留轻触上下半区单格滚动能力。
+      - [优化 · shortcuts] 设置中心新增独立「快捷键」菜单页，整合专属远控快捷键自定义录制（支持一键切换/退出全屏、默认 Ctrl+Alt+F，以及隐藏/恢复顶栏、多屏切换、鼠标锁定、退出远控画面，支持组合键或 F1-F12 单键与冲突检测）、键盘映射/系统键拦截及老板键；同步修复 macOS 主控端开启系统快捷键拦截时 Option+Space（Alt+空格）无法透传到远端 uTools 等快捷启动器的问题。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      KuKu Remote v0.1.9.016 (2026-12-19)
+      Fix macOS fullscreen locked pointer canceling held mouse buttons during drag, Fix lingering controlled banner after controller exits and idle guard status label, Fix file transfer persistence, directory preservation, progress percentage, multi-select, and reconnect queue recovery & 7 More Updates
+      🐛 Bug Fixes
+      - input: Fixed macOS locked pointer mode dropping held left/right/chorded mouse buttons while moving due to native NSEvent relative delta monitor not tracking live Cocoa pressedMouseButtons and WKWebView drag pointercancel/chorded move suppression.
+      - connection: Changed 'Keep Connection After Exiting Remote View' default to off with automatic migration of legacy implicit configs (preserving connections only while active file transfers, terminals, or tunnels remain), and updated idle unsubscribed sessions to display 'Background keep-alive (not viewing screen)' instead of live screen viewing.
+      - transfer: Moved File Transfer state to a persistent store with live progress bars and percentages across tab switches, preserved local/remote directories across same-target reconnects, added multi-file picker & select-all support with isolated dir errors, fixed Windows staging overwrite on commit, and introduced a reconnect-resumable FIFO stage transfer queue supporting mid-transfer file additions.
+      - linux: Drop implicitly acquired DRM master immediately on /dev/dri/card* open (drm_capture/egl_detile), release card pool on yield/idle, sync DPoP/authority keys & merge trusted_controllers.json, and restart kuku-remote.service in install-linux.sh (#52)
+      - ui: Preserve LinuxDesktop video capability when Wayland Portal or pre-login DRM is available, prevent silent desktop-to-terminal hijack, and clean up sticky terminal state across disconnect/close flows (#56)
+      - stage-ui: Introduce a 4-tier responsive width layout for DesktopStageBar that switches to concise transport tags and progressively folds secondary telemetry at medium/narrow widths while preserving full details in tooltips/popovers, and add overflow guards to prevent tab display badges from overlapping.
+      - windows-input: Route Windows pre-login SYSTEM agent input through a dedicated OS thread freshly bound to the active input desktop (WinSta0\Winlogon) with progressive OpenInputDesktop fallback masks, display/lock-curtain wake pulses on pointer clicks and keystrokes, and UAC/lockscreen input worker retry & timeout hardening.
+      - input-hook: Swallow and forward Option+Space (Alt+Space) in macOS native system key capture so remote launchers like uTools trigger cleanly.
+      - touch-vmouse: Replace the press-in cross-pad delay on the touch virtual mouse wheel with immediate direct-drag vertical/horizontal scrolling while keeping quick single-notch taps intact.
+      ✨ Improvements & Architecture
+      - account-ui: Add a destructive confirmation dialog before signing out from the user menu or account settings to prevent accidental loss of remote access, and clarify in local-only mode settings that cloud signaling registration is disabled so the device appears offline in the cloud list.
+      - shortcuts: Added a dedicated Shortcuts settings page consolidating customizable exclusive remote hotkeys (one-click fullscreen toggle defaulting to Ctrl+Alt+F, top-bar lock, monitor cycle, mouse lock, and exit stage with live recording, F1-F12 support, and conflict checks), keyboard remapping/passthrough, and Boss Key; also fixed macOS Option+Space passthrough to remote launchers such as uTools when system shortcut capture is enabled.
+  RealVersion: 0.1.9
+  ReleaseTime: 2026-12-18T17:05:09.0000000Z

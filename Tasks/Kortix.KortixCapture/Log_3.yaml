@@ -1,0 +1,91 @@
+StateFormat: 2
+State:
+  Version: 0.18.18
+  Installer:
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/kortix-ai/CompanyOS/releases/download/v0.18.18/KortixCapture-v0.18.18-x64.msi
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      New
+      - An agent holds a workspace role like a person: Default for agents, Manager, Member or a custom role, picked on the agent's Access tab. Default for agents keeps the reach an agent had before, and every agent without a role gets it. (#14669)
+      - Settings is one page per topic and holds both the workspace settings and your own preferences. Apps and extensions opens Settings › Connect, and the Agents group lists Connectors, Triggers and Events. (#14703, #14724)
+      - Copy a document artifact as Markdown in one click, every tab included. Copying does not save the document. (#14720)
+      - A person who leaves the trial card page without a card gets a reminder email 1 hour later and a last one a day after that. Its button opens the card page again, and a reply reaches the team. (#14714, #14722)
+      Fixed
+      - A model call that sends nothing for 3 minutes is retried, instead of ending the turn after 10 minutes with "The session made no progress". (#14712, #14725)
+      - A long agent turn whose connection drops now and then keeps going: only model errors in a row use up its retries. (#14731)
+      - A merge or push no longer resets the connections of running sessions whose agent has a network allow list, so their model streams no longer break 10 s after each merge. (#14709)
+      - A session whose agent was removed from kortix.yaml opens again: on the workspace's default agent, or with no agent when it cannot switch, and the owner can pick another agent. A failure to read a session's configuration and secrets no longer reads as a sandbox provider error. (#14711, #14723, #14734)
+      - A scheduled agent session can start a child session on a workspace-shared ChatGPT (Codex) model again. (#14702)
+      - A Files folder that the sandbox leaves pending is retried until it mounts, instead of being recorded as mounted. (#14701)
+      - A session recovered on a new computer and then restarted gets a new box again, instead of failing on the sandbox provider. (#14728)
+      - A stopped session resumes as soon as the sandbox provider has room again, instead of staying on "Starting" for 5 to 10 more minutes. (#14745)
+      Security
+      - A save of an agent file through Kortix refuses a Kortix permission that the writer does not hold (403 grant_exceeds_own_access), and an agent grant refuses a people-only action. (#14669)
+      Internal
+      - Behind the kortix_v2_ux flag, off by default: a message to an Agent joins the thread about its subject (a second question on the same topic too) and reaches that thread's session, the Agents panel lists Agent sessions, and triggers, skills and connectors live on each agent instead of in Customize. (#14697, #14707, #14705, #14739)
+      - Behind the path_access flag, off by default: everyone in a workspace sees the names in /Config and in each top-level Files folder ("Can list") and asks for access to open one, and an agent's Kortix permissions become rules capped by its role. (#14666, #14696, #14700, #14669)
+      - A new API task gets 120 s to start before ECS replaces it, so capacity added during a scale-out is no longer thrown away. (#14699)
+      - Product analytics count cards connected, the trial's first charge, declined plan charges with the bank's reason, and a trial that ends because its owner deleted the account. kortix.com identifies EU companies with Leadfeeder after advertising consent, and the privacy policy names it. (#14706, #14715, #14727, #14698, #14704)
+      - The "Name your workspace" A/B test runs in prod. (#14693)
+      - Release checks, tests, docs and learnings entries follow the changes above. (#14687, #14690, #14708, #14710, #14717, #14718, #14719, #14726, #14730, #14733, #14735, #14740, #14741)
+      What's Changed
+      - chore(release): the pre-promote tripwires run the SDK route contract and the ui skill docs test by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14687
+      - feat(access): everyone sees names at "Can list" and asks to open them by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14666
+      - docs(learnings): a new API task must be ready before the second load balancer check by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14690
+      - chore(release): staging VERSION → 0.18.18 [skip ci] by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/14694
+      - chore(release): VERSION → 0.18.18 [skip ci] by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/14695
+      - feat(analytics): launch the workspace-name-step experiment in prod by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14693
+      - feat(iam): agents hold workspace roles, Kortix permissions become rules by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14669
+      - fix(access): "Can list" answers only where a level could open the read by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14696
+      - fix(infra): ECS waits 120 s before it replaces a starting API task by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14699
+      - feat(agent-chat): follow-ups join their thread; the Agents panel lists Agent sessions by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14697
+      - feat(web): identify EU companies visiting kortix.com with Leadfeeder (KRTX-5837) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14698
+      - fix(sessions): a factory session can start a Codex child session again by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14702
+      - fix(drives): every "Can list" item shows its level and asks for access by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14700
+      - fix(web): Leadfeeder tracks kortix.com visits: tracker id and the script's queue by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14704
+      - fix(drives): an unmounted Files folder is retried, not recorded as mounted by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14701
+      - feat(analytics): count cards connected and the trial's first charge by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14706
+      - docs(repo): PR screenshots go in a markdown table, never stacked by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14708
+      - fix(api): a merge no longer resets running allowlisted sessions' connections by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14709
+      - docs(learnings): a jsonb no-op check compares fields, not JSON text by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14710
+      - fix(api): a session whose removed agent can't boot opens on the default agent by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14711
+      - fix(kortixd): a stalled model call is retried instead of ending the turn by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14712
+      - feat(billing): email people who leave the trial card page, and count who comes back by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14714
+      - feat(analytics): count declined plan charges, with the bank's reason, in PostHog by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14715
+      - test(drives): share dialog tests and ui skill docs match "Can list" by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14717
+      - test(iam): flows and DB suites expect agent roles and permission rules by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14718
+      - fix(ui): the Agents panel count bullet passes the strict i18n audit by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14719
+      - feat(agents): a message joins the thread about its subject by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14707
+      - feat(web): copy document artifacts as Markdown (KRTX-5855) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14720
+      - feat(web): agent-centric workspace behind kortix_v2_ux by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14705
+      - feat(web): one settings page per topic behind simple_workspace by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14703
+      - feat(billing): trial reminder says what Kortix does and takes replies by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14722
+      - fix(api): a session whose agent was removed starts with no agent instead of failing by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14723
+      - fix(kortixd): a model call that sends nothing is retried after 3 min, not 10 by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14725
+      - fix(release): dev passes the v0.18.18 release checks by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14726
+      - fix(analytics): a trial ended by deleting the account counts as a lost trial by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14727
+      - fix(api): a recovered session no longer fails on a create key Platinum already used by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14728
+      - Promote dev 6ac403e9c4 to staging by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/14729
+      - fix(web): the account hub reads its URL keys only through useHubSearchParams again by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14730
+      - feat(web): make workspace settings permanent and open Connect for apps by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14724
+      - fix(kortixd): only model errors in a row use up a turn's retries by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14731
+      - test(ui): the sessions toolbar test mounts the query client the filter menu now reads by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14733
+      - fix(api): a runtime built-in agent's compile failure fails the box build, as its config release does by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14734
+      - docs(billing): the signup trial refuses a card that fails its CVC check by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14735
+      - Promote dev 14f150374b to staging by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/14738
+      - test: drop two checks of behavior the permanent Settings page removed by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14741
+      - Promote dev 2da94f104c to staging by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/14742
+      - fix(agents): questions on one topic share a thread, and the add menu shows its labels by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14739
+      - refactor(web): call useUiRouter before the account hub's auth early return (KRTX-5857) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14740
+      - fix(api): a stopped session resumes when its org's Platinum pool frees up by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14745
+      - Promote dev 634b6e6f4a to staging by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/14746
+      - Release v0.18.18 — A new Settings page, workspace roles for agents, and trial card reminders by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/14736
+      Full Changelog: https://github.com/kortix-ai/CompanyOS/compare/v0.18.17...v0.18.18
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/kortix-ai/CompanyOS/releases/tag/v0.18.18
+  ReleaseTime: 2026-12-18T17:24:55.0000000Z
