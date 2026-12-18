@@ -1,0 +1,50 @@
+StateFormat: 2
+State:
+  Version: 0.5.0
+  Installer:
+  - Architecture: x64
+    InstallerType: msi
+    InstallerUrl: https://github.com/wesmar/wsa-next/releases/download/latest/WSA-Next.msi
+    InstallerSha256: 4B9350542DB7D7144500CBD0475316E5DC3678435B83D7D91EC9943BFBDC4BB9
+  - Architecture: arm64
+    InstallerType: msi
+    InstallerUrl: https://github.com/wesmar/wsa-next/releases/download/latest/WSA-Next-arm64.msi
+    InstallerSha256: B121EB5ECD3C8B1B148B658842B7BCBC394E39EADA9713830899FDBA337B941D
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      - A bigger disk for Android's data, discussion #129, asked for by @Mandrake158: Android keeps its data on a 128 GB virtual disk that WSA never grows. File › Size of the Android data disk, or data-size <size>, makes it 256 GB, 512 GB, 1 TB or 2 TB, and the command line takes any size up to 16 TB. It is a dynamic VHDX, so its file on Windows still takes only what Android stores. WSA stops for a moment and starts again if it was running, and Android takes the new space as it starts: fs_mgr grows /data online right after it is mounted. A disk cannot get smaller again, so only bigger sizes are offered, and status shows the size and what the file takes.
+      - Backups held still while they are copied: a backup waits until WSA lets go of the disks, and a WSA started meanwhile by an Android app cannot write to them while they are copied. A restore copies the backup next to the current disks first and swaps them only once the copy is complete, so a failed or canceled restore leaves the data as it was.
+      - Video in Unity games without green frames, #205, reported by @maartix1: Stick War's menu video was green on Intel Arc, because a YV12 frame the game had just imported read as zeros there. The decoder's frames now reach such games as ordinary RGBA textures on every GPU, with the color matrix of the stream.
+      - How WSA stopped goes to the log, #238, reported by @rbmagalhaes2: with Stop WSA when the last Android window closes on, the background host's log says whether WSA shut down, had to be stopped at once, or could not be stopped at all, so a VM that keeps its memory after Android shut down shows up there.
+      The bigger disk needs WSA-Next 0.5.0 and Android 15.0.20261218 together: with an older Android the disk grows, but Android keeps using 128 GB until it is updated, and WSA-Next says so before it starts.
+      Tip
+      The file of a bigger disk takes space on Windows only as Android fills it, but a disk cannot be made smaller again. Pick the size you may really need.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/wesmar/wsa-next/releases/tag/latest
+  InstallerTracking:
+    SchemaVersion: 1
+    Artifacts:
+      auto:F2DD096E0E4C74E31B3246ABC6AB75F1DDE0DAB7EAAB7DAE63B6AE1563B94BD4:
+        RequestIdentity: 9E5858A6D12A09F05809974CA85DFA7F8E686692686784FA1A97257D20BCF13D
+        SourceIdentity: 30EE50609E0D68D2B8830196792D7212A6ECCB00CA3BA2A7960AE5AF0175B62C
+        VersionReaderIdentity: 062CFF72EB3C630DD5CDD2D028B6111BF538FBA80AFF4777B3AF068A5C83D863
+        ValidatorKind: Hash
+        ValidatorName: SHA256
+        AcceptedValues: []
+        Sha256: 4B9350542DB7D7144500CBD0475316E5DC3678435B83D7D91EC9943BFBDC4BB9
+        Version: 0.5.0
+        RealVersion: ""
+      auto:08687646397C498B21F09838722CDEAFBE0A025E39136634378563D12BFF2D8D:
+        RequestIdentity: 2E0D657377C46BFFA2641D65A1B31DF9F99F82BFBD80070CB3B23433E9AF7CB3
+        SourceIdentity: 317946CA3E58B6831BB54932153D0D9454E63B873B7D64982AFF84C30736627E
+        VersionReaderIdentity: 062CFF72EB3C630DD5CDD2D028B6111BF538FBA80AFF4777B3AF068A5C83D863
+        ValidatorKind: Hash
+        ValidatorName: SHA256
+        AcceptedValues: []
+        Sha256: B121EB5ECD3C8B1B148B658842B7BCBC394E39EADA9713830899FDBA337B941D
+        Version: 0.5.0
+        RealVersion: ""
+  ReleaseTime: 2026-12-18T08:43:41.0000000Z
