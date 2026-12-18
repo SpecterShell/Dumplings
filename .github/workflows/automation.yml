@@ -83,6 +83,7 @@ jobs:
             dumplings-nuget-v1-${{ runner.os }}-
       - name: Run scheduled tasks
         if: github.event_name == 'schedule'
+        timeout-minutes: 185
         uses: SpecterShell/Dumplings.Actions@cc56e081b77814bca5d6057bfbdf4f22ecd3c0c5
         with:
           working-directory: Dumplings
@@ -100,6 +101,7 @@ jobs:
           MT_ROOM_ID: ${{ secrets.MT_ROOM_ID }}
       - name: Run dispatched tasks
         if: github.event_name == 'workflow_dispatch'
+        timeout-minutes: 185
         run: .\Utilities\GitHubActions\Invoke-DispatchedTasks.ps1
         working-directory: Dumplings
         shell: pwsh
@@ -188,7 +190,7 @@ jobs:
                 url           = $RunUrl
                 repositoryUrl = "${env:GITHUB_SERVER_URL}/${env:GITHUB_REPOSITORY}"
               }
-              summary       = [ordered]@{ total = 0; succeeded = 0; failed = 0; skipped = 0; blocked = 0; running = 0; pending = 0; updated = 0; failureCategories = [ordered]@{} }
+              summary       = [ordered]@{ total = 0; succeeded = 0; failed = 0; skipped = 0; blocked = 0; running = 0; pending = 0; updated = 0; pendingPublication = 0; pendingPublicationPlans = 0; failureCategories = [ordered]@{} }
               telemetry     = $null
               tasks         = @()
             }
