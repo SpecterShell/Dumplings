@@ -1,0 +1,83 @@
+StateFormat: 2
+State:
+  Version: 0.1.83
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.1.83/Kettu-0.1.83-x64-setup.exe
+  - Architecture: arm64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.1.83/Kettu-0.1.83-arm64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Desktop, Web, and Daemon v0.1.83 Beta release: adds Kiro CLI and TRAE CLI agent support, HRouter partner preset, independent Bot memory toggling, Codex session title sync, new MCP and Plugin APIs, plus 50+ stability and reliability fixes across agents, remote streaming, sessions, workflows, sidebar sorting, and updates.
+      What changed
+      Highlight
+      Kiro CLI & TRAE CLI now supported
+      Run Kiro CLI and TRAE CLI directly inside Kettu alongside your other agents, with guided installation, sign-in, and full ACP session support.
+      New
+      - Agents Kiro CLI & TRAE CLI: Added full ACP harness support for Kiro CLI and TRAE CLI, including detection, install flows, sign-in, and folder trust handling (#4983, #6646, #6902).
+      - Model API HRouter partner preset: Added HRouter as a built-in partner provider preset (#6848).
+      - Memory Independent Bot memory: Bots can now enable their own memory independently even when global Use memory is turned off (#6496, #6857).
+      - Agents Codex title sync: Auto-generated and renamed session titles in Kettu now sync back to Codex via thread/name/set (#6246, #6877).
+      - MCP Project management & context usage: Added the unregister_project MCP tool to pair with register_project, and included current session context usage in get_session (#6517, #6813, #6840, #6847).
+      - Plugins Confirmed project registration: Plugins can now request adding a project with explicit user confirmation via projects.add (#6792, #6875).
+      Improved
+      - Agents Claude Code thinking summaries & MCP compatibility: Enabled thinking summaries by default for newer Claude models so long file edits stay transparent, and fixed canUseTool shadowing for gated Kettu MCP tools (#6710, #6825, #6828, #6832).
+      - Sessions Long-session outline jumps & bounded loading: Jumping to earlier messages from the outline now loads a bounded window reliably without slow full-history stalls (#6137, #6867).
+      - Git Background status throttling: Throttled concurrent background git status scans to reduce sustained CPU load on large and multi-repository workspaces (#6746, #6766).
+      - Updates Beta verification & snooze: Made the Beta confirmation card more reliable, added snooze support, kept Settings › Updates visible, and removed duplicate release-notes prompt links (#6838, #6846, #6931).
+      - Terminal Password prompt detection: Distinguished agent-awaited terminal password prompts from normal user input so entering credentials resumes cleanly (#6709, #6837).
+      Fixed
+      - Agents Antigravity isolated multi-account sign-in (antigravity~*) now reads antigravity-oauth-token-unified and recognizes Gemini Enterprise plans, surfaces model wait and stream retry progress instead of appearing stuck, stops busy /usage retry loops when gateways omit quota windows, guards zero-output turn_end events, and emits .cjs main chunks on Windows (#6661, #6692, #6717, #6737, #6777, #6778, #6779, #6794, #6795, #6803, #6811, #6904).
+      - Agents DeepSeek Harness keeps v0.2 and v0.3 compatibility and detects Windows Desktop dsh.cmd, Devin probes and caches cold-start ACP models on Windows, CodeBuddy syncs the selected initial ACP model (such as Hy4), Pi honors upstream maxOutputTokens for custom models, and Codex recognizes credit-covered plan limits instead of showing weekly limit exhausted (#6629, #6667, #6684, #6733, #6742, #6762, #6812, #6862, #6869, #6876).
+      - Model API Disabling official sign-in clears cached official plan limits, rotating an API key invalidates stale quota and in-flight model list requests, partial multi-endpoint sync failures no longer drop unqueried models, and custom provider readiness aligns across Bots and hosts (#6664, #6665, #6702, #6736, #6751, #6755, #6793, #6807).
+      - Remote Fixed stream-mux unread-buffer drops, unhandled rejections, and slot leaks on graceful close, resolved remote.message.fromHostId and stream.send rejections, retained client relay nodes after idle stop, and preserved bound browser routes when messaging from another device (#6681, #6791, #6799, #6810, #6817, #6845, #6882, #6896).
+      - Bots Guarded unsaved edits and loading states in Bot memory and Role editors, protected external memory layers from accidental cross-device deletion during sync, fixed concurrent handoff_to_bot race downgrades, kept failed/timed-out tasks out of the Needs you counter, and ensured report_delivery Merge buttons stay available (#6467, #6783, #6797, #6822, #6842, #6849, #6850, #6853, #6871, #6872, #6897, #6916).
+      - Sessions Fixed manual sidebar project sorting and multi-computer pin positions (sidebarPins), aligned child-session and delegate nesting rules with clear reasons, synced explicit start_session models to the footer picker, tracked running workflow steps and child sessions in running-sessions.json, fixed Swarm wake_mode="working" Activity classification, and fixed archived-session first-page retry (#5239, #6663, #6671, #6703, #6715, #6735, #6740, #6821, #6824, #6826, #6827, #6831, #6918).
+      - Workflows Fixed launch buttons staying disabled with attached images or documents, fell back auto-generated step titles to task and step names instead of raw system prompts, and cleared stale workflow step failure cards when archiving or completing tasks (#6675, #6716, #6741, #6823, #6835, #6841).
+      - MCP Conformed Kettu MCP proxy tools/list results to the 2026-07-28 protocol (fixing Qoder 1.1.113+) and silently skipped empty 0-byte mcp_config.json files during import (#6808, #6815, #6820, #6836).
+      - Files & Terminal Avoided false-positive macOS EPERM file-access fallback cards on succeeded commands, handled unsupported fchmod on WSL saves, verified unindexed relative Markdown file links on Windows on demand, and converged exited background commands cleanly (#6725, #6769, #6770, #6772, #6786, #6788, #6864, #6865).
+      - Updates & Daemon Settled cancelled resumable downloads so fallback mirrors do not race zombie requests, made Dynamic Island update clicks expand the sidebar or open Settings › Updates, hardened remote Linux daemon restart confirmation, and resolved Linux systemd XDG_CONFIG_HOME / XDG_DATA_HOME mismatches (#6719, #6754, #6761, #6765, #6773, #6776, #6780, #6796).
+      - Interface & Web Kept long composer text visible while scrolling on Windows, supported negative axes in data charts, fixed keyboard focus in popped Artifact page lists, prevented premature image URL revocation after retry, and hid 8-character pairing code copy on self-hosted Web clients (#6623, #6666, #6721, #6734, #6743, #6745, #6763, #6764, #6768, #6851).
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      桌面端、网页端与 Daemon 的 v0.1.83 Beta 版本：新增 Kiro CLI 与 TRAE CLI 智能体支持、HRouter 合作供应商预设、Bot 独立记忆开关、Codex 会话标题双向同步以及多项 MCP 与插件能力，并带来 50+ 项涵盖各智能体、远程流传输、会话、工作流、侧边栏排序与更新机制的稳定性修复。
+      本次重点
+      新增支持 Kiro CLI 与 TRAE CLI
+      现可直接在 Kettu 中运行 Kiro CLI 与 TRAE CLI，支持引导安装、登录与完整的 ACP 会话体验。
+      新功能
+      - 智能体 Kiro CLI 与 TRAE CLI：新增对 Kiro CLI 与 TRAE CLI 的完整 ACP 接入支持，覆盖安装引导、账号登录与工作区信任处理（#4983、#6646、#6902）。
+      - 模型 API HRouter 合作预设：内置 HRouter 合作模型服务商预设（#6848）。
+      - 记忆 Bot 独立记忆开关：即使关闭全局「使用记忆」，仍可为单个 Bot 独立启用专属记忆（#6496、#6857）。
+      - 智能体 Codex 标题同步：Kettu 自动生成或重命名的会话标题现通过 thread/name/set 同步回 Codex（#6246、#6877）。
+      - MCP 项目管理与上下文用量：新增 unregister_project 工具与 register_project 形成闭环，并在 get_session 返回当前会话的上下文用量（#6517、#6813、#6840、#6847）。
+      - 插件 确认后添加项目：插件现可通过 projects.add 在用户确认后向 Kettu 注册项目（#6792、#6875）。
+      改进
+      - 智能体 Claude Code 思考摘要与 MCP 兼容：为新模型默认开启思考摘要以缓解写大文件时长时间仅显示运行中的体验，并修复受限 Kettu MCP 工具的 canUseTool 冲突（#6710、#6825、#6828、#6832）。
+      - 会话 长会话大纲跳转优化：从消息大纲跳转至早期消息改为按窗口分页加载，避免卡顿或跳转失败（#6137、#6867）。
+      - Git 后台状态扫描限流：对后台并发 git status 扫描做节流，显著降低大仓与多仓场景下的持续 CPU 占用（#6746、#6766）。
+      - 更新 Beta 验收卡片与稍后提醒：提升测试版验收确认卡可靠性、新增稍后提醒、保持「设置 › 更新」入口可见并移除重复的更新说明提示链接（#6838、#6846、#6931）。
+      - 终端 密码输入识别：区分智能体等待的终端密码输入与用户普通输入，输完密码后自动顺畅唤醒（#6709、#6837）。
+      修复
+      - 智能体 Antigravity 独立多账号（antigravity~*）适配 antigravity-oauth-token-unified 并正确识别 Gemini Enterprise 套餐，流式超时重试期间如实展示等待状态，网关无配额窗口时停止 /usage 忙重试，拦截零输出阶段的空 turn_end 误判与草稿误清，并修复 Windows 下主进程分片 ESM 兼容问题（#6661、#6692、#6717、#6737、#6777、#6778、#6779、#6794、#6795、#6803、#6811、#6904）。
+      - 智能体 DeepSeek Harness 保持 v0.2/v0.3 兼容并识别 Windows 桌面版 dsh.cmd，Devin 在 Windows 冷启动自动探测缓存 ACP 模型，CodeBuddy 同步初始所选模型（如 Hy4），Pi 尊重自定义模型声明的 maxOutputTokens，Codex 在启用积分抵扣后不再误报「每周限额已用完」（#6629、#6667、#6684、#6733、#6742、#6762、#6812、#6862、#6869、#6876）。
+      - 模型 API 关闭官方登录后立即清除旧套餐配额缓存，更换 API Key 时失效旧额度与在途模型列表请求，多端点供应商部分失败时不再移除未查到的模型，并统一 Bot 与主机对自定义供应商就绪状态的判定（#6664、#6665、#6702、#6736、#6751、#6755、#6793、#6807）。
+      - 远程 修复 stream-mux 正常关闭时的未读缓冲丢失、未捕获拒绝与槽位泄漏，修复 remote.message.fromHostId 解析与 stream.send 拒绝透传，空闲停止后保留客户端中继节点避免设置页闪烁，跨设备发消息时不再抢占覆盖已绑定的浏览器路由（#6681、#6791、#6799、#6810、#6817、#6845、#6882、#6896）。
+      - Bot 为 Bot 记忆与角色编辑器补齐未保存离开拦截及加载完成保护，切换外部记忆后端同步时不再误删其他设备内置记忆，修复并发 handoff_to_bot 权限降级、失败/超时任务计入「需要你」红点以及 report_delivery 隐藏合并按钮等问题（#6467、#6783、#6797、#6822、#6842、#6849、#6850、#6853、#6871、#6872、#6897、#6916）。
+      - 会话 修复侧边栏手动项目排序与多电脑置顶位置（sidebarPins）不生效的问题，对齐子会话与委派嵌套规则并展示明确原因，同步 start_session 显式模型到底部选择器，将运行中的工作流步骤与子会话纳入 running-sessions.json，修复 Swarm wake_mode="working" 分类导致的侧边栏闪烁，以及已归档列表首屏失败后重试无效的问题（#5239、#6663、#6671、#6703、#6715、#6735、#6740、#6821、#6824、#6826、#6827、#6831、#6918）。
+      - 工作流 修复启动输入框添加图片或文档后「开始执行」被禁用、步骤自动标题回退为原始系统提示词以及归档或完成任务后旧失败卡片滞留总览的问题（#6675、#6716、#6741、#6823、#6835、#6841）。
+      - MCP 对齐 Kettu MCP 代理 tools/list 响应以兼容 2026-07-28 协议（修复 Qoder 1.1.113+ 校验失败），并在导入时静默跳过空（0 字节）的 mcp_config.json（#6808、#6815、#6820、#6836）。
+      - 文件与终端 避免成功命令误触 macOS EPERM 权限回退卡片，兼容 WSL 保存文件不支持 fchmod 的场景，Windows 回复中的未索引相对路径 Markdown 链接按需校验可点击，已退出后台命令不再卡在运行状态（#6725、#6769、#6770、#6772、#6786、#6788、#6864、#6865）。
+      - 更新与 Daemon 修复可断点续传下载取消未收敛导致与备用镜像竞态的问题，点击灵动岛更新提示自动展开侧边栏或跳转至「设置 › 更新」，加固远程 Linux Daemon 重启确认流程，并解决 Linux systemd 与 Shell XDG_CONFIG_HOME / XDG_DATA_HOME 不一致导致的安装与 CLI 查找失败（#6719、#6754、#6761、#6765、#6773、#6776、#6780、#6796）。
+      - 界面与网页端 修复 Windows 长文本输入框上下滚动变空白、数据图表负向轴显示异常、弹出画布页面列表键盘焦点失效、图片重试后过早释放 URL，以及自托管网页端误显示 8 位配对码复制入口的问题（#6623、#6666、#6721、#6734、#6743、#6745、#6763、#6764、#6768、#6851）。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/KettuAI/Kettu/releases/tag/v0.1.83
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/KettuAI/Kettu/releases/tag/v0.1.83
+  ReleaseTime: 2026-12-17T20:17:27.0000000Z

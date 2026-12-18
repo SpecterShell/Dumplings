@@ -1,0 +1,43 @@
+StateFormat: 2
+State:
+  Version: 0.5.2
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/AoharuCat/Closure/releases/download/v0.5.2/Closure-Full-Setup-0.5.2.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      Closure 0.5.2 是面向稳定性与隐私控制的维护版本：修复 R18 工作台历史归档反复失败、官方 Google Gemini 4 在原生 Agent 循环中被本地误拦、新建小说选择外部目录失败，以及添加供应商时选择「继续编辑」后的输入与下拉失灵；同时新增「仅本地模型」能力与运行记录的供应商、回退原因展示。
+      新功能 / New Features
+      - 仅本地模型组与本地服务连接：模型分工预设（模型组）可在设置中标记为「本地模型组」，保存或切换标记时自动校验整组任务槽位与回退链是否全部解析到本地连接；未通过校验时不得标记，并指出不合规槽位。本地连接包括回环地址 127.0.0.1、localhost、::1，或用户显式标为「本地服务」的 HTTP 兼容连接，Google 原生、ChatGPT Plan 与 CLI 通道永不视为本地。连接设置新增仅对 HTTP 兼容连接可见的「本地服务」开关。
+      - 项目级仅本地约束与全链路校验：对话框模型菜单新增随项目保存、默认关闭的「本项目仅使用本地模型」开关；开启后置顶可选本地模型组与本地模型，其余置灰排到底部，未配置本地组时直接提示并可前往设置，发送入口拦截不合规配置。主进程在模型解析与网关边界强制仅本地，覆盖任务槽位、子代理、讨论池、显式模型覆盖、槽位/网关/安全回退、决策路由及 embedding、rerank、vision，绝不静默回退至云端模型。
+      - 运行记录供应商与回退原因：链运行卡显示各环节实际使用的模型与供应商，并在发生模型切换时展示最近一次回退的 from→to 与原因（含安全回退）；工作台任务详情按每次尝试显示实际供应商与模型，并关联对应的回退记录（from→to、原因与 attempt）。用量页最近调用列表的模型列同时显示供应商名与模型 ID；全部沿用现有账本数据，不迁移、不回填历史记录。
+      修复 / Fixed
+      - 新建小说选择外部目录失败（#1）：新增新建项目专用的父目录选择与绑定当前窗口的 5 分钟单次临时授权，不再把所选父目录永久加入全局可写范围；拒绝文件系统/卷根、系统敏感目录、Closure 自身数据目录、示范书目录与已有项目内部，并校验符号链接/junction 逃逸及已存在目标。创建成功后仅放行新建项目目录本身；打开已有项目与导入外部目录的旧入口保留，并同样拦截危险目录。
+      - 原生 R18 工作台历史归档反复失败（#2）：历史检查点迁移、旧审阅归档与讨论材料读取均补传真实项目路径，讨论草稿按所属会话轨道判定成人资格；全年龄与公开轨道仍保持拒写保护。
+      - 官方 Gemini 4 在原生 Agent 循环中被本地误拦（#4）：官方 Google Gemini Developer 连接下新增的 Gemini 4 系列（gemini-4-neon、gemini-4-hydrogen、gemini-4-carbon 等）按协议与渠道放行进入原生工具调用循环，不再只认固定模型列表；Vertex、Studio 等其他渠道仍按原有资格校验拒绝。补充真实工具调用→执行→收尾闭环回归测试。
+      - 添加供应商时「继续编辑」后输入与下拉失灵（#5）：点击遮罩弹出未保存确认后，选择「继续编辑」时保持输入焦点与页面可操作性，阻止遮罩按下阶段抢走焦点；取消离开确认后草稿可继续编辑，输入框与下拉框保持正常。
+      升级提示 / Upgrade Notes
+      - 可从 0.5.1 直接升级；现有项目、模型与预设配置无需迁移。「本项目仅使用本地模型」默认关闭，不会自动改动既有连接或模型组。安装包继续通过公仓 Release 提供，覆盖现有 Windows、macOS 与 Linux 产物矩阵。
+
+      Closure 0.5.2 is a stability and privacy-control maintenance release. It fixes repeated native R18 workbench history archival failures, local blocking of official Google Gemini 4 models in the native Agent loop, external-directory failures when creating a novel, and lost input and dropdown interaction after choosing to keep editing an unsaved provider; it also adds local-only model controls and shows actual providers and fallback reasons in run records.
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      New Features
+      - Local-only model groups and local service connections: Model-role presets (model groups) can be marked as a “Local model group” in Settings. Saving or switching the mark validates that every task slot and fallback chain in the group resolves to a local connection; groups that fail validation cannot be marked, and the offending slots are identified. Local connections are loopback addresses 127.0.0.1, localhost, and ::1, or HTTP-compatible connections the user explicitly marks as a “local service”; native Google, ChatGPT Plan, and CLI channels are never treated as local. Connection settings add a “Local service” switch that is shown only for HTTP-compatible connections.
+      - Project-level local-only constraint and end-to-end enforcement: The dialog model menu adds a “Use only local models in this project” switch, saved with the project and off by default. When enabled, local model groups and local models are prioritized and selectable while the rest are disabled at the bottom; with no local group configured, the menu shows a direct prompt and a shortcut to Settings, and the send entry blocks non-compliant configurations. The main process enforces local-only operation at model resolution and gateway boundaries across task slots, subagents, discussion pools, explicit model overrides, slot/gateway/safety fallbacks, decision routing, and embedding, rerank, and vision; it never silently falls back to a cloud model.
+      - Providers and fallback reasons in run records: Chain run cards show the model and provider actually used for each step and, when a model switch occurs, the most recent fallback's from→to and reason (including safety fallback); workbench task details show the provider and model for each attempt and attach matching fallback records (from→to, reason, and attempt). The model column in the Usage page's recent-calls list shows both the provider name and model ID. Everything reuses existing ledger data, with no migration or historical backfill.
+      Fixed
+      - Creating a novel in an external directory (#1): New-project creation now has a dedicated parent-directory picker and a five-minute, single-use temporary grant bound to the current window; the selected parent is no longer permanently added to the global writable scope. Filesystem and volume roots, sensitive system directories, Closure's own data directories, the demo-book directory, and the interiors of existing projects are rejected, with checks for symlink and junction escapes and for an existing target. After successful creation, only the newly created project directory itself is allowed. The existing entry points for opening and importing external projects remain, and likewise block dangerous directories.
+      - Repeated native R18 workbench history archival failures (#2): History-checkpoint migration, legacy review archiving, and discussion-material reads now receive the real project path, and discussion drafts determine adult eligibility from the owning session's track; all-ages and public tracks retain their deny-write protection.
+      - Official Gemini 4 models locally blocked in the native Agent loop (#4): Under official Google Gemini Developer connections, newly added Gemini 4 models such as gemini-4-neon, gemini-4-hydrogen, and gemini-4-carbon are admitted into the native tool-calling loop by protocol and channel instead of against a fixed model allowlist; Vertex, Studio, and other channels are still rejected by the existing eligibility checks. Added end-to-end regression tests covering a real tool call → execution → completion loop.
+      - Input and dropdown failures after choosing to keep editing a new provider (#5): After clicking the overlay opens the unsaved-changes confirmation, choosing “Keep editing” preserves input focus and page operability by stopping the overlay's pointer-down phase from stealing focus; once the leave confirmation is dismissed, drafts remain editable and inputs and dropdowns stay responsive.
+      Upgrade Notes
+      - You can upgrade directly from 0.5.1; existing projects, models, and preset configurations require no migration. “Use only local models in this project” is off by default and does not automatically change existing connections or model groups. Installers continue to be distributed through the public Release across the existing Windows, macOS, and Linux artifact matrix.
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/AoharuCat/Closure/releases/tag/v0.5.2
+  ReleaseTime: 2026-12-17T21:22:55.0000000Z
