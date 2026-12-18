@@ -1,0 +1,51 @@
+StateFormat: 2
+State:
+  Version: 0.5.1
+  Installer:
+  - Architecture: x64
+    InstallerType: msi
+    InstallerUrl: https://github.com/wesmar/wsa-next/releases/download/latest/WSA-Next.msi
+    InstallerSha256: 067A593B34B1F35B898C2D39DDD7B3290BF6AED7EE26944BF7F27A8460125455
+  - Architecture: arm64
+    InstallerType: msi
+    InstallerUrl: https://github.com/wesmar/wsa-next/releases/download/latest/WSA-Next-arm64.msi
+    InstallerSha256: C721E2D29D368B21C99F9ABAD415A8A7D4B5DE89DC8D635FFD253C3D8AC6D816
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      - Backups take only what Android uses: Android's disks are sparse files, and a backup or a restore used to write their empty parts out as zeros. Both now copy only the data and keep the holes, so a backup is smaller and a restored disk stays small. A FAT32 or exFAT drive has no sparse files, so a copy there is still whole. On the command line Ctrl+C stops a backup, a restore or a move to another drive cleanly.
+      - Free unused space: File › Android data › Free unused space, or compact, gives back the space Android's disks hold with nothing but zeros. Android sees the same bytes. Android already gives back what it deletes, so a disk WSA kept all along frees little, 0.8 GB of 38 GB on my PC. A disk copied with Explorer, or put back by a restore before 0.5.1, can free a lot.
+      - Android's data in one menu: backup, restore, moving the data and the disk size are now together under File › Android data.
+      - A Vulkan driver WSA-Next didn't set is shown, #239, reported by @Mirae123456-cpu: WSA Settings and other WSA builds can leave VulkanDriver at 1, the GPU's own driver, and on Intel Arc WSA then closes before Android starts. status shows the value as it is, the log warns, and the window asks once: use D3D12, turn Vulkan off or keep it. Nothing changes without asking, since on NVIDIA 1 works.
+      - Launch turns into Stop while Android is open, discussion #241, asked for by @DavidSu2006: while Android shows a window, the button stops WSA. File › Start Android (Ctrl+R) always launches, and status says whether Android runs.
+      An app-only release: Android stays at 15.0.20261218, so there are no images to download if you have it.
+      Tip
+      Restored a backup with an older WSA-Next, or copied Android's disks by hand? Run Free unused space once.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/wesmar/wsa-next/releases/tag/latest
+  InstallerTracking:
+    SchemaVersion: 1
+    Artifacts:
+      auto:F2DD096E0E4C74E31B3246ABC6AB75F1DDE0DAB7EAAB7DAE63B6AE1563B94BD4:
+        RequestIdentity: 9E5858A6D12A09F05809974CA85DFA7F8E686692686784FA1A97257D20BCF13D
+        SourceIdentity: 30EE50609E0D68D2B8830196792D7212A6ECCB00CA3BA2A7960AE5AF0175B62C
+        VersionReaderIdentity: 062CFF72EB3C630DD5CDD2D028B6111BF538FBA80AFF4777B3AF068A5C83D863
+        ValidatorKind: Hash
+        ValidatorName: SHA256
+        AcceptedValues: []
+        Sha256: 067A593B34B1F35B898C2D39DDD7B3290BF6AED7EE26944BF7F27A8460125455
+        Version: 0.5.1
+        RealVersion: ""
+      auto:08687646397C498B21F09838722CDEAFBE0A025E39136634378563D12BFF2D8D:
+        RequestIdentity: 2E0D657377C46BFFA2641D65A1B31DF9F99F82BFBD80070CB3B23433E9AF7CB3
+        SourceIdentity: 317946CA3E58B6831BB54932153D0D9454E63B873B7D64982AFF84C30736627E
+        VersionReaderIdentity: 062CFF72EB3C630DD5CDD2D028B6111BF538FBA80AFF4777B3AF068A5C83D863
+        ValidatorKind: Hash
+        ValidatorName: SHA256
+        AcceptedValues: []
+        Sha256: C721E2D29D368B21C99F9ABAD415A8A7D4B5DE89DC8D635FFD253C3D8AC6D816
+        Version: 0.5.1
+        RealVersion: ""
+  ReleaseTime: 2026-12-18T16:36:58.0000000Z
