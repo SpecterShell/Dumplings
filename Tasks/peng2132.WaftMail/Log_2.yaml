@@ -1,0 +1,42 @@
+StateFormat: 2
+State:
+  Version: 0.5.0
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/peng2132/WaftMail/releases/download/v0.5.0/Waft_0.5.0_x64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      New
+      - We’ve rebuilt Waft’s desktop interface in Rust and GPUI. The inbox, message reader, compose window and settings now use native rendering.
+      - Select text in a message and choose “Copy and open Bing Translator” to copy it to the clipboard and open a blank translation page. You decide whether to paste it.
+      Improved
+      - Waft uses substantially less memory during extended reading. During development, we ran each version three times on the same Mac, reading 1,000 messages from the same offline sample mailbox. Median total memory use during the final part of each run fell from 622 MB in Tauri to 231 MB in GPUI, a reduction of about 63%. Actual usage varies by device and message content.
+      - Tables, images and preformatted text fit narrow reading panes better. Line breaks around punctuation are more consistent in messages that mix Chinese and English.
+      - To add a Gmail account, use IMAP with a Google app password. You can still reauthorize existing Gmail accounts.
+      Fixed
+      - Fixed an issue on macOS where windows behind Waft could wash out the sidebar. Folder icons and unread counts are easier to read in both light and dark modes.
+      - Fixed an issue where signing in to Outlook with an alias could show that alias in the account list. Waft now displays the primary email address when Microsoft supplies it.
+      - Fixed a cause of unnecessary sign-in prompts for existing accounts. Waft uses the account’s original authorization details and keeps its refresh token when the mail provider returns an empty replacement.
+      - Fixed an issue where Waft could add a second copy to Sent after an eYou server had already saved the message. Existing messages are preserved.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      新增
+      - 过去这段时间，我们用 Rust 和 GPUI 重写了 Waft 的桌面界面。从收件箱、邮件阅读器到写信窗口和设置，现在都由原生界面绘制。
+      - 在邮件正文中选中文字，点「复制并打开必应翻译」，即可把选区复制到剪贴板并打开空白翻译页。你可以自行决定是否粘贴。
+      改进
+      - 连续阅读邮件时，Waft 的内存占用大幅降低。开发期间，我们在同一台 Mac 上用同一个离线示例邮箱连续阅读 1,000 封邮件，每版各测三次。阅读后段的总内存占用中位数从 Tauri 版的 622 MB 降到 GPUI 版的 231 MB，减少约 63%。实际占用会随设备和邮件内容变化。
+      - 在窄窗口中阅读邮件时，改进了表格、图片和预格式化文本的排版，以及中英文混排时标点的换行位置。
+      - 新增 Gmail 账号时，请使用 IMAP 和 Google 应用专用密码。现有 Gmail 账号仍可重新授权。
+      修复
+      - 修复 macOS 侧栏在其他窗口的背景影响下变灰、文字难以辨认的问题。深浅模式下的文件夹图标和未读计数也更清晰。
+      - 修复用别名登录 Outlook 时，账号列表可能显示登录别名的问题。微软提供主邮箱地址后，Waft 会优先显示该地址。
+      - 修复部分旧账号在自动续期时可能要求重新登录的问题。Waft 会优先沿用原账号的授权信息，邮箱服务返回空值时也会保留原有的刷新令牌。
+      - 修复部分亿邮邮箱在服务器已保存发件副本时，Waft 又向「已发送」追加一份的问题。已有邮件会保留。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/peng2132/WaftMail/releases/tag/v0.5.0
+  ReleaseTime: 2026-12-18T20:18:40.0000000Z
