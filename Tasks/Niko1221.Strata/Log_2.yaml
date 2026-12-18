@@ -1,0 +1,198 @@
+StateFormat: 2
+State:
+  Version: 0.2.34
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/Niko1221/Strata/releases/download/v0.2.34/Strata-0.2.34-windows-x64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Strata 0.2.34
+      Strata 0.2.34 runs Qwen4-35B-A3B on one engine on every AMD card: strata-q4-lite is gone, and every .strata tier (Compact, Balanced, Ultra) runs on the main strata engine, also with several requests at once. Writing and reading prompts are faster on the Radeon AI PRO R9700, the RX 7900 class, Strix Halo and the Radeon 890M, which is new in this release. Several chats at once are faster on the Arc Pro B70. With it come app 0.2.34, Control 0.1.84 and new 0.1.84 engines for Flash-Next and Qwen4. Strata updates itself: press Update in the app or run strata update.
+      New: one engine for Qwen4-35B-A3B on AMD
+      - strata-q4-lite is no longer in any package. On every AMD card, the .strata tiers of Qwen4-35B-A3B run on the main strata engine. This covers one request or several, cards of every class, and PCs where the card cannot be read. In 0.2.33, cards outside the RX 6000 / 7000 / 9000 / Strix Halo classes and Parallel above 1 still used strata-q4-lite.
+      - A model that still ran on strata-q4-lite moves once, at the first Load, strata update or server start. The move uses the files on your PC; nothing is downloaded. A start never runs strata-q4-lite any more: if the move cannot happen, the start ends with one line saying why.
+      - STRATA_QWEN4_ON_MAIN is retired. 0.2.33 told AMD users to set it to 0 to keep the old engine. That is no longer possible, because the old engine is not shipped.
+      - Loop (2 steps) is back on AMD. 0.2.33's move to the main engine turned Loop off for the moved AMD tiers, without saying so. 0.2.34 turns it on again for the .strata tiers on AMD. Strix Halo, main engine with Loop against 0.2.33's strata-q4-lite with Loop:
+        - Ultra: prompts ×2.12 / ×2.11 (4K / 16K); writing ×0.94 / ×0.91 / ×1.38 / ×1.24 (start / 1K / 4K / 16K); golden top-1 0.97743, KL 0.014874 (strata-q4-lite: 0.97639 / 0.013866).
+        - Compact: prompts ×2.11 / ×2.17; writing ×0.95 / ×0.90 / ×1.52 / ×1.19; golden 0.94618 / 0.074393 (strata-q4-lite: 0.94705 / 0.076110).
+      - Several requests on AMD use the main engine's slots (--batch N). The default on AMD stays one request. Main engine --batch N against 0.2.33's strata-q4-lite --parallel N (total tokens per second, median of 3 rounds):
+
+        | card, tier          | 2 chats, 1K / 8K | 4 chats, 1K / 8K |
+        | ------------------- | ---------------- | ---------------- |
+        | Strix Halo, Ultra   | ×1.07 / ×1.48    | ×1.15 / ×1.53    |
+        | Strix Halo, Compact | ×0.94 / ×1.12    | ×0.98 / ×1.14    |
+
+        - On Strix Halo every chat gave the same words as when run alone, on both engines (36 of 36 per tier).
+        - On the RX 7900 XT, several requests are slower than 0.2.33's strata-q4-lite (total ×0.54 to ×0.70). The words can change from run to run.
+        - On the R9700, with on-demand chat memory (Windows, below), 4 chats at 1K give 104 to 108 tokens per second in total, against 66 to 67 with the fixed per-chat memory.
+      Faster Qwen4 on AMD
+      - Decode attention: the HIP Qwen4 engine no longer uses the lane-cell attention scorer on RDNA4, RDNA3 and Strix Halo. That scorer is the slow part at long context. The words stay the same: R9700 200 of 200 tokens, Strix Halo 12 of 12 runs, RX 7900 XT 12 of 12 runs, the same tokens with and without. Flash-Next is not affected.
+        - R9700 (Windows), Ultra: prompts ×1.88 / ×2.18 (4K / 16K); writing ×1.02 / ×1.15 / ×1.20 (start / 4K / 16K).
+        - RX 7900 XT: writing +17% / +21% / +26% / +29% (start / 1K / 4K / 16K).
+        - Strix Halo (Windows), Ultra writing 86.8 / 82.5 / 85.9 / 83.0 tokens per second against 84.5 / 77.2 / 78.1 / 73.7 (start / 1K / 4K / 16K). Compact: 89.0 / 85.0 / 95.1 / 77.2 against 86.5 / 78.8 / 84.6 / 69.4. Compact reads a 4K prompt 5% slower.
+      - Windows, RX 9000 / R9700: prompts use the matrix units (WMMA) by default, as Linux already did: +19% / +35% at 4K / 16K on Ultra. Golden on the R9700 Ultra: top-1 0.97760, KL 0.014977 (0.2.33: 0.97726 / 0.015325).
+      - Windows, every AMD card: the K/V memory grows as the chat grows (--kv-grow), so more experts stay on the card. In a run of 16 fresh starts on the R9700 (up to 32K) and 10 on the Radeon 890M (up to 30K), every start completed without a fault. Linux keeps the K/V allocated up front, because an RX 7900 XT faulted in 5 of 30 starts there.
+      - Windows, cards with 28 GB or more: the engine keeps 1,280 MiB free for Windows instead of 2,560 MiB, which leaves more room for experts.
+      - R9700 (Windows), tokens per second, median of 3 interleaved rounds, measured during development. "Prompt" is reading a 4K / 16K prompt. "Writing" is at the start of a chat / after 4K / after 16K. The release builds' numbers are under "Quality check of this release".
+
+        | tier     | 0.2.33 prompt | 0.2.34 prompt | 0.2.33 writing        | 0.2.34 writing        |
+        | -------- | ------------- | ------------- | --------------------- | --------------------- |
+        | Ultra    | 1,127 / 1,037 | 2,554 / 3,089 | 150.4 / 154.2 / 143.9 | 177.3 / 193.9 / 171.0 |
+        | Balanced | 1,194 / 1,092 | 2,680 / 3,175 | 180.7 / 167.7 / 147.9 | 188.8 / 199.5 / 185.1 |
+
+        0.2.32's strata-q4-lite on the same PC: Ultra 2,631 / 2,428 and 181.2 / 163.4 / 157.6; Balanced about 2,650 / 2,440 and 175 / 166 / 164.
+      New: Radeon 890M / 880M (Strix Point)
+      - Qwen4-35B-A3B is offered on the Radeon 890M / 880M (gfx1150) on Windows, on the main strata engine, with its own engine package (hip-strixpoint).
+      - Prompts use the iGPU matrix-unit set by default on the 890M. Compact: 163.6 / 156.4 to 349.2 / 341.5 tokens per second at 4K / 16K. Golden top-1 0.94462 to 0.94427, KL 0.076249 to 0.075327.
+      - Compact on the 890M against the older strata-q4-lite route (0.2.33's engine, built for the 890M from the 0.2.33 source for this comparison; 0.2.33 did not offer the 890M), each started the way its Control starts it: prompts ×2.12 / ×2.29 (4K / 16K). Writing ×0.94 at the start, ×1.06 at 4K and ×0.88 at 16K.
+      - Qwen4-35B-A3B's GGUF i-quant tiers (for example GSQ-RCO-IQ3_S) read prompts faster on the 890M (Flash-Next is unchanged): new prompt kernels for their expert layers, on by default on the 890M (STRATA_PP890_MOE=0 turns them off). Engine alone, GSQ-RCO-IQ3_S: prompts 490 → 724 / 484 → 701 tokens per second (4K / 16K), writing 33.9 → 33.7 at the start. Golden top-1 0.95972, KL 0.044790 (without the new kernels: 0.95972 / 0.044398). Compact keeps its speed and its exact words: its expert layers use another format.
+        Through the Control's own start (High performance power plan, medians of 2 interleaved runs), tokens per second, without → with the new kernels:
+
+        | GSQ-RCO-IQ3_S                                        | without            | with               |
+        | ---------------------------------------------------- | ------------------ | ------------------ |
+        | 1 chat, reading a ~970 / ~3.1K / ~12.3K-token prompt | 248 / 434 / 485    | 406 / 566 / 600    |
+        | 1 chat, writing after those prompts                  | 26.7 / 25.4 / 25.2 | 26.6 / 26.2 / 25.7 |
+        | 2 / 4 / 8 chats, total                               | 17.9 / 23.7 / 28.5 | 20.4 / 26.3 / 32.1 |
+        | 2 / 4 / 8 chats, first token (median)                | 6.1 / 7.8 / 15.0 s | 3.8 / 5.2 / 9.6 s  |
+
+        Compact, the 890M's default tier, keeps its speed: prompts 395 / 426 tokens per second at ~970 / ~3.1K tokens, writing 17.5 to 19.3, and 20.1 / 27.8 / 35.5 in total with 2 / 4 / 8 chats. With STRATA_REPEATABLE=1, five fresh starts gave the same tokens as without the new kernels.
+      - GSQ-RCO-IQ3_S on the 890M (Windows, High performance power plan), against a 0.1.80 DFlash2 build. The two 0.2.34 rows were measured before the new prompt kernels above, so their prompt numbers are lower than in 0.2.34 as released:
+
+        |                                                                           | prompt 4K / 16K         | writing start / 4K / 16K | golden top-1 / KL        |
+        | ------------------------------------------------------------------------- | ----------------------- | ------------------------ | ------------------------ |
+        | 0.1.80, DFlash2                                                           | 491 / 582               | 33.5 / 28.3 / 26.3       | 0.9597 / 0.045           |
+        | 0.2.34, MTP, with the same 32K context and prefill 8192 as the 0.1.80 row | 479 to 508 / 561 to 608 | 38.4 / 37.9 / 36.8       | 0.9587 to 0.9597 / 0.046 |
+        | 0.2.34, as the Control starts it (K/V grows with the chat, prefill 4096)  | 462 / 456               | 34.0 / 34.0 / 32.7       | 0.9590 / 0.045           |
+
+        - The Control starts the 890M with a 128K context and 4096-token prompt chunks; a 32K context with 8192-token chunks reads prompts faster.
+        - The K/V memory now grows with the chat on the 890M's GGUF builds too. Against the same start with the K/V allocated for the whole context up front: prompts +5% / +6% (4K / 16K), writing +6% / +12% / +6% (start / 4K / 16K).
+        - On the Balanced power plan, writing is 4 to 7% slower.
+      - An older setup wrote STRATA_ATTN_LANECELL=1 for the Radeon 780M / 890M. It is dropped at start (890M writing at 4K / 16K +39% / +40% without it). If you set it yourself in your environment, it stays.
+      Drafting Auto
+      - RX 6000 cards that cannot hold the whole tier: Drafting Auto now starts the draft layer (MTP) instead of plain. On an RX 6700 XT that is ×1.42 / ×1.10 / ×1.08 (start / 4K / 16K), with the same words.
+      - RX 7000 cards that cannot hold the whole tier: the same change. On an RX 7900 XT with Balanced, writing is ×1.60 / ×1.34 / ×1.37 (start / 4K / 16K). Golden top-1 is 0.97483 with the draft layer and 0.97656 without; KL is 0.015729 and 0.015502. The words differ from plain, because the draft layer's memory leaves fewer experts on the card.
+      Several chats at once (KQP)
+      On the Mac, KQP is on by default in 0.2.34: the Control turns on STRATA_KQP_METAL for every Qwen4 tier on Apple Silicon (a value you set yourself stays). The Control sets the number of chats from the Mac's memory and the context: on a 128 GB Mac about 15 for Compact at 128K, and up to 64 at about 8K.
+      Total tokens per second through the Control's server on an M5 Max with 128 GB, KQP off → on:
+
+      | model                                                                              | 1 chat                                         | 16 chats                                                   | 64 chats                                    |
+      | ---------------------------------------------------------------------------------- | ---------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------- |
+      | GSQ-RCO-Q4_K_S, 251-token prompts, 128-token answers (measured during development) | ×0.995 to ×0.999                               | 254 → 323 (×1.27)                                          | 223 → 423 (×1.89); first token 18.0 → 4.3 s |
+      | Compact at 128K (release packages)                                                 | ×0.995 to ×0.997 (measured during development) | 231 → 251 to 260; first token 19.4 → 2.2 to 3.4 s (median) | – (64 chats need about 8K context)          |
+
+      - 96 chats with at most 16 at a time, Compact at 128K (1K prompts, 160-token answers): 125 → 118 seconds.
+      Arc Pro B70 (Windows). KQP is on by default on one Arc Pro B70 for the GGUF K-quant tiers (for example GSQ-RCO-Q4_K_S); Compact, Balanced and Ultra are unchanged, and a value you set yourself for STRATA_KQP_B70 stays. Up to 16 chats run together; if you ask for more, the Control runs 16 and says so in one line (without KQP the engine runs 8). Measured on the release candidate with GSQ-RCO-Q4_K_S and the draft layer: the same golden quality with KQP on and off (top-1 0.98333, KL 0.024545 with 16 chats at once), and 96 chats at 16 at a time ran without a fault in 3 of 3 runs.
+      Arc Pro B70 (Windows), GSQ-RCO-Q4_K_S with the draft layer, tokens per second, 0.2.33 against 0.2.34 as each Control starts it. Medians of 2 alternating runs on the same PC. The several-chats rows use prompts of about 256 tokens and 256-token answers; "total" counts every chat's tokens, and the first-token time is the median over the chats.
+
+      | GSQ-RCO-Q4_K_S                           | 0.2.33        | 0.2.34        | 0.2.34 with STRATA_KQP_B70=0 |
+      | ---------------------------------------- | ------------- | ------------- | ---------------------------- |
+      | 1 chat, reading a 1.2K / 4K prompt       | 1,825 / 2,780 | 1,922 / 3,028 | 1,810 / 2,786                |
+      | 1 chat, writing after a 1.2K / 4K prompt | 184.5 / 172.8 | 212.9 / 187.8 | 184.5 / 172.6                |
+      | 8 chats, total (first token)             | 169 (0.73 s)  | 213 (0.77 s)  | 167 (0.79 s)                 |
+      | 16 chats, total (first token)            | 169 (6.00 s)  | 257 (1.31 s)  | 168 (5.83 s)                 |
+
+      Radeon AI PRO R9700. KQP stays off by default. STRATA_KQP_R9700=1 turns it on for the GGUF K-quant tiers (not for Compact, Balanced or Ultra).
+      R9700 (Windows), tokens per second, 0.2.33 against 0.2.34 as each Control starts it. Medians of 3 runs for one chat and 2 runs for several chats, alternating versions on the same PC. The several-chats rows use prompts of about 300 tokens, 256-token answers and an 8K context; "total" counts every chat's tokens, and the first-token time is the median over the chats.
+
+      | Ultra (the Control's pick for this card) | 0.2.33       | 0.2.34        |
+      | ---------------------------------------- | ------------ | ------------- |
+      | 1 chat, reading a 1.2K / 4K prompt       | 949 / 1,046  | 1,250 / 2,116 |
+      | 1 chat, writing after a 1.2K / 4K prompt | 136 / 149    | 169 / 196     |
+      | 8 chats, total (first token)             | 150 (1.92 s) | 163 (1.26 s)  |
+      | 16 chats, total (first token)            | 156 (3.76 s) | 174 (3.55 s)  |
+
+      | GSQ-RCO-Q4_K_S                           | 0.2.33        | 0.2.34        | 0.2.34 with STRATA_KQP_R9700=1 |
+      | ---------------------------------------- | ------------- | ------------- | ------------------------------ |
+      | 1 chat, reading a 1.2K / 4K prompt       | 1,697 / 2,986 | 1,842 / 3,414 | 1,860 / 3,351                  |
+      | 1 chat, writing after a 1.2K / 4K prompt | 189 / 203     | 195 / 219     | 160 / 211                      |
+      | 4 chats, total                           | 191           | 200           | 197                            |
+      | 8 chats, total                           | 238           | 235           | 241                            |
+      | 16 chats, total                          | 290           | 293           | 296                            |
+
+      NVIDIA. The KQP code is in this release, but it stays off by default. How much it helps differs between card generations, so per-card defaults are planned for a later release.
+      What's new
+      - Fix: a saved Qwen4 .strata config with "parallel": N started with one request. This happened when the config still ran on strata-q4-lite, and also affected NVIDIA since 0.2.32. Such configs now move to the main engine, whose slots are --batch N.
+      - Fix: "Leave room for my work" could stop a Qwen4 .strata tier from starting. The app added strata-q4-lite's --vram-reserve 2048, which the main strata engine does not take ("unknown argument: --vram-reserve"). This affected NVIDIA since 0.2.32, and in 0.2.34 it would have affected every AMD tier. "Leave room for my work" now keeps RAM free only, as it was meant to, and adds no video-memory flag on any route. A number you set yourself under "GPU memory for other apps" is still passed, as --vram-reserve-mib. A saved config that still carries --vram-reserve has it removed at start, and the start log says so in one line.
+      - Fix: Macs with 36 to 48 GB no longer run out of memory at long context with several chats. In 0.2.33, Qwen4 Compact at 128K with 8 chats already took 43 to 44 GB. The Control now sets a Mac's number of chats from its RAM on every Qwen4 start.
+      - The drafter is downloaded at install. Installing a model now also downloads its drafter (Flash-Next: DFlash2; Qwen4: the one its plan picks). Starting a model never downloads. The plan and the download list name the drafter, and the app's "Download & load" fetches the drafter its plan lists.
+        - Flash-Next installs now download the DFlash2 drafter, so Flash-Next starts with DFlash2 and answers one request at a time. To serve several requests at once, choose MTP in the Drafting menu (or --drafting mtp).
+      - Fix: pictures on AMD on the main engine. The picture reader runs on the CPU there. 0.2.33 tried the graphics card first, failed, and wrote a "could not start on graphics card 0" note at every start.
+      - Fix: an old strata-q4-lite config moves on every start route. strata serve, strata launch and the TUI now move it to the main engine before they plan the start, so it no longer stops with "run move-to-main".
+      - Fix: RX 6000 cards (gfx103x) with several requests at once. The Control turns the HIP runtime's graph segment scheduling off for them (a value you set yourself stays). On an RX 6700 XT the "AQL packet is malformed" fault went from 3 in 10 starts to 0 in 20 with the same setup; one request is as fast as before (+0.1% to +0.3%), with the same words.
+      - Fix: Loop on Windows AMD. The Control sets ROCBLAS_USE_HIPBLASLT=0 for Loop starts: hipBLASLt's heuristic faulted on long prompts there. If you set it to 1 yourself, long prompts can stop the engine. Golden on the R9700 Compact with Loop: top-1 0.94583, KL 0.074436 (Loop off: 0.94583 / 0.075341).
+      - Fixes from QA of this release:
+        - A cut-short or damaged Vision.strata no longer ends in a Python traceback: the converter says what is wrong, and a damaged optional file of the right size is checked against its SHA-256 and fetched again.
+        - Setup uses the models folder that already holds a model's files (Qwen4, Flash-Next / GGUF, Hy4, Ling, Inkling), and the app's card finds files in <models folder>/models too. A prepared Qwen4 GGUF is made again when its .strata file moved, and a start that fails to open a moved .strata says so.
+        - The engine package follows --gpu N; a package of the same version for another card family is installed when needed; a split across two engine families is refused; on a PC with AMD cards of different families, setup writes the card by its package and a launch repairs an older config. On Linux, each card of such a PC now starts its own engine build, also when both builds are installed (in 0.2.33 the card whose build was not the newest stopped with "not an architecture this Strata engine was compiled for").
+        - The preview uses --max-context, and a saved --max-ctx is translated.
+        - Moved engine folders and a lost file in a kept folder are found again.
+        - Intel iGPU first run: no "0 GB", one sentence. A third-party PLE file stops with a plain message. The plan no longer says "The download is N GB" when nothing is left to download.
+      - #10016: a saved Qwen4 strata-q4-lite preset is moved to the main engine before strata launch starts it.
+      - Repeatable answers on cards that cannot hold the model (opt-in): set STRATA_REPEATABLE=1 to get the same tokens for a single chat on every run, whatever RAM is free at the start. Without it, an expert that is not on the card runs on the CPU or the GPU depending on free RAM, so the words can change from run to run, as in 0.2.33. Measured cost: about none on the RTX 5070 and R9700; with the draft layer on a spilling RX 7900 XT, 14% slower after 16K. Several chats at once can still differ.
+      - RTX 5080, 5090 and RTX PRO 6000 (desktop), Qwen4 Compact: the Control turns on STRATA_SM120_PERF for a Compact start on one such card (a value you set yourself stays, 0 included; nothing is added while a STRATA_KQP_ switch is on). Measured on an RTX 5080: prompts +1.7%, writing +0.2% to +3.5% (+0.5% to +6.3% with the draft layer). Golden top-1 0.94549, KL 0.074973, against 0.94462 / 0.075058 without it: the words can change, the quality does not. The RTX 5090 and RTX PRO 6000 are in the same card class but were not measured. Other RTX 50 cards (5070, 5060, laptops), Balanced, Ultra and the GGUF tiers are unchanged.
+      - Opt-in fused prompt kernels for Q2_K and Q3_K experts on NVIDIA (RTX 30 / 40 / 50, sm_86 / sm_89 / sm_120): with STRATA_KQP_CUDA_FAST=1, the prompt pass reads Q2_K and Q3_K expert layers (for example the GSQ-RCO K-quants) with Strata's own int8 kernels. Without the switch nothing changes: the kernels are compiled in but not set up.
+      - App, Terminal and Control fixes from GitHub:
+        - #9972: an MTP repair on Load put a chosen 32K context back to 128K.
+        - #9967, #9830: changing the context of a custom GGUF downloaded the official model (28 to 85 GB).
+        - #9852: on a Mac, the model was "missing" after every restart.
+        - #9809: the Monitor showed no load, VRAM in use or temperature for AMD cards on Windows.
+        - #9662: an idle status poll started a Control process every few seconds on Windows. It is now one per 45 seconds.
+        - #9596: the Monitor showed 0 totals, and the conversation cache as "unavailable", for native models.
+        - #9618: /compact at 759K failed after 300 seconds.
+        - #9901: new chats on "Max" showed High for Qwen4.
+        - #9422: a one-line text swallowed the rest of the answer, and ~~~ fences were not shown as code.
+        - #9526: the CSV preview said "truncated" for a complete 500-row table.
+        - #9349: Visual browser in the Linux AppImage: "Google Chrome exited early (code 127)".
+        - #9401: an agent run stopped as "repeated work" one step before it finished.
+        - #9533: Persian and other right-to-left text was shown in the wrong order.
+        - #9893: the chat jumped back to the bottom while you were reading during streaming.
+        - #9459: local import said "Family must be one of ... (got 'unsloth/...')".
+        - #10015: an engine update deleted the pinned (rollback) package.
+        - #9989: launch --plan said "Nothing to download" with a GGUF shard missing.
+        - #9717: DFlash2 was refused on the selected card because GPU 0 was older.
+        - #9631: the launch wizard lagged 1.4 seconds per key on Windows.
+        - #9303: --kv int8 / q4_0 were silently dropped for Qwen3.6 (fp32 cache, 3 tokens per second at long context).
+        - #9456: the installer replaced an unrelated ~/.local/bin/strata. It now moves the other file aside.
+        - #9995: a clean stop of the Linux service exited 1 with BrokenPipeError.
+        - #9850: an engine abort (SIGABRT) was reported as "out of RAM".
+        - #9837: the error for an unknown engine argument did not name the flag.
+        - #9801, #9990: on a PC with an AMD and an NVIDIA card, the Monitor, the bench report and /v1/status named the NVIDIA card for an engine running on the AMD one.
+        - #10010: the web page's "Experts in VRAM" bar said 71% while the TUI said 91%.
+        - #9934: the opted-in RAM guard never engaged when an iGPU was present.
+        - #9638: a learned expert profile was saved but never reused.
+        - #9812: past 64 tool pictures, every request re-encoded all of them, which took minutes without a message.
+          Thanks to the contributors whose pull requests these fixes started from: MarrasFederico, GHtrucker, YWtheGod, mingtiao30, csyujianghong and compserver66.
+      - Engines: Flash-Next and Qwen4 are built from the 0.2.34 source (0.1.84). Inkling-2-Mini, Hy4-Flash and Ling-3.2-Air have no code change and stay at their 0.1.83 packages: their compiled source is the same as 0.2.33's on CUDA (every source file of those engines, after the preprocessor). The Hy4-Flash GGUF code inside the CUDA engine and the Qwen3.6 engine compile to the same GPU and CPU code as in 0.2.33. Qwen3.6's prompt-expert file gains the opt-in Q2_K / Q3_K kernels above. Its existing 251 GPU kernels are the same as in 0.2.33. On an RTX 5070 with Qwen3.6-35B-A3B UD-Q4_K_XL, 0.2.34 gives the same first 128 tokens as 0.2.33 at 1,200, 4,096 and 16,384-token prompts, and the same logits bit for bit on 5 golden probes (800 positions). On AMD (HIP), the compiled source of Inkling-2-Mini and Hy4-Flash is the same as 0.2.33's, and Ling-3.2-Air's differs only in its version string.
+      Quality check of this release
+      Each 0.2.34 engine was compared with the 0.2.33 one on the same machine. Qwen4 was scored against the full model (BF16) on the 36-probe golden set: top-1 agreement and KL over 5,760 tokens. Flash-Next was compared token for token, with the first 128 tokens at 1,200 / 4,096 / 16,384-token prompts, and with the full logits over the same probes. Higher top-1 and lower KL are better.
+
+      | machine                       | model                    | 0.2.33 top-1 / KL                                          | 0.2.34 top-1 / KL                                                       |
+      | ----------------------------- | ------------------------ | ---------------------------------------------------------- | ----------------------------------------------------------------------- |
+      | Radeon AI PRO R9700 (Windows) | Ultra                    | 0.97726 / 0.015430                                         | 0.97760 / 0.014978                                                      |
+      |                               | Balanced                 | 0.97483 / 0.015844                                         | 0.97569 / 0.015588                                                      |
+      |                               | Compact                  | 0.94635 / 0.074874                                         | 0.94583 / 0.074436                                                      |
+      | Arc Pro B70 (Windows)         | Ultra, Balanced, Compact | 0.97552 / 0.014069, 0.97222 / 0.017538, 0.94531 / 0.075295 | the same logits, bit for bit                                            |
+      | RTX 5070 (Windows)            | Compact                  | 0.94670 / 0.076895                                         | the same logits, bit for bit                                            |
+      | M5 Max (Mac)                  | Ultra, Balanced, Compact | top-1 0.97743, 0.97240, 0.94635                            | the same top-1 on every position                                        |
+      | Strix Halo (Windows)          | Ultra                    | 0.97656 / 0.014937 (with Loop 0.97743 / 0.014874)          | the same logits, bit for bit (with and without Loop)                    |
+      |                               | Compact                  | 0.94583 / 0.075920 (with Loop 0.94618 / 0.074393)          | the same logits, bit for bit (with and without Loop)                    |
+      | Radeon 890M (Windows)         | GSQ-RCO-IQ3_S            | not offered in 0.2.33                                      | 0.95972 / 0.044790 (without the new prompt kernels: 0.95972 / 0.044398) |
+      |                               | Compact                  | not offered in 0.2.33                                      | 0.94583 / 0.074773 (the same with and without the new prompt kernels)   |
+
+      - On the R9700 the answers change slightly, because the engine no longer uses the lane-cell attention scorer and reads prompts with the matrix units: KL between 0.2.33 and 0.2.34 is 0.00013 to 0.00037, and the top word is the same on 99.9% of positions.
+      - Flash-Next gives the same tokens and the same logits as 0.2.33 on an RTX PRO 5000 (Linux, CUDA 13; GSQ-RCO-IQ3_S), an Arc Pro B70 (IQ2_XS) and an M5 Max.
+      - Qwen3.6 gives the same tokens on an RTX 5070 (see Engines above).
+      - Speed against 0.2.33, same machine, interleaved rounds:
+        - Arc Pro B70 (Qwen4, three tiers): x0.99 to x1.01.
+        - M5 Max (Qwen4, three tiers, and Flash-Next): x0.997 to x1.010.
+        - Strix Halo (Windows), Ultra: prompts x1.05 / x1.00 (4K / 16K); writing x1.02 / x1.06 / x1.09 / x1.12 (start / 1K / 4K / 16K). Compact: prompts x1.01 / x0.99; writing x1.02 / x1.07 / x1.10 / x1.13. The same tokens as 0.2.33 in all 12 comparisons.
+        - R9700, Ultra: prompts x2.16 / x2.95 (4K / 16K); writing x1.20 / x1.24 / x1.06 (start / 4K / 16K).
+        - R9700, Balanced: prompts x2.21 / x2.85 (4K / 16K); writing x1.07 / x1.28 / x1.24 (start / 4K / 16K).
+        - R9700, Compact: prompts x2.08 / x2.91; writing after 4K / 16K x1.17 / x1.19. Writing at the start of a chat runs at 0.2.33's speed once the engine has answered once (208 against 206 tokens per second). The first answer right after starting can be up to about 10% slower.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/Niko1221/Strata/releases/tag/v0.2.34
+  ReleaseTime: 2026-12-18T07:00:04.0000000Z
