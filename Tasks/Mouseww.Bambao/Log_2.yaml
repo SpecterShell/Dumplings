@@ -1,0 +1,24 @@
+StateFormat: 2
+State:
+  Version: 0.51.2
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/Mouseww/Bambao/releases/download/v0.51.2/Bambao_0.51.2_x64-setup.exe
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/Mouseww/Bambao/releases/download/v0.51.2/Bambao_0.51.2_x64_en-US.msi
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/Mouseww/Bambao/releases/tag/v0.51.2
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      0.51.2：订阅登录支持多账号，额度用完自动切换
+      - 新功能：同一个厂商可以登录多个账号（比如 Claude 工作号和个人号、ChatGPT Plus 和 Pro）。订阅登录页在每个厂商下面列出全部账号，点圆圈切换当前账号，每个账号都可以重命名或移除。
+      - 新功能：用「再登录一个账号」添加账号时，当前账号会先收起来，登录成功后新账号加进列表，不会顶掉正在用的那个，也不会自动切换。登录页如果还记着上一个账号，请先在浏览器里退出。
+      - 新功能：额度用完自动切换。对话进行中当前账号的订阅额度用尽时，Bambao 会切到该厂商下一个还有余量的账号，并提示你重新发送刚才的消息。之前那一轮如果已经用过工具（改过文件、跑过命令），不会被自动重跑，避免重复执行。
+      - 说明：账号的存取方式和 PI 终端一致：正在用的账号放在 PI 的 auth.json 里，其余账号由 Bambao 保存在旁边，所以在 PI 终端里用 /login 登录的账号也会出现在列表里。切换后，所有对话和 PI 终端下一次请求都使用新账号；同一时间只用一个账号。
+      - 说明：自动切换靠识别厂商返回的「额度用尽」错误。普通限流不会触发切换。
+  ReleaseTime: 2026-12-18T07:59:32.0000000Z
