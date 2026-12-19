@@ -5,7 +5,7 @@ $ExportUPDF = Get-DumplingsTaskExport -From '#Superace.UPDF' -Key 'UPDF'
 function Get-ReleaseNotes {
   param([Collections.IDictionary]$State)
 
-  $ShortVersion = $State.Version -replace '\.0+$', ''
+  $ShortVersion = ($State.Version -split '\.')[0..2] -join '.'
 
   try {
     if (($null -ne $ExportUPDF) -and $ExportUPDF.Contains($ShortVersion)) {
