@@ -26,13 +26,6 @@ if ($TaskUpdate.NeedsMetadata) {
   }
 
   try {
-    # ReleaseNotesUrl (en-US)
-    $TaskUpdate.CandidateState.Locale += [ordered]@{
-      Locale = 'en-US'
-      Key    = 'ReleaseNotesUrl'
-      Value  = 'https://www.apachefriends.org/blog'
-    }
-
     $Object2 = (Invoke-RestMethod -Uri 'https://www.apachefriends.org/feed.xml').Where({ $_.title.Contains($TaskUpdate.CandidateState.Version.Split('-')[0]) }, 'First')
 
     if ($Object2) {
