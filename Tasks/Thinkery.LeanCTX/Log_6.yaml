@@ -1,0 +1,34 @@
+StateFormat: 2
+State:
+  Version: 3.12.25
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/yvgude/lean-ctx/releases/download/v3.12.25/lean-ctx-x86_64-pc-windows-msvc-cuda.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Added
+      - Semantic search can boost a markdown page's frontmatter title and
+        description. [search] title_boost_bm25 (env
+        LEAN_CTX_SEARCH_TITLE_BOOST_BM25) adds weight × BM25 score of the query terms in title + description to the best chunk of each matching page;
+        [search] title_boost_dense (env LEAN_CTX_SEARCH_TITLE_BOOST_DENSE) lifts
+        that chunk to weight × cosine(query, title + description) when this is
+        higher. title_boost_dense defaults to 1.0 (measured on a 166-query
+        knowledge-page set: three more rank-1 answers, none lost in any category);
+        title_boost_bm25 defaults to 0, because every BM25 weight tried moved
+        cross-language questions off rank 1. The BM25 index format changes (chunker
+        version 7), so existing indexes rebuild once.
+      Upgrade
+      lean-ctx update                 # recommended (auto-downloads + refreshes shell hooks)
+      cargo install lean-ctx          # or
+      npm update -g lean-ctx-bin      # or
+      brew upgrade lean-ctx
+      Note: After upgrading via cargo/npm/brew, run lean-ctx setup to refresh shell aliases. lean-ctx update does this automatically.
+      Full Changelog: https://github.com/yvgude/lean-ctx/compare/v3.12.24...v3.12.25
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/yvgude/lean-ctx/releases/tag/v3.12.25
+  ReleaseTime: 2026-12-19T21:03:20.0000000Z

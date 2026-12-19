@@ -1,0 +1,24 @@
+StateFormat: 2
+State:
+  Version: 0.52.6
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/Mouseww/Bambao/releases/download/v0.52.6/Bambao_0.52.6_x64-setup.exe
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/Mouseww/Bambao/releases/download/v0.52.6/Bambao_0.52.6_x64_en-US.msi
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/Mouseww/Bambao/releases/tag/v0.52.6
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      0.52.6 紧急修复：新会话卡在「准备中」、启动与回复变慢
+      - 撤回 0.52.4/0.52.5 的子代理卡片改动（长会话里每张卡片都会向服务端拉取整段子代理记录，拖慢连接、导致新会话迟迟不返回），子代理对话流恢复为 0.52.3 的样子。后续会换成不额外请求的实现再上线。
+      - 新会话：建立工作树时 git 超时或卡住，不再让新会话一直等待，而是改在项目文件夹里直接开始并提示原因；检查仓库状态的 git 命令单次最长等待缩短为 15 秒。
+      - 回复显示：流式事件不再只依赖屏幕刷新帧；窗口被遮挡或页面繁忙时也会在约 0.1 秒内刷新，不会再攒了好几步才一次性出现。
+      - 启动提速：服务端不再用逐次导入都要等待的模块解析钩子，改为把 PI 与可选包直接链接进模块目录；「模式」「扩展包」插件不再在启动时加载整个 PI 包；PI 的后台预热推迟到启动 4 秒后，避免与首屏请求抢占。
+      - FreeHand 随时整理（0.52.5 已含）：去掉「距上次整理需间隔 20 轮」的限制。
+  ReleaseTime: 2026-12-19T20:34:50.0000000Z
