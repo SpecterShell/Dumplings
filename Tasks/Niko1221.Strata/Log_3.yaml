@@ -1,0 +1,109 @@
+StateFormat: 2
+State:
+  Version: 0.2.35
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/Niko1221/Strata/releases/download/v0.2.35/Strata-0.2.35-windows-x64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Strata 0.2.35
+      Strata 0.2.35 runs NemoChonk-Nano-95B-A7B. It is a mixture-of-experts model with 95B parameters, 7B of them active for each token. It runs on NVIDIA cards (Windows and Linux), the DGX Spark, Apple Silicon Macs, AMD cards (Windows and Linux) and the Intel Arc Pro B70 (Windows). The release also fixes GGUF imports, tool calls, the Windows app update, damaged engines and custom builds, and it speeds up Qwen4 on AMD cards. With it come app 0.2.35, Control 0.1.85, a new strata-nemochonk 0.1.85 engine, and new 0.1.85 Qwen4 engines for AMD and the Mac. Strata updates itself: press Update in the app or run strata update.
+      New: NemoChonk-Nano-95B-A7B
+      - Two sizes: Ultra (47.22 GiB, closest to the full model) and Compact (35.53 GiB). The app downloads the size you pick. The draft layer DMTP-5 (1.00 GiB) is downloaded only if you turn drafting on (on the Mac it is on by default), and the picture reader Vision (1.62 GiB) only if you turn on Read pictures.
+      - Where it runs in 0.2.35:
+        - NVIDIA on Windows and Linux. RTX 20 and newer use the CUDA 13 engine (driver 580.65 or newer). GTX 10, Tesla P40 and V100 use the CUDA 12 engine (driver 575.51 or newer). The Tesla P100 is not supported.
+        - DGX Spark (Linux, arm64, driver 580.65 or newer).
+        - Apple Silicon Macs on macOS 27 or newer.
+        - AMD on Windows: RX 6000, RX 7000, Strix Halo and R9700 (gfx1030, gfx1031, gfx1032, gfx1100, gfx1151, gfx1201). AMD on Linux: RX 7000 and RX 6000.
+        - Intel Arc Pro B70 on Windows.
+        The app offers NemoChonk only where an engine for your card ships.
+      - Cards smaller than the model: the engine fills the card with the most-used experts and keeps the rest in RAM, where the processor runs them. It moves experts between the two as you chat, and reads from the SSD only when RAM and the card together are too small. With little RAM the engine reads experts from the SSD, and writing is much slower.
+      - Memory settings: "Full performance" (the default) uses all the video memory plus pinned RAM, and keeps 2 GB of RAM free. "Leave room for my work" keeps 20% of RAM free. Video memory is held back only by "GPU memory for other apps". On AMD APUs such as Strix Halo, that amount is kept free in system RAM. On the Intel B70, "GPU memory for other apps" is not applied yet.
+      - Pictures: on cards under 24 GB the picture reader runs on the processor. On 24 GB or more, and on the DGX Spark and Strix Halo, it runs on the card. The Mac engine does not read pictures yet.
+      - Drafting: the DMTP-5 draft layer proposes several tokens per step and the engine checks them, so the text is the same token for token. In the tables below it speeds up writing by about 11 to 20% on the RTX 5090, RTX PRO 6000, R9700 and M5 Max, and by 4% on Strix Halo. It is off by default on NVIDIA, AMD and Intel, and on by default on the Mac. The Intel engine has no drafting.
+      - Cached conversations: when a cached conversation continues, the reused part of the prompt can lead to slightly different wording than a fresh run. Quality is unchanged.
+      - Download: the packs come from Hugging Face (strata-engine/NemoChonk-Nano-95B-A7B-Preview-Strata). The size and SHA-256 of every file are checked after the download.
+      Speed
+      Measured on the final 0.2.35 engines, one chat at a time, greedy (temperature 0). Writing is the mean of 8 chat prompts with up to 200 new tokens each, two passes after a warm-up. Reading is one 4,096-token prompt. Memory settings are the defaults. Rented machines vary by host, so the same card can read and write at different speeds on another PC. Cards we did not measure on the final engines are not listed.
+      NemoChonk-Nano-95B-A7B Ultra
+
+      | GPU                          | System         | Reading a 4K prompt (tok/s) | Writing (tok/s) | Writing with DMTP-5 (tok/s) | Top-1 vs BF16 / mean KL |
+      | ---------------------------- | -------------- | --------------------------- | --------------- | --------------------------- | ----------------------- |
+      | RTX PRO 6000 Blackwell 96 GB | Linux, CUDA 13 | 5,366                       | 227.0           | 263.6                       | 97.38% / 0.0116         |
+      | RTX 5090 32 GB               | Linux, CUDA 13 | 2,935                       | 213.6           | 237.8                       | 97.42% / 0.0117         |
+      | Apple M5 Max 128 GB          | Mac, Metal     | 1,949                       | 73.7            | 87.1                        | 97.40% / 0.0116         |
+      | Radeon AI PRO R9700 32 GB    | Windows, HIP   | 435                         | 64.0            | 76.9                        | -                       |
+      | Intel Arc Pro B70            | Windows, SYCL  | 779                         | 35.8            | -                           | 97.03% / 0.0118         |
+
+      NemoChonk-Nano-95B-A7B Compact
+
+      | GPU                            | System                       | Reading a 4K prompt (tok/s) | Writing (tok/s) | Writing with DMTP-5 (tok/s) | Top-1 vs BF16 / mean KL      |
+      | ------------------------------ | ---------------------------- | --------------------------- | --------------- | --------------------------- | ---------------------------- |
+      | RTX 5090 32 GB                 | Linux, CUDA 13               | 3,840                       | 241.8           | 284.6                       | 93.01% / 0.0669              |
+      | RTX PRO 6000 Blackwell 96 GB   | Linux, CUDA 13               | 5,494                       | 232.3           | 266.5                       | 92.93% / 0.0678              |
+      | Radeon AI PRO R9700 32 GB      | Windows, HIP                 | 744                         | 78.4            | 90.5                        | 91.95% / 0.0862 (10 prompts) |
+      | Apple M5 Max 128 GB            | Mac, Metal                   | 1,922                       | 78.0            | 90.6                        | 92.87% / 0.0673              |
+      | Intel Arc Pro B70              | Windows, SYCL                | 1,150                       | 66.6            | -                           | 93.06% / 0.0675              |
+      | Ryzen AI MAX+ 395 (Strix Halo) | Windows, HIP, unified memory | 471                         | 34.4            | 35.8                        | 91.73% / 0.0856 (10 prompts) |
+
+      Writing is plain decoding. The DMTP-5 column is the same prompts with drafting on, which gives the same tokens; it is off by default except on the Mac. Quality is teacher-forced top-1 agreement and mean KL against the original BF16 model, on our own prompts (36 prompts, or 10 where marked). The B70 Ultra row is the mean of the first two passes. The first pass reads experts from the SSD, because Ultra does not fit in that PC's card and 31.5 GiB of RAM together; later passes write about 40 tok/s and read a 4K prompt at about 1,033 tok/s. Strix Halo Ultra was not measured.
+      For longer prompts, the benchmark tool on the final Compact engine read a 4K prompt at 4,833 tok/s and a 32K prompt at 6,104 on another rented RTX 5090, and 2,382 and 2,595 on a rented RTX 3090.
+      On the DGX Spark, the release package read a 4K prompt at 901.8 tok/s and wrote 37.6 tok/s (Compact, benchmark tool).
+      What's new
+      - #10225: a split GGUF loads again. Importing a GGUF split into several files stopped with "GGUF metadata array exceeds the inspection limit". The import check now reads these large metadata arrays.
+      - #10226: Gemma 4 GGUF import, and the context window of an API model. Gemma 4 GGUF files now pass the same check. An API model on a server you run yourself gets the context window that server reports, not an assumed 128K.
+      - #10174: a tool call written right after text in the reasoning is now a tool call. Before, the answer came back empty, with no tool call and finish reason "stop".
+      - #10203: a tool call without </parameter> closers is read (Hy4-Flash). Before, it came back as text and the turn stopped.
+      - PR #10195: a tool call right after </think>, when the thinking ends on a backtick, is read as a call.
+      - A forced tool call returns the call with reasoning on (NemoChonk). With tool_choice set to a named function or to "required" and reasoning on, the answer came back empty. It now returns the tool call. The model reasons first, so leave max_tokens at about 1,000 or more, or set reasoning effort to none.
+      - min_p=0 reaches the engine. Before, an explicit min_p of 0 was left out of the request to the engine.
+      - Community size names work with --family nemochonk. Names such as Q4_K_M and BF16-MXFP4 now resolve to the NemoChonk file you already have.
+      - A NemoChonk folder with only Mistral's tekken.json gets a working tokenizer.
+      - NemoChonk engine stability. A heap overflow in the engine's argmax scratch is fixed. So is a hang of the CPU-expert pool when other programs load the processor.
+      - #10194: the Windows app update no longer comes back up on the old version. If Windows cannot start the installer, the update says why, with the Windows error number, instead of waiting on a hidden message box. Every step of the handoff is in the run log.
+      - #10186: a damaged engine is found and replaced. The update check names an installed engine whose files do not match and replaces it with a clean copy from the signed feed. The app says so in plain words and offers Update engine.
+      - #10210: a custom GGUF build stays custom. Choosing an imported [Custom] model no longer falls back to the base build and downloads its shards (about 32 GB).
+      - #10214, #10187, #10217: speed and memory on AMD. The Qwen4 engine on AMD now:
+        - keeps experts that spill to RAM in page-locked memory, as it already did on NVIDIA (#10187);
+        - picks the draft window by cost on RX 7000 and RX 6000 cards (#10214);
+        - keeps only the newest part of a very long K/V cache on the card, so 1M contexts load on a 12 GB card (#10217).
+        Qwen4-35B-A3B Compact, writing speed at a 64 / 4K / 16K-token prompt, same build recipe before and after:
+
+        | Card       | Before (tok/s)      | 0.2.35 (tok/s)        |
+        | ---------- | ------------------- | --------------------- |
+        | RX 7900 XT | 95.6 / 101.4 / 90.8 | 109.1 / 115.3 / 102.6 |
+        | RX 6700 XT | 41.2 / 42.4 / 39.6  | 46.5 / 47.9 / 44.9    |
+
+        On the RX 6700 XT a 1M context now loads; before, it failed. At 655K the card keeps 3,078 expert slots instead of 59. The answers are the same as before.
+      - #10201: the server says when the card is nearly full. The server window repeats the engine's warning that requests may stall on a nearly full card, with the setting that helps. Each finished request's log line names who ended it. We could not reproduce the stall itself.
+      Quality check of this release
+      Top-1 agreement and mean KL against the original BF16 model. For the Qwen4 rows the comparison is 0.2.34 against 0.2.35 on the same machine, 36 probes. The NemoChonk rows are new in 0.2.35. They use 36 prompts (5,148 positions), or the 10-prompt set (1,403 positions) where the Prompts column says 10. "Package" means the release package was run; "engine build" means the engine built from the same code.
+
+      | Engine                                 | Machine      | Run on       | Prompts | 0.2.34          | 0.2.35               |
+      | -------------------------------------- | ------------ | ------------ | ------- | --------------- | -------------------- |
+      | Qwen4 Compact, Mac Metal               | M5 Max       | package      | 36      | 94.64%          | 94.64% (same tokens) |
+      | Qwen4 Compact, AMD Linux               | RX 7900 XT   | engine build | 36      | 94.57% / 0.0753 | 94.55% / 0.0765      |
+      | Qwen4 Compact, AMD Linux               | RX 6700 XT   | engine build | 36      | 94.58% / 0.0755 | 94.58% / 0.0755      |
+      | NemoChonk Compact, CUDA 13             | RTX 5090     | engine build | 36      | new             | 93.01% / 0.0669      |
+      | NemoChonk Ultra, CUDA 13               | RTX 5090     | engine build | 36      | new             | 97.42% / 0.0117      |
+      | NemoChonk Compact, CUDA 13             | RTX PRO 6000 | package      | 36      | new             | 92.93% / 0.0678      |
+      | NemoChonk Ultra, CUDA 13               | RTX PRO 6000 | package      | 36      | new             | 97.38% / 0.0116      |
+      | NemoChonk Compact, CUDA 13 and CUDA 12 | RTX 3090     | package      | 10      | new             | 92.09% / 0.0868      |
+      | NemoChonk Compact, DGX Spark           | GB10         | package      | 10      | new             | 92.02% / 0.0850      |
+      | NemoChonk Compact, Metal               | M5 Max       | engine build | 36      | new             | 92.87% / 0.0673      |
+      | NemoChonk Ultra, Metal                 | M5 Max       | engine build | 36      | new             | 97.40% / 0.0116      |
+      | NemoChonk Compact, AMD Windows         | R9700        | package      | 10      | new             | 91.95% / 0.0862      |
+      | NemoChonk Compact, AMD Windows         | Strix Halo   | package      | 10      | new             | 91.73% / 0.0856      |
+      | NemoChonk Compact, AMD Linux           | RX 7900 XT   | package      | 36      | new             | 93.01% / 0.0674      |
+      | NemoChonk Compact, AMD Linux           | RX 6700 XT   | package      | 36      | new             | 92.93% / 0.0671      |
+      | NemoChonk Compact, Intel Windows       | Arc Pro B70  | package      | 36      | new             | 93.06% / 0.0675      |
+      | NemoChonk Ultra, Intel Windows         | Arc Pro B70  | package      | 36      | new             | 97.03% / 0.0118      |
+
+      The two AMD Qwen4 rows come from the 0.2.35 code built on the test machines. The release packages passed the update, chat and tool-call checks, but no golden run on them. The Windows AMD Qwen4 engines were rebuilt from the same code and passed the package checks; no Windows AMD machine was available for a run. Engines that were not rebuilt keep the 0.2.34 files.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/Niko1221/Strata/releases/tag/v0.2.35
+  ReleaseTime: 2026-12-19T13:57:21.0000000Z

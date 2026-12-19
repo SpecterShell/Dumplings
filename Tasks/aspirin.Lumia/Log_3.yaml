@@ -1,0 +1,66 @@
+StateFormat: 2
+State:
+  Version: 0.2.4
+  Installer:
+  - InstallerLocale: en-US
+    Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/iFence/Lumia/releases/download/v0.2.4/Lumia-0.2.4-x64-en-US.msi
+  - InstallerLocale: zh-CN
+    Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/iFence/Lumia/releases/download/v0.2.4/Lumia-0.2.4-x64-zh-CN.msi
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      ✨ New Features
+      - Side-by-side image comparison: compare two images in a split view with independent or linked zoom, pan, and rotation, plus per-pane folder navigation. Drop two images at once to open comparison mode.
+      - Folder browser with thumbnails: open a sidebar to browse the current folder's images as thumbnails, sort by name, date, size, or type, and filter your favorites. Browser preferences are remembered between sessions.
+      - Selectable display scaling: choose Nearest Neighbor, Bilinear, or Lanczos in Settings > General to control how images are resampled for display, with debounced background work that avoids stacking resize jobs while zooming.
+      - Asynchronous plugin jobs: plugin authors can define versioned operations and run host-validated jobs with status updates, cancellation, and committed output files. Existing protocol v3 decoder plugins remain compatible.
+      🚀 Improvements
+      - Folder browser in fullscreen: the folder browser can now be opened and kept visible in fullscreen, with the viewer resizing to the remaining space.
+      - Hover-to-reveal folder browser: when the folder browser is not pinned, move the pointer to the left edge to show it and move away to hide it. Use the status-bar folder button to pin or unpin it.
+      - Status bar lock shortcut: press Ctrl+L on Windows and Linux (Cmd+L on macOS) to lock or unlock the status bar; the binding can be changed in Settings > Shortcuts.
+      - Faster high-resolution image opening: large images show a bounded preview first, JPEG previews use scaled DCT decoding, and EXIF metadata loads in parallel with the image.
+      - Faster everyday browsing: medium JPEGs show a quick preview before full quality, adjacent common raster images are preloaded in the background, and navigation preserves useful in-progress preload work.
+      - More responsive cancellation: decoding now checks cancellation during pixel-format and channel-order conversion, reducing wasted work when quickly moving to another image.
+      - Linux Wayland support: Lumia can now run in native Wayland sessions.
+      - External opens preserve the current view: files opened from Explorer or forwarded by another launch now open in a new viewer window instead of replacing the current image.
+      - Cleaner settings and menus: context menus stay aligned to the pointer at any panel offset, and settings pages have more reliable scrolling and control sizing.
+      🐛 Bug Fixes
+      - No scale jump when switching images: zoom, pan, and fit state now reset only after the next image has decoded, instead of briefly transforming the image still on screen.
+      - Safer copy exports: crop, resize, and annotation exports reject destinations that resolve to the source image, including equivalent path spellings.
+      - More reliable large-image loading: Lumia creates the large-image cache directory before decoding, avoiding first-use failures, and cached previews no longer start unnecessary tiling sessions for regular images.
+      - More stable Windows SVG thumbnails: the Explorer thumbnail extension now uses per-interface COM dispatch, improving compatibility and stability.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/iFence/Lumia/releases/tag/v0.2.4
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      ✨ 新增功能
+      - 并排图片对比：在左右分栏中对比两张图片，支持独立或联动的缩放、平移、旋转，以及每个面板各自的文件夹导航。一次拖入两张图片即可进入对比模式。
+      - 带缩略图的文件夹浏览器：打开侧边栏，以缩略图浏览当前文件夹中的图片，可按名称、日期、大小或类型排序，并筛选收藏内容；浏览偏好会在多次启动间保留。
+      - 可选显示缩放算法：在“设置 > 通用”中选择最近邻、双线性或 Lanczos，控制图片显示时的重采样方式，并通过后台防抖处理避免缩放过程中堆积重复任务。
+      - 异步插件任务：插件作者现在可以定义带版本的操作，并运行由宿主校验的任务，支持状态更新、取消和提交输出文件；现有协议 v3 解码插件保持兼容。
+      🚀 优化改进
+      - 全屏状态下的文件夹浏览器：现在可以在全屏模式下打开并保持显示文件夹浏览器，查看器会自动缩放到剩余空间。
+      - 悬停呼出文件夹浏览器：未固定文件夹浏览器时，将鼠标移动到窗口左边缘即可显示，移开后自动隐藏；可通过状态栏中的文件夹按钮固定或取消固定。
+      - 状态栏锁定快捷键：在 Windows 和 Linux 上按 Ctrl+L（macOS 上按 Cmd+L）可锁定或解锁状态栏；也可以前往“设置 > 快捷键”修改绑定。
+      - 更快打开高分辨率图片：大图会先显示有尺寸上限的预览，JPEG 使用缩放后的 DCT 解码，同时并行读取 EXIF 元数据。
+      - 更快的日常浏览：中型 JPEG 会先显示快速预览再替换为完整质量，相邻常见位图会在后台预加载，切换图片时会保留仍有用的预加载任务。
+      - 更及时的取消处理：解码在像素格式转换和通道重排期间也会检查取消状态，快速切到其他图片时减少无效计算。
+      - 支持 Linux Wayland：Lumia 现在可以运行在原生 Wayland 会话中。
+      - 打开外部文件时保留当前视图：从资源管理器打开或由再次启动转发的文件会显示在新的查看窗口中，不再替换当前图片。
+      - 更整洁的设置与菜单：右键菜单在不同面板偏移下都能准确对齐指针位置，设置页面的滚动和控件尺寸也更稳定。
+      🐛 Bug 修复
+      - 切换图片时不再出现缩放跳变：缩放、平移和适应窗口状态只会在下一张图片完成解码后重置，不会先改变仍在屏幕上的上一张图片。
+      - 更安全的副本导出：裁剪、缩放和标注导出会拒绝指向源图片的目标路径，包括指向同一文件的不同路径写法。
+      - 更可靠的超大图片加载：解码前会先创建超大图片缓存目录，避免首次使用时失败；普通图片的缓存预览也不会再误启动分块会话。
+      - 更稳定的 Windows SVG 缩略图：资源管理器缩略图扩展修正了 COM 接口分发方式，提升兼容性与稳定性。
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/iFence/Lumia/blob/HEAD/Changelog-zh-CN.md#v024
+  ReleaseTime: 2026-12-19T12:31:45.0000000Z
