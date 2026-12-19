@@ -19,26 +19,16 @@ if ($TaskUpdate.NeedsMetadata) {
     $TaskUpdate.CandidateState.ReleaseTime = $Object1.published_at.ToUniversalTime()
 
     if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
-      # Each release lists every platform file under a "Downloads" heading before the changes.
-      $ReleaseNotesDocument = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis'
-      $Skip = $false
-      $SkippedHeadingLevel = 0
-      $ReleaseNotesNodes = for ($Node = $ReleaseNotesDocument.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
-        if ($Node.Name -match '^h([1-6])$') {
-          $HeadingLevel = [int]$Matches[1]
-          if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-            $Skip = $Node.InnerText -match '(?i)^\s*(Downloads?|Hash(?:es)?|Checksums?|SHA-256|下载|校验和)\s*$'
-            if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
-          }
-        }
-        if (-not $Skip) { $Node }
-      }
+      $Body = $Object1.body
+      $DetailedIndex = [regex]::Match($Body, '(?m)^##\s').Index
+      if ($DetailedIndex -ge 0) { $Body = $Body.Substring(0, $DetailedIndex) }
+      $ReleaseNotesObject = $Body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis'
 
       # ReleaseNotes (en-GB)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-GB'
         Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+        Value  = $ReleaseNotesObject | Get-TextContent | Format-Text
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-GB) for version $($TaskUpdate.CandidateState.Version)"
