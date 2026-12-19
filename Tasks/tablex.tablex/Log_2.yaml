@@ -1,0 +1,40 @@
+StateFormat: 2
+State:
+  Version: 0.1.23
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/tablex-org/tablex/releases/download/v0.1.23/tablex-0.1.23-windows-x86_64-setup.exe
+  - Architecture: arm64
+    InstallerType: inno
+    InstallerUrl: https://github.com/tablex-org/tablex/releases/download/v0.1.23/tablex-0.1.23-windows-aarch64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Changes since 0.1.22:
+      - New drivers:
+          - Added the Trino driver: catalogs as databases, editing where the connector allows it, Explain, Process List and Server Dashboard
+          - Added the Cassandra driver for Apache Cassandra and ScyllaDB: browse keyspaces, run CQL and edit rows by their full primary key
+      - Connectivity:
+          - Added Trino, Apache Cassandra and ScyllaDB to New Connection, each with its own form
+          - Added several contact points, datacenter, consistency and TLS options to a Cassandra connection
+          - Made New Connection mark a database whose driver is not installed with a grey cloud
+          - Made a password sent to Trino require TLS
+      - SQL Editor:
+          - Added CQL completion, comments, dollar strings and batches that run as one statement
+          - Made Vim undo take a change made outside Vim, such as a format or a file reload, as a step of its own
+      - Data Editor:
+          - Added copy as SQL with typed values for Trino and Cassandra
+          - Added a filter builder for Cassandra that offers only what CQL can run, with ALLOW FILTERING shown in the statement
+          - Fixed the long export menus running out of the window
+      - AI Assistant / MCP:
+          - Added Trino, Cassandra and ScyllaDB connections to the assistant and to tablex-mcp 0.1.18
+          - Made an EXPLAIN ANALYZE of a DELETE or UPDATE without WHERE ask first, because it runs the statement
+          - Made every CALL and every unknown table function on Trino, and every DELETE on Cassandra, a dangerous change
+      - Miscellaneous:
+          - Updated the UI toolkit (GPUI 0.3 and gpui-kit 1.0)
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/tablex-org/tablex/releases/tag/v0.1.23
+  ReleaseTime: 2026-12-19T03:56:20.0000000Z

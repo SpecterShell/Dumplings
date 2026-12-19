@@ -1,0 +1,248 @@
+StateFormat: 2
+State:
+  Version: 0.20.0
+  Installer:
+  - InstallerType: nullsoft
+    InstallerUrl: https://github.com/yetone/cumora-releases/releases/download/v0.20.0/Cumora-Setup-0.20.0.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/yetone/cumora-releases/releases/tag/v0.20.0
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Changes
+      fix: keep cards in a thread as wide as before
+      fix: keep the thread panel from scrolling sideways
+      docs: say where the secret reply still shows
+      docs: close out the design renewal
+      docs: say that people never see a secret's reply
+      fix(client): skip the received vibration for a reply people never see
+      fix(client): leave the secret's reply out of the live chat-list patch and the toasts
+      fix: leave the secret's reply out of the chat list and push
+      fix(client): reload the chat list and roster after an approval applies an agent change
+      fix: say when the daemon may delete a taken secret's file, not that it always does within a day
+      docs: document agent-change approvals and secret requests
+      fix(client): keep the request that sends a secret out of PostHog session recordings
+      fix(client): keep the secret field out of PostHog's autocapture and session recordings
+      fix: read a taken secret's time left off the database's clock
+      fix(client): land a jump to a secret's hidden reply on its request's card
+      feat(client): the secret request card
+      feat: let agents ask a person for a secret and take it as a file
+      feat(client): send a secret request's value and hide the reply that sent it
+      fix: cap a taken secret's Redis lifetime at the take window
+      refactor: drop the blank-key check from secretsEnabled now that env.ts refuses it
+      fix: keep a 1:1 room an ask-again wake opens from jumping to the top of the owner's list
+      fix: keep secret requests off when AGENT_RUNTIME_SECRET is empty
+      fix: name the card command, not cumora reply, when an ask or agent request is held
+      fix: keep the room's place and time in the chat list when an ask-again wake arrives
+      fix: take a secret only for its own card, from daemons that report sandboxing
+      feat: hand a sent secret to its agent through /runtime/attachment
+      feat: seal ask secrets and decide which agent may take one
+      fix: say an approval applied even when I rejected it elsewhere
+      fix: let the waiting pill read the observer's newest record
+      docs: say in README that the ask-again wake is hidden from people
+      fix: hide ask-again wakes from the transcript and the live chat-list patch
+      fix: leave ask-again wakes out of the chat list's preview and unread count
+      test: close the pool and Redis after the agent-change unit tests
+      fix: keep the reject reason field one line tall
+      test: check every event of an agent request for a change_request key
+      feat: approve and reject agent requests through the agent editor routes
+      feat: draw agent requests as approval cards
+      feat: let agents request an agent create or update behind an approval card
+      feat: carry the quoted card's kind beside its question
+      feat: approve, reject and read agent requests from the client
+      feat: add the agent-change request checks and the style line diff
+      docs: document question cards in README, API and BYOA
+      refactor: share the owner-or-admin check as useAdmin
+      feat: point the room at its open cards when the waiting pill has none
+      feat: name each room's oldest open card beside its red count
+      feat: add open question cards to the chat list's red count
+      feat: count each room's open question cards for the viewer in the room list
+      perf: find the questions to bring up in one query per sweep
+      test: pin the ask-again key lifetimes and the 6 h lower bound
+      feat: bring open questions back to the agents that asked them
+      fix: keep an unfolded dismissed question a 44px target on touch
+      fix: keep the waiting pill clear of the new-messages count
+      feat: draw question cards under agents' questions
+      feat: keep the waiting question to agents still in the room
+      feat: share the composer's Enter rule with question cards
+      refactor: keep only server-forced comments in the client card code
+      feat: read question cards from message rows for the transcript
+      feat: draw the reply that answered a question card as an answer line
+      feat: keep the newest question card on each message row
+      feat: type question cards on the client and add the answer and dismiss calls
+      test: pin that only agents ask, list and close questions
+      feat: list cumora ask in the cloud agents' command catalog
+      feat: let agents ask, list and close question cards from the CLI
+      feat: add redact for agent text the room's people see
+      feat: carry question cards on message rows and the question in quotes
+      feat: return the current card with 409s from /answer and /dismiss
+      feat: answer and dismiss question cards in one transaction
+      refactor: move the message route's post-commit work into messages.ts
+      refactor: move the message route's transaction core into messages.ts
+      fix: index message_asks by room for the cascade from conversations
+      feat: add the message_asks table for question cards
+      docs: let the renewal take the fork's question cards
+      docs: give the mention prefilter's speedup measured with TOASTed bodies
+      docs: drop mention counts from the renewal's Later list
+      feat: show the server's mention count in the chat list and raise it live
+      feat: count unread mentions of the viewer in the conversation list
+      fix: keep mounted flags true after StrictMode remounts, and say clearing the server signs out
+      docs: correct the layout and haptics rules in src/next/AGENTS.md
+      fix: make the Korean words for the same action match across screens
+      chore: type the Korean and Chinese catalogues complete
+      docs: port the fork's src/next/AGENTS.md and close the stage table
+      fix: ask before deleting jobs and discarding an agent edit in app dialogs
+      refactor: take navigation out of useApp and drop the router's projection
+      fix: write the email composer's English errors as sentences
+      refactor: delete the avatar blob cache that only the classic Avatar read
+      fix: translate the English left in the restyled message pieces
+      chore: delete globals.css, Tailwind, PostCSS and the legacy remap
+      fix: darken mention and link chips inside my own bubble
+      fix: ask before compatibility mode and computer removal in app dialogs
+      feat: rebuild the group and email composers on the app dialog and restyle the list's grips
+      feat: restyle polls, link previews, the image viewer and composer chips on the tokens
+      feat: restyle message Markdown, mentions, code, cards and system lines on the tokens
+      refactor: drop the email composer's unreachable reply mode
+      feat: rebuild the admin console on Settings' parts
+      feat: rebuild first-run onboarding on Settings' parts
+      fix: keep entry screens and toasts usable in the desktop app and between sign-in and the session check
+      feat: rebuild the error screen, notifications and the updater in the renewed look
+      feat: rebuild sign-in, the session check, invites and the web shell in the renewed look
+      feat: set the renewed screens in the system font
+      feat: give the renewed screens their own base reset
+      fix: keep live whispers, the open run and Ship's errors right under races
+      fix: keep observability's open run and its loads steady under auto refresh
+      feat: replace the classic observability screen and delete the desktop host
+      fix: open chips beside the live session, and keep Ship's selection on the feature on screen
+      feat: replace the classic Ship workspace with the renewed shipping section
+      fix: let the live session's chips keep their color over the shared chip rule
+      feat: replace the classic live session with the renewed convene section
+      fix: load whispers once the owner role arrives, refetch an opened whisper, and open the pair's own whisper
+      feat: replace the classic whispers with the renewed whispers section
+      feat: push whisper messages live to the workspace owner
+      refactor: move the message body, system rows and artifact cards into src/next/rich
+      refactor: move the shell duties out of the classic desktop and phone hosts
+      feat: keep the selection, tabs and filters of whispers, the live session, Ship and observability in the URL
+      fix: let Android Back close an open menu sheet first
+      fix: keep card history, drafts and Escape behavior right on the new board
+      fix: say when the server refuses a document, and draw gradient avatars' carets
+      docs: record the Docs and Library design and close stage 8
+      feat: replace the phone's classic Library with the new documents and boards list
+      fix: keep the phone editor's toolbar at the bottom while the document loads
+      feat: replace the classic Docs screen and document editor with the new list and editor
+      feat: replace the classic Boards screen with the new board, card column and phone board
+      fix: keep the open card when a card chip in Boards cannot be found
+      feat: open boards, cards and documents from their URLs
+      feat: open threads, profiles and previews as a stack beside the room
+      feat: replace native date and time inputs with an app-language picker
+      refactor: keep the room panel's whole stack in the URL
+      fix: keep the title, prompt and notes selectable, and save them only while the app has focus
+      fix: show the viewer's avatar in the Schedule header and in Ship's waiting states
+      feat: edit an event's fields in place instead of in a dialog
+      feat: show the viewer's avatar in place of section titles, and drop Settings titles
+      refactor: split the event form into field groups an event's detail can reuse
+      fix: check form changes that leave stored fields equal, and keep tabs after a list reload
+      fix: open events on their kind's tab, one Schedule name, and every finished task
+      fix: save only the fields an event edit changed
+      feat: rebuild the Agent jobs tab around an hourly load bar and per-job rows
+      feat: replace the classic calendars with a Schedule section of agent jobs and people
+      feat: replace the classic event editor with an nx- event form
+      fix: treat a room behind desktop Settings as unwatched and keep Settings open across a workspace switch
+      fix: keep live routines in the capped calendar lists when finished tasks fill them
+      feat: 데스크톱 설정을 보던 화면 위의 대화상자로 변경
+      fix: 클릭한 컨트롤에 키 입력만으로 생기던 포커스 테두리 제거
+      feat: rebuild Agents as a roster beside the open profile
+      feat: move the phone's three preference values to the desktop keys
+      feat: rebuild Settings as a sidebar of groups on magpie's settings rules
+      feat: drop the "Chats" title from the phone's chat list
+      feat: float the phone's avatar and buttons over the chat list, with no header bar
+      feat: open routines in place as boxed jobs and events, not the classic peek
+      feat: port the routine schedule planner and the finished-routine list
+      feat: cap the room panel at 35%, float it below 1280px, and fold the phone's room info into it
+      feat: put the phone tab bar on liquid glass with glisse
+      feat: keep the desktop room panel open, on its tab and at its width across rooms
+      feat: open the phone's own screen from the chat list's avatar, not a tab
+      feat: show a room's unread mentions as a red count in the chat list
+      feat: mark unread rooms in the chat list with a dot, not a count
+      feat: a room panel button in the chat header, and ⌘F in place of its search button
+      fix: one frame around a poll, and no role on a message's name line
+      feat: let the room panel be resized, 360 px by default
+      fix: one font stack that gives Latin, Hangul and Han their standard faces
+      docs: point the conversation strings' section comment at src/next/panel
+      fix: keep Chinese text in a Chinese font and times in the text's Hangul
+      feat: give the room panel Routines and Members tabs and a settings sheet
+      fix: stop clipping the rail's unread badges
+      fix: load Noto Sans KR so Korean text stops falling back to system fonts
+      feat: open the room settings in the right column on a desktop
+      fix: size the whisper line icon and fit nine reactions in the menu
+      fix: center tooltips over the control they describe
+      docs: close stage 3 in the renewal plan
+      refactor: remove the message alignment setting
+      feat: replace the conversation screen with the renewed one
+      feat: add the conversation's row model and composer text rules
+      refactor: delete the never-rendered email card
+      feat: keep each message's time on the client
+      fix: keep departed members' hidden rooms out of the unread badges
+      fix: play haptics where the fork does, and describe where the recent swipe starts
+      feat: hire an agent from the chat list's + menu
+      feat: rename a group from the chat list's menu
+      feat: port the recent rooms panel and the palette's recent rooms
+      feat: port the redesign's haptics to the native app
+      feat: hide 1:1 rooms whose other member has left
+      feat: offer Move to on pinned rooms and test category moves
+      docs: drop comments that point at the deleted classic chat list
+      refactor: delete the classic lists' display timestamp
+      fix: no mouse drag on swipeable phone rows, a touch target for the filter chip
+      fix: keep a group made from a category header in that category
+      fix: mark a room read when the desktop opens it by its URL
+      docs: drop the chat list from the renewal's work list
+      feat: replace the classic chat lists with the redesign's
+      feat: keep the chat list's categories in the preferences blob
+      fix: keep the focus ring off a dialog's own box
+      feat: add the redesign's avatar, list stamp, hold hook and menu pages
+      refactor: look up the preferences api when each request runs
+      refactor: move isMuted into the pure row helpers
+      feat: write preferences through one read-modify-write queue
+      docs: allow the fork's chat-list categories in the renewal
+      docs: design from the fork's shipped screens, not from written rules alone
+      docs: merge renewal stages locally and drop the external design skill
+      docs: run the renewal locally without pull requests
+      fix: keep the classic screens behaving as before under the new shell
+      docs: record the stage 1 rules and drop its work-list row
+      style: paint hosted classic screens with the new palette
+      feat: replace the desktop rail and the phone tab bar with the new shell
+      feat: add the design tokens and UI primitives
+      feat: route the app through the URL
+      feat: add a Korean locale
+      docs: group the renewal work list into ten stages
+      docs: redesign each screen, then compare it with the fork
+      docs: add rules and a work list for the design renewal
+      chore: set the app version to 0.20.0 for the design renewal
+  ReleaseTime: 2026-12-19T04:13:28.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: yetone.Cumora
+    PackageVersion: 0.20.0
+    SourceVersion: 0.20.0
+    PackageLocale: en-US
+    PublicationBindings:
+    - Mode: PullRequest
+      Writer:
+        Kind: GitHub
+        RepositoryId: "395891736"
+        ManifestPath: manifests
+      Destination:
+        Kind: GitHub
+        RepositoryId: "197275551"
+        ManifestPath: manifests
+      BaseRef: master
+  Lookup:
+    Repository: yetone/cumora-releases
+    Tag: v0.20.0
+    ReleaseId: "488766025"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []
