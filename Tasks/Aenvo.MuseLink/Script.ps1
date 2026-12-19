@@ -47,11 +47,18 @@ if ($TaskUpdate.NeedsMetadata) {
           if (-not $Skip -and $Node.Name -ne 'table') { $Node }
         }
 
+        $ReleaseNotesText = $ReleaseNotesNodes | Get-TextContent | Format-Text
+        if ($ReleaseNotesText.Length -gt 10000) {
+          # The full per-locale text exceeds the 10000-character manifest limit; keep the concise
+          # top-level bullets and drop the indented implementation details.
+          $ReleaseNotesText = ($ReleaseNotesText -split '\r?\n' | Where-Object { $_ -notmatch '^\s+[-*]\s' }) -join "`n"
+        }
+
         # ReleaseNotes ($Locale)
         $TaskUpdate.CandidateState.Locale += [ordered]@{
           Locale = $Locale
           Key    = 'ReleaseNotes'
-          Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+          Value  = $ReleaseNotesText
         }
       }
     } else {
