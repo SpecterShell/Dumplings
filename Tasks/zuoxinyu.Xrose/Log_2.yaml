@@ -1,0 +1,37 @@
+StateFormat: 2
+State:
+  Version: 0.6.1
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/zuoxinyu/xrose/releases/download/v0.6.1/Xrose-0.6.1-windows-amd64-full.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/zuoxinyu/xrose/releases/download/v0.6.1/Xrose-0.6.1-windows-arm64-full.zip
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      重点更新
+      OpenVPN 导入、浏览器 SSO 与交互式认证
+      - 完善 .ovpn 配置文件导入：接入配置导入向导，并在「添加节点」弹窗支持文件选择与拖拽导入；兼容 UTF-8 BOM、block-outside-dns、ignore-unknown-option、redirect-gateway/redirect-private、auth-retry、static-challenge 等常见客户端指令（不支持项降级提示而不拒绝导入）。
+      - 新增 OpenVPN 浏览器 SSO 与交互式认证（auth_retry: "interact" 及 static_challenge）：可在不保存明文密码的前提下完成认证；使用 sing-box 1.14+ 运行 VPN 端点时，自动监听带鉴权令牌的本地回环 gRPC 服务订阅隧道状态（兼容普通与提权 TUN 会话），通过通知、节点页提示卡片、展开详情与交互弹窗完成登录与动态口令输入。
+      - 修正 sing-box 1.14+ 下仍误报 VPN 内核版本过低警告的问题，仅在离线编译且未检测到内核版本（且非直连模式）时给出提示。
+      Tailscale 入站访问控制与配置共享优化
+      - 新增 Tailscale「允许入站」开关；仅在开启入站或配置了对应端口的「组网 → 本机」转发规则时开放入站与广播 TailRemote 直连端口。
+      - 合并共享配置时保留本机专属 Tailscale 选项，避免本地配置被远端覆写。
+      代理链 UDP 诊断与 SOCKS/HTTP 出站加固
+      - 按协议细化 UDP 转发能力建模（SSH / HTTP 等仅 TCP 协议正确归一化），并在代理链编辑横幅、逐跳菜单、节点详情与连通性探测中明确指出各跳的 UDP 不兼容原因（含未开启 UoT 时原生 SOCKS5 UDP ASSOCIATE 上游要求）。 #8
+      - 加固 sing-box SOCKS/HTTP 出站生成：禁用 UDP 时显式输出 network=tcp，省略空凭据，并移除不支持的 tls/transport 字段同时给出中文提示。 #8
+      界面与跨平台体验改进
+      - 节点、日志、连接及出站组成员搜索框新增行内清空按钮，连接页搜索变更时同步清理过期的精确进程筛选条件。
+      - 优化流量折线图滚动流畅度；当后台任务进行中与历史列表均为空时自动隐藏顶栏任务入口；组网设备标签超过 4 个时折叠为带提示的图标胶囊，避免挤压设备名称。
+      - 有可用更新时，点击侧栏「设置」直接跳转至「更新与备份」标签页。
+      - Linux / KDE：Wayland 模糊侧栏透明度与 macOS 保持一致；为 StatusNotifierItem 托盘图标增加四周透明留白，与 KDE 系统托盘图标视觉大小匹配。
+      Full Changelog: https://github.com/zuoxinyu/xrose/compare/v0.6.0...v0.6.1
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/zuoxinyu/xrose/releases/tag/v0.6.1
+  ReleaseTime: 2026-12-19T10:56:22.0000000Z
