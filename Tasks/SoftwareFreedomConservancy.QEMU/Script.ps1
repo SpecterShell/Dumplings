@@ -17,7 +17,7 @@ $Context.CurrentState.Installer += [ordered]@{
   InstallerUrl = "https://qemu.weilnetz.de/aarch64/$($Object3.ToString('yyyy'))/qemu-arm-setup-$($Object3.ToString('yyyyMMdd')).exe"
 }
 
-$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck -AllowRollback
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
