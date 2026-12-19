@@ -8,7 +8,7 @@ $Context.CurrentState.Version = $Object1.tag_name -replace '^v'
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
   Architecture = 'x64'
-  InstallerUrl = $Object1.assets.Where({ $_.name.EndsWith('.zip') -and $_.name.Contains('x86_64') -and $_.name -match 'windows' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
+  InstallerUrl = $Object1.assets.Where({ $_.name -match '^vibe-acp-windows-.*x86_64.*\.zip$' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
