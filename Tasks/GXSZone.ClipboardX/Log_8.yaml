@@ -1,0 +1,40 @@
+StateFormat: 2
+State:
+  Version: 0.8.20
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/GXSZone/ClipboardX/releases/download/v0.8.20/clipboardx-windows-x86_64-setup.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      跨平台体验与底层可靠性专项版本：新增经典左侧彩色分类方块列表样式（#60）与默认关闭的面板外 1~9 全局快捷直贴及 --paste-slot CLI（#28）；根治 Windows 跨设备互联/延迟渲染剪贴板漏捕（#61）；全平台统一轻量无边框窗口根外壳，彻底消除 KDE/KWin 等 Wayland 合成器下的服务端标题栏与 20px 多余 CSD 边距（#62）。
+      ✨ 新功能与交互体验
+      - 新增「经典方块 · 双行」列表样式与语义微标签配色（#60）：在设置中心「外观」页提供 ClassicBadgeTwoLine 选项，回归经典左侧彩色分类方块视觉锚点，同时为微标签补齐语义色阶区分。
+      - 表驱动全局热键与面板外 1~9 全局快捷直贴（#28）：重构全平台全局热键注册为统一表驱动架构，在设置中心「快捷键」页新增默认关闭的面板外 1~9 快捷直贴前缀（Ctrl / Alt / Ctrl+Alt 等可选，严格仅读取前 9 条剪贴板历史，绝不触碰保险箱）；双进程模式下由零 GPU clipboardx-daemon 直接完成极速直贴，并新增跨平台 CLI clipboardx --paste-slot <1-9> 供桌面快捷键或 Wayland 合成器绑定。
+      🐛 Windows 剪贴板监听与 Wayland 窗口装饰根治
+      - 彻底修复 Windows 跨设备互联与延迟渲染剪贴板监听不到（#61）：
+        - 将 Win32 锁内读取重构为三段式流水线（零副作用枚举格式 → 标准主负载提取并增加 CF_UNICODETEXT → CF_TEXT 系统代码页兜底 → 后置按预算采集自定义格式），不再把 OpenClipboard 独占锁内合法的 WM_RENDERFORMAT 延迟渲染序列号递增误判为 Busy 丢弃；
+        - 为 Win32 监听线程引入纯函数序列号状态机与 600ms 零锁 GetClipboardSequenceNumber() 自愈看门狗（带有限重试配额防热循环），完整捕获跨设备突发多步跳变与漏消息；
+        - 修正读侧隐私标记语义：不再因跨设备同步桥接常见的 CanUploadToCloudClipboard == 0 单独屏蔽本地剪贴板历史（仍严格拦截 CanIncludeInClipboardHistory == 0 等本地禁录标记，且密文写回照常写齐全部 4 项标记）；同步为跨端 NativeChangeProcessor 引入强类型结果契约与脱敏诊断日志。
+      - 彻底修复 KDE/KWin Wayland 强制服务端标题栏与边框，并统一全平台无边框根外壳（#62）：
+        - 在 cbx-ui-primitives 新增全平台统一 BorderlessWindowRoot，替换全部 8 处生产建窗点的 gpui_kit::base::Root，绕开 gpui-component::WindowBorder 强塞的 20px Linux CSD 透明边距、1px 灰框以及每窗 4 个无用覆盖层实体；
+        - 彻底移除建窗后切回 WindowDecorations::Server 的历史妥协逻辑，原生 Wayland 全程保持 WindowDecorations::Client + client_inset = 0 + 精确圆角半径：KDE/KWin、Hyprland、Sway 原生无边框无标题栏（零 KWin 规则与环境变量配置），GNOME Wayland 同步根除 20px 幽灵边距，且全程保持 is_transparent() == true 零管线重建。
+      🙏 社区致谢
+      - 感谢 @LiuliGejin 在 #61 中配合完成三步对照实测并锁定跨设备序列号跳变证据，感谢 @SHENRUN622 在 #62 中提供详尽的 KWin 几何数据与源码定位，感谢社区在 #28 与 #60 中提出的体验建议。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      ✨ Classic Badge List Style, Opt-in Global 1-9 Quick Paste, Win32 Clipboard Self-Healing & Native Wayland Borderless Root
+      Adds the classic colored-badge two-line list style (#60) and opt-in panel-free 1-9 global quick paste plus --paste-slot <1-9> CLI (#28), fixes Windows cross-device and delayed-rendering clipboard capture misses (#61), and replaces gpui-component's WindowBorder root across all platforms to eliminate KDE/KWin Wayland server-side titlebars and 20px CSD insets (#62).
+      - Classic Badge Two-Line Style (#60): Adds ClassicBadgeTwoLine list layout with colored left category badges and semantic micro-tag palette accents.
+      - Table-Driven Global Hotkeys & Opt-in 1-9 Quick Paste (#28): Refactors global hotkey registration across Windows, macOS, and Linux into a unified table-driven contract, adds opt-in (default-off) panel-free 1-9 quick-paste prefixes strictly scoped to clipboard history (never vault entries), executes directly inside zero-GPU clipboardx-daemon, and exposes clipboardx --paste-slot <1-9> for Wayland/compositor keybindings.
+      - Win32 Cross-Device & Delayed-Rendering Clipboard Capture Fix (#61): Splits locked Win32 reads into three stages (side-effect-free format enumeration, canonical payload read with CF_UNICODETEXT -> CF_TEXT ANSI fallback, and post-read custom format sampling), adopts in-lock WM_RENDERFORMAT sequence advances instead of rejecting them as Busy, adds a 600ms lock-free GetClipboardSequenceNumber watchdog with bounded retry budgets, narrows read-side DWORD confidential blocking to CanIncludeInClipboardHistory == 0 (keeping all four emitted markers on confidential writes), and introduces strongly typed ClipboardCaptureOutcome with sanitized diagnostic logging.
+      - Native Wayland Borderless Windows & Unified BorderlessWindowRoot (#62): Introduces BorderlessWindowRoot across all 8 production window sites, removing gpui-component's 20px Linux WindowBorder inset and four unused per-window overlays, and removes the post-open WindowDecorations::Server switch so KDE KWin, Hyprland, Sway, and GNOME Wayland stay strictly frameless (WindowDecorations::Client, zero client inset, zero redundant pipeline rebuilds).
+      - Community Thanks: Thanks to @LiuliGejin (#61), @SHENRUN622 (#62), and community contributors (#28, #60) for actionable diagnostics and feedback.
+      Full Changelog: https://github.com/GXSZone/ClipboardX/compare/v0.8.19...v0.8.20
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/GXSZone/ClipboardX/releases/tag/v0.8.20
+  ReleaseTime: 2026-12-19T16:25:07.0000000Z

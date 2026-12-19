@@ -1,0 +1,37 @@
+StateFormat: 2
+State:
+  Version: 1.7.0
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/jiacai2050/menshen/releases/download/v1.7.0/menshen_v1.7.0_windows_x86_64.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/jiacai2050/menshen/releases/download/v1.7.0/menshen_v1.7.0_windows_arm64.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Added
+      - Agent Hook Capture (POST /__ingest): Capture calls from agents that can't use a custom base URL, grouped into the same dashboard and sessions view:
+        - Antigravity (menshen -agy-hook)
+        - GitHub Copilot CLI (menshen -copilot-hook) with real latency (duration_ms)
+      - Dashboard health, latency & cache savings:
+        - Overview shows Tokens saved, Cache hits with hit rate, and fresh vs cached prompt tokens.
+        - Provider and model tables add Saved, error rate (429/499 breakdown on hover), and p50/p95 latency.
+        - Logs: Copy cURL button in log detail (uses MENSHEN_BASE_URL / MENSHEN_TOKEN placeholders).
+        - Sessions: collapsible turns, Errors and Provider filters, and a Latest ↓ jump button.
+      - Allowlisted endpoint routing and bilingual README / landing page (README.zh-CN.md).
+      Fixed
+      - Complete SSE streams closed by the client after [DONE] are now recorded as 200 instead of 499.
+      - Cache replays no longer duplicate session turns.
+      - Fixed Chart is not defined on Overview, broken Markdown/JSON export in Sessions, empty-window errors on Overview, and 4-column layout regression on Config page.
+      - Fixed /docs/ showing the landing page instead of the mdBook documentation.
+      - Fixed subagent session titles showing /antigravity/transcript in Antigravity capture.
+      - Corrected provider base_url examples and client paths in docs.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/jiacai2050/menshen/releases/tag/v1.7.0
+  ReleaseTime: 2026-12-19T15:55:50.0000000Z
