@@ -25,9 +25,10 @@ if ($TaskUpdate.NeedsMetadata) {
       $ReleaseNotesEnNodes = [System.Collections.Generic.List[object]]::new()
       $ReleaseNotesZhNodes = [System.Collections.Generic.List[object]]::new()
       for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
-        if ($Node.Name -eq '#comment' -and $Node.OuterHtml -match '<!--\s*hotfix\s*-->') {
-          $Skip = $false
-          $ReleaseNotesLocale = 'zh-CN'
+        if ($Node.Name -eq '#comment') {
+          if ($Node.OuterHtml -match '<!--\s*downloads\s*-->') { $Skip = $true; continue }
+          if ($Node.OuterHtml -match '<!--\s*/downloads\s*-->') { $Skip = $false; $ReleaseNotesLocale = 'zh-CN'; continue }
+          if ($Node.OuterHtml -match '<!--\s*hotfix\s*-->') { $Skip = $false; $ReleaseNotesLocale = 'zh-CN'; continue }
           continue
         }
         if ($Node.Name -eq 'hr' -and $ReleaseNotesLocale -eq 'zh-CN') { $ReleaseNotesLocale = 'en-US'; continue }
@@ -43,17 +44,27 @@ if ($TaskUpdate.NeedsMetadata) {
           if ($ReleaseNotesLocale -eq 'en-US') { $ReleaseNotesEnNodes.Add($Node) }
         }
       }
-      # ReleaseNotes (en-US)
-      $TaskUpdate.CandidateState.Locale += [ordered]@{
-        Locale = 'en-US'
-        Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesEnNodes | Get-TextContent | Format-Text
+      $ReleaseNotesEn = $ReleaseNotesEnNodes | Get-TextContent | Format-Text
+      if (-not [string]::IsNullOrWhiteSpace($ReleaseNotesEn)) {
+        # ReleaseNotes (en-US)
+        $TaskUpdate.CandidateState.Locale += [ordered]@{
+          Locale = 'en-US'
+          Key    = 'ReleaseNotes'
+          Value  = $ReleaseNotesEn
+        }
+      } else {
+        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
       }
-      # ReleaseNotes (zh-CN)
-      $TaskUpdate.CandidateState.Locale += [ordered]@{
-        Locale = 'zh-CN'
-        Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesZhNodes | Get-TextContent | Format-Text
+      $ReleaseNotesZh = $ReleaseNotesZhNodes | Get-TextContent | Format-Text
+      if (-not [string]::IsNullOrWhiteSpace($ReleaseNotesZh)) {
+        # ReleaseNotes (zh-CN)
+        $TaskUpdate.CandidateState.Locale += [ordered]@{
+          Locale = 'zh-CN'
+          Key    = 'ReleaseNotes'
+          Value  = $ReleaseNotesZh
+        }
+      } else {
+        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
