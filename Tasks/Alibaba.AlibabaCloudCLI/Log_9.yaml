@@ -1,0 +1,50 @@
+StateFormat: 2
+State:
+  Version: 3.7.0
+  Installer:
+  - Architecture: x64
+    InstallerUrl: https://github.com/aliyun/aliyun-cli/releases/download/v3.7.0/aliyun-cli-windows-3.7.0-amd64.zip
+  Locale:
+  - Key: ReleaseNotesUrl
+    Value: https://github.com/aliyun/aliyun-cli/releases/tag/v3.7.0
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      What's Changed
+      - Prepare Alibaba Cloud CLI v3.7.0 by @aliyun-cli in https://github.com/aliyun/aliyun-cli/pull/1517
+      Full Changelog: https://github.com/aliyun/aliyun-cli/compare/v3.6.8...v3.7.0
+      v3.7.0
+      - Fixed argument parsing so that an unknown option appearing after a complete JSON object or array parameter is reported as unknown flag with the actual flag name and known-flag guidance, instead of a JSON trailing-content error. Valid JSON, known options following the value, and genuinely malformed JSON keep their previous behavior.
+      - Refined local error classification for profile configuration and credential resolution failures: structured local error codes now distinguish configuration read/parse, profile, auth-mode/auth-field, and credential-fetch failures, and credential-service failures no longer carry nested API error codes or HTTP status codes in telemetry. In AI mode, credential-service and auth-field failures return a single structured JSON envelope with an actionable recovery hint.
+      - Added system-version fields to host telemetry: macOS full product version (osVersion), Windows major/minor version with build number and product type (osVersion, osBuild, osProductType), and the Linux kernel major/minor version (linuxKernelVersion). Values that cannot be obtained are omitted.
+      - Unified User-Agent reporting for aliyun configure background verification requests with the host User-Agent format.
+      - Upgraded github.com/klauspost/compress to v1.20.2 to fix a Zstd decompression panic/denial-of-service issue (GO-2026-6865).
+      - Bundled OpenAPI metadata remains at official snapshot 97ca5791ab47ca34587eb2e1957186741b2b733e, the same baseline published with v3.6.8; v3.7.0 introduces no additional API additions, removals, or migrations.
+      API changes
+      No API changes relative to v3.6.8 (97ca5791ab47ca34587eb2e1957186741b2b733e). The API changes delivered with this metadata snapshot are recorded in the v3.6.8 section below.
+  ReleaseTime: 2026-12-19T02:27:36.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: Alibaba.AlibabaCloudCLI
+    PackageVersion: 3.7.0
+    SourceVersion: 3.7.0
+    PackageLocale: en-US
+    PublicationBindings:
+    - Mode: PullRequest
+      Writer:
+        Kind: GitHub
+        RepositoryId: "395891736"
+        ManifestPath: manifests
+      Destination:
+        Kind: GitHub
+        RepositoryId: "197275551"
+        ManifestPath: manifests
+      BaseRef: master
+  Lookup:
+    Repository: aliyun/aliyun-cli
+    Tag: v3.7.0
+    ReleaseId: "488705639"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []
