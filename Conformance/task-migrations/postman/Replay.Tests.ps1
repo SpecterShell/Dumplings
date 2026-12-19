@@ -162,7 +162,7 @@ Describe 'Postman offline dry run (<Package>)' -Tag Offline -Skip:(-not $IsWindo
     $registration.Target.PackageLocale | Should -BeExactly 'en-US'
     $task.PendingTaskUpdate.Completed | Should -BeTrue
     ([datetimeoffset]$task.CurrentState.ReleaseTime).UtcDateTime | Should -Be $releaseTime.UtcDateTime
-    $task.Logs | Should -Contain "Publication 'offline-pub': Planned"
+    $task.Logs | Should -Contain 'Planned (dry run)'
     Should -Invoke Invoke-WinGetInstallerDownload -ModuleName WinGetManifestUpdate -Times 1 -Exactly
 
     $path = "$Global:DumplingsOutput/WinGet/$Package/offline-pub"

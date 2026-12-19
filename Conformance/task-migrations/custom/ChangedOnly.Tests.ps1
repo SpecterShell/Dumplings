@@ -190,7 +190,7 @@ Describe 'Changed-only PR policy' -Tag Offline -ForEach @(@{ source = $TaskRoot;
     if ($after.Submit.Count) { $after.Submit[0].IgnorePRCheck | Should -Be $changedOnly }
     if ($writer) {
       $after.Manifests.Count | Should -Be 3
-      $after.Logs | Should -Contain "Publication 'offline-pub': Planned"
+      $after.Logs | Should -Contain 'Planned (dry run)'
     }
     } finally {
       if ($savedPubProvider) { Register-DumplingsTaskDeliveryProvider -Kind 'Publication' -Handlers $savedPubProvider }

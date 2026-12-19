@@ -135,7 +135,7 @@ Describe 'Redisant bilingual Ice offline manifests' -Tag Offline -Skip:(-not $Is
     Compare-Object $before @(Get-CursorReplayFiles $dir) -Property Path, Hash | Should -BeNullOrEmpty
     Should -Invoke Invoke-GitHubApi -Times 1 -Exactly
     $installerRequests | Should -HaveCount 1
-    $task.Logs | Should -Contain "Publication 'offline-pub': Planned"
+    $task.Logs | Should -Contain 'Planned (dry run)'
     $task.PendingTaskUpdate.Outcome | Should -BeExactly 'Forced'
     if ($Fixture.StateOnly) {
       Should -Invoke Invoke-WebRequest -Times 1 -Exactly -ParameterFilter { $Uri.AbsoluteUri -ceq $englishUri }

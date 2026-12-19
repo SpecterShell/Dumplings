@@ -122,7 +122,7 @@ Describe 'Eudic provider and consumer' -Tag Offline -Skip:(-not $IsWindows) {
     Mock Register-PackageTaskCachedInstallerSignature -ModuleName TaskEffects {}
     Mock Invoke-WinGetInstallerDownload -ModuleName WinGetManifestUpdate { throw 'Unexpected installer download after the consumer supplied a hash' }
     $consumerTask = Invoke-CursorFixtureTask $c $package -DependencyExports @{ '#EuSoft.Eudic' = $providerTask.PublishedExports }
-    $consumerTask.Logs | Should -Contain "Publication 'offline-pub': Planned"
+    $consumerTask.Logs | Should -Contain 'Planned (dry run)'
     Compare-Object $cBefore @(Get-CursorReplayFiles $c) -Property Path, Hash | Should -BeNullOrEmpty
     $manifest = Read-CursorManifest $c $package "$selected.0"
     $manifest.PackageVersion | Should -BeExactly "$selected.0"

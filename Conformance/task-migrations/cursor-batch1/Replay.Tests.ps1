@@ -214,7 +214,7 @@ Describe 'Previous-cursor replay (<Package>)' -Tag Offline -Skip:(-not $IsWindow
     $task.CurrentState.Installer[0].InstallerUrl | Should -BeExactly (Get-FixtureInstallerUrl $Expected)
     $expectedCursor = if ($First -eq 'Latest' -and $Mode -eq 'Recorded') { $Bootstrap } else { $expectedCalls[-1] }
     $task.SourceInputCursor | Should -BeExactly $expectedCursor
-    $task.Logs | Should -Contain "Publication 'offline-pub': Planned"
+    $task.Logs | Should -Contain 'Planned (dry run)'
     $output = "$dir/Outputs/WinGet/$Package/offline-pub"
     $model = Read-WinGetLocalManifests -PackageIdentifier $Package -Path $output | ConvertFrom-WinGetManifestYaml
     $model.PackageIdentifier | Should -BeExactly $Package

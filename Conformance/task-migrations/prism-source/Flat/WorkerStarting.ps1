@@ -85,7 +85,7 @@ Set-FlatCommandDouble Register-PackageTaskCachedInstallerSignature Get-Installer
 Set-FlatCommandDouble Write-DumplingsTaskLog Write-Log {
   param ($Object, $Level)
   if ($Object -like 'Writing current state to log file *') { $global:PrismFlatReplay.Events.Add('Write') }
-  if ($Object -ceq "Publication 'offline-pub': Planned") {
+  if ($Object -ceq 'Planned (dry run)') {
     $global:PrismFlatReplay.Events.Add('Submit')
     $global:PrismFlatReplay.Events.Add('DryReturn')
   }

@@ -164,7 +164,7 @@ Describe 'Altova year policy dry manifest replay' -Tag Offline {
         if ($b.Queues[0].Key -cne "PackageState:${identifier}:0" -or $b.Queues[0].Session -cne $b.Queues[0].Key -or
           $b.Queues[0].Written -ne $false -or $b.Queues[0].RenameEntries -ne 0) { throw 'Unexpected pre-rename queue snapshot.' }
         if ($submit -and ($b.Queues[-1].Key -cne "PackageState:${target}:0" -or $b.Queues[-1].Session -cne $b.Queues[-1].Key -or
-            $b.Queues[-1].RenameEntries -ne [int]$rename -or $b.Queues[-1].Logs -notcontains "Publication 'offline-pub': Planned")) {
+            $b.Queues[-1].RenameEntries -ne [int]$rename -or $b.Queues[-1].Logs -notcontains 'Planned (dry run)')) {
           throw 'Unexpected post-rename queue snapshot.'
         }
       }

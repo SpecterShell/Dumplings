@@ -120,7 +120,7 @@ Describe 'Build cursor replay (<Package>)' -Tag Offline -Skip:(-not $IsWindows) 
     $task.CurrentState.Version | Should -BeExactly $Latest
     $task.CurrentState[$Field] | Should -BeExactly $Current
     $task.SourceInputCursor | Should -BeExactly $inputCursor
-    $task.Logs | Should -Contain "Publication 'offline-pub': Planned"
+    $task.Logs | Should -Contain 'Planned (dry run)'
     $model = Read-CursorManifest $dir $Package $ManifestVersion
     $model.PackageVersion | Should -BeExactly $ManifestVersion
     foreach ($entry in $model.Installers) {
