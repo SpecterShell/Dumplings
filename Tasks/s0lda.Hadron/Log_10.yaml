@@ -1,0 +1,32 @@
+StateFormat: 2
+State:
+  Version: 0.34.11
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: hadron-v0.34.11-x86_64-pc-windows-msvc\hadron.exe
+    - RelativeFilePath: hadron-v0.34.11-x86_64-pc-windows-msvc\hadron-forge-mcp.exe
+    - RelativeFilePath: hadron-v0.34.11-x86_64-pc-windows-msvc\hadron-gluon.exe
+    InstallerUrl: https://github.com/s0lda/hadron/releases/download/v0.34.11/hadron-v0.34.11-x86_64-pc-windows-msvc.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Added
+      - Unified Mission > Timeline with Time Travel, Zoom/Pan Navigation, @from → @to Handoffs & Tasks Feed (hadron-chamber):
+        - Folded Time Travel and Swarm Tasks into Mission > Timeline (model/timeline.rs, app/render/timeline.rs, app/actions/sessions.rs), adding a compact two-row command deck with Swimlanes | Tasks mode toggle, All | Live | Issues status filters, LIVE / REWOUND status pill, First / Prev / Next event stepping, ← / → time panning, 5-level zoom (All | 30m | 10m | 5m | 2m + − / +), Live snap, an O(1) 16-bucket full-session minimap with viewport thumb and clickable jump segments, and an amber scrub hairline across the axis and swimlanes.
+        - Enriched TimelineSpan with requester/reply handoff edges (from, reply_to, upstream_span_id, downstream_span_id), plan/research retitling reusing SSOT model::tasks helpers, @from → @to bar cues/tooltips, upstream/downstream highlight rings, an O(1) 80-row Tasks handoff feed (Earlier / Later / Latest), and an upgraded Selected-Item Inspector (Turn / Gate / Event) with clickable handoff chain pills, token telemetry, scrollable Markdown preview, Jump to Message, and an off-thread Fork Here button delegating to handle_fork_field_command.
+      - Dedicated Mission > Schedules Subtab (hadron-chamber):
+        - Extracted and polished app/render/schedules.rs (render_schedules_tab, render_schedules_card, schedules_tab_badge, schedule_status_style) as a dedicated display-only scheduled tasks pane with KPI summary pills, SSOT widgets::chip_button and vector IconName::{Play, Settings2, Plus} controls, semantic due/overdue/missing-task badges, cron descriptions + expressions, target quarks, missed-policy tags, last-run timestamps, empty-state CTA, and off-thread Run Now / Enable / Disable actions.
+      Changed
+      - Consolidated Mission Subtabs (6 → 5) & Repointed /replay (hadron-chamber, docs):
+        - Consolidated MissionSubtab from 6 to 5 tabs (Plan & Waves, Timeline, Schedules, Gate, Artifacts), moved the live working_task_count badge onto Timeline, added an urgent-highlighted due/active badge to Schedules, repointed /replay and docs/commands.md to Mission > Timeline (resolve_event_selection + center_on_ts), and removed the obsolete app/render/scrubber.rs module and dead widgets::{task_row, task_state_info, task_state_tag} helpers.
+      Fixed
+      - Absent ACP Usage Telemetry Handling (hadron-chamber):
+        - Updated format_usage_telemetry in app/render/timeline.rs to omit absent Option<u32> ACP spend fields rather than rendering fabricated zeros, falling through cleanly to span fresh-token or legacy totals.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/s0lda/hadron/releases/tag/v0.34.11
+  ReleaseTime: 2026-12-19T21:44:52.0000000Z

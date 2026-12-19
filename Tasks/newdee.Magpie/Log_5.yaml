@@ -1,0 +1,38 @@
+StateFormat: 2
+State:
+  Version: 0.6.20
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/newdee/magpie/releases/download/v0.6.20/magpie_0.6.20_x64-setup.exe
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/newdee/magpie/releases/download/v0.6.20/magpie_0.6.20_x64_en-US.msi
+  Locale:
+  - Key: ReleaseNotesUrl
+    Value: 
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Measured on a copy of a real index: 93,443 files, 3 GB of text, 137,000 text chunks.
+      - Saving a file no longer re-reads the whole index. Before, every indexing pass read and hashed the text of every indexed file before it embedded anything: 53 seconds and 4.5 GB of memory, even when the file watcher saw one saved file. Now magpie keeps a list of the files whose text changed and reads only those. The pass for one saved file takes 16 ms.
+      - New and changed files are searchable sooner. Before, a scan also embedded every new file before it finished. A first index of a large folder could hold the index for hours, and file changes seen in that time waited. Now the scan does not wait for embedding, which runs behind it. Files turn up in meaning searches in batches of 32 as they are embedded, not when the whole pass ends.
+      - Meaning search is faster. Each file's vectors are stored together and scored on all CPU cores: 10 ms instead of 56 ms at 137,000 chunks, and 94 ms instead of 777 ms at two million. The results are the same as before.
+      - Less memory after each pass. Before, magpie read every vector again after each pass and held the old and new copies at the same time. Now it replaces only the vectors of the files that changed.
+      - Faster startup. The vectors load in the background after the window opens. Until they are in (about a second for 137,000 chunks), results are ranked by keywords only. Opening the index also no longer scans all files on every launch: 610 ms is now 5 ms.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      数据来自一份真实索引的副本：93,443 个文件，3 GB 文本，13.7 万个文本分块。
+      - 保存一个文件不再重读整个索引。 以前每一趟索引在嵌入之前，都要读出所有已索引文件的文本并计算 hash：53 秒、4.5 GB 内存，文件监听只看到一个文件保存时也是这样。现在 magpie 记录文本变了的文件，只读这些文件。保存一个文件后的这一趟只要 16 毫秒。
+      - 新文件和改过的文件更早能搜到。 以前扫描还要把每个新文件嵌入完才结束。首次索引一个大文件夹可能占住索引几个小时，期间看到的文件改动都要等。现在扫描不再等嵌入，嵌入在后面接着做。文件每嵌入 32 个就能按意思搜到，不用等整趟结束。
+      - 按意思搜索更快。 同一个文件的向量放在一起，用所有 CPU 核一起算：13.7 万分块从 56 毫秒降到 10 毫秒，200 万分块从 777 毫秒降到 94 毫秒。结果与以前相同。
+      - 每趟之后占用的内存更少。 以前每一趟结束都把所有向量重新读一遍，同时持有新旧两份。现在只替换变了的文件的向量。
+      - 启动更快。 向量在窗口打开后于后台加载。加载完成前（13.7 万分块约 1 秒），结果只按关键词排序。打开索引时也不再每次扫描全部文件：610 毫秒降到 5 毫秒。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/newdee/magpie/releases/tag/v0.6.20
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/newdee/magpie/releases/tag/v0.6.20
+  ReleaseTime: 2026-12-19T21:40:33.0000000Z
