@@ -72,10 +72,18 @@ if ($TaskUpdate.NeedsMetadata) {
           $Node
         }
         # ReleaseNotes (en-US)
+        $ReleaseNotes = $ReleaseNotesNodes | Get-TextContent | Format-Text
+        if ($ReleaseNotes.Length -gt 10000) {
+          $SummaryIndex = [regex]::Match($Object1.body, '(?m)^##\s').Index
+          if ($SummaryIndex -gt 0) {
+            $SummaryDocument = $Object1.body.Substring(0, $SummaryIndex) | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+            $ReleaseNotes = $SummaryDocument.SelectNodes('./p') | Where-Object { $_.InnerText -notmatch '[\u4e00-\u9fff]' } | Get-TextContent | Format-Text
+          }
+        }
         $TaskUpdate.CandidateState.Locale += [ordered]@{
           Locale = 'en-US'
           Key    = 'ReleaseNotes'
-          Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+          Value  = $ReleaseNotes
         }
       } else {
         Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
@@ -87,6 +95,13 @@ if ($TaskUpdate.NeedsMetadata) {
     # ReleaseNotesUrl (zh-CN)
     $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
+      Key    = 'ReleaseNotesUrl'
+      Value  = $Object1.html_url
+    }
+
+    # ReleaseNotesUrl (en-US)
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
+      Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = $Object1.html_url
     }
