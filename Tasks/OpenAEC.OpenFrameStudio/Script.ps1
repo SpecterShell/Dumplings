@@ -55,6 +55,13 @@ if ($TaskUpdate.NeedsMetadata) {
       Key    = 'ReleaseNotesUrl'
       Value  = $Object1.html_url
     }
+
+    # ReleaseNotesUrl (nl-NL)
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
+      Locale = 'nl-NL'
+      Key    = 'ReleaseNotesUrl'
+      Value  = $Object1.html_url
+    }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
