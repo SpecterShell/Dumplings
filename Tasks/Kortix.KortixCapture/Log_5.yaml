@@ -1,0 +1,97 @@
+StateFormat: 2
+State:
+  Version: 0.18.20
+  Installer:
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/kortix-ai/CompanyOS/releases/download/v0.18.20/KortixCapture-v0.18.20-x64.msi
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      New
+      - Invites and role changes say who can create agents, and a refused action names the permission that is missing.
+      - With per-folder access on, the project folder takes shares like any other folder. You can let one agent edit one App folder and nothing else.
+      - With the new workspace layout on, "New agent" opens the new agent's own chat.
+      - With the Google AI Ultra option on and a Google client set up, a member can sign in with their own Google AI Ultra plan to use Gemini models.
+      Improved
+      - Switching between sessions paints faster, and finished messages stay still while an answer streams.
+      - Out-of-credits messages offer only what your plan can buy, and open the billing dialog without leaving the session.
+      - Every "Talk to sales" entry uses one booking form. A failed save keeps what you typed.
+      - Waking a session, reading its first file and loading its configuration take less time.
+      - Stop ends a running schedule check or a child task right away.
+      - kortix --help, kortix sessions status and kortix triggers fire exit as soon as they are done. Listing the attachments of a long session loads far less data.
+      Fixed
+      - A new sign-up no longer stays on the loading screen after sign-in.
+      - An App that does not come back after an idle stop gets a fresh machine of the same release on its own. Before, it could show its starting page for days.
+      - A session that failed to start without a recorded reason tries again by itself instead of showing the same error until someone pressed Restart.
+      - A session whose computer restarted in the middle of a turn no longer shows as working for up to 24 hours.
+      - "Onboard me" stays in the first chat when the workspace setup finishes.
+      - When storage is full, Files says so, keeps your unsaved edits and saves them once there is space.
+      - An artifact with a public link no longer shows up in every member's list. The link itself works as before.
+      - A wrong two-factor code shows one error next to the code field, and is sent once.
+      - Workspace events arrive right away in a case where they could take five seconds.
+      - A session fork copies each attachment once, and cleans up after itself when a copy fails.
+      - iPhone and iPad: select a range of text in code, text files and tool output. Downloads open the system save panel and keep the original file. Wide tables read as labeled rows. Idle sessions no longer say "Live updates paused", and Reconnect works.
+      - SDK: a canceled request stops at once, even while a sign-in refresh is still running.
+      What's Changed
+      - docs(learnings): prove a scheduled check's gated call runs as the trigger's agent by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14775
+      - perf(runtime): skip unused hashes on retained Pi wake (KRTX-5799) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14638
+      - perf(sandbox): verify cached config releases with bounded reads (KRTX-5802) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14639
+      - test(kortixd): the workflow hold test waits for both agents to register by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14785
+      - fix(api): settle failed fork attachment copies (KRTX-5804) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14648
+      - perf(cli): avoid unused transcript text when listing attachments (KRTX-5805) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14649
+      - fix(web): plan-aware credit alerts open the billing dialog in place (KRTX-5777) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14583
+      - fix(web): keep the onboarding kickoff when the setup finishes (KRTX-5809) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14656
+      - fix(sdk): stop canceled requests waiting for a shared token refresh (KRTX-5845) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14778
+      - fix(mobile): wide generated tables read as labeled rows in chat (KRTX-5792) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14642
+      - test(api): verify the HTML re-export instead of repeating shared cases (KRTX-5846) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14779
+      - fix(ui): rebuild styles.css and edit the copy test doc in Editing after #14557 by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14787
+      - fix(api): retain event tail wakes during page reads (KRTX-5813) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14658
+      - feat(agents): New agent opens the new agent's own chat (KRTX-5852) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14782
+      - feat(web): one full-width booking flow for every sales entry (KRTX-5780) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14584
+      - feat(llm): sign in with a Google AI Ultra plan for Gemini models (KRTX-5772) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14585
+      - test(ui): halve publish check time while preserving heap coverage (KRTX-5840) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14781
+      - fix(sdk,mobile): stop false "Live updates paused" on idle sessions and make Reconnect work (KRTX-5796) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14643
+      - fix(web): a wrong two-factor code shows one inline error, no SMS toast (KRTX-5811) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14657
+      - refactor(ui): keep Agent navigation free of session lists and pin the Sessions agent filter (KRTX-5853) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14783
+      - fix(api): a public artifact link no longer lists it for every member (KRTX-5778) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14645
+      - perf(web): a session switch stops re-rendering every turn before it paints (KRTX-5806) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14652
+      - fix(api): a session start that failed with no recorded reason retries itself by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14790
+      - feat(access): show who can create agents when inviting or changing a role, and name the missing grant on a refusal (KRTX-5776) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14578
+      - fix(kortixd): a turn the box died in reads as over after a restart by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14792
+      - fix(cli): return after synchronous trigger fires (KRTX-5814) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14659
+      - docs(learnings): a reused create key and a failure with no reason are both retried by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14793
+      - test(ui): the workbook Save test reads through its own reader on every observer by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14794
+      - fix(mcp): skip idle sleep for a freshly ready file read (KRTX-5815) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14662
+      - perf(ui): keep settled transcript rows still while the answer streams (KRTX-5822) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14683
+      - Promote dev ec7dc63a0a to staging by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/14795
+      - fix(mobile): downloads save through the iOS export panel with original bytes (KRTX-5797) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14641
+      - fix(cli): exit after legacy session status reads (KRTX-5817) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14668
+      - fix(files): name full storage truthfully and keep unsaved edits until capacity returns (KRTX-5782) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14644
+      - chore(release): VERSION → 0.18.20 [skip ci] by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/14796
+      - chore(release): staging VERSION → 0.18.20 [skip ci] by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/14797
+      - fix(runtime): cancel schedule outcome polling on turn stop (KRTX-5819) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14672
+      - fix(web): send a wrong two-factor code to the verify route once (KRTX-5812) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14661
+      - fix(apps): a failed App wake replaces the machine instead of retrying it forever by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14798
+      - fix(mobile): select a range of text in tool outputs on iOS (KRTX-5818) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14674
+      - fix(mobile): select a range of text in code and text sheets on iOS (KRTX-5816) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14670
+      - fix(runtime): skip obsolete child poll delay on Stop (KRTX-5820) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14676
+      - feat(drives): /Project follows per-folder access, so one agent can edit one app by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14789
+      - fix(api): the act-as mkdir test types its listing, so the API typecheck passes by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14799
+      - fix(web): the /Project share dialog test keeps its picker type, so the web typecheck passes by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14800
+      - Promote dev d49bac77f2 to staging by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/14801
+      - docs(learnings): typecheck every package after the last edit, a test-only edit included by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14802
+      - fix: clear the v0.18.20 release gate (stored failure reason, flag list, i18n, CLI, scanners) by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14804
+      - docs(learnings): replace a machine that fails its App wake; a stored category or message is a recorded reason by @markokraemer in https://github.com/kortix-ai/CompanyOS/pull/14805
+      - Promote dev d95a5dd327 to staging by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/14806
+      - fix(web): a new sign-up no longer stays on the loading screen after sign-in by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14807
+      - fix(cli): end feature lookup at the caller deadline (KRTX-5821) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14680
+      - test: cover the provider sign-in completion route and weigh the sales booking journey by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14809
+      - Promote dev 7e145eede0 to staging by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/14810
+      - Release v0.18.20 — Apps recover from a failed wake, sign-ups no longer get stuck, and sessions retry on their own by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/14803
+      Full Changelog: https://github.com/kortix-ai/CompanyOS/compare/v0.18.19...v0.18.20
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/kortix-ai/CompanyOS/releases/tag/v0.18.20
+  ReleaseTime: 2026-12-19T19:04:13.0000000Z
