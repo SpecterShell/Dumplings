@@ -24,21 +24,25 @@ if ($TaskUpdate.NeedsMetadata) {
     $TaskUpdate.CandidateState.ReleaseTime = $Object1.published_at.ToUniversalTime()
 
     if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
-      $Body = $Object1.body
-      $DetailedIndex = [regex]::Match($Body, '(?m)^#{2,3}\s').Index
-      if ($DetailedIndex -ge 0) { $Body = $Body.Substring(0, $DetailedIndex) }
-      $ReleaseNotesObject = $Body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+      $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
         if ($Node.Name -eq 'table' -and $Node.InnerText -match 'sha256') { continue }
         if ($Node.Name -eq 'li' -and $Node.InnerText -match '^\s*[0-9a-f]{7,40}\s') { continue }
         if ($Node.Name -eq 'pre' -and $Node.InnerText -match '(?m)^\s*(bun|npm|pnpm|yarn|pip|winget|scoop)\s+(add|install)\b') { continue }
         $Node
       }
+      $ReleaseNotes = $ReleaseNotesNodes | Get-TextContent | Format-Text
+      if ($ReleaseNotes.Length -gt 10000) {
+        $DetailedIndex = [regex]::Match($Object1.body, '(?m)^#{2,3}\s').Index
+        if ($DetailedIndex -gt 0) {
+          $ReleaseNotes = $Object1.body.Substring(0, $DetailedIndex) | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+        }
+      }
       # ReleaseNotes (en-US)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+        Value  = $ReleaseNotes
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
