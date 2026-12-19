@@ -1,0 +1,93 @@
+StateFormat: 2
+State:
+  Version: 11.5.0
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/daugf2527/maiyulao-cad/releases/download/v11.5.0/maiyulao-cad-v11.5.0-windows-x86_64-win7.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      文档身份、MCP 2025 结构化协议、原生构图扩展与单源架构升级 · Document Identity, MCP 2025 Structured Output/Resources/Prompts, Native Drafting & Single-Source Kernel
+      Document Identity, MCP 2025 & Diagnostics (#80, #158)
+      - Add a top-level doc_id to inspect, query, measure, render, audit and diff results in the CLI and MCP. It follows ok. For drawings without XREFs it equals the 11.3.1 snapshot_version.
+      - Drawings with XREFs now report a v2: identity. It stays the same when the drawing and its XREFs are moved together to another folder or drive, and changes when any XREF file changes. query returns the same value as snapshot_version.
+      - Paging cursors (snapshot_version) issued by 11.3.x for drawings with XREFs are still accepted in 11.4.x. From 11.5 they return INPUT_CHANGED; restart from offset 0. query with JSON output (MCP and --json) now checks the cursor after running the query, so errors from the query itself (for example STALE_SOURCE for an outdated source reference) are reported before INPUT_CHANGED, and a stale cursor fails only after the query has run.
+      - source_ref values issued by 11.3.x for drawings with XREFs return STALE_SOURCE; run query again. References for drawings without XREFs are unchanged.
+      - The opt-in measure disk cache (CADPEEK_MEASURE_CACHE_DIR) starts cold once after upgrading.
+      - diff reports the identity of file_b. The identity of file_a is not exposed.
+      - Directory and .dst results report doc_id: null at the top level. Files listed by inspect <dir> carry their own doc_id (null when a file fails). Sheets listed in .dst results, and per-drawing entries when audit runs on a directory or .dst, do not carry doc_id yet.
+      - MCP: when a client negotiates protocol 2025-06-18 or later, tools/list adds an outputSchema to the seven core tools and their successful results add structuredContent, byte-for-byte the same JSON as the text block. Error results, other tools, 2024-11-05 clients and sessions without initialize are unchanged. Set CADPEEK_MCP_STRUCTURED=0 to turn off outputSchema and structuredContent only; other additions such as doc_id are not affected.
+      - MCP: one tool result is now limited to CADPEEK_MCP_RESULT_MB (default 6 MiB). The effective limit is the smallest of this value, CADPEEK_MCP_OUTPUT_MB and 32 MiB, and it counts the whole JSON-RPC frame, including structuredContent and image data.
+      - Behavior change: a read-only result larger than 6 MiB, which v11.3 returned in full up to about 64 MiB, now comes back as an isError tool result with error_code OUTPUT_TOO_LARGE, result_bytes, limit_bytes and a degraded_hints entry. Set CADPEEK_MCP_RESULT_MB=64 to get v11.3 behavior back for results up to 32 MiB; results between 32 MiB and 64 MiB are always rejected. Sessions that negotiate 2025-06-18 or later count a result twice (text and structuredContent), so they also need CADPEEK_MCP_STRUCTURED=0 to get v11.3 behavior back.
+      - Calls that already wrote files (out, csv_dir, save_context, annotate, directory inspect) return a compact receipt with executed, output_truncated and omitted instead of failing. MCP cad_annotate results and errors now always include executed; it is true when the server cannot tell whether a file was written, for example after an internal panic. Successful annotate --json output (including --create and --edit) and Python create_drawing and edit_drawing results include it too; CLI --json errors and Python annotate_drawing results do not. Capacity contention still returns JSON-RPC error -32002.
+      - Results of inspect, query, measure, render, audit and diff that carry degraded_reasons now also carry degraded_hints right after them, at the top level and in each entry of layouts_inspected and layouts_data: one entry per reason, in the same order, with a stable reason_code, a short message without paths, and suggested_call. Other nested objects (such as layout_diagnostics), annotate results and the hidden loops and stats commands (MCP cad_loops and cad_stats) do not carry them yet. maiyulao-cad schema --json lists every reason code under reason_codes. The meaning of a published code never changes; new codes are only appended.
+      - MCP OUTPUT_TOO_LARGE results suggest a narrower call (budget_tokens, limit, include_points, include_vertices, max_anomalies or one layout) when the request itself can be narrowed; otherwise suggested_call is null.
+      - MCP resources: resources/templates/list returns six fixed read-only templates (maiyulao-cad://inspect/{+file}, maiyulao-cad://query/texts/{offset}/{+file}, maiyulao-cad://measure/{+file}, maiyulao-cad://audit/{+file}, maiyulao-cad://audit/project/{+path}, maiyulao-cad://diff/{file_a}/{+file_b}). resources/read runs the matching tool through the same worker queue, result limit and cancellation as tools/call and returns the same JSON text. Paths must be absolute and percent-encoded; every %XX in a path is decoded, so a literal % must be sent as %25. Unknown URIs, targets a template does not read (a directory for inspect, a directory or .dst file for audit, a drawing for audit/project) and missing files return -32002 (Resource not found); other tool errors return -32603 with the tool error in data. resources/list is empty, and cad_render and cad_annotate have no resource form because they write files.
+      - MCP prompts: prompts/list and prompts/get offer six workflow guides (read-drawing, check-project, edit-and-verify, measure-quantities, triage-degraded, diagnose-setup). They only describe which tools to call with which arguments; the server runs nothing for a prompt.
+      - doctor --json adds identity_fastpath, cache_budgets, xref_policy, mcp, and ablation; engine versions and engines.parser_git_rev / engines.font_raster are derived from Cargo.lock at build time.
+      - MCP: CADPEEK_MCP_RESULT_MB=0 now means the default 6 MiB; protocol negotiation picks the newest supported version not later than the requested date; resources/read without a string params.uri returns -32602; inspect --budget-tokens preserves key ordering and retains explicit --layout (with shell-safe quoting fallback) in retrieval_hints (#158).
+      Native Drafting, Query & Geometry (#84, #88, #89, #92, #127, #153, #161)
+      - Native POINT, WIPEOUT & rotated linear dimensions (#89, #153, #161): Support native POINT creation/editing ($PDMODE/$PDSIZE), native WIPEOUT polygon creation/editing (wipeout_frame, show_frame) with far-origin local-origin area accuracy and transparent PNG tile clipping (#84), rotated linear dimensions (rotation_deg, dim_line_point, text_middle_point, ext_line_rotation_deg), AutoCAD U+00D8 (Ø) diameter sign normalization (#161), and full declarative JSON Schema coverage (#153).
+      - query --include-blocks & lossless block rebuild: Export block definitions on demand via --include-blocks and preserve stored HATCH pattern origins (#88, #127) and exact closed two-vertex polyline leg lengths (#92).
+      Tianzheng Enabler Plugin & CJK/SHX Rendering (#116, #119, #120, #137, #147, #154, #159)
+      - Tianzheng CustomObjectEnabler migration (#116, #147, #159, #160): Migrate Tianzheng (TCH_* / TDb*) decoding into the production EnablerRegistry plugin facade (TarchEnabler) with T20 v9 pipe polyline/property decoding and multiline callout rendering + viewport anchor clipping, while ignoring zero-instance DXF CLASSES registrations in fallback detection without adding vendor lexicons to the core kernel (#159).
+      - CJK font discovery, SHX BigFont fidelity & missing-glyph degradation (#119, #120, #137, #154): Fix CJK system font auto-discovery (#119), flag uncovered font glyphs as degraded with remediation hints (#120), retain BigFont subshape strokes at shape terminators (#137), and strip uniform BigFont record prefixes gated strictly on file-level unanimity (#154).
+      Architecture Consolidation, Engine Upgrade & Hardening (#82–#91, #122–#138)
+      - Single-source kernel consolidation: Unify 10 parallel recursive block traversals onto cad_kernel::walk_entity_dag_with_ctx, converge Class (b) geometry tolerances onto cad_kernel::ScaleContext, replace character-length titleblock heuristics with a pure 2D table-structure classifier, and preserve clip-space XCLIP scale invariance.
+      - Upstream acadrust upgrade (0406cd75): Upgrade acadrust (+474 upstream commits: DWG double post-read fix, ~13% faster DXF parsing, UTF-8/overflow hardening, XREF block record retention, native DimStyle::with_overrides() DIMPOST code 3 support, and viewport AnnotationScale), removing obsolete local workarounds.
+      - CLI/MCP/Python & release hardening (#82, #83, #85, #87, #91, #122–#124, #135, #138): Retry transient Unix ETXTBSY in cad-sidecar and Python thread-pool initialization, enforce spatial filter rejection in directory search, honor named layouts in directory queries and zero max_anomalies caps in MCP audit, count opaque AEC entities by retained class, surface inspect text caps before rows, and verify MCPB metadata before Registry publishing.
+      What's Changed
+      - fix(python): retry thread-pool initialization after errors by @wcnzd in https://github.com/daugf2527/maiyulao-cad/pull/82
+      - fix(query): reject spatial filters in directory text search by @wcnzd in https://github.com/daugf2527/maiyulao-cad/pull/83
+      - fix(render): honor WIPEOUT in transparent PNG tiles by @wcnzd in https://github.com/daugf2527/maiyulao-cad/pull/84
+      - fix(install): keep the legacy alias working in relative directories by @wcnzd in https://github.com/daugf2527/maiyulao-cad/pull/85
+      - fix(render): reject directories at expected split-frame files by @wcnzd in https://github.com/daugf2527/maiyulao-cad/pull/87
+      - fix(query): expose stored HATCH pattern origin in exact source by @wcnzd in https://github.com/daugf2527/maiyulao-cad/pull/88
+      - feat(drawing): support native POINT creation and editing by @wcnzd in https://github.com/daugf2527/maiyulao-cad/pull/89
+      - fix(mcp): describe the axes locate coordinate pair accurately by @wcnzd in https://github.com/daugf2527/maiyulao-cad/pull/91
+      - fix(measure): count both legs of closed two-vertex polylines by @wcnzd in https://github.com/daugf2527/maiyulao-cad/pull/92
+      - build(deps): bump actions/checkout from 4 to 7 by @dependabot[bot] in https://github.com/daugf2527/maiyulao-cad/pull/107
+      - build(deps): bump actions/setup-python from 5 to 7 by @dependabot[bot] in https://github.com/daugf2527/maiyulao-cad/pull/108
+      - build(deps): bump softprops/action-gh-release from 2 to 3 by @dependabot[bot] in https://github.com/daugf2527/maiyulao-cad/pull/109
+      - build(deps): bump actions/download-artifact from 4 to 8 by @dependabot[bot] in https://github.com/daugf2527/maiyulao-cad/pull/111
+      - build(deps): bump the rust-dependencies group across 1 directory with 7 updates by @dependabot[bot] in https://github.com/daugf2527/maiyulao-cad/pull/100
+      - build(deps-dev): update pytest requirement from >=8.0.0 to >=9.2.0 by @dependabot[bot] in https://github.com/daugf2527/maiyulao-cad/pull/102
+      - build(deps-dev): update networkx requirement from >=3 to >=3.4.2 by @dependabot[bot] in https://github.com/daugf2527/maiyulao-cad/pull/104
+      - build(deps-dev): update pillow requirement from >=10.0.0 to >=12.3.0 by @dependabot[bot] in https://github.com/daugf2527/maiyulao-cad/pull/105
+      - feat(tarch): T20 v9 水管折线几何解码(管网连通性验证) by @devin-ai-integration[bot] in https://github.com/daugf2527/maiyulao-cad/pull/116
+      - build(deps): bump docker/setup-buildx-action from 3 to 4 by @dependabot[bot] in https://github.com/daugf2527/maiyulao-cad/pull/118
+      - feat: 文档身份 doc_id 与 MCP 结构化输出、资源模板、结果上限（已合并上游 main） by @tqsJohn in https://github.com/daugf2527/maiyulao-cad/pull/80
+      - docs: 中文 README 加 AIPayPro 赞助广告 by @asldja101 in https://github.com/daugf2527/maiyulao-cad/pull/125
+      - docs: English README 加 AIPayPro 赞助广告 by @asldja101 in https://github.com/daugf2527/maiyulao-cad/pull/128
+      - docs: add LobeHub MCP badge to claim listing by @daugf2527 in https://github.com/daugf2527/maiyulao-cad/pull/129
+      - fix(release): verify MCPB metadata before Registry publishing by @wcnzd in https://github.com/daugf2527/maiyulao-cad/pull/122
+      - fix(query): honor named layouts when searching drawing directories by @wcnzd in https://github.com/daugf2527/maiyulao-cad/pull/123
+      - fix(mcp): honor zero audit anomaly cap by @wcnzd in https://github.com/daugf2527/maiyulao-cad/pull/124
+      - fix(query): prefer stored HATCH origin before projection by @wcnzd in https://github.com/daugf2527/maiyulao-cad/pull/127
+      - fix(inspect): surface text truncation before result rows by @wcnzd in https://github.com/daugf2527/maiyulao-cad/pull/135
+      - fix(shx): retain BigFont subshape strokes at terminator by @wcnzd in https://github.com/daugf2527/maiyulao-cad/pull/137
+      - fix(inspect): count opaque AEC entities by retained class by @wcnzd in https://github.com/daugf2527/maiyulao-cad/pull/138
+      - build(deps): bump docker/login-action from 3 to 4 by @dependabot[bot] in https://github.com/daugf2527/maiyulao-cad/pull/141
+      - build(deps): bump actions/checkout from 4 to 7 by @dependabot[bot] in https://github.com/daugf2527/maiyulao-cad/pull/142
+      - build(deps): bump actions/upload-artifact from 4 to 7 by @dependabot[bot] in https://github.com/daugf2527/maiyulao-cad/pull/144
+      - build(deps): bump docker/build-push-action from 6 to 7 by @dependabot[bot] in https://github.com/daugf2527/maiyulao-cad/pull/145
+      - build(deps): bump actions/setup-python from 5 to 7 by @dependabot[bot] in https://github.com/daugf2527/maiyulao-cad/pull/146
+      - fix(render): 自动探测中文字体失效导致中文全部丢失 by @devin-ai-integration[bot] in https://github.com/daugf2527/maiyulao-cad/pull/119
+      - fix(render): flag uncovered font glyphs as degraded with remediation hint by @devin-ai-integration[bot] in https://github.com/daugf2527/maiyulao-cad/pull/120
+      - refactor(tarch): 天正解码迁移为 CustomObjectEnabler 标准插件 by @devin-ai-integration[bot] in https://github.com/daugf2527/maiyulao-cad/pull/147
+      - fix(tests): adapt lazy domain-hook test to the enabler registry API by @devin-ai-integration[bot] in https://github.com/daugf2527/maiyulao-cad/pull/160
+      - fix(drawing): write the true diameter sign U+00D8 instead of U+2205 by @devin-ai-integration[bot] in https://github.com/daugf2527/maiyulao-cad/pull/161
+      - fix(schema): describe native WIPEOUT and dimension placement by @wcnzd in https://github.com/daugf2527/maiyulao-cad/pull/153
+      - fix(shx): strip uniform BigFont record prefix gated on file-level unanimity by @devin-ai-integration[bot] in https://github.com/daugf2527/maiyulao-cad/pull/154
+      - fix(inspect): retain layout in budget recovery hints by @wcnzd in https://github.com/daugf2527/maiyulao-cad/pull/158
+      - fix(inspect): ignore unused TArch DXF registrations in fallback detection by @wcnzd in https://github.com/daugf2527/maiyulao-cad/pull/159
+      New Contributors
+      - @dependabot[bot] made their first contribution in https://github.com/daugf2527/maiyulao-cad/pull/107
+      Full Changelog: https://github.com/daugf2527/maiyulao-cad/compare/v11.4.1...v11.5.0
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/daugf2527/maiyulao-cad/releases/tag/v11.5.0
+  ReleaseTime: 2026-12-19T01:00:10.0000000Z

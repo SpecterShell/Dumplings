@@ -1,0 +1,195 @@
+StateFormat: 2
+State:
+  Version: 0.22.0
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/getpaseo/paseo/releases/download/v0.22.0/Paseo-Setup-0.22.0-x64.exe
+  - Architecture: arm64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/getpaseo/paseo/releases/download/v0.22.0/Paseo-Setup-0.22.0-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/getpaseo/paseo/releases/tag/v0.22.0
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      0.22.0 - 2026-12-18
+      - Workspaces without a project: Start a task without picking a repository, and find, pin, archive, or restore standalone workspaces under No project in the sidebar. (#12887, #13327, #13340)
+      - External MCP server: Connect external MCP clients and cloud apps to Paseo's tools using per-app tokens or OAuth sign-in approved from your connected devices. (#11988, #12603, #13537)
+      - Safer archive checks: Paseo checks for uncommitted changes, running agents, and plugin warnings before archiving a workspace or removing a project, and cleans up Paseo-managed folders cleanly. (#13413 by @joshuabke, @plfavreau)
+      - Faster startup and Git: Daemon startup and workspace refreshes spawn far fewer Git subprocesses by caching metadata and limiting live watchers to active workspaces, while desktop launch is faster with V8 code caching and a smaller initial bundle. (#10621, #12533, #13385, #13539, #13540, #13544, #13545, #13676, #13677, #13678, #13704, #13723, #13729, #13746, #13763, #13782, #13784, #13786, #13807 by @luoph, @maci0, @RRD-dev, @viiqswim)
+      - Smoother sidebar and switching: Sidebar grouping and mobile drawer transitions stay responsive through rapid swipes, keep the active highlight live across drawer reopens, and avoid empty-state flashes on launch. (#13437, #13456, #13459, #13467, #13470, #13542, #13595 by @LiebeLee)
+      - Tab and subagent archival: Rapid tab close and reopen toggles settle without restarting agents, cross-workspace subagent tabs stay closed after reload, and finished provider subagents archive durably across devices. (#13535)
+      - Single-row attachment strip: Composer and sent-message attachments now stay on one compact row at every width instead of stacking into tall pill lists. (#12986, #13464)
+      - Private local daemon IPC: Local CLI and Desktop now connect over a private Unix socket or Windows named pipe instead of a replayable token file. Localhost TCP connections to a password-protected daemon now require the daemon password; see password authentication. (#13415, #13671, #13674, #13862)
+      - Nightly release channel: Opt into daily Nightly builds across Desktop, npm, Android APK, iOS TestFlight, and experimental native GPUI desktop builds. (#13290, #13339, #13419, #13792, #13844)
+      - Antigravity subagents and todos: Antigravity subagents now appear as navigable subsessions with live timelines, and Antigravity task updates render as Paseo todo items. (#11981, #11990 by @mcowger)
+      All changes
+      Breaking
+      - Replaced notifyOnFinish on create_agent and send_agent_prompt with durable agent subscriptions (subscribe_agent, unsubscribe_agent, list_agent_subscriptions) and explicit detached and subscribe options on create_agent (#13335)
+      Added
+      - Added session and persistent approval choices to Codex Computer Use permission cards (#11919 by @kevinle128)
+      - Added vertical swipe scrolling for mouse-aware fullscreen apps in the Android and iOS terminal (#7775 by @donghyeonan)
+      - Added opening folder paths from Desktop terminals in Files or the local file manager (#11811)
+      - Added line-delimited JSON streaming to paseo attach --json (#12359 by @djbclark)
+      - Added waking agents when an existing comment on a watched GitHub pull request is edited (#11156 by @easyname889)
+      - Added attaching workspace files to hidden file inputs through browser_upload (#13652)
+      - Added opening workspace files from Codex sandbox:/ links in chat (#12913)
+      - Registered Paseo tools natively for Pi agents with deferred tool discovery (#13296, #13668)
+      - Added inline browser screenshot previews in OpenCode 1.x chat timelines (#13628)
+      Improved
+      - Ordered Command Center recent workspaces by the order you visited them on this device (#13411)
+      - Released daemon memory held for archived workspaces, closed agents, and oversized diff caches (#13675)
+      - Stopped accumulating transcripts in the desktop renderer for unopened provider subagents (#12448)
+      - Opened idle chats without restarting their provider process to load slash commands (#12831)
+      - Matched saved workspace paths asynchronously so opening projects and creating workspaces do not stall the daemon (#13783 by @vecyang1)
+      - Prepared History search matching once per request to speed up agent history searches (#12455 by @maci0)
+      - Updated legacy workspace projections incrementally per agent update instead of rebuilding the full list (#12735 by @maci0)
+      - Reused the ordered sidebar project list when workspaces sort automatically (#13835 by @maci0)
+      - Skipped redundant saves when restoring unchanged workspace panel paths (#13843 by @maci0)
+      - Mounted desktop file actions and Open with subscriptions only on file tabs instead of agent tabs (#13871 by @maci0)
+      - Showed each ACP model's own thinking levels when the provider reports per-model option metadata (#13013)
+      - Showed the account's plan display name, such as Ultra, on the Claude usage card (#13653 by @joshuabke)
+      - Displayed custom .ico project icons that contain embedded PNGs on mobile (#13586 by @benthecarman)
+      - Sized native Mermaid diagram cards to match their chart aspect ratio on Android (#12474)
+      - Made the entire left sidebar resize strip draggable (#12372 by @junjzhang)
+      - Removed the doubled inner border and notched corners on expanded Thinking and tool cards (#13858 by @davidyang)
+      - Replaced raw OS socket errors with a clear delivery-uncertainty message when a connection drops while sending a prompt (#12032 by @tieo)
+      - Localized schedule creation, presets, and cron previews in all supported app languages (#13733 by @Urusung)
+      - Updated the Korean label for Schedules across navigation and settings (#12229 by @Urusung)
+      - Translated missing French labels in desktop settings and the workspace sidebar (#12377 by @badidou90, @RobertWPB)
+      - Translated missing Russian labels in desktop and host settings (#12310)
+      Changed
+      - Changed chat timelines to start a new visual turn on every user prompt instead of predicting provider steering (#13555)
+      - Treated repositories created with --separate-git-dir as local checkouts instead of linked worktrees (#13524)
+      - Adjusted MCP notification guidance for non-steering agents to reflect that finish reports wait for turn end (#13036)
+      Plugins
+      - Labeled declined plugin tabs as blocked and added Allow on this device inside blocked plugin workspace panels (#13673, #13825 by @sandy-wangzining)
+      - Widened plugin composer status pills up to 240 px in wide panes so short labels are not cut off (#12320 by @apple-ouyang)
+      - Fixed plugin header button tooltips staying open over their popover on desktop (#12280 by @luoph, @RRD-dev)
+      - Fixed Collapse turns merging replies when a timeline plugin replaces a user prompt or agent message (#11321)
+      - Fixed PluginAgentSnapshot.backgroundWork.count counting idle heartbeats as running background work (#13511 by @davidyang)
+      - Fixed plugin ACP providers receiving uploaded files and references as raw JSON instead of readable text (#12253 by @benthecarman)
+      - Fixed cached web plugin bundles failing integrity verification and re-downloading on every reload over plain HTTP (#13582 by @tomgrin10)
+      - Fixed a deleted workspace directory marking command-based ACP plugin providers as errored globally (#13788 by @thomasvan)
+      - Fixed closed agents briefly flashing as working when a plugin reads their history (#12387 by @monarchmaisuriya)
+      Fixed
+      - Fixed an app crash when an activity heartbeat fires while a host connection is closing or switching (#13684 by @djbclark)
+      - Fixed completed turns with no assistant text omitting the turn footer and Fork actions (#13789)
+      - Fixed completed compaction updates closing an older unmatched compaction row and leaving the latest one spinning (#13806 by @Tong-bit-art)
+      - Fixed workspace tab state drifting across retained-panel eviction, duplicate tab closes, and subagent tab labels (#13750 by @feltrindavide)
+      - Fixed older-history loading staying stuck settling after an outline or find jump (#13748 by @feltrindavide)
+      - Fixed workspaces with an existing agent flashing New tab on cold startup before agents hydrate (#13604)
+      - Fixed opening a conversation restoring stale context usage, cost, and session metrics in the composer (#13666 by @pumpkinzomb)
+      - Fixed syntax-colored Edit diff cards hiding inline word-change highlights (#12290 by @apple-ouyang)
+      - Fixed the Context window and Turn stats hover card being clipped behind the desktop browser pane (#12295 by @hellozhangran)
+      - Fixed the chat outline preview card staying on screen when switching panes or leaving the window (#13697 by @regancz)
+      - Fixed the copy button overlapping the end of long lines in Markdown code blocks (#13631 by @Abulkosim)
+      - Fixed single tildes in Markdown prose such as (~$500) accidentally rendering as strikethrough (#13654)
+      - Fixed standalone numeric inline LaTeX formulas such as $0.931$ rendering as raw text (#12908 by @puchkoff)
+      - Fixed Markdown table cells containing encoded newline entities breaking table rows (#12849 by @jasonhnd)
+      - Fixed paragraphs placed after a nested list item rendering above the nested list on web and desktop (#13701 by @monarchmaisuriya)
+      - Fixed Korean particles attached to file paths in assistant replies breaking file links (#13101 by @Urusung)
+      - Fixed Undo and Redo breaking in the composer after inserting an @ file mention (#11788)
+      - Fixed keyboard focus rings clipping at the top and bottom in the composer toolbar (#12421 by @matchy233)
+      - Fixed the focus ring on the question card's Other input clipping inside its scroll container (#13615 by @matchy233)
+      - Fixed Command Center workspace rows clipping titles and subtitles at larger interface font sizes (#13104 by @jasonhnd)
+      - Fixed interactive buttons in HTML file previews breaking when page scripts access localStorage or sessionStorage (#12942 by @puchkoff)
+      - Fixed the desktop browser element picker selecting the page container instead of buttons under overlays (#12053 by @dgk-dev)
+      - Fixed desktop deep links focusing a browser popup instead of a Paseo window (#13744 by @feltrindavide)
+      - Fixed running daemon start --home <directory> with the Linux desktop executable opening a project window instead of CLI mode (#12160)
+      - Fixed desktop update check errors passing raw HTTP response bodies and headers to the UI (#13218 by @chanhopk)
+      - Fixed Android sidebar drawer swipes accidentally selecting underlying chat text (#13471)
+      - Fixed scrolling chat text showing through the floating compact workspace header on Android and narrow screens (#12471 by @luoph, @RRD-dev)
+      - Fixed the Android compact workspace header clipping the project name and crowding the tab count at 200% system font size (#12269)
+      - Fixed compact Android modal sheets such as Add custom model sitting behind the software keyboard (#12164 by @dwyanewang)
+      - Fixed picking a file over 50 MB on Android crashing with OutOfMemoryError before the size limit check (#12427 by @matchy233)
+      - Fixed images passed inline when creating an agent not appearing in the first user message (#12943)
+      - Fixed renamed terminal tabs reverting to the shell title after prompts or daemon reconnects (#11765 by @chirag127)
+      - Fixed Claude Code WebSearch entries omitting result titles and links in the timeline (#12298 by @luoph, @RRD-dev)
+      - Fixed prompts submitted to idle Claude Code chats by Claude Code plugins not showing in live chat until reload (#12364)
+      - Fixed Node- and Bun-launched Claude Code sessions inheriting outer CLAUDECODE session markers (#12254 by @maci0)
+      - Fixed Claude Code model discovery leaving an empty package.json in the user home directory when CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1 is set (#13596 by @minamorl)
+      - Fixed changing a Claude Code agent's permission mode leaving runtime and persisted mode metadata stale (#13680 by @Tong-bit-art)
+      - Fixed failed Claude Code turns dropping structured SDK authentication and rate-limit error codes (#13216 by @chanhopk)
+      - Fixed missing Claude Code session errors omitting the active Claude config directory (#13791)
+      - Fixed Codex replies inserting extra horizontal rules before messages that follow tool calls (#12429 by @luoph, @RRD-dev)
+      - Fixed Paseo agents delegated from Codex shells appearing at the top level instead of under their parent agent (#11516 by @luoph)
+      - Fixed temporary Codex helper sessions advertising unsupported /goal commands (#12326 by @kueronya)
+      - Fixed failed Codex turns dropping structured failure reasons (#13214 by @chanhopk)
+      - Fixed standalone Codex updates failing to find the installation when a custom CODEX_HOME is set (#13208 by @chanhopk)
+      - Fixed Codex update checks failing when GitHub rate-limits unauthenticated release API requests (#13699 by @puchkoff)
+      - Fixed disabled Codex profiles or symlinked Codex homes allowing duplicate thread imports and premature archival (#13314 by @chanhopk)
+      - Fixed importing a named Codex session discarding its native thread name (#13621 by @yurenpai)
+      - Fixed new GitHub Copilot agents switching away from the selected model on the first turn (#13816)
+      - Fixed Paseo's system prompt wrapper on Pi 1.2+ dropping prompt sections from later Pi extensions (#12892)
+      - Fixed Pi extensions asking a question during conversation rewind hanging indefinitely (#12970)
+      - Fixed interrupted Pi foreground tool calls replaying as permanently running after a restart or crash (#8701)
+      - Fixed @gotgenes/pi-subagents runs ending with steered status staying stuck as running (#13523 by @scimaster)
+      - Fixed Oh My Pi sessions with the persistent thinking level failing to open (#13703 by @omercnet)
+      - Fixed Oh My Pi web search results omitting source titles and URLs in the timeline (#12245 by @luoph, @RRD-dev)
+      - Fixed Oh My Pi sessions whose recorded model was removed failing to resume or import (#12686)
+      - Fixed importing a named Oh My Pi session replacing its explicit title with the first prompt (#13640 by @yurenpai)
+      - Fixed OpenCode parent agents becoming unusable after a subagent's worktree directory is deleted (#12036)
+      - Fixed OpenCode V2 failed turns dropping HTTP status and provider error codes (#13228 by @chanhopk)
+      - Fixed Antigravity usage failing to load when the CLI omits a model bucket window name (#12343)
+      - Fixed Muse tasks failing on subagent transcript read errors, leaving finished subagents running, or resetting resumed models to default (#8676 by @kbitz)
+      - Fixed creating an ACP agent failing when the selected model does not support the carried thinking level (#13834 by @KiritoKing)
+      - Fixed importing an ACP session discarding its native session title (#13644 by @yurenpai)
+      - Fixed provider-side model switches reverting to the original model after reloading the agent (#5588 by @edosulai)
+      - Fixed archiving or restoring a chat that switched providers leaving earlier native sessions unarchived (#13527)
+      - Fixed auto-created workspaces from Import Session staying unnamed instead of using the imported session title (#13630 by @yurenpai)
+      - Fixed title seeding failures rolling back a successfully imported workspace (#13711 by @yurenpai)
+      - Fixed Import Session showing raw Windows paths instead of project labels when path casing or slashes differ (#13718 by @yurenpai)
+      - Fixed Show all in Import Session sending Windows sessions to an older workspace sharing the same directory (#13681 by @yurenpai)
+      - Fixed automatic workspace naming skipping the draft model before the first agent gains focus (#13752 by @haoyuqi)
+      - Fixed an invalid or oversized first icon candidate leaving a project without an automatic icon when a valid one follows (#12440 by @antfubot, @kogekiplay)
+      - Fixed Changes and commit history returning empty Git patches when the daemon inherits GIT_LITERAL_PATHSPECS=1 (#13821 by @KiritoXDone)
+      - Fixed discarding selected newly added files failing when Git hides untracked files via status.showUntrackedFiles=no (#13811 by @KiritoXDone)
+      - Fixed checking out an upstream pull request from a fork clone tracking the fork's branch of the same name (#12223 by @suniceman)
+      - Fixed paseo worktree ls missing newly created worktrees for up to 15 seconds due to stale cache entries (#12713 by @jasonhnd)
+      - Fixed cloning GitLab, Gitea, or Forgejo URLs rejecting legal repository names containing +, ~, or non-ASCII characters (#13010 by @willuhmjs)
+      - Fixed cloning a repository directly into a filesystem root such as D:/ or / failing (#13725 by @luckxine)
+      - Fixed unrecognized non-GitHub hosts being misdetected as GitHub Enterprise and showing persistent gh errors in Changes (#13030 by @Abulkosim)
+      - Fixed GitHub Enterprise Server pull request watches failing when API rate limiting is disabled (#11956)
+      - Fixed pull request watches failing to wake agents when remaining pending checks settle with failures (#13691)
+      - Fixed file observer subscriptions becoming orphaned during concurrent unsubscribes and never retrying native watchers from polling fallback (#13759 by @feltrindavide)
+      - Fixed background daemons inheriting a later-deleted launch directory and breaking spawned paseo commands with ENOENT (#13154)
+      - Fixed partially deleted terminal worker copies staying stuck on disk when a nested file is locked (#13667 by @ykakade)
+      - Fixed failed terminal enumeration returning an empty terminal list instead of an RPC error (#12841 by @sheng143998)
+      - Fixed a single queued message with an invalid session mode blocking all subsequent deliveries to that agent (#12797)
+      - Fixed agent-scoped list_models returning the global catalog instead of models available in the agent's workspace (#13728 by @chanhopk)
+      - Fixed MCP update_agent and set_agent_mode failing with Unknown agent on closed agents (#12960)
+      - Fixed quiet CLI inspections (--quiet) printing table field names instead of the resolved agent or schedule ID (#13817 by @KiritoXDone)
+      - Fixed routed hosts staying permanently offline after their gateway host switches connections (#12262)
+      - Fixed connected-host discovery skipping directly reached hosts that also have a saved Via route (#12815)
+      - Fixed saved SSH hosts staying permanently offline after a transient SSH authentication failure (#12031 by @matchy233)
+      - Fixed Apple Silicon MacBooks being misclassified as Server when host icon is set to Auto (#13708 by @TINGyu123644)
+  ReleaseTime: 2026-12-19T02:06:01.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: Paseo.Paseo
+    PackageVersion: 0.22.0
+    SourceVersion: 0.22.0
+    PackageLocale: en-US
+    PublicationBindings:
+    - Mode: PullRequest
+      Writer:
+        Kind: GitHub
+        RepositoryId: "395891736"
+        ManifestPath: manifests
+      Destination:
+        Kind: GitHub
+        RepositoryId: "197275551"
+        ManifestPath: manifests
+      BaseRef: master
+  Lookup:
+    Repository: getpaseo/paseo
+    Tag: v0.22.0
+    ReleaseId: "488673470"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []
