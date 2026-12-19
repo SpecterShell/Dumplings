@@ -29,11 +29,11 @@ if ($Update.NeedsMetadata) {
         if ($Node.Name -match '^h([1-6])$') {
           $HeadingLevel = [int]$Matches[1]
           if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-            $Skip = $Node.InnerText -match '^\s*(?:Get HashGentic\b.*|Manual installation.*|Download(?:s| source code)?|Install(?:ation)?(?: on .+)?|Hash(?:es)?|Checksums?|SHA-256)\s*:?\s*$'
+            $Skip = $Node.InnerText -match '^\s*(?:Get .+ in one line|Get HashGentic\b.*|Manual downloads.*|Manual installation.*|Download(?:s| source code)?|Install(?: or update|ation)?(?: on .+)?|Hash(?:es)?|Checksums?|SHA-256)\s*:?\s*$'
             if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
           }
         }
-        if (-not $Skip) { $Node }
+        if (-not $Skip -and $Node.Name -ne 'details') { $Node }
       }
       # ReleaseNotes (en-US)
       $Update.CandidateState.Locale += [ordered]@{
