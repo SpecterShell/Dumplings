@@ -1,0 +1,37 @@
+StateFormat: 2
+State:
+  Version: 0.34.10
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: hadron-v0.34.10-x86_64-pc-windows-msvc\hadron.exe
+    - RelativeFilePath: hadron-v0.34.10-x86_64-pc-windows-msvc\hadron-forge-mcp.exe
+    - RelativeFilePath: hadron-v0.34.10-x86_64-pc-windows-msvc\hadron-gluon.exe
+    InstallerUrl: https://github.com/s0lda/hadron/releases/download/v0.34.10/hadron-v0.34.10-x86_64-pc-windows-msvc.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Added
+      - Upgraded Mission > Timeline Visual Craft, Status Filters & Hover Tooltips (hadron-chamber):
+        - Added TimelineStatusFilter (All | Live | Issues) and TimelineViewport::now_fraction (model/timeline.rs) wired to widgets::capsule_tab_pill filter controls and an empty-filter "Show All" reset state in app/render/timeline.rs.
+        - Added hairline vertical axis gridlines, a live "Now" playhead hairline + axis dot while turns or gates are running, rich multiline hover tooltips on every turn bar and merge-gate bar (making sub-second slivers inspectable), contrast-adaptive micro-labels inside wide gate bars (width >= 0.12), and per-lane compact duration + fresh-token subtitles (3t · 4m 12s · 84.2k tok).
+      - SSOT Adaptive Contrast & Unified Compact Search Chrome (hadron-chamber):
+        - Promoted theme::contrast_foreground_for_bg(bg: Rgba) -> Hsla (theme.rs) as the single source of truth across app/mod.rs (deleting the private duplicate), app/render/scrubber.rs (Time Travel "Jump to Live" base & hover states), and app/render/timeline.rs (compositing translucent bar fills over track surfaces via blend_rgba for dark and Daylight Paper legibility).
+        - Extracted widgets::compact_search_row and widgets::search_clear_button (app/widgets.rs) and wired them uniformly across File Tree, Workspace Code Search, Mission > Artifacts, Chat Find, Log Filter, Git (Branches, Diff, Graph), 3-Way Diff, and Visualizer (Dependencies, Nucleus, Features), aligning the Code Search path-filter row with a leading IconName::Folder.
+      Fixed
+      - Workspace Code Search Multi-Character Staleness & Result/Preview Polish (hadron-chamber):
+        - Fixed rapid multi-character typing (e.g., plan appearing stuck on p results) by introducing workspace_io::search_workspace_files_cancellable with an atomic workspace_search_cancel_seq checked on every directory/file walk, a 160ms InputEvent::Change debounce (keeping PressEnter, Aa, .*, and Clear immediate), pre-stat skipping of known binary extensions (preserving NUL-byte defence in depth), and an honest "Searching for \"<query>\"…" loading state whenever a stale report's query differs from the current input.
+        - Wired workspace_search_input and workspace_search_path_input into Escape dismissal (dismiss_focused_inspector_search) and added click stop_propagation on #workspace-search-controls.
+        - Upgraded Code Search result cards with clickable/collapsible file group headers (muted directory prefix + semibold filename, Collapse/Expand All toggle), UTF-8-safe single-line before prefix clipping, and matched query span highlighting inside the file preview Match context card (workspace_io::find_query_match_range).
+      - Inline Files / Search Sub-Tabs & Slim Active Search Borders (hadron-chamber):
+        - Updated widgets::capsule_tab_pill (app/widgets.rs) to .flex().flex_row().items_center().justify_center().gap_1() so multi-child pills (Files / Search icon + label + match badge) stay inline on a single horizontal row, and removed redundant local flex overrides in app/render/terminal.rs.
+        - Disabled gpui-component's external 3px focus halo (t.focus_ring = false in Chamber::apply_theme_and_typography) while keeping a crisp 1px t.ring active border (0.55 dark / 0.65 Daylight Paper), slimming oversized active borders across all 31 bordered inputs in File Tree, Mission, Chat, Log, Git, Visualizer, and Settings.
+      - Stats > Swarm Eval Trend Table Alignment (hadron-chamber):
+        - Right-aligned numeric columns (Turns, Err, Gate p50, DW/Mis/Adv, widened to 68px) and added theme-tokenized active/hover row borders in app/render/stats/eval.rs.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/s0lda/hadron/releases/tag/v0.34.10
+  ReleaseTime: 2026-12-19T17:49:31.0000000Z

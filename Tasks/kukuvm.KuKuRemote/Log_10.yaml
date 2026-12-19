@@ -1,0 +1,43 @@
+StateFormat: 2
+State:
+  Version: 0.1.9.019
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.019/KuKu-Remote-windows-x64-setup.exe
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.019/KuKu-Remote-windows-x64.msi
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.9.019
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.9.019
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      修复 iPhone / 移动端双指滚动控 Mac 无响应问题、修复 Windows/Linux 预登录解锁进桌面时误关闭远控窗口及短暂失联问题、新增实验性 KuKu-GFX 混合无损桌面编码与 kuku-gfx 开源编解码引擎等 6 项更新
+      📋 中文更新说明
+      - [修复 · mobile-input] 修复 iPhone 等移动端双指滚动控制 macOS 时提示“滚动”但 Mac 无响应的问题：在 MobileMouseGestures 中为双指滚动补齐完整的 Began / Changed / Ended / Cancelled 触控板阶段标记（匹配 macOS 原生连续滚动事件协议，不再落入非连续像素回退分支），并在 iOS 多指手势期间规避 WKWebView getCoalescedEvents 多指合并异常。
+      - [修复 · prelogin] 修复 Windows/Linux 预登录服务在用户解锁进入桌面交接给桌面端时调用 emergency_stop 误发 KICKED_BY_HOST_USER 导致主控端远控窗口被强制关闭且停止自动重连的问题：新增无踢人、不置位 shield_paused 的优雅交接方法 yield_for_session_takeover，使主控端保持窗口打开并无缝自动重连至桌面会话；同步将 Windows 登录后等待桌面端自启动接管的兜底超时从 25 秒放宽至 60 秒并补齐标志文件清理，减少慢启动场景下的失联。
+      - [优化 · gfx] 新增实验性 KuKu-GFX 混合无损文字增强引擎（默认关闭、关闭态零开销）与独立开源无损屏幕图块编解码库 kuku-gfx v1（7 模式自适应调色板/QOI+LZ4、4 相位旋转脏区差分、AVX2/NEON/WASM SIMD 加速、焦点优先静止收敛、行条带合批上传、Lite PureTile 直通及异常自动零黑屏熔断回退）
+      - [修复 · crash-resilience] 修复 Windows 异步硬件编码器（含 AMD AMF）在重建或关闭时提前释放输入缓冲与事件线程竞态导致的 0xC0000005 / 0xC0000374 崩溃，完善流格式变更后的低延迟参数重配与空环保护；调整 Linux sudo X11 环境恢复顺序并在启动 Tauri 前预检 GTK 显示连接，避免无效 DISPLAY 触发崩溃；同步加固 Windows 拖放 STGMEDIUM 类型校验与 iOS 音频会话异步初始化。
+      - [修复 · macos-clipboard] 修复 macOS 剪贴板读取接口 kuku_macos_read_clipboard_bundle_json 在 Objective-C 中将逻辑表达式装箱为整型 0/1 导致 Rust 反序列化 has_files 报 invalid type: integer '0', expected a boolean，进而引起推剪贴板报错、拉剪贴板误报为空及跨 Mac 智能剪贴板同步失效的问题；同步修正 macOS AX 界面树与拖拽目标 JSON 序列化的布尔装箱并补齐反序列化单元测试。
+      - [修复 · linux-wayland] 1. 修复 Linux Wayland 断开重连后持续无画面（#60）：修正 stop_capture 停采与 Portal 会话关闭顺序竞态，为瞬断重连增加 2.5s 仅暂停 PipeWire 流缓冲，串行化 Session.Close 与重连打开流程；当桌面环境未下发轮换 restore_token 时自动降级为空闲暂停而非销毁会话；连续两次静默恢复失败才清理凭证并增加 5s 退避及真实权限状态同步。\n2. 修复 Linux CLI .deb 升级重启后无法连接桌面（#61）：新增 .deb postinst 脚本自动刷新并重启 kuku-remote.service；精简环境变量（uid:xxx:generic）下自动回退匹配同 UID 已保存 Portal token；补齐 Root DRM 权限判定与冷启动 Portal 负缓存 1s 快速恢复。\n3. 修复 Linux 锁屏进入终端时的提示文案（#62）：区分 Linux（仅支持 KuKu 连接密码/安全码）与 Windows/macOS（系统账户密码或 KuKu 连接密码/安全码），避免误导输入 Linux 系统密码。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      KuKu Remote v0.1.9.019 (2026-12-20)
+      Fix mobile two-finger scroll on macOS hosts by emitting native trackpad scroll phases, Fix Windows/Linux pre-login unlock handover closing the remote stage window or dropping offline, Add Experimental KuKu-GFX Hybrid Lossless Desktop Encoding & Open-Source kuku-gfx Tile Codec & 3 More Updates
+      🐛 Bug Fixes
+      - mobile-input: Fix mobile two-finger scroll showing scrolling feedback on iPhone with no response on macOS hosts by emitting KRP WheelScroll Began/Changed/Ended/Cancelled phases for trackpad-capable hosts (native continuous macOS CoreGraphics trackpad scroll) and bypassing iOS WKWebView multi-touch getCoalescedEvents batching mismatches.
+      - prelogin: Fix Windows/Linux pre-login handover calling emergency_stop('user_session_takeover'), which emitted KICKED_BY_HOST_USER and forced controllers to close the remote stage window instead of auto-reconnecting: add graceful yield_for_session_takeover without advancing session_kick_epoch or setting shield_paused, extend Windows post-login autostart takeover ceiling from 25s to 60s, and clean up yield_flag after worker exit.
+      - crash-resilience: Fix Windows async hardware MFT (including AMD AMF) teardown races by joining the event thread, keeping input buffers/D3D alive until Shutdown completes, properly reconfiguring codec subtype & low-latency settings on MF_E_TRANSFORM_STREAM_CHANGE, and guarding failed reinits; run Linux sudo X11 recovery before display checks and preflight gtk_init_check so unreachable displays exit cleanly instead of panicking; also guard Win32 STGMEDIUM TYMED_HGLOBAL and defer iOS audio session activation off synchronous Tauri setup.
+      - macos-clipboard: Fix macOS clipboard sync regression where kuku_macos_read_clipboard_bundle_json boxed a C logical OR expression as NSNumber integer 0/1 instead of a JSON boolean for has_files, breaking Push Clipboard, Pull Clipboard, and Smart Clipboard sync across Macs; normalize all macOS Objective-C NSJSONSerialization boolean fields to @YES/@NO and add strict serde deserialization tests.
+      - linux-wayland: 1. Fix Linux Wayland zero-frame bug on reconnect (#60): mark capture inactive before portal teardown, add a 2.5s PipeWire pause grace window on disconnect, serialize synchronous Session.Close with reopen under PORTAL_OPEN_LOCK, degrade idle close to stream pause when compositor omits a rotated restore_token, avoid wiping tokens on single transient silent-restore failures, and sync silent-restore failure state into permission status.\n2. Fix Linux CLI .deb upgrade capture inactivity (#61): bundle debian/postinst to refresh and try-restart kuku-remote.service, add same-UID fallback for stripped-env uid::generic portal token keys, align direct root DRM permission check, and shorten negative portal probe cache TTL to 1s.\n3. Fix lockscreen terminal unlock prompt wording (#62): show KuKu connection password / Security Code only on Linux hosts (where OS password verification is unsupported) and clarify Windows/macOS prompts.
+      ✨ Improvements & Architecture
+      - gfx: Added experimental KuKu-GFX hybrid lossless text sharpening engine (disabled by default with zero overhead when off) powered by the standalone open-source kuku-gfx v1 lossless screen tile codec (7-mode adaptive palette/QOI+LZ4, 4-phase rotating dirty diff, AVX2/NEON/WASM SIMD acceleration, foveated idle convergence, row-strip upload coalescing, Lite PureTile mode, and zero-black-screen circuit-breaker fallback)
+  RealVersion: 0.1.9
+  ReleaseTime: 2026-12-19T17:25:47.0000000Z
