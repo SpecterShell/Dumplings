@@ -16,7 +16,8 @@ $Context.CurrentState.Version = $Version
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
   InstallerType = 'exe'
-  InstallerUrl  = $Object1.assets.Where({ $_.name.EndsWith('.exe') -and $_.name -match 'SSE3' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
+  # The release also ships LEGACY installers for Windows XP through 8.1; only the regular SSE3 installer belongs here
+  InstallerUrl  = $Object1.assets.Where({ $_.name.EndsWith('.exe') -and $_.name -match 'SSE3' -and $_.name -notmatch 'LEGACY' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
 }
 $Context.CurrentState.Installer += [ordered]@{
   InstallerType       = 'zip'
