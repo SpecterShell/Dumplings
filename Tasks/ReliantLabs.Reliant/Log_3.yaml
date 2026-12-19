@@ -1,0 +1,146 @@
+StateFormat: 2
+State:
+  Version: 1.65.0
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://downloads.reliantlabs.io/Reliant-1.65.0-win-x64.exe
+  - Architecture: arm64
+    InstallerType: nullsoft
+    InstallerUrl: https://downloads.reliantlabs.io/Reliant-1.65.0-win-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/reliant-labs/reliant/releases
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      5 new features, 7 fixes and 10 other changes
+      Every pull request merged since v1.64.0 (set v1.61.0-rc.15, unreleased at this cut), grouped by its conventional-commit type.
+      Added
+      - web: link the status page and tell people when the service is degraded #4752
+      - brief: daily brief settings and onboarding offer (brief B8) #4789
+      - web: the Overview is one 12-column grid: severity-ranked Needs attention, one flaky-tests row, one release per version, a third column from 1760px #4744
+      - tracing: daemons relay their spans to the gateway's collector #4802
+      - memory: episodes, past-chat digests made by the daily brief's consolidation step #4799
+      Changed
+      - pin: forge@08d6ad2206f8 (KCL 0.13.4 renders, pkg/skills.Search on main) #4801
+      - db: thread rows leave the facade; callers use rowreads.Reads #4756
+      - quarantine flaky TestQueriesUnderASpanAreTraced (internal/db) #4805
+      - db: the chat writes leave the facade; callers use internal/chatwrite through rowreads #4751
+      - assistant design (memory, daily brief, voice) #4785
+      - quarantine flaky TestStartChatOnGroupRefusals (internal/handlers/chat) #4807
+      - db: the message row writes leave the facade; callers use messagewrite through rowreads.MessageWrites #4749
+      - db: the update stream reads leave the facade; callers use chatupdates.Service through rowreads.Updates #4810
+      - db: the scenario, attention, connection, access, LLM-call and tool-grant reads leave the facade; callers use rowreads and the generated stores #4811
+      - db: the update stream writes leave the facade; callers use chatupdates.Service, publishing through the repository's update publisher #4813
+      Fixed
+      - memory: resolve a member's org from membership, not ownership #4782
+      - web: Activity is one feed under the page title, its app marks in one column, the same event in several apps one row #4788
+      - web: sparse group pages lead with the agent action and each app's line #4790
+      - integrations: keep Google Calendar's MCP tools read-only until guest notification is explicit #4791
+      - tracing: bound queued relay bytes, drop relayed spans from connections with no known org #4809
+      - web: the MCP connector consent says Reliant Cloud, not Reliant Forge #4814
+      - web: a project group's sidebar section gets the + that starts a chat on it #4771
+      What's Changed
+      📦 Other Changes
+      - feat(daemon): CPU tier parent cgroups — placement.tier and the daemon setting cpu_tiers by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4708
+      - lint: enable rowserrcheck, sqlclosecheck, copyloopvar, wastedassign, durationcheck, nilnesserr and misspell, and fix what they find by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4681
+      - refactor(db): RecordRunWorkflowSource, MarkRunShadowedChildren and GetRunWorkflowSource leave the facade; callers use the generated workflow store by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4565
+      - chore(pin): forge@629d4abedfa6 (newest full-green forge main) by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4649
+      - refactor(db): run-list, step-execution, node-observation, usable-workflow and project-preset methods leave the facade; callers use rowreads and the generated stores by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4689
+      - feat(memory): memory store, scoped service and account purge (unwired) by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4639
+      - feat(integrations): Gmail MCP send tools take a file path as well as an attachment id by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4674
+      - feat(gtm): rebuild-outreach, event-calendar and investor-finder templates; event finder digest, calendar links and CFP to-dos in the Inbox by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4606
+      - fix(db): FormatWaited splits whole seconds instead of multiplying durations (durationcheck) by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4718
+      - test(gtm): skip the mixed-repository rebuild test on an engine without sysbox-runc by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4728
+      - fix(web): chart legends are a static series key, never placeholder values by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4707
+      - fix(ci): main red (#2005): group-console shots spec aborts desktop e2e collection; FormatWaited fails durationcheck by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4714
+      - test(web): repair the visual suite: blended-Overview Add project, GTM TouchProject, a demo-tour flake, and the baselines main drifted from by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4725
+      - test: quarantine flaky TestWaitForCredentialsNonInteractive_RespectsCancellation (cmd/reliant/cmd) by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4732
+      - fix(web): a scope that shows one app opens that app's own console page by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4717
+      - fix(web): the Overview health band is one StatStrip grid, and its deltas colour only past a threshold by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4715
+      - ci(release-gate): every lint, build and install check runs after the first failure, so one gate round names every cause by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4723
+      - test: quarantine flaky TestResolveDataDir_AllFourCommandsAgree (cmd/reliant/cmd) by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4730
+      - feat(workflow): daily brief built-in workflow by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4719
+      - ci(gates): record the lint, static, build and vet lanes of the release and merge gates as forge test lanes by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4634
+      - feat(memory): reliant.v1.MemoryService over the memory store (memory PR2) by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4727
+      - refactor(db): workflow row reads and activity-announcing workflow writes leave the facade; callers use rowreads.Workflows over internal/workflowwrite by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4700
+      - test(release-gate): run build:web:verify uncoloured in test-release-gate-steps.sh by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4746
+      - reland: refactor(db): the machine-registry methods leave the facade; callers use rowreads over the generated daemon and attachment stores (#4678) by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4699
+      - feat(skills): skill search ranks with forge's exported pkg/skills.Search; reliant's port and parity fixture removed by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4676
+      - feat(memory): recall, remember and revise_memory agent tools (memory PR3) by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4721
+      - ci(gates): the release and merge gates skip the tests ci/quarantine/ names, and say so by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4741
+      - feat(web): every app has a face, and the scope has one name (console U14) by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4734
+      - chore: release v1.61.0 by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4753
+      - feat(web): order the console's environments by the declared release pipeline by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4716
+      - fix(pin): pin-forge.sh accepts the release tag go records for a tagged forge commit by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4754
+      - refactor(db): context-window methods leave the facade; callers use rowreads and the generated context-window store by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4683
+      - test: quarantine flaky TestMergeGateRecordsEveryPhaseAsALane (tools/test-affected) by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4764
+      - feat(web): the forge console's Tests › Runs shows a commit's lanes on a timeline, so a gate's wall time is visible lane by lane by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4743
+      - test: quarantine flaky TestTestCaptureScript (tools/test-affected) by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4768
+      - feat(gtm): Cogny ads integration, ad drafts with two hash-bound presses, and ads results in campaign attribution by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4604
+      - feat(triggers): rate-limit and deduplicate trigger firings per activation by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4686
+      - feat(web): filter the console Activity page (the audit log) by actor, action, object, channel and time by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4772
+      - test(handlers): count Cogny among the usable integrations in the resolver withholding test by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4773
+      - feat(web): one "what's live where" matrix on Environments; Releases rows are one line with a DORA strip by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4759
+      - feat(gtm): every seed template is safe across runs, and drafting briefs carry what has worked by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4765
+      - chore(deps): bump openai-go to v3.111.0 by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4774
+      - refactor(pkg): move packages only reliant imports to internal/, and say pkg/ is not a compat surface by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4769
+      - refactor(db): the chat reads leave the facade; callers use the generated chat stores and rowreads by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4736
+      - feat(integrations): reliant_cloud read actions + delegated controlplane-user broker (brief B3) by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4692
+      - feat(memory): daily brief consolidation step, memory server actions, routine fields (stacked on #4639) by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4682
+      - refactor(db): SaveMessageToThread*, CompareAndSwapWorkflowStatus, ClaimWorkflowStart, MarkWorkflowStartFailed and UpdateWorkflowName leave the facade; the launcher uses messagewrite and rowreads.Workflows by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4726
+      - feat(health): /health/workflows and gateway /healthz for the public status page by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4745
+      - test(web): re-capture the 90 visual baselines main drifted from (coloured app marks, #4734) by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4780
+      - refactor(db): worktree and checkout-teardown methods leave the facade; callers use rowreads by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4675
+      - feat(web): show the release pair (control-plane release · reliant version) on the About page by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4777
+      - fix(ci): main red (#2005): the release gate's recorded steps see its log directory by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4767
+      - chore(deps): bump direct Go dependencies (grpc 1.86, otel 1.48, x/*, nats-server 2.15.4) by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4766
+      - docs(tools): ask_user description says its text renders as Markdown by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4750
+      - fix(web): Tests pages: StatStrip headline, latest runs and flaky tests on one app, single-line runs by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4737
+      - feat(brief): memory steps in the daily brief (brief B6, stacked on #4724 #4682) by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4781
+      - feat(web): brand the console Reliant Cloud, not "Forge by Reliant" by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4776
+      - feat(integrations): Google Sheets, Calendar, Slides, Tasks and Chat agent tools on Google's hosted MCP servers by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4778
+      - refactor(db): the project and project-checkout methods leave the facade; callers use rowreads and the generated project stores by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4691
+      - fix(web): the env page's Overview is console cards: one Domains list, status dots, this env's services, single-line promotions by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4738
+      - fix(daemonruntime): terminal input and file browsing are not refused while an unrelated worktree finalizes its recovery by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4775
+      - fix(prompt): tell agents to give absolute paths for files they mention by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4786
+      - fix(gate): rerun integration packages that lost the test Postgres; skip handoff test on unpullable image by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4797
+      - test: quarantine flaky TestSweepRunStopsWithItsContext (internal/gtm/assetstore) by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4794
+      - fix(web): one console page header for one-app and group pages by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4798
+      - test: quarantine flaky TestSweepStalePendingWithoutAssets (internal/gtm/assetstore) by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4796
+      - feat(memory): Memory settings page and the rpcs it needs (memory PR5) by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4770
+      - refactor(db): the message, content-block and context-usage reads leave the facade; callers use rowreads by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4739
+      - feat(brief): Slack DM and SMS delivery + quiet hours (B7) by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4758
+      - refactor(db): workflow and thread status writes leave the facade; callers use internal/statuswrite via rowreads.Statuses by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4740
+      - feat(agent): the worktree tool and spawn reach a chat's attached projects by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4792
+      - feat(web): the console nav is eight groups, Observability opens in place, Security holds Secrets and Activity (U17) by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4779
+      - feat(memory): import agents' .claude/memory files via the daemon config snapshot (memory PR7) by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4761
+      - chore(pin): forge@08d6ad2206f8 (KCL 0.13.4 renders; off forge#3715's unmerged head onto main) by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4801
+      - feat(web): link the status page and tell people when the service is degraded by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4752
+      - fix(memory): resolve a member's org from membership, not ownership by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4782
+      - refactor(db): thread rows leave the facade; callers use rowreads.Reads by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4756
+      - test: quarantine flaky TestQueriesUnderASpanAreTraced (internal/db) by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4805
+      - refactor(db): the chat writes leave the facade; callers use internal/chatwrite through rowreads by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4751
+      - feat(brief): daily brief settings and onboarding offer (brief B8) by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4789
+      - docs: assistant design (memory, daily brief, voice) by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4785
+      - test: quarantine flaky TestStartChatOnGroupRefusals (internal/handlers/chat) by @reliant-labs[bot] in https://github.com/reliant-labs/reliant/pull/4807
+      - feat(web): the Overview is one 12-column grid: severity-ranked Needs attention, one flaky-tests row, one release per version, a third column from 1760px by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4744
+      - fix(web): Activity is one feed under the page title, its app marks in one column, the same event in several apps one row (U12) by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4788
+      - fix(web): sparse group pages lead with the agent action and each app's line by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4790
+      - feat(tracing): daemons relay their spans to the gateway's collector by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4802
+      - refactor(db): the message row writes leave the facade; callers use messagewrite through rowreads.MessageWrites by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4749
+      - fix(integrations): keep Google Calendar's MCP tools read-only until guest notification is explicit by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4791
+      - fix(tracing): bound queued relay bytes, drop relayed spans from connections with no known org by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4809
+      - refactor(db): the update stream reads leave the facade; callers use chatupdates.Service through rowreads.Updates by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4810
+      - refactor(db): the scenario, attention, connection, access, LLM-call and tool-grant reads leave the facade; callers use rowreads and the generated stores by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4811
+      - refactor(db): the update stream writes leave the facade; callers use chatupdates.Service, publishing through the repository's update publisher by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4813
+      - fix(web): the MCP connector consent says Reliant Cloud, not Reliant Forge by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4814
+      - feat(memory): episodes, past-chat digests made by the daily brief's consolidation step by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4799
+      - fix(web): a project group's sidebar section gets the + that starts a chat on it by @reliant-01 in https://github.com/reliant-labs/reliant/pull/4771
+      Full Changelog: https://github.com/reliant-labs/reliant/compare/v1.61.0...v1.65.0
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/reliant-labs/reliant/releases/tag/v1.65.0
+  ReleaseTime: 2026-12-19T06:24:18.0000000Z
