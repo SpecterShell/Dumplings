@@ -33,15 +33,22 @@ if ($TaskUpdate.NeedsMetadata) {
 
     $Object2 = Invoke-WebRequest -Uri $ReleaseNotesUrl | ConvertFrom-Html
 
-    $ReleaseNotesLinkNode = $Object2.SelectSingleNode("//a[contains(@href, '/emeditor-core/') and contains(normalize-space(.), '$($TaskUpdate.CandidateState.RealVersion -replace '(\.0+)+$')')]")
+    # Blog posts cover one minor release and keep each patch version in its own section.
+    $MinorVersion = $TaskUpdate.CandidateState.RealVersion -replace '^(\d+\.\d+).*$', '$1'
+    $VersionAnchor = 'v' + ($TaskUpdate.CandidateState.RealVersion -replace '\.', '')
+    $ReleaseNotesLinkNode = $Object2.SelectSingleNode("//a[contains(@href, '/emeditor-core/') and contains(normalize-space(.), '$MinorVersion')]")
     if ($ReleaseNotesLinkNode) {
       $ReleaseNotesPostUrl = Join-Uri $ReleaseNotesUrl $ReleaseNotesLinkNode.Attributes['href'].Value
       $Object3 = Invoke-WebRequest -Uri $ReleaseNotesPostUrl | ConvertFrom-Html
       $ReleaseNotesNode = $Object3.SelectSingleNode("//div[contains(concat(' ', normalize-space(@class), ' '), ' page-content ')]")
+      $ReleaseNotesTitleNode = if ($ReleaseNotesNode) { $ReleaseNotesNode.SelectSingleNode("./h2[starts-with(@id, '$VersionAnchor')]") }
     }
-    if ($ReleaseNotesNode) {
+    if ($ReleaseNotesTitleNode) {
       # ReleaseNotes (en-US)
-      $ReleaseNotesNodes = $ReleaseNotesNode.SelectNodes('./*[not(self::h1)]') | Where-Object { -not ($_.Name -eq 'p' -and $_.SelectSingleNode('./time')) }
+      $ReleaseNotesNodes = @($ReleaseNotesTitleNode)
+      for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and $Node.Name -ne 'h2'; $Node = $Node.NextSibling) {
+        $ReleaseNotesNodes += $Node
+      }
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
@@ -70,15 +77,19 @@ if ($TaskUpdate.NeedsMetadata) {
 
     $Object3 = Invoke-WebRequest -Uri $ReleaseNotesUrlCN | ConvertFrom-Html
 
-    $ReleaseNotesLinkNode = $Object3.SelectSingleNode("//a[contains(@href, '/emeditor-core/') and contains(normalize-space(.), '$($TaskUpdate.CandidateState.RealVersion -replace '(\.0+)+$')')]")
+    $ReleaseNotesLinkNode = $Object3.SelectSingleNode("//a[contains(@href, '/emeditor-core/') and contains(normalize-space(.), '$MinorVersion')]")
     if ($ReleaseNotesLinkNode) {
       $ReleaseNotesPostUrl = Join-Uri $ReleaseNotesUrlCN $ReleaseNotesLinkNode.Attributes['href'].Value
       $Object4 = Invoke-WebRequest -Uri $ReleaseNotesPostUrl | ConvertFrom-Html
       $ReleaseNotesCNNode = $Object4.SelectSingleNode("//div[contains(concat(' ', normalize-space(@class), ' '), ' page-content ')]")
+      $ReleaseNotesCNTitleNode = if ($ReleaseNotesCNNode) { $ReleaseNotesCNNode.SelectSingleNode("./h2[starts-with(@id, '$VersionAnchor')]") }
     }
-    if ($ReleaseNotesCNNode) {
+    if ($ReleaseNotesCNTitleNode) {
       # ReleaseNotes (zh-CN)
-      $ReleaseNotesCNNodes = $ReleaseNotesCNNode.SelectNodes('./*[not(self::h1)]') | Where-Object { -not ($_.Name -eq 'p' -and $_.SelectSingleNode('./time')) }
+      $ReleaseNotesCNNodes = @($ReleaseNotesCNTitleNode)
+      for ($Node = $ReleaseNotesCNTitleNode.NextSibling; $Node -and $Node.Name -ne 'h2'; $Node = $Node.NextSibling) {
+        $ReleaseNotesCNNodes += $Node
+      }
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
