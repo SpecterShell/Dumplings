@@ -30,7 +30,7 @@ if ($Update.NeedsMetadata) {
           if ($Skip -and $HeadingLevel -le $SkippedHeadingLevel) { $Skip = $false }
           if (-not $Skip) {
             if ($Node.Name -eq 'h1' -and $Node.InnerText.Trim() -eq $Release.tag_name) { continue }
-            if ($Node.InnerText.Trim() -eq 'SHA-256 Checksums') {
+            if ($Node.InnerText.Trim() -in 'SHA-256 Checksums', "What's Changed", 'New Contributors') {
               $Skip = $true
               $SkippedHeadingLevel = $HeadingLevel
               continue
