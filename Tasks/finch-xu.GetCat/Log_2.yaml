@@ -1,0 +1,84 @@
+StateFormat: 2
+State:
+  Version: 1.6.0
+  Installer:
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/finch-xu/GetCat/releases/download/v1.6.0/GetCat-windows-x64.msi
+  - Architecture: arm64
+    InstallerType: wix
+    InstallerUrl: https://github.com/finch-xu/GetCat/releases/download/v1.6.0/GetCat-windows-arm64.msi
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      GetCat 1.6.0
+      ✨ Highlights
+      - Expanded native multi-protocol debugging (gRPC, GraphQL Subscriptions, Socket.IO, MQTT):
+        - gRPC: Pure-Rust client powered by protox, prost-reflect, h2, and tokio-rustls (aws-lc-rs), supporting local .proto files as well as v1 / v1alpha Server Reflection, Unary and Server / Client / Bidirectional Streaming calls, metadata headers, TLS, gzip compression, and grpcurl code generation.
+        - GraphQL enhancements: Dedicated GraphQL preset in the request kind menu, operationName extraction and serialization, and live WebSocket Subscriptions (graphql-transport-ws and graphql-ws).
+        - Socket.IO: Built-in Engine.IO v3 / v4 and Socket.IO client supporting Polling then Upgrade and WebSocket only transports, custom paths, namespaces, auth JSON, event listeners, ack-enabled emits, and reusable message templates.
+        - MQTT: Native MQTT 3.1.1 and 5.0 client (rumqttc sharing rustls / aws-lc-rs) with multi-topic subscriptions (QoS 0 / 1 / 2), publish (including Retain), message templates, and TLS.
+      - STUN / TURN diagnostics & headless WebRTC session testing (with CLI subcommands):
+        - STUN / TURN: Pure-Rust STUN / TURN and ICE diagnostic engine supporting UDP / TCP / TLS, static and REST HMAC-SHA1 credentials, RFC 5780 NAT mapping detection, Allocate / CreatePermission / ChannelBind / Relay Loopback / Refresh verification, TLS leaf certificate inspection, ICE candidate gathering, and Markdown / CLI report export.
+        - WebRTC: Headless Sans-IO WebRTC engine (str0m + aws-lc-rs) supporting WHIP / WHEP HTTP SDP signaling, Manual SDP Offerer / Answerer exchange, Trickle ICE, SCTP DataChannel messaging, optional synthetic Opus / VP8 RTP streams, and live RTP / RTCP statistics.
+        - getcat-cli adds stun and webrtc subcommands for automated STUN / TURN probing and WebRTC connectivity checks in CI and scripts.
+      - Complete MCP transport support & config import / export:
+        - Decoupled MCP transports from protocol versions with full support for Streamable HTTP (default Auto negotiation: tries 2025-06-18 session handshake and falls back to 2026-07-28 stateless mode on protocol or method rejection, with incremental SSE parsing and DELETE session cleanup), SSE (Legacy) (2024-11-05 dual-channel GET stream + endpoint discovery), and local Stdio subprocess transport ({{variable}} interpolation, custom working directory & environment variables, dedicated Stderr tab, and graceful shutdown).
+        - Code Generation now exports MCP JSON (mcpServers format for Claude Desktop / Cursor / VS Code), Claude Code CLI (claude mcp add), and transport-specific cURL commands; MCP Settings supports pasting and importing mcp.json snippets directly.
+      - Workspace Global Headers (#16):
+        - Configure workspace-scoped custom headers persisted in workspace.meta.json, composed automatically in precedence order (globals < folder < effective auth < request own headers) with {{variable}} interpolation and Leak Guard scanning across HTTP, GraphQL introspection, WebSocket, MCP, Code Generation, Model Compare, Collection Runner, and getcat-cli.
+        - Manage custom headers alongside system default headers in the new Workspace Global Headers drawer (accessible from Request Headers, Workspace Overview, and the Command Palette), with per-request enable/disable checkboxes and override indicators.
+      - Customizable keyboard shortcuts, selectable color schemes & bundled cross-platform fonts:
+        - Shortcuts settings page: View and customize bindings under Settings → Shortcuts with live keystroke capture, modifier and reserved-key validation, conflict detection with one-click replacement, per-action / global resets, and explicit unbinding—rebuilding the live keymap and updating tooltips and native macOS menus immediately.
+        - Traditional Chinese color schemes & High Contrast mode: Songyan Ink is now the default monochrome theme, alongside 8 additional coordinated palettes (Lake Blue, Deep Lake Teal, Mountain Slate, Classic Indigo, Roasted Tea, Terracotta Clay, Smoky Plum, Antique Amber) and a dedicated WCAG AAA High Contrast accessibility theme (with high-contrast HTTP method, protocol badge, and status palettes). Response timeline phase bars now adapt to the active color scheme.
+        - Bundled fonts & UI font settings: Embeds SIL OFL-1.1 static weights of Inter v4.1 (default interface font) and JetBrains Mono NL v2.304 (default monospace editor font) for consistent typography across macOS, Linux, and Windows. Settings → General adds searchable Interface font selection (bundled default, system default, or installed fonts) and Interface font size (13–20 px, default 16 px) with proportional scaling across text, virtual lists, and tab rows.
+      - Localized native macOS menu bar: Added native macOS menus (GetCat, File, Edit, View, Window, Help) localized across all 7 languages with live rebuilds on language switch. ⌘W continues closing the active request tab, ⌘⇧W closes the window, and ⌘Q quits cleanly even after closing the last window (thanks to PR #17).
+      🔄 Changes
+      - Horizontal Bento grid request kind menu: Redesigned the tall two-column request kind popover into a responsive 5-row horizontal Bento grid (1×7 HTTP strip plus grouped API / RPC & AI, Realtime, and Network / Get a Cat tiles) with unified card styling and 2D spatial keyboard navigation.
+      - Upgraded to gpui-kit 1.0.0 & security dependency updates: Upgraded gpui-kit to 1.0.0 (official gpui 0.3.0 backend), replaced unmaintained chrono (RUSTSEC-2026-0543) with jiff, updated serde_json (RUSTSEC-2026-0649/0650/0659), h3 / h3-quinn, rustls, and aws-lc-rs, and removed a redundant danger_accept_invalid_certs call in the Socket.IO polling client.
+      🔧 Fixes
+      - Fixed a re-entrant window update error when dispatching macOS menu bar actions (such as About or Check for Updates) while the main window is active, and allowed switching pages directly when Settings is already open.
+      - Hardened cross-platform protocol edge cases: fixed MCP Auto mode not falling back to stateless mode when a server replies to initialize with an HTTP 200 JSON-RPC error (e.g. -32601); preserved Windows / UNC backslashes in MCP Stdio command parsing; ignored transient WSAECONNRESET (os error 10054) errors on WebRTC's shared unconnected UDP socket on Windows; and constrained non-empty WebRTC local SDP output to a scrollable box so the remote SDP editor remains visible.
+      ⚠️ Downgrade Notes
+      Older 1.5.x versions can still read ordinary HTTP / WebSocket / Network Diagnostics requests and settings.json written by 1.6.0 (new fields such as workspace global headers, disabled_global_headers, GraphQL operation_name, color scheme, interface font/size, and custom shortcuts are ignored on read, though editing and re-saving in 1.5.x will drop them). However, requests saved with new 1.6.0 kinds (gRPC, Socket.IO, MQTT, STUN / TURN, WebRTC)—or non-default MCP requests that explicitly serialize the auto protocol version—cannot be parsed by 1.5.x and may be quarantined or skipped on load; back up your data directory before downgrading.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/finch-xu/GetCat/releases/tag/v1.6.0
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      GetCat 1.6.0
+      ✨ 新增与亮点
+      - 多协议原生调试扩展（gRPC、GraphQL 订阅、Socket.IO、MQTT）：
+        - gRPC：纯 Rust 客户端（基于 protox、prost-reflect、h2 与 tokio-rustls / aws-lc-rs），支持加载本地 .proto 文件或通过 v1 / v1alpha Server Reflection 自动发现服务与方法，覆盖 Unary 与服务端 / 客户端 / 双向流式调用、元数据请求头、TLS、gzip 压缩及 grpcurl 代码生成。
+        - GraphQL 增强：请求类型菜单新增专属 GraphQL 预设，支持 operationName 提取与序列化，以及基于 graphql-transport-ws / graphql-ws 的 WebSocket 实时订阅（Subscriptions）。
+        - Socket.IO：内置 Engine.IO v3 / v4 与 Socket.IO 客户端，支持「轮询升级 WebSocket」与「仅 WebSocket」传输模式、自定义路径 / 命名空间 / 鉴权 JSON、事件监听、带确认回调（Ack）的事件发送以及可复用消息模板。
+        - MQTT：支持 MQTT 3.1.1 与 5.0 协议（基于 rumqttc 复用 rustls / aws-lc-rs），支持多主题订阅（QoS 0 / 1 / 2）、消息发布（含 Retain）、消息模板与 TLS 连接。
+      - STUN / TURN 诊断与无头 WebRTC 会话测试（含 CLI 子命令）：
+        - STUN / TURN：纯 Rust 实现的 STUN / TURN 与 ICE 诊断引擎，支持 UDP / TCP / TLS 传输、静态凭据与 REST HMAC-SHA1 动态凭据、RFC 5780 NAT 映射行为检测、Allocate / CreatePermission / ChannelBind / 中继回环 / Refresh 验证、TLS 叶证书检查、ICE 候选地址收集及 Markdown / CLI 报告导出。
+        - WebRTC：基于 str0m 与 aws-lc-rs 的无头 Sans-IO WebRTC 测试引擎，支持 WHIP / WHEP HTTP SDP 信令、手动 SDP Offerer / Answerer 交换、Trickle ICE、SCTP DataChannel 消息收发、可选合成 Opus / VP8 RTP 媒体流与实时 RTP / RTCP 统计。
+        - 命令行工具 getcat-cli 新增 stun 与 webrtc 子命令，便于在 CI 与脚本中自动化探测 STUN / TURN 与验证 WebRTC 连通性。
+      - MCP 全传输方式支持与配置导入 / 导出：
+        - 将 MCP 传输方式与协议版本解耦，全面支持 Streamable HTTP（默认自动协商：优先 2025-06-18 会话握手，遇协议或方法拒绝时自动回退至 2026-07-28 无状态模式，支持增量 SSE 解析与 DELETE 会话清理）、SSE (旧版)（2024-11-05 双通道 GET 事件流与端点发现）以及本地 Stdio 子进程传输（支持 {{变量}} 展开、自定义工作目录与环境变量、独立 Stderr 日志页签与优雅关闭）。
+        - 代码生成面板支持按 MCP 配置导出 MCP JSON（适配 Claude Desktop / Cursor / VS Code 的 mcpServers 格式）、Claude Code CLI（claude mcp add）及对应传输方式的 cURL 命令；MCP 设置页支持直接粘贴导入 mcp.json 片段。
+      - 工作区全局请求头（#16）：
+        - 支持在工作区层面配置自定义全局请求头（持久化于 workspace.meta.json），按「全局请求头 < 文件夹请求头 < 有效鉴权 < 请求自身请求头」优先级自动合并，完整支持 {{变量}} 展开与 Leak Guard 密钥泄漏扫描，并同步生效于 HTTP、GraphQL 内省、WebSocket、MCP、代码生成、模型对比、集合运行器与 getcat-cli。
+        - 新增「工作区全局请求头」抽屉（联动系统默认请求头开关，可从请求 Headers 页、工作区概览及命令面板打开），单个请求可在 Headers 页按条勾选启用 / 禁用并清晰展示覆盖状态。
+      - 自定义快捷键、多套主题配色与内置跨平台字体：
+        - 快捷键设置页：在「设置 → 快捷键」中支持实时按键录制、修饰键与系统保留键校验、冲突检测与一键替换、单条 / 全部重置及显式解绑；保存后即时重建运行期快捷键映射，并同步刷新按钮提示与 macOS 原生菜单。
+        - 多套传统色主题配色与高对比度模式：默认配色调整为克制素雅的松烟墨韵，在「设置 → 通用 → 外观」新增 9 套中式传统色方案（松烟墨韵、湖水蓝、苍蓝玉青、远山蓝灰、靛青、焙茶檀韵、赭陶砖红、烟红梅韵、秋香古铜）与独立的 WCAG AAA 高对比度无障碍主题（自动切换高对比度 HTTP 方法、协议徽章与状态色）；响应时间轴各阶段配色同步随当前主题配色动态适配。
+        - 内置字体与界面字号设置：内置 SIL OFL-1.1 静态字重字体 Inter v4.1（默认界面字体）与 JetBrains Mono NL v2.304（默认等宽编辑器字体），确保 macOS / Linux / Windows 三端字重与排版一致；「设置 → 通用」新增可搜索的界面字体选择器（支持内置默认 / 系统默认 / 本机字体）与界面字号调节（13–20 px，默认 16 px），文本与虚拟列表 / 标签页行高按比例自适应。
+      - macOS 原生多语种菜单栏：新增适配全部 7 种界面语言的 macOS 原生菜单栏（GetCat、文件、编辑、视图、窗口、帮助），支持语言切换时实时重建；⌘W 保持关闭当前请求标签页，⌘⇧W 关闭窗口，⌘Q 支持在关闭最后一个窗口后正常退出应用（感谢 PR #17）。
+      🔄 变更
+      - 请求类型菜单重构为横向 Bento 网格：将原双栏纵向弹出菜单改版为响应式 5 行横向 Bento 网格（顶部 1×7 HTTP 方法条，下方分组展示 API / RPC 与 AI、实时连接、网络诊断与 Get a Cat），统一卡片式条目与二维方向键导航，在深浅色主题与不同窗口宽度下更紧凑清晰。
+      - 升级至 gpui-kit 1.0.0 与安全依赖更新：升级 gpui-kit 至 1.0.0（切换至官方 gpui 0.3.0 后端），将已停止维护的 chrono（RUSTSEC-2026-0543）替换为 jiff，更新 serde_json（修复 RUSTSEC-2026-0649/0650/0659）、h3 / h3-quinn、rustls、aws-lc-rs 等核心依赖，并移除 Socket.IO 轮询客户端中多余的 danger_accept_invalid_certs 调用。
+      🔧 修复
+      - 修复 macOS 菜单栏项（如「关于」「检查更新」）在主窗口活跃时触发可能引发窗口重入更新错误的问题，并支持设置弹窗已打开时直接切换目标设置页。
+      - 增强跨平台协议边界处理：修复 MCP 自动模式在服务端以 HTTP 200 返回 JSON-RPC 错误（如 -32601）时未回退至无状态模式的问题；修复 Windows / UNC 路径在 MCP Stdio 命令解析中反斜杠被错误转义的问题；修复 Windows 上 WebRTC 共享无连接 UDP 套接字收到 WSAECONNRESET（os error 10054）等瞬态错误导致活跃会话中断的问题，并限制非空本地 SDP 展示区高度以确保远端 SDP 编辑区可见。
+      ⚠️ 降级须知
+      旧版（1.5.x）仍可正常读取 1.6.0 写入的普通 HTTP / WebSocket / 网络诊断请求以及 settings.json（工作区全局请求头、disabled_global_headers、GraphQL operation_name、主题配色、界面字体 / 字号与自定义快捷键等新增字段会被忽略；但降级后若在 1.5.x 中编辑并重新保存，这些字段将被丢弃）。若工作区中保存了 1.6.0 新增的请求类型（gRPC、Socket.IO、MQTT、STUN / TURN、WebRTC）或使用非默认传输（如旧版 SSE / Stdio）且显式序列化了 auto 协议版本的 MCP 请求，旧版（1.5.x）无法识别这些新增枚举值，加载时可能将对应请求、历史或标签页状态隔离跳过；如需降级，请先备份数据目录。
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/finch-xu/GetCat/blob/HEAD/release-notes/1.6.0/zh-CN.md
+  ReleaseTime: 2026-12-19T09:56:23.0000000Z

@@ -1,0 +1,36 @@
+StateFormat: 2
+State:
+  Version: 0.6.19
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/newdee/magpie/releases/download/v0.6.19/magpie_0.6.19_x64-setup.exe
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/newdee/magpie/releases/download/v0.6.19/magpie_0.6.19_x64_en-US.msi
+  Locale:
+  - Key: ReleaseNotesUrl
+    Value: 
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      - Folders on a network share are indexed (#29). On Windows, a folder on a mapped network drive (such as Z:\) or a UNC path (\\server\share) indexed 0 files. It is now indexed like a local folder. Folders that were added before this fix are repaired at the next launch and indexed by the next scan.
+      - A folder that cannot be opened keeps its files. Before, when a scan could not open a folder (a share offline, a drive not connected), magpie took it as empty and removed its files from the index. Now its files stay searchable, and Settings marks the folder Unreachable. The next scan after the folder is back updates it. A subfolder or file that cannot be read also keeps its entries. Only a file that is really gone from a folder that opens is removed.
+      - Rebuild does not empty an unreachable folder. Rebuilding a folder that cannot be opened now stops with a message. Rebuild it again when it is back.
+      - Changing the file size limit keeps the index. Before, a new limit deleted every indexed file and indexed everything again, so search was empty until that finished. Now files are re-read in place.
+      - An offline share does not hold up startup. Opening a share that does not answer blocks for about 21 seconds. The file watcher now starts in the background, so local files are indexed at once. Adding or rebuilding a folder no longer blocks other work while the disk is slow.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      - 网络共享上的文件夹可以索引了（#29）。 在 Windows 上，映射的网络驱动器（如 Z:\）或 UNC 路径（\\server\share）里的文件夹，以前索引到 0 个文件。现在和本地文件夹一样索引。修复之前添加的这类文件夹，下次启动时自动修正，下一次扫描时完成索引。
+      - 打不开的文件夹保留它的文件。 以前扫描时打不开文件夹（网络共享离线、硬盘没接上），magpie 会当它是空的，把它的文件从索引里删掉。现在这些文件仍然可以搜索，设置页把这个文件夹标为「无法访问」。恢复连接后，下一次扫描会更新它。读不了的子文件夹或文件也保留原来的记录。只有在能打开的文件夹里确实不存在的文件才会被移除。
+      - 重建不会清空无法访问的文件夹。 对打不开的文件夹点重建，现在会停下并提示。恢复连接后再重建。
+      - 修改文件大小上限不再清空索引。 以前改上限会删除全部已索引文件再重新索引，完成之前搜不到东西。现在原地重读文件。
+      - 离线的网络共享不再拖慢启动。 访问一个没有响应的共享会卡住约 21 秒。文件监听现在在后台启动，本地文件立即开始索引。添加或重建文件夹时，磁盘慢也不再卡住其他操作。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/newdee/magpie/releases/tag/v0.6.19
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/newdee/magpie/releases/tag/v0.6.19
+  ReleaseTime: 2026-12-19T09:24:53.0000000Z

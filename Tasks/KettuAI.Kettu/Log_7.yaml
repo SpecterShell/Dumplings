@@ -1,0 +1,79 @@
+StateFormat: 2
+State:
+  Version: 0.1.85
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.1.85/Kettu-0.1.85-x64-setup.exe
+  - Architecture: arm64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.1.85/Kettu-0.1.85-arm64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Desktop, Web, and Daemon v0.1.85 Beta release: brings Model API support to 22 more harnesses with isolated per-session configuration, redesigns Marketplace discovery, item pages and Installed, adds one-click session archiving, Bot work grouping, sub-agent model names and finished-child folding, draft and activity cues, sticky project headers, plus fixes across sync, artifacts, agents, Bots, files, terminal, MCP, remote access and updates.
+      What changed
+      New
+      - Model API ACP harness support: Run Model APIs on goose, fast-agent, CodeWhale, DeepAgents, Poolside, Dirac, Sigit and GLM Agent, with each provider session in its own process (#7409).
+      - Model API Private configs for 14 more harnesses: Kilo, OMP, Junie, Mistral Vibe, CodeBuddy, Minion Code, VT Code, Qoder, Qoder CN, crow-cli, DimCode, Kimchi, Muse Code and TRAE CLI can use Model APIs through isolated per-session configuration without touching your own config, sign-in or history files (#7458).
+      - Marketplace Redesigned discovery and search: The Marketplace has a centered layout, top-right Add and Account menus, a sticky toolbar, a Discover home, Skills scenarios and updated search and one-click install feedback (#7396).
+      - Marketplace Redesigned item pages and install sheets: Item detail pages and centered install sheets share a unified layout with kind-aware breadcrumbs, a facts strip and per-kind previews (#7408).
+      - Marketplace Installed as cards: Installed is now a two-column card grid with a Needs you section, per-item update pills and Update all (#7410).
+      - Sidebar Archive from a session row: Hovering a session row shows Archive, which archives with sub-sessions, asks before stopping running work, merges Undo actions into one toast and falls back to More on touch and narrow windows (#7452).
+      - Sidebar Group Bot work by Bot: Two or more sessions a Bot opens in a project fold into one row per Bot, and Bot chats hang from a tree line with the main chat first (#7397).
+      - Sessions Sub-agent models and finished children: Sub-agent cards, header tooltips and sidebar badges show the model, and finished family members fold into a Finished section with Archive all (#7393).
+      - Sidebar Drafts, activity time and sticky headers: New-session drafts show a Draft pill on project, No project and parent session rows; idle rows show compact last-activity times with an Appearance switch; expanded projects get a sticky header with Show less and a collapse or expand all toggle (#7355, #7311, #7321).
+      - Sidebar Drag feedback: Session and task drag reordering now uses a lifted row, sibling shifts and a settled drop animation matching the Bots list (#7400).
+      Improved
+      - Updates Release notes in the restart dialog: The restart dialog renders release notes with the same highlight card, sections and area labels as the release notes dialog, with version tabs and the GitHub link (#7372).
+      - Markdown Table layout: Balanced table fitting keeps wide 4+ column tables flat on wide layouts and compact at default column width, with accessible header associations for demoted sub-rows (#7335).
+      Fixed
+      - Agents: Claude Code handles upstream session title changes and skips title generation on custom gateways; Pi restores legacy sub-session permissions on reload; Factory Droid AskUser forms render as question cards; removing a custom agent trashes its folder first; Antigravity logout surfaces cleanup errors; OpenCode initialization settles on exit or abort; kilo spawn errors and large YAML auto-compact integers are handled safely (#7389, #7388, #7347, #7344, #7342, #7421, #7490, #7507).
+      - Model API: Image, video, audio and realtime models are skipped during protocol probing so Codex is not silently downgraded (#7394).
+      - Sessions & Sidebar: Decision waiters are keyed by session and entry; sidebar checks fail closed on runningWork errors; ultra-wide sent images align right; Bot chat times and headers, tail Show less, hover cards, More models flyout, popup transitions and drag lift stay stable; IME Enter is guarded in Swarm and feedback (#7506, #7482, #7425, #7446, #7368, #7387, #7305, #7303, #7302, #7297, #7334).
+      - Bots & Routines: Explicit narrower modes narrow Bot work levels; Bot desktop window tracking stays in sync; concurrent work permissions are deduplicated; Routine lifecycle and load races are guarded (#7477, #7423, #7422, #7398).
+      - Artifacts, Sync & Island: Serialized canvas size limits are enforced; dirty canvases flush on account change; 412 retries preserve the applied baseline; paused sync keeps its management view; removed plugin sync backends are reconciled; Island live events replay after load (#7499, #7491, #7493, #7483, #7403, #7498).
+      - Files, Terminal & Worktrees: Short writes loop to avoid truncation; preview downloads use the file root; Ctrl+R reaches terminals in packaged builds; Git probe failures fail closed (#7488, #7352, #7406, #7405).
+      - Remote, SSH & Daemon: SSH credential IDs are reused on bind retry; self-hosted relay keys purge before removal; remote port tunnels survive refresh failures; failed macOS LaunchAgent installs roll back (#7404, #7340, #7399, #7343).
+      - Sharing, Browser, Media & Themes: Per-artifact publishing is serialized and Cloudflare rollbacks are tracked and retried; browser tab liveness is verified after async waits; media focus bursts are throttled; theme scans allocate exact buffers (#7402, #7348, #7426, #7427, #7407).
+      - MCP & Memory: MCP calls and logs survive poll failures; Memory guards delete, undo and lock routing (#7333, #7374).
+      - Overview & Usage: Overview batch undo reports partial failures and refresh reports host failures; Antigravity plan cards are deduplicated (#7401, #7338, #7360).
+      - Interface: The rail hides the sidebar update card; elevated cards dock under covers; composer menus drop needless scrollbars; the board Git card is tidied (#7445, #7373, #7392, #7350).
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      桌面端、网页端与 Daemon 的 v0.1.85 Beta 版本：为 22 个 Harness 增加隔离的模型 API（Model API）支持，重新设计 Marketplace 的发现、条目页与已安装视图，新增会话行一键归档、侧边栏 Bot 工作分组、子智能体模型显示与已结束成员折叠、草稿与活动时间提示、吸顶项目标题，并修复同步、产物、智能体、Bot、文件、终端、MCP、远程与更新相关的问题。
+      新功能
+      - 模型 API ACP Harness 支持：goose、fast-agent、CodeWhale、DeepAgents、Poolside、Dirac、Sigit 与 GLM Agent 可运行模型 API，服务商会话各自使用独立进程（#7409）。
+      - 模型 API 14 个 Harness 私有配置支持：Kilo、OMP、Junie、Mistral Vibe、CodeBuddy、Minion Code、VT Code、Qoder、Qoder CN、crow-cli、DimCode、Kimchi、Muse Code 与 TRAE CLI 可通过隔离的会话配置使用模型 API，不修改用户自己的配置、登录态与历史文件（#7458）。
+      - Marketplace 浏览与搜索改版：Marketplace 采用居中布局、右上角添加与账号菜单、吸顶工具栏、Discover 首页与 Skills 场景视图，并更新搜索框与一键安装反馈（#7396）。
+      - Marketplace 条目页与安装面板改版：条目详情页与居中安装面板采用统一布局，提供按类型的面包屑、信息条与预览（#7408）。
+      - Marketplace 已安装卡片视图：已安装页改为双列卡片网格，包含需要处理的区域、每条目的更新按钮与全部更新（#7410）。
+      - 侧边栏 会话行一键归档：悬停会话行显示 Archive，支持带子会话归档、运行中确认、合并撤销提示，并在触屏与窄窗口回退到更多菜单（#7452）。
+      - 侧边栏 Bot 工作按 Bot 分组：Bot 在项目中打开两个及以上会话时折叠为一行，Bot 列表中的会话从头像挂出树形线且主会话排在首位（#7397）。
+      - 会话 子智能体模型与已结束成员折叠：子智能体卡片、标题提示与侧边栏徽章显示模型，已结束的家族成员折叠到已结束区域并提供全部归档（#7393）。
+      - 侧边栏 草稿、活动时间与吸顶标题：新会话草稿在项目、无项目与父会话行显示草稿标记；空闲行显示紧凑最近活动时间（外观设置可关闭）；展开项目支持吸顶标题、收起与一键折叠或展开全部分组（#7355、#7311、#7321）。
+      - 侧边栏 拖拽反馈：会话与任务拖拽排序采用抬起的行、同级位移与落位动画，与 Bot 列表一致（#7400）。
+      改进
+      - 更新 重启对话框发行说明：重启对话框的发行说明改用与发行说明对话框相同的重点卡片、分区与领域标签，支持版本页签与 GitHub 链接（#7372）。
+      - Markdown 表格排版：宽屏下 4 列以上表格保持平铺，默认列宽下保持紧凑，并为降级子行补充表头关联（#7335）。
+      修复
+      - 智能体：Claude Code 处理上游会话标题变更并在自定义网关下跳过标题生成；Pi 在重载时恢复旧版子会话权限；Factory Droid AskUser 表单改为问题卡片；移除自定义智能体前先将其目录移入回收站；Antigravity 登出时暴露清理错误；OpenCode 在退出或中止时结束初始化；kilo 启动错误与超大 YAML 自动压缩整数得到安全处理（#7389、#7388、#7347、#7344、#7342、#7421、#7490、#7507）。
+      - 模型 API：协议探测时跳过图像、视频、音频与实时模型，避免 Codex 被静默降级（#7394）。
+      - 会话与侧边栏：决策等待器按会话与条目区分；侧边栏在 runningWork 出错时失败关闭；超宽发送图片右对齐；Bot 聊天时间与标题、尾部收起、悬停卡片、更多模型浮层、弹窗过渡与拖拽抬起保持稳定；Swarm 与反馈表单忽略输入法 Enter（#7506、#7482、#7425、#7446、#7368、#7387、#7305、#7303、#7302、#7297、#7334）。
+      - Bot 与定时任务：显式更窄模式会收窄 Bot 工作级别；Bot 桌面窗口跟踪保持同步；并发工作权限去重；保护 Routine 生命周期与加载竞态（#7477、#7423、#7422、#7398）。
+      - 产物、同步与灵动岛：强制序列化画布体积上限；切换账号时刷新脏画布；412 重试保留已应用基线；暂停同步时保留管理视图；回收已移除的插件同步后端；灵动岛实时事件在加载后重放（#7499、#7491、#7493、#7483、#7403、#7498）。
+      - 文件、终端与 Worktree：短写循环避免截断；预览下载使用文件根目录；打包版终端可收到 Ctrl+R；Git 探测失败时失败关闭（#7488、#7352、#7406、#7405）。
+      - 远程、SSH 与守护进程：SSH 绑定重试复用凭据 ID；自建中继密钥在移除前先清理；远程端口隧道在刷新失败后保留；macOS LaunchAgent 安装失败时回滚（#7404、#7340、#7399、#7343）。
+      - 分享、浏览器、媒体与主题：逐产物发布串行化并跟踪重试 Cloudflare 回滚；浏览器异步等待后重新校验标签页存活；媒体聚焦爆发被节流；主题扫描按精确大小分配缓冲区（#7402、#7348、#7426、#7427、#7407）。
+      - MCP 与记忆：MCP 轮询失败时保留调用与日志；记忆加删除、撤销与锁路由保护（#7333、#7374）。
+      - 概览与用量：概览批量撤销如实报告部分失败，刷新如实报告主机失败；Antigravity 套餐卡片去重（#7401、#7338、#7360）。
+      - 界面：侧边栏收起时隐藏更新卡片；抬升卡片在遮罩下停靠；输入栏菜单去掉多余滚动条；看板 Git 卡片整理（#7445、#7373、#7392、#7350）。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/KettuAI/Kettu/releases/tag/v0.1.85
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/KettuAI/Kettu/releases/tag/v0.1.85
+  ReleaseTime: 2026-12-19T09:29:36.0000000Z
