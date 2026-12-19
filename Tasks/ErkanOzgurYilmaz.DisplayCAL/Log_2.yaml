@@ -1,0 +1,133 @@
+StateFormat: 2
+State:
+  Version: 3.10.0
+  Installer:
+  - Architecture: x64
+    InstallerUrl: https://github.com/eoyilmaz/displaycal-py3/releases/download/3.10.0/DisplayCAL-3.10.0-Windows-x64.exe
+  - Architecture: arm64
+    InstallerUrl: https://github.com/eoyilmaz/displaycal-py3/releases/download/3.10.0/DisplayCAL-3.10.0-Windows-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/eoyilmaz/displaycal-py3/releases/tag/3.10.0
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      DisplayCAL 3.10.0 is the first release that ships a second user interface built on Qt (PySide6), next to the existing wxPython one. Almost every window has been ported, and we'd like you to start using it. This release also drops Python 3.9 and 3.10, and fixes a long list of crashes and accuracy issues reported since 3.9.19.
+      Warning
+      In MacOS, after installing DisplayCAL you need to run the following in Terminal:
+      xattr -dr com.apple.quarantine /Applications/DisplayCAL
+      ✨ Highlights
+      - New Qt user interface (opt-in). Every main window, tool and dialog has a Qt (PySide6) counterpart: the main window, measurement and adjustment windows, profile info viewer, curve viewer, 3D LUT maker, testchart editor, synthetic ICC creator, visual whitepoint editor, measurement reports, untethered measurement, display uniformity, the scripting client and the profile loader tray icon. (#836 and follow-ups by @eoyilmaz)
+        - To try it, accept the offer DisplayCAL shows on startup, or enable Options > Advanced > Use Qt user interface (experimental) and restart DisplayCAL. You can switch back the same way from the Qt UI. The --qt / --wx command line flags and the DISPLAYCAL_UI=qt / DISPLAYCAL_UI=wx environment variable override the setting for a single launch.
+        - Roadmap: in 3.10.x wx stays the default and Qt is opt-in. In 3.11.x Qt becomes the default and wx is still available. DisplayCAL 4.0 will be Qt only.
+        - Please report anything that looks or behaves differently from the wx UI, and choose "Qt" as the user interface in the bug report.
+        - Thanks to everyone who tried the nightly builds, the issues found there are fixed: file paths on Windows (#1029), the install profile window staying open (#1033), a new run overwriting the previous run's profile (#1034), the log window font (#1048), crashes caused by background threads (#1063, #1142), wx dialogs appearing inside the Qt UI (#1067, #1143, #1145), the measurement window opening on the wrong display (#1073), quitting from the Dock on macOS, during the splash screen, or without running the exit handler (#1091, #1092, #1093), unreadable message boxes over the dark progress dialog (#1164), and the profile loader tray icon on Windows (#1120, #1165). (by @eoyilmaz, @labby245 and @ferazambuja)
+      - Python 3.11 is now the minimum. Python 3.9 and 3.10 are no longer supported. (#1001 by @eoyilmaz)
+      - The DEB and RPM packages install offline. All Python dependencies are bundled as wheels, so installing no longer downloads or compiles anything. (#1012 by @eoyilmaz)
+      - The RPM package installs on openSUSE Tumbleweed and Leap 16. It depends on library sonames instead of Fedora's package names, so the same RPM works on Fedora and openSUSE. (#1022 by @eoyilmaz)
+      🚀 Improvements
+      - Verification reports now show whether the calibration was applied during the measurement, and warn when a device link profile is verified without a 3D LUT. (#1004 by @eoyilmaz)
+      - Profile creation fails with a clear error instead of hanging forever when one of the worker processes dies. (#1013 by @eoyilmaz)
+      - Creating a profile from a session whose .cal file has no calibration settings now offers to load the settings from the session's profile instead. (#1015 by @eoyilmaz)
+      - The colorimeter correction web-check dialog columns can be sorted. (#959 by @eoyilmaz)
+      - Hardened the import of iColorDisplay DeviceCorrections.txt files. (#1002 by @eoyilmaz)
+      - The Spyder 2024 OLED and Mini-LED measurement modes are refused with an explanation on ArgyllCMS 3.5.0 and older, which can't handle them. (#1008 by @eoyilmaz)
+      - The Windows Profile Loader logs the Advanced Color (HDR) state of each display and which profile association it used, which makes HDR/SDR profile problems much easier to diagnose. (#1150 by @eoyilmaz)
+      - The profile information shows the manufacturer signature as text. (#1136 by @eoyilmaz)
+      🐛 Bug Fixes
+      🧩 General
+      - Fixed the shaper curves mapping white to (1, 1, 1) instead of the display's white point, which could tint highlights. (#1010 by @eoyilmaz)
+      - Fixed every measurement failing when frame insertion was enabled. (#1011 by @eoyilmaz)
+      - Fixed "can't concat int to bytes" when creating a profile from an existing profile. (#1015 by @eoyilmaz)
+      - Fixed the ArgyllCMS download prompt not appearing at startup when ArgyllCMS is missing. (#957 by @eoyilmaz)
+      - Fixed the ArgyllCMS update dialog showing an outdated changelog. (#950 by @eoyilmaz)
+      - Fixed ArgyllCMS versions being compared as text instead of numbers in the gamut mapping window. (#876 by @eoyilmaz)
+      - Fixed the Verification tab's testchart edit button opening the wrong chart. (#872 by @eoyilmaz)
+      - Fixed the madVR test pattern generator setup failing, and fragmented network packets from madTPG being parsed incorrectly. (#988 by @voidvideo)
+      - Fixed the scripting host crashing when a client disconnects in the middle of a response. (#982 by @mkiera)
+      - Fixed the settings file path getting mangled on systems whose locale isn't UTF-8. (#832 by @eoyilmaz)
+      - Fixed a series of Python 2 to 3 bytes/str bugs found in a code audit. (#933, #945 by @eoyilmaz)
+      - Fixed reading colorimeter correction (.ccmx) files with a non-default system encoding. (#973 by @ahjulstad)
+      - print() output is written to the log file again in the packaged builds, which makes bug reports much more useful. (#1009 by @eoyilmaz)
+      - Fixed a crash closing the Visual Whitepoint Editor, and an error when floating its control panel. (#905, #907 by @eoyilmaz)
+      - Fixed the display uniformity measurement hanging. (#948 by @eoyilmaz)
+      - Fixed measuring with an .icc or .icm file as the testchart, broken since 3.9.18. (#1154 by @XLR-Security)
+      - Fixed the measurements of a run being deleted when creating the profile failed. (#1055 by @labby245)
+      - Fixed a measurement getting stuck at an ArgyllCMS prompt when a keystroke didn't reach it. Failed keystrokes are now retried. (#1161 by @eoyilmaz)
+      - Fixed print() output going to the wrong log file, or nowhere, once a session or interaction log was opened. (#1057 by @labby245)
+      - Fixed a crash in the colorimeter correction creation window. (#1097 by @cfelicio)
+      - Fixed ArgyllCMS's reference files not being found when the ArgyllCMS tools are symlinks (as with Homebrew) or only found on the PATH. (#1094 by @labby245)
+      - Fixed profile descriptions stored as UTF-16 being shown as garbled text. (#1095 by @labby245)
+      - Fixed reading and writing profiles with a pseq (profile sequence) tag, reading some desc tags, and writing mluc tags with more than one language. (#1132, #1135 by @eoyilmaz, #1126 by @drake127)
+      - Fixed the colour math cache never being used, which also leaked memory with every conversion. (#1146 by @ferazambuja)
+      - Fixed the "ArgyllCMS not found" dialog being wider than the screen. (#1065 by @labby245)
+      🪟 Windows
+      - Fixed HDR detection, and the profile loader now applies the profile that matches the display's current HDR or SDR mode. (#1007 by @eoyilmaz)
+      - Fixed measurements failing with a cryptic CGATS error when ArgyllCMS reports an invalid reading as -nan(ind). (#1014 by @eoyilmaz)
+      - Fixed ArgyllCMS tools failing to start on some Windows 11 systems because attaching the console was aborted instead of retried. (#994 by @antoniohqueiroz)
+      - The profile loader retries reading the ICC profile after a failure instead of giving up. (#977 by @Xare123)
+      - Fixed profile creation failing with "concurrent send_bytes() calls are not supported". (#1044 by @ferazambuja)
+      - Fixed "Set as default" in the profile associations dialog doing nothing on Windows 11 25H2. (#1118 by @eoyilmaz)
+      - Fixed the profile loader showing a display as "Unknown" and dropping its profile after the display was switched off and on. (#1098 by @cfelicio)
+      - Fixed the installer not creating the profile loader's scheduled task and the calibration management steps failing. (#1096 by @cfelicio)
+      - Fixed exporting the profile loader's scheduled task. (#1103 by @lcy639)
+      - Fixed starting the profile loader again sometimes refusing to start after closing the running one. (#1167 by @eoyilmaz)
+      - Fixed DisplayCAL started from the displaycal.exe launcher of a pip or uv install saying that it was already running. (#1071 by @labby245)
+      - Fixed checking a protected folder for write access taking minutes. (#1061 by @labby245)
+      - Fixed long paths given as Path objects, and a crash writing characters the console can't show to the log. (#1059, #1053 by @labby245)
+      🍎 macOS
+      - Fixed displays with the same resolution being mixed up, by identifying them by their CoreGraphics display ID. (#1005 by @eoyilmaz)
+      - Fixed the colorimeter correction web-check finding nothing for Apple built-in displays. (#961 by @eoyilmaz)
+      - Fixed displays turning black or flickering while a profile is installed on multi-display setups. (#1030 by @eoyilmaz)
+      - Fixed reading the current display profile failing with AppleScript error -1728. It is now read through ColorSync. (#1089 by @labby245)
+      - Fixed an iMac's built-in display being named after an external display. (#1159 by @eoyilmaz)
+      - Fixed ArgyllCMS probing the Mac's Bluetooth incoming port when looking for instruments. (#1090 by @labby245)
+      🐧 Linux
+      - Fixed the test patch always being drawn in the centre of the screen at a fixed size on Wayland, wherever the measurement window was placed and however it was zoomed. DisplayCAL now runs under XWayland in a Wayland session, like ArgyllCMS, so both agree on window positions. Set GDK_BACKEND=wayland (wx) or QT_QPA_PLATFORM=wayland (Qt) to keep a native Wayland UI. The patch is then still centred, but at the size you picked. Also fixed the Qt measurement window forgetting where it was moved on Linux, and the test patch coming out bigger or smaller than the measurement window when the X screen's DPI didn't match the monitor's real size (always the case under XWayland, which reports 96 DPI) or with HiDPI / fractional display scaling. (#1020 by @eoyilmaz, #1027 by @ahjulstad)
+      - Fixed DisplayCAL freezing on startup with a flood of "timer can only be started from the main thread" errors on systems with GStreamer's Python bindings installed. pyglet, which plays DisplayCAL's sounds, ran a GLib main loop in a background thread that also handled wx's timers. (#1022 by @eoyilmaz)
+      - Fixed the DEB and RPM packages conflicting with the distro's own ArgyllCMS package over 55-Argyll.rules. They now install their udev rules as 55-DisplayCAL-Argyll.rules and 45-DisplayCAL-Argyll.rules. (#1022 by @eoyilmaz)
+      - Fixed installing profiles through colord on Wayland. (#974 by @ahjulstad)
+      - Fixed the profile creation worker processes aborting on Linux, by starting them with spawn instead of fork. (#1013 by @eoyilmaz)
+      - Fixed the AppImage and Flatpak builds. (#963, #1000 by @eoyilmaz)
+      - Fixed the Debian package shipping a stray debian Python module. (#1003 by @eoyilmaz)
+      - Fixed displays being matched to the wrong EDID on multi-display setups. (#1101 by @drake127)
+      - Fixed the UI freezing when DisplayCAL opens a file or folder with xdg-open. (#1102 by @drake127)
+      - Fixed reading the display profile from the X root window's _ICC_PROFILE atom, and handling colord's "not found" errors. (#1127, #1124 by @drake127)
+      🛠️ Packaging and Development
+      - Modernized the build: setup.py no longer runs packaging logic on every PEP 517 build or rewrites MANIFEST.in, duplicated metadata and dead freeze back ends were removed, and native_build.py was split up. (#919, #920, #921, #922, #923, #926, #929, #931 by @eoyilmaz)
+      - Split icc_profile.py into a package, made CGATS a MutableMapping instead of a dict subclass, and removed leftover Python 2 compatibility code. (#935, #937, #939, #941, #943 by @eoyilmaz)
+      - Fixed the pip console-script entry points pointing at functions that didn't exist. (#833 by @eoyilmaz)
+      - The changelog is now this Markdown file; the pre-3.9 history moved to CHANGELOG-legacy.html. (#1017 by @eoyilmaz)
+      - Release downloads come with a signed build provenance attestation, so you can check that a file was built by the release workflow from the tagged source with gh attestation verify <file> -R eoyilmaz/displaycal-py3. (#1017 by @eoyilmaz)
+      - Wheels no longer install the GUI launchers twice, and declare requests as a dependency. (#1125, #1148 by @drake127)
+      - Fixed the nightly AppImage and Flatpak builds, and the macOS builds no longer install gtk+3 from Homebrew. (#1116, #1163 by @eoyilmaz)
+      - Added a ruff Linting Check workflow, and made the CI and the test suite more reliable. (#1122, #1129, #1025, #1036, #1108, #1110, #1139, #1113, #1138, #1069 by @eoyilmaz, @labby245)
+      🙏 Thanks
+      Thanks to everyone who contributed to this release, including @ahjulstad, @Xare123, @mkiera, @voidvideo, @antoniohqueiroz, @ferazambuja, @labby245, @cfelicio, @drake127, @lcy639 and @XLR-Security for their first contributions.
+  ReleaseTime: 2026-12-19T22:31:10.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: ErkanOzgurYilmaz.DisplayCAL
+    PackageVersion: 3.10.0
+    SourceVersion: 3.10.0
+    PackageLocale: en-US
+    PublicationBindings:
+    - Mode: PullRequest
+      Writer:
+        Kind: GitHub
+        RepositoryId: "395891736"
+        ManifestPath: manifests
+      Destination:
+        Kind: GitHub
+        RepositoryId: "197275551"
+        ManifestPath: manifests
+      BaseRef: master
+  Lookup:
+    Repository: eoyilmaz/displaycal-py3
+    Tag: 3.10.0
+    ReleaseId: "489505916"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []
