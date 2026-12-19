@@ -1,0 +1,609 @@
+StateFormat: 2
+State:
+  Version: 11.3.0
+  Installer:
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/misxzaiz/Polaris/releases/download/v11.3.0/polaris_11.3.0_x64_en-US.msi
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/misxzaiz/Polaris/releases/tag/v11.3.0
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      Polaris 11.3.0 发布说明
+      本次发布包含 Tauri 桌面端 + Web 独立服务双端产物。
+      优化与变更
+      - 3a415fd8 fix(ci): ensure desktop/dist placeholder before clippy and align lite version in readme
+      - ec7b062a fix(ci): resolve desktop clippy, security audit, tauri build, lite tests, and release workflows
+      - 4125ae96 fix(lite): enable deploy-panel endpoints when PLITE_UPDATER=1 in portable mode
+      - bae60299 docs(monorepo): unify root readme for desktop, lite, and phone and add ci/release workflows
+      - a385a6e2 feat(monorepo): import polaris-phone v5.3.0 into phone/ via git subtree
+      - af1e03c9 feat(monorepo): import polaris-lite into lite/ via git subtree
+      - 7375c3b4 refactor(monorepo): move desktop client into desktop/ and update ci and script paths
+      - f2a96ddc chore: reconcile origin/main history onto v11.3.0 baseline
+      - 65504622 feat(desktop): release v11.3.0 performance, config persistence, and api parity fixes
+      - e943b72b fix(media): resolve Excel TransformStream backpressure deadlock & harden tool timeouts (v5.3.0)
+      - 240e1964 feat: initial public release (v5.1.2)
+      - 7b9f95a8 feat(real-engine): 支持 Claude 原生协议(anyrouter 中转)
+      - 6d781a67 feat(chat-lite): 冷启动懒加载——只拉最近 20 条+置顶全文，其余会话索引建桩点开再水合
+      - 2c55a003 feat: 极简提示词模式（barePrompt）——本地小模型接入
+      - 9f1ca481 fix(locate-map): 修复面板地图空白+卫星图 lbl 层+加搜索历史
+      - f318cb6d fix(locate-map): 注册 /api/locate/route 与 /api/locate/weather HTTP 端点
+      - 1633bad3 feat(locate-map): 面板升级为生产级手工工具（六页签）
+      - 19f07d89 fix(chat-lite): 快捷功能菜单并入外部插件面板 + 修复会话菜单按钮深色过白
+      - 8c23b35e fix(locate-map): 修复地图卡拖拽垂直方向与鼠标相反
+      - f1333263 chore(release): 0.4.7 versionCode 23——定位 stale 修复出包
+      - febbe980 fix(android): 定位旧点回放误当新 fix + 回退缓存无 stale 标记
+      - 6d1de9ad fix(locate-map): 补 map-engine.d.mts 声明——route/extraMarkers/parsePolyline（修 deploy typecheck 退出码 2）
+      - 3ca17012 feat(locate-map): v3 按 key 最大能力全面升级——四工具+双坐标体系+路线卡+导航深链
+      - f82f9db3 fix(locate-map): lm-card 补 position:relative 锚定缩放按钮列，修复按钮飘出卡片
+      - c54349ea feat(locate-map): 公共地图引擎抽取与卡片重写
+      - 1af5fe39 fix(locate-map): 地图卡 loading 分支提前 return 导致 wrapRef 永不渲染——挂载即误判「坐标数据异常」；容器改为全模式常驻渲染
+      - 5bbdb2ef fix(locate-map): 地图卡渲染修复——props 形状对齐 ArtifactSlot({data,title}) + loading 死锁解除 + config 探测后强制重绘
+      - 2128074a fix(locate-map): invoke 解构 host 修复 host is not defined
+      - 6ca012ea feat(locate-map): 定位地图插件——AI 说「定位」出交互地图卡
+      - 41208f17 feat(agent-runner): 重复调用护栏时间窗化——默认 5 秒、AI 可配置、可关闭
+      - 73f85cc2 fix(chat-lite): 开场白池变更后空态页即时刷新
+      - e6f92cc2 feat(goal): 目标优化轮——未优化目标(/goal 原话直存 optimized:false)注入优化指令，AI 补验收标准/拆步骤/标默认选择后经 session_goal set 回写 optimized:true，不等用户答复零中断；smoke 实测优化稿质量达标
+      - 599a2c3b fix(goal): 外部裁判正则修复+静默失效留痕——字符类[\s\S*]只匹配单字符致裁判输出永不着；no-model 经 real 引擎兜底解析；skip/no-json 全留痕
+      - 96877a9b feat(goal): 外部验收裁判——AI 收敛后独立 AI 复核目标，未达成自动续跑
+      - 90629389 feat(goal): /goal 目标闭环——注入系统提示词+自动验收续跑
+      - 0ce99708 chore: 忽略 .ego-tasks（ego-browser 任务空间临时产物）
+      - 4a2da614 feat(study-buddy): 课程图片支持 size:thumb 小图模式（96px 方卡并排，不占整行）
+      - c5b75223 feat(study-buddy): 语音连播编排——自动连续朗读/自动下一篇/标点清洗分片/音色与风格配置
+      - 1c1a42c8 feat(study-buddy): 底部上一篇/下一篇跨课程导航 + 按钮可用性修复 + 阅读进度条
+      - c56a0130 fix(chat-lite): 悬浮球对话目录改触底自动翻页
+      - 28052f52 feat(chat-lite): 快捷功能面板 v6——去 emoji 纯文字+右侧字母导航
+      - 7265337c feat(chat-lite): 快捷功能角标——普通模式仅 0 次显示红点，管理模式显示点击数
+      - 8a2b3f40 feat(chat-lite): 快捷功能面板 v5——默认/手动置顶+拼音分区+点击数角标+管理即切模式
+      - e4e03d2e fix(mobile): drawer-open 时 forb-root 不再放开 pointer-events——右侧面板按钮被全屏透明层吞点击的回归
+      - 6b97aeeb chore: 清理误入仓库的临时调试脚本
+      - b5e1f934 feat(chat-lite): 悬浮球功能菜单第二格由「发通知」替换为「关闭面板」
+      - 802182b8 fix(chat-lite): 面板抽屉打开时悬浮球保持完整可见——tuck 半隐藏禁用 + 历史保存位越界钳制
+      - 9c3affa9 chore: 清理误提交的临时验证文件（.ego-tmp 脚本与 *.tmp.json）
+      - abd9ad41 style(mobile): drawer mask fully transparent so background page stays visible
+      - 6c05beef chore: remove stray tmp file from repo
+      - be28a86c feat(agent-runner): provider_config AI tool for model config
+      - 9e06882d feat(agent-runner): 智能起名改为默认关闭+AI 可配置(auto_title_config 工具)
+      - 1f82e280 feat(chat-lite): 悬浮球功能菜单新增「打开面板」入口 + 右侧面板抽屉打开时保持悬浮球可见
+      - 373de20f feat(shell): 抽屉遮罩透明化——暗色遮罩 0.74→0.32、blur 5→2px，手机端侧滑面板背后内容可见
+      - e9c05616 feat(chat-lite): 断网时消息流底部离线提示条——sync offline 连续两轮触发，恢复自动消失，本地编辑保留文案安抚
+      - e4c32d2b feat(app-doctor): 弱网观测——网络变化事件 net.change + 反代日志 kind 白名单 + 面板网络筛选
+      - 581066a2 fix(study-buddy): 吸顶栏根治 14px 缝隙透出——详情页 root padding 归零，间距移入吸顶栏自身（sticky 无法越过包含块 padding 区）
+      - 2123091d fix(study-buddy): 吸顶栏上缘缝隙透出根治（负 margin 抵消顶 padding+楔子填缝）
+      - aa1e009a fix(study-buddy): 吸顶栏拆两行修竖排/截断/按钮语义混乱（截图反馈病灶）
+      - 6ba8d1e5 feat(chat): 首轮 AI 回复结束后智能生成会话标题（服务端异步旁路）
+      - 497c2410 feat(study-buddy): 详情页吸顶工具栏（返回键常驻+段间导航：顺序/随机/下拉选段）
+      - 7e80a214 fix(shell-chrome): tab 条加毛玻璃模糊，根治面板滚动内容透出残影
+      - 2d8f497d chore: 忽略 settle-test 残留目录
+      - 8b2b961e feat(study-buddy): 原型风视觉回归+目录导航+悬浮球避让
+      - 31ad860f feat(study-buddy): 五套主题（奶油书店/樱花/薄荷夜/黑夜/浅色，色球选择器）+ 书页感视觉重构（衬线标题/侧线章节/目录式列表/下划线搜索），emoji 全量替换为 SVG 细线图标
+      - 2f31ae01 fix(study-buddy): 旧结构课程读取懒迁移——V1 {h,b,svg} 段落自动补齐 blocks 并回写，修复面板渲染 undefined.map 崩溃；前端 blocks/quiz/options 兜底；emoji 全量换文本徽标（过架构门禁）
+      - ef217c5e feat(study-buddy): 用户自定义模板（欢迎区/鼓励位，变量渲染，无预设）+ blocks 自由媒体混排（文本/图片/视频/SVG/引用）+ 双主题（黑夜/浅色）；移除内置姐妹形象素材
+      - bcafaca4 feat(chat-lite): 首轮 AI 回复结束后自动命名会话（onSettle 兜底钩子）
+      - 3a19945d feat(study-buddy): 主题系统（奶油书店/樱花/薄荷夜）+ 姐妹欢迎区与详情鼓励位
+      - 47f211ce fix(deploy-panel): pm2 探测改链式回退（本体→clone→PATH）——本体 node_modules 残缺时不再误降级 detached 导致 worker 被 restart 连杀、面板误报「已中断」
+      - b2467c40 fix(deploy-panel): pm2 查找兜底 clone/全局 PATH——本体 .bin 被并发 npm 弄残时不再误降级 detached
+      - 419f3eb0 feat(study-buddy): 陪读知识库插件——图文课程卡+学习记录+语音+AI 工具
+      - c619ece4 feat(chat-store): chat_rename 工具——AI 可修改会话标题
+      - 283bdb82 chore: 复盘清理——移除已终止的 panel-session/session-fab 残留产物，根目录临时文件与散落 APK 归位 versions/，README 环境口径同步（9825 下线/9826 唯一发布）
+      - d93caa87 chore(android): 0.4.6 (versionCode 22)，allowNavigation 放行跨域媒体
+      - c9b2429c feat(agent-runner): 任务执行契约前置——长任务阶段化主动汇报，降低空转 nudge 触发
+      - c340e344 fix(android-shell): allowNavigation 放行跨域媒体播放（视频直链 NotSupportedError）
+      - 5215e410 fix(video-player): native 模式 customType 传空对象，修复 ArtPlayer 类型校验渲染报错
+      - 00bdee3b feat(video-player): 通用视频直链播放插件（mp4/m3u8 直链，ArtPlayer+hls.js）
+      - 049d3e0e remove standalone-mode plugin and offline/direct-config legacy path
+      - be1f9ef7 fix(notification-center): 审批 resolved 后撤掉 appr: 常驻等待 toast——按 callId 精确定位，缺失退化为会话前缀；补源码契约测试
+      - 5f587126 feat(agent-runner): 审批离线可达——发起即落档 + 超时放宽至 10 分钟 + 通知兜底
+      - de10c5af feat(chat-store): 会话同步 pull 增量对账——锚点(消息数+锚点 id+前缀指纹)命中只拉尾部切片，失配保守回退整包
+      - 26592d87 chore(test): agent-runner-snapshot 单测登记进 npm test 全量清单
+      - c024d068 feat(agent-runner): SSE 订阅快照优先——握手先发完整视图快照再补增量，消除弱网重连长重放
+      - 488a2753 refactor(browser): 硬移除内置 browser-lite 插件——AI 网页操作改走 ego-browser
+      - a6c05f33 chore: 清理调试临时文件与误提交的临时目录
+      - ccfd25db feat(app-doctor): 三期反代可观测——上游超时/失败/回退直连留痕 + 成功抽样
+      - fea15cc9 feat(app-doctor): 二期原生层最小集成——控制台错误转发 + log.push 通道
+      - f9ccf1c7 feat(app-doctor): App 端排障插件一期——网页层采集+服务端落盘+面板自检
+      - 65181c0e fix(fab): 面板清单注入改 globalThis 挂载，修复 TS2451 重复声明导致 deploy 退出码 2
+      - 25043c33 feat(fab): 面板 1/4 锚点+目录去提示行+功能清单内置免加载态
+      - 230a89b1 fix(chat-lite): 会话菜单内联渲染修复被目录面板遮挡
+      - 3b256b1b style(chat-lite): 悬浮球面板滚动条细化+功能面板加宽至 240/目录 340，宽度 JS 与 CSS 同源修复面板压球
+      - cee3e8b9 style(chat-lite): hide orb drag-grip when idle/snapped (keep during drag)
+      - 73888746 feat(fab): act panel grid-3 layout + anti-overlap geom for right-edge balls
+      - d5ed7fb6 feat(chat-lite): 悬浮球面板改为锚定球旁展开（球保持原位）
+      - fbd4e3e8 chat-lite: 悬浮球交互修订——会话菜单跟随⋮/长按锚点弹出、面板展开时球贴面板缘外 6px 且垂直居中、面板固定高度不再超高
+      - 449cc927 style(chat-lite): 悬浮球面板缩窄+球让位+选中态对齐侧栏
+      - 3df1ffe0 feat(chat-lite): floating orbs style/layout overhaul + action menu from panels.json
+      - 25a3b142 feat(chat-lite): 侧边悬浮球 PRD v7——双迷你球（对话目录+功能菜单）
+      - 30ce4857 revert: 移除 panel-session / 多窗口 / 对话目录悬浮球三项功能
+      - 90a12ec7 feat(chat-lite): 窄屏多窗口增加同屏堆叠模式——默认同时可见全部打开窗口，可切回横滑
+      - 461d5cf2 fix(chat-lite): 多窗口改 StreamGate/InputGate 槽位门卫——修复多窗口不渲染
+      - fdf0661a feat(session-fab): 对话目录悬浮球（可拖动贴边+点击展开目录卡）
+      - 78f2de52 fix(chat-lite): useSessionSwipe activeId 空值收窄——修复 deploy typecheck 失败(exit 2)
+      - 175e920f fix(chat-lite): 多窗口手机端滑切修复——触摸放行+按 openIds 切换+布局挂载
+      - f8c8e16e fix(panel-session): GET 语义端点改走 query——callEndpoint 只发 POST 导致刚建会话查不到
+      - 0d6c7725 panel-session: 容忍面板 id/kind 作为 sessionId，自动定位最近会话
+      - ea0496c3 fix(panel-session): 补提交漏 add 的前端入口文件
+      - 9a05ede7 chat-lite: 侧栏点击改为 openWindow，真正打开多窗口
+      - 4f60bf02 fix(panel-session): 通用面板渲染兜底，修复记账等面板打开为空壳
+      - 1dedc2b5 chat-lite: 多窗口（openIds）+ 窗口宽度可配置
+      - 96b402a5 fix(panel-session): resolveTarget 缺失 host 参数导致 panel_* 全线报 host is not defined
+      - 654865c7 fix(panel-session): panel_* 工具 sessionId 改为可选，缺省自动定位最近面板会话
+      - 3bbcbd2b feat(panel-session): 通用面板操作层（L2 DOM 桥）——panel_snapshot/panel_act 工具 + PanelOpsBridge
+      - 7b23ceec fix(file-browser): 手机端误显宽屏左右结构——铺满态不再强制显示侧栏/下拉，侧栏显隐回归 768px 断点
+      - f28fa151 refactor(file-browser): 编辑器常态铺满面板槽，移除全屏/普通双模式二分
+      - f9578d15 fix(panel-session): 补交缺失的 vite.config.ts / index.ts（发版阻塞根因）
+      - 80f26c0f fix(file-browser): html 预览空白/全屏按钮/状态持久化三项修复
+      - 63c6a73b chore(panel-session): 登记 plugin-list 修复前端 registry 缺失；file-browser 渲染容器改具名子选择器过门禁
+      - 17e556c9 fix(panel-session): 门禁放行本地回环系统 Bearer（修 AI panel_open 401）
+      - 9188c12a fix(panel-session): 中间件改为 connect 风格自解析路由（修复 5000 实测 404）
+      - edb1d284 feat(file-browser): 多 tab 编辑器 + 分级树 + md/html 沙箱预览 + 手动刷新 + AI 文件卡
+      - e0614ddd feat(panel-session): AI 可实时操作面板的通用状态层 + paint-board 画板试点
+      - cf89e776 fix(media-inbox): 手机端滚动交还页面 + 默认每页 10 条 + 修复搜索竞态
+      - cec1967e fix(download): APK 下载点击无反应——壳端文件名解析修复 + 服务端去掉 filename*
+      - 99fc55a5 fix(media-push): APK/Office 文档不再被误判为 zip，下载保留原文件名
+      - e8de74c0 手机壳 0.4.4：无障碍读屏服务（screen.read 读任意应用元素树）+ 定位缓存 90s 新鲜度修复
+      - 529bb4e2 fix(mobile): 会话菜单点不动 + 通知退场残留挡按钮——承重墙豁免式恢复 + leaving 即禁点 + visibilitychange 兜底
+      - ad2d915e 手机壳 0.4.3：原生定位桥（LocationManager 直读+启动申请权限+WebView 授权转发），插件 location 改原生优先
+      - a305f8ed fix(mobile): 排掉让位规则回归——会话菜单误杀 + nc-region 隐形挡板
+      - e77df96b 移除 phone-track/pet-buddy/moss-live 三插件
+      - 8c0821d4 fix(deploy): npm ci 显式 include=dev 并探测 vite，根治 9826 部署停机
+      - 5d7ee728 phone-track 插件：足迹手账（时间线+Leaflet 地图+AI 工具 cap.tool.track，kv 存储，高德 key 可选切换底图带 GCJ-02 纠偏）
+      - 7f8d6674 phone: 白名单热更机制（allowlist.set/get + 启动推桥）+ 相机/文件选择等 12 个 action 预置 + 拉起类先回传再执行（治 alarm/intent 超时）
+      - b0f26e5f fix(shell): 窄屏抽屉打开时插件浮层让位，修复按钮被遮挡
+      - dee1bf07 fix(phone-agent): intent.send 执行器漏传 action 进转发载荷，补上
+      - 32fc5fb5 tool.mjs 门面透传全部参数键+text JSON 合并（AI 调用路径修复，闹钟/Intent 参数不再被丢）
+      - f91e303f intent.send 修参数键名错配（action_ 与执行器读取对齐）
+      - 62c19a27 phone: text 字段支持 JSON 参数（hour/minute 等结构化参数经 text 透传）
+      - beddcfd3 phone: 门面转发层按 describe 声明全量透传参数（修 alarm.set 等新动作参数被丢）
+      - 205c6206 手机壳 0.4.1：受控通用 Intent 转发器+闹钟/倒计时，Intent 类能力全面热更化
+      - 8286682c fix(phone-agent): via/weak 观测透传 + 面板能力网格支持参数输入与完整结果展示
+      - 82244a25 feat(phone,android): 能力包方案 A——dispatch 统一入口+首批 8 项原生能力+面板能力网格（APK 0.4.0）
+      - f15e6f10 feat: harness 诊断门禁落地 + 0.4.0 原生能力包（dispatch 架构）
+      - 1ed766b7 feat(phone,android): 原生剪贴板写入桥——治 Android 16 无手势 execCommand('copy') 被拒（APK 0.3.5）
+      - 323a208b fix(phone-agent): 能力清单改注册时现算，diagnose 不再被漏报
+      - 7ec97490 chore(android): bump 0.3.4 / versionCode 14（带原生剪贴板读取与定位能力的修复）
+      - 223969f6 fix(deploy-9826): 用 startOrRestart 让 ecosystem 的 env 真正生效——30 天会话 TTL 落地
+      - 183d5ac9 fix(phone,android): 治「在线/离线」乱跳 + SSE 僵尸重连；壳补定位权限与原生剪贴板读取（APK 0.3.3）
+      - a272cdcf fix(phone-agent): 通道启动不再依赖本地镜像——治面板永远「连接通道建立中…」
+      - 1525c9ad fix(phone-agent): 治面板「允许↔已允许」无限抖动——状态机 + 定时器泄漏
+      - 587f78a7 fix(phone-agent): 登录后强制重握手 + 401 可观测性，治「允许」按钮永不出现
+      - 2a9c3046 feat(android): 壳内建 127.0.0.1 反代解锁安全上下文（http 上游剪贴板/定位可用）
+      - fc107495 feat(auth): 会话时长支持 PLITE_SESSION_TTL_MS 环境变量——治手机端点 12h 过期每天重登
+      - 931cbbd8 fix(phone-agent): 轮询永不停+看门狗，治 SSE 被代理反复掐死导致的命令不可达振荡
+      - c2104a02 feat(phone-agent): diagnose 自检——一次调用实测全部手机能力（剪贴板写读闭环校验），面板加手动自检按钮
+      - d8f126b0 feat(polaris-mobile): M0 spike——独立引擎核心 + 总体规划文档
+      - 2ad98300 fix(moss-live): getUserMedia 在非安全上下文 undefined 时抛友好错误而非裸崩
+      - 8d68a6fc fix(moss-live): WebView 无 AudioWorklet 时降级 ScriptProcessor 采集/播放（安卓壳兼容）
+      - 8e1c5b53 feat(moss-live): 人生旁白插件——MOSS-Live 实时语音纯插件实现
+      - 3214cd8a fix(house): 兜底收割去重——前端已 commit 同内容回复则跳过，修回复重复
+      - 0e65eea8 house v5: 通知式触发+系统提示词人设+house_read 工具+用户消息落档+兜底收割+置顶小屋
+      - 67a6537e feat(house): v4 聊天室——成员回复直连正常编排管线
+      - e9f7d2a1 fix(house): UX 走查修复——3 分钟假死/角色会话污染/内置角色移除/添加表单
+      - 01909dd1 fix(house): 聊天室模式实测修复三连（ego 实测 5000 发现）
+      - af2b6ad3 feat(house): 聊天室模式 v3——AI 对话会话级多角色聊天室
+      - fde947ce fix(house): 静音/手动安静只拦自动触发，房东发言与@始终放行
+      - 5fd6f790 feat(house): 小屋 P0——多角色 AI 聊天室插件（公共消息流+角色注册表+user.say 触发编排）
+      - c6260411 phone-agent: SSE 不可靠网络下轮询兜底通道（outbox+poll 端点，前端自动降级）
+      - 87ee470b feat(chat/workspace): 选供应商自动带出模型列表 + 小屏右栏全屏状态记录
+      - 672617f2 phone-agent: 面板加「重新连接/清空连接」手动按钮，连接异常时不再无从下手
+      - 14748338 fix(phone-agent): SSE 探测 fetch 加 8s 超时，网络切换后不再卡死「建立中」
+      - 4687b94b phone-agent: 定位能力 + SSE 可观测性
+      - eb7a175e fix(chat-lite): 输入框滑动切会话手势仅限触摸/笔，鼠标拖拽不再触发（桌面版残留进度线）
+      - 650678ea docs(plite-guide): v0.2.1 补外部插件发布步骤与常见坑
+      - 08bec196 feat(plite-guide): v0.2.0 知识库更新 —— 新增插件开发实战三篇与过时内容修正
+      - 25f02e35 fix(model-admin+notification-center): 消除能力检定 TDZ 报错与 toast 全宽遮挡
+      - 2bab7e6a cap-panel: 移除内容区全屏按钮（2026-12-02 用户要求）
+      - 1b0e6434 feat(chat-lite): 会话设置面板 tab 化 + 插件自定义 tab 注册契约
+      - 345d976a fix(mobile): 触屏 tab 漂移 tap 兜底 + 面板全屏 × 死锁
+      - 98276e88 fix(mobile): 壳内沉浸式全屏让位归零（.plite-shell）
+      - a90e93eb fix(deploy): 同版本重复发布也完整构建重启；npm ci 失败不再强行拉起进程
+      - 2e0673e6 fix(deploy): npm ci 前先停 9826 进程，规避 Windows DLL 文件锁 EPERM
+      - 907c138f feat(chat): add session-level thinking level control
+      - ea755933 fix(updater): 便携包 worker 兼容 Windows + 随包分发
+      - 2302fe5a feat(updater): 便携包版本面板一键自更新（R1/R2/R3/R5/R6）
+      - 25790826 fix(chat-lite): 会话菜单改锚定 popover，桌面行内图标并入 ⋮
+      - 4611b196 feat(codebuddy-engine): 对齐 real-engine 事件与适配器能力
+      - bca5b9c2 fix(updater): 修复 npm ci 失败与构建版本标识静默丢失
+      - 2802f41f fix(android): WebView 下载按钮无反应——注册 DownloadListener 走系统 DownloadManager
+      - 2cd7fc63 feat(android): 壳源码入库 + 沉浸式全屏（四件套+双钩子重申）
+      - 563ecbfd docs(apk): 坑#7 重写沉浸式全屏方案——四件套+双钩子重申（真机验证通过）
+      - 3bcdd3c9 perf: 交互卡顿三处根因修复（occlusion 降频节流缓存 / vv rAF 合帧 / 帧图 512 缩略）
+      - f84d6eb2 fix(pet-buddy): 帧切换去掉 40ms opacity 过渡，根治 12fps 下的重影闪烁
+      - 480cde5b fix(mobile): 键盘让位收起回落兜底——lift>0 后延迟补算
+      - 69d69cb3 fix(mobile): 键盘让位 --plite-kb-lift 非键盘场景误触发修复
+      - 226076f4 pet-buddy: 动画帧率统一最低 12fps 约束（低于抬升，杜绝卡顿感）
+      - 77ed2a7b pet-buddy: views 删除加二次确认
+      - a5e7a4c7 pet-buddy: 形象库支持刷新与 views 单张删除（缓存戳根治旧缓存）
+      - 922390b1 pet-buddy: 形象库支持多视图参考图（views/）
+      - 3737dd54 feat(image-gen+vision): draw 支持图生图 img2img + look 软失败模型冷却
+      - d2b15933 pet-buddy: 形象/人设/默认实例/自动动作全部外置到数据目录 manifest，代码零硬编码
+      - 908090a7 pet-buddy: 形象高清化+小孩版 jianxia-kid+自动随机动作
+      - f73966f6 pet-buddy: 管理面板动画行支持看帧/动图预览
+      - 98fdb7fb fix(panel): 能力面板工具条宽屏显示——基础样式从窄屏 media 拆出全屏通用
+      - 461cc1ac feat(mcp-bridge): 支持 http 传输——transport 字段/url/headers + probe/聚合/调用分流 + 面板下拉
+      - 3641c898 fix(agent-runner): loopback 端口默认值与 prod-server 对齐 (5000→9825)
+      - 10444c98 feat(panel): 右侧面板整栏全屏按钮
+      - 4e7985de fix(chat-lite): 移动端消息流补 scroll-padding-top——「跳到开头」不再钻进顶栏底下
+      - 0bc52b73 refactor(chat-lite): 建议生成模板动态化（kv 热改）+ 上下文加厚提质
+      - 10ebfb3d fix(chat-lite): 建议生成请求改回独立 fup- 会话，通知中心按前缀静默跳过
+      - f79afd8c fix(chat-lite): 建议生成请求带真实会话 id，避免通知中心误弹「回复完成」
+      - dd5a14b1 feat(chat-lite): 回复后继续对话建议（follow-up suggestions）
+      - 903f19c2 fix(notification-center): toast 点击跳转会话后顺手撤掉自身
+      - dde4388b fix(notification-center): 完成/询问通知显示会话名而非 id 截断
+      - 06b4a0e8 refactor(arch): 桌宠桥常量下沉 plugins/shared，宿主注释去业务化
+      - 19e8df15 feat(model-admin): 面板 v0.5 推叠导航重构 + 宿主主题化（v8 原型定稿落地）
+      - a5fdee21 feat(model-admin): probeCatalog 富解析 + 识别链新增「上游声明」来源层
+      - ed7b8b96 fix(host): 支持 external plugin automatic JSX（react/jsx-runtime 映射 + esm-shim 补 jsx 导出）
+      - d4be77d4 feat(cap-panel): 右侧能力面板加全屏按钮
+      - 66d6da16 fix(pet-buddy): 移除全部收起后的爪印入口按钮
+      - 7a3dd61f perf(plugins): 并行化插件构建，直调 vite bin 消除 npx 重复冷启动
+      - 11d25761 revert(panel): 回滚全局面板分组（E 块），保留插件 publicDir 修复
+      - 14c5af19 fix(pet-buddy): 形象卡片预览取帧数最多的动画，迁移后 idle 单帧不再静止
+      - d68176e2 refactor(pet-buddy): 形象资产 manifest 重构 + 动画状态机 + 面板三段式 + 全局面板分组
+      - 40dfc784 feat(pet-buddy): 桌宠尺寸滑块上限 800+ 数字框放宽；菜单加减档与双指缩放；窄屏三点默认隐藏
+      - 84c2bd1b feat(pet-buddy): 对话气泡加 × 关闭按钮+层叠顺序调整(对话最下/桌宠中间/菜单最上)
+      - ee28ef60 feat(pet-buddy): 点击本体随机动作+三点菜单点击才浮起
+      - 57bb66b1 fix(pet-buddy): 中间件函数改 async——修复 vite build 加载失败
+      - b59c991e feat(pet-buddy): 对话气泡输入兜底 + 真遮挡文字/组件 + 场景插画 + 尺寸上限 3000
+      - 4e8af731 fix(pet-buddy): typecheck 未使用参数——修复 deploy 失败
+      - 97e69274 feat(pet-buddy): 形象资产库应用数据化 + 管理面板
+      - 5c4d9cff refactor(pet-buddy): 收尾清理（躲猫猫开关去副作用、移除未用 positions 透传）
+      - 4cfea9ae feat(pet-buddy): 多实例同屏 + 世界场景 + 躲猫猫 + 对话工作区
+      - 4d030fc6 feat(media-inbox): 缩略图预取降并发 + 搜索/类型筛选
+      - eeeb2bc1 fix(pet-buddy): 极简就地对话气泡，贴身避让不挡本体
+      - 96fb5dcd feat(media-inbox): 分页增强（页码导航/页容量/排序）+ 批量选择处理
+      - 6a218b1e feat(pet-buddy): 补齐见晚 sprite+对话气泡瘦身，达基础生产级
+      - 8c3f2293 feat(pet-buddy): 桌宠就地对话复用 AI 对话引擎+对话类型+记忆三态
+      - ff70a1b2 feat(pet-buddy): 清死代码+真呼吸+按钮重做，接对话结束 auto 触发+面板开关
+      - 86c9a987 feat(pet-buddy): 管理面板 + 两屏统一去白圈
+      - 494b12c0 fix(real-engine): token 能力参数按会话所选模型取，修复 MaxTokens 超限报错
+      - 381f1e7b fix(pet-buddy): remove white disc, add drag and random roam
+      - 78bcea86 fix(pet-buddy): 注册幂等标记改用对象，修复 9826 启动崩溃
+      - d2dfbd11 feat(pet-buddy): 动作系统——声明式脚本 + AI 注册工具 pet_action
+      - 0de78057 fix(phone-agent): 持久化设备身份与前台即时重连，排除桌面端点，通知改走应用内兜底
+      - 3ac4b517 chore: 移除误入仓库根的 pet 中间产物（素材归档在数据目录 media/pet/）
+      - 080e4577 feat(pet-buddy): 桌宠 MVP——见夏 sprite 全局挂件（overlay-global 容器+拖拽+打招呼+窄屏悬浮球）
+      - 97a69bbd fix(agent-bash): 面板「永远配置加载中」三连修——setPanelApi 注入缺失 + cap 自授权 + 失败可见化
+      - dbc3696e fix(agent-files,mcp-bridge): edit 行尾归一化 + MCP probe 主动握手
+      - 67709d29 feat(shell-chrome,agent-bash): Bash 面板改名「审批」+ 新面板红点（addedAt + cap.kv 跨设备同步）
+      - aefaabd7 chore(release): 9825 正式下线——release 脚本改 9826-only + 防呆，AGENTS/runbook 同步
+      - f573014e feat(chat-commands): 对话输入框命令系统——纯独立插件
+      - f417455c feat(chat-lite,agent-runner): 工具卡运行时执行时间——in-flight 实时计时 + 耗时数据补齐
+      - 06743921 fix(attachments): 兜底落盘端点移出 hardOff 门禁（PLITE_AGENT_RUNNER=0 也保落盘）+ 补 hardOff/超限回归测试
+      - f548994f feat(media-inbox): 服务端缩略图+分页，杜绝列表原图直出
+      - 629a6eb5 fix(theme): tokens 补 16 个幽灵令牌别名 + 清理面板硬编码色 + CSS 主题门禁
+      - 2b17e920 feat(agent-bash): 移除 bash denylist 与命令替换硬拦——所有者决策放行所有规则
+      - f3fe4990 test(scripts): test:fast(39 快文件)/test:int(9 集成)/test:file 定向跑法
+      - cf15b4b2 feat(skill-loader,agent-bash): dev-testing 内建技能 + bash 超时透明化
+      - cd279f16 fix(media-inbox): 补 default 导出修复插件加载失败（loader 只认 mod.default/mod.plugin）
+      - 6aed04a5 feat(media-inbox): 临时文件管理面板——media/inbox 扫描/预览/删除
+      - 86e550f5 fix(ai-console,agent-runner): 中枢面板 React #31——run.model 对象直接当子节点渲染
+      - 5cc039ac feat(chat-lite): 附件回显前端——图片缩略图渲染 + 发送侧 thumb 生成（配套服务端 attMeta）
+      - 5639c1dd fix(long-memory): HTTP /settings 端点补齐新字段（summary 全文/compile history/reflect）；面板符号字符改文字表述
+      - d85042b8 feat(long-memory,ai-console): 记忆面板可见性升级 + AI 中枢统一主控台新插件
+      - 979827c9 feat(long-memory): 记忆可见性补齐——总览全文/手工编辑/分层标注/活动流水/状态暴露
+      - 5776e315 feat(agent-runner): 提示词分层快照 + prompt-preview 端点；随附附件回显元数据（并行工作流）
+      - 70d0e5c4 feat(chat-lite): App 原生相机——@capacitor/camera 按 isNativePlatform 分流（HTTP+IP 照常拍照），浏览器侧维持 getUserMedia+置灰；arch 白名单登记 capacitor 两包
+      - 1ae30dc6 feat(long-memory,agent-runner,chat-lite): 记忆 v2.1——四层注入(置顶/编译总览/保鲜/auto-recall)+save 去重+种子 v2；空回复自愈续答；反思写入；release 断点续跑；发送回显提前
+      - b788148d feat(chat-lite,agent-runner): 0.2.9 设备指纹随 /start 注入 system prompt
+      - 62f92e89 fix(agent-bash): 单飞槽楔死修复——孤儿孙进程握 stdio 管道致 close 永不触发
+      - bd6c6588 feat(chat-lite): AttachMenu v2 - 浏览电脑（/api/fs/tree 漫游逐层浏览，点文件插路径）+ 拍照入口按 isSecureContext 置灰
+      - 7a3f37b6 feat(chat-lite): 附件上拉抽屉——拍照/相册/文件/指定位置四入口（P1 入口改造）
+      - 169e6682 agent-runner,chat-lite,file-browser: 发版快照（4 个文件，2026-11-29）
+      - 52e7b312 fix(chat-lite): AI 消息也加分叉按钮（此前只挂在用户消息上）
+      - 702c402a feat(chat-lite): 会话分叉——任意消息复制历史为新会话
+      - 075fa197 fix(panel): 标题栏配色统一宿主 token、高度压扁 28px；窄屏命中区外扩
+      - 79ff97d9 feat(chat-lite): 内嵌面板三档动作——折叠/转右栏/全屏，420 限宽+移动端适配
+      - eb3b3355 feat(open_panel): 通用面板内嵌——全部右侧面板可进对话流
+      - a85e9c01 feat(app-updater): open_panel 工具——版本面板内嵌 AI 对话
+      - 43fed473 fix(media-push): 音频卡默认不自动播放，卡上可切换；同 callId 防双播
+      - 310d80e9 image-gen,video-gen,vision,…: 发版快照（4 个文件，2026-11-28）
+      - ba06cb10 feat(media-family): 媒体生成插件四件套+磁带台播放器+三技能——vision/voice-tts/image-gen/video-gen 插件（agnes 生图+MiMo TTS+多模型回退识图+cogvideox 异步任务）、AudioDeck 磁带台（自动播放方案 A+波形跳转+倍速）、draw-image/speak-tts/look-image 技能、16 例新测试
+      - fff955f9 feat(media-push): 任意媒体类型推送到对话——8-kind 魔数嗅探/切片直出/push_media 工具/伪全屏交互卡/10 例测试
+      - 1e22479f feat(safety): 信任模式放开——停用仓库写入强制审批钩子+移除 bash 仓库/发布 denylist 闸门（用户决策 2026-11-28）
+      - bfb4370e feat(system-prompt): 多套提示词+版本历史+AI 实时切换工具+模板参数——profiles CRUD(全局激活一套/会话覆盖)、保存快照留 20 版一键回滚、registerTool system_prompt(set/list/restore)下一轮生效、{{date}}/{{timeOfDay}}/{{persona}}等注入时展开、旧 global 自动迁移、面板 UI 重写、9 例新测试
+      - e03ebe0a feat(chat): 渲染保底第 2/4 层——摄入归一 normalize.ts(白名单块整形，毒块丢弃留痕，坏会话隔离空消息，服务端快照+IDB 缓存双入口) + 归组打断谓词 isGroupBreaker 单一口径(根因类消灭，owner 守卫仍兜底)；六层保底 6/6 齐备
+      - 3ce45c5d feat(safety+knowledge+hardening): 三线收尾——① 安全闸门：bash 硬规则永禁 release/push/checkout/reset --hard/pm2（yolo 不豁免）+ runner needsApproval 钩子（机制在宿主）+ 仓库写入（.git 自动识别）一律审批卡；② 知识注入：system-prompt 开发纪律预设 + long-memory 环境纪律种子（惰性幂等）；③ 渲染加固：根级/面板级 ErrorBoundary + 全局错误监听 + 工具卡单卡边界（P0 审计六层保底宿主层落地）
+      - 9787b6fb fix(tools): git/grep 默认根链修复——绑定根为内建 workspace 时跳到第一个非内建登记根（真机 E2E 教训：默认会话 grep 首扫空 workspace 逼模型换根重试）；补 3 例根回退单测
+      - b48197cd feat(tools): AI 工具面补 repo 两件套——git 只读工具（status/diff/file_diff/log/branches）+ grep 根内全文检索；git-core 补 Bearer 门禁（AI loopback 调用通道）
+      - ad1761eb polish(chat-store): sleep 的 abort 监听用完即拆——轮询场景同一 run 连发多次 sleep 不再累积监听器
+      - 44b2768b fix(agent-runner): 重复调用护栏豁免 repeatable 工具——sleep 轮询不再被判收敛提前终止
+      - dbc5d1b1 feat(chat): 会话设置升级——右栏设置面板+浮层高度可拖拽+分区展示可配置
+      - 13f883f0 feat(chat-store): chat_continue 续轮 + sleep 等待原语 + read 执行态；fix(agent-runner) 循环态心跳保活
+      - 11da47a7 fix(cron-agent): 401 根因修复与后台运行重构——owner 直读 auth-owner.json、通知改写通知中心收件箱、调度器自启、run 收尾跟踪
+      - 1e2a24a6 fix(chat-store): chat_start 系统凭证 owner 取真实注册用户——修非 root 账号环境 401；search 全量收集再截断
+      - ca36fe83 feat(agent-runner): 循环护栏配置化——轮数/工具调用次数上限可开关可调
+      - 8c340259 feat(chat-store): chat_start AI 工具——AI 发起独立新会话（防套娃护栏）；侧栏搜索升级双路（本地快筛+服务端全文）
+      - 44c2fe95 feat(chat-store): chat_start AI 工具——AI 在对话内发起全新独立会话
+      - 4821c300 feat(chat-store): chat_history AI 工具——历史会话 list/search/read/set_model
+      - 03acf962 feat(cron-agent): 定时 AI 任务插件——cron 触发完整编排（MCP/Skills/Hooks/全工具），任务级模型三级选择，cron_tasks AI 工具，面板 CRUD+执行历史+推送
+      - 199d65ae feat(chat): 对话布局增长跟滚——ResizeObserver 钉底
+      - 344d6e51 feat(chat): 实时预览生成期贴底跟滚——触摸接管 + 胶囊恢复 + MessageChannel 合帧
+      - 65c6a522 fix(chat): 实时预览三轮打磨——幽灵执行中卡清理 + morph 同值跳过
+      - 3cdad478 fix(chat): 流式预览去 scale 缩略图——高度自适应 + iframe 内部滚动（手机 17% 缩放不可读实测教训），默认 Tab 切实时预览
+      - e86349b1 fix(image-push): 查看器真全屏——覆盖 UA popover 默认 fit-content，根治居中小方块
+      - a5630b3f fix(chat): 流式预览 fit-scale 三处打磨——缩放阻尼防震荡 + 宽高同乘铺满舞台 + iframe 底色跟主题
+      - 49a7bfdf fix(image-push): 捏合后抬起一指直接接续平移——pinch→drag 连贯手势
+      - 7357dc69 fix(chat): 实时预览渲染策略重写——子页累计全文+全文档 morph
+      - ea381155 feat(image-push): AI 推送电脑图片到对话——push_image 工具 + 可缩放图片查看器
+      - cdb5e3c7 fix(agent-runner): 三项编排稳定性修复——慢客户端背压死锁 + 工具参数尺寸闸 + message.done 去重
+      - 282bb1a5 fix(chat): 实时预览空白修复——bootstrap 未执行 + ready 握手投递
+      - d20a3a0c fix(deploy): 发布链路子进程剥离 AI 宿主沙箱 env——修面板部署被 SAFE_DELETE_BULK_CONFIRM_REQUIRED 拦死
+      - 23e9349c fix(chat): 流式预览三项体验修复——空条判空下沉 + 贴底跟滚 + 持久 iframe 增量渲染
+      - c0a5c3fb fix(chat): 生成阶段活动指示 + 流式预览 delta 先到丢卡修复
+      - 8727f47c fix(agent-runner): engineTurn 恢复 model 透传——real 引擎会话首帧即 TypeError
+      - 9c950194 feat(chat): render 工具参数流式预览（源码流 + 实时渲染）
+      - dfe0da7d fix(long-memory): 移动端面板塌陷修复 + 条目展开交互
+      - 46e64391 feat(long-memory): 新增长期记忆插件（注入段 + memory 工具 + 管理面板 + 会话设置开关）
+      - e722ed03 Revert "主题切换为 GitHub Primer（浅/深两套），对齐浏览器 UI 主题色"
+      - ec29c7c9 主题切换为 GitHub Primer（浅/深两套），对齐浏览器 UI 主题色
+      - 1e8000d4 fix(agent-runner): 重复调用护栏——正文已收敛时跳过与已派发调用完全重复的 tool_calls
+      - 5d84d42a style(notification-center): 面板列表完全重构——日期分组卡片列表 + 未读整卡强调 + 相对时间 + 过滤条
+      - 4824e795 fix(shell): 移除壳层顶部启动告警条，提示改走通知中心
+      - 02f927e2 fix(theme): 双主题体感修复——浅色画布降为纸感微灰、深色整体上移一档
+      - 6dadc487 fix(plugin-market): 商城「更新已装插件」被自身旧 registry 条目误报冲突
+      - d60d1e06 fix(notification-center): 通知列表去灰去闪——去掉每秒重绘、进度条调淡、已读项降权
+      - 3772e036 fix(token-ledger): 面板高度适配改为根容器整页滚动——工具条吸顶，内容超高不再被裁，明细始终可达
+      - f95fa9f6 feat(system-prompt): 全局+会话两级提示词——下拉加全局条目，server 半边拼接 global+session 段返回，宿主零改动
+      - 4b7951a5 feat(token-ledger): 统计视图——今日/近 7 天/逐日统计表/模型分布，修复图表类名失效
+      - dfc132fb feat(system-prompt): 会话级自定义系统提示词插件（纯外挂 + runner 10 行注入）
+      - 6c8fc001 fix(plugin-market): registry 动态合并外置插件条目，修复构建冲洗致已安装插件 tab 消失
+      - dfd373dc fix(token-ledger): 丢账修复——轮次唯一 id 补记 agent-loop 逐轮 usage、服务端 agent-runs 重导端点、backfillVer v3 自动补账
+      - 2c901b3e fix(session-hud): 移除悬浮摘要卡实现——长标题越界、遮挡侧边抽屉，收敛为纯顶栏会话标题组件（v0.2.0）
+      - a4f54e8d fix(running-badge): 「执行中」徽标链路修复——agent-runner 接入 loop-state 上报 + 直连会话本机「生成中」标记
+      - 0f3efe22 fix(deploy): 部署按钮状态实时性三处修复——202 先回再拉起 worker、拉起失败经 status 暴露、前端状态机补 submitting+乐观更新
+      - 8527a912 feat(chat-lite): 会话置顶——pinned 组常驻列表最前，左右切换链自动跟随
+      - 45cead22 feat(session-hud): 新增 session-hud 插件；通知中心/会话导航增强与杂项整理
+      - eb302333 feat(http-gateway): 通用有状态 HTTP 转发 + vault 密钥保管（/api/http-gw/*）服务端半边
+      - c7703efd fix(token-ledger): 缓存统计三处口径修复——回填补 DeepSeek/GLM 缓存方言、命中率分母排除估算轮、v1 账本版本化重导
+      - 113d545f fix(token-ledger): 面板高度自适应与明细真分页——根容器接管 tabpanel 弹性高度、表格区独立滚动、50 条/页翻页器、清除存量！important
+      - dbb3a79f feat(token-ledger): v0.2.0 存储升级——cap.kv 电脑存储 + 按月分页
+      - 3b1f53e1 feat(token-ledger): Token 总用量台账插件——ai.usage 旁听记账 + IndexedDB 持久化 + 历史回填 + panel 看板
+      - 040f75fb feat(app-updater): 「更新+部署」合并为「版本」统一面板
+      - 6c53d581 fix(chat-lite): 流式输出抖动三连修：跟滚去 smooth 震荡、markdown 稳定 key、光标零宽
+      - 5d10252f fix(html-preview): 退出伪全屏摘除 popover 属性，修复悬浮面板残留
+      - 4afba5fe fix(html-preview): 伪全屏改用 Popover top layer，宿主 44 行退役
+      - 27efaa33 fix(html-preview): 弃原生全屏改伪全屏，根治 Android ROM 退出后重放沉浸态
+      - 1a84621f fix(html-preview): 全屏退出后双击重入防御（移动端补点误触再次全屏）
+      - 07592e5e fix(html-preview): 全屏层补 safe-area 让位，退出按钮不再被状态栏遮挡
+      - ccbf2588 fix(mobile): 断点扩为宽度或触屏并集 + hover 操作触屏常显 + 抽屉 overscroll 防护
+      - 4c0cb74f fix(deploy-panel): worker 改由 pm2 托管——修发布中途被 taskkill /T 连带杀掉的缺陷
+      - 913dcc82 feat(deploy-panel): 9826 一键部署面板——后台发布、进度可见、重启后补通知
+      - 4f9bccfc fix(codebuddy-engine): 无 MCP 时也写空 mcp-config 并带 --strict-mcp-config
+      - 7a0d921c fix(chat-lite): 重开/切回执行中的会话时恢复实时渲染与可中断态
+      - b7376319 fix(agent-runner): 流式错误落档 + CLI 报错不再被当成空回复吞掉
+      - 8df6c5bf fix(codebuddy): 工具卡按引擎帧实时落位，不再全堆在回复末尾
+      - f0fd0a86 feat(chat-store): 会话档单一权威化——消息增量合并与元数据补丁端点
+      - 8482ba0b refactor(arch): 兑现「一切皆插件」——服务端工具/存储/启停与核心壳层收口
+      - 125ee39d fix(portable): 便携包收包跨插件 server 依赖，修复启动即 MODULE_NOT_FOUND
+      - 8bf0abbb 发版快照（1 个文件，2026-11-26）
+      - fe8fce29 chore(portable): make-portable 便携包脚本入库
+      - 2e72bd1f docs: 手机独立运行路线定案（plan v2.2→v3）+ DSH Go 安全对照 + 实施计划
+      - 7846e89a refactor(agent-runner): 前端编排循环服务端化 + 引擎适配器注册表
+      - 65b90c34 feat(ai-engine): 引擎注册化落地——核心新增通用注册表+分派器(cap.ai.engine 只读自省 / cap.ai.chat 按 payload.engineId 路由到 cap.ai.chat. / 单点或扇出中断)，保持零引擎知识与总线单注册语义；三套引擎改命名空间注册并由 manifest.aiEngine 声明 modelSource 形态(app/builtin/hybrid/none)；删除 chat-lite 写死的 CodeBuddy 直连通道(URL 常量/SSE 重连/source 字段/中断分支，净减约 300 行)，会话四字段收敛为 modelRef、UI 从注册表动态拉取，新增引擎零改动；抽出 plugin-list.mjs 作前后端 enabled 单一来源、server 半边按同一清单挂载消除暗通道；重写损坏的 ai-engine-contract.md 为 v1 契约
+      - 6ac76794 fix(codebuddy): 断连韧性——服务端宽限期+事件重放+60s 重放窗，前端 lastEventId 指数退避自动重连（手机网络抖动不再蒸发整轮任务/裸 network error），bump 0.2.8
+      - bc83e5a4 feat(chat-lite): 会话设置支持记住引擎/模型/供应商作为新会话默认
+      - 4153c54e fix(codebuddy): 默认模型改 hy4flash-free + 会话绑定工作区 path 经 workdir 透传（此前从未传，CLI 恒在 builtin workspace），bump 0.2.7
+      - 84399a06 feat(codebuddy): 引擎通道能力补齐——MCP env/cwd 透传、斜杠技能改写抑制、Write .html 预览联动（artifact.created）、pocket-ledger MCP server（stdio+sqlite 同账），bump 0.2.6
+      - 76239d70 feat(chat-lite): CodeBuddy 会话支持选择模型——health 动态解析 CLI 模型清单（--help，不写死），模型选择浮层 + 发送链路透传，bump 0.2.5
+      - d60422e4 feat(chat-lite): 会话设置支持按会话选择 AI 引擎（默认/CodeBuddy）——直连 SSE 通道 + health 探测 + 中断收敛，bump 0.2.4
+      - 813efa53 fix(ext-plugins): article-sources 面板条目被挤压——.as-item 补 flex:none + 滚动兜底，bump 0.1.1
+      - ed24c132 feat(ext-plugins): article-sources 外部插件——开源文章源知识库（面板+Skill+MCP，仅查询）
+      - 9d83a245 fix(agent-runner): 服务端编排直写会话档——关闭页面后对话不再丢失
+      - 6d0f7e70 capacitor.config.json,chat-lite: 发版快照（3 个文件，2026-11-25）
+      - f2979705 feat(chat-lite): ContextMeter 最近轮次表增加每轮「命中率」列（对齐 ZCode tokenDebug）
+      - 5fd767b6 feat(chat-lite): ContextMeter 最近轮次表增加「输入（不含缓存）」列
+      - ab918537 fix(agent-runner): 补发 ai.usage/context.snapshot——输入框 ContextMeter 在服务端编排下恢复显示
+      - 1e41f63c fix(chat-lite): runner 通道补 artifact.created 消费——预览面板卡片在服务端编排下恢复显示
+      - a8483efe fix(agent-runner): 补齐 ledger/translate 工具的服务端实现——工具面与前端 agent-loop 对齐
+      - e35bdf1e chat-lite: 发版快照（1 个文件，2026-11-25）
+      - efd66fb1 fix(agent-runner): render 成功后补发 artifact.created——对话里恢复预览面板卡片
+      - 237c8ac6 fix(agent-runner): 交互卡/render/files-list 三处真实对话阻断修复——服务端编排能力面补全
+      - 99fa3116 agent-runner: 发版快照（1 个文件，2026-11-25）
+      - d2f4ec7b fix(agent-runner): 补齐服务端编排丢失的工作区/skill 附录/工具说明——真实对话不可用问题修复
+      - b3ec9303 feat(agent-loop): P1-A 工具结果结构化——状态 JSON 行替代中文标签拼接
+      - 3c344d63 feat(agent-runner): 上下文压缩迁入服务端编排——后台长任务不再上下文超限
+      - 141116bf feat(agent-runner): AI 编排循环后端化——刷新页面任务不再中断
+      - 49adf7cc notification-center: 发版快照（4 个文件，2026-11-25）
+      - 0659ed82 feat(agent-loop): P1 对话质量优化——直通误判修复 + files 路径语义 + 碎命令合并提示
+      - 71d7f8c7 fix(plugin-market): 商城安装/卸载同步双写 grants——消除外部插件「未登记」启动告警
+      - 4c07af1a feat(agent-loop): 引擎对话质量 P0 优化——轻量直通/循环护栏/指引降级/动态时间
+      - f608d8a2 chore: 清理发版提交小瑕疵——DARK_CHANNELS 去重、shell-chrome import 断行
+      - 936f1a28 fix: 修复发版阻断——SlotOutlet 启用 PANEL_INTENT_EVENT 常量、去除 SDK 重复声明
+      - 1e9bc277 feat(notification-center): 通知中心插件 + 会话设置改造（面板直达深链）
+      - 5e7c3ebc fix(plite-guide): 面板根改 absolute 铺满 tabpanel，修复列表塌陷不可见
+      - 11ca60cd fix(plite-guide): 面板列表高度改为剩余空间内滚动；知识库移除账号/密码内容
+      - 727900e7 feat(plugins): plite-guide 使用说明插件 —— 面板知识库 + AI 技能 + MCP 检索工具
+      - 0ff4c3e0 feat(plugin-market): 商城新增 http 清单源（P3 http 化首步）
+      - 1d5a2b05 feat(plugins): 外部插件示例源 ext-plugins-src —— extquad 四合一验证插件（面板+Skill+MCP+Hook）
+      - 4f280ce4 .claude,package-lock.json,package.json,…: 发版快照（6 个文件，2026-11-24）
+      - 5c25e919 feat(translate): 「译」按钮扩展到 skill 何时用 + 插件商城描述（批量预取）
+      - f1f1216f feat(translate): 翻译插件——百度翻译代理 + AI 工具 + 面板，skill/MCP 英文描述就地翻译按钮
+      - 5d16ba30 feat(starter-suggestions): 支持关闭应用自带的开场白
+      - 99503551 feat(plugin-market): CC 商城远程插件免预装 + 分页浏览
+      - bad5cc28 fix(starter-suggestions): AI 生成改走 cap.ai.chat 流式事件收集
+      - b2d4f88d chore(server): 主进程挂 uncaughtException/unhandledRejection 留痕——万次压测中旧实现出现过进程无日志蒸发，Windows 下只能靠 stdout 追死因
+      - 68bb3828 feat(starter-suggestions): 新会话开场建议池插件化——AI 可实时增改
+      - 066ac408 fix(plugin-market): CC 商城源安装 404 修复 + 已装 tab 透出 CC 导入项
+      - 135bf6ab feat(agent-bash): 并发模型从「单飞+20s 轮询等待+429」改为 FIFO 队列——万次压测（6 并发 × 1w）实测 20s 等待雪崩：5017 次 fetch failed + 194 次 BUSY，服务端只处理了 4841/10000。改为真 FIFO 排队（深度 32，满才 429），前一条结束自动接续；同命令重试杀旧语义保留。编排层 BUSY 重试同步升指数退避（2s/4s/8s ×4），匹配新 'queue is full' 文案。bash 描述补截断/排队/优先 files_write 提示。测试桩 res.end 改等真实写回（队列化后响应晚于中间件返回）
+      - b0b30c6b fix(agent-bash): quoted heredoc 正文豁免命令替换检测——<<'EOF' 内的反引号/$() 是字面量，此前 AI 用 heredoc 写含模板字符串的代码被 EXEC_SUBSTITUTION 误拦（真实事故：s-mwuendz7 写 MCP server 三连拦，绕道 python 才成功）；未加引号的 <<EOF 仍检测
+      - 652ce337 feat(plugin-market): 商城体验优化——CC 商城源对齐用户心智模型
+      - fefd9b57 feat(plugin-market): 接入 Claude Code 插件商城（声明型资源转译导入 + 双作用域）
+      - 3d2414e4 fix(agent-files): files_write 识别内建 workspace 根 id——编排方按 file-browser 动态补的 builtin id（r-sha256(workspace)）传默认根，登记表里没有该 id 导致 ROOT_NOT_FOUND（2026-11-22 起长任务与 #mcp 分享会话反复踩：files_write 三连败，模型被迫绕 bash heredoc 又被反引号拦截）。写面 rootId 匹配补 builtin 根 id 分支
+      - 04e510dc feat(mcp-bridge): MCP 链路优化升级——安装/调用/管理全链路加固
+      - fb6b94b3 feat(voice-radio): AI 自行配音 + 背景音乐垫乐
+      - be6cd657 feat(voice-radio): 插话/立即中断补充 + 工具查证模式（可开关）
+      - d79758fd feat(personal-hub): 个人空间插件——自 Polaris PersonalHub 迁移（纯插件实现）
+      - 598f8cf7 fix(release): 剔除 personal-hub 登记——该插件是未提交 WIP（目录未入库），登记进 build-plugins/grants 会让 9826 clone 构建因「目录不存在」失败；grants v22
+      - f3cc25cd feat(voice-radio): AI 无限语音电台插件——自 Polaris Radio Broadcast 移植（纯插件实现）
+      - b16a715f fix(git-panel): UX 审查整改——手机端高度基准(100dvh-96px)修复底部导航越界；提交改内联输入(取消不再误报错误)；非 git 目录专用错误态+文案去术语；操作条限变更视图；全部暂存二次确认；图标/热区/checkbox 语义/toast 时长达标
+      - 3ea6bc92 fix(git-panel): 面板高度塌陷——宿主面板窗格按内容自适应高，height:100%/absolute 均循环塌陷为 0（全白）；改内容流 + 70vh（移动端 100dvh）自身滚动
+      - 8f5a8a57 fix(release): 上一次提交遗漏的 release.mjs 暂存判断修复（hasDiff 退出码语义）
+      - ece8239f fix(git-panel): 面板白屏修复——bridge 透传业务失败+数组兜底+工作区手动选择；get_branches %01 分隔符；release.mjs 暂存判断改退出码
+      - 5367064d feat(plugins): git 双插件落地——git-core 能力半边（cap.git 提供方：根白名单/写串行/审计）+ git-panel 面板半边（三互斥视图/底部操作条/App 端形态）
+      - 32ef0c2e fix(plugins): 手机端外链与浮层返回体验——chat-sheet/会话设置顶部返回钮，返回键优先关闭最上层浮层（配套 android/ 原生改动本地生效）
+      - 6ac5b95d revert(plugins): 移除 goal-keeper 目标守护插件——按用户决定下线该功能
+      - f2c89477 fix(agent-bash): 补齐并发排队/卡死自杀逻辑——上一提交只带了测试，实现被 stash 误吞
+      - 4e164934 fix(plugins): 复制功能修复——共享 copyText（execCommand 兜底）替换全部裸 clipboard.writeText，修正失败仍标「已复制」；release.mjs 兼容 git diff --quiet 语义退出码
+      - 6b9c9d31 feat(plugins): goal-keeper v4 无人值守闭环 + agent-bash 并发排队/卡死自杀
+      - 409bb036 feat(plugins): goal-keeper v3 斜杠命令驱动 + agent-bash 改用 Git Bash 执行
+      - 702002ab feat(plugins): goal-keeper 目标守护插件——目标跟踪 + 完成检查 agent（仅分析无工具）+ 交互卡提示，纯插件零宿主改动
+      - 54faadb0 docs: 发版运行手册 release-runbook + AGENTS.md 发版纪律——发版一律 npm run release
+      - 51fd761a chore(release): 统一发版脚本 release.mjs + 版本戳机制写入文档——防三环境版本漂移
+      - 7b762e6b feat(chat-lite): 会话设置面板加左右侧栏展开按钮与会话标题展示
+      - 66c0b7b1 fix(app-updater): 事件授权修正——cap.ai.chat:event 须在 events 而非 capabilities
+      - c19e93b5 feat(app-updater): 应用更新插件——App 无刷新入口的版本检查与更新引导
+      - 4fb81528 fix(chat-lite): 侧栏动作单/工作区弹层随滚动漂移——改走 portal 锚定视口
+      - c3a977f1 feat: soft:9826 软发布——对话中安全重启 9826（detached 后台跑 deploy）
+      - 2eaa04d0 fix(chat-lite): 会话排序改为按创建时间 + 侧栏无限滚动
+      - c87a02e2 feat(chat-lite): AI 对话支持运行时长与时间点展示
+      - 81e825d4 WIP: 全量工作快照（9826 发布前）
+      - dd9621ed fix(transcript-share): export format 白名单——未知名 400 绝不静默回落
+      - 809e1f99 fix(transcript-share): 分享页工具栏子路径 404——相对 ./json 解析到 /share/json
+      - e2e4f674 WIP: 全量工作快照（推送 GitHub 前备份）
+      - 42ff949c fix(transcript-share): 个人版点击显示不对——新增渲染预览（human-html）
+      - ecba1a3d feat(transcript-share): #069 分享前预览——抽屉新增「预览」行
+      - 5315e150 refactor(chat-lite): 分享入口从输入行独立按钮移入调谐抽屉内联行
+      - 01fbc503 feat(transcript-share): #069 v3 — 输入行分享入口 + 双分享形式 + 细节增强（P1+P2）
+      - 846b6cdd feat(transcript-share): #069 v2 — API 请求调用轨迹 + 标题自动推导
+      - 70ac0d21 chore(needs): #069 transcript-share 插件——AI 对话全过程只读分享（全插件方案）
+      - 1e435468 fix(runtime-ext): 钩子触发链补全 + AI 免审批白名单 + Bearer 双认证（P1 遗留收尾）
+      - 46ebd075 fix(hooks): 钩子路径与会话工作区对齐 + 全局通用钩子源
+      - 05db988b fix(plugin-market): emit tool-registered 未声明致插件加载失败——manifest+grants(v15) 双补
+      - 9e20c852 fix(build): build 收尾同步动态清单到 dist——grants 陈旧致新插件加载失败根治
+      - 78fa6fb6 fix(mobile): grants/registry/ext-plugins 禁强缓存——手机端新旧清单错配修复
+      - ce7270cd fix(runtime-ext): 浏览器真机 E2E 第二轮——钩子触发链补全 + AI 自建免人工确认
+      - 2514577b fix(runtime-ext): 浏览器真机 E2E 修出四处缺陷 + 测试补齐（248→291 全绿）
+      - 024961e8 chore(security): 运行时数据目录移出 git 跟踪——providers.json 明文 apiKey/auth 会话/对话误入库
+      - 85e26e09 feat(market): plugin-market 外部插件商城 + 运行时安装器（P2）
+      - 10e5a3f8 fix(relay/chat): 上游断流穿透为错误帧 + 环回 http 测试放行 + 快照合并不 touch
+      - 89a46a6d feat(agent-bash): bash 工具安全加固 + 17 项服务端测试
+      - 49104524 feat(runtime-ext): P1——AI 自建通道（mcp_server_add 工具 + hook 确认闸 + 附录指引）
+      - 79c8af6f fix(agent-bash): denylist format 规则误伤 PowerShell -Format 参数
+      - 61d7a921 fix(agent-loop): read_skill 参数被 safeArgs 剥掉致 name required
+      - 987e6148 fix(mcp-bridge): 面板 [object Object]——权限声明缺失 + 错误对象取 message
+      - 644ac27d feat(extensions): MCP/技能/钩子三个管理面板 + 残留问题修复
+      - 98e6c969 fix(plugins): 修复插件加载两处失败——skill-loader 补 tool-registered 事件授权 + codebuddy-engine 默认停用
+      - 7cb81fc3 feat(extensions): zcode-compat 导入器 + chat-lite /name 斜杠（P2）
+      - b85cbf63 feat(extensions): mcp-bridge 插件 + codebuddy-engine MCP 透传（P1）
+      - 64198ebf feat(extensions): skill-loader + hook-bridge 能力插件 + agent-loop 三处兼容改造（P0）
+      - 9f1f55bd feat(engine): 新增 codebuddy-engine 插件——腾讯 CodeBuddy CLI 引擎（cap.ai.chat 纯插件实现）
+      - e841f206 fix(chat): 立即发送改为中断当前流后直发 + 按钮瘦身
+      - dd4d55ff feat(ops): pm2 常驻服务 polaris-lite-9826（独立数据目录 .polaris-lite-pm2，与 9825/5000 隔离）
+      - db2d56ff feat(chat): 发送/停止/排队合并为单按钮三态 + 待发队列管理
+      - e37e2ba5 fix(chat-lite): 待发队列条目按钮交叉挤压——补齐缺失的条目样式
+      - 119442cc fix(agent-loop): files_write 工具参数被 safeArgs 剥掉导致 unknown action
+      - 56b4a5a7 fix(agent-files): exec 返回对齐 loop 判定 + 面板实装
+      - ae02d1b0 fix(chat): 截图 artifact 归位到对应工具卡之后原位渲染
+      - 095d428d feat(agent-files): AI 文件写/编辑工具插件——补齐 cap.tool 写面
+      - 8db8bebb docs(plugin-manager): 补记二次迭代——布局页签重构为面板排序
+      - 1787b501 feat(plugin-manager): 布局页签重构为「面板排序」——上移/下移/置顶，立即生效
+      - 49c35bb2 feat(plugin-manager): 插件管理面板插件——启停（registry 双写落盘）+ 工作区布局调整
+      - 8001bab2 fix(chat-lite): 滑切手势 v4——去输入条位移/同步切换/持续判轴（治漂移与划了无效）
+      - dcc8db00 fix(chat): 截图在流结束/刷新后消失——renderBlocks 按索引区间标 processed 误杀组间 artifact 块
+      - 6faef76c feat(chat-lite): 滑切手势 v3——全域起手+越阈即切+滑动指示器（移除边缘箭头）
+      - 8595c9d8 feat(chat-lite): 输入框上缘左右小悬浮箭头——滑切手势的可发现性入口
+      - 5d891cbe fix(chat): 工具卡可展开性/截图可见性/表格列宽三处体验修复
+      - dc1905b2 docs(AGENTS): 补充密码重置方法与当前两环境账号（9825 boss/1234，5000 root/1234）
+      - 53cf7c96 feat(dev): 开发/生产环境隔离——dev:standalone 启动 5000 端口独立数据目录（.polaris-lite-dev，预置 root/1234），生产 9825（.polaris-lite，boss）不受影响；AGENTS.md 写入 AI 环境纪律（开发用 5000，禁动生产 9825）
+      - e900fd5f docs(browser-lite): PLITE_BROWSER 默认值定案——所有形态默认开启，公网暴露由部署者自担时可手动设 0
+      - ec71cb64 fix(agent-loop): 非 bash 工具调用后工具卡状态不回显（永远转圈）——interactive/render/ledger/browser/fs 全部补发 tool.result 终态事件
+      - f87eae19 feat(chat-lite): 输入框隐形滑切会话——替代顶部切换行（零常驻 UI）
+      - 490b204c fix(pocket-ledger): 明细列表按时间倒序——日组最新在前（显式排序兜底）；恢复误删的 SessionNav（并行会话进行中工作，归属其后续提交）
+      - 270ea958 fix(pocket-ledger): 明细列表按时间倒序——日组最新在前（显式排序兜底）；冒烟测试数据已清理（服务端 kv 恢复生产 24 日键 126 笔）
+      - a3dcce24 feat(chat-lite): 输入框支持新增对话与左右切换会话（‹›切换行+Alt 快捷键）
+      - ca3e200b feat(kv-store): 通用键值存储插件（服务端 sqlite 持久化）——cap.kv 能力 + /api/kv/* 服务半边；pocket-ledger 存储从 localStorage(cap.config) 切到 cap.kv
+      - ee0ccaa8 feat(browser-lite): 内置浏览器插件——AI 网页操作/会话绑定隔离/标签控制台（引擎自 browser-desk 移植）
+      - 7d1a396f feat(panel): 面板 tab 条横向滚动+＋n 收纳菜单+置顶（方案 C，宿主最小改）
+      - e3cca6af docs(browser-lite): 内置浏览器插件规划分析——会话绑定/隔离/围栏定案，引擎自 browser-desk 移植
+      - 72b6eea9 docs(pocket-ledger): 生产数据迁移——kv.db(生产) ledger.* 只读导出 25 键/126 笔 → cap.config 导入脚本与导出留档；开发库(polaris-dev-s)已核实无 ledger 数据未混入
+      - 2874a059 feat(auth): 账号 Tab 新增「临时凭证」面板——一键签发 30 分钟 Bearer token 供 AI/本机脚本无 cookie 访问 127.0.0.1；file-browser/agent-bash 服务半边支持 Bearer 与会话二选一门禁
+      - 0c346dd9 fix(chat): 缓存命中率看板补单轮口径（cached/prompt tokens）
+      - 9946ed41 feat(pocket-ledger): agent-loop 接入 ledger 动作语义工具——cap.tool.ledger special-case（不走 exec），safeLedgerArgs 解析；真机实证 AI 对话记账入账（source=ai，预算提醒回传）
+      - 1d2ba4f8 fix(host): esm-shim 补 react-dom 命名导出（插件 portal 与宿主共享 reconciler）；arch/server-boundary 测试豁免 vite timestamp 临时文件+放行 server 半边 node: 内置；gitignore 排除调试探针；undici 依赖入库
+      - 79b6b285 feat(pocket-ledger): 口袋台账插件——双入口插件（UI+cap.tool.ledger 服务半边），agent-loop 接入工具；构建清单与 migration plan 入库
+      - 5337b61e feat(chat): 会话工作区选择器重构（侧栏入口+关联只读目录最多 3 个+新会话默认绑定偏好）；grants 同步 agent-loop cap.model.admin；无人值守回归测试入库
+      - 13909892 fix(ai-events): 登录/鉴权请求不留存正文；网络取证 curl/请求体脱敏（sk-/Bearer/JWT/口令形态）
+      - d855ede4 feat(chat): markdown 支持管道表格（表头+分隔行+数据行，流式未闭合渐进渲染）
+      - 5a59b112 fix(relay): 上游 fetch 换 undici + 30min 超时 Agent——推理模型长思考超 300s 不再被默认 headersTimeout 掐断（webgl 一类复杂任务中断根因）；undici 8.x Agent 与内置 fetch 协议不兼容，须用 undici 自带 fetch
+      - a00cf942 fix(chat): 工具调用面板流式期间平铺不折叠（含夹在工具间的思考块），流结束统一收拢为汇总条；单项目组结束不显示收起按钮
+      - 5619bfd3 feat(chat): 推理模型思考流可见——real-engine 转发 reasoning_content 为 message.reasoning，agent-loop 透传（不进 shadow transcript），chat-lite 落 thinking 块；用户输入落库前脱敏；新增 reasoning 回归测试
+      - ab7682ca perf(agent-loop): 修复对话缓存命中率低——工具列表稳定快照
+      - 8308075d feat(chat): 上下文详情新增缓存命中看板——缓存 tokens 与占比
+      - 549968c2 feat(chat): 上下文圆圈移到发送/停止按钮左侧；fix(dev): 插件产物磁盘缓存吃掉新 bundle
+      - 9ff996f5 feat(chat): 上下文透视 v2——进度圆圈+窗口适配；fix(model-admin): 输入 tokens 字段吃掉 k/M 后缀致窗口恒 200k
+      - 882bac46 feat(chat): 上下文透视+自动压缩+token 速率——real-engine 解析 SSE usage 发 ai.usage；agent-loop 移植 simple_ai 压缩语义（阈值触发/工具配对边界/滚动分段/失败回滚/熔断）+ context.snapshot/compacting/compacted/compact-failed 事件；chat-lite 新增 ContextMeter 状态条+详情抽屉（水位/tok/s/最近轮次/压缩记录/策略设置），压缩卡片落块，ctxPolicy 会话级持久化；新增 14 个压缩单测
+      - 3b6b1567 feat(html-preview): 全屏升级为应用级——浏览器原生 requestFullscreen + 移动端方向保持
+      - 6c5c9444 fix(html-preview): 移动端适配——触屏操作钮常显 + 面板抽屉布局 + 满高
+      - 809801bf feat(html-preview): AI 生成 HTML 交互面板插件——render 工具 + artifact 通用块 + 应用架
+      - 5510834b refactor(chat): 输入区去冗余控件，收敛为两段式并统一规格
+      - ac289af0 feat(chat): 输入区与工具流体验优化——尺寸统一/信息密度/上拉抽屉/dvh 增高
+      - 198a5861 feat(interactive): 交互卡端到端打通——interactive 注册为 AI 工具 + 作答喂回 loop
+      - 1347198a feat(interactive): 交互卡插件骨架——cap.interactive.ask/respond + interactive.created/answered 事件 + window 桥
+      - 4ef99be8 feat(auth): host 装配传入 verifyTempToken/tempTokens（临时 Bearer 凭证校验链）
+      - b14bc079 feat(chat): interactive 块渲染分支接入 BlockGroup（交互卡在 blocks 流中渲染）
+      - afe34411 feat(chat): 会话工作区绑定（W1/W2）——侧栏徽标/设置弹层/输入区胶囊/compose 桥
+      - f57eac40 feat(auth): 临时 Bearer 凭证签发（owner 登录后，30 分钟 TTL，仅本地回环 IP）
+      - 6c6bf535 feat(fs): 文件浏览器 v2 树形浏览 + AI 对话工作区管理（会话绑定/胶囊/回落链）
+      - 5811dbfd feat(fs): 会话级工作区绑定（chat-lite）与全局切换联动；agent-bash cwd 透传；服务端半边迁入插件（server-registry）
+      - 42b2bb21 feat(fs): 文件浏览器 v2 树形浏览 + AI 对话工作区管理
+      - d6f9b024 feat(fs): 文件浏览器 v2 树形浏览 + AI 对话工作区管理
+      - 744c499c fix(fs): 会话漫游开关/树上选根/重命名按钮/装配合流收尾
+      - 0bf10417 feat(fs): 文件浏览器 v2 树形浏览 + AI 对话工作区管理
+      - c8f3b756 feat(agent): 会话漫游/信任决策等二轮收尾（wip 合流前快照）
+      - 3abbbcd7 feat(ai-events): 补齐用户输入原文取证——chat-lite 广播 user.prompt 按轮次关联
+      - dcec0e12 feat(ai-events): HTTP 取证——留住模型请求参数、SSE 返回与可复制 curl
+      - 90bbc2f0 feat(ai-events): 对话事件取证插件——每轮工具调用可回溯
+      - 5da4514e fix(fs): 目录切换不再闪烁——缓存乐观渲染 + 顶部细条载入指示
+      - e10dce0e feat(fs): 文件浏览器 v2——树形浏览/L0 会话漫游/树上选工作区/发到对话
+      - 96c24f9a fix(layout): 窄屏输入区不再被消息区挤扁
+      - 6832e351 fix(input): 输入区不再溢出窗格，发送按钮不会再掉出视口
+      - 639becd6 feat(fs): 文件浏览器插件原型——盘符/工作区根/只读浏览预览/工作区选择
+      - b0cb6b65 fix(chat): 工具卡与审批卡去掉左侧字母头像块（B 圈）
+      - 54e7fdff docs(plugin-contract): 补 tab 组归属、结构视图、applyTree 全锚点与提交前校验
+      - df58b4f4 fix(workspace): 系统排查后修掉 8 类会损坏布局/白屏/越权的问题
+      - 0c77f785 feat(agent): 工具卡保序内嵌 + Polaris 式折叠组 + 审批可见性 + 信任快捷项
+      - a99a3e39 fix(workspace): 窄屏单列时输入区被拉伸成半屏，表现为「输入框不在底部」
+      - d4f405d7 feat(workspace): 布局树全量落地——插件可声明视图，经 cap.ui.layout 改布局
+      - ea62142c feat(agent): AI 工具插件（bash）+ loop 编排插件——对话内真实执行命令
+      - 720abc43 feat(workspace): 布局树契约与校验器落地，插件样式门禁进构建与测试
+      - ff268741 refactor(panel): 三个面板 tab 统一收短为「能力 / 模型 / 账号」
+      - 99d3fb98 fix(panel): tab 名改由 SlotDescriptor.title 决定，登录插件面板更名「账号」
+      - f7c3cd13 fix(theme): 真 · 白色为主，并修掉输入条的黑块
+      - d82373d3 feat(theme): 蓝白简约主题为默认 + theme-switcher 插件，主题能力真正接线
+      - 5658418f feat(design): 顶奢视觉重塑——曜石黑 × 香槟金，全面去 emoji 化
+      - caa6fcd6 feat(chat-lite): 空态引导 + Markdown 渲染 + 抽屉收尾，业务样式归位插件
+      - df2fbbe9 test(arch): 用测试锁住「核心零业务、一切皆插件」的边界
+      - f0ba1c4d build(plugins): 构建期 fail-fast 校验 + 修复 clean 后 esm-shim 丢失
+      - 0defa494 fix(runtime): 流式与状态机正确性——订阅回收、delta 合帧、看门狗、队列带附件、会话持久化
+      - 3707ac12 refactor(core): 核心边界收敛——会话状态迁出、插件 SDK 收口、依赖声明化、事件按能力命名
+      - 8589fdb6 feat(security): 信任模型收敛与密钥下沉服务端
+      - f020f219 chore: 建立版本控制基线并止血密钥与鉴权时序
+  ReleaseTime: 2026-12-19T14:04:56.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: misxzaiz.Polaris
+    PackageVersion: 11.3.0
+    SourceVersion: 11.3.0
+    PackageLocale: zh-CN
+    PublicationBindings:
+    - Mode: PullRequest
+      Writer:
+        Kind: GitHub
+        RepositoryId: "395891736"
+        ManifestPath: manifests
+      Destination:
+        Kind: GitHub
+        RepositoryId: "197275551"
+        ManifestPath: manifests
+      BaseRef: master
+  Lookup:
+    Repository: misxzaiz/Polaris
+    Tag: v11.3.0
+    ReleaseId: "489137253"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []
