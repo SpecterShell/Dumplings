@@ -1,0 +1,36 @@
+StateFormat: 2
+State:
+  Version: 0.16.0
+  Installer:
+  - Architecture: x86
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/cyberark/idsec-cli-golang/releases/download/v0.16.0/idsec_0.16.0_windows_386.zip
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/cyberark/idsec-cli-golang/releases/download/v0.16.0/idsec_0.16.0_windows_amd64.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/cyberark/idsec-cli-golang/releases/download/v0.16.0/idsec_0.16.0_windows_arm64.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      idsec-cli-golang - v0.16.0 (December 7, 2026)
+      https://github.com/cyberark/idsec-cli-golang/commit/c68c9fd
+      Features
+      - New command: idsec schema [service] [resource] — prints the exec command surface (services, resources, actions and flags) as JSON so agents and scripts can discover what the CLI can run. It never prompts, authenticates or makes a network call, and needs no profile. Run it with no arguments for a lightweight index, or scope it to a service or resource for full flag detail.
+      Enhancements
+      - idsec login: new --isp-secret-stdin and --pvwa-secret-stdin flags read the secret from the first line of stdin. The secret stays out of the process list, shell history and CI logs. The flags imply non-interactive login, are mutually exclusive, and fail with SECRET_REQUIRED if stdin is a terminal, empty or closed, or delivers no line within 30 seconds.
+      - idsec login: the --<authenticator>-secret flag help now warns that a secret passed on the command line is visible in ps and shell history, and points to --<authenticator>-secret-stdin.
+      - Agent mode: configure, login, profiles, cache, query, status, version, schema and exec --dry-run now each emit exactly one JSON success envelope.
+      - idsec login --agent: token and refresh_token are included in the output, and visible to --query, only when --show-tokens is also passed.
+      Bug Fixes
+      -  --silent: commands no longer block waiting on stdin.
+      - idsec configure --silent: a missing authenticator username is now reported as MISSING_REQUIRED_INPUT, with the missing flag named in details, instead of a generic CONFIG_ERROR.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/cyberark/idsec-cli-golang/releases/tag/v0.16.0
+  ReleaseTime: 2026-12-07T16:28:47.0000000Z

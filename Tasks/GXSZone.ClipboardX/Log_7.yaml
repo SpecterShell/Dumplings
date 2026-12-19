@@ -1,0 +1,32 @@
+StateFormat: 2
+State:
+  Version: 0.8.19
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/GXSZone/ClipboardX/releases/download/v0.8.19/clipboardx-windows-x86_64-setup.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      macOS 默认零 Metal 软件渲染主线程死锁根治与窗口并发锁重构版本：彻底消除面板反复唤醒时 CATransaction::flush() 触发同步 resetCursorRects 导致的永久卡死，将渲染器锁与 MacWindowState 物理拆离并清零持锁 AppKit 布局调用，同时提升多屏高刷场景下 IOSurface 缓冲弹性。
+      🐛 macOS 软件渲染死锁根治与窗口锁架构重构
+      - 彻底修复 macOS 面板反复唤醒后无响应死锁（#59）：移除 gpui-pre-apple 软件渲染器中冗余的同步 CATransaction::flush()（CALayer.setContents 本身已在当前活跃 CoreAnimation 事务内原子提交），彻底阻断 makeKeyWindow → windowDidBecomeKey: → NSDisplayCycleFlush → resetCursorRects 的同线程重入自死锁链路。
+      - 物理拆离渲染器锁与窗口大锁：在 gpui-pre-macos 中将渲染器从 MacWindowState 拆出为独立互斥锁并严格执行单锁零嵌套不变量，使场景绘制、遮挡回收、尺寸变更与窗口销毁全程不持有窗口状态锁；同时将标题栏红绿灯布局、背景毛玻璃/透明度切换、缩放同步、光标失效及视图尺寸变更的 AppKit 调用全部迁至锁外，并为 resetCursorRects 补齐 try_lock() 延迟重排防线。
+      - 消除多屏快速唤醒时的 IOSurface 跳帧警告：将软件渲染器按需惰性分配的 IOSurface 缓冲上限从 2 提升至 3（静止 100ms 标记可回收、1000ms 彻底释放），在不增加空闲内存的前提下消除三屏/高刷环境下的双缓冲全忙跳帧。
+      🙏 社区致谢
+      - 感谢 @luweiCN 在 #59 中提供多份高价值的 macOS sample 主线程堆栈与三屏/平铺窗口管理器（OmniWM）复现环境信息，助力快速精准定位并彻底根治底层死锁。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      🐛 macOS Software Renderer Deadlock Fix & Disjoint Window/Renderer Locking
+      Eliminates the macOS main-thread freeze under the default zero-Metal software renderer when repeatedly summoning the panel (#59), physically decouples the renderer mutex from MacWindowState, removes in-lock AppKit layout mutations, and improves multi-display IOSurface frame pacing.
+      - Eliminates macOS Repeated-Summon Main-Thread Deadlock (#59): Removes the synchronous CATransaction::flush() from the software renderer (CALayer.setContents already commits atomically within the active CoreAnimation transaction), breaking the makeKeyWindow → windowDidBecomeKey: → NSDisplayCycleFlush → resetCursorRects same-thread self-deadlock.
+      - Disjoint Renderer Lock & Lock-Free AppKit Mutations: Physically splits the renderer out of MacWindowState under a strict non-nested single-lock invariant so drawing, occlusion cleanup, drawable resizing, and window teardown never hold the window-state mutex; moves traffic-light layout, background appearance, backing-scale, cursor-rect invalidation, and [super setFrameSize:] AppKit calls outside window locks, and guards resetCursorRects with try_lock() plus deferred runloop invalidation.
+      - Eliminates Multi-Display IOSurface Frame Drops: Raises the on-demand IOSurface pool ceiling from 2 to 3 while preserving 100ms purgeable marking and 1000ms idle slot drops, preventing unable to acquire IOSurface frame drops on multi-monitor/high-refresh setups with zero extra idle memory.
+      - Community Thanks: Thanks to @luweiCN for reporting #59 with complete sample call stacks and multi-display/OmniWM diagnostics.
+      Full Changelog: https://github.com/GXSZone/ClipboardX/compare/v0.8.18...v0.8.19
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/GXSZone/ClipboardX/releases/tag/v0.8.19
+  ReleaseTime: 2026-12-19T07:36:14.0000000Z

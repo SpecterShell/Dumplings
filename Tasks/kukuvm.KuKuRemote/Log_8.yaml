@@ -1,0 +1,37 @@
+StateFormat: 2
+State:
+  Version: 0.1.9.017
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.017/KuKu-Remote-windows-x64-setup.exe
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.017/KuKu-Remote-windows-x64.msi
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.9.017
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.9.017
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      修复自建中继下 iOS 连接 macOS 闪屏失败、密码记忆与 iOS 状态切换闪退、麦克风上行 (#35)、Authenticator TOTP 2FA (#39) 与 Linux Wayland 真黑屏隐私幕布 (#48)与修复 Windows 远控 Alt+空格弹出本机系统菜单，以及 Linux deb 白屏与 sudo 捕获无画面问题
+      📋 中文更新说明
+      - [修复 · remote] 修复配置自建中继或开启 VPN/TUN 时点击局域网广播发现的 macOS 收藏卡片因直连 TCP 不可达（os error 65）导致黑屏闪烁且未自动回退至智能打洞/中继通道的问题；补齐手动输入 9 位识别码连接时自动复用本地已保存连接密码（并在动态码过期时自动清理重弹），同时修复 iOS 前后台与画中画切换偶发的事件循环重入闪退。
+      - [优化 · security] 并行落地三项立项能力：1) 端到端加密麦克风上行与宿主虚拟麦克风控制（默认关闭、隐私盾/黑屏自动静音、被控端胶囊与托盘一键切断、Web/Desktop/Lite 适配，#35）；2) Authenticator TOTP 2FA 客户端登录二次验证弹窗、离线二维码绑定/恢复码面板与 PIV 共存策略（配合云端与管理端部署，#39）；3) Linux Wayland/Ubuntu 24 真黑屏隐私幕布（Mutter DisplayConfig CRTC Gamma 黑屏保活采集 + NVIDIA 近黑回退 + root helper 背光/evdev 输入锁与五层应急恢复，#48）。
+      - [修复 · desktop-input-linux] 1) 为 Windows 远控舞台窗口新增 Win32 WM_SYSCOMMAND (SC_KEYMENU) 拦截子类，即使底层键盘钩子被安全软件拦截或关闭系统快捷键直通，按 Alt+空格也不再弹出本机窗口系统菜单抢占焦点，可正常透传唤起远端 uTools；2) Linux 默认统一禁用 WebKitGTK DMA-BUF 渲染器（保留 KUKU_ALLOW_WEBKIT_DMABUF=1 覆盖开关）以修复 Debian 等发行版普通用户桌面快捷方式打开白屏问题，同步在 sudo/pkexec 启动时恢复 XAUTHORITY/DISPLAY 并增加 root 直接 DRM/KMS 捕获兜底，修复 sudo 启动后远控提示无捕获帧的问题。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      KuKu Remote v0.1.9.017 (2026-12-19)
+      Fix iOS-to-macOS self-hosted connect flash/failure, saved PIN reuse, and iOS lifecycle crash, Mic Uplink (#35), Authenticator TOTP 2FA (#39) & Linux Wayland Privacy Curtain (#48) & Fix Windows Alt+Space local system menu hijack and Linux .deb WebKit white screen / sudo capture fallback
+      🐛 Bug Fixes
+      - remote: Fixed an issue where tapping a LAN-discovered macOS bookmark under self-hosted relay or iOS VPN/TUN failed on unreachable direct TCP (os error 65) with stage transition flicker instead of routing via smart P2P/relay; auto-fill saved bookmark passwords on manual 9-digit Peer-ID connects (auto-clearing expired dynamic tokens), and resolved an iOS runloop AppState re-entrancy crash during foreground/PiP transitions.
+      - desktop-input-linux: 1) Added a Win32 WM_SYSCOMMAND (SC_KEYMENU) window subclass on Windows remote stage windows so pressing Alt+Space never pops up the local system menu even when third-party security software blocks WH_KEYBOARD_LL or system shortcut capture is off, allowing Alt+Space to reach remote launchers like uTools; 2) Unconditionally enabled WEBKIT_DISABLE_DMABUF_RENDERER=1 on Linux (unless KUKU_ALLOW_WEBKIT_DMABUF=1) to fix blank white screens on Debian/Ubuntu non-root desktop launches, plus XAUTHORITY/DISPLAY recovery and direct root DRM/KMS capture fallback when launched via sudo.
+      ✨ Improvements & Architecture
+      - security: Implemented three capabilities in parallel: 1) E2EE microphone uplink & host virtual mic controls (off by default, privacy shield/blackout auto-mute, instant host cut via guard banner/tray, Web/Desktop/Lite wiring, #35); 2) Authenticator TOTP 2FA login challenge modal, offline QR setup/recovery codes panel & PIV coexistence policy (paired with Cloud/Admin deploy, #39); 3) Linux Wayland/Ubuntu 24 real privacy curtain (Mutter DisplayConfig CRTC gamma blackout preserving capture, NVIDIA near-black fallback, root helper backlight/evdev grab & 5-layer failsafes, #48).
+  RealVersion: 0.1.9
+  ReleaseTime: 2026-12-19T07:42:52.0000000Z
