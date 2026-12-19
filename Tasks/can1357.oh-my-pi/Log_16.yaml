@@ -1,0 +1,208 @@
+StateFormat: 2
+State:
+  Version: 19.8.3
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/can1357/oh-my-pi/releases/download/v19.8.3/omp-windows-x64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/can1357/oh-my-pi/releases/tag/v19.8.3
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      @oh-my-pi/pi-agent-core
+      Fixed
+      - Fixed compaction cutting at or counting context-excluded messages, and allowed $ Python executions to start retained turns (#23370 by @eggpeat)
+      - Fixed the README quick start and examples so they use the published agent and catalog packages (#19192 by @eggpeat)
+      - Compaction and handoff summarization now keep the provider's error classification, so a context-overflow error shrinks the summary window instead of aborting the compaction (#23376 by @eggpeat)
+      @oh-my-pi/pi-ai
+      Breaking Changes
+      - Removed the Factory Droid provider (factory-droid) after Factory began rejecting requests that declare omp’s built-in tools. This removes device-code login, the factory-droid-agent transport, image generation, and usage reporting for that provider (#23382 by @Xytronix).
+      - Removed the geminiNativeContent provider payload and the disableServerSideFallback, omitClaudeCodeAppHeaders, and omitStainlessTimeoutHeader stream options. OAuth credentials no longer include inferenceRegion or activeOrganizationId; OAuthRequestIdentity and CompletionProbeCredential no longer include orgId or region, and OAuthAccess no longer includes region (#23382 by @Xytronix).
+      - Removed the normalizeSchemaForFactoryDroid, mapStopReasonString, FunctionCallOrder, GoogleTextBlocks, googleStreamChunkError, extractGoogleErrorMessage, parseImageApiResponse, and shouldStripThinkingHistory exports (#23382 by @Xytronix).
+      Added
+      - Added the subq-systemone judgment API for SubQ Snap, with image inputs in { mediaType, base64 } format. A systemone probe validates API keys even when the provider’s model list is public (#21959 by @pbondoer, #22535 by @abilliontokens).
+      - Pi-native providers can opt into deltaTunnel to upload only what changed since the previous session turn. Usage attribution is preserved, and requests fall back to HTTP if the gateway does not support the tunnel.
+      - Added Tool.editPayload so tools that accept free-form edits can show models examples of edit headers without copied headers being interpreted as edit instructions.
+      Fixed
+      - SubQ Savant no longer displays encrypted reasoning traces as thinking text, while preserving reasoning context across turns (#22535 by @abilliontokens).
+      - Chat Completions streams now retry when the provider reports a server_error mid-turn instead of ending the session.
+      - Requests without tool-call markup to escape no longer insert zero-width spaces into system prompts or replayed edit calls.
+      - Auth gateway Responses streams no longer repeat large Gemini thought signatures in tool argument updates, and completed responses preserve the tool call item IDs used during streaming.
+      - Cache replays now honor the Responses minimum output limit and keep adaptive thinking within the replay budget (#23347 by @ryanskidmore).
+      - LiteLLM streams now report the proxy’s per-request cost even for routing aliases without a fixed price (#23254, #23274 by @J4ck1e2000).
+      - Anthropic-compatible models now expose the Fast toggle for aliases that resolve to first-party models, but not for models explicitly marked firstPartyProvider: false or models that always use Fast (#23207 by @pasquale95).
+      - Rejecting a concurrent request on the same Antigravity CLI session no longer triggers an idle shutdown that interrupts the active request (#19391 by @eggpeat).
+      - Fixed the README quick start and examples so they use the published catalog APIs and available bundled models (#19192 by @eggpeat)
+      - Built-in provider streams now report the cancellation reason a caller supplied (such as "Interrupted by user") instead of a generic abort message; a bare cancellation still reports Request was aborted (#20644 by @eggpeat)
+      - Antigravity CLI reports an oversized conversation replay as a context-overflow error, so automatic compaction starts instead of the turn failing (#23376 by @eggpeat)
+      - Antigravity CLI side requests (composer predictions, recaps) stop their agy process and delete their forked conversation as soon as they finish, instead of lingering until the idle stop and the conversation sweep (#22085 by @eggpeat)
+      @oh-my-pi/pi-catalog
+      Breaking Changes
+      - Removed the Factory Droid (factory-droid) provider and its subscription routing, regional limits, credit rates, pricing, entitlements, policy aliases, and default reasoning settings. The route-scoped resolveModelPolicy(...).request API and its request-policy axes, including the on-upstream selector, are no longer available. Also removed the effort-beta, extended-cache-ttl-beta, and between-tools-effort policy axes, the getFactoryDroidCreditRate and dueDatedCard exports, Factory-specific model fields, and the alwaysRefetchDynamicModels model-manager option (#23382 by @Xytronix).
+      Added
+      - Added Muse Glimmer 1.5 with image input, tool support, and a 1M-token context window. It’s free with any stencil.so account via /login stencil.
+      - Added the native subq provider for Savant chat models and Snap decision models. The provider discovers the models available to your API key, and /login subq validates the key against the Decisions endpoint (#21959 by @pbondoer, #22535 by @abilliontokens).
+      - Added Gemini Helium (gemini-helium, temporarily also available as gemini-4-helium) to Google, Google AI Ultra, and Antigravity CLI. It supports text and image input, tools, a 1M-token context window, and thinking levels from minimal to xhigh, defaulting to high.
+      - Added the opt-in TypeSafe Jev 1.16 judge (typesafe/jev-1.16.0) with native image input and introductory pricing until January 1, 2027. The default judge chain is unchanged (#23267 by @xiyihan0).
+      Changed
+      - Google AI Ultra now defaults to Gemini Helium instead of Gemini 4 Neon.
+      Fixed
+      - Requests through local proxies now time out if the upstream never responds. Only local serving engines still wait indefinitely for the first event (#22092 by @abilliontokens).
+      - LiteLLM’s reported USD cost now takes precedence over static model pricing, including when LiteLLM reports a zero-cost request (#23254, #23274 by @J4ck1e2000).
+      @oh-my-pi/pi-coding-agent
+      Breaking Changes
+      - RpcClient.handoff now takes an options object ({ customInstructions?, local? }). The Python SDK’s handoff now accepts keyword arguments only (#23369 by @pasquale95).
+      Added
+      - Editor extensions and other hosts can render native-style tool cards with the standalone <omp-tool-view> component shipped in dist/tool-views.js (#23346 by @pasquale95).
+      - RPC clients can pass local: true to handoff to save a brief without calling a model or changing the session. The response returns its path as savedPath (#23369 by @pasquale95).
+      - Use /login subq to sign in with a SubQ API key (#21959 by @pbondoer, #22535 by @abilliontokens).
+      - Agent Hub’s / filter now searches agent task summaries (#23147 by @Yahiro025).
+      - RPC get_state now exposes advisor settings and status (advisorEnabled, advisors), dictation availability (dictationAvailable), extended context (extendedContextEnabled), and whether computer use is loaded (computerActive). Advisor entries include a model when the advisor has an active runtime (#23206 by @pasquale95, #23372 by @pasquale95, #22892 by @pasquale95).
+      - RPC hosts can control plan mode with /plan on, /plan off, or /plan <task>, read planModeEnabled from get_state, and approve plans through a prompt that names the plan file. ACP clients can also switch plan mode with /plan (#23176 by @pasquale95).
+      Changed
+      - Model and thinking-level changes take effect on the next message. Reselecting the current model or switching back before sending preserves OpenAI Responses continuity, the Codex connection, and inherited prompt caches in forked sessions. Returning to a model with a warm cache now reports it as warm and skips unnecessary compaction.
+      - Compaction, find ranking, and omp spot use Stencil Spotlight only when spotlight.experiment.enabled is on. Signing in to Stencil no longer enables Spotlight compaction by itself, and Spotlight-specific compaction options are hidden while the experiment is off.
+      - providers.stencilDeltaTunnel was renamed to providers.deltaTunnel, and existing values carry over. The setting now also lets omp auth-gateway providers using transport: pi-native upload only what changed since the previous request.
+      - Node hosts can now bundle @oh-my-pi/pi-coding-agent/tiny/text and @oh-my-pi/pi-coding-agent/tools/html-form/data without bun:sqlite or bun:ffi. tiny/text still requires a Node replacement for Bun.stripANSI, such as node:util’s stripVTControlCharacters (#23299 by @pasquale95).
+      - RPC btw now follows btw.inject when the caller omits inject (#23067 by @pasquale95).
+      - /fast and set_fast_mode only enable Fast when it changes requests for the active model. Models that always use Fast report it as active even when the toggle is off. RPC get_state exposes whether the toggle has an effect as fastModeSupported; Anthropic-compatible hosts support it when their compatibility settings mark them as first-party (#23207 by @pasquale95).
+      Fixed
+      - Spotlight excerpts from Markdown tables now show the requested rows with their table titles and column names instead of repeating headers.
+      - JSON mode now retries transient provider errors even after the response has started streaming text (#22088 by @abilliontokens).
+      - Long GPT-6.3 Astra sessions on Amazon Bedrock leave more room for output and can automatically compact after a context-limit validation error instead of repeating the same failed request (#23407).
+      - Edit commands copied into replacement text are now written literally rather than interpreted as additional edit operations, regardless of the model.
+      - Collaboration guests no longer run scheduled prompts, side questions, or continued or retried turns from the host’s session. Those turns stay with the host, so guest credentials aren’t sent to the host’s model endpoint.
+      - Browser and computer helpers now treat function-shaped page data as data, not executable code.
+      - File previews no longer execute terminal control sequences embedded in file content.
+      - Fixed unsafe handling of typographic quotes when opening URLs on Windows.
+      - MCP OAuth sign-in now accepts only HTTP and HTTPS authorization URLs.
+      - The browser relay now accepts connections only from extensions registered with omp.
+      - ask forms now wrap preformatted lines that are wider than the dialog instead of truncating them (#23339).
+      - The todo tool now accepts a JSON-encoded operation in its op argument (#23332 by @Jayvinz).
+      - provider/* now matches all models from the provider, including model IDs that contain slashes (#23334 by @justdoGIT).
+      - Model discovery now honors PI_PROXY_<PROVIDER> just like inference. The shared models.dev catalog still connects directly (#23150 by @Xytronix).
+      - Reads from gitlab.com now use your GitLab environment token or glab login, enabling access to private projects, merge requests, issues, and READMEs, including in nested groups. This avoids unauthenticated rate limits, and slow or failed glab lookups no longer block reads (#23281 by @connect-kai).
+      - Fixed completion menu navigation in Vim Normal mode after reopening autocomplete with Tab (#23141 by @Yahiro025).
+      - Numbers in image, paste, and audio chip labels no longer trigger pull request or issue suggestions (#23155).
+      - Text-only terminals now show a short /copy hint instead of raw SVG source when SVG rendering is enabled (#23146 by @Yahiro025).
+      - MCP tool calls now preserve optional empty strings when the server schema explicitly accepts them and discard invalid placeholders without aborting the call (#23198 by @koeria).
+      - The tool-call loop guard now catches repeated empty wait calls so agents can recover instead of waiting indefinitely (#23194 by @daemonsysph).
+      - Fixed rejected OpenAI Responses cache refreshes and excess output when replaying adaptive Claude responses (#23347 by @ryanskidmore).
+      - bash and eval now honor tools.artifactSpillThreshold, tools.artifactTailBytes, and tools.artifactTailLines for inline output (#23172).
+      - Sessions can now be switched or resumed through another path to the same directory without changing the active working directory or breaking subsequent ACP loads and resumes (#23311, #23316 by @koeria).
+      - Fixed startup authentication failures when auth broker or gateway instances are launched concurrently for the first time (#23062 by @pasquale95).
+      - Python Eval’s wait(handles, raise_errors=False) now returns schema validation errors alongside the other handle results instead of aborting the entire call (#23389 by @eggpeat).
+      - local:// log links in /tan clones now resolve to the clone’s own output (#23362 by @eggpeat).
+      - After a daemon reconnect, sessions no longer retain ownership of replaced services, block waiting on completed services, or unnecessarily keep persistent services leased (#22845 by @eggpeat).
+      - Advisor reviews now honor configured thinking budgets and the Kimi API format, while retaining each model’s default budget when none is set (#22842 by @eggpeat).
+      - read no longer treats new audio renders or changed video previews as duplicates just because their file metadata matches (#22710 by @korri123).
+      - ACP and RPC /todo done and /todo drop with no argument mark every task completed or abandoned instead of leaving the list unchanged while reporting success, and a rejected /todo edit reports the error instead of claiming success (#20680 by @eggpeat)
+      - Fixed the token rate overlapping time to first token on usage rows in narrow Tern panes (#22763 by @eggpeat).
+      - /mcp enable and /mcp disable no longer copy a discovered MCP server's definition into your config, and a server held off by disabledServers is no longer reported as already enabled (#20079 by @eggpeat)
+      - ACP steering requests sent while a background run streams before the client prompt has started its own run now wait for the client prompt's run instead of being injected into the background run, where their answer never reached the client (#19316 by @eggpeat)
+      - Reopening or switching to a session whose only thinking level came from a temporary retry fallback now uses the configured default thinking level instead of the fallback's (#19394 by @eggpeat)
+      - Spotlight's compacted view of a fixed-width ASCII table keeps an empty cell in its column instead of shifting later values left (#22433 by @eggpeat)
+      - Fixed the SDK examples and README quick reference so they work with the published package APIs (#19192 by @eggpeat)
+      Removed
+      - Removed the Factory Droid provider (factory-droid), its /login factory-droid sign-in, and its credit-rate badges from the model picker (#23382 by @Xytronix).
+      @oh-my-pi/pi-natives
+      Fixed
+      - Fixed repeated macOS alerts about the native module failing to open when the Chrome extension was the first to launch omp after an update (#22863, #23228 by @koeria).
+      - Fixed a Linux issue where running many omp processes slowed file locking system-wide and could delay startup by minutes (#23233 by @sjawhar).
+      - Fixed restore, checkout, and patch application writing or deleting through a symlink in the worktree: a symlink at the path or a parent directory is now replaced instead of followed, removals no longer follow a symlinked parent, and restore no longer runs symlink targets through smudge filters (#19315 by @eggpeat).
+      @oh-my-pi/pi-tui
+      Breaking Changes
+      - flattenLine is no longer exported from @oh-my-pi/pi-tui/text/sanitize. Import it from @oh-my-pi/pi-utils or @oh-my-pi/pi-utils/format instead (#23299 by @pasquale95).
+      Fixed
+      - Rendered code no longer sends escape sequences or control characters from the source text to the terminal.
+      - Fixed long Tern sessions flooding slow terminals with transcript redraws, and late Tern replies leaking into the shell after exit (#22763 by @eggpeat).
+      @oh-my-pi/pi-utils
+      Added
+      - The utils package now exports flattenLine, previously available from @oh-my-pi/pi-tui/text/sanitize. It collapses consecutive whitespace into a single space and trims leading and trailing whitespace (#23299 by @pasquale95).
+      What's Changed
+      - fix(coding-agent): distinguish regenerated media in repeat-read warnings by @korri123 in https://github.com/can1357/oh-my-pi/pull/22710
+      - ci: Developer ID-sign and notarize the macOS native addon before embedding by @koeria in https://github.com/can1357/oh-my-pi/pull/23228
+      - fix(coding-agent): let completion menus navigate in Vim Normal mode by @Yahiro025 in https://github.com/can1357/oh-my-pi/pull/23141
+      - docs(settings): explain composer predictions and how to turn them off by @Yahiro025 in https://github.com/can1357/oh-my-pi/pull/23143
+      - fix(tui): collapse SVG source on text-only terminals by @Yahiro025 in https://github.com/can1357/oh-my-pi/pull/23146
+      - feat(coding-agent): filter Agent Hub rows by task summary by @Yahiro025 in https://github.com/can1357/oh-my-pi/pull/23147
+      - fix(coding-agent): honor PI_PROXY_ for model discovery by @Xytronix in https://github.com/can1357/oh-my-pi/pull/23150
+      - fix(tui): stopped completing tokens inside composer chip labels by @roboomp in https://github.com/can1357/oh-my-pi/pull/23159
+      - fix(tools): honored artifact spill and tail windows in output sinks by @roboomp in https://github.com/can1357/oh-my-pi/pull/23181
+      - fix(mcp): keep meaningful empty-string optional args at the MCP boundary by @koeria in https://github.com/can1357/oh-my-pi/pull/23198
+      - robomp: keep SQLite calls off the event loop so the dashboard stops wedging on "syncing…" by @koeria in https://github.com/can1357/oh-my-pi/pull/23222
+      - fix(natives): read the process's POSIX locks once, not /proc/locks per locked file by @sjawhar in https://github.com/can1357/oh-my-pi/pull/23233
+      - feat(catalog): support pinned Jev 1.16 image judgments by @xiyihan0 in https://github.com/can1357/oh-my-pi/pull/23267
+      - fix(ai): honor per-request costs reported by LiteLLM by @J4ck1e2000 in https://github.com/can1357/oh-my-pi/pull/23274
+      - fix(coding-agent): authenticated gitlab.com reads with the user's GitLab login by @connect-kai in https://github.com/can1357/oh-my-pi/pull/23281
+      - fix(coding-agent): unwrap JSON-encoded todo operation in op by @Jayvinz in https://github.com/can1357/oh-my-pi/pull/23332
+      - fix(config): match provider wildcard models by @justdoGIT in https://github.com/can1357/oh-my-pi/pull/23334
+      - fix(coding-agent): wrapped long ask form pre lines instead of cutting them by @roboomp in https://github.com/can1357/oh-my-pi/pull/23341
+      - fix(coding-agent): counted empty wait polls in the tool-call loop guard by @daemonsysph in https://github.com/can1357/oh-my-pi/pull/23194
+      - refactor(coding-agent): made tiny/text and html-form/data bundlable for Node by @pasquale95 in https://github.com/can1357/oh-my-pi/pull/23299
+      - fix(coding-agent): create auth-broker token file atomically by @pasquale95 in https://github.com/can1357/oh-my-pi/pull/23062
+      - feat(rpc): followed btw.inject when btw omits inject by @pasquale95 in https://github.com/can1357/oh-my-pi/pull/23067
+      - feat(rpc): report the advisor roster in get_state by @pasquale95 in https://github.com/can1357/oh-my-pi/pull/23206
+      - feat(rpc): report extended context and computer use in get_state by @pasquale95 in https://github.com/can1357/oh-my-pi/pull/22892
+      - feat(ai,rpc): decide Fast support by one wire rule and report it in get_state by @pasquale95 in https://github.com/can1357/oh-my-pi/pull/23207
+      - feat(rpc): plan mode over RPC by @pasquale95 in https://github.com/can1357/oh-my-pi/pull/23176
+      - fix(coding-agent): respect API output limits on cache replays by @ryanskidmore in https://github.com/can1357/oh-my-pi/pull/23347
+      - refactor(ai): remove the Factory Droid provider by @Xytronix in https://github.com/can1357/oh-my-pi/pull/23382
+      - fix(ai): retire abandoned Antigravity tool turns by @eggpeat in https://github.com/can1357/oh-my-pi/pull/19391
+      - fix(coding-agent): apply thinking budgets and Kimi format to advisors by @eggpeat in https://github.com/can1357/oh-my-pi/pull/22842
+      - fix(launch): guard owned-service lease retakes on daemon reconnect by @eggpeat in https://github.com/can1357/oh-my-pi/pull/22845
+      - fix(session): adopt parent artifact manager in tan clones by @eggpeat in https://github.com/can1357/oh-my-pi/pull/23362
+      - test(ai): make completion retention checks deterministic by @eggpeat in https://github.com/can1357/oh-my-pi/pull/23363
+      - fix(eval): keep Python wait's schema parse failures in their slot by @eggpeat in https://github.com/can1357/oh-my-pi/pull/23389
+      - fix(coding-agent): retry json-mode turns after streamed text by @abilliontokens in https://github.com/can1357/oh-my-pi/pull/22088
+      - fix(catalog): keep the first-event stream timeout on loopback base URLs by @abilliontokens in https://github.com/can1357/oh-my-pi/pull/22092
+      - feat(catalog): add native SubQ provider (Savant + Snap) with encrypted-reasoning handling by @abilliontokens in https://github.com/can1357/oh-my-pi/pull/22535
+      - feat(rpc): report dictation availability in get_state by @pasquale95 in https://github.com/can1357/oh-my-pi/pull/23372
+      - feat(rpc): local handoff over RPC by @pasquale95 in https://github.com/can1357/oh-my-pi/pull/23369
+      - feat(coding-agent): published the standalone tool-view renderer in the npm package by @pasquale95 in https://github.com/can1357/oh-my-pi/pull/23346
+      - docs(sdk): align quick starts with current package exports by @eggpeat in https://github.com/can1357/oh-my-pi/pull/19192
+      - fix(vcs): avoid writing through symlinks during restore and checkout by @eggpeat in https://github.com/can1357/oh-my-pi/pull/19315
+      - fix(session): restore defaults after fallback-only thinking entries by @eggpeat in https://github.com/can1357/oh-my-pi/pull/19394
+      - fix(mcp): toggle discovered servers without copying their definitions by @eggpeat in https://github.com/can1357/oh-my-pi/pull/20079
+      - fix(ai): preserve caller abort reason in built-in stream wrapper by @eggpeat in https://github.com/can1357/oh-my-pi/pull/20644
+      - fix(coding-agent): make ACP/RPC /todo done and drop update every task by @eggpeat in https://github.com/can1357/oh-my-pi/pull/20680
+      - fix(ai): release antigravity-cli hosts of finished side requests by @eggpeat in https://github.com/can1357/oh-my-pi/pull/22085
+      - fix(spotlight): keep empty cells aligned in fixed-width tables by @eggpeat in https://github.com/can1357/oh-my-pi/pull/22433
+      - fix(tui): pace Tern redraws and wrap narrow usage rows by @eggpeat in https://github.com/can1357/oh-my-pi/pull/22763
+      - fix(agent): skip excluded messages in compaction cuts and token counts by @eggpeat in https://github.com/can1357/oh-my-pi/pull/23370
+      - fix(compaction): recover from oversized antigravity replays by @eggpeat in https://github.com/can1357/oh-my-pi/pull/23376
+      - fix(acp): keep steers on client-owned runs by @eggpeat in https://github.com/can1357/oh-my-pi/pull/19316
+      New Contributors
+      - @xiyihan0 made their first contribution in https://github.com/can1357/oh-my-pi/pull/23267
+      - @Jayvinz made their first contribution in https://github.com/can1357/oh-my-pi/pull/23332
+      - @daemonsysph made their first contribution in https://github.com/can1357/oh-my-pi/pull/23194
+      Full Changelog: https://github.com/can1357/oh-my-pi/compare/v19.8.2...v19.8.3
+  ReleaseTime: 2026-12-19T04:58:26.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: can1357.oh-my-pi
+    PackageVersion: 19.8.3
+    SourceVersion: 19.8.3
+    PackageLocale: en-US
+    PublicationBindings:
+    - Mode: PullRequest
+      Writer:
+        Kind: GitHub
+        RepositoryId: "395891736"
+        ManifestPath: manifests
+      Destination:
+        Kind: GitHub
+        RepositoryId: "197275551"
+        ManifestPath: manifests
+      BaseRef: master
+  Lookup:
+    Repository: can1357/oh-my-pi
+    Tag: v19.8.3
+    ReleaseId: "488790168"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []

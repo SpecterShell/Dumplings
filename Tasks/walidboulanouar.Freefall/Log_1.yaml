@@ -1,0 +1,136 @@
+StateFormat: 2
+State:
+  Version: 0.3.0
+  Installer:
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/walidboulanouar/freefall/releases/download/v0.3.0/Freefall-windows-x64.msi
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Freefall 0.3.0 carries about 200 changes made since 0.2.0, most of them reported or written by people testing 0.2.0. Live voice gets a faster default model and a full-duplex option, push to talk always has a way to hear you, and the Windows installer works much better. Website: https://freefall.run
+      What's new in 0.3.0
+      Highlights
+      - Live voice uses Google's gemini-live-1 by default, chosen by measurement: in our tests it started speaking sooner than the previous default and obeyed "stop" every time. If it cannot connect, Freefall tries Google's previous Live model, never another company. A model you already picked is kept.
+      - Full-duplex Live voice (opt-in): Google's gemini-live-duplex-1 listens while it talks. Talk over it and its voice and running actions stop; say "stop" and the work stops. Its actions can come several seconds late and Google's free tier allows 5 sessions a day, so it is a choice, not the default.
+      - Push to talk always has a way to hear you. When your speech-to-text has no key or is down, Freefall uses a speech model already downloaded on your computer, then on a Mac Apple's on-device speech.
+      - Gemini Decision 2 can be the safety check, with the Gemini key you already have, and the Mac app names Google when it is.
+      - On first launch Freefall picks the best working model from our benchmark (one that passed every safety check) and keeps that pick across launches. A model you choose always wins.
+      Mac
+      - Onboarding in three steps: sign in with an agent you already use, grant permissions (setup picks up where you left off), and pick a speech model.
+      - "See it work first" shows a safe dry run (a scroll down) before any setup.
+      - The Local option defaults to Qwen3-VL 4B, and onboarding tells you the ollama pull command to get it.
+      - Freefall names a missing permission before it sends your request, instead of failing halfway.
+      - A Screen Recording check that wrongly says the permission is missing no longer stops a request.
+      - Microphones: a 48 kHz mic next to a 44.1 kHz output now starts, audio no longer goes silent on some external inputs, and Freefall tells you when no audio arrives at all.
+      - The companion shows Listening only while the mic is really open, recovers by itself after an error, and says plainly what went wrong.
+      - Screen capture no longer stalls while a Freefall window is showing, and a still screen no longer looks like a dead stream.
+      - Private mode follows the shared app when you move it to another display.
+      - The command box always stays fully on screen.
+      - Settings are easier to use with VoiceOver, History search ignores stray spaces, and the task history no longer grows without limit.
+      - Copy a report copies a diagnostic report with no keys, request text or screen content, and the brain's last logs are kept across restarts.
+      - macOS 27.3: a build made with the newest SDK opens on 27.2, and the "System & App Protection Override" permission is named and explained.
+      - Intel Macs are not supported, and Freefall now says so plainly instead of failing.
+      - Password fields are blacked out in every frame before it leaves your Mac: the focused one always, including a focused password field on a web page, or no frame is sent. Other password fields on screen are covered on a best-effort basis, and in Chrome and other Chromium browsers it is best effort for now.
+      - Lock screen, log out and Force Quit shortcuts are never sent.
+      - Private Drive types only while the shared app is in front, and refuses system shortcuts and screenshots.
+      - Sign in with ChatGPT: one click runs the Codex sign-in and switches to your ChatGPT plan, with the usual disclosure first.
+      - freefall doctor reports Freefall.app's own permissions, not only those of the terminal it runs in, so an agent that installed Freefall gets the right fix.
+      - When Live is refused, the app names the setting that keeps it off: the on-device speech model, or the switch that keeps your voice on this Mac.
+      - When another program (Docker Desktop, for example) holds the brain's port, the app starts its brain on the next free port and says so, instead of staying "not reachable".
+      - Building from source: make app signs with a stable identity, so macOS keeps the Screen Recording, Accessibility and Microphone permissions across rebuilds.
+      Windows (preview)
+      - The installer ships a Python signed by the Python Software Foundation, so Smart App Control no longer blocks the brain.
+      - The installer has setup pages and a Start menu entry, and puts freefall-brain and freefall-windows on your PATH, so they work by name in CMD and PowerShell. Uninstalling removes all of it.
+      - freefall-windows run from a terminal starts the installed brain when none is running and stops it at the end. If the brain cannot start, you see the brain's own error instead of "connection refused".
+      - Typing is steadier: one character at a time with a short pause. A single typed text over 1,000 characters is refused instead of half sent.
+      - Background mode refuses actions that would steal focus from what you are doing, and the client refuses Background mode unless you name an app with --private.
+      - The monitor layout refreshes when you change displays, and console programs in Windows Terminal are handled.
+      - Win+L (lock) and Win+R (the Run box) ask first.
+      - The client needs no Visual C++ runtime.
+      - File paths type correctly, backslashes included, and held keys are released with the keyboard layout they were pressed in. The CLI shows the key codes it sends.
+      - A slow answer from the brain no longer ends the session.
+      - When capture cannot start, Freefall says why (a service session, or Windows refusing) instead of blaming your Windows version.
+      - In File Explorer, the open folder's items are read, not the desktop icons.
+      - Portrait screens are scaled down like landscape ones.
+      - Private mode lists the windows it looked at when no app matches, and never picks the shared host window of Store apps.
+      - freefall doctor checks that your microphone opens.
+      Linux (preview)
+      - On Wayland, capture waits for the first frame instead of failing at start.
+      - Private mode waits for the app to appear on the accessibility bus.
+      - Ctrl+C on the AppImage stops only the processes it started.
+      - The client refuses Background mode unless you name an app with --private.
+      - Wayland capture works on niri and always links to the right screen stream.
+      - Background mode presses buttons on desktops in any language.
+      - Without the system's PipeWire library, the AppImage says what to install instead of a loader error, and freefall doctor no longer says the AppImage's own Python is missing.
+      - The client takes --max-width.
+      Windows and Linux
+      - An OK button in a dialog such as "Delete report? This cannot be undone." now asks first, as on the Mac.
+      - Scrolling moves by the amount asked, in the direction asked.
+      - A missing model key, or a model that only works for the demo, ends the request at once with the brain's message. The help names the fix for your system (setx on Windows, export on Linux) and says to restart, instead of Mac-only advice.
+      - The client checks that the brain on this computer is the one it started before sending it anything. A second launch says Freefall is already running instead of hanging, and on Windows a taken port moves the brain to the next free one.
+      All platforms
+      Safety:
+      - Quitting an app and closing a window or tab always ask first (Cmd+Q, Cmd+W, Alt+F4, Ctrl+W, Ctrl+Q, Ctrl+F4), even with confirmations turned off.
+      - Pressing Return in a focused chat or text field asks first. The confirmation can never approve itself, and keys typed before a confirmation opens never answer it.
+      - Replaying a saved task goes through the same safety checks, and every risky step asks again.
+      - More dangerous commands are caught before they run, such as a download piped into a shell or an interpreter, encoded PowerShell, and commands disguised inside shell case blocks or arithmetic.
+      - A stop during a routine replay ends it as stopped, never as done.
+      - The Mac app and the Windows and Linux clients name every hosted service the brain sends your screen, text or audio to, the safety check and speech-to-text included.
+      - On Windows and Linux, nothing is captured or sent before you agree. The client names every service that gets your screen and asks once for that set of services (Enter, or --yes), and remembers your answer. Without --text it only checks the connection and sends no screen.
+      - More disguised ways to start encoded PowerShell are caught, and Microsoft Defender settings that lower protection ask first.
+      - A direct command that clicks Send, or Confirm in a send dialog, asks first.
+      - When the safety check rejects a step, the rest of that reply does not run.
+      - Links open only when they are web or mail links (http, https, mailto).
+      - Only one agent acts at a time, and the Mac app's built-in brain answers only the app.
+      - When your planner runs on your own computer, the safety check and speech-to-text stay on it too, unless you choose a hosted one.
+      Speed and reliability:
+      - Each action is checked on the first screen captured after it. In a simulated worst case (the screen frame arrives before the input is acknowledged), a verified action went from 3.6 s to 2.1 s.
+      - Push to talk starts transcribing in the pause before you let go, and a fan or hum no longer keeps hands-free listening open.
+      - Open menus, popovers and dialogs are found first, and a busy screen sends fewer frames to the model.
+      - A streamed action runs once, even when the connection drops and retries.
+      - Stop works at any moment: it cancels the running task first and is checked again right before every input.
+      - When a click or Return changes nothing, the model is told, and the task is not marked done.
+      - A failed task names the real cause, with the model and the server it used, and says what to do next.
+      - A busy model or a dropped connection gets one retry when nothing of that step has run yet.
+      - A reply cut off at the model's length limit does not run its half-written last line.
+      - A model server on your own computer gets up to 300 s per reply, and a timeout there says how to fix it.
+      - A screen element list with a duplicate number is refused, so an action never lands on the wrong element.
+      - A rare crash when a step was refused before it started is gone, and stopping the brain cancels requests still in flight.
+      - A remote pointing server is reached through your system proxy, like the other connections.
+      - Quick commands without a model: find, back, forward, reload, new tab and undo, in English and Spanish, in known browsers, now including Tor Browser and Mullvad Browser.
+      - Apps open by their translated names, and "open" with a spoken web address works.
+      - CLI: a wrong provider, a bad port or a config that is not a regular file gives a one-line error instead of a traceback. freefall doctor shows your data folder, its stores and whether it is private, and its output fits the terminal width, CJK and emoji included.
+      - MCP: task ids stay unique across brain restarts, and a task waiting for you reports that it needs input.
+      Models:
+      - Qwen3-VL, Qwen3.5 and Holo3.1 planners use their own coordinate grid, so they point more accurately.
+      - The newest Gemini task models work through OpenRouter, and their thinking gets room to answer.
+      - ChatGPT plan: codex login works without restarting the brain, and a model your plan does not offer says what to do.
+      - Ollama sends OLLAMA_API_KEY for servers and gateways that ask for a key.
+      - A model you set in config.toml wins over the app's default on the same service, and a model the server does not know is named in the error.
+      - Nemotron 3.5 Decision can be the safety model.
+      - reasoning_effort for OpenAI-compatible servers, and DeepSeek in onboarding.
+      - A missing key reads "No key for " in the app and fails clearly in freefall doctor, which now also pings your text model.
+      - Ollama gets one more try when its reply cannot be read, and an empty reply stops the planner instead of resending the screen.
+      - Live: one action at a time, and Stop cancels cleanly. After an action, changed frames come faster for 2 s, a typed request to Gemini Live carries its screenshots, and a late disconnect no longer shows an error once a new Live session started.
+      - BENCHMARKS.md publishes planner results (direct OpenAI and OpenRouter so far) and push-to-talk latency.
+      Thanks
+      Most of these changes came from people who tested 0.2.0 and opened issues and pull requests. Thank you to:
+      @07adarsh1, @1433223xiao, @5aranx, @7Kwizz, @abdulhannan444, @abhisheksharma001, @AbuSufian777, @ADanMan, @Aditya-1711, @ameencaslam, @amurchadha, @anton-fomichev, @antonygiomarxdev, @boboluya, @bqshen0828, @bubugx, @Ch1nYu, @chikusallc-debug, @codingfeng-fufu, @dahani9091, @ddddddddwp, @denics, @Duggineniakhil, @duyphan26outsourcing, @ejajmahmud, @Elioooon, @Epaphraspalepogu, @etShaw-zh, @fakeou, @fetw882, @fiodorov9, @fizzexual, @frieddeli, @GeneralTony007, @giampaolocasolla, @GrandeTartarie, @hakarrr, @HankGrimm, @harshakhiltaylor, @Harshit17x, @hayyanshakeel, @hyy829119, @Jackzigen, @jb510, @jiangjiangshishi123, @jjakemaness, @Joaov41, @justrightnow, @JYYYYYT, @Kaviraj19, @KeyganTheGreat, @koukeyu1-code, @lewis-spruce, @luisalima, @LuisBrel, @MSedgeMC, @mubtikr, @muhammadali-og, @mukunda-jadhav, @myselfshravan, @Naman123935, @nirajkhetre, @nivokvo, @oakawol, @patilakshay111, @pdl-clay, @pixel-apprentice, @pranaysingh-27, @PrathameshKulkarni2k4, @RAJA-SABARINATH, @ramihassen95, @RanaAhmar, @ritwiz06, @rudycelekli, @rupak-eng, @rxmna8502, @Sachin-dev001, @sagarithm, @Sreyash308, @StoneHub, @sudo-stvk, @SujalXplores, @SvenTo, @sx4im, @szunaj13pl, @ThalesMMS, @Theskr142, @toyomori-dev, @tuckj3569, @urveesh09, @uyg7x, @VIKSIT-GARG, @YogendraChukka01, @yokshith09, @Yoosuf01, @yutianjiang39, @zhaosenlin12-creator
+      Known limits
+      - The Mac app is not signed or notarized yet, so macOS asks you to approve the first open (see above). The one-line installer checks the download and skips that step.
+      - Apple silicon only on macOS. Intel Macs are not supported.
+      - Windows and Linux are previews. They are built and tested in CI, but still need more testing on real machines: expect rough edges, and please report what you find. Drawing on screen is macOS only for now.
+      - Live mode is a preview.
+      - The built-in Mac update check stays off until a release signing key is published. Download new versions from the Releases page until then.
+      Links
+      - Website: https://freefall.run
+      - README and documentation: https://github.com/walidboulanouar/freefall#readme
+      - Report a bug or ask for a feature: https://github.com/walidboulanouar/freefall/issues
+      - Contribute: https://github.com/walidboulanouar/freefall/blob/main/CONTRIBUTING.md
+      - Report a security issue privately: https://github.com/walidboulanouar/freefall/blob/main/SECURITY.md
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/walidboulanouar/freefall/releases/tag/v0.3.0
+  ReleaseTime: 2026-12-17T06:43:31.0000000Z

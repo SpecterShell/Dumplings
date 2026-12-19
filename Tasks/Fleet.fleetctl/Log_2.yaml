@@ -1,0 +1,27 @@
+StateFormat: 2
+State:
+  Version: 5.0.1
+  Installer:
+  - Architecture: x64
+    InstallerUrl: https://github.com/fleetdm/fleet/releases/download/fleet-v5.0.1/fleetctl_v5.0.1_windows_amd64.zip
+    NestedInstallerFiles:
+    - RelativeFilePath: fleetctl_v5.0.1_windows_amd64\fleetctl.exe
+      PortableCommandAlias: fleetctl
+  - Architecture: arm64
+    InstallerUrl: https://github.com/fleetdm/fleet/releases/download/fleet-v5.0.1/fleetctl_v5.0.1_windows_arm64.zip
+    NestedInstallerFiles:
+    - RelativeFilePath: fleetctl_v5.0.1_windows_arm64\fleetctl.exe
+      PortableCommandAlias: fleetctl
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Bug fixes
+      - Made macOS recovery lock password viewable when the current password is known and confirmed on the device.
+      - Improved ACME endpoints handling
+      - Updated Google conditional access so a Fleet server connects once Google confirms that the Workspace's super admin delegated the server's service account, without Fleet approving the server first. Connecting now also needs the https://www.googleapis.com/auth/cloud-identity.devices.readonly scope in the service account's domain-wide delegation. Integrations that are already connected don't need the new scope until they connect again.
+      - Fleet now logs an activity when it sets a new Recovery Lock password after a Mac re-enrolls in MDM.
+      - Improved logging of malformed/invalid SCEP requests
+  - Key: ReleaseNotesUrl
+    Value: https://github.com/fleetdm/fleet/releases/tag/fleet-v5.0.1
+  ReleaseTime: 2026-12-19T04:48:51.0000000Z
