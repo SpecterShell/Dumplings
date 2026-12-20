@@ -1,0 +1,396 @@
+StateFormat: 2
+State:
+  Version: 3.0.0
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/anywhere-labs/Agents-Anywhere/releases/download/v3.0.0/AgentsAnywhere-3.0.0-win-x64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Agents Anywhere v3.0.0
+      Desktop Installers
+      Download the installer for your platform from the assets below (includes latest*.yml and .blockmap feeds for automatic updates, plus SHA256SUMS.txt).
+      On macOS, pick mac-arm64.dmg for Apple Silicon or mac-x64.dmg for Intel.
+      Android Client
+      Download the signed .apk (direct install) or .aab (Play Store bundle) from the release assets below.
+      Agents Anywhere & Orches CLI (anywhere-cli / orches)
+      npm install -g anywhere-cli@latest
+      (Offline .tgz package is also attached in release assets.)
+      Server v3 Docker Images (GHCR, linux/amd64 + linux/arm64)
+      docker pull ghcr.io/anywhere-labs/aa-control:3.0.0
+      docker pull ghcr.io/anywhere-labs/aa-web:3.0.0
+      docker pull ghcr.io/anywhere-labs/aa-router:3.0.0
+      What's Changed
+      - fix(con+dsk): Desktop 自带 Pi 运行环境，Pi 准备不再卡住启动 by @congwa in https://github.com/anywhere-labs/Agents-Anywhere/pull/657
+      - feat(be+fe+dsk): 运行中继续发消息，Server 排队并在回合结束后派发 by @congwa in https://github.com/anywhere-labs/Agents-Anywhere/pull/658
+      - fix(android): 发送失败的消息可以查看原因并删除 by @xipian1216 in https://github.com/anywhere-labs/Agents-Anywhere/pull/660
+      - fix(android): 进入会话不再恢复到上次停留的「文件」页 by @xipian1216 in https://github.com/anywhere-labs/Agents-Anywhere/pull/661
+      - fix(android): 推理正文改用常规字重，避免 HyperOS 4 设备展开时闪退 by @xipian1216 in https://github.com/anywhere-labs/Agents-Anywhere/pull/662
+      - docs(readme): 新增七牛云与 Fenno.ai 赞助位 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/663
+      - feat(connector): 接入六个官方 ACP Agent by @congwa in https://github.com/anywhere-labs/Agents-Anywhere/pull/629
+      - feat(android+ios): 运行中继续发消息，接入 Server 消息队列 by @congwa in https://github.com/anywhere-labs/Agents-Anywhere/pull/659
+      - ACP 统一接入 Plan 模式并支持 Pi 首轮规划 by @congwa in https://github.com/anywhere-labs/Agents-Anywhere/pull/631
+      - fix(connector): 将 ACP 思考内容投影为 reasoning by @Lanstzz in https://github.com/anywhere-labs/Agents-Anywhere/pull/736
+      - docs(readme): 更新七牛云赞助 logo by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/779
+      - chore(dsh): 插件测试基线升到 DSH 0.2.2-rc.4 by @xipian1216 in https://github.com/anywhere-labs/Agents-Anywhere/pull/780
+      - chore(dsh): 插件测试基线升到 DSH 0.2.2-rc.5 by @xipian1216 in https://github.com/anywhere-labs/Agents-Anywhere/pull/784
+      - fix(dsh): AA 插件退出登录前弹窗确认 by @xipian1216 in https://github.com/anywhere-labs/Agents-Anywhere/pull/789
+      - docs(v3): 定稿控制面、MeshCall 隧道与设备级端到端加密准入方案 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/798
+      - feat(contracts): AA v3 1.0 契约、多设备会话合并 fixtures 与 v3poc 对齐说明 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/800
+      - docs(v3): 定稿加密推送不发正文、PG+Redis 单一实现及 MeshCall v0.4.0 基线 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/802
+      - feat(be): 新增 AA v3 轻控制面 server-v3（aa.v3.Control、聚合扇出、MCP、推送与 3.0 迁移） by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/803
+      - docs(v3): 记录随身助手（Pi Lite）与限额大文件云盘方案 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/804
+      - feat(con): add TypeScript AA v3 Connector with Local-First Router and Server v3 interop by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/805
+      - feat(be): 为 server-v3 接入 OIDC/JWKS 认证模式与权益声明（保留 local 兜底） by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/808
+      - feat(be): 为 server-v3 实现限额大文件云盘与 S3 预签名中转服务 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/809
+      - feat(be): 为 server-v3 实现助手对话整包同步、KEK/DEK 密钥信封与 Tokens Anywhere 托管 Key 复用 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/810
+      - fix(dsh): 适配 DSH 0.2.3-alpha.2 by @xipian1216 in https://github.com/anywhere-labs/Agents-Anywhere/pull/829
+      - fix(dsh): DSH 0.2.3 中「远程控制」弹窗不再被官方组件样式压窄 by @xipian1216 in https://github.com/anywhere-labs/Agents-Anywhere/pull/830
+      - fix(be): 暂时把 redis-py 限制在 8.2 以下，修复 fakeredis 导致的测试失败 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/843
+      - feat(fe): 新增 AA v3 Web 工作台与随身助手 Pi Lite（web-v3） by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/812
+      - fix(con): connector-v3 启动时连不上的 Router 恢复后自动注册 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/813
+      - fix(con): connector-v3 接上真实 ACP Agent 时的几处问题 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/816
+      - docs(v3): 客户端信息架构、界面模式与附件方案 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/817
+      - chore(v3): 本地全栈一键启动与真实 Agent 端到端脚本 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/818
+      - feat(con): v3 终端：真 PTY、屏幕快照首帧、seq 续传与单控制者 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/820
+      - feat(fe): web-v3 终端改用 xterm.js，实现控制权、快照首帧与触屏手势 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/815
+      - feat(con): 附件按对话存进项目的 .agents-anywhere，并支持经云盘中转大附件 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/821
+      - feat(fe): 新增移动端单文件渲染包 web-v3/embed（aa.render/2 bridge） by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/822
+      - feat(be+fe): 外部 MCP 客户端可在 Web 授权页完成 OAuth 授权 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/823
+      - feat(con): 加密设备支持手动输入配对码，不必扫码 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/826
+      - feat(fe): web-v3 配对加密设备时可以直接输入配对码 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/827
+      - feat(desktop): 新增 AA v3 Desktop（desktop-v3）：本地提供 web-v3，托管 connector-v3 与本地 Router by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/825
+      - feat(fe): web-v3 工作台客户端体验（导航、对话、输入框、附件、设备页） by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/828
+      - fix(fe): web-v3 刷新登录后不再用旧 token 覆盖新 token，登录失效时回到登录页 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/831
+      - feat(con): 选好 Agent 就预先启动，提前给出模型和权限选项 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/836
+      - feat(con): 设备页按 Agent 管理：开关、停止和本机设置 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/839
+      - feat(con): 重启 Agent 后恢复之前的上下文，并回收空闲进程 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/844
+      - feat(be+fe): v3 云盘支持文件夹和路径，新增云盘页面 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/840
+      - feat(fe): web-v3 重排布局与信息层级，新对话预先启动 Agent，设备页管理 Agent by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/841
+      - fix(fe): web-v3 随身助手云端文件同步不再重复下载，加密文件可以解密 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/842
+      - feat(be+fe): 回复里的 drive:/ 引用可以点开，打开云盘里的文件夹或文件 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/845
+      - feat(be): 为 server-v3 接入真实 APNs 与 FCM HTTP v1 推送发送器 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/814
+      - feat(v3): 自托管 Compose（Caddy + web-v3 + server-v3 + Router + 可选云盘） by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/824
+      - feat(fe): 随身助手实验性本地 JS 执行（QuickJS-WASM）与被控模式客户端 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/819
+      - feat(dsh): 为 AA 插件添加中英文插件描述图 by @xipian1216 in https://github.com/anywhere-labs/Agents-Anywhere/pull/880
+      - feat(dsh): 为 AA 插件添加 DSH 风格的插件图标 by @xipian1216 in https://github.com/anywhere-labs/Agents-Anywhere/pull/882
+      - chore(readme): 更新企业微信群二维码 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/883
+      - feat(v3): clean v3 rewrite — connector-v3, web-v3, desktop-v3 on AAP v0.1 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/885
+      - fix(dsh): 适配 DSH 0.2.3-alpha.4 并过滤侧边会话 by @xipian1216 in https://github.com/anywhere-labs/Agents-Anywhere/pull/892
+      - feat(v3): server-v3, Orches & Drive, AAP adapters, offline local MCP, and v3 workbench polish by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/901
+      - docs(release): add v3.0.0-alpha.1 pre-release notes by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/902
+      - fix(dsh): 补齐 DSH 0.2.3-alpha.4 体验对齐并跳过侧边会话扫描 by @xipian1216 in https://github.com/anywhere-labs/Agents-Anywhere/pull/903
+      - docs(release): refine v3.0.0-alpha.1 release notes by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/904
+      - docs(release): remove mermaid diagram and refine E2EE notes for v3.0.0-alpha.1 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/905
+      - fix(web-v3): make device logs horizontally scrollable and optimize mobile toolbar by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/906
+      - fix(dsk+fe): inherit v2 desktop/web icons and fix Windows titlebar spacing and tooltip by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/907
+      - feat(v3): desktop auto-update, Windows multi-drive paths, agy native steer, and Codex-style composer by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/908
+      - fix(connector-v3): probe Windows .cmd/.bat agent versions via cmd.exe by @zp-home in https://github.com/anywhere-labs/Agents-Anywhere/pull/909
+      - feat(v3): single-domain hosting, desktop onboarding, enrollment modal, device name sync, and bounded first-frame snapshots by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/914
+      - feat(v3): v3.0.0-beta.1 — 22-tool MCP, Codex lock read-only fallback, Windows file:// fix, web side browser & OIDC polish by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/918
+      - fix(v3): 修复桌面启动、会话历史和 Windows 项目重复分组 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/919
+      - fix(con+fe): eliminate 30s MeshCall drain stall on remote enroll and mode switch by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/920
+      - feat(be+fe): support multi-site Tokens Anywhere selection on Web (.com / .cn) by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/921
+      - fix(fe+dsk): fix tokens callback auth race, Desktop sign-out/offline UX, and macOS Universal builds by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/922
+      - fix(dsk): include app.asar.unpacked meshcall-router in macOS Universal x64ArchFiles by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/923
+      - chore(fe): cache yarn install layer and support configurable npm mirror in v3 web Docker build by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/924
+      - perf(dsk): bundle connector-v3 into single JS file and speed up macOS signing by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/926
+      - fix(con): restore Pi ACP startup on Windows by @zp-home in https://github.com/anywhere-labs/Agents-Anywhere/pull/925
+      - fix(con+be+fe): recover revoked device binding, unify remote/E2EE switches, unbind on sign-out, and poll login every 1s by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/927
+      - fix(con+be+fe): always use remote MCP when signed in, raise default Drive quota to 2 GiB, and stream Drive uploads by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/928
+      - docs(release): add v3.0.0-beta.1 release notes by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/929
+      - docs(release): document E2EE known issues for v3.0.0-beta.1 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/930
+      - fix(con+fe): put newly created sessions first and add pure-frontend E2EE recovery by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/931
+      - feat(dsk+fe): add Desktop factory reset with scope disclosure, non-secret backup export, and progress by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/932
+      - fix(con): re-vendor AAP adapters with agy/acp/claude/codex elicitation support by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/937
+      - feat(fe): highlight terminal commands and their colour output by @1orz in https://github.com/anywhere-labs/Agents-Anywhere/pull/934
+      - feat(fe): syntax-highlight diffs in the side panel's Changes tab by @1orz in https://github.com/anywhere-labs/Agents-Anywhere/pull/936
+      - fix(v3): Redis Pub/Sub multiplexing, RPC resilience, live OAuth entitlements, SAS lock, Pi & UI fixes by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/940
+      - fix(con+dsk+fe): harden client reconnects, dynamic credentials, wake recovery and Windows terminal fallback by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/941
+      - fix(be+fe): harden v3 router timeouts, multi-worker cluster safety, UI error states, and resource leaks by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/942
+      - fix(v3): eliminate client/connector request storms, lock races, and lifecycle leaks by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/944
+      - fix(be): harden v3 auth atomicity, previews, multi-worker safety & 3-node cluster support by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/945
+      - chore(v3): upgrade meshcall and meshcall-router to v0.5.1 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/946
+      - feat(con+fe+dsk): Orches CLI + Skill, opt-in Orches Assistant, macOS scrollBounce, and smoother progressive blur by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/947
+      - feat(con+fe): human-first CLI login and interactive SAS pairing UX by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/948
+      - ci(con+dsk+fe): add v3 release CI/CD for Desktop, GHCR Docker, and npm by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/949
+      - fix(dsk): strip blank CI signing secrets and set linux executableName by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/950
+      - ci(dsk): keep macOS notarized builds local in Release v3 CI by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/951
+      - chore(v3): release 3.0.0-beta.2 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/952
+      - fix(fe): isolate workbench pane scroll bounce while keeping per-pane macOS elasticity by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/953
+      - feat(fe): harden mobile/PWA scrolling, safe areas, keyboard viewport, and address-bar URL pinning by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/954
+      - feat(con+dsk): bundle platform frpc binary in Desktop by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/956
+      - fix(fe): preserve top-anchored CommandPalette position on win32 desktop by @zp-home in https://github.com/anywhere-labs/Agents-Anywhere/pull/957
+      - feat(dsk): record v3 desktop installation in shared connector-runtime.json by @xipian1216 in https://github.com/anywhere-labs/Agents-Anywhere/pull/958
+      - docs(readme): 新增 ModelGo 赞助位 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/959
+      - docs(readme): 调整 ModelGo 赞助位至第二位 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/961
+      - perf(con): eliminate 5s Antigravity session open stalls and fix subagent turn placement by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/960
+      - feat(con+fe): allow configuring Antigravity conversation storage directory (CLI vs Desktop) by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/963
+      - feat(orches+dsk+be): rewrite orches CLI in pure Go with natural language output by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/964
+      - feat(con+be+fe): persist device name/color with onboarding, fix Windows header inset, steer attachments & header cleanup by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/965
+      - perf(fe): remove bottom blur, add top blur toggle, and optimize chat streaming & scroll performance by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/966
+      - feat(dsk+fe): block folder uploads and auto-reference local paths on Desktop by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/968
+      - fix(con+be+docker): fix preview WebSocket upgrade, cache gateway checks, optimize frpc startup, and add wildcard cert renewer by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/969
+      - fix(con+fe): fix panel log spinners, collapsible Git failure UI, and floating reconnect status capsule by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/970
+      - feat(fe): export conversation context modal & hand off to another agent by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/971
+      - perf(con+fe): add AAP on-demand commands/slots, sidebar slimming, and unified diff compaction by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/972
+      - fix(fe): keep active project sidebar actions visible and animate collapsible lists by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/973
+      - fix(fe): auto-fill first conversation viewport and show trailing error icon on errored devices by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/974
+      - feat(web-v3): auto-reconnect live streams, unify floating error pills, and trim redundant new-chat text by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/975
+      - feat(con+fe): add built-in MiniMax Code (mcode acp) agent support by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/977
+      - feat(con+fe): add floating checklist todo pill and map agy update_steps via AAP by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/976
+      - fix(fe): add context compact button, harden mobile address bar pin, and reserve scrollbar gutters by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/978
+      - feat(fe): upgrade file preview with virtualization, stat caching, line jump, and rich viewers by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/979
+      - feat(fe): show horizontal drop insertion line when drag-reordering projects and sessions by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/980
+      - fix(docker): use ec-384 default keylength for acme.sh v3.1.8+ compatibility by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/981
+      - chore(v3): bump version to 3.0.0-beta.3 and add release notes by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/982
+      - fix(dsk): avoid shell:true when invoking go build on Windows by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/983
+      - feat(fe): cap direct RPC downloads at 10 MiB and switch oversized files to Cloud Drive direct stream by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/984
+      - feat(con+be+fe): unify 10 MiB RPC attachment cap, chunked previews, and streaming browser uploads by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/985
+      - fix(fe): add insecure-context fallbacks for UUID/SHA-256 and clear errors for subtle WebCrypto by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/986
+      - fix(fe): hide idle composer checklist, move panel task logs to bottom, and polish full-bleed side panel tab bar by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/987
+      - feat(con+be+fe): remote device sign-out ("在此设备上登出") with local credential wipe and sign-in dialog by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/988
+      - fix(fe): fix Desktop header drag region over scrollers and auto-disable top blur when unfocused by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/989
+      - feat(fe): add compile-time structured changelog pipeline and Settings Changelog view by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/990
+      - fix(fe): recompute thinking/effort options when switching models on /new by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/991
+      - feat(fe): add auto-reorder on send switches and nested full-width queue tray UI by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/992
+      - fix(fe): align sidebar section collapse chevrons on right and use ListFilter icon by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/993
+      - feat(fe): support clicking composer draft image & text attachments to preview by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/994
+      - fix(dsk): use transparent RGBA for Windows titleBarOverlay background by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/995
+      - feat(fe): support Desktop PWA Window Controls Overlay (macOS & Windows) by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/996
+      - feat(fe): animate mobile model picker upward height morph and slide transition by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/997
+      - feat(dsk+fe): add launch-at-login and silent tray launch support by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/998
+      - fix(fe): polish Agent settings, reset isolation, offline states, and device list feedback by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/999
+      - fix(fe): polish General and Device settings layout, lazy loading, offline states, and accessibility by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1000
+      - fix(fe): polish Orches landing, workspace E2EE banner, side panel drafts, and settings by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1001
+      - fix(fe+be): polish announcement pre-login fetch, dismissal guard, and cross-device read sync by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1003
+      - feat(be+con): add Web Push backend delivery and Connector push triggers by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1004
+      - feat(fe+dsk): add native notifications, chime, badges, Service Worker Web Push, and Settings UI by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1005
+      - fix(con+fe): audit-fix agent settings, launch overrides, and auth status/sign-out loop by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1006
+      - feat(dsk+fe): add desktop local file open-with and open-in-file-manager actions by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1007
+      - feat(con+fe): expand local model provider management to all 11 open/BYOK agents by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1008
+      - feat(be+fe): account-level local-first model provider library with shared E2EE sync by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1009
+      - feat(dsk+fe): macOS pre-keychain notice dialog & hide completed composer todo pill by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1010
+      - perf(fe): virtualize subagent & sidebar lists, mirror detail setting, relocate new-tab CWD pill by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1011
+      - feat(dsk+fe): complete PDF/HTML previews, clean up onboarding/enrollment, and fix general settings i18n by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1013
+      - fix(con+dsk+fe): prefill default device name from OS and persist on onboarding save by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1014
+      - fix(fe): prevent multi-step question skip-submit and make right side panel edge-to-edge by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1015
+      - feat(be): replace FCM with JPush (Android+iOS), keep optional APNs, and add /push/token HTTP API by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1016
+      - fix(web): polish onboarding, side-panel tabs, mobile composer, and running-session first paint by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1017
+      - feat(web): immediately persist new-conversation selections without creating a session by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1018
+      - feat(con+fe): sync side-panel tabs via RPC, add cross-platform message origins, and fix thinking stream animation by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1019
+      - refactor(fe+con+be): single-entry mobile history, iOS PWA sidebar hardening, and MCP turn_running fix by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1020
+      - feat(con+fe): reorganize v3 settings IA, allow loopback local MCP in E2EE, and polish Apple-style copy by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1021
+      - feat(be+con+fe): implement v3 unified model gateway vault, apply matrix, and 3-tier agent picker by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1022
+      - feat(dsk): publish desktop-v3 install record, auto-takeover attached exit, and add quit confirmation by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1023
+      - feat(con+fe): validate DSH bridge plugin proof and add DSH plugin setup flow by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1024
+      - chore(v3): bump version to 3.0.0-beta.4 and add release notes & compiled changelog by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1025
+      - feat(dsh-bridge-next): support DSH 0.3.x projections, rewind origin, and peer range by @zp-home in https://github.com/anywhere-labs/Agents-Anywhere/pull/1029
+      - feat(fe): add Next.js mobile-embed bundle and aa.native/3 bridge by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1031
+      - feat(ios+be): add native iOS v3 client, Liquid Glass shell, Dynamic Island Live Activities, and mobile push/login APIs by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1032
+      - perf(ios+fe): eliminate WebKit tile repaints, Live Activity update storm, and 120Hz idle wakeups by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1033
+      - feat(ios+be+fe): icon-only Live Activity, accurate APNs UI, GPU shimmer, and 120Hz composer morph by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1034
+      - perf(ios): check camera availability on tap instead of inside ChatComposer body by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1035
+      - chore(ios+ci): prepare ios-v3 privacy manifests, local xcconfig signing, preflight, and CI for beta 5 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1036
+      - feat(v3): desktop translucency, @ mentions, unified hide, tray/notification icons & updater/scroll fixes by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1038
+      - chore(v3): bump version to 3.0.0-beta.5 and add release notes & compiled changelog by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1039
+      - perf(dsk+con): single-pass macOS notarization and omit bundled Claude SDK binaries by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1040
+      - chore(con+fe): display DSH agent as DeepSeek Harness across catalog and web UI by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1041
+      - fix(fe): increase desktop sidebar translucency and calibrate lighter overlays for Windows 11 Mica by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1045
+      - fix(be+con+fe): fix encrypted device name sync and cross-device realtime state by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1046
+      - feat(fe): preview read image files inline when expanding tool steps by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1047
+      - feat(dsk+fe): support optional Windows 11 Acrylic sidebar backdrop by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1050
+      - fix(fe): fold long steered user messages with expand/collapse controls by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1051
+      - fix(con+dsk+fe): sync device color, mode, agents, and prerelease versions by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1052
+      - feat(con+dsk+fe): split local and cloud MCP controls and harden E2EE switches by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1053
+      - fix(con+ios+fe): mark DeviceInfo allow_local_mcp/allow_cloud_mcp optional on wire by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1054
+      - fix(dsk+fe): retain desktop notifications and fix notification-click navigation by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1055
+      - fix(dsk): use Apple Icon Composer .icon catalog on macOS and full-bleed icons on Windows/Linux by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1056
+      - fix(fe): simplify sidebar device settings item and add SettingsDialog device shortcut by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1057
+      - feat(con+dsk+fe): add Web-to-Desktop Deep Link login with two-sided Web approval by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1058
+      - fix(con): preserve Codex sidebar order via recencyAt and read-only thread/read by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1059
+      - feat(con+fe): detach subscription usage fetches, maximize caching, and distinguish cached vs live UI by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1060
+      - feat(fe+be+ios): expand device color palette to 16 swatches by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1061
+      - feat(server-v3): device sharing control plane, scoped collaborator tunnels & E2EE revocation replay by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1063
+      - feat(connector-v3): collaborator method ACL, local E2EE role pinning, shrink-only revocation & multi-user attribution by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1065
+      - fix(fe): simplify subscription usage freshness to relative-age text beside refresh button by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1066
+      - feat(fe): add Device Sharing UI, sidebar drill-down, /share/accept, and collaborator SAS approval by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1067
+      - feat(fe): converge device sharing to master switch and expiry-only link modal by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1068
+      - fix(con+be+fe+ios+cli): 让 Codex 异步提问在任务继续或结束后仍可回答 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1072
+      - fix(con+fe): 及时显示 Codex 上下文压缩完成状态 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1073
+      - feat(con+fe+ios): 由 Agent 命名新对话，默认开启 Codex 自动标题 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1074
+      - fix(fe+ios): 修复空清单和计数缺失时的「待办 0/0」 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1071
+      - feat(v3): service/agent/terminal proxy, agent updates, remote device updates, and unified Cloud Drive transfers by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1070
+      - feat(apk+fe): add native Android v3 client (Liquid Glass, MiSans, E2EE SAS, Device Sharing, Drive Transfers, Avatars) by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1075
+      - chore(v3): merge iOS v3, WorkBuddy, Help Center, Orches, Android CI & prepare v3.0.0-beta.6 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1076
+      - fix(con): let built-in catalog agents supersede colliding legacy custom_agents rows by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1077
+      - fix(be+con): 修复共享设备打开/操作对话报错 Outside this tunnel's scope by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1080
+      - feat(fe+be): 完善帮助中心（模型凭据/移动端指南、纠偏路径、替换真机截图、设置锚链与 web_origin） by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1078
+      - fix(con): 修复 Windows 一键更新/安装 Codex 及 npm 作用域包 Agent 必定失败 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1081
+      - fix(con): 修复 Codex 首轮未结束时标题回退显示本机工作区/附件路径 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1079
+      - fix(con): bounded coalescing watch queues, backpressure propagation & adapter delta batching by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1082
+      - chore(v3): restore tool expand animation, merge mobile polish & prepare v3.0.0-beta.7 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1086
+      - docs: update 88api sponsor domain to 88api.net by @Bensonwang-owl in https://github.com/anywhere-labs/Agents-Anywhere/pull/1087
+      - chore(v3): DX automation scripts, shared SSOT contracts, mobile-embed guard & Android CI hardening by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1088
+      - fix(apk): fix WebView ui.menu item click cancellation and split-pane anchor offset by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1089
+      - feat(ios): add Apple-compliant in-app update detection and UI by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1090
+      - fix(con+dsk+fe): Windows shim unwrapping, Markdown images, Desktop update UX, splash & bounds by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1091
+      - feat(android): shared/collaborator notification toggle, manual interrupt silence & live collaborator status by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1094
+      - feat(fe): add side panel subagent detail level setting (default: Detailed) by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1102
+      - feat(be+con+fe): collaborator live connection status, shared notification toggle, manual-interrupt silence & v3 backward-compat rules by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1093
+      - feat(ios): add shared/collaborator notification toggle, interrupt silence, and live share status by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1095
+      - feat(con+fe): AGY/Claude compaction progress visibility & built-in Qoder CLI support by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1100
+      - fix(con+fe): fix legacy DSH watch_slots fallback and add hub stream coalescing & throttling by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1103
+      - feat(con+fe): system setup onboarding, managed npm installer, accurate agent auth & /new hints by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1105
+      - feat(be+fe): add revocable short public download links (/d/) for Cloud Drive by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1106
+      - feat(android): iOS-aligned Liquid Glass, dual-scale soft edge, in-app auto-update & 120Hz motion by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1107
+      - fix(ios): lift WebView only at bottom and stabilize keyboard/composer dismiss animation by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1109
+      - feat(ios): detect HDR and incompatible images on upload with SDR conversion prompt by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1104
+      - feat(con+dsk): add Magpie model gateway engine, ModelScope mirror sync & Desktop quit notice by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1108
+      - feat(fe+be): Model Gateway UI, Tokens balance & Magpie agent model picker by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1110
+      - feat(con+fe+dsk+ios+android): replace Magpie with native direct agent-config engine and unified anywhere-cli by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1112
+      - feat(con+fe+be): upgrade Pi to first-party native AAP adapter, xhigh/max thinking, and self-updater by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1115
+      - chore(v3): prepare v3.0.0-beta.8 release by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1116
+      - fix(android): add release no-op stub for debug GlassLabScreen by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1117
+      - docs(all): refresh v3 READMEs, showcase artwork, self-hosting guides, and archive v2 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1127
+      - docs(readme): deduplicate copy under posters, add 19-agent matrix, CLI quickstart, and Hero download hint by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1134
+      - docs(readme): clarify that v2 is legacy/website default and v3 pre-releases are on GitHub Releases by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1135
+      - fix(dsk): stage target-arch native packages for cross-arch macOS builds by @1orz in https://github.com/anywhere-labs/Agents-Anywhere/pull/1113
+      - ci(dsk): build macOS arm64 and x64 packages in Release v3 by @1orz in https://github.com/anywhere-labs/Agents-Anywhere/pull/1114
+      - feat(ios): add independent subagent step detail setting and sync chrome.prefs to workspace panel by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1118
+      - feat(cli+con+be): orches idempotency keys, short session handles, and slim output by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1123
+      - docs(fe): align Help Center security claims and add Who Can See Your Data page by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1125
+      - fix(fe): fix Android WebView 144+ touch scroll trap inside mobile-embed panel sheets by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1129
+      - fix(ios): pre-calculate collapsed send dismissal and smoothly follow sent messages to bottom by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1121
+      - fix(ios): replace Sidebar top/bottom soft edge blur with smooth full-bleed alpha fade by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1122
+      - fix(fe+con): fix @ mention keyboard selection and eliminate redundant list churn by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1128
+      - fix(be+fe+cli): clarify Sync PIN, polish Model Gateway, stop apply reloads & deduplicate Orches CLI grants by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1120
+      - feat(fe+ios+apk): render sent @-mention pills with self-contained format by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1124
+      - fix(con+fe): eliminate Windows console popups, add live install progress & Onboarding more-agents modal by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1119
+      - feat(con+fe): add built-in Oh My Pi (omp) ACP agent and native YAML model config by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1131
+      - feat(con+fe+ios+apk): add fs_mkdir RPC and New Folder in directory pickers by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1132
+      - fix(con+fe+apk): suppress Claude [ede_diagnostic], fix Windows Pi spawn EINVAL, and align Android ApprovalDock by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1133
+      - feat(con+fe+dsk): Local Direct LAN mode, Help Center & UI copy polish, and borderless Onboarding by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1136
+      - fix(android): fix ApprovalDock permanently disabled on real AAP sessions by @zp-home in https://github.com/anywhere-labs/Agents-Anywhere/pull/1130
+      - fix(android): bottom safe area, scroll & IME glide, sheet dismissal, and liquid glass optics by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1126
+      - feat(android): Local Direct LAN mode, subagent detail setting, optimistic send follow-to-bottom & UX copy polish by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1138
+      - feat(ios): Local Direct LAN mode, cloud-relayed peers, pairing UX & apple-ux-writing copy polish by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1137
+      - chore(v3): bump version to 3.0.0-beta.9 and add release notes & compiled changelog by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1139
+      - ci(dsk): build macOS locally by default and add one-command local mac release helper by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1141
+      - fix(ios): eliminate sidebar drawer open frame drops, restore native top soft edge, and drop bottom edge effect by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1142
+      - fix(fe+ios+apk): invalidate side-panel image, attachment, markdown and drive preview caches on manual refresh by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1154
+      - feat(ios): align release bundle ID with v2 and add local TestFlight & App Store automation by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1155
+      - fix(con): preserve existing Codex login state when applying model profile by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1156
+      - fix(be): prune stale APNs tokens on DeviceTokenNotForTopic by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1157
+      - fix(ios): disambiguate same-named internal/external TestFlight beta groups by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1158
+      - chore(all): structural evolution AGENTS.md, preset drawers, and security/test hard walls by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1159
+      - fix(fe): remove Orches landing old-assistant prompt, clarify factory reset copy, and filter disabled agents in Model Gateway by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1160
+      - fix(android): restore bounded top soft edge blur on sidebar, drop bottom fade, and harden drawer perf by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1143
+      - fix(android): prevent WebView M139+ IME viewport double-counting and harden IME glide by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1146
+      - fix(fe): 让 v3 JS 沙箱的内存上限真正生效 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/848
+      - fix(con): auto-launch WorkBuddy in background and harden Windows agent updates by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1161
+      - docs(all): add SECURITY.md with private vulnerability reporting guidance by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1162
+      - fix(fe+dsk): fix terminal paste on Windows web and Desktop by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1164
+      - feat(fe): add smart terminal right-click and restore Ctrl+V passthrough by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1165
+      - fix(fe): show one set of line numbers in read excerpts by @1orz in https://github.com/anywhere-labs/Agents-Anywhere/pull/1150
+      - fix(fe): syntax-highlight edit diffs in the conversation by @1orz in https://github.com/anywhere-labs/Agents-Anywhere/pull/1148
+      - fix(android): stop image viewer share from crashing and show its icon by @1orz in https://github.com/anywhere-labs/Agents-Anywhere/pull/1151
+      - fix(android): show the check icon after SAS pairing by @1orz in https://github.com/anywhere-labs/Agents-Anywhere/pull/1153
+      - docs(docs): Connector 域名缩写改用 conn，避开 Windows 保留设备名 by @zzyhlyoko in https://github.com/anywhere-labs/Agents-Anywhere/pull/890
+      - test(conn): pass DISPLAY env in WorkBuddyChannel auto-launch test for headless Linux CI by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1174
+      - docs(all): overhaul Help Center UX copy, bilingual developer docs, self-hosting guides, and block-parity CI by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1166
+      - fix(con): skip --version probing for Windows GUI executables by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1167
+      - chore(con): add TypeScript extract-module tool and extract 3 agent drivers by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1170
+      - fix(fe): replace leftover deleteSession in mobile embed device view with hide by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1168
+      - fix(fe): let mobile touch Enter insert newline in composer and set enterKeyHint by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1169
+      - chore(conn): sync vendor/aap to 5c9e5d3 (ACP v1 model switch & fs/read_text_file) by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1176
+      - feat(fe): optimize Markdown tables for mobile embeds and add horizontal gesture lock by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1178
+      - fix(ios): yield sidebar drawer and split swipe to horizontal WebView scroll by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1179
+      - fix(android): yield sidebar drawer gestures to horizontally scrolled WebView tables by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1180
+      - fix(ios-v3): fix compact background black screen, chat file download, and phone file upload by @qiumingchao1024-maker in https://github.com/anywhere-labs/Agents-Anywhere/pull/1181
+      - docs(docs): add GitHub community standards files and PR AI disclosure by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1183
+      - refactor(all): complete W3/W4 structural evolution and drain all three preset drawers by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1182
+      - chore(v3): release 3.0.0-beta.10 with desktop trust hardening and release notes by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1184
+      - fix(conn+be): add Live Activity Todo progress push, silent interrupt dismissal, minimal E2EE copy, and Docker Buildx mirror by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1186
+      - fix(fe): redesign desktop login confirmation page and sync help docs by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1188
+      - fix(ios): fix notification tap crash, post-login push prompt, and Live Activity lifecycle & encrypted UI by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1185
+      - fix(conn+fe): self-contained npm runtime, Windows/agent compatibility & custom install path by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1195
+      - fix(android): serialize bridge FIFO delivery, fix send scroll follow, and defer older prepends by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1197
+      - fix(ios): eliminate chat scroll jump, approval dock bounce, and long-range send stall by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1196
+      - fix(fe): eliminate chat timeline flicker, virtualization remounts, and scroll jumps by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1198
+      - fix(be): 复用并按需续期 Router 临时令牌、缩短默认 TTL 并调高路由令牌容量上限 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1206
+      - feat(be+conn): 支持离线 Ed25519 无状态 Router JWT 签发、按需吊销与日志脱敏 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1208
+      - fix(android): resolve P0 design system, contrast, dialog, dock, and UX copy defects by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1201
+      - fix(fe): resolve Web/Desktop P0/P1 design system drift, modal stacking, and guardrails by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1199
+      - fix(ios): resolve P0 design system issues and align native surfaces by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1200
+      - feat(fe): render single-line user bubbles as pills and align collaborator messages left by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1202
+      - feat(ios): upgrade Dynamic Island and Lock Screen Live Activity to multi-session by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1207
+      - fix(conn+fe+ios+apk): 列出 Codex 全供应商对话（锁定并支持选激活供应商续聊）与修复会话排序沉底 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1205
+      - refactor(android): extract standalone :ui-kit Liquid Glass framework and align iOS 27.2 motion/sheet geometry by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1210
+      - fix(conn): open terminals in the account's current login shell by @1orz in https://github.com/anywhere-labs/Agents-Anywhere/pull/1193
+      - docs(all): add micro-design decisions doc, subproject maps, and core module headers by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1187
+      - fix(ci): avoid secrets context in release-v3 step if expression by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1211
+      - fix(be+fe): enforce OAuth 2.1 / RFC 8252 redirect_uri validation for MCP OAuth by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1212
+      - chore(v3): release 3.0.0-beta.11 (meshcall-router 0.5.2, Build 13) by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1213
+      - fix(ops): disable Caddy zstd/gzip compression on /api/control SSE streams by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1216
+      - feat(fe): redesign onboarding welcome hero and open DSH website on download by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1218
+      - feat(all): move conversation context export to device RPC with adaptive pill slider by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1222
+      - fix(fe): restore superellipse continuous corner and concentric send button geometry on composer by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1224
+      - feat(fe+be): unblock Markdown links, support carousel blocks, and prompt port forwarding for remote localhost links by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1226
+      - feat(fe): polish device workspace split/fullscreen/previews and conversation loading by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1227
+      - fix(all): align unattributed shared-device messages left and sync mobile route by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1228
+      - fix(all): eliminate chat scroll jump and flicker across web, ios, and android by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1229
+      - feat(be+conn): support Live Activity auto-expand, two-step end, and BLPOP fast push by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1230
+      - fix(all): prioritize newly created and restored sessions and projects at the top by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1235
+      - feat(all): mobile Orches page and remote cross-device CLI/skill install by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1236
+      - feat(all): add clickable aa:// conversation nav links and upgrade Orches skill by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1239
+      - feat(fe): upgrade top soft-edge progressive blur to three-layer optical stack with scroll reveal by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1245
+      - feat(harmony): add native HarmonyOS v3 client (harmony-v3) with Liquid Glass GPU engine by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1247
+      - fix(all): 统一 AAP 参数状态管理、移除上层缓存并加固 Rewind 与选择器 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1246
+      - chore(conn): 同步 vendor/aap 至 0c2f636（#25/#26/#27）并保持 Agy ACP 与 Codex 托管默认 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1249
+      - fix(ios): sync QR scanner preview rotation on iPad via RotationCoordinator by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1220
+      - fix(android): eliminate ModalSheet open frame drops and keep sidebar drawer open behind sheets by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1221
+      - feat(ios): auto-expand Dynamic Island on alerts/progress and accelerate Live Activity updates by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1225
+      - fix(conn+fe): recognize app-bundled Codex and replace failing update with guidance by @PerryLink in https://github.com/anywhere-labs/Agents-Anywhere/pull/1240
+      - fix(fe): 修复移动端 Orches 页重复顶部留白并加固 skillTargets 向后兼容 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1251
+      - fix(be+cli+hm): 云盘并发配额原子预留、orches CLI 参数校验前置与鸿蒙设备移除清理 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1252
+      - fix(dsk): 加固桌面端更新失败恢复、原子候选源选择与会话失效防护 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1253
+      - fix(conn): 修复 Agent 更新来源与结果复核、DSH 自愈、LAN 竞态、WorkBuddy 启动与受管 npm 可靠性 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1254
+      - fix(android): 修复消息重试去重与非幂等防重、项目快照版本化防回写及应用更新下载竞态 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1255
+      - fix(ios): 修复消息重试幂等、SessionMerger 乐观更新、项目快照版本化及更新失败偏好恢复 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1256
+      - fix(fe): 修复账号刷新防回写、Orches 审批与删除竞态、Agent 更新反馈、项目快照与预览/文件树乱序 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1257
+      - fix(hm): 为鸿蒙设备列表刷新增加登录代次与设备变更序号防旧快照回写 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1258
+      - fix(conn): 修复 Codex 分叉对话收到原对话的审批和提问 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1259
+      - fix(ios+android): 对齐默认安全写操作重试、移除设备后拦截晚到项目提交并保留最新忽略版本偏好 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1260
+      - fix(fe): 修复 Orches 云同步竞态、Agent 部分升级保留提示及项目/更新检查乱序 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1261
+      - fix(conn+dsk): 修复外部包管理器执行路径、Agent 更新降级/未变分类、DSH 重连竞态与桌面更新下载状态机 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1262
+      - fix(ios+android+hm): 停止生成禁派发后重试、复合项目操作跨生命周期保护与鸿蒙监听清理修复 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1264
+      - fix(fe): 修复 Web 项目成功回调字段覆盖/设备代次复活与 Cursor 同日构建哈希误判降级 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1265
+      - fix(dsk): 串行化底层更新检查防止跨服错归来源并隔离已取消下载的迟到错误事件 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1267
+      - fix(be+fe): 修复 Orches 云同步删除复活、跨端删除回传与冲突选择覆盖并发编辑 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1266
+      - fix(be+fe): 永久保留服务端删除墓碑、补齐跨账号设备刷新/多标签删除/连续 Watch 与批量性能回归 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1269
+      - feat(be+conn): #1263 通知与灵动岛共享契约、多会话后台更新、Push-to-Start 与交互跟踪 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1268
+      - feat(fe+dsk+docs): #1263 Web/Desktop 非阻塞提问提醒、跨通道去重、全量偏好同步与文档更新 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1270
+      - feat(android): #1263 多任务实时更新通知、Agent 提问提醒、JPush 前台去重与全量偏好同步 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1271
+      - feat(ios): #1263 灵动岛多会话后台更新、Push-to-Start、固定 A+B 审批聚焦、后台分类偏好与局域网本地通知 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1272
+      - feat(all): 收口全端通道身份隔离基础设施、Alpha 三方同步脚本与非成员 PR 门禁 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1273
+      - feat(alpha): 物化 alpha/ 并行全端工作区、alpha.agents-anywhere.com 部署栈与 alpha/AGENTS.md by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1274
+      - fix(all): 修复 Alpha 实测发现的环境隔离、移动端启动与顶栏横幅防重叠 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1275
+      - feat(alpha): 在 alpha/ 全栈落地「用户体验改进计划」匿名统计、收集/脱敏透明清单与管理台洞察 by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1276
+      - fix(alpha): clear default AA_CONTROL_APNS_BUNDLE_ID when APNs is disabled by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1277
+      - fix(all): remove Alpha floating banner and block cross-channel env leakage by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1278
+      - chore(v3): promote Alpha features (telemetry, Agy native, Codex bridge) & release 3.0.0-beta.12 (Build 14) by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1281
+      - feat(all): add idempotent ModelScope v3 release mirror and CI sync by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1282
+      - feat(fe): add mobile connect page to desktop and web sidebar by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1283
+      - chore(v3): release 3.0.0 (Build 15) by @t4wefan in https://github.com/anywhere-labs/Agents-Anywhere/pull/1284
+      New Contributors
+      - @Lanstzz made their first contribution in https://github.com/anywhere-labs/Agents-Anywhere/pull/736
+      - @1orz made their first contribution in https://github.com/anywhere-labs/Agents-Anywhere/pull/934
+      - @qiumingchao1024-maker made their first contribution in https://github.com/anywhere-labs/Agents-Anywhere/pull/1181
+      Full Changelog: https://github.com/anywhere-labs/Agents-Anywhere/compare/v2.2.0...v3.0.0
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/anywhere-labs/Agents-Anywhere/releases/tag/v3.0.0
+  ReleaseTime: 2026-12-20T07:28:48.0000000Z
