@@ -1,0 +1,47 @@
+StateFormat: 2
+State:
+  Version: 0.96.0
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/AI-WorkDeck/aiworkdeck/releases/download/v0.96.0/AI.WorkDeck.Setup.0.96.0.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Highlights
+      - Document engine r14 split. macOS and Linux run the 2 GB document engine (24.2.8-zh-r14); Windows and the web demo run the 1 GB variant (24.2.8-zh-r14-1g). Commented text is now shaded on screen (#2199), and comment/bookmark boundaries stay intact through tracked-change Hide/Show (#2210).
+      - Recovery when a document stalls while opening. A rare hang while opening a file now shows a Reload button (#2438); the full fix follows in an engine update.
+      - International updates from mainland China. International installs now automatically fall back to the mainland update source when GitHub is unreachable (#2423, #2433).
+      - macOS stability on restart & recovery. Fixed a blank window after relaunching for an update and a quit lock if the renderer stops responding (#2399).
+      - Word editor fixes. Exact undo/redo of AI edits alongside other reviewers' tracked changes (#2354); Format Painter no longer drops formatting or turns a drag into a click when the engine is busy (#2394, #2435); the font selector shows and sets the font matching the selected text's script (#2424); right-click menu is no longer cut off under the review panel (#2434).
+      - Streamlined AI panel & Knowledge Vault. A cleaner AI panel first screen with four common tasks and a contract-review side prompt (#2375, #2377), a data-room scope card with a full-width check table (#2381, #2387), a question-box Knowledge Vault home with reviewed/unreviewed labels (#2376), and a concise first-open Activity Log notice with an off switch (#2386).
+      - Office add-in, export & reliability. Fixed the Office add-in returning 409 on the first message in an empty document (#2428), improved Word export column widths and heading/row pagination (#2420), prevented new projects from reusing an earlier database's folder or memory (#2348), fixed version auto-enable races (#2430), and stopped desktop Turnstile from cutting off at 3 s (#2392).
+      Verification & Known Limits
+      - Signed & notarized macOS build verified on Apple Silicon (relaunch recovery, renderer kill recovery, Agent B & Vault A flows, and native Squirrel/ShipIt upgrade from 0.95.0).
+      - Signed Windows build verified with native AppUpdater upgrade smokes (Restart and Quit from 0.95.0) and an installed update check on a mainland-network Windows 11 machine (site=intl, GitHub-first verified live; fallback-on-drop verified in unit tests).
+      - WPS add-in: verified headless only. The shell, install page, and task pane return HTTP 200 with no console errors in a headless browser. Real in-WPS install, add-in registration, sign-in, chat, and AI edits on Windows were not verified (WPS is not installed on the QA PC).
+      - Rare document-open hang: A Reload button is provided in 0.96.0; the underlying engine fix is scheduled for 0.96.1.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      本版要点
+      - 文档引擎升级至 r14 分体包。 macOS 与 Linux 使用 2 GB 引擎（24.2.8-zh-r14），Windows 与网页体验版使用 1 GB 引擎（24.2.8-zh-r14-1g）。文档中被批注的文字现已支持底色标示，在修订隐藏/显示切换后批注与书签边界保持完整。
+      - 打开文档偶发卡住时可一键重新加载。 极少数情况下打开文件卡住时，界面现在会显示「重新加载」按钮（#2438）；根本修复将随后续引擎更新发布。
+      - 国际版更新增加国内兜底源。 在大陆网络环境下连接 GitHub 失败时，国际版会自动回退到国内更新源（#2423、#2433）。
+      - macOS 重启与崩溃恢复更稳。 修复更新重启后偶发空白窗口，以及渲染进程异常退出后无法正常退出的问题（#2399）。
+      - Word 编辑细节改进。 在含其他审阅人修订的文档中，AI 修改的撤销/重做更加准确（#2354）；格式刷在引擎忙碌时不再降级或把拖选误判为点击（#2394、#2435）；字体框按选中文字的语种正确显示与设置字体（#2424）；右键菜单不再被审阅面板遮挡（#2434）。
+      - AI 面板与知识库界面整理。 AI 面板首屏聚焦四个常用任务并支持审合同前确认立场（#2375、#2377），资料室范围卡与全宽核查表（#2381、#2387），知识库采用提问框首页与已核/待核标签（#2376），首次打开工作记录仅用一句说明并提供关闭开关（#2386）。
+      - Office 插件、导出与稳定性。 修复 Office 插件在空白文档发送首条消息时报 409（#2428）；改进 AI 导出 Word 表格的列宽与跨页控制（#2420）；新建项目不再复用旧数据库的目录或记忆（#2348）；修复版本自动开启竞态（#2430）及桌面端 Turnstile 验证 3 秒中断问题（#2392）。
+      测试与已知限制
+      - macOS 签名公证包已完成更新重启恢复、渲染进程恢复、AI 面板与知识库流程走查，以及从 0.95.0 的原生升级验证。
+      - Windows 签名包已完成从 0.95.0 的原生升级验证（重启与退出两种路径），并在大陆网络 Windows 11 上完成安装态更新检查（GitHub 优先已实测，断连兜底由单元测试覆盖）。
+      - WPS 插件仅完成无头浏览器验证。 外壳、安装页与任务窗格在无头浏览器下返回 200 且无控制台报错；未在真实 Windows WPS 中测试安装、注册、登录、对话与 AI 修改。
+      - 打开文档偶发卡住： 本版提供「重新加载」按钮快速恢复，底层引擎修复计划随 0.96.1 引擎更新提供。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/AI-WorkDeck/aiworkdeck/releases/tag/v0.96.0
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/AI-WorkDeck/aiworkdeck/releases/tag/v0.96.0
+  ReleaseTime: 2026-12-19T15:59:42.0000000Z

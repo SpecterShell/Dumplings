@@ -1,0 +1,475 @@
+StateFormat: 2
+State:
+  Version: 0.27.0
+  Installer:
+  - Query:
+      Architecture: x64
+    InstallerUrl: https://github.com/storytold/effectcraft/releases/download/v0.27.0/effectcraft-0.27.0-windows-x64.msi
+  - Query:
+      Architecture: arm64
+    InstallerUrl: https://github.com/storytold/effectcraft/releases/download/v0.27.0/effectcraft-0.27.0-windows-arm64.msi
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Highlights
+      EffectCraft 0.27.0 is a large release — 1,904 commits since 0.26.0 — focused on export reliability, MPEG and nested-composition correctness, Roto Brush and GPU performance, 3D workflows, and After Effects project interchange.
+      - Exports you can trust: nested composition overrides are preserved when exporting a timeline, strict exports are protected from unreadable movie and vector pictures, export folder locks are released when a job finishes, and render logs are created with safe permissions that honor shared-folder group access without ever becoming group- or world-writable by accident.
+      - MPEG, fixed properly: MPEG picture timing is restored, saved edits survive footage recovery, playable tracks are preserved with omissions reported on fallback, and analysis, waveform, and frame caches stay tied to the saved footage clock. MP4 export also trims the last AAC packet to the selected audio span.
+      - Roto Brush and SAM 2: the SAM 2 GPU matrix product builds on DirectX 12 again, Roto Brush tracking is up to 2.6× faster (clicks 7×), uses about 50% less memory per stored frame, can use the full layer range, reports propagation progress, and keeps alternate History branches after propagation.
+      - Performance across the board: straight animated Position paths evaluate about 24× faster, AI models load about 4× as fast, Depth Matte and Fog 3D together render about 5.6× faster at 4K, Classic 3D compositions with many small layers are faster, and the 3D Camera Tracker runs 96% fewer image-pair fits during focal search.
+      - 3D, easier to work in: 3D models stay visible after Replace Footage and stay linked after Consolidate All Footage, 3D motion paths show in the Composition viewer, lights can be moved and aimed directly in the viewer, mask points can be dragged on 3D layers, and the 3D View lists the composition's cameras so you can look through any of them.
+      - After Effects interchange: AEP import keeps Apply Color LUT's LUT, restores text animator settings, reads camera Blur Level, and imports CC Toner and Remove Grain as native effects; AEP export lets After Effects save projects with solid and null layers again.
+      - Everyday editing: live keyframe box selection in the Timeline, ordered layer selection for copy/paste/sequencing, multi-item Render Queue changes, external .ecproj edits reloading into the live session, and a render log that explains CPU rendering and names the GPU adapter.
+      - Platforms and packaging: native Intel and Apple silicon macOS updates, verified signed macOS app/DMG/CLI packaging, documented Linux host libraries for the AppImage and tarball, and template/UI renders no longer overflow their thread stacks.
+      Thank you to everyone who contributed to this release, and welcome to our new contributors listed below.
+      What's Changed
+      - feat: use craft-nightly for nightly profile isolation by @dylanmtaylor in https://github.com/storytold/effectcraft/pull/4266
+      - test(nightly): preserve saved state and refuse invalid profile startup by @dylanmtaylor in https://github.com/storytold/effectcraft/pull/4268
+      - ci(sonarcloud): prevent queued main SonarCloud runs from cancelling each other by @dylanmtaylor in https://github.com/storytold/effectcraft/pull/4269
+      - ci(nightly): enable daily scheduled builds and automatic signer dispatch by @dylanmtaylor in https://github.com/storytold/effectcraft/pull/4243
+      - Timeline: box selection selects keyframes live while it's dragged (#2858) by @barchukmov in https://github.com/storytold/effectcraft/pull/2952
+      - Render Queue: select several items and change them together; Add to Render Queue takes every selected comp by @Silvertree2010 in https://github.com/storytold/effectcraft/pull/3953
+      - Gradient opacity stops given in any order in automation JSON now look the same as in ascending order by @vangel76 in https://github.com/storytold/effectcraft/pull/4280
+      - Straight animated Position paths evaluate about 24x faster by @vangel76 in https://github.com/storytold/effectcraft/pull/4281
+      - Animated masks keep their curves between keys with missing handles by @vangel76 in https://github.com/storytold/effectcraft/pull/4278
+      - Speed up pasting text selections with many formatting changes by @vangel76 in https://github.com/storytold/effectcraft/pull/4277
+      - Skip muted 3D Orientation keys when rotating a layer by @vangel76 in https://github.com/storytold/effectcraft/pull/4279
+      - Viewer: Shift on an edge handle keeps the layer's proportions by @barchukmov in https://github.com/storytold/effectcraft/pull/2886
+      - Shapes: Add Merge Paths merges what's above it and paints the result by @barchukmov in https://github.com/storytold/effectcraft/pull/2889
+      - Reversed keyframes keep the shape of manually eased curves by @vangel76 in https://github.com/storytold/effectcraft/pull/4283
+      - Puppet: a mesh that spreads a pin's pull and keeps its area (#2866) by @barchukmov in https://github.com/storytold/effectcraft/pull/3066
+      - Text: Character and Paragraph changes reach all selected text layers by @barchukmov in https://github.com/storytold/effectcraft/pull/2890
+      - Render log says why a job renders on the CPU and names the GPU adapter by @vangel76 in https://github.com/storytold/effectcraft/pull/3732
+      - refactor(i18n): prepare Arabic (ar) wiring, RTL layout, and catalog gating by @tareq-halaby in https://github.com/storytold/effectcraft/pull/4149
+      - Move craft-exr to craft-libs 241ed3863 (EXR writer) by @vangel76 in https://github.com/storytold/effectcraft/pull/4193
+      - Effect Controls: edit Dropdown Menu Control items by @nazar-gavrylyk in https://github.com/storytold/effectcraft/pull/4242
+      - feat(engine): reload external .ecproj edits into the live session by @matthewdonsemail-lab in https://github.com/storytold/effectcraft/pull/4170
+      - Shapes: render Stroke Composite within its group by @Terra854 in https://github.com/storytold/effectcraft/pull/4348
+      - Timeline: move Trim Paths into shape groups by @Terra854 in https://github.com/storytold/effectcraft/pull/4350
+      - Page Curl: remove the shading seam between curled and flat page by @Terra854 in https://github.com/storytold/effectcraft/pull/4340
+      - Two-Point Bend: keep the rigid tail intact past 180 degrees by @Terra854 in https://github.com/storytold/effectcraft/pull/4341
+      - build: set [profile.dev] opt-level = 0 by @Elvis33LE in https://github.com/storytold/effectcraft/pull/4320
+      - #4368: add missing properties of the smaller effects by @barchukmov in https://github.com/storytold/effectcraft/pull/4374
+      - AEP export: After Effects can save a project with solid and null layers again by @vangel76 in https://github.com/storytold/effectcraft/pull/4389
+      - Audio Levels start with both channels linked, as in After Effects by @vangel76 in https://github.com/storytold/effectcraft/pull/4390
+      - Puppet: press-drag with a pin tool places the pin and drags it by @barchukmov in https://github.com/storytold/effectcraft/pull/4337
+      - UI: clicking a checkbox's label toggles it by @barchukmov in https://github.com/storytold/effectcraft/pull/4336
+      - Layers: ordered selection for copy, paste and sequencing by @barchukmov in https://github.com/storytold/effectcraft/pull/4346
+      - Composition Mini-Flowchart: Tab opens it from the Timeline and viewer, arrows walk the whole chain (continues #1338) by @barchukmov in https://github.com/storytold/effectcraft/pull/4347
+      - Center Anchor Point keeps an animated layer in place on every frame by @vangel76 in https://github.com/storytold/effectcraft/pull/4400
+      - #4368: Immersive Video (VR) effects: add missing After Effects properties by @barchukmov in https://github.com/storytold/effectcraft/pull/4370
+      - #4368: Add / Match / Remove Grain gain After Effects' missing controls by @barchukmov in https://github.com/storytold/effectcraft/pull/4369
+      - perf(ui): the Puppet overlay and the Layer panel preview render off the UI thread (#2516) by @nazar-gavrylyk in https://github.com/storytold/effectcraft/pull/4411
+      - GPU readback: one map callback for both readback paths by @FredApps in https://github.com/storytold/effectcraft/pull/3762
+      - feat(automation): agents in the open window through the ArtCraft Launcher's switch by @davidmann4 in https://github.com/storytold/effectcraft/pull/4384
+      - packaging(macos): ship effectcraft-cli inside EffectCraft.app by @davidmann4 in https://github.com/storytold/effectcraft/pull/4388
+      - feat(control): --control requires a per-launch token, as the agents channel does by @davidmann4 in https://github.com/storytold/effectcraft/pull/4428
+      - Integration batch integration-effectcraft-20261206-1 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4495
+      - xtask serve, macOS cert import, audio probe test, Ease Presets: confine paths and temp files by @dylanmtaylor in https://github.com/storytold/effectcraft/pull/2974
+      - Dependencies: linesweeper comes from craft-libs' vendored copy by @dotCooCoo in https://github.com/storytold/effectcraft/pull/3283
+      - Media Browser: PDF, AI and EPS files show under Media only and import from folders by @dotCooCoo in https://github.com/storytold/effectcraft/pull/3711
+      - Model: warn when a texture transform is not applied by @dotCooCoo in https://github.com/storytold/effectcraft/pull/3791
+      - Advanced 3D: sRGB encoding uses craft-texture's conversion pair by @dotCooCoo in https://github.com/storytold/effectcraft/pull/4076
+      - Advanced 3D: a receiver far off a shadow map is unshadowed by @dotCooCoo in https://github.com/storytold/effectcraft/pull/4085
+      - Advanced 3D: normal maps on double-sided back faces reverse the whole tangent frame by @dotCooCoo in https://github.com/storytold/effectcraft/pull/4088
+      - OpenEXR limit: the merged-decode test waits for the first request's planes before the second asks again by @dotCooCoo in https://github.com/storytold/effectcraft/pull/4355
+      - chore(bots): one CodeRabbit review per PR, weekly Dependabot without the forked crates by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4473
+      - docs(agents): check before the first push, pin craft-libs first, headless runtime in UI tests by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4474
+      - ci: stop wasting main's runner time (Sonar per burst, macOS not cancelled, cache under budget) by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4483
+      - ci(nextest): run the UI tests in parallel, serialise only those that make a GPU device by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4478
+      - ci: pull requests run the gates for the crates they affect; skip SonarCloud on docs-only PRs by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4479
+      - ci: run fmt, clippy and the wasm check on a parallel lint leg by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4484
+      - ci: cache compiled workspace crates so the test build drops from 6-9 min to ~1 min by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4485
+      - test(media): make the ffmpeg fixtures produce what four tests check by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4499
+      - test: say why an ffmpeg or AEP corpus check skips, and let a run require them by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4504
+      - ci: run the tests that skipped everywhere (AEP corpus in the gate, nightly ffmpeg and Windows) by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4500
+      - fix(media): ask again when OpenEXR planes are refused only because another request holds them by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4480
+      - fix(settings): remove the Use Gradients preference, which never had an effect by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4487
+      - fix(engine): cancelling a warp analysis in its last step writes nothing; deflake three tests by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4489
+      - test: cut 309 redundant tests and shrink the slow ones (nextest 903 s → 597 s) by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4481
+      - refactor: delete 34 unused items and 7 unused dependencies by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4482
+      - refactor: drop banner and restating comments, share helpers copied within a crate by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4490
+      - refactor: share logic that was implemented twice by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4491
+      - refactor: compile the engine's edit transactions once; one source for blend codes and GPU support by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4492
+      - fix(pdf): decode TIFF Predictor 2 images instead of leaving their row differences by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4486
+      - fix(ui): label the timeline import by what it reads, not another product by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4488
+      - build: compile craft-psd and craft-dpx once, at the craft-libs rev FilmCraft uses by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4493
+      - build: proptest without the default features no test uses by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4494
+      - GPU Gaussian Blur: one vertical block when the radius spans the column by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4508
+      - fix(engine): read a track job's finished flag before taking its frames by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4514
+      - ci: run SonarCloud on a pull request only with the sonar label, without a build cache by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4517
+      - ci: open an issue when a main-line workflow fails; macOS nightly only on demand or with full-ci by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4519
+      - xtask: affected gates build the whole workspace and record the cache's build units by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4515
+      - ci: cap the gate's rolling cache entry at 4.5 GB of build units by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4521
+      - CI (macOS): run the AEP corpus and build without debug info, as ci.yml does by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4516
+      - ci: close the affected gate's blind spots (member manifests, GPU skips, gpu group by module) by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4525
+      - refactor(track): use the project's tracker options by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4532
+      - refactor(gpu): call the CPU effect helpers instead of copies; puppet and path share geom's signed_area by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4534
+      - ci: delete the FreeBSD, Windows ARM64 package and nightly-test cache entries after their jobs by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4513
+      - refactor(psd): use craft_psd::smart for placed-layer geometry instead of a local copy by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4531
+      - refactor: use sha2, craft-cms and crc32fast for hashes written by hand by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4530
+      - refactor(export): write WAV and AIFF headers with craft_audio::pcm_export by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4526
+      - refactor(pdf): decode simple-font encodings with craft-pdf's tables by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4527
+      - ci: run the tests on six shards for full gates and four for pull requests that change a library crate by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4498
+      - refactor(engine): one job shell for the five analyses by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4539
+      - xtask: red-check runs a fix's new tests on the base tree, which must fail there by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4523
+      - test: one integration-test binary per crate, checked by xtask test-binaries by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4522
+      - test(ui-egui): make the Cryptomatte pick tests wait for the probe instead of fixed sleeps by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4536
+      - #3816: cap sigma in box_radii (CPU and GPU) so a huge blur can't overflow by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/3844
+      - Levels: the curve stays finite with clipping off (#3572) by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/3892
+      - xtask: hold each crate to a test count and runtime budget by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4528
+      - #3821: Noise: bound lattice coordinates (value_noise overflow, Fractal Noise NaN at huge offsets) by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/3893
+      - xtask: ci --tests --shard K/N runs one leg's share of the tests (re-land of #4533 on main) by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4543
+      - ci: one ci / required check; merge-train cars run the full gate; retry-passes recorded by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4537
+      - test(effects): check the CPU golden hashes on Linux too by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4538
+      - ci: harden every job and pin actions to their latest releases by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4544
+      - ci: pass the test-budget label to the gate and re-run it when full-ci or test-budget changes by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4529
+      - ci: run red-check inside the gate on bug-fix pull requests by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4524
+      - Integration batch integration-effectcraft-20261207-7 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4556
+      - Speed up Classic 3D compositions with many small layers by @vangel76 in https://github.com/storytold/effectcraft/pull/4419
+      - test: restore coverage the test diet left uncovered by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4545
+      - Integration batch integration-effectcraft-20261207-9 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4559
+      - Apply an unchanged color LUT in about 20% less time at 1080p by @vangel76 in https://github.com/storytold/effectcraft/pull/4449
+      - #2746: preview no longer loses the Metal device when workers submit at once by @nazar-gavrylyk in https://github.com/storytold/effectcraft/pull/4555
+      - test(effects): sim goldens must advance over time unless still by design by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4558
+      - Integration batch integration-effectcraft-20261207-24 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4570
+      - Run 96% fewer image-pair fits during 3D Camera Tracker focal search by @vangel76 in https://github.com/storytold/effectcraft/pull/4453
+      - Convert high-bit-depth RGB video frames in about 14–20% less time by @vangel76 in https://github.com/storytold/effectcraft/pull/4454
+      - refactor(effects): list the GPU effect ids once by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4535
+      - Integration batch integration-effectcraft-20261207-22 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4568
+      - Integration batch integration-effectcraft-20261207-23 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4569
+      - Integration batch integration-effectcraft-20261207-25 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4571
+      - Write about 99% less data to disk on fresh Edge Blend fills by @vangel76 in https://github.com/storytold/effectcraft/pull/4456
+      - Integration batch integration-effectcraft-20261207-27 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4574
+      - Integration batch integration-effectcraft-20261207-26 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4573
+      - feat(timeline): Add vertical and horizontal scrollbars and zoom slider by @Slizzyfx in https://github.com/storytold/effectcraft/pull/4260
+      - fix(aep): report dropped effect parameters and fixture import errors by @Silvertree2010 in https://github.com/storytold/effectcraft/pull/4472
+      - Integration batch integration-effectcraft-20261207-28 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4578
+      - engine: a background task whose work panics ends as failed (#4152) by @Anubhav-Rai in https://github.com/storytold/effectcraft/pull/4290
+      - Integration batch integration-effectcraft-20261207-29 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4579
+      - ci(release): compile macOS targets in parallel by @FredApps in https://github.com/storytold/effectcraft/pull/4572
+      - ci: pin harden-runner v2.24.0 in the required and flaky-report jobs by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4576
+      - ci(sonar): run EffectCraft coverage on Ubuntu 24.04 by @FredApps in https://github.com/storytold/effectcraft/pull/4593
+      - ci: open failure issues for SonarCloud and the nightly signer by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4595
+      - Integration batch integration-effectcraft-20261208-2 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4611
+      - One layer.timing call with In and Out now reads back exactly what was set by @vangel76 in https://github.com/storytold/effectcraft/pull/4585
+      - Disk cache: a Nightly profile copies linked frames instead of hard-linking them by @nazar-gavrylyk in https://github.com/storytold/effectcraft/pull/4612
+      - Include FreeBSD packages in signed nightlies by @dylanmtaylor in https://github.com/storytold/effectcraft/pull/4615
+      - Integration batch integration-effectcraft-20261208-5 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4642
+      - Use PulseAudio on FreeBSD without requiring ALSA by @dylanmtaylor in https://github.com/storytold/effectcraft/pull/4608
+      - test(effects): fail on a golden glibc mismatch only in the PR gate by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4596
+      - Integration batch integration-effectcraft-20261209-1 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4667
+      - test(script): give the socket write test a send buffer above one loopback segment by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4597
+      - ci: pass only declared secrets to SonarCloud, block egress in ci/required, bump rust-toolchain by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4670
+      - test(ui-egui): keep idle caching out of the prefetch test's setup by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4668
+      - ci: flaky-report no longer fails when no JUnit artifact was downloaded by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4674
+      - Integration batch integration-effectcraft-20261209-3 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4678
+      - docs: fix CI and testing doc drift by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4671
+      - Integration batch integration-effectcraft-20261209-4 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4681
+      - test(gpu): GPU tests fail instead of skipping without a GPU when EFFECTCRAFT_REQUIRE_GPU=1 by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4598
+      - chore(xtask): remove the test-budget check by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4672
+      - test(ui-egui): fix the env-light GPU exit crash and the crypto-pick status flake by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4677
+      - Integration batch integration-effectcraft-20261209-6 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4683
+      - ci: poll the nightly signer for failure issues on a schedule by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4673
+      - ci(nightly): wait for the producer commit's SonarCloud check before dispatching the signer by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4679
+      - A render with missing or unreadable footage now fails over MCP and the CLI instead of silently leaving it out by @vangel76 in https://github.com/storytold/effectcraft/pull/4589
+      - ci: keep every test executable in the gate cache (cap 4.5 → 6 GB) by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4687
+      - Open the demo project at the first frame by @vangel76 in https://github.com/storytold/effectcraft/pull/4640
+      - Show project status and release highlights near the top of the README by @vangel76 in https://github.com/storytold/effectcraft/pull/4620
+      - Turn off layer snapping by default and hold Ctrl to snap by @vangel76 in https://github.com/storytold/effectcraft/pull/4638
+      - Show disabled effects in the Timeline by @vangel76 in https://github.com/storytold/effectcraft/pull/4625
+      - Clarify the Photoshop adjustment footage note on project import by @vangel76 in https://github.com/storytold/effectcraft/pull/4621
+      - Load external helper effects with more than 1,024 controls by @vangel76 in https://github.com/storytold/effectcraft/pull/4649
+      - Keep Levels adjustments finite on HDR frames on the GPU by @vangel76 in https://github.com/storytold/effectcraft/pull/4619
+      - Stop Composition Settings scrollbars from flickering by @vangel76 in https://github.com/storytold/effectcraft/pull/4654
+      - Fit an ellipse mask to an image or video layer by @vangel76 in https://github.com/storytold/effectcraft/pull/4624
+      - Keep the suggested folder in macOS save dialogs by @vangel76 in https://github.com/storytold/effectcraft/pull/4636
+      - Import CC Toner as Multi-Tone Tint by @vangel76 in https://github.com/storytold/effectcraft/pull/4632
+      - Add a marker shortcut for keyboards without a numpad by @vangel76 in https://github.com/storytold/effectcraft/pull/4622
+      - Explain when the community plug-in catalog is unavailable by @vangel76 in https://github.com/storytold/effectcraft/pull/4655
+      - Align MCP, footage, web and scripting documentation with the app by @vangel76 in https://github.com/storytold/effectcraft/pull/4618
+      - Add Lens Flare spike rotation, length, and tint controls by @vangel76 in https://github.com/storytold/effectcraft/pull/4623
+      - Text panels: scroll hints below the controls by @Terra854 in https://github.com/storytold/effectcraft/pull/4329
+      - Make the full blend mode row clickable by @vangel76 in https://github.com/storytold/effectcraft/pull/4631
+      - Restore pointer drags on custom controls in scrolled ScriptUI panels by @vangel76 in https://github.com/storytold/effectcraft/pull/4643
+      - Put Reset beside effect and Transform headings in the Timeline by @vangel76 in https://github.com/storytold/effectcraft/pull/4634
+      - Add an OpenCode skill for editing EffectCraft projects by @vangel76 in https://github.com/storytold/effectcraft/pull/4639
+      - H.264 jobs on Auto now pick the faster renderer instead of the CPU when the GPU is faster by @vangel76 in https://github.com/storytold/effectcraft/pull/4587
+      - Keep extracted EXR color channels linear through preview and export by @vangel76 in https://github.com/storytold/effectcraft/pull/4646
+      - Send parameter keyframe times to external effect helpers by @vangel76 in https://github.com/storytold/effectcraft/pull/4656
+      - Write field order into ProRes and uncompressed MOV exports by @vangel76 in https://github.com/storytold/effectcraft/pull/4581
+      - Let Roto Brush use the full layer range by @vangel76 in https://github.com/storytold/effectcraft/pull/4641
+      - Reset a camera’s pose at the current frame by @vangel76 in https://github.com/storytold/effectcraft/pull/4651
+      - Import Remove Grain as a native effect by @vangel76 in https://github.com/storytold/effectcraft/pull/4627
+      - Restore text animator settings from AEP projects by @vangel76 in https://github.com/storytold/effectcraft/pull/4653
+      - Open Quick Apply as a compact bar at the pointer by @vangel76 in https://github.com/storytold/effectcraft/pull/4633
+      - Importing an After Effects project keeps the LUT of Apply Color LUT by @vangel76 in https://github.com/storytold/effectcraft/pull/4588
+      - Perspective Pin: extend negative expansions beyond the pins by @Terra854 in https://github.com/storytold/effectcraft/pull/4339
+      - Preview: hold property readouts and pause comp thumbnails by @Terra854 in https://github.com/storytold/effectcraft/pull/4343
+      - Add layer creation and 3D primitives to the Composition and Timeline menus by @vangel76 in https://github.com/storytold/effectcraft/pull/4630
+      - Resize the Timeline layer list with a splitter by @vangel76 in https://github.com/storytold/effectcraft/pull/4629
+      - Keep text aligned when tracking changes by @vangel76 in https://github.com/storytold/effectcraft/pull/4637
+      - Shapes: apply 2D layer effects in composition space by @Terra854 in https://github.com/storytold/effectcraft/pull/4334
+      - Show 3D motion paths in the Composition viewer by @vangel76 in https://github.com/storytold/effectcraft/pull/4650
+      - Select individual shape groups in the Composition viewer by @vangel76 in https://github.com/storytold/effectcraft/pull/4652
+      - Test: keep the Roto full-span button test independent of automatic propagation by @FredApps in https://github.com/storytold/effectcraft/pull/4699
+      - AEP import test: check the effect table's entries, not their count (#4692) by @Lcoding15 in https://github.com/storytold/effectcraft/pull/4695
+      - Dragging one selected keyframe on a motion path now moves all selected Position keyframes by @vangel76 in https://github.com/storytold/effectcraft/pull/4586
+      - Keep extreme HDR colors finite when the GPU divides by alpha by @vangel76 in https://github.com/storytold/effectcraft/pull/4644
+      - Copy and paste effects between projects by @vangel76 in https://github.com/storytold/effectcraft/pull/4648
+      - Mark unavailable effects in Timeline and Effect Controls by @vangel76 in https://github.com/storytold/effectcraft/pull/4628
+      - Expose render progress and the last result to scripts by @vangel76 in https://github.com/storytold/effectcraft/pull/4626
+      - Move and aim 3D lights directly in the Composition viewer by @vangel76 in https://github.com/storytold/effectcraft/pull/4647
+      - Drag and nudge mask points on 3D layers by @vangel76 in https://github.com/storytold/effectcraft/pull/4657
+      - Make FullDome field of view adjustable in VR Converter by @vangel76 in https://github.com/storytold/effectcraft/pull/4635
+      - About: make the About EffectCraft dialog resizable by @tareq-halaby in https://github.com/storytold/effectcraft/pull/4360
+      - Move an animated object without changing its motion path by @vangel76 in https://github.com/storytold/effectcraft/pull/4645
+      - Control spinning sprites in Particle Emitter 3D by @vangel76 in https://github.com/storytold/effectcraft/pull/4658
+      - Integration batch integration-effectcraft-20261210-1 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4740
+      - Render Queue: a rendered item shows Done with its Render box unticked, so a second Render does not confuse it with queued work by @vangel76 in https://github.com/storytold/effectcraft/pull/4731
+      - Integration batch integration-effectcraft-20261210-2 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4741
+      - Timeline: keep ruler labels apart on long compositions by @justanshh in https://github.com/storytold/effectcraft/pull/4715
+      - Integration batch integration-effectcraft-20261210-3 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4742
+      - Fill and Stroke in the Tools bar can be set again with an empty shape layer selected by @vangel76 in https://github.com/storytold/effectcraft/pull/4730
+      - Integration batch integration-effectcraft-20261210-4 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4743
+      - Scripts and MCP clients can name a template instance by an identity, so a call on a gone instance is refused instead of editing another layer by @vangel76 in https://github.com/storytold/effectcraft/pull/4734
+      - Scripts can set footage Loop and Orient Towards Camera on 3D layers by @vangel76 in https://github.com/storytold/effectcraft/pull/4736
+      - AEP import now reads a camera's Blur Level instead of reporting it as lost by @vangel76 in https://github.com/storytold/effectcraft/pull/4732
+      - Setting a path property to a value of another kind is rejected instead of replacing the path by @vangel76 in https://github.com/storytold/effectcraft/pull/4282
+      - ci(release): push Flatpak OCI images only when the release is published by @FredApps in https://github.com/storytold/effectcraft/pull/4779
+      - Integration batch integration-effectcraft-20261211-1 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4786
+      - The system report splits EffectCraft's memory into each cache and the rest of the process by @vangel76 in https://github.com/storytold/effectcraft/pull/4774
+      - Integration batch integration-effectcraft-20261211-2 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4788
+      - perf(media, render): keep 8-bit movie frames as 8-bit levels at reduced preview sizes by @nazar-gavrylyk in https://github.com/storytold/effectcraft/pull/4785
+      - Package and verify Intel and Apple silicon macOS nightlies by @dylanmtaylor in https://github.com/storytold/effectcraft/pull/4790
+      - packaging(macos): guard cross-arch CLI execution by @jasiek in https://github.com/storytold/effectcraft/pull/4468
+      - Use native Intel and Apple silicon macOS updates by @dylanmtaylor in https://github.com/storytold/effectcraft/pull/4792
+      - Integration batch integration-effectcraft-20261211-3 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4794
+      - docs(support): EffectCraft keeps using a lot of RAM after previewing on Linux by @vangel76 in https://github.com/storytold/effectcraft/pull/4776
+      - Docs: cross-link the public Craft apps by @dylanmtaylor in https://github.com/storytold/effectcraft/pull/4801
+      - Docs: correct Launcher and LoopCraft links by @dylanmtaylor in https://github.com/storytold/effectcraft/pull/4802
+      - Share one colour-converted GPU texture across layers showing the same frame by @vangel76 in https://github.com/storytold/effectcraft/pull/4812
+      - Integration batch integration-effectcraft-20261212-1 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4827
+      - Render: retain costly layers during repeated cache scans by @FredApps in https://github.com/storytold/effectcraft/pull/4824
+      - Integration batch integration-effectcraft-20261212-2 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4828
+      - Timeline: cull offscreen keys and batch glyphs in dense compositions by @FredApps in https://github.com/storytold/effectcraft/pull/4822
+      - GPU: keep supported isolated effects resident through blending by @FredApps in https://github.com/storytold/effectcraft/pull/4823
+      - Integration batch integration-effectcraft-20261213-2 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4835
+      - effects: Check built-in OCIO gamuts against project colour spaces by @dodgydave67 in https://github.com/storytold/effectcraft/pull/4803
+      - effects: Cover combined Cube range precedence and 3DL depth selection by @dodgydave67 in https://github.com/storytold/effectcraft/pull/4805
+      - #3845: every pane of a 2- or 4-view layout takes the pointer; side panes render in the background by @nicolafalcier99 in https://github.com/storytold/effectcraft/pull/3850
+      - Integration batch integration-effectcraft-20261215-1 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4867
+      - effects: serialise the tests that share the LUT cache and its check by @barchukmov in https://github.com/storytold/effectcraft/pull/4415
+      - Dependencies: align craft-libs and FilmCraft media types at 96d8442 by @FredApps in https://github.com/storytold/effectcraft/pull/4830
+      - docs: nightly-release-preparation describes the daily scheduled nightly by @FredApps in https://github.com/storytold/effectcraft/pull/4663
+      - Integration batch integration-effectcraft-20261216-1 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4918
+      - fix(web): log swallowed errors in session persistence and frame prefetch by @Silvertree2010 in https://github.com/storytold/effectcraft/pull/4471
+      - Integration batch integration-effectcraft-20261216-2 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4921
+      - fix(lottie): keys a file lists out of order or twice at one time import sorted and unique (#4871) by @Lcoding15 in https://github.com/storytold/effectcraft/pull/4873
+      - Integration batch integration-effectcraft-20261216-3 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4922
+      - fix(aep): import layer style switch state 3 as applied by @justanshh in https://github.com/storytold/effectcraft/pull/4717
+      - Integration batch integration-effectcraft-20261216-5 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4924
+      - Render CPU depth of field faster with polygonal and round irises by @vangel76 in https://github.com/storytold/effectcraft/pull/4420
+      - Remove, ease or re-interpolate a keyframe in a composition you name, without opening it; keys.select no longer picks keys in the wrong composition by @vangel76 in https://github.com/storytold/effectcraft/pull/4735
+      - Integration batch integration-effectcraft-20261216-4 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4923
+      - Integration batch integration-effectcraft-20261216-7 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4926
+      - Integration batch integration-effectcraft-20261216-6 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4925
+      - Layers, effects, masks and text animators can be named by id alone with "@id", so a stale id is refused instead of editing another item by @vangel76 in https://github.com/storytold/effectcraft/pull/4733
+      - History states keep an id no other state ever gets, and Undo, Redo and History jumps can name the state they expect to leave by @vangel76 in https://github.com/storytold/effectcraft/pull/4738
+      - Integration batch integration-effectcraft-20261216-8 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4928
+      - Open compositions above the viewer that don't fit can be reached with the mouse wheel and arrows by @vangel76 in https://github.com/storytold/effectcraft/pull/4722
+      - Integration batch integration-effectcraft-20261216-9 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4930
+      - Import opens EffectCraft's own file dialog with folder tree, preview and image sequence options by @vangel76 in https://github.com/storytold/effectcraft/pull/4712
+      - Integration batch integration-effectcraft-20261216-10 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4931
+      - Layer property names (Position, Scale, Opacity ...) now show in Chinese in the Properties panel and Timeline by @vangel76 in https://github.com/storytold/effectcraft/pull/4737
+      - Integration batch integration-effectcraft-20261216-12 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4934
+      - fix: report classical as the active model (#3053) by @Zaxaerith in https://github.com/storytold/effectcraft/pull/3055
+      - Audio: rate-limit stream-error logging to one report per second (#3317) by @squintdev in https://github.com/storytold/effectcraft/pull/3338
+      - Integration batch integration-effectcraft-20261216-11 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4933
+      - Integration batch integration-effectcraft-20261216-13 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4935
+      - Expressions: a line comment ends at a carriage return (After Effects' line breaks) (#3551) by @GenuineMoron in https://github.com/storytold/effectcraft/pull/3552
+      - Integration batch integration-effectcraft-20261216-14 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4955
+      - Roto Brush uses about 50% less memory per stored frame by @vangel76 in https://github.com/storytold/effectcraft/pull/4436
+      - Integration batch integration-effectcraft-20261216-15 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4958
+      - Media: Matroska Vorbis without clicks, transport streams that name what they leave out, mixed bit depths refused by @ChristopherLinnett in https://github.com/storytold/effectcraft/pull/4680
+      - Integration batch integration-effectcraft-20261216-17 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4961
+      - Popup lists and the panel menu: a press anywhere along an entry takes it by @nicolafalcier99 in https://github.com/storytold/effectcraft/pull/4816
+      - Integration batch integration-effectcraft-20261216-16 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4959
+      - fix(engine): the Smoother works on a time-reversed layer and keeps keys with no frame between them (#4870) by @Lcoding15 in https://github.com/storytold/effectcraft/pull/4872
+      - Integration batch integration-effectcraft-20261216-19 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4965
+      - Keyframed motion paths evaluate about 2x as fast by @vangel76 in https://github.com/storytold/effectcraft/pull/4430
+      - Integration batch integration-effectcraft-20261216-20 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4967
+      - docs(aep): a Photoshop layer item stores its import framing only as its size by @justanshh in https://github.com/storytold/effectcraft/pull/4703
+      - Integration batch integration-effectcraft-20261216-21 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4968
+      - Effects from an external helper keep working in older projects when the helper gains parameters by @vangel76 in https://github.com/storytold/effectcraft/pull/4584
+      - Integration batch integration-effectcraft-20261216-22 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4970
+      - Roto Brush tracking on the GPU about 2x as fast by @vangel76 in https://github.com/storytold/effectcraft/pull/4432
+      - Integration batch integration-effectcraft-20261216-23 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4971
+      - #4368: Simulation effects gain After Effects' missing controls by @barchukmov in https://github.com/storytold/effectcraft/pull/4371
+      - Integration batch integration-effectcraft-20261216-24 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4978
+      - Roto Brush tracking 2.6x and clicks 7x faster by @vangel76 in https://github.com/storytold/effectcraft/pull/4461
+      - Integration batch integration-effectcraft-20261216-25 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4979
+      - fix(effectcraft-cli): report unreadable installed bench models by @Silvertree2010 in https://github.com/storytold/effectcraft/pull/4470
+      - Integration batch integration-effectcraft-20261216-26 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4980
+      - effectcraft-cli render now fails on effects that are not installed, and EFFECTCRAFT_HELPERS=1 starts helper effects by @vangel76 in https://github.com/storytold/effectcraft/pull/4583
+      - Integration batch integration-effectcraft-20261216-27 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4986
+      - deps(sam2): candle 0.11.1, which takes zip 7.4 out of the tree by @Lcoding15 in https://github.com/storytold/effectcraft/pull/4706
+      - Integration batch integration-effectcraft-20261216-28 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4987
+      - Flatpak: read the shared Craft font store by @dylanmtaylor in https://github.com/storytold/effectcraft/pull/4985
+      - Integration batch integration-effectcraft-20261216-30 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4993
+      - Composition viewer: dragging, scaling, rotating, panning and orbiting carry on past the edge of the screen by @vangel76 in https://github.com/storytold/effectcraft/pull/4592
+      - Render Queue: choosing OpenEXR in the Output Module menu sets the format by @crisslavik in https://github.com/storytold/effectcraft/pull/4855
+      - Integration batch integration-effectcraft-20261216-29 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4991
+      - Integration batch integration-effectcraft-20261216-31 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4995
+      - Timeline: property rows are divided in the time graph too by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4906
+      - Integration batch integration-effectcraft-20261216-32 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/4997
+      - fix(text): Reverse Path on a closed mask puts text on the side After Effects does by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4904
+      - Integration batch integration-effectcraft-20261216-33 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/5000
+      - fix(styles): the default Gradient Overlay runs from black at the top to white by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4915
+      - Integration batch integration-effectcraft-20261217-1 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/5003
+      - Timeline and Project panel columns can be resized and rearranged by @vangel76 in https://github.com/storytold/effectcraft/pull/4401
+      - Viewer: schedule interactive previews and reuse cached frame snapshots by @FredApps in https://github.com/storytold/effectcraft/pull/4825
+      - Environment Map: prevent a flash at zero pan on Metal by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/5034
+      - Integration batch integration-effectcraft-20261217-3 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/5044
+      - Media: retain the last picture of reordered H.264 transport streams by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/5038
+      - Media: keep indexed VFR pictures inside the MP4 edit by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/5039
+      - Commands: report the live effect count in the capabilities summary by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/5040
+      - Integration batch integration-effectcraft-20261217-4 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/5049
+      - MP4 export: trim the last AAC packet to the selected audio span by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/5037
+      - Point EDL imports to the supported frame rate override by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/5042
+      - Integration batch integration-effectcraft-20261217-5 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/5051
+      - Count only sound tracks and clips written to OMF by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/5041
+      - Integration batch integration-effectcraft-20261217-6 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/5054
+      - Media: preserve playable tracks and report omissions on MPEG fallback by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/5035
+      - Integration batch integration-effectcraft-20261217-7 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/5055
+      - Name the render command in CLI output format errors by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/5047
+      - Check every vector source before converting the first layer by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/5056
+      - Integration batch integration-effectcraft-20261217-9 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/5057
+      - Keep Snapping and toolbar buttons reachable in narrow windows by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/5048
+      - Integration batch integration-effectcraft-20261217-10 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/5058
+      - Tests: each instance3d engine test writes its model into a folder of its own (#4840) by @ChristopherLinnett in https://github.com/storytold/effectcraft/pull/4848
+      - Integration batch integration-effectcraft-20261217-11 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/5059
+      - Report final CLI progress after the whole render queue succeeds by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/5045
+      - Integration batch integration-effectcraft-20261217-12 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/5060
+      - Keep control drags held until the requested release by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/5050
+      - Keep alternate history branches when preview resolution changes by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/5068
+      - Integration batch integration-effectcraft-20261218-2 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/5073
+      - Keep track mattes linked when splitting both layers by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/5069
+      - Integration batch integration-effectcraft-20261218-3 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/5075
+      - Keep Essential Graphics controls and overrides when duplicating a composition by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/5070
+      - Integration batch integration-effectcraft-20261218-4 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/5076
+      - Keep surviving layers in place when lifting or extracting a work area by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/5071
+      - Integration batch integration-effectcraft-20261218-5 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/5079
+      - Keep undo branches attached when the render queue changes status by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/5074
+      - Integration batch integration-effectcraft-20261218-6 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/5085
+      - Keep 3D model layers linked after Consolidate All Footage by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/5082
+      - Integration batch integration-effectcraft-20261218-7 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/5086
+      - Keep alternate History branches after Roto Brush propagation by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/5084
+      - Integration batch integration-effectcraft-20261218-8 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/5092
+      - fix(script): preserve subframe keyframe times by @WillPastor in https://github.com/storytold/effectcraft/pull/4845
+      - Integration batch integration-effectcraft-20261218-9 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/5093
+      - fix(engine): Delete removes the selected rows, never the layer they belong to by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4902
+      - Integration batch integration-effectcraft-20261218-10 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/5094
+      - Pucker & Bloat: count a closed path's first vertex once when finding its centre by @nmnhut0208 in https://github.com/storytold/effectcraft/pull/4749
+      - Integration batch integration-effectcraft-20261218-11 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/5095
+      - fix(roto): Propagate reports progress while it prepares the strokes by @GTez in https://github.com/storytold/effectcraft/pull/5013
+      - Integration batch integration-effectcraft-20261218-12 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/5100
+      - Export: WebM writes a Matroska Colour element (#2925) by @JonRC in https://github.com/storytold/effectcraft/pull/2926
+      - Integration batch integration-effectcraft-20261218-13 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/5101
+      - fix(text): a mask chosen as the text's path no longer cuts the text away by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4905
+      - Integration batch integration-effectcraft-20261218-14 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/5130
+      - Timeline: a property's name ends before its value by @nicolafalcier99 in https://github.com/storytold/effectcraft/pull/4853
+      - Integration batch integration-effectcraft-20261218-15 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/5131
+      - media: OpenEXR files tagged with ACES primaries import in that space by @crisslavik in https://github.com/storytold/effectcraft/pull/4073
+      - Integration batch integration-effectcraft-20261218-16 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/5132
+      - Type tool right-click shows the text menu, with Convert to Paragraph/Point Text by @vangel76 in https://github.com/storytold/effectcraft/pull/4399
+      - Integration batch integration-effectcraft-20261218-17 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/5133
+      - Scripts can read the file you pick in their file dialog without the write preference by @vangel76 in https://github.com/storytold/effectcraft/pull/4385
+      - Integration batch integration-effectcraft-20261218-18 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/5139
+      - ui: cache only the active composition's frames by @ki2pixel in https://github.com/storytold/effectcraft/pull/4236
+      - Integration batch integration-effectcraft-20261218-19 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/5140
+      - perf(ui): cache Effects & Presets list and wake UI on thumbnail completion by @justanshh in https://github.com/storytold/effectcraft/pull/4445
+      - fix(raster): Image::from_rgba8 no longer panics on a truncated trailing pixel by @jayzed80 in https://github.com/storytold/effectcraft/pull/3151
+      - fix(text): Wiggly selection no longer overflows on a huge unit index or dimension by @jayzed80 in https://github.com/storytold/effectcraft/pull/3155
+      - Surround-to-stereo downmix keeps two channels of a larger layout within full scale, and a mono program config plays at unity by @vangel76 in https://github.com/storytold/effectcraft/pull/4767
+      - Composition panel: the header menu offers the viewer's composition entries by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4907
+      - fix(raster): huge blur sigma or length no longer overflows integer arithmetic by @jayzed80 in https://github.com/storytold/effectcraft/pull/3150
+      - fix(media): a zero frame-rate denominator no longer divides by zero in frame_count by @jayzed80 in https://github.com/storytold/effectcraft/pull/3152
+      - fix(effectcraft): log swallowed startup and control-server errors by @Silvertree2010 in https://github.com/storytold/effectcraft/pull/4469
+      - test(expr): assert evaluation results that tests discarded by @Silvertree2010 in https://github.com/storytold/effectcraft/pull/4477
+      - fix(time): from_rational no longer overflows on the most negative product with a -1 denominator by @jayzed80 in https://github.com/storytold/effectcraft/pull/3156
+      - fix(keyframe): feather_after_insert no longer overflows on an extreme segment index by @jayzed80 in https://github.com/storytold/effectcraft/pull/3157
+      - AI models load about 4x as fast by @vangel76 in https://github.com/storytold/effectcraft/pull/4434
+      - Render Depth Matte and Fog 3D together about 5.6X faster at 4K by @vangel76 in https://github.com/storytold/effectcraft/pull/4448
+      - fix(ui): Frame Render Time shows the time of the frame on screen by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4908
+      - Masks: Shape… opens Mask Shape with the mask's own Top, Left, Right and Bottom by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4913
+      - aep: an imported composition's duration is counted in its own denominator (#4502) by @Anubhav-Rai in https://github.com/storytold/effectcraft/pull/4505
+      - Browser viewer exposure works on the full 32 bpc range by @vangel76 in https://github.com/storytold/effectcraft/pull/4431
+      - engine: make the multi-key value edit opt-in by @justanshh in https://github.com/storytold/effectcraft/pull/4819
+      - 3D View lists the comp's cameras, so you can look through any camera by @vangel76 in https://github.com/storytold/effectcraft/pull/4402
+      - HLG footage: Tone Map HDR to SDR, with craft-libs' HLG → SDR conversion (#3799, Part A) by @ChristopherLinnett in https://github.com/storytold/effectcraft/pull/4665
+      - fix(text): Force Alignment on a closed path stops before the first character by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4903
+      - fix(undo): each typed value is its own undo step by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4909
+      - Viewer: the Pen tool moves, converts and deletes the point under it by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4910
+      - fix(styles): a new shadow or bevel follows its own Angle, and the row says when Global Light sets it by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4914
+      - ci: reuse the workspace test build for red-check by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4919
+      - Purge asks before it empties the caches by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4920
+      - time: use craft-libs' craft-time in place of crates/time by @whatever-industries in https://github.com/storytold/effectcraft/pull/4686
+      - fix(cache): purging the disk cache no longer freezes the app by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4911
+      - fix(render-queue): keep the pulldown film grid exact for huge frame-rate components by @jayzed80 in https://github.com/storytold/effectcraft/pull/3154
+      - Dolby Vision footage: show the configuration and refuse profile 5, from the source's stream information (#3799, Part B) by @ChristopherLinnett in https://github.com/storytold/effectcraft/pull/4705
+      - fix(render): a layer style Stroke blends outside the layer in its own mode by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4917
+      - fix(viewer): caret, selection, clicks and pointer follow text on a path by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/4916
+      - Build separate Intel and Apple silicon macOS artifacts by @dylanmtaylor in https://github.com/storytold/effectcraft/pull/4791
+      - Preserve nested overrides when exporting a timeline by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/5136
+      - Keep Multiply and other blend modes on pre-rendered timeline clips by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/5103
+      - Protect strict exports from unreadable movie and vector pictures by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/5137
+      - Improve H.264 opening frames without shifting damaged PDF page selections by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/5102
+      - Restore MPEG picture timing and preserve saved edits during footage recovery by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/5138
+      - Keep analysis, waveform and frame caches tied to the saved footage clock by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/5104
+      - Integration batch integration-effectcraft-20261219-6 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/5180
+      - AEP import: a kept pseudo effect is not a loss (#3543) by @justanshh in https://github.com/storytold/effectcraft/pull/4708
+      - Integration batch integration-effectcraft-20261219-7 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/5183
+      - ci: declare naga test features so macOS gate compiles, retry AppImage downloads by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/5179
+      - Integration batch integration-effectcraft-20261219-8 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/5185
+      - fix(web): keep the picture-clock revision beside an unmeasured install (#5177, #5172) by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/5182
+      - Integration batch integration-effectcraft-20261219-9 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/5186
+      - test: stop the slot-close and purge tests racing their own helpers (#5168, #5169, #5161) by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/5181
+      - Integration batch integration-effectcraft-20261219-10 by @autocraft-bot[bot] in https://github.com/storytold/effectcraft/pull/5187
+      - fix(web): keep the Retry window for a blocked automatic download by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/5184
+      - fix(sam2): the GPU matrix product builds on DirectX 12 again by @GTez in https://github.com/storytold/effectcraft/pull/5015
+      - fix(export): a new render log is never group- or world-writable by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/5189
+      - test(export): compare recovery parent with canonicalised temp dir by @FredApps in https://github.com/storytold/effectcraft/pull/5192
+      - release: prepare EffectCraft v0.27.0-rc.1 draft by @FredApps in https://github.com/storytold/effectcraft/pull/5188
+      - release: prepare EffectCraft v0.27.1 by @FredApps in https://github.com/storytold/effectcraft/pull/5195
+      - fix(script): keep selected properties when setting layer.selected (#5097) by @MarekSpodBiedry in https://github.com/storytold/effectcraft/pull/5153
+      - fix(export): release folder locks when a job finishes by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/5199
+      - fix(engine): keep 3D models visible after Replace Footage by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/5201
+      - fix(export): honor group write access for new render logs by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/5200
+      - Give the render-queue thread an 8 MiB stack so a template render does not overflow it (#4982) by @MarekSpodBiedry in https://github.com/storytold/effectcraft/pull/4996
+      - fix(export): drop a staged render log before its staging directory by @FredApps in https://github.com/storytold/effectcraft/pull/5204
+      - UI preview: give the frame pools the render queue's 8 MiB stack (#4982) by @FredApps in https://github.com/storytold/effectcraft/pull/5206
+      - Sonar C: new render logs request 0660, oracle compares floats with isclose by @FredApps in https://github.com/storytold/effectcraft/pull/5207
+      - Test the preview stack without copying each 4 KiB frame by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/5210
+      - Docs: list Linux host libraries for the AppImage and tarball by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/5209
+      - packaging(macos): verify the packaged app, DMG and CLI after signing by @arnav-hiwarkar in https://github.com/storytold/effectcraft/pull/5211
+      New Contributors
+      - @matthewdonsemail-lab made their first contribution in https://github.com/storytold/effectcraft/pull/4170
+      - @Elvis33LE made their first contribution in https://github.com/storytold/effectcraft/pull/4320
+      - @davidmann4 made their first contribution in https://github.com/storytold/effectcraft/pull/4384
+      - @autocraft-bot[bot] made their first contribution in https://github.com/storytold/effectcraft/pull/4495
+      - @Slizzyfx made their first contribution in https://github.com/storytold/effectcraft/pull/4260
+      - @Lcoding15 made their first contribution in https://github.com/storytold/effectcraft/pull/4695
+      - @jasiek made their first contribution in https://github.com/storytold/effectcraft/pull/4468
+      - @dodgydave67 made their first contribution in https://github.com/storytold/effectcraft/pull/4803
+      - @squintdev made their first contribution in https://github.com/storytold/effectcraft/pull/3338
+      - @crisslavik made their first contribution in https://github.com/storytold/effectcraft/pull/4855
+      - @nmnhut0208 made their first contribution in https://github.com/storytold/effectcraft/pull/4749
+      - @GTez made their first contribution in https://github.com/storytold/effectcraft/pull/5013
+      - @whatever-industries made their first contribution in https://github.com/storytold/effectcraft/pull/4686
+      Full Changelog: https://github.com/storytold/effectcraft/compare/v0.26.0...v0.27.0
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/storytold/effectcraft/releases/tag/v0.27.0
+  ReleaseTime: 2026-12-20T14:17:33.0000000Z

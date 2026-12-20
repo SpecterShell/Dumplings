@@ -1,0 +1,30 @@
+StateFormat: 2
+State:
+  Version: 4.6.0
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/emullernl/abundio/releases/download/v4.6.0/Abundio_4.6.0_x64-setup.exe
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/emullernl/abundio/releases/download/v4.6.0/Abundio_4.6.0_x64_en-US.msi
+  Locale:
+  - Locale: en-GB
+    Key: ReleaseNotes
+    Value: |-
+      ✨ New Features & Improvements
+      - The pull request panel now covers repositories on your remote Hosts. The Profile and Repo views and the counts in the Overview bar include Workspaces on Hosts and in Joined profiles. If your GitHub account on this computer can't see a repository, Abundio asks the account signed in on the Host instead, and labels those pull requests with the Host's name. If one Host is offline, the others carry on without it. (#332)
+      - No more guessing why a pull request is missing. When your account can't see a repository, the panel now says so and names it, instead of keeping an awkward silence. (#332)
+      - The status bar shows how hard the Host is working. In a Window on a remote Host, the CPU and memory numbers are now the Host's, marked with a cloud icon. Hover over them to see this computer too, or, in a local Window, every Host you joined. Now you know whose fan to blame. (#331)
+      - Removed worktrees now leave the Workspace list by themselves. Remove a worktree with git and its Workspace goes too, also on a remote Host and also when you did it while Abundio was closed. If Abundio has any doubt about whether it is really gone, the Workspace stays; it would rather keep a ghost than lose a friend. (#328)
+      - Agents can clean up after themselves. With abundio worktree remove, an Agent can remove a worktree it is done with: the folder and the Workspace go, the branch stays. Abundio refuses when there are uncommitted changes, commits that no branch or tag holds, or an Agent still at work there, unless the Agent adds --force. Unsaved edits, locked worktrees and the Agent's own worktree are off limits, however nicely it asks. (#328)
+      - Abundio offers to set up new Agents on a Host too. Type an Agent you installed there later, and Abundio offers to set it up, just as it already did on this computer. Settings ▸ Agents also has Match to installed for Hosts, which switches the built-in Agents on or off to fit what is really there. (#329)
+      🐛 Bug Fixes
+      - Ctrl+C and kill work again in terminals on a remote Host. Programs started from bash on a Linux Host ignored both, which is a bold attitude for a program. They now stop when told. Terminals that were already open on the Host need to be opened again. (#327)
+      - Bash startup files load the way bash intended. Abundio got in the middle while loading your profile, which broke ble.sh and made some variables vanish. It now just watches, politely, from the side. (#330)
+      - Match to installed no longer jumps to conclusions. If Abundio can't read your PATH, it changes nothing, rather than deciding you have no Agents at all. (#329)
+      The changes for remote Hosts need the matching server version on the Host, which arrives with the normal server update.
+  - Locale: en-GB
+    Key: ReleaseNotesUrl
+    Value: https://github.com/emullernl/abundio/releases/tag/v4.6.0
+  ReleaseTime: 2026-12-20T15:59:38.0000000Z
