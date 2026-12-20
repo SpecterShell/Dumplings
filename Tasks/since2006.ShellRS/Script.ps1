@@ -18,9 +18,9 @@ if ($TaskUpdate.NeedsMetadata) {
     # ReleaseTime
     $TaskUpdate.CandidateState.ReleaseTime = $Object1.published_at.ToUniversalTime()
 
-    # ReleaseNotes (zh-CN)
+    # ReleaseNotes (en-US)
     $TaskUpdate.CandidateState.Locale += [ordered]@{
-      Locale = 'zh-CN'
+      Locale = 'en-US'
       Key    = 'ReleaseNotes'
       Value  = $Object1.notes | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
     }
