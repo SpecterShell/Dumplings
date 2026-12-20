@@ -1,0 +1,31 @@
+StateFormat: 2
+State:
+  Version: 0.34.13
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: hadron-v0.34.13-x86_64-pc-windows-msvc\hadron.exe
+    - RelativeFilePath: hadron-v0.34.13-x86_64-pc-windows-msvc\hadron-forge-mcp.exe
+    - RelativeFilePath: hadron-v0.34.13-x86_64-pc-windows-msvc\hadron-gluon.exe
+    InstallerUrl: https://github.com/s0lda/hadron/releases/download/v0.34.13/hadron-v0.34.13-x86_64-pc-windows-msvc.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Changed
+      - Window-Scoped Mission > Timeline KPIs & Inspector Close-Button Height Parity (hadron-chamber):
+        - Added TimelineViewport::overlaps, TimelineWindowMetrics, and SwarmTimeline::metrics_for_viewport (model/timeline.rs) wired into timeline_kpi_strip (app/render/timeline.rs) so Turns, Peak Parallel, Avg Turn, and Gate Pass dynamically reflect the active zoomed/panned time window (All, 30m, 10m, 5m, 2m, plus panned views) with clipped sweep-line concurrency (preventing boundary-grazing turns from inflating concurrency) and window-scope tooltips.
+        - Aligned timeline-close-inspector (×) height in inspector_actions to TIMELINE_INSPECTOR_ACTION_H = 22.0 (22×22 centered square matching Jump to Message, Fork Here, and the Copy wrapper) while preserving the compact smaller height of <, >, +, - timeline time-filter controls.
+      - Pure, Repo-Scoped hadron-gluon eval Binary Drift & --json Output (hadron-gluon):
+        - Added #[serde(default, skip_serializing_if = "Option::is_none")] pub binary_drift: Option<BinaryDrift> to TrajectoryEvalReport and TrajectoryTrendReport (eval/mod.rs), removed hidden current_dir() / git rev-parse calls from to_markdown(), and computed binary_drift once in cli/eval.rs scoped to field_path's directory so both Markdown and --json outputs reflect the evaluated repo while keeping legacy JSON baselines 100% compatible.
+      - Comment- & String-Stripped app/mod.rs Source-Guard Tests (hadron-chamber):
+        - Migrated every_reproject_call_goes_through_sync_view and chamber_new_source_uses_unified_deferred_startup_without_wsl_sync_branch (app/mod.rs) to scan widgets::prod_code_only and assert the single production self.reproject( call lives inside Chamber::sync_view.
+      Fixed
+      - Whitespace-Trimmed AcpQuark::running_model() (hadron-gluon):
+        - Normalized AcpQuark::running_model() (adapter/acp/mod.rs) to trim surrounding whitespace and return None for blank strings consistently with resolved_turn_model().
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/s0lda/hadron/releases/tag/v0.34.13
+  ReleaseTime: 2026-12-20T13:55:23.0000000Z

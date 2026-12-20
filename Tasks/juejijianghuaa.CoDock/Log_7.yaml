@@ -1,0 +1,55 @@
+StateFormat: 2
+State:
+  Version: 0.6.22
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/juejijianghuaa/CoDock-Release/releases/download/v0.6.22/CoDock-Setup-0.6.22-x64.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/juejijianghuaa/CoDock-Release/releases/tag/v0.6.22
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      v0.6.22 (2026-12-20)
+      这一版接入 oh-my-pi（omp），支持可选的 DOM 终端渲染方式，并修复了一批面板动画、终端闪烁、滚动偏移与会话状态问题。
+      新功能
+      - 接入 oh-my-pi（omp）：支持会话历史、用量统计（model_usage 辅助调用计入 Tools/summaries，上下文窗口直读 models.db）、消息搜索与恢复 / 分叉；默认托管 --auto-approve（可在设置页关闭），使用 magpie 同源图标。
+      - 终端渲染方式可选（WebGL / DOM）：默认保持 WebGL，可在外观设置切换到 DOM；DOM 渲染补齐 CJK 回退字体对齐、canvas measureText 量宽与盒线 / 方块字形纵向拉伸，解决中文表格对齐与框线断续。
+      - 更新价目快照：支持 gemini-4-helium 计费。
+      修复
+      - 修复 omp 调整 PTY 尺寸后界面持续闪烁：备用屏切换后防抖 350ms 再重算列数并上报 PTY，避免 ?1049h → ?1049l 过渡触发无限 resize 乒乓。
+      - 统一左右面板开合动画并消除收起时终端闪烁：侧栏与文件面板收起改为脱离文档流 GPU 滑出，补齐降级与边界处理，非壁纸模式不再闪底色。
+      - 修复滚动与标签切换带动外层布局偏移：文件树与历史列表改用容器内滚动，编辑器标签滚入视野改用 scrollLeft。
+      - 分享弹窗收敛为 App 根单实例：消除关闭退场帧误显提示。
+      - 页内输入浮层按 Tab 各自记开关：切到未开启的 Tab 不再跟着弹出。
+      - 会话差集认领跳过其他会话经 hook 指认的 ID：避免标题与运行状态串到别的 Tab。
+      - Windows 最大化时撤掉窗口缩放热区：不再挡住终端滚动条。
+      - 壁纸模式下保留 opencode / deveco TUI 选区底色。
+  ReleaseTime: 2026-12-20T12:40:48.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: juejijianghuaa.CoDock
+    PackageVersion: 0.6.22
+    SourceVersion: 0.6.22
+    PackageLocale: zh-CN
+    PublicationBindings:
+    - Mode: PullRequest
+      Writer:
+        Kind: GitHub
+        RepositoryId: "395891736"
+        ManifestPath: manifests
+      Destination:
+        Kind: GitHub
+        RepositoryId: "197275551"
+        ManifestPath: manifests
+      BaseRef: master
+  Lookup:
+    Repository: juejijianghuaa/CoDock-Release
+    Tag: v0.6.22
+    ReleaseId: "490012083"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []

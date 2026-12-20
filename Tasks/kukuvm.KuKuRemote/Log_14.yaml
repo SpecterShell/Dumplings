@@ -1,0 +1,38 @@
+StateFormat: 2
+State:
+  Version: 0.1.9.023
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.023/KuKu-Remote-windows-x64-setup.exe
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.023/KuKu-Remote-windows-x64.msi
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.9.023
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.9.023
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      加固 KuKu-GFX 并发缓存一致性、防死锁与 macOS 原生脏区保护、修复 macOS 弱网中继关键帧风暴卡顿、高延迟中继误降级 TCP 及 KuKu-GFX 无损覆盖率归零（含 WebView2 懒创建与并发加固）、优化混合无损渲染波纹与清晰度、修复中继卡顿及键盘钩子与直连探测退避等 4 项更新
+      📋 中文更新说明
+      - [修复 · gfx] 修复可抢占补帧槽位与控制通道并发竞争导致的图块历史缓存失步风险，消除重复相对平移与客户端批处理误丢弃，修复 macOS 原生脏区掩码被意外重置及锁内显示器查询问题，并补齐 Lite 端解码背压与异常自动熔断回退。
+      - [修复 · video-net] 1) 修复 Windows WebView2 Direct-2D 在纯运动快速路径首帧后未按需创建离屏画布导致混合图块补丁被静默丢弃（无损锐化覆盖率恒为 0%）的问题，并在快速路径保留静态图块版本状态避免误判过期丢弃；2) 优化 KuKu-GFX 空闲收敛调度与并发运动期间轮询限频，减少无效画面回读；3) 修复 macOS 弱网中继场景下的关键帧风暴问题，提高缓冲容忍度并增加冷却保护；4) 放宽中继首帧前的 UDP 容忍窗口并在降级前增加单次重试，避免高延迟中继被误降级为 TCP；5) 修复混合视频掩码合帧时的序号排序反转问题。
+      - [修复 · video-net] 1) 消除混合无损画面以鼠标为中心缓慢扩散的水波纹网格：将圆形扩散排序改为光标聚焦矩形框加横向分带刷新，并收紧突发令牌桶上限；2) 桌面端 Direct-2D 混合模式保持 1:1 原生画布分辨率且 1:1 贴图禁用平滑插值，避免双重重采样发虚；3) 桌面与移动端启用 WASM 混合图块解码安全策略，并用零分配哈希提升接收端处理性能；4) 按链路类型自适应限制中继图块补丁带宽，修复旁路图块与视频帧序号衔接导致的停顿与误报重传，并在中继队列丢弃 P 帧时及时补发关键帧；5) 修复 macOS 采集端缓冲区覆盖未读基础帧与缺口关键帧风暴问题；6) 优化 Windows 全局键盘钩子在安全软件拦截时的看门狗退避机制，以及后台中继转直连探测的退避与锁持有策略，消除前台抖动与阻塞。
+      - [修复 · network] 1) 修复本地开启 VPN/TUN（含 Fake-IP 模式）但代理上游不通时，本地虚拟网卡毫秒级伪握手抢占物理网卡直连通道导致云端信令持续报 TLS 握手超时无法上线的问题；2) 新增物理网卡直连与系统/TUN 通道之间的完整 TLS 级双向自动回退与短期路由记忆，兼顾代理故障绕行与受限校园/企业网必须经代理出站两种场景；3) 修复关闭 VPN/TUN 或握手失败后 198.18.0.0/15 Fake-IP 仍驻留 DNS 缓存导致后续连接持续超时的缺陷；4) 为设备列表、中继会话申请等云端 REST 接口补齐多域名自动容灾与物理网卡绕行兜底，并完善 Windows 新型 TUN 虚拟网卡识别。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      KuKu Remote v0.1.9.023 (2026-12-20)
+      Harden KuKu-GFX Concurrency Cache Consistency, Lock Safety & macOS Native Dirty Rects, Fix macOS relay IDR storm stutter, premature high-RTT relay TCP demotion & 0% KuKu-GFX coverage (incl. WebView2 Direct-2D lazy offscreen & concurrency hardening), Eliminate hybrid lossless wave ripples, sharpen Direct-2D output & fix relay lag and background probe storms & 1 More Updates
+      🐛 Bug Fixes
+      - gfx: Fixed concurrent history-cache desynchronization between preemptible idle slots and control patches, prevented duplicate MoveRect application and premature client batch drops, restored macOS ScreenCaptureKit native dirty-rect masks while moving display bounds queries outside unfair locks, and added Lite backpressure and parse-error circuit-breaker fallback.
+      - video-net: 1) Fix Windows WebView2 Direct-2D failing to initialize its offscreen surface after motion fast-path frames, which silently dropped hybrid tile patches (0% sharpness coverage), and preserve static tile watermarks on fast-path frames; 2) Improve KuKu-GFX idle convergence scheduling and throttle polling during concurrent motion to cut redundant frame readbacks; 3) Fix macOS relay keyframe storms by raising overflow thresholds and adding cooldown protection; 4) Widen the cold-start relay UDP grace window with a single pre-demotion retry to prevent premature TCP fallback on high-RTT relays; 5) Fix wrap-safe chronological ordering when merging coalesced hybrid video masks.
+      - video-net: 1) Eliminate slow mouse-centered concentric wave ripples in hybrid lossless mode by switching from radial sorting to a rectangular cursor focus box with horizontal band sweeps and tightening burst token limits; 2) Keep desktop Direct-2D hybrid backing at 1:1 native resolution and disable smoothing on unscaled blits to prevent double-resampling blur; 3) Allow WebAssembly acceleration for hybrid tile decoding in desktop/mobile CSP and switch tile cache hashing to a zero-allocation loop; 4) Adaptively cap hybrid tile patch bandwidth on relay/data-saver links, preserve sequence continuity across bypassed tile frames to stop false stalls and PLIs, and request a keyframe when the relay pool drops a P-frame; 5) Prevent macOS capture ring eviction of unread base frames and cooldown-gate gap-triggered keyframes; 6) Add progressive backoff for blocked Windows global keyboard hook watchdogs and silent Relay-to-P2P upgrade probes while avoiding long connect-lock holds.
+      - network: 1) Fix local VPN/TUN virtual adapters (including Fake-IP mode) preempting physical-NIC direct bypass with sub-millisecond local TCP SYN-ACKs and then timing out during WSS TLS handshakes when the proxy upstream is unreachable; 2) Add full TLS-verified two-way failover and short-lived route memory between physical-NIC bypass and OS/TUN routing so both broken-TUN bypass and proxy-required networks connect reliably; 3) Evict stale 198.18.0.0/15 Fake-IP entries from the WebSocket DNS cache immediately when TUN stops or handshakes fail; 4) Extend multi-origin failover and physical-NIC bypass fallback to cloud REST calls (relay session tickets, peer resolution) and broaden Windows TUN adapter detection.
+  RealVersion: 0.1.9
+  ReleaseTime: 2026-12-20T12:03:35.0000000Z

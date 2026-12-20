@@ -1,0 +1,29 @@
+StateFormat: 2
+State:
+  Version: 1.6.0
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/tanisperez/postino/releases/download/v1.6.0/Postino-1.6.0-windows-x86_64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Postino 1.6.0 lets a load test count errors by the requests' own tests, and brings ted's settings and workspace switcher.
+      What changes
+      Added
+      - Errors by tests in load tests (#323): a load test has a new Errors choice. By tests, the default, judges a request with tests by them: a 404 that a passing test expects is no longer an error, and a 200 whose test fails is one. A request without tests is still an error at 400 or above, and timeouts and send failures always are. Status only keeps the rule of earlier versions. The Summary shows a Tests column and draws in gray the 4xx and 5xx responses that do not count, and failed tests get their own cards in the Errors tab. On the command line, postino load --errors tests|status, followed by --stop-on-error and --fail-if; the rule is saved with each run and in the JSON report.
+      - Secrets written in a request (#324): a token, password or API key written as is in the Auth tab shows a notice, which never stops sending, with Move to a variable: the value goes to an environment's .local.env, which Git ignores, {{name}} takes its place, and the other requests with the same value can change too. postino check warns about them, and about an Authorization header written as is; --strict makes the warnings fail. With Block commits with secrets on, such a request stops a commit in the Git panel, with Move to variables and Commit anyway.
+      - Workspace switcher (#322): the workspace menu of the title bar is ted's switcher, with a filter, the recent folders, Copy path and Show in file manager. Ctrl+P (Cmd+P on macOS) opens it.
+      Changed
+      - Settings (#317): the categories follow ted's order, with an Editor page of its own for the font, display, cursor, occurrences and JSON options, which every editor of the app follows. The occurrences color is picked with ted's swatches or a #rrggbb value. Built on telaio 0.53.0.
+      - Search (#317): the search box of the title bar has ted's border, and its glow on hover follows the color theme.
+      Fixed
+      - Renaming an environment with Enter (#318) no longer closes the app.
+      - Load tests started at the same time (#319), from the app or with several postino load, no longer save over each other's run: the run number is reserved when the run starts.
+      - postino run and the other commands (#320) find the workspace by its environments/ folder when it has no .postino/ folder.
+      - The progress line of postino load (#321) shows the average requests per second since the start, as the summary does, instead of the last second's.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/tanisperez/postino/releases/tag/v1.6.0
+  ReleaseTime: 2026-12-20T12:46:58.0000000Z
