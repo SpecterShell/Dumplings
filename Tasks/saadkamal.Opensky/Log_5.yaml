@@ -1,0 +1,26 @@
+StateFormat: 2
+State:
+  Version: 0.9.6
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/saadkamal/opensky/releases/download/v0.9.6/Opensky-0.9.6-win-x64-Setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      When you ask Opensky to click Save in a workflow, it now looks beyond the first group of controls. If there are two Save buttons or the search ends early, the workflow pauses. Local pointing uses the same check.
+      What happens after a click
+      - A focus ring can appear even when a checkbox ignores a click. If the app reports the checkbox state, Opensky checks that the tick changed before continuing. The same check covers switches, radio buttons, tabs and expandable menu items.
+      - If Opensky can’t confirm the result, it stops the remaining steps. Choose Look again to check what happened without repeating the click.
+      - When a sequence opens a Mac app or directly starts a known Windows executable, Opensky waits for the intended app to come forward. It checks again before sending input.
+      - On Windows, a read-only helper can recheck a control without starting PowerShell again for every check.
+      Control states stay on your computer, including when Share button names is on. This update adds no new permissions or services.
+      Testing
+      We tested with sample windows on macOS, Windows Server and Linux X11. In a window with 100 buttons, Opensky found the last button, rejected a duplicate name and stopped queued input when a checkbox ignored a click. The tests used sample data and no live AI service or microphone.
+      CI passed on all three platforms. The signed Mac downloads passed Gatekeeper checks. Both Linux downloads launched on clean X11 displays. Windows Server verified the signatures and timestamps, installed Opensky, compared its files with the portable ZIP, launched both copies and uninstalled the app.
+      We haven’t tested this release on a clean Windows 11 PC with Smart App Control enabled. Please keep Smart App Control turned on.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/saadkamal/opensky/releases/tag/v0.9.6
+  ReleaseTime: 2026-12-20T03:40:32.0000000Z

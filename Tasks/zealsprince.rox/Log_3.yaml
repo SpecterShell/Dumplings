@@ -1,0 +1,158 @@
+StateFormat: 2
+State:
+  Version: 2.0.0
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/zealsprince/rox/releases/download/v2.0.0/rox-2.0.0-windows-x86_64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      It's time.
+      rox 2.0 adds free-form canvases, workspaces you can share as one file, renderers that draw from the music, and an Add-ons listing to find them in. Plugins and renderers run in a sandbox on Linux, macOS and Windows. Every list sorts the same way now, and tags, playback and Subsonic got a lot of fixes.
+      Important
+      rox 2.0 only converts data that v1.36.5 used last. Update to v1.36.5 and open it once before you install 2.0. Versions before v1.36.5 can't update to 2.0 from inside the app.
+      https://github.com/user-attachments/assets/5f7a39b6-91e8-4a35-b74d-054862fbf7f6
+      Moving from v1
+      On a data folder that v1.36.5 used last, the first launch shows a window titled "Convert this data for rox v2?". Nothing changes until you press Convert. rox then copies your v1.36.5 files to backup/1.36.5 inside the data folder, converts your settings, workspaces and library, and starts again. Quit or close the window and the folder stays exactly as v1.36.5 left it.
+      To go back, quit 2.0, delete library.db-wal and library.db-shm from the data folder if they're there, then copy the contents of backup/1.36.5 over it. What you did in 2.0 isn't in those copies. If you return to 2.0 later, it asks again and keeps the earlier copies in backup/1.36.5 (2).
+      A folder an older v1 used last, or one from a newer rox, is refused before anything is written to it, and the window says what to do.
+      A Flatpak install doesn't update itself. Download rox-2.0.1-flatpak-x86_64.flatpak from the v2.0.1 release and run flatpak install --user on it. It replaces the v1 app and keeps your data, and the first launch shows the Convert window. v2.0.0 has no Flatpak bundle. On a Flatpak older than v1.36.5, install the v1.36.5 bundle and open it once first.
+      If your look came from one of rox's own workspaces, it picks up that workspace's 2.0 layouts on first launch and keeps what you changed. A toast lists what was added and offers Undo. Update Shipped Workspaces under Settings > Application turns this off.
+      Note
+      Plugins now run in a sandbox. A plugin you switched on in v1 stays on and runs sandboxed. One that needs the network or your folders can't reach them until its author updates its manifest. The plugin guide's "A plugin written before 2.0" section says what each one needs.
+      The Canvas
+      The Canvas is a new panel that lays things out freely: panels, images, text, shaders and renderers, each moved, sized, turned and stacked on its own. Panels on a canvas are held in grids, small docks of their own, and their tabs drag in and out of the window's dock like any other tab. A canvas can contain other canvases.
+      Add one from the Panels menu, or turn the window you have into one: open Composition from the Panels menu and press Convert. Each Group as an Item makes every tab group its own item, placed where it is now, so the window looks the same and every piece can be moved.
+      In design mode a canvas is edited in place. The inspector opens from the canvas's corner, the + adds panels and items, and right-click covers the rest. Positions and sizes can be units, a share of the parent, or both, so a layout keeps its shape at any window size. Groups can stack their items down or across. Shift and Ctrl build a selection, and every edit is one undo step.
+      The inspector's Items list has the frontmost item first, and its rows drag to reorder. Rotation on each axis is a dial that points at its angle. A press on a selected item drags it even when something covers it.
+      Route a signal from the music to an item's opacity, scale, position or rotation, or let it drift on a clock. An item can follow the player and the app too: play state, the theme, the view that's showing, whether the track has a cover, or whether the window is wide or tall. Each of those can hide an item, fade it, swap its image or move it. Any item can run a command when clicked, so an image works as a button. Text items show now-playing fields such as %artist% - %title%, and text turns, scales and pivots the way an image does.
+      Any item or group can be saved on its own with Export Object, as a .roxo file that includes its images.
+      Design mode and layouts
+      Design Mode has a button at the left end of the menubar, in the Window menu and on Ctrl+Shift+D. The Panels menu only shows while it's on, so a finished layout can't be changed by a stray click. New installs start with it off, and an empty window turns it on. Applying a workspace turns it off. While it's on, a note at the bottom of the window says how to move a panel, and Settings > Keymap lists the drags under Dragging Panels. Thanks to @themkoi for #191.
+      Layouts have a page of their own in Settings. Composition shows the window as a tree, and hovering a row outlines its panel in the window. Ctrl+Z reopens the last panel you closed. A panel's menu now starts with its name and offers Replace, which swaps it in place. A layout can keep the window's size or leave it alone when you switch to it, and Switch Layout can be bound to a key or a button.
+      Workspace > Restore Earlier Layout brings back one of the last five copies of your workspace file, for a layout lost to a bad edit.
+      Workspaces
+      A saved workspace is now one .roxw file that includes the images and fonts its look uses. Export it to share, and open one by double-clicking it or dropping it on the window. Its card shows before anything changes. Applying it keeps the look it replaced, and Restore Previous Look brings that one back. The Workspace page has an Assets section for adding images and fonts.
+      Workspace > Browse Workspaces opens a window that lists every workspace, built-in and saved, with a preview of each. It searches, applies, exports and deletes them. Saving a workspace takes a picture of the front window for its preview.
+      A workspace can replace any of rox's icons with its own SVGs. Edit Icons on the Workspace page opens the Icons window, with Replace and Reset on each icon. Workspace Icons on the Appearance page turns a look's icons off if you'd rather keep the built-in ones.
+      Navigation, Evergreen and Cinema
+      Navigation is a new arrangement that shows one view at a time, with a rail of icons and names down the side or tabs along the top. Back and Forward step through what you've seen, from the header, Alt+Left and Alt+Right, or the mouse's side buttons. Right-click an album, artist or playlist and pick Pin to Navigation to keep it on the rail.
+      Evergreen is a new shipped workspace built on it. It treats the library as a home page: a greeting, cards for your plays, top artist and top album, shelves of albums, and the playing cover, queue or lyrics on the right. It comes with a new Song Tint choice, Surfaces and Accent.
+      The Default workspace has a new Cinema layout. Milkdrop fills the window on a canvas and uses the cover's colours, with the cover in the middle and the current lyric line along the bottom, and the library slides up from the bottom edge. The Cinema button beside the window controls switches to it and back.
+      Milkdrop presets
+      rox ships 18 Milkdrop presets, so Milkdrop and Cinema have something to draw on a new install. They're copied into a rox folder under your presets folder, and one you edit or delete stays that way. Choose Preset lists them as "rox - built-in" at the top level, beside your own folders.
+      Get More Presets, at the bottom of the chooser, links three preset packs on GitHub. Unpack one into the presets folder.
+      Renderers
+      A renderer is a program that draws from the music, packaged as a .roxr file. It can fill a Renderer panel, draw as an item on a canvas, or draw behind the whole app with Settings > Appearance > Renderer Backdrop. Every renderer gets the music's signals and the playing position. It has to ask for anything more, like the spectrum, the tempo, the cover, your theme's colours or the track's tags, and the card lists each ask. When you add a renderer that follows signals you don't have yet, rox offers to add them.
+      Renderers have their own page, Settings > Renderers. Install one from a file or from Add-ons. It lists switched off, and nothing in it runs until you switch it on. A renderer that keeps crashing is stopped. Its status line says why and offers the button that fixes it. Configure on a renderer, from the Renderer panel, the Appearance page or a canvas item, opens it in Add-ons.
+      Settings > Appearance > Visuals caps how often Milkdrop, renderers, shaders and the visualizers draw. Lower in the Background drops them further while no rox window is active, and each visual panel can set a lower cap of its own. High DPI draws them at the display's full resolution. It's off by default, so a 2x display draws a quarter of the pixels.
+      Ember is the first renderer in Add-ons: glowing gas simulated on the graphics card, moved by the spectrum and the beat and coloured from the cover.
+      Add-ons
+      Application > Add-ons browses workspaces, renderers and plugins. The same listing is on the web at addons.rox.music, where each package has an install link that opens rox on it.
+      Each entry shows its screenshots, its download and star counts, how it runs and the systems it runs on. The view menu sorts by name, downloads or stars, and filters to sandboxed packages or what runs on this computer. Install checks the download against the listing's checksum and installs it the same way as a file from disk, switched off. Plugins and renderers you installed from a file show there too, with Reveal and Remove. With Check for Updates on, rox looks for newer versions of what you installed once a day.
+      Add-ons can read several listings. Settings > Application > Add-ons Listings has their addresses. rox's own listing is on it to begin with and can be removed, and with none Add-ons shows only what's on this computer. A package that's in two listings shows twice, and each card names the listing's host. A listing that can't be reached keeps the packages from its last saved list and says so.
+      A refresh button left of the search box fetches every listing again. Its tooltip gives the number of packages from each listing, and a dot on the button marks a listing that couldn't be reached. The globe button opens the add-ons website, or a menu of sites when there are several listings.
+      Wherever a look or a panel needs a renderer or plugin you don't have, it names it and offers Find in Add-ons.
+      The sandbox
+      Plugins and renderers run in a sandbox by default on Linux, macOS and Windows. A sandboxed package reads its own files and keeps files in a folder of its own. It can't read your files, use the network, or reach your desktop and the other programs you run. A package can ask for more: the network, your library's folders, standard folders such as Music, or a folder you pick. Folders are always read-only. A plugin can name the hosts it talks to, and rox blocks every other host.
+      The card that switches a package on was rebuilt so it reads top to bottom. The author's description and screenshots are in their own panel, so nothing a package says can pass for rox's words. A banner says how it runs, the rows list what it asks for, and a network ask names what it could send. A plugin's panel with buttons that run rox's own commands gets a row naming them. The card also says what the system can't stop. Switch On takes a mouse click: Enter and Space don't approve a package.
+      Plugins are now .roxp files, and a package whose files change switches off until you approve it again. Uninstalling sends a package to the system trash.
+      Source plugins
+      A source plugin for a music server can now show the server's play counts, tags and playlists in rox. Thanks to @elvin-nsk for #204.
+      - A source can report its own play counts and last plays. They show on its tracks in place of rox's figures, and a track the service has nothing on shows rox's own listens.
+      - Its tracks can carry the tags a file has: comment, composer, the full release date, sample rate, bit depth, sort names, BPM, ISRC and a recording id.
+      - The service's playlists show in the Playlists panel. Making, renaming and deleting one, and changing its tracks, go back to the service, undo and redo included. Before a track change goes out, rox checks the playlist hasn't changed on the service since it last read it. When it has, rox keeps the service's list, drops your edit and says so in the status line.
+      - Source Tree is a new panel that lists a source's nodes as a tree, the way the Folder Tree lists folders. Picking a node shows it in a source browser in the same window.
+      - A plugin's action can run from a Custom Controls button, a canvas item or a key chord. A field in its dialog can list choices the plugin supplies when the dialog opens.
+      rox uses a plugin's sort names and spellings only for names that none of your own files, servers or stations have, so a plugin can't reorder or recase your artists, albums and genres.
+      Sending panels to other programs
+      On Windows a panel can be sent through Spout, and on macOS through Syphon, so OBS and other programs can show it over a transparent background. Open the panel's settings and switch it on under Behavior > Sending, with a size and a scale of its own. Lyrics, Cover Art, Track Info and the Spectrum are among the fourteen panels that can be sent. It also works the other way: a Renderer panel or canvas item can show another program's Spout sender or Syphon server.
+      Sorting
+      Every list now sorts the same way. The Library panel, the grids, the folder tree, the Filter panel's columns and History's Never Played view each take an order, picked from a sort button or the panel's menu. An order can use several keys, such as Album Artist, then Release date, and a preview beside the list shows what each one does to your library. Thanks to @peetaCodes for #197.
+      Settings > Library > Saved Orders builds orders from chips, and Apply to All writes one into every panel with that kind of list. The artist grid can be arranged by hand: pick By Hand and drag artists into place. A smart playlist's sort uses the same builder, so it can sort by several keys too.
+      A Filter column sorted by plays, rating, length or a date shows that figure beside each value. Rating Scale under Settings > Library > Ratings has a Half Stars choice.
+      The Library panel has a Last Played column, and lastplayed: searches it in days: lastplayed:<30d finds what you played in the last 30 days.
+      Composers
+      rox reads the composer tag. The Library panel has a Composer column and can group by composer, with a track credited to two composers under both. The Filter panel has a Composer column, composer:bach searches it, and smart playlists take it. The tag editor and the Metadata panel can edit it. The first scan after updating reads composers from your files.
+      Lyrics
+      One Line at a Time shows only the line being sung, rising and fading into the next. rox now reads XLRC sheets, with word timing, translations, readings over kanji and separate voices, and the editor writes them: Stamp Word (Alt+Enter) times words one at a time, and the rest is added without typing markup. A .xlrc beside a track is read before a .lrc. Saving lyrics into Opus tracks works now, and an edited sheet saves over the lyrics the track already shows. Thanks to @arogl for #199.
+      Playback
+      - Load Tracks Into Memory, under Settings > Playback > Files, reads each track into memory as it starts and the next one early, so a slow or network folder can't make playback cut out. It's on for network folders by default. When the disk stalls, pause, next and volume still respond, and the waveform draws as the track loads. Thanks to @gl00ten for #195.
+      - Resume Long Tracks, under Settings > Playback, picks a long track such as a mix or an audiobook up where you left it. It's on by default for tracks of 30 minutes or more, and Long Means at Least sets that length from 10 minutes to 4 hours. rox saves your place when you leave the track, stop or quit, and every 15 seconds while it plays. A track left in its first 10 seconds or its last 30 starts from the top. Thanks to @TonyAtlas for #206.
+      - Volume Boost, under Settings > Audio > Listening, lets the volume go to 200%.
+      - Ctrl+Z and Ctrl+Shift+Z undo and redo queue edits, and the Playlists panel has its own undo.
+      - A track that won't play says why. When a track's folder is gone, such as an unmounted drive, playback stops on it with a Retry button where it used to run through the whole queue. A scan of an empty mount point no longer drops the tracks under it.
+      - Seeking during A-B Repeat stays inside the section.
+      Tags
+      .opus files can be edited like FLAC, MP3 and MP4: tags, batch edits, covers, ratings and gains. Thanks to @Lord-Spoon for #194.
+      Edits to tracks from a cue sheet now go into the .cue file, where they used to be lost at the next scan.
+      A tag edit changes only the fields you edited. Before, a title edit could drop other comments, split 03/12 track numbers or reorder FLAC keys. Editing a symlinked track writes through the link, a file with several hard links is refused unless you turn on Break hard links when saving, and a save that crashed partway is restored at the next scan.
+      Subsonic
+      Plays are reported to the server a track came from, and stars and ratings sync both ways. Lyrics come from the server first for its own tracks. Each server has a Sync at Launch switch. Compilations from Navidrome no longer split into an album per artist: run Sync Now to fix ones already in the library.
+      On the desktop
+      - Track Notifications, under Settings > Playback > Notifications, shows the track when a new one starts, on Linux, macOS and Windows. Thanks to @Sija for #193.
+      - MPRIS now covers volume, shuffle and repeat, Raise and Quit work, and rox registers the plain name org.mpris.MediaPlayer2.rox, so playerctl -p rox finds it.
+      - The tray, media keys and MPRIS start when the session bus shows up after rox, and come back if it restarts. If no tray is showing, Remain in Tray says so.
+      - Ctrl+Insert copies and Shift+Insert pastes on Windows and Linux. Thanks to @arogl for #200.
+      Settings and the library
+      settings.json can be edited while rox runs, and rox applies the change. A settings file that can't be read is kept as a copy, and rox says where. It used to be reset. A damaged library database offers Set Aside and Rebuild. The library now opens in the background, so the window comes up straight away and the panels say how far loading or a scan has got.
+      - Every Copy menu has Copy Artist and Album, which writes "Artist - Album" once for each album in the selection. Thanks to @stardepp for #207.
+      - Track rows in the Stats window and the History panel have the Copy menu the library's rows have. A station's row copies the song that played. Thanks to @Sija for #205.
+      - The Metadata panel's Library view has a Size row with the library's size on disk. Thanks to @stardepp for #208.
+      Panels and looks
+      - Panels have a Letter Case setting with All Caps, and a Text Shadow for text over a visual or a busy backdrop.
+      - Reduce Motion, on the Appearance page, turns fades into cuts and stops looping decoration. Switching between light and dark fades every window together.
+      - The Greeting panel greets you for the time of day, and the stats widget has a Cards layout.
+      - The Volume panel can open its slider on hover.
+      - The oscilloscope can lock onto a note's pitch, the spectrum's levels, smoothing and scale are settings, and Milkdrop's colour setting splits into Colors and Ground.
+      - rox shows a spinner wherever it's waiting, and only one panel per window asks for a music folder.
+      - rox ships Inter, so any look can use it on a machine that doesn't have it. Evergreen does.
+      - About, Welcome and an empty window are restyled after rox.music, in the colours of the look you have applied. rox bundles Martian Grotesk and Martian Mono for their headings and labels.
+      - A Help menu holds Welcome, About and a Support section: Report Issue, IRC and the new Discord server.
+      Fixes
+      - Grouping by artist puts album artists that differ only by case, accents or punctuation under one heading (#188). Thanks to @themkoi.
+      - The Stats window's day bars run from your local midnight to midnight (#203). Thanks to @peetaCodes.
+      - A tab group holding two height-capped panels can be resized again (#196). Thanks to @gl00ten.
+      - The Internet Archive example plugin reads a track's artist from its own tag, so names like "Iambic²" come through (#192). Thanks to @Sija.
+      - A source plugin can keep its tracks' ratings on its own service (#198). Thanks to @elvin-nsk.
+      - On GNOME, a drag on the volume slider at the right edge of a maximized window started a window resize and froze the slider (#162). Thanks to @ben-joostens.
+      - A queued file renamed with Rename Files is no longer skipped.
+      - Quitting from the tray, logging out or a kill now saves the queue and position.
+      - A title with a control character or a very long one no longer closes the window or breaks MPRIS and notifications.
+      - A plugin's load errors are in your language.
+      - A plugin folder added while plugins were off shows up when you turn them on.
+      - Milkdrop drew too dark, sat blank until the first play, and showed a newly picked preset's name over the old picture.
+      - Choose Preset kept repainting once it showed more thumbnails than it could hold, which slowed the main window down.
+      - An open drawer over a large library slowed the whole window down.
+      - A panel bordered on one side came back bordered on all four after a restart.
+      - A drag that started inside the colour picker and let go outside it closed the picker.
+      - A key chord that types a character no longer fires inside a dropdown's search box.
+      - The library's size counted a cue sheet's image once per track. It counts once now, in Settings > Storage and the Library page's folders.
+      - Library reads and opening the audio device moved off the UI thread, so the window doesn't stall on a large library or a slow device.
+      Gone
+      - The Particles panel and the Development page. A layout that holds a Particles panel shows an empty placeholder in its place.
+      - roxctl as a separate program. rox ctl runs from rox itself and works only while Enable rox ctl is on under Settings > Application. It's off by default.
+      - Discussions in the menu. Chat is now IRC, under Help > Support beside Report Issue and Discord.
+      - Some settings moved: conversion settings are under Application, Crossfade is under Playback > Transitions, and window settings have their own section on the Appearance page. Several panels' right-click menus no longer list their pieces. Set those on the panel's settings page.
+      For add-on authors and developers
+      - The renderer guide covers writing a renderer for Linux, macOS and Windows. examples/renderers has examples in Python and Rust, and standin.py plays rox's part so you can run a renderer without rox.
+      - The plugin guide covers .roxp packages, the sandbox and host lists, and what a plugin written for v1 needs. It also covers what's new for sources: play counts, track details, playlists, the source tree, and actions with fields that list the plugin's choices.
+      - examples/plugins has two plugins that use most of it. Tones now has track details, a By Note tree and a Notes panel. Tone Lists is new: it keeps its playlists in a file and accepts every edit.
+      - rox --check <file> runs a package through rox's own import and prints the card it would show.
+      - To list a package in Add-ons, open a pull request on addons.rox.music.
+      - The control socket gained verbs for folders, settings and packages. README_IPC.md lists every method, and rox ctl with its commands. Everything after a -- in a rox ctl search is the query, so a term that starts with a hyphen works.
+      Since the release candidate
+      If you ran v2.0.0-rc.1, these are new: Browse Workspaces, the shipped Milkdrop presets and Get More Presets, several Add-ons listings and the refresh button, Source plugins, Resume Long Tracks, the Last Played column, Copy Artist and Album, Copy in Stats and History, the library's size in the Metadata panel, the reworked canvas inspector and text that turns, the Help menu, and rox ctl in place of roxctl.
+      - Evergreen's Recently added and About the artist panels fill a fullscreen window. Height caps used to cut both short.
+      - The Icons window's grid fills its width, its scrollbar keeps its size as you scroll, and the filter has a clear button.
+      - 2.0.0 updates the library's format, so rc.1 won't open a data folder once 2.0.0 has.
+      Downloads
+      File names no longer carry a v, so the Windows installer is rox-2.0.0-windows-x86_64-setup.exe. The installer, the .deb, the AppImage, the Flatpak and the macOS app register .roxw, .roxo, .roxp and .roxr files and rox:// links. Everything new is translated into all ten languages.
+      Full Changelog: https://github.com/zealsprince/rox/compare/v1.36.5...v2.0.0
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/zealsprince/rox/releases/tag/v2.0.0
+  RealVersion: 2.0.0
+  ReleaseTime: 2026-12-20T03:52:57.0000000Z

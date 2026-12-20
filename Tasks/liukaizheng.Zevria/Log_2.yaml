@@ -1,0 +1,71 @@
+StateFormat: 2
+State:
+  Version: 0.9.1
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/liukaizheng/zevria/releases/download/v0.9.1/zevria-v0.9.1-x86_64-pc-windows-msvc.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/liukaizheng/zevria/releases/tag/v0.9.1
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Zevria v0.9.1
+      Review syntax-highlighted edits in the redesigned terminal, choose the next model while a turn is running, and check a batch of answers before sending it. Desktop adds workspace quotes, document previews, and read-only Git comparisons.
+      Breaking Changes
+      - v0.8.0 cannot resume sessions containing file quotes; keep those sessions on v0.9.1 or start fresh when downgrading.
+      - Desktop now handles /open, /diff, /graph, and /gitgraph locally; prefix a literal command with a space to send it as text.
+      - Rust clients must carry file_selections in prompt events and persist quoted prompts with ReferencedPrompt::with_files rather than serializing UserPrompt directly.
+      - Model clients must handle Registered as pending, not applied, and respect queue_paused after a rejection.
+      - Frontend integrations should replace commit_step with QuestionForm::advance and context_fraction with context_percent (0–100).
+      - TUI widget consumers should use theme() or TUI_DEFAULT and replace the boxed prompt with paint_message_header plus a separate editor body.
+      Features
+      - Stage a model, reasoning effort, and service tier during a Build or Plan turn with /model-session or /model without interrupting the active turn.
+      - Review and revise multi-question answers before choosing Send all in the TUI or Desktop.
+      - Paste image files copied in Windows Explorer into the TUI with Ctrl+V and undo the batch in one step.
+      - Use Desktop Quick Open (Cmd/Ctrl+P) to quote selected source text; the TUI can inspect and recall saved quotes with Ctrl+P.
+      - Preview Markdown, math, Mermaid diagrams, and SVG files in Desktop, including visual before/after SVG diffs.
+      - Use Desktop /diff to inspect workspace changes or /graph to browse selected branches together and compare commits.
+      Bug Fixes
+      - After an Antigravity process crash, a resumed turn requires a fresh plan write or edit instead of relying on stale or missing completion notices.
+      - Desktop preserves in-progress IME input and renders inline math correctly at fractional display scales.
+      - Windows title-bar button clicks no longer start a window drag.
+      - Inline edits retain syntax colors and italic comments when selected or wrapped.
+      Improvements
+      - The TUI now defaults to Copper Signal, with clearer message boundaries, continuous selections, and a six-row expanding editor; named themes still take precedence.
+      - Edit results keep colored line numbers and signs without repeating the tool receipt above the diff.
+      - Both frontends show the workspace in the window title and report context usage and cache hits with token counts.
+      Known Issues
+      - New file quotes require Desktop; Helix capture is unavailable.
+      - Release archives contain only the unsigned CLI, not Desktop, and macOS builds are not notarized.
+      Changes since the last published release · Changes since the v0.9.0 tag
+      Source commit: ec8f4355ff87fb3adeaf299f9ed02f230a9a8f28
+  ReleaseTime: 2026-12-20T03:25:15.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: liukaizheng.Zevria
+    PackageVersion: 0.9.1
+    SourceVersion: 0.9.1
+    PackageLocale: en-US
+    PublicationBindings:
+    - Mode: PullRequest
+      Writer:
+        Kind: GitHub
+        RepositoryId: "395891736"
+        ManifestPath: manifests
+      Destination:
+        Kind: GitHub
+        RepositoryId: "197275551"
+        ManifestPath: manifests
+      BaseRef: master
+  Lookup:
+    Repository: liukaizheng/zevria
+    Tag: v0.9.1
+    ReleaseId: "489527528"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []
