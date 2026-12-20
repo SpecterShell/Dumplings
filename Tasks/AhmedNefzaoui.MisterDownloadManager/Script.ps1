@@ -7,9 +7,19 @@ $Context.CurrentState.Version = $Object1.tag_name -replace '^v'
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
+  Architecture  = 'x86'
+  InstallerType = 'inno'
+  InstallerUrl  = $Object1.assets.Where({ $_.name.EndsWith('-setup-x86.exe') }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
+}
+$Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'inno'
   InstallerUrl  = $Object1.assets.Where({ $_.name.EndsWith('-setup.exe') }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
+}
+$Context.CurrentState.Installer += [ordered]@{
+  Architecture  = 'arm64'
+  InstallerType = 'inno'
+  InstallerUrl  = $Object1.assets.Where({ $_.name.EndsWith('-setup-arm64.exe') }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
