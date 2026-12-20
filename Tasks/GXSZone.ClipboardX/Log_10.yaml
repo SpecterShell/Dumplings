@@ -1,0 +1,61 @@
+StateFormat: 2
+State:
+  Version: 0.8.23
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/GXSZone/ClipboardX/releases/download/v0.8.23/clipboardx-windows-x86_64-setup.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      多屏唤起与预览体验升级、Linux 双二进制原地自更新、顺序粘贴修复与跨进程可靠性重构版本：新增单本地图片文件直览（PR #67）与鼠标所在屏唤起及「屏幕居中」弹出位置（PR #68）；放大单栏图片悬停默认预览并独立持久化图片/文本缩放步数（#65）；支持 Linux .tar.gz 双二进制成对原子自更新（#66）；修复顺序粘贴连续触发时热键修饰键与合成粘贴快捷键冲突并补充空队列引导（#69）；同步实施受管线程原语、单进程静置自愈、类型级双进程 IPC 协议拆分与 UI 关键写操作错误处理四波重构。
+      ✨ 新功能与交互体验
+      - 鼠标所在屏唤起与「屏幕居中」弹出位置（PR #68）：
+        - 在设置中心「外观」页新增「屏幕居中」弹出位置选项，并将多屏鼠标跟随逻辑统一接入单进程与常驻守护进程唤起链路。
+      - 单本地图片文件共享画布预览（PR #67）：
+        - 复制单个本地图片文件时，直接在右侧预览区复用统一图片画布分级渲染（缩略图与双栏 1:1 原图按需加载），并加固探测与加载之间的文件句柄及头部校验（防 TOCTOU）。
+      - 放大单栏图片悬停默认预览并独立持久化缩放步数（#65）：
+        - 将单栏模式下图片悬停卡片默认预览高度提升至 160px，并将图片与文本悬停缩放步数独立持久化保存，不再相互干扰。
+      - 支持 Linux .tar.gz 双二进制成对原子自更新（#66）：
+        - 针对 Linux .tar.gz 安装方式新增 clipboardx 与 clipboardx-daemon 双二进制成对校验、硬链接 .old 备份与原地原子替换（先守护进程后 UI，消除启动入口缺失窗口，且 .old 备份延后至同版本/同协议握手成功后清理）；
+        - 同步对齐 ExternalManual 更新策略下的按钮文案、顶栏横幅引导与下载门禁，避免按钮标签与实际跳转行为不符。
+      - 优化顺序粘贴队列交互与连续触发可靠性（#69）：
+        - 在平台层引入修饰键感知粘贴和弦（paste_chord）与快速连按节奏，修复按住 Ctrl+Shift+G 等热键连续顺序粘贴时残留修饰键导致后续只贴出一次的问题；
+        - 补充空队列操作引导与快捷键提示，并在工具箱中清晰展示连续复制入队与顺序粘贴用法。
+      🔧 架构重构与底层可靠性修复
+      - 统一受管线程原语与单进程静置自愈：
+        - 引入 worker_supervisor（spawn_named_worker、spawn_tracked_task 与 SelfHealingActor），迁移维护、WebDAV 自动同步、RapidOCR 下载、更新检查/下载与外部编辑器任务，并新增公理门禁禁止生产代码丢弃线程创建错误；
+        - 将单进程周期更新检查收敛进 maintenance_worker 统一最小截止时间调度器，减少常驻睡眠线程；为 AppRuntime 暴露无锁健康检查并接入外壳自适应心跳，在 EAGAIN 等瞬态线程创建失败解除后静置即可自动恢复机密剪贴板、过期验证码与保险箱超时清理；
+        - 机密剪贴板写入前强制校验维护线程就绪（Fail-Closed），普通写入成功后主动撤防旧自毁计时器；剪贴板监听重试线程创建失败时准确记录降级状态。
+      - 双进程 IPC 类型级命令/通知拆分：
+        - 将 WorkerToDaemonMsg 拆分为强制回执的 DaemonCommand、被动查询 QueryVaultDek 与单向 DaemonNotice，并将协议版本升至 v2；
+        - 守护进程消息分发提取至 daemon::ipc_dispatch，所有状态变更命令在唯一出口统一返回 Ack，修复重启请求、连续复制入队开启/清空、顺序粘贴推进与保险箱自动填充在管道异常时状态分歧或误报成功的问题。
+      - 存储、同步、归档与 UI 写操作错误反馈：
+        - WebDAV 同步支持旧版升级后的分组分歧自愈、就地编辑触发 OTP 识别时阻断同步并纳入自动过期、损坏出站分组 oplog 阻断而不跳游标，以及凭据缺失/恢复在同进程内自动上报与恢复；
+        - .cbx 导入前置校验资源完整性，保险箱恢复改用全语义去重键，批量加标签合并为单事务原子写入，图片暂存复用刷新 mtime，双栏原图读取失败回退缩略图时不再错误标记为全分辨率缓存；
+        - reclaim_disk_space 读取 PRAGMA wal_checkpoint(TRUNCATE) 的 busy 状态并在设置页明确反馈；ConfigPersister 升级单调世代跟踪与内联落盘兜底；
+        - 为 AppRuntime 关键剪贴板/更新/开机自启写操作标注 #[must_use]，清理历史面板、对话框、保险箱右栏、批量操作与设置页的写操作丢错点（失败弹 Toast、不误弹「已复制」或不误关面板），并新增 UI 关键写操作公理门禁。
+      🙏 社区致谢
+      - 感谢 @JohnWJ-co 贡献 PR #67（单本地图片文件预览）与 PR #68（鼠标所在屏唤起及屏幕居中弹出位置）。
+      - 感谢 @LiuliGejin（#65）、@SHENRUN622（#66）与 @JsonBorn98（#69）提供详细复现与体验建议。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      ✨ Multi-Monitor Summon, Local Image File Preview, Linux Dual-Binary Self-Update & Reliability Refactoring
+      Adds single local image file preview (PR #67) and cursor-monitor summoning with a centered popup position (PR #68), enlarges slim hover image previews with independent persisted zoom steps (#65), enables atomic paired Linux .tar.gz dual-binary self-updates (#66), fixes held-modifier conflicts during rapid sequential paste (#69), and ships four architectural hardening waves covering supervised workers, idle self-healing, typed daemon IPC, and explicit UI write error handling.
+      - Cursor-Monitor Summon & Centered Popup Position (PR #68): Adds the ScreenCenter popup option in Appearance settings and aligns cursor-display summoning across both single-process and resident-daemon hosts.
+      - Local Image File Preview on Shared Canvas (PR #67): Renders single copied local image files directly on the shared tiered image preview canvas, hardened with bounded single-handle reads and header re-validation against probe-to-load TOCTOU.
+      - Larger Slim Hover Image Preview & Independent Zoom Persistence (#65): Raises slim-mode hover image preview height to 160px and persists image and text hover zoom steps independently.
+      - Atomic Paired Linux .tar.gz Dual-Binary Self-Update (#66): Supports paired verification, hardlink .old backups, and daemon-first atomic replacement for clipboardx + clipboardx-daemon, deferring .old cleanup until matching version/protocol worker handshake succeeds, and aligns ExternalManual update labels, banners, and download gating.
+      - Modifier-Aware Sequential Paste & Empty-Queue UX (#69): Introduces modifier-aware paste chord emission (paste_chord) so holding a sequential paste hotkey (Ctrl+Shift+G) works reliably across consecutive presses, and adds empty-queue guidance and shortcut hints.
+      - Supervised Workers, Idle Self-Healing, Typed Daemon IPC & Explicit UI Write Checks:
+        - Introduces worker_supervisor (spawn_tracked_task, SelfHealingActor) with an axiom gate forbidding discarded thread spawns; folds single-process periodic update checks into maintenance_worker's unified scheduler and wires lock-free idle heartbeat respawning so confidential scrubbing, OTP expiry, and vault auto-lock recover automatically after transient EAGAIN failures; fails closed on confidential clipboard writes if the maintenance worker cannot run.
+        - Splits WorkerToDaemonMsg into ACK-mandatory DaemonCommand and one-way DaemonNotice (protocol v2) with a single ACK exit path in daemon::ipc_dispatch, surfacing broken-pipe errors for relaunch, queue recording/clear, checked auto-paste, and vault autofill.
+        - Self-heals legacy WebDAV group divergence on upgrade, applies OTP sync exclusion/expiry to edited text, fails closed on corrupt outbound group oplogs, and recovers in-process when WebDAV credentials return; validates .cbx archives pre-import, uses full semantic keys for vault restore deduplication, refreshes image staging mtime, prevents thumbnail fallbacks from caching as full resolution, surfaces SQLite WAL busy checkpoints in Settings, and adds #[must_use] plus an axiom gate preventing UI modules from discarding critical write errors.
+      - Community Thanks: Thanks to @JohnWJ-co for contributing PR #67 and PR #68, and to @LiuliGejin (#65), @SHENRUN622 (#66), and @JsonBorn98 (#69) for detailed reports and UX feedback.
+      Full Changelog: https://github.com/GXSZone/ClipboardX/compare/v0.8.22...v0.8.23
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/GXSZone/ClipboardX/releases/tag/v0.8.23
+  ReleaseTime: 2026-12-20T21:08:10.0000000Z

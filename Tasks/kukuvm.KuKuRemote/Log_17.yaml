@@ -1,0 +1,45 @@
+StateFormat: 2
+State:
+  Version: 0.1.9.026
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.026/KuKu-Remote-windows-x64-setup.exe
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.026/KuKu-Remote-windows-x64.msi
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.9.026
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.9.026
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      修复 Windows 2K/144Hz 混合无损锐化覆盖率长期停留在 0%、中继重试防重放误拦与更新下载中按钮状态、修复 Linux Wayland 空闲断开后二次重连 0 帧、局域网优先于 Tailscale 虚拟组网，以及强制直连按钮展示目标 IP、修复 Windows 全屏下 Alt+Tab 偶发漏回主控端切换窗口的问题并增强钩子诊断等 7 项更新
+      📋 中文更新说明
+      - [修复 · remote] 1) 修复 Windows 高分屏高刷（如 2560×1440@144Hz）异步硬件编码下，延迟输出丢帧序号、帧序号容差过窄以及局部高频动画持续刷新导致静态桌面与文字区域被全量重置为脏块、无损锐化覆盖率长期停留在 0% 的问题；并在关键帧与大范围切换后及时刷新参考画面，确保静止区域正常收敛锐化。2) 修复建立中继会话在代理回退直连或多节点重试时复用同一防重放令牌，偶发触发 403 官方客户端校验误拦的问题，改为每次重试独立生成校验令牌。3) 在客户端更新下载安装进行中自动隐藏“该版本不再提醒”按钮，保持更新栏简洁紧凑。
+      - [修复 · remote] 1. 修复 Linux Wayland 空闲停采调用 pw_stream_set_active(false) 触发 WirePlumber 5s 挂起与 SPA_PARAM_FORMAT 清空后，未忽略 idle_paused 导致二次重连瞬间误判停滞并销毁 Portal 会话的问题，改为在 on_pw_process 空闲态直接回收缓冲并补齐 wake_capture 的 LINUX_CAPTURE_ACTIVE 同步与串行析构（#60）。2. 修复热身后的 Tailscale/虚拟组网 UDP 回包在 probe_lan_peer_instant 与 scan_lan_peers 中抢先绕过 320ms 物理局域网抢跑窗口的问题，确保物理局域网确定性优先（#60）。3. 在离线设备「按自定义地址强制直连」按钮悬停与下方直接展示实际目标直连 IP 并过滤 peer: 伪地址（#65）。
+      - [修复 · remote] 修复 Windows 端通过 Alt+Tab 切回远控窗口后未释放 Tab 状态残留、未识别内核 LLKHF_ALTDOWN 标志、全屏过渡期例行钩子刷新误清已按住的 Alt/Win 状态，以及前端首次启用系统键捕获失败后未重试的问题；同时消除本机 SendInput 触发的误报警告并新增 Alt+Tab 漏传诊断日志（#70）。
+      - [优化 · kuku-remote] 支持在设备详情、会话信号浮窗、慢连接与超时失败面板中探测并手动切换连接 IP（LAN/Overlay/IPv6/WAN/自定义）或切回自动优选/强制中继，覆盖桌面端、移动端与 KuKu Remote Lite。
+      - [修复 · remote] 1. 被控端接入 Windows（PBT_APMSUSPEND / WM_QUERYENDSESSION / WM_ENDSESSION / SERVICE_CONTROL_SHUTDOWN）、macOS（NSWorkspaceWillSleepNotification / NSWorkspaceWillPowerOffNotification / sleep 宏）、Linux（休眠）及远程关机 RPC 的 SessionKicked 电源事件通知（host_power_suspend / host_power_shutdown），且不置暂停或踢出冷却；KuKu 发起的重启设置 25s 保护窗口保留自动重连。2. 透传 reason_code 并补充休眠/关机/离线自动退出提示文案（含极速版断开原因）。3. 主控端工作台点击关机后立即退出对应远控会话（重启保留 120s 宽限期），舞台重连循环连续 3 轮新鲜云端拉取与局域网扫描确认离线后自动退出并跳过无效慢速探测，后台重连队列同步收敛。
+      - [修复 · remote] 1. 统一「账号设置 → 我的设备」、移动端「我的」概览与主界面设备列表的在线状态判定，纳入局域网/虚拟组网探测结果（discovered）并统一过滤本机 account.device_id；进入账号设置或手动刷新时同步触发局域网扫描，桌面独立设置窗口聚焦自动刷新，并对齐设备管理列表的虚拟组网角标。2. 优化跨局域网 Tailscale/overlay 探测：虚拟组网 IP 跳过绑定物理网卡的 socket 改走系统路由 wildcard，放宽提示上限（64/96），增加 220ms 第三轮探测波与 650ms 尾包宽限；TCP 兜底探测扩展至缓存/实时云端节点的虚拟组网 IP 并优先保留物理局域网地址。
+      - [修复 · remote] 1) 修复 macOS 与 Linux 被控端安全提示浮窗在屏幕采集隐藏状态下未自动避让远程触控与鼠标点击、且默认高度覆盖最大化浏览器标签栏的问题，统一默认停靠至标题栏/标签栏下方并在远程点击与滚轮到达前即时避让穿透；2) 修复 Windows 被控端在手机触控模式无预悬停直接点击或长按右键时，浮窗异步避让未完成即注入输入导致误点安全浮窗的问题；3) 禁用被控安全提示浮窗的浏览器默认右键 Reload 菜单。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      KuKu Remote v0.1.9.026 (2026-12-21)
+      Fix Windows 2K/144Hz hybrid lossless coverage stuck at 0%, relay retry replay false 403, and skip button state while downloading, Fix Linux Wayland zero-frame reconnect after idle, deterministic LAN priority over Tailscale, and target IP hint on force direct connect, Fix Windows fullscreen Alt+Tab leaking to local task switcher and improve hook diagnostics & 4 More Updates
+      🐛 Bug Fixes
+      - remote: 1) Fixed Windows high-res/high-refresh (e.g. 2560x1440@144Hz) async hardware encoding dropping delayed output sequence tags, using an overly tight frame skew window, and resetting all static tiles during localized high-FPS animation—which kept hybrid lossless sharpness coverage stuck at 0%—and refreshed the reference snapshot after keyframes and large window switches so static areas converge cleanly. 2) Fixed relay session setup reusing the same anti-replay proof token across proxy-to-direct or mirror retries (causing spurious 403 official-client rejections) by minting a fresh token per HTTP attempt. 3) Hidden the 'Skip This Version' button while an update download/install is actively in progress to keep the action row compact.
+      - remote: 1. Fixed Linux Wayland second-session zero-frame stalls by keeping PipeWire streams alive while idle-paused (fast buffer recycling in on_pw_process), ignoring idle_paused in on_pw_param_changed, resetting timers on resume, serializing broken-session teardown outside PORTAL_MANAGER, and syncing LINUX_CAPTURE_ACTIVE in wake_capture (#60). 2. Prevented warm Tailscale/overlay UDP replies from preempting the 320ms physical-LAN window in probe_lan_peer_instant, scan_lan_peers, and smart_connect (#60). 3. Displayed the exact target IP tooltip and caption on the offline Force Direct Connect button while filtering synthetic peer: entries (#65).
+      - remote: Fixed stale unswallowed Tab state after Alt+Tab focus entry, added kernel LLKHF_ALTDOWN fallback, preserved actively swallowed Alt/Win state across routine live-hook fullscreen/focus refreshes, retried failed native capture arming in the frontend, suppressed self-injected SendInput false-positive warnings, and added Alt+Tab pass-through diagnostics (#70).
+      - remote: 1. Wired host OS sleep/shutdown SessionKicked notifications (host_power_suspend / host_power_shutdown) across Windows, macOS, Linux, and remote shutdown RPC without setting shield_paused or kick cooldown, with a 25s reboot guard preserving Reboot auto-reconnect. 2. Propagated reason_code and added localized sleep/shutdown/offline-exit toasts (plus Lite disconnect reason). 3. Controller exits stage immediately on user-initiated shutdown (120s grace on reboot), auto-exits reconnect loop after 3 fresh cloud+LAN offline confirmations, skips slow dead mesh dials from round 2, and converges background reconnects.
+      - remote: 1. Unified online status across Account Settings My Devices, mobile Me summary, and Home lists by including discovered LAN/overlay peers and filtering account.device_id; triggered LAN scans on Account Settings open/refresh, added focus refresh to desktop standalone Settings windows, and aligned manager overlay badges. 2. Improved cross-LAN Tailscale/overlay discovery: route overlay probes via wildcard instead of physical-NIC-pinned sockets, raise hint caps (64/96), add a 220ms 3rd probe wave and 650ms straggler grace, and extend TCP fallback probes to cached/live cloud overlay addresses while preferring physical LAN.
+      - remote: 1) Fix invisible capture-excluded host security banner on macOS and Linux intercepting remote touch/mouse clicks over maximized browser tab bars by resting below the top tab strip and synchronously dodging/passing through remote pointer and wheel events; 2) Fix Windows touch-mode single-tap race where input injection ran before async banner dodge completed; 3) Disable default WebView Reload context menu on the host security banner.
+      ✨ Improvements & Architecture
+      - kuku-remote: Added per-device connection IP probing and switching (LAN/Overlay/IPv6/WAN/Custom, Auto Optimal, Force Relay) across device details, in-session HUD popovers, slow-connect prompts, and failure/timeout retry panels for Desktop, Mobile, and KuKu Remote Lite.
+  RealVersion: 0.1.9
+  ReleaseTime: 2026-12-20T20:21:51.0000000Z
