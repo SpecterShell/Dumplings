@@ -39,11 +39,16 @@ if ($TaskUpdate.NeedsMetadata) {
           }
           if (-not $Skip) { $Node }
         }
-        # ReleaseNotes (en-US)
-        $TaskUpdate.CandidateState.Locale += [ordered]@{
-          Locale = 'en-US'
-          Key    = 'ReleaseNotes'
-          Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+        $ReleaseNotes = $ReleaseNotesNodes | Get-TextContent | Format-Text
+        if ($ReleaseNotes) {
+          # ReleaseNotes (en-US)
+          $TaskUpdate.CandidateState.Locale += [ordered]@{
+            Locale = 'en-US'
+            Key    = 'ReleaseNotes'
+            Value  = $ReleaseNotes
+          }
+        } else {
+          Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
         }
 
         $Skip = $false
@@ -58,11 +63,16 @@ if ($TaskUpdate.NeedsMetadata) {
           }
           if (-not $Skip) { $Node }
         }
-        # ReleaseNotes (zh-CN)
-        $TaskUpdate.CandidateState.Locale += [ordered]@{
-          Locale = 'zh-CN'
-          Key    = 'ReleaseNotes'
-          Value  = $ReleaseNotesCNNodes | Get-TextContent | Format-Text
+        $ReleaseNotesCN = $ReleaseNotesCNNodes | Get-TextContent | Format-Text
+        if ($ReleaseNotesCN) {
+          # ReleaseNotes (zh-CN)
+          $TaskUpdate.CandidateState.Locale += [ordered]@{
+            Locale = 'zh-CN'
+            Key    = 'ReleaseNotes'
+            Value  = $ReleaseNotesCN
+          }
+        } else {
+          Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
         }
       } else {
         Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
@@ -78,11 +88,16 @@ if ($TaskUpdate.NeedsMetadata) {
           }
           if (-not $Skip) { $Node }
         }
-        # ReleaseNotes (en-US)
-        $TaskUpdate.CandidateState.Locale += [ordered]@{
-          Locale = 'en-US'
-          Key    = 'ReleaseNotes'
-          Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+        $ReleaseNotes = $ReleaseNotesNodes | Get-TextContent | Format-Text
+        if ($ReleaseNotes) {
+          # ReleaseNotes (en-US)
+          $TaskUpdate.CandidateState.Locale += [ordered]@{
+            Locale = 'en-US'
+            Key    = 'ReleaseNotes'
+            Value  = $ReleaseNotes
+          }
+        } else {
+          Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
         }
       }
     } else {
