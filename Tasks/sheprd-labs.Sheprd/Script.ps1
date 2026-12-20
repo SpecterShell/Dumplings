@@ -42,10 +42,17 @@ if ($Update.NeedsMetadata) {
         if (-not $Skip) { $Node }
       }
       # ReleaseNotes (en-US)
+      $ReleaseNotes = $ReleaseNotesNodes | Get-TextContent | Format-Text
+      if ($ReleaseNotes.Length -gt 10000) {
+        $DetailedIndex = [regex]::Match($Release.body, '(?m)^#{2,3}\s').Index
+        if ($DetailedIndex -gt 0) {
+          $ReleaseNotes = $Release.body.Substring(0, $DetailedIndex) | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+        }
+      }
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+        Value  = $ReleaseNotes
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No meaningful release body for version $($Update.CandidateState.Version)"
