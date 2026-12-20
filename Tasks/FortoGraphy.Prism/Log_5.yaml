@@ -1,0 +1,64 @@
+StateFormat: 2
+State:
+  Version: 1.4.2
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/FortoGraphy/prism-download-manager/releases/download/v1.4.2/Prism_1.4.2_x64-setup.exe
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/FortoGraphy/prism-download-manager/releases/download/v1.4.2/Prism_1.4.2_x64_en-US.msi
+  Locale:
+  - Locale: en-GB
+    Key: ReleaseNotes
+    Value: |-
+      Prism 1.4.2 — Safer torrents and finished files
+      A fast, open-source download manager for Windows, Linux and macOS, with browser integration
+      and video downloads.
+      What's new in 1.4.2
+      - Queues are easier to work with. Move to queue → New queue in a download's menu makes a
+        queue and puts the download in it (PR #445). In a queue's view, drag the rows (or press Alt+↑/↓) to
+        change their order, and Scheduler → Files is a table with the status, sorted by any column
+        (PR #446). Thanks to EbiDevSharp!
+      - Sizes in a list of links (#440). When you add several links, Prism asks their servers how big
+        the files are and shows it before you download.
+      - Progress on the taskbar (#420). A download's own window is named 3% file.zip, so you see how
+        far it is without opening it.
+      - A sound when a download is added (#443). Off at first; turn it on in Settings → Notifications & sounds,
+        with Prism's sound or a file of your own.
+      - The page with the fresh link (discussion #438). Refresh download address… shows
+        the page a download came from, with a button that opens it.
+      - Connections or speed. The small progress window can show the speed chart instead of the
+        connections, and remembers which one you picked.
+      Fixes
+      - Torrents added together (#434). Several .torrent files added at the same moment could end up
+        as one and the same torrent. Each one is now its own, and rows that were mixed up before find
+        their torrent again.
+      - Files you left out of a torrent were downloaded anyway when the torrent had been in Prism before
+        (#427), and torrents you removed could come back to life (#428).
+      - "The system cannot find the file specified" at 100% (#433, #392). When two downloads had the same
+        file name, deleting one, or starting it again, could take away the other's unfinished file.
+        Prism now keeps track of whose file is whose, and a finished download is saved again if
+        its file disappears at the last moment.
+      - Streams without sound (#447). When a stream has its picture and its sound apart, Prism gets ffmpeg
+        first if there is none, instead of saving the sound next to a silent video. It also finds the
+        sound in playlists that don't say where it belongs.
+      - Archives that gave an empty folder (#439). ZIP files with full paths inside are unpacked like in
+        7-Zip, and Delete the archive afterwards also works while a virus scanner is still reading it.
+      - YouTube videos in a list of links (#430) were saved as web pages. They download as videos now, in
+        the quality from Settings → Video & streams.
+      - Minimum size (#426). Small files stay in the browser also when the browser didn't know their size.
+      - Bandcamp (#424). Its links work for one request only, so Prism downloads them in one piece.
+      - YouTube's "403 Forbidden". Prism looks for a newer yt-dlp and tries the video once more.
+      - A crash after choosing a folder (#411). On some computers Windows closed Prism a while after
+        its folder window was used. Prism now keeps the part of Windows that crashed loaded.
+      - Sounds in the tray. On Windows, Prism made no sound once it had been in the tray for a while.
+      - The tray kept saying "1 downloading" after a running download was deleted (#423).
+      - Repair is always there in Settings → Browser integration (#432).
+      - Updates on macOS. Prism opened straight from Downloads or the disk image can't replace itself;
+        it now says to move it to Applications first.
+      Earlier versions: all release notes.
+  - Locale: en-GB
+    Key: ReleaseNotesUrl
+    Value: https://github.com/FortoGraphy/prism-download-manager/releases/tag/v1.4.2
+  ReleaseTime: 2026-12-20T11:40:33.0000000Z

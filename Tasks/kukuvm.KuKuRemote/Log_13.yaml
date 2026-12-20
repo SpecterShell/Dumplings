@@ -1,0 +1,39 @@
+StateFormat: 2
+State:
+  Version: 0.1.9.022
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.022/KuKu-Remote-windows-x64-setup.exe
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.022/KuKu-Remote-windows-x64.msi
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.9.022
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.9.022
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      将虚拟鼠标中部按钮改为 DPI 移速快捷切换（1→1.2→1.5→2→0.7→1）、修复移动端浮动滚轮条与虚拟鼠标滚轮控 macOS 滚动极弱问题并支持轻点单格滚动、KuKu-GFX 二维窗口拖拽无损平移与跨帧图块缓存加速等 4 项更新
+      📋 中文更新说明
+      - [优化 · touch-vmouse] 将触控模式虚拟鼠标滚轮下方中部按钮从重复收起改为 DPI 移动速度快捷循环切换（1 → 1.2 → 1.5 → 2 → 0.7 → 1，与指针速度设置持久化同步），保留拖拽移动与右上角 × 收起按钮。
+      - [修复 · mobile-input] 修复 Android/iOS 触控板模式浮动滚轮条及触摸模式虚拟鼠标滚轮未发送 WheelScroll 阶段标记（Began/Changed/Ended/Cancelled）导致 macOS 被控端走 0.32x 离散兼容分支滚动极弱的问题，并为浮动滚轮条补充轻点上半区/下半区单格滚动（兼容 0/+90/-90/180 旋转）；Windows/Linux 被控端保持零回归。
+      - [优化 · gfx] 新增二维刚体窗口拖拽检测、平移后前缘冗余图块剔除与尾缘子图块精确裁剪、跨帧直接映射图块历史缓存引用及中继链路自适应流量平滑调度，大幅降低复杂壁纸上拖拽固定内容窗口时的传输带宽并保持文字边缘像素级清晰。
+      - [修复 · security-ota] 1) 提升客户端原生接口兼容级别并在本地热更新元数据中校验最低宿主版本，避免旧版壳层误加载新版前端导致新功能不可用；2) 优化原生核心补齐更新时的版本显示与提示文案（明确展示原生核心旧版→新版及界面已热更版本，不再出现同版本箭头），并移除设置更新卡片中重复出现的「该版本不再提醒」按钮；3) 将手机端账号两步验证（Authenticator TOTP）密码重认证区域升级为带明确标签的独立卡片与全宽 40px 边框输入框/按钮，统一卡片控件样式与不换行状态徽章，并接入本地化错误提示与自动升级引导；4) 修复信令握手期间收到重连唤醒导致刚建连即被重置的双重重连问题，并在工作台对在线但未开启「允许本机被控」的设备给出明确提示。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      KuKu Remote v0.1.9.022 (2026-12-20)
+      Repurpose Virtual Mouse Center Button as Quick DPI Speed Cycler, Fix weak macOS scrolling on mobile floating wheel strip & virtual mouse wheel with phased events and tap-to-scroll, KuKu-GFX 2D Window-Drag Translation & Cross-Frame Tile Cache & 1 More Updates
+      🐛 Bug Fixes
+      - mobile-input: Emit WheelScroll gesture phases (Began/Changed/Ended/Cancelled) when target advertises trackpad_gestures for both the trackpad-mode floating wheel strip and TouchVirtualMouseOverlay wheel controls so macOS hosts use native 1.0x continuous scroll instead of the 0.32x unphased fallback; also add upper/lower half tap-to-scroll on the floating wheel strip across 0/+90/-90/180 rotations without regressing Windows/Linux.
+      - security-ota: 1) Bump client native interface compatibility level and enforce minimum native shell version inside local hot-UI metadata so older shells cannot mount incompatible bundles; 2) Display clear native core catch-up upgrade copy (Native Core old → new with hot-updated UI version instead of identical version arrows) and remove the duplicate Skip This Version button inside the Settings update card; 3) Upgrade the mobile Authenticator TOTP 2FA password verification area to a bordered labeled sub-card with full-width 40px-high inputs/buttons, standardize card controls and single-line status badge, and route errors through localized guidance with auto-upgrade prompts; 4) Drain pending reconnect pulses queued during an active signaling handshake and show the explicit hosting-disabled toast for paused online devices.
+      ✨ Improvements & Architecture
+      - touch-vmouse: Repurpose the virtual mouse center button below the wheel into a quick DPI movement speed cycler (1 → 1.2 → 1.5 → 2 → 0.7 → 1, persisted with pointer speed settings) while keeping drag-to-move and the top-right × collapse button.
+      - gfx: Added 2D rigid window-drag translation detection, post-move leading-edge tile pruning and trailing sub-tile cropping, cross-frame direct-mapped tile history cache references, and adaptive relay drag pacing to sharply reduce bandwidth while keeping text pixel-crisp when dragging windows.
+  RealVersion: 0.1.9
+  ReleaseTime: 2026-12-20T10:00:10.0000000Z
