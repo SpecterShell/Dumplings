@@ -179,14 +179,14 @@ Describe 'Root Preset.yaml local-first repository chain, dispatch arguments, and
 
   It 'parses workflow_dispatch arguments cleanly without trailing colons and applies real Host.Preferences overrides' {
     $DefaultRes = & $Script:DispatchScript -RawParams '' -RepoRoot $Script:RepoRoot -ResolveOnly
-    $DefaultRes.RunnerBound['ThrottleLimit'] | Should -Be 6
+    $DefaultRes.RunnerBound['ThrottleLimit'] | Should -Be 4
     $DefaultRes.PreferenceBound['EnableWrite'] | Should -BeTrue
     $DefaultRes.PreferenceBound['EnableMessage'] | Should -BeTrue
     $DefaultRes.PreferenceBound['EnableSubmit'] | Should -BeTrue
 
-    $CustomRes = & $Script:DispatchScript -RawParams "-Name 'Alpha', 'Beta' -ThrottleLimit 4 -EnableWrite:`$false -EnableMessage `$false -Dry -Timeout 45 -PatchPath Presets/winget-publication.yaml" -RepoRoot $Script:RepoRoot -ResolveOnly
+    $CustomRes = & $Script:DispatchScript -RawParams "-Name 'Alpha', 'Beta' -ThrottleLimit 2 -EnableWrite:`$false -EnableMessage `$false -Dry -Timeout 45 -PatchPath Presets/winget-publication.yaml" -RepoRoot $Script:RepoRoot -ResolveOnly
     $CustomRes.RunnerBound['Name'] | Should -Be @('Alpha', 'Beta')
-    $CustomRes.RunnerBound['ThrottleLimit'] | Should -Be 4
+    $CustomRes.RunnerBound['ThrottleLimit'] | Should -Be 2
     $CustomRes.RunnerBound['PatchPath'] | Should -Be @('Presets/winget-publication.yaml')
     $CustomRes.PreferenceBound['EnableWrite'] | Should -BeFalse
     $CustomRes.PreferenceBound['EnableMessage'] | Should -BeFalse

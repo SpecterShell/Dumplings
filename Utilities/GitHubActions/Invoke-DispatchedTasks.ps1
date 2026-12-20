@@ -146,7 +146,7 @@ $PreferenceParamSpecs = @{
 }
 
 $RunnerBound = [ordered]@{
-  ThrottleLimit = [uint16]6
+  ThrottleLimit = [uint16]4
 }
 $PreferenceBound = [ordered]@{
   EnableWrite   = $true
