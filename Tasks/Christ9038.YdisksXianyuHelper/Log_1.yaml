@@ -1,0 +1,38 @@
+StateFormat: 2
+State:
+  Version: 1.1.2
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/Christ9038/Ydisks-Xianyu-Helper/releases/download/v1.1.2/Ydisks-Xianyu-Helper-Setup.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      提交：22f8f5e7
+      Ydisks 闲鱼助手 v1.1.2 Release Note
+      新增
+      - 新增账号级 IP 代理：支持 HTTP、HTTPS 和 SOCKS5，可按账号指定，扫码登录时可直接绑定；代理不可用时账号停止连接并告警，不回落直连。
+      - 新增商品分组：每组可单独配置 Agent，买家消息按商品所属分组选择，未分组时沿用账号配置。感谢 @xygd555 提交 PR (#195)。
+      - 系统设置新增可选的 AI 采样温度，以及按厂商关闭模型思考的开关。感谢 @tianhuanyun 提交 PR (#190)。
+      - 个人号没有商家接口权限时，订单同步自动回退到通用已售订单接口。感谢 @tianhuanyun 提交 PR (#189)。
+      - “评价后赠品”和“超时求评价”规则新增“同一买家每天只发一次”开关，默认关闭 (#191)。
+      - 访问令牌和 ydxianyu-cli 支持逐个创建卡密组与资源库商品模板 (#188)。
+      - 补齐 ydxianyu-cli 与运营 Skill 的功能覆盖，新增账号、商品、聊天、经营统计和通知读取等令牌权限 (#194)。
+      - Agent 与 AI 回复现在会带上买家所咨询商品的标题和标价 (#186)。
+      修复
+      - 修复订单同步误删较早本地订单的问题：现在只处理 60 天内下单的订单，更早的订单需手动删除 (#196)。
+      - 修复编辑已有通知渠道时要求重填配置、无法只改通知内容或启停状态的问题。感谢 @3Rwcolxxxsar 提交 PR (#184)。
+      - 修复通知设置缺少必填项时提示被弹窗遮住、点保存像没有反应的问题 (#201)。
+      - Bark 服务器改为选填，留空时使用官方地址 https://api.day.app。
+      - 修复账号自动任务弹窗保存结果显示在可视区域外、保存成功没有提示的问题；设置读取完成前不能保存，未开启自动擦亮时执行时间留空不再导致保存失败。
+      - 修复 Dify、FastGPT 请求约 10 秒即超时中断的问题，OpenAI 和 Anthropic 协议的同类问题一并修复 (#186)。
+      - 修复买家发来新消息后，被顶替的上一轮回复仍可能落入 AI 或默认回复的问题。
+      - 修复资源库模板发布重试后丢失商品分组、误报分组不存在的问题 (#198)。
+      - 修复聊天页已读上报失败时抛出未捕获错误的问题 (#200)。
+      升级提示
+      - 启动时自动执行数据库迁移（00078–00080），升级前请备份数据库与 XIANYU_DATA_KEY。
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/Christ9038/Ydisks-Xianyu-Helper/releases/tag/v1.1.2
+  ReleaseTime: 2026-12-20T16:39:22.0000000Z

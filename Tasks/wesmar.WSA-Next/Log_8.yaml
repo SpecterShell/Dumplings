@@ -1,0 +1,46 @@
+StateFormat: 2
+State:
+  Version: 0.5.4
+  Installer:
+  - Architecture: x64
+    InstallerType: msi
+    InstallerUrl: https://github.com/wesmar/wsa-next/releases/download/latest/WSA-Next.msi
+    InstallerSha256: BA719E5E37A46E09973D21846047ECB4103A55F83145E9C9E2B6D5222AE6508C
+  - Architecture: arm64
+    InstallerType: msi
+    InstallerUrl: https://github.com/wesmar/wsa-next/releases/download/latest/WSA-Next-arm64.msi
+    InstallerSha256: 6A30CE3B68BF0180B7374156A708007AED820E2BBBBE40A412F0BB9C2D65A285
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      - Android keeps its network after sleep: with Local network access on, Windows Modern Standby could make WSA replay the same network configuration while its DHCP device was still waking up, which dropped Android's connection until restart. Android now keeps its working lease on an unchanged replay. The background host also watches Windows resume and network changes through notifications only and sends a ready signal that retries DHCP only while Android still has no IPv4 address. A real DNS change still replaces the old network so apps reconnect.
+      - Screen sharing consent dialog shows inside its app window, #253: apps using Android's MediaProjection API, such as Gemini screen sharing, opened an empty System UI window instead of the consent dialog because the dialog used a status bar sub-panel that has no task window on PC devices. On PC builds the consent dialog now attaches to its own activity window so the app picker and Share prompt appear normally. Consent checks, screen-capture policy and the overlay protections remain unchanged.
+      Both fixes are in Android 15.0.20261220.2; network recovery after sleep also needs WSA-Next 0.5.4. Click Update for both.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/wesmar/wsa-next/releases/tag/latest
+  InstallerTracking:
+    SchemaVersion: 1
+    Artifacts:
+      auto:F2DD096E0E4C74E31B3246ABC6AB75F1DDE0DAB7EAAB7DAE63B6AE1563B94BD4:
+        RequestIdentity: 9E5858A6D12A09F05809974CA85DFA7F8E686692686784FA1A97257D20BCF13D
+        SourceIdentity: 30EE50609E0D68D2B8830196792D7212A6ECCB00CA3BA2A7960AE5AF0175B62C
+        VersionReaderIdentity: 062CFF72EB3C630DD5CDD2D028B6111BF538FBA80AFF4777B3AF068A5C83D863
+        ValidatorKind: Hash
+        ValidatorName: SHA256
+        AcceptedValues: []
+        Sha256: BA719E5E37A46E09973D21846047ECB4103A55F83145E9C9E2B6D5222AE6508C
+        Version: 0.5.4
+        RealVersion: ""
+      auto:08687646397C498B21F09838722CDEAFBE0A025E39136634378563D12BFF2D8D:
+        RequestIdentity: 2E0D657377C46BFFA2641D65A1B31DF9F99F82BFBD80070CB3B23433E9AF7CB3
+        SourceIdentity: 317946CA3E58B6831BB54932153D0D9454E63B873B7D64982AFF84C30736627E
+        VersionReaderIdentity: 062CFF72EB3C630DD5CDD2D028B6111BF538FBA80AFF4777B3AF068A5C83D863
+        ValidatorKind: Hash
+        ValidatorName: SHA256
+        AcceptedValues: []
+        Sha256: 6A30CE3B68BF0180B7374156A708007AED820E2BBBBE40A412F0BB9C2D65A285
+        Version: 0.5.4
+        RealVersion: ""
+  ReleaseTime: 2026-12-20T23:12:34.0000000Z
