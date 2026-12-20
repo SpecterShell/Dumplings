@@ -1,0 +1,479 @@
+StateFormat: 2
+State:
+  Version: 0.6.1
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/anefzaoui/misterdownloadmanager/releases/download/v0.6.1/MisterDownloadManager-0.6.1-setup.exe
+  Locale:
+  - Locale: en-GB
+    Key: ReleaseNotes
+    Value: |-
+      The browser add-on: Add to Firefox (Zen, LibreWolf too) · Add to Chrome, Edge, Brave, Opera, Vivaldi. The stores' copy updates itself; -extension-chromium.zip is only for a Chromium browser that can't use its store.
+      Fixes the most harmful bugs reported since 0.6.0: a freeze when Download complete opened, videos behind a site's bot check failing, a download list lost after going back to an older version, finished torrents downloading their deleted files again, No proxy not connecting directly, and the Android app not starting on Android 8 and 9. It also adds Subtitles only in one click, from Download video and from the browser's video button.
+      Added
+      - Help: more answers in the words people search with (#556):
+        how to keep every category's folder inside one folder by setting General's, why a download went
+        to another folder or the folder box is greyed, how to rename or move a download, and how to
+        download many links at once, in the how-to guides.
+      - Help: what a download's error means (#3154):
+        403 Forbidden, 404 Not Found, an expired link, a busy server or a missing drive, each with what
+        to do; and why a download starts before you click Start Download, which two windows a download
+        opens, and one Download complete window for many downloads, in
+        the how-to guides.
+      - Help: more questions in the words people search with (#3154):
+        sequential torrent downloads, a black or blank window, Google Drive, a whole FTP folder or
+        "Index of" page, Instagram and Facebook videos, and Open folder's file manager on Linux, in
+        the how-to guides; and that MDM's own
+        motion stops while Windows' Animation effects are off, in
+        Keyboard shortcuts.
+      - Videos: Subtitles only in one click
+        (#2731): choosing
+        Subtitles only in Download video picks a language at once when Subtitles says None (MDM's
+        own language when the video has it, else the video's own, else the first), so Download Now no
+        longer stays greyed; choosing a video again puts Subtitles back. The browser's video button
+        has Subtitles only in its menu when the video has subtitles: one click saves them alone,
+        without opening the window.
+      - MCP download_video tool: an AI assistant can open MDM's Download video window for the video on any web page, also one add_download doesn't know as a video's page, where you pick the quality and start it (#3163).
+      - The browser add-on from Microsoft Edge Add-ons works with MDM: the add-on installed from
+        Edge's own store, which gives it an ID of its own, reaches Mister Download Manager like the
+        Chrome Web Store's copy and the one in MDM's folder.
+      Changed
+      - Android: the APKs carry a v1 (JAR) signature as well as v2 and v3, for package installers
+        that read only the oldest kind of signature. The release check makes sure all three are there.
+      Fixed
+      - Android: Download later's sheet no longer shows the download in the list before you choose
+        (#2736): the download
+        appeared as waiting behind the sheet, then left the list when Back closed it (Back cancels
+        the add). It is now listed once a queue is chosen.
+      - Downloads you paused stay paused when you add more (#2736):
+        starting a playlist, Batch download's links or Link grabber's links resumed every download
+        paused by hand in the same queue first, and the new ones waited behind them. Now only the new
+        ones start; a queue's own Start still starts everything in it.
+      - Downloads started together no longer outgrow the free space (#2736):
+        each download's space check counts what the downloads already under way on the same drive still
+        need. A playlist's videos (or a queue's files) started together each saw the whole free space,
+        so 4 GB of videos could start with 2 GB free; now the ones that can't fit stop at once with
+        "not enough disk space".
+      - A TikTok or Facebook share link goes to Download video (#2736):
+        the short links TikTok's Share gives (vm.tiktok.com, vt.tiktok.com, tiktok.com/t/) and
+        Facebook's reel and video share links (facebook.com/share/r/, share/v/, also on
+        web.facebook.com), pasted in Add a link or shared to MDM, are looked up as videos instead of
+        being downloaded as a small page or failing with "400 Bad Request".
+      - Archives: an archive downloaded again under the same name is extracted again. With "delete the archive after extracting" on, the new download had the path of the one extracted before, and MDM skipped it as already done, without a word (#3389).
+      - MCP: a video's page opens Download video (#3163):
+        add_download given a video's page (YouTube, Vimeo, ...) opens the Download video window, with
+        the folder, file name and sign-in it was given, for you to pick the quality, instead of saving
+        the page as a file and saying Complete. MDM started without its window says it can't.
+      - Android browser: the shield's count and the address follow the page (#2736):
+        on a site that moves to its next page without loading one, the shield counted on from the
+        page before and the address bar kept the old address; a fast page's first requests could be
+        left out of its count, or the last ones of the page before counted in; after Close private
+        tabs the address bar was empty over the page shown.
+      - Android browser: no more flicker near the bottom of a page a little taller than the screen
+        (#3248): the bottom bars no
+        longer hide when the page has less left below than their own height, which made them and the
+        page jump back and forth (Google's home page, scrolled to its end).
+      - Android browser: room for the page with the phone on its side (#2736): MDM's
+        pages move to a rail along the side and the browser's buttons into its address bar, as in
+        the app, so the page is no longer left a third of the screen.
+      - Android browser: an "open in app" link MDM itself would take stays in the browser
+        (#2736): a file's address
+        a page handed to apps reached MDM as if another app had shared it, without the page's
+        cookies or the tab's private mode, and left the browser for the downloads list. It now opens
+        in the tab like any link, so the file goes through the browser's own download and you come
+        back to the page.
+      - Android: MDM is offered for Firefox's downloads again (#3233): with Firefox for
+        Android set to use an external download manager, its list of apps for a download shows MDM
+        once more. It had dropped MDM since MDM became a browser too.
+      - Android: Helpers no longer offers Node.js, whose install could only fail
+        (#3359): Node.js has no build
+        for Android, and Android runs no program an app downloads; video pages run their JavaScript with
+        the QuickJS the app carries.
+      - Android: a downloaded .apk installs from MDM
+        (#3248): Open hands it to
+        Android's installer, which asks once to allow MDM under "Install unknown apps", instead of doing
+        nothing. In the Google Play edition, which may not install apps, Open shows the file in its
+        folder, where the Files app installs it.
+      - Android: tapping or typing in a search box no longer risks closing the app
+        (#2736): until the keyboard
+        had sent any text, the app read an empty text the wrong way (Settings → Language → Find, for
+        one).
+      - Android: downloads to an SD card or a USB drive
+        (#3243): a download folder
+        picked on a removable drive failed with "Permission denied" on Android 11 and later. MDM now
+        writes there through the access you give the folder in the picker, and keeps that access after
+        a restart. A file of the same name that is already there is never overwritten: the download
+        gets a numbered name, as elsewhere. A folder picked on such a drive with an earlier version
+        needs to be picked again once. Not yet in such a folder: video downloads (yt-dlp and ffmpeg),
+        torrents, moving or renaming a finished download, and Repair; "Replace existing" saves a
+        numbered copy there instead of replacing the file.
+      - Android 8 and 9: the app starts again
+        (#2736,
+        discussion #3281): 0.6.0
+        stopped as it started on Android 8.0 to 9, before its first screen, while it set up what screen
+        readers read.
+      - Local website builds check for Git history once. In a shallow checkout the build used to start Git and print the same warning for every help page.
+      - Browser add-on Links from a paused or excluded site to a separate download server stay in the browser when the page hides the referrer and the browser identifies the source site (#2741).
+      - A damaged download list is told at the start: when the list was cut short or couldn't be
+        read, MDM opened an earlier copy or started empty without a word, and downloads seemed to
+        vanish. A notice now says which it was and where the damaged file is kept.
+      - Android: a download deleted just before leaving MDM stays deleted: it no longer comes
+        back when MDM is closed from the recent apps while its Undo is still offered.
+      - No freeze when Download complete opens while the graphics card is busy (#3345):
+        a new window (Download complete, a download's progress window, a dialog) waited for the graphics card to finish everything MDM had sent it, and a card held up by its driver or another program froze MDM's window for seconds. The window now opens once the card is done, and MDM's window keeps answering meanwhile.
+      - Lab menu screenshots (#2916) now wait for the requested menu or submenu. If it never opens, the script names the failed shot and stops.
+      - Download windows open where you last moved them (#2728):
+        since 0.6.0 every progress window and Download complete window opened in the stack in the corner of
+        the screen, even after you had moved the last one to the middle. Each kind of window now remembers
+        where you last moved one and the next one opens there, kept inside the screen (a step further for
+        each one already there), with the stack on or off, after a restart too. A kind you never moved
+        still opens in the stack. Turning "Stack download windows" on or off in Options forgets those
+        places, so one accidental drag doesn't stay for good.
+      - Firefox and Waterfox respect the minimum download size when a server sends Content-Encoding: identity. Small files below the limit stay in the browser.
+      - Browser add-on A link to an address used by a recent form now downloads the file without submitting the form again. Refresh download address opens the page where the new download started.
+      - The log no longer fills with the FTP library's "transfer stream dropped" notice: every
+        stopped part of an FTP download wrote it at warning level, drowning the lines that matter.
+        The FTP library now logs errors only.
+      - Video helpers: MDM uses its own yt-dlp, ffmpeg and gallery-dl, not whatever it finds on the
+        computer (#2731): a copy on
+        the PATH (an old pip install, say) was used in place of MDM's own, and a yt-dlp that old made
+        every video look-up fail ("no such option: --no-exec"). Wherever MDM has a copy of its own for
+        the system, it now offers and keeps that one; a program you pick with Use another program...
+        is still used, and the system's only where MDM has none.
+      - Videos: a stream whose key comes compressed downloads again
+        (#3430): an encrypted HLS
+        stream whose server sent its key compressed (gzip or deflate) stopped with "the key is 36
+        bytes, not 16". The key, and a playlist or pieces sent the same way, are now uncompressed
+        first, as browsers and yt-dlp do.
+      - Translation imports now stop and name the affected file and entry when a translation field is missing. An incomplete PO file could erase a translation or mark a broken plural as reviewed.
+      - Going back to an older MDM and then forward again no longer loses your download list
+        (#3043): MDM 0.5.2 can't read
+        a list 0.6 saved with something it doesn't know (a TorBox or Mega-Debrid account), put it aside
+        and started an empty one, and 0.6 then kept that empty list. Now MDM keeps a copy of its list
+        that older versions never touch, and when it starts after one that couldn't read the list, it
+        brings the list back, settings included, with the downloads added meanwhile. The downloads of a
+        list 0.6.0 saved come back too, from the copy 0.5.2 put aside. The older version still removes
+        the passwords and keys its own list doesn't name from the keychain, so those may need typing
+        again.
+      - macOS: every window besides the main one has its title bar again
+        (#2735): on macOS 26 and
+        later, Download status, Check for updates and the other dialogs showed their title and their
+        three buttons over whatever was behind them, and the bar didn't respond properly to clicks or
+        drags. They are opaque windows with macOS's own title bar again, as the main window is.
+      - Browser add-on: the video menu's subtitles
+        (#2731): the menu of the
+        button over a video shows the video's subtitles, as chips under the filters (None and
+        each language, the one MDM would save checked), and the one chosen goes with the quality
+        clicked. Before, the chips never showed, so a quality from the menu always took the subtitles
+        set in Options.
+      - "Why MDM can't connect" no longer opens at start when nothing is downloading
+        (#3335): with no internet
+        yet when MDM starts (a VPN still to connect), the failed update check opened it. A failure of
+        MDM's own request now stays in its log, and the notice opens only when one of your downloads
+        can't connect.
+      - "No proxy/socks" connects directly
+        (discussion #3214,
+        #2730): with "Use proxy/socks
+        from a browser's request if there are download errors" ticked, as it is by default, choosing No
+        proxy/socks still sent downloads through the system's proxy. No proxy/socks now goes directly
+        for everything: downloads, MDM's own requests (crash reports too), torrents' HTTP trackers, and video pages and galleries (yt-dlp,
+        gallery-dl and the ffmpeg they start), never through the system's proxy or the
+        HTTPS_PROXY / HTTP_PROXY / ALL_PROXY variables. The default is now Use system
+        settings, which is how the old default behaved: updating switches a No proxy/socks that went
+        through the system's proxy to Use system settings once (settings exported from an earlier version too), so nothing changes for you. If you want
+        direct connections, choose No proxy/socks again.
+      - YouTube: a Look up that fails on an outdated system yt-dlp says so and offers MDM's own copy
+        (#2973): YouTube's
+        "The page needs to be reloaded" error (returned to outdated yt-dlp releases with signed-in
+        browser cookies) is now recognised as an out-of-date yt-dlp failure, so MDM's own copy updates
+        automatically. When MDM ran a system-installed yt-dlp (which MDM never updates automatically)
+        and a Look up fails with an outdated-yt-dlp error, Download video now explains why and offers
+        Use MDM's own copy (looking the page up again once it is installed), and the browser's video
+        menu shows the same note with its help link.
+      - A free connection helps the part that would finish last: it used to split the part with the
+        most bytes left in half, whatever the speeds. It now picks the part that would finish last and
+        takes a share that matches the two connections' speeds, so both end together and the end of a
+        download waits less for a slow connection.
+      - Download video: a playlist that lists only part of its videos says why
+        (#2731): when yt-dlp gave up
+        on the site's next page without an error (YouTube's "Incomplete data received. Giving up after
+        3 retries"), the list stopped short of the size the site gives with nothing said, and List the
+        rest came back the same. The window now says after how many videos it stopped and shows yt-dlp's
+        warning, and List the rest stays offered; playlist-info prints the warning too.
+      - Safari The extension now recognises file types in links such as Report%2Ezip and respects the setting for files Safari can open itself.
+      - Website checks report invalid calendar dates and times in sitemaps and structured data. A date such as 31 April could stop the check before it produced a report.
+      - Website The build accepts links to a parent folder and catches broken links to the site that start with //misterdownloadmanager.com/.
+      - Videos behind a site's bot check download again (#3370):
+        since 0.6.0 such a video failed at once with "the playlist: the server answered 403
+        Forbidden". A playlist or first pieces the site refuses to MDM's own connection are now asked
+        again the way a browser connects; refused that way too (or with no such connection, as on
+        Windows 7), yt-dlp downloads the video itself, as it did before 0.6.0, and the download's log
+        says why. A look-up the site's bot check refuses is
+        made once more as yt-dlp suggests, impersonating a browser.
+      - Finished torrents no longer download their deleted files again by themselves (#2732):
+        with Keep sharing torrents after they finish on, a finished torrent whose files were deleted
+        made them again when MDM started and downloaded them out of sight, while its row still said
+        Complete, so Stop had nothing to stop. Now such a torrent isn't shared (Recheck shows
+        what is missing, and Resume then downloads it); one that finds pieces missing while it is
+        shared stops and says so in its event log, and Resume downloads them again.
+      - Release preparation restores the original Cargo.toml if Cargo fails to update the lock file. An edit made while Cargo was running is kept and the command warns about it.
+      - A video with a piece gone from the site downloads, as yt-dlp downloads it (#3285):
+        when one piece of an HLS or DASH video answered 404 for good, MDM asked for a new list of
+        pieces and, when that failed too (a playlist whose link works only a few times), the whole
+        download failed at that piece, again on every try. Such a piece is now skipped as yt-dlp skips
+        it, and the download's log says which one; the video plays its full length with those few
+        seconds missing. The first piece, or several gone one after another, still stop the download.
+      - Browser add-on Wildcards such as MP* and * in File types now work for PDFs, music and videos when Also take files the browser would open is on.
+      - Chinese: the extension's "Take downloads from this browser" switch no longer reads backwards
+        (#3305): the Simplified
+        (从此浏览器接管下载任务) and Traditional (從此瀏覽器接管下載) texts began with 从此/從此，
+        which Chinese also reads as the adverb "from now on", so 从此 + 「浏览器接管下载任务」 parsed as
+        "from now on the browser takes the downloads" — the opposite of the switch. They now read
+        接管此浏览器的下载任务 and 接管此瀏覽器的下載.
+      - The Statistics window, torrents, the link grabber and the delete options now appear in your language (#3256):
+        the texts added for 0.6 were still in English in every language. They are translated now (machine translations, marked for review).
+      - Linux: a video from the browser's button that MDM had to start no longer ends with "yt-dlp said it saved the file, but it isn't there". Vivaldi starts everything with its own copy of a video library preloaded (LD_PRELOAD), MDM inherited it, and the system ffmpeg crashed when joining the video and its sound. MDM now starts without the browser's preloaded libraries (#3212).
+      Thanks to
+      The people who made this release possible with a pull request, an issue or a comment, all 165 of them (their faces are on the website's news page):
+      @La2o, @kaan0d, @zahef, @HARI-GBZ, @Kyusetzu, @andreinverso, @xmw9160, @Twig6943, @ademsena, @aliasimcoskun, @ggautome, @mohammed28ali, @Raghav2012Code, @XiaoSeee, @eduardomozart, @smbd-az, @chacha125, @novabox47, @AfzGit, @alich2023, @Atri1141, @haohaaaa, @matindashtban, @phca-beep, @pnoosic, @ReamsX, @rp1989, @gvmxo, @ArashRn86, @Ayane0709, @aab44, @AntoMay, @artphoney12, @asma019, @Aziz1412, @borkarsachin97, @crazy-jc, @D1mar0n, @Falambons, @Gokiy3456, @meggidev, @Mr70da, @Sage222, @sao321, @StarDust-rs, @winter0203, @ZenithLiteAura, @158456645113, @ahmedalzulf, @AhmedSamir899, @ahmedtechworks0-collab, @Al-masabi, @AlexKovynev, @AliAhmedArasi, @Alireza-Alipoor, @alnahiyancse, @an0nv33r, @Anonyku05, @Arif6676, @auronpl315, @barrfind5, @Bek4Ever, @Bug-Cache, @cheatcode71, @christubuntu, @cyfer-M, @DevAbdallahAbdelrahim, @Dragomitch, @Dylan-von, @emako, @fable2, @Geo123abc, @gmq1990, @HalfToast, @HelloRiazulislam, @hellotiansky, @hideandseekstheorder, @hrhridoy, @imbanksch, @Jalads, @JiNiTaiMei2023, @jinkess, @JoaoGabriell1, @jovengvn, @KAllen233, @kejianbin9527, @kezhou9, @liubo1027, @M-Ali-B, @MalikAlsaud, @mandrindraa, @maumartelli, @maxleverup, @mediakomunikasi121, @mleon55-dev, @Mo26264, @moon39708, @Moraaaamoha, @mrjdwight-cmyk, @mrmedo5, @Mrpough, @Nahuimi, @nano4153, @ogak-github, @Omkkar3a, @osamh-hodhod, @PhanMinhAnh0, @popcrow-id, @Pulpasek, @pusoto, @qq454973878, @reiafild, @rezabeni36-wq, @ro3vayedel, @roronoazoro-blip, @sakibalhasan323, @SDPMrem71, @seien210300928, @sekurodesu, @senthys, @shayantaghavi, @SiamakM64, @Skyline027, @soroush-abn, @starscream00, @touhamii, @Triangle-8837, @Unknow995-sys, @User-06-amd, @xonb2007-code, @yipwingchiu-svg, @zahdeh, @Zhang-Heyan2013, @zhfiann, @zidan-m41, @avshalombegler, @billowssun, @Broo37, @darklight9630-arch, @elven-shadow, @f-liva, @FredericVincent0, @hrhfourtyseven, @jacksparrowspeedy, @jayant733, @JBogs-Gabby, @Kamabuto, @likhsout, @linuxAdminUser, @lord-wolf7, @Mehraddev, @MerkavaMove, @moraks, @Mysteriza, @onurmercury, @osunday, @Praged33, @sharkazzz, @skyebuildstheworld, @syafiqadanan-mainpc, @TYW211, @uanb120, @wazgii, @xupeng19881010, @ZooNooU
+  - Locale: en-GB
+    Key: ReleaseNotesUrl
+    Value: https://github.com/anefzaoui/misterdownloadmanager/releases/tag/v0.6.1
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://misterdownloadmanager.com/zh-hans/news.html
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      修复了 0.6.0 发布以来反馈的最严重问题：打开“下载完成”窗口时程序卡死、通过网站人机验证的视频下载失败、降级到旧版本后下载列表丢失、已完成的种子重新下载已删除的文件、“无代理”未直接连接，以及 Android 应用无法在 Android 8 和 9 上启动。此外，还支持在“下载视频”窗口及浏览器的视频按钮中一键选择“仅字幕”。
+      添加时间
+      - 帮助：按常用搜索词提供更多解答（#556）：已在使用指南中补充：如何通过设置“常规”目录将所有分类文件夹归拢于一个文件夹内、下载文件为何进入其他文件夹或文件夹选择框为何呈灰色、如何重命名或移动下载，以及如何同时下载多个链接。
+      - 帮助：下载错误代码说明（#3154）：已在使用指南中说明 403 Forbidden、404 Not Found、链接已失效、服务器繁忙或驱动器丢失等错误的含义及应对方法；另补充了下载为何在点击“开始下载”前就已启动、下载会打开哪两个窗口，以及多个下载合并显示同一个“下载完成”窗口的说明。
+      - 帮助：解答更多常见搜索疑问（#3154）：在使用指南中补充了种子按顺序下载、窗口显示黑屏或空白、Google Drive、下载整个 FTP 文件夹或“Index of”页面、Instagram 和 Facebook 视频，以及 Linux 上“打开文件夹”所用文件管理器的相关内容；并在键盘快捷键中注明 Windows 关闭“动画效果”时 MDM 自带的动效也会随之停止。
+      - 视频：一键“仅字幕”（#2731）：在“下载视频”中选择仅字幕时，若“字幕”显示为“无”，会立即自动选择一种语言（视频包含 MDM 自有界面语言时优先选用，否则选用视频原语言，再否则选用第一种），使“立即下载”不再保持灰色禁用状态；重新选择视频文件即可恢复原字幕设置。当视频包含字幕时，浏览器的视频浮动按钮菜单中也会显示仅字幕：点击即可单独保存字幕，无需打开下载窗口。
+      - MCP download_video 工具：AI 助手可打开 MDM 的下载视频窗口来下载任意网页中的视频，即使是 add_download 无法识别为视频页的页面也能支持，供您挑选画质并启动下载（#3163）。
+      - 支持来自 Microsoft Edge 加载项的浏览器扩展：从 Edge 自带商店安装的扩展（具有独立 ID）现已能像来自 Chrome Web Store 及 MDM 文件夹中的扩展一样，与 Mister Download Manager 正常连接。
+      已更改
+      - Android：APK 安装包在 v2 和 v3 签名的基础上追加了 v1 (JAR) 签名，以兼容仅支持最旧签名格式的软件包安装程序。发布检查流程会确保三种签名均已包含。
+      已修复
+      - Android：“稍后下载”面板不再在做出选择前将任务显示在列表中（#2736）：此前下载任务会显示在面板后方呈等待状态，点击“上一步”关闭面板时又从列表中移除（“上一步”会取消添加）。现在仅在选定队列后才会加入列表。
+      - 手动暂停的下载在添加新任务时保持暂停（#2736）：此前开始播放列表、“批量下载”链接或“链接抓取器”链接时，会先恢复同队列中所有手动暂停的下载，导致新任务排队等待。现在仅会启动新添加的任务；队列自带的“开始”操作仍会启动其中的所有任务。
+      - 同时开始的多个下载不再超出剩余可用空间（#2736）：每个下载在检查空间时，都会计入同一驱动器上正在进行的下载所需的空间。此前同时启动播放列表中的视频（或队列中的文件）时，每个任务都独立核算全部可用空间，导致在仅剩 2 GB 空间时可能同时开始 4 GB 的视频下载；现在超出空间容量的任务会立即停止并提示“磁盘空间不足”。
+      - TikTok 或 Facebook 的分享链接可正确进入“下载视频”（#2736）：粘贴到“添加链接”或分享到 MDM 的 TikTok 分享短链（vm.tiktok.com、vt.tiktok.com、tiktok.com/t/）以及 Facebook Reels 和视频分享链接（facebook.com/share/r/、share/v/，包括 web.facebook.com 上的链接），现已作为视频进行解析，不再作为网页小文件下载或报错“400 Bad Request”。
+      - 压缩包：同名重新下载的压缩包会重新解压。此前在启用“解压后删除压缩包”时，新下载与已解压的文件路径相同，MDM 会默不作声将其视为已完成并跳过（#3389）。
+      - MCP：视频页面可直接打开“下载视频”窗口（#3163）：向 add_download 提供视频页面（YouTube、Vimeo 等）时，会打开“下载视频”窗口并带入指定的文件夹、文件名与登录信息，供您选择画质，而不是将网页存为文件并提示“已完成”。若 MDM 启动时未显示主窗口，则会提示无法执行。
+      - Android 浏览器：防护计数与地址栏跟随页面同步更新（#2736）：在无需重新加载即可切换到下一页的网站上，防护盾计数此前会延续上一页累计，地址栏也停留在旧网址；快速加载的页面最开始的请求可能漏计，或上一页最后的请求被计入其中；执行“关闭无痕标签页”后，当前页面上方的地址栏曾出现空白。
+      - Android 浏览器：略高于屏幕高度的页面底部不再闪烁（#3248）：当页面底部剩余内容少于底栏自身高度时，底栏不再隐藏；此前这种隐藏会导致底栏和页面来回跳动（如滚动到最底部的 Google 首页）。
+      - Android 浏览器：手机横屏时为页面留出充足空间（#2736）：MDM 的各个页面改为侧边导航栏，浏览器按钮移至地址栏中，与应用中的布局一致，页面不再被挤占到仅剩屏幕的三分之一。
+      - Android 浏览器：MDM 可接管的“在应用中打开”链接保持在浏览器内处理（#2736）：网页传递给外部应用的文件地址此前被 MDM 接收时，如同被其他应用分享一样，丢失了页面的 Cookie 和标签页的无痕模式，并跳转离开浏览器进入下载列表。现在这类链接会像普通链接一样在标签页内打开，文件走浏览器内置下载，下载后即可返回该页面。
+      - Android：恢复在 Firefox 的下载菜单中提供 MDM（#3233）：当 Firefox for Android 设置为使用外部下载管理器时，其下载应用列表中重新显示 MDM。此前因 MDM 同时具备浏览器属性而曾被其移除。
+      - Android：“帮助程序”中不再显示必定安装失败的 Node.js（#3359）：Node.js 没有可用的 Android 版本，且 Android 不允许运行应用下载的可执行程序；视频网页会通过应用内置的 QuickJS 来运行其 JavaScript 代码。
+      - Android：可在 MDM 中直接安装已下载的 .apk 文件（#3248）：点击“打开”会调用 Android 安装程序，并在“安装未知应用”下请求一次对 MDM 的授权，不再毫无反应。在禁止自行安装应用的 Google Play 版本中，点击“打开”会在所在文件夹中定位该文件，以便通过“文件”应用完成安装。
+      - Android：点击搜索框或在其中输入不再发生闪退（#2736）：在键盘输入任何文字前，应用曾错误解析空文本状态（例如在设置 → 语言 → 查找中）。
+      - Android：支持下载至 SD 卡或 USB 存储设备（#3243）：在 Android 11 及更高版本上，将下载文件夹设为可移动存储设备时此前会报错“Permission denied”。MDM 现在使用在选择器中授予该文件夹的访问权限写入数据，重启后依然保留该权限。若目标位置已存在同名文件，绝不会直接覆盖，而是与其他位置一样按序号命名新下载。在旧版本中选取的此类文件夹需重新选择一次。此类文件夹暂不支持：视频下载（yt-dlp 和 ffmpeg）、种子下载、移动或重命名已完成的下载，以及修复功能；“替换现有文件”在此类文件夹中会保存带编号的副本而非覆盖原文件。
+      - Android 8 和 9：应用恢复正常启动（#2736，讨论帖 #3281）：0.6.0 在 Android 8.0 至 9 上会在初始化屏幕阅读器读取内容时闪退，无法进入首屏界面。
+      - 本地网站构建仅检查一次 Git 历史。在浅克隆（shallow checkout）仓库中，构建过程此前会对每个帮助页面都启动一次 Git 并输出相同的警告。
+      - 浏览器扩展：当页面隐藏 Referrer 且浏览器能够识别来源站点时，从已暂停或已排除站点跳转到独立下载服务器的链接将保持在浏览器内下载（#2741）。
+      - 启动时提示下载列表损坏：当下载列表文件被截断或无法读取时，MDM 此前会静默打开历史备份或显示为空白列表启动，导致下载任务看似凭空消失。现在会弹出通知，明确说明读取情况以及损坏文件的存放位置。
+      - Android：退出 MDM 前刚删除的下载保持删除状态：在“撤消”提示仍然有效时从最近任务栏关闭 MDM，已删除的任务不再重新出现。
+      - 显卡繁忙时打开“下载完成”窗口不再卡死（#3345）：新窗口（“下载完成”、下载进度窗口、对话框）此前会等待显卡处理完 MDM 发送的所有指令，而驱动程序或其他程序导致显卡响应迟滞时，MDM 窗口会卡死数秒。现在窗口将在显卡处理完毕后正常打开，在此期间 MDM 窗口保持响应。
+      - Lab 菜单截图（#2916）现在会等待请求的菜单或子菜单打开。若始终未能打开，脚本会标明失败的截图并停止运行。
+      - 下载窗口在上次移动到的位置打开（#2728）：自 0.6.0 起，即使您已将上一个窗口移至屏幕中央，每个进度窗口和“下载完成”窗口仍会在屏幕角落重叠弹出。现在，每类窗口都会记住上次移动到的位置，并在该处打开后续窗口，同时限制在屏幕范围内（每多一个已在位置的窗口，就按步长错开一定距离）；无论是否启用重叠排列，重启后依然有效。从未移动过的窗口类型仍按原样重叠打开。在“选项”中开启或关闭“重叠显示下载窗口”会清除这些保存的位置，避免误拖动后长期保留。
+      - Firefox 与 Waterfox 在服务器发送 Content-Encoding: identity 时遵循最小下载大小限制。低于该限制的小文件仍保留在浏览器中处理。
+      - 浏览器扩展 最近提交表单所用地址的链接现在会直接下载文件，无需再次提交表单。“刷新下载地址”会打开新下载发起的页面。
+      - 日志不再被 FTP 库的“传输流已中断”提示刷屏：此前 FTP 下载停止的每个分块都会生成一条警告日志，遮盖重要信息。现在该 FTP 库仅记录错误。
+      - 视频助手：MDM 使用自带的 yt-dlp、ffmpeg 和 gallery-dl，不再使用电脑中发现的任意版本（#2731）：此前电脑 PATH 中的副本（例如通过 pip 安装的旧版）会优先于 MDM 自带的副本被调用，而过旧的 yt-dlp 会导致所有视频查找失败（“no such option: --no-exec”）。现在，只要 MDM 为当前系统提供了自带副本，就会默认选用并保留该副本；通过使用其他程序…手动选择的程序仍会生效，且仅在 MDM 未提供副本时才会调用系统版本。
+      - 视频：密钥经压缩传输的视频流已恢复正常下载（#3430）：此前若加密 HLS 视频流的服务器发送了经压缩（gzip 或 deflate）的密钥，下载会因报错“密钥为 36 字节，非 16 字节”而中断。现在程序会像浏览器和 yt-dlp 一样，先解压密钥以及以相同方式传输的播放列表或分片。
+      - 导入翻译现在若发现缺少翻译字段，会停止处理并指出受影响的文件与词条。不完整的 PO 文件此前可能会抹掉已有翻译，或将损坏的复数形式标记为已审核。
+      - 降级至旧版 MDM 后再升级，不再丢失下载列表（#3043）：MDM 0.5.2 无法读取 0.6 版保存的未知内容（如 TorBox 或 Mega-Debrid 账户），会将其移开并生成空列表，而 0.6 版随后会直接保留该空列表。现在 MDM 会单独保存一份旧版本不会改动的列表副本；在无法读取列表的版本之后启动时，MDM 会恢复原列表（含相关设置），并保留期间新添加的下载。0.6.0 保存的下载列表也会从 0.5.2 移开的副本中恢复。但由于旧版本仍会从钥匙串中删除其自身列表中未列出的密码和密钥，这些项可能需要重新输入。
+      - macOS：主窗口之外的其他窗口均已恢复标题栏（#2735）：在 macOS 26 及更高版本上，“下载状态”、“检查更新”及其他对话框此前会将标题和三个控制按钮悬空显示在底层内容上方，且标题栏无法正常响应点击或拖动。现在它们与主窗口一样，恢复为带有 macOS 原生标题栏的不透明窗口。
+      - 浏览器扩展：视频菜单中的字幕选项（#2731）：视频上方按钮的菜单现可在过滤条件下方以标签形式显示视频字幕（包括“无”和各语言选项，并默认勾选 MDM 预选的语言），所选字幕会随点击的画质一同下载。此前这些标签从未显示，导致从菜单选择画质时一律采用“选项”中设置的字幕。
+      - 启动且无下载任务时不再弹出“MDM 无法连接的原因”（#3335）：此前 MDM 启动时若尚未连接互联网（如 VPN 仍在连接中），检查更新失败便会弹出此提示。现在 MDM 自身的网络请求失败仅会记入日志，只有在下载任务无法连接时才会弹出该提示。
+      - “无代理/SOCKS”改为直接连接（讨论 #3214、#2730）：此前在勾选默认选项“下载出错时使用浏览器请求中的代理/SOCKS”的情况下，选择“无代理/SOCKS”仍会通过系统代理发送下载请求。现在选择“无代理/SOCKS”后，所有流量均直接连接：包括下载、MDM 自身请求（含崩溃报告）、种子 HTTP Tracker，以及视频页面与图集解析（yt-dlp、gallery-dl 及其调用的 ffmpeg），绝不经过系统代理或 HTTPS_PROXY / HTTP_PROXY / ALL_PROXY 环境变量。当前默认选项已调整为使用系统设置，与原默认行为一致：更新软件时，原先通过系统代理连接的“无代理/SOCKS”配置会自动迁移至“使用系统设置”一次（自旧版本导出的设置同理），无需改变使用习惯。若需要直连，请重新选择“无代理/SOCKS”。
+      - YouTube：系统 yt-dlp 过旧导致查找失败时会明确提示，并建议使用 MDM 自带副本（#2973）：YouTube 的 "The page needs to be reloaded" 错误（针对携带已登录浏览器 Cookie 的旧版 yt-dlp 返回）现在已被识别为组件过旧所致，MDM 自带副本会自动更新。当 MDM 调用系统安装的 yt-dlp（MDM 不会自动更新该版本）且查找因组件过旧失败时，下载视频窗口会说明原因并建议使用 MDM 自带的副本（安装后会自动重新查找该页面），浏览器的视频菜单中也会显示同样的提示及帮助链接。
+      - 空闲连接优先协助预计最晚完成的分块：此前无论速度快慢，空闲连接只会直接平分剩余字节最多的分块。现在它会挑选预计耗时最长的分块，并根据两条连接的实际速度按比例分配，使两者同步完成，减少下载末期因慢速连接导致的等待。
+      - 下载视频：播放列表仅列出部分视频时会说明原因（#2731）：当 yt-dlp 未报错却放弃抓取下一页时（例如 YouTube 返回“Incomplete data received. Giving up after 3 retries”），列表此前会在未达到网站总数时无提示中断，点击“列出其余部分”结果相同。现在窗口会说明在抓取多少个视频后停止，并显示 yt-dlp 的警告信息，同时继续保留“列出其余部分”按钮；playlist-info 中也会输出该警告。
+      - Safari 扩展现在可正确识别形如 Report%2Ezip 的链接文件类型，并遵循针对 Safari 可直接打开的文件的相关设置。
+      - 网站检查可报告站点地图和结构化数据中无效的日历日期与时间。形如 4 月 31 日 的日期此前可能导致检查在生成报告前意外中断。
+      - 网站 构建支持指向父文件夹的链接，并能检测出以 //misterdownloadmanager.com/ 开头的站点死链。
+      - 受网站人机验证拦截的视频已恢复下载（#3370）：自 0.6.0 起，此类视频会立即报错“播放列表：服务器响应 403 Forbidden”。现在，若网站拒绝了 MDM 自身的连接，程序会尝试以浏览器的方式重新请求播放列表或前几个分片；若同样被拒（或无法以此方式连接，如 Windows 7），yt-dlp 会像 0.6.0 之前一样自行下载视频，并在下载日志中说明原因。因网站人机验证受阻的查找，也会按 yt-dlp 的建议模拟浏览器再次尝试。
+      - 已完成的种子不再自动重新下载已删除的文件（#2732）：在开启下载完成后继续做种的情况下，若已完成种子的文件被删除，MDM 启动时此前会重新生成并静默下载这些文件，同时其列表状态仍显示“已完成”，导致停止无从生效。现在此类种子不会继续做种（可通过重新检查查看缺失文件，随后点击续传重新下载）；在做种期间发现分片缺失的种子会自动停止，并在事件日志中说明情况，点击续传即可重新下载。
+      - 版本发布准备在 Cargo 未能更新锁文件时会恢复原始的 Cargo.toml。Cargo 运行期间所做的修改会被保留，命令也会对此发出警告。
+      - 部分分片在站点失效的视频现可正常下载，与 yt-dlp 行为一致（#3285）：当 HLS 或 DASH 视频的某个分片持续返回 404 时，MDM 此前会请求新的分片列表；如果该请求同样失败（如链接仅支持请求数次的播放列表），整个下载就会卡在该分片处，且每次重试都会失败。现在程序会像 yt-dlp 一样跳过该分片，并在下载日志中记明具体分片；视频将保留完整时长，仅缺失对应数秒的内容。首个分片缺失或连续多个分片失效仍会中止下载。
+      - 浏览器扩展：当开启同时接管浏览器可打开的文件时，文件类型中的通配符（如 MP* 和 *）现已对 PDF、音频和视频生效。
+      - 中文：修复扩展中“接管此浏览器的下载任务”开关的语意歧义问题（#3305）：原简体（从此浏览器接管下载任务）与繁体（從此瀏覽器接管下載）文本以 从此/從此 开头，在中文里也可理解为副词“从此以后”，导致 从此 + “浏览器接管下载任务”被理解为“从此浏览器接管下载任务”——与开关的实际含义相反。现已分别修改为 接管此浏览器的下载任务 和 接管此瀏覽器的下載。
+      - 统计信息窗口、种子、链接抓取器和删除选项现已支持您的语言（#3256）：0.6 版本新增的文本此前在所有语言中均为英文。现已全部翻译（机器翻译，已标记待审核）。
+      - Linux：通过浏览器浮动条按钮让 MDM 启动下载的视频，不再提示“yt-dlp 显示文件已保存，但文件不存在”。Vivaldi 启动所有进程时都会预加载自带的视频库（LD_PRELOAD），MDM 继承了该库，导致系统 ffmpeg 在合并音视频时崩溃。MDM 现已不再加载浏览器预加载的库（#3212）。
+      GitHub 上的发布页面和文件
+      鸣谢
+      - La2o
+      - kaan0d
+      - zahef
+      - HARI-GBZ
+      - Kyusetzu
+      - andreinverso
+      - xmw9160
+      - Twig6943
+      - ademsena
+      - aliasimcoskun
+      - ggautome
+      - mohammed28ali
+      - Raghav2012Code
+      - XiaoSeee
+      - eduardomozart
+      - smbd-az
+      - chacha125
+      - novabox47
+      - AfzGit
+      - alich2023
+      - Atri1141
+      - haohaaaa
+      - matindashtban
+      - phca-beep
+      - pnoosic
+      - ReamsX
+      - rp1989
+      - gvmxo
+      - ArashRn86
+      - Ayane0709
+      - aab44
+      - AntoMay
+      - artphoney12
+      - asma019
+      - Aziz1412
+      - borkarsachin97
+      - crazy-jc
+      - D1mar0n
+      - Falambons
+      - Gokiy3456
+      - meggidev
+      - Mr70da
+      - Sage222
+      - sao321
+      - StarDust-rs
+      - winter0203
+      - ZenithLiteAura
+      - 158456645113
+      - ahmedalzulf
+      - AhmedSamir899
+      - ahmedtechworks0-collab
+      - Al-masabi
+      - AlexKovynev
+      - AliAhmedArasi
+      - Alireza-Alipoor
+      - alnahiyancse
+      - an0nv33r
+      - Anonyku05
+      - Arif6676
+      - auronpl315
+      - barrfind5
+      - Bek4Ever
+      - Bug-Cache
+      - cheatcode71
+      - christubuntu
+      - cyfer-M
+      - DevAbdallahAbdelrahim
+      - Dragomitch
+      - Dylan-von
+      - emako
+      - fable2
+      - Geo123abc
+      - gmq1990
+      - HalfToast
+      - HelloRiazulislam
+      - hellotiansky
+      - hideandseekstheorder
+      - hrhridoy
+      - imbanksch
+      - Jalads
+      - JiNiTaiMei2023
+      - jinkess
+      - JoaoGabriell1
+      - jovengvn
+      - KAllen233
+      - kejianbin9527
+      - kezhou9
+      - liubo1027
+      - M-Ali-B
+      - MalikAlsaud
+      - mandrindraa
+      - maumartelli
+      - maxleverup
+      - mediakomunikasi121
+      - mleon55-dev
+      - Mo26264
+      - moon39708
+      - Moraaaamoha
+      - mrjdwight-cmyk
+      - mrmedo5
+      - Mrpough
+      - Nahuimi
+      - nano4153
+      - ogak-github
+      - Omkkar3a
+      - osamh-hodhod
+      - PhanMinhAnh0
+      - popcrow-id
+      - Pulpasek
+      - pusoto
+      - qq454973878
+      - reiafild
+      - rezabeni36-wq
+      - ro3vayedel
+      - roronoazoro-blip
+      - sakibalhasan323
+      - SDPMrem71
+      - seien210300928
+      - sekurodesu
+      - senthys
+      - shayantaghavi
+      - SiamakM64
+      - Skyline027
+      - soroush-abn
+      - starscream00
+      - touhamii
+      - Triangle-8837
+      - Unknow995-sys
+      - User-06-amd
+      - xonb2007-code
+      - yipwingchiu-svg
+      - zahdeh
+      - Zhang-Heyan2013
+      - zhfiann
+      - zidan-m41
+      - avshalombegler
+      - billowssun
+      - Broo37
+      - darklight9630-arch
+      - elven-shadow
+      - f-liva
+      - FredericVincent0
+      - hrhfourtyseven
+      - jacksparrowspeedy
+      - jayant733
+      - JBogs-Gabby
+      - Kamabuto
+      - likhsout
+      - linuxAdminUser
+      - lord-wolf7
+      - Mehraddev
+      - MerkavaMove
+      - moraks
+      - Mysteriza
+      - onurmercury
+      - osunday
+      - Praged33
+      - sharkazzz
+      - skyebuildstheworld
+      - syafiqadanan-mainpc
+      - TYW211
+      - uanb120
+      - wazgii
+      - xupeng19881010
+      - ZooNooU
+      感谢自版本 0.6.0 以来在 GitHub 上提交拉取请求、发起 issue 或参与讨论的每一位用户。
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://misterdownloadmanager.com/zh-hans/news.html#v0.6.1
+  ReleaseTime: 2026-12-20T04:07:44.0000000Z
