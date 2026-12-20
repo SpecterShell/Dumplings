@@ -1,0 +1,127 @@
+StateFormat: 2
+State:
+  Version: 12.24.0
+  Installer:
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/tlbx-ai/tlbx/releases/download/v12.24.0/tlbx-setup-win-x64.msi
+  - Architecture: x86
+    InstallerType: wix
+    InstallerUrl: https://github.com/tlbx-ai/tlbx/releases/download/v12.24.0/tlbx-setup-win-x86.msi
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/tlbx-ai/tlbx/releases/tag/v12.24.0
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      What's Changed
+      All changes since v12.22.4:
+      v12.22.5-dev: Open desktop viewers and new sessions from the device menu
+      - Right-click a device or press and hold on touchscreens to open New Session with that device selected.
+      - Try experimental browser desktop tabs over Link. Linux uses noVNC with a local VNC server on port 5900. Windows uses IronRDP with Remote Desktop and NLA on port 3389. Both endpoints need updated tlbx. RDP may lock the physical console.
+      - Switch between desktop tabs, minimize the viewer or go fullscreen. End-to-end desktop login, display and input remain unverified in this preview.
+      - Open the Git origin from the sidebar using its hosting provider icon.
+      v12.22.6-dev: Control developer iPhones from the Device tab
+      - Tap, long-press, swipe, scroll, type and press Home on a paired iPhone from a Mac with Xcode. Approved agent sessions can use the same controls.
+      - Stream a scaled low-bitrate H.264 view, keep full-resolution screenshots and reconnect to the same iPhone without repeating input.
+      - Enable optional USB video for a higher frame rate. macOS requires Camera permission to access the wired display.
+      - Open Device from the mobile actions menu and read full action labels on small screens.
+      v12.22.7-dev: Drag and hold on iPhone and type with a number pad
+      - Drag in the Device tab to move a touch on a connected iPhone as you move the pointer. To open the App Switcher on a Face ID iPhone, drag up from the bottom edge and pause halfway before releasing.
+      - Release the touch when the viewer loses focus, changes displays or disconnects. Other viewers and agent actions cannot interrupt the middle of a drag.
+      - Select 123 to show a number pad when the mirrored iPhone hides its keys. Each digit or Backspace goes to the phone separately. If iOS blocks external input, enter the code on the phone.
+      v12.22.8-dev: Elevated/sudo MCP approval workflow across local and remote Link peers
+      - Add opt-in per-machine setting (allowElevatedExecution, disabled by default) and MCP tools elevated_status and elevated_run requiring individual human confirmation in the tlbx UI with a mandatory purpose.
+      - Support both single commands (executable + args) and immutable SHA-256 snapshotted scripts (scriptPath/scriptContent) with TOCTOU verification, audit logging, and an inline read-only script viewer modal.
+      - Federate pending/running elevated requests swarm-wide over Link v3 so agents and users can request, review, approve, deny, or kill elevated commands on any online peer in the Link scope.
+      v12.22.9-dev: Antigravity 1.6.0 integration (agy usage, --add-dir, custom --agent picker, <1.6.0 warning)
+      - Switch AntigravityUsageReader to native 'agy usage --output-format json' (no legacy fallback) and emit a startup + System Health warning when installed agy < 1.6.0.
+      - Forward deduplicated additionalDirectories via '--add-dir' when launching Antigravity ACP sessions.
+      - Discover workspace (.agents/agents/.md) and global (~/.gemini/config/agents/.md) custom agents via GET /api/providers/antigravity/agents, add a compact Agent picker to the New Session launcher, and forward '--agent ' to agy acp.
+      v12.22.10-dev: RDP live workspace view, diagnostics fixes, and MCP secrets_prompt workflow
+      - Move RDP/VNC into a persistent live workspace view inside the main session area (no popup) with sidebar computer-header switching and active badges
+      - Fix RDP RDCleanPath negotiation (tag 5, TLS/NLA protocols, certificate store lookup, 4 MiB peer frames, ResizeObserver, Ctrl+Alt+Del, clear error messages)
+      - Add MCP secrets_prompt tool with UI-only credential prompt bar saving encrypted entries directly to tlbx Secret Vault without returning plaintext to agents
+      - Drop uncompressed desktop-rdp.js / desktop-vnc.js from publish embeds after Brotli compression (~6 MB smaller)
+      v12.22.11-dev: Show mapped Windows drives in File Explorer
+      - File Explorer and the New Session folder picker now look up mapped network drives using the configured Windows user when tlbx runs as a service.
+      - Reopening or refreshing File Explorer reloads drive mappings without reloading the browser tab.
+      v12.22.12-dev: Connect to Macs with VNC
+      - Choose VNC on a Mac in the device sidebar to connect to macOS Screen Sharing through tlbx Link.
+      - Use the Mac account requested by Screen Sharing or a VNC password when the server requests only a password. Repeated handshake messages now keep a single sign-in form open.
+      - VNC reports rejected logins separately from connection errors. On small screens the sidebar closes and the desktop toolbar wraps so the target and controls stay visible.
+      v12.23.0-dev: OpenCode 2 sessions and native model selection
+      - The built-in OpenCode integration now starts opencode acp. This fixes sessions failing to open when the OpenCode 2 web server returns HTML on legacy API routes.
+      - Choose a model and its supported reasoning effort in Quick Settings. OpenCode confirms the selection and updates the available effort levels when you switch models.
+      v12.23.1-dev: Fix VNC connections with WebSocket traffic monitoring
+      - VNC connections to macOS and Linux now reach the sign-in screen when traffic monitoring is enabled. This fixes the Raw channel missing property: close error.
+      - Web previews preserve WebSocket subclasses when routing connections, so apps see the same socket methods as in a regular browser.
+      v12.23.2-dev: Queue prompts while Agent Controller sessions start
+      - Prompts sent while Antigravity or another ACP session starts now appear in the pending queue until the agent is connected and ready.
+      - Multiple startup prompts run in order. You can remove a waiting prompt before it is sent, and a failed host attach leaves queued prompts visible.
+      v12.23.3-dev: Save VNC logins and scale Mac desktops over Link
+      - Save a VNC login for each computer in tlbx Secrets after a successful sign-in. Use the tlbx installation password to retrieve it, or enter different credentials.
+      - Reduce large Mac desktops to fit the viewing window before transfer and use JPEG for large changes. Reconnect at the original resolution for full detail.
+      - Keep VNC sessions connected while a Mac sends its first high-resolution screen. Updated Link peers pace the transfer when the browser is slow.
+      - VNC now distinguishes a rejected login from a connection lost after sign-in. The macOS sign-in screen asks for the short account name.
+      v12.23.4-dev: Open VNC and RDP in session tabs
+      - Open the desktop from the VNC or RDP tab before Share, or from the computer name in the sidebar. Switching tabs keeps the connection open.
+      - Right-click the tab or press and hold it on touchscreens to reconnect, enter full screen or close the connection. Right-clicks inside the desktop go to the remote computer.
+      - Remote desktops now use black borders and hide Computer Use banners while you work in the desktop tab. Switching back restores pending banners.
+      - Keep session controls reachable in narrow windows and split panes.
+      v12.23.5-dev: Smoother scrolling in Agent Controller sessions
+      - Keep the first visible message in place as rows change height and older history arrives.
+      - Reuse row positions while scrolling and avoid replaying stale wheel movement after loading history.
+      v12.23.6-dev: Stream Mac desktops more smoothly over VNC
+      - Mac hosts now send screen changes continuously when the viewer supports it. A slow connection can have up to three unacknowledged updates, which limits lag when you scroll or move windows.
+      - Automatic resolution fits the Mac desktop to the viewer and compresses nearby changes together. Small edits stay lossless. The Mac display settings stay unchanged.
+      - The existing VNC login, original-resolution option, Linux VNC and Windows RDP remain available. No extra screen recording permission is needed.
+      v12.23.7-dev: Reach the latest message when scrolling Agent Controller history
+      - Fix repeated page requests that could prevent scrolling to the last message when history order numbers have gaps.
+      - Reduce wheel jumps during slow page loads and keep visible messages mounted as older rows leave the viewport.
+      v12.23.8-dev: Pause hidden VNC desktops and speed up Mac screen sharing
+      - Switch away from a VNC tab to pause screen updates while keeping the connection open. Returning to the tab requests a fresh picture.
+      - Browsers with ImageDecoder can decode JPEG rectangles directly. Other browsers keep the existing noVNC image decoder.
+      - Mac screen sharing skips a full bitmap copy. tlbx Link reuses buffers and adapts compression to avoid extra work on JPEG updates.
+      v12.23.9-dev: Keep long Agent Controller chats scrolling smoothly
+      - Scroll through long chats with fewer pauses as tlbx loads missing entries ahead of the viewport and reuses recent history when you reverse direction.
+      - Keep your reading position when tool calls regroup or message heights change, and reach the latest reply even when the browser delays scroll events.
+      v12.23.10-dev: Compact desktop actions and safer window input
+      - Use computer_do for short desktop commands, field replacement and screenshots with compact results. Existing computer_batch requests remain supported.
+      - Window-relative pointer actions now reject out-of-bounds coordinates. Wait accepts durationMs and the tool description documents the 40-action limit.
+      - Windows types ordinary single-line text directly. Clipboard paste waits longer and checks for changed clipboard text before restoring it.
+      v12.23.11-dev: In-memory desktop observation and verified input
+      - Desktop captures and OCR now use memory and pipes. Capture results return inline images without file paths or download URLs. Existing capture files are left untouched.
+      - Use computer_see for numbered text and control anchors, changed regions and expected or failing text. Use computer_watch to observe a window in the background with a timeout.
+      - Computer_do supports frame-checked clicks, field labels, stable-screen and text checks, parameterized rows and optional failure screenshots. Windows x64 can reuse isolated Tesseract workers.
+      v12.23.12-dev: Visible Windows Terminal commands with in-memory results
+      - Use computer_run with a PowerShell command to open a dedicated Windows Terminal window and collect bounded output through an in-memory pipe. Requires Windows Terminal, PowerShell 7 and Computer Use approval.
+      - Run up to four commands independently with named windows, background status, cancellation, timeouts and expected or failing output checks. No clipboard or script files are needed.
+      v12.23.13-dev: Computer Use controls in the session sidebar and Unix desktop support
+      - Review Computer Use requests and their purpose directly under each session. Approved sessions show a subtle pulse, a cumulative action count and a Stop button.
+      - Run commands in a visible desktop terminal on macOS and Linux and reuse native Tesseract workers when available.
+      - Improve macOS window and display handling, Linux accessibility and desktop stop shortcuts. Computer Use status reports missing permissions and dependencies. Wayland control depends on compositor support and absolute clicks require one unscaled output.
+      v12.23.14-dev: Prevent legacy service restart loops from filling temporary storage
+      - Legacy migrations use a single locked workspace, reclaim interrupted downloads and handle Linux system services running as a regular user without registering a second service.
+      - If the build mirror no longer carries an older release, migration can fetch the same version and platform from GitHub and verifies the signed manifest and runtime checksums.
+      - Linux updates stage beside the settings instead of filling temporary memory. Command-line updates download once and clean up failed preflight attempts.
+      - Already deployed legacy launchers are not replaced retroactively. If two services already own the same port, check the active installation before retiring the obsolete unit.
+      v12.23.15-dev: Follow Antigravity swarm workers in the session sidebar
+      - Expand the Swarm group under an Antigravity session to see worker names, assignments and the number of workers that have ended.
+      - The group opens when workers start, collapses when all have ended and highlights failed starts or stops. An ended worker does not imply a successful result.
+      - The sidebar follows Antigravity tool events without starting extra sessions or polling the swarm.
+      v12.24.0-dev: Link Connect QR pairing, remote Link menu fix, self-hosted Link URL and same-LAN unlock
+      - Host-side Connect QR pairing (/api/connect/v3/pair-start and pair-poll) for zero-copy-paste phone & Key Courier onboarding
+      - Fix remote GET /api/connect/v3/diagnostics 403 over tlbx Link so the Link settings menu reflects live Scope status
+      - Make Link Server URL configurable for self-hosted Link servers with link to github.com/tlbx-ai/tlbx-link
+      - Allow Link unlock from localhost or same local LAN segment with clear status error messages
+      - Align Android and iOS pairing wording and add 60s biometric unlock grace period
+      Release integrity
+      Native archives include the latest available platform-specific SPDX scan snapshot. Fresh scans run only in Tests (on demand); snapshots may predate this build. Archive and snapshot digests have GitHub build-provenance attestations. Installers and the built-in updater additionally verify a signed manifest and all packaged-file hashes.
+      Verification guide · Security policy
+      Platform availability
+      Available: linux-arm64, linux-x64, osx-arm64, win-x64, win-x86.
+      On demand: osx-x64 (manual Release workflow, platform=osx-x64).
+      Unavailable in this release: none.
+  ReleaseTime: 2026-12-20T02:05:36.0000000Z

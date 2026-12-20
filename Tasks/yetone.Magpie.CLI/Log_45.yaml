@@ -1,0 +1,45 @@
+StateFormat: 2
+State:
+  Version: 0.1.6856
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6856/magpie-cli-windows-amd64.exe
+  - Architecture: arm64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6856/magpie-cli-windows-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Performance
+      Taking a snapshot's date off a model id (gpt-6-astra-2026-09-14) no longer runs a regular expression or copies the id. This runs for every model the Providers page lists and every option of Claude Code's model list. Measured on a test Mac, medians:
+
+      |                                                            | Before (v0.1.6853) | After (v0.1.6856) | Change |
+      | ---------------------------------------------------------- | ------------------ | ----------------- | ------ |
+      | Allocations per minute with the window open                | 9,935              | 9,040             | −9.0%  |
+      | Allocations per Providers refresh                          | 3,504              | 3,355             | −4.3%  |
+      | Allocations to build Claude Code's model list (102 models) | 345                | 36                | −90%   |
+      | Allocations per model id checked                           | 3                  | 0                 | −100%  |
+
+      性能
+      去掉模型 id 末尾的快照日期（如 gpt-6-astra-2026-09-14）时，不再跑正则表达式，也不再复制 id。Providers 页列出的每个模型、Claude Code 模型列表的每个选项都会走这一步。在测试用的 Mac 上测，取中位数：
+
+      |                                                   | 优化前（v0.1.6853） | 优化后（v0.1.6856） | 变化  |
+      | ------------------------------------------------- | ------------------- | ------------------- | ----- |
+      | 窗口开着时每分钟的内存分配次数                    | 9,935               | 9,040               | −9.0% |
+      | 每次刷新 Providers 的内存分配次数                 | 3,504               | 3,355               | −4.3% |
+      | 构建 Claude Code 模型列表（102 个模型）的分配次数 | 345                 | 36                  | −90%  |
+      | 每检查一个模型 id 的分配次数                      | 3                   | 0                   | −100% |
+
+      Improvements
+      - Improved how snapshot dates are extracted from catalog model IDs.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      改进
+      - 改进了从目录模型 ID 中提取快照日期的方式。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/yetone/magpie/releases/tag/v0.1.6856
+  ReleaseTime: 2026-12-20T02:10:25.0000000Z
