@@ -1,0 +1,55 @@
+StateFormat: 2
+State:
+  Version: 0.1.6965
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6965/magpie-cli-windows-amd64.exe
+  - Architecture: arm64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.6965/magpie-cli-windows-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Performance
+      The small helpers magpie starts for your agents (the magpie mcp tool servers, the plugin sessions' tool server mcp-helper, the terminal helpers and the status line) now switch to a single scheduler thread before anything else in magpie starts up. v0.1.6956–v0.1.6959 switched them only once the helper itself ran, and by then magpie's start-up had already woken threads for every core, which a process never gives back. Each helper serves one agent and is idle almost all the time; a Mac with a dozen agent sessions runs dozens of them.
+      Measured on a test Mac with 18 cores, each helper idle after its agent lists its tools, three rounds each:
+
+      |                                         | Before (v0.1.6959)      | After (v0.1.6965)         | Change                            |
+      | --------------------------------------- | ----------------------- | ------------------------- | --------------------------------- |
+      | magpie mcp memory                       | 10–11 threads, 18 MB    | 6–7 threads, 16–17 MB     | −4 threads, −1 to −2 MB           |
+      | magpie mcp image                        | 11–13 threads, 18 MB    | 6 threads, 16 MB          | −5 to −7 threads, −2 MB           |
+      | magpie mcp browser                      | 11 threads, 18 MB       | 6–7 threads, 16–17 MB     | −4 to −5 threads, −1 to −2 MB     |
+      | Plugin session tool server (mcp-helper) | 11 threads, 18 MB       | 6 threads, 16 MB          | −5 threads, −2 MB                 |
+      | Codex status line (statusline --codex)  | 11 threads, 18 MB       | 6 threads, 16 MB          | −5 threads, −2 MB                 |
+      | Every 10 such helpers                   | 100–130 threads, 180 MB | 60–70 threads, 160–170 MB | −40 to −70 threads, −10 to −20 MB |
+
+      Memory is footprint. Each helper gave the same answers before and after. A status line run once per redraw takes the same CPU as before.
+      No cache is rebuilt on this update.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      Changes
+      - Various improvements and bug fixes
+      性能
+      magpie 为 agent 启动的小助手进程（magpie mcp 工具服务、插件会话的工具服务 mcp-helper、终端助手和状态栏）现在在 magpie 其他部分启动之前就切到单个调度线程。v0.1.6956–v0.1.6959 要等助手自己开始运行才切换，而那时 magpie 的启动过程已经为每个核唤醒了线程，进程不会再还回去。每个助手只服务一个 agent，几乎一直闲着；一台 Mac 开十几个 agent 会话，就有几十个这样的进程。
+      在一台 18 核、测试用的 Mac 上实测，agent 列出工具后助手空闲时，每项测三轮：
+
+      |                                    | 优化前 (v0.1.6959)     | 优化后 (v0.1.6965)       | 变化                             |
+      | ---------------------------------- | ---------------------- | ------------------------ | -------------------------------- |
+      | magpie mcp memory                  | 10–11 个线程，18 MB    | 6–7 个线程，16–17 MB     | −4 个线程，−1 至 −2 MB           |
+      | magpie mcp image                   | 11–13 个线程，18 MB    | 6 个线程，16 MB          | −5 至 −7 个线程，−2 MB           |
+      | magpie mcp browser                 | 11 个线程，18 MB       | 6–7 个线程，16–17 MB     | −4 至 −5 个线程，−1 至 −2 MB     |
+      | 插件会话的工具服务（mcp-helper）   | 11 个线程，18 MB       | 6 个线程，16 MB          | −5 个线程，−2 MB                 |
+      | Codex 状态栏（statusline --codex） | 11 个线程，18 MB       | 6 个线程，16 MB          | −5 个线程，−2 MB                 |
+      | 每 10 个这样的助手                 | 100–130 个线程，180 MB | 60–70 个线程，160–170 MB | −40 至 −70 个线程，−10 至 −20 MB |
+
+      内存指 footprint。每个助手前后的回答完全一样。每次重绘运行一次的状态栏，CPU 用量和以前相同。
+      这次更新不会重建任何缓存。
+      变更
+      - 各种改进和错误修复
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/yetone/magpie/releases/tag/v0.1.6965
+  ReleaseTime: 2026-12-20T19:09:27.0000000Z
