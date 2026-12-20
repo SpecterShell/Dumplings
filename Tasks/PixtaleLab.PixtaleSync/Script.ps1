@@ -7,8 +7,8 @@ $Context.CurrentState.Version = $Object1.tag_name -replace '^v'
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  # Version 2.4.0 switched from an Inno Setup installer to an NSIS setup.
-  InstallerType = 'nullsoft'
+  # Version 2.4.0 switched to an NSIS setup; version 2.5.0 switched back to Inno Setup.
+  InstallerType = 'inno'
   InstallerUrl  = $Object1.assets.Where({ $_.name.EndsWith('.exe') -and $_.name.Contains('x64') }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
 }
 
