@@ -1,0 +1,102 @@
+StateFormat: 2
+State:
+  Version: 0.9.4
+  Installer:
+  - Architecture: x64
+    InstallerUrl: https://github.com/AmintaCCCP/GithubStarsManager/releases/download/v0.9.4/GitHub.Stars.Manager.Setup.0.9.4.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      GitHub Stars Manager v0.9.4
+      本次更新共包含 96 个已合并 PR（范围 #667 至 #764，仅统计已合并变更），重点带来设置中心整合升级、Fork 安全批量同步、WebDAV 时间戳快照恢复、首次启动引导优化，以及涵盖同步、列表渲染、GraphQL 抓取、静态资源按需加载与后端 I/O 的全链路性能飞跃。
+      This release includes 96 merged PRs (spanning #667 through #764, merged changes only), highlighted by consolidated settings navigation, safe batch fork syncing, timestamped WebDAV backup snapshots, improved first-run onboarding, and end-to-end performance improvements across sync, list virtualization, GraphQL batching, on-demand asset loading, and backend I/O.
+
+      ✨ 新功能与体验提升 / New Features & UX
+      1. 🧭 设置中心整合与交互优化 / Consolidated Settings Navigation (#705, #711)
+      - ZH: 将原先 12–15 个顶层设置标签页精简整合为 7 个核心分组（启用后端或桌面端特性时为 8 个），新增桌面端与移动端实时设置搜索、移动端分组选择器，并将数据管理拆分为模块化子面板。同时修复了切换设置分类时侧边栏的垂直跳动、对齐了搜索框聚焦样式，并提升了网络设置层级。
+      - EN: Consolidated 12–15 top-level Settings tabs into 7 focused sections (8 with backend/desktop features enabled), added live settings search on desktop and mobile, replaced the clipped mobile tab bar with a grouped section picker, and modularized Data Management. Also stabilized the settings sidebar offset on tab switch, aligned search input focus styling, and promoted the Network section.
+      2. 🔀 Fork 状态细分与安全批量同步 / Rich Fork Status & Safe Batch Sync (#693)
+      - ZH: 用结构化的 Fork 同步状态分类与风险提示取代简单的布尔标记，并新增需用户主动开启的「安全批量同步」流程（仅执行非强制 merge-upstream 更新，避免覆盖本地改动）。
+      - EN: Replaced the basic boolean fork sync flag with structured status classification and risk signals, and added an explicit, opt-in Safe Batch Sync workflow that executes only non-force merge-upstream updates.
+      3. 🚀 首次启动自动同步与空状态指引 / Auto-Start Initial Sync & Actionable Empty States (#695)
+      - ZH: 新用户登录后选择同步范围即可立即自动启动首次同步；重写同步范围弹窗为更通俗的说明文案并支持按 Escape 或关闭按钮退出；同时为仓库、Release 和 Gist 的空状态补充直接操作按钮。
+      - EN: Automatically starts the initial GitHub sync as soon as new users choose a sync scope after sign-in, rewrote the sync scope modal in plain language (dismissible via Escape or close), and added direct primary/secondary action buttons to empty states in Repositories, Releases, and Gists.
+      4. 🛡️ 批量 AI 分析防中断保护 / Batch AI Foreground Warnings & Wake Lock (#699)
+      - ZH: 在批量 AI 分析开始前明确说明前台运行要求与已完成项目的断点续传机制，并增加屏幕常亮（Wake Lock）保护与定期同步刷新，降低长时间分析时意外中断或进度未保存的风险。
+      - EN: Added clear pre-run foreground warnings and incremental-save resume notices for batch AI analysis, along with a Wake Lock guard and periodic sync flushing to minimize interrupted runs and unsynced progress.
+      5. 💾 WebDAV 时间戳备份与快照选择恢复 / UTC ISO Backup Filenames & Snapshot Picker (#746)
+      - ZH: 备份文件名升级为 UTC ISO 时间戳格式（github-stars-backup-YYYY-MM-DDTHH-MM-SSZ.json），同一天多次备份不再静默覆盖；恢复备份前提供快照选择弹窗，方便查看时间与文件大小后再决定恢复哪份数据。
+      - EN: Switched WebDAV backup filenames to UTC ISO timestamps (github-stars-backup-YYYY-MM-DDTHH-MM-SSZ.json) so multiple same-day backups never silently overwrite each other, and added a snapshot picker modal showing timestamps and sizes before restoring.
+      6. 🧠 向量搜索实时探测与仓库编辑简化 / Vector Search Probe & Simplified Edit Modal (#733, #739)
+      - ZH:
+        - 向量搜索配置升级（#739）：自动检测按钮接入实时 Embedding 维度探测，新增前置条件检查清单与统一保存栏，并将索引管理保持在顶部方便增量更新。
+        - 简化仓库编辑弹窗（#733）：将复杂的 5 态覆写模型简化为直观的「自动 / 自定义 / 隐藏」（Auto / Custom / Hidden）模式，降低编辑心智负担。
+      - EN:
+        - Vector Search Setup (#739): Wired Auto Detect to a live embedding dimension probe, added a prerequisite checklist and unified save bar, and kept Index Management at the top for quick incremental indexing.
+        - Simplified Repository Editor (#733): Streamlined the edit modal from a 5-state override machine into a clear Auto / Custom / Hidden model.
+      7. ⚙️ 通用交互、守卫与无障碍升级 / Guards, Dialogs, Mobile Drawer & Tooltips (#701, #702, #703, #704, #706, #707, #720, #722, #743, #750, #751, #760)
+      - ZH:
+        - 未保存更改确认守卫（#750）：仓库、分类、AI 配置等核心编辑弹窗关闭前统一弹出确认提示，防止误操作丢失修改。
+        - AI / WebDAV 配置守卫（#743）：缺少配置时提供一键跳转对应设置标签页的操作入口，告别死胡同报错。
+        - 顶栏、移动端与筛选体验（#703, #704, #706）：大屏顶栏显示导航标签与三态主题切换；移动端侧栏折叠为抽屉并采用双行工具栏；筛选面支持展开与按频率排序，空状态支持一键重置全部筛选。
+        - 错误处理、提示 dock 与无障碍气泡（#701, #702, #707, #720, #722, #751）：仓库视图增加本地化错误边界与原地重试，搜索新增降级横幅与重试/设置链接；右下角堆叠式可控 Toast 与覆盖层布局令牌；全站工具栏与帮助气泡统一迁移至 Radix Tooltip / Popover，并补充仓库列表底部留白。
+        - 事务型批量同步接口（#760）：后端新增批量删除仓库与批量更新 Release 已读状态接口，增量同步更高效可靠。
+      - EN:
+        - Unsaved-Changes Guard (#750): Added a shared confirmation dialog across core editor modals (repository, category, AI config, etc.) to prevent accidental edits from being discarded.
+        - AI & WebDAV Config Guards (#743): Added direct jump-to-Settings actions whenever required AI or WebDAV configuration is missing.
+        - Header, Mobile & Facets (#703, #704, #706): Showed nav labels on large screens with a 3-state theme cycle; collapsed mobile sidebars into a drawer with a two-row toolbar; added expandable frequency-sorted facet lists and full empty-state filter resets.
+        - Error Resilience, Toast Dock & Accessible Tooltips (#701, #702, #707, #720, #722, #751): Wrapped RepositoriesView in a localized ErrorBoundary with in-place retry; added an inline search fallback banner; anchored a bounded actionable toast stack with overlay layout tokens; unified tooltips and help popovers on Radix primitives and added bottom padding to RepositoryList.
+        - Batch Sync Endpoints (#760): Added transactional backend endpoints for batch repository deletes and batch release read-status updates.
+
+      ⚡ 性能与同步优化 / Performance & Sync
+      - 增量同步与流式指纹 / Incremental Sync, ETags & Streaming Digests (#668, #689, #759)
+        - ZH: 引入按分片的修订号、弱 ETag、页面可见性感知轮询与脏分片推送（#668），新增脏数据增量同步及安全全量回退（#689），并用流式双 32 位 FNV-1a 摘要替代全量 JSON 序列化指纹计算，大幅降低 CPU 与内存分配（#759）。
+        - EN: Added per-slice revisions, weak ETags, visibility-aware polling, and dirty-slice pushes (#668), incremental dirty-item delta sync with safe full-sync fallback (#689), and streaming dual FNV-1a digests replacing full JSON stringification for change detection (#759).
+      - 虚拟列表与渲染隔离 / Virtualization, Selectors & Batched Store (#667, #680, #681, #691, #692, #761, #762)
+        - ZH: 为仓库列表与 Gist 视图启用虚拟化与共享视口观察器（#691），折叠的 Release 仓库卡片自动卸载并稳定回调（#762）；收窄 Store 选择器、缓存平台索引、预计算排序键与分类匹配器、增加分片级批量 Store 更新（#667, #680, #681, #692）；Discovery 卡片建立 WeakMap 索引并隔离选择器（#761）。
+        - EN: Virtualized RepositoryList and GistView with shared viewport observers (#691) and unmounted collapsed Release repo cards with stabilized callbacks (#762); scoped store selectors, cached release platform indexes, precomputed sort keys and category matchers, and added slice-level batched store actions (#667, #680, #681, #692); indexed Discovery repository identity with a WeakMap cache and isolated card selectors (#761).
+      - GraphQL 批量抓取、按需加载与静态多语言包 / GraphQL Batching, Lazy Loading & Static Locale Bundles (#676, #678, #679, #685, #687, #688, #690, #763, #764)
+        - ZH: 发现页趋势与外部订阅、Release 检查与向量搜索 README 拉取升级为 GraphQL 批量/流式抓取并保留 REST 回退（#676, #687, #688）；Lists 成员变更预 diff 并限制并发（#679）；Fork 状态检查限制并发并缓存父仓库（#685）；资源按需加载并精简 highlight.js 核心包（#690）；将 154 个翻译 JSON 合并为 22 个按核心/延后分层加载的静态包（Web fetch / Electron IPC）（#763）；Release 资产兼容性评估用位掩码替代 Set 分配并融合遍历（#678, #764）。
+        - EN: Upgraded Discovery feeds, release checks, and vector-search README fetches to batched/streamed GraphQL with REST fallbacks (#676, #687, #688); pre-diffed List memberships with bounded concurrency (#679); bounded Fork check concurrency with parent caching (#685); adopted on-demand asset loaders and scoped highlight.js core (#690); replaced 154 locale modules with 22 tiered static JSON bundles served via fetch / Electron IPC (#763); replaced Set allocations with bitmasks and fused passes in release asset compatibility evaluation (#678, #764).
+      - 服务端、Electron 与插件 I/O / Server, Electron & Plugin I/O (#677, #682, #683, #684, #686, #752, #754, #756)
+        - ZH: 通过 SQLite migration v5 为 repositories 与 releases 新增 5 个二级索引（#677），MCP 提供器下推定向 SQLite 查询（#682），Express 与 Nginx 启用动态 gzip 压缩（#684）；服务端与 Electron 代理启用 keep-alive 连接池与配置缓存（#752, #754）；Electron 诊断日志改用异步批量 I/O（#683）；插件快照同步仅对活跃插件启用并改用共享缓存异步 JSON 存储（#686, #756）。
+        - EN: Added five SQLite secondary indexes on repositories and releases via migration v5 (#677), pushed down targeted SQLite queries in the MCP provider (#682), enabled dynamic gzip compression in Express and Nginx (#684), added keep-alive agent pooling and cached proxy dispatchers in server and Electron (#752, #754), moved Electron diagnostics logging to async batched I/O (#683), and gated plugin snapshot sync on active plugins with shared cached async JSON storage (#686, #756).
+
+      🐛 问题修复与稳定性 / Bug Fixes & Stability
+      - 恢复已订阅仓库缺失的 Release / Recover Missing Subscribed Releases (#727)
+        - ZH: 修复取消订阅或清理数据后残留旧拉取水位线等三项叠加问题，确保重新订阅后可完整恢复仓库历史 Release（修复 #712）。
+        - EN: Fixed three interacting issues (including stale release fetch watermarks after unsubscribing or clearing data) so missing releases for subscribed repositories are reliably recovered (fixes #712).
+      - 登录后端 Token 同步与界面紧凑化 / Login Backend Token Sync & Layout (#694)
+        - ZH: 登录提交前等待后端 Token 同步完成并直接展示错误与恢复操作，优化粘贴、密钥显隐开关与 1280×800 屏内布局。
+        - EN: Awaited backend token sync before committing sign-in so sync errors surface with recovery actions, improved credential paste/visibility controls, and compacted the Fine-grained token guide for 1280×800 viewports.
+      - 启动后端探测改为按需开启与更新重试 / Opt-in Backend Probe & Update Retry (#736)
+        - ZH: 纯本地浏览器启动不再发起多余的 /api/health 探测，避免慢探测阻塞桌面端桥接启动；更新检查失败改为本地化内联重试横幅。
+        - EN: Gated startup backend probes behind opt-in so local-only browser launches skip unnecessary /api/health requests and Electron startup isn't blocked; replaced raw update check errors with a localized inline retry banner.
+      - AI 摘要有效模式派生与卡片底部裁切修复 / AI Display Mode & Card Footer Clipping (#732)
+        - ZH: 在无已分析仓库时正确派生有效 AI 摘要显示状态，同步修复移动端菜单状态与仓库卡片底部裁切问题。
+        - EN: Derived effective AI summary display mode when no repositories are analyzed, aligned the mobile overflow menu, and fixed repository card footer clipping.
+      - 其他修复 / Other Fixes (#697, #728, #744)
+        - ZH: 接通设置页备份导入区域的拖放事件（#697）；Gist 保存失败时保持编辑器打开并显示内联告警与校验（#728）；Discovery 卡片改用 full_name 作为 key，并在 API 限流/异常时展示降级横幅与头像回退（#744）。
+        - EN: Wired drag-and-drop handlers on the backup import dropzone (#697); kept the Gist editor open with inline validation/alerts on save failure (#728); keyed Discovery cards by full_name with a degraded banner and avatar fallback (#744).
+
+      🌍 国际化、代码质量、构建与依赖 / i18n, Quality, Build & Dependencies
+      - 国际化迁移与 CI 守卫 / i18n Migration & Guardrails (#747)
+        - ZH: 将残余的二元中文回退、硬编码文案、ARIA 插值与裸 .toLocaleString() 全面迁移至 i18next 适配层，并新增 lint/CI 校验防止回退。
+        - EN: Migrated remaining binary Chinese fallbacks, hardcoded strings, ARIA interpolations, and bare .toLocaleString() calls to i18next with lint and CI guardrails.
+      - 代码重构与死代码清理 / Refactoring & Dead-Code Cleanup (#700, #713–#719, #721, #723–#726, #729–#731, #734, #735, #737, #738, #740, #745, #748, #753, #757)
+        - ZH: 提取服务端 Release upsert、JSON 解析与 GitHub Token/搜索代理助手（#713, #729），抽取共享分页栏、IndexedDB 客户端工厂、Discovery 同步模块、AI 非流式 HTTP 传输助手、批量工具栏描述符与社交关注列表卡片（#715, #725, #726, #738, #745, #748）；升级 React 19 ref props 与规范化 lucide-react 图标名（#717, #724）；用原生 URLSearchParams 替代 query-string（#734）；清理过期 Electron shim、旧 polyfill、废弃 codemod/ts-morph、死方法/导出、未使用 UI 原语与 Radix 包、孤立模块、未使用类型模块、@fontsource 与未使用的 AI SDK 依赖（#714, #716, #718, #719, #721, #723, #730, #735, #737, #740）；迁移 ESLint 至原生 defineConfig 并扩大覆盖范围（#700, #731, #753），补充 server 与 tests 非产出型 typecheck 配置（#757）。
+        - EN: Extracted shared server helpers for release upserts, JSON columns, and GitHub token/search proxies (#713, #729); extracted shared PaginationBar, IndexedDB client factory, Discovery sync module, non-streaming AI HTTP helper, bulk action descriptor list, and SocialFollowListCard (#715, #725, #726, #738, #745, #748); migrated components to React 19 ref props and canonical lucide-react icon names (#717, #724); replaced query-string with native URLSearchParams (#734); removed obsolete Electron shims, polyfills.ts, i18n codemods/ts-morph, dead service methods and exports, unused UI primitives/Radix packages, orphaned modules, unused server types, @fontsource, and unused AI SDK packages (#714, #716, #718, #719, #721, #723, #730, #735, #737, #740); migrated ESLint to native defineConfig and extended coverage (#700, #731, #753), and added non-emitting typecheck configs for server and tests (#757).
+      - 构建与 CI 流水线 / Build & CI Pipeline (#696, #698, #741, #742, #749, #755)
+        - ZH: 移除冗余 autoprefixer 插件，将 Vite 构建配置迁移至 Rolldown codeSplitting.groups（#741, #742）；将 UI 预览单元测试接入 CI 与 Dependabot，拆分 pull_request / workflow_run 工作流，同步修复设置标签页整合后的截图范围与缓存（#696, #698, #755）；在 actionlint 中启用 ShellCheck 并修复工作流告警（#749）。
+        - EN: Removed redundant autoprefixer and migrated Vite build config to Rolldown codeSplitting.groups (#741, #742); wired UI preview unit tests into CI and Dependabot, split pull_request/workflow_run workflows, and updated diff-scoped preview tabs and caching (#696, #698, #755); enabled ShellCheck in actionlint and resolved workflow warnings (#749).
+      - 安全与依赖更新 / Security & Dependencies (#669–#675, #708–#710)
+        - ZH: 升级 helmet 至 9.0.0（#673），并例行更新 express-rate-limit、tsx、wrangler、@cloudflare/workers-types、minor/patch 依赖组与 GitHub Actions 工作流版本（#669–#672, #674, #675, #708–#710）。
+        - EN: Upgraded helmet to 9.0.0 (#673) and updated express-rate-limit, tsx, wrangler, @cloudflare/workers-types, minor/patch dependency groups, and GitHub Actions workflows (#669–#672, #674, #675, #708–#710).
+
+      📦 Full Changelog
+      https://github.com/AmintaCCCP/GithubStarsManager/compare/v0.9.3...v0.9.4
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/AmintaCCCP/GithubStarsManager/releases/tag/v0.9.4
+  ReleaseTime: 2026-12-20T16:26:41.0000000Z

@@ -1,0 +1,148 @@
+StateFormat: 2
+State:
+  Version: 0.2.9
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/mxhm11cr/WSM/releases/download/v0.2.9/WSM-Setup-0.2.9.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      WSM 0.2.9
+      More reliable setup, a complete Mac desktop when you want it, and better app integration.
+      WSM 0.2.9 addresses the main reported causes of setup stopping at 2%, 42% and 58–63%. It also adds Mac mode for the complete macOS desktop in one window, improves app windows and keyboard input, and collects runtime and setup details in one main log.
+      WSM with macOS Tahoe (26) is generally stable for everyday use. Individual apps and hardware combinations can still have issues. macOS 27 remains experimental and is still being refined.
+      Run WSM-Setup-0.2.9.exe to update your existing installation. Your macOS runtime, Mac apps and settings are preserved. Save your Mac documents and quit WSM completely from the system tray before updating.
+
+      | Where setup stopped in 0.2.8 | What happened                                                                 | What 0.2.9 does                                                                                     |
+      | ---------------------------- | ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+      | 2%                           | Windows blocked one of WSM's programs, or the runtime's vm.toml was missing   | Names the Windows setting that blocks WSM, or clears the broken runtime entry                       |
+      | 42%                          | macOS Recovery's language picker was never answered                           | Recognizes the picker across the tested aspect ratios and scaling levels, then continues in English |
+      | 58–63%                       | macOS restarted into Recovery during the installation, and setup kept waiting | Notices within about 2 minutes and installs again on the same disk                                  |
+
+      Download WSM only from the official repository's Releases page. Avoid third-party installer sites, mirrors and repackaged downloads.
+      Highlights
+      - Mac mode: the whole macOS desktop in one window, with its menu bar, Dock and desktop icons. Turn it on in Settings > Mac mode (#223).
+      - Past the language picker: setup answers macOS Recovery's language picker at 16:9 and 16:10, at 1x and 2x scaling (#260, #268, #270, #285, #293, #224).
+      - Recover from an installation restart: when the installation falls back into Recovery, setup starts it again on the same disk. Nothing is downloaded again (#294, #239).
+      - Clear messages when Windows blocks WSM: Smart App Control, Group Policy and Microsoft Defender each get their own message (#284).
+      - macOS 27 can go back to Tahoe: switch between macOS 27 and macOS 26 from Settings > macOS. Your apps come with you.
+      - One main log: logs\wsm.log starts with your system's details, then records every setup stage, warning and error.
+      - Turkish: WSM Manager and setup now speak 13 languages (#275, #276).
+      - App windows feel native: you can drag them by the title bar and resize them from every edge and corner. Corners follow macOS's continuous curve, and menus are no longer clipped (#288, #289, #290, #291).
+
+      Mac mode
+      By default, WSM shows each Mac app in its own Windows window, next to your Windows apps. Mac mode shows all of macOS instead, as it looks on a real Mac: the menu bar, the Dock, the desktop and its icons, and every open window together.
+      Turning it on
+      1. Open WSM Manager and go to Settings > Mac mode. It has its own page in the sidebar.
+      2. Turn on Mac mode. The macOS desktop opens in one window.
+      3. Turn it off to go back to separate windows. The Dock and desktop icons are hidden again.
+      Using it
+
+      |                    |                                                                                                                                                                           |
+      | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+      | Fullscreen         | Press F11 or Alt + Enter                                                                                                                                                  |
+      | Closing the window | Only hides the desktop. Your Mac apps keep running.                                                                                                                       |
+      | Opening it again   | Click Open in Settings > Mac mode, or open any Mac app                                                                                                                    |
+      | Screen size        | Pick it in Settings > Performance > Mac screen. Sizes go from 1280 × 720 up to 3840 × 2400. If you pick your own monitor's size, the desktop fills it without black bars. |
+
+      Mac mode stays in Settings only. The library screen hasn't changed.
+
+      Setup
+      Recovery's language picker (42%)
+      In some setups, macOS Recovery opens with a language picker before its main window. Setup didn't recognize it, so it waited until it timed out.
+      - Setup now finds the picker by its layout, relative to the screen's center. This works at 16:9 and 16:10, and at 1x and 2x scaling.
+      - It keeps English and continues.
+      - If the picker looks different from what setup expects, setup presses Return after its first try, which accepts the default language.
+      - While it waits, setup keeps waking the Recovery screen, which used to turn itself off (#285).
+      Fixes #260, #268, #270, #285, #293 and #224.
+      Falling back into Recovery (58–63%)
+      Sometimes macOS restarts into Recovery instead of finishing the installation. Setup used to wait for hours for a desktop that never came.
+      - Setup now checks whether the Recovery window is back. If it is, setup starts the installation again within about 2 minutes, on the same disk.
+      - The macOS download is reused, so nothing is downloaded again.
+      Fixes #294 and #239.
+      Windows blocking WSM (2%)
+      Setup stopped at 2% with "macOS couldn't be prepared" when Windows wouldn't let reims-util.exe run. It now says which Windows feature is responsible:
+
+      | Windows reports                          | WSM says                            |
+      | ---------------------------------------- | ----------------------------------- |
+      | Error 4551, "Application Control policy" | Smart App Control is blocking WSM   |
+      | Error 1260                               | A Group Policy is blocking WSM      |
+      | Error 225                                | Microsoft Defender flagged the file |
+
+      Fixes #284.
+      More setup fixes
+      - Missing vm.toml (2%): setup stopped with "already registered elsewhere" when the runtime's vm.toml was gone. The broken entry is now cleared and setup continues. Leftover files are kept in a folder named wsm-default.old-N, and nothing is deleted (#303, #308).
+      - exFAT and FAT32 drives: a runtime folder on exFAT or FAT32, often a USB drive, failed at 42% with "Failed to bind socket". Setup now checks the drive before it downloads anything and asks for an NTFS drive (#273).
+      - Lost disk, stuck Recovery, old runtimes: setup recovers from a lost target disk, a stuck Recovery and runtimes made by 0.2.7 (#262).
+      - macOS 27 restore image: when Apple's server no longer offers the macOS 27 restore image, setup uses an IPSW from Windows' Downloads folder. An interrupted download resumes where it stopped.
+
+      Logs and diagnostics
+      Setup and runtime logs are now collected in WSM's logs folder, making reports easier to find and compare.
+      - logs\wsm.log is the main log. It starts with:
+        - WSM's version and Windows' version;
+        - CPU, memory, GPU and Vulkan;
+        - whether Hyper-V is available;
+        - the drive the runtime is on.
+        After that, it records each setup stage, warning and error, with its time.
+      - Previous copies: each log keeps its previous run as .1. The last QEMU and macOS serial logs also survive a restart, so a run that failed can still be read after the next start.
+      - Diagnostic report: the Diagnostic report in Settings > Help includes all of the above. WSM redacts identifying user names and paths from its diagnostic export. Review the report before posting it publicly.
+      When you report a problem, please attach the diagnostic report. It helps identify the failing stage; matching setup logs and screenshots are also useful when the cause needs more investigation.
+
+      macOS 27
+      macOS 27 is still experimental.
+      - Back to Tahoe: Settings > macOS switches a macOS 27 runtime back to macOS 26, and back to 27 again.
+      - Your apps come along: apps installed under Tahoe are brought over to macOS 27, so they open there instead of failing.
+      - Finder opens in macOS 27.
+      - Downloads: a missing restore image is taken from your Downloads folder, and an interrupted download resumes. See More setup fixes.
+
+      Windows, input and app windows
+      Keyboard
+      - Input methods: typing reaches macOS when a Windows input method is on, such as Microsoft Pinyin (#271).
+      - Non-US layouts: punctuation keys type the right character on non-US layouts, such as Turkish Q (#277).
+      App windows
+      - Dragging: dragging a title bar moves the Windows window. It used to move the Mac window inside its frame (#289).
+      - Resizing: windows resize from their left and top edges and from their rounded corners (#290).
+      - Corners: they follow macOS's continuous curve, with no dark fringe on light wallpapers (#288).
+      - Menu bar: the hover menu bar has the right height and spans the whole app window, and menus are no longer cut off (#291).
+      WSM Manager
+      - Empty window: WSM Manager no longer stays black when WebView2 is missing or fails to start. It says why and offers the download, and it reloads a page that crashed (#272).
+      - Port 17421: WSM starts even when another program is listening on port 17421 (#263).
+      - Languages: WSM Manager is now in English, Simplified Chinese, Croatian, German, Spanish, French, Italian, Brazilian Portuguese, Polish, Russian, Japanese, Korean and Turkish (#275, #276).
+
+      Runtime and stability
+      - Lost GPU: after a lost GPU, macOS shuts down cleanly, and each loss is counted only once (#265).
+      - Shared files: the shared-file server answers correctly when a requested range starts past the end of a file (#266).
+
+      Updating
+      1. Save your open Mac documents.
+      2. Quit WSM completely: right-click its icon in the system tray and choose Quit WSM completely.
+      3. Run WSM-Setup-0.2.9.exe and install over your current WSM.
+      Your macOS runtime, Mac apps and settings are kept. A macOS 27 runtime keeps working, and you can switch it back to Tahoe in Settings > macOS.
+
+      Known issues
+      - Smart App Control: WSM's programs are not code-signed yet and can be blocked on PCs enforcing Smart App Control. Setup reports the restriction; this release does not remove Windows' security-policy requirements (#190).
+      - Redesign: WSM Manager's redesign (#287) is still being discussed and isn't part of this release.
+      - macOS 27 remains experimental.
+
+      Thanks
+      This release is largely community work. Thank you:
+
+      | Contributor    | Contribution                                                                                                                                                                                                |
+      | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+      | @thirawat27    | Language picker at any resolution and Recovery restart (#300, #302); missing vm.toml (#308); setup recovery (#262); port 17421 (#263); clean shutdown after a lost GPU (#265); shared-file range fix (#266) |
+      | @MarcBlattmann | Title-bar dragging (#289), edge and corner resizing (#290), continuous corners (#288), menu bar and menus (#291)                                                                                            |
+      | @ilendemli     | Mac mode (#223)                                                                                                                                                                                             |
+      | @bbisgoren     | Punctuation keys on non-US layouts (#277)                                                                                                                                                                   |
+      | @alacran-8     | Turkish translation (#275, #276)                                                                                                                                                                            |
+      | @ardaS37       | First fix for the Tahoe Recovery language picker (#267)                                                                                                                                                     |
+
+      Thank you also to everyone who reported issues with logs and screenshots. Those reports are how the language picker and the Recovery restart were found.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/mxhm11cr/WSM/releases/tag/v0.2.9
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/mxhm11cr/WSM/releases/tag/v0.2.9
+  ReleaseTime: 2026-12-20T17:16:23.0000000Z
