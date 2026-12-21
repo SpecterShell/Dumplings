@@ -30,20 +30,27 @@ if ($TaskUpdate.NeedsMetadata) {
 
     if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
       $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-      $ReleaseNotesTitleNode = $ReleaseNotesObject.SelectSingleNode("./h2[contains(text(), '更新内容')]")
-      if ($ReleaseNotesTitleNode) {
-        $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and $Node.Name -ne 'h2'; $Node = $Node.NextSibling) { $Node }
-        # ReleaseNotes (zh-CN)
-        $TaskUpdate.CandidateState.Locale += [ordered]@{
-          Locale = 'zh-CN'
-          Key    = 'ReleaseNotes'
-          Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+      foreach ($ReleaseNotesLocale in @('zh-CN', 'en-US')) {
+        $ReleaseNotesTitleNode = $ReleaseNotesObject.SelectSingleNode("./h2[normalize-space(.)='$ReleaseNotesLocale']")
+        if ($ReleaseNotesTitleNode) {
+          $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and $Node.Name -notin @('h1', 'h2'); $Node = $Node.NextSibling) { $Node }
+          $ReleaseNotes = $ReleaseNotesNodes | Get-TextContent | Format-Text
+          if (-not [string]::IsNullOrWhiteSpace($ReleaseNotes)) {
+            # ReleaseNotes ($ReleaseNotesLocale)
+            $TaskUpdate.CandidateState.Locale += [ordered]@{
+              Locale = $ReleaseNotesLocale
+              Key    = 'ReleaseNotes'
+              Value  = $ReleaseNotes
+            }
+          } else {
+            Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes ($ReleaseNotesLocale) for version $($TaskUpdate.CandidateState.Version)"
+          }
+        } else {
+          Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes ($ReleaseNotesLocale) for version $($TaskUpdate.CandidateState.Version)"
         }
-      } else {
-        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes for version $($TaskUpdate.CandidateState.Version)"
     }
 
     # ReleaseNotesUrl (zh-CN)
