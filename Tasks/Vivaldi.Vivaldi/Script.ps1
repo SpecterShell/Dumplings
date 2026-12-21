@@ -46,7 +46,11 @@ if ($TaskUpdate.NeedsMetadata) {
   try {
     $Object4 = Invoke-WebRequest -Uri $ReleaseNotesUrl | ConvertFrom-Html
 
-    $ReleaseNotesTitleNode = $Object4.SelectSingleNode("//body/h2[contains(text(), 'Changelog since')][1]")
+    $VersionParts = $TaskUpdate.CandidateState.Version -split '\.', 3
+    $ReleaseNotesTitleNode = $Object4.SelectSingleNode("//body/h2[contains(text(), 'Vivaldi Desktop $($VersionParts[0]).$($VersionParts[1]) ($($VersionParts[2])')][1]")
+    if (-not $ReleaseNotesTitleNode) {
+      $ReleaseNotesTitleNode = $Object4.SelectSingleNode("//body/h2[contains(text(), 'Changelog since')][1]")
+    }
     if ($ReleaseNotesTitleNode) {
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and $Node.Name -ne 'h2'; $Node = $Node.NextSibling) { $Node }
       # ReleaseNotes (en-US)
