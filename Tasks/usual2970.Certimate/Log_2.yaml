@@ -1,0 +1,33 @@
+StateFormat: 2
+State:
+  Version: 0.4.41
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    InstallerUrl: https://github.com/certimate-go/certimate/releases/download/v0.4.41/certimate_v0.4.41_windows_amd64.zip
+  - Architecture: arm64
+    InstallerType: zip
+    InstallerUrl: https://github.com/certimate-go/certimate/releases/download/v0.4.41/certimate_v0.4.41_windows_arm64.zip
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      Changelog
+      ✨ 新增功能
+      - 申请证书时支持使用 AnyNS 进行 DNS-01 验证
+      - 使用 GoDaddy 进行 DNS-01 验证时，支持通过个人访问令牌（PAT）授权，已有的 API Key 授权可继续使用
+      - 支持按名称替换缤纷云（Bitiful）上已上传的自定义证书。新证书须与原证书使用相同的加密算法，并覆盖所有正在使用原证书的域名
+      🐛 修复 Bug
+      - 修复 #1526：部分邮件客户端未按 HTML 格式显示通知，纯文本版本中引号等特殊字符显示为转义代码且换行丢失的问题
+      - 修正 LiteSSL CA 显示的域名及获取 EAB 凭据的链接
+      - 通过 SSH 部署证书或进行 HTTP-01 验证时，可为目标主机和各级跳板机分别配置 OpenSSH 主机公钥并启用严格验证。默认仍不验证主机密钥
+      - 在「上传自有证书」节点中新增或修改 HTTPS 下载地址时，默认启用 TLS 验证。证书和私钥可分别设置是否跳过验证，旧版节点中未修改的地址仍跳过验证
+      - 部署证书到本地时，新建的 PEM 私钥文件及 PFX、JKS 文件权限收紧为 0600，覆盖已有文件时保留原权限
+      🛠 优化 & 其他改动
+      - 「上传自有证书」节点开始执行时，日志仅记录证书来源，避免记录私钥内容或下载地址
+      - 更新 AxisNow API 令牌的文档链接
+
+      Comparing changes: https://github.com/certimate-go/certimate/compare/v0.4.40...v0.4.41, by @awlynn68, @fabriziosalmi, @fudiwei, @pooneyy, @SnowBall-Bqiu, @usual2970
+  - Key: ReleaseNotesUrl
+    Value: https://github.com/certimate-go/certimate/releases/tag/v0.4.41
+  ReleaseTime: 2026-12-21T02:46:46.0000000Z
