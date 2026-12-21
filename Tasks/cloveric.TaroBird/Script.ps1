@@ -26,7 +26,7 @@ if ($TaskUpdate.NeedsMetadata) {
         if ($Node.Name -match '^h([1-6])$') {
           $HeadingLevel = [int]$Matches[1]
           if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-            $Skip = $Node.InnerText -match '^\s*(?:Downloads?|SHA-?256(?:\s+Checksums?)?)\s*$'
+            $Skip = $Node.InnerText -match '^\s*(?:Downloads?|Installation|SHA-?256(?:\s+Checksums?)?)\s*$'
             if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
           }
         }
