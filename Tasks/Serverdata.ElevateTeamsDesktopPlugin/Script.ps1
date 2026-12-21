@@ -22,13 +22,15 @@ $InstallerMSIx86 = [ordered]@{
   InstallerType = 'wix'
   InstallerUrl  = 'https://cp.serverdata.net/voice/pbx/TeamsWidgetReleases/Default/Latest-Win/elevate-teams-desktop-plugin-ia32.msi'
 }
-try {
-  $Object2 = Invoke-WebRequest -Uri $InstallerMSIx86.InstallerUrl -Method Head
+$Object2 = Invoke-WebRequest -Uri $InstallerMSIx86.InstallerUrl -Method Head -SkipHttpErrorCheck
+if ($Object2.StatusCode -eq 404) {
+  Write-DumplingsTaskLog -Context $Context -Level Warning -Message "The x86 MSI is unavailable (404): $($InstallerMSIx86.InstallerUrl)"
+  $ETagMSIx86 = $null
+} elseif ($Object2.StatusCode -eq 200) {
   $ETagMSIx86 = $Object2.Headers.ETag[0]
   $Context.CurrentState.Installer += $InstallerMSIx86
-} catch {
-  Write-DumplingsTaskLog -Context $Context -Level Warning -Message "Failed to query the x86 MSI: $_"
-  $ETagMSIx86 = $null
+} else {
+  throw "Unexpected HTTP status $($Object2.StatusCode) while querying $($InstallerMSIx86.InstallerUrl)"
 }
 
 # MSI x64
@@ -51,10 +53,14 @@ if ($Global:DumplingsPreference.Contains('Force')) {
 
   Read-Installer
 
+  $SubmissionOptions = [ordered]@{}
+  if (-not $ETagMSIx86 -and $Context.CurrentState.Version -eq '1.1.8') {
+    $SubmissionOptions['WinGetPruneUnmatchedInstallers'] = $true
+  }
   Show-DumplingsTaskState -Context $Context
   Write-DumplingsTaskState -Context $Context
   Send-DumplingsTaskMessage -Context $Context -FollowLog
-  Submit-DumplingsTaskManifest -Context $Context
+  Submit-DumplingsTaskManifest -Context $Context -SubmissionOptions $SubmissionOptions
   return
 }
 
@@ -120,6 +126,9 @@ if (($CustomSingleUpdate.StatusFlags -join '|') -notmatch 'Updated|Rollbacked') 
   # Case 5: The ETag and the SHA256 have changed, but the version is not
   Write-DumplingsTaskLog -Context $Context -Level Info -Message 'The ETag and the SHA256 have changed, but the version is not'
   $SubmissionOptions['IgnorePRCheck'] = $true
+}
+if (-not $ETagMSIx86 -and $Context.CurrentState.Version -eq '1.1.8') {
+  $SubmissionOptions['WinGetPruneUnmatchedInstallers'] = $true
 }
 Show-DumplingsTaskState -Context $Context
 Write-DumplingsTaskState -Context $Context
