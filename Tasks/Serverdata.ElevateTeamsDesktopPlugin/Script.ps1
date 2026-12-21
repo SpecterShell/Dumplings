@@ -17,13 +17,19 @@ $Object1 = Invoke-WebRequest -Uri $InstallerEXE.InstallerUrl -Method Head
 $ETag = $Object1.Headers.ETag[0]
 
 # MSI x86
-$Context.CurrentState.Installer += $InstallerMSIx86 = [ordered]@{
+$InstallerMSIx86 = [ordered]@{
   Architecture  = 'x86'
   InstallerType = 'wix'
   InstallerUrl  = 'https://cp.serverdata.net/voice/pbx/TeamsWidgetReleases/Default/Latest-Win/elevate-teams-desktop-plugin-ia32.msi'
 }
-$Object2 = Invoke-WebRequest -Uri $InstallerMSIx86.InstallerUrl -Method Head
-$ETagMSIx86 = $Object2.Headers.ETag[0]
+try {
+  $Object2 = Invoke-WebRequest -Uri $InstallerMSIx86.InstallerUrl -Method Head
+  $ETagMSIx86 = $Object2.Headers.ETag[0]
+  $Context.CurrentState.Installer += $InstallerMSIx86
+} catch {
+  Write-DumplingsTaskLog -Context $Context -Level Warning -Message "Failed to query the x86 MSI: $_"
+  $ETagMSIx86 = $null
+}
 
 # MSI x64
 $Context.CurrentState.Installer += $InstallerMSIx64 = [ordered]@{
@@ -40,7 +46,7 @@ if ($Global:DumplingsPreference.Contains('Force')) {
 
   # ETag
   $Context.CurrentState.ETag = @($ETag)
-  $Context.CurrentState.ETagMSIx86 = @($ETagMSIx86)
+  if ($ETagMSIx86) { $Context.CurrentState.ETagMSIx86 = @($ETagMSIx86) }
   $Context.CurrentState.ETagMSIx64 = @($ETagMSIx64)
 
   Read-Installer
@@ -58,7 +64,7 @@ if ($Context.Status.Contains('New')) {
 
   # ETag
   $Context.CurrentState.ETag = @($ETag)
-  $Context.CurrentState.ETagMSIx86 = @($ETagMSIx86)
+  if ($ETagMSIx86) { $Context.CurrentState.ETagMSIx86 = @($ETagMSIx86) }
   $Context.CurrentState.ETagMSIx64 = @($ETagMSIx64)
 
   Read-Installer
@@ -73,7 +79,7 @@ if ($ETag -in $Context.LastState.ETag) {
   Write-DumplingsTaskLog -Context $Context -Level Info -Message "The version $($Context.LastState.Version) from the last state is the latest (EXE)"
   return
 }
-if ($ETagMSIx86 -in $Context.LastState.ETagMSIx86) {
+if ($ETagMSIx86 -and $ETagMSIx86 -in $Context.LastState.ETagMSIx86) {
   Write-DumplingsTaskLog -Context $Context -Level Info -Message "The version $($Context.LastState.Version) from the last state is the latest (WiX x86)"
   return
 }
@@ -95,7 +101,7 @@ if ($Context.CurrentState.Installer[0].InstallerSha256 -eq $Context.LastState.In
 
   # ETag
   $Context.CurrentState.ETag = $Context.LastState.ETag + $ETag
-  $Context.CurrentState.ETagMSIx86 = $Context.LastState.ETagMSIx86 + $ETagMSIx86
+  if ($ETagMSIx86) { $Context.CurrentState.ETagMSIx86 = $Context.LastState.ETagMSIx86 + $ETagMSIx86 }
   $Context.CurrentState.ETagMSIx64 = $Context.LastState.ETagMSIx64 + $ETagMSIx64
 
   Write-DumplingsTaskState -Context $Context
@@ -104,7 +110,7 @@ if ($Context.CurrentState.Installer[0].InstallerSha256 -eq $Context.LastState.In
 
 # ETag
 $Context.CurrentState.ETag = @($ETag)
-$Context.CurrentState.ETagMSIx86 = @($ETagMSIx86)
+if ($ETagMSIx86) { $Context.CurrentState.ETagMSIx86 = @($ETagMSIx86) }
 $Context.CurrentState.ETagMSIx64 = @($ETagMSIx64)
 
 # Case 6: The ETag, the SHA256 and the version have changed
