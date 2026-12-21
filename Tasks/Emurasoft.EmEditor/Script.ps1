@@ -43,6 +43,10 @@ if ($TaskUpdate.NeedsMetadata) {
       $ReleaseNotesNode = $Object3.SelectSingleNode("//div[contains(concat(' ', normalize-space(@class), ' '), ' page-content ')]")
       $ReleaseNotesTitleNode = if ($ReleaseNotesNode) { $ReleaseNotesNode.SelectSingleNode("./h2[starts-with(@id, '$VersionAnchor')]") }
     }
+    if (-not $ReleaseNotesLinkNode) {
+      $ReleaseNotesPostUrl = $ReleaseNotesUrl
+      $ReleaseNotesTitleNode = $Object2.SelectSingleNode("//h2[starts-with(@id, '$VersionAnchor')]")
+    }
     if ($ReleaseNotesTitleNode) {
       # ReleaseNotes (en-US)
       $ReleaseNotesNodes = @($ReleaseNotesTitleNode)
@@ -83,6 +87,10 @@ if ($TaskUpdate.NeedsMetadata) {
       $Object4 = Invoke-WebRequest -Uri $ReleaseNotesPostUrl | ConvertFrom-Html
       $ReleaseNotesCNNode = $Object4.SelectSingleNode("//div[contains(concat(' ', normalize-space(@class), ' '), ' page-content ')]")
       $ReleaseNotesCNTitleNode = if ($ReleaseNotesCNNode) { $ReleaseNotesCNNode.SelectSingleNode("./h2[starts-with(@id, '$VersionAnchor')]") }
+    }
+    if (-not $ReleaseNotesLinkNode) {
+      $ReleaseNotesPostUrl = $ReleaseNotesUrlCN
+      $ReleaseNotesCNTitleNode = $Object3.SelectSingleNode("//h2[starts-with(@id, '$VersionAnchor')]")
     }
     if ($ReleaseNotesCNTitleNode) {
       # ReleaseNotes (zh-CN)
