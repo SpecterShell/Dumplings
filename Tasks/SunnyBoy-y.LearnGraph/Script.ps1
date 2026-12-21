@@ -1,4 +1,4 @@
-﻿param($Context)
+param($Context)
 
 $Release = Invoke-DumplingsTaskSource
 
@@ -33,6 +33,7 @@ if ($Update.NeedsMetadata) {
         }
         if (-not $Skip -and $Node.InnerText -match '^\s*(下载与安装|下载与升级)\s*$') { continue }
         if (-not $Skip -and $Node.Name -eq 'table' -and $Node.InnerText -match '\.(exe|msi|zip|7z|rar|apk|dmg)\b') { continue }
+        if (-not $Skip -and $Node.InnerText -match 'SHA-?256\s*[:：]?\s*[0-9a-fA-F]{32,}') { continue }
         if (-not $Skip -and -not ($Node.Name -eq 'table' -and $Node.InnerText -match 'SHA-256')) { $Node }
       }
 
