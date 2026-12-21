@@ -1,0 +1,59 @@
+StateFormat: 2
+State:
+  Version: 1.3.0
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/seeyaSisyphus/cyberslots/releases/download/v1.3.0/CyberSlots-1.3.0-win-x64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      ✨ New in this release
+      - 🎙️ Desktop voice input & hardened credential boundary — dictate directly into the desktop composer with a live waveform overlay, cursor-aware insertion around mention pills, and trailing audio flush; long-lived speech keys stay strictly in the main process (only short-lived tokens or presigned URLs are issued, with redacted settings payloads).
+      - ⚙️ Session-level MCP for OpenCode & DSH — both OpenCode and DSH can now use built-in and external MCP tools with per-session scoping, tool-level approvals and disables, and live config syncing.
+      - 🧭 Per-session Codex providers & compact model labels — pick a Codex provider per session without modifying ~/.codex/config.toml; desktop and mobile model selectors show overflow-safe provider prefixes (toggleable per device), and Model Racing inherits the host session's provider.
+      - 🔄 Smarter engine-switch handover & native Pi support — switching engines now compacts file-edit snapshots into unified diffs with transparent reporting, calibrates token estimates to prevent false "history too large" warnings, moves handover seeds out of the main session index to shrink storage, and adds native Pi handover.
+      - 📋 Native Plan Mode for Oh My Pi & one-click implementation — Oh My Pi (19.8.3+) gains native Plan Mode with full approval cards; "Implement this plan" now directly approves single-option plan reviews across Oh My Pi, Claude Code, and Kimi Code, with clearer tooltips when blocked.
+      - ⚙️ Engine upgrades & certifications — certified Antigravity 1.6.1, Claude Code 2.1.353, OpenCode 2.6.5, DSH 0.3.0-rc.4 (with thinking-level updates and timed interactive prompts), and Oh My Pi 19.8.6; Kimi Code 2.10.1 enters probation.
+      - 🪟 Unified overlay layering across desktop, pop-outs & mobile — standardized z-index bands, portal priority inheritance, focus containment, and Esc closing order keep dialogs, menus, and toolbars reliably stacked.
+      - 🏁 Mission Control & About page polish — subagent and workflow details from live cards now open in full window-level modals that preserve expansion state across views; cards adopt concentric rounded corners and equal-height grid rows; the About page consolidates update checks, status, and auto-check toggle into a single top bar.
+      - 🔔 Unread chats stay visible when groups auto-fold — auto-collapsing session groups on desktop and mobile now keeps unread conversations pinned open alongside active ones.
+      🐛 Bug fixes
+      - ⚙️ DSH reconnect ordering & tail preservation — fixed thinking and text interleaving after reconnects, stale baseline replays, and lost tail content when subagent streams close.
+      - 🌐 Built-in browser fill & wait_for fixes — editable combobox inputs are no longer misclassified as custom dropdowns, and wait_for works reliably under strict CSP policies without requiring unsafe-eval.
+      - 🌐 Built-in browser memory exhaustion — bounded network body capture and proactive pressure relief stop large responses from crashing the main process.
+      - 🏁 Mission Control scroll lock & draft loss — fixed live cards getting stuck at the top without following new output, and kept unsent drafts intact when cards move between sections on completion.
+      - 🏁 Quick Zoom cross-session isolation — switching sessions in Quick Zoom now resets view state so drafts and expanded sections never bleed into another conversation.
+      - 💬 Engine-switch overflow dialog isolation — oversized-context prompts stay scoped to the originating session and no longer appear in new or unrelated chats.
+      - ⌨️ IME glitch after @@ completion — fixed the first typed character jumping to the end of the line after accepting an @@ mention pill.
+      - 🎛️ Sidebar & Codex switching polish — aligned branch-tree engine icons with root row text, streamlined the cross-engine subagent picker popover, and switched Codex providers smoothly without blocking rebuild prompts.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      ✨ 本版本新增
+      - 🎙️ 桌面端语音输入与密钥隔离 — 支持在桌面输入框内直接语音录入，提供实时声浪浮层、胶囊两侧原位插字与收尾音频冲刷；长期语音密钥严格留在主进程（仅下发短期凭证或预签名地址，设置接口返回自动脱敏）。
+      - ⚙️ OpenCode 与 DSH 接入会话级 MCP — 两个引擎现已支持调用内置与外部 MCP 工具，具备按会话隔离、工具级禁用/审批与配置热同步能力。
+      - 🧭 Codex 会话级 Provider 与模型名呈现 — 支持在不改写 ~/.codex/config.toml 的前提下按会话选择 Codex Provider；双端模型选择器支持简洁且不裁切模型名的 Provider 前缀（可按设备开关），赛马角色自动继承宿主 Provider。
+      - 🔄 切引擎交接瘦身与 Pi 原生交接 — 切引擎时自动将编辑快照压缩为紧凑 unified diff 并如实披露，校准 token 估算减少误报超窗，并将交接种子外置到独立文件以瘦身会话索引，同时补齐 Pi 原生交接支持。
+      - 📋 Oh My Pi 原生 Plan 模式与一键实施 — Oh My Pi（19.8.3+）接入原生 Plan 模式与完整审批卡；计划预览的「按此计划实施」支持直接代理 Oh My Pi、Claude Code 与 Kimi Code 的单方案计划审批，并修正禁用原因提示。
+      - ⚙️ 引擎升级与认证 — 完成 Antigravity 1.6.1、Claude Code 2.1.353、OpenCode 2.6.5、DSH 0.3.0-rc.4（含思考档同步与限时交互提问）及 Oh My Pi 19.8.6 的认证；Kimi Code 2.10.1 进入观察期。
+      - 🪟 三端浮层层级统一 — 统一桌面端、弹出窗与手机端的层级真源、Portal 优先级继承、焦点圈定与 Esc 关闭顺序，避免弹窗、菜单与工具条互相遮挡。
+      - 🏁 总控台与「关于」页体验升级 — 实况卡子代理/工作流明细改为在窗口级大窗中打开并跨视图保留展开态；卡片统一同心圆角并拉平网格等高；「关于」页将检查更新、状态反馈与自动检查开关收拢至顶部同排更新条。
+      - 🔔 未读对话在分组折叠时保持可见 — 桌面端与手机端分组自动折叠时，未读对话与活跃对话一同保持展开豁免。
+      🐛 问题修复
+      - ⚙️ DSH 断线重连乱序与尾窗丢失 — 修复重连后思考与正文交错、迟到基线重放以及子代理收卡时的尾段内容丢失问题。
+      - 🌐 内置浏览器 fill 与 wait_for 修复 — 可编辑组合框不再被误判为自定义下拉控件，wait_for 在严格 CSP 策略下也可稳定执行（无需 unsafe-eval）。
+      - 🌐 内置浏览器大响应内存耗尽 — 限制网络正文捕获并引入主动内存压力回收，避免大响应导致主进程崩溃。
+      - 🏁 总控台贴底死锁与草稿丢失 — 修复实况卡卡在顶部无法自动贴底的问题，以及任务完成跨区迁移时未发送草稿丢失的问题。
+      - 🏁 Quick Zoom 跨会话状态隔离 — 切换 Quick Zoom 目标会话时重建内容状态，草稿与展开态不再跨会话残留。
+      - 💬 切引擎超窗决策框隔离 — 超窗提示严格限定在原会话内，不再跟随新建或其他对话出现。
+      - ⌨️ @@ 补全后输入法首字母错位 — 修复选中 @@ 胶囊后输入法首个字母被移到末尾的问题。
+      - 🎛️ 侧栏与切换交互打磨 — 分支树引擎图标与根行文字中线对齐，精简跨引擎子代理选择浮层，切换 Codex Provider 时不再被重建确认弹窗打断。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/seeyaSisyphus/cyberslots/releases/tag/v1.3.0
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/seeyaSisyphus/cyberslots/releases/tag/v1.3.0
+  ReleaseTime: 2026-12-21T01:07:27.0000000Z
