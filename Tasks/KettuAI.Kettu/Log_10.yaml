@@ -1,0 +1,74 @@
+StateFormat: 2
+State:
+  Version: 0.1.90
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.1.90/Kettu-0.1.90-x64-setup.exe
+  - Architecture: arm64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.1.90/Kettu-0.1.90-arm64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Desktop, Web, and Daemon v0.1.90 Beta release: adds saved multi-host workspaces, a sidebar View panel with status filters, active-first ordering, and manual session settle, global top placement for Bots, starting new sessions on existing Git worktrees, automatic Codex CLI rollout sync, direct Bot launch and pinned projects in New session, custom agent ordering, local WSL2 file links on Windows, plus thinking-block and Dynamic Island performance improvements and 100+ reliability fixes across agents, settings, files, Git, Bots, routines, and remote access.
+      What changed
+      Highlight
+      Saved multi-host workspaces and sidebar view filters
+      Group any mix of local and remote computers into saved workspaces in Settings › Computers, filter the sidebar by Running, Needs you, or Unread status with active-first ordering and manual session settle, and start new top-level sessions directly on existing Git worktrees.
+      New
+      - Sidebar Saved multi-host workspaces: Save named multi-computer workspace views in Settings › Computers and switch between them from the host switcher (#8362).
+      - Sidebar View panel, status filters, and manual settle: Replace the project sort menu with a View popover supporting active-first session ordering, multi-select Running, Needs you, and Unread filters, and manual settle for completed sessions (#8393, #8408).
+      - Sidebar Global Bots placement: Choose whether Bots appear per host or grouped together at the top of the sidebar across computers (#8293).
+      - Sidebar Project routines and pinned sessions: Standalone project routines now appear inside expanded project folders, pinned sessions stay visible under their project with a project chip in Pinned, and project menus gain a Copy path action and side panel shortcut (#8271, #8372, #8255).
+      - Worktrees Reuse existing worktrees: Start new top-level sessions directly on an existing active Git worktree with reference-counted cleanup (#8265).
+      - New session Direct Bot launch and pinned projects: Start a Bot chat directly from the New session target picker, and see pinned projects listed ahead of recent projects (#8264, #8270).
+      - Codex External CLI rollout sync: Automatically replays turns appended externally by the Codex CLI into Kettu on session open, focus return, and before sending (#8260).
+      - Agents Custom agent ordering: Reorder agents per host in Settings so pickers and menus follow your preferred order while keeping installed agents first (#8259).
+      - Windows Local WSL2 file links: Open same-machine WSL2 Linux paths directly on Windows across Bot chats, sessions, file trees, and media viewers (#8301).
+      Improved
+      - Performance Thinking blocks and Dynamic Island: Defer mounting long settled thinking blocks until expanded to eliminate toggle lag, and cut collapsed Dynamic Island diff work (#8321, #8251).
+      - Network Proxy connection test and plugin mirrors: Distinguish unreachable proxies from authentication failures with a built-in connection test, and add proxy support plus mirror and timeout failover for native plugin downloads (#8257, #8378).
+      - Platform Crash recovery and Bot memory budget: Harden renderer crash recovery and enforce the shared 4 KB UTF-8 budget for Bot memory index injection (#8289, #8254).
+      Fixed
+      - Agents & Sessions: Fixed Hermes custom Model API model leakage, option cache pollution, and missing reasoning effort levels, Claude sub-session follow-up stalls, Codex model switch recovery after compaction and startup EBUSY retries, Codex plan rendering, Antigravity MCP tool names and ACP idle/prompt races, OpenCode SSE CRLF splitting and canceled model switches, Pi JSONL backpressure and non-scoped models, DeepSeek write serialization, Grok Windows install, .cjs CLI launch on Windows, pnpm 12 global CLI detection, agent state sync, collaboration mode and /plan with prompts, effort and mode preservation on agent switch, cold-cache pause detection, hook failure details, steered peer message reporting, custom scratch folders, thread search with blob media refs, and onboarding agent load failures (#8391, #8420, #8292, #8210, #8287, #8234, #8356, #8355, #8331, #8329, #8245, #8332, #8202, #8298, #8262, #8266, #8281, #8242, #8247, #8241, #8243, #8269, #8322, #8256, #8199).
+      - Files, Git & Projects: Fixed aborted file-access calls rechecking cancellation after stat, remote file tree list jitter, expanding folders past the 50k cap, move rollback, long names, Windows links, save sync, rename, directory replace, gutter offsets, host browser paths and Esc handling, preview chat resize listeners, Git watchGitDir error cleanup, stale changes across repo switch, stash untracked count and diff preview, primary path preference for sessions, and worktree fork defaults (#8419, #8296, #8252, #8263, #8229, #8235, #8206, #8353, #8350, #8207, #8236, #8379, #8239).
+      - Bots, Routines & Workflows: Fixed ask_question in Bot chats, host avatar packs on remote and WSL2 Bots, handoff_to_bot and Bot routine permission ceilings, Bot memory preview dirty state, MEMORY.md index slug reservation, routine cancel handling, kettu-provider model IDs, schedule modes and timezones, folded project routine signals, workflow retrigger validation, git rename, and .yml discovery (#8215, #8244, #8280, #8261, #8232, #8267, #8347, #8368, #8222, #8341, #8328).
+      - Composer, Settings, Artifacts & UI: Fixed renderer crashes when opening Settings, Onboarding, or Settings › Agents, pinned MCP tool changes dialog footer, IME Enter and key guards on command log search, interactive cards, and remote settings, draft preservation across stash failures, quotes, queues, side-chat, and task sends, thinking and tool card border clipping, Markdown table math pipes and tag layout, animated GIF attachments, HTML printPdf export and artifact comment guards, Panorama routine and workflow cancellation and batch archive rollback, folded activity view placement, session import dialogs, search errors/retry/stale hits, split terminal dock and history, command log paging, swarm drafts and focus, decision compare view, raw JSON request previews, and missing i18n keys and zh-CN plurals (#8398, #8426, #8422, #8374, #8336, #8238, #8200, #8223, #8233, #8226, #8237, #8249, #8250, #8282, #8366, #8228, #8205, #8230, #8220, #8384, #8208, #8217, #8227, #8219, #8221, #8213, #8248, #8246, #8352).
+      - Remote, Devices, Browser & Platform: Fixed concurrent remote upload overwrites, relay route labels, applyRelay on stopServing, signed-out relay sync toggle, synced custom project icon clearing, stale device leases, UiAutomation conflicts, device pane and screenshot races, browser extension reachability, browser find/tabs/dock, computer-use delivery_mode, macOS tray panel and broadcast/idle guards, Wayland sleep-only inhibitor and Linux custom desktop icon persistence, Dynamic Island waiting subagent count, usage quota summary view toggle, cache, clock buckets, probe retries, and reader bindings, Marketplace notice/paging and theme flash, static SVG text tags in themes, model picker hover flicker, cross-host provider dialog races, role YAML limits, diagnostics report guards, proxy health probes, and local/remote update restarts (#8421, #8203, #8299, #8326, #8376, #8240, #8212, #8294, #8330, #8211, #8297, #8214, #8327, #8335, #8288, #8291, #8201, #8344, #8386, #8387, #8225, #8253, #8290, #8268, #8339, #8224, #8216, #8364, #8349, #8286, #8231, #8204).
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      桌面端、网页端与守护进程 v0.1.90 Beta 发布：新增多主机工作区保存、侧边栏视图面板、状态过滤与手动收尾、Bot 全局置顶、在已有 Git Worktree 上新建会话、Codex 外部 CLI 对话自动同步、新建会话直达 Bot 与置顶项目优先、自定义智能体排序、Windows 本地 WSL2 文件链接直开，同时优化长思考块与灵动岛性能，并带来智能体、设置、文件、Git、Bot、定时任务与远程访问等 100 余项稳定性修复。
+      更新内容
+      本次重点
+      多主机工作区与侧边栏视图筛选
+      可在 设置 › 电脑 中把多台本机与远端主机编组为命名工作区并在主机切换器中一键切换，支持按运行中、待处理与未读状态多选过滤侧边栏、按活跃优先排序与手动标记会话收尾，同时支持直接复用已有 Git Worktree 发起新会话。
+      新功能
+      - 侧边栏 多主机工作区：在 设置 › 电脑 中保存命名的多机工作区视图，并通过顶部主机切换器随时切换（#8362）。
+      - 侧边栏 视图面板、状态过滤与手动收尾：项目排序下拉升级为视图面板，支持按活跃优先排序、运行中/待处理/未读多选状态过滤，以及为已完成会话手动标记收尾（#8393、#8408）。
+      - 侧边栏 Bot 全局置顶：支持按主机分组或全局置顶两种布局，跨多台电脑集中查看与唤醒 Bot（#8293）。
+      - 侧边栏 项目定时任务与置顶会话：展开项目文件夹即可看到绑定的独立定时任务；置顶会话在原项目下保持可见并在置顶区显示项目标签；项目菜单新增“复制路径”与侧边面板快捷键（#8271、#8372、#8255）。
+      - Worktree 复用已有 Worktree：支持在已有活跃 Git Worktree 上直接发起新的顶层会话，并采用引用计数安全清理（#8265）。
+      - 新建会话 直达 Bot 与置顶项目优先：在新建会话目标选择器中可直接发起 Bot 对话，置顶项目优先排在最近项目之前（#8264、#8270）。
+      - Codex 外部 CLI 自动同步：打开会话、切回窗口或发送消息前自动检测并回放外部 Codex CLI 追加的轮次（#8260）。
+      - 智能体 自定义排序：支持按主机自定义智能体顺序，同时保持已安装的智能体优先展示（#8259）。
+      - Windows 本地 WSL2 文件链接：在 Bot 对话、会话、文件树和媒体预览中直接打开本机 WSL2 路径（#8301）。
+      改进
+      - 性能 思考块与灵动岛：长思考块改为展开时再挂载以消除切换卡顿，折叠态灵动岛跳过展开态差异计算（#8321、#8251）。
+      - 网络 代理连接测试与插件镜像容灾：区分代理不可达与鉴权失败并提供连接测试，原生插件下载支持代理会话、镜像与超时容灾（#8257、#8378）。
+      - 平台 崩溃恢复与 Bot 记忆预算：加固渲染进程崩溃恢复，并为 Bot 记忆索引注入统一执行 4 KB UTF-8 字节预算（#8289、#8254）。
+      修复
+      - 智能体与会话：修复 Hermes 绑定外置模型 API 后的模型泄露、选项缓存污染与思考强度档位缺失，Claude 子会话追问卡住，Codex 压缩后切换模型恢复与启动 EBUSY 重试，Codex 计划渲染，Antigravity MCP 工具名显示与 ACP 空闲/提示竞态，OpenCode SSE 跨块 CRLF 与取消模型切换，Pi JSONL 背压与非作用域模型暴露，DeepSeek 写入串行化，Grok Windows 统一安装脚本，Windows 选择并启动 .cjs CLI，pnpm 12 全局 CLI 识别，智能体禁用状态同步，新建会话协作模式与带提示的 /plan，切换智能体保留档位与模式，冷缓存暂停前置检测，Hook 失败详情保留，同伴转向消息回报，自定义临时目录，含大媒体引用的会话消息搜索，以及首次引导智能体加载失败处理（#8391、#8420、#8292、#8210、#8287、#8234、#8356、#8355、#8331、#8329、#8245、#8332、#8202、#8298、#8262、#8266、#8281、#8242、#8247、#8241、#8243、#8269、#8322、#8256、#8199）。
+      - 文件、Git 与项目：修复文件访问工具取消后未重检中止信号，大型远端工作区文件树抖动，超 5 万条目目录展开，文件移动回滚、长文件名与 Windows 链接，保存同步、重命名与目录替换，编辑器行号偏移与主机浏览器路径/Esc 键，预览对话缩放监听清理，Git watchGitDir 异常清理，切换仓库残留变更，Stash 未跟踪计数与差异预览，会话优先使用主路径，以及 Worktree Fork 默认值（#8419、#8296、#8252、#8263、#8229、#8235、#8206、#8353、#8350、#8207、#8236、#8379、#8239）。
+      - Bots、定时任务与工作流：修复 Bot 对话支持 ask_question，远端与 WSL2 Bot 加载主机头像包，handoff_to_bot 与 Bot 定时任务权限上限校验，Bot 记忆预览脏状态与 MEMORY.md 索引保留，定时任务取消意图与 kettu-provider 模型 ID 支持，调度模式与时区同步，折叠项目定时任务信号灯，以及工作流重触发校验、Git 重命名与 .yml 识别（#8215、#8244、#8280、#8261、#8232、#8267、#8347、#8368、#8222、#8341、#8328）。
+      - 输入栏、设置、产物与界面：修复打开设置、首次引导或「设置 › 智能体」时的渲染进程崩溃，MCP 工具变更审查弹窗底栏固定，命令日志搜索、交互卡片与远端设置中的输入法按键误触发，暂存失败、引用、队列、侧边对话与任务工作台的草稿保留，思考块与工具卡边框裁剪，Markdown 表格公式竖线与标签布局，动图 GIF 附件保留，产物 HTML 导出 PDF 与评论防护，全景视图定时任务/工作流取消与批量归档回滚，折叠活动视图排布，会话导入弹窗，搜索报错重试与过期结果，分屏终端停靠与历史，命令日志分页，Swarm 草稿与焦点，决策放大对比选中状态，原始 JSON 请求预览，以及缺失多语言键与中文复数文案（#8398、#8426、#8422、#8374、#8336、#8238、#8200、#8223、#8233、#8226、#8237、#8249、#8250、#8282、#8366、#8228、#8205、#8230、#8220、#8384、#8208、#8217、#8227、#8219、#8221、#8213、#8248、#8246、#8352）。
+      - 远程、设备、浏览器与平台：修复用量页套餐额度汇总卡跟随已用/剩余切换，远端并发上传覆盖，中继路由标签显示，stopServing 时的 applyRelay 防护，未登录态移除中继同步开关，清空自定义项目图标同步，过期设备租约回收，UiAutomation 冲突快速失败，设备面板与截图竞态，浏览器扩展目标可达性与查找/标签/停靠，Computer Use delivery_mode，macOS 托盘面板与广播/空闲防护，Wayland 休眠抑制与 Linux 自定义桌面图标持久化，灵动岛后台子智能体计数，用量额度缓存、时间桶、探针重试与读取器绑定，市场通知分页与第三方主题闪烁，主题静态 SVG 文本标签，模型选择器悬停闪烁，跨主机供应商弹窗竞态，角色 YAML 校验，诊断报告防护，代理健康探测与本地/远端更新重启提示（#8421、#8203、#8299、#8326、#8376、#8240、#8212、#8294、#8330、#8211、#8297、#8214、#8327、#8335、#8288、#8291、#8201、#8344、#8386、#8387、#8225、#8253、#8290、#8268、#8339、#8224、#8216、#8364、#8349、#8286、#8231、#8204）。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/KettuAI/Kettu/releases/tag/v0.1.90
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/KettuAI/Kettu/releases/tag/v0.1.90
+  ReleaseTime: 2026-12-21T08:05:48.0000000Z
