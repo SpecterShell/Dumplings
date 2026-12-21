@@ -38,4 +38,8 @@ if ($TaskUpdate.NeedsMetadata) {
 
   $null = Register-DumplingsTaskIce -Context $Context -GitHubRelease $Object1 -CurrentState $TaskUpdate.CandidateState
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate
+$SubmissionOptions = [ordered]@{}
+if (-not $MsiAsset -and $Context.CurrentState.Version -eq '1.2.21') {
+  $SubmissionOptions['WinGetPruneUnmatchedInstallers'] = $true
+}
+Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate -SubmissionOptions $SubmissionOptions
