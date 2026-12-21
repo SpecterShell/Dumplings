@@ -11,10 +11,14 @@ $Context.CurrentState.Installer += [ordered]@{
   InstallerType = 'nullsoft'
   InstallerUrl  = $Object1.assets.Where({ $_.name.EndsWith('.exe') -and $_.name.Contains('x64') }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
 }
-$Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
-  InstallerType = 'wix'
-  InstallerUrl  = $Object1.assets.Where({ $_.name.EndsWith('msi') -and $_.name.Contains('x64') }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
+$MsiAsset = $Object1.assets.Where({ $_.name.EndsWith('msi') -and $_.name.Contains('x64') }, 'First')[0]
+if ($MsiAsset) {
+  $Context.CurrentState.Installer += [ordered]@{
+    Architecture  = 'x64'
+    InstallerType = 'wix'
+    InstallerUrl  = $MsiAsset.browser_download_url | ConvertTo-UnescapedUri
+  }
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
