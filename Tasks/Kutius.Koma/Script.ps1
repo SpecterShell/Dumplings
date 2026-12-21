@@ -1,4 +1,4 @@
-﻿param($Context)
+param($Context)
 
 $Release = Invoke-DumplingsTaskSource
 
@@ -28,7 +28,7 @@ if ($Update.NeedsMetadata) {
 
     if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       $ReleaseNotesDocument = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-      $ReleaseNotesNodes = for ($Node = $ReleaseNotesDocument.ChildNodes[0]; $Node -and !($Node.Name -eq 'h3' -and $Node.InnerText -eq '下载说明'); $Node = $Node.NextSibling) { $Node }
+      $ReleaseNotesNodes = for ($Node = $ReleaseNotesDocument.ChildNodes[0]; $Node -and !($Node.Name -match '^h[1-6]$' -and $Node.InnerText -match '^\s*(?:快速下载|下载说明|Downloads?)\s*$'); $Node = $Node.NextSibling) { $Node }
       $Changelog = $ReleaseNotesDocument.SelectSingleNode('//p[starts-with(., "Full Changelog")]')
       if ($Node -and $Changelog) { $ReleaseNotesNodes = @($ReleaseNotesNodes) + $Changelog }
       # ReleaseNotes (zh-CN)
