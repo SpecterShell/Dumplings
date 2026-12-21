@@ -1,0 +1,23 @@
+StateFormat: 2
+State:
+  Version: 0.29.5
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/xirichuyi/tether/releases/download/v0.29.5/Claude-Mirror-Setup-x64.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      Tether v0.29.5
+      本次更新：修复第三方 API 被额度保护拦截的问题（#64）。
+      服务端
+      - 使用第三方中转 API 时不再触发订阅额度保护：检测 Claude 的实际使用方式（apiProvider、ANTHROPIC_BASE_URL 环境变量、settings.json / managed settings 中的 env 配置，含 CLAUDE_CONFIG_DIR 自定义 profile 与 managed-settings.d drop-ins）。
+      - 官方 Anthropic 订阅账号的额度保护（95% 上限、5% 保留、单会话锁）行为不变。
+      - root 登录切换到其他执行账号时，按 Claude 实际运行环境判定，不再受 shell 环境变量误导。
+      macOS / Windows / Android
+      - 无功能变化，仅随统一版本号更新。
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/xirichuyi/tether/releases/tag/v0.29.5
+  ReleaseTime: 2026-12-15T18:49:00.0000000Z
