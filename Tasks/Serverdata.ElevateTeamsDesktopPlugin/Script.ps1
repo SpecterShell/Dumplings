@@ -54,7 +54,7 @@ if ($Global:DumplingsPreference.Contains('Force')) {
   Read-Installer
 
   $SubmissionOptions = [ordered]@{}
-  if (-not $ETagMSIx86 -and $Context.CurrentState.Version -eq '1.1.8') {
+  if (-not $ETagMSIx86) {
     $SubmissionOptions['WinGetPruneUnmatchedInstallers'] = $true
   }
   Show-DumplingsTaskState -Context $Context
@@ -127,7 +127,7 @@ if (($CustomSingleUpdate.StatusFlags -join '|') -notmatch 'Updated|Rollbacked') 
   Write-DumplingsTaskLog -Context $Context -Level Info -Message 'The ETag and the SHA256 have changed, but the version is not'
   $SubmissionOptions['IgnorePRCheck'] = $true
 }
-if (-not $ETagMSIx86 -and $Context.CurrentState.Version -eq '1.1.8') {
+if (-not $ETagMSIx86) {
   $SubmissionOptions['WinGetPruneUnmatchedInstallers'] = $true
 }
 Show-DumplingsTaskState -Context $Context
