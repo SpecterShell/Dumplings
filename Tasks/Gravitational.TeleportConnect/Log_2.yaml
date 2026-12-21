@@ -1,0 +1,139 @@
+StateFormat: 2
+State:
+  Version: 19.1.0
+  Installer:
+  - Architecture: x64
+    InstallerUrl: https://cdn.teleport.dev/Teleport Connect Setup-19.1.0.exe
+    InstallerSha256: 17287BA06F2409AA4685FE6E49059C75B09615094103738F7A8B7F1D92C0B4CB
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Support for Cisco Catalyst/Nexus 9000+ switches
+      Teleport now supports X.509v3 client authentication with Cisco Catalyst/Nexus
+      9000+ switches.
+      OAuth Proxy
+      Teleport now supports OAuth Proxy integration that allows clients to call a
+      third-party API with a user's own authorization at the provider. This allows
+      user to delegate their identity to an AI agent or automated workflow without
+      sharing access tokens.
+      Microsoft SQL Server Analysis Services
+      Teleport now supports accessing Microsoft SQL Server Analysis Services databases.
+      Unified default_session_ttl handling across Teleport clients when TTL is not specified during login
+      Teleport caps the default login TTL at 30 hours. Teleport Connect now honors the cluster’s
+      default_session_ttl for SSO and passwordless logins. The same default now applies to tsh logins
+      that select a connector with --auth or use a connector saved in the profile. For local or
+      passwordless tsh logins, use --ttl to request more than 30 hours if roles allow it.
+      Web UI logins also honor default_session_ttl. With default TTL settings, new Web UI SSO sessions
+      last 12 hours instead of 30. This can shorten access to apps, the AWS Management Console, SSH, and
+      desktops launched from those sessions.
+      - Clusters using Web UI SSO can see shorter sessions even if default_session_ttl is unset.
+        With the default settings, new sessions go from 30h to 12h. Shorter role limits still apply.
+      - Clusters with a custom default_session_ttl can see longer or shorter sessions where the old
+        behavior used 12h: local Web UI, tsh with an explicit or saved connector, and Connect SSO or
+        passwordless login.
+      - Clusters with default_session_ttl above 30h can no longer get a default TTL above 30h, even
+        if their roles allow it. This also applies when tsh uses the cluster default for certificates it
+        keeps in memory. For example, a local tsh user who previously got 48h by default can still
+        request it with tsh login --ttl=2880 if their roles allow it.
+      The examples below show new logins with no --ttl override. The role cap is the shortest
+      max_session_ttl across the user’s roles.
+      Default settings: default_session_ttl: 12h, role cap 30h
+
+      | Login path                                                            | Before | After |
+      | --------------------------------------------------------------------- | ------ | ----- |
+      | tsh without an explicit or saved connector, or Connect local password | 12h    | 12h   |
+      | tsh with an explicit or saved connector, or Connect SSO/passwordless  | 12h    | 12h   |
+      | Web UI local                                                          | 12h    | 12h   |
+      | Web UI SSO                                                            | 30h    | 12h   |
+
+      Custom default below 30h: default_session_ttl: 20h, role cap 26h
+
+      | Login path                                                            | Before | After |
+      | --------------------------------------------------------------------- | ------ | ----- |
+      | tsh without an explicit or saved connector, or Connect local password | 20h    | 20h   |
+      | tsh with an explicit or saved connector, or Connect SSO/passwordless  | 12h    | 20h   |
+      | Web UI local                                                          | 12h    | 20h   |
+      | Web UI SSO                                                            | 26h    | 20h   |
+
+      Custom default above 30h: default_session_ttl: 48h, role cap 72h
+
+      | Login path                                                                  | Before               | After |
+      | --------------------------------------------------------------------------- | -------------------- | ----- |
+      | Local tsh without an explicit or saved connector, or Connect local password | 48h                  | 30h   |
+      | SSO tsh without an explicit or saved connector                              | 48h request rejected | 30h   |
+      | tsh with an explicit or saved connector, or Connect SSO/passwordless        | 12h                  | 30h   |
+      | Web UI local                                                                | 12h                  | 30h   |
+      | Web UI SSO                                                                  | 30h                  | 30h   |
+
+      Other improvements and fixes
+      - Breaking: Updating or upserting a scoped token resource now requires the caller to also hold the secrets verb on the scoped_token kind.
+      - Added the tokens section to v9 roles, which limits join token permissions by the system roles and bots a token joins as.
+      - Added a deprecation warning when a join token includes the Admin or Auth system role.
+      - Added device trust support for scoped users.
+      - Added scope support for required apps.
+      - Added scope support for the JWT rewrite feature in app access.
+      - Added Scoped RBAC support to the kubernetes/argo-cd output in tbot.
+      - Added default read/write permissions on app resources to the preset editor role.
+      - Added support for the * wildcard in role kubernetes_groups, which allows any client-requested Kubernetes group to be impersonated.
+      - Added support for account-relative AWS role ARNs in Teleport roles.
+      - Added validation that session IDs are valid UUIDs.
+      - Added enhanced SSH session recording events (command execution, file access, and network connections) to session recordings.
+      - Added preservation of session recording authorization metadata alongside recordings, and a migration to backfill historical session-end metadata.
+      - Added a session.upload audit event when an agent uploads an encrypted session recording.
+      - Added auto-discovery of non-AD Windows desktops in Azure.
+      - Added support for overriding the CA used to issue TLS client certificates for applications that require Teleport to authenticate to them using certificates.
+      - Added authorization_params to the MCP app OAuth configuration to support providers that need extra authorization parameters during login.
+      - Added Terraform-based AWS and Azure OIDC integration tiles for self-hosted clusters.
+      - Added fallback to the next configured credential source in the Terraform provider, for example from a CI join method to a local identity file or profile.
+      - Added support for passing extra git clone arguments, such as --branch and --depth, to tsh git clone.
+      - Added support for tsh git config update to convert SSH remotes to HTTPS when only HTTPS is allowed.
+      - Added an "Authorize GitHub" option to GitHub organizations in the Web UI, for Git over HTTPS.
+      - Added support for searching for users by type in the Web UI.
+      - Added a warning when the Microsoft Teams app in the organization catalog is older than the version bundled with the Microsoft Teams plugin.
+      - Added the tctl cloud usage command for Teleport Cloud customers to retrieve billing usage.
+      - Added support for the suffix parameter in /scripts/install.sh to install agents with custom install suffixes. Requires Managed Updates v2. This simplifies installing multiple agents on the same node.
+      - Added support for forwarding OpenTelemetry spans from tbot to the Teleport Auth Service when no explicit exporter is configured.
+      - Added the teleport_cache_fanout_events_total, teleport_cache_fanout_slow_watchers_total, teleport_cache_fanout_watchers, teleport_cache_fanout_buffered_events, and teleport_cache_fanout_backlog_events Prometheus metrics.
+      - Improved the reliability of the event fanout subsystem of the Auth Service in large clusters.
+      - Improved the performance of Auth Service instances in clusters with large numbers of agents.
+      - Improved the performance impact of agent cache resets by removing the high-volume KubeServer resource from the Discovery Service cache.
+      - Improved the performance of smart card login for Windows desktop sessions.
+      - Improved graceful shutdown of the Database Service, which now removes its database services from the cluster immediately instead of leaving them until their heartbeat expires.
+      - Improved graceful shutdown of the Windows Desktop Service, which now removes statically configured Windows desktops immediately instead of leaving them until they expire.
+      - Reduced memory allocated by the Auth Service during session recording uploads by up to 54%.
+      - Updated how tsh and Connect handle a missing user or role, ensuring consistent re-login UX.
+      - Updated the assumed-access banner to show requested resources or roles, the request reason, and a details link.
+      - Updated teleport-update uninstall to imply --force on Windows.
+      - Updated Teleport SSH session records in wtmpdb to use teleport as the login service, which is shown by wtmpdb last -S.
+      - Updated Go to 1.27.5.
+      - Updated the Go FIPS module to v1.26.0.
+      - Fixed a memory leak that occurred each time an SSH session exited.
+      - Fixed missing enhanced audit events at the end of SSH sessions.
+      - Fixed concurrent SSH sessions overwriting each other's utmp entries, which caused who to omit sessions and last to report them as "gone - no logout".
+      - Fixed utmp and wtmp entries for Teleport SSH sessions to record the user's shell as the login process and session leader instead of the Teleport process.
+      - Fixed SSH session logout marking the wrong utmp entry as dead or failing to record the logout in wtmp, which could leave stale entries in who and cause last to report sessions as "gone - no logout".
+      - Fixed who showing stale users on a terminal after a new SSH session was assigned that terminal.
+      - Fixed failed SSH login records written to btmp not matching the OpenSSH format. lastb now lists them with the ssh:notty terminal.
+      - Fixed failed SSH logins not being recorded in btmp when PAM is enabled.
+      - Fixed wtmpdb login and logout records being lost when the wtmpdb database is busy, for example during many concurrent SSH sessions.
+      - Fixed an issue where Athena-backed session recording searches could omit authorized results when RBAC where conditions filtered out earlier events.
+      - Fixed an issue where join_token.create audit events were not emitted for Bound Keypair tokens.
+      - Fixed an issue where the active keystore health check only tested the first CA key and missed failures on other keys.
+      - Fixed agentless OpenSSH and EC2 Instance Connect Endpoint nodes not being counted towards resource usage in every hour they are registered.
+      - Fixed a gzip: invalid header error for Watch List requests with Kubernetes 1.37.0.
+      - Fixed filesystem locks when using macOS Docker Desktop bind mounts.
+      - Fixed deep links to apps with dependencies not preserving the original path on first login.
+      - Fixed a bug where the GitHub SSH proxy's key refresher would overwrite existing keys if it hit GitHub's rate limit.
+      - Fixed tsh git login and tsh gh asking for a Teleport re-login when --github-org is required.
+      - Fixed a crash in Teleport Connect when viewing an access request for an AWS Identity Center account assignment.
+      - Fixed a crash in tbot when one of the cluster's trusted CA certificates is not valid PEM.
+      - Fixed the application-proxy tbot service incorrectly respecting the insecure mode configuration.
+      - Fixed the Terraform provider failing to recreate a resource that a plan flags for replacement.
+      - Fixed an unexpected validation failure for teleport_server.sub_kind in the Terraform provider.
+      - Fixed invalid and missing initContainers volumeMounts in the teleport-kube-agent Helm chart.
+      - Fixed inconsistent initContainers resource and volume settings in the teleport-kube-agent Helm chart when setting more than one init container.
+      - Fixed the email plugin spinning on identity file reloads and using 100% CPU when refresh_identity = true is set without refresh_identity_interval.
+      - Fixed Microsoft Teams app uploads to the organization catalog by updating the app manifest.
+      - Fixed the hosted Microsoft Teams plugin staying failed after app.zip is uploaded to Teams.
+      - Fixed Microsoft Teams Access Request notifications not being delivered to users as direct messages. Existing Microsoft Teams integrations must upload the updated app.zip to Microsoft Teams to receive the fix.
