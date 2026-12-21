@@ -32,12 +32,8 @@ if ($TaskUpdate.NeedsMetadata) {
           continue
         }
         if ($Node.Name -eq 'hr' -and $ReleaseNotesLocale -eq 'zh-CN') { $ReleaseNotesLocale = 'en-US'; continue }
-        if ($Node.Name -in @('h1', 'h2', 'h3')) {
+        if ($Node.Name -match '^h[1-6]$') {
           $Skip = $Node.InnerText -match 'Download|下载'
-          if ($Node.Name -eq 'h3' -and -not $Skip) {
-            if ($Node.InnerText -match 'Highlights\s*/\s*更新亮点') { $ReleaseNotesLocale = 'zh-CN'; continue }
-            if ($Node.InnerText -match '^\s*(Added|Changed|Fixed)\s*$') { $ReleaseNotesLocale = 'en-US' } else { $ReleaseNotesLocale = $null }
-          }
         }
         if (-not $Skip) {
           if ($ReleaseNotesLocale -eq 'zh-CN') { $ReleaseNotesZhNodes.Add($Node) }
