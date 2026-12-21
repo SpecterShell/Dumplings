@@ -1,0 +1,106 @@
+StateFormat: 2
+State:
+  Version: 2.7.0
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/scrmux/scrmux/releases/download/v2.7.0/scrmux-windows-amd64.exe
+  - Architecture: arm64
+    InstallerType: portable
+    InstallerUrl: https://github.com/scrmux/scrmux/releases/download/v2.7.0/scrmux-windows-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Scrmux v2.7.0
+      ⚠️ Breaking Change (Docker): Default data directory changed from ./data to /data
+      ⚠️ 破坏性变更（Docker）：容器内默认 data 目录由 ./data 改为 /data
+      When upgrading your container, make sure to update the container-side mount path in your docker-compose.yml from ./data to /data so your existing config.yml, scrmux.db, and state are preserved:
+      升级 / 重建容器时，请记得将 docker-compose.yml 中容器内的挂载路径从 ./data 改为 /data，以免丢失现有 config.yml 与 scrmux.db 等数据：
+      Before: 修改前：
+      volumes:
+        - /dev/bus/usb:/dev/bus/usb
+        - ./data:./data
+      After: 修改后：
+      volumes:
+        - /dev/bus/usb:/dev/bus/usb
+        - ./data:/data
+      A complete frontend UI overhaul moving from the legacy pure-ESM pages to a new Svelte 5 Console SPA, paired with unified hot-reloadable server configuration, dynamic MCP access control, username-less Passkey sign-in, and stronger startup and shutdown safeguards.
+      New Console UI (Replaces Legacy Pure-ESM Frontend)
+      - Svelte 5 + Vite + TypeScript Console (/console): Rebuilt the entire management interface as a modern SPA (web/) built into public/console/ and embedded directly into the single Go binary via //go:embed, with hashed static assets served under /assets/* with immutable caching.
+      - Devices View & DeviceCard: Redesigned device cards with online and live-streaming status indicators (including a pulsing live ring), quick actions (Configure, Rename, Ignore, Remove, Remote Config), stream protocol/codec summaries, and smooth hover, entry, and dropdown popover transitions.
+      - Plugin Store & PluginCard: Introduced a tabbed Plugin Store (Discover, Installed split into external/community and built-in plugins, and Developer for custom registry URLs and sideloading) with search, platform and category filters, permission and SDK compatibility badges, batch updates, and flip grid reflow animations.
+      - Structured Settings & Auth Pages: Reorganized settings into dedicated sections (General, Stream Defaults, Account & Security, and Server Config), and rebuilt /login, /setup, and /unlock with a unified AuthLayout.
+      - About Page & In-Page Update Checker (/about): Moved build metadata out of the sidebar footer into a dedicated About page featuring the project logo, version/commit/build-time details (with commit links and one-click diagnostic copy), community and repository links (GitHub, scrmux/scrmux-plugins, Discord, Releases, Issues), AGPL-3.0 license info, tech stack tags, and an integrated GitHub Release checker (automatic check with a 30-minute cache for release builds, manual check button, and collapsible safely rendered release notes).
+      - Refined Motion & Accessibility: Standardized transitions across DeviceCard, PluginCard, and Store with shared easing curves, staggered entry animations, and prefers-reduced-motion support.
+      - Decoupled Streaming Pages: Kept /screen and /shared/screen as standalone native ESM pages separate from the Console SPA to preserve OffscreenCanvas, Worker/AudioContext isolation, share-link compatibility, and @scrmux/sdk importmap plugin loading.
+      Unified Configuration & Dynamic MCP
+      - Centralized config.Store: Moved mutable runtime settings (pin, trusted_ips, mcp_secret, disable_mcp, mtu, udp_range_start, udp_range_end, ice_servers) out of global variables into scrmux/config with RWMutex protection and atomic 0600 writes to config.yml.
+      - Server Config UI (/settings/server): Added an admin-only Server Config page (hidden in Demo mode and PIN login) with four independently submitted sections for read-only startup info, PIN and trusted IPs, MCP controls, and WebRTC parameters. Changes take effect without restarting (WebRTC settings apply to newly established sessions).
+      - Dynamic /mcp Auth & mcp.json Generator: /mcp now checks disable_mcp and mcp_secret per request using SHA-256 and constant-time comparison, kept cleanly separate from JWT-authenticated /api/mcp. Built an in-browser mcp.json generator supporting standard mcpServers and VS Code servers HTTP formats, custom endpoints, masked secret previews, placeholder mode, copy, and download.
+      Authentication & Passkeys
+      - Username-less Passkey Login: Enabled WebAuthn Discoverable Login (BeginDiscoverableLogin / FinishPasskeyLogin) with required resident keys on new registrations so users can sign in without entering a username first. Supplying a username still falls back to the previous flow for older non-discoverable passkeys.
+      - Explicit Route Grouping & PIN Isolation: Replaced order-dependent global auth middleware with explicit static, public, authenticated, and API route groups. PIN login sessions (login_method = "pin") are blocked from /api/account/* (except /api/account/storage) and /api/config/*.
+      - Account Safety Guards: Added same-origin validation on sensitive account, passkey, and config mutations; prevented disabling password login without a passkey for the current RP ID; and prevented deleting the last passkey when password login is disabled.
+      Internationalization (i18n)
+      - Automatic Locale Detection: Both the Console SPA and /screen now resolve the initial language in order: saved localStorage preference (scrmux_lang), then navigator.languages / navigator.language (case- and separator-normalized, exact match then primary language prefix), falling back to en. Auto-detected values are not persisted until changed manually, and initial English loading avoids duplicate dictionary fetches.
+      - Updated Translations: Added en, zh, and ja translations across the new Console UI, Server Config, Plugin Store, About page, and update checker.
+      Security, Reliability & Architecture
+      - Startup Order & Validation: Now creates the data directory (0700, exiting non-zero on failure), loads and validates config.yml (including runtime parameters), and checks jwt_secret and mcp_secret (warning if shorter than 32 characters) before initializing SQLite.
+      - CLI & Env Hardening: Fixed -demo=false being overridden by DEMO=true; empty DATA_DIR now falls back to ./data; invalid TLS or DEMO boolean values now fail fast instead of silently defaulting to false. CLI/env overrides for listen, domain, and tls are kept ephemeral and no longer written back to config.yml on save.
+      - Password Reset Hardening: -reset-password now trims usernames and rejects symlinks via os.Lstat; auth.ResetPassword transactionally updates the password hash, re-enables password_enabled, and increments auth_token_versions to invalidate existing JWT sessions.
+      - Server Defaults & Graceful Shutdown: Added a 10-second ReadHeaderTimeout, explicit TLS 1.2 minimum, mutex-guarded server lifecycle, ordered shutdown (5-second graceful HTTP shutdown before closing Nexus), and second Ctrl+C force exit.
+      - Codebase Organization: Standardized webservice/ files with domain-prefixed naming and updated nexus to read a fresh snapshot from config.Store for each PeerConnection.
+      Upgrade Notes
+      - New Console Path & Legacy Browser State: The management UI is now served by the Svelte 5 Console SPA at /console, while /screen and /shared/screen remain unchanged. If you see stale assets or want to reset to automatic language detection after upgrading from the pure-ESM version, clear cached site data or click Clear Local Data under Settings > General.
+      - Legacy Passkeys: Passkeys registered before this release may not be discoverable credentials. If username-less sign-in cannot locate an old key, sign in with your password (or enter your username first), remove the old passkey, and register it again.
+      - YAML Comments: Saving settings via /settings/server rewrites config.yml via yaml.Marshal, stripping inline # comments.
+      - Strict Environment Parsing: Verify that TLS and DEMO in Docker/Compose configs use valid boolean literals (such as true/false or 1/0).
+      Full Changelog: https://github.com/scrmux/scrmux/compare/v2.6.11...v2.7.0
+      Scrmux v2.7.0
+      ⚠️ 破坏性变更（Docker）：容器内默认 data 目录由 ./data 改为 /data
+      升级 / 重建容器时，请记得将 docker-compose.yml 中容器内的挂载路径从 ./data 改为 /data，以免丢失现有 config.yml 与 scrmux.db 等数据：
+      修改前：
+      volumes:
+        - /dev/bus/usb:/dev/bus/usb
+        - ./data:./data
+      修改后：
+      volumes:
+        - /dev/bus/usb:/dev/bus/usb
+        - ./data:/data
+      本次更新是一次完整的前端重构版本：管理界面从上一版纯 ESM 页面全面迁移至全新的 Svelte 5 控制台 SPA，同时引入统一可热更新的服务配置体系、动态 MCP 鉴权、免用户名 Passkey 登录，并全面加固启动、重置密码与优雅停机流程。
+      全新控制台 UI（替代原纯 ESM 前端）
+      - Svelte 5 + Vite + TypeScript 控制台（/console）：使用 Svelte 5（Runes）重写全部管理界面（web/ 构建至 public/console/），通过 //go:embed 内嵌进单个 Go 二进制，带 hash 的前端产物经 /assets/* 以不可变缓存策略下发。
+      - 设备页与 DeviceCard：重做设备卡片，提供在线与串流中状态指示（含呼吸脉冲环）、快捷操作菜单（配置、重命名、忽略、移除、远程配置）、协议与编码摘要，以及统一的悬停、入场与菜单弹出过渡。
+      - 插件商店与 PluginCard：内置「发现 / 已安装（社区与外部 + 内置）/ 开发者（自定义源与本地侧载）」三标签页，支持搜索、平台与分类筛选、权限与 SDK 兼容性徽章、批量更新及 flip 网格重排动画。
+      - 设置体系与认证页重构：设置拆分为「常规」「串流默认参数」「账户与安全」「服务配置」四个分区，/login、/setup、/unlock 统一使用新的 AuthLayout。
+      - 独立「关于」页与页内更新检测（/about）：将构建信息从侧边栏底部迁入「关于」页，展示项目 Logo、版本/Commit/构建时间（支持跳转 Commit 与一键复制诊断信息）、社区与仓库入口（GitHub、scrmux/scrmux-plugins、Discord、Releases、Issues）、AGPL-3.0 协议、技术栈标签，以及页内 GitHub Release 检测（正式版默认 30 分钟缓存、支持手动检查与折叠查看更新日志，纯声明式安全渲染）。
+      - 统一动效与无障碍支持：收敛 DeviceCard、PluginCard 与 Store 的缓动曲线与交错入场动效，并兼容 prefers-reduced-motion。
+      - 串流页保持解耦：/screen 与 /shared/screen 继续保留为独立原生 ESM 页面，确保 OffscreenCanvas、Worker 与音频管线隔离、分享页复用及 @scrmux/sdk importmap 插件生态不受影响。
+      统一配置与动态 MCP
+      - 集中式 config.Store：将运行期可变配置（pin、trusted_ips、mcp_secret、disable_mcp、mtu、udp_range_start、udp_range_end、ice_servers）从全局变量迁入 scrmux/config，采用读写锁保护并原子写盘（0600）到 config.yml。
+      - 服务配置页（/settings/server）：仅完整管理员会话可见（Demo 模式与 PIN 登录自动隐藏），拆分为启动参数（只读）、PIN 与受信任 IP、MCP 控制、WebRTC 参数四张独立提交卡片。保存后免重启生效（WebRTC 网络参数对新建立的会话生效）。
+      - 动态 /mcp 鉴权与 mcp.json 生成器：/mcp 每次请求动态读取 disable_mcp 与 mcp_secret（SHA-256 + 常量时间比较），与走控制台 JWT 的 /api/mcp 保持隔离；内置纯前端 mcp.json 生成器，支持通用 mcpServers 与 VS Code servers HTTP 格式、自定义 Endpoint、密钥脱敏预览、占位符模式及复制/下载。
+      认证与 Passkey
+      - 免用户名 Passkey 登录：新注册 Passkey 强制启用可发现凭据（Resident Key），登录接口支持 BeginDiscoverableLogin / FinishPasskeyLogin，无需先填用户名即可直接唤起验证；显式填写用户名时仍保留旧流程兼容历史非可发现凭据。
+      - 显式路由分组与 PIN 会话隔离：以静态、公开、鉴权、API 显式分组替代依赖注册顺序的全局鉴权中间件；PIN 登录会话（login_method = "pin"）禁止访问 /api/account/*（/api/account/storage 除外）与 /api/config/*。
+      - 账户防误操作校验：敏感写操作统一校验同源 Origin / Host；当前域名无 Passkey 时禁止关闭密码登录；密码登录已关闭时禁止删除最后一枚 Passkey。
+      国际化（i18n）
+      - 自动语言检测：控制台 SPA 与 /screen 统一按「localStorage 手动偏好（scrmux_lang）→ navigator.languages / navigator.language（忽略大小写与分隔符，先精确匹配再匹配主语言前缀）→ 默认英文 en」解析初始语种；自动检测结果不写入本地缓存，初始英文时避免重复拉取字典。
+      - 词条补齐：为新控制台界面、服务配置、插件商店、关于页及更新提示补齐 en / zh / ja 三语词条。
+      安全、稳定性与架构整理
+      - 启动顺序与校验：改为先创建数据目录（0700，失败返回非零退出码），再加载并校验 config.yml（含运行期参数与密钥校验，jwt_secret / mcp_secret 少于 32 字符输出警告），最后初始化 SQLite。
+      - CLI 与环境变量加固：修复 DEMO=true 覆盖 -demo=false 的问题；空 DATA_DIR 回退至 ./data；TLS / DEMO 非法布尔值启动时直接报错而非静默回退为 false；启动期通过参数/环境变量覆盖的 listen、domain、tls 不会在前端保存时写回 config.yml。
+      - 密码重置加固：-reset-password 去除用户名首尾空格并以 os.Lstat 拒绝符号链接；事务内同步更新密码哈希、恢复 password_enabled = 1 并递增 auth_token_versions 使旧 JWT 失效。
+      - 服务默认项与优雅停机：增加 10 秒 ReadHeaderTimeout 与显式 TLS 1.2 最低版本；以互斥锁保护停机状态，按「HTTP 5 秒优雅关闭 → 关闭 Nexus」顺序收尾，并支持二次 Ctrl+C 强制退出。
+      - 代码组织：webservice/ 按域前缀统一命名，nexus 在每次创建 PeerConnection 时按快照读取 config.Store。
+      升级注意事项
+      - 新控制台路径与旧缓存：管理界面已迁移至基于 Svelte 5 的 /console，/screen 与 /shared/screen 路径保持不变。从旧版纯 ESM 前端升级后若遇到静态资源缓存，或想重新触发自动语言检测，请清理站点缓存或在「设置 → 常规」点击清除本地数据。
+      - 旧版 Passkey：此前绑定的 Passkey 可能未保存为可发现凭据。若留空用户名无法触发登录，请先使用密码（或填入用户名）登录后删除旧记录并重新绑定。
+      - YAML 注释：通过 /settings/server 保存设置时会重写 config.yml，原有 # 注释会被移除。
+      - 环境变量格式：请核对 Docker/Compose 配置中的 TLS 与 DEMO 是否为合法布尔值（如 true/false 或 1/0）。
+      完整变更记录：https://github.com/scrmux/scrmux/compare/v2.6.11...v2.7.0
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/scrmux/scrmux/releases/tag/v2.7.0
+  ReleaseTime: 2026-12-21T17:30:59.0000000Z
