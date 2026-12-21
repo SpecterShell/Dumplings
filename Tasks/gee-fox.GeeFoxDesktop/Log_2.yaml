@@ -1,0 +1,50 @@
+StateFormat: 2
+State:
+  Version: 0.0.8
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/gee-fox/geefox/releases/download/v0.0.8/GeeFox-Desktop-0.0.8-Windows-x64.exe
+  - Architecture: arm64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/gee-fox/geefox/releases/download/v0.0.8/GeeFox-Desktop-0.0.8-Windows-arm64.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/gee-fox/geefox/releases/tag/v0.0.8
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/gee-fox/geefox/releases/tag/v0.0.8
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      GeeFox v0.0.8
+      第三方模板社区源、多流程规模化管理、版本历史回滚与浏览器页签分组
+      现在可以在 GeeFox Desktop 中接入任意公开的 GitHub 模板社区仓库（包括 Fork 官方仓库），授权一次 GitHub 账号即可跨社区源浏览、下载、分享与更新模板。同时补齐了多流程规模化管理、编排画布内版本历史回滚、扩展任务页签分组以及分页与加载体验优化。
+      更新内容
+      - 支持配置第三方公开模板社区源。在「模板社区 → 社区源」中可添加、编辑、删除和切换任意公开的 GitHub 仓库或 Fork 仓库，无需单独配置 OAuth App 或填写 Personal Access Token（PAT）。点击「检测仓库」会自动校验公开性、识别是否为 Fork、检测默认分支、Pages 索引状态与写入权限，并读取 community.json 回填社区名称与简介。官方仓库已同步提供自建指南与零硬编码工作流模板：自建第三方模板社区指南。
+      - 支持「提交 PR / 直接发布到主分支」双模式发布。在「分享为模板」弹窗顶部显式展示并可切换目标社区，避免误发。对于第三方社区源，只读账号自动通过 Fork 提交跨仓 PR；拥有写入权限的维护者可选择同仓提交 PR，或直接发布到默认分支（强制 force: false）。若目标分支开启了保护规则导致无法直推，提示中可一键改用「提交 PR」重试。
+      - 无 Pages 降级与分享历史按源隔离。第三方仓库未开启 GitHub Pages 时，目录浏览与「更新模板」会自动降级通过 GitHub API 扫描 templates/。「我的分享」升级为 v2 存储结构，自动迁移旧记录并按仓库隔离展示，支持筛选社区源与展示直接发布记录的提交链接。
+      - 多流程规模化管理。流程管理页新增分组、标签与健康状态（零产出 / 上次异常）筛选，支持网格与表格双视图切换，以及批量修改分组、标签、批量运行、导出和删除。
+      - 版本历史安全网与编排内一键回滚。除流程管理页外，流程编排页左侧工具栏「自动排版」上方新增「版本历史」入口，支持在画布中直接浏览快照、导出 JSON 与切换回滚。回滚前会自动备份当前未保存的画布修改，避免丢失工作；自动保存与 Agent 中间流式更新改为保存草稿，仅在手动保存、退出流程编辑或 Agent 完成一轮编排时生成新版本快照。
+      - 浏览器扩展按任务自动页签分组。Chrome / Edge 插件新增 tabGroups 支持，执行任务时自动以流程名称创建页签组并轮换配色，任务产生的弹窗页签也会自动归入同一分组。
+      - 分页器增强与局部骨架屏优化。分页器现默认始终显示（即使不足两页），支持页码与跳页；任务中心、计划任务、数据中心和代理网络支持在「上一页」前切换每页条数（10 / 20 / 50 / 100，默认 10）。各页面改为贴合实际布局的局部骨架屏，筛选框与工具栏立即可见。
+      - 桌面端架构模块化重构。完成前后端核心文件拆分（backend/repos/、backend/routers/、src/views/、src/hooks/、src/components/），并引入轻量级摘要接口，提升维护性与列表加载响应速度。
+      修复内容
+      - 修复 Windows 安装包检测 CloakBrowser 缺少 Playwright Node.js 的问题。加固 Windows Python 运行时构建与打包后校验脚本，确保 playwright/driver/node.exe 被正确检测并打包内置。
+      - 统一交互控件与视觉样式。将社区源配置与分享弹窗中的发布方式开关统一替换为桌面端原生分段切换控件；修复代理网络页默认代理提示条与分页总数同行显示的问题；完善自定义多选框、批量操作栏、统一主题下拉菜单以及第三方社区分支保护与冲突错误提示。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      English Summary
+      GeeFox v0.0.8 adds configurable third-party public template communities, dual publish modes, multi-workflow management at scale, in-studio version history rollback, and per-task browser tab grouping.
+      - Add, edit, remove, and switch public GitHub repositories or forks as template community sources using a single GitHub OAuth sign-in (no separate OAuth App or PAT required). Inspect repos to verify public visibility, fork status, default branch, Pages index availability, push permissions, and optional community.json metadata. See the self-hosting guide.
+      - Share and update workflows with explicit target community selection to prevent accidental cross-posting. Third-party sources support Submit PR (same-repo PR with push access, or automatic Fork + PR for read-only accounts) and Push to main branch (force: false, with one-click PR retry when branch protection blocks direct pushes).
+      - Fall back to the GitHub API when a custom community lacks a GitHub Pages index, and isolate share history by repository (v2 schema with automatic migration and direct-push commit links).
+      - Manage workflows at scale with group, tag, and health filters, Grid/Table views, and batch group/tag/run/export/delete actions.
+      - Open Version History directly above Auto Layout in Workflow Studio to inspect, export, and roll back versions live. Unsaved canvas edits are automatically backed up before rollback, and smart snapshots avoid creating noisy versions during autosaves or intermediate Agent stream updates.
+      - Group browser tabs per task in the Chrome/Edge extension using tabGroups, named after the workflow with popup inheritance.
+      - Always display pagination with page numbers and jump-to-page, plus a page-size selector (10 / 20 / 50 / 100, default 10) placed before Previous on Tasks, Schedules, Data Center, and Proxy Network. Replaced full-page skeletons with localized, layout-matching skeletons.
+      - Refactored backend and frontend god files into focused modules (repos/, routers/, views/, hooks/, components/) with lightweight summary APIs.
+      - Fixed missing Playwright node.exe in Windows packages causing CloakBrowser detection errors, and unified segmented toggles, checkboxes, batch bars, dropdowns, and Proxy Network hint layout.
+  ReleaseTime: 2026-12-21T10:11:06.0000000Z
