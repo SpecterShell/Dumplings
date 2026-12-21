@@ -1,0 +1,31 @@
+StateFormat: 2
+State:
+  Version: 1.6.0
+  Installer:
+  - InstallerType: inno
+    InstallerUrl: https://github.com/bingjuu/anonGameTools/releases/download/v1.6.0/anonGameTools-Setup-1.6.0.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      本次发布完成了 统一防崩溃扫描 与 可扩展多引擎 SPI 框架 两大核心架构升级：
+      - 防崩溃 SafeNativeMemory 与防溢出原生集合遍历：将 IL2CPP 桥接中全部非托管原始指针解引用与 Marshal.Copy 统一替换为基于当前进程伪句柄（-1）的内核安全探测（ReadProcessMemory / VirtualQuery / WriteProcessMemory），彻底消除实时扫描中不可捕获的 .NET 6 0xC0000005 AccessViolationException 崩溃；原生数组、列表、字典与字符串遍历全面采用 long 防溢出边界与步长计算，并在每次原生读写前显式校验内存页与范围。
+      - 加载期 UnsafeInteropGuard / UnsafeInteropIlScanner 与 Unity 6 IL2CPP URP Demosaic.IL2CPP.dll 崩溃隔离：新增只读加载期 System.Reflection.Metadata IL 字节码扫描器与 %LOCALAPPDATA% 原子缓存，在破损的 Il2CppInteropGen 方法（如 ldstr -> Il2CppSystem.Object 类型失配）被调用前即完成拦截隔离，配合集中化安全反射封装（SafeInvoke / SafeGetValue / SafeSetValue）；同时在启动前部署与运行期反射双边界隔离 Unity 6 IL2CPP URP 下的 Demosaic.IL2CPP.dll 崩溃，并保留安全的 SafeRendererDemosaic 回退路径。
+      - 全面加固的 LogManager：日志改为懒打开（空闲运行不再产生零字节空文件）；将无界队列替换为 O(1) 双端队列有界缓冲（16K 条目 / 16MB 上限）；强化单调向前的跨日滚动机制以抵御系统时钟/NTP 回拨；补充部分写入恢复与有界关机刷盘。
+      - 单一真值 RuntimeIndex、防 ABA WeakHandleRegistry 与统一 O(pageSize) 游标分页：将分散的场景与对象枚举统一收口到带版本 epoch 的 RuntimeIndex；实现并发安全、防 ABA 复用的 WeakHandleRegistry（token + generation + 存活校验）与 Il2CppObjectAccess 均摊 O(1) 句柄回收，杜绝 Boehm GC 句柄泄漏与悬空指针写入；在 Unity C#、Web CDP（严格 ES5 仅读 T1 字段、零 getter 触发）与 Ren'Py（兼容 Python 2.7 + 3.x）三端统一 O(pageSize) 版本化游标分页（cursor / expectedVersionTag）。
+      - 即插即用多引擎 SPI 架构与无锁 MemoryOopGameBridge：将 EngineDescriptor（26 个内置引擎 + 运行时外部注册）与正交 BridgeFacet 能力（AgentRpc、LiveTranslation、SpeedControl、MemoryOop）提升为 session/、agent/ 与 app_ui/ 的单一真值，移除核心编排中的硬编码引擎分支；将 Web CDP 与 Ren'Py 协议方言适配器下沉至 src/bridges/，经 SpiGameBackend 统一调度并将 Unity 专属后处理隔离至 IBackendAgentHooks / UnityAgentHooks；新增基于无锁 DuplicateHandle 读取的 MemoryOopGameBridge，并加固断连、切换配置与同步关机时的会话生命周期与所有权清理。
+      - 声明式 ToolSpec、工具精简、诚实 T1 → T0 回退与多运行时词表统一：以声明式 ToolSpec 元数据与 O(1) 处理器映射表替代基于名称的 if/else 分发，零别名精简重叠扫描工具（41 → 37）；实现满足 4 项严格前提的诚实 T1 → T0 memory-oop 回退及不确定写入取消清理；为 C#、Web JS 与 Ren'Py 引入单一真值多运行时词表代码生成与桥接静态安全守卫。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      This release delivers Unified Crash-Proof Scanning and the Extensible Multi-Engine SPI Framework:
+      - Crash-Proof SafeNativeMemory & Overflow-Safe Native Collections: Replaced all raw unmanaged pointer dereferences and Marshal.Copy calls across the IL2CPP bridge with kernel-probed ReadProcessMemory / VirtualQuery / WriteProcessMemory against the current-process pseudo-handle (-1), eliminating uncatchable .NET 6 0xC0000005 AccessViolationException crashes during live scans. Hardened native array, list, dictionary, and string traversal with signed-32 overflow-proof long bounds/stride arithmetic and explicit page/range validation before every native read or write.
+      - Load-Time UnsafeInteropGuard, UnsafeInteropIlScanner & Unity 6 IL2CPP URP Demosaic.IL2CPP.dll Containment: Added a read-only load-time System.Reflection.Metadata IL scanner backed by an atomic %LOCALAPPDATA% cache to detect and quarantine broken Il2CppInteropGen methods (such as ldstr -> Il2CppSystem.Object mismatches) before invocation, paired with centralized safe reflection wrappers (SafeInvoke, SafeGetValue, SafeSetValue). Contained Unity 6 IL2CPP URP Demosaic.IL2CPP.dll crashes across both pre-launch deployment and runtime reflection boundaries while preserving the safe SafeRendererDemosaic fallback.
+      - Hardened LogManager: Switched log files to lazy-open (no zero-byte files on idle runs), replaced unbounded queues with an O(1) dual-deque cap (16K entries / 16MB), enforced monotonic forward-only date rollover resilient to system clock/NTP rollbacks, and added partial-write recovery with bounded shutdown flush.
+      - Single-Owner RuntimeIndex, ABA-Proof WeakHandleRegistry & Unified O(pageSize) Cursor Pagination: Consolidated fragmented scene/object enumerations into single-owner RuntimeIndex with epoch-tracked weak references; implemented concurrency-safe, ABA-proof WeakHandleRegistry (token + generation + liveness validation) and amortized O(1) handle pruning in Il2CppObjectAccess to prevent Boehm GC handle leaks and stale-pointer writes; standardized O(pageSize) versioned cursor pagination (cursor / expectedVersionTag) across Unity C#, Web CDP (strict ES5 T1 fields-only, zero getter invocation), and Ren'Py (Python 2.7 + 3.x compatible).
+      - Plug-and-Play Multi-Engine SPI & Lock-Free MemoryOopGameBridge: Elevated EngineDescriptor (26 built-in engines + runtime external registration) and orthogonal BridgeFacet capabilities (AgentRpc, LiveTranslation, SpeedControl, MemoryOop) into the single source of truth across session/, agent/, and app_ui/, removing hard-coded engine switches from core orchestration. Moved Web CDP and Ren'Py protocol dialect adapters into src/bridges/, unified agent dispatch behind SpiGameBackend, isolated Unity-specific post-processing into IBackendAgentHooks / UnityAgentHooks, added lock-free DuplicateHandle MemoryOopGameBridge, and hardened session ownership cleanup across disconnect, profile switch, and synchronous shutdown.
+      - Declarative ToolSpec, Tool Consolidation, Honest T1 -> T0 Fallback & Unified Multi-Runtime Vocab: Replaced name-based if/else dispatch with declarative ToolSpec metadata and O(1) handler-map routing, consolidating overlapping scan tools with zero aliases (41 -> 37); implemented honest 4-precondition T1 -> T0 fallback to memory-oop with explicit uncertain-write cancellation hygiene; added single-source multi-runtime vocabulary codegen across C#, Web JS, and Ren'Py alongside static bridge safety guards.
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/bingjuu/anonGameTools/releases/tag/v1.6.0
+  ReleaseTime: 2026-12-21T14:33:08.0000000Z
