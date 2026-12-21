@@ -1,0 +1,497 @@
+StateFormat: 2
+State:
+  Version: 1.1.33
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: moli-v1.1.33-x86_64-pc-windows-msvc/moli.exe
+    InstallerUrl: https://github.com/lexmount/moli/releases/download/v1.1.33/moli-x86_64-pc-windows-msvc.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: moli-v1.1.33-aarch64-pc-windows-msvc/moli.exe
+    InstallerUrl: https://github.com/lexmount/moli/releases/download/v1.1.33/moli-aarch64-pc-windows-msvc.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      What's Changed
+      Moli Headless, Android & iOS
+      - feat(headless): expose cancellable JavaScript rendering through a versioned C ABI #4937
+      - feat(android): build Moli Headless shared libraries for arm64-v8a and x86_64 #4943
+      - feat(ios): package Moli Headless for devices and Apple Silicon simulators #4938
+      - fix(v8): restore the iOS ARM64 Wasm interpreter build on V8 158 #5236
+      - fix(v8): validate prebuilt archives and restore iOS SDK linking #5482
+      Molio Desktop & DevTools
+      - feat(molio): add context menus and save pages as Markdown or PDF #4969
+      - feat(molio): pass the window color scheme to Stylo by @XDLCS in #5320
+      - feat(molio): enable drag selection on ordinary web pages #5392
+      - fix(molio): open file URLs by default and honor --block-host-file-access #4964
+      - fix(molio): align DevTools styles and macOS fonts with Chromium #4965
+      - fix(molio): avoid repeated URL parsing for downloads and use Stylo defaults #5105
+      - Preserve molio’s viewport when reloading from DevTools #5107
+      - fix(molio): create the inspector in a private partition under the selected profile #5135
+      - fix(molio): dispatch pointer and mouse leave events on viewport exit #5231
+      - fix(renderer): gate the selection visibility helper on devtools by @XDLCS in #5388
+      - fix(molio): serve original page source in DevTools without waiting for JavaScript by @XDLCS in #5393
+      - fix(molio): enable Select All shortcuts on ordinary pages #5398
+      - fix(molio): send the page color scheme to sites that request it #5401
+      - fix(devtools): restore the Network waterfall and make request timing accessible in molio #5396
+      - fix(molio): align the DevTools Network waterfall and preserve request timings #5407
+      - perf(molio): load DevTools document source from the HTTP cache on demand by @XDLCS in #5404
+      - test(molio): use the pointer helper in the DevTools reload test #5134
+      CDP, BiDi, WebDriver & Emulation
+      - fix(events): unify listener dispatch and expose getEventListeners in Runtime.evaluate #4929
+      - fix(bidi): keep channel arguments bound to the selected realm #4948
+      - fix(webdriver): send keys to descendants of the focused editor #4976
+      - fix(webdriver): pass held key modifiers to mouse and wheel actions #4977
+      - fix(webdriver): count consecutive auxiliary clicks at the same position #4978
+      - refactor(cdp): select response pools from the request or browser context #5136
+      - fix(cdp): restore the HTTP cache when Playwright removes a one-shot route #5234
+      - fix(emulation): hardware concurrency override reaches dedicated workers by @neosun100 in #5223
+      - fix(webdriver): return no such window for a page already closing #5241
+      - fix(renderer): apply touch emulation before main-world bootstrap #5529
+      - test(cdp): cover capture recovery after a client timeout #4963
+      Editing, Selection, Clipboard & Markdown
+      - feat(input): support text field editing, contenteditable clicks and native clipboard actions #3815
+      - feat(edit): implement delete selection range #5284
+      - fix(selection): exclude undistributed nodes from containsNode #4982
+      - fix(selection): honor selectstart for Select All in editors #4984
+      - fix(ace): select editing host contents through native Selection #4997
+      - fix(input): report deletion direction on text control input events #4989
+      - fix(editing): use the HTML readonly flag for text control edits #5055
+      - fix(input): preserve mouse drag selection in Ace editors #5106
+      - fix(input): target the editor under the pointer for context menus #5192
+      - fix(selection): separate selected text at visible block boundaries #5347
+      - fix(editing): require a command name before running Document command methods #5356
+      - fix(selection): convert boundary Nodes before checking selection state #5371
+      - fix(editing): consume a lone padding break when typing on an empty line #5457
+      - fix(selection): move the editable caret by grapheme in UTF-16 offsets #5432
+      - fix(editing): delete a character at a collapsed text caret #5440
+      - fix(selection): honor the cascade when filtering hidden content #5477
+      - fix(editing): deliver directional input events for editable range deletion #5447
+      - fix(renderer): compile contenteditable deletion without Molio by @XDLCS in #5499
+      - perf(renderer): avoid quadratic style checks in Markdown exports by @XDLCS in #5523
+      - perf(markdown): avoid CSS serialization and repeated ancestor walks by @XDLCS in #5524
+      - perf(renderer): reuse mock text fragment checks for innerText and Selection #5526
+      - test(dom): keep backward text selections across atomic moves #5153
+      Input, Focus & Accessibility
+      - feat: add viewport pinch support #5142
+      - fix(input): dispatch dblclick for consecutive touch taps #4985
+      - fix(input): track pending mouse activations per button #5006
+      - fix(input): match keyboard shortcuts against unqualified accesskey attributes #5039
+      - fix(input): clear stale hover when moving between sibling SVG charts #4973
+      - fix(focus): ignore namespaced autofocus attributes during focus selection #5072
+      - fix(aria): match unqualified attributes and IDs for element references #5066
+      - fix(input): require a live primary press to start a drag #5103
+      - fix(input): refresh stationary hover and retarget input after DOM removal #5078
+      - fix(accessibility): name embedded comboboxes by their current value #5150
+      - fix(dom): target live image map areas in point queries and pointer input #5242
+      - fix(input): keep the viewport in place when mouse clicks move focus #5346
+      - fix(drag): resolve DataTransferItemList.add overloads before conversion #5357
+      - fix(focus): bind focus and blur on SVG and MathML element prototypes #5367
+      - fix(focus): include editable dialog hosts in the Tab order #5501
+      - test(accessibility): cover abrupt ARIA reference iteration on ElementInternals #5180
+      - test(gamepad): retain native payloads across Window handlers and redispatch #5205
+      CSS Animations & Web Animations
+      - feat(renderer): share animation state across CSS, WAAPI and on-demand layout by @BibekPathak in #1894
+      - feat(animation): expose document and subtree animation queries #5409
+      - feat(animation): animate generated pseudo-elements #5410
+      - perf(animation): scope pending style work for getAnimations() #5414
+      - fix(style): retain matched rules on the animation fast path #5489
+      - fix(animation): resolve CSS keyframes from the declaring tree #5528
+      - fix(animation): keep random() values in CSS keyframes #5530
+      - test(renderer): gate pseudo-element screencast coverage on DevTools #5415
+      Realtime Layout & Rendering
+      - fix(layout): keep cleared lists below intervening content #5111
+      - fix(observers): keep ResizeObserver re-observation order consistent #5122
+      - fix(layout): keep wide floated headers aligned in narrow viewports #5133
+      - fix(layout): share parent grid tracks with CSS subgrids #5112
+      - perf(renderer): reuse layout on table row and link hover while scrolling #5191
+      - perf(renderer): reuse layout on hover over tags and popover controls #5235
+      - perf(renderer): diff hover timing and leaf decoration changes together #5237
+      - perf(layout): project geometry directly into frozen box records #5239
+      - fix(layout): include promoted blocks in split inline link geometry by @lanyue-llk in #5261
+      - perf(renderer): reuse layout after equivalent popover state changes #5262
+      - perf(layout): preserve local inline updates across independent flow roots #5263
+      - fix(layout): keep GitHub release titles visible in nested flex rows #5285
+      - perf(layout): avoid heap allocations for single flex lines and items #5318
+      - perf(layout): preserve generated runs when repositioning inline content #5390
+      - perf(layout): repaint offset underlines without rebuilding layout on hover #5417
+      - fix(cssom-view): stop element scroll setters when numeric conversion fails #5374
+      - perf(layout): retain box results and update screen geometry locally #5416
+      - perf(layout): reuse Realtime geometry across paint changes and animation samples #5481
+      - perf(layout): reuse the Stylo comparison for sampled Realtime styles #5488
+      - refactor(layout): keep only the damage flags for sampled styles #5493
+      - perf(layout): scan hit-test fragments one slice at a time #5491
+      - perf(realtime): reuse layout when hovering content with inline SVG #5498
+      - perf(realtime): reuse inline SVG branches and paths across style updates #5521
+      - fix(layout): retire stale source mappings after scoped relayout #5525
+      - fix(layout): remember intrinsic content size for hidden elements #5527
+      - test(layout): check the promoted block in split inline geometry #5288
+      Paint, Compositing & PDF
+      - feat(paint): composite native color filters and bounded backdrop reads #5522
+      - fix(layout): isolate blended children in their nearest stacking context #5387
+      - fix(layout): respect visibility and stacking contexts when painting inline text #5497
+      - fix(layout): blend masked and clipped groups against their parent backdrop #5394
+      - fix(paint): preserve the blend backdrop across raster clip scopes #5400
+      - fix(pdf): replay page-level plus-lighter with its backdrop #5402
+      - perf(layout): bound screen effects by visible subtree ink #5405
+      CSS, CSSOM & Fonts
+      - feat(cssom): select native declarations without serializing their values #5212
+      - Update Stylo to compact redundant all declarations and preserve quoted generic font names #4882
+      - fix(cssom): create inline style declarations in the element realm #5027
+      - fix(cssom): build a dense frozen array for layer names #5131
+      - fix(cssom): create client rectangles in the element or range realm #5117
+      - fix(cssom): refresh the owning frame before reading CSSMediaRule.matches #5115
+      - fix(typed-om): bind computedStyleMap to the element realm #5118
+      - fix(cssom): create styleSheets in the document or shadow root realm #5126
+      - fix(cssom): create rule declarations in the parent rule realm #5130
+      - fix(fonts): keep internal font state off document by @neosun100 in #5220
+      - refactor(cssom): capture named Reflect methods for adopted stylesheet arrays #5208
+      - fix(cssom): create MediaList in the stylesheet or rule realm #5129
+      - fix(cssom): clamp scripted window scrolling to the root scroll range #5319
+      - fix(css): enable scroll-state in container-type declarations #5323
+      - fix(css): preserve whitespace tokens in two-argument CSS.supports #5359
+      - fix(dom): refresh inline style sheets for direct CharacterData replacements #5422
+      - fix(cssom): retain quotes on family names starting with a reserved keyword #5453
+      - fix(css): match the at-rule feature function without ASCII case sensitivity #5503
+      - test(cssom): cover live inheritance for unstyled pseudo-elements #5016
+      - test(css): preserve import modifiers across detached stylesheet clones #5213
+      - test(cssom): cover page-break aliases in both declaration directions #5216
+      - test(cssom): round-trip scroll snap axes and strictness through style rules #5218
+      - test(cssom): preserve oblique angles across rule updates and inheritance #5217
+      - test(cssom): isolate inline declarations from namespaced style attributes #5249
+      - test(css): track missing components through relative color recomputation #5252
+      - test(cssom): recompute filter lists after font and color changes #5253
+      SVG
+      - feat(svg): expose the live SVGAElement target string #5067
+      - feat(svg): reflect link metadata on SVGAElement #5068
+      - feat(svg): scope SVGSVGElement.getElementById to descendants in tree order #5380
+      - feat(svg): expose live input and result strings on filter primitives #5381
+      - feat(svg): expose a live relList on SVG anchors #5358
+      - Return empty SVG object bounds for zero-sized images and foreignObject #4878
+      - Paint the root background of SVG images across the image viewport #4881
+      - fix(svg): use native matrix components through registered wrappers #5000
+      - fix(svg): keep retained length and number animVal lists live and read-only #5007
+      - fix(svg): convert list arguments before reading mutable list state #5008
+      - fix(svg): preserve matrix identity across SVGTransform operations #5010
+      - fix(svg): copy transforms that already belong to a list #5012
+      - fix(svg): copy owned numbers, lengths and points on list insertion #5013
+      - fix(svg): expose indexed properties on SVGTransformList #5033
+      - fix(svg): create points and animatedPoints in the polygon or polyline realm #5023
+      - fix(svg): detach retained points before writing back to a replaced list #5045
+      - fix(svg): resolve SVGLength state through its native owner before writes #5024
+      - fix(svg): preserve transform functions and rotation centers during list edits #5025
+      - fix(svg): isolate style element metadata from foreign namespaces #5031
+      - fix(svg): keep transform wrappers attached to the native list #5032
+      - fix(svg): reflect direct matrix component writes on the owning transform #5037
+      - fix(svg): share marker angle state across registered wrappers #5057
+      - fix(svg): create transform list results in the receiver realm #5088
+      - perf(renderer): avoid redundant attribute lookups and SVG matrix owner writes #5104
+      - perf(paint): reuse SVG background tiles across viewport and screencast frames #4996
+      - fix(svg): allocate cached string attributes in the element realm #5121
+      - fix(svg): create text positioning lists in the element realm #5143
+      - fix(svg): expose the transform list on SVGClipPathElement #5145
+      - fix(svg): use shared prototype methods for value lists, transforms and matrices #5292
+      - fix(svg): bind href on SVGGradientElement and SVGFilterElement #5340
+      - fix(svg): resolve external use references without a fragment to the root #5519
+      - fix(svg): report one resource timing entry per external use fetch #5520
+      - test(paint): verify SVG resource lifetimes for on-demand captures #5110
+      Canvas 2D & WebGL
+      - feat(canvas): expose createConicGradient on 2D contexts #5164
+      - feat(canvas): implement premultiplied Porter-Duff and blend operators #5173
+      - feat(canvas): composite straight RGBA8 pixels with the native blend operators #5200
+      - feat(canvas): expose acquired 2D context attributes and readback hints #5273
+      - feat(canvas): support CanvasPattern with transformed local coverage #4970
+      - feat(canvas): preserve fontKerning and textRendering in drawing state #5444
+      - feat(canvas): implement roundRect on Path2D and both 2D contexts #5428
+      - feat(canvas): retain fontStretch and fontVariantCaps in drawing state #5460
+      - fix(canvas): apply the current transform to clearRect() #4962
+      - fix(canvas): add createRadialGradient by @neosun100 in #4940
+      - fix(canvas): allocate gradients in the 2D context realm #5144
+      - fix(canvas): validate gradient stop offsets and CSS colors #5165
+      - refactor(canvas): separate transformed rectangle coverage from pixel clearing #5174
+      - fix(canvas): reject nonfinite linear gradient coordinates during conversion #5178
+      - fix(canvas): recognize clear in the 2D composite operation state #5179
+      - fix(canvas): weight bilinear samples by alpha before interpolation #5202
+      - fix(canvas): apply compositing and global alpha to drawImage #5246
+      - fix(canvas): composite filled and stroked paths with the active operator #5247
+      - fix(canvas): normalize negative drawImage sizes without flipping pixels #5254
+      - fix(canvas): apply translations and positive scales to drawImage destinations #5255
+      - fix(canvas): apply opacity and compositing when painting bitmap text #5278
+      - fix(canvas): skip text paint for invalid coordinates or maximum widths #5279
+      - fix(canvas): encode OffscreenCanvas pixels in convertToBlob #5282
+      - fix(canvas): validate clip overloads and fill rules before drawing #5301
+      - fix(canvas): check radial gradient arity before converting coordinates #5306
+      - fix(canvas): validate scale and translate before coercing arguments #5324
+      - fix(canvas): validate strokeRect before reading coordinates or painting #5325
+      - fix(canvas): expose the 2D context owner through a readonly prototype getter #5328
+      - fix(canvas): dispatch createImageData by argument count #5348
+      - fix(canvas): validate putImageData overloads before coordinate conversion #5366
+      - fix(canvas): distinguish HTML and offscreen getContext argument conversion #5369
+      - fix(canvas): validate rotate arguments before changing the transform #5372
+      - fix(canvas): perform ImageData overload conversion before size validation #5377
+      - fix(canvas): read drawImage pixels after converting coordinates #5364
+      - fix(webgl): expose the owning canvas through read-only prototype accessors #5365
+      Images & Image Loading
+      - Restart pending image loads on cross-document insertion #4880
+      - fix(images): align image source selection and the complete getter #5075
+      - fix(images): measure automatic source sizes only when needed #5163
+      - fix(renderer): keep images visible during source changes and defer broken-image fallback #4968
+      - perf(layout): report image attachment changes during retained numeric layout #5190
+      - fix(img): report the 16x16 broken-image icon size under mock layout by @neosun100 in #5222
+      - fix(images): select responsive images using the first iframe viewport #5316
+      - fix(image): wait for decode slots during image bursts #3799
+      - refactor(images): separate recoverable raster sources from pixel ownership #5397
+      - refactor(images): let snapshots and canvas acquire evictable pixels #5399
+      - perf(images): complete raster loads on metadata and decode on demand #5403
+      - perf(images): decode thumbnails at device scale and bound capture memory #5406
+      - perf(images): decode WebP directly at thumbnail size with libwebp #5483
+      - perf(images): reserve thumbnail storage per codec attempt #5485
+      - refactor(images): let pixel and SVG allocations own their byte reservations #5486
+      - refactor(images): coalesce pixel requests before worker admission #5490
+      - perf(images): reuse parked inputs and bound visible raster work #5492
+      - refactor(images): share producer waits and retain measured SVG trees #5494
+      - perf(images): share clipped PNG levels and reuse fitting capture bands #5495
+      - refactor(images): simplify pixel acquisition and full-page captures #5496
+      Media & WebCodecs
+      - feat(webcodecs): decode interleaved PCM chunks into AudioData payloads #5245
+      - feat(media): reflect disableRemotePlayback on audio and video elements #5376
+      - fix(media): isolate loading and video dimensions from namespaced attributes #5021
+      - fix(media): keep TextTrack state tied to HTML track attributes #5065
+      - fix(media): keep track objects and lists in their receiver realm #5120
+      - fix(media): append manual text tracks as own array elements #5132
+      - fix(media): bind encrypted and waitingforkey handlers on HTMLMediaElement #5147
+      - refactor(webcodecs): declare VideoColorSpace JSON data properties together #5203
+      - fix(webapi): getUserMedia errors and Web Share as in desktop Chrome by @neosun100 in #5227
+      - fix(webcodecs): honor the identity matrix for planar 4:4:4 video #5265
+      - refactor(media): extract VideoFrame and Web Audio from the V8 renderer #5290
+      - test(media): isolate reentrant volumechange notifications from timers #5151
+      - test(webcodecs): verify offset planar copies from interleaved AudioData #5283
+      - test(webcodecs): cover EncodedAudioChunk transfer rollback and clone aliasing #5276
+      - test(media): serve decodable samples for range requests #5287
+      Web Audio & Audio Processing
+      - feat(webaudio): render exponential AudioParam ramps offline #5169
+      - feat(audio): buffer ScriptProcessor callbacks across render quanta #5181
+      - feat(webaudio): render setTargetAtTime automation offline #5206
+      - feat(audio): decode interleaved PCM and G.711 frames into native layouts #5207
+      - feat(webaudio): construct native AudioProcessingEvent payloads #5214
+      - feat(webaudio): schedule and render AudioParam value curves #5248
+      - feat(webaudio): validate ScriptProcessor buffer sizes against render quanta #5256
+      - fix(webaudio): round linear ramp increments at sample precision #5154
+      - refactor(audio): separate speaker routing from block accumulation #5158
+      - refactor(audio): share delay history across biquad and IIR filters #5159
+      - refactor(audio): compute spatial panning in listener coordinates #5167
+      - refactor(webaudio): share the channel limit across buffers, ports and nodes #5168
+      - fix(webaudio): require finite times for value and linear ramp events #5177
+      - fix(webaudio): avoid ending unbuffered sources at start #5268
+      - fix(webaudio): expose native context state and completed render time #5274
+      - fix(webaudio): share setValueAtTime on AudioParam.prototype #5291
+      - fix(webaudio): expose native context metadata through readonly getters #5326
+      - fix(webaudio): honor the requested AudioContext sample rate #5353
+      - fix(webaudio): preserve equal-time automation order in cancelAndHoldAtTime #5442
+      - refactor(webaudio): share BiquadFilterNode controls with frequency response queries #5506
+      - fix(webaudio): preserve ramp samples before cancelAndHoldAtTime #5507
+      - perf(webaudio): avoid empty AudioParam schedules on cancellation #5518
+      - test(webaudio): check disconnect overloads and atomic port conversion #5210
+      - test(webaudio): distinguish shared coefficient sequences from response arrays #5211
+      - test(webaudio): check independent biquad tails across a render boundary #5260
+      - test(webaudio): check independent IIR histories at adjacent quantum boundaries #5269
+      - test(webaudio): verify WaveShaper interpolation and endpoint clamping across blocks #5271
+      - test(webaudio): check custom oscillator phase over a scheduled playback window #5272
+      - test(webaudio): exercise stereo panning with asymmetric input and timed pan changes #5270
+      Forms & Native Controls
+      - feat(forms): normalize textarea line breaks without replacing lone surrogates #5176
+      - fix(layout): keep native checkboxes visible and honor accent-color #4966
+      - fix(layout): follow the used color scheme for auto control accents #4971
+      - fix(forms): measure select and reset endpoints in UTF-16 code units #4988
+      - fix(forms): ignore namespaced attributes in boolean control properties #5003
+      - fix(forms): read detached textarea defaults from child text #5004
+      - fix(dom): isolate native form state from namespaced attributes #5005
+      - fix(forms): notify focused setRangeText edits with unchanged offsets #4992
+      - fix(forms): normalize button commands before dispatch #5058
+      - fix(forms): respect select.multiple during option activation #5059
+      - fix(forms): ignore namespaced attributes on interactive label descendants #5069
+      - fix(forms): honor unqualified attributes in ElementInternals.willValidate #5070
+      - fix(forms): preserve focus when a fieldset stays enabled #5071
+      - fix(forms): keep picker inputs out of text editing commands #5094
+      - fix(forms): implement HTMLSelectElement.showPicker preconditions #5148
+      - fix(forms): respect explicitly empty formtarget overrides #5160
+      - fix(forms): preserve dirty selectedness when a peer gains selected #5257
+      - fix(forms): preserve UTF-16 when assigning option.text #5264
+      - fix(forms): convert the optional requestSubmit submitter as a nullable HTMLElement #5349
+      - fix(forms): convert nullable valueAsDate before checking the input type #5375
+      - fix(forms): resolve input src against the current owner document #5423
+      - fix(forms): compare a user edit with the final value on blur #5420
+      - fix(forms): restore option fallback when a cleared select becomes a dropdown #5383
+      - fix(forms): commit user validity for activated controls #5510
+      - test(forms): verify FormData snapshots across submitter and control changes #5259
+      - test(forms): keep length limits independent of namespaced attributes #5280
+      - test(forms): track required select validity across optgroup moves #5266
+      Dialogs, Popovers & HTML Commands
+      - fix(popover): give HTML menulists an implicit auto state #4993
+      - fix(html): reflect built-in and custom HTMLButtonElement commands #4991
+      - fix(popover): share action resolution between reflection and activation #5022
+      - fix(dialog): take the submission result from the HTML value attribute #5044
+      - fix(popover): use unqualified attributes for popover state and invocation #5063
+      - fix(details): group open disclosures by unqualified name #5076
+      - fix(layout): hide closed details content outside the first summary #5187
+      - fix(layout): keep collapsed details content measurable without painting it #5198
+      - fix(button): activate menulists through built-in menu commands #5199
+      - fix(dialog): keep modality independent of the reflected open attribute #5243
+      - fix(button): validate dialog command targets before dispatch #5314
+      - fix(events): expose CommandEvent and ToggleEvent payloads through prototype getters #5354
+      - fix(popover): keep auto popovers open when showing an unrelated hint #5448
+      - fix(html): dispatch popover commands before checking popover state #5425
+      - fix(popover): dismiss in reverse opening order across shadow roots #5450
+      - fix(popover): retain the stack below the topmost popover ancestor #5512
+      - fix(popover): close newer auto popovers before hiding a stack ancestor #5516
+      - fix(events): retarget CommandEvent and ToggleEvent sources on access #5514
+      DOM, HTML & Shadow Trees
+      - feat(dom): back link.sizes and output.htmlFor with live DOMTokenList objects #5355
+      - feat(dom): reflect HTMLTemplateElement.htmlFor as a DOMString #5419
+      - fix(dom): keep reflected writes in the null namespace #5001
+      - fix(html): resolve URL properties from null-namespace attributes #5002
+      - fix(html): read specialized reflected properties in the null namespace #5014
+      - fix(dom): convert detached attribute arguments before validating names #5017
+      - fix(geometry): share DOMPoint coordinates through native wrappers #4999
+      - fix(dom): apply replacement Attr prefixes in place #4311
+      - fix(html): reflect meta content and httpEquiv from unqualified attributes #5030
+      - fix(links): read the download hint and filename from one HTML attribute #5060
+      - fix(html): reflect crossOrigin and referrerPolicy from unqualified attributes #5062
+      - refactor(dom): default content attribute lookups to the null namespace #5080
+      - fix(dom): expose the required selector parameter on DocumentFragment queries #5149
+      - fix(dom): preserve UTF-16 string arguments in tree mutations #5297
+      - fix(dom): keep Document.title lossless when normalizing whitespace #5298
+      - fix(dom): preserve the initial title in createHTMLDocument #5300
+      - fix(dom): reflect imageSrcset on HTMLLinkElement #5305
+      - fix(dom): reflect script.async only in the null namespace #5330
+      - fix(dom): enumerate shadow tree and slot operations on their owning prototypes #5335
+      - fix(dom): inherit fragment queries on ShadowRoot without bridge overrides #5336
+      - fix(dom): convert the required importNode argument before reading options #5337
+      - fix(dom): preserve UTF-16 when assigning innerText and outerText #5338
+      - fix(dom): insert the first table row into the last existing tbody #5341
+      - fix(dom): reject missing setHTMLUnsafe input before replacing children #5370
+      - fix(dom): reflect legacy table frame, rules, summary and cell spacing attributes #5350
+      - fix(dom): clamp large HTML table spans without signed overflow #5368
+      - fix(dom): default undefined table insertion indices to the append position #5352
+      - perf(dom): retain the connected shadow snapshot across detached bindings #5436
+      - fix(dom): apply table cell span limits on read and preserve converted writes #5351
+      - fix(links): check area connectedness after click listeners #5437
+      - test(html): cover area metadata reactions during adoption #5161
+      - test(dom): exercise ordered token mutations across class, part and rel lists #5250
+      - test(html): preserve list numbering when foreign attributes shadow HTML names #5281
+      Events & Event Listeners
+      - fix(events): preserve fractional mouse offsets before dispatch #4947
+      - fix(events): return zero offsets for clicks without a pointer position #4990
+      - fix(events): retain inline listener order after a syntax error #5048
+      - fix(events): project UIEvent.view into the listener world #5056
+      - fix(events): read inline handler source from the registered HTML attribute #5064
+      - fix(webidl): event handler attribute accessors are not constructors by @neosun100 in #5219
+      - fix(events): distinguish UTF-16 listener names on object-local EventTargets #5209
+      - fix(events): keep DOMString types in ProgressEvent and IDBVersionChangeEvent #5267
+      - fix(events): touch event handlers only when the page has touch points by @neosun100 in #5225
+      - fix(events): register inline handlers merged onto existing parser elements #5313
+      - fix(events): expose InterestEvent.source through its native prototype #5331
+      - fix(events): reflect StorageEvent reinitialization in prototype getters #5332
+      - fix(events): expose MessageEvent payloads through native prototype getters #5333
+      - test(events): cover fractional offsets after redispatch to a plain target #5015
+      - test(events): check original exception data across Window error handlers #5061
+      - test(events): distinguish selectstart handlers in windowless documents #5162
+      - test(events): check gamepad handler ordering across reassignment #5182
+      - test(events): check listener keys across realms and native EventTarget wrappers #5251
+      - test(events): check reentrant once and abort with distinct UTF-16 keys #5275
+      Navigation, Frames & Session History
+      - feat(history): prune redundant joint steps for a destroyed child context #5156
+      - fix(frames): start unplaced realtime iframes with a zero viewport #4951
+      - fix(navigation): preserve the current document on repeated fragment assignments #5081
+      - fix(navigation): preserve iframe documents for unhandled URL schemes #5090
+      - fix(navigation): resolve link targets from the unqualified attribute #5074
+      - fix(history): prune joint session history when an iframe is removed by @XDLCS in #5185
+      - refactor(history): make iframe history retirement explicit and test popup targets by @XDLCS in #5196
+      - fix(renderer): let other pages run while document navigations load #5238
+      - fix(html): defer document loads for undisplayed object and embed owners #5244
+      - fix(events): expose history and page transition payloads on their prototypes #5327
+      - fix(window): omit shadow tree frames from indexed Window properties #5513
+      Parsing, Scripts & Module Loading
+      - feat(import-map): register inline module URLs without resolving them #5170
+      - feat(script): classify render-blocking script fetches #5201
+      - fix(parser): present rootless XML navigation errors #4546
+      - fix(parser): give malformed raw XML a diagnostic root before the document element #5146
+      - test(parser): switch CDATA handling across streamed SVG, HTML and MathML #5258
+      Fetch, Networking & Service Workers
+      - perf(cache): move cached subresource bytes into the response stream #4936
+      - fix(xhr): choose the streaming text decoder on the first body chunk #4934
+      - fix(service-worker): isolate malformed registrations during URL lookup #4935
+      - perf(xhr): reuse streamed response text at completion #4944
+      - fix(xhr): reuse the selected MIME and adopt decoder output at EOF #4959
+      - perf(xhr): retain raw streaming responses only on demand #4961
+      - fix(content-type): keep the first MIME parameter across case variants #4975
+      - build(site): refresh the Public Suffix List and add a reproducible updater #5193
+      - fix(netinfo): drop NetworkInformation.downlinkMax and type on desktop by @neosun100 in #5221
+      - fix(network): send Chromium's Referer for stylesheet fonts and Range for media by @neosun100 in #5224
+      - fix(fetch): check PDF and screenshot layout requirements before making requests #5334
+      Storage, Profiles & IndexedDB
+      - fix(indexeddb): finish pending database deletes when their bucket is removed #4979
+      - fix(indexeddb): leave quota details null on transaction commit failures #4980
+      - fix(storage): keep browser scratch files and response pools under --profile-dir #5101
+      - fix(storage): require disk pools for private contexts under an explicit profile #5109
+      - refactor(storage): remove the global body pool and restrict implicit runtime constructors to tests #5137
+      - fix(import): keep temporary SQLite query data in memory for profile snapshots #5138
+      - build(storage): upgrade rusqlite to 0.44 and bundled SQLite to 3.55 #5195
+      - test(storage): trace profile writes and response offload in the Linux release smoke #5139
+      - test(storage): check relative path changes and bound the CDP smoke #5141
+      Performance, Timers & Task Scheduling
+      - feat(time): project captured instants onto the shared monotonic epoch #5155
+      - feat(time): remove queued timers without cancelling running intervals #5215
+      - feat(performance): retain cache deliveryType in resource and navigation snapshots #5382
+      - feat(owner-queue): append follow-up work only while a source is ready #5171
+      - fix(performance): serialize legacy navigation from native attributes #5342
+      - fix(performance): keep native timing and navigation identities in toJSON #5360
+      - fix(performance): resolve User Timing boundaries without reading author properties #5361
+      - fix(performance): keep legacy timing attributes in native lifecycle state #5362
+      Web APIs, Encoding & Native Bindings
+      - feat(webidl): expose the current byte length of fixed buffer sources #5175
+      - feat(urlpattern): generate URL components from named groups #5502
+      - Report fullscreen permissions policy violations to ReportingObserver #4883
+      - perf(webidl): avoid hashing interface names on every receiver check #4981
+      - fix(webidl): omit stacks from constructed and cloned exception data #4986
+      - fix(webidl): derive Window event handler accessors for body and frameset #4987
+      - perf(encoding): use SIMD Base64 for binary browser payloads #5194
+      - fix(navigator): resolve plugin collection methods against native entries #5379
+      - fix(webapi): require complete trailing padding in atob #5418
+      - test(encoding): check invalid trails and final flush after empty streaming input #5204
+      - test(encoding): keep pending legacy bytes across empty TextDecoderStream views #5277
+      WPT, Testing & CI
+      - fix(wpt-cross): deliver each BiDi testdriver action to its active channel #4972
+      - fix(tests): restore the DevTools gate on the accesskey click test #5079
+      - Match Linux libc header versions across host and ARMv7 CI packages #5108
+      - fix(wpt): serve .mjs fixture helpers as JavaScript modules #5152
+      - fix(ci): pull the official Rust image from ECR Public on hosted runners #5184
+      - fix(ci): wait for slow benchmark runs before reporting missing results #5484
+      - test(wpt-cross): refresh Release case lists from the full upstream run #4945
+      - test(wpt): refresh wpt-cross case lists from release ffe998c2cf #5311
+      - test(webapi): consolidate 12 browser API regression tests #5321
+      - test(renderer): wake the Page test executor at rendering deadlines #5439
+      - test(ci): stabilize live navigation and IndexedDB waits under load #5458
+      - test(wpt): refresh cross-engine case lists from release 12d2cdb41e #5532
+      V8, Dependencies & Documentation
+      - build(deps): update encoding_rs to 0.8.44 #5186
+      - build(deps): refresh HTTP buffers, Tokio and crossbeam channels #5188
+      - build(deps): refresh Brotli and flate2 and replace yanked pins #5189
+      - build(deps): migrate workspace locks to parking_lot 0.13 #5197
+      - build(v8): upgrade rusty_v8 to 158.1.0 and serde_v8 to 0.323.0 #5230
+      - refactor(workspace): group audio, video and image crates under multi-media #5240
+      - build(v8): move Moli's V8 bindings to lexmount/moli_v8 #5413
+      - docs: add Arabic README translation by @moamen-ui in #5480
+      New Contributors
+      - @moamen-ui made their first contribution in #5480
+      Full Changelog: https://github.com/lexmount/moli/compare/v1.1.32...v1.1.33
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/lexmount/moli/releases/tag/v1.1.33
+  ReleaseTime: 2026-12-21T06:01:38.0000000Z
