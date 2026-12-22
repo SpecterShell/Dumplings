@@ -1,0 +1,127 @@
+StateFormat: 2
+State:
+  Version: 19.8.9
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/can1357/oh-my-pi/releases/download/v19.8.9/omp-windows-x64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/can1357/oh-my-pi/releases/tag/v19.8.9
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      @oh-my-pi/pi-agent-core
+      Fixed
+      - Steering messages with audio now wait for the next request so their audio is counted against the model’s decoded-audio limit (#23115 by @YupiG123, #23848 by @camjac251).
+      - Agent.buildSideRequestContext accepts the destination model so compaction uses that model’s image and audio limits, even when it differs from the active model (#23848 by @camjac251).
+      - Fixed an issue where resuming a run after a !! command or another message excluded from context could skip unanswered tool calls (#23490 by @eggpeat).
+      @oh-my-pi/pi-ai
+      Added
+      - Added thinkingTitles to show short, live titles of what Claude is working on instead of thinking summaries.
+      - Stencil now supports image generation and editing with xai/grok-imagine-image-2.0 and xai/grok-imagine-image, using up to five reference images.
+      - video_read results can now include a note after the frames to give the model additional context, such as why the audio is missing (#23848 by @camjac251).
+      Changed
+      - Strict tools on Claude Opus 5.6 and Sonnet 5.6 no longer have the optional and union parameter limits imposed on earlier models.
+      Fixed
+      - Fixed HTTP 422 errors in Gemini Decision on OpenRouter when question IDs contain characters such as / or :, or when images accompany structured state.
+      - System One now reports provider refusals as refusals rather than malformed responses.
+      - Fixed Claude Opus 5.6 and Sonnet 5.6 requests timing out during long reasoning, and fixed Amazon Bedrock requests using medium effort when thinking was disabled.
+      - Gemini now honors the selected Google service tier when using a thinking budget. Turning reasoning off now disables thinking in Ollama and Devin without dropping chats that still have an unused persistent setting (#23536 by @eggpeat).
+      - Claude prompt-cache keepalive now stops when you close or switch sessions, disable keepalive, or abort a stream. It also stops after stream failures or an hour of inactivity on a stalled stream (#23608 by @eggpeat).
+      - Removing a Claude account during credential selection no longer transfers its quota block or Fast-mode refusal to a healthy account. Fast requests also check other accounts if the only confirmed Fast-capable account becomes blocked during a usage check (#23578 by @eggpeat).
+      - Fixed MCP tool calls being rejected when schema rules in pattern or patternProperties use Unicode escapes such as \p{L} (#23838).
+      - Neuralwatt usage reports now show daily free energy and its 14-day history, subscription energy, API credits, and the current month's metered cost (#23831 by @dany-on-demand).
+      @oh-my-pi/pi-catalog
+      Added
+      - Added Grok Imagine Image 2.0 and Grok Imagine Image to the Stencil provider, and Gemini Decision 2 to Stencil Cloud as a judge model for up to 1,000 questions per request.
+      - Added Claude Opus 5.6 to the bundled catalog for OpenCode Console, and Claude Opus 5.6 and Sonnet 5.6 for Command Code.
+      - Added decoded-audio-byte-budget and decoded-audio-bytes-per-second compatibility settings for per-request decoded audio limits. OpenAI Responses models declare a 60 MiB limit at 48,000 bytes per second (#23115 by @YupiG123, #23848 by @camjac251).
+      - Added Neuralwatt provider support, with model availability, pricing, and reasoning effort options based on your API key (#23831 by @dany-on-demand).
+      Changed
+      - Claude Opus 5.6 is now the default on Anthropic, Cursor, Kilo, Vercel AI Gateway, OpenCode Console, LiteLLM, and Bifrost. Command Code now defaults to Claude Sonnet 5.6, and the slow role tries Opus 5.6 before Opus 5.5.
+      Fixed
+      - Refused Claude Sonnet 5.6 requests can now use fallback credit when retried on Claude Sonnet 5.
+      - Corrected the catalog price for Claude Opus 5.6 on Cursor, which was incorrectly listed as $0.
+      - Fixed image input support for Claude Opus 5.6 and Sonnet 5.6 on Kilo.
+      @oh-my-pi/pi-coding-agent
+      Added
+      - Enable thinkingTitles to see what Claude is working on in the thinking block and on the working line.
+      - Use Grok Voice 3.0 for Stencil Cloud /live calls by setting live.model to xai/grok-voice-3.0. Calls use the local microphone and speakers, not the remote viewer’s. Switch between GPT-Live and Grok Voice during a call by pressing m or clicking the model name in Tern. The call reconnects with the conversation so far and remembers your choice for the session.
+      - Use generate_image with just a Stencil login. It falls back to Grok Imagine Image 2.0 when no other image provider is available.
+      - Minimize mid-turn asides to one line with Alt+S (app.btw.fold) or Tern’s minimize button. Asides also minimize when you send another aside or the agent finishes its turn, but requests passed to the agent stay visible. In Tern, Alt+S minimizes the /btw note instead if it’s newer than the latest aside.
+      - Connect Neuralwatt models with /login neuralwatt or NEURALWATT_API_KEY. /usage and omp usage show free energy and its 14-day history, subscription energy, API credits, and this month’s metered cost (#23831 by @dany-on-demand).
+      Changed
+      - Claude Opus 5.6 and Sonnet 5.6 now discard turns that fail schema validation and retry them up to three times.
+      Fixed
+      - after_provider_response now includes the signing credential ID so extensions can attribute rate-limit headers to the correct stored account (#23841).
+      - With Hide Thinking Blocks enabled, Tern now shows a live Thinking… indicator without revealing reasoning text or leaving an entry in chat history (#23830).
+      - Tern now shows a /btw question below the mid-turn aside that preceded it.
+      - GPT-6.3 Astra sessions no longer fail with audio_too_large after accumulating more than 64 MiB of decoded audio. Requests omit the oldest recordings as needed and include notes pointing to their sources so they can be retrieved (#23115 by @YupiG123, #23848 by @camjac251).
+      - /usage and omp usage now label overdrawn dollar balances as debt instead of showing a negative amount left.
+      - Spotlight no longer rewrites read, bash, or eval results consumed by programs through Eval or shell commands, so those programs receive the full output (#23491 by @eggpeat).
+      - LSP code_actions now targets diagnostics on the requested line, so a quick fix no longer edits an earlier line with the same fix title (#23576 by @eggpeat).
+      - Circular model fallback chains now end the turn with an error instead of switching models indefinitely (#23537 by @eggpeat).
+      - The idle status-line clock now starts and stops with time-limited /loop mode (#23775 by @eggpeat).
+      - Eval agent() handles remain usable across later cells after completed jobs leave the job list, preserving access to results and structured data through wait(), handle.wait(), handle.status, and handle.cancel() (#23788 by @eggpeat).
+      - Completed background shell commands now save their full output to the advertised local:// file, which remains readable after the job leaves the list (#23781 by @eggpeat).
+      - Moving a session to another project or starting a new ephemeral session no longer carries the previous project’s memory into the system prompt (#23779 by @eggpeat).
+      - write now reports when automatic formatting changes the saved file so follow-up edits can use the actual on-disk content (#23776 by @eggpeat).
+      - tab.observe({ viewportOnly: true }) now stops promptly when its deadline expires or the caller cancels it (#23777 by @eggpeat).
+      - SQLite ?q= and ?where= reads now preserve literal + signs so arithmetic and date modifiers run as written (#23774 by @eggpeat).
+      - Enabling an MCP server now respects disabled project MCP configuration: it neither loads project server definitions nor sends the project’s Exa key (#23768 by @eggpeat).
+      - Configured Exa MCP servers now stay connected when native Exa is disabled or when web_search cannot use Exa because providers.webKeyless is off and no Exa key is configured (#23768 by @eggpeat).
+      - Resuming an idle chat no longer incurs duplicate prompt-cache charges when an MCP server connects during the first request.
+      @oh-my-pi/pi-metaharness
+      Changed
+      - Harbor benchmarks now use Claude Sonnet 5.6 by default.
+      @oh-my-pi/pi-natives
+      Added
+      - Added LiveSocketAudio for live voice calls. It captures microphone audio with echo cancellation, noise suppression, and automatic gain control, and plays incoming audio. The host app sends and receives Opus packets over its own socket.
+      What's Changed
+      - fix(ai): compiled json schema patterns in unicode mode by @roboomp in https://github.com/can1357/oh-my-pi/pull/23845
+      - feat: bundle Neuralwatt chat models and report energy quotas by @dany-on-demand in https://github.com/can1357/oh-my-pi/pull/23831
+      - fix(coding-agent,agent,catalog): keep sessions under OpenAI's decoded-audio limit by @camjac251 in https://github.com/can1357/oh-my-pi/pull/23848
+      - fix(agent): resume pending tool calls after display-only messages by @eggpeat in https://github.com/can1357/oh-my-pi/pull/23490
+      - fix(spotlight): skip shaping for programmatic read, bash, and eval calls by @eggpeat in https://github.com/can1357/oh-my-pi/pull/23491
+      - fix(ai): preserve Gemini service tiers and honor reasoning-off flags by @eggpeat in https://github.com/can1357/oh-my-pi/pull/23536
+      - fix(coding-agent): bound retry fallback walks so cyclic chains terminate by @eggpeat in https://github.com/can1357/oh-my-pi/pull/23537
+      - fix(lsp): filter code action diagnostics to the requested line by @eggpeat in https://github.com/can1357/oh-my-pi/pull/23576
+      - fix(ai): keep quota blocks on the right OAuth account after removal by @eggpeat in https://github.com/can1357/oh-my-pi/pull/23578
+      - fix(ai): stop Claude cache keepalive on close, failure, and opt-out by @eggpeat in https://github.com/can1357/oh-my-pi/pull/23608
+      - fix(mcp): keep Exa MCP servers native web search cannot replace by @eggpeat in https://github.com/can1357/oh-my-pi/pull/23768
+      - fix(read): preserve + in SQLite ?q= and ?where= selectors by @eggpeat in https://github.com/can1357/oh-my-pi/pull/23774
+      - fix(coding-agent): sync status-line clock on mode changes by @eggpeat in https://github.com/can1357/oh-my-pi/pull/23775
+      - fix(write): report format-on-write drift in write tool results by @eggpeat in https://github.com/can1357/oh-my-pi/pull/23776
+      - fix(browser): honor abort signal during viewport-only observe() by @eggpeat in https://github.com/can1357/oh-my-pi/pull/23777
+      - fix(coding-agent): key memory-snapshot cache by root and session id by @eggpeat in https://github.com/can1357/oh-my-pi/pull/23779
+      - fix(coding-agent): keep background shell job output readable after 30s by @eggpeat in https://github.com/can1357/oh-my-pi/pull/23781
+      - fix(eval): retain settled agent handle results after job eviction by @eggpeat in https://github.com/can1357/oh-my-pi/pull/23788
+      Full Changelog: https://github.com/can1357/oh-my-pi/compare/v19.8.8...v19.8.9
+  ReleaseTime: 2026-12-22T02:20:57.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: can1357.oh-my-pi
+    PackageVersion: 19.8.9
+    SourceVersion: 19.8.9
+    PackageLocale: en-US
+    PublicationBindings:
+    - Mode: PullRequest
+      Writer:
+        Kind: GitHub
+        RepositoryId: "395891736"
+        ManifestPath: manifests
+      Destination:
+        Kind: GitHub
+        RepositoryId: "197275551"
+        ManifestPath: manifests
+      BaseRef: master
+  Lookup:
+    Repository: can1357/oh-my-pi
+    Tag: v19.8.9
+    ReleaseId: "492149514"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []

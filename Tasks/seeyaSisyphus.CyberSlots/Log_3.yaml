@@ -1,0 +1,55 @@
+StateFormat: 2
+State:
+  Version: 1.3.1
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/seeyaSisyphus/cyberslots/releases/download/v1.3.1/CyberSlots-1.3.1-win-x64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      ✨ New in this release
+      - 📝 Custom prompt library on desktop & mobile — save reusable prompts in a dedicated local library (userData/prompts.json) with safe import validation and automatic .bak backups before overwrites. Manage prompts under Settings → Tools → Prompts on desktop or from the + menu drawer on mobile; on desktop, the quick-insert button defaults to the + menu to keep the composer bar clean (and can be pinned back inline in Settings).
+      - 🧭 Tri-state provider labels & opt-in endpoint hosts — the provider prefix option is now a three-state dropdown (multiple providers only, always, or never), paired with an optional Show custom endpoint host toggle (off by default). Hosts are sanitized to origins only, exclude official domains, and stay hidden behind desktop hover tooltips and search until enabled.
+      - 🗑️ Inline session deletion with two-step confirmation — desktop sidebar context menus and session header ⋯ menus add Delete chat right below Archive chat, with an in-place red confirmation step, worktree safety prompts, and clear disabled reasons while locked, running, awaiting approval, or active in a race or SideChat.
+      - ⚡ Faster startup & calmer "Checking…" engine states — engine discovery now runs asynchronously with fast/full snapshot tiers, startup display-name caching, and per-engine catalog loading. Engine cards, onboarding, and model pickers show neutral Checking… states instead of falsely warning "not installed" or "not signed in" while probes are in flight.
+      - 🚀 Lower memory usage & smoother streaming — switched message storage to streaming atomic writes and non-resident cold reads, moved remote reads and image attachment inlining off the main event loop, cached git status with background diff-history backfill, eliminated large SSE/MCP buffer copies, tightened memory-pressure cleanup, and added incremental message-list rendering.
+      - 💾 Shadow git storage cleanup controls — Settings → Storage now shows per-repo usage with one-click cleanup for archived snapshots, backed by a tighter 1 GiB default cap and tiered retention for archived sessions.
+      🐛 Bug fixes
+      - 🪟 Windows Antigravity (agy) detection & %VAR% path expansion — automatically detects official agy installs under %LOCALAPPDATA%\agy\bin and %USERPROFILE%\.gemini\bin, expands literal %VAR% entries in PATH and explicit CLI paths on Windows (skipping empty or undefined duplicate keys and stripping outer quotes after expansion), and updates the CLI path placeholder hints (#38, closes #37).
+      - 🧹 Unbounded shadow git growth & stalled GC — fixed shadow git packs growing indefinitely when 7-day GC throttling stalled; added free-space prechecks, immediate tmp_pack cleanup on failure, 24-hour backoff, dead-worktree cleanup, and a 10 MiB snapshot limit that freezes oversized tracked files instead of reporting fake deletions.
+      - 🪟 Global confirmation layering & Esc routing — placed global blocking confirmation dialogs on a dedicated top tier so they can no longer hide behind open dialogs, fixed Esc closing order so nested popovers close first, and preserved safe focus when replacing dialogs.
+      - 📝 Prompt popover focus & simplified forms — fixed the prompt picker stealing focus back from the composer while closing (preserving caret insertion), simplified the create/edit form, cleaned up the empty state to a single centered create action, and fixed discard-confirmation stacking.
+      - 🏁 Mission Control alignment & unread flicker — matched zoomed dialog radii to regular chat cards, integrated card top rails flush inside the composer with the collapse button beside send, stopped top-bar counts/unread indicators from jumping ahead before arriving cards settle, prevented manual stops from marking chats unread, and removed first-frame arrival flicker.
+      - 🧭 Codex provider switching & fallback notice noise — silenced routine "Model metadata not found, defaulting to fallback metadata" notices for third-party provider models (kept in debug logs only), and let warmed-up empty new sessions switch Codex providers immediately without unnecessary rebuild prompts.
+      - 💬 Session prompt acks & sidebar alignment — fixed session:prompt dispatch ack edge cases and stripped oversized handover seeds from IPC session broadcasts; aligned the sidebar footer entries (Automations, Archived, CyberSlots) onto the same vertical text axis as the conversation tree.
+      🙌 Contributors
+      - @final00000000 — Windows Antigravity (agy) installation detection and PATH %VAR% expansion (#38).
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      ✨ 本版本新增
+      - 📝 双端自定义提示词库 — 新增本地独立存储（userData/prompts.json）的提示词库，支持安全导入校验与覆盖前 .bak 备份；桌面端可在 设置 → 工具 → 提示词 管理，移动端从 + 菜单抽屉唤起。桌面端默认收进 + 菜单以保持输入框底栏克制，也可在设置页拖回底栏。
+      - 🧭 Provider 前缀三态下拉与自定义站点 Host 渐进披露 — 原布尔开关升级为三态下拉（仅多 Provider / 一律显示 / 不显示），并新增默认关闭的「显示自定义站点地址（Host）」副开关；仅保留脱敏后的 origin 并排除官方域名，默认仅在桌面悬停提示与搜索中匹配，开启后才按需显示。
+      - 🗑️ 桌面端原地删除对话 — 侧栏右键菜单与会话顶栏 ⋯ 菜单在「归档对话」下方新增「删除对话」，采用红色危险态原地二次确认与 worktree 安全确认，并在锁定、执行中、待审批、赛马或 SideChat 活跃时明确提示禁用原因。
+      - ⚡ 启动提速与「探测中…」三态展示 — 引擎探测改为异步调度与 fast/full 分档快照，增加启动展示名兜底缓存与按引擎子集加载目录；引擎配置卡、引导页与模型选择器在探测期间显示中性「探测中…」，不再误报未安装或未登录。
+      - 🚀 内存下降与流式更顺滑 — 消息库改为流式原子写与非驻留冷读，远程消息读取与图片附件内联全部异步化，收敛 git status 短缓存与后台变更补账，消除 SSE/MCP 大帧拷贝并扩展内存压力回收；渲染层引入消息流增量缓存，减少流式重绘开销。
+      - 💾 影子 Git 存储清理入口 — 设置页存储占用新增按仓明细与「清理已归档快照」操作，配合更紧凑的 1 GiB 默认上限与归档会话分级保活策略。
+      🐛 问题修复
+      - 🪟 Windows Antigravity（agy）探测与 %VAR% 路径展开 — 自动探测 %LOCALAPPDATA%\agy\bin 与 %USERPROFILE%\.gemini\bin 官方安装目录，在 Windows 上展开 PATH 与显式 CLI 路径中的 %VAR% 字面量（跳过空/未定义同名键并剥离外层引号），同步更新 CLI 路径占位提示（#38，关闭 #37）。
+      - 🧹 影子 Git 空间膨胀与 GC 失灵 — 根治 7 天节流卡死导致的 pack 反复膨胀；补齐磁盘空间预检、失败即清 tmp_pack、24 小时退避、死托管 worktree 清理，以及 10 MiB 快照上限（已跟踪大文件原地冻结，不再误报删除）。
+      - 🪟 全局确认框层级与 Esc 仲裁 — 将全局阻塞确认宿主统一收口到顶层档位，避免被打开的弹窗遮挡，修复 Esc 总是优先关闭最顶层活动浮层，并在替换弹窗时保持安全焦点。
+      - 📝 提示词浮层抢焦点与表单精简 — 修复关闭离场动画期间抢走输入框焦点并破坏光标插入的问题；移除冗余摘要字段，空库态仅保留居中唯一新建入口，并修复弃稿确认窗层级倒置。
+      - 🏁 总控台对齐与未读闪烁 — 放大弹窗回归普通对话圆角，卡内 TopRails 一体并入输入框并将收起钮移至发送钮左侧；修复卡片落位前顶栏计数提前跳变、手动停止误标未读及到达动画首帧透明闪烁。
+      - 🧭 Codex 切换与元数据回落提示 — 对第三方 Provider 模型的例行 Model metadata not found 回落提示静音（仅留 debug 日志）；预热期空会话切换 Codex Provider 可立即丢弃旧线程，不再误弹重建确认。
+      - 💬 会话派发应答与侧栏对齐 — 修正 session:prompt dispatch ack 边界并从 IPC 广播中剥离交接种子载荷；侧栏底部三项入口（自动化、已归档、CyberSlots）与上方会话树文字纵轴对齐。
+      🙌 鸣谢贡献者
+      - @final00000000 — 贡献 Windows 下 Antigravity（agy）安装探测与 PATH %VAR% 展开修复（#38）。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/seeyaSisyphus/cyberslots/releases/tag/v1.3.1
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/seeyaSisyphus/cyberslots/releases/tag/v1.3.1
+  ReleaseTime: 2026-12-22T01:38:13.0000000Z

@@ -1,0 +1,59 @@
+StateFormat: 2
+State:
+  Version: 1.8.0
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: hashgentic-v1.8.0-windows\hashgentic.exe
+    InstallerUrl: https://github.com/Hash-7777/HashGentic-CLI/releases/download/v1.8.0/hashgentic-v1.8.0-windows.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      You explain the same house rules to your agent every morning. What if it could just read them?
+      In 1.8.0 it can. Put a guide in your project, name it once, and HashGentic loads it before it starts. The same release makes the sandbox around every command stricter, and fixes the small things that used to end a good run early.
+      Download 1.8.0 · See the changes · Read the security notes
+      Teach it once
+      Save this as skills/house-style/SKILL.md in a project.
+      ---
+      name: house-style
+      description: How we write and test code here
+      ---
+      Every function gets a one-line docstring and a unittest.
+      Start hashgentic -C . and name it.
+      Bring cart.py in line. Use $house-style.
+      - The open format. Skills made for other agents work as they are, from skills or .agents/skills in a project, or from ~/.agents/skills for every project. /skills lists them.
+      - Read when needed. The model sees names and descriptions. A guide and the files beside it load only when a task calls for them, and a loaded guide is the last thing shortened in a long chat.
+      - No extra power. A guide is text. Commands and edits that follow from it still ask, still meet the blocklist and still run in the sandbox.
+      A stricter sandbox
+      - Hardened throughout. The command sandbox, the check for commands that only read, and the blocklist are all stricter.
+      - Folders you close stay closed. List them in ~/.hashgentic/closed-folders, one a line. No permission level opens them.
+      - Your keys stay out. The API keys HashGentic reads from the environment are kept from agent commands.
+      - It asks before losing work. git commands that throw away uncommitted changes now need a yes.
+      - Safe commands run again. Lines such as cat file | shasum and make || python3 fallback.py are no longer refused by mistake.
+      More projects can be proven
+      - Node on macOS. Projects kept under your home folder run their tests inside the sandbox.
+      - Version managers. Node, Python and Ruby installed in your home folder work on macOS, and commits carry your own git name.
+      - The right Python runner. A project is checked with the runner its tests use and the Python you have.
+      - Tests with a server. When a test needs a port and Network for commands is ask, HashGentic offers to run it again with the network. Otherwise it says why the test cannot run.
+      Runs that finish
+      - Links are welcome. A task that names a file to change keeps the project open when it also holds a web link or a localhost address.
+      - Code is not a loop. Equal lines in code, tables and lists no longer cut a reply short.
+      - A busy provider gets time. HashGentic waits and asks again, up to four times. An empty balance still ends the run at once.
+      - Nothing left behind. A command that starts a server returns right away, and stopping a run ends everything it started.
+      - A no is a no. When you decline the internet for a command, the model is told not to look for another way to install.
+      - Friendlier scripts. A headless task may begin with a dash. An empty task, a missing folder or a closed one stops with a clear message.
+      - More languages by name. Tasks that name files such as .rb, .swift, .kt or .vue are recognized as project work.
+      Good to know
+      - Read a skill before you add it. Guides are written by others. HashGentic shows one that tries to take over as data, but no check catches everything.
+      - Skills with scripts on Windows belong inside the project, since commands there see only the project's folders. A skill that needs a program you do not have still needs you to install it.
+      - Project tests that need an API key no longer find it in the environment of agent commands. Run those yourself with !.
+      - One library is still waiting. The Word and Excel readers carry an older ZIP release with eight open advisories, which apply to extracting files to disk. HashGentic reads files by name and never extracts them.
+      - Keys are still plain text. Keys saved with /key are protected by your user account, not encrypted. The screen was tried by hand on macOS; Windows and Linux ran the automated checks.
+      README · Changelog · Security · Star HashGentic
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/Hash-7777/HashGentic-CLI/releases/tag/v1.8.0
+  ReleaseTime: 2026-12-22T02:21:28.0000000Z
