@@ -1,0 +1,55 @@
+StateFormat: 2
+State:
+  Version: 0.1.7108
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.7108/magpie-cli-windows-amd64.exe
+  - Architecture: arm64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.7108/magpie-cli-windows-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Performance
+      Opening Usage on All time for the first time after magpie starts now takes less CPU: each request in your history is added up once and that sum goes to every group it belongs to (its day, agent, model, account and session), instead of being added up again for each group.
+      Measured on a test Mac's real history, cold period=all read after magpie settled, 6 rounds each:
+
+      |                                           | Before (v0.1.7098) | After (v0.1.7108) | Change |
+      | ----------------------------------------- | ------------------ | ----------------- | ------ |
+      | CPU per first All read                    | 25.02 s            | 22.82 s           | −8.8%  |
+      | Garbage collections per read              | 85.5               | 81.5              | −4.7%  |
+      | Memory made while summing 20,000 requests | 59.5 MB            | 2.7 MB            | −95%   |
+
+      Kept requests from deleted session files are now matched only against the messages they share, not a table of every message in the period (2.6 MB less made per read for 20,000 requests).
+      No cache is rebuilt on this update.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      Bug Fixes
+      Usage
+      - The All usage page now counts each row once and no longer duplicates calls on first read.
+      Sessions
+      - Kept calls in sessions are now matched only to live calls from their own messages.
+      性能
+      magpie 启动后第一次打开「用量」的全部时间段，CPU 占用更低了：历史里的每个请求只累加一次，再把结果加到它所属的每个分组（日期、agent、模型、账号、会话），不再为每个分组各算一遍。
+      在测试用的 Mac 上用真实历史测量，magpie 空闲后冷读 period=all，各跑 6 轮：
+
+      |                             | 优化前 (v0.1.7098) | 优化后 (v0.1.7108) | 变化  |
+      | --------------------------- | ------------------ | ------------------ | ----- |
+      | 第一次读「全部」的 CPU      | 25.02 秒           | 22.82 秒           | −8.8% |
+      | 每次读的垃圾回收次数        | 85.5               | 81.5               | −4.7% |
+      | 累加 2 万个请求时分配的内存 | 59.5 MB            | 2.7 MB             | −95%  |
+
+      已删除会话文件里保留下来的请求，现在只和同一条消息的请求比对，不再为整个时间段的所有消息建表（2 万个请求每次少分配 2.6 MB）。
+      这次更新不会重建任何缓存。
+      错误修复
+      用量
+      - All usage 页面现在每行只计数一次，且首次读取时不再重复计算调用。
+      会话
+      - 会话中保留的调用现在仅与来自其自身消息的实时调用匹配。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/yetone/magpie/releases/tag/v0.1.7108
+  ReleaseTime: 2026-12-22T18:17:53.0000000Z
