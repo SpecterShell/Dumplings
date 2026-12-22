@@ -1,0 +1,132 @@
+StateFormat: 2
+State:
+  Version: 19.8.10
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/can1357/oh-my-pi/releases/download/v19.8.10/omp-windows-x64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/can1357/oh-my-pi/releases/tag/v19.8.10
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      @oh-my-pi/pi-ai
+      Added
+      - /login fireworks-nexus signs in to a Fireworks Nexus plan, and omp usage shows its 5-hour and monthly limits (#23851 by @eggpeat).
+      - Added the ollama-systemone judgment API for decision models on Ollama and Ollama Cloud, with image support (#23859).
+      - Added groupResetCreditsByClears, which groups an account's spendable saved-reset credits by the limits they clear (#19894 by @Xytronix).
+      Fixed
+      - Devin's SWE-2.1, SWE-2 and SWE-2 Flash stay selectable on Pro, Max and Teams plans after the daily or weekly quota is spent, and a quota refused on a metered model no longer blocks them (#23392 by @Xytronix).
+      - resets.redeem no longer spends the Claude grant offered next when the target names no credit and the account holds grants that clear different limits; it returns credit_choice_required and spends nothing (#19894 by @Xytronix).
+      - Fixed turns failing instead of retrying after transient WebSocket closes (1001, 1006, 1012, or 1013) or truncated auth gateway tunnel responses (#23817 by @joshrzemien).
+      - Devin's SWE-2.1, SWE-2 and SWE-2 Flash stay selectable on Pro, Max and Teams plans after the daily or weekly quota is spent, and a quota refused on a metered model no longer blocks them (#23392 by @Xytronix)
+      @oh-my-pi/pi-catalog
+      Added
+      - Added the fireworks-nexus provider: the auto router plus the open models and serving lanes your Nexus plan includes (#23851 by @eggpeat).
+      - Added Kimi K3.2 Flash support on Kimi Code (k3.2-flash) and the Moonshot API (kimi-k3.2-flash): official list pricing ($0.30/$1.20 per MTok, $0.006 cache read, $0.30 5m cache write), a 131K output cap, canonical score aliasing, and K3's reasoning and wire contract (#23890 by @eggpeat).
+      Changed
+      - The slow and advisor roles now default to GPT-6.3 Astra on Codex logins, and to GPT-6.2 Sol instead of GPT-5.6 Sol elsewhere. Both try Kimi K3.1 Pro before K3.
+      - The slow role now tries Claude Opus 5.6 before Fable 5.2. advisor still prefers Fable 5.2, so on Claude-only logins it reviews with a different model than the default Opus 5.6.
+      - The smol role now uses GPT-6 Luna instead of GPT-5.3 Codex Spark on OpenAI API keys and instead of GPT-5.6 Luna on Codex, and tries Gemini 3.5 Flash-Lite instead of 3.1 Flash-Lite.
+      Fixed
+      - Ollama Cloud and local Ollama decision models such as clef-2:35b-a3b are now listed as judge models instead of chat models (#23859).
+      - Long Muse requests through Meta and Muse Code no longer hit spurious context-overflow errors and compaction: omp now leaves enough room below the context window when it lowers the requested output (#23895 by @iliaal).
+      - Devin's quota tiers list SWE-2.1, SWE-2 and SWE-2 Flash as the pool Pro, Max and Teams plans do not meter (#23392 by @Xytronix).
+      - New dated DeepSeek V4.1 Flash snapshots on Alibaba Token Plan now get their 1M context window and 384K output limit, so auto-compaction works on them (#23593 by @niteshmanav).
+      - Fixed GitHub Copilot mai-code-2-flash failing with HTTP 400 on MCP routing hints and other requests that set a temperature (#23876).
+      - Fixed auto-compaction never running, and images not being sent, on a Claude model newer than your omp version (#23844 by @will-bogusz)
+      - Devin's quota tiers list SWE-2.1, SWE-2 and SWE-2 Flash as the pool Pro, Max and Teams plans do not meter (#23392 by @Xytronix)
+      @oh-my-pi/pi-coding-agent
+      Added
+      - With Steering Target set to aside, Tab on an empty prompt minimizes the open aside above it; a shown prediction still takes Tab first
+      - The Fireworks Tier setting now also applies to Fireworks Nexus models that have a Priority lane (#23851 by @eggpeat).
+      - Added a hidden --resume-prefix '<json argv array>' flag so launchers that wrap omp are kept when a terminal restores the session (#21064 by @Dangerboi)
+      - omp usage reset and /usage reset list each saved reset's id and title, and for Claude the limits it clears; the /usage reset picker shows the selected account's resets too (#19894 by @Xytronix).
+      Changed
+      - Changed the advisor role to try its own model preferences before the slow chain when no advisor or slow role is configured, so Claude-only logins review with a different model than the default
+      - In Tern, interactive (pty) commands open in a compact terminal floating at the top of the pane instead of a sheet covering the chat.
+      - In Tern, /btw answers now look like mid-turn asides, open and minimized, and their text and code blocks select and copy like the agent's own replies. Right-click the question for the side chat's own actions.
+      - In Tern, the minimize button on a mid-turn aside now shows only while the pointer is on the aside, like the buttons on a /btw answer.
+      Fixed
+      - Bash calls in Zed and other ACP editors now always run in omp's own shell, so built-in utilities, internal URLs and persistent shell state work there. Zed still shows a live terminal for each command, with its colors
+      - When an editor starts omp on another machine (ssh host omp acp), omp now reads and writes its own files instead of same-named files on the editor's machine, and says so
+      - Starting omp from a source checkout no longer repoints Chrome's browser relay at that checkout
+      - Zed and other ACP editors now show one line when a background job finishes, instead of the full notice written for the model
+      - In Tern, mid-turn asides no longer show a "/btw answer ready" message when they finish.
+      - /usage now shows how far a window past its limit is used (for example, 107% used in red) instead of 0% free or 100%.
+      - Opening a folder that came with its own .git (an unpacked archive, a shared drive) no longer runs commands set in that repository's git config (#23864).
+      - Ollama and Ollama Cloud decision models such as Clef now work as the judge role without a models.yml entry, instead of failing with HTTP 400 and falling back to the next judge (#23859).
+      - omp usage reset and /usage reset take <provider>/<credential id>:<credit id> to spend exactly that saved reset, refuse a bare target when the account holds resets that clear different limits, show per-reset rows in the /usage reset picker, name the expiring grant in the expiry banner, and hold wider automatic Claude restores when a narrower grant is banked (#19894 by @Xytronix).
+      - Fixed an Anthropic 403 oauth_not_allowed_for_organization on a failover account also blocking the healthy pinned account for seven days (#23357, #23521 by @azharpratama).
+      - Fixed sessions leaving out images after model discovery reported image support when models.yml sets the model's contextWindow (#23840 by @pedropaulovc)
+      - Reading a PowerPoint deck now shows speaker notes under the slide they belong to (#23856 by @wolfiesch)
+      - Keyless Exa web search results include page excerpts and publication dates again instead of only titles and links (#23461 by @tuschla).
+      - Web search queries that contain prose such as Agent host: tgrep ... are no longer turned into a site: filter that returns nothing; site: example.com with a space still filters by domain (#23462 by @tuschla).
+      - Web search queries such as Retry after: 5 seconds keep the word after after:, before:, since: or until: when it is not a date, instead of silently dropping it (#23464 by @tuschla).
+      - Threshold compaction now stops once spotlight and shake together free enough context, instead of judging each by its own savings and running the next method anyway (#23549 by @sharifhh).
+      - Edit, Rewind and Fork now list a prompt started with /skill:<name>, which was silently missing from the branch picker. (#23731 by @mattmireles)
+      - Fixed local memory consolidation keeping the oldest raw memories and cutting mid-age entries in half when the corpus exceeds its prompt budget; it now keeps the newest whole entries and drops the oldest (#23681).
+      - omp usage and omp usage --json now fail with an error when the auth broker's usage fetch fails, instead of exiting 0 with every account listed as having no usage data (#23725 by @baekjosh).
+      - ast_grep reports when a URL could not be fetched instead of saying no matches were found (#23428 by @will-bogusz)
+      @oh-my-pi/pi-natives
+      Fixed
+      - Fixed a background job that outlives the command that started it sometimes finishing with its last output missing.
+      - Fixed an EXIT trap set at the start of a ; / && command list running before the rest of the list when shell output minimization is on (#23554, #23741 by @woustachemaxd).
+      What's Changed
+      - feat(fireworks-nexus): add Fireworks Nexus provider, auto router attribution, priority tier, and usage metering by @eggpeat in https://github.com/can1357/oh-my-pi/pull/23851
+      - fix(vcs): stopped git status from running repository commands by @can1357 in https://github.com/can1357/oh-my-pi/pull/23868
+      - fix(ai): keep Devin's free SWE models serving past a spent quota by @Xytronix in https://github.com/can1357/oh-my-pi/pull/23392
+      - fix(usage): spend the saved reset the user chose, not whichever is offered next by @Xytronix in https://github.com/can1357/oh-my-pi/pull/19894
+      - feat(coding-agent): let a launcher prefix the OSC 7577 resume command by @Dangerboi in https://github.com/can1357/oh-my-pi/pull/21064
+      - fix(coding-agent): report failed URL fetches in AST searches by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/23428
+      - fix(web-search): read snippets and dates from the current Exa MCP format by @tuschla in https://github.com/can1357/oh-my-pi/pull/23461
+      - fix(web-search): keep non-date words after a space-separated date directive by @tuschla in https://github.com/can1357/oh-my-pi/pull/23464
+      - fix(auth): avoid blocking pinned healthy account on failover org-policy 403 by @azharpratama in https://github.com/can1357/oh-my-pi/pull/23521
+      - fix(coding-agent): accumulate shake savings across the compaction fallback chain by @sharifhh in https://github.com/can1357/oh-my-pi/pull/23549
+      - fix(catalog): fill model limits for dated DeepSeek V4.1 Flash snapshots on alibaba-token-plan by @niteshmanav in https://github.com/can1357/oh-my-pi/pull/23593
+      - fix(cli): failed omp usage when the auth broker's usage fetch failed by @baekjosh in https://github.com/can1357/oh-my-pi/pull/23725
+      - fix(shell): kept chains that set a trap out of the segmented minimizer by @woustachemaxd in https://github.com/can1357/oh-my-pi/pull/23741
+      - fix(ai): retry transient WebSocket disconnects and truncated tunnel responses by @joshrzemien in https://github.com/can1357/oh-my-pi/pull/23817
+      - fix(coding-agent): rebind the session when discovery changes image support by @pedropaulovc in https://github.com/can1357/oh-my-pi/pull/23840
+      - fix(catalog): give newly released Claude models their context window and image support by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/23844
+      - fix(coding-agent): matched pptx speaker notes to their slide by @wolfiesch in https://github.com/can1357/oh-my-pi/pull/23856
+      - fix(catalog): omitted sampling params for copilot mai-code-2-flash by @roboomp in https://github.com/can1357/oh-my-pi/pull/23879
+      - fix(web-search): stop turning prose like "host: word" into a site filter by @tuschla in https://github.com/can1357/oh-my-pi/pull/23462
+      - fix(memories): dropped oldest raw memories whole in phase 2 input by @roboomp in https://github.com/can1357/oh-my-pi/pull/23682
+      - fix(coding-agent): list skill prompts in get_branch_messages by @mattmireles in https://github.com/can1357/oh-my-pi/pull/23731
+      - feat(catalog): add Kimi K3.2 Flash pricing, 131K cap, and K3 contract by @eggpeat in https://github.com/can1357/oh-my-pi/pull/23890
+      - fix(catalog): reserve output headway for Muse on Meta hosts by @iliaal in https://github.com/can1357/oh-my-pi/pull/23895
+      New Contributors
+      - @can1357 made their first contribution in https://github.com/can1357/oh-my-pi/pull/23868
+      - @sharifhh made their first contribution in https://github.com/can1357/oh-my-pi/pull/23549
+      - @niteshmanav made their first contribution in https://github.com/can1357/oh-my-pi/pull/23593
+      - @mattmireles made their first contribution in https://github.com/can1357/oh-my-pi/pull/23731
+      Full Changelog: https://github.com/can1357/oh-my-pi/compare/v19.8.9...v19.8.10
+  ReleaseTime: 2026-12-22T19:22:01.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: can1357.oh-my-pi
+    PackageVersion: 19.8.10
+    SourceVersion: 19.8.10
+    PackageLocale: en-US
+    PublicationBindings:
+    - Mode: PullRequest
+      Writer:
+        Kind: GitHub
+        RepositoryId: "395891736"
+        ManifestPath: manifests
+      Destination:
+        Kind: GitHub
+        RepositoryId: "197275551"
+        ManifestPath: manifests
+      BaseRef: master
+  Lookup:
+    Repository: can1357/oh-my-pi
+    Tag: v19.8.10
+    ReleaseId: "493394491"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []

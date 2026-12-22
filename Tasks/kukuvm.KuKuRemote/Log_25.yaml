@@ -1,0 +1,40 @@
+StateFormat: 2
+State:
+  Version: 0.1.9.034
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.034/KuKu-Remote-windows-x64-setup.exe
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.034/KuKu-Remote-windows-x64.msi
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.9.034
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.9.034
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      修复 1366×768 屏幕编码分辨率被误缩至 1364×766 导致模糊的问题、修复移动端重启/关机确认弹窗被遮挡及虚拟机电源操作二次确认、修复 Android 局域网 KuKu-GFX 卡顿发热、UDP 重绑自旋与 IPv6 直连激活问题等 5 项更新
+      📋 中文更新说明
+      - [修复 · video] 修复 compute_scaled_even_dims 整数除法截断（768×16/9=1365）导致标准 1366×768 笔记本屏幕被额外双线性缩放为 1364×766 引发文字轻微发糊的问题，改用向上取整后保持原生 1366×768 输出。
+      - [修复 · ui] 修复 AlertDialog 确认弹窗层级（z-50）低于 Dialog 详情弹层（z-[120]）导致 Android 设备详情页点击远程重启/关机看似无反应的问题（统一提升至 z-[140] 并在移动端点击电源操作时先关闭详情弹层）；同时为运行中虚拟机的重启/关机补充相同的二次确认弹窗，防止误触。
+      - [修复 · performance] 彻底修复 Android 局域网远控卡顿、发热与假死问题：1) 为 KuKu-GFX 补充客户端解码/合成耗时过载熔断器（含 30s 滑窗尖峰判定），限制 Android Canvas2D 画布上限至 2560×1440 并释放离屏暂存画布；2) 禁止在 ws.onmessage 中同步排空图块并节流顶层状态更新至 500ms，移动端图块队列溢出时立即回退经典视频防残影，同时避免误触发永久 4K 软解 H.264；3) 消除 Android/Linux UDP ECONNREFUSED 零退避重绑自旋循环与同步预检阻塞，修复 IPv6 源地址不匹配导致 KRP-UDP 无法激活（兼容同 /64 公网与非 Tailscale ULA）并在同局域网优先 IPv4，修正相对触控板悬停与 HybridGfxV1 图块误触发 UDP 断流降级；4) 限制 frame_ws 单轮图块发送至 ⇐4 批 / ⇐256 KiB 并保留控制帧响应，服务端局域网严格遵守客户端 <12 Mbps 图块预算并放宽受限端收敛间隔至 16ms，IPv6 无套接字时不再通告 udp_port，同时修复 /proc/net/if_inet6 误过滤永久地址并缓存本机网卡枚举 2s。
+      - [修复 · video-decoder] 1) 修复桌面端 WebCodecs 重开与软件解码（prefer-software）沿用 2 帧在途上限并在未出首帧前 650ms 即触发 post_idle_zero_output 导致 chunks=2/qSize=2 死锁并永久降级为 RGB565-Fast 马赛克的问题：冷启动首帧前与软解模式放宽在途队列至 6 帧，避免 external_stall 在 0 帧时误耗重试次数，并对已成功解码过 H.264 的会话禁止中段永久降级至 RGB565-Fast；2) 修复连续快速滚动/翻页时持续刷新 last_input_sent_ms 导致 UDP 断流检测（active_silence）在停止操作前无法触发、画面长时间卡顿冻结的问题，改为记录首条未响应输入时间戳以在 3 秒内及时降级 TCP 恢复流畅。
+      - [修复 · network] 针对校园网/低延迟局域网快速翻页出现马赛克与卡顿的进一步加固：1) 局域网直连（min_rtt < 15ms）在轻中度队列或临时 TCP 降级期间屏蔽误触发的低吞吐快照骤降，并保持 4 Mbps 自动码率下限（省流模式与重度排队仍可继续下调），且连续 8 个干净低延迟 ACK 后自动解除陈旧瓶颈锁定（并在 PLI 丢包与解除时重置计数）；2) 将服务端 UDP 未确认滚动自降级阈值统一由 3 帧降至 2 帧（四处检查完全一致），避免拥塞窗口受限时无法及时回退 TCP；3) 局域网出现丢包/启用 FEC 时退避 400 Mbps 突发节奏，改用按码率缩放的 8 包步长平滑发送（上限 2800us / 12ms 预算）；4) 客户端控制通道合并连续同单位、非手势边界的鼠标滚轮事件，避免快速翻页洪泛阻塞 TCP 与宿主输入注入；5) Windows 硬件 MFT 首次关键帧多 slice 聚合门槛下调至 1920x1000，覆盖 1080p 与 1920x1020 分辨率防止首帧截断花屏。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      KuKu Remote v0.1.9.034 (2026-12-23)
+      Fix 1366x768 screens being downscaled to 1364x766 during encoding, Fix mobile reboot/shutdown confirmation dialog obscured behind detail sheet and add VM power confirmation, Fix Android LAN KuKu-GFX overload/overheating, UDP rebind spin loop, and IPv6 direct activation & 2 More Updates
+      🐛 Bug Fixes
+      - video: Fixed integer floor truncation in compute_scaled_even_dims (768*16/9=1365) that caused standard 1366x768 panels to be bilinearly downscaled to 1364x766, keeping native 1366x768 output crisp.
+      - ui: Fixed AlertDialog confirmation modals (z-50) rendering invisibly behind Dialog sheets (z-[120]), which made remote reboot/shutdown appear unresponsive on Android device detail sheets (raised to z-[140] and close the detail sheet before opening confirmation). Also routed running VM reboot/shutdown actions through the same secondary confirmation dialog.
+      - performance: Fixed Android LAN lag, overheating, and apparent freezes: 1) added client-side KuKu-GFX decode+present cpu_overload breaker (30s sliding spike window), capped Android Canvas2D backing surface at 2560x1440, and released scratch canvases; 2) deferred tile-only drains to rAF (never sync inside ws.onmessage), throttled top-level React metrics to 500ms, recovered cleanly on mobile tile queue overflow, and prevented single-stall escalation to permanent 4K software H.264; 3) eliminated Android/Linux ECONNREFUSED and unactivated UDP rebind spin loops, switched IPv6 client UDP sockets to unconnected peer-filtered mode (supporting same-/64 global and non-Tailscale ULA), prioritized IPv4 on dual-stack SameLan with fair ECMP width, and stopped relative hover/HybridGfxV1 tiles from falsely demoting UDP; 4) bounded frame_ws tile bursts (<=4 batches / ⇐256 KiB) with yield back to control/media frames, respected client <12 Mbps LAN tile caps with 16ms converge cadence, gated IPv6 Welcome udp_port on socket_v6, fixed /proc/net/if_inet6 IFA_F_PERMANENT bitmask, and cached unix IPv4 iface enumeration for 2s.
+      - video-decoder: 1) Fix desktop WebCodecs H.264 reopen and prefer-software deadlock at chunks=2/qSize=2 caused by capping in-flight frames at 2 before first output and firing post_idle_zero_output at 650ms, which permanently downgraded sessions to RGB565-Fast mosaic: raise in-flight allowance to 6 until first frame and in software mode, stop zero-chunk external_stall from burning retries, and forbid mid-session fatal fallback to RGB565-Fast once H.264 has decoded frames; 2) Track first unanswered active input/PLI timestamp so continuous rapid scrolling no longer masks the active_silence UDP-to-TCP drought detector for >3s.
+      - network: Further hardening against mosaic artifacts and stalls during rapid scrolling on low-RTT campus LANs: 1) Shield LanDirect (min_rtt < 15ms) from premature goodput fast-snap even while temporarily TCP-demoted (queue < 120ms), hold a 4 Mbps Auto bitrate floor under transient loss/moderate queue (< 150ms, still respecting Data Saver and severe queues), and clear stale saturated-bottleneck locks after 8 clean low-queue ACKs (resetting the counter on PLI cuts and lock clears); 2) Lower host rolling_udp_unacked self-demotion threshold consistently from 3 to 2 frames across all 4 checks so congestion-capped windows still fall back to TCP promptly; 3) Back off from 400 Mbps LAN bursts to rate-scaled 8-datagram pacing (200-2800us, 12ms budget) when LAN FEC/loss is active; 4) Coalesce consecutive OP_INPUT_WHEEL_SCROLL packets sharing identical line_units and non-gesture phase on high_tx to avoid rapid-scroll TCP/SendInput floods; 5) Lower Windows HW MFT first-keyframe multi-slice AU coalescing threshold to 1920x1000 to cover 1080p and 1920x1020.
+  RealVersion: 0.1.9
+  ReleaseTime: 2026-12-22T18:11:28.0000000Z
