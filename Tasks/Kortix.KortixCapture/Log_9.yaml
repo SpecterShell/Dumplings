@@ -1,0 +1,105 @@
+StateFormat: 2
+State:
+  Version: 0.18.24
+  Installer:
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/kortix-ai/CompanyOS/releases/download/v0.18.24/KortixCapture-v0.18.24-x64.msi
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      New
+      - Artifact editors are on for every workspace. Create docs, sheets and slides, import files, and give members edit access from the share dialog.
+      - An agent can reply in a Slack thread and also show that reply in the channel. kortix_slack.send_message takes reply_broadcast, and slack send takes --broadcast.
+      - Custom OpenAI-compatible reasoning models offer the effort levels their endpoint lists, such as xhigh and max, instead of only low, medium and high.
+      Improved
+      - A switch back to a recently opened session shows it again at once.
+      - Sessions run pi 1.10.0.
+      - The sessions list no longer loads the session detail code, so it opens faster.
+      - Review starts loading a change's diff together with its record, so the diff shows sooner.
+      - A session restore downloads each stored text once.
+      - The composer shows the context window ring by default.
+      - Slack conversations no longer fill the sidebar. Show them under Filters › Source.
+      - New workspace secret links stay valid for 30 days.
+      - Sign-up no longer asks for a workspace name before the card step.
+      - Booking a working session starts with the calendar.
+      - Where a session keeps its files on a workspace volume, Files lists, reads and changes them without starting a stopped computer.
+      - In the config volume early access, a session finds every workspace file it may read in one read-only tree at /opt/kortix/workspace.
+      - Third-party dependencies are updated to their patched versions.
+      Fixed
+      - A stopped chat no longer shows as working.
+      - A sub-agent opened in the side panel shows its own previews and attachments, and its @ menu lists its own files.
+      - Settings pages keep the same width when you switch between them.
+      - Stop waits until the computer is confirmed off.
+      - A short turn that the runtime picks up late now finishes.
+      - A save or an upload over a script keeps it executable.
+      - kortix config pull completes for a large configuration instead of hitting the API rate limit.
+      - In the config volume early access, an agent session in view mode can read its agents and configuration again.
+      - File changes in a session use the same permission checks on every path.
+      - Mobile: inline code in iOS chat copies as text, not as an image.
+      - Mobile: a new chat opens in place after its first message, and a double tap no longer creates two chats.
+      What's Changed
+      - fix(config): view-mode sessions keep the config volume routes at their level by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14848
+      - chore(release): VERSION → 0.18.24 [skip ci] by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/14854
+      - chore(release): staging VERSION → 0.18.24 [skip ci] by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/14855
+      - fix(cli): config pull of a large config completes under the API rate limit by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14853
+      - feat(artifacts): artifact editors are on for every project; artifact_feature_flag graduates by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14857
+      - feat(agents): customizable animated pixel-bot avatars and icon frames by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14747
+      - fix(agents): agent settings do more in place: inline channels, one avatar save, plain rows by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14858
+      - feat(connectors): Slack thread replies can also show in the channel (reply_broadcast) by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14859
+      - feat(review): agent outputs and review agents in Review, behind a flag by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14721
+      - feat(agents): Thinking in the agent chat's model menu; agent sidebar rows open its settings by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14860
+      - fix(sidebar): the icon rail fits the desktop window controls, with a rounded frame corner by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14862
+      - feat(agents): agent page tabs shared and agent-settable, /agent URLs, Secrets and Folders pages by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14863
+      - test(cli): cut self-host black-box time with isolated concurrent cases (KRTX-5865) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14834
+      - feat(web): update the CompanyOS homepage tagline (KRTX-5866) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14845
+      - chore(signup): the setup no longer asks for a workspace name before the card by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14864
+      - feat(web): bring homepage outcomes up after the hero (KRTX-5869) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14847
+      - perf(web): remove detail JavaScript from the sessions list (KRTX-5871) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14849
+      - feat(sandbox): one read-only tree of the workspace files a session may read by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14865
+      - test(api): expect the paging fields in the needs-you authorization cases by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14867
+      - fix(sandbox): fingerprint CLI build recipe (KRTX-5847) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14773
+      - feat(kortixd): sessions run pi 1.10.0 by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14868
+      - fix(api): extend new workspace secret links to 30 days (KRTX-5789) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14749
+      - fix(sandbox): a running session sees the workspace view note in its prompt by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14869
+      - fix(runtime): settle late-adopted Pi turns (KRTX-5829) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14759
+      - fix(web): settle timed-out reads and report stalled screens (KRTX-5870) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14852
+      - perf(runtime): avoid repeat text downloads on restore (KRTX-5794) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14635
+      - perf(reskin): use native TypeScript for production checks (KRTX-5872) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14856
+      - fix(api): confirm sandbox Stop before settling it (KRTX-5808) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14653
+      - fix(mobile): inline code in iOS chat copies as text, not as an image (KRTX-5873) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14861
+      - fix(ui): agent avatar picker says Characters, not Bots (KRTX-5878) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14872
+      - perf(ui): Review starts a git change's diff beside its one record read (KRTX-5823) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14692
+      - fix(mobile): keep first-message transitions in place (KRTX-5880) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14870
+      - fix(api): measure create-to-first-answer text (KRTX-5830) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14760
+      - perf(web): a switch back to a recently opened session re-shows its view (KRTX-5860) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14816
+      - feat(web): make working sessions calendar-first (KRTX-5868) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14846
+      - fix(ui): settings pages keep one content width when switching (KRTX-5883) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14875
+      - feat(web): the desktop icon rail follows the one v2 UX switch (KRTX-5877) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14873
+      - feat(files): read and change a session's files through its workspace volume, never waking a stopped computer (KRTX-5763) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14876
+      - fix(agents): handed-off work clears when it ends; My Kortix opens it in the side panel by @sutharjay1 in https://github.com/kortix-ai/CompanyOS/pull/14874
+      - fix(api): clear stopped chat working state (KRTX-5876) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14871
+      - fix(ui): show the composer context window ring by default (KRTX-5891) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14878
+      - fix(ui): load side-panel previews from their own session by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14880
+      - fix(api): align session workspace write checks (KRTX-5875) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14877
+      - feat(api): custom providers serve the endpoint's reasoning effort levels by @Explorer1092 in https://github.com/kortix-ai/CompanyOS/pull/14838
+      - fix(ui): list the side-panel sub-agent's own files in its @ menu (KRTX-5894) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14883
+      - fix(sidebar): make Slack sessions opt-in (KRTX-5892) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14879
+      - feat(agents): remove the standalone Tasks surface from the agent chat (KRTX-5893) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14882
+      - fix(release): clear the v0.18.24 pre-promote tripwires by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14885
+      - fix(files): fresh workspace view per turn; saves keep a script executable by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14884
+      - fix(release): clear the v0.18.24 contract-lane failures by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14887
+      - test(api): the personal-folder outage fake fails only that folder by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14888
+      - Promote dev 3a04304b57 to staging by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/14889
+      - fix(security): resolve two CodeQL findings on the release tree (staging) by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14896
+      - ci: the staging and prod Vercel web builds run on the 32 GB tier (staging) by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14900
+      - ci(security): record the build-time plist exception for Trivy (staging) by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14903
+      - Release v0.18.24 — Artifact editors for every workspace, Slack replies in the channel, and faster session switching by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/14892
+      New Contributors
+      - @Explorer1092 made their first contribution in https://github.com/kortix-ai/CompanyOS/pull/14838
+      Full Changelog: https://github.com/kortix-ai/CompanyOS/compare/v0.18.23...v0.18.24
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/kortix-ai/CompanyOS/releases/tag/v0.18.24
+  ReleaseTime: 2026-12-22T05:18:04.0000000Z
