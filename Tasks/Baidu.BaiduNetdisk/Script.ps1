@@ -1,50 +1,43 @@
 param($Context)
 
-$Client = (Invoke-RestMethod -Uri 'https://pan.baidu.com/disk/cmsdata?do=client').guanjia
+$Object1 = (Invoke-RestMethod -Uri 'https://pan.baidu.com/disk/cmsdata?do=client').guanjia
 
 # Version
-if ($Client.version -notmatch 'V((\d+\.\d+\.\d+)\.\d+)$') {
-  throw 'Missing or invalid Baidu Netdisk client version'
-}
-$Context.CurrentState.Version = $Matches[1]
-$Context.CurrentState.RealVersion = $Matches[2]
+$Context.CurrentState.Version = [regex]::Match($Object1.version, '(\d+\.\d+\.\d+\.\d+)').Groups[1].Value
 
-# Installer (url_1 is a legacy build)
-$Version = [regex]::Escape($Context.CurrentState.Version)
-if ($Client.url -notmatch "^https://[^/]+/.*/BaiduNetdisk_$Version\.exe$" -or
-    $Client.url_2 -notmatch "^https://[^/]+/.*/BaiduNetdisk_${Version}_x64\.exe$") {
-  throw "Expected both x86 and x64 installers for Baidu Netdisk $($Context.CurrentState.Version)"
-}
+# RealVersion
+$Context.CurrentState.RealVersion = [regex]::Match($Object1.version, '(\d+\.\d+\.\d+)\.\d+').Groups[1].Value
 
+# Installer
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'x86'
-  InstallerUrl = $Client.url
+  Architecture  = 'x86'
+  InstallerType = 'nullsoft'
+  InstallerUrl  = $Object1.url
 }
 $Context.CurrentState.Installer += [ordered]@{
-  # Share the x86 installer settings even when the reference manifest is x86-only.
-  Query        = [ordered]@{ Architecture = 'x86' }
-  Architecture = 'x64'
-  InstallerUrl = $Client.url_2
+  Query         = [ordered]@{ Architecture = 'x86' }
+  Architecture  = 'x64'
+  InstallerType = 'nullsoft'
+  InstallerUrl  = $Object1.url_2
 }
 
-$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
+$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
-    $TaskUpdate.CandidateState.ReleaseTime = $Client.publish | Get-Date | ConvertTo-UtcDateTime -Id 'China Standard Time'
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.publish | Get-Date | ConvertTo-UtcDateTime -Id 'China Standard Time'
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 
   try {
-    # ReleaseNotes (zh-CN)
-    $Release = (Invoke-RestMethod -Uri 'https://pan.baidu.com/disk/cmsdata?platform=guanjia').list |
-      Where-Object { $_.version -eq $Client.version } | Select-Object -First 1
-    if ($Release.detail) {
+    $Object2 = (Invoke-RestMethod -Uri 'https://pan.baidu.com/disk/cmsdata?platform=guanjia').list | Where-Object -FilterScript { $_.version -eq $Object1.version } | Select-Object -First 1
+    if ($Object2.detail) {
+      # ReleaseNotes (zh-CN)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
-        Value  = $Release.detail | ForEach-Object -Process { @($_.title) + $_.more } | Format-Text | ConvertTo-OrderedList
+        Value  = $Object2.detail | ForEach-Object -Process { @($_.title) + $_.more } | Format-Text | ConvertTo-OrderedList
       }
     }
   } catch {
