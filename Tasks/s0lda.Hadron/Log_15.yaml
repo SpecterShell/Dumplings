@@ -1,0 +1,37 @@
+StateFormat: 2
+State:
+  Version: 0.34.18
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: hadron-v0.34.18-x86_64-pc-windows-msvc\hadron.exe
+    - RelativeFilePath: hadron-v0.34.18-x86_64-pc-windows-msvc\hadron-forge-mcp.exe
+    - RelativeFilePath: hadron-v0.34.18-x86_64-pc-windows-msvc\hadron-gluon.exe
+    InstallerUrl: https://github.com/s0lda/hadron/releases/download/v0.34.18/hadron-v0.34.18-x86_64-pc-windows-msvc.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Security
+      - Jailed ACP & Forge Screenshot Paths and Bounded Image Reads (hadron-gluon, hadron-forge):
+        - Jailed ACP prompt screenshot attachment (adapter/acp/session.rs::extract_screenshot_images) strictly inside <cwd>/.hadron/screenshots and <cwd>/screenshots with canonical root containment (canon_allowed.starts_with(&canon_cwd) and canon_file.starts_with(&canon_allowed)), rejecting absolute paths, .. traversal, and symlinked screenshot directories or files, while capping reads at 8 MiB (.take(max + 1)) and 8 images per turn.
+        - Enforced matching canonical root containment (canon_allowed.starts_with(&canon_root)) in hadron-forge/src/browser_bridge.rs::is_jailed_screenshot_path so symlinked .hadron/screenshots directories cannot escape the repository jail.
+      - Bounded MCP Bridge Oversized-Frame Drain (hadron-gluon):
+        - Replaced the unbounded read_until(b'\n') discard loop in mcp_bridge.rs with drain_oversized_line, draining in 64 KiB chunks up to a 16 MiB ceiling with overflow-safe (max_frame_bytes as u64).saturating_add(1) frame limits so unterminated giant payloads close cleanly instead of exhausting memory.
+      - VCR Local-Origin SSRF Guard, Atomic Cassette Writes & Bounded Reads (hadron-forge, hadron-lattice):
+        - Enforced SSOT browser_bridge::is_allowed_local_origin in vcr.rs::VcrUpstream::parse (rejecting external hosts, cloud metadata IPs, userinfo @, and backslashes), switched save_cassette to hadron_lattice::json_store::write_json_atomic, and bounded cassette reads at 32 MiB.
+        - Replaced unbounded BufReader::read_line in hadron-lattice/src/io.rs::read_events with a 64 KiB bounded byte fingerprint tolerant of non-UTF-8 leading lines.
+      Changed
+      - Compatible Patch Dependency Updates (deps, Cargo.lock):
+        - Applied compatible patch updates (cipher 0.5.2 -> 0.5.3, rustix 1.1.6 -> 1.1.7) while preserving exact gpui* = "=0.3.0" pins.
+      Fixed
+      - Abnormal-Exit & Rustdoc Gate Failure Diagnostics (hadron-gluon, hadron-gatekeeper):
+        - Extended merge.rs::extract_failure_sections and TestFailureMinimizer::minimize to preserve and cluster abnormal test-runner exits (process didn't exit successfully, note: test exited abnormally, signals) and uncoded error: lines, and stripped passing test ... ok lines from failed gate tails so real failure diagnostics are never buried.
+      - Lost-Wakeup Cancellation Fix & SSOT Helper (hadron-gluon):
+        - Replaced the split AtomicBool + tokio::sync::Notify::notify_waiters() cancellation pair in adapter/local.rs and adapter/cli.rs with tokio::sync::watch::channel(false) via shared SSOT adapter::run_with_watch_cancel, preventing lost wakeups when cancellation triggers before tokio::select! starts.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/s0lda/hadron/releases/tag/v0.34.18
+  ReleaseTime: 2026-12-22T11:09:01.0000000Z

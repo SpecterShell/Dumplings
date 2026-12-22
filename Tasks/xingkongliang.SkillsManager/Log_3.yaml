@@ -1,0 +1,82 @@
+StateFormat: 2
+State:
+  Version: 1.47.0
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/xingkongliang/skills-manager/releases/download/v1.47.0/skills-manager_1.47.0_x64-setup.exe
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/xingkongliang/skills-manager/releases/download/v1.47.0/skills-manager_1.47.0_x64_en-US.msi
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/xingkongliang/skills-manager/releases/tag/v1.47.0
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/xingkongliang/skills-manager/releases/tag/v1.47.0
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Release date: 2026-12-22
+      Commit range: v1.46.0...v1.47.0
+      Release Overview
+      - Skills Manager now writes to an agent's folder only when you ask it to, shows what is really on disk, and keeps the edits you made there. The sidebar is shorter, every preset has a page of its own, and a large library with many linked projects no longer brings the app to a standstill.
+      User-facing
+      - Behaviour change: nothing is deployed behind your back — Starting the app, enabling an agent, changing its path and restoring a backup no longer deploy the active preset, and disabling an agent no longer removes its skills. After a restore, the app offers to add the library or a preset to the agents you choose; you can skip that (#761).
+      - Behaviour change: clicking a preset only adds — Clicking a preset pill adds the skills that are missing, all in one step. If something else is in the way, nothing is written and the app lists the paths. Clicking a preset that is fully installed no longer removes it: use the × next to it, which asks first (#769).
+      - What you see is what is on disk — A skill counts as deployed only when its link or copy is really in the folder the agent reads. One you deleted by hand is no longer shown as installed (#767).
+      - Your edits in an agent's folder are kept — With Sync Mode set to Copy, updating, deploying or deleting a skill no longer overwrites or removes a copy you have edited; the app tells you which ones it kept. Removing the skill from that agent asks before deleting the copy. If an agent's or a project's skills folder is a link to the library, removing a skill there no longer deletes it from the library (#759, #768).
+      - Asks before taking a skill from other agents — Some agents read the same folder: Codex also reads ~/.agents/skills, for example, where Cline and Warp keep theirs. Removing a skill from such a folder now names the other agents and asks first (#772).
+      - New skills in a repository are pointed out — When a repository you installed from has gained skills, the Library names them after an update check. Choose the ones you want or dismiss the notice; nothing is installed by itself (#771, #349).
+      - A shorter sidebar — The Dashboard is gone, and the app opens the workspace you used last. Lobster agents are in the All Agents overview, with a switch between the two kinds. Backup opens from Settings and from the Library toolbar (#773).
+      - Every preset has its own page — Choose a preset's skills on its page. The Library no longer carries the switches of whichever preset you looked at last; each card shows the presets a skill is in and whether it is deployed (#774).
+      - No more standstill with a large library — Updating one skill used to rewrite the records of all of them, and each write started two more scans of every project, until twenty ran at once. Unchanged records are no longer written, and scans no longer overlap. Thanks to @FurmaPanda for a very thorough report (#775, #765).
+      Developer & Governance
+      - CLI changes (the CLI is the agents' interface). The bundled manage-skills skill describes all of them:
+        - skills undeploy and presets undeploy refuse a copy that was edited, with TARGET_CONFLICT, and change nothing. New --force deletes it anyway (#759).
+        - skills undeploy, presets undeploy and projects undeploy with --agent refuse when another installed agent reads the same folder, and name it. New --shared removes the skill for all of them (#770).
+        - skills check gains new_in_repo: skills the repository has gained, omitted when empty (#771).
+        - skills update, skills set-source and skills remove gain kept_copies; skills deploy and presets deploy list edited copies in preserved. held_back_removals now covers library files only (#768).
+        - deployed_to and skills status no longer list a deployment that is not on disk where the agent reads it (#767).
+        - agents enable and agents disable only change availability. skills sync --preset no longer changes the active preset, and presets deactivate no longer switches to another one. install --sync-preset deploys whether or not that preset is active, and reports not_deployed_to (#761).
+        - skills deploy and presets deploy report writes that failed, even when an earlier deployment left a record (#769).
+      - Presets, agents and the library keep their own load errors, so one that loads no longer hides that another failed (#773).
+      - Sync metadata files are written only when their content changes, which also spares the Git backup needless work (#775).
+      - README screenshots show the new interface.
+      Current Verification
+      - ✅ Cross-platform build passed (macOS Intel / macOS ARM / Windows x64 / Linux x64 / Linux ARM64)
+      - ✅ TypeScript typecheck passed
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      发布日期：2026-12-22
+      递交范围：v1.46.0...v1.47.0
+      发布概览
+      - 现在只有你主动操作时，Skills Manager 才会写 Agent 目录；界面显示的是磁盘上的真实情况，你在那里改过的内容也会保留。侧边栏更短，每个 Preset 有了自己的页面，库很大、项目里链接很多时也不再卡死。
+      用户可见更新
+      - 行为变化：不再背着你部署 — 启动应用、启用 Agent、修改 Agent 路径、恢复备份，都不会再自动部署生效中的 Preset；停用 Agent 也不会再移除它的 Skill。恢复备份后，应用会问你要不要把技能库或某个 Preset 加到选定的 Agent，可以跳过（#761）。
+      - 行为变化：点 Preset 只会添加 — 点 Preset 标签会一次补齐缺少的 Skill；如果目标位置被别的东西占着，就什么都不写，并列出路径。点已经装全的 Preset 不会再把它移除，要移除请点旁边的 ×，会先确认（#769）。
+      - 看到的就是磁盘上的 — 只有链接或副本确实在 Agent 读取的目录里，才算已部署。你手动删掉的 Skill 不会再显示为已安装（#767）。
+      - 保留你在 Agent 目录里的修改 — 同步方式为「复制」时，更新、部署或删除 Skill 不会再覆盖或删掉你改过的副本，应用会告诉你保留了哪些。从该 Agent 移除这个 Skill 时，会先确认再删除副本。如果 Agent 或项目的 skills 目录本身是指向技能库的链接，在那里移除 Skill 不会再把库里的也删掉（#759、#768）。
+      - 移除前先告诉你还会影响谁 — 有些 Agent 读同一个目录，比如 Codex 也读 ~/.agents/skills，而 Cline 和 Warp 的 Skill 就放在那里。从这种目录移除 Skill 时，会先列出其他 Agent 并请你确认（#772）。
+      - 提示仓库新增的 Skill — 你装过的仓库新增了 Skill 时，检查更新后技能库会列出它们的名字。可以挑选安装，也可以忽略，不会自动安装（#771、#349）。
+      - 侧边栏更短 — 去掉了 Dashboard，应用启动后直接打开上次用的工作区。龙虾 Agent 并入「全部 Agent」总览，可以在两类之间切换。备份从设置页或技能库工具栏进入（#773）。
+      - 每个 Preset 有自己的页面 — 在 Preset 自己的页面里挑选它包含的 Skill。技能库不再带着「上次看的那个 Preset」的开关，每张卡片会显示 Skill 属于哪些 Preset、有没有部署（#774）。
+      - 库很大时不再卡死 — 以前更新一个 Skill 会重写所有 Skill 的记录，每次写入又会触发两轮全部项目的扫描，最多同时跑到二十个。现在没变的记录不再写入，扫描也不再叠加。感谢 @FurmaPanda 非常详细的报告（#775、#765）。
+      开发者与治理更新
+      - CLI 变更（CLI 是 Agent 的接口），随附的 manage-skills 都有说明：
+        - skills undeploy 和 presets undeploy 遇到改过的副本会拒绝，报 TARGET_CONFLICT，什么都不改。新增 --force，仍要删除时使用（#759）。
+        - skills undeploy、presets undeploy、projects undeploy 带 --agent 时，如果还有别的已安装 Agent 读同一目录，会拒绝并列出它们。新增 --shared，为所有读取者移除（#770）。
+        - skills check 新增 new_in_repo：仓库新增的 Skill，为空时省略（#771）。
+        - skills update、skills set-source、skills remove 新增 kept_copies；skills deploy、presets deploy 在 preserved 里列出改过的副本。held_back_removals 现在只包含库内文件（#768）。
+        - deployed_to 和 skills status 不再列出磁盘上已经不在 Agent 读取位置的部署（#767）。
+        - agents enable 和 agents disable 只改变是否可用。skills sync --preset 不再改变生效中的 Preset，presets deactivate 不再切换到另一个。install --sync-preset 不管该 Preset 是否生效都会部署，并用 not_deployed_to 报告没部署成功的 Agent（#761）。
+        - skills deploy 和 presets deploy 会报告写入失败，即使之前的部署留有记录（#769）。
+      - Preset、Agent 和技能库各自记录加载错误，其中一个加载成功不会再掩盖另一个的失败（#773）。
+      - 同步元数据只在内容变化时写入，Git 备份也因此少做无用功（#775）。
+      - README 截图已换成新界面。
+      当前校验状态
+      - ✅ 跨平台构建通过（macOS Intel / macOS ARM / Windows x64 / Linux x64 / Linux ARM64）
+      - ✅ TypeScript typecheck 通过
+  ReleaseTime: 2026-12-22T10:47:22.0000000Z
