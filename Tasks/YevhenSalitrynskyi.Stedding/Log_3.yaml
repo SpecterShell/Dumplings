@@ -1,0 +1,200 @@
+StateFormat: 2
+State:
+  Version: 0.7.11
+  Installer:
+  - Architecture: x64
+    InstallerType: exe
+    InstallerUrl: https://github.com/ysalitrynskyi/stedding-browser/releases/download/v0.7.11/Stedding-0.7.11-win-x64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Stedding 0.7.11
+      For macOS, Windows and Linux. A release of fixes: the page after an update that took no clicks on
+      the Mac, finished downloads that left the Downloads list (GitHub issue 90), and the faults a full
+      review of the code found in tabs, Spaces, sync, split view, translation, Boosts and the updater.
+      On Chromium 159.0.8154.113, as 0.7.10.
+      Fixed
+      Most noticeable
+      - The page after an update takes clicks on the Mac. In a window that came back in full screen,
+        clicks landed above the pointer (82 points where it was seen) until the sidebar was opened or
+        closed.
+      - Finished downloads stay in the Downloads list (GitHub issue 90). A file downloaded by a link
+        from another site could leave the list an hour or two after it finished; the file itself stayed.
+        We think this is what was reported. Entries that are already gone do not come back.
+      - On Windows, the taskbar and desktop icons may stop redrawing as pages load (GitHub issue
+        162). In the dark look, some pages made Windows draw them again, and so did a switch between
+        Spaces of two colours. If yours still redraw after this update, please say so on the
+        issue.
+      - An important update's bar stays until you close it. It went away with the tab it was shown on.
+      - A link from another app stays in front. When it started Stedding, the session coming back
+        could cover its little window, or show another tab instead of the link's. A link to a file no
+        longer leaves an empty little window behind.
+      Tabs, pins and windows
+      - A pin added, moved or removed just before a crash is kept.
+      - With sync on, dragging a pin or an essential to another window no longer leaves two of it.
+      - A pin on an extension's page stays when the extension is turned off, reloaded or updated. It was
+        removed, in every window.
+      - Switching tabs with tabs shown under the tab that opened them no longer takes longer and longer
+        as you open more.
+      - In rare cases a tab or a split you had moved to another window was missing after a restart. It now
+        comes back.
+      - With the same tabs in every window:
+        - folders put inside each other the other way round in two windows no longer crash the browser;
+        - stepping quickly past a sleeping tab of another window no longer brings it over;
+        - opening a tab in the middle of the list, or moving one to the end, no longer makes your other
+          windows put every tab of the Space in place again;
+        - ⇧⌘T (Ctrl+Shift+T) after you close a greyed tab brings it back in that window, beside the tabs
+          of its own Space.
+        - closing a window whose split holds another window's tab no longer closes the browser.
+        - splitting up, or closing, a split whose active side is a tab of another window no longer leaves the other
+          side's page behind;
+        - Show Here on one pane of a split that holds tabs of two windows keeps the split;
+        - a peek stays, as a tab of its own, when another window takes the page under it.
+      - Closing a tab while Ctrl-Tab is held no longer lands you on the wrong tab, and the strip holds
+        every essential the Space shows.
+      - Links opened in the background from a folder's last tab all stay in the folder, not only the
+        first.
+      - A popped-out video goes back into its page when you show its tab in another window. With
+        picture in picture in the sidebar on, the video also follows a popup or little window you turn
+        into a tab, and a site you open in its app.
+      - A tab kept awake keeps an extension's own choice about discarding it when Keep Awake ends.
+      Spaces and their sign-ins
+      - Clear Session Data… clears only the session its question named. It also removes the smaller
+        things sites leave behind, such as compression dictionaries and private tokens, and no longer
+        reloads an agent's tab, or a page with unsaved changes, that is in another session.
+      - Changing a Space's session no longer stops at "Confirm Form Resubmission" on a page that came
+        from a form.
+      - Essentials show and hide at once when you turn a Space's session on or off, in every window.
+      - What you set to be deleted when Stedding closes is deleted in Spaces with their own session too.
+      - A link dropped on a row opens in that row's tab, not in a tab of another Space.
+      - With the sidebar collapsed and held open by the pointer, a card or a link dropped among the
+        essentials lands where you drop it.
+      - A Space whose icon is a letter or a symbol shows it in the light look too.
+      - Deleting a Space in a Blank Window while the agents' view is open no longer closes the browser.
+      - In the collapsed sidebar, a tab dropped just beside the Agents dot joins the agents' group.
+      Sync
+      - What you change while the sync sheet or one of sync's questions is open is kept, and so is a
+        Boosts change made just before sync reads the folder.
+      - What you do just before quitting now travels, and a tab opened just before a crash travels at the
+        next launch.
+      - With the same tabs in every window and more than one window open, moving a tab to a new window no
+        longer closes it on your other computers.
+      - Closing a tab that is on a page that does not travel (an extension's page, a file) now closes it
+        on your other computers too, and never closes another tab that began at the same address. A
+        close from another computer waits while its tab is one side of a split on screen.
+      - One computer with a clock far ahead no longer stops the others' sync through its open tabs or
+        Boosts.
+      - The backups sync makes hold the pins of a folder that was removed on another computer.
+      - A pin removed on another computer and then pinned, reopened or imported again here stays.
+      - Keep, for a Space deleted on another computer, keeps its pins in it.
+      - Undo asks before it deletes a Space, and makes a backup first.
+      - Stop syncing keeps the backups.
+      - A crash just after a setting or a Boost arrived no longer sends the old value back.
+      - When another program holds the sync file open, Stedding no longer tries to write it every two
+        seconds, or warns you before it has tried three times. It is written once the file is free.
+      - WebDAV and S3: the check that a place is private no longer passes when the server gave no answer.
+        WebDAV: cancelling the set-up no longer deletes a folder that holds other files, and a second
+        test right after the first works.
+      Peek and split view
+      - A page in a peek can no longer keep ⌘W and ⌘T (Ctrl+W and Ctrl+T) for itself, and a long address
+        in the peek's bar shows its end, where the site's name is.
+      - Ctrl-Tab over a peek switches tabs when you let go of Ctrl.
+      - Open as Tab pressed just after Close keeps the page.
+      - Ads and trackers are blocked in a peek too, and its page follows your settings, such as Do Not
+        Track and languages.
+      - A site without HTTPS shows its warning in a peek instead of a blank page.
+      - "Save card and fill" no longer closes the browser from a peek; it is offered once the page is a tab.
+      - Darken This Site in a peek darkens the peek at once.
+      - A peek shows its site with its Boosts, and keeps them when opened as a tab.
+      - New Split View on a split of essentials no longer leaves a stray essential.
+      - Swapping two stacked panes no longer leaves the page's corners cut in the wrong place, and
+        dragging the line between panes keeps to the pointer when a bar appears above them.
+      Command bar, keys and settings
+      - On Linux, a middle-click paste into the command bar is cleaned as any other paste is.
+      - A search engine's keyword works in capitals too.
+      - With an extension's keyword, a suggestion you choose goes to the extension, instead of being opened as an
+        address.
+      - Typing after you scroll the command bar's list down shows the chosen row again.
+      - The page an empty Space shows is no longer listed as a tab there, and cannot be pinned or moved.
+      - On the Mac, holding the right ⌘ shows the tabs' numbers, as the left one does.
+      - A Shift-click on Reload in the sidebar's address field reloads past the cache instead of opening
+        a window, and Copy Link there follows the same settings as the address row's.
+      - In Settings, the keyboard can bring the Sidebar width slider back to the width it just left,
+        and recording a shortcut ends when you go to another section.
+      - A full-page screenshot of a zoomed page holds the whole page. On Windows and Linux, Esc ends a region
+        screenshot wherever the keyboard was. Where a computer's administrator turned screenshots off, Stedding's
+        are off too.
+      - A long address in the sidebar's address field shows its end, where the site's name is.
+      - The welcome page no longer imports a browser twice when you click Imported.
+      Translation on this computer
+      - Text a page changes after it was translated is translated too, and Show original no longer
+        writes the old text over it.
+      - A page that shortens its text to fit no longer breaks its translation.
+      - Show original also stops a translation into another language that is still downloading.
+      - Text right inside a component's shadow root is translated, words a page draws as separate pieces,
+        such as a first and a last name, are no longer run together, and a form field named like
+        parentElement or tagName no longer makes the translation fail or the tab stop answering.
+      - Removing two languages one after the other in Settings no longer shows one of them again.
+      Boosts and blocking
+      - CSS typed for a new site in Settings no longer lands in another site's field after the first
+        save, emptying a field keeps it, and the last keys you type are saved when you close Settings.
+      - Zap an Element picks what you see on a page zoomed with a pinch or under a page's dialog, works
+        with a tap on a touch screen (Windows and Linux; under a page's dialog only the mouse picks), and
+        is not offered on a page's source or on an SVG or XML file. Its outline stays above a popover or
+        dialog the page opens while you pick.
+      - A page's source is shown without its site's Boosts.
+      - Turning blocking back on for one site keeps an exception you made for a wider address, such as
+        github.io.
+      - On Windows, a blocking list you turn off and on again works at once.
+      Extensions and agents
+      - An extension that groups or discards the page shown in a peek, or closes the side panel for it,
+        no longer crashes the browser. While a peek is open, extensions see one active tab, not two.
+      - An extension can open its own popup while the address row is hidden, and one that moves a tab group
+        puts it where it asked with the same tabs in every window.
+      - An extension that is removed leaves Settings' list of agents, unless you turned on Not an agent
+        for it, and its open tabs become yours.
+      - A folder dragged from another Space onto an agent's group gives a copy of each of its tabs to
+        that group: the browser could lose track of the group part way through (found by reading, not
+        seen).
+      - With the same tabs in every window, an extension using the debugger sees each page once, not once
+        for each window, and can no longer load a second copy of a page by attaching to its greyed tab.
+      Privacy, import and history
+      - Translate no longer asks www.gstatic.com for Chromium's model of when to offer a translation,
+        as it did from a new profile's first tab.
+      - Deleting your browsing history also clears the list of sites that have shown "Press again for
+        Stedding".
+      - The address of the sidebar's History and Downloads panels, opened in a private or Guest window,
+        says there is no such page instead of closing the browser.
+      - Importing from Chrome, Edge, Brave and others reads cookie files of older versions too, and no
+        longer counts the cookies of a file too old to read.
+      - Bookmarks added after some were turned into pins and deleted can be turned into pins too.
+      - The welcome flow no longer counts another browser's logins and cookies until you reach its Import
+        step, and an import that was refused or brought nothing can be tried again.
+      - On Linux, importing says that saved passwords do not come over yet, instead of offering them.
+      Updates and display scale
+      - Settings' About page no longer goes back to "Checking for updates" after a check has ended.
+      - Windows, a copy installed for every user: when an update is not installed because Stedding was
+        opened again while the installer worked, the open browser now says so, and the message says
+        Stedding was still open, in another window or another account on this computer, instead of
+        blaming another user. A version waiting for your click is checked again: a release paused since
+        is no longer offered, and a later one is. A copy run on another profile folder with a long
+        command line comes back to that folder after an update.
+      - At a display scale that is not a whole number (125%, 150%, 175%) on Windows and Linux, the page
+        keeps its whole gap beside the sidebar. On Windows, a developer tools window no longer grows a
+        little each time it opens.
+      - On Windows and Linux, a notice such as Undo after a closed tab sits just under the address row,
+        no longer a hair over it.
+      Known limits
+      - With the same tabs in every window, closing a window archives nothing: its tabs are still in the
+        other windows.
+      - An address you change in a tab on one computer does not change a tab already open on another.
+      - On Linux, saved passwords are not imported from Chrome, Edge or Brave yet; their cookies are.
+      - Netflix, Disney+, Prime Video and Spotify's web player do not play yet.
+      - Windows' high contrast themes and the Mac's Increase contrast do not change the sidebar and the
+        address row yet.
+  - Locale: en-GB
+    Key: ReleaseNotesUrl
+    Value: https://github.com/ysalitrynskyi/stedding-browser/releases/tag/v0.7.11
+  ReleaseTime: 2026-12-22T20:37:22.0000000Z
+  RealVersion: 159.7.11.999
