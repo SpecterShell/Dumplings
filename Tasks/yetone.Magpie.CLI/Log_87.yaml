@@ -1,0 +1,53 @@
+StateFormat: 2
+State:
+  Version: 0.1.7122
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.7122/magpie-cli-windows-amd64.exe
+  - Architecture: arm64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.7122/magpie-cli-windows-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Performance
+      After it starts, magpie reads your sessions so the Sessions page opens at once. For every session it lists, it asks whether it runs as a gateway only, about 50,000 times in all, and each ask made a copy of your PATH. An ask now copies nothing.
+      Measured on a test Mac with a copy of real session history, the first 4 minutes after start, average of 3 runs each:
+
+      |                                         | Before (v0.1.7119) | After (v0.1.7122) | Change |
+      | --------------------------------------- | ------------------ | ----------------- | ------ |
+      | Memory allocated by this check          | 45.4 MB            | 0                 | −100%  |
+      | One check                               | 77.6 ns            | 33.3 ns           | −57%   |
+      | Memory allocated while reading sessions | 618.6 MB           | 577.7 MB          | −6.6%  |
+      | Memory allocated in all                 | 749.2 MB           | 713.9 MB          | −4.7%  |
+
+      "Allocated" is the total asked for over those minutes, not what magpie holds at one time. Its memory footprint (about 100 MB once settled) and its CPU use showed no reliable change.
+      No cache is rebuilt on this update.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      Performance Improvements
+      Routing
+      - Reduced memory allocations when the GUI checks gateway mode during a session.
+      性能
+      magpie 启动后会先把会话读好，这样打开「会话」页时不用等。每列出一个会话，它都要查一下自己是不是只作为网关运行，总共要查约 5 万次，以前每查一次都会把 PATH 复制一份。现在查的时候什么都不复制。
+      测试用的 Mac 上，用真实会话历史的副本，统计启动后的前 4 分钟，各跑 3 次取平均：
+
+      |                      | 优化前 (v0.1.7119) | 优化后 (v0.1.7122) | 变化  |
+      | -------------------- | ------------------ | ------------------ | ----- |
+      | 这项检查分配的内存   | 45.4 MB            | 0                  | −100% |
+      | 检查一次的耗时       | 77.6 纳秒          | 33.3 纳秒          | −57%  |
+      | 读取会话时分配的内存 | 618.6 MB           | 577.7 MB           | −6.6% |
+      | 总共分配的内存       | 749.2 MB           | 713.9 MB           | −4.7% |
+
+      「分配的内存」是这几分钟里累计申请的总量，不是 magpie 同时占着的内存。它平时占用的内存（稳定后约 100 MB）和 CPU 没有测出可靠的变化。
+      这次更新不会重建任何缓存。
+      性能改进
+      路由
+      - 减少了 GUI 在会话期间检查网关模式时的内存分配。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/yetone/magpie/releases/tag/v0.1.7122
+  ReleaseTime: 2026-12-22T23:09:43.0000000Z
