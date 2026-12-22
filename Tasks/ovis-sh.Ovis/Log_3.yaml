@@ -1,0 +1,236 @@
+StateFormat: 2
+State:
+  Version: 0.5.19
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/ovis-sh/ovis/releases/download/v0.5.19/Ovis-win-x64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      New features
+      - On a phone, Read a copy lets you search and select a terminal's recent text.
+      - On herdr-core, search all the terminal history your screen has loaded.
+      - When a model must be picked in the agent itself, open its terminal from the model list.
+      - An agent can give a task to an agent in another workspace on the same PC.
+      - Tell an agent to run its workers without you, and it answers their ordinary prompts.
+      - Off by default: Settings > Chat > Open files > In a split lists files beside a pane.
+      Improvements
+      - An opened step in Chat is one card, and nothing is said twice.
+      - Search panes and actions shows each pane on one line, so it is easier to read.
+      - A chat that is loading shows its shape. If it cannot load, you can try again there.
+      - Several delegated tasks take one line above the message box and show who needs you.
+      - Tapping a Mermaid chart in Chat opens it large enough to read.
+      - Agents started by another agent use the permission you saved in Settings.
+      - Sidebar lists show their scrollbar only when you use them, and rows keep their width.
+      - Chat no longer reads Letta Code or Prime Agent. Their terminals work as before.
+      Bug fixes
+      - PCs with Bun 1.4 can update again. If Bun or herdr-core is too old, the app tells you.
+      - Words in Mermaid charts are readable in every theme, and text boxes close straight.
+      - A first message that could not be sent stays in the new tab's message box.
+      - A question you already answered no longer alerts you again.
+      - Moving to herdr-core checks that each conversation is still the same one.
+      - A task for a new agent waits until the agent is ready, or says what is missing.
+      - On Windows, Chat can switch Claude Code's model and show pictures from an agent.
+      - Adding a Windows PC over SSH from a Mac no longer fails on one oversized command.
+      Full changelog
+      Added
+      - The ovis-workspace skill explains how one agent coordinates several workers: a worktree and pull request per code
+        task, a brief and report file, watching them together, and cleanup. Read it with ovis sdk guide worktrees.
+        (#7334)
+      - Off unless you turn it on: with Settings → Chat → Open files set to In a split, the folder
+        button at the top right opens the pane's files as a list beside its terminal or Chat, instead of over it. Folders open in
+        place, the filter finds a file in folders you have not opened, and the list can show documents
+        only, show hidden files and make a folder. Changed files have a dot. Changes has a button of its
+        own beside the folder button there.
+        (#7372)
+      - Tell an agent to run its workers without you ("do it yourself", "don't ask me") and it answers their ordinary
+        prompts itself, one at a time, including a push or pull request you asked for, of a worker's own branch. Sign-ins,
+        secrets, payments, deploys, releases, merges, other publishing, deletions and raised permissions still come to you,
+        and only your own message can start such a run. Whether to trust a folder comes to you too, unless you also say
+        "trust the folders you create": then it answers for its own new worktrees, and never for a pull request, a fork or
+        another person's branch.
+        (#7352)
+      - When the model picker directs you to the agent, open the same terminal from the picker. Ovis
+        leaves the command and its timing to you.
+        (#7319)
+      - On phones, use Read a copy in herdr reading mode to search and select recent text without
+        scrolling other screens. On herdr-core, search and navigate each viewer’s own loaded history,
+        including matches beyond the first 1,024.
+        (#7318)
+      - The SDK can wait for up to eight existing herdr-core jobs together with jobs.waitAll.
+        Reconnecting or ending a wait leaves the programs running.
+        (#7320)
+      Changed
+      - Tapping a Mermaid chart in Chat opens it large enough to read, at the spot you tapped. On a phone it
+        used to open as small as it was in the reply. Fit to screen still shows all of it.
+        (#7357)
+      - A picture of boxes up to 60 lines tall is shown whole in Chat instead of being cut at 20 lines.
+        (#7357)
+      - A conversation that is still loading shows its shape instead of an empty screen, and one that
+        cannot be loaded says so in the middle, with Try again and Open Terminal beside each other.
+        (#7376)
+      - Several delegated tasks above the message box take one line that counts what works and what
+        finished, and names the worker that needs you. Open it for a short scrolling list: each row carries
+        the worker's own name, opens its pane, and keeps Cancel in its menu.
+        (#7340)
+      - With Open files set to In a split, every file you open joins as a tab. A file pressed in
+        the pane no longer takes the place of the last one. A panel holds eight tabs: one more takes out
+        the tab you looked at longest ago, never one with unsaved text.
+        (#7372)
+      - Agents started by another agent or a script (ovis sdk, ovis mcp) use the permission you saved for them in
+        Settings → Permissions, so workers no longer ask again about what you already settled. A call that sets permissions
+        or tools itself is kept as written.
+        (#7352)
+      - The ovis-workspace skill is shorter. An agent that coordinates workers opens, follows up, recovers and closes its own
+        tabs without asking, and puts what is left for you in one message.
+        (#7352)
+      - tasks.assign can hand work to an agent in another workspace of the same PC, such as one worktree per worker.
+        (#7335)
+      - An opened step in Chat is one card: the command or file at its head, what came back under a thin
+        line. The step no longer repeats its command, file and tool name around boxes inside boxes.
+        (#7375)
+      - Search panes and actions is easier to read: each pane takes one line with its workspace beside the
+        name, only agents with something to tell show their state in words, filters for states no pane is in
+        stay away, and the first letter of the search is no longer cut.
+        (#7374)
+      - The workspace and agent lists in the left sidebar now use a thin scrollbar that hides at rest and
+        appears on mouse hover, active drag, or keyboard focus inside the list, with a stable gutter so
+        rows never shift or narrow when a list overflows. Forced-colors and high-contrast modes keep an
+        always-visible scrollbar; macOS overlay scrollbars and phones are unchanged.
+        (#7408)
+      - Anonymous active counts name Copilot, Kimi, Kiro, Muse, Gemini, Command Code and DeepSeek Harness panes instead of grouping them under
+        other.
+        (#7381)
+      Removed
+      - Chat no longer reads Letta Code or Prime Agent, which few people use. Their terminals, names,
+        icons, status and alerts work as before, and Letta Code still starts from New workspace, New
+        tab with agent… and New worktree. Where Chat opens for such a pane, it says so and offers its
+        terminal.
+        (#7393)
+      - Removed the optional background thread driver and its agents.* tools. Use tasks.start to open a visible terminal or tasks.assign to reuse a conversation. Existing native task reports remain available.
+        (#7330)
+      Fixed
+      - Updating a source install no longer fails on a PC with Bun 1.4: Ovis installs, builds and runs there,
+        and only its development needs Bun 1.5. PCs still on 0.5.17 update too.
+        (#7396)
+      - When a release does need a newer Bun than the PC has, the app now says so in one sentence, with the
+        command to run, before anything is downloaded. The update goes on once Bun is updated.
+        (#7396)
+      - When an updated Ovis does not start because the PC's herdr-core is too old, the app now says so instead of
+        "The new bridge failed its startup health check", and the version before serves again.
+        (#7402)
+      - An update that needs a newer herdr-core than the PC has now stops before it replaces the running Ovis, and
+        names the command to run. PCs still on 0.5.17 see it too.
+        (#7402)
+      - A failed update no longer shows the PC's file paths, user name or other servers in the app. The app names the
+        step that failed and points to Ovis's console or log on the PC, which keeps the full text.
+        (#7402)
+      - A screenshot or picture an agent shows in Chat as ![alt](B:\folder\shot.png) or ![alt](B:/folder/shot.png)
+        on a Windows PC now loads. Ovis read the drive letter as a web address scheme and refused the path, so Chat
+        showed only the alt text. Network shares and other files outside what the file viewer already allows are
+        still refused. (by @dudedagger42)
+        (#7399)
+      - An agent's question you had already answered no longer brings its alert back when you answer two in quick succession.
+        (#7386)
+      - A text box an agent drew with Korean, Japanese or Chinese in it closes in a straight line in Chat, also
+        when the agent miscounted the spaces. Copying it still gives the agent's own text.
+        (#7357)
+      - A Mermaid chart that cannot be drawn now says so above its source.
+        (#7357)
+      - A task for a new Codex tab that Ovis can never confirm no longer waits half an hour without a word. It says what is
+        missing: the OVIS_CODEX_SHELL=1 setting, a supported Codex version, or a first message on Herdr.
+        (#7365)
+      - Switching the model of a new Claude Code tab on herdr-core no longer reports a failure after the switch worked.
+        (#7334)
+      - A model or effort change that the agent did not confirm in time or did not answer now answers outcome_unknown instead of
+        model_change_failed, so a script does not take it for a refusal. A slow pi can still answer applied: false.
+        (#7334)
+      - ovis sdk list and ovis sdk describe accept --url like ovis sdk call.
+        (#7334)
+      - A model change is typed only when the agent's box is still empty with no question open at that moment, and only into an
+        identified conversation. Claude Code's "model not changed" is reported as a refusal at once.
+        (#7334)
+      - A delegated worker that is still working no longer reads "Ended · check its reply" because its
+        start could not be confirmed, or because it was only resting on its own background work, as long as
+        its pane holds the conversation Ovis saw the task go to. A task Ovis cannot match to its busy pane,
+        as after a reload, reads "Not confirmed" and stays listed. Other finished tasks leave the list
+        after the coordinator's next turn.
+        (#7340)
+      - Using an item in an open file's More menu, or closing that menu with the phone's Back, leaves the
+        keyboard on the More button. It left the file, so Tab and Escape no longer started from there.
+        (#7373)
+      - With Open files set to In a split, a file opened while the tab is zoomed on one pane shows
+        in a popup. It used to open out of sight.
+        (#7372)
+      - Files lists the first 500 files of a longer folder by name. It used to pick any 500, in the order
+        the disk gave them.
+        (#7372)
+      - With Open files set to In a split, a note you are writing on a change stays with it when its
+        pane moves to another workspace, or closes and the change moves beside another pane. There you can
+        still read and copy the note, but it is never sent to the other pane's agent.
+        (#7372)
+      - CLI answers and errors now finish writing before Ovis exits, so long SDK and JSON responses are
+        complete through slow pipes and early-closed readers end quietly.
+        (#7339)
+      - A task given to a new agent on Herdr 1 now waits until that agent is ready and then sends its prompt, instead of
+        ending as failed two or three seconds after the tab opened.
+        (#7362)
+      - A first message that could not be queued from a Git URL or pull request stays in the new tab's
+        composer. Open the new terminal to check an unconfirmed start or resume without launching twice.
+        (#7316)
+      - The words in a Mermaid chart can be read in every theme, dark and light: Gantt bars, Kanban titles, C4
+        relations, tree views, packets, event models, Cynefin, Venn, railroad and Wardley charts, pies and treemaps.
+        (#7364)
+      - A Gantt chart in Chat no longer shrinks its words when the window is wider than the conversation.
+        (#7364)
+      - A very tall Mermaid chart opened from Chat can be zoomed to its own size and past it.
+        (#7364)
+      - A task whose new tab first asks for folder trust or a sign-in now tells its caller at once and sends itself
+        after you answer in that tab, instead of ending before its prompt was sent.
+        (#7335)
+      - A worker that finishes without a report is now told apart from one still working and from a task whose delivery
+        is unknown. A Claude Code turn that rests on its own background work stays working.
+        (#7335)
+      - After you sign in from Add a connection, the keyboard focus stays on the window's title instead of
+        sometimes jumping to the whole window a moment later.
+        (#7353)
+      - Agents without a known state now appear separately from ready agents. On both runtimes a live
+        Codex or Claude question can trigger a waiting notification even before the agent reports it.
+        (#7317)
+      - Moving to herdr-core now waits for a separate confirmation after installation, checks that the
+        conversation and terminal still match, and flags recovery attempts it could not verify.
+        (#7315)
+      - Escape closes Settings when a row's description opened by itself under a mouse that did not move, as
+        after closing the command palette over it. The first Escape closed only the description.
+        (#7395)
+      - With a device waiting for approval on the screen, Tab goes from its buttons back to the setup
+        guide. It stayed on the request, and the guide could not be reached with the keyboard.
+        (#7370)
+      - On Windows, the chat's model menu switches Claude Code's model again instead of asking to pick it in the
+        terminal. (by @dudedagger42)
+        (#7410)
+      - Adding a Windows PC over SSH from a Mac no longer sends one oversized command to check the PC
+        and read its bridges. If the bridge check fails, Ovis shows that error instead of a sometimes
+        garbled message about a missing sh. (by @junyeong-nero)
+        (#7398)
+      - Codex receives delegated prompts containing paths and command examples as text in the selected
+        conversation. A targeted send to a busy Codex now explains when to try again.
+        (#7332)
+      - Chat keeps Codex image paths in the terminal and uses the connected PC's rules for text paths.
+        (#7332)
+      - Agy recognizes the empty editor's mode hint across color schemes. It can submit a folded first
+        prompt and reports a draft if someone types before the paste.
+        (#7332)
+      - Claude Code on herdr-core can submit its first prompt when the launch command wraps above the
+        input box.
+        (#7332)
+      Maintenance
+      - The usage report now groups prompt answers, alerts and observed changes by runtime. Optional
+        local diagnostic counts can help compare launches, sends and moves without uploading new data.
+        (#7321)
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/ovis-sh/ovis/releases/tag/v0.5.19
+  ReleaseTime: 2026-12-22T03:17:12.0000000Z

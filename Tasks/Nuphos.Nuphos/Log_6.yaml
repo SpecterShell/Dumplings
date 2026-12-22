@@ -1,0 +1,159 @@
+StateFormat: 2
+State:
+  Version: 0.178.0
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://nuphos-releases.s3.amazonaws.com/desktop/Nuphos-0.178.0-x64.exe
+  - Architecture: arm64
+    InstallerType: nullsoft
+    InstallerUrl: https://nuphos-releases.s3.amazonaws.com/desktop/Nuphos-0.178.0-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/nuphos/nuphos/releases
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Highlights
+      - Bot faces from the Backend. Desktop now reads the list of Bot faces and their pictures from the Backend, so each team only sees the faces it can pick, and new faces no longer need a Desktop release (#7663).
+      - Seasonal faces. A winter set of Bot faces, with its own hover animation, is available where the deployment allows it (#7646).
+      - Boards. Export a Board as a single HTML file (#7726).
+      - Bots. A Bot's Teammates' chats fold and update live (#7632); a pinned Bot's bubble now floats free of its tile (#7613); reply and reaction controls show together (#7797).
+      - Your computer's own agents. Claude Code starts with your terminal's gateway (#7801), Pi starts with your terminal's model, providers and API keys (#7640), and Claude Code older than 2.1.326 is no longer blocked (#7659). A computer can opt Codex into full access (#7665).
+      - Remote desktop. A Linux computer's screen is encoded by the bundled screen host, and each stream reports its selected WebRTC path and round trip (#7664, #7728).
+      - Messages and drafts. Pasted attachments finish uploading before a draft sends (#7812), trailing images send and Up stays inside multiline drafts (#7795), and a lone ~ stays plain text (#7810).
+      - Privacy. Exception reports are redacted, including emails in stack frames, before they leave the app (#7749, #7754, #7760).
+      - Fixes. Notifications arrive for conversations outside the focused view (#7788), background browser tabs no longer steal focus (#7796), and the Antigravity usage check never opens a browser (#7811).
+      Compatibility
+      - Desktop 0.178.0 is intended for Backend 0.199.0 (current Nuphos Cloud).
+      - Bot faces need a Backend with #7663 (Backend 0.199.0 or later). Against an older Backend, /bot-faces and /agent/bot-faces return 404: Bot faces show as broken pictures and the face picker is empty. Self-hosters should upgrade the Backend first, then Desktop.
+      - An older Desktop against Backend 0.199.0 keeps working.
+      - The local agent bundles the runtime adapters from this release's commit: Runtime 0.1.114 plus the unreleased runtime fixes #7671, #7776 and #7816.
+      Upgrading from v0.177.0
+      - Nuphos Cloud: no action needed. The app updates itself; to install manually, use the download links above.
+      - Self-hosted: upgrade the Backend to 0.199.0 or later before rolling out this Desktop.
+      What's Changed
+      - chore(release): backend 0.198.0, ios 0.80.0, android 1.57.0 by @yuaanlin in https://github.com/nuphos/nuphos/pull/7649
+      - fix(backend): name the refused fields when manage_connector rejects a body by @yuaanlin in https://github.com/nuphos/nuphos/pull/7643
+      - fix(backend): answer a timed-out Composio call with composio_timeout, not 500 by @yuaanlin in https://github.com/nuphos/nuphos/pull/7644
+      - fix(backend): let go of a conversation's session once it is idle past the runtime's TTL by @yuaanlin in https://github.com/nuphos/nuphos/pull/7648
+      - feat(desktop): start the computer's own Pi with the terminal's model, providers and API keys by @yuaanlin in https://github.com/nuphos/nuphos/pull/7640
+      - fix(triggers): pause a Trigger whose agent CLI is too old to run by @yuaanlin in https://github.com/nuphos/nuphos/pull/7642
+      - fix(watch): follow watchOS layout conventions and fix the Apple Watch settings background by @canyugs in https://github.com/nuphos/nuphos/pull/7630
+      - chore(deploy): pin self-hosting to backend 0.198.0 and runtime 0.1.114 by @yuaanlin in https://github.com/nuphos/nuphos/pull/7668
+      - feat(desktop): stop blocking Claude Code older than 2.1.326 by @yuaanlin in https://github.com/nuphos/nuphos/pull/7659
+      - fix(backend): ask again when a sign-in page follows an answered question by @canyugs in https://github.com/nuphos/nuphos/pull/7669
+      - Desktop e2e: close the Connectors dialog before the custom MCP scenario ends by @yuaanlin in https://github.com/nuphos/nuphos/pull/7667
+      - fix: say why OpenCode could not start instead of its Bun stack by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7680
+      - feat(android): require an AI subscription during onboarding by @canyugs in https://github.com/nuphos/nuphos/pull/7655
+      - fix(runtime): default Hermes ChatGPT sign-ins to a model every plan can use by @canyugs in https://github.com/nuphos/nuphos/pull/7671
+      - feat(ios): read replies aloud with the system voice by @canyugs in https://github.com/nuphos/nuphos/pull/7581
+      - fix(desktop): route the computer's own DeepSeek Harness by its terminal login by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7683
+      - fix(desktop): use single-word context suffix for IAM policy card key by @webinstudio-plugins in https://github.com/nuphos/nuphos/pull/7678
+      - chore(desktop): stop special-casing a backend without the change push by @yuaanlin in https://github.com/nuphos/nuphos/pull/7684
+      - docs(zh): add read-aloud section and sync Vercel docs with #7463 and #7499 by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7686
+      - Remote desktop: encode a Linux computer's screen in rtc-host and drop the Chromium WebRTC peer by @yuaanlin in https://github.com/nuphos/nuphos/pull/7664
+      - fix(backend): redact exception message and stack before PostHog capture by @pan93412 in https://github.com/nuphos/nuphos/pull/7688
+      - chore(deps): Bump golang.org/x/net from 0.50.0 to 0.55.0 in /apps/desktop/local-runtime/rtc-host by @dependabot[bot] in https://github.com/nuphos/nuphos/pull/7661
+      - fix(backend): stop reporting provider rate limits and ended subscriptions as exceptions by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7699
+      - chore(release): backend 0.198.1 by @yuaanlin in https://github.com/nuphos/nuphos/pull/7708
+      - perf(backend): do not read unlisted fields in the conversation list by @yuaanlin in https://github.com/nuphos/nuphos/pull/7693
+      - chore(cli): remove the retired managed runtime branch by @yuaanlin in https://github.com/nuphos/nuphos/pull/7675
+      - chore(desktop): remove the retired managed runtime kind by @yuaanlin in https://github.com/nuphos/nuphos/pull/7681
+      - chore(ios): remove the retired managed runtime kind by @yuaanlin in https://github.com/nuphos/nuphos/pull/7676
+      - chore(android): remove the retired managed runtime kind by @yuaanlin in https://github.com/nuphos/nuphos/pull/7677
+      - fix: treat DeepSeek Harness's missing provider API key as a sign-in failure by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7687
+      - feat(android): collapse composer settings into a popover by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7682
+      - docs(agent): tell local_cua to hand a sign-in over with a computer card by @yuaanlin in https://github.com/nuphos/nuphos/pull/7695
+      - fix(mobile): let everyone a computer is shared with operate it by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7672
+      - docs(runtimes): point Claude Code updates to Update available by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7697
+      - android: show Remote Control over WebRTC with WebSocket fallback by @yuaanlin in https://github.com/nuphos/nuphos/pull/7700
+      - chore(deps): Bump golang.org/x/crypto from 0.51.0 to 0.52.0 in /apps/desktop/local-runtime/rtc-host by @dependabot[bot] in https://github.com/nuphos/nuphos/pull/7660
+      - Fix Apple Watch choice cards and Inbox forms at 40 mm by @canyugs in https://github.com/nuphos/nuphos/pull/7701
+      - fix(backend): log why a remote MCP request failed, and answer 499 when the runtime closes it by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7705
+      - test(android): seed the credential catalog without reflection in device tests by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7709
+      - fix(android): stop the memberships retry from looping through the splash by @yuaanlin in https://github.com/nuphos/nuphos/pull/7712
+      - fix(backend): align remaining connector access and read-only reconnect text by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7704
+      - chore(deploy): pin self-hosting to backend 0.198.1 by @yuaanlin in https://github.com/nuphos/nuphos/pull/7715
+      - fix(backend): return structured, retryable errors for MCP tool calls by @aijadugar in https://github.com/nuphos/nuphos/pull/7528
+      - feat(meetings): add Google Meet managed connector with usage metering and calendar auto-join by @yuaanlin in https://github.com/nuphos/nuphos/pull/7574
+      - fix(backend): fail closed on Composio tool schema lookup and check Outlook mail bodies by @yuaanlin in https://github.com/nuphos/nuphos/pull/7714
+      - fix(backend): align connector 403 and Supabase/Vercel prompt text with current behavior by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7689
+      - backend: count remote desktop WebRTC signals for rollouts by @yuaanlin in https://github.com/nuphos/nuphos/pull/7721
+      - fix(desktop): page the sidebar once per swipe while Nuphos is in the background by @leechenghsiu in https://github.com/nuphos/nuphos/pull/7622
+      - feat(desktop): fold and live-update a Bot's Teammates' chats by @leechenghsiu in https://github.com/nuphos/nuphos/pull/7632
+      - feat(backend): log Bot-to-Bot send_message_to_thread calls (#7440) by @yuaanlin in https://github.com/nuphos/nuphos/pull/7724
+      - feat(desktop): let pinned Bot bubbles float free of their tile by @leechenghsiu in https://github.com/nuphos/nuphos/pull/7613
+      - fix(ios): treat shared computers as one access level by @pan93412 in https://github.com/nuphos/nuphos/pull/7690
+      - feat(desktop): export a Board as an HTML file by @dada878 in https://github.com/nuphos/nuphos/pull/7726
+      - ios: show Remote Control over WebRTC with WebSocket fallback by @yuaanlin in https://github.com/nuphos/nuphos/pull/7722
+      - feat(android): replace Material menus with NuphosMenu (layer 4 of #7372) by @leechenghsiu in https://github.com/nuphos/nuphos/pull/7633
+      - feat(android): round header buttons and the iOS Home chrome (layer 5 of #7372) by @leechenghsiu in https://github.com/nuphos/nuphos/pull/7634
+      - feat(desktop): report selected WebRTC ICE path type and RTT per stream by @webinstudio-plugins in https://github.com/nuphos/nuphos/pull/7728
+      - test(e2e): wait for the parent's unreported-thread turn in the hop thread scenario by @yuaanlin in https://github.com/nuphos/nuphos/pull/7738
+      - refactor(backend): refuse a bind share naming chosen members by @pan93412 in https://github.com/nuphos/nuphos/pull/7730
+      - feat(backend): send a session.started webhook event by @yuaanlin in https://github.com/nuphos/nuphos/pull/7734
+      - feat(android): iOS sheet headers and Nuphos controls across sheets (layer 6 of #7372) by @leechenghsiu in https://github.com/nuphos/nuphos/pull/7635
+      - test(e2e): budget the near chat-switch away post at 400 ms by @yuaanlin in https://github.com/nuphos/nuphos/pull/7742
+      - feat(slack): let channel_post upload files to a Slack channel by @yuaanlin in https://github.com/nuphos/nuphos/pull/7732
+      - ci(e2e): download Electron in its own step with retries by @yuaanlin in https://github.com/nuphos/nuphos/pull/7740
+      - Show an offline message when a computer never shows a picture by @yuaanlin in https://github.com/nuphos/nuphos/pull/7717
+      - fix(desktop): let a computer opt Codex into full access by @charuldalvi in https://github.com/nuphos/nuphos/pull/7665
+      - feat(deploy): pass WebRTC STUN/TURN settings through the Railway template by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7748
+      - docs(zh): sync DeepSeek Harness login, self-host backend minimum and Slack file sending by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7745
+      - fix(desktop): open the webhook editor when the backend lists an unknown event by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7747
+      - fix(desktop): redact exceptions before they reach PostHog by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7749
+      - test(deploy): clean up the WebRTC env vars even when an assertion fails by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7750
+      - fix(backend): correct stale runtime memory, connector 403 and Outlook body text by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7751
+      - fix(desktop): search stack frames only after the original message when redacting exceptions by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7754
+      - docs(skills): note that an Outlook send with an attachment skips the empty-body check by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7755
+      - fix: explain which Bot personalities exceed the instructions limit by @yuaanlin in https://github.com/nuphos/nuphos/pull/7753
+      - docs(skills): note that a Gmail send with an attachment skips the empty-body check by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7759
+      - fix(desktop): redact exception properties and emails in stack frames by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7760
+      - test(backend): cover the attachment exemption of the empty mail body check by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7762
+      - docs(desktop): note that redactedExceptionProperties redacts flat values only by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7763
+      - refactor(backend): collapse binding access checks to private and team by @pan93412 in https://github.com/nuphos/nuphos/pull/7766
+      - fix(ios): keep Copy on the first page of the text selection menu by @yuaanlin in https://github.com/nuphos/nuphos/pull/7744
+      - test(ios): wait as long as the first step for every step of the new runtime sign-in by @yuaanlin in https://github.com/nuphos/nuphos/pull/7772
+      - docs(zh): sync permission errors, connectors overview and Bot personality with English by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7775
+      - fix(backend): transcribe server-key voice input with gpt-transcribe instead of whisper-1 by @gavasques in https://github.com/nuphos/nuphos/pull/7773
+      - fix(desktop): notify for conversations outside the focused view by @leechenghsiu in https://github.com/nuphos/nuphos/pull/7788
+      - fix(backend): stop reporting refusals the model provider sent as exceptions by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7777
+      - fix(agent): keep answers for an agent that can no longer use its Claude subscription by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7790
+      - feat: limit where a built-in Bot face can be picked, and add a seasonal set by @yuaanlin in https://github.com/nuphos/nuphos/pull/7646
+      - fix(runtime): open DeepSeek Harness sessions without a custom MCP server that fails by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7776
+      - ci(android): tag and release automatically after a release PR merges by @leechenghsiu in https://github.com/nuphos/nuphos/pull/7787
+      - chore(release): ios 0.81.0, android 1.58.0 by @yuaanlin in https://github.com/nuphos/nuphos/pull/7793
+      - fix(android): read aloud with a voice that makes sound when the engine's own pick is silent by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7794
+      - fix(desktop): show reply and reaction controls together and clarify selected reactions by @leechenghsiu in https://github.com/nuphos/nuphos/pull/7797
+      - fix(desktop): send trailing images and keep Up within multiline drafts by @leechenghsiu in https://github.com/nuphos/nuphos/pull/7795
+      - fix(desktop): keep background browser tabs from stealing focus and follow chat selection by @leechenghsiu in https://github.com/nuphos/nuphos/pull/7796
+      - fix(android): report an unreachable desktop on the first failure by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7804
+      - feat: store Bot faces as data and let each team list the ones it can pick by @yuaanlin in https://github.com/nuphos/nuphos/pull/7663
+      - fix(desktop): merge the terminal's Pi setup per entry, not per file by @yuaanlin in https://github.com/nuphos/nuphos/pull/7799
+      - feat(desktop): start the computer's own Claude Code with the terminal's gateway by @yuaanlin in https://github.com/nuphos/nuphos/pull/7801
+      - fix(desktop): keep long paths inside their bubble in the Teammates' chats dialog by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7809
+      - feat(mobile): show only the Bot faces the team can pick by @yuaanlin in https://github.com/nuphos/nuphos/pull/7674
+      - fix(desktop): keep a lone ~ in messages as plain text by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7810
+      - chore(release): backend 0.199.0 by @yuaanlin in https://github.com/nuphos/nuphos/pull/7823
+      - fix(desktop): wait for pasted attachments before sending a draft by @leechenghsiu in https://github.com/nuphos/nuphos/pull/7812
+      - fix(runtime): open DeepSeek Harness sessions without every custom MCP server that fails by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7816
+      - fix(desktop): never open a browser from the Antigravity usage poll by @yuaanlin in https://github.com/nuphos/nuphos/pull/7811
+      - chore(deploy): pin self-hosting to backend 0.199.0 by @yuaanlin in https://github.com/nuphos/nuphos/pull/7827
+      - Android: keep the Boards tab between Home's floating bars by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7826
+      - chore(release): android 1.59.0 by @yuaanlin in https://github.com/nuphos/nuphos/pull/7828
+      - fix(ios): keep a lone tilde from striking text through by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7815
+      - test(watch): drag one portrait in the Panel paging test by @canyugs in https://github.com/nuphos/nuphos/pull/7831
+      - fix(android): keep control across the WebRTC fallback by @yuaanlin in https://github.com/nuphos/nuphos/pull/7832
+      - test(ios): report why the sandbox probe's page never ran by @yuaanlin in https://github.com/nuphos/nuphos/pull/7837
+      - docs(zh-Hant): use the app label for the desktop viewer retry button by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7752
+      - docs: sync self-host voice input and runtime terminal setup notes by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7838
+      - docs: fix Bot face admin calls and note data-added faces on mobile by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7839
+      - test(e2e): say the hold is handed back when the WebRTC peer is lost by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7841
+      - chore(release): desktop 0.178.0 by @yuaanlin in https://github.com/nuphos/nuphos/pull/7851
+      Full Changelog: https://github.com/nuphos/nuphos/compare/v0.177.0...v0.178.0
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/nuphos/nuphos/releases/tag/v0.178.0
+  ReleaseTime: 2026-12-22T04:03:05.0000000Z

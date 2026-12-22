@@ -1,0 +1,34 @@
+StateFormat: 2
+State:
+  Version: 0.3.32
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/sun168567/cc-desk-tunnel/releases/download/v0.3.32/CC-Desk-Tunnel-Setup-0.3.32-x64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/sun168567/cc-desk-tunnel/releases/tag/v0.3.32
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      在一台服务器上集中运行 Claude Code，让它在你的多台电脑上执行开发和操作，无公网的机器也能连入；会话在桌面、手机和终端之间共用。
+      内置 Claude Code 支持 Opus 5.6 和 Sonnet 5.6。图形客户端可以查看子代理的进度、工具调用和回复，侧栏拖动项目时会自动滚动。
+      新增功能
+      - 服务端的 Claude Code 升到 2.1.354（Agent SDK 0.3.354），加入 Opus 5.6 和 Sonnet 5.6。多数账号和提供方的 opus、sonnet 会跟随官方切换到 5.6，指定了完整模型 ID 的会话仍用指定的型号。可用模型以当前账号和提供方为准。
+      - 查看子代理：点主会话里的子任务，或展开侧栏会话名前的箭头，就能查看子代理收到的任务、用过的工具和最终答复。由图形客户端或 ccdt 发起的子代理都可以看。
+        - 侧栏优先显示运行中的子代理，已结束的可以展开历史查看。来回切换时，会临时记住最近查看的记录和阅读位置。
+        - 子代理视图只读。主会话需要确认时，点顶部提示就能回去处理。终端里发起的确认仍在终端处理。
+      优化改进
+      - 项目太多、一屏放不下时，拖到侧栏列表的上沿或下沿就会自动滚动。蓝色插入线跟着列表更新，松手即可放到新位置。（#470，Pandaver）
+      - 终端接手会话后，输入框上方只保留一个“CLI”标识。点开可以查看终端所在的电脑和当前状态，选“接着聊”并确认，就能回到图形客户端继续。
+      问题修复
+      - Windows 上用 Git Bash 启动后台服务时，cmd.exe 等系统程序输出的中文在服务日志里不再乱码。（#472，525300887039）
+      升级说明
+      - 协议版本升到 38，图形客户端、ccdt 与服务端需要一起升级到 0.3.32。照常在图形客户端里先升级服务端。
+      - 图形客户端自带的 ccdt 随它升级，单独安装的运行 ccdt upgrade。
+      - 从 0.3.31 升级时，不需要在服务器上重新部署。服务端会一并安装 Claude Code 2.1.354，可能比平时多等一会儿。
+      平台支持
+      Windows 上的图形客户端和 ccdt 是主要支持的平台。macOS 与 Linux 上的图形客户端和 ccdt 都是实验性支持：没有代码签名，实际使用的人还少；图形客户端不带应用内升级，升级时重新下载安装，ccdt 照常用 ccdt upgrade。安装与首次打开见 macOS 说明、Linux 说明与终端客户端。服务端在 x86_64 上是主要支持，arm64 是实验性支持。
+      文档：部署手册 · 变更记录 · 安全须知
+  ReleaseTime: 2026-12-22T03:25:27.0000000Z

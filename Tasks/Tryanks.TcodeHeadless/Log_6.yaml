@@ -1,0 +1,140 @@
+StateFormat: 2
+State:
+  Version: 0.6.3
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/Tryanks/tcode/releases/download/v0.6.3/tcode-headless-0.6.3-windows-x64.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/Tryanks/tcode/releases/download/v0.6.3/tcode-headless-0.6.3-windows-arm64.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Release notes
+      These notes cover everything since v0.6.2.
+      Protocol 41, still compatible back to v0.6.0
+      The host–client protocol goes from 40 to 41; the oldest protocol it talks to stays 40. Devices on v0.6.0, v0.6.1 or v0.6.2 keep connecting to a v0.6.3 host, and the reverse, so machines, phones and browser tabs can be updated one at a time. What is new in this release shows only where both sides have it: for example, an older host offers no model switches for ACP agents and does not restore threads after a quit. v0.5.9 and older still cannot connect to v0.6.0 or later.
+      Voice input everywhere
+      The composer's mic now works on Windows, Linux, Android and in the browser, and on macOS by choice, with a speech model that runs on the device. The first press offers to download it (about 250 MB); Settings → Voice input shows the progress and lets you delete it. Nothing is sent to an online speech service. iOS keeps Apple dictation, and macOS uses it unless you choose the local model in Settings.
+      - On Windows x64, Linux and macOS the speech engine is downloaded with the model instead of shipping inside Tcode. On Windows x64 it needs the Microsoft Visual C++ Redistributable (see Platform notes).
+      - In the browser, recording needs HTTPS, and recognition runs on the machine serving the page.
+      - A processor without AVX2 cannot run the model; the mic says so.
+      With a Codex model that hears (gpt-6.3-astra today), the mic can send the recording itself as the message instead of turning it into text. Tcode asks which you prefer the first time.
+      Quit stops threads cleanly, and the next launch offers to restore them
+      Quitting used to kill every agent and leave its thread looking finished. Tcode now asks for confirmation, stops each thread through its own harness, and records what was cut off. On the next launch those threads read "Interrupted", and a prompt offers Continue for one or Restore all. Messages that were queued when you quit are kept and sent afterwards. A crash or power loss is recognised the same way.
+      - Quitting from the Dock, logging out or shutting down gives Tcode too little time for this, so agents are still killed there; the threads are marked all the same.
+      - Checked live with Claude Code and Codex on macOS. OpenCode, Pi and ACP agents, and Windows and Linux, were not run by hand.
+      Messages between threads
+      What one thread sends another now arrives at once: it is steered into the receiver's running turn, or starts one, instead of waiting behind it. In the receiver it reads as a card signed by the sending thread, at most three lines until you open it. The sender's timeline shows one line per message that says what became of it: delivered, queued, scheduled or not delivered. Delegated threads, their reports and failures, approvals and questions use the same card.
+      Colours across the app move to the Radix palette, and a status now reads as a small dot beside muted text instead of a pill.
+      Annotate an assistant message
+      Select text in an assistant message to add a comment to it. Annotations collect in the composer, where you can edit or remove them, and go out with your next message, with or without text of your own. The sent message keeps a pill listing each one; clicking it jumps back to the text it marks.
+      @ another model or agent
+      In a thread that can use tcode_control, typing @ followed by two or more letters also lists other harnesses, accounts, models and ACP agents (@gpt, @opus:opencode, @claude:work). Mentioning one names it for the thread to delegate to; it does not change the thread's own model.
+      Choose which models each harness offers
+      Settings → Harnesses now shows the model list of every installed harness, with a switch per model, for each account, endpoint and ACP agent. A model switched off leaves the picker and Favorites; existing conversations keep theirs.
+      Threads can name themselves
+      Turn on Settings → Threads → Threads name themselves to have the agent doing the work title its thread once it understands the request, and again if you change the goal. Tcode then skips the separate title model. A name you give a thread always wins. It is off by default.
+      Open at login
+      Settings → General → Open at login registers Tcode with the system on macOS, Windows and Linux. With the tray icon also on, Start in the system tray opens it there without a window. Both are off by default.
+      Other changes
+      - Claude Code workflows — A Workflow run now shows as a delegated thread with one entry per agent, each with its own transcript, instead of a single tool call that read "launched in background".
+      - Long messages — A user message taller than ten lines folds behind a fade; click it to open the whole message, and collapse it again from its action row.
+      - Antigravity — Its questions show as question cards, Tcode's own tools are loaded when the session starts, tool calls carry their real names, and a turn that agy finished is closed from agy's own record instead of failing after 15 silent minutes.
+      Fixes
+      - Dialogs — Enter no longer closes a dialog that had nothing to confirm. It used to drop what was typed when adding a plugin marketplace, a source control host or a custom model, among others.
+      - Thread links — A link, chip or @-mention to a thread settled long ago opens it instead of warning that it is gone. This also covers links to threads on another machine.
+      - Git — Changed files are read correctly with diff.mnemonicPrefix, diff.noprefix or an external diff tool (diff.external, as difftastic sets up) in your git config. Before, they could show wrong paths or come back empty.
+      - Harness settings — Several edits made quickly in a row no longer undo each other.
+      - Phone — A flick over the composer no longer swallows the next tap, usually the one on Send.
+      - Layout — Card titles have more room above them, and the sidebar's "Show more" is the size of the text around it.
+      Platform notes
+      - macOS 27+ (Apple silicon): release builds are Developer ID signed and notarized when the maintainer has configured signing credentials. If you downloaded an unsigned build, clear Gatekeeper quarantine after moving the app to Applications with:
+        xattr -dr com.apple.quarantine /Applications/Tcode.app
+      - Windows 11+: the embedded preview uses the WebView2 runtime that ships with Windows. On x64, the speech engine that voice input downloads needs the Microsoft Visual C++ Redistributable.
+      - Linux: requires ALSA, Fontconfig, Wayland/X11 client libraries, libgbm, the Vulkan loader and a working Vulkan ICD/graphics driver. The side-panel preview browser is optional and needs WebKitGTK 4.1, which brings GTK 3 (libwebkit2gtk-4.1-0; webkit2gtk-4.1 on Arch); without it everything else works and the preview panel says it is unavailable. On a Wayland session the embedded preview runs WebKitGTK on a nested compositor of its own (experimental); start Tcode with WAYLAND_DISPLAY unset to embed it through XWayland instead.
+      - Android: the arm64 APK is signed with the project's release key and installs over previous releases signed with it. A build signed with a different key (a local build, or a release from before the key existed) must be uninstalled first.
+      - iOS / iPadOS 27+: the arm64 IPA is unsigned. Re-sign it with your own Apple ID, or install it with a sideloading tool such as AltStore or Sideloadly, before it runs on a device.
+      Windows MSI/NSIS and Linux AppImage packages are not currently produced. SHA256SUMS.txt lists every package; tcode-release.json lists them again with sizes, signed by the Tcode publisher key in tcode-release.json.sig, which is what Tcode's own updater checks before installing anything.
+      Docker (Linux amd64 / arm64)
+      Images: ghcr.io/tryanks/tcode-headless:0.6.3 and ghcr.io/tryanks/tcode-traverse:0.6.3. The agent CLIs named in TCODE_AGENTS (all six by default) install into the data volume on first start.
+      Save this as docker-compose.yml, set TCODE_PASSWORD in .env, then run docker compose up -d. Set TCODE_VERSION=0.6.3 in .env to pin this release.
+      Container login methods and NAS setup: https://github.com/Tryanks/tcode/blob/v0.6.3/docs/docker.md
+      services:
+        tcode:
+          # Pin TCODE_VERSION in .env to a release. TCODE_IMAGE names a local build
+          # instead (docs/docker.md).
+          image: ${TCODE_IMAGE:-ghcr.io/tryanks/tcode-headless}:${TCODE_VERSION:-latest}
+          restart: unless-stopped
+          # Stopping flushes every running agent session first.
+          stop_grace_period: 30s
+          environment:
+            # Run `id -u` / `id -g` on the host. Agents write projects as these IDs.
+            PUID: ${PUID:-1000}
+            PGID: ${PGID:-1000}
+            TZ: ${TZ:-UTC}
+            TCODE_PASSWORD: ${TCODE_PASSWORD:?Set TCODE_PASSWORD in .env}
+            # Installed into the data volume on first start, then updated by each CLI.
+            # Unset means all six; an explicitly empty value means none.
+            TCODE_AGENTS: ${TCODE_AGENTS-claude,codex,pi,opencode,cursor,grok}
+            # Optional API keys, or log in from a Tcode terminal pane (docs/docker.md).
+            # ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+            # OPENAI_API_KEY: ${OPENAI_API_KEY}
+            # CURSOR_API_KEY: ${CURSOR_API_KEY}
+            # XAI_API_KEY: ${XAI_API_KEY}
+            # With the optional socket mount, set this to `stat -c %g /var/run/docker.sock`:
+            # DOCKER_GID: ${DOCKER_GID:?Set DOCKER_GID in .env}
+          # The name devices show for this machine. Add `--traverse https://your.instance`
+          # for a self-hosted Traverse, or `--traverse off` for LAN only.
+          command: [serve, --name, "${TCODE_NAME:-NAS}", --browser-listen, "0.0.0.0:47420"]
+          ports:
+            - "47420:47420/tcp" # Password-protected browser app: http://<host>:47420/
+            - "47420:47420/udp" # Native clients: Traverse and direct LAN connections
+          # For Linux LAN/mDNS discovery, replace ports above with host networking:
+          # network_mode: host
+          volumes:
+            # Contains traverse.json (machine key + pairings), threads and CLI logins.
+            # Keep and back up this volume; `down -v` destroys the machine identity.
+            - tcode-data:/data
+            # Add projects in Tcode using paths under /projects.
+            - ${TCODE_PROJECTS:-./projects}:/projects
+            # Optional sibling containers, NOT Docker-in-Docker. Host-root-equivalent:
+            # - /var/run/docker.sock:/var/run/docker.sock
+            # Install a Docker CLI in a derived image; see docs/docker.md.
+
+      volumes:
+        tcode-data:
+      What's Changed
+      - Show model lists and visibility switches for every provider in Harnesses by @EverClan in https://github.com/Tryanks/tcode/pull/1278
+      - Harness settings: a model switch is sent on its own, and an edit keeps those before it by @Tryanks in https://github.com/Tryanks/tcode/pull/1279
+      - Dialogs: Enter no longer closes a dialog that never took it by @Tryanks in https://github.com/Tryanks/tcode/pull/1280
+      - Voice input: a speech model the device downloads recognizes speech on Windows, Linux, Android and in the browser, and on macOS by choice by @lcisconl in https://github.com/Tryanks/tcode/pull/1283
+      - Thread links: a thread settled long ago opens from its link instead of being reported gone by @Tryanks in https://github.com/Tryanks/tcode/pull/1288
+      - Git: read diffs the same under any diff prefix setting by @ahda-hr in https://github.com/Tryanks/tcode/pull/1284
+      - Cards and sidebar: room above card titles, and a smaller Show more by @ahda-hr in https://github.com/Tryanks/tcode/pull/1285
+      - Git: an external diff tool does not replace the diff Tcode reads by @Tryanks in https://github.com/Tryanks/tcode/pull/1289
+      - Voice input: Windows x64, Linux and macOS download the speech engine with the model instead of carrying it by @Tryanks in https://github.com/Tryanks/tcode/pull/1290
+      - Composer: a flick over it does not swallow the next tap by @Tryanks in https://github.com/Tryanks/tcode/pull/1292
+      - Mentions: one @ for threads, files, projects, models and collaborations by @riccelso in https://github.com/Tryanks/tcode/pull/1286
+      - Claude Code: a Workflow run is a delegated thread with one per agent by @Tryanks in https://github.com/Tryanks/tcode/pull/1293
+      - Threads name themselves: the agent doing the work titles its thread with set_title by @Tryanks in https://github.com/Tryanks/tcode/pull/1294
+      - Cross-thread: what one thread sends another arrives at once, reads as its sender's card, and says what became of it by @Tryanks in https://github.com/Tryanks/tcode/pull/1295
+      - A long user message folds behind a fade that opens it when clicked by @Tryanks in https://github.com/Tryanks/tcode/pull/1296
+      - A model that hears gets the recording itself: the mic sends what was said as the message by @Tryanks in https://github.com/Tryanks/tcode/pull/1297
+      - Quit stops threads through their harness, and reopening offers to restore them by @Tryanks in https://github.com/Tryanks/tcode/pull/1299
+      - Antigravity: questions as cards, Tcode's tools loaded up front, and turns closed from agy's own record by @Tryanks in https://github.com/Tryanks/tcode/pull/1298
+      - feat: annotate selected text from assistant messages by @riccelso in https://github.com/Tryanks/tcode/pull/1281
+      - Open at login, and start in the tray when it does by @Tryanks in https://github.com/Tryanks/tcode/pull/1300
+      - Take the open dependency upgrades: zbus 6, uiautomation 0.26, libloading 0.9, mdns-sd 0.23, rushdown 0.20 and the minor-and-patch group by @Tryanks in https://github.com/Tryanks/tcode/pull/1307
+      New Contributors
+      - @ahda-hr made their first contribution in https://github.com/Tryanks/tcode/pull/1284
+      - @riccelso made their first contribution in https://github.com/Tryanks/tcode/pull/1286
+      Full Changelog: https://github.com/Tryanks/tcode/compare/v0.6.2...v0.6.3
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/Tryanks/tcode/releases/tag/v0.6.3
+  ReleaseTime: 2026-12-22T03:53:33.0000000Z
