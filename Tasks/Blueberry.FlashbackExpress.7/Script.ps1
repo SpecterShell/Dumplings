@@ -5,7 +5,8 @@ function Get-ReleaseNotes {
   try {
     $Object2 = Invoke-WebRequest -Uri 'https://www.flashbackrecorder.com/express7/changelog' | ConvertFrom-Html
 
-    $ReleaseNotesTitleNode = $Object2.SelectSingleNode("//p[contains(./strong/text(), 'v$($State.Version.Split('.')[0..1] -join '.')')]")
+    $MajorMinor = $State.Version.Split('.')[0..1] -join '.'
+    $ReleaseNotesTitleNode = $Object2.SelectNodes('//p').Where({ $_.InnerText.Trim() -match "^v$([regex]::Escape($MajorMinor))(?:\s|:|$)" }, 'First')[0]
     if ($ReleaseNotesTitleNode) {
       if ($ReleaseNotesTitleNode.InnerText -match '([a-zA-Z]+\W+\d{1,2}(?:st|nd|rd|th)?\W+20\d{2})') {
         # ReleaseTime
