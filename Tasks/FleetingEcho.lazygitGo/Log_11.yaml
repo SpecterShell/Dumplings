@@ -1,0 +1,39 @@
+StateFormat: 2
+State:
+  Version: 1.50.0
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/FleetingEcho/lazygitGo/releases/download/v1.50.0/lazygitgo-setup-1.50.0-amd64.exe
+  - Architecture: arm64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/FleetingEcho/lazygitGo/releases/download/v1.50.0/lazygitgo-setup-1.50.0-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      lazygitGo v1.50.0
+      Repositories inside WSL are now supported and much faster, SSH workspaces are easier to tell apart, and several language server and search index problems are fixed.
+      Windows and WSL
+      - Git runs inside the distribution. A repository under \\wsl.localhost or \\wsl$ is read and written by the distribution's own Git, with its name and email.
+      - The rest runs there too. Terminals, custom commands, hooks, VS Code, file watching, and its language servers and formatters when it has them. Linux permissions and links are kept, and gh and glab need no Git for Windows.
+      - History editing works, including rewording, dropping, squashing and moving earlier commits, and so do drive letters that stand for a WSL folder.
+      - Much faster. Indexing a repository of 1868 files went from 3m49s to about 1s, and a refresh from about 1.2s to 0.2s, by keeping shells running in the distribution.
+      - Saving a conflicted file no longer freezes the window.
+      - Opening a repository inside WSL suggests SSH, which is faster still.
+      SSH workspaces
+      - An SSH badge with the profile's name shows beside the repository name and in the status bar.
+      - Building the search index no longer fails with gzip: invalid header on macOS or BSD hosts.
+      Language servers
+      - Downloads are offered only for servers lazygitGo can install on this system.
+      - Installing Marksman works on Windows, and Linux on x64 gets the x64 build.
+      - A server that cannot start reports the end of its error output.
+      Fixes
+      - History can be rewritten when commit signing is on.
+      - A repository without a remote says so instead of showing gh's error.
+      - A push that names no local branch, such as git push origin HEAD, is now checked by the pre-push hook.
+      - The batch select button is disabled when its section has no files, and the status bar menu can hide the problems and language server buttons.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/FleetingEcho/lazygitGo/releases/tag/v1.50.0
+  ReleaseTime: 2026-12-22T11:35:56.0000000Z
