@@ -1,0 +1,40 @@
+StateFormat: 2
+State:
+  Version: 0.6.2
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: linker_v0.6.2_windows_amd64\linker-windows-amd64.exe
+      PortableCommandAlias: linker
+    InstallerUrl: https://github.com/chenhg5/linker/releases/download/v0.6.2/linker_v0.6.2_windows_amd64.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: linker_v0.6.2_windows_arm64\linker-windows-arm64.exe
+      PortableCommandAlias: linker
+    InstallerUrl: https://github.com/chenhg5/linker/releases/download/v0.6.2/linker_v0.6.2_windows_arm64.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      This release fixes VLESS REALITY links that were imported but could never connect.
+      - VLESS REALITY links from Shadowrocket and some panels: Linker did not recognise how they write REALITY (tls=1, peer, xtls=2, or a link that leaves out security=reality), so the line was imported without it and never connected; Shadowrocket's own share format was refused. They are read correctly now, as are links with the newer transport name raw. Delete a line that did not connect and paste its link again.
+      - Links Linker cannot use say so: a VLESS link with Xray's new encryption (encryption=mlkem768x25519plus…), which the core does not support, is refused with that reason instead of being added as a line that never works.
+      - The getting-started guide says why a line does not connect, for example refused, timed out or a TLS error, instead of only that it does not.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      这一版修复了 VLESS REALITY 链接能导入、却永远连不上的问题。
+      - 从小火箭（Shadowrocket）和部分面板复制的 VLESS REALITY 链接： 它们写 REALITY 的方式不一样（tls=1、peer、xtls=2，或者没写 security=reality），Linker 之前没认出来，导入的线路缺了 REALITY，所以连不上；小火箭自己的分享格式则直接报错。现在都能正确识别，新的传输名称 raw 也支持了。之前连不上的线路，请删掉后重新粘贴链接。
+      - 用不了的链接会直接说明： 使用 Xray 新加密方式（encryption=mlkem768x25519plus…）的 VLESS 链接，内核暂不支持，导入时会说明原因，不再添加一条永远连不上的线路。
+      - 新手引导会写明线路为什么连不上， 例如被拒绝、超时或 TLS 出错，不再只有一句「连不上」。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/chenhg5/linker/releases/tag/v0.6.2
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/chenhg5/linker/releases/tag/v0.6.2
+  ReleaseTime: 2026-12-22T06:57:26.0000000Z
