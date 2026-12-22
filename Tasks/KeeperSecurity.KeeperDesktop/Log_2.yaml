@@ -1,0 +1,188 @@
+StateFormat: 2
+State:
+  Version: 18.7.0.0
+  Installer:
+  - InstallerType: msix
+    InstallerUrl: https://download.keepersecurity.com/desktop_electron/packages/KeeperPasswordManager.msixbundle
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://docs.keeper.io/en/release-notes/desktop/web-vault-+-desktop-app
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://docs.keeper.io/release-notes/desktop/web-vault-+-desktop-app/vault-release-18.7.0
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Overview
+      Keeper Web Vault and Desktop App version 18.7.0 raises the bar for privileged access, bringing Developer Center’s developer tools, integrations, and AI Agent Access together in one centralized experience within the Keeper Vault.
+      Pop-Out Connections use ephemeral authentication so your team can launch sessions securely from a detached window, while RDP and SSH Proxy support lets users connect with the native clients they already use, with credentials handled by the Keeper Gateway. Cloud access is also simpler to manage through AWS programmatic credential generation and Managed Identity support for Azure PAM configuration, and KSM application creation now matches the familiar record experience in the vault.
+      New Features
+      Developer Center
+      The new Developer Center gives developers a central place to access tools, integrations, and AI agent connectivity — all in one location within the vault UI.
+      Local Tools — Surfaces setup and access to developer tools, including Property Files, Keeper MCP, Commander, SSH Agent, KeeperDB, Secrets Manager CLI/SDKs, and IDE extensions.
+
+      Integrations — A discovery hub for connecting Keeper with DevOps, cloud, and security platforms.
+
+      AI Agent Access (Keeper MCP) — Users can connect compatible AI clients to Keeper via the Model Context Protocol (MCP). Access is user-controlled: turn it on or off, choose which tools are enabled, and review connected agents. Key features include:
+      - Tool-level granularity — Enable or disable individual tools, scope access to specific Vault or PAM resources, and see at a glance whether an action is read-only, modifies data, or is high-risk. Database query tools include additional controls for write access and row limits.
+      - AI context in PAM settings — PAM records can carry task-specific context that helps an AI agent understand the purpose of a managed system without that context serving as a permission grant. All access remains governed by existing Keeper permissions and admin policy.
+
+      AI Agent Access is DISABLED by default in Enterprise tenants.
+      To enable AI Access, the Keeper Administrator needs to update the role enforcement policies. Login to the Admin Console > Roles > Enforcement Policies > AI Agent Access to update the policy.
+
+      To learn more about the Developer Center click here.
+      Property File Record Type
+      Property File is a new vault record type for developer and agent workflows. It controls how vault data is exposed to local tools and AI agents.
+      A Property File stores any number of name/value pairs. You can mount the record as a virtual file on the local machine by clicking Add Destination. The file exists at the chosen path, but its contents stay protected until a process requests access.
+
+      To learn more about Property File records, click here.
+      Pop-Out Connections
+      You can now open a KeeperPAM connection in its own window instead of strictly inside the vault. Your choice applies to that session, and you can change it at anytime by relaunching the session.
+
+      Open in Vault Viewer or New Window
+      A popped-out connection runs independently of the vault, so you can keep working in the Vault or switch between sessions from the Connection Dock. The Connection Dock now lists popped-out connections alongside Vault Viewer sessions.
+      Session behavior to know about:
+      - Keeper Web Vault: a popped-out connection stays open after you close the main vault tab only if "Stay Logged In" is enabled.
+      - Keeper Desktop: a popped-out connection stays open after you close the main vault window while KeeperFill for Apps is running.
+      - Closing the main vault window on Linux quits the application and ends all connections.
+      - Closing a popped-out connection’s tab or window ends that connection immediately, with no confirmation.
+      - Logging out ends all active connections.
+      - Going offline shows the auto-reconnect screen instead of closing the connection.
+
+      To learn more about Pop-Out Connections, click here.
+      Tunnel Aliasing
+      Tunnels can now connect through a friendly hostname instead of a changing localhost port. Each tunnel gets its own virtual IP, so you can connect to a stable address such as my-host.example.com:22 using the standard service port.
+      Choose how tunnels start from Settings > Developer and under "Tunnel Preferences", make your selection. The default tunnel preference is set to Virtual IP / Alias. If Keeper can’t set up an alias for a tunnel, it starts the tunnel on a local port instead.
+
+      Choose How Your Tunnels Connect by Default
+      Additional Updates Include:
+      - Launch All Tunnels — Open a folder’s overflow menu to start every tunnel-enabled record in the folder and its subfolders. A status window lists any tunnels that didn’t start and why.
+      - Connection Dock — Recently closed tunnels are listed here.
+      Hostname aliases are available in Keeper Desktop only. They aren’t supported with the Snap package on Linux, where tunnels use a local port.
+
+      To learn more about Tunnel Aliasing, click here.
+      Microsoft Entra ID Auth for Azure SQL (MSSQL)
+      KeeperPAM now supports Microsoft Entra ID delegated authentication for Azure SQL (MSSQL) database connections through KeeperDB. When enabled by an administrator, users can authenticate to Azure SQL as themselves using an OAuth 2.0 device code flow — the session runs under the user’s own Entra identity rather than a shared service principal, providing more granular access control and a cleaner audit trail. To enable, an admin checks Allow Entra ID Authentication in the PAM Settings for a PAM Database record and configures the linked Azure app registration. Users then select Sign in with Entra ID from the credential dropdown when launching a KeeperDB session.
+
+      To learn more about Microsoft Entra ID federated auth, click here.
+      Simplified KSM Application Creation Flow
+      Creating a Keeper Secrets Manager application has been streamlined to match the familiar record creation experience in the vault. Users now enter an application name and click Next — the application edit window opens immediately, where folders and permissions can be configured directly. The One-Time Access Token generation and the "Lock External WAN IP Address" checkbox have been removed from the creation flow; and access tokens are managed separately after the application is created.
+
+      Create New KSM Application
+
+      To learn more about KSM application creation, click here.
+      RDP Proxy & SSH Proxy with KeeperPAM Tunnels
+      KeeperPAM tunnels now support transparent RDP and SSH proxy authentication, extending the same credential-injection capability that KeeperDB Proxy introduced for databases. When enabled on a PAM Machine record, the Keeper Gateway automatically injects short-lived credentials into the tunnel at runtime, allowing users to connect with any native RDP client (such as MSTSC or Microsoft Windows App) or any native SSH client (such as PuTTY or Terminal) without ever handling the credentials directly. The Start Tunnel button now includes a "Launch As" account selector for RDP and SSH connections, consistent with how database tunnels already work.
+
+      RDP Proxy
+
+      SSH Proxy
+      Session Management in the Vault
+      Users can now view and manage all sessions registered to their Keeper account directly from their Account Settings. The Session Management screen displays each session's name, type, client version, last active date, and login status (Active or Inactive), along with a lock indicator for locked devices. From the overflow menu on each device, users can log out, lock, or remove sessions remotely — with confirmation prompts before any action is taken.
+      Session linking is also now supported, allowing users to connect multiple sessions (such as Web Vault, Desktop, and Browser Extension) so that logging into one automatically logs them into linked sessions. All session actions — logout, lock, remove, and rename — generate ARAM audit events for enterprise compliance.
+
+      Account > Manage Sessions
+
+      To learn more about Session Management, click here.
+      Improvements
+      - VAUL-9258: Added MongoDB as a database protocol option for KeeperDB connections in KeeperPAM (not supported in Commander or KeeperDB Proxy).
+      - VAUL-9313: Added Amazon DynamoDB as a database protocol option for KeeperDB connections in KeeperPAM, using AWS credentials from the PAM Configuration.
+      - VAUL-9187: Made the Client ID and Client Secret optional in the Azure PAM configuration when Managed Identity is set up.
+      - VAUL-9239: Added a banner you can dismiss in the connection window when session recording is on.
+      - VAUL-9302: Added support for Microsoft Entra ID delegated authentication when connecting to Azure SQL databases through KeeperDB.
+      - VAUL-9496: Added a dedicated UI for creating and editing HashiCorp USS configuration settings.
+      - VAUL-7290: Added the "2FA Frequency" setting to the Web Vault and Desktop App.
+      - VAUL-7166: Added DAG caching for PAM to improve performance.
+      - VAUL-9471: Added front-end support for RDP and SSH proxy connections in the Web Vault.
+      - KDE-2294: Added front-end support for RDP and SSH proxy connections in the Desktop Vault.
+      - VAUL-9379: Applied Node security updates to the Web Vault.
+      - KDE-2249: Applied Node security updates to the Desktop Vault.
+      - VAUL-9550: Added a copy button to the title section of the record detail view.
+      - VAUL-9548: Added a refresh button to the PAM session activity details screen.
+      - VAUL-9547: Added icons for active connections and tunnels to the Recently Viewed section in search.
+      - VAUL-9545: The PAM Database detail view now shows the default database name next to the hostname.
+      - VAUL-9549: Added an "Open Record" option to the connection overflow menu in the Connection Dock.
+      - VAUL-9577: The "Request Access" button is now disabled while a request is pending.
+      - VAUL-9464: Added offline mode support for Nested Shared Folders.
+      - VAUL-9406: Added a record conversion API for moving legacy records to NSF.
+      - VAUL-9718: Adjusted spacing in the NSF share view.
+      - VAUL-9727: Removed the maximum folder depth limit for NSF.
+      - VAUL-9185: Added missing NSF translations.
+      - VAUL-9510: Updated the BreachWatch color tokens for dark mode.
+      - VAUL-9498: Underscores are no longer allowed when generating One-Time Share keys and links.
+      - VAUL-9269: The One-Time Share admin restriction message now appears at the start of the flow instead of the last step.
+      - VAUL-9396: Refactored the anchor used for AI scans.
+      - VAUL-9127: Improved the design of the "storage limit reached" alerts and dialogs.
+      - VAUL-9523: Added deep linking to a specific record in the reused passwords section of the Security Audit page.
+      - VAUL-9474: Updated the Secrets Manager Create Application flow to match the record creation pattern.
+      - VAUL-9843: Resolved SBOM findings.
+      - VAUL-9898: Users restricted from creating shared folders can now create folders within shared NSF folders, matching Classic behavior.
+      - VAUL-9712: Fixed login failures for accounts that use both biometric login and two-factor authentication.
+      - VAUL-9705: RBI autofill now works when signing in to a Vault from an RBI window.
+      - VAUL-9688: The Welcome splash screen clears once a username is entered, allowing faster sign-in.
+      - VAUL-9569: Unsupported record moves now show the specific reason when an item can’t be moved, including partial failures.
+      - KDE-2146: Updated the messages users see when they log out or switch accounts.
+      - KDE-2292: The keeper-broker binary is now included in the Desktop Vault build.
+      - KDE-2309: Improved build parallelization for preload and renderer.
+      - KDE-2310: Reworked preview generation.
+      - KDE-2322: Removed the Bluebird dependency from LastPass-Node.
+      - KDE-2286: Updated the Forcefield dependency from 1.2.0 to 1.2.1.
+      Bug Fixes
+      - VAUL-8991: Fixed slow first loads of the Discovery and Secrets Manager tabs caused by background fetches.
+      - VAUL-9278: Fixed Passportal imports so TOTP secrets go into the Two-Factor Code field automatically.
+      - VAUL-9543: Fixed RDP sessions displaying incorrectly when the window is resized during launch.
+      - VAUL-9704: Fixed the rotation button getting stuck on "In-Process" when using pop-out connections.
+      - VAUL-9441: Fixed text session recording settings so they apply correctly.
+      - VAUL-8827: Fixed auto-reconnect failing when workflow policies such as MFA are turned on.
+      - VAUL-9714: Fixed workflow errors being treated as if no workflow exists.
+      - VAUL-9520: Fixed a missing share icon on nested folders.
+      - VAUL-9209: Fixed "Permanently Delete All" in Deleted Items so it removes NSF records as well as Classic records.
+      - VAUL-9701: Fixed removed folder trees not fully disappearing from the screen during a partial sync.
+      - VAUL-9444: Fixed records disappearing from the vault after direct access to them was revoked.
+      - VAUL-8760: Fixed being unable to restore older versions of a Nested Shared Folder record.
+      - VAUL-8698: Fixed the "Learn about Permissions" link in Nested Shared Folders so it matches the design.
+      - VAUL-9184: Fixed records restored from the trash showing as shared in Keeper Drive.
+      - VAUL-9517: Added a success message after sharing a record in Keeper Drive.
+      - VAUL-9590: Fixed the error message shown when creating a classic Shared Folder is restricted.
+      - VAUL-9723: Fixed share recipients seeing only the first page of records in large shared Nested Shared Folders.
+      - VAUL-9682: Fixed the "doesn't exist" error when adding an app with users to a folder.
+      - VAUL-8456: Fixed removed or unshared users reappearing after a refresh.
+      - VAUL-9522: Fixed the vault clearing the selected record when the first load finishes.
+      - VAUL-9516: Fixed the verification flow icon not showing in dark mode.
+      - VAUL-9412: Fixed the error message for an invalid email format on the login page.
+      - VAUL-6832: Fixed Advanced Search dropdowns and controls so they meet Section 508 rules and work with the JAWS screen reader.
+      - VAUL-6456: Fixed keyboard controls in the Advanced Search field dropdown (Section 508).
+      - VAUL-9198: Added proper heading structure to the login page and the logged-in vault for accessibility (WCAG).
+      - VAUL-9287: Fixed the selected application row not being highlighted in the Secrets Manager My Applications list.
+      - VAUL-8349: Fixed imports breaking the vault when a password isn't stored as text.
+      - VAUL-9680: Fixed KDBX export silently failing for some accounts.
+      - VAUL-9255: Fixed an incorrect error message when syncing records after going from offline to online.
+      - VAUL-9854: Fixed an issue where PAM connections using ephemeral (JIT) credentials failed to launch after 30 seconds.
+      - VAUL-9853: Fixed an issue where PAM connections with invalid credentials showed “Connection ended” instead of an authentication failure message.
+      - VAUL-9826: Fixed the session recording banner overlapping the first line of CLI output and shifting terminal content when shown or dismissed.
+      - VAUL-9849: Added a 60-second expiration warning bar inside the PAM session viewer, so users see when their workflow access is about to end even in pop-out windows.
+      - VAUL-9946: Fixed NSF offline drag-and-drop reporting success without moving or converting Classic records into KeeperDrive folders.
+      - VAUL-9938: Fixed NSF showing a permission upgrade failure when moving a Classic record with an attachment into a KeeperDrive folder.
+      - VAUL-9822: Fixed NSF folder deletion permanently removing content instead of moving it to Deleted Items.
+      - VAUL-9555: Fixed NSF leaving a deleted shared subfolder visible in the owner’s vault after its records were removed.
+      - VAUL-9537: Fixed a generic “Error” popup when moving a KeeperDrive record to the folder it is already in.
+      - VAUL-9588: Fixed an NSF error when moving a root-level record to My Vault, and skipped unnecessary requests when source and destination match.
+      - VAUL-9944: Fixed Discovery Rules where the “does not start with” and “does not end with” operators were swapped.
+      - VAUL-9584: Fixed the “Restricted” error dialog title appearing in English instead of the user’s selected language.
+      - KDE-1816: Fixed the login page spinning forever after a fresh install on Windows.
+      - KDE-1983: Updated the Desktop LastPass import so it works when the app calls Microsoft Graph.
+      - KDE-2111: Fixed the Ctrl/Cmd + Shift + M Auto-Type shortcut not showing in European locales.
+      - KDE-2203: Fixed proxy credentials being matched to the wrong origin.
+      - KDE-2206: Fixed overlapping proxy & SSO prompts sharing submit/cancel channels.
+      - KDE-2247: Fixed a security vulnerability in the native SQLite importer.
+      - KDE-2308: Fixed several security key (YubiKey) bugs and error messages.
+      - KDE-2312: Fixed users being asked for 2FA repeatedly after logging in with biometrics (Touch ID or Windows Hello).
+      - KDE-2327: Fixed Ctrl+C and other common hotkeys being intercepted instead of reaching SSH sessions in pop-out connections.
+      - KED-2314: Fixed the “no matching records” message appearing in English instead of Danish.
+      Web Vault Update Instructions
+      - To ensure you're using the latest Web Vault, simply reload the vault login page (or Shift+Ctrl/Cmd+R to force refresh)
+      Desktop Update Instructions
+      - If you installed Keeper Desktop directly from the Keeper website, download the latest version from: https://www.keepersecurity.com/download.html?t=d
+      - If you installed Keeper Desktop from the Mac App Store or Microsoft Store, visit the store to perform the update.
+  ReleaseTime: 2026-12-21
