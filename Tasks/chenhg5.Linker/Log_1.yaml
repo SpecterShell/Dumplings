@@ -1,0 +1,40 @@
+StateFormat: 2
+State:
+  Version: 0.6.0
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: linker_v0.6.0_windows_amd64\linker-windows-amd64.exe
+      PortableCommandAlias: linker
+    InstallerUrl: https://github.com/chenhg5/linker/releases/download/v0.6.0/linker_v0.6.0_windows_amd64.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: linker_v0.6.0_windows_arm64\linker-windows-arm64.exe
+      PortableCommandAlias: linker
+    InstallerUrl: https://github.com/chenhg5/linker/releases/download/v0.6.0/linker_v0.6.0_windows_arm64.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      This release adds speed limits for proxy ports, and says what is wrong when Linker does not open on Windows.
+      - Speed limits per proxy port: each extra port (Settings, Advanced network, Listeners) can have a download and an upload cap in Mbit/s, shared by everything that uses the port. With a single line, cap the port your downloads use and the others keep their share. Changing or removing a cap does not cut open connections; a cap added to a port that had none applies to new ones. It is a cap, not a priority: the main port and enhanced mode are not capped. With enhanced mode on, it needs this version's Linker Helper, which updates with Linker. Command line: linker listener add ... --limit-down 20 --limit-up 5.
+      - Windows, command-line tool opened by double-click: it used to flash and close. It now says that it is the command-line tool and which file is the app.
+      - Windows without WebView2: Linker could start without showing a window. It now says that Microsoft WebView2 is missing and offers the download.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      这一版可以给每个代理端口限速；Windows 上打不开时，也会说明原因。
+      - 每个代理端口单独限速： 额外的代理端口（设置 → 高级网络 → 监听端口）可以各自设下载和上传上限，单位 Mbit/s，由走这个端口的所有连接共用。只有一条线路时，把下载用的端口限住，其他端口就不会被占满。修改或取消上限不会断开已有连接；给原来不限速的端口新加上限，对新连接生效。这是限速，不是优先级；主端口和增强模式的流量不受限制。开着增强模式时，需要这一版的 Linker Helper，它会随 Linker 一起更新。命令行：linker listener add ... --limit-down 20 --limit-up 5。
+      - Windows 双击命令行工具： 以前黑窗口一闪而过，现在会说明这是命令行工具，以及桌面版该下载哪个文件。
+      - Windows 缺少 WebView2： 以前 Linker 可能启动了却没有窗口，现在会提示缺少 Microsoft WebView2，并提供下载。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/chenhg5/linker/releases/tag/v0.6.0
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/chenhg5/linker/releases/tag/v0.6.0
+  ReleaseTime: 2026-12-22T04:48:39.0000000Z
