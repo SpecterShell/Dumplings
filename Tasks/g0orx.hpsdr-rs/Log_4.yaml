@@ -1,0 +1,87 @@
+StateFormat: 2
+State:
+  Version: 0.19.0
+  Installer:
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/g0orx/hpsdr-rs/releases/download/v0.19.0/hpsdr-rs-0.19.0-x86_64.msi
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/g0orx/hpsdr-rs/releases/tag/v0.19.0
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Thank you to everyone who has helped test hpsdr-rs and sent feedback: reports, logs, recordings and requests, and checking the fixes on your own radios. Most of what's in this release started there.
+      WDSP 2.2.0
+      hpsdr-rs now uses WDSP 2.2.0, Warren Pratt NR0V's latest release of the DSP library behind its receivers and transmitter. Among its improvements:
+      - PureSignal calibrates about three times faster, and copes better with glitches and changes in operating conditions.
+      - SAM locks to a carrier much faster (about 15 ms), holds it through deep fades, and rejects the unwanted sideband far better.
+      - Narrow-band FM works as well at 48 kHz as at 192 kHz.
+      - CFC (continuous frequency compressor) delays the transmit audio by about 35 ms instead of about 160 ms.
+      - Noise reduction in FM no longer raises the audio by 6 dB when turned on.
+      - Many settings are now checked, so a value out of range is refused instead of silencing the audio or stopping the receiver.
+      AGC MED and FAST keep no hang, as before (2.2.0 left that to the program). LONG and SLOW now keep their hang after you've used MED or FAST; before, a visit to MED or FAST turned their hang off. The Attack slider in Settings → RX (and each extra receiver's) now goes from 1 to 10 ms, the range WDSP 2.2.0 uses, instead of 0 to 20; a saved setting outside it is brought to the nearer end.
+      The FFTW wisdom file you already have is kept, so the first start after updating isn't slow.
+      Audio to the radio
+      For Settings → RX → Send RX audio to radio, which plays received audio on the radio's own speaker or headphones:
+      - Stereo, with Audio Pan: the radio now gets what the PC speakers get, left and right, with Audio Pan and binaural. Before, it got one channel in both ears, so Pan did nothing there.
+      - Extra receivers too: each extra receiver's Settings has Send audio to radio, mixing it in with the main receiver at its own Audio gain. Pan the main receiver to one ear and RX2 to the other to hear both at once.
+      - Mute now silences the audio sent to the radio too, each receiver's for its own. Before, it only silenced the PC, so with output None (radio only) it did nothing.
+      - Swap left and right: radios don't all play the two channels the same way round. This starts as Thetis does: on for Protocol 2 radios other than Hermes, ANAN-10 and ANAN-100, off for the rest. If Pan comes out reversed in the radio's headphones, change it.
+      Frequency calibration
+      Settings → RX → Frequency calibration corrects a radio whose clock is slightly off frequency, as Thetis's does. A Correction factor multiplies every frequency sent to the radio, for each receiver, the transmitter and PureSignal, on Protocol 1 and 2. The frequencies shown in hpsdr-rs and reported over CAT and TCI don't change. The factor is shown with its error in ppm, can be typed in, and Reset puts it back to 1.
+      To set it from a signal whose frequency you know, WWV on 10 MHz for example or a GPS-locked carrier: enter it as the Known signal, tune so it's on the spectrum, and click Calibrate. Unlike Thetis, it doesn't retune the VFO, and it measures the carrier from about a second of the receiver's samples, to a fraction of a Hz, not to the nearest display bin. It changes nothing if there's no clear carrier within 2.5 kHz of the known frequency, if the result would be more than 200 ppm, or if you retune or transmit while it measures. One factor corrects every band, since the error grows with frequency. It's saved with each radio's settings, and applies to the openHPSDR radios, not the USB dongles or the Pluto.
+      Hermes Lite 2
+      - HL2 clocks (Settings → RX, Hermes Lite 2 on Protocol 1), as in Thetis for the HL2:
+        - CL1: external 10 MHz reference locks the HL2's clock to a 10 MHz reference connected to its CL1 jack, a GPS-disciplined oscillator for example. Leave it off with nothing connected there: without a reference, the HL2 can't receive.
+        - CL2 output puts a clock on the CL2 jack, for other equipment, at a frequency you set from 1 to 200 MHz (10 MHz to start with).
+        Both are written to the HL2 as soon as they change and are saved with each radio's settings. With both left off, as before, nothing is sent. (Issue #20.)
+      - Tune no longer stops after about 5 seconds: Tune asked the HL2 to tune an Icom AH-4 ATU on its ATU jack, as piHPSDR does. Without one, the HL2 held the carrier off for half a second, sent it for about 4 seconds waiting for the ATU to answer, then cut it until Tune was released, so the power dropped to nothing. That request is now the HL2 ATU Tune support (AH-4) setting in Settings → TX, off by default, as in deskHPSDR. Turn it on only with an AH-4 type ATU on the HL2's ATU jack, not with one controlled by the IO board. MOX was never affected.
+      Transmit
+      - VOX: a VOX button beside MOX keys the transmitter when you speak, and drops back to receive after the Hang time (500 ms to start with) once you stop. Its Threshold is drawn on the Mic level meter; click or drag there to move it, or set it, with the hang, in Settings → TX. As Thetis, VOX keeps the last 60 ms of mic audio while receiving, so the start of the first word is sent. It works in SSB, DSB, AM, SAM, FM and the digital modes, and only ends a transmission it started, not one from MOX, Tune, a footswitch or CAT/TCI. Speaking again during the TX Tail Delay carries on the same transmission. VOX is off each time hpsdr-rs starts, so nothing transmits until you turn it on; the threshold and hang are saved with each radio's settings.
+        - Anti-VOX, as Thetis's, stops the receiver's own sound from keying VOX: the mic has to beat the speakers' level times the anti-VOX Gain (+10 dB to start with). It counts the PC speakers and, with Send RX audio to radio, the radio's own speaker. Off to start with.
+        - Unkey guard (600 ms to start with): for this long after a transmission ends, the mic can't key VOX. On an ANAN-8000DLE the radio's mic picked up its own relay click as it went back to receive, and VOX keyed and unkeyed over and over after each over.
+      - Mic level meter: the main window shows the Mic level, after Mic gain, while receiving as well as transmitting (with ALC beside it while transmitting), and so does Settings → TX. Use it to check that the radio's mic, or the local one, is reaching hpsdr-rs, to set Mic gain, and to set the VOX threshold.
+      - No Audio tab: its settings have moved to where they're used. The Output device is in Settings → RX, above Send RX audio to radio; the TX audio input device is in Settings → TX, under Enable Transmit. Settings → TX also has the Mic gain slider, the same as the main window's.
+      - Radio mic on Protocol 1 above 48 kHz: the radio's mic sends 48,000 samples a second, but Protocol 1 repeats each one with every receive sample, so at 192 kHz four copies of each arrive. hpsdr-rs kept them all, so at 96, 192 or 384 kHz transmit audio from the radio's own mic came out wrong. It now keeps one in every 2, 4 or 8, as piHPSDR does. At 48 kHz nothing changes.
+      - HPSDR_MIC_TRACE=1: prints, once a second, the level of the radio's own mic as it arrives, and the Mic Boost setting and (Protocol 2) the mic bits last sent to the radio. It tells a radio whose mic isn't reaching hpsdr-rs apart from one that is.
+      - ANAN G2: XLR mic input: Settings → TX → Radio mic input: 3.5 mm / XLR chooses which of the G2's mic sockets it uses, as in Thetis and deskHPSDR. It starts on 3.5 mm and is saved with each radio's settings. It applies when TX input is the radio's mic, with the G2 running p2app or hpsdr-rs on its own Raspberry Pi.
+      MIDI
+      - VFO tuning follows the VFO step: a MIDI wheel bound to VFO Tune or VFO B Tune now moves by the VFO step (the VFO-A step box), landing on multiples of it, as the mouse wheel and a front-panel controller's VFO knob do. Before, it moved a fixed 10 Hz a message whatever the step. Sensitivity on these bindings is now VFO steps per message (1.0, one step); below 1, fractions carry over (0.25 is a step every fourth message). If you lowered Sensitivity to tame a jog wheel, you may want a smaller VFO step or a different Sensitivity now.
+      - Tuning accelerates when the wheel is turned quickly: one step a message when turned slowly, rising to 10 steps a message when turned fast, and back to one step after a pause or a change of direction, so landing on a frequency works as before. Settings → MIDI → Accelerate VFO tuning when turned quickly, on by default.
+      Display
+      - Fullscreen checkbox: Settings → Display → Fullscreen makes the main window fill the screen, with no title bar. Before, only --fullscreen or F11 did, and it was forgotten each time. It's now kept for next time on this computer, so hpsdr-rs starts fullscreen if you left it that way, e.g. on a Raspberry Pi with its 7" display, without --fullscreen in its menu entry. F11 switches it too, and is remembered the same way. --fullscreen still starts fullscreen whatever is saved. The Settings window comes back over the main window when it goes fullscreen.
+      - Scroll wheel on Settings sliders: turning the wheel over a slider now moves only the slider. Before, when the Settings page was long enough to have a scroll bar, the page scrolled as well, carrying the slider away from the pointer.
+      - Waterfall cleared on a band change: the waterfall colours all its lines with the current Low and High, so after changing band the old band's lines were drawn with the new band's levels, often almost white (or black) with Waterfall Auto. It now clears when you change band, by a band button or by tuning, CAT, TCI or MIDI, and starts again from the new band. Moving through a band's stack doesn't clear it. Extra receivers do the same.
+      - Settings pages tidied: every group of settings on every tab, and in the extra receivers' Settings, now has a bold title (Receiver, AGC, Noise blanker, Power and Tune, Timing, VOX, Keyer and so on), with a line between groups. Before, some had a plain label ending in a colon and most had no title at all. Long explanations have moved from the titles to a grey line under them. No settings have moved.
+      Linux
+      - Older Intel graphics: on Ivy Bridge, Bay Trail and Haswell graphics (3rd and 4th generation Core, about 2012-2014), hpsdr-rs now draws with OpenGL by itself. Their Linux Vulkan driver is incomplete (it says so: "MESA-INTEL: warning: Haswell Vulkan support is incomplete"), and hpsdr-rs could stop there without opening its window. If you set WGPU_BACKEND=gl to get round this, it's no longer needed; WGPU_BACKEND=vulkan still tries Vulkan.
+      Manual
+      - New Settings screenshots: every Settings tab's screenshot in the manual has been taken again, on an ANAN-8000DLE, so they show the new group titles, the Audio tab gone and the newer settings. TX is shown in two parts, as it's too long for one, and the Controller and Firmware tabs have screenshots for the first time. The PureSignal chapter's screenshot while transmitting is new too.
+  ReleaseTime: 2026-12-22T09:11:38.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: g0orx.hpsdr-rs
+    PackageVersion: 0.19.0
+    SourceVersion: 0.19.0
+    PackageLocale: en-US
+    PublicationBindings:
+    - Mode: PullRequest
+      Writer:
+        Kind: GitHub
+        RepositoryId: "395891736"
+        ManifestPath: manifests
+      Destination:
+        Kind: GitHub
+        RepositoryId: "197275551"
+        ManifestPath: manifests
+      BaseRef: master
+  Lookup:
+    Repository: g0orx/hpsdr-rs
+    Tag: v0.19.0
+    ReleaseId: "492470290"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []

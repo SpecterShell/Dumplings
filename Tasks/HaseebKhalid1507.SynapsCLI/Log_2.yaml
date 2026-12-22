@@ -1,0 +1,33 @@
+StateFormat: 2
+State:
+  Version: 0.13.1
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    InstallerUrl: https://github.com/HaseebKhalid1507/SynapsCLI/releases/download/v0.13.1/synaps-x86_64-pc-windows-msvc.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Several clients can now reconnect to the same session at once without
+      receiving each other's replies. The attached TUI picks up plugin commands
+      and keybindings, Codex retries an overloaded stream before output starts,
+      and the model picker adds Claude Opus and Sonnet 5.6 and GPT-6.3 Astra.
+      Upgrade notes
+      - Windows: keep your old executable. Use it to hand off or stop a
+        running 0.13.0 daemon before replacing it. The new client refuses
+        unlabelled pipes, even for daemon reload. On Linux and macOS, reload
+        after installing. Let workers finish first, then restart attached TUIs.
+      - Check model settings. The default is now Sonnet 5.5. Four retired
+        Codex IDs are listed under Removed. If your quota-keeper uses
+        --model gpt-5.4-mini, change it to --model gpt-6-luna before restart.
+      - Extensions: a before_message part marked "forget": true now
+        accompanies its message once, not every tool round. Only use a saved
+        part for content that belongs in persistent history.
+      - Daemon and extension protocols remain at versions 3 and 1. See the
+        0.13.1 upgrade guide
+        for migration steps, including the Windows hand-off.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/HaseebKhalid1507/SynapsCLI/releases/tag/v0.13.1
+  ReleaseTime: 2026-12-22T09:03:53.0000000Z
