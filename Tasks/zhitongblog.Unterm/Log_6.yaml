@@ -1,0 +1,39 @@
+StateFormat: 2
+State:
+  Version: 0.76.3
+  Installer:
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/zhitongblog/unterm/releases/download/v0.76.3/Unterm-0.76.3-x64.msi
+  - Architecture: arm64
+    InstallerType: wix
+    InstallerUrl: https://github.com/zhitongblog/unterm/releases/download/v0.76.3/Unterm-0.76.3-arm64.msi
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/zhitongblog/unterm/releases/tag/v0.76.3
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/zhitongblog/unterm/blob/HEAD/CHANGELOG.md
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Added
+      - Built-In Agent Skill Auto-Distribution (assets/skills/unterm/SKILL.md, unterm-cli/src/setup_ai.rs).
+        - Ships a canonical SKILL.md teaching AI agents when and how to drive Unterm via MCP and the 18 core unterm-cli commands, including $UNTERM_PANE self-pane safety rules.
+        - unterm-cli setup-ai automatically installs it into the shared standard path (~/.agents/skills/unterm/SKILL.md) and into every detected agent's skills directory across all 9 supported agents (Claude Code, Antigravity CLI, Codex CLI, Gemini CLI, Kimi Code, Qwen Code, Cursor .cursor/skills + .cursor/rules/unterm.mdc, Windsurf, and OpenCode). Managed files are idempotent, never overwrite user-authored skills, and uninstall cleanly with --remove.
+      - Automatic Cross-Platform CLI PATH Setup & One-Line Installer Readiness (unterm-cli/src/setup_ai.rs, web/public/install.sh, web/public/install.ps1).
+        - On macOS and Linux, setup-ai generates managed ~/.local/bin/{unterm-cli,unterm} wrappers and ensures ~/.local/bin is on login shell PATH (~/.zshrc, ~/.bashrc, ~/.profile); on Windows, it ensures the unterm-cli.exe directory is on user HKCU\Environment\Path (covering portable ZIP installs as well as MSI).
+        - install.sh and install.ps1 automatically run unterm-cli setup-ai at the end of installation so MCP, Skills, and CLI PATH are ready immediately.
+        - Upgraded setup-ai.stamp in unterm-mcp/src/server.rs with a fast detected-agent fingerprint so newly installed agents auto-sync on the next Unterm launch.
+      - IDE External Terminal Integration & --prefer-unterm Agent Takeover Mode (unterm-cli/src/setup_ai.rs, cockpit_hooks.rs, agent.rs).
+        - Automatically wires terminal.external.*Exec to Unterm for Cursor, Windsurf, VS Code, and Antigravity IDE (respecting existing custom user terminals unless --prefer-unterm is passed).
+        - Adds unterm-cli setup-ai --prefer-unterm for stronger agent routing instructions plus an optional non-blocking Claude Code PreToolUse(Bash) hook (unterm-cli agent prefer-unterm-hook) that nudges Bash calls to Unterm while Unterm is running, supports UNTERM_STRICT_TAKEOVER=1 for strict blocking, and passes through transparently whenever Unterm is offline.
+      - OS-Level Default Terminal Across Windows 11, macOS & Linux (unterm-cli/src/default_terminal.rs, defterm_bridge.rs, unterm-app/src/win_defterm.rs, args.rs, installer/Unterm.wxs, ci/deploy.sh).
+        - Windows 11: Full Microsoft ITerminalHandoff / ITerminalHandoff2 / ITerminalHandoff3 COM LocalServer32 (CLSID {9D4E7B62-8C3A-4E15-B4F1-7A2E9C0D5812}) with 256-bit authenticated localhost raw-VT/resize bridge (_defterm-bridge), native Win32 Registry HKCU\Console\%%Startup (DelegationTerminal + PackagedCom-aware OpenConsole DelegationConsole) with backup/restore, and MSI CLSID + App Paths pre-registration.
+        - macOS: Direct CoreServices LaunchServices FFI registering ai.unzoo.unterm as the default handler for .command shell scripts (com.apple.terminal.shell-script) with backup/restore.
+        - Linux: Writes ~/.config/xdg-terminals.list (ai.unzoo.unterm.desktop), updates GNOME gsettings and KDE kdeglobals, registers /usr/bin/x-terminal-emulator via .deb DEBIAN/postinst & prerm (update-alternatives), and adds -e / -x / --working-directory / -Embedding CLI compatibility in unterm.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/zhitongblog/unterm/blob/HEAD/CHANGELOG.md#v0763--2026-12-23
+  ReleaseTime: 2026-12-22T16:12:38.0000000Z

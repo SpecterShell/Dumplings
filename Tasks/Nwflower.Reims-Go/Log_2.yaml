@@ -1,0 +1,72 @@
+StateFormat: 2
+State:
+  Version: 0.3.1
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/Nwflower/Reims-Go/releases/download/v0.3.1/reims-go-v0.3.1-windows-amd64.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      新增功能
+      - Windows 上从 IPSW 安装的 ARM64 macOS 虚拟机可通过 Npcap 桥接到指定网卡。恢复期间仍使用 NAT，关机后可更换网卡或切回 NAT。 — @kongweiguang
+      - 支持通过命令行参数 --headless 以无头模式启动或恢复虚拟机（vm start --headless、vm resume --headless 与 vm create --start --headless），并在桌面端与托盘中识别无头运行状态。 — @Nwflower
+      - Windows 使用兼容运行时时，x86 macOS 创建向导可选择并确认一块可写的离线物理整盘，用于手动安装。创建和每次启动前都会核对目标身份。裸设备系统盘不支持自动安装或挂起。 — @NeXTELCAS
+      - 虚拟机设置可添加 NAT 网卡、新建或挂载 NVMe 虚拟数据盘，并在兼容运行时下重定向 USB 设备。 — @NeXTELCAS
+      - reims-go vm import <目录> 把已有的 reims-ctl 虚拟机目录注册进当前数据根，列表和窗口中可直接启动，无需重新创建或移动文件 — @MisonL
+      体验优化
+      - Apple 芯片 Mac 的宿主体检、命令行和诊断统一显示虚拟化状态，补齐 Nivfold 后可刷新恢复。支持修改已关机虚拟机的配置、使用钥匙串保护插件机密和手动查看更新，修复了迁移扩展属性时的权限错误。 — @Nwflower
+      问题修复
+      - 修复 Windows 上多个任务同时预取 OpenCore、OcBinaryData 或 OVMF 时，写入缓存偶尔提示“拒绝访问”的问题。 — @reiasu2
+      - 修复受管虚拟机根进程退出且 PID 被新进程复用时，旧进程退出清理会误删新进程记录并导致按 PID 停止或状态查询失效的问题。 — @NeXTELCAS
+      - 修复 Windows Hypervisor 启动项切换为关闭并重启后按钮无法切回开启的问题，设置页现在分别显示启动项与当前运行状态。 — @xiaoshuai0317
+      - Windows 桥接网络使用 Npcap 批量发送已缓冲的出站帧，减少连续传输时的逐帧调用开销。缺少队列接口时仍逐帧发送。 — @NeXTELCAS
+      - 修复新版运行时创建或更新 macOS 虚拟机时跳过 OpenCore 与 OVMF 预取的问题，统一通过宿主网络配置（系统根证书、系统代理与 GitHub 镜像加速）预取并校验固定启动资源，避免因本地 HTTPS 代理证书触发 UnknownIssuer 失败。 — @yxc0915
+      - 通过 QMP 控制 macOS 时，多格滚轮输入会逐格发送，避免一次滚动只移动几个像素。取消操作会停止后续输入。 — @NeXTELCAS
+      - 标题栏右侧的空白区域现在可以拖动窗口，此前只有左半部分能拖动；搜索、主题与窗口按钮保持原有点击行为。 — @luluandpipi
+      - 修复在缺乏 WHPX 嵌套虚拟化属性（hr=0x80370302）的 Windows 11 宿主机上搭配具备 nested-virt-nonfatal 能力的运行时时，非致命 QEMU 警告被误判为致命错误导致自动装机看门狗误停以及启动失败重试误写入 kernel-irqchip=off 的问题；同时统一 CLI 启动准备与宿主机优化评估改用运行时 capabilities 判定，与 GUI 启动路径保持一致。 — @yxc0915
+      - 在 Windows on ARM 上运行 x64 客户端时，体检页和 doctor 会说明宿主架构限制，不再建议启用 WHPX 或重启。 — @NeXTELCAS
+      - 修复 Windows 剪贴板文本超过大小上限时被静默截断并缓存同步的问题，现在统一按超限拒绝并与图片和文件剪贴板保持一致。 — @NeXTELCAS
+      - 修复 Windows 上选择文件或取消选择时，客户端可能意外退出或键盘无法继续操作的问题。 — @yfl520
+      - 修复 Windows 上带中文名称的恢复点显示乱码及无法删除的问题。 — @Forensax
+      - 在运行中挂载或弹出 Guest Tools 工具盘后，挂起前会核对实际工具盘和启动配置，避免保存无法恢复的会话。恢复时若磁盘不符，会列出缺少和新增的文件。 — @reiasu2
+      - Intel macOS 离线安装会先检查安装介质和系统盘。无法确认磁盘为空、容量不符或分区信息不完整时，停止自动格式化。 — @reiasu2
+      - 修复插件面板、视图和镜像源因入口目录重复或缺失而无法安装或打开的问题。 — @reiasu2
+      - 恢复挂起快照时会核对虚拟机进程和磁盘，避免误操作同名实例。新版运行时无需改写配置，旧版恢复中断后也能还原原配置。 — @reiasu2
+      - 启动 macOS 自动装机前校验官方离线安装镜像，避免使用本地 DMG 或在线恢复介质时误入 REIMSHELP 缺失报错循环。 — @yxc0915
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      - Windows ARM64 macOS VMs installed from an IPSW can bridge to a selected adapter via Npcap. Restore still uses NAT. Shut down the VM to change adapters or switch back to NAT. — @kongweiguang
+      - Add explicit CLI headless mode (vm start --headless, vm resume --headless, and vm create --start --headless) without opening a VM display window, with runtime capability probing and headless state handling in the desktop app and tray. — @Nwflower
+      - On Windows with a compatible runtime, the x86 macOS wizard can target a confirmed, writable offline physical disk for manual installation. The target identity is checked before creation and every launch. Automatic installation and suspend are unavailable for raw system disks. — @NeXTELCAS
+      - VM settings can add NAT adapters, create or attach virtual NVMe data disks, and redirect USB devices with a compatible runtime. — @NeXTELCAS
+      - reims-go vm import <directory> registers an existing reims-ctl VM folder in this data root so it can be listed and started without recreating or moving files — @MisonL
+      Improvements
+      - Apple silicon Macs now show consistent virtualization status in the app, CLI and diagnostics. Refresh after installing Nivfold, edit stopped VM settings, protect plugin secrets with Keychain and check for updates manually. Data migration now handles system-managed file attributes. — @Nwflower
+      Bug Fixes
+      - Fix intermittent “Access is denied” errors on Windows when multiple tasks cache the same OpenCore, OcBinaryData or OVMF download. — @reiasu2
+      - Preserve a newly registered managed VM process when an exiting process's PID has been reused, preventing stale cleanup from removing the active PID entry and breaking PID-based stop or running checks. — @NeXTELCAS
+      - Fix the Windows Hypervisor switch being stuck on disable after turning the boot entry off and rebooting, and show the boot entry and running state separately in settings. — @xiaoshuai0317
+      - Windows bridged networking batches buffered outbound frames with Npcap to reduce per-packet calls during sustained transfers. Older libraries retain single-packet sends. — @NeXTELCAS
+      - Fix skipped boot-asset prefetch on newer runtimes when creating or updating macOS VMs, prefetching OpenCore, OcBinaryData, and OVMF through the host network stack (system root certificates, OS proxy, and GitHub mirror) to avoid UnknownIssuer TLS failures. — @yxc0915
+      - Multi-step QMP scrolling now spaces wheel events so macOS can apply scroll acceleration. Canceling stops the remaining steps. — @NeXTELCAS
+      - The empty area on the right side of the title bar now drags the window instead of only the left half. The search, theme and window buttons keep their existing click behavior. — @luluandpipi
+      - Fix false qemu_fatal_error auto-install pauses and unintended kernel-irqchip=off fallback writes when nested-virt-nonfatal runtimes emit the non-fatal WHPX nested-virtualization advisory (hr=0x80370302) on Windows 11 hosts, and align CLI start preparation and host optimization checks to read runtime capabilities consistently with GUI launches. — @yxc0915
+      - The x64 client now identifies Windows on ARM in host checks and doctor without prompting users to enable WHPX or reboot. — @NeXTELCAS
+      - Reject oversized Windows clipboard text instead of silently truncating and caching partial content, matching the size limit behavior used for images and files. — @NeXTELCAS
+      - Fix a possible crash or loss of keyboard focus after selecting a file or cancelling the file picker on Windows. — @yfl520
+      - Display existing localized restore-point names correctly and allow them to be deleted on Windows. — @Forensax
+      - Suspend now checks the live Guest Tools disk against the startup configuration to avoid saving a session that cannot be resumed after a pending disk change. Resume lists missing and unexpected files when the attached disks differ. — @reiasu2
+      - Offline installation of Intel macOS now checks the installer and system disk before formatting. It stops automatic formatting if the disk cannot be verified as blank, its size differs, or partition information is incomplete. — @reiasu2
+      - Fix installation and loading of plugin panels, views and image sources when the host duplicated or omitted the panel directory. — @reiasu2
+      - Resume verifies the VM process and open disks before loading a snapshot. New runtimes leave the configuration untouched. Older runtimes can recover the original configuration after an interrupted resume. — @reiasu2
+      - Enforce offline installer media checks before starting macOS auto-install, preventing local DMG or online recovery VMs from entering the REIMSHELP missing-helper loop. — @yxc0915
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/Nwflower/Reims-Go/releases/tag/v0.3.1
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/Nwflower/Reims-Go/releases/tag/v0.3.1
+  ReleaseTime: 2026-12-22T16:14:40.0000000Z

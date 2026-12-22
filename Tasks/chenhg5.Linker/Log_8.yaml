@@ -1,0 +1,56 @@
+StateFormat: 2
+State:
+  Version: 0.7.1
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: linker_v0.7.1_windows_amd64\linker-windows-amd64.exe
+      PortableCommandAlias: linker
+    InstallerUrl: https://github.com/chenhg5/linker/releases/download/v0.7.1/linker_v0.7.1_windows_amd64.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: linker_v0.7.1_windows_arm64\linker-windows-arm64.exe
+      PortableCommandAlias: linker
+    InstallerUrl: https://github.com/chenhg5/linker/releases/download/v0.7.1/linker_v0.7.1_windows_arm64.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      This release fixes problems reported since v0.7.0.
+      - Gateway mode no longer breaks the system proxy (#367): with gateway mode on, every request through Linker's own port (the system proxy, or a browser pointed at it) was refused. Requests through that port work again; devices that use this computer as their gateway are still accepted only from the home network.
+      - Switching mode no longer stalls Linker: with enhanced mode on, changing between Rule, Global and Direct a few times in a row could leave the app on "Linker's background service isn't responding" until a restart. Quick changes now apply only the last choice, and choosing the mode already in use does nothing.
+      - IPv6 off now really means off (#359): with IPv6 turned off, apps no longer wait for an IPv6 connection that then breaks (images in WeChat stayed grey); Linker refuses it at once, so they use IPv4, and the refusal shows on the Requests page.
+      - VMess over TLS with auto (#356): such lines from v2rayN and Clash subscriptions failed with EOF against Xray servers; Linker now uses aes-128-gcm for them, as Clash does. An override can set a line's cipher.
+      - Rule set updates take effect in enhanced mode (#361): when a remote rule list changed, the core kept matching the old one until it restarted. Now it loads the new list; only a list whose contents really changed restarts the core, so connections reconnect then.
+      - Add an automatic group: when your main group has no automatic member, the Lines page offers to add one that picks the fastest line. One click adds it, without switching your current line. Command line: linker group add-auto.
+      - Copy a subscription's link on a Mac: the copy button on the Subscriptions page failed every time on macOS; it works now.
+      - Safer subscriptions: deleting a subscription asks first and says how many lines go with it, and can be undone; so can switching lines. A dot on Subscriptions in the sidebar tells you when a plan is about to expire or run out, or updates keep failing.
+      - Check boxes and drop-downs now look like the rest of Linker, in light and dark.
+      - Restore points made after a policy group was deleted could not be restored; they can now.
+      This version updates the Linker Helper, and Linker reconnects to it by itself.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      这一版修复 v0.7.0 以来大家反馈的问题。
+      - 网关模式不再让系统代理失效（#367）： 开启网关模式后，经过 Linker 自身端口的请求（系统代理，或浏览器手动设置的代理）会全部被拒绝。现在恢复正常；把这台电脑当网关的设备仍然只接受来自家里网络的。
+      - 切换模式不再卡住： 开着增强模式时，连续切换几次「规则」「全局」「直连」，可能一直显示「Linker 后台没响应，正在重新连接…」，只能重启。现在连续切换只按最后一次选择生效，选当前已经在用的模式不会做任何事。
+      - 关闭 IPv6 就真的不走 IPv6（#359）： 关闭 IPv6 后，App 不会再等一条随后断开的 IPv6 连接（微信里图片一直是灰的）；Linker 会立即拒绝，App 随即改用 IPv4，被拒的连接也会显示在「请求」页。
+      - VMess + TLS 且加密为 auto 的线路（#356）： 来自 v2rayN、Clash 订阅的这类线路连 Xray 服务器时会报 EOF；现在和 Clash 一样改用 aes-128-gcm。也可以用覆写给线路指定加密方式。
+      - 增强模式下规则集更新立即生效（#361）： 远程规则列表内容变了以后，内核仍按旧列表匹配，要重启内核才生效。现在会加载新列表；只有内容真的变化时才重启内核，连接会重连。
+      - 添加自动组： 主策略组里没有自动选择的成员时，「线路」页会提示「添加自动组（选最快的）」，一点即可添加，不会切换你当前的线路。命令行：linker group add-auto。
+      - Mac 上复制订阅链接： 「订阅」页的复制按钮在 macOS 上每次都失败，现在可以了。
+      - 订阅更安全： 删除订阅前会先确认，并说明会一起删掉几条线路，删除后可以撤销；切换线路也可以撤销。套餐快到期、流量快用完或订阅一直更新失败时，侧栏「订阅」上会出现小圆点提示。
+      - 复选框和下拉框 换成了和 Linker 其他部分一致的样式，浅色深色都适配。
+      - 删除过策略组之后创建的恢复点无法恢复，现在可以了。
+      这一版会更新 Linker Helper，更新后 Linker 会自动重新连上。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/chenhg5/linker/releases/tag/v0.7.1
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/chenhg5/linker/releases/tag/v0.7.1
+  ReleaseTime: 2026-12-22T15:11:21.0000000Z
