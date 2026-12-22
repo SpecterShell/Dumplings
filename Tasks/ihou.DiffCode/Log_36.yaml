@@ -1,0 +1,30 @@
+StateFormat: 2
+State:
+  Version: 0.53.0
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/ihou/DiffCode/releases/download/v0.53.0/DiffCode-Setup-x64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/ihou/DiffCode/releases/tag/v0.53.0
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      New
+      - Keys and passwords are taken out before the AI sees a diff. When your AI writes a commit message or reviews a commit, DiffCode first goes through the diff on your computer. Files that hold keys, such as .env, *.pem and credentials.json, go as their name only; API keys, tokens and passwords in other files become [left out]; lock files go as the number of changed lines. It is always on, and goes by rules: a key in an unusual form can still slip through. (#149)
+      - The commit button remembers. Pick Commit and Push from its menu once, and the button says Commit and Push and does so from then on, with ⌘↩ or Ctrl+Enter too. Pick Commit to go back. (#121)
+      Fixed
+      - Repositories with tens of thousands of new files. The list of changes took many seconds to appear, and the window stuttered with every move. It now appears in a second or two and scrolls smoothly. With more than 1,000 new files, the lines in new files are no longer counted in the list. (#121)
+      - Adding a folder of many repositories on Linux. The window no longer stops while DiffCode starts watching each of them for changes. (#121)
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      新功能
+      - 发给 AI 之前先去掉密钥和密码。用 AI 生成提交说明、审查提交之前，DiffCode 会先在本机处理 diff：.env、*.pem、credentials.json 这类存放密钥的文件只发文件名，其他文件里的 API 密钥、令牌和密码换成 [left out]，lock 文件只发增减行数。始终开启，不用设置。它按规则识别，写法特别的密钥仍可能漏掉。（#149）
+      - 提交按钮会记住上次的选择。在按钮右边的菜单里选过「提交并推送」后，按钮就变成「提交并推送」，⌘↩（Windows、Linux 上是 Ctrl+Enter）也照它来；选「提交」可以换回去。（#121）
+      修复
+      - 有几万个新文件的仓库不再卡顿。以前改动列表要等很久才出来，之后每动一下都会卡；现在一两秒就能列出，滚动也流畅。新文件超过 1000 个时，列表里不再统计新文件的行数。（#121）
+      - Linux 上添加包含很多仓库的文件夹时不再卡住。开始监视各个仓库的改动时，窗口可以照常操作。（#121）
+  ReleaseTime: 2026-12-22T09:49:59.0000000Z
