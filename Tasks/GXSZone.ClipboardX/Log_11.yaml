@@ -1,0 +1,50 @@
+StateFormat: 2
+State:
+  Version: 0.8.24
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/GXSZone/ClipboardX/releases/download/v0.8.24/clipboardx-windows-x86_64-setup.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      输入法首字直达、WebDAV 凭据持久化、三端底层加固与 22-Crate 架构拆分版本：修复被动悬浮模式下中文输入法首字母未进入原生 IME 的问题（#71）；修复 WebDAV 连接测试与手动同步后后台同步缺少凭据的问题（#70）；修复 Linux Wayland EIS 自动粘贴协议握手与端序问题；系统加固 CAS 存储并发安全、三端原生剪贴板/热键/拖拽边界与自更新快照安全性，并完成 22-Crate 模块化拆分与外部契约金样守护。
+      ✨ 问题修复与体验优化
+      - 修复中文输入法首字未进入原生 IME（#71）：
+        - 被动悬浮模式（PassiveOverlay）首次按键切入搜索框时，正确将首键通过系统原生 IME 路径重放，避免拼音首字母直接落入裸英文字符。
+      - 修复 WebDAV 凭据持久化与后台自动同步一致性（#70）：
+        - 连接测试与手动同步成功后将有效 WebDAV 密码与 E2EE 主口令写回系统凭据存储并通知后台 worker 重载；修复 key_check.cxs 缺失修复前缺少仓库口令验证与就地编辑触发 OTP 后的同步撤回逻辑。
+      - 修复 Linux Wayland EIS 自动粘贴与桌面交互细节：
+        - 对齐 libei 协议规范协商 ei_handshake.context_type = sender(2) 与原生端序帧格式，修复纯 Wayland 自动粘贴丢键；
+        - 修复悬停预览移回主面板时误关闭、应用级粘贴格式规则在面板持焦点时未命中原目标窗口、畸形十六进制色值校验、渲染期原生窗口同步重入及开关卡片键盘/无障碍激活问题。
+      🔧 三端底层加固与 22-Crate 架构拆分
+      - 存储、同步与自更新可靠性加固：
+        - 为 CAS Blob 写入与垃圾回收增加跨进程生命周期锁（带重入与有界超时告警）及暂存宽限期标记，避免并发窗口误删；
+        - 为图像优化、缩略图与 Ditto 解码器统一施加尺寸与内存上限；修复 .master.key 并发创建竞争、保险箱初始化失败残留清理及自更新硬链接快照回退复制误删活二进制问题；
+        - 加固 OCR 插件签名 ID 绑定与解压子进程组清理，并提升双进程 IPC 延迟写与背压容错。
+      - 三端平台隔离加固：
+        - Windows：通过原始键盘输入检测低级键盘钩子静默失效、补齐部分 SendInput 修饰键恢复与 OLE 介质释放；
+        - macOS：加固取色器回退截图与主线程粘贴板交接锁释放，避免等待阻塞；
+        - Linux：拒绝截断的 MIME 载荷、限制 GNOME 伴生桥 D-Bus 调用与修复非 ASCII MIME 前缀字节切片；
+        - 跨端共性：自动填充修饰键释放后复核前台窗口目标、按用户隔离拖拽临时目录权限并区分单实例锁 I/O 错误。
+      - 22-Crate 架构演进与外部契约金样测试：
+        - 将原单体应用拆分为 cbx-ipc、cbx-runtime、cbx-daemon、cbx-ui-{core,vault,history,settings,shell} 与极薄双二进制组合根 cbx-app，全仓领域错误收敛为结构化 ErrorDetail + ErrorCode；
+        - 新增旧版配置、历史库 v1–v4、保险箱 v1–v2、存储迁移指针、IPC v2 线帧、WebDAV 缓存与更新清单金样测试，并对未来/损坏 schema 版本执行 Fail-Closed 保护。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      ✨ Native IME First-Key Fix, WebDAV Credential Persistence, Platform Hardening & 22-Crate Architecture
+      Fixes first-key native IME replay from passive overlay search (#71), persists verified WebDAV credentials for background sync (#70), fixes Linux Wayland EIS auto-paste handshake/endianness, hardens CAS storage concurrency, cross-platform clipboard/input/updater boundaries, and completes the 22-crate modular split with frozen compatibility fixtures.
+      - Native IME First-Key Replay (#71): Replays the initial search keystroke through the native IME path after promoting from passive overlay, fixing dropped Chinese/CJK composition on the first letter.
+      - WebDAV Credential Persistence & Sync Hardening (#70): Persists verified WebDAV and E2EE credentials after successful connection tests and manual syncs, verifies the repository key before repairing missing key_check.cxs, and retracts OTP-edited items from sync.
+      - Wayland EIS Auto-Paste & Interaction Fixes: Negotiates ei_handshake.context_type = sender(2) with native-endian frames for Wayland EIS auto-paste; keeps hover previews open when returning to the main panel, applies per-app paste rules to the pre-panel target, defers render-time native window sync outside GPUI borrows, adds Enter/Space and accessibility activation to switch cards, and rejects malformed hex color prefixes.
+      - Storage, Platform, OCR & Updater Hardening:
+        - Guards staged CAS blobs with a reentrant, timeout-bounded cross-process lifecycle lock; enforces bounded decode limits across image/thumbnail/Ditto decoders; creates .master.key atomically if absent and cleans up partial vault initialization failures; preserves the live executable when hard-link update snapshots fall back to copy; binds signed OCR plugin IDs and terminates archive helper process groups on failure.
+        - Hardens Windows raw-keyboard hook watchdog & partial SendInput recovery, macOS color-picker fallback & main-queue handoff locking, Linux truncated-MIME rejection & bounded GNOME bridge D-Bus calls, and cross-platform autofill target re-verification and user-isolated drag temp directories.
+      - 22-Crate Modular Split & Compatibility Fixtures: Splits cbx-app into cbx-ipc, cbx-runtime, cbx-daemon, cbx-ui-{core,vault,history,settings,shell}, and a thin two-binary composition root, standardizes errors on ErrorDetail + ErrorCode, and adds golden compatibility tests with fail-closed future-schema guards.
+      Full Changelog: https://github.com/GXSZone/ClipboardX/compare/v0.8.23...v0.8.24
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/GXSZone/ClipboardX/releases/tag/v0.8.24
+  ReleaseTime: 2026-12-22T22:08:22.0000000Z
