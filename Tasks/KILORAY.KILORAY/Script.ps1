@@ -1,4 +1,4 @@
-﻿param($Context)
+param($Context)
 
 $Release = Invoke-DumplingsTaskSource
 
@@ -27,7 +27,7 @@ if ($Update.NeedsMetadata) {
         if ($Node.Name -match '^h([1-6])$') {
           $HeadingLevel = [int]$Matches[1]
           if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-            $Skip = $Node.InnerText -match '^\s*(?:在 Linux 上安装或升级|选择下载文件|Downloads?|Install(?:ation)?)\s*:?\s*$'
+            $Skip = $Node.InnerText -match '^\s*(?:安装(?:与|和)?升级|在 Linux 上安装或升级|选择下载文件|Downloads?|Install(?:ation)?)\s*:?\s*$'
             if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
           }
         }
