@@ -1,0 +1,38 @@
+StateFormat: 2
+State:
+  Version: 0.6.3
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: linker_v0.6.3_windows_amd64\linker-windows-amd64.exe
+      PortableCommandAlias: linker
+    InstallerUrl: https://github.com/chenhg5/linker/releases/download/v0.6.3/linker_v0.6.3_windows_amd64.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: linker_v0.6.3_windows_arm64\linker-windows-arm64.exe
+      PortableCommandAlias: linker
+    InstallerUrl: https://github.com/chenhg5/linker/releases/download/v0.6.3/linker_v0.6.3_windows_arm64.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      This release makes the AI assistant work with Gemini 3 and later.
+      - AI assistant with Gemini: Google signs each tool call of its newer models and refuses the next request when the signature does not come back. Linker dropped it, so the assistant failed with HTTP 400 as soon as it looked something up, although checking the key worked. It now returns the signature as it came, only to the service that sent it.
+      - Several look-ups at once from Gemini are no longer mixed into one.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      这一版修复了 AI 助手用 Gemini 3 及更新模型时报错的问题。
+      - AI 助手使用 Gemini： Google 较新的模型会给每次工具调用附上签名，下一次请求必须原样带回，否则拒绝。Linker 之前把它丢掉了，所以检查密钥能通过，助手一查询信息就报 HTTP 400。现在会原样带回，并且只发给给出签名的那个服务。
+      - Gemini 同时发起的多个查询， 不会再混成一个。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/chenhg5/linker/releases/tag/v0.6.3
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/chenhg5/linker/releases/tag/v0.6.3
+  ReleaseTime: 2026-12-22T07:39:10.0000000Z

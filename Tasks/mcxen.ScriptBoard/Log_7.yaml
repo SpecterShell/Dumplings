@@ -1,0 +1,47 @@
+StateFormat: 2
+State:
+  Version: 0.1.47
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/mcxen/ScriptBoard/releases/download/v0.1.47/scriptboard-setup-0.1.47-amd64.exe
+  - Architecture: arm64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/mcxen/ScriptBoard/releases/download/v0.1.47/scriptboard-setup-0.1.47-arm64.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      - 将登录态维护升级为 ScriptBoard 系统级能力：新增统一认证状态机（有效 / 刷新中 / 待用户登录 / 已失效 / 异常），严格区分网络错误（保留现有登录态与缓存）、HTTP 鉴权失败、SSO 302 跳转、HTML 登录页与 JSON 业务错误码。
+      - <credential> 支持声明式 <invalidate>（status、redirect-host、content-type/body-contains、json-path/json-codes/json-field-missing）与 <recover replay="once" silent="true" /> 策略，兼容旧属性配置；请求级自动单飞恢复并重放原请求，且不再误跟随未恢复的 SSO 跳转页。
+      - 修复并强化 Cookie 域隔离：按 (domain, path, name) 与 RFC 6265 精确匹配，杜绝同名 Cookie 跨域覆盖与无关域泄漏；WebView 会话按站点与可选 account 隔离。
+      - 新增静默 WebView 刷新与用户降级保护：先隐藏窗口静默续签，失败时后台自动刷新静默落入「待用户登录」不抢焦点弹窗，用户取消后指数退避；区分自动刷新/手动刷新/手动登录，避免刷新与重放循环。
+      - 运行时 $metrix.credentials 新增 ensureReady()、refresh()、cancel()、history()、explain()（并发调用复用同一个 Promise）；新增默认脱敏的认证历史记录与 cred_history / cred_explain MCP 诊断工具。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      - Upgraded session and login maintenance into a host-managed system capability with a unified auth state machine (ready, authenticating, pending_login, expired, error), distinguishing transient network failures (preserving valid sessions and cached data) from HTTP auth errors, SSO 302 redirects, HTML login pages, and JSON error payloads.
+      - <credential> now supports declarative <invalidate> (status, redirect-host, content-type/body-contains, json-path/json-codes/json-field-missing) and <recover replay="once" silent="true" /> rules (fully backward-compatible), performing single-flight recovery and bounded request replay without following unresolved SSO redirects.
+      - Hardened Cookie domain isolation using RFC 6265 (domain, path, name) matching to prevent cross-domain overwrites and leaks, with WebView sessions isolated per site and optional account.
+      - Added hidden silent WebView renewal before prompting: background auto-refreshes quietly transition to pending_login instead of stealing focus, user cancellations apply exponential backoff, and request-level recovery no longer double-triggers active component refreshes.
+      - Extended $metrix.credentials with ensureReady(), refresh(), cancel(), history(), and explain() (reusing one in-flight Promise per credential), plus redacted auth event history and cred_history / cred_explain MCP diagnostic tools.
+  - Locale: ja-JP
+    Key: ReleaseNotes
+    Value: |-
+      - ログイン状態の維持を ScriptBoard のシステム機能へ強化し、統一認証ステートマシン（有効・更新中・ログイン待ち・期限切れ・異常）を導入しました。ネットワーク障害（既存のログイン状態とキャッシュを保持）、HTTP 認証エラー、SSO 302 リダイレクト、HTML ログイン画面、JSON エラーコードを明確に区別します。
+      - <credential> に宣言的な <invalidate>（status、redirect-host、content-type、json-path/json-codes 等）と <recover replay="once" silent="true" /> を追加し、シングルーフライト復帰とリクエスト再送を自動化しました。
+      - Cookie を (domain, path, name) と RFC 6265 に基づき厳密にドメイン分離し、同名 Cookie のドメイン間上書きや漏えいを防止しました。WebView セッションもサイトおよび任意の account ごとに分離します。
+      - 非表示 WebView によるサイレント更新を優先し、失敗時のバックグラウンド自動更新はポップアップを出さず「ログイン待ち」へ移行、ユーザーキャンセル時は指数バックオフを適用します。
+      - $metrix.credentials に ensureReady() / refresh() / cancel() / history() / explain()（同時呼び出しで同一 Promise を共有）を追加し、機密情報をマスクした認証履歴と cred_history / cred_explain MCP ツールを提供しました。
+  - Locale: ru-RU
+    Key: ReleaseNotes
+    Value: |-
+      - Обслуживание сессий и авторизации вынесено на системный уровень ScriptBoard: добавлен единый конечный автомат (ready, authenticating, pending_login, expired, error), разделяющий сетевые сбои (с сохранением сессии и кеша), ошибки HTTP, редиректы SSO 302, HTML-страницы входа и коды ошибок JSON.
+      - В <credential> добавлены декларативные правила <invalidate> (status, redirect-host, content-type, json-path/json-codes и др.) и <recover replay="once" silent="true" /> с single-flight восстановлением и контролируемым повтором исходного запроса.
+      - Усилена доменная изоляция Cookie по (domain, path, name) согласно RFC 6265, исключающая перезапись одноимённых Cookie между доменами и утечки; сессии WebView изолируются по сайту и опциональному account.
+      - Добавлено тихое фоновое обновление в скрытом WebView с переходом в pending_login без навязчивых окон при фоновом обновлении и экспоненциальным отложенным повтором после отмены пользователем.
+      - В $metrix.credentials добавлены ensureReady(), refresh(), cancel(), history(), explain() (с переиспользованием одного Promise), а также обезличенная история авторизации и MCP-инструменты cred_history / cred_explain.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/mcxen/ScriptBoard/releases/tag/v0.1.47
+  ReleaseTime: 2026-12-22T07:33:43.0000000Z
