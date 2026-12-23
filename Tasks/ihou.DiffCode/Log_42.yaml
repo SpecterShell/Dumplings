@@ -1,0 +1,24 @@
+StateFormat: 2
+State:
+  Version: 0.56.2
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/ihou/DiffCode/releases/download/v0.56.2/DiffCode-Setup-x64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/ihou/DiffCode/releases/tag/v0.56.2
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Fixed
+      - The diff of a submodule shows its commits. It used to say “The file does not exist on either side.” Now the two sides are the commit before and the commit after, worded as git diff does: Subproject commit …, with -dirty at the end when something inside is not committed. This goes for the Changes list, the history and conflicts, and the one on screen follows when you commit or check out something inside the submodule. A repository inside that was never added as a submodule had the same message; it now says what it is. (#170)
+      - Many repositories on one computer over SSH no longer hold each other up. DiffCode looks at each of them every few seconds. With dozens of repositories and worktrees, those looks could take every connection, and what you clicked had to wait. The one on screen is still looked at about every 5 seconds; the others now take turns, and one connection is kept free for what you do.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      修复
+      - 点开子模块，现在能看到它从哪个提交换到了哪个提交。以前显示「文件在两侧都不存在」。现在左右两边是换之前和换之后的提交号，写法和 git diff 一样：Subproject commit …，里面还有没提交的改动时末尾多一个 -dirty。本地变更、提交历史和冲突里都一样；在子模块里提交或检出别的提交，正在看的这一页会跟着变。没有加为子模块的嵌套仓库，以前也是这句提示，现在会说明它是一个独立的仓库。（#170）
+      - 一台电脑上有很多 SSH 仓库时，不再互相拖慢。DiffCode 每隔几秒会去看一次每个仓库。仓库和 worktree 有几十个时，这些查看可能占满连接，你点的操作要排队。现在正在看的仓库仍然约 5 秒看一次，其他的轮流看，并且总留一条连接给你的操作。
+  ReleaseTime: 2026-12-23T10:12:00.0000000Z

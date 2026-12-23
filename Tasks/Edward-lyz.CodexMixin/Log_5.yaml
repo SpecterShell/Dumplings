@@ -1,0 +1,30 @@
+StateFormat: 2
+State:
+  Version: 1.0.10
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/Edward-lyz/codex-mixin/releases/download/v1.0.10/codex-mixin-1.0.10-windows-x86_64-setup.exe
+  - Architecture: arm64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/Edward-lyz/codex-mixin/releases/download/v1.0.10/codex-mixin-1.0.10-windows-aarch64-setup.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      v1.0.10
+      主要更新
+      - AGY 推理档位折叠与缓存增强：将 AGY 目录中按推理档位拆分的模型折叠为基础模型，请求高档位时自动向下匹配可用档位；缓存预热优先复用常驻 CLI 会话以命中服务端 Prompt Cache；上游发生瞬时错误时等待 CLI 自身重试并保留会话与缓存；对话历史与工具调用结果均支持携带图片。
+      - 上下文归档自动控容：活跃上下文归档默认限定在 500 MB 以内并自动回收，精简手动调优配置项。
+      - Pi Roam 接入：新增 Pi Roam 客户端发现与默认服务接入支持。
+      - Fusion 审查提效：Critique 审查前自动预取 git status 与 git diff，阻塞性结论需锚定实际源码或变更行；全票通过时直接采用初稿跳过多余合成轮次；模型发现刷新期间保留既有修复状态。
+      问题修复
+      - Fusion V2 上下文压缩：修复 Fusion 使用自定义最终模型时 V2 上下文压缩失败的问题，在展开归档前先校验压缩项，避免无效请求改写原会话归档（#254）。
+      - AGY 稳定性与兼容性：修复折叠模型传参、子代理消息与工具结果同轮到达导致重建会话、长位数工具调用 ID 截断、访问令牌提前刷新、模型 ID 被误脱敏及回放文本不一致等问题。
+      - Gemini 工具缓存：避免将 tool_search 结果混入缓存的工具列表。
+      - 用量统计：修复 strip_context_suffix 处理非 ASCII 字符边界时可能触发 panic 的问题。
+      感谢 @jjacell 修复 Fusion V2 上下文压缩问题。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/Edward-lyz/codex-mixin/releases/tag/v1.0.10
+  ReleaseTime: 2026-12-23T10:01:29.0000000Z
