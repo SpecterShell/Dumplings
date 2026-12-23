@@ -1,0 +1,174 @@
+StateFormat: 2
+State:
+  Version: 1.14.0
+  Installer:
+  - Architecture: x86
+    InstallerUrl: https://github.com/emqx/MQTTX/releases/download/v1.14.0/MQTTX-Setup-1.14.0-ia32.exe
+  - Architecture: x64
+    InstallerUrl: https://github.com/emqx/MQTTX/releases/download/v1.14.0/MQTTX-Setup-1.14.0-x64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Release Note 🎉
+      🌲 MQTTX 1.14.0 brings the Evergreen logo to Desktop and Web, refreshes Desktop’s Light, Dark, and Night themes, improves Desktop and Agent security, and speeds up Desktop and CLI startup.
+      What's new 🌈
+      - With MQTT Batch Publishing, send multiple messages on one topic in a single MQTT packet from Desktop or CLI (-b).
+      - Desktop loads long message histories faster. CLI benchmarks replay split files more efficiently.
+      - MQTTX Agent shows model capabilities and reasoning levels during setup. Use your provider’s API key. Queue follow-ups, inspect tool calls, and export chats as Markdown.
+      For npm installs, upgrade to Node.js 24 or later before running npm install -g mqttx-cli. Standalone binaries include Node.js 24.
+      Fixes 🛠
+      Desktop
+      - Keep credentials, TLS files, and paths out of Agent chat and model requests. Clear the local credential form when switching brokers.
+      - Ask before saving credential changes, even in Auto mode. Saving doesn’t approve a connection. Click the connection name to review the target when prompted.
+      - Show Dashboard and Traffic Monitor tooltips as plain text. Render topic names in the Topic Tree and JSON keys and strings in the Payload Inspector as text.
+      - Validate message timestamps when importing backups, including older formats without milliseconds.
+      - Skip unreadable legacy API keys during migration without overwriting them.
+      - Fix MQTT keepalive interruptions when Desktop runs in the background.
+      - Fix gaps in Desktop history when paging through messages with identical timestamps.
+      Desktop and Web
+      - Show subscriptions even when a topic has no color.
+      CLI
+      - Preserve binary payloads with --file-write.
+      - Fix lost input after pub --line-mode reconnects.
+      - Fix benchmark retries and final statistics. Failed publishes now return a nonzero exit code.
+      Preview 🖼
+
+      What's Changed
+      Desktop and Web
+      - Refresh the Evergreen logo, Desktop colors, and README demo by @ysfscream in #2136, #2198
+      - Keep credentials and TLS files out of Agent chat, omit sensitive fields from handshake logs, and separate credential changes from connection approval by @ysfscream in #2221, #2230
+      - Render topic names and JSON text safely in the Topic Tree and Payload Inspector, display chart tooltips as text, validate backup timestamps, and skip unreadable legacy API keys during migration by @ysfscream in #2183, #2220, #2173
+      - Update Agent chat, provider presets, model capabilities, and reasoning controls by @ysfscream in #2218, #2234
+      - Identify requests to the Perplexity API with X-Pplx-Integration by @qirh in #2223
+      - Support MQTT Batch Publishing in Desktop and CLI and encode item lengths as MQTT Variable Byte Integers by @ysfscream in #2178, #2179, #2231
+      - Start database initialization earlier and load AI providers, MCP, and import parsers on demand by @ysfscream in #2209, #2190, #2194, #2192
+      - Index message history, reduce logging at high message rates, and speed up Protobuf and Avro decoding by @ysfscream in #2208
+      - Reduce database queries for incoming messages, message totals, and exports by @ysfscream in #2186, #2188, #2187
+      - Restore subscriptions without polling and keep MQTT heartbeats running in background windows by @ysfscream in #2193, #2177
+      - Keep messages with the same timestamp in order across history pages and large batches by @MikeFTV in #2219, #2225
+      - Load older messages after trimming the live list. Show subscriptions without topic colors in Desktop and Web by @ysfscream in #2233, #2181
+      - Resize the Topic Tree with the window and reduce chart rendering overhead by @ysfscream in #2197, #2195
+      - Stop watching log files and clear resize and scroll listeners when views close by @ysfscream in #2189, #2191, #2211
+      - Show the available version in the update dialog by @ysfscream in #2200
+      - Update Desktop extension handling and skip initialization when disabled by @Kinplemelon in #2176, #2201, #2202, #2204, #2205, #2215, #2232
+      CLI
+      - Move to Node.js 24 LTS and build native release binaries in CI by @ysfscream in #2033
+      - Load commands and simulation dependencies on demand. Cache Protobuf schemas and batch writes in bench pub and simulate by @ysfscream in #2212, #2167, #2213
+      - Share split files across connections while keeping a separate replay position for each client by @ysfscream in #2170
+      - Preserve binary data with --file-write and publish new input after pub --line-mode reconnects by @ysfscream in #2160, #2235
+      - Reject invalid client counts and QoS values before starting a benchmark by @ysfscream in #2164, #2163
+      - Retry after socket errors and reconnect bench sub if the connection drops before SUBACK by @ysfscream in #2161, #2199
+      - Return a nonzero exit status for publish errors, count rejected publishes as failures, and report partial subscription grants correctly by @ysfscream in #2162, #2165, #2168
+      - Limit unacknowledged QoS 1 and 2 messages per connection with --max-inflight (default 1000) by @ysfscream in #2166
+      - Exit bench pub only once and show final statistics on Ctrl+C by @ysfscream in #2169, #2171
+      - Keep %sc literal in benchmark topics. Use --maximum-reconnect-times with simulate by @ysfscream in #2172
+      Build and tests
+      - Stabilize connection, GZIP, and group creation tests by @ysfscream in #2182, #2184, #2185, #2196
+      - Update repository checks, TypeScript, and formatting tools by @ysfscream in #2207, #2210
+      - Bump the version to 1.14.0 by @ysfscream in #2251
+      Full Changelog
+      New Contributors
+      - @MikeFTV made their first contribution in #2219.
+      - @qirh made their first contribution in #2223.
+      What's Changed
+      - fix(cli): preserve binary payloads in --file-write by @ysfscream in https://github.com/emqx/MQTTX/pull/2160
+      - fix(cli): reject invalid benchmark client counts before setup by @ysfscream in https://github.com/emqx/MQTTX/pull/2164
+      - fix(cli): reject invalid benchmark QoS values by @ysfscream in https://github.com/emqx/MQTTX/pull/2163
+      - fix(cli): return failure status for publish errors by @ysfscream in https://github.com/emqx/MQTTX/pull/2162
+      - fix(cli): preserve benchmark reconnection after socket errors by @ysfscream in https://github.com/emqx/MQTTX/pull/2161
+      - fix(desktop): skip unreadable legacy API keys during migration by @ysfscream in https://github.com/emqx/MQTTX/pull/2173
+      - fix(cli): count rejected benchmark publishes as failures by @ysfscream in https://github.com/emqx/MQTTX/pull/2165
+      - fix(cli): bound in-flight messages per benchmark connection by @ysfscream in https://github.com/emqx/MQTTX/pull/2166
+      - fix(cli): exit benchmark publishing once after completion by @ysfscream in https://github.com/emqx/MQTTX/pull/2169
+      - perf(cli): replay split files with a per-client cursor by @ysfscream in https://github.com/emqx/MQTTX/pull/2170
+      - fix(cli): print final benchmark statistics on interrupt by @ysfscream in https://github.com/emqx/MQTTX/pull/2171
+      - fix(cli): keep %sc literal in benchmark publish topics by @ysfscream in https://github.com/emqx/MQTTX/pull/2172
+      - perf(cli): load faker only for simulation scenarios by @ysfscream in https://github.com/emqx/MQTTX/pull/2167
+      - fix(cli): report partial benchmark subscriptions accurately by @ysfscream in https://github.com/emqx/MQTTX/pull/2168
+      - fix(desktop): keep MQTT keepalive timers running in background windows by @ysfscream in https://github.com/emqx/MQTTX/pull/2177
+      - test(cli): use a fixed refused port in connection-failure tests by @ysfscream in https://github.com/emqx/MQTTX/pull/2182
+      - fix(desktop): escape broker data in tree tooltips and JSON text values by @ysfscream in https://github.com/emqx/MQTTX/pull/2183
+      - fix(desktop,web): keep the subscription list rendering without a topic color by @ysfscream in https://github.com/emqx/MQTTX/pull/2181
+      - test(desktop): skip stack formatting in the corrupted gzip test by @ysfscream in https://github.com/emqx/MQTTX/pull/2184
+      - test(desktop): skip stack formatting in the GZIP indicator test by @ysfscream in https://github.com/emqx/MQTTX/pull/2185
+      - feat(cli): support MQTT batch messages by @ysfscream in https://github.com/emqx/MQTTX/pull/2178
+      - feat(desktop): support MQTT batch messages by @ysfscream in https://github.com/emqx/MQTTX/pull/2179
+      - test(desktop): give the group creation SQLite hook a longer timeout by @ysfscream in https://github.com/emqx/MQTTX/pull/2196
+      - fix(desktop): resize the Topic Tree chart with the window by @ysfscream in https://github.com/emqx/MQTTX/pull/2197
+      - fix(desktop): stop the Log page file watcher when the page closes by @ysfscream in https://github.com/emqx/MQTTX/pull/2189
+      - perf(desktop): create AI SDK providers on first use by @ysfscream in https://github.com/emqx/MQTTX/pull/2190
+      - fix(desktop): remove window resize listeners on destroy by @ysfscream in https://github.com/emqx/MQTTX/pull/2191
+      - perf(desktop): keep ECharts instances out of Vue reactivity by @ysfscream in https://github.com/emqx/MQTTX/pull/2195
+      - perf(desktop): load the MCP SDK only when connecting to a server by @ysfscream in https://github.com/emqx/MQTTX/pull/2194
+      - perf(desktop): finish subscribe without a 100 ms polling loop by @ysfscream in https://github.com/emqx/MQTTX/pull/2193
+      - perf(desktop): load import parsers only for the chosen format by @ysfscream in https://github.com/emqx/MQTTX/pull/2192
+      - perf(desktop): load message totals with one query by @ysfscream in https://github.com/emqx/MQTTX/pull/2188
+      - perf(desktop): insert live messages without a SELECT per batch by @ysfscream in https://github.com/emqx/MQTTX/pull/2186
+      - perf(desktop): count export messages in one query by @ysfscream in https://github.com/emqx/MQTTX/pull/2187
+      - style(brand): refresh evergreen logo and desktop accents by @ysfscream in https://github.com/emqx/MQTTX/pull/2136
+      - docs: align README wordmarks and restore smooth Light demo by @ysfscream in https://github.com/emqx/MQTTX/pull/2198
+      - fix(cli): retry bench sub when disconnected before SUBACK by @ysfscream in https://github.com/emqx/MQTTX/pull/2199
+      - feat(desktop): add Cloud authentication and extension integration by @Kinplemelon in https://github.com/emqx/MQTTX/pull/2176
+      - fix(desktop): show the available version in the update dialog by @ysfscream in https://github.com/emqx/MQTTX/pull/2200
+      - fix(desktop): improve Cloud sign-in and dialog feedback by @Kinplemelon in https://github.com/emqx/MQTTX/pull/2201
+      - fix(desktop): restrict Cloud iframe navigation and bridge access by @Kinplemelon in https://github.com/emqx/MQTTX/pull/2202
+      - feat(desktop): add localized Cloud authorization error details by @Kinplemelon in https://github.com/emqx/MQTTX/pull/2204
+      - feat(desktop): show the Cloud extension version by @Kinplemelon in https://github.com/emqx/MQTTX/pull/2205
+      - chore: enforce repository conventions with hooks, CI and tests by @ysfscream in https://github.com/emqx/MQTTX/pull/2207
+      - feat(desktop): renew Cloud sessions with refresh tokens by @Kinplemelon in https://github.com/emqx/MQTTX/pull/2215
+      - perf(desktop): overlap startup with database init and slim the initial renderer by @ysfscream in https://github.com/emqx/MQTTX/pull/2209
+      - fix(desktop): remove the throttled message list scroll listener on destroy by @ysfscream in https://github.com/emqx/MQTTX/pull/2211
+      - perf(cli): cut cold start by loading commands and dependencies on demand by @ysfscream in https://github.com/emqx/MQTTX/pull/2212
+      - perf(desktop): index message history and lighten high-rate ingest by @ysfscream in https://github.com/emqx/MQTTX/pull/2208
+      - chore: native TypeScript 7 typecheck and cached Prettier across Desktop, Web and CLI by @ysfscream in https://github.com/emqx/MQTTX/pull/2210
+      - perf(cli): speed up protobuf, bench pub and simulate hot paths by @ysfscream in https://github.com/emqx/MQTTX/pull/2213
+      - build(cli): move the CLI to Node 24 LTS and build release binaries in CI by @ysfscream in https://github.com/emqx/MQTTX/pull/2033
+      - feat(desktop): refine Agent UI with AI Elements patterns by @ysfscream in https://github.com/emqx/MQTTX/pull/2218
+      - fix(desktop): render chart tooltips as text and validate backup timestamps by @ysfscream in https://github.com/emqx/MQTTX/pull/2220
+      - fix(desktop): keep messages sharing a timestamp across history pages by @MikeFTV in https://github.com/emqx/MQTTX/pull/2219
+      - fix(desktop): keep connection credentials out of Agent chat by @ysfscream in https://github.com/emqx/MQTTX/pull/2221
+      - feat(ai): send X-Pplx-Integration header on Perplexity requests by @qirh in https://github.com/emqx/MQTTX/pull/2223
+      - fix(desktop): keep the database-order tail of a large batch sharing a timestamp by @MikeFTV in https://github.com/emqx/MQTTX/pull/2225
+      - fix(desktop): load older messages after the live list is trimmed by @ysfscream in https://github.com/emqx/MQTTX/pull/2233
+      - fix(desktop): hide the Cloud plugin and skip its initialization by @Kinplemelon in https://github.com/emqx/MQTTX/pull/2232
+      - feat(cli-rs): add a Rust edition proof of concept of MQTTX CLI by @ysfscream in https://github.com/emqx/MQTTX/pull/2214
+      - fix(batch): use MQTT variable byte integers for item lengths by @ysfscream in https://github.com/emqx/MQTTX/pull/2231
+      - fix(cli): publish interactive input typed after a reconnect by @ysfscream in https://github.com/emqx/MQTTX/pull/2235
+      - fix(desktop): clarify Agent connection approvals and certificate selection by @ysfscream in https://github.com/emqx/MQTTX/pull/2230
+      - feat(desktop): default Agent to DeepSeek and sync AI SDK models by @ysfscream in https://github.com/emqx/MQTTX/pull/2234
+      - chore: bump version to 1.14.0 by @ysfscream in https://github.com/emqx/MQTTX/pull/2251
+      - docs(desktop): sync refined 1.14.0 guides from mqttx-site by @ysfscream in https://github.com/emqx/MQTTX/pull/2252
+      - ci(cli): preserve notarized macOS assets from the release draft by @ysfscream in https://github.com/emqx/MQTTX/pull/2253
+      New Contributors
+      - @MikeFTV made their first contribution in https://github.com/emqx/MQTTX/pull/2219
+      - @qirh made their first contribution in https://github.com/emqx/MQTTX/pull/2223
+      Full Changelog: https://github.com/emqx/MQTTX/compare/v1.13.3...v1.14.0
+  - Key: ReleaseNotesUrl
+    Value: https://github.com/emqx/MQTTX/releases/tag/v1.14.0
+  ReleaseTime: 2026-12-23T07:18:51.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: EMQ.MQTTX
+    PackageVersion: 1.14.0
+    SourceVersion: 1.14.0
+    PackageLocale: en-US
+    PublicationBindings:
+    - Mode: PullRequest
+      Writer:
+        Kind: GitHub
+        RepositoryId: "395891736"
+        ManifestPath: manifests
+      Destination:
+        Kind: GitHub
+        RepositoryId: "197275551"
+        ManifestPath: manifests
+      BaseRef: master
+  Lookup:
+    Repository: emqx/MQTTX
+    Tag: v1.14.0
+    ReleaseId: "494145842"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []

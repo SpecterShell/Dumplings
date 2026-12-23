@@ -1,0 +1,60 @@
+StateFormat: 2
+State:
+  Version: 0.5.7
+  Installer:
+  - Architecture: x64
+    InstallerType: msi
+    InstallerUrl: https://github.com/wesmar/wsa-next/releases/download/latest/WSA-Next.msi
+    InstallerSha256: 949712853B74871AA6176991EA3B455316BA0C411C448A289D8A2AF382CD60B5
+  - Architecture: arm64
+    InstallerType: msi
+    InstallerUrl: https://github.com/wesmar/wsa-next/releases/download/latest/WSA-Next-arm64.msi
+    InstallerSha256: FE5277AB3863A1A60677A65E5A4C433A244D7A4C205AEAB6C144457D022E9B31
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      - Web links can stay in your browser: issue #135 by @katasandi1234 and discussion #267, where @PurelyAndy traced it. WSA tells Windows which sites the installed Android apps open, and Windows then opens every link to YouTube, TikTok or Google in WSA without asking. The switch in Windows' Apps for websites knows only one of those sites, so it changed nothing. Android › Windows integration › Open web links in Android apps, or web-links off, now turns all of it off, and updates and Repair keep it off. It first takes back the list of sites Windows and WSA have kept, which removing the block from AppxManifest.xml by hand leaves behind: Windows then asks about every such link, and WSA can crash once. If you did that, this update cleans it up and keeps the links off. It stays on by default, as in Microsoft's WSA. WSA stops for the switch, and Android's data and apps stay as they are.
+      - The keymapper's editor shows again after something closed the host's windows: Ctrl+Shift+K switched the editor on and off, the log said so, and nothing appeared over the game. A close message sent to every window of the background host had destroyed the keymapper's overlay window, and the host never made it again until it restarted. The overlay window now ignores such a close, and if it goes anyway, the next drawing makes it again.
+      - The background host ends within seconds, also while Android starts: its bridges were told to stop one after the other, and one that was just connecting to a starting Android needed 2 to 4 seconds to notice. Together that once took over 12 seconds on my PC, and an update waits 10 before it ends the host the hard way. Now all are told at once. A stop that came while the tray icon was still being made left the host hanging for good, with half of its bridges running and the program file in use; that is fixed too.
+      - A WSA that crashed no longer leaves its virtual machine behind: WSA asks Windows to end its virtual machine when WSA's own programs are gone, also when they crashed. The background host kept that machine open to hear when it ends, and that alone could keep it running without an owner, with its memory, until the host ended too. An Android that runs notices that WSA is gone and shuts itself down, so it took one that could not, as in the first second of its start. The host now learns the end from the registry and holds nothing. The log still says why Android ended, now from Hyper-V's own event log.
+      - Stopping a WSA that does not answer really stops it: when Android had not shut down within 30 seconds, WSA-Next cut its virtual machine off and said that WSA was stopped. WSA's own program took that for a crash and started Android again a second later. Now that program is ended first. An Android that still runs notices it and shuts itself down properly, in under 3 seconds on my PCs, and only one that no longer can is cut off. It also works without administrator rights now, where WSA-Next could only say that it failed.
+      - The bridges notice WSA within milliseconds: Windows has no notification for a new virtual machine, so the host looked for WSA every 5 seconds. It turned out that Windows writes a registry key while it makes the machine, and that can be watched. Bluetooth, the network, the clipboard and the others now start to connect as soon as the machine exists, and nothing runs every 5 seconds while WSA is off.
+      - A stop sent right after the host's start is no longer lost: the host cleared the stop signal as it started, so a stop that came in that moment did nothing, and an update could wait its full 10 seconds.
+      - A second Windows Hello or root request right after the first one is no longer refused: the first one still counted as open for a moment after its answer had gone to Android.
+      - No busy loop when the Start menu folder cannot be watched: with the Start menu redirected to a server that reports no changes, the part that keeps the entries of Android Settings and Android Files could use a whole processor core until WSA stopped.
+      - backup on the command line writes down the Android release also when WSA-Next is in a folder of its own: it looked for it in the default folder only, so restore then showed the backup without a release.
+      - The window's buttons work again when Magisk or KernelSU-Next mode could not be saved: they stayed grey until the window was opened anew, and the bar looked as if all went well.
+      - An app file made to be endless no longer keeps Windows busy: Explorer shows the icons of .apk files, and an icon can be built of other drawings, each used many times. A file of 5 KB made that way kept a processor core busy without end as soon as its folder was opened. Drawing an icon now stops after 5 seconds, and Explorer shows the general icon.
+      - The log no longer calls a working Android drive failed: with Windows' EnableLinkedConnections on, Windows itself gives a drive to the programs run as administrator too. WSA-Next then found the letter taken and wrote that the drive failed there, although it worked.
+      - The log says which version and which day: bluetooth.log had only times. Each start of the background host now writes its version, the Windows build and the date, and a new day gets its own line.
+      - Games that draw from two threads no longer take WSA down: discussion #24, reported by @Merlinox95. Games often draw with one OpenGL ES context and load with a second one that shares its objects. Microsoft's gfxstream noted only that a program was in use, not by how many contexts. When one context let go of a program and the game deleted it, the other one still drew with it, and its next switch to another program made gfxstream read an object that was gone. WsaClient crashed, and Android with it. Mobile Legends on ARM64 did that whenever the second hero's model came up. Two contexts sharing one program crashed WSA on x64 in the same place. Fixed for x64 and ARM64 (Windows part, gfxstream_backend.dll), and checked on x64, as I have no ARM64 PC.
+      - No black window for an activity nobody can see: issue #196, reported by @gregko. Some apps start a short-lived activity that is meant to be invisible, with a transparent theme and touches passing through, to do work Android allows only while an activity of the app is visible: a WebView at full speed, the clipboard, a share or sign-in handoff. On a phone nothing shows. WSA, Microsoft's too, gave each such task its own Windows window, all black, for as long as the work ran, and closing it ended the work. Android now tells WSA's shell when every window of a task is transparent and none takes touches, and the task gets its Windows window only once that changes, for example when the activity opens a dialog. Android still treats the activity as visible, so the work runs at full speed.
+      Needs WSA-Next 0.4.1 or newer for the image; the app fixes need WSA-Next 0.5.7.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/wesmar/wsa-next/releases/tag/latest
+  InstallerTracking:
+    SchemaVersion: 1
+    Artifacts:
+      auto:F2DD096E0E4C74E31B3246ABC6AB75F1DDE0DAB7EAAB7DAE63B6AE1563B94BD4:
+        RequestIdentity: 9E5858A6D12A09F05809974CA85DFA7F8E686692686784FA1A97257D20BCF13D
+        SourceIdentity: 30EE50609E0D68D2B8830196792D7212A6ECCB00CA3BA2A7960AE5AF0175B62C
+        VersionReaderIdentity: 062CFF72EB3C630DD5CDD2D028B6111BF538FBA80AFF4777B3AF068A5C83D863
+        ValidatorKind: Hash
+        ValidatorName: SHA256
+        AcceptedValues: []
+        Sha256: 949712853B74871AA6176991EA3B455316BA0C411C448A289D8A2AF382CD60B5
+        Version: 0.5.7
+        RealVersion: ""
+      auto:08687646397C498B21F09838722CDEAFBE0A025E39136634378563D12BFF2D8D:
+        RequestIdentity: 2E0D657377C46BFFA2641D65A1B31DF9F99F82BFBD80070CB3B23433E9AF7CB3
+        SourceIdentity: 317946CA3E58B6831BB54932153D0D9454E63B873B7D64982AFF84C30736627E
+        VersionReaderIdentity: 062CFF72EB3C630DD5CDD2D028B6111BF538FBA80AFF4777B3AF068A5C83D863
+        ValidatorKind: Hash
+        ValidatorName: SHA256
+        AcceptedValues: []
+        Sha256: FE5277AB3863A1A60677A65E5A4C433A244D7A4C205AEAB6C144457D022E9B31
+        Version: 0.5.7
+        RealVersion: ""
+  ReleaseTime: 2026-12-23T07:33:24.0000000Z
