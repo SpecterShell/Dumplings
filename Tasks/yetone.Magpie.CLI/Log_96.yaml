@@ -1,0 +1,57 @@
+StateFormat: 2
+State:
+  Version: 0.1.7177
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.7177/magpie-cli-windows-amd64.exe
+  - Architecture: arm64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.7177/magpie-cli-windows-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Performance
+      The first search across all your sessions gets its index in about half the time, for half the CPU. The search box on the Sessions page (and magpie sessions search, and the gateway's session search tool) keeps an index of what was said in every session. Making it from a long history kept one core busy for minutes. So did adding a day's new conversations.
+      Measured on a test Mac with 649 real sessions (3.3 GB of files), three runs of each version in turn:
+
+      |                             | Before (v0.1.7167) | After (v0.1.7177) | Change     |
+      | --------------------------- | ------------------ | ----------------- | ---------- |
+      | Time to make the index      | 130–170 s          | 72–83 s           | about −50% |
+      | CPU time                    | 115–122 s          | 57–64 s           | −50%       |
+      | Memory allocated on the way | 11.2 GB            | 3.5 GB            | −69%       |
+      | Peak memory                 | 182–193 MB         | 197–201 MB        | +5%        |
+      | Index file                  | 629 MB             | 625 MB            | −1%        |
+
+      The index holds exactly the same words as before (29,838,393 compared), so a search finds the same sessions. Peak memory is slightly higher because the words of several sessions are now written together.
+      What changed: sessions are written to the index in groups instead of one at a time, a Codex line is read once instead of up to four times, and splitting text into words no longer makes a copy of each word.
+      No cache is rebuilt on this update. An index you already have is kept and used as it is.
+      Performance Improvements
+      Sessions
+      - The first search in sessions now reads and indexes history using half the CPU.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      性能
+      第一次搜索全部会话时，建索引的时间和 CPU 都减少约一半。 「会话」页的搜索框（以及 magpie sessions search 和网关的会话搜索工具）会为所有会话的内容建一份索引。历史记录多的时候，第一次建索引要占满一个核心好几分钟，之后补上每天的新对话也一样慢。
+      在一台测试用的 Mac 上，用 649 个真实会话（共 3.3 GB）测量，新旧版本轮流各跑三次：
+
+      |                  | 之前（v0.1.7167） | 现在（v0.1.7177） | 变化    |
+      | ---------------- | ----------------- | ----------------- | ------- |
+      | 建索引用时       | 130–170 秒        | 72–83 秒          | 约 −50% |
+      | CPU 时间         | 115–122 秒        | 57–64 秒          | −50%    |
+      | 过程中分配的内存 | 11.2 GB           | 3.5 GB            | −69%    |
+      | 内存峰值         | 182–193 MB        | 197–201 MB        | +5%     |
+      | 索引文件         | 629 MB            | 625 MB            | −1%     |
+
+      索引里的词和以前完全相同（逐一核对了 29,838,393 个），所以搜索结果不变。内存峰值略高一点，因为现在会把几个会话的词攒在一起写入。
+      具体改动：会话改为分批写入索引，不再一个一个写；Codex 的每行记录只读一遍，以前最多要读四遍；拆分词语时不再为每个词复制一份。
+      这次更新不会重建任何缓存。已有的索引会保留并继续使用。
+      性能改进
+      会话
+      - 会话中的首次搜索现在读取并索引历史记录时仅使用一半的 CPU。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/yetone/magpie/releases/tag/v0.1.7177
+  ReleaseTime: 2026-12-23T08:13:15.0000000Z
