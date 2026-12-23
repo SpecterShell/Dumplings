@@ -1,0 +1,26 @@
+StateFormat: 2
+State:
+  Version: 0.2.72
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/hongfaqiu/strata-manager/releases/download/v0.2.72/Strata.Manager_0.2.72_x64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      - An installed strata-q4-lite shape engine now really updates after a runtime update (#311): the automatic refresh added in v0.2.70 only read components/engine/BUILD.json, while Manager's managed runtimes keep BUILD.json at engine/BUILD.json (or engine_cuda12/, engine_hip/, engine-sycl/), so the runtime version came out unknown, the signed feed's min_runtime gate dropped the newer shape engine package, and the refresh silently did nothing. The version is now read from the runtime's real BUILD.json locations; if any registered runtime's version cannot be determined, the gate is treated as unknown (conservative).
+      - NemoChonk and Muse-Glimmer run configs are no longer reported as unknown components (#312): setup writes "exe": "component:strata-nemochonk" / component:strata-glimmer (and the same for Ling-3.2-Air), while component resolution only knew strata-q4-lite. Every known shape engine component (including <component>/<program> forms) is now recognised, and the non-BPE tokenizer archs NemoChonk and Muse-Glimmer are no longer required to have vocab.json, merges.txt and token_type.json.
+      - Remaining Chinese-only runtime messages are bilingual in non-Chinese UI (#313): path-unavailable errors, installed-runtime protection reasons and startup phase log lines now read 中文 / English, and the internal runtime_operation: prefix is no longer exposed on plain-text errors.
+      - The Mac engine stays pinned at 0.1.47.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      - 更新运行环境后，已安装的 strata-q4-lite 形状引擎会真正跟着更新（#311）：v0.2.70 加上的自动更新只读了 components/engine/BUILD.json，而 Manager 托管的运行环境把 BUILD.json 放在 engine/BUILD.json（以及 engine_cuda12/、engine_hip/、engine-sycl/ 等），导致运行环境版本被判成未知，签名清单里带 min_runtime 的新版形状引擎包被过滤掉，自动更新静默跳过。现在按运行环境实际的 BUILD.json 位置读取版本，任一已登记运行环境版本无法确定时保守视为未知。
+      - NemoChonk 与 Muse-Glimmer 的运行配置不再被判为未知组件（#312）：setup 生成的配置里 exe 是 component:strata-nemochonk / component:strata-glimmer（Ling-3.2-Air 也是同理），而组件解析此前只认 strata-q4-lite。现在所有已知形状引擎组件（含 <组件>/<程序> 形式）都能识别；Nemochonk 与 Muse-Glimmer 这类非 BPE 分词器架构也不再被要求 vocab.json、merges.txt、token_type.json 三个文件。
+      - 英文/非中文界面里残留的中文提示改为双语（#313）：路径不可用错误、已安装运行环境的保护原因、启动阶段日志现在统一显示为「中文 / English」；纯文本错误里的内部 runtime_operation: 前缀不再暴露到界面。
+      - Mac 引擎仍固定 0.1.47。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/hongfaqiu/strata-manager/releases/tag/v0.2.72
+  ReleaseTime: 2026-12-23T04:37:11.0000000Z
