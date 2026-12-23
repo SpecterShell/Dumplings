@@ -9,7 +9,7 @@ $Context.CurrentState.Version = $Asset.Version
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'exe'
-  InstallerUrl  = 'https://dl.barecompare.app/stable/v1/BareCompare-win-Setup.exe'
+  InstallerUrl  = "https://dl.barecompare.app/stable/v1/BareCompare-$($Context.CurrentState.Version)-win-Setup.exe"
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
