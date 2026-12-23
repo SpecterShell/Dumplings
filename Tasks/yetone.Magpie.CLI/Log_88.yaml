@@ -1,0 +1,71 @@
+StateFormat: 2
+State:
+  Version: 0.1.7125
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.7125/magpie-cli-windows-amd64.exe
+  - Architecture: arm64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.7125/magpie-cli-windows-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Performance
+      Magpie reads its model catalog (names, prices, context sizes of ~10,800 models, 9.6 MB in three files) again whenever it is needed after a quiet spell. That read is now about 2.5 times as fast and makes 86% fewer objects.
+
+      |                              | Before (v0.1.7124) | After (v0.1.7125) | Change |
+      | ---------------------------- | ------------------ | ----------------- | ------ |
+      | Time for one read            | 94 ms              | 35 ms             | −62%   |
+      | CPU for 25 reads             | 2.2 s              | 0.86 s            | −61%   |
+      | Memory allocated by one read | 43.4 MB            | 16.7 MB           | −62%   |
+      | Objects made by one read     | 567,674            | 77,295            | −86%   |
+      | Highest memory while reading | 50 MB              | 33 MB             | −34%   |
+      | Memory the catalog keeps     | 7.18 MB            | 5.50 MB           | −23%   |
+
+      How it was measured: a real catalog on a test Mac shared with other work, the old and the new code in turn, 6 runs of 25 reads each; the middle value is shown. "Highest memory" is that of the test process, not of the whole app. The memory the catalog keeps was measured on a second test Mac.
+      What changed:
+      - The files are read 64 KB at a time instead of whole, and what repeats in them (names, lists, prices) is made once and shared.
+      - What providers say about each model is counted in one list instead of some 20,000 small maps.
+      - A file written in a way the new reader isn't sure of is read as before.
+      Every name, date, price, limit and thinking level came out the same as before on that catalog.
+      No cache is rebuilt on this update.
+      Features
+      Artifacts
+      - Artifacts now align with runtime contract 0.2.110, bringing phase 1 of existing capability parity.
+      Performance Improvements
+      Providers
+      - The model catalog and v2 prices are read piece by piece instead of being loaded into maps all at once, reducing memory use.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      性能
+      Magpie 的模型目录（约 10,800 个模型的名称、价格、上下文大小，三个文件共 9.6 MB）闲置一会儿后会被释放，再用到时重新读取。现在读一次快了约 2.5 倍，产生的对象少了 86%。
+
+      |                  | 优化前 (v0.1.7124) | 优化后 (v0.1.7125) | 变化 |
+      | ---------------- | ------------------ | ------------------ | ---- |
+      | 读一次的时间     | 94 ms              | 35 ms              | −62% |
+      | 读 25 次的 CPU   | 2.2 秒             | 0.86 秒            | −61% |
+      | 读一次分配的内存 | 43.4 MB            | 16.7 MB            | −62% |
+      | 读一次产生的对象 | 567,674 个         | 77,295 个          | −86% |
+      | 读取时的内存峰值 | 50 MB              | 33 MB              | −34% |
+      | 目录常驻的内存   | 7.18 MB            | 5.50 MB            | −23% |
+
+      测量方法：用真实的模型目录，在一台同时跑着别的任务的测试用的 Mac 上，新旧代码交替运行，各 6 轮、每轮读 25 次，取中间值。「内存峰值」是测试进程的，不是整个应用的。「目录常驻的内存」是在另一台测试用的 Mac 上量的。
+      改了什么：
+      - 文件每次只读 64 KB，不再整个读进内存；重复出现的名称、列表、价格只保留一份，大家共用。
+      - 统计各家供应商对每个模型的说法时，用一个列表，不再建大约 20,000 个小 map。
+      - 遇到新读法拿不准的写法，就照原来的方式读。
+      在这份目录上，每个模型的名称、日期、价格、上限和思考档位都和以前一样。
+      这次更新不会重建任何缓存。
+      新功能
+      Artifacts
+      - Artifacts 现已与运行时契约 0.2.110 对齐，带来现有能力对等的第一阶段。
+      性能改进
+      供应商
+      - 模型目录和 v2 价格现在逐块读取，而不是一次性全部加载到映射表中，从而降低内存占用。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/yetone/magpie/releases/tag/v0.1.7125
+  ReleaseTime: 2026-12-23T00:20:04.0000000Z
