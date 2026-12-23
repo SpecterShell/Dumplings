@@ -1,0 +1,29 @@
+StateFormat: 2
+State:
+  Version: 1.14.32
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/dreamlonglll/mini-term/releases/download/v1.14.32/Mini-Term_1.14.32_x64-setup.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      更新内容
+      修复
+      - 「回到此处」误删文件：GUI AI 会话里回滚文件时，会删掉 .env 这类被 Git 忽略的文件，或把回合之外的改动一起还原；现在只还原该回合真正改过的文件
+      - 打开某些 Markdown 会让应用退出：两段相连的横线标题（日志、构建输出里很常见）会让整个应用连同所有终端一起关闭；现在按源文本显示
+      - 保存文件覆盖别人的改动：文件在打开之后被 AI 或其它程序改过时，保存会直接覆盖；现在先提示，由你选择保留哪一份
+      - 重复启动互相覆盖配置：同一份数据只运行一个实例，再次启动会切换到已打开的窗口
+      - Codex 降权不生效：GUI AI 会话从「完全访问」切到「代我审批」等权限档后，命令仍不受沙箱限制
+      - Git 操作超时影响其它 git 进程：超时后会删掉别的 git 进程正在用的 index.lock，可能让对方的提交丢内容
+      - Codex 用量偏高：同一次用量会被重复计入；升级后自动重算
+      安全性
+      - 打开来历不明的 Markdown、SVG、Mermaid 图，或鼠标划过终端里的路径时，不再自动连接其中写的网络共享（Windows 上会因此向对方发送登录凭据）。与项目在同一个网络共享上的文件照常打开
+      - 旧版本留下的配置备份 config.json.bak 里，SSH 密码与中转密钥仍是明文；首次启动新版时自动加密
+      - 自建中转：未登录的连接可以用超大消息耗尽服务器内存
+        - 需要同时重新部署中转服务端（cd relay-server && docker compose up -d --build）
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/dreamlonglll/mini-term/releases/tag/v1.14.32
+  ReleaseTime: 2026-12-23T17:42:30.0000000Z

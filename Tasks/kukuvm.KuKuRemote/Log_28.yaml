@@ -1,0 +1,47 @@
+StateFormat: 2
+State:
+  Version: 0.1.9.038
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.038/KuKu-Remote-windows-x64-setup.exe
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.038/KuKu-Remote-windows-x64.msi
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.9.038
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.9.038
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      紧凑可隐藏被控悬浮条与默认自适应分辨率、优化跨网段内网 TCP 卡顿与解码突发积压、修复老款 Intel 核显非 16 对齐马赛克与软件编码清晰度等 8 项更新
+      📋 中文更新说明
+      - [优化 · ux] 将桌面端被控安全悬浮条瘦身为更紧凑的 428×48（收起 164×32；有权限警告或麦克风开启时自动自适应增宽），在 Windows 11 上启用原生 DWM 圆角，新增一键隐藏到系统托盘按钮及托盘显示/隐藏菜单（保持待审批与远程麦克风开启时强制可见且受远端指针防误触保护），并通过 URL 参数同步收起状态消除重连裁剪；新增「连接时默认自适应分辨率」全局开关，并移除顶栏「1:1 全屏」按钮的窄窗自动隐藏限制。
+      - [修复 · qos] 收紧跨网段内网（10.x / 高延迟 Wi-Fi 等）的 pseudo-LAN 判定与 UDP 分包微平滑阈值（20ms 握手/ACK 重分类、8ms/10ms 回落至 BBR 拥塞控速与 FEC 保护、TCP 降级下不再跳过控速与快速恢复），避免大突发冲垮发送缓冲与重复触发降级；同时将 WebCodecs JS 待解码队列上限提升至高于下行突发批大小（8），消除 burst backlog 误丢 P 帧引发的关键帧风暴。
+      - [修复 · video] 对老款 Intel Gen7/7.5/8 核显（含 HD 4600 等）在非 16 像素对齐分辨率下直接跳过有驱动缺陷的 QSV 硬件 MFT，避免 9.8s 卡死与分屏马赛克；修复异步 MFT 失败计数约 1 秒后被误清零导致每 30–90 秒反复死循环的问题（改为连续运行 ≥120 秒且 ≥600 帧才清零，并将冷却时间升级为 30s→5min→1h）；同时为 Microsoft H264 软件编码解锁 Main/High Profile、CABAC 与更清晰的默认质量档位，显著改善局域网文字清晰度。
+      - [修复 · linux] Linux 预登录 Root DRM 服务在检测到 no_primary_plane_fb 时同样触发 DPMS 唤醒，并将初次创建 uinput 的设备就绪等待从 25ms 提升至 250ms、在预登录/锁屏下附加无害 Shift 轻按与带间隔位移以防被 GDM/Mutter 吞掉（解锁桌面会话内不发送 Shift 避免切换输入法）；在拥有 CAP_SYS_ADMIN 与 DRM 显卡时避免因开机瞬态 sysfs modes 为空导致死锁与误导性 X11 提示；瞬态抓帧失败不再反复关闭重开 DRM_CARD_POOL 句柄（仅在 errno=5/9/19 等致命错误时驱逐）；并在桌面端导出诊断包时通过 SO_PEERCRED 受控 IPC 自动附带脱敏后的 prelogin-diag-tail.log。
+      - [修复 · ota] 统一 Linux .deb/.AppImage 与桌面端/移动端控制条在 full_installer 与 core_silent 升级重启阶段的 handoff_ready 状态与断连容错，避免被控端已成功升级重启却误报失败（同时保留应用阶段真实非断连报错）；修复无云端租约/纯局域网模式下 handoff_token 因随机 UUID 与稳定 device_id 不一致被拒并销毁的问题（公钥验签通过后允许安全交接且不误烧令牌）；补全智能连接回退时的已保存密码读取与失效清理，防止升级重连误弹密码输入窗。
+      - [修复 · kuku-remote] 1) Linux 启动时自动通过 GST_PLUGIN_FEATURE_RANK 将异常组件 vaapidecodebin 降级为 0（保留其他硬解与用户自定义配置，支持 KUKU_ALLOW_GST_VAAPIDECODEBIN=1 恢复）；2) 新增「视频解码方式」本地设置（自动/硬解/软解），可在设置页、桌面工具栏与移动端控制中心即时切换且不随云端覆盖其他设备；3) 修复中继 KRP-UDP 首帧 ACK 死锁、公网自建中继打洞丢失 NAT hint/同 NAT 标志、云端与自建打洞串行及预热中继过早中止打洞的问题，并避免自建中继小帧打字触发 slow-start 飙升与过深发送队列。
+      - [修复 · video] 修复 Windows Intel QSV 硬件编码器在动态平衡模式下频繁脉冲调整码率与 QP 导致的画面闪烁、马赛克及频繁关键帧问题，并补齐窄带码率滞回；加强 KuKu-GFX 在关键帧突发与切编码重订阅后的退避与解析宽限；修复宿主机与控制端剪贴板在第三方远控同时运行导致序号变化但内容未变时的重复同步与提示弹窗，完善并发写入串行回滚与原生端重试机制（同时保留正常 A→B→A 重拷同步）。
+      - [修复 · input] 修复被控端运行 VMware/VirtualBox/QEMU 等虚拟机窗口时，宿主机 ClipCursor 限制导致无法点击虚拟机外部、智能相对模式误锁以及 MKS 忽略 Unicode 文本注入导致的输入失灵问题；同步修复 UAC 输入桥接 Shift 修饰键清理与退出复位，并将虚拟机文本提交改为按前台键盘布局与 CapsLock 状态的 VK/组合键注入。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      KuKu Remote v0.1.9.038 (2026-12-24)
+      Compact hideable Host Guard banner and default auto-fit resolution, Fix routed-LAN TCP stutter and decoder burst backlog, Fix legacy Intel iGPU non-mod-16 mosaic and SW MFT clarity & 5 More Updates
+      🐛 Bug Fixes
+      - qos: Tightened pseudo-LAN QoS and UDP micro-pacing thresholds for routed RFC1918/Wi-Fi links (20ms handshake/ACK reclassification, 8ms/10ms BBR and FEC engagement, honoring congestion control and fast-snap when TCP-demoted, and safe >=1ms pacing floors over half-SNDBUF) to prevent send-buffer bursts and repeated demotions; raised WebCodecs JS pending queue caps above the downstream burst batch size (8) so coalesced TCP/Wi-Fi bursts stop dropping P-frames and triggering IDR storms.
+      - video: Skipped buggy legacy Intel Gen7/7.5/8 QSV hardware MFTs on non-mod-16 dimensions (such as 1920x1020 on HD 4600) to eliminate 9.8s ProcessInput hangs and macroblock mosaic splits; fixed the async MFT strike counter resetting after ~1s (now requires >=120s and >=600 frames) and escalated cooldowns (30s → 5min → 1h) with atomic fetch_max; unlocked Main/High profile, CABAC, and sharper default QualityVsSpeed for Microsoft H264 software encoding.
+      - linux: Triggered DPMS wake on no_primary_plane_fb in Linux pre-login and helper DRM capture paths, raised initial uinput settle wait from 25ms to 250ms, and spaced wake motion with a Left-Shift tap restricted to pre-login/lockscreen (never toggling IME in unlocked sessions); kept Root pre-login DRM worker armed with accurate hints when cards and CAP_SYS_ADMIN are present during transient empty sysfs modes; stopped evicting DRM_CARD_POOL FDs on transient frame errors (still evicting on errno=5/9/19); and added SO_PEERCRED-gated OP_READ_PRELOGIN_DIAG_TAIL so desktop diag exports include redacted prelogin-diag-tail.log.
+      - ota: Unified handoff_ready status and expected restart disconnect handling across Linux .deb/.AppImage, client RPC, and desktop/mobile UIs for both core_silent and full_installer updates while preserving real non-disconnect errors; fixed single-use handoff_token rejection and burning when lan_only_mode random UUIDs differed from stable device_id under a verified Ed25519 pubkey; wired saved bookmark PIN lookup and stale-PIN cleanup into smart_connect fallback and frontend reconnect paths to stop spurious PIN prompts.
+      - kuku-remote: 1) On Linux startup, demote only legacy GStreamer vaapidecodebin to rank 0 via GST_PLUGIN_FEATURE_RANK (preserving user overrides and modern VA decoders; opt-out via KUKU_ALLOW_GST_VAAPIDECODEBIN=1). 2) Add a local Video Decoder mode setting (Auto / Hardware / Software) in Settings, Desktop Stage Bar, and Mobile Control Center with live switching and no cross-device cloud overwrite. 3) Fix relay KRP-UDP Frame-0 ACK deadlock, restore NAT hint/same-NAT handling on public self-hosted PunchHoleOffer, race cloud and self-hosted punch requests with wider self-hosted P2P head-start/tie-break windows, and prevent tiny typing P-frames from ramping slow-start or bloating WAN-RTT PrivateCloudRelay send queues.
+      - video: Stop Intel QSV hardware MFT from pulsing rate-control/QP props on static refinement under Dynamic Balance (with cold-start hold and narrowband ramp hysteresis), add KuKu-GFX keyframe-burst backoff and resubscribe epoch-reset grace, and deduplicate unchanged-content clipboard syncs across sequence bumps with per-content toast cooldown, serialized rollback, and native retry (preserving A->B->A re-copy).
+      - input: Release host ClipCursor when an absolute click lands outside a grabbed hypervisor viewport, prevent VM desktop grabs from triggering smart relative auto-lock, switch VMware/hypervisor text commit to foreground-layout VkKeyScanExW key events (CapsLock & AltGr aware), and fix UAC input bridge Shift clearing and exit state reset.
+      ✨ Improvements & Architecture
+      - ux: Refined the desktop Host Guard floating banner into a compact 428×48 bar (164×32 collapsed, widening cleanly for active mic or macOS permission alerts) with native Windows 11 DWM rounded corners, a one-click hide-to-tray button plus tray show/hide menu (forced visible during pending approval or active mic uplink, guarded against remote pointer input), and URL-synced collapse state to avoid reconnect clipping; added a global 'Auto-fit remote resolution on connect' toggle and kept the top-bar '1:1 Full' button visible on narrower windows.
+  RealVersion: 0.1.9
+  ReleaseTime: 2026-12-23T17:21:44.0000000Z

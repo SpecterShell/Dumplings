@@ -1,0 +1,223 @@
+StateFormat: 2
+State:
+  Version: 0.4.6
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/ProjectHax/muxel/releases/download/v0.4.6/muxel-windows-x86_64-setup.exe
+  - Architecture: arm64
+    InstallerType: inno
+    InstallerUrl: https://github.com/ProjectHax/muxel/releases/download/v0.4.6/muxel-windows-arm64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Added
+      - Chat with a model, without an agent's tools — the new Chat button
+        opens a chat laid out like the ones on the web: your chats on the left, the
+        conversation and message box on the right. It runs the CLIs you have already
+        signed in to (Claude, Codex, opencode, Grok and Pi), and you pick the CLI,
+        the model and how much it thinks under the message box, even in the middle
+        of a chat. It is for conversation only: the model gets no file, shell or MCP
+        tools, and sees only the text files and images you attach. Replies appear as
+        they are written, with Stop, Retry and copy buttons, and web search is a
+        switch per chat that starts off (Pi has none). Chats are saved on this
+        computer, where you can search, rename, delete and pick them up again. Chat
+        can have a window of its own, and Settings → Chat sets what every model is
+        told first.
+      - PDFs open as PDFs — opening a PDF from the file browser, Ctrl+P, a
+        changed file or a terminal link used to put it in a text editor, blank or
+        full of garbage, where saving would have overwritten it. It now opens in the
+        built-in browser on macOS and Windows, and in your system's PDF viewer on
+        Linux or when the built-in browser is off. A remote project's PDF, up to
+        64 MB, is copied over first, and its page says so while you wait. Thanks to
+        @0xc0nn1e (#219).
+      - Make files and folders in the file browser — two buttons at the top of
+        the file browser, and its right-click menus, now make a new file or folder.
+        Type the name right in the tree, or a path like docs/notes.md to make the
+        folders it needs too. A name that's taken is refused, never replaced, and a
+        new file opens at once. Create in Ctrl+P works the same way; it used to
+        open an empty editor with no file behind it. Folders with nothing in them
+        now show in the tree, and the box you rename in is wide enough to read. It
+        works in remote projects as well. Thanks to
+        @0xc0nn1e (#233).
+      - A Save button on editor panes — in the pane's header, and in the title
+        bar of a popped-out editor. Cmd+S now saves on macOS too, and the save
+        shortcuts work in popped-out editors, which used to ignore them. Thanks to
+        @0xc0nn1e (#232).
+      - Move a remote project to another folder — Settings → Projects showed a
+        remote project's folder as if it were on this computer, and Change…
+        could only make the path shown wrong. It now shows the directory on the host
+        as a text field, with the host's name, and Verify checks over SSH that
+        the directory exists. Saving moves the project there: new panes start in the
+        new directory, and panes already open stay where they are. Thanks to
+        @0xc0nn1e (#220).
+      - "Don't ask again" when closing a busy terminal — the question muxel asks
+        before it closes a busy terminal now has a checkbox that turns it off. Later
+        closes go straight to the 15-second Undo countdown, and Settings turns the
+        question back on. Thanks to @freddysae0
+        (#235).
+      - Scripts can ask what the running muxel supports — muxel ctl capabilities lists the newer commands and options, so a script can check
+        before it relies on one. Thanks to @railapex
+        (#222).
+      Fixed
+      - Removing a worktree can't take an agent's work with it — after Merge
+        into…, muxel offered to remove the worktree whatever else was in it, and
+        Remove deleted files the agent hadn't committed and commits it had made
+        since. Closing a worktree's last pane could delete work without asking when
+        git reported an error, when the agent had switched to another branch, or
+        when the commits were in a submodule. muxel now removes a worktree without
+        asking only when all of its work is safe somewhere else, looks again just
+        before it does, and otherwise keeps it and tells you what is still only
+        there. Merge & close no longer aborts a merge you're halfway through in
+        the project, and neither it nor Commit & close commits a conflict that
+        isn't marked resolved. Discard still throws the work away when you ask.
+        Thanks to @railapex
+        (#225, #231).
+      - One typo no longer costs you your settings or your layout — when muxel
+        couldn't read its settings file, it started with the defaults, showed the
+        first-run terms again and then saved over the file. A workspace layout it
+        couldn't read opened empty, and the next save wiped every project and pane
+        in it. The terms screen now shows the file and the line where reading it
+        stopped, so you can quit, fix it and get everything back. If you go on
+        instead, muxel first keeps a copy of the damaged file and tells you where it
+        is. With muxel Cloud on, settings lost this way are no longer deleted from
+        your account and your other computers. Thanks to
+        @railapex (#224, #228).
+      - The editor won't save over a file it can't show — an image, text in
+        another encoding or a file over 8 MB opened as an empty editor, and saving
+        then emptied the file. The pane now says why the file can't be edited and
+        refuses to save over it. Remote files are safer as well: a connection that
+        drops during a save no longer leaves half a file, a file that changed on the
+        host since you opened it isn't overwritten until you choose Reload or
+        Keep mine, and remote files up to 8 MB can be edited, where the limit
+        was 2 MB. A save that fails is now reported. Thanks to
+        @0xc0nn1e (#232).
+      - What you type stays in the window you're using — with a project open in
+        a second window, a search typed into the command palette, Find in project or
+        the Broadcast bar could go to an agent in the main window instead, and Enter
+        sent it as a prompt. After switching windows with Alt+Tab, Tab, Close Pane,
+        Restart and Clear Terminal could act on the agent in the window you had
+        left. Each window now has its own active pane, and coming back to it makes
+        that pane active again. Focus next agent needing attention always brings
+        the agent into view, and words you dictate still reach their agent if you
+        have moved on, without pulling you back to it. Thanks to
+        @railapex (#237).
+      - Notifications keep coming with the main window minimized — if you
+        minimized the main window, or closed it to the tray, and then closed the
+        last other window, muxel went quiet: no notifications or chimes, a dead tray
+        icon, and reminders, loops, workflows and Cloud sync all waiting until you
+        brought it back. It now carries on. Thanks to
+        @railapex (#238).
+      - Only you answer an agent's question about trusting a folder — in a new
+        folder, Codex and Grok ask whether to trust it before anything else. muxel
+        took that for an idle agent, so a loop, a startup task or muxel ctl send
+        could type into the question and press Enter, which answered yes for you.
+        These questions, and Claude's and Antigravity's, now show as blocked. muxel
+        types nothing into them and tells you which task wasn't started, so you can
+        answer and run it again. Thanks to @railapex
+        (#229).
+      - An agent you closed stays closed when another computer wakes up — if you
+        closed a pane of a shared remote project while another of your computers was
+        asleep, that computer started the agent again when it reconnected, and it
+        ran on with no pane until it turned up as a new one. The computer that is
+        reconnecting now checks that the pane still exists first. After the host
+        itself restarts, your agents still come back. Update muxel on every computer
+        that shares the project.
+      - Diffs and the Commit dialog open at once — clicking a changed file or
+        choosing Commit… froze all of muxel until git answered, which on an SSH
+        host that had stopped responding could take a long time, and then said there
+        were no changes. Both now open straight away, load in the background, and
+        say what went wrong if git fails. A diff over 2 MB could also crash muxel
+        when it was cut in the middle of an accented letter or an emoji. Thanks to
+        @railapex (#239).
+      - The palette runs a command once — pressing Enter in the command palette
+        ran the command twice, so New window opened two windows, a snippet was
+        pasted twice, and anything you switched on was switched straight off again.
+        Thanks to @railapex (#223).
+      - The window's X works on the terms screen and the workspace picker — on
+        Windows and macOS it did nothing there, and neither did Alt+F4. The picker's
+        own Quit button did the opposite, and stopped every running pane without
+        asking. Closing the window now quits when nothing is running, and asks first
+        when something is. Thanks to @railapex
+        (#226).
+      - Buttons stay in reach in a small window or with large text — the terms,
+        the workspace picker and the Quit and Restart questions could grow taller
+        than the window and push their buttons off the bottom. What is above the
+        buttons now scrolls instead. Thanks to @railapex
+        (#240).
+      - A $ in a prompt reaches the agent as you wrote it on newer Linux
+        systems — from systemd 258 on, a prompt or system prompt passed to an
+        agent when it started could have $NAME replaced with that variable's
+        value, a secret one included, or lose the word altogether. muxel now tells
+        systemd to leave it alone, on this computer and on remote Linux hosts.
+        Thanks to @railapex (#236).
+      - A dragged tab lands where the marker is — a tab dragged to the right
+        landed one place past the blue marker. Thanks to
+        @railapex (#230).
+      - A pane opened just as another closes starts on macOS — macOS could take
+        the new pane's terminal away at that moment, and the pane failed to start
+        with "Bad file descriptor" or "Device not configured". muxel now tries again
+        with another one.
+      - Bringing a project back to the main window closes its own window —
+        choosing Bring back to main window from inside the project's window left
+        it open, showing the project twice.
+      - Going straight back to a workspace works — a workspace you had just left
+        could be refused as open in another window.
+      Changed
+      - Crowded tabs stay readable — with many tabs in a pane, the selected tab
+        and the + button could end up out of reach. Tabs now keep enough room to
+        read the start of their names, and a ⌄ button counts the ones out of
+        view and lists them all, so you can jump to one. Scroll the row with the
+        mouse wheel; it stays where you left it when you switch projects or maximize
+        a pane. Thanks to @railapex
+        (#221, #230).
+      - A new Codex pane is started with its task — muxel ctl new typed the
+        task into Codex once it recognised the input box, and with a custom status
+        line, or while Codex was showing a card, it never did and the task was
+        dropped. A Codex that muxel starts directly on your computer now gets the
+        task as it launches, and holds on to it while it asks about trust or a
+        login. While Codex runs, the task is part of its command line, which other
+        programs on the computer can read. Tasks for Codex in tmux or over SSH, and
+        slash commands, are still typed. Thanks to
+        @railapex (#241).
+      - muxel ctl says when a new pane is still starting — a new pane read as
+        idle before its program had drawn anything, and a prompt sent at that
+        moment could sit in the agent's box without being submitted. It now reads
+        starting, for up to a minute, and send, keys and answer are refused
+        until it has drawn unless you use --force. Thanks to
+        @railapex (#227).
+      - muxel ctl refuses a request it can't follow in full — a program that
+        writes its own requests could ask for a safeguard this muxel doesn't have,
+        and the prompt was typed without it. A request with a command, field or
+        version muxel doesn't know is now refused, and nothing is typed. A script
+        that sends extra fields muxel used to ignore needs to drop them. Thanks to
+        @railapex (#222).
+      What's Changed
+      - Open PDFs in the built-in browser instead of an editor by @0xc0nn1e in https://github.com/ProjectHax/muxel/pull/219
+      - Let Settings edit a remote project's folder by @0xc0nn1e in https://github.com/ProjectHax/muxel/pull/220
+      - Keep crowded pane tabs readable and show how many are out of view by @railapex in https://github.com/ProjectHax/muxel/pull/221
+      - Refuse ctl requests muxel can't honor in full, and add ctl capabilities by @railapex in https://github.com/ProjectHax/muxel/pull/222
+      - Run a palette command once per Enter by @railapex in https://github.com/ProjectHax/muxel/pull/223
+      - Keep a workspace file that can't be read by @railapex in https://github.com/ProjectHax/muxel/pull/224
+      - Keep a worktree whose work isn't in the branch it was merged into by @railapex in https://github.com/ProjectHax/muxel/pull/225
+      - Let the window's X close the terms and workspace picker by @railapex in https://github.com/ProjectHax/muxel/pull/226
+      - Report a pane as starting to ctl until it has drawn by @railapex in https://github.com/ProjectHax/muxel/pull/227
+      - Keep settings that can't be read, and show what is wrong by @railapex in https://github.com/ProjectHax/muxel/pull/228
+      - Keep a crowded tab row's place and land dropped tabs on the marker by @railapex in https://github.com/ProjectHax/muxel/pull/230
+      - Leave an agent's folder-trust question to a person by @railapex in https://github.com/ProjectHax/muxel/pull/229
+      - Keep a worktree when git can't say what is in it by @railapex in https://github.com/ProjectHax/muxel/pull/231
+      - Keep systemd from changing a pane's arguments by @railapex in https://github.com/ProjectHax/muxel/pull/236
+      - Keep working after the last window on screen closes by @railapex in https://github.com/ProjectHax/muxel/pull/238
+      - Open a file's diff and the Commit dialog before git answers by @railapex in https://github.com/ProjectHax/muxel/pull/239
+      - Keep every button in reach in a short window and with large text by @railapex in https://github.com/ProjectHax/muxel/pull/240
+      - Stop the editor from saving over files it can't show, and add a Save button by @0xc0nn1e in https://github.com/ProjectHax/muxel/pull/232
+      - Make files and folders from the file browser by @0xc0nn1e in https://github.com/ProjectHax/muxel/pull/233
+      - Add "Don't ask again" to the close-terminal question by @freddysae0 in https://github.com/ProjectHax/muxel/pull/235
+      - Keep keys and typing in the window you're using by @railapex in https://github.com/ProjectHax/muxel/pull/237
+      - Start Codex with its task instead of typing it by @railapex in https://github.com/ProjectHax/muxel/pull/241
+      Full Changelog: https://github.com/ProjectHax/muxel/compare/v0.4.5...v0.4.6
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/ProjectHax/muxel/releases/tag/v0.4.6
+  ReleaseTime: 2026-12-23T18:00:31.0000000Z

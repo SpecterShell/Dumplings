@@ -1,0 +1,129 @@
+StateFormat: 2
+State:
+  Version: 0.179.0
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://nuphos-releases.s3.amazonaws.com/desktop/Nuphos-0.179.0-x64.exe
+  - Architecture: arm64
+    InstallerType: nullsoft
+    InstallerUrl: https://nuphos-releases.s3.amazonaws.com/desktop/Nuphos-0.179.0-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/nuphos/nuphos/releases
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Highlights
+      - New runtime: GitHub Copilot CLI can run as a runtime on your computer, with device-code sign-in. It is a preview; autopilot and allow-all modes are refused so approvals still go through Nuphos (#7963).
+      - Sidebar: with the sidebar collapsed, Search, Stats, Boards and Back/Forward stay in the titlebar next to the sidebar toggle (#7617).
+      - Codex: the computer's own Codex uses the model provider set in your terminal's ~/.codex/config.toml, and its env_key variable is passed through (#7890). Claude Code and Codex installed with bun install -g are found (#7887).
+      - Clearer errors:
+        - A lapsed Claude plan says where to renew it instead of asking you to sign in again (#7805).
+        - Region-blocked and not-in-plan models are shown as an unavailable model with a hint to pick another (#7982).
+        - A model change the agent turns down shows a clear reason instead of "Internal server error" (#7849).
+        - Custom MCP sign-in explains why OAuth discovery failed and when to use an API token instead (#7848).
+        - Binding a Lark / Feishu app refused by platform policy (code 21001) explains what to do (#7852).
+      - Webhooks: the webhook editor offers session.started again (#7854).
+      - Remote desktop: fitting a window while watching a Mac over WebRTC resizes the window and the video follows it (#7909).
+      - Updates:
+        - On Linux, an AppImage auto-update no longer leaves Nuphos closed (#7908, #7917).
+        - Running from a read-only volume hides the auto-install toggle (#7901).
+      - Security: installed builds ignore developer debugging switches; started with one, the app quits and prints the refused option (#7946).
+      - Fixes:
+        - The Files pane no longer toasts "No runtime selected" (#7969).
+        - Signing in to a local runtime whose CLI was removed shows Install and Locate again (#7821).
+        - Sidebar rows no longer jump back when you archive a Task or Bot (#7853).
+        - A tinted Bot avatar draws a full circle behind the face in the New Bot and Edit Bot dialogs (#7870).
+      Compatibility
+
+      | Works with | Minimum version    | Notes                                                                                                                                                                                                                                                                                                               |
+      | ---------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+      | Backend    | v0.199.2           | GitHub Copilot needs backend v0.200.0; an older backend does not know the copilot provider, so a Copilot runtime cannot be added (the exact error was not verified). The renew-plan sentence needs v0.200.0; older backends keep the sign-in sentence. Webhooks fall back to events on a backend without allEvents. |
+      | Runtime    | v0.1.115 (bundled) | The local runtime in this build includes the Copilot shim, the DeepSeek Harness MCP fixes and Claude Agent SDK 0.3.357. OpenAB is unchanged.                                                                                                                                                                        |
+      | CLI        | 0.41.5             | nuphos agent with the same local runtime.                                                                                                                                                                                                                                                                           |
+
+      Upgrading from v0.178.0
+      No action needed. Desktop updates itself on restart.
+      What's Changed
+      - fix(backend): answer 409 when the agent turns down a model change by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7849
+      - fix(lark): explain Feishu platform-policy refusals (code 21001) instead of a 503 by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7852
+      - feat(desktop): keep Search, Stats, Boards and history in the titlebar while the sidebar is collapsed by @leechenghsiu in https://github.com/nuphos/nuphos/pull/7617
+      - fix(backend): keep the webhook events list old Desktop builds can label by @yuaanlin in https://github.com/nuphos/nuphos/pull/7854
+      - chore(release): backend 0.199.1 by @yuaanlin in https://github.com/nuphos/nuphos/pull/7862
+      - fix(slack): fetch Slack Connect files through files.info by @yuaanlin in https://github.com/nuphos/nuphos/pull/7856
+      - fix(desktop): keep sidebar rows from jumping back when a Task or Bot is archived by @leechenghsiu in https://github.com/nuphos/nuphos/pull/7853
+      - test(desktop): reset the proxy socket only after CONNECT arrives by @yuaanlin in https://github.com/nuphos/nuphos/pull/7863
+      - fix(android): keep the Inbox question detail between the status bar and the tab bar by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7859
+      - fix(ios): take control back after the desktop falls back to WebSocket by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7864
+      - chore(deploy): pin self-hosting to backend 0.199.1 by @yuaanlin in https://github.com/nuphos/nuphos/pull/7867
+      - fix(mcp): explain custom MCP OAuth discovery failures by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7848
+      - fix(backend): keep a lone tilde in chat previews and push bodies by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7857
+      - fix(ios): keep a lone tilde in the Bot widget's bubble by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7858
+      - chore(release): backend 0.199.2 by @yuaanlin in https://github.com/nuphos/nuphos/pull/7868
+      - fix(android): list only the faces the workspace can pick in onboarding by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7866
+      - fix(backend): treat region-blocked and unknown-model provider errors as an unavailable model by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7846
+      - fix(desktop): keep the Bot avatar tint disc centred behind the face by @leechenghsiu in https://github.com/nuphos/nuphos/pull/7870
+      - fix(android): reconnect at once when WebRTC is lost by @yuaanlin in https://github.com/nuphos/nuphos/pull/7879
+      - test(desktop): stop the vnc-stream-rtc input test from hanging when it fails by @yuaanlin in https://github.com/nuphos/nuphos/pull/7869
+      - chore(deploy): pin self-hosting to backend v0.199.2 by @yuaanlin in https://github.com/nuphos/nuphos/pull/7880
+      - fix(android): show the Tasks pull spinner below Home's top bar by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7876
+      - fix(ios): adapt the home toolbar, sidebar and account navigation by @leechenghsiu in https://github.com/nuphos/nuphos/pull/7882
+      - iOS: keep a live desktop reconnecting and show it while it does by @yuaanlin in https://github.com/nuphos/nuphos/pull/7883
+      - Let admins remove leftover member lists and align the Trello picker by @pan93412 in https://github.com/nuphos/nuphos/pull/7888
+      - fix(desktop): find Claude Code and Codex installed with bun install -g by @pan93412 in https://github.com/nuphos/nuphos/pull/7887
+      - fix(backend): ignore invisible format characters inside tokens when scanning for secrets by @pan93412 in https://github.com/nuphos/nuphos/pull/7896
+      - fix(ios): keep conversation settings reachable and stabilize chat scrolling by @leechenghsiu in https://github.com/nuphos/nuphos/pull/7881
+      - fix(android): show the Tasks refresh error row below Home's top bar by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7893
+      - fix(android): keep a lone ~ in chat Markdown from striking text through by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7898
+      - fix(ios): keep control when the connection drops and comes back by @yuaanlin in https://github.com/nuphos/nuphos/pull/7906
+      - feat(desktop): use the terminal Codex model provider in Nuphos by @pan93412 in https://github.com/nuphos/nuphos/pull/7890
+      - fix(backend): timeline says "added … to this task" like Add people by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7900
+      - fix(desktop): hide the update subtitle and auto-install toggle on a read-only volume by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7901
+      - fix(backend): ask once before Codex runs a host tool by @pan93412 in https://github.com/nuphos/nuphos/pull/7891
+      - fix(android): keep control when the WebSocket drops and comes back by @yuaanlin in https://github.com/nuphos/nuphos/pull/7904
+      - fix(desktop): finish teardown and free the instance lock before the update relaunch by @yuaanlin in https://github.com/nuphos/nuphos/pull/7908
+      - fix(backend): ask once before any runtime runs a host tool by @pan93412 in https://github.com/nuphos/nuphos/pull/7892
+      - fix(desktop): fit the window on the connection WebRTC captures by @yuaanlin in https://github.com/nuphos/nuphos/pull/7909
+      - test(backend): check that every host tool asks first by @pan93412 in https://github.com/nuphos/nuphos/pull/7894
+      - fix(desktop): a restart that fails to quit leaves no state behind by @yuaanlin in https://github.com/nuphos/nuphos/pull/7917
+      - fix(backend): stop secret scans from piling up performance marks by @gavasques in https://github.com/nuphos/nuphos/pull/7914
+      - fix(backend): list pickable faces when an agent tool refuses one by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7840
+      - fix(backend): timeline says "this task" for removed, left and moved lines by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7918
+      - fix(desktop): recheck missing CLI on local sign-in by @dada878 in https://github.com/nuphos/nuphos/pull/7821
+      - docs: sync approval, Codex and bun folder notes with recent changes by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7919
+      - docs(mobile): include shared computers in runtime sign-in and drop the stale update note by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7921
+      - fix(deploy): let the Railway template set ATLAS_ADMIN_TEAM_ID by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7924
+      - fix(backend): answer a GitHub 503 with github_unavailable and keep it out of Error Tracking by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7923
+      - fix(backend): treat a bracketed IPv6 loopback as loopback for runtime URLs by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7925
+      - fix(mobile): show the winter-grove Bot background on iOS and Android by @yuaanlin in https://github.com/nuphos/nuphos/pull/7922
+      - fix(backend): do not tell Robinhood users to switch to Static headers by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7920
+      - fix(android): keep a live desktop reconnecting when reopening it answers 404 by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7931
+      - fix(backend): scope reminder lookups to the caller's team and conversation by @pan93412 in https://github.com/nuphos/nuphos/pull/7934
+      - fix(backend): run a teammate's answer to a question as that teammate by @pan93412 in https://github.com/nuphos/nuphos/pull/7936
+      - fix(backend): drop a queued session setting the agent turns down by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7939
+      - fix(backend): keep agent tokens and runs off sharing and chat-linking routes by @pan93412 in https://github.com/nuphos/nuphos/pull/7933
+      - fix(desktop): keep debugging switches out of installed builds by @pan93412 in https://github.com/nuphos/nuphos/pull/7946
+      - fix: say where to renew a lapsed Claude plan instead of asking to sign in again by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7805
+      - chore(runtime): Claude Agent SDK 0.3.357 (Claude Opus 5.6, Sonnet 5.6) by @leechenghsiu in https://github.com/nuphos/nuphos/pull/7958
+      - chore(deps): Bump hono from 4.13.18 to 4.13.28 in /apps/runtime/image/claude-agent-acp by @dependabot[bot] in https://github.com/nuphos/nuphos/pull/7956
+      - fix(backend): keep GitHub and Linear handouts on the member's account when its token is unusable by @pan93412 in https://github.com/nuphos/nuphos/pull/7953
+      - fix: tell the owner to renew a lapsed Claude plan instead of signing in again by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7813
+      - fix(desktop): stop toasting "No runtime selected" from the Files pane by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7969
+      - refactor(backend): add route registry and policy types by @pan93412 in https://github.com/nuphos/nuphos/pull/7967
+      - fix: match the provider wordings the backend knows in Desktop and trigger observability by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7982
+      - test(e2e): excuse a deleted Bot DM that Desktop loads ahead by @yuaanlin in https://github.com/nuphos/nuphos/pull/7985
+      - feat(ios): offer optional App Store updates on Home by @leechenghsiu in https://github.com/nuphos/nuphos/pull/7959
+      - fix(backend): keep instance shells and on-prem token changes with the person by @pan93412 in https://github.com/nuphos/nuphos/pull/7978
+      - fix(android): keep the onboarding import when the Bot's face is refused by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/7932
+      - feat(runtime): add GitHub Copilot CLI as a local runtime by @leechenghsiu in https://github.com/nuphos/nuphos/pull/7963
+      - fix(backend): leave channel and WhatsApp connections to people by @pan93412 in https://github.com/nuphos/nuphos/pull/7987
+      - fix(desktop): do not open New Bot while the Tasks list loads; report sidebar state on leave-Task hover timeout by @yuaanlin in https://github.com/nuphos/nuphos/pull/7991
+      - chore(release): android 1.59.1 by @yuaanlin in https://github.com/nuphos/nuphos/pull/7995
+      - chore(release): backend 0.200.0, runtime 0.1.115, desktop 0.179.0, cli 0.41.5, ios 0.82.0 by @yuaanlin in https://github.com/nuphos/nuphos/pull/8002
+      Full Changelog: https://github.com/nuphos/nuphos/compare/v0.178.0...v0.179.0
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/nuphos/nuphos/releases/tag/v0.179.0
+  ReleaseTime: 2026-12-23T17:00:05.0000000Z

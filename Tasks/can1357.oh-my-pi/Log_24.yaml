@@ -1,0 +1,201 @@
+StateFormat: 2
+State:
+  Version: 19.8.12
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/can1357/oh-my-pi/releases/download/v19.8.12/omp-windows-x64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/can1357/oh-my-pi/releases/tag/v19.8.12
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      @oh-my-pi/pi-agent-core
+      Breaking Changes
+      - Agents now ignore dialect and dialectResolver, and refuse tool calls the model writes as text, unless textToolCalls is true. It can also be a function that decides per model.
+      Changed
+      - ShakeConfig.thinkingSavings can return undefined to keep a turn's thinking; returning 0 now drops it when shake rewrites that turn's text or tool calls (#23979).
+      Fixed
+      - Compaction and branch summaries no longer leave an Antigravity CLI process and its conversation files running after finishing (#23786 by @eggpeat).
+      - Fixed token counting for owned OpenAI Responses turns so plaintext thinking text is no longer double-counted on top of replayed reasoning tokens or signatures, while keeping synthesized thinking on cold reasoning-required rebuilds (#23771 by @SlimeSB).
+      - Fixed OpenTelemetry span status messages exposing returned tool errors or pre-execution cancellation reasons when message capture is disabled or set to summary (#23427 by @will-bogusz).
+      @oh-my-pi/pi-ai
+      Breaking Changes
+      - Tool calls recovered from a model's text now run only with textToolCalls: true. By default they are reported as failed tool calls. textCallLacksIntent can refuse single calls even then.
+      Added
+      - Providers can declare which conversations they compact server-side and request history compaction after a rejected request (#22321 by @jidibinlin).
+      Fixed
+      - The omp auth-gateway Responses endpoint now accepts null for stream, store, parallel_tool_calls, previous_response_id and service_tier instead of returning a 400 (#23951 by @Xytronix).
+      - Fixed sessions getting stuck on HTTP 500 behind Anthropic-compatible proxies that check signed turns, after a reply quoted a reasoning tag or an edit header (#23978).
+      - Fixed repeat HTTP 400s on prefix-bound Claude sessions after shake or Spotlight rewrote earlier context (#23906).
+      - Preserved Devin priority-lane availability through the auth gateway's /v1/pi/models, so gateway-served Devin models can use /fast again (#23846 by @eggpeat).
+      - Fixed one-off requests on the Antigravity CLI keeping a finished process and its conversation files, even when a session id is set, without dropping the saved conversation of an ordinary chat (#23786 by @eggpeat).
+      - Cursor usage for Grok Build / weekly-plan accounts now shows the live weekly pool percentage instead of a stale 0% monthly meter (#23680 by @bowe0145).
+      - Fixed Ollama structured tool calls reusing IDs across turns, preventing unrelated calls from sharing an identity in session history and compaction (#23520 by @robbietherobot64).
+      - A malformed login from an extension's credential source no longer stops the process or blocks login changes of other providers (#23405 by @Xytronix).
+      - An extension usage provider that throws while checking support no longer hides the usage of all other providers (#23405 by @Xytronix).
+      @oh-my-pi/pi-catalog
+      Added
+      - Usage reports can distinguish server-measured context occupancy from local estimates (#22321 by @jidibinlin).
+      Fixed
+      - Fixed dated DeepSeek V4.1 Flash snapshots on Fireworks Nexus (deepseek-v4.1-flash-1214, -1017 and their -flex, -ultrafast and -us lanes) offering no thinking effort selector (#23955).
+      - Preserved Devin priority-lane availability through the auth gateway's /v1/pi/models, so gateway-served Devin models can use /fast again (#23846 by @eggpeat).
+      @oh-my-pi/pi-coding-agent
+      Breaking Changes
+      - Tool calls and edits a model writes as plain text no longer run by default, since a file, web page or image can get a model to write one. The first time a model does it, omp shows what it tried to do and asks whether to dangerously enable them for that model for good (tools.textToolCallModels); /text-tools changes that later. A model that has made a regular tool call is refused without asking, and hosts known to support regular tool calls (OpenAI, Anthropic, Google, DeepSeek, Moonshot, Kimi Code and xAI on their own APIs) never run or offer them and ignore in-band tools.format values. With intent tracing on, a text call missing the intent its tool asks for is refused even when enabled. Models without native tool support have no tools until you allow it. Set tools.textToolCalls: true to allow them for every model on other hosts, or false to refuse them silently. Project settings cannot turn them on.
+      - All files of one @@ or magic edit call must now be in the same repository, so text copied into an edit cannot redirect it to your home directory, another project or a git hook. Edits elsewhere take a call of their own.
+      Added
+      - omp auth-broker and omp auth-gateway accept -e and --no-extensions, as omp usage does (#23405 by @Xytronix).
+      Changed
+      - Changed the default steeringTarget setting to aside, so messages sent while the agent works are answered right away in a side conversation and only actionable requests steer the active run.
+      - Long responses with many encrypted reasoning blocks use less CPU when secret redaction is active (#23813 by @DragonFSKY).
+      Fixed
+      - Sessions with server-managed context no longer compact or switch models just because the local transcript is large when the server reports enough headroom (#22321 by @jidibinlin).
+      - When a provider rejects a history rebuild, omp tries compaction up to twice in a row, then stops without switching models or silently continuing if the request still fails or compaction cannot help (#22321 by @jidibinlin).
+      - In Tern, a minimized aside or /btw note with long text now ends in an ellipsis instead of running past the edge of the transcript, and code in the request it passed on shows as code instead of with raw backticks.
+      - Sessions and auto-compactions waiting for a usage limit to reset now continue within seconds when you sign in with another usable account, including from a different omp process (#24007).
+      - Prompts already saved in history.db are kept when saving a prompt finds only its write-ahead log (history.db-wal) damaged while omp is running (#24012 by @Xytronix).
+      - omp plugin doctor can check whether enabled npm, git, or linked plugin extensions fail to load (such as one importing @earendil-works/pi-tui) when opted in via plugins.doctor.loadExtensions: true in config.yml or --load-extensions (#23995).
+      - Fixed omp update upgrading Node instead of omp when omp was installed with npm install -g under a Node that mise manages (#23993).
+      -  --model provider/id:level now works for models an extension registers, instead of failing with Model "…" not found (#23987).
+      - Gemini models behind an Anthropic-compatible proxy no longer get stuck on HTTP 400 missing a thought_signature after their reasoning mentions a hidden secret (#23977).
+      - Fixed sessions getting stuck on repeated HTTP 500s after a shake with proxies that check signed history: shortening a reply now also drops its signed empty thinking (#23979).
+      - Secrets in /btw questions and answers now show as their label, as in the main transcript, instead of as math (#23972 by @Xytronix).
+      - A run whose reasoning-only length stops are separated by completed tool calls now keeps recovering instead of giving up (#23962 by @JamieJ5926).
+      - Held system prompt and tool changes now also apply when an extension's context hook removes an already-sent message or puts it back, not only when it edits one (#23936).
+      - Messages after several parallel wait calls interrupted together now reach terminal scrollback, live and after resuming the session (#23920).
+      - Switching sessions no longer keeps a running subagent's yield payloads and nested results in memory while something still holds the subagent rows the switch dropped (#23917 by @sjawhar).
+      - In Tern, clicking into a /git text field, such as the commit summary, no longer stops typing after one letter (#23900 by @f81).
+      - In Tern, /pause now updates its settlement status to "Paused — ready to suspend" and clears the unsettled turn and job counts once in-flight work finishes (#23897 by @jackjinke).
+      - In Tern, compaction no longer shows messages of a long chat twice for a moment when rows above them go away (#23866 by @Xytronix).
+      - The daemon now honors OMP_DAEMON_IDLE_GRACE_MS for how long it lingers after its last client disconnects, including -1 for no idle exit (while 0 keeps the 3 s default), and a grace past the timer limit no longer shuts it down at once (#23847 by @eggpeat).
+      - Timed-out eval wait() calls now cache already-finished handles before raising TimeoutError, and wait() with raise_errors=False / raiseErrors: false places unresolvable handles in their result slot while still waiting on running siblings (#23829 by @eggpeat).
+      - OpenAI-compatible model discovery now keeps the advertised minimal reasoning level instead of silently switching to low (#23821 by @vladon).
+      - lsp code_actions now waits for fresh diagnostics when cached diagnostics are missing or from an older document version, such as immediately after applying a quick fix (#23790 by @eggpeat).
+      - On Windows, cancelling or timing out a queued Python eval cell while another cell is running now cancels only the queued cell instead of interrupting the active cell or killing the shared Python kernel (#23787 by @eggpeat).
+      - One-shot requests such as annotate summaries, session titles, commit messages, image questions, and memory extraction no longer leave an Antigravity CLI process and its conversation files running after finishing (#23786 by @eggpeat).
+      - Surfaced @smol model call failures during smolscan compaction so plain /compact falls back to the next configured method and /compact smolscan reports the error instead of committing deterministic fallback marks (#23773 by @SlimeSB).
+      - history://<id> for a running subagent homed on another thread now shows every turn, including those compacted away, instead of only the post-compaction context (#23772 by @eggpeat).
+      - MCP prompt commands now treat positional paths or URLs containing = as positional values and validate required prompt arguments locally before calling the server (#23742 by @comicchang).
+      - /live now accepts additional Codex voices such as Haetsal and Hanul even when the ChatGPT voice picker omits them (#23722 by @devgony).
+      - Fixed background groups such as (a & b & wait) & losing output from the commands they wait for (#23560, #23679 by @shoucandanghehe).
+      - Running omp in macOS terminals without Mode 2031 notifications (such as Terminal.app) now follows system dark/light switches automatically (#23645 by @yukeyao20-star).
+      - On Windows, read, write, edit, grep, and other file tools resolve /tmp/... to the system temp directory, matching bash, and bash no longer treats /\host\share UNC paths as /tmp (#23611 by @c-w-z).
+      - edit patch mode now reports the missing diff clearly on rename-only update entries before rename validation, and edit error displays shorten home paths to ~ (#23586 by @phuongvonesto).
+      - Subagents waiting on background work now hand off running bash jobs (or surface the pending-job notice) immediately when a wake turn yields or hits its soft request budget (#23499 by @RiriAgent).
+      - worktree add now checks Windows volume block-clone support up front and stays silent on expected unsupported-filesystem fallbacks in auto mode and under --quiet (#22373, #23492 by @baisiqi6).
+      - Fixed extension web search hooks being skipped for custom-API models when the built-in grounding backend does not support their API (#23414 by @Xytronix).
+      - omp auth-broker and omp auth-gateway serve support opt-in extension provider discovery via auth.broker.extensions / auth.gateway.extensions in config.yml (or explicit -e files), skip broken ones with a warning, and malformed oauth.modifyModels output no longer crashes discovery (#23405 by @Xytronix).
+      - Pausing a goal no longer triggers hidden todo reminders that restart the agent while it waits on you (#22752).
+      - Fixed marketplace plugins pinned by sha installing different code when the plugin's repository has a branch named after that SHA (same flaw as CVE-2026-86063); installs now fail unless the exact pinned commit is checked out, and sha must be a full commit SHA. Reported by 2cb2 (@anagnorisis2peripeteia).
+      @oh-my-pi/pi-mnemopi
+      Fixed
+      - Fixed resumed embedding rebuilds overwhelming the embedding worker and repeatedly timing out without progress; completed batches are saved before the next batch starts (#23911).
+      @oh-my-pi/pi-natives
+      Added
+      - msysTmpAlias(path) in @oh-my-pi/pi-natives/path returns the temp-dir path a POSIX /tmp/x names on Windows, matching the embedded shell (#23611 by @c-w-z).
+      Fixed
+      - Fixed saving settings and sessions failing with Operation not permitted in Linux sandboxes that deny creating Unix sockets (#23983).
+      - Shell.jobStreams() now includes output from nested commands that a background group waits for (#23560, #23679 by @shoucandanghehe).
+      - Fixed the macOS prompt editor flagging spellings from the selected regional English dictionary, such as optimised with Australian English (#23535 by @JoshRodd).
+      @oh-my-pi/snapcompact
+      Fixed
+      - Fixed snapcompact pairing tool calls and results globally by ID when older Ollama sessions contain duplicate IDs; calls and results now pair chronologically (#23520 by @robbietherobot64).
+      @oh-my-pi/pi-utils
+      Fixed
+      - materializeString now keeps ASCII and Latin-1 text 8-bit instead of copying it to UTF-16, halving memory for retained truncated tool output and raw SSE debug lines (#23526 by @Samyazz).
+      What's Changed
+      - fix(coding-agent): updated npm installs under mise's node through npm by @roboomp in https://github.com/can1357/oh-my-pi/pull/24004
+      - fix(coding-agent): salvage prompt history when only its write-ahead log is damaged by @Xytronix in https://github.com/can1357/oh-my-pi/pull/24012
+      - fix(session): silenced todo reminders after a goal pause by @roboomp in https://github.com/can1357/oh-my-pi/pull/22754
+      - fix(coding-agent): load extension providers in the auth broker and gateway by @Xytronix in https://github.com/can1357/oh-my-pi/pull/23405
+      - fix(coding-agent): run a provider's web search hook wherever it has a credential by @Xytronix in https://github.com/can1357/oh-my-pi/pull/23414
+      - fix(agent): keep returned tool errors out of span status without full capture by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/23427
+      - fix(coding-agent,iso,vcs): check Windows block-clone support up front and silence expected worktree fallback by @baisiqi6 in https://github.com/can1357/oh-my-pi/pull/23492
+      - fix(coding-agent): wake subagent settle wait when a wake turn yields by @RiriAgent in https://github.com/can1357/oh-my-pi/pull/23499
+      - fix(ai,snapcompact): preserve Ollama tool-result pairing by @robbietherobot64 in https://github.com/can1357/oh-my-pi/pull/23520
+      - fix(utils): keep materialized Latin-1 strings 8-bit by @Samyazz in https://github.com/can1357/oh-my-pi/pull/23526
+      - fix(natives): respect regional English spelling preferences on macOS by @JoshRodd in https://github.com/can1357/oh-my-pi/pull/23535
+      - fix(edit): name the missing diff on rename-only update entries by @phuongvonesto in https://github.com/can1357/oh-my-pi/pull/23586
+      - fix(tui): follow macOS appearance changes without Mode 2031 by @yukeyao20-star in https://github.com/can1357/oh-my-pi/pull/23645
+      - fix(shell): preserve output from nested background jobs reaped by wait by @shoucandanghehe in https://github.com/can1357/oh-my-pi/pull/23679
+      - fix(ai): read Cursor weekly plan usage from GetCurrentPeriodUsage by @bowe0145 in https://github.com/can1357/oh-my-pi/pull/23680
+      - fix(live): allow supported Codex voices missing from the account picker by @devgony in https://github.com/can1357/oh-my-pi/pull/23722
+      - fix(coding-agent): validate required MCP prompt args and guard '=' in positionals by @comicchang in https://github.com/can1357/oh-my-pi/pull/23742
+      - fix(agent): avoid double-counting replayed Responses reasoning by @SlimeSB in https://github.com/can1357/oh-my-pi/pull/23771
+      - fix(coding-agent): keep compacted turns in history:// for other threads by @eggpeat in https://github.com/can1357/oh-my-pi/pull/23772
+      - fix(coding-agent): surface smolscan model call failures by @SlimeSB in https://github.com/can1357/oh-my-pi/pull/23773
+      - fix(ai,agent,coding-agent): dispose one-off Antigravity CLI hosts by @eggpeat in https://github.com/can1357/oh-my-pi/pull/23786
+      - fix(eval): cancel queued Windows Python cells without killing the kernel by @eggpeat in https://github.com/can1357/oh-my-pi/pull/23787
+      - fix(lsp): wait for fresh code_actions diagnostics if missing or stale by @eggpeat in https://github.com/can1357/oh-my-pi/pull/23790
+      - perf(coding-agent): avoid reparsing opaque reasoning signatures while streaming by @DragonFSKY in https://github.com/can1357/oh-my-pi/pull/23813
+      - fix(coding-agent): preserve advertised minimal reasoning effort during discovery by @vladon in https://github.com/can1357/oh-my-pi/pull/23821
+      - fix(eval): cache settled wait() results and isolate missing handles by @eggpeat in https://github.com/can1357/oh-my-pi/pull/23829
+      - fix(catalog): keep Devin priority lanes in pi-native model lists by @eggpeat in https://github.com/can1357/oh-my-pi/pull/23846
+      - fix(daemon): honor 0 and very long OMP_DAEMON_IDLE_GRACE_MS values by @eggpeat in https://github.com/can1357/oh-my-pi/pull/23847
+      - fix(coding-agent): keep unchanged transcript rows across compaction in Tern by @Xytronix in https://github.com/can1357/oh-my-pi/pull/23866
+      - fix(coding-agent): update native Tern pause sheet live as work settles by @jackjinke in https://github.com/can1357/oh-my-pi/pull/23897
+      - fix(coding-agent): keep typing in /git text fields after a click by @f81 in https://github.com/can1357/oh-my-pi/pull/23900
+      - fix(compaction): invalidated stale thinking after shake by @roboomp in https://github.com/can1357/oh-my-pi/pull/23909
+      - fix(mnemopi): serialized resumed embedding rebuild batches by @roboomp in https://github.com/can1357/oh-my-pi/pull/23914
+      - fix(coding-agent): drop a reset observer row's run data by @sjawhar in https://github.com/can1357/oh-my-pi/pull/23917
+      - fix(coding-agent): settled parallel waits interrupted together by @roboomp in https://github.com/can1357/oh-my-pi/pull/23924
+      - fix(ai): accept five more null controls on the gateway Responses endpoint by @Xytronix in https://github.com/can1357/oh-my-pi/pull/23951
+      - fix(extensions): reported context hooks dropping sent messages by @roboomp in https://github.com/can1357/oh-my-pi/pull/23956
+      - fix(catalog): restored reasoning on dated fireworks-nexus snapshots by @roboomp in https://github.com/can1357/oh-my-pi/pull/23958
+      - fix(coding-agent): count only consecutive length stops toward the recovery cap by @JamieJ5926 in https://github.com/can1357/oh-my-pi/pull/23962
+      - fix(coding-agent): show secret placeholders in /btw as secrets, not math by @Xytronix in https://github.com/can1357/oh-my-pi/pull/23972
+      - fix(agent): dropped signed empty thinking with shaken text by @roboomp in https://github.com/can1357/oh-my-pi/pull/23989
+      - fix(ai): replayed signed anthropic turns with their text as written by @roboomp in https://github.com/can1357/oh-my-pi/pull/23990
+      - fix(secrets): kept signatures on thinking that cites a secret alias by @roboomp in https://github.com/can1357/oh-my-pi/pull/23994
+      - fix(natives): kept file locks working where sockets are denied by @roboomp in https://github.com/can1357/oh-my-pi/pull/23999
+      - fix(cli): deferred --model selectors ending in a thinking level by @roboomp in https://github.com/can1357/oh-my-pi/pull/24000
+      - fix(coding-agent): reported unloadable extensions in plugin doctor by @roboomp in https://github.com/can1357/oh-my-pi/pull/24006
+      - fix(retry): woke usage-limit waits on a new login by @roboomp in https://github.com/can1357/oh-my-pi/pull/24016
+      - fix(coding-agent): resolve /tmp to the system temp dir in Windows file tools by @c-w-z in https://github.com/can1357/oh-my-pi/pull/23611
+      - fix: preserve stateful provider context across compaction by @jidibinlin in https://github.com/can1357/oh-my-pi/pull/22321
+      New Contributors
+      - @baisiqi6 made their first contribution in https://github.com/can1357/oh-my-pi/pull/23492
+      - @robbietherobot64 made their first contribution in https://github.com/can1357/oh-my-pi/pull/23520
+      - @Samyazz made their first contribution in https://github.com/can1357/oh-my-pi/pull/23526
+      - @JoshRodd made their first contribution in https://github.com/can1357/oh-my-pi/pull/23535
+      - @phuongvonesto made their first contribution in https://github.com/can1357/oh-my-pi/pull/23586
+      - @yukeyao20-star made their first contribution in https://github.com/can1357/oh-my-pi/pull/23645
+      - @bowe0145 made their first contribution in https://github.com/can1357/oh-my-pi/pull/23680
+      - @devgony made their first contribution in https://github.com/can1357/oh-my-pi/pull/23722
+      - @comicchang made their first contribution in https://github.com/can1357/oh-my-pi/pull/23742
+      - @SlimeSB made their first contribution in https://github.com/can1357/oh-my-pi/pull/23771
+      - @DragonFSKY made their first contribution in https://github.com/can1357/oh-my-pi/pull/23813
+      - @vladon made their first contribution in https://github.com/can1357/oh-my-pi/pull/23821
+      - @jackjinke made their first contribution in https://github.com/can1357/oh-my-pi/pull/23897
+      - @f81 made their first contribution in https://github.com/can1357/oh-my-pi/pull/23900
+      - @jidibinlin made their first contribution in https://github.com/can1357/oh-my-pi/pull/22321
+      Full Changelog: https://github.com/can1357/oh-my-pi/compare/v19.8.11...v19.8.12
+  ReleaseTime: 2026-12-23T16:37:22.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: can1357.oh-my-pi
+    PackageVersion: 19.8.12
+    SourceVersion: 19.8.12
+    PackageLocale: en-US
+    PublicationBindings:
+    - Mode: PullRequest
+      Writer:
+        Kind: GitHub
+        RepositoryId: "395891736"
+        ManifestPath: manifests
+      Destination:
+        Kind: GitHub
+        RepositoryId: "197275551"
+        ManifestPath: manifests
+      BaseRef: master
+  Lookup:
+    Repository: can1357/oh-my-pi
+    Tag: v19.8.12
+    ReleaseId: "494893982"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []

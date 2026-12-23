@@ -1,0 +1,28 @@
+StateFormat: 2
+State:
+  Version: 0.43.10022026122300
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/gfire-sigs/gvx/releases/download/v0.43.10022026122300/rungvx-v0.43.10022026122300-windows-amd64.zip
+    NestedInstallerFiles:
+    - RelativeFilePath: rungvx-v0.43.10022026122300-windows-amd64/rungvx.exe
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/gfire-sigs/gvx/releases/download/v0.43.10022026122300/rungvx-v0.43.10022026122300-windows-arm64.zip
+    NestedInstallerFiles:
+    - RelativeFilePath: rungvx-v0.43.10022026122300-windows-arm64/rungvx.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      - Synced upstream gVisor from release-20261214.0 to release-20261223.0 (2f1afbf170ab, 246 commits). Checkpoints saved by earlier v0.43.x releases are not load-compatible because upstream state schemas changed across netstack, filesystems, and VFIO.
+      - Enforced read permission checks and IN_MASK_CREATE / IN_MASK_ADD validation in inotify_add_watch(2) across hostfs, ext4lite, rpcfs, and upstream filesystems, and wired Landlock LANDLOCK_ACCESS_FS_TRUNCATE checks on truncate(2) and ftruncate(2).
+      - Retired the temporary NoMadvFree Linux Sentry seccomp option after upstream reverted madvdontneed=0 and restored unconditional MADV_DONTNEED alongside MADV_FREE, and updated systrap stub filter lookups for upstream stub process filtering.
+      - Adopted two-phase veth and netstack pause, resume, and restore across root and child network namespaces, streaming tun reads (TUN_PKT_STRIP on truncation, EFAULT on partial header copies) with MaxWriteSize() validation, NETLINK_NETFILTER batch ack and error delivery, and seqcount-based clock calibration.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/gfire-sigs/gvx/releases/tag/v0.43.10022026122300
+  ReleaseTime: 2026-12-23T16:18:38.0000000Z
