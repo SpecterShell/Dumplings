@@ -1,0 +1,39 @@
+StateFormat: 2
+State:
+  Version: 0.1.9.036
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.036/KuKu-Remote-windows-x64-setup.exe
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.036/KuKu-Remote-windows-x64.msi
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.9.036
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.9.036
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      修复 Android 开启 VPN/TUN 下局域网误走中继与切换 Wi-Fi/蜂窝卡顿问题、修复 Windows 硬件编码多切片截断马赛克与快速翻页卡顿、记住多显示器默认展开方式并提升顶部标签页选中态对比度等 4 项更新
+      📋 中文更新说明
+      - [修复 · network] 基于实机诊断日志彻底修复开启 VPN/TUN 后同局域网误走中继及切换 Wi-Fi/蜂窝卡顿问题：1) 新增目标感知的物理出口选择 find_primary_physical_egress_v4_for_target_if_tun_active，严禁将蜂窝网络（rmnet/ccmni/clat 等）绑定到私有 RFC1918 局域网 IPv4 目标（覆盖 udp_stream/ws/client/udp_fast），防止局域网直连被误导向移动网络；2) 打通网络切换缓存失效链路：在 reset_network_transports 与 compute_local_nic_hash_uncached 中调用 invalidate_local_lan_ip_cache（同步清理 NIC_HASH_CACHE 与 ws 的 20s LOCAL_IPV6_LAN_PREFIXES_CACHE），并将重连重置顺序调整为先刷新缓存再重绑 UDP 套接字；3) 缩短纯 IPv6 候选缓存 TTL 至 1.5s 以避免 Android SLAAC 先于 DHCPv4 时冻结 10s，并收紧 Android/Linux ioctl 兜底判定（要求可用非 CGNAT IPv4）；4) 同 /64 IPv6 局域网直连自动合成 udp://[v6]:port 候选并避免重复包装；5) connect_remote_host 自动重连 TCP 预探改为复用 TUN 旁路探测函数，并修正 0 匹配候选日志文案。
+      - [修复 · video] 1) 修正 Windows Media Foundation 输出不完整标志位掩码（MFT_OUTPUT_DATA_BUFFER_INCOMPLETE 从误写的 0x0000_0001 更正为 0x0100_0000），并增加 NO_SAMPLE 精确位判定（0x0000_0300），修复异步 MFT 多切片输出未循环排空导致切片 0 截断（画面上半锐利、中途突变为 16x16 灰白马赛克）与输出队列耗尽引起的快速翻页卡顿；2) 修复同步 MFT 输出复用样本未清理旧属性（DeleteAllItems）与长度、扩容排空上限至 32，并修复输出流格式变更后丢失异步标志及低延迟/无 B 帧/CABAC 属性；3) 升级多切片 P/I 帧滑动空闲窗合帧逻辑并在 take_pending_output 出口兜底合帧（避免 poll_pending_outputs 重复等待），防止尾切片被提前拆包发送；4) 扩展 Windows 硬件 MFT 运动帧低延迟 VBV 保护至 1920x1020 局域网高码率段（保留静止细化 QP<=24 锐利文字），并防止静止/运动切换时频繁缩小 VBV 缓冲区（仅在码率大幅下降时回收）；5) 服务端媒体子通道关键帧发送超时/关闭时补置位重传关键帧标记。
+      - [优化 · ui] 1) 新增桌面端多显示器默认展开偏好 desktopMultiDisplayOpenMode（单屏 / 全部标签页 / 多窗口，默认单屏），在切换显示屏弹窗（+）与设置中心同步提供选项并跨窗口实时同步；连接多屏主机时自动按偏好展开全部显示器（自动替换残留的「全部显示器」单标签且避免并发重复弹窗/切窗）；2) 修复顶部远控标签栏亮色主题 CSS 优先级冲突（此前选中态与背景同为纯白且无边框），重构亮暗双主题标签栏对比度：亮色模式采用微灰底栏抬起纯白选中标签 + 边框阴影 + 主色底边指示条，暗色模式提升选中态亮度与边框层次，修复标签垂直偏移，并保留关闭按钮红色悬停与标签内副屏徽章可读性。
+      - [修复 · display] 1) 修复 is_virtual_connector_name 将 VMware SVGA 主物理输出 Virtual1（或 KVM Virtual-1）误判为虚拟副屏并执行 xrandr --output Virtual1 --off 的致命问题：parse_xrandr_monitors 与 DRM sysfs 回退仅在存在 KuKu_* 激活模式或非主屏多显示器场景标记虚拟屏；2) 加固 remove_virtual_display（含 all 与单屏分支），仅允许关闭 KuKu 追踪或带 KuKu_* 激活模式的非主屏，且始终保留至少 1 路活跃 CRTC，仅在 --off 成功后清理追踪列表；3) 新增 LINUX_X11_DIMMED_EVER 状态门控，未启用过隐私黑幕时退出/重启/重连不再盲目执行 xrandr --brightness 1.0，且恢复时跳过无 CRTC 输出（消除 Need crtc to set gamma on. 报错）；4) 新增启动期 X11 零 CRTC 自愈（xrandr --auto + --brightness 1.0），确保从 0.1.9.035 升级重启时自动点亮物理屏幕。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      KuKu Remote v0.1.9.036 (2026-12-23)
+      Fix Android VPN/TUN LAN fallback to relay and Wi-Fi/cellular switch stalls, Fix Windows HW MFT multi-slice truncation mosaic and rapid-scroll stalls, Remember multi-monitor open layout and improve top tab bar active contrast & 1 More Updates
+      🐛 Bug Fixes
+      - network: Fix Android VPN/TUN same-LAN fallback to relay and Wi-Fi/cellular switch stalls identified from live logs: 1) Add target-aware find_primary_physical_egress_v4_for_target_if_tun_active so cellular WWAN interfaces are never bound for private RFC1918 LAN IPv4 targets across udp_stream, ws, client, and udp_fast; 2) Wire invalidate_local_lan_ip_cache into reset_network_transports and compute_local_nic_hash_uncached (also clearing NIC_HASH_CACHE and ws.rs 20s LOCAL_IPV6_LAN_PREFIXES_CACHE), and run reset_network_transports BEFORE rebind_udp_fast_path; 3) Shorten IPv6-only local LAN cache TTL to 1.5s to survive Android SLAAC-before-DHCPv4 races and tighten Android/Linux ioctl fallback guards to require usable non-CGNAT IPv4; 4) Synthesize udp://[v6]:port candidates for same-/64 IPv6 LAN peers without double-wrapping; 5) Route connect_remote_host TCP pre-probe through TUN-aware probe_tcp_addr_with_tun_bypass and clarify zero-candidate logging.
+      - video: 1) Fixed Windows Media Foundation MFT_OUTPUT_DATA_BUFFER_INCOMPLETE bitmask (0x0100_0000 instead of 0x0000_0001) and added exact MFT_OUTPUT_DATA_BUFFER_NO_SAMPLE (0x0000_0300) checks so async MFT multi-slice outputs drain completely instead of truncating slice 0 into mid-row 16x16 mosaic and starving the encoder queue during rapid scrolling; 2) Cleared stale attributes/lengths on reused sync MFT output samples, raised sync drain cap to 32, and restored async flag plus zero-B-frame/low-latency/CABAC props on output stream changes; 3) Switched multi-slice coalescing to a bounded sliding idle window with take_pending_output safety guard while removing double-coalesce stalls in poll_pending_outputs; 4) Extended Windows HW MFT moving-frame MaxQP/VBV starvation protection to 1920x1020 LAN bitrates (keeping static text refinement at QP ⇐ 24) and avoided mid-stream downward VBV thrashing on pause/resume while still shrinking on major bitrate drops; 5) Set keyframe recovery flag when media-pool keyframe send times out or closes.
+      - display: 1) Prevented VMware SVGA primary Virtual1 (and KVM Virtual-1) from being misclassified as a removable virtual display in parse_xrandr_monitors and DRM sysfs fallback (only KuKu_* active modes or secondary virtual outputs count as virtual); 2) Hardened remove_virtual_display (both all and single-target) to only turn off KuKu-owned non-primary outputs while always preserving at least one active CRTC, pruning LINUX_VIRTUAL_OUTPUTS only after xrandr --off succeeds; 3) Added LINUX_X11_DIMMED_EVER gating so startup/stop_lan_listener/exit never blindly invokes xrandr --brightness 1.0 when privacy curtain was unused, filtered restore outputs to active CRTCs (eliminating 'Need crtc to set gamma on.'), and cleared the flag on rollback paths; 4) Added startup X11 zero-CRTC recovery (xrandr --auto + --brightness 1.0) so upgrading from 0.1.9.035 self-heals immediately.
+      ✨ Improvements & Architecture
+      - ui: 1) Added persistent desktopMultiDisplayOpenMode preference (single / all_tabs / separate_windows, defaulting to single) exposed in both the display switcher popover and Settings Center with cross-window sync; multi-monitor hosts auto-expand on new connects (replacing a lone All Displays tab cleanly and guarding against duplicate window spawns or overlapping tab IPC); 2) Fixed Light-mode top stage tab bar CSS specificity clash where active tabs rendered white-on-white without borders, improved active vs. inactive contrast in both Light and Dark themes with a recessed bar, border/elevation, and primary bottom indicator bar, fixed vertical margin alignment, and preserved red destructive hover on tab close buttons.
+  RealVersion: 0.1.9
+  ReleaseTime: 2026-12-23T02:47:22.0000000Z
