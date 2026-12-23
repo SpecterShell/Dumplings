@@ -31,19 +31,26 @@ if ($TaskUpdate.NeedsMetadata) {
     # The Windows changelog embeds its entries as JSON in the Next.js __NEXT_DATA__ script
     $Object3 = Invoke-WebRequest -Uri 'https://www.diabrowser.com/changelog/windows' | ConvertFrom-Html
     $Object4 = $Object3.SelectSingleNode('//script[@id="__NEXT_DATA__"]').InnerHtml | ConvertFrom-Json
-    $Object5 = $Object4.props.pageProps.releases[0]
-    if (($Object5.platforms.windows.version.Split('.')[0..1] -join '.') -eq ($TaskUpdate.CandidateState.Version.Split('.')[0..1] -join '.')) {
+    $TargetMajorMinor = $TaskUpdate.CandidateState.Version.Split('.')[0..1] -join '.'
+    $Object5 = $Object4.props.pageProps.releases.Where({
+      $_.platforms.PSObject.Properties['windows'] -and
+      $_.platforms.windows -and
+      -not [string]::IsNullOrWhiteSpace($_.platforms.windows.version) -and
+      (($_.platforms.windows.version.Split('.')[0..1] -join '.') -eq $TargetMajorMinor)
+    }, 'First')
+    if ($Object5) {
+      $ReleaseEntry = $Object5[0]
       # ReleaseTime
-      $TaskUpdate.CandidateState.ReleaseTime = $Object5.date | Get-Date -Format 'yyyy-MM-dd'
+      $TaskUpdate.CandidateState.ReleaseTime = $ReleaseEntry.date | Get-Date -Format 'yyyy-MM-dd'
 
       # ReleaseNotes (en-US)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = @($Object5.platforms.windows.intro.text, $Object5.platforms.windows.items.ForEach({ "$($_.title)`n$($_.body.text)" })) | Join-String -Separator "`n`n" | Format-Text
+        Value  = @($ReleaseEntry.platforms.windows.intro.text, $ReleaseEntry.platforms.windows.items.ForEach({ "$($_.title)`n$($_.body.text)" })) | Join-String -Separator "`n`n" | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "The changelog entry (v$($Object5.version)) does not match version $($TaskUpdate.CandidateState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
