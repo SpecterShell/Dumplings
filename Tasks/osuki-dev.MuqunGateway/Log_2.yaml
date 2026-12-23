@@ -1,0 +1,33 @@
+StateFormat: 2
+State:
+  Version: 0.14.3
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/osuki-dev/muqun-desktop/releases/download/v0.14.3/muqun-gateway-x86_64-pc-windows-msvc.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Muqun Gateway v0.14.3
+      Muqun Gateway v0.14.3 hardens Shepherd orchestration routing and per-session MCP Hub credentials across all coding agents, prevents cold-start ACP capacity and metadata timeouts, and keeps idle replay buffers compact on long-running machines.
+      Highlights
+      Shepherd orchestration & direct Lead routing
+      - Direct Lead message delivery without hardcoded text classifiers. When Shepherd is enabled on an idle conversation, every user message — including questions, discussions, and image attachments — now routes straight to the configured Lead model with full Turn-1 Shepherd Lead guidance instead of bypassing orchestration on punctuation or keyword heuristics. The Lead model itself decides whether to answer directly or delegate bounded work to Bots via tasks.delegate, while follow-ups to an active run or busy turn continue through the session's native queue/steer channel (routed: "plain").
+      - Per-run MCP Lead eligibility and supervisor self-healing. Agents that mint isolated per-run or per-task MCP credentials (including Antigravity, Claude Code, Copilot CLI, Grok, Qoder CLI, and FX) remain eligible to lead Shepherd runs even when a retained external session withholds the shared runtime credential, and runtime supervisors automatically retry shared MCP registration on subsequent passes.
+      - Resilient MCP credential lifecycle across reuse and interrupts. Local session MCP credentials stay valid across mid-turn interrupts, run completion, and warm Bot reuse, eliminating transient 403 invalid_token rejections when delegating or continuing tasks.
+      Agent runtime & memory reliability
+      - Account-global Antigravity model catalog caching. Antigravity (agy models) model listings are now cached globally across working directories with timeout retry and last-known-good catalog fallback, preventing transient metadata timeouts when opening sessions in new repositories.
+      - ACP idle child retirement & on-demand LRU eviction. Verified-idle ACP child processes retire cleanly across rebound session IDs (asid != native_id), compacted Claude Code transcripts, and tool-only tasks.complete turns, and evict the oldest idle child on demand instead of failing new sessions at the active-process cap. Antigravity offline discovery also filters out non-CLI IDE conversations.
+      - Idle replay memory compaction. MemoryMirror compacts untouched idle replay buffers after 10 minutes and returns freed heap pages on Linux via throttled malloc_trim(0), while stabilizing bursty Pi session output and keeping Named Bot resident sessions out of the top regular session list.
+      Compatibility and upgrade
+      - Compatibility: Works with the official Muqun mobile App on Google Play and iOS, and Muqun Desktop 0.1.3+ (as well as earlier 0.1.x Desktop builds) across Linux (x86_64, aarch64), macOS (Apple silicon and Intel), and Windows 10 1809+ / Windows 11 (x86_64). Existing App endpoints remain backward-compatible, and newer clients gate optional features behind explicit capabilities.
+      - Bundled herdr-core: 0.1.23 (protocol generation 1) on macOS and Linux for persistent kept terminals (running terminals stay alive across Gateway restarts); native Win32 ConPTY on Windows.
+      - Upgrade & migration:
+        - macOS & Linux: Run curl -fsSL https://muqun.dev/gateway.sh | sh, or update directly from Muqun App / Muqun Desktop.
+        - Windows (PowerShell): Run irm https://muqun.dev/gateway.ps1 | iex, or update from Muqun Desktop.
+        - Local SQLite state migrates automatically with no manual steps. Managed login services restart the Gateway automatically; restart manually once if you run muqun-gateway outside service management.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/osuki-dev/muqun-desktop/releases/tag/v0.14.3
+  ReleaseTime: 2026-12-23T22:31:21.0000000Z
