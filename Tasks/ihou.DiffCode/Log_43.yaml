@@ -1,0 +1,38 @@
+StateFormat: 2
+State:
+  Version: 0.57.0
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/ihou/DiffCode/releases/download/v0.57.0/DiffCode-Setup-x64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/ihou/DiffCode/releases/tag/v0.57.0
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      New
+      - The Git graph can stay in the window. Click the pin in its corner, or switch on Graph behind the layout button, and it is docked above the changes and the diff, in every layout. There it shows the project on screen and keeps up with commits, checkouts and fetches. Drag the line under it to set its height, or click its title to fold it to one row, which still has Fetch, Pull and Push. Double-click a commit and it opens in the Log below while the graph stays. Off by default: it still drops down from the branch name. Its branch list can now be hidden, as the details already could. (#165)
+      - The file tree can be a tab beside Changes and Log. Choose Tab beside Changes for Show the file tree in in Settings › General, or behind the layout button. The sidebar is then all projects, and the files get the full height as well. By default the tree stays in the sidebar. (#167)
+      - Submodules can be rolled back. Rollback… on a submodule that is at another commit takes it back to the one your repository records, as git submodule update does, on its own or together with files. When something inside the submodule is not committed, nothing is done and DiffCode says so. Undo returns it to the commit and the branch it was on. (#170)
+      Improved
+      - You can see that the AI is at work on a commit message. The message box says which tool is writing and for how long, as in “claude is writing · 23 s”, with a Stop button beside it and the newest line the command printed below. (#169)
+      - A conflict keeps its buttons after git add. A file added with the conflict markers still in it counts as resolved for git, and Keep HEAD, Take Incoming and Both used to disappear with that. They now stay until the merge is finished, and a line above the diff says what happened. (#156)
+      Fixed
+      - A changed file no longer shows as all new or all deleted now and then. When git or the disk failed to read one version of it for a moment, DiffCode took that version for one that does not exist: every line was marked as changed, until you had looked at another file and come back. It now tries again by itself, and says so when a file cannot be read. A file that another tool writes again while it is being read is read again too. (#172)
+      - One changed line no longer marks the whole file because of its line endings. Where a repository sets the line endings itself, with * text=auto in .gitattributes on Windows for example, and core.autocrlf is off on your computer, a file has CRLF on disk and LF in Git, and every line was shown as changed. Lines are now compared by their text. When the line endings of a file did change, the titles above its two sides say so, as in HEAD · LF and Working Tree · CRLF.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      新功能
+      - Git 树可以一直显示在窗口里。点它右上角的图钉，或打开布局按钮里的「Git 树」开关，它就固定在「变更」和 diff 上方，六种布局都能用。它显示当前项目，提交、切换分支、获取之后会跟着更新；下边的线可以拖动调整高度，点标题收起成一行，获取、拉取、推送仍在这一行里。双击提交，会在下面的「历史」里打开，图还留在上面。默认不固定，仍然从分支名处弹出。左边的分支列表现在也可以隐藏。（#165）
+      - 文件树可以放到「变更」「历史」旁边，成为「文件」标签。在 设置 › 通用 ›「文件树显示在」里选「变更旁的标签」，布局按钮里也能选。这样侧边栏只放项目，文件也有整栏的高度。默认仍在侧边栏。（#167）
+      - 子模块可以回滚了。子模块换了提交时，和文件一样右键「回滚…」，它会回到当前仓库记录的那次提交，相当于 git submodule update，也可以和文件一起回滚。子模块里有没提交的改动时不会执行，会提示你先处理。撤销后回到原来的提交和分支。（#170）
+      改进
+      - AI 写提交说明时，能看到进展了。说明框里显示谁在写、写了多久，比如「claude 正在写 · 23 秒」，旁边有「停止」，下面一行是命令最新输出的内容。（#169）
+      - 文件被 git add 过，冲突按钮也还在。冲突标记还没处理就 git add，git 会把文件当作已经解决，以前「保留 HEAD」「采用传入」「两者都要」也跟着没了。现在合并完成之前这些按钮一直在，diff 上方会说明情况。（讨论 #156）
+      修复
+      - 只改了一点的文件，不会再偶尔整个显示成新增或删除。git 或磁盘偶尔没读到文件的某个版本时，以前会当成这个版本不存在，把每一行都标成改动，要切换到别的文件再回来才恢复。现在会自动重试，一直读不到时会直接说明。文件在读取时又被别的工具改写，也会重新读取。（#172）
+      - 只改了一行，不会再因为换行符把整个文件标成改动。仓库自己规定了换行符（比如 Windows 上 .gitattributes 里的 * text=auto）、而本机的 core.autocrlf 关着时，文件在磁盘上是 CRLF，在 git 里是 LF，以前每一行都会标成改动。现在只比较每行的文字；换行符真的变了时，左右两侧的标题会写明，比如「HEAD · LF」和「工作区 · CRLF」。
+  ReleaseTime: 2026-12-23T14:07:27.0000000Z

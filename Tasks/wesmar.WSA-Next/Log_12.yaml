@@ -1,0 +1,57 @@
+StateFormat: 2
+State:
+  Version: 0.5.8
+  Installer:
+  - Architecture: x64
+    InstallerType: msi
+    InstallerUrl: https://github.com/wesmar/wsa-next/releases/download/latest/WSA-Next.msi
+    InstallerSha256: 1FE1044C9D57524B0B312CCB546A7448C6D768913B9691CA1466EE92F89D8C03
+  - Architecture: arm64
+    InstallerType: msi
+    InstallerUrl: https://github.com/wesmar/wsa-next/releases/download/latest/WSA-Next-arm64.msi
+    InstallerSha256: 0126E73CD08C6D103E7EF6EF82978DE31D2F9073ABE5218481EC88C033A0A73E
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      - Android has time to start on a slow PC: issues #181, #203 and #225. WSA gives Android two minutes to start and then shuts it down, also when Android is a few seconds from ready. On a slow PC that happened at every start, so WSA never opened and nothing said why. WSA-Next now waits for Android to finish, there is nothing to set, and a fast PC starts as before. An Android that is still not up after 15 minutes is left to WSA again.
+      - You can see how far the start is: after Launch the window shows the step Android is at, the seconds so far and how long the last start took on this PC, and says when Android is ready. Cancel stops a start you don't want to wait for. WSA-Next.exe status has the time of the last start.
+      - Bluetooth no longer crashes when Windows is slow: found in the log of issue #270 by @qaz1qazlol2, where Android's Bluetooth had crashed 32 times in five days. When Android turns a Bluetooth scan on or off, it waits 2 seconds for the answer and then ends its whole Bluetooth. WSA-Next answered only after Windows had started or stopped its own scan, and that takes up to 15 seconds on some occasions (measured on my PC). Now the answer goes out at once and Windows' part runs next to it. The same for the search for devices to pair and for the list of connected headphones. When Windows took a second or more, bluetooth.log says so.
+      - A start that ends within seconds is said: issue #46 and pull request #269 by @Xturzin, who found the gap. When Windows started WsaClient and it crashed a moment later, WSA-Next had already let go of it, stayed at "Starting Android." and launch ended without an error. Now it keeps an eye on that process until Android shows a window. If the process ends before that, the window and launch say so at once, with the exit code and what Windows logged about it. The crash itself is still open in #46.
+      - Android's drive in Windows comes up at every start: Android could answer a moment before its file server took connections. Windows was then refused, and Z: stayed away until WSA's next start (5 of the last 373 starts on my PC). WSA-Next now tries again.
+      - Picture and network no longer freeze, and files in shared folders stay whole: Microsoft's device host (wsldevicehost.dll) runs Android's graphics card, network cards and shared folders. It kept up to 128 windows into Android's memory for later, also when Android had given that memory back to Windows and got new pages for it since. A device then read a request that was no longer there and stopped until WSA started again, or it read and wrote file data in the wrong pages, and nothing noticed. In a test that uses and frees 3 GB twice, up to 816 of the 4096 pages of a new file in a shared folder were wrong. Android's own disk was never affected, and Microsoft's WSA has the same fault. The device host now keeps no window longer than its request, and the kernel puts everything the devices read and write into 16 MB it never gives back, which one window covers for good. The same test finds no wrong page in 1.2 million. It is faster too: on my PC shared folders went from 85 to 90 MB/s to 400 to 600, and a round trip to the graphics card from 160 to 100 microseconds. Memory still goes back to Windows. x64 and ARM64 (Windows part, wsldevicehost.dll, and kernel patch 0007).
+      - Copying files from Android's drive in Windows works: with Z: on (Android's storage as a drive in Windows), copying a file from Android to the PC could end with "Invalid Signature". Windows asks for the file's security descriptor along the way, and the kernel's SMB server signed only half of that answer, so Windows refused it. The fix is from the main Linux kernel, by ChenXiaoSong, and is not in the 6.18 series yet, so I carry it as kernel patch 0008. The files were never damaged. x64 and ARM64.
+      - Linux 6.18.68.2: Microsoft's newest LTS kernel for WSL, up from 6.18.64.1, with my patches moved over. It brings four rounds of upstream fixes, among them for virtio, virtiofs, FUSE and Hyper-V's vsock, the parts Android in WSA stands on. The network card's driver, for one, no longer lets a device report more data than its buffer holds. x64 and ARM64.
+      - Apps with a mostly black window are drawn whole: issue #270 by @qaz1qazlol2. In FlClash the dashboard was black, only a round button in the corner was there, and the app could be used blind. Microsoft's graphics host copied the finished picture into the window with the app's own clipping still on, so only the last clipped part arrived. It hits apps that ask for a window with 4x antialiasing, as Flutter's newer renderer does. Fixed in gfxstream_backend.dll, x64 and ARM64.
+      - Bluetooth survives sleep: the other half of the crashes in the log of issue #270. When the PC went to sleep in the middle of a Bluetooth command, Android found the time for the answer long over on waking, although the answer was already there, and ended its Bluetooth. It now looks once more before it gives up, and a command has 10 seconds instead of 2.
+      - Windows Hello stays after the screen lock is turned off: issue #268 by @muhammadyunus16052. Android deletes the fingerprints together with its screen lock, and Windows Hello is one of them for Android. It came back only at Android's next start, now it does at once. A Windows Hello you remove yourself while a screen lock is set stays removed.
+      - Android says when it is really ready: issue #225. It tells WSA-Next when its boot is complete and when Microsoft's part of it runs, so WSA-Next knows how long to wait. A slow PC needs both, this release and the new WSA-Next.
+      - No more kernel warning at every start in KernelSU-Next mode: the module queued a job it had never set up, because WSA's init is not process 1. It did no harm, but every start had a stack trace in its log.
+      Needs WSA-Next 0.4.1 or newer for the image; the app fixes need WSA-Next 0.5.8.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/wesmar/wsa-next/releases/tag/latest
+  InstallerTracking:
+    SchemaVersion: 1
+    Artifacts:
+      auto:F2DD096E0E4C74E31B3246ABC6AB75F1DDE0DAB7EAAB7DAE63B6AE1563B94BD4:
+        RequestIdentity: 9E5858A6D12A09F05809974CA85DFA7F8E686692686784FA1A97257D20BCF13D
+        SourceIdentity: 30EE50609E0D68D2B8830196792D7212A6ECCB00CA3BA2A7960AE5AF0175B62C
+        VersionReaderIdentity: 062CFF72EB3C630DD5CDD2D028B6111BF538FBA80AFF4777B3AF068A5C83D863
+        ValidatorKind: Hash
+        ValidatorName: SHA256
+        AcceptedValues: []
+        Sha256: 1FE1044C9D57524B0B312CCB546A7448C6D768913B9691CA1466EE92F89D8C03
+        Version: 0.5.8
+        RealVersion: ""
+      auto:08687646397C498B21F09838722CDEAFBE0A025E39136634378563D12BFF2D8D:
+        RequestIdentity: 2E0D657377C46BFFA2641D65A1B31DF9F99F82BFBD80070CB3B23433E9AF7CB3
+        SourceIdentity: 317946CA3E58B6831BB54932153D0D9454E63B873B7D64982AFF84C30736627E
+        VersionReaderIdentity: 062CFF72EB3C630DD5CDD2D028B6111BF538FBA80AFF4777B3AF068A5C83D863
+        ValidatorKind: Hash
+        ValidatorName: SHA256
+        AcceptedValues: []
+        Sha256: 0126E73CD08C6D103E7EF6EF82978DE31D2F9073ABE5218481EC88C033A0A73E
+        Version: 0.5.8
+        RealVersion: ""
+  ReleaseTime: 2026-12-23T12:46:54.0000000Z

@@ -1,0 +1,158 @@
+StateFormat: 2
+State:
+  Version: 0.9.0
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/fwilhe2/grind/releases/download/v0.9.0/grind-win32-0.9.0-x86_64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      What changed
+      Breaking changes
+      - In the word processor on Linux, Ctrl+Shift+P opens Find a Command and Print Preview is on
+        Ctrl+Shift+O, as in LibreOffice Writer. The outline, which had that key, is on F9 alone.
+      - On Windows, Delete Rows and Delete Columns moved from the Sheet menu to
+        Format ▸ Rows and Columns.
+      - For scripts that talk to grind serve: the name in a rename is now the whole path, so a name
+        without its folder moves the document to the top.
+      Changes
+      - Tables in a text document can be reshaped, in every window with the mouse or a right click in the
+        table:
+        - Rows and columns are inserted and deleted with the spreadsheet's commands, Insert Rows Above,
+          Delete Columns and the rest. New ones look like their neighbours, and the table keeps its
+          width. A document with a table that calculates refuses this.
+        - Cells are merged and unmerged: select them and choose Merge Cells.
+        - Dragging the edge between two columns makes them wider or narrower, and Equal Column Widths
+          makes them alike.
+        - Repeat Header Row puts the first row at the top of every page the table goes on over.
+        - The terminal has :insert-rows, :merge, :column-width, :header-row and the like, and the
+          command line grind text table-insert, table-delete, table-merge, table-width and
+          table-header.
+      - A chart's value axis can start and end where you say, and can be logarithmic: in the chart dialog
+        on Linux, in words elsewhere (y-min=90 y-max=auto y-log), with --y-min, --y-max and
+        --y-log on the command line, and .y_min(90) in a script. Charts in OpenDocument and Excel
+        files that say so are drawn that way.
+      - A chart can be saved as a picture, SVG or PNG: Export Chart… on its right-click menu, Save the
+        chart as… in the browser, :chart export in the terminal and grind sheet chart-export on the
+        command line.
+      - Two number formats are new in every program. Duration counts past a day (37:30:00, where a
+        time shows 13:30:00), and Fraction shows 3 1/2, which you can then type as well. Excel's
+        [h]:mm and # ?/? arrive with the formatting they had, and TEXT understands both.
+      - The word processor on Linux has an Insert button (+) for a picture, a table, a link or a note, a
+        View menu, and Find a Command, which searches every command and lists the ones you ran last
+        first; Ctrl+Shift+P opens it in the spreadsheet too. Right-click a picture for its alt text, or a
+        note's mark to edit the note. The window fits a phone-sized screen.
+      - Checking a text document can point out formatting done by hand: a bold or large line that looks
+        like a heading and is not one, and whole paragraphs a style should format. Turn on Hints in
+        Check Document on Linux, or use :lint hints in the terminal or --hints on the command line.
+      - grind serve works as installed from the Linux packages, which bring the browser page with them.
+        The command line's package is about 20 MB, where it was 11.
+      - With grind serve, a document's name can have folders in it: saving as trip/packing puts it in
+        the folder trip, and the page lists documents by folder. Copy link in the command palette
+        copies an address that opens the document, for anybody who can reach your server.
+      - Large spreadsheets are faster: saving after changing how a cell looks takes about half the time,
+        opening takes less time and memory, and a sum or count over a long range such as B2:B1048576
+        takes as long as the data in it.
+      Fixes
+      - Saving and editing spreadsheets:
+        - Inserting or deleting rows or columns keeps what every other cell holds. Links, part-bold text
+          and validation further down could be lost, and functions grind does not have became #NAME?. A
+          sheet with comments can be saved afterwards, and a large one in seconds rather than minutes.
+        - Many saves that were refused go through: after typing over a cell with a comment, picture or
+          button, moving or changing a chart in a file from LibreOffice, letting frozen rows go, replacing
+          a file's only sheet, taking a checkbox away, or changing a filter or a merge beside a
+          conditional format.
+        - Renaming a sheet keeps its filter, conditional formats, frozen rows and print ranges, which
+          could be lost, and its charts follow when its name has an apostrophe or a dot.
+        - A conditional format keeps the range it was given, blank cells and whole columns included. It
+          was cut to the filled cells, or lost, on saving.
+        - Two merges of the same size side by side are both saved; one was lost. Editing a cell beside
+          merged cells keeps how the rest of the row looks.
+        - Hiding or showing a row keeps its page break and the rest of its style.
+        - A filter that keeps no value is refused. It hid every row.
+        - Undoing a change to a name keeps its capitals.
+      - Formulas and numbers:
+        - INDEX with one number counts along a single row, so =INDEX(B1:M1;MATCH(...)) finds its cell.
+          It answered #REF!.
+        - An argument left empty at the end is zero, as in LibreOffice and Excel: =VLOOKUP(x;A1:B9;2;)
+          and =MATCH(x;A1:A9;) look for an exact match. They searched as if the list was sorted.
+        - A number is rounded for display as it reads: 1.005 with two decimals shows 1.01, where it showed
+          1.00.
+        - Editing a time of more than a day and pressing Enter keeps it; it lost a day. A time below zero,
+          -1:30, is read as one.
+        - Typing something that makes another cell an error, such as 0 into a divisor, recalculates the
+          sheet and shows the error. Nothing was recalculated.
+        - A number in a formula keeps every digit it was written with. It was rounded to fifteen.
+        - SUM(C:C) and other whole-column references count every cell of an array formula at once, not
+          only after saving and opening again.
+        - A name may look like a cell past the sheet's edge, such as RATE2026. It was refused, or a
+          formula using it was 0.
+        - The formula bar shows every formula in a form that enters back as the same formula, such as
+          '2024'.A1 and =A1:INDEX(B1:B9;3).
+        - Dates run to the year 32767, as in LibreOffice, and a date function that goes past it answers
+          #NUM! instead of a date that cannot exist.
+        - LOG with a base of zero, FACT of a number just below zero and DB for a year past the
+          asset's life are errors, DPRODUCT of no records is 0, TEXT formats a number written as text,
+          and TEXTJOIN takes a list of delimiters in braces.
+        - Number formats follow Excel and LibreOffice more closely: #,### leaves a zero blank, #.##
+          shows .75, Excel's .00 shows 1234.5 as 1234.50, a "not equal" condition ([<>0]) is kept,
+          and a negative number in a text cell shows one minus sign.
+        - Checking a saved spreadsheet reports a cell address without its brackets (=S1+B7) and Excel's
+          names for sheets and functions, and =Sheet2!A1, when typed, is answered with how to write it.
+        - grind lint, Trace and Unused Cells finish on a spreadsheet whose names are built from one
+          another many times over, and a cell says its inputs are incomplete when a name it uses goes
+          through OFFSET or INDIRECT.
+        - While typing a formula, an arrow key inside a text no longer puts a cell address into it.
+      - Charts and columns:
+        - A chart shows values below zero: bars hang from the zero line and areas and lines go under it.
+          They were left out.
+        - A chart made from a table with years across its top (Region 2024 2025 2026) takes them as
+          names, not as values two thousand high.
+        - Fitting a column leaves room for the indent of its cells.
+      - Editing text documents:
+        - Backspace at the front of a table cell does nothing, and deleting a selection that reaches over
+          cells empties them and keeps the table. Both joined the cells, and the document could then not
+          be saved.
+        - Saves that were refused go through: after deleting a whole table, typing in a table whose file
+          states equal rows only once, or moving a numbered item out of a list nested in bullets.
+        - A click in the empty part of a table cell puts the cursor in that cell, not in the next one.
+        - Markdown export writes text that looks like markup as text inside a list too, and leaves -5
+          and --option at the start of a paragraph alone. Reading Markdown keeps an empty list item as
+          one, and a code block that is never closed keeps each line once.
+        - A table brought in as Markdown no longer takes over the look of one deleted before it.
+        - An address grind text outline prints for a heading below a skipped level (§1.0.1) is
+          accepted by the other commands.
+      - Pages, printing and PDF:
+        - A table whose heading row or merged cell is taller than a page prints all its text; some went
+          missing. A heading row is no longer left alone at the foot of a page.
+        - Tables look as in LibreOffice Writer: columns are as wide where the file gives proportions or
+          only some widths, and cells that disagree about the border between them show one.
+        - A paragraph's least line spacing ("at least" in Word) is kept, so pages break where they do in
+          LibreOffice.
+        - Borders are closed on both pages when a page break cuts a paragraph, a double border has the
+          widths the document states, and joined paragraphs have no gap in their background.
+        - A picture used as a list's bullet stands where the document puts it, a list item's second
+          paragraph lines up with the first, and a picture in a header's table stands in its cell.
+        - The dots before a tab, as in a table of contents, fill the whole gap, and the number of pages in
+          a header is written like the page number beside it: iii of vi.
+        - Line breaks and repeated spaces in a hand-written .fodt show as one space, and the words under
+          a reading aid (furigana) are shown.
+        - WebP pictures show on the pages on screen, pictures at their own size are sharp there, and
+          Windows pictures (EMF and WMF) keep their colours and lines in more cases. In a PDF, an accent
+          placed over a letter (x́) sits on it.
+      - The scratch calculator, .grind files and licences:
+        - Two numbers on a tape with only a currency sign between them, such as 3$5, are refused. They
+          were read as 35 dollars.
+        - A span between two named lines works whatever they are called: SUM(price:tax) was refused as
+          cells. Deleting the only line a span covers makes it an error; it read two other lines instead.
+        - A tape with a line whose currencies cancel out (price * 9 usd) opens again after it is saved.
+        - A document with a control character or an unusual line separator in it saves as a .grind file
+          that opens again, and one whose null date is on no calendar is refused with its line.
+        - The list of licences names what is in the program. Some seventy libraries it never contained are
+          gone.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/fwilhe2/grind/releases/tag/v0.9.0
+  ReleaseTime: 2026-12-23T14:30:38.0000000Z

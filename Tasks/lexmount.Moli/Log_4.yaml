@@ -1,0 +1,198 @@
+StateFormat: 2
+State:
+  Version: 1.1.35
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: moli-v1.1.35-x86_64-pc-windows-msvc/moli.exe
+    InstallerUrl: https://github.com/lexmount/moli/releases/download/v1.1.35/moli-x86_64-pc-windows-msvc.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: moli-v1.1.35-aarch64-pc-windows-msvc/moli.exe
+    InstallerUrl: https://github.com/lexmount/moli/releases/download/v1.1.35/moli-aarch64-pc-windows-msvc.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      What's Changed
+      V8, WebIDL & Native Bindings
+      - perf(v8): prepare native type metadata once per node wrapper template #5821
+      - perf(v8): skip native lookups during node wrapper cleanup #5828
+      - perf(v8): lazily share node wrapper templates within an isolate #5840
+      - perf(v8): construct node wrappers with their intrinsic prototype #5843
+      - perf(webidl): generate static interface metadata and ancestry ranges #5844
+      - perf(v8): store native node type IDs in dedicated wrapper fields #5864
+      - perf(v8): build detached DOM prototypes on first use #5889
+      - perf(v8): install HTMLScriptElement.supports on its constructor template #5890
+      - perf(v8): share Window event handler accessor templates across realms #5892
+      - perf(v8): build the synthetic Window wrapper template on first use #5898
+      - perf(v8): defer private DOM bridge methods until first use #5901
+      - perf(v8): materialize NavigationActivation on first access #5922
+      - perf(v8): defer the Window document and its interface templates #5929
+      - perf(v8): defer Location until the first access from Window or Document #5930
+      - perf(v8): build console method wrappers on first access #5935
+      - perf(v8): defer the window.chrome namespace until first access #5936
+      - perf(v8): defer secure Window event accessors with the global template #5939
+      - perf(v8): share Function constructor proxy traps within each realm #5940
+      - refactor(v8): keep Window history native and materialize navigation objects on demand #5931
+      Realtime Layout, Animation & Paint
+      - fix(layout): honor top-layer order for popovers and modal dialogs #5825
+      - perf(realtime): reuse shadow cascades and list item layout on long activity feeds by @XDLCS in #5826
+      - perf(layout): keep realtime popover switches local across split inlines #5830
+      - perf(layout): reduce document reflows for responsive containers and styled paragraphs #5899
+      - perf(animation): batch style resolution for CSS animation targets by @XDLCS in #5902
+      - fix(renderer): keep lazy geometry frozen across animation updates #5921
+      - perf(layout): preserve numeric caches outside isolated float contexts #5924
+      - perf(style): avoid document layout for animated gradient masks #5925
+      - perf(style): follow flat-tree inheritance when sampling shadow animations #5926
+      - perf(layout): validate ::details-content in sampled style updates #5927
+      CSS, Selectors & Fonts
+      - fix(fonts): recognize system font shorthands in FontFaceSet queries #5758
+      - perf(cssom): mutate owned declaration blocks in place #5793
+      - fix(css): validate escaped var and env function names #5870
+      - fix(cssom): keep the ShadowRoot stylesheet list in a private slot #5848
+      - fix(selectors): exclude barred controls from form validity queries #5855
+      - fix(selectors): match indeterminate radios within their form and tree #5856
+      - perf(cssom): borrow stylesheet candidate attributes during selection #5885
+      - perf(selector): request only needed Stylo state and resolve HTML inheritance in the DOM by @XDLCS in #5903
+      - refactor(cssom): share nested rule list creation across grouping rules #5839
+      - refactor(fonts): initialize FontFaceSet ownership at construction #5883
+      WebGL, Canvas & Geometry
+      - fix(canvas): invert axis-aligned path transforms without multiplying scales #5760
+      - fix(canvas): handle zero and nonfinite arc geometry before subdivision #5790
+      - fix(canvas): return empty bounds for paths without finite extents #5791
+      - fix(canvas): ignore path segments under an overflowed transform #5841
+      - fix(canvas): share ImageBitmap dimensions and close state across native wrappers #5869
+      - fix(canvas): construct ImageData results without calling the public constructor #5880
+      - fix(canvas): validate rectangle corners before mutating the path #5861
+      - fix(webgl): decode Blob textures and preserve ImageBitmap orientation by @XDLCS in #5933
+      - refactor(canvas): centralize pattern repetition rules on PatternRepetition #5757
+      - refactor(canvas): use the Path2D matrix converter for CanvasPattern.setTransform #5789
+      - refactor(canvas): resolve HTML canvas dimensions from one element #5850
+      - refactor(geometry): validate DOMMatrix2DInit aliases through one implementation #5859
+      - refactor(canvas): use the rasterizer’s composite operation parser for 2D state #5908
+      SVG & Images
+      - perf(html): avoid string copies when reading image and resource hints #5811
+      - fix(images): use intrinsic dimensions while the first decode is queued #5847
+      - fix(svg): keep complete polygon and polyline coordinate pairs #5894
+      - fix(svg): reject malformed filter pairs and separated percent signs #5895
+      - fix(svg): enforce nonnegative circle and rectangle radius hints #5896
+      - refactor(svg): reuse declarative reflection for SVGStyleElement #5905
+      HTML Parsing, DOM Trees & Document Fragments
+      - perf(dom): skip unused registry lookups and shadow tree walks #5820
+      - perf(parser): link detached fragment nodes without repeating lifecycle work #5679
+      - perf(parser): build live HTML fragments without a synthetic DOM root #5819
+      - perf(parser): retain qualified name atoms through DOM construction #5822
+      - perf(dom): splice preflighted document fragments in one operation #5681
+      - perf(dom): allocate lifecycle traversal storage only for descendants #5784
+      - refactor(dom): share detached selector handle resolution #5767
+      - refactor(dom): share owner-document HTML creation for table and select children #5776
+      - refactor(dom): update live text offsets on the boundary point #5783
+      - refactor(dom): share Text and Comment creation for windowless documents #5884
+      - refactor(dom): use one visibility check for Document.hidden and visibilityState #5915
+      DOM Attributes & Token Lists
+      - perf(dom): read the backing attribute once per token list update #5766
+      - fix(dom): normalize detached attribute names against the current owner document #5787
+      - perf(dom): iterate borrowed tokens for indexed DOMTokenList reads #5809
+      - perf(dom): parse signed HTML attribute prefixes from a borrowed slice #5878
+      - perf(dom): retain the ordered token set through DOMTokenList updates #5881
+      - refactor(dom): share dataset value resolution with property descriptors #5863
+      - refactor(dom): use reflection descriptors for meta content and httpEquiv #5834
+      - refactor(dom): write Attr snapshots through a shared value helper #5868
+      - refactor(dom): dispatch Attr mutations to one element backend #5838
+      - refactor(dom): borrow image and input dimensions during reflection #5851
+      - refactor(dom): borrow id and className through the reflected string reader #5882
+      - refactor(dom): clamp table spans in one attribute reader #5857
+      - refactor(dom): share borrowed attribute tokens across DOMTokenList operations #5909
+      HTML Elements & Popovers
+      - perf(popover): borrow the reflected state and invoker attributes #5770
+      - perf(html): parse legacy integer reflections from borrowed attributes #5779
+      - perf(html): borrow translate tokens during ancestor traversal #5803
+      - perf(html): inspect the hidden keyword without cloning the attribute #5907
+      - refactor(html): share unsigned dimension and spacing reflection #5777
+      - refactor(html): reuse canonical keyword reflection for link.as and cell.scope #5778
+      - refactor(html): share shadow root attribute reads on template elements #5802
+      - refactor(html): share keyword reflection with iframe loading #5807
+      - refactor(html): use the HTMLElement receiver for inert and accessKeyLabel #5812
+      - refactor(html): share string reflection after receiver validation #5794
+      - refactor(html): use the DOMString descriptor for ordered list type #5808
+      - refactor(html): share details toggle states across parsing and mutation #5865
+      - refactor(html): share toggle event state transitions for details and popovers #5914
+      Forms, Validation & Custom Elements
+      - perf(forms): borrow meter and progress inputs from a single element lookup #5771
+      - perf(forms): normalize reflected methods and encodings without owned strings #5781
+      - fix(forms): honor the first legend exemption in ElementInternals.willValidate #5801
+      - fix(forms): distinguish empty label targets from implicit labels #5832
+      - perf(custom-elements): scan upgraded handles for form association changes #5874
+      - fix(forms): remove the unused element_attribute import #5897
+      - perf(forms): borrow accept-charset when selecting the submission encoding #5906
+      - fix(forms): preserve radio peers’ dirty checkedness when deselecting them #5912
+      - refactor(html): share boolean attribute reflection across form and list elements #5788
+      - refactor(forms): share ASCII trimming across URL and email value handling #5759
+      - refactor(forms): share autocomplete canonicalization with autofill lookup #5773
+      - refactor(forms): resolve submitter overrides through one borrowed lookup #5775
+      - refactor(forms): borrow input stepping state from the native element #5810
+      - refactor(forms): use borrowed integer attributes for control dimensions and limits #5780
+      - refactor(forms): share action URL reflection across forms and submitters #5796
+      - refactor(forms): declare target and formTarget with DOMString reflection #5805
+      - refactor(forms): declare button value through DOMString reflection #5862
+      - refactor(forms): share option value and label attribute writes #5833
+      - refactor(forms): borrow reflected strings for input and textarea getters #5835
+      - refactor(forms): resolve submission and reflection from one action lookup #5876
+      - refactor(dom): use first_element_child for optgroup labels #5854
+      - refactor(forms): share DOMString writes for form and label attributes #5877
+      - refactor(forms): share command lookup between button reflection and activation #5852
+      - refactor(forms): use the submitter override lookup for noValidate #5910
+      - refactor(forms): share UTF-16 conversion for option text and output values #5917
+      - refactor(forms): share the direct text reader for textarea defaults and reset #5893
+      Input, Events, Focus & Accessibility
+      - fix(focus): exclude SVG definition subtrees from focus targets #5762
+      - fix(accessibility): ignore unnamed images without a source or alt #5768
+      - perf(input): use the shadow-including iterator for access key lookup #5806
+      - fix(input): gate viewport pointer samples with DevTools input dispatch #5827
+      - perf(focus): walk siblings lazily when leaving a negative tabindex shadow host #5887
+      - perf(events): skip empty listener phases and reuse light DOM paths by @XDLCS in #5904
+      - refactor(input): reuse the pending pointer capture lookup for target queries #5761
+      - refactor(events): resolve the target context without creating a wrapper #5837
+      Editing & Selection
+      - fix(selection): clear direction when live edits collapse the selection #5763
+      - perf(selection): clamp both text offsets with a single value read #5918
+      - refactor(selection): read text control offsets from the validated element #5813
+      - refactor(editing): use native contenteditable state for drag insertion #5919
+      Media, Text Tracks & Web Audio
+      - fix(media): skip source children with inapplicable media or type hints #5792
+      - fix(media): require an ID for cue and text track lookups #5836
+      - fix(media): use one kind parser for track elements and TextTrack #5849
+      - perf(webaudio): bound AudioParam segment construction at the hold point #5886
+      - refactor(media): reuse HTML integer prefix parsing for video dimensions #5814
+      - refactor(webaudio): initialize node port counts in one place #5785
+      - refactor(media): resolve the TextTrack metadata source once per getter #5799
+      - refactor(media): borrow loading and preload tokens from media elements #5866
+      - refactor(webvtt): share enum conversion for cue direction and alignment #5846
+      - refactor(media): share the typed TextTrack cache lookup #5875
+      - refactor(webaudio): resolve ScriptProcessor buffer size before allocation #5860
+      - refactor(media): share the cached TextTrackList lookup for manual tracks #5911
+      - refactor(media): resolve direct and child media URLs in one place #5913
+      Navigation, Modules & Streams
+      - fix(streams): resolve transform stream endpoints through native wrappers #5873
+      - fix(modules): keep failed resource metadata when prefixing load errors #5853
+      - perf(links): read anchor targets only when navigation uses them #5920
+      - refactor(history): derive traversal target and kind from the queued action #5916
+      IndexedDB & Storage
+      - fix(indexeddb): check objectStore against native transaction scope #5845
+      - fix(indexeddb): resolve store and index names on the same object for reads and writes #5872
+      - perf(v8): register Storage lazily and share its interceptor template #5937
+      - test(indexeddb): keep resolving factory requests visible to the idle check #5824
+      WebMCP, WebDriver & Testing
+      - fix(webmcp): separate submission from response processing #5858
+      - refactor(webdriver): share the command builder for element state reads #5764
+      - test(wpt): refresh wpt-cross case lists from release 9ae81c24f7 #5831
+      Full Changelog: https://github.com/lexmount/moli/compare/v1.1.34...v1.1.35
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/lexmount/moli/releases/tag/v1.1.35
+  ReleaseTime: 2026-12-23T12:40:18.0000000Z

@@ -1,0 +1,37 @@
+StateFormat: 2
+State:
+  Version: 1.12.3
+  Installer:
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/stoicsoft/stoicbrowser-releases/releases/download/v1.12.3/Stoic.Browser_1.12.3_x64_en-US.msi
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      A space that browses through a proxy now shows the flag of the country sites see it in, so you can tell at a glance
+      which space goes out where, and which proxy has stopped answering. Agents connected through MCP access can also set up
+      browser profiles with their own proxy, as Settings → Profiles does.
+
+      - In the Simple interface, the Spaces list marks each space whose profile uses a proxy with a small pulsing dot, the
+        country's flag and its code, such as US or DE. Hover it to see the address sites see and the proxy's name.
+      - In the Full interface, the workspace rail shows the flag on the workspace's badge, in a softly pulsing ring.
+        Settings → Profiles shows the same mark on each profile that uses a proxy.
+
+      - Stoic Browser checks each saved proxy when it starts and whenever a profile's proxy changes. Testing a saved proxy
+        in Settings → Profiles updates the mark too.
+      - When a proxy does not answer, its mark turns amber and stops pulsing, and hovering it says why. Pages in those
+        spaces don't load until the proxy works again, as before.
+      - On Windows the mark shows the country code without the flag. With reduced motion turned on, the mark does not pulse.
+      - MCP access has new tools for browser profiles: profile_list, profile_create, profile_update, profile_test_proxy and
+        workspace_create. An agent can make a profile behind its own proxy from the line a provider hands out (such as
+        host:port:user:pass), check the address and country sites will see, and add workspaces to it. profile_list also says
+        where each proxy's traffic leaves from.
+      - The Full preset now includes browser profiles. A connection made with Full before 1.12.3 doesn't have them; make a
+        new connection in Settings → MCP access to use them.
+      - An agent can change only a profile whose workspaces its connection holds, and the free plan's workspace limit
+        applies. Proxy passwords go to the system keychain, and no answer ever shows them.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/stoicsoft/stoicbrowser-releases/releases/tag/v1.12.3
+  ReleaseTime: 2026-12-12T09:34:40.0000000Z
