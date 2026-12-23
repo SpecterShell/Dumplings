@@ -9,8 +9,8 @@ $Context.CurrentState.Version = $X64Target.release.version
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
-  InstallerType = 'nullsoft'
-  InstallerUrl  = $X64Target.release.download.url | ConvertTo-UnescapedUri
+  InstallerType = 'exe'
+  InstallerUrl  = $X64Target.release.full.url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState
