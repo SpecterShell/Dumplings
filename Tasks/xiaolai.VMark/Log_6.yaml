@@ -1,0 +1,34 @@
+StateFormat: 2
+State:
+  Version: 1.1.2
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/xiaolai/vmark/releases/download/v1.1.2/VMark_1.1.2_x64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Changed
+      - The settings and coherence guides (all locales) now match the app's localized HTML rendering labels, and the coherence guide documents that a delegation expiry must be an RFC 3339 instant no later than 9999-12-30T22:00:00.999999999Z UTC; later dates are rejected rather than treated as long-lived authorization.
+      Fixed
+      - Printing on Windows now uses the system print dialog instead of the WebView2 browser print preview, so long documents paginate across all pages instead of stopping after two.
+      - Auto-save now rechecks the window-wide Move To save guard before each tab save, so a Move To that starts while a tab save is awaiting no longer races the remaining tabs.
+      - Coherence now rejects a Unicode minus (U+2212) as an RFC 3339 offset sign, matching strict RFC 3339 parsing.
+      Security
+      - Updated tao to 0.37.3 for RUSTSEC-2026-0717 (null pointer dereference when no X11 display can be opened).
+      - Reviewed and documented six domutils npm audit advisories (Denial of Service on pathologically nested HTML) pending an upstream cheerio move to domutils 4.
+      What's Changed
+      - fix(security): accept six domutils advisories pending cheerio domutils 4 by @xiaolai in https://github.com/xiaolai/vmark/pull/1868
+      - fix(docs): align HTML rendering labels in locale settings guides by @xiaolai in https://github.com/xiaolai/vmark/pull/1865
+      - fix(deps): update tao to 0.37.3 for RUSTSEC-2026-0717 by @xiaolai in https://github.com/xiaolai/vmark/pull/1873
+      - fix(autosave): recheck Move To save guard between tab saves by @xiaolai in https://github.com/xiaolai/vmark/pull/1866
+      - fix(coherence): reject Unicode minus in RFC 3339 offset shape check by @xiaolai in https://github.com/xiaolai/vmark/pull/1872
+      - fix(print): use the system print dialog on Windows for File → Print (#1808) by @xiaolai in https://github.com/xiaolai/vmark/pull/1870
+      - docs(coherence): document jiff Timestamp expiry limit; pin boundary test by @xiaolai in https://github.com/xiaolai/vmark/pull/1869
+      - chore: bump version to 1.1.2 by @xiaolai in https://github.com/xiaolai/vmark/pull/1875
+      Full Changelog: https://github.com/xiaolai/vmark/compare/v1.1.1...v1.1.2
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/xiaolai/vmark/releases/tag/v1.1.2
+  ReleaseTime: 2026-12-23T19:06:44.0000000Z

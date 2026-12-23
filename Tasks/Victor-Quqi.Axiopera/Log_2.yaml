@@ -1,0 +1,52 @@
+StateFormat: 2
+State:
+  Version: 0.6.0
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/Victor-Quqi/Axiopera/releases/download/v0.6.0/axiopera-v0.6.0-x86_64-pc-windows-msvc.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Added
+      - Run DeepSeek Harness (DSH) with axiopera spawn dsh --tier read "task" or --tier full. DSH tasks support mid-turn messages, background jobs and native handoff. The optional Web plugin wakes idle DSH hosts when subtasks have updates.
+      - Pi now supports --tier read alongside --tier full. Read tasks can inspect files, search and exchange messages. They run without shell access, user extensions or external MCP servers.
+      - Use axiopera update to update the executable and installed standalone skills. Use --check to check versions or --from <file> to install a local archive or executable.
+      Improved
+      - Codex terminal sessions receive subtask updates as tool output. Direct delivery requires a shared Codex daemon 0.151.0 or later. If the version is older or unknown, use axiopera wait and axiopera inbox. Each push is limited to 12,000 UTF-8 bytes. Truncated items include the path to the full text.
+      - Task logs record the turn and sender of each delivered message, including answers and notes from sibling tasks.
+      Fixed
+      - On Windows, the daemon now releases the directory it was launched from so you can rename or remove it. This applies when the Axiopera data directory uses an absolute path.
+      Other notes
+      - Upgrading from 0.5.x or earlier — install 0.6.0 first. If you installed a standalone skill, run axiopera update once to migrate it, even if the executable is already current. Custom files are preserved.
+      - The standalone and bundled skills have been renamed from axiopera to axiopera-multi-harness-delegation (#4). Update explicit invocations, path references and disable rules. The standalone Codex skill moves from ~/.agents/skills to ~/.codex/skills. Install it separately for any other harness that used the shared copy.
+      - Update the Codex plugin separately with codex plugin marketplace upgrade axiopera, trust its hooks again and open a new session. It already includes the skill. A separate install creates a duplicate.
+      - Antigravity CLI (AGY) now requires 1.5.16 or later. Native Pi handoff with a custom profile requires Pi 1.7 or later.
+      - Timeouts recorded as cancelled before Axiopera 0.3.0 keep that status. OpenCode sessions created before 0.5.2 without a saved model may follow a changed project default on resume.
+      - Before Axiopera 0.7.0, upgrade to AGY 1.5.26+ and OpenCode 2.4+. Finish AGY read tasks created with the 0.5.4 hook during 0.6.x, or start new tasks.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      Axiopera 0.6.0 新增 DeepSeek Harness、Pi 只读任务和内置更新命令。Skill 统一更名为 axiopera-multi-harness-delegation。
+      新增
+      - 用 axiopera spawn dsh --tier read "任务" 或 --tier full 派发 DeepSeek Harness（DSH）任务，支持轮中追加、后台作业和原生接管。DSH Web 作为宿主时，可安装通知插件，在子任务有新消息时唤醒空闲会话。
+      - Pi 在 --tier full 之外新增 --tier read。只读任务可读文件、搜索和收发消息，禁用 shell、用户扩展和外部 MCP。
+      - 用 axiopera update 更新程序和已独立安装的 Skill，用 --check 检查版本，用 --from <文件> 从本地压缩包或可执行文件安装。
+      改进
+      - Codex 终端通过工具输出接收子任务消息。直推需要 0.151.0 或更高版本的共享 Codex daemon。版本过低或无法识别时，用 axiopera wait 和 axiopera inbox 收件。每批最多 12,000 个 UTF-8 字节，截断时附全文路径。
+      - 任务日志记录每段消息的轮次和发送者，包括问题的回答和兄弟任务的留言。
+      修复
+      - Windows 上，使用绝对路径作为数据目录时，daemon 启动后会释放原工作目录，方便重命名或删除该目录。
+      其它说明
+      - 从 0.5.x 或更早版本升级时，先安装 0.6.0。装过独立 Skill 的用户再运行一次 axiopera update。程序已是最新版也会执行迁移，并保留自定义文件。
+      - 独立 Skill 和插件内的 Skill 从 axiopera 统一改为 axiopera-multi-harness-delegation（#4）。请更新显式调用、路径引用和禁用规则。Codex 独立 Skill 从 ~/.agents/skills 迁到 ~/.codex/skills。此前依赖共享副本的其他宿主需分别安装。
+      - Codex 插件用 codex plugin marketplace upgrade axiopera 单独更新，重新信任 hook 并新开会话。插件自带 Skill，单独安装会重复。
+      - Antigravity CLI（AGY）最低版本为 1.5.16。Pi 使用自定义配置目录时，原生接管需要 Pi 1.7 或更高版本。
+      - Axiopera 0.3.0 前因超时记为 cancelled 的任务保留原状态。0.5.2 前创建且未保存模型的 OpenCode 会话，续接时可能跟随项目默认值切换模型。
+      - 请在 Axiopera 0.7.0 前将 AGY 升至 1.5.26 或更高版本，将 OpenCode 升至 2.4 或更高版本。0.5.4 创建的 AGY 只读 hook 任务请在 0.6.x 期间完成，或新建任务。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/Victor-Quqi/Axiopera/releases/tag/v0.6.0
+  ReleaseTime: 2026-12-23T19:09:02.0000000Z
