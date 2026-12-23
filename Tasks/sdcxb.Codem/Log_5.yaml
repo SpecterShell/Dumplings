@@ -1,0 +1,34 @@
+StateFormat: 2
+State:
+  Version: 1.18.32
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/sdcxb/codem/releases/download/v1.18.32/Codem_1.18.32_x64-setup.exe
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/sdcxb/codem/releases/download/v1.18.32/Codem_1.18.32_x64_en-US.msi
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      本版要点
+      1. 修复粘贴或上传图片后文档索引显示“失败”的问题：此前读取的是内部 blob 的无扩展名路径，图片被误判为不支持；现在会按原始文件名与 MIME 正确识别。
+      2. 图片文档可以正常进入视觉转录流程，不再停在“不支持的文件类型”。
+      3. 同步修复图片 OCR 页面渲染与 PDF 续跑判断中的同类类型识别问题。
+      变更
+      修复
+      - 文档索引：粘贴、拖拽、上传和重建索引的文档统一按“真实路径 → 原始文件名 → MIME”识别类型，不再只依赖存储路径的扩展名。
+      - 图片 OCR：视觉转录读取原图时使用同一套类型识别，PNG / JPEG / WebP 等图片可进入转录；不再因内部 blob 无扩展名而失败。
+      - PDF：续跑判断改用解析后的真实文档类型。
+      升级说明
+      - 可直接覆盖安装，无需手动操作；现有会话、项目、设置和本地数据都会保留。
+      - 已经失败的旧文档不会自动重新提取；重新粘贴一次或重建索引即可按修复后的逻辑处理。
+      - 图片进入聊天本身不受文档索引失败影响；本版修复的是索引与视觉转录链路。
+      已知问题 / 后续
+      - 文档索引的本地单文件上限仍为 8 GiB；视觉转录仍会把原图发送给视觉模型，具体图片大小上限取决于模型/网关，本版未增加客户端缩图或压缩。
+      - 本版聚焦文档类型识别，未重跑对标评测；能力水平结论沿用上一版。
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/sdcxb/codem/releases/tag/v1.18.32
+  ReleaseTime: 2026-12-23T06:38:25.0000000Z
