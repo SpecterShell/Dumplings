@@ -1,26 +1,26 @@
 ﻿param($Context)
 
-$Object1 = Invoke-DumplingsTaskSource
-
-# Version
-$Context.CurrentState.Version = $Object1.tag_name -replace '^v'
+$Release = Invoke-DumplingsTaskSource
 
 # Installer
-$Asset = $Object1.assets.Where({ $_.name.EndsWith('.exe') -and $_.name.Contains('Kortix-Setup') }, 'First')[0]
+$X64Asset = Select-DumplingsAsset -Assets $Release.assets -NamePattern '\.exe$' -Predicate { $_.name.Contains('Kortix-Setup') } -Label 'x64 setup installer'
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'nullsoft'
-  InstallerUrl  = $Asset.browser_download_url | ConvertTo-UnescapedUri
+  InstallerUrl  = $X64Asset.browser_download_url | ConvertTo-UnescapedUri
 }
+
+# Version
+$Context.CurrentState.Version = [regex]::Match($X64Asset.name, 'Kortix-Setup-(?<Version>\d+(?:\.\d+)+)\.exe$').Groups['Version'].Value
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState
 if ($Update.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Update.CandidateState.ReleaseTime = $Object1.published_at.ToUniversalTime()
+    $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-    if (Test-HasMeaningfulReleaseBody -Body $Object1.body) {
-      $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
+      $ReleaseNotesObject = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
       $Skip = $false
       $SkippedHeadingLevel = 0
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
@@ -41,14 +41,14 @@ if ($Update.NeedsMetadata) {
         Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No release body for version $($Context.CurrentState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No meaningful release body for version $($Update.CandidateState.Version)"
     }
 
     # ReleaseNotesUrl (en-US)
     $Update.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
-      Value  = $Object1.html_url
+      Value  = $Release.html_url
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
