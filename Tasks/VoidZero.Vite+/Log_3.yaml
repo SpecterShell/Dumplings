@@ -1,0 +1,154 @@
+StateFormat: 2
+State:
+  Version: 1.12.0
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/voidzero-dev/vite-plus/releases/download/v1.12.0/vp-x86_64-pc-windows-msvc.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/voidzero-dev/vite-plus/releases/download/v1.12.0/vp-aarch64-pc-windows-msvc.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Vite+ 1.12.0 makes vp run much faster when cached tasks share input files, and runs vp create templates on a Node.js version that they support. It also brings about 50 other fixes and enhancements, mainly to vp migrate, vp create, and Node.js version management.
+      Features
+      - vp create runs an npm template on a Node.js version that the template supports. When the version from vp env default, or the latest LTS if you set no default, is outside the template's engines.node range, vp create uses an installed version in that range or downloads one, and your default stays the same. The output names the Node.js version and its source, and the summary suggests a vp env pin command when the new project declares no version (guide, #4021, #4029), by @fengmk2.
+      - vp migrate --strict exits with code 1 when the migration report contains warnings, such as an unsupported object-form manualChunks. The migration still completes and prints its report first (guide, #4056), by @TheAlexLichter.
+      - vp lint reports custom matcher types that do not work with Vitest 5, such as Jest matcher namespaces and interface Assertion<T> extends CustomMatchers<T>, also when tsc accepts them. The new vite-plus/vitest-matcher-types rule is an error by default when vite.config.* has a lint block. Set it to 'off' to turn it off (guide, #3956), by @Brooooooklyn.
+      - pack in vite.config.ts accepts a function, which vp pack calls with the command-line options, as tsdown does for a config file. Before, vp pack ignored a tsdown config that exports a function and built only the default entry (guide, #4009), by @hyfdev.
+        - The type of pack in UserConfig now includes a function. If your config derives a type from UserConfig["pack"], use PackUserConfig from vite-plus/pack instead.
+      - vp dedupe --lockfile-only updates the lockfile without installing dependencies. vp dedupe also accepts --ignore-scripts, --offline, --prefer-offline, and --silent, and it rejects an option that the package manager does not support (#3961), by @jong-kyung.
+      - With Bun 1.4.4 or later, vp add -P and vp install -P <package> move an existing dependency to dependencies, vp add and vp install accept --shamefully-hoist, vp list accepts --prod, --no-optional, --exclude-peers, and --depth 0, and vp pm publish accepts --recursive and --filter (#3963), by @jong-kyung.
+      - vp create adds command/create to VP_USER_AGENT, so a template can skip its own install prompt when vp create does the project setup (guide, #3994), by @fengmk2.
+      - Upgrade the bundled tools (#3954, #3986, #4002, #4014, #4037), by @voidzero-guard[bot] and @fengmk2:
+
+        | Tool     | Version            | What changes for you                                                                                                |
+        | -------- | ------------------ | ------------------------------------------------------------------------------------------------------------------- |
+        | Vite     | 8.4.4 → 8.4.5      | Supports the es2026 CSS build target with Lightning CSS, and fixes HMR for stylesheets with bare query flags        |
+        | tsdown   | 0.23.10 → 0.23.11  | Warns when two configs write different content to the same file, and no longer minifies internal exports by default |
+        | oxc-node | 1.0.4 → 1.1.0      | Fixes an abort after a script finishes on Windows with Node.js 24 and 26                                            |
+        | Oxlint   | 1.98.0 → 1.99.0    | Skips the work of several rules in files that they cannot match                                                     |
+        | Oxfmt    | 0.83.0 → 0.84.0    | Formats .svelte files itself, without prettier-plugin-svelte                                                        |
+        | tsrs     | 7.1.0-rc.5 → 7.1.0 | First stable 7.1 release, based on TypeScript 7.1.2                                                                 |
+
+        - If your CI runs vp check, run vp check --fix --continue-on-error after you upgrade: the new Oxlint, tsrs, and Oxfmt versions can report or reformat code that passed before.
+        - Oxfmt 0.84 always formats .svelte files, with or without the svelte option, so vp fmt and vp check now cover them. To skip them, list them in fmt.ignorePatterns (oxc#31593).
+        - In an SVG <text> element of a .svelte file, oxfmt@0.84.0 can move a block such as {#if} to a new line, and Svelte then renders an extra space there. Check SVG text in the formatting diff (oxc#32157).
+      Fixes & Enhancements
+      - Security: Vite+ ignores NPM_CONFIG_REGISTRY when it downloads npm, pnpm, Yarn, or Bun for you, in every spelling and also when you set it yourself. npm can pass the project's registry to vp in this variable, so a cloned repository can no longer make Vite+ download and run a package manager from its own registry (GHSA-wjh6-3hx9-jchm, high, reported by @ongteckwu). The installer, vp upgrade, and your project's dependencies still use the variable (#4033), by @fengmk2.
+
+        | Mirror for package manager downloads       | 1.11.1        | 1.12.0                    |
+        | ------------------------------------------ | ------------- | ------------------------- |
+        | NPM_CONFIG_REGISTRY                        | Used          | Ignored                   |
+        | VP_PM_REGISTRY                             | Not available | Used first                |
+        | registry in your user or global npm config | Used          | Used after VP_PM_REGISTRY |
+
+        - If you set a mirror with NPM_CONFIG_REGISTRY in a shell profile, CI job, or Dockerfile, also set VP_PM_REGISTRY there, or add the mirror to ~/.npmrc.
+        - If you do not use a mirror, you do not need to change anything.
+      - Security: Vite+ verifies the signatures of Node.js releases with fixed versions of two cryptography crates: curve25519-dalek 5.1.0 (RUSTSEC-2026-0620) and crypto-bigint 0.7.12 (RUSTSEC-2026-0387) (#3964), by @fengmk2.
+      - vp run is much faster when cached tasks share input files. It reads each shared file once per run, and again only if the file changed, instead of once per task. A run with a single task does not get faster (vite-task#1203, vite-task#1209, #4032), by @wan9chi.
+
+        | Benchmark                               | Machine                   | Before         | After        |
+        | --------------------------------------- | ------------------------- | -------------- | ------------ |
+        | 209 tasks, all cached                   | M4 Pro, macOS             | 25.4 to 26.0 s | 2.4 to 3.9 s |
+        | 209 tasks, none cached (one run each)   | M4 Pro, macOS             | 51.1 s         | 30.2 s       |
+        | 216 tasks, all cached, automatic inputs | Linux VM, 4 CPUs (median) | 6.4 s          | 3.4 s        |
+        | 216 tasks, all cached, manual inputs    | Linux VM, 4 CPUs (median) | 6.1 s          | 2.0 s        |
+
+        - The benchmark tasks repeat the file reads of a real integration test suite. They do not run the tests.
+      - All commands use an installed Node.js version that matches the project's version range. Before, with "node": ">=22" in engines and only Node.js 24 installed, vp run used 24, but node, npm, vpx, and vp env exec downloaded and used 26. node therefore no longer moves to a newer release on its own. Run vp env install <version> to install one (#4059), by @hyfdev.
+      - While you are offline, vp no longer waits for the Node.js release list when several installed versions match the project's range. With Node.js 24 and 26 installed and >=22 in engines.node, each vp run takes 0.1 s instead of 5.8 s (#4066), by @hyfdev.
+      - In a project with a Yarn 1 lockfile and no declared Yarn version, vp uses Yarn 1, so vp install --frozen-lockfile passes and vp install, vp add, and vp migrate no longer convert yarn.lock. A version from the project, VP_PACKAGE_MANAGER, or vp env default still comes first, and a catalog in .yarnrc.yml still selects a newer Yarn. A project's own vp also uses the version from vp env default when only a lockfile selects the package manager (#4058, #4064), by @hyfdev.
+      - After vp env off npm, the commands that run inside vp install, vp run, vp exec, vp env exec, and the node shim use the system npm, as your shell does. Before, they ran the npm that comes with the managed Node.js. vp env exec --node <version> always runs that Node.js version, also when the directory of the system npm contains another node (#4040, #4043, #4046), by @fengmk2.
+      - vp install -g, vp add -g, vp update -g, and vp outdated -g ignore the Node.js version of the current project, so vp update -g no longer offers to reinstall your tools for each project. They use --node, then the versions from vp env use and vp env default, then the latest LTS (#4031), by @hyfdev.
+      - vp install -g, vp update -g, and vp outdated -g use the npm version from vp env use or vp env default, instead of always the npm that comes with Node.js. The npm version that a project declares has no effect on them. Installs with strict-allow-scripts=true also work on macOS and Linux (#4007), by @voidzero-bot[bot] and @fengmk2. If you selected npm 12:
+        - npm 12 blocks install scripts that you did not allow, and vp update -g applies this also to packages that an older npm installed. Vite+ lists the blocked scripts and the command that installs the package again after you allow them.
+        - Installs from a Git repository or a tarball URL need allow-git=root or allow-remote=root in your user .npmrc.
+        - npm 12 does not support Node.js 18. To install a package with --node 18, set VP_NPM_VERSION=10 for that command.
+      - vp update -g keeps a tool that you installed from a local folder, tarball, Git repository, or URL. Before, it replaced the tool with the registry package of the same name. To update such a tool, pass its source again, as in vp update -g ./my-tool. If an older Vite+ version installed the tool from a tarball, Git repository, or URL, install it again first (#4035), by @hyfdev.
+      - On macOS, switching back to an installed version with vp upgrade <version> no longer stops every vp command while a process from that version is running (#3973), by @hyfdev.
+      - Node.js downloads no longer repeat a request that fails with a permanent error such as 403 or 404, so the error or the fallback to a cached version list appears at once instead of after 5 seconds or more (#3993), by @jong-kyung.
+      - vp env exec and vp node pass --help and -h to the command that they run, so vp node --help shows the help of Node.js (#3943), by @jong-kyung.
+      - vp env pin v20.18.0 writes the version without the v. Before, the download of the pinned version failed (#3965), by @JeongHwan-dev.
+      - vp env unpin keeps the order of the other keys in package.json (#4055), by @jong-kyung.
+      - vp env use --unset rejects an unknown name, such as the typo pnmp, instead of unsetting Node.js (#4025), by @jong-kyung.
+      - Nushell 0.118 no longer prints a deprecation warning when it loads env.nu (#4027), by @naokihaba.
+      - After npm install -g, the prompt to link a package shows the directory that Vite+ uses, instead of always ~/.vite-plus/bin/ (#3971), by @JeongHwan-dev.
+      - vp add --allow-build=a,b allows the build scripts of both packages with pnpm, and you can repeat --allow-build (#4017), by @jong-kyung.
+      - vp dlx --silent and vp dlx -c work in projects that use pnpm before 10.14 (#4041), by @fengmk2.
+      - With Yarn 1, vp install and vp add pass only --offline when you use it together with --prefer-offline. Before, Yarn could still download packages (#3970), by @jong-kyung.
+      - vp run follows workspace dependencies that are declared through pnpm catalogs when it orders tasks, filters packages, and resolves task dependencies (vite-task#1180), by @hyfdev.
+      - On Windows, a cached task runs again when a program from the workspace that it runs changes, and vp run tracks the files of a workspace on a network share. Before, a task could replay an outdated result in both cases (vite-task#1188, vite-task#1171), by @wan9chi.
+      - vp run starts programs as your shell does in three more cases: a script whose #! interpreter is also a script, an earlier PATH entry with a file of the same name that cannot run, and, on Linux, a program that runs through /proc/self/fd/<n> (vite-task#1190, vite-task#1189, vite-task#1195), by @wan9chi.
+      - vp check loads vite.config.* once when the config uses the same object or array in several places, such as a shared lint preset. Before, it loaded such a config twice (#3951), by @jasonkuhrt.
+      - vite-plus/pack also loads in projects without "type": "module". Before, vp pack failed there with This package is ESM only after vp migrate (#3991), by @hyfdev.
+      - vp lint --init and vp fmt --init no longer delete a config file that you pass with --config (#3992), by @jong-kyung.
+      - vp hooks disable --hooks-dir <dir> removes <dir>/_ only when Vite+ created it (#4051), by @jong-kyung.
+      - The defaultPackage note names your config file, such as vite.config.js, instead of always vite.config.ts (#3925), by @liangmiQwQ.
+      - vp create and vp migrate warn about an unknown --editor name and list the supported names (#4019), by @jong-kyung.
+      - The help of vp upgrade, vp update, vp install, and vp env matches what the commands do, and vp env help lists the accepted versions and scopes (#4013, #4015), by @jong-kyung.
+      - vp create sets up a new project for the package manager that its template declares, instead of the one that ran the template. Before, a template that declares npm could get catalog: versions that npm rejects (#4054), by @fengmk2.
+      - New projects pass vp check in more cases: React apps in a new monorepo no longer fail the target="_blank" link rule, vp create @tanstack/start generates the route tree after the install, and a coverage report in a new app or library no longer fails the check (#3934, #3947, #3988), by @hyfdev.
+      - vp create --keep-existing keeps files such as api/.env.example ignored when it adds its own patterns to .gitignore, and it adds no second node_modules rule after **/node_modules (#3959, #4004), by @jong-kyung and @JeongHwan-dev.
+      - vp create adds a new package to the workspace also when the workspace has an unrelated exclusion, such as !**/test/** (#3972), by @JeongHwan-dev.
+      - vp create sets up the project that a generator writes, also when the generator writes a file such as old-package.json elsewhere (#4005), by @jong-kyung.
+      - vp create --transition lists and restores files that the generator creates and ignores in the same run (#4008), by @jong-kyung.
+      - vp migrate stops before it changes files in two setups that its upgrades would break, and names the required update: electron-vite before 6.0, which does not support Vite 8, and @cloudflare/vitest-pool-workers, which does not support Vitest 5 (#4018, #3997), by @hyfdev.
+      - vp migrate adds the Vite+ packages to the release-age exceptions of npm, Bun, and Yarn projects, as it does for pnpm, so these projects no longer reject a Vite+ version because it is new. The install still waits for new versions of @oxc-project/* and yuku, which Vite+ pins. npm supports these exceptions from 11.17.0 (#4026), by @hyfdev.
+      - When a project keeps Prettier, the commit hook from vp migrate runs vp check --fix --no-fmt, so a commit no longer reformats files with Oxfmt (#4060), by @hyfdev.
+      - When vp migrate replaces ESLint and Prettier, it also removes the prettier/prettier lint rule, and it keeps ESLint and Prettier packages that project files still import (#4012, #4028), by @hyfdev.
+      - vp migrate changes "moduleResolution": "node", which TypeScript 7 removed, to "bundler" when that is safe, and otherwise prints a warning (#4011), by @hyfdev.
+      - vp migrate rewrites more imports to vite-plus: format and the types from oxfmt, tsdown/config, and the imports in .changeset, .config, .github, .storybook, and .vitepress (#3989, #4010, #3999), by @hyfdev.
+      - vp migrate keeps the rules of local Oxlint JS plugins when it merges the Oxlint config into vite.config.ts (#3968), by @hyfdev.
+      - vp migrate warns about scripts and configs that still set skipNodeModulesBundle, which tsdown now ignores (replacement), and it no longer links a tsdown config that has only named exports (#3998, #3990), by @hyfdev.
+      - When yarnPath selects another Yarn release, vp migrate writes settings for that release, so Yarn 3 no longer gets settings that it rejects (#4061), by @fengmk2.
+      - In npm workspaces, vp migrate no longer reinstalls dependencies and asks for another run each time because of @typescript/native-preview (#3918), by @voidzero-bot[bot] and @fengmk2.
+      - vp migrate with npm keeps the installed Vite and TypeScript packages when the install is skipped or fails (#3975), by @jong-kyung.
+      - vp migrate finds .prettierrc.json5 files, and an existing Oxfmt config no longer stops the migration (#3974), by @JeongHwan-dev.
+      - The line that vp migrate adds to a one-line extends list in renovate.json passes vp fmt --check (#3987), by @hyfdev.
+      - vp migrate skips the config check for workspace packages without a Vite config, so a generated workspace with 100 packages and 20 Vite configs migrates in 2.62 s instead of 8.48 s, without the dependency install. It also reads fewer directories, and its timeout for config checks works when a child process keeps running (#4053, #4000, #3984), by @jong-kyung.
+      - Vite+ built from source for Android, for example in Termux, reads CA certificates from the file system, so its HTTPS requests no longer fail. Vite+ does not publish Android binaries (#3775), by @noah1510.
+      Docs
+      - Document that cached tasks run with a restricted set of environment variables, also on a cache miss (#4057), by @TheAlexLichter.
+      - Document how commit hooks find Node.js in Git clients with a GUI and run in a project in a subfolder, and that vpx needs the file extension of a script (#4036), by @hyfdev.
+      - Document how to install the browsers for Vitest browser mode with a prepare script (#4071), by @naokihaba.
+      Chore
+      - Build and test Vite+ against the main branches of Rolldown and Vite every night (#3891), by @fengmk2.
+      - Build the release binaries in parallel on faster runners without a cache volume, and shorten the CI path to the done check (#3949, #4045, #4052), by @fengmk2.
+      - Run upstream code and pull request code in CI jobs that have no app or deploy token (#4038, #4042), by @fengmk2.
+      - Refresh the keyring that verifies Node.js release signatures, from 29 to 30 keys (#3985), by @voidzero-guard[bot].
+      - Update npm, Rust, and GitHub Actions dependencies, cargo-zigbuild, and the Windows build toolchain (#3948, #3977, #3978, #3979, #3980, #3982), by @renovate[bot].
+      - Fix tests that failed rarely, refresh the TypeScript versions in vp create snapshots, and update Codiff in the ecosystem tests (#3955, #3996, #4001, #4050), by @fengmk2 and @hyfdev.
+      - Define the trust boundaries of Vite+ commands in SECURITY.md, and correct the contributor docs for snapshot tests and ecosystem tests (#4039, #4034, #3969), by @fengmk2 and @JeongHwan-dev.
+      - Update the Homebrew formula to vp@1.11.1 (#3946), by @voidzero-guard[bot].
+      Bundled Versions
+
+      | Tool     | Version | Source  | Changelog |
+      | -------- | ------- | ------- | --------- |
+      | vite     | 8.4.5   | 1fe551f | 8.4.5     |
+      | rolldown | 1.5.1   | c2591e1 | unchanged |
+      | oxc-node | 1.1.0   | 2792491 | 1.1.0     |
+      | tsdown   | 0.23.11 | npm     | 0.23.11   |
+      | vitest   | 5.1.2   | npm     | unchanged |
+      | oxlint   | 1.99.0  | npm     | 1.99.0    |
+      | tsrs     | 7.1.0   | npm     | 7.1.0     |
+      | oxfmt    | 0.84.0  | npm     | 0.84.0    |
+
+      Upgrade
+      vp upgrade
+      In each project, run vp migrate to update vite-plus and the vite alias to @voidzero-dev/vite-plus-core@8.4.5000 together (guide).
+      New Contributors
+      @noah1510, @JeongHwan-dev
+      Full Changelog: https://github.com/voidzero-dev/vite-plus/compare/v1.11.1...v1.12.0
+      Published Packages
+      - @voidzero-dev/vite-plus-core@8.4.5000
+      - vite-plus@1.12.0
+      - create-vite-plus@1.12.0
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/voidzero-dev/vite-plus/releases/tag/v1.12.0
+  ReleaseTime: 2026-12-24T02:18:50.0000000Z

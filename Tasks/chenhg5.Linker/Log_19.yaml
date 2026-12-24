@@ -1,0 +1,44 @@
+StateFormat: 2
+State:
+  Version: 0.7.13
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: linker_v0.7.13_windows_amd64\linker-windows-amd64.exe
+      PortableCommandAlias: linker
+    InstallerUrl: https://github.com/chenhg5/linker/releases/download/v0.7.13/linker_v0.7.13_windows_amd64.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: linker_v0.7.13_windows_arm64\linker-windows-arm64.exe
+      PortableCommandAlias: linker
+    InstallerUrl: https://github.com/chenhg5/linker/releases/download/v0.7.13/linker_v0.7.13_windows_arm64.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      This release adds subscriptions that only answer some apps, a password for devices on your network, and smoother page switches.
+      - Subscriptions that answer only some apps can be added: some providers' links (often …/api/v1/client/…) send a web page or a notice instead of the line list when they don't recognise the app, so adding them failed with "That address does not return a subscription" while Clash imported them. When Linker's own request gets no subscription, it now asks again as Clash Verge, mihomo, Clash Meta for Android and v2rayN, and keeps the one that works for later updates. When none works, the error says what came back (a web page, JSON or nothing). Add subscription also has an optional User-Agent under More options, which opens by itself after a failed add.
+      - A password for devices on your network (#426): under Allow devices on your network in Settings, Require a password asks phones and other computers for a username and password before they use the proxy ports. This computer needs none, and devices using gateway mode or enhanced mode are not asked. The Devices page shows the username; Show password and QR code shows the rest. Android's Wi-Fi proxy has no password field, so use an app that takes proxy links there. CLI: linker settings set --lan-user <name> --lan-password - (reads it from stdin) and --clear-lan-password.
+      - Smoother page switches: pages you have already opened show their last data at once instead of a loading line, a slow first load shows the page's outline, and switching pages fades briefly.
+      - Notices on Lines can be closed: the line counting hand-added lines that failed the last test, and the card about hand-added copies of subscription lines, have a × and stay closed for the same lines.
+      - Backup & restore shows "before removing duplicate lines" in Chinese too.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      这一版支持只认部分客户端的订阅，局域网连接可以设密码，切换页面也更顺。
+      - 只对部分客户端返回订阅的机场也能添加了： 有些机场的链接（常见是 …/api/v1/client/…）遇到不认识的客户端会返回网页或提示，而不是线路列表，于是添加时报「这个地址返回的不是订阅内容」，Clash 却能导入。现在 Linker 自己的请求拿不到订阅时，会再以 Clash Verge、mihomo、Clash Meta for Android 和 v2rayN 的身份请求，并记住能用的那个，之后更新也用它。都不行时，错误会说明返回的是什么（网页、JSON 或空内容）。「添加订阅」的「更多选项」里也可以填 User-Agent，添加失败后会自动展开。
+      - 局域网连接可以设密码（#426）： 「设置」里「允许局域网设备连接」下面新增「需要密码」，打开后手机和其他电脑要先填用户名和密码才能用代理端口。这台电脑自己不需要，用网关模式或增强模式的设备也不受影响。「设备」页显示用户名，点「显示密码和二维码」才显示其余信息。安卓的 Wi-Fi 代理没有密码栏，请用能填代理链接的应用。命令行：linker settings set --lan-user <名字> --lan-password -（从标准输入读）和 --clear-lan-password。
+      - 切换页面更顺： 打开过的页面直接显示上次的内容，不再闪一下「加载中」；第一次加载慢时先显示页面的轮廓；切换时有短暂的淡入。
+      - 「线路」页的提示可以关掉： 「手动线路上次测速没连通」那一行和「手动线路与订阅重复」的卡片多了 ×，关掉后同样的线路不再出现。
+      - 「配置备份」 里「去掉重复线路前」这条原因也显示中文了。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/chenhg5/linker/releases/tag/v0.7.13
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/chenhg5/linker/releases/tag/v0.7.13
+  ReleaseTime: 2026-12-24T04:16:46.0000000Z

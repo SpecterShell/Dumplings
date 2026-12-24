@@ -1,0 +1,32 @@
+StateFormat: 2
+State:
+  Version: 0.5.4
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/miniers/MCode/releases/download/v0.5.4/mcode-setup-0.5.4-amd64.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      新功能
+      - 支持在 config 的 providers.acp.<id> 中注册自定义 ACP agent，并通过 bin/args/env 统一启动与模型探测。
+      - Claude 等 provider 可声明原生能力，MCode 据此自动跳过原生子代理约束并加载原生技能目录。
+      - 设置页新增登录时启动与后台全速运行选项。
+      - 折叠预览在命令卡片占满名额时仍保留最近的运行中工具，后台只读标签改用进行时动词。
+      改进
+      - 简洁回复提示词新增首句写结论、一句一事、固定状态词、列表与来源标注等汇报格式规则，中英文设置项文案同步更新。
+      - 会话档位校验只认模型目录自报的档位，未改动的档位不再重复校验，目录缺失时回退白名单避免误拒。
+      - 工具组预览把运行中命令计入固定行数，折叠态命令卡片与只读胶囊统一为 32 DIP 高度。
+      - 大型工具输出中的长字符串换行改用 BreakAll，回复行去掉多余的宽度测量。
+      修复
+      - 修复 Agy 1.6.1 账号已登录但 MCode 无法识别登录态的问题，兼容新钥匙串账号名并补齐 CSRF。
+      - 修复退出时主窗口关闭被拦截、启动时覆盖用户选择会话、供应商目录刷新导致面板重建与滚动回顶等问题。
+      - 修复 ACP session/load 回放导致回复重复、供应商目录探测与大小写匹配错误，以及仅含花费的会话不显示统计入口的问题。
+
+      macOS 版未签名（ad hoc），也未做 Apple 公证。首次打开请右键 → 打开；或执行 xattr -dr com.apple.quarantine /Applications/MCode.app。
+      Windows 版未做代码签名，首次运行如遇 SmartScreen 提示，请点「更多信息」→「仍要运行」。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/miniers/MCode/releases/tag/v0.5.4
+  ReleaseTime: 2026-12-22T06:23:27.0000000Z
