@@ -44,7 +44,7 @@ For a public repository's latest release, set `Source.Provider` to `codeberg-rel
 
 ## GitHub releases
 
-For a repository's latest GitHub release, declare the source in `Config.yaml` as in `qyzhg.Prism`:
+Prefer `github-release` over other sources (including electron-builder `latest.yml` feeds) whenever the publisher distributes official Windows installers on GitHub Releases. Declare the source in `Config.yaml` as in `grapedjuice.ytm-rs` or `qyzhg.Prism`:
 
 ```yaml
 Source:
@@ -55,25 +55,27 @@ Source:
 
 Call `$Release = Invoke-DumplingsTaskSource` in the task after [selecting the source owner](../task/dependencies-and-providers.md#using-a-registered-source-reader). The reader returns the API release object. Keep asset selection and locale handling in the task. Use [`Invoke-GitHubApi`](../../../use-dumplings-functions/references/networking.md#invoke-githubapi) for release lists, specific tags, or other endpoints.
 
+Follow the canonical `grapedjuice.ytm-rs` and `jorgeio.flaco` pattern: keep each `Select-DumplingsAsset` call on a single line without wrapping, place it immediately above its `$Context.CurrentState.Installer +=` block, do not wrap installer additions in `for`/`foreach` loops, and do not add extra `Count` or null-guard throws beyond `Select-DumplingsAsset`:
+
 ```powershell
 $Release = Invoke-DumplingsTaskSource
-$Msi = @($Release.assets | Where-Object { $_.name.EndsWith('.msi') -and $_.name.Contains('x64') -and $_.name -match 'Prism' -and $_.name -notmatch 'debug|portable|update' })
-$Exe = @($Release.assets | Where-Object { $_.name.EndsWith('.exe') -and $_.name.Contains('x64') -and $_.name -match 'Prism' -and $_.name -match 'Setup' -and $_.name -notmatch 'debug|portable|update' })
-if ($Msi.Count -ne 1 -or $Exe.Count -ne 1) { throw 'Expected one x64 Prism MSI and one x64 Prism setup EXE.' }
 
 # Version
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
-# InstallerUrl
+# Installer
+$MsiAsset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.msi') -and $_.name.Contains('x64') -and $_.name -match 'Prism' -and $_.name -notmatch 'debug|portable|update' } -Label 'x64 Prism MSI'
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'wix'
-  InstallerUrl  = $Msi[0].browser_download_url | ConvertTo-UnescapedUri
+  InstallerUrl  = $MsiAsset.browser_download_url | ConvertTo-UnescapedUri
 }
+
+$ExeAsset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.exe') -and $_.name.Contains('x64') -and $_.name -match 'Prism' -and $_.name -match 'Setup' -and $_.name -notmatch 'debug|portable|update' } -Label 'x64 Prism setup EXE'
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'nullsoft'
-  InstallerUrl  = $Exe[0].browser_download_url | ConvertTo-UnescapedUri
+  InstallerUrl  = $ExeAsset.browser_download_url | ConvertTo-UnescapedUri
 }
 ```
 

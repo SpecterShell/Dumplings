@@ -22,6 +22,11 @@ These are physical YAML fields. Pass locale metadata including `PackageLocale` t
 
 For a new package, choose the publisher segment of `PackageIdentifier` from the authoritative company, organization, or individual under which the product retains its identity. Ultimate parent-company ownership does not automatically replace an acquired company's product namespace.
 
+When selecting the publisher segment for an individual or repository-hosted project:
+
+- Prefer the developer's publicly established full name in PascalCase over an all-lowercase handle (for example, `MihaiCristianFarcas.Helio`).
+- When no separate publisher organization exists, prefer the verified GitHub owner namespace (for example, `huuufu.DeskUse`) over duplicating the application name (`DeskUse.DeskUse`). Only collapse an owner namespace shaped like `<product>.app` or `use<product>` (created because the product name was already taken) to `<Product>.<Product>`.
+
 Establish these facts separately:
 
 1. Product identity: current product branding, package page, application name, and official store or repository identity.
@@ -58,8 +63,8 @@ Do not rename an existing WinGet package merely because ownership changed. Packa
 
 ### Publisher
 
-- Normally prefer the visible ARP entry's `Publisher` value exactly, including its legal suffix and spelling.
-- When the ARP `Publisher` is identical to `DisplayName` and differs from the verified owner of the official repository, prefer the repository owner's identity for the locale manifest's `Publisher`. For example, use `Publisher: lidge-jun` for `lidge-jun.OpenCodex` when both ARP values are `OpenCodex`. Preserve the actual ARP publisher in `AppsAndFeaturesEntries` when it differs from every authored locale's publisher, following the [Apps & Features rules](../manifest/apps-and-features.md). Do not apply this exception to an unaffiliated mirror or fork.
+- Always prefer the visible ARP entry's `Publisher` value verbatim in the default locale manifest's `Publisher` field, including its legal suffix and spelling, even when ARP `Publisher` equals `DisplayName` (for example, `Tether`, `Pierlink`, `Orbit`, `Ressac`) or reports a base-framework string (for example, `The Chromium Authors`). Put the actual developer, brand, or legal organization in `Author` when it differs from ARP `Publisher`.
+- Do not move a single-installer ARP `Publisher` into `AppsAndFeaturesEntries[0].Publisher` just to substitute an organization or repository-owner name into the locale manifest's `Publisher`. Only keep `AppsAndFeaturesEntries[].Publisher` when multiple installers in the same manifest write different ARP `Publisher` strings or when a localized ARP `Publisher` has no corresponding locale manifest.
 - If the visible ARP entry has no `Publisher`, use another authoritative publisher identity, normally the same organization or person selected for `Author`.
 - A substituted manifest publisher cannot participate in name-and-publisher matching against an ARP entry that has no publisher. It does not interfere with matching when `ProductCode`, `UpgradeCode`, `PackageFamilyName`, or another independent identity field provides the match.
 - Do not assume the substitution is harmless when no independent matching identity exists. Record that the installed entry cannot be correlated by normalized name and publisher alone.
@@ -95,7 +100,7 @@ Under [Windows Package Manager policy 1.5.1](https://github.com/microsoft/winget
 ### Author
 
 - For an organization or company, use its full legal name, such as `Microsoft Corporation`, `Google LLC`, `Beijing Microlive Vision Technology Co., Ltd.`, or `Spotify AB`.
-- For an individual, use the person's full name over a handle when the full name is publicly established.
+- For an individual, use the person's full name over a handle when the full name is publicly established. When only a handle is public, omit `Author` unless `PackageName` equals `Publisher` and the handle differs from `Publisher`.
 - Determine who authors or develops the application from the package page, product history, documentation, About page, official repository or store profile, and acquisition announcements. Do not substitute the ultimate parent company merely because it owns the developer.
 - Privacy policies, EULAs, terms, and legal pages can identify the current owner or legal controller without identifying the product's author. Use them as ownership context; do not copy them automatically into `Author`.
 - Treat the ARP entry, executable metadata, and installer signing certificate as supporting evidence. A valid certificate proves who signed that binary and can corroborate a legal developer name when other official evidence agrees.

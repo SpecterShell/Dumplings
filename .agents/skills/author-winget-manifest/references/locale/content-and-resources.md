@@ -9,11 +9,12 @@
 - Use `Proprietary` when the package uses a proprietary license and should not be classified as freeware, or when no more specific public classification is available.
 - Do not treat a copyright notice, source-available statement, public repository, license badge, package metadata value, or a README sentence that merely names a license as the license grant. If the project claims an open-source license but provides no license text, do not write that SPDX identifier. Use `Freeware` when the publisher still clearly distributes the application for free. Otherwise use `Proprietary` until authoritative terms are available.
 
-Translate non-SPDX license labels for each manifest's `PackageLocale`, including the default locale. Keep SPDX identifiers unchanged. Follow the [license localization rules](model.md#non-url-fields).
+Translate non-SPDX license labels for each manifest's `PackageLocale`, including the default locale. In `zh-CN`, translate `Proprietary` to `专有软件` and `Freeware` to `免费软件`. Keep SPDX identifiers unchanged. Follow the [license localization rules](model.md#non-url-fields).
 
 ### LicenseUrl
 
-- For an open-source repository, link to the rendered license file on the repository's default branch using a stable branch alias such as `HEAD`, for example `https://github.com/CherryHQ/cherry-studio/blob/HEAD/LICENSE`.
+- For an open-source repository, link to the rendered license file on the repository's default branch using a stable branch alias `HEAD`, for example `https://github.com/CherryHQ/cherry-studio/blob/HEAD/LICENSE`. Apply this `HEAD` rule to every GitHub `/blob/`, `/tree/`, and `/raw/` URL across the manifest (`LicenseUrl`, `CopyrightUrl`, `PrivacyUrl`, and `Documentations`); never pin `/blob/main/`, `/blob/master/`, or version tags.
+- When a repository is dual-licensed (or multi-licensed) across multiple license files, link `LicenseUrl` to the README's License section or equivalent official page stating the dual/multi-license grant (for example, `https://github.com/joordih/krad-ade#license`) instead of picking only one license file.
 - Do not use a README license badge, heading, or one-line license claim as `LicenseUrl` when the linked page does not contain the license text. Omit `LicenseUrl` unless another official page provides the applicable terms.
 - For proprietary or freeware applications, use the official license agreement, terms of service, or end-user license page.
 - The site footer, login page, and installer wizard are useful discovery locations. A URL written to the manifest must remain publicly accessible without running the installer.
@@ -64,7 +65,7 @@ Do not derive `Moniker` automatically for a new package. Supply it as a [package
 - Avoid publisher names, generic terms such as `software`, and speculative capabilities that do not improve discovery.
 - Describe user-facing purpose, workflows, formats, or capabilities. Add language or framework tags such as `electron`, `tauri`, or `rust` only when the package itself contributes to that framework. The toolkit an application is built with is not something users search for, so a Tauri or Electron application gets no `tauri` or `electron` tag.
 - Omit generic application-form tags such as `desktop`, `cli`, and `command-line`.
-- Use `ai` for AI software in the default locale and `人工智能` in zh-CN. Do not reach for `generative-ai` or `生成式AI`.
+- Use `ai` for AI software in the default locale and `人工智能` in zh-CN. Do not keep `ai` alongside `人工智能`. Split `ai-agent` and `ai-coding-agent` into searchable terms such as `ai`, `agent`, `code`, and `coding` (`人工智能`, `智能体`, `代码`, `编程`). Compare DS-Bot, Claude Code, and MiMoDesktop for similar applications, retaining only relevant capabilities and no unrelated brands. Do not reach for `generative-ai` or `生成式AI`.
 - Translate `llm` as two zh-CN tags, `大模型` and `大语言模型`; the default locale keeps `llm`.
 - In an additional locale manifest, translate tags that have natural, useful localized search terms.
 - If no tags are translatable, omit `Tags` from the additional locale to inherit the default array.
@@ -93,7 +94,8 @@ Use `Documentations` for official manuals, getting-started guides, administratio
 - `DocumentUrl`: the official documentation URL.
 - For a package hosted in a GitHub repository, check whether the repository has an enabled, populated Wiki and add that official Wiki when it provides useful package documentation.
 - Do not duplicate `PackageUrl` or marketing pages. Put support and contact pages in `PublisherSupportUrl`.
-- In an additional locale manifest, include `Documentations` only when at least one `DocumentLabel` has a useful translation. Translate the labels and supply the complete intended array, including each corresponding URL.
+- Do not put README pages, CHANGELOG files, Terms of Service, or Privacy Policies into `Documentations`; those belong in `PackageUrl`, `ReleaseNotesUrl`, `LicenseUrl`, or `PrivacyUrl`.
+- In an additional locale manifest, include `Documentations` only when at least one `DocumentLabel` has a useful translation. Translate the labels and supply the complete intended array, including each corresponding URL. In `zh-CN`, use `文档` rather than `官方文档` for a general documentation label.
 - If the labels are proper names, technical identifiers, or otherwise not translatable, omit `Documentations` from the additional locale manifest and inherit the default-locale array.
 
 ## Release notes
@@ -112,7 +114,7 @@ For GitHub, GitLab, Gitea, Codeberg, Bitbucket, Gitee, GitCode, and similar plat
 
 If the locale of a GitHub release's notes is uncertain, read substantive notes from past releases of the same project. Compare language headings, spelling, and localization patterns with the current release, then follow [regional locale selection](model.md#regional-locale-selection). Use past releases only to clarify the locale. Keep the selected version's own notes and record uncertainty if the locale remains unresolved.
 
-A release body is not valid release notes merely because it exists. Reject an empty body, a body containing only the version/title, generated assets or download links, checksums, or other text that does not describe product changes. For example, the [ImageMagick 7.1.2-27 release](https://github.com/ImageMagick/ImageMagick/releases/tag/7.1.2-27) contains no substantive change list, so use the repository release-history files or official site instead.
+A release body is not valid release notes merely because it exists. Reject an empty body, a body containing only the version/title, a body containing only a bare `Full Changelog: .../compare/...` link with no change items, generated assets or download links, checksums, or other text that does not describe product changes. For example, the [ImageMagick 7.1.2-27 release](https://github.com/ImageMagick/ImageMagick/releases/tag/7.1.2-27) contains no substantive change list, so use the repository release-history files or official site instead.
 
 For applications not released through a Git platform, search the official site footer, download page, support pages, and documentation. Confirm that the selected page describes the Windows desktop application. Do not use platform-service updates, server-only changes, web-product updates, or mobile-app release notes for a desktop manifest.
 
@@ -123,7 +125,14 @@ Record two sources separately:
 
 ### Format the release text
 
-Use the selected version-specific desktop release-note source. Do not summarize, paraphrase, or rewrite it. Scrape the raw HTML or Markdown, remove only unrelated material such as download links, asset tables, checksums, mobile-only changes, or platform updates, then preserve the remaining processed text verbatim.
+Use the selected version-specific desktop release-note source. Do not summarize, paraphrase, or rewrite it. Scrape the raw HTML or Markdown, remove only unrelated material such as download links, asset tables, checksums, mobile-only changes, or platform updates, then preserve the remaining processed text verbatim. Always cross-check task dry-run output against the actual upstream release or changelog text; dry runs prove only what the script emits, not upstream accuracy. Do not fabricate or copy notes from old State or memory when the upstream release or tag no longer exists.
+
+Place release-note filtering in the task script after extracting and splitting by locale, before writing State/Log values — not during manifest packaging or Ice post-processing.
+
+- **Keep substantive changelog content:** Preserve headings (such as `## What's Changed`, feature/fix sections), lists, PR/issue links, `by @user` attributions, normal documentation links, and `Full Changelog: https://.../compare/...` links. Do not drop heading nodes or strip `Full Changelog` compare links; exclude `Full Changelog` only when it appears as an `h1`–`h6` heading or as a bare non-link range (such as `v1.0.0...v1.1.0`). Do not add post-filter empty checks — if nothing substantive remains after filtering, treat the release as having no substantive notes.
+- **Remove download, installation, and artifact sections:** Remove installer download links (`.exe`, `.msi`, `.msix`, `.zip`, CDN direct links), SHA-256/checksum lines, build/platform artifact tables, `## Download`, `## Installation`, `## Checksums`, and `## Assets` sections, and updater download blocks. Judge by whether the section describes installers or build artifacts, not by the presence of links alone; do not strip all links or drop product feature bullets that mention "installer". When a download section sits in the middle of the body, remove only that section without truncating following content.
+- **Split multilingual bodies before filtering:** When a release body is bilingual or multilingual, split it by locale first and filter each locale separately. Judge language by content (ignoring product names, versions, code, and URLs). Never write one language's release notes into another locale manifest, and never fabricate translated notes when upstream publishes only one language.
+- **Preserve contributor sections unless over length:** Do not remove `## New Contributors` or `## Contributors` by default on short notes. Only trim auto-generated contributor or verbose trailing sections when the formatted text exceeds the 10,000-character schema limit, without truncating core changes.
 
 Remove decorative asterisks (`*`) and superscript annotation markers, including HTML `<sup>` references, before writing `ReleaseNotes`. Convert asterisk list bullets to `-` and let the Markdown-to-text pipeline remove emphasis delimiters. Keep explanatory text that affects the meaning of a change. Preserve literal characters in code, filenames, and mathematical expressions without applying a blanket replacement.
 
@@ -142,6 +151,8 @@ Task updates clear old `ReleaseNotes` before applying new locale entries. Review
 Use the human-readable official page that supports the selected text. Prefer the exact Git-platform release page when its body contains valid desktop release notes. When text came from a repository release-history file, use its rendered file page with a version anchor when available. Otherwise use the versioned desktop release-history page on the official site.
 
 Do not use a release URL whose body is empty or unrelated merely because the installer asset is attached there. In that case, point to the fallback changelog or official desktop release-notes page. Do not use raw-content URLs as `ReleaseNotesUrl` when a rendered page is available.
+
+Omit `ReleaseNotesUrl` from an additional locale manifest when that locale does not carry localized `ReleaseNotes`. Keeping `ReleaseNotesUrl` in a secondary locale when task scripts only update the default locale leaves stale URLs behind on future upgrades.
 
 ## Purchase and installation information
 

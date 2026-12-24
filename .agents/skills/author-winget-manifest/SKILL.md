@@ -9,6 +9,19 @@ description: Author, review, or update Windows Package Manager winget-pkgs YAML 
 
 Run host-side commands with PowerShell 7.4 or later (`pwsh`). Use [Load Dumplings plugins](../use-dumplings-functions/references/plugin-loading.md) to select authoring commands in a fresh shell.
 
+## Hard gate
+
+A manifest authoring or review task is incomplete until all of the following hold:
+
+1. Serialize every manifest revision through `Save-WinGetManifest` (never hand-write raw YAML files), so schema headers, installer ordering `(InstallerType, Architecture, Scope)`, root-lifting of shared fields (`NestedInstallerFiles`, shared `InstallerSwitches` leaves), and tag sorting are applied deterministically.
+2. Run the unified pre-completion gate and verify exit code `0`:
+
+```powershell
+.\Utilities\Testing\Invoke-AuthoringGate.ps1 -ManifestPath <manifest-dir> [-TaskName <PackageIdentifier>] [-CheckVmOff]
+```
+
+3. Fix every reported `Test-WinGetManifest` or `Test-AuthoringCompliance` error before finishing. Passing `Test-WinGetManifest` alone is not sufficient.
+
 ## Workflow
 
 Read the references needed for the current stage.
@@ -33,9 +46,11 @@ Save the manifest as artifact selection, parsing, locale research, release notes
 
 Use official publisher sources. Do not use download aggregators, mirrors, repackagers, or search-result download sites. Cross-check websites and repositories before trusting either.
 
+Before the first VM execution of each GitHub release asset, check [GitHub artifact attestations](references/submission/workflow.md#github-artifact-attestations). Repeat when the downloaded bytes change.
+
 Never execute an unknown installer on the host. Before finalizing or submitting an entry, complete [VM validation](../analyze-winget-installer/references/workflows/vm-validation.md) with the exact artifact and authored switches. Stop if the only link requires login, is delivered by email, is unofficial or suspicious, or is session-bound without a stable fallback. Reject installers that cannot run unattended, including those blocked by a [Windows Security driver-publisher consent dialog](../analyze-winget-installer/references/workflows/vm-validation.md#reject-blocking-driver-trust-prompts).
 
-If host or VM security software flags an executable as a virus or malware, stop the affected package workflow immediately and warn the user. Follow [Stop on malware alerts](../analyze-winget-installer/references/workflows/installer-analysis.md#stop-on-malware-alerts). Before opening the PR, run the [VirusTotal preflight](references/submission/workflow.md#virustotal-preflight) on the exact submitted installer, upload only when no report exists, and stop on any malicious or suspicious verdict.
+If host or VM security software flags an executable as a virus or malware, stop the affected package workflow immediately and warn the user. Follow [Stop on malware alerts](../analyze-winget-installer/references/workflows/installer-analysis.md#stop-on-malware-alerts). Before the first dynamic execution, complete the [pre-execution review](references/submission/workflow.md#pre-execution-review), including VirusTotal and Google Safe Browsing. Recheck the reviewed hashes and URLs before submission. A small number of generic VirusTotal-only detections may proceed after review and detailed PR disclosure as described there. Host or VM security blocks still require an immediate stop. The final submission decision rests with winget-pkgs CI.
 
 Do not invent publisher identities, legal names, URLs, release notes, versions, registry metadata, or switches. Search all likely authoritative sources before omitting an applicable optional field.
 

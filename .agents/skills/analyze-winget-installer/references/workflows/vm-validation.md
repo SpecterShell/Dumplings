@@ -6,6 +6,8 @@ Stop validation immediately and warn the user if host or guest security software
 
 Run the host controller and Hyper-V commands in PowerShell 7.4 or later (`pwsh`). `Invoke-WinGetVMInstalledState.ps1` enforces this requirement and imports the inbox Hyper-V module natively. Only the staged guest collector, `Get-WinGetVMInstalledState.ps1`, is designed for Windows PowerShell 5.1.
 
+For new packages, complete the [host pre-execution review](../../../author-winget-manifest/references/submission/workflow.md#pre-execution-review) before any dynamic test, including manual probes. Require completed VT and GSB results, then independently download in the restored guest and verify the reviewed SHA-256 before execution. Stop on mismatch.
+
 ## 1. Preserve the Windows environment and prepare Hyper-V
 
 Load the inbox Hyper-V module directly in PowerShell Core. Do not use the Windows PowerShell compatibility session or modify `PSModulePath` when the module is already discoverable:

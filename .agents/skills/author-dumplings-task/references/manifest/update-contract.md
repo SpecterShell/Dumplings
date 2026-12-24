@@ -57,7 +57,7 @@ $Context.CurrentState.Installer += [ordered]@{
 }
 ```
 
-Keep selectors that distinguish different assets, such as `Architecture` or `InstallerType`. Add `Scope` only when scope-specific assets or updates require it. These wildcard rules apply to normal update mode. Replace mode builds the installer set from task entries and needs explicit entries for the scopes to retain.
+Keep selectors that distinguish different assets, and always include `InstallerType` (plus `NestedInstallerType` when `InstallerType = 'zip'`) on every `$Context.CurrentState.Installer +=` entry. Omit `Scope` whenever two installer entries with different scopes share the same `InstallerUrl` — the framework imputes both entries automatically when `Architecture` and `InstallerType` match. Add `Scope` only when separate URLs exist for `user` and `machine` builds. These wildcard rules apply to normal update mode. Replace mode builds the installer set from task entries and needs explicit entries for the scopes to retain.
 
 Example for two existing WiX entries:
 
@@ -97,7 +97,14 @@ Normal mode iterates over every old installer and updates it from the last match
 
 Any non-`Query` key must be a valid installer schema property. Explicit values take priority over parser output. Use this for source-authoritative data or an intentional manifest change; avoid repeating data the installer parser can read.
 
-Omit unchanged author-controlled fields from task entries. The updater copies the existing effective installer before applying changes, so a ZIP task can omit `NestedInstallerFiles` entirely when every `RelativeFilePath` and `PortableCommandAlias` stays unchanged. Include that array when a nested path changes with the version, and keep any aliases and other entries that still apply. Do not supply an empty array to mean unchanged. Omission of static fields does not remove the requirement that every existing installer match a task entry in normal update mode. Volatile hashes and release dates are recomputed, and existing parser-owned fields may still be refreshed.
+Omit unchanged author-controlled fields from task entries. The updater copies the existing effective installer before applying changes, so a ZIP task can omit `NestedInstallerFiles` entirely when every `RelativeFilePath` and `PortableCommandAlias` stays unchanged. Include that array only when a nested path changes with the version, and keep any aliases and other entries that still apply. Do not supply an empty array to mean unchanged.
+
+Choose where to populate a dynamic `RelativeFilePath` based on whether it requires downloading the archive:
+
+- If `RelativeFilePath` can be derived deterministically from the asset name or version without downloading (for example, using `Split-Path -LeafBase` rather than C# `[IO.Path]` methods), set `NestedInstallerFiles` directly in `$Context.CurrentState.Installer`.
+- If `RelativeFilePath` cannot be resolved without opening the archive, download the installer and populate `$Update.CandidateState.Installer[N]['NestedInstallerFiles']` inside `if ($Update.NeedsMetadata)` (as in `jorgeio.flaco`) so unchanged workflow runs do not download the archive.
+
+Omission of static fields does not remove the requirement that every existing installer match a task entry in normal update mode. Volatile hashes and release dates are recomputed, and existing parser-owned fields may still be refreshed.
 
 Useful explicit cases include:
 

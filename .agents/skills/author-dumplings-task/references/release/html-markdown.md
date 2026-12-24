@@ -30,7 +30,10 @@ try {
 
 ## PowerHTML extraction patterns
 
-Use [PowerHTML XPath selection](../../../use-dumplings-functions/references/external-modules.md) and the shared [text helpers](../../../use-dumplings-functions/references/content-data.md#get-textcontent). Select the smallest node or bounded collection for the release before formatting.
+Use [PowerHTML XPath selection](../../../use-dumplings-functions/references/external-modules.md) and the shared [text helpers](../../../use-dumplings-functions/references/content-data.md#get-textcontent) (including `ConvertTo-UnorderedList` when formatting list arrays). Select the smallest node or bounded collection for the release before formatting.
+
+- Avoid `foreach` over `$ReleaseNotesDocument` or `$ReleaseNotesDocument.ChildNodes` (it allocates an extra array wrapper and can lose `#text` nodes). Walk sibling chains with `for ($Node = ...; $Node; $Node = $Node.NextSibling)` instead.
+- Prefer `$Document.SelectSingleNode(...)` (as in `HP.HPCMSL`) over `$Document.SelectNodes('//h2')` when locating a specific heading or section boundary.
 
 When one release is represented by a container, select its content child. This is the pattern used by `1MHz.Knotes`:
 
@@ -129,39 +132,42 @@ For GitHub, GitLab, Gitea, Codeberg, Bitbucket, Gitee, or GitCode releases, use 
 
 `Anthropic.ClaudeCode` is the concrete fallback example. Its release discovery does not rely on a useful GitHub release body. The task assigns the repository's general `CHANGELOG.md` URL, downloads the raw changelog, converts it with `Convert-MarkdownToHtml`, selects the current version heading, and replaces the fallback URL with that heading's anchor. A failed request still leaves the general changelog URL so a URL from the previous version is never retained.
 
-GitHub release bodies treat hard line breaks as meaningful. Convert to nodes, skip the unwanted sections, then format the selected changes. Initialize the URL with a verified fallback or `$null` before parsing, following [clear stale release fields](workflow.md#clear-stale-release-fields):
+GitHub release bodies treat hard line breaks as meaningful. Check `Test-HasMeaningfulReleaseBody -Body $Release.body` and always include an `else` branch logging a warning via `Write-DumplingsTaskLog -Context $Context -Level Warning`. Convert to nodes, walk with `NextSibling`, skip unwanted sections, and format the selected changes. Always emit `ReleaseNotesUrl` (outside the `if` body check, with explicit `Locale` matching the manifest) even when the release body has no meaningful notes, unless the release page itself is invalid:
 
 ```powershell
-$Candidate.Locale += [ordered]@{ Locale = 'en-US'; Key = 'ReleaseNotesUrl'; Value = $null }
 try {
-  $Candidate.ReleaseTime = $Release.published_at.ToUniversalTime()
+  # ReleaseTime
+  $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-  $ReleaseNotesDocument = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-  $Skip = $false
-  $SkippedHeadingLevel = 0
-  $ReleaseNotesNodes = for ($Node = $ReleaseNotesDocument.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
-    if ($Node.Name -match '^h([1-6])$') {
-      $HeadingLevel = [int]$Matches[1]
-      if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-        $Skip = $Node.InnerText -match '^\s*(Downloads?|Hash(?:es)?|Checksums?|SHA-256|下载|校验和)\s*$'
-        if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
+  if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
+    $ReleaseNotesDocument = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+    $Skip = $false
+    $SkippedHeadingLevel = 0
+    $ReleaseNotesNodes = for ($Node = $ReleaseNotesDocument.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+      if ($Node.Name -match '^h([1-6])$') {
+        $HeadingLevel = [int]$Matches[1]
+        if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
+          $Skip = $Node.InnerText -match '^\s*(Downloads?|Hash(?:es)?|Checksums?|SHA-256|下载|校验和)\s*$'
+          if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
+        }
       }
+      if (-not $Skip -and -not ($Node.Name -eq 'table' -and $Node.InnerText -match 'SHA-256')) { $Node }
     }
-    if (-not $Skip -and -not ($Node.Name -eq 'table' -and $Node.InnerText -match 'SHA-256')) { $Node }
-  }
-  $Notes = $ReleaseNotesNodes | Get-TextContent | Format-Text
-  if ($Notes) {
-    $Candidate.Locale += [ordered]@{
+    # ReleaseNotes (en-US)
+    $Update.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotes'
-      Value  = $Notes
+      Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
     }
+  } else {
+    Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No meaningful release body for version $($Update.CandidateState.Version)"
+  }
 
-    $Candidate.Locale += [ordered]@{
-      Locale = 'en-US'
-      Key    = 'ReleaseNotesUrl'
-      Value  = $Release.html_url
-    }
+  # ReleaseNotesUrl (en-US)
+  $Update.CandidateState.Locale += [ordered]@{
+    Locale = 'en-US'
+    Key    = 'ReleaseNotesUrl'
+    Value  = $Release.html_url
   }
 } catch {
   Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_

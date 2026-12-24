@@ -9,6 +9,19 @@ description: Create, review, or debug Dumplings tasks, including provider config
 
 Use PowerShell 7.6 or later (`pwsh`). Core loads the task provider and command modules selected through `Preset.yaml` and task configuration. For standalone checks or missing commands, use [Load Dumplings plugins](../use-dumplings-functions/references/plugin-loading.md). Do not add imports or a PackageModule bootstrap to task scripts.
 
+## Hard gate
+
+A task authoring or audit change is incomplete until all of the following hold:
+
+1. Follow `Tasks/grapedjuice.ytm-rs/Script.ps1` and `Tasks/jorgeio.flaco/Script.ps1` as canonical style baselines. Never hardcode `Version` and do not add defensive checks absent from those references.
+2. Run the unified pre-completion gate and verify exit code `0`:
+
+```powershell
+.\Utilities\Testing\Invoke-AuthoringGate.ps1 -TaskName <PackageIdentifier> [-ManifestPath <manifest-dir>] [-CheckVmOff]
+```
+
+3. Fix every reported `Test-AuthoringCompliance`, `Invoke-ScriptAnalyzer`, or dry-run failure before finishing.
+
 ## Workflow
 
 1. Confirm the existing package with `winget search`. Normally have its first manifest version accepted before adding automation. For an unmerged new package, explicitly configure the [trusted pending-package fallback](../author-winget-manifest/references/submission/pending-packages.md) and review its dry manifests.
@@ -24,13 +37,13 @@ Run a dry submission once the task produces the required version and installer s
 
 ## Design rules
 
-Keep package-specific discovery in `Script.ps1` and reusable mechanics in the owning plugin. Create a shared provider when at least three tasks fetch the same source. Declare every dependency in `Config.yaml`.
+Keep package-specific discovery in `Script.ps1` and reusable mechanics in the owning plugin. Create a shared provider when at least three tasks fetch the same source. Declare every dependency in `Config.yaml`. When official Windows installers are published on GitHub Releases, prefer the `github-release` provider over other sources (including electron-builder update feeds).
 
-Use the context commands in [Task lifecycle](references/task/lifecycle.md), with `param($Context)` in `Script.ps1`. Compare a candidate with `Get-DumplingsTaskUpdate`, enrich its returned `CandidateState`, then complete that decision once. `Register-DumplingsTaskIce` automatically targets an active uncompleted `PendingTaskUpdate.CandidateState` (or accepts explicit `-Update $Update`). Use `-InstallerTracking` when the version is available only from installer bytes. Keep required downloads and version parsing outside recoverable `try`/`catch` blocks. Isolate optional release metadata sources in separate `try`/`catch` blocks. Use the [state and Ice workflow](references/task/state-version-cache.md) when missing metadata needs a later retry.
+Use the context commands in [Task lifecycle](references/task/lifecycle.md), with `param($Context)` in `Script.ps1`. Never hardcode `Version` or add extra defensive checks not present in the canonical baselines (`grapedjuice.ytm-rs` and `jorgeio.flaco`). Keep comments limited to brief section headers (`# Version`, `# Installer`, `# ReleaseTime`, `# ReleaseNotes (en-US)`, `# ReleaseNotesUrl (en-US)` placed directly above their corresponding blocks), inline single-use temporary variables (retaining variables used in multiple places or for dynamic archive paths), and omit default `TagPattern` / `AssetPattern` keys in `Config.yaml` unless an irregular tag or asset name specifically requires one. Compare a candidate with `Get-DumplingsTaskUpdate`, enrich its returned `CandidateState`, then complete that decision once. `Register-DumplingsTaskIce` automatically targets an active uncompleted `PendingTaskUpdate.CandidateState` (or accepts explicit `-Update $Update`). Use `-InstallerTracking` when the version is available only from installer bytes. Keep required downloads and version parsing outside recoverable `try`/`catch` blocks. Isolate optional release metadata sources in separate `try`/`catch` blocks. Use the [state and Ice workflow](references/task/state-version-cache.md) when missing metadata needs a later retry.
 
-Select full installers. Exclude updater, delta, and electron-builder portable artifacts. Use unambiguous asset filters and verify architecture from package or binary evidence. Cache reused downloads in `$Context.InstallerFiles`.
+Select full installers. Exclude updater, delta, and electron-builder portable artifacts. Use single-line `Select-DumplingsAsset` placed right next to its `$Context.CurrentState.Installer +=` entry, always include `InstallerType` (and `NestedInstallerType` for `zip`), omit `Scope` when multiple scopes share one `InstallerUrl`, and verify architecture from package or binary evidence. Cache reused downloads in `$Context.InstallerFiles`.
 
-Delegate ordinary installer metadata updates to the manifest pipeline. When discovery needs installer bytes, retain the download for reuse and prefer an aggregate parser over repeated individual `Read-Product*` calls. Follow the [manifest update contract](references/manifest/update-contract.md) for analysis controls and hash-only entries. External `7z.exe` extraction is a task-local last resort for an unsupported custom wrapper and must never become parser or CI infrastructure.
+Delegate ordinary installer metadata updates to the manifest pipeline. When discovery needs installer bytes only for `RealVersion`, prefer direct `Read-ProductVersionFromInno`, `Read-ProductVersionFromMsi`, or `Read-ProductVersionFromExe` over an aggregate parser when it returns the same version; use an aggregate parser when several fields must be read from the same download. Follow the [manifest update contract](references/manifest/update-contract.md) for analysis controls and hash-only entries. External `7z.exe` extraction is a task-local last resort for an unsupported custom wrapper and must never become parser or CI infrastructure.
 
 Use response validators only when official pages, feeds, APIs, redirects, and browser access cannot expose the version. Prefer checksum/hash headers or an explicit upstream change token (`Validator = 'Value'` with `ValidatorValue`), then `ETag`, `Last-Modified`, and `Content-Length`. Confirm changed content with SHA256. Leave the `Last-Modified` fallback for `ReleaseTime` to the framework.
 

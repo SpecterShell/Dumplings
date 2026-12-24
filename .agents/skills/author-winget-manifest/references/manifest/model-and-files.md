@@ -92,7 +92,7 @@ Set:
 - `DefaultLocale`: the evidence-backed BCP-47 locale of the default-locale manifest. It must exactly match that manifest's `PackageLocale`. Choose its region through the [regional locale workflow](../locale/model.md#regional-locale-selection). Do not default English to `en-US` or another language to its most common country.
 - `ManifestVersion`: the configured authoring revision used by the schema headers.
 
-If upstream marketing version and ARP `DisplayVersion` differ, decide explicitly which value is `PackageVersion` and whether `AppsAndFeaturesEntries.DisplayVersion` is required.
+If upstream marketing version and ARP `DisplayVersion` differ on a new package (for example, a 4-part MSI version such as `4.0.0.0`, or a `v`-prefixed version such as `v1.115.0`), promote the installed ARP `DisplayVersion` to `PackageVersion` and omit `AppsAndFeaturesEntries.DisplayVersion`. Only retain `AppsAndFeaturesEntries.DisplayVersion` when the ARP value is missing, unsortable, or contains marketing text that cannot serve as `PackageVersion`.
 
 ## Default locale file
 

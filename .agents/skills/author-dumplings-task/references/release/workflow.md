@@ -32,11 +32,7 @@ if ($Update.NeedsMetadata) {
   # Required installer evidence must fail the task when it cannot be read.
   $Url = $Candidate.Installer[0].InstallerUrl
   $Context.InstallerFiles[$Url] = $InstallerFile = Get-TempFile -Uri $Url
-  $InstallerInfo = Get-MsiInstallerInfo -Path $InstallerFile
-  if ([string]::IsNullOrWhiteSpace($InstallerInfo.DisplayVersion)) {
-    throw 'The installer did not provide the required real version.'
-  }
-  $Candidate.RealVersion = $InstallerInfo.DisplayVersion
+  $Candidate.RealVersion = Read-ProductVersionFromMsi -Path $InstallerFile
 
   # Use a verified human-facing fallback, or null if none is available.
   $Candidate.Locale += [ordered]@{ Locale = 'en-US'; Key = 'ReleaseNotesUrl'; Value = $FallbackReleaseNotesUrl }
@@ -59,7 +55,7 @@ if ($Update.NeedsMetadata) {
 Complete-DumplingsTaskUpdate -Context $Context -Update $Update
 ```
 
-This example assumes discovery populated a candidate and supplied a GitHub-shaped response plus a separate support page. Use the applicable aggregate parser and verify the support page's actual version marker before copying its URL. When the source already proves `RealVersion` or when `Version` is sufficient, omit the required installer parse.
+This example assumes discovery populated a candidate and supplied a GitHub-shaped response plus a separate support page. When only `RealVersion` is needed, use `Read-ProductVersionFromMsi`, `Read-ProductVersionFromInno`, or `Read-ProductVersionFromExe` directly without extra `IsNullOrWhiteSpace` throw boilerplate; use an aggregate parser when multiple fields are needed from the same file. Verify the support page's actual version marker before copying its URL. When the source already proves `RealVersion` or when `Version` is sufficient, omit the required installer parse.
 
 ## Release time
 
@@ -83,27 +79,29 @@ Manifest updating removes old `ReleaseNotes` before applying locale entries, but
 
 Use a human-facing release or changelog URL. Machine feeds can supply the notes text but are not the public link. See the [canonical release-note fields](../../../author-winget-manifest/references/locale/content-and-resources.md).
 
-`Anthropic.ClaudeCode` assigns the changelog first, then upgrades it to the current version's anchor after parsing the raw Markdown:
+When a version-specific `ReleaseNotesUrl` may be inaccessible or absent, emit a fallback `ReleaseNotesUrl` block first (such as the general changelog page or GitHub release `html_url`), then overwrite it if the version-specific page or anchor is found. You can assign the fallback URL inline inside the `try` block (as in `R-Tools.R-Studio`):
 
 ```powershell
 try {
-  $ReleaseNotesUrl = 'https://github.com/anthropics/claude-code/blob/HEAD/CHANGELOG.md'
-  $Context.CurrentState.Locale += [ordered]@{
+  # ReleaseNotesUrl (en-US)
+  $Update.CandidateState.Locale += [ordered]@{
     Locale = 'en-US'
     Key    = 'ReleaseNotesUrl'
-    Value  = $ReleaseNotesUrl
+    Value  = $ReleaseNotesUrl = 'https://github.com/anthropics/claude-code/blob/HEAD/CHANGELOG.md'
   }
 
   $ReleaseNotesObject = Invoke-RestMethod -Uri 'https://raw.githubusercontent.com/anthropics/claude-code/HEAD/CHANGELOG.md' | Convert-MarkdownToHtml
-  $ReleaseNotesTitleNode = $ReleaseNotesObject.SelectSingleNode("/h2[contains(text(), '$($Context.CurrentState.Version)')]")
+  $ReleaseNotesTitleNode = $ReleaseNotesObject.SelectSingleNode("/h2[contains(text(), '$($Update.CandidateState.Version)')]")
   if ($ReleaseNotesTitleNode) {
     $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and $Node.Name -ne 'h2'; $Node = $Node.NextSibling) { $Node }
-    $Context.CurrentState.Locale += [ordered]@{
+    # ReleaseNotes (en-US)
+    $Update.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotes'
       Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
     }
-    $Context.CurrentState.Locale += [ordered]@{
+    # ReleaseNotesUrl (en-US)
+    $Update.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = $ReleaseNotesUrl + '#' + ($ReleaseNotesTitleNode.InnerText -creplace '[^a-zA-Z0-9\-\s]+', '' -creplace '\s+', '-').ToLower()

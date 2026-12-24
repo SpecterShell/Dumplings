@@ -11,7 +11,7 @@ Add `AppsAndFeaturesEntries` for a meaningful visible ARP mismatch or to preserv
 
 Rules:
 
-- Omit `DisplayVersion` when it is identical to `PackageVersion`.
+- Omit `DisplayVersion` when it is identical to `PackageVersion`. For new packages whose installed ARP `DisplayVersion` is a clean version string that differs from the upstream tag (such as `4.0.0.0` or `v1.115.0`), use that ARP value as `PackageVersion` and discard `AppsAndFeaturesEntries.DisplayVersion` rather than keeping an override.
 - Omit `DisplayName` when the only difference from `PackageName` is a version string that WinGet normalization removes. For example, `7pace Timetracker 1.37.55247` and `7pace Timetracker` normalize to the same package name.
 - Retain `DisplayName` when meaningful text survives normalization or when an architecture-bearing ARP name is required for more accurate architecture correlation.
 - When an ARP `DisplayName` or `Publisher` is localized, write the evidenced value as `PackageName` or `Publisher` in the corresponding locale manifest; do not duplicate it in `AppsAndFeaturesEntries`. Retain the Apps & Features value only when that locale manifest does not exist.
