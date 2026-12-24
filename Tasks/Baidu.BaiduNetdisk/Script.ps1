@@ -15,7 +15,6 @@ $Context.CurrentState.Installer += [ordered]@{
   InstallerUrl  = $Object1.url
 }
 $Context.CurrentState.Installer += [ordered]@{
-  Query         = [ordered]@{ Architecture = 'x86' }
   Architecture  = 'x64'
   InstallerType = 'nullsoft'
   InstallerUrl  = $Object1.url_2
