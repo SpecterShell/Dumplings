@@ -1,0 +1,29 @@
+StateFormat: 2
+State:
+  Version: 0.43.10032026122400
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/gfire-sigs/gvx/releases/download/v0.43.10032026122400/rungvx-v0.43.10032026122400-windows-amd64.zip
+    NestedInstallerFiles:
+    - RelativeFilePath: rungvx-v0.43.10032026122400-windows-amd64/rungvx.exe
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/gfire-sigs/gvx/releases/download/v0.43.10032026122400/rungvx-v0.43.10032026122400-windows-arm64.zip
+    NestedInstallerFiles:
+    - RelativeFilePath: rungvx-v0.43.10032026122400-windows-arm64/rungvx.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      - Updated gVisor to release-20261224.0 (06fa0e486e). Checkpoints from earlier v0.43.x releases won't load because the saved state of procfs, mounts, and TCP connections changed.
+      - Added mount_setattr(2) on amd64 and arm64. Switching a mount to read-only now returns EBUSY during active mutations in rpcfs, hostfs, and ext4lite.
+      - rpcfs now returns EAGAIN at 64 pending mutations per filesystem. Interrupted writes count until the peer replies or disconnects. Checkpointing returns EBUSY if the attached mounts don't drain within five seconds.
+      - Open files for forwarding, rp_filter under all and default, bridge netfilter switches, and other per-namespace network settings now keep using the opener's network namespace. Per-link conf/<link> entries still use the root namespace.
+      - Updated TCP listener locking and D-SACK tracking. The Linux event loop no longer rearms unchanged epoll interests.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/gfire-sigs/gvx/releases/tag/v0.43.10032026122400
+  ReleaseTime: 2026-12-24T09:58:08.0000000Z
