@@ -1,0 +1,48 @@
+StateFormat: 2
+State:
+  Version: 2.6.8
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/Cookieboty/nomi/releases/download/v2.6.8/Nomi-Setup-2.6.8.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      Nomi· 诺米 2.6.8
+      这次全面升级了跨平台 CLI 内存治理与授权安全边界，并打通了工作区素材批量导入空间画板与后台任务结果移交。
+      - 升级跨平台 CLI 内存治理：macOS 改用包含压缩与交换内存的真实物理占用口径，Windows 合并提交内存（PagefileUsage），Linux 原生采集 VmRSS + VmSwap 并支持单任务独立 systemd scope（OOMPolicy=continue、MemoryMax、MemorySwapMax、TasksMax）隔离。
+      - 消除内存监控盲区：按进程组与作业合并统计被系统收养的孤儿孙进程，将主对话 CLI、标签、MCP stdio 与桌面 Shell 全部纳入统一托管、自适应巡检与单源/全局总预算双轨熔断。
+      - 优化内存危急策略与崩溃恢复：危急时优先执行空闲真休眠释放物理内存，严禁冻结高内存进程；新增活跃进程账本与排他锁，重启时仅清理已确认匹配的异常残留孤儿，并在短时间连续崩溃时自动暂停后台调度。
+      - 精细化 CLI 授权选项：区分单次允许、当前会话内存授权与持久规则授权，收紧取消与拒绝的失败关闭边界，避免会话授权误将建议规则写入全局配置。
+      - 打通素材库与空间画板联动：支持从工作区批量校验并导入图片到产物库与空间画板，严格遵守受保护文件夹、任务路径权限及私密原图隔离。
+      - 优化对话委派与后台结果移交：支持后台任务结果回流与跨模型交接，严格遵守仅本地发送隐私边界，并改进移动端 Bot 失败通知与聊天卡片布局。
+      细节
+      - 内存守护在 Normal 态也保留极端超限、连续超限与短时暴涨快速熔断，并发档位上限随宿主机物理内存动态缩放，并要求独立新采样才累计超限或触发总预算强杀。
+      - 内存强杀后完整释放托管会话租约并写入明确的终止提示，用户可直接在原会话继续后续对话，且不会自动重放导致重复触发。
+      - 修复 elicitation 审批缓存因摘要截断导致的跨请求误复用问题，按完整请求范围做会话级匹配。
+      - 修复仅本地发送策略下托管 API 对话在 AfterWorkspace 或角色模型覆写场景中可能泄露不可信后台输出的问题，并中和 <cli-output> 闭合标签。
+      - 补齐 nodeproc 进程账本在 PID 复用、不可读启动时间与多实例并发启动时的保护逻辑，避免误杀无关进程或丢失账本与冻结保护所有权。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      This release overhauls cross-platform CLI memory governance and approval safety boundaries, and connects bulk workspace image imports to Spatial Canvas alongside background result handoffs.
+      - Upgraded cross-platform CLI memory governance: macOS tracks true physical footprint including compressed and swapped memory, Windows incorporates commit usage (PagefileUsage), and Linux reads VmRSS + VmSwap with optional per-task systemd scopes (OOMPolicy=continue, MemoryMax, MemorySwapMax, TasksMax).
+      - Closed memory monitoring blind spots: reparented grandchildren sharing the same process group or job are accounted for together, and main-chat CLIs, workbench tabs, MCP stdio servers, and desktop shells are all covered by adaptive polling and per-unit/total-budget limits.
+      - Improved pressure handling and crash recovery: critical pressure prefers idle hibernation to reclaim full physical memory and never freezes high-memory processes; an exclusive live-process ledger cleans up only verified leftover orphans on restart and pauses automatic background scheduling on repeated crash loops.
+      - Refined CLI approval options: separated allow-once, in-memory session grants, and persistent rule grants, enforced fail-closed handling for denials and cancellations, and prevented session grants from persisting global rules.
+      - Connected Asset Library and Spatial Canvas: batch-validated workspace images can be imported directly into the library and arranged onto a canvas while enforcing protected directories, task path grants, and private user-upload isolation.
+      - Improved delegation and background result handoffs: background task outcomes flow back cleanly across model switches while respecting local-only outbound privacy rules, alongside mobile Bot alert and chat layout fixes.
+      Details
+      - Even under normal system pressure, the memory governor aborts extreme overages, consecutive over-limit samples, and rapid spikes; default concurrency caps scale with host RAM, and distinct fresh snapshots are required before counting strikes or enforcing the total budget.
+      - Memory-triggered aborts release the managed session lease cleanly and record an explicit interruption message without auto-replaying, so users can continue chatting in the same conversation.
+      - Keyed elicitation session-approval caching on the unclipped request scope instead of truncated display summaries to prevent cross-request reuse.
+      - Rechecked managed API outbound agent history after workspace rewriting and role/model resolution under local-only policy, and neutralized embedded </cli-output> closing tags.
+      - Hardened nodeproc ledger ownership checks across PID reuse, unreadable start times, and multi-instance launches to avoid killing unrelated processes or dropping ledger and freeze-recovery protection.
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/Cookieboty/nomi/releases/tag/v2.6.8
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/Cookieboty/nomi/releases/tag/v2.6.8
+  ReleaseTime: 2026-12-24T00:53:19.0000000Z
