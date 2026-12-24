@@ -1,0 +1,37 @@
+StateFormat: 2
+State:
+  Version: 0.76.4
+  Installer:
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/zhitongblog/unterm/releases/download/v0.76.4/Unterm-0.76.4-x64.msi
+  - Architecture: arm64
+    InstallerType: wix
+    InstallerUrl: https://github.com/zhitongblog/unterm/releases/download/v0.76.4/Unterm-0.76.4-arm64.msi
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/zhitongblog/unterm/releases/tag/v0.76.4
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/zhitongblog/unterm/blob/HEAD/CHANGELOG.md
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Improved
+      - Smart Auto-Approve On by Default & Unified Across All Surfaces (unterm-gateway, unterm-services, unterm-mcp, unterm-settings, unterm-app).
+        - Enabled Smart Auto-Approve (auto_approve = true under Balanced) by default across external MCP clients, native GUI, Web Settings, and hosted Console sessions (fixing the gap where Unterm itself did not wire set_client_autonomy for external MCP clients).
+        - Separated everyday development commands (workspace rm/del/Remove-Item, kill/pkill/taskkill, non-force git push/git reset/git checkout/git clean, ssh, curl -X POST, gh pr/issue, brew/winget/apt installs) from genuine catastrophic red lines (is_catastrophic_command: root/home/system deletion, disk format/shutdown, sudo/runas/curl | sh/reg delete, git push --force/--delete, terraform destroy, kubectl delete, cloud deletions, npm/cargo publish, credentials, payments, and browser send/publish commits).
+        - Made [A] Auto (session) (本会话自动批) genuinely suppress repeat shell prompts for that agent during the current session, and fixed Web Settings /api/console/run-settings reading .settings so autonomy changes persist cleanly on refresh.
+      - High-Contrast Alert Card, Auto-Switch to Asking Agent & Clickable Waiting-Agent Jump Pill (unterm-app/src/window.rs, confirm.rs, unterm-mcp/src/handler.rs).
+        - Replaced the thin monochrome confirmation strip with a prominent 2-row floating ember/amber alert card featuring an outer glow, 5px warning stripe, risk badge (⚠ 高危破坏拦截 / 🔐 敏感凭证审批 / 💳 资金操作审批 / 🌐 外部发布审批), explicit agent + Tab/Pane location, highlighted monospace command box, and pixel-accurate colored action pills (Enter 允许 / A 本会话自动批 / Esc 拒绝).
+        - Automatically switches focus to the asking agent's Tab & Pane (resolving pane_id directly or via connection caller pane / Cockpit agent snapshot) and triggers OS attention (UserAttentionType::Critical) so users never confuse which agent is asking.
+        - Added a clickable amber floating jump pill when a background tab's CLI agent enters WaitingForUser, jumping straight to that agent's tab and pane on click.
+      Fixed
+      - Windows Elevated Instance Visibility & Stale PATH Shadowing Diagnostics (unterm-cli/src/instance.rs, client.rs, setup_ai.rs, #88).
+        - unterm-cli instance list on Windows now inspects live unterm.exe processes via native Win32 Toolhelp32 and reports a clear note whenever an elevated (Administrator) Unterm instance is running outside non-elevated UIPI reach.
+        - product_version_mismatch errors now display both the active CLI path and any detected official install path, and unterm-cli setup-ai explicitly warns when an older unterm-cli earlier on PATH (such as ~/.cargo/bin) shadows the installed binary.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/zhitongblog/unterm/blob/HEAD/CHANGELOG.md#v0764--2026-12-25
+  ReleaseTime: 2026-12-24T16:53:51.0000000Z

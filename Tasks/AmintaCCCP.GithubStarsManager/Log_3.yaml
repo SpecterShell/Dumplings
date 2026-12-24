@@ -1,0 +1,118 @@
+StateFormat: 2
+State:
+  Version: 0.9.5
+  Installer:
+  - Architecture: x64
+    InstallerUrl: https://github.com/AmintaCCCP/GithubStarsManager/releases/download/v0.9.5/GitHub.Stars.Manager.Setup.0.9.5-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      GitHub Stars Manager v0.9.5
+      本次更新共包含 113 个已合并 PR（范围 #765 至 #881，仅统计已合并变更；另含 1 个仓库维护直接提交 5171b09b），重点带来原生 Windows ARM64 安装包、全新统一引导流程、视图保活与全局 AI 后台任务、两级撤销提示与统一错误反馈、设置中心扁平化与通俗化文案、更简洁的发现页与订阅源管理，以及全面升级的安全防护、全链路性能与 CI 质量门禁。
+      This release includes 113 merged PRs (spanning #765 through #881, merged changes only, plus 1 direct repository commit 5171b09b), highlighted by a native Windows ARM64 installer, unified first-run onboarding, keep-alive views with app-scoped AI jobs, two-tier Undo toasts and unified error mapping, flattened plain-language Settings, streamlined Discovery channels and source management, comprehensive security hardening, end-to-end performance optimizations, and upgraded CI guardrails.
+
+      ✨ 新功能与体验提升 / New Features & UX
+      1. 💻 原生 Windows ARM64 安装包 / Native Windows ARM64 NSIS Installer (#857)
+      - ZH: 新增原生 Windows ARM64（-arm64.exe）NSIS 安装包构建与发布，ARM 架构 Windows 设备无需再通过转译层运行应用。
+      - EN: Added native Windows ARM64 (-arm64.exe) NSIS installer builds so Windows-on-ARM devices can run the app natively without emulation.
+      2. 🚀 统一首次启动引导 / Unified Progressive Onboarding (#785)
+      - ZH: 将首次启动引导整合为单一渐进式画布，减少弹窗跳转，帮助新用户更顺畅地完成登录与初始同步配置。
+      - EN: Consolidated first-run onboarding into a single progressive canvas to reduce modal hopping and guide new users smoothly through sign-in and initial sync setup.
+      3. 🔄 视图保活、全局 AI 任务与批量工具栏控制 / Keep-Alive Views, App-Scoped AI Jobs & Batch Controls (#780, #791)
+      - ZH:
+        - 已访问过的页面切换时保持挂载（#791），避免丢失滚动位置、筛选条件与临时状态；同时将 AI 分析任务提升至应用级运行，切换页面不再中断分析。
+        - 新增共享批量任务 Hook（#780），在工具栏内直接显示进度并提供停止按钮。
+      - EN:
+        - Kept visited views mounted across tab switches (#791) to preserve scroll position, filters, and transient state, and hoisted AI analysis jobs to app scope so switching views no longer interrupts running tasks.
+        - Added inline toolbar progress and stop controls powered by a shared batch job hook (#780).
+      4. ⏪ 两级撤销提示、风险分级确认弹窗与统一错误映射 / Two-Tier Undo Toasts, ConfirmDialog & Error Mapper (#793, #794)
+      - ZH:
+        - 引入两级破坏性操作交互体系（#794）：轻量可逆操作提供带「撤销」按钮的提示条，高风险操作使用按严重程度分级的 ConfirmDialog。
+        - 建立统一面向用户的错误映射与内联恢复状态（#793），把晦涩的技术报错转化为更易懂的原因说明与后续操作建议。
+      - EN:
+        - Introduced a two-tier destructive interaction system (#794) combining Undo toasts for reversible actions with severity-graded ConfirmDialog prompts for high-impact operations.
+        - Added a unified user-facing error mapper and inline recovery state (#793) to translate technical errors into clear explanations and actionable next steps.
+      5. 🦴 骨架屏、内联表单校验与未保存更改保护 / Skeletons, Inline Form Validation & Unsaved-Change Guards (#787, #792, #796, #797, #864)
+      - ZH:
+        - 新增共享 Skeleton、Avatar 与 LazyOverlayFallback 基础组件（#787），并在各业务视图补齐匹配布局的骨架屏与同步守卫（#792）。
+        - 引入 FormField 组件并将设置表单迁移为内联校验（#797）；抽取统一 PasswordInput、将后端连通性测试改为原子操作并增强表单与弹窗守卫（#864）。
+        - 为弹窗补充统一的未保存更改确认保护与固定底部操作栏（#796），避免误关弹窗丢失编辑内容。
+      - EN:
+        - Added shared Skeleton, Avatar, and LazyOverlayFallback primitives (#787) and rolled out domain-matched skeletons and sync guards across views (#792).
+        - Added a FormField primitive and migrated settings forms to inline validation (#797); extracted PasswordInput, made backend connection testing atomic, and strengthened form/dialog guards (#864).
+        - Added unified unsaved-change guards and pinned modal footers (#796) to prevent accidentally losing edits.
+      6. 🧭 扁平化设置中心与更通俗的界面文案 / Flattened 2-Level Settings & Plain-Language Copy (#833, #861, #881)
+      - ZH: 将设置中心扁平化为 2 层结构，统一分类编辑体验并将晦涩术语改写为通俗易懂的表达（#833）；在 AI 配置面板统一使用 Switch 与 SettingsDisclosure 并去除重复标题（#861）；默认展开侧边栏「高级设置」分组（#881），让常用选项更易触达。
+      - EN: Flattened Settings navigation to two levels, unified category editing, and rewrote technical jargon into plain language (#833); adopted Switch and SettingsDisclosure in AIConfigPanel while removing duplicate headings (#861); expanded the Advanced Settings sidebar group by default (#881) for faster access.
+      7. 🔍 发现页精简与统一订阅源管理 / Streamlined Discovery Channels & Source Manager (#834, #858, #865)
+      - ZH: 精简默认发现频道，新增统一订阅源管理器、固定筛选条件与 Star 后快速归类流程（#834）；打磨「管理订阅源」弹窗并保留展开卡片的切换标签（#858）；新增向量索引单例状态指示、发现页「隐藏已 Star」宽限期以及更清爽的单层侧边栏分割线（#865）。
+      - EN: Streamlined default Discovery channels and added a unified source manager, pinned filters, and post-star triage (#834); polished the Manage Sources modal and preserved expanded card toggle labels (#858); added a vector indexing singleton indicator, a grace period for hiding starred repos in Discovery, and a single sidebar divider (#865).
+      8. 🗂️ 仓库、Gist、Release、Fork 与桌面端交互升级 / Repositories, Gists, Releases, Forks & Desktop UX (#786, #821, #823, #835, #836, #859, #862, #863)
+      - ZH:
+        - 将 useSearchShortcuts 限定到目标元素并推广至所有视图（#786），避免跨页面快捷键误触。
+        - 打磨桌面端搜索栏、发现页与 Gist 视图/卡片样式（#821）；优化桌面端弹窗/顶栏层级 CSS、统一浮层停靠区域并拓宽 AI 卡片与侧边栏（#823）；修复桌面端批量操作工具栏与侧边栏的横向偏移（#859）。
+        - 加固 Gist 编辑流程、统一 Gist 批量 AI 分析并新增共享 GitHub 状态横幅（#835）；优化仓库页桌面交互、修复 AI 搜索问题并加固保活面板（#836）。
+        - Release「全部标为已读」改为按当前筛选范围生效并支持撤销，Fork 工作流补充失败重试（#862）；Star 同步支持取消与进度展示，补充 AI 搜索配置前守卫与 Gist 搜索防抖（#863）。
+      - EN:
+        - Scoped useSearchShortcuts to target element refs and rolled it out across all views (#786) to prevent unintended global triggers.
+        - Polished desktop SearchBar, DiscoveryView, and GistView / GistCard (#821); layered dialog/header CSS, unified the overlay dock, and widened the AI card and sidebar (#823); offset the desktop bulk action toolbar past the sidebar width (#859).
+        - Hardened Gist editing, unified Gists batch AI analysis, and added a shared GitHub status banner (#835); streamlined desktop Repositories UX, fixed AI search bugs, and hardened keep-alive panels (#836).
+        - Made Release mark-all-read filter-aware with Undo support and added Fork workflow error retry (#862); added cancellation and progress reporting to star sync, an AI search setup guard, and Gist search debounce (#863).
+
+      🔒 安全加固 / Security Hardening
+      - 代理与密钥隔离 / Proxy & Credential Isolation (#819, #820)
+        - ZH: 将服务端 aria2 密钥复用绑定到目标地址，并强制 github-raw 代理仅使用 HTTPS（#819）；代理在发生跨域或协议降级重定向时自动剥离 API Key 请求头（#820）。
+        - EN: Bound server aria2 secret reuse to the target origin and enforced HTTPS on the github-raw proxy (#819); stripped API key headers on cross-origin and protocol-downgrade redirects (#820).
+      - 敏感响应禁缓存与密钥脱敏 / No-Cache Decrypted Endpoints & Key Redaction (#822, #824)
+        - ZH: 为解密后的配置接口禁用 HTTP 缓存与 ETag/304 协商（#822）；MCP 改用请求头传递 Gemini API Key 并在 Embedding 错误信息中对 URL 脱敏（#824）。
+        - EN: Disabled HTTP caching and ETag/304 validation on decrypted config endpoints (#822); moved Gemini API key transmission in MCP to HTTP headers and redacted embedding error URLs (#824).
+      - Worker 鉴权与 Electron 边界加固 / Worker Auth & Electron Isolation (#827, #829)
+        - ZH: Cloudflare Worker 强制执行严格的 Bearer Token 解析与恒定时间（constant-time）比较（#827）；加固 Electron 页面导航、IPC 发送方来源校验与外部链接打开守卫（#829）。
+        - EN: Enforced strict Bearer token parsing and constant-time comparison in Cloudflare Worker (#827); hardened Electron navigation guards, IPC sender origin validation, and external URL opening checks (#829).
+
+      ⚡ 性能优化 / Performance
+      - MCP 与 SQLite 查询加速 / MCP & SQLite Query Acceleration (#778, #789, #837, #866, #867)
+        - ZH: 为结构化仓库查询增加 SQL 分页快速路径（#778）与 json_each 标签/平台过滤下推，并按数据修订号缓存 getStats（#866, #837）；将全部标为已读限定为未读 Release（#837）；采用 Schwartzian transform 预计算 MCP 镜像排序键（#789）；为 Electron MCP 快照增加 WeakMap 索引（#867）。
+        - EN: Added SQL pagination fast paths (#778) and pushed MCP search, tag, and platform filters down into SQLite json_each while caching getStats by revision (#837, #866); scoped mark-all-read to unread releases (#837); precomputed MCP mirror sort keys via Schwartzian transform (#789); added WeakMap snapshot indexing in Electron MCP (#867).
+      - 桌面端与插件异步 I/O / Async Electron & Plugin I/O (#779, #784, #838, #867)
+        - ZH: 将 plugin-page 协议、插件包读写与插件管理器改为异步 fs.promises I/O 并缓存页面根目录（#779, #838, #867）；为 pluginLogger 增加异步缓冲写入与 logger 缓存（#784）；精简并按需门控 MCP 桥接快照（#838）。
+        - EN: Converted plugin-page protocol serving, plugin package I/O, and the plugin manager to async fs.promises with cached page roots (#779, #838, #867); added async buffered writes and logger caching to pluginLogger (#784); slimmed and gated MCP bridge snapshots (#838).
+      - 并发控制、服务与同步优化 / Concurrency, Services & Sync Optimizations (#781, #782, #783, #839, #840, #869)
+        - ZH: 未认证 X/Twitter 同步仅按账号持久化 pendingRepoKeys（#781）；问答助手支持有界并发工具调度（#782）与 Issue 评论并发抓取（#783）；批量 GitHub 写入采用有界 mapPool 并发与批量 Store 提交（#839）；门控诊断轮询、单遍解析 WebDAV JSON 并优化向量搜索循环（#840）；优化 GitHub 分页、GraphQL README 预取与语义搜索召回并发（#869）。
+        - EN: Persisted only pendingRepoKeys per handle during unauthenticated X/Twitter sync (#781); added bounded parallel tool dispatch (#782) and parallel issue comment fetches (#783) in chat; adopted bounded mapPool concurrency and batched store commits for bulk GitHub writes (#839); gated diagnostics polling, switched WebDAV JSON to single-pass handling, and optimized vector search loops (#840); tuned GitHub pagination, GraphQL README prefetching, and semantic search recall concurrency (#869).
+      - 前端渲染、按需加载与包体积拆分 / Rendering, Lazy Loading & Bundle Splitting (#788, #841, #842, #868, #870)
+        - ZH: 非活动设置子面板改为单独按需懒加载（#788）；对保活视图中的窗口虚拟列表与隐藏 ReleaseTimeline 增加更新门控，并通过 RAF 合并桌面侧边栏尺寸调整（#841, #842）；索引 Release 来源并缓存派生数据（#842）；门控 SearchBar 分面计算、短路 RepositoryCard 自定义计算并优化 assetCompatibility 扫描（#868）；拆分现代入口 bundle 并共享预编译分类过滤器（#870）。
+        - EN: Lazy-loaded inactive Settings sub-panels individually on demand (#788); gated window virtualizers in keep-alive views and hidden ReleaseTimeline updates while coalescing desktop sidebar resizes via RAF (#841, #842); indexed release sources and cached derived release data (#842); gated SearchBar facets, short-circuited RepositoryCard customization, and optimized assetCompatibility name scanning (#868); split the modern entry bundle and shared precompiled category filtering (#870).
+
+      🐛 问题修复与稳定性 / Bug Fixes & Stability
+      - Tailwind v4 迁移与样式令牌修复 (#776, #795)
+        - ZH: 将样式配置迁移至 CSS-first Tailwind v4（#776），并补齐缺失的 Tailwind v4 主题令牌与组件工具类映射（#795）。
+        - EN: Migrated styling config to CSS-first Tailwind v4 (#776) and mapped missing Tailwind v4 theme tokens and component utilities (#795).
+      - 浮层与保活视图稳定性 (#777, #798, #818)
+        - ZH: 将 Markdown 图片灯箱迁移至嵌套 Radix Dialog 原语（#777）；在保活视图处于非活动状态时自动挂起共享 Radix 浮层与图片灯箱（#798, #818），防止残留遮罩或弹窗干扰其他页面。
+        - EN: Migrated the Markdown image lightbox to a nested Radix Dialog primitive (#777); suspended shared Radix overlays and the image lightbox while keep-alive views are inactive (#798, #818).
+      - 国际化、问答助手与交互细节修复 (#790, #832, #860, #880)
+        - ZH: 对齐工作区文案、复数规则、本地化日期与 lint 守卫（#790）；仓库问答助手中被中断的回复正确按 Markdown 渲染，组件卸载时中止请求并区分 GitHub 错误类型（#832）；修复延迟国际化加载、AI 分析暂停态反馈与 Gist 视图细节（#860）；移除批量 Star 弹窗不必要的未保存更改关闭确认守卫（#880）。
+        - EN: Aligned workspace copy, pluralization, locale dates, and lint guardrails (#790); rendered aborted repository-chat replies as Markdown, aborted requests on unmount, and distinguished GitHub error types (#832); fixed deferred i18n loading, paused AI analysis feedback, and Gist view polish (#860); removed the unsaved-changes close confirmation guard from the batch-star dialog (#880).
+
+      🛠️ 架构重构、文档、CI 与依赖更新 / Architecture, Docs, CI & Dependencies
+      - 代码重构与死代码清理 / Refactoring & Dead-Code Cleanup (#765–#775, #799–#803, #843, #847, #848, #850, #871–#874)
+        - ZH: 替换服务端 rateLimit 已弃用的 max 选项为 limit（#765）；直接渲染自定义 React Context 并迁移 React 19 测试与类型（#766, #848, #872）；抽取 AIAnalysisOptimizer 共享工作池、indexedDbClient 事务生命周期、abortUtils、SyncSplitButton、对话循环子模块、原子 JSON 文件助手、AdaptiveBatchRunner、readBodyCap 与数据统计视图（#767, #772, #774, #775, #800, #843, #871, #872, #874）；将 discoveryAnalysisStorage 迁移至 createIndexedDbClient（#799）；合并卡片 props/渲染器、替换弃用的 Lucide 图标、现代化 Tailwind v4 语法、Object.hasOwn、node: 导入前缀与超时处理（#801, #802, #847, #873）；清理大量无用 Store 字段、导出、Electron IPC 通道、旧 polyfill、过期路由/类型、重复服务端/适配器/频道代码与已弃用错误码（#768–#771, #773, #803, #843, #848, #850, #871, #873, #874）。
+        - EN: Replaced deprecated max with limit in server rateLimit (#765); rendered custom React contexts directly and migrated React 19 tests and types (#766, #848, #872); extracted shared helpers including the AIAnalysisOptimizer worker pool, indexedDbClient transaction helper, abortUtils, SyncSplitButton, chat loop modules, atomic JSON helper, AdaptiveBatchRunner, readBodyCap, and data stat views (#767, #772, #774, #775, #800, #843, #871, #872, #874); migrated discoveryAnalysisStorage onto createIndexedDbClient (#799); deduplicated card props/renderers, migrated deprecated Lucide icons, and modernized Tailwind v4 syntax, Object.hasOwn, node: import prefixes, and timeouts (#801, #802, #847, #873); removed unused store fields, exports, IPC channels, legacy polyfill overrides, dead routes/types, redundant adapter/channel code, and deprecated error codes (#768–#771, #773, #803, #843, #848, #850, #871, #873, #874).
+      - 文档与赞助配置 / Documentation & Funding (#825, #826, #828, #830, #831, 5171b09b)
+        - ZH: 同步 ADR、发现源格式、问答评测、UI 预览、插件指南、示例 README、社区注册表、Docker 与 Cloudflare Worker 文档（含 Mermaid 架构图），新增子系统技术架构文档，同步中英文 README 与桌面截图，并添加 .github/FUNDING.yml 赞助配置（5171b09b）。
+        - EN: Synced ADRs, discovery feed docs, chat eval, UI preview, plugin guide, example READMEs, community registry, Docker, and Cloudflare Worker docs (with Mermaid diagrams); added subsystem architecture docs; refreshed README.md, README_zh.md, and desktop screenshots; added .github/FUNDING.yml funding config (5171b09b).
+      - CI、发布流水线与工程规范 / CI, Release Pipeline & Tooling (#804, #805, #844–#846, #849, #854, #856, #875, #876)
+        - ZH: 新增动态多池 macOS 构建机选择、回退与隔离（#804, #805, #875）；加固 Docker 构建流水线（固定基础镜像摘要、BuildKit 缓存、来源证明与 Dependabot 防护，#844, #876）；加固桌面构建轮询、Linux 冒烟测试、发布证明、二进制缓存、构建门禁、分页与范围门控（#845, #875）；修复 UI 预览从 Vite 分层包解析多语言并增加预检（#846）；加固安全审计（升级根 audit 为阻断门禁）、lint、发布版本校验、gitleaks 固定版本与增量 TypeScript 缓存（#849, #876）；引入 Prettier、Husky、lint-staged、CI 格式校验与 AGENTS.md（#854）；将 Dockerfile、CI 工作流与 engines 升级至 Node.js 26 LTS（#856）。
+        - EN: Added dynamic multi-pool macOS runner selection, fallback, and isolation (#804, #805, #875); hardened Docker CI with pinned base digests, BuildKit cache, provenance, and Dependabot guards (#844, #876); hardened desktop build polling, Linux smoke test, release attestations, binary cache, build gates, release pagination, and scope gating (#845, #875); fixed UI preview locale resolution from Vite tiered bundles with preflight checks (#846); strengthened audit (enforcing blocking root audit), lint, release version gate, gitleaks pinning, and incremental TypeScript caching (#849, #876); added Prettier, Husky, lint-staged, CI format check, and AGENTS.md (#854); upgraded Node.js to 26 LTS across Dockerfiles, CI workflows, and engines (#856).
+      - 依赖更新 / Dependencies (#806–#812, #814–#817, #853, #877–#879)
+        - ZH: 升级 @cloudflare/workers-types、@modelcontextprotocol/sdk、typescript（7.1.2，server 与 cloudflare-worker）、wrangler（4.176.1）、softprops/action-gh-release、mermaid（13.0.0）、es-toolkit、hono（4.13.28）、postcss-selector-parser、i18next（27.2.16）、playwright（1.66.1）以及两批 minor/patch 依赖组（含 vite 与 @vitejs/plugin-legacy）。
+        - EN: Updated @cloudflare/workers-types, @modelcontextprotocol/sdk, typescript (7.1.2 in server and cloudflare-worker), wrangler (4.176.1), softprops/action-gh-release, mermaid (13.0.0), es-toolkit, hono (4.13.28), postcss-selector-parser, i18next (27.2.16), playwright (1.66.1), and two minor/patch dependency groups (including vite and @vitejs/plugin-legacy).
+
+      📦 Full Changelog
+      https://github.com/AmintaCCCP/GithubStarsManager/compare/v0.9.4...v0.9.5
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/AmintaCCCP/GithubStarsManager/releases/tag/v0.9.5
+  ReleaseTime: 2026-12-24T16:38:23.0000000Z
