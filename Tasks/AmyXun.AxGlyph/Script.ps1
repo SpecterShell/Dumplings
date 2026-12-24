@@ -35,7 +35,7 @@ if ($TaskUpdate.NeedsMetadata) {
   }
 
   try {
-    $Object2 = Invoke-WebRequest -Uri 'https://www.amyxun.com/nd.jsp?id=10' | ConvertFrom-Html
+    $Object2 = Invoke-WebRequest -Uri 'https://www.amyxun.com/nd.jsp?id=10' -Headers @{ Accept = 'text/html' } | ConvertFrom-Html
 
     $ReleaseNotesTitleNode = $Object2.SelectSingleNode("//*[@class='jz_fix_ue_img']/p[.//text()='AxGlyph V$($TaskUpdate.CandidateState.Version)']")
     if ($ReleaseNotesTitleNode) {
