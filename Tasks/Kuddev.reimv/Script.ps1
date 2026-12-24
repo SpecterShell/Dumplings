@@ -48,7 +48,7 @@ if ($Update.NeedsMetadata) {
       $ZhNodes = [System.Collections.Generic.List[object]]::new()
       $EnNodes = [System.Collections.Generic.List[object]]::new()
       foreach ($Section in $SectionList) {
-        if ($Section.Heading -match '下载哪个文件|Which file should I download|Downloads?|校验') { continue }
+        if ($Section.Heading -match '下载哪个文件|下载说明|Which file should I download|Downloads?|校验') { continue }
         $Text = ($Section.Nodes | Get-TextContent | Format-Text)
         if ([string]::IsNullOrWhiteSpace($Text)) { continue }
         $CjkCount = ([regex]::Matches($Text, '[\p{IsCJKUnifiedIdeographs}]')).Count
