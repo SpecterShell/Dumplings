@@ -1,0 +1,39 @@
+StateFormat: 2
+State:
+  Version: "20261224"
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/pixop/video-compare/releases/download/20261224/video-compare-20261224-win10-x86_64.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Release notes:
+      - Added an on-screen warning for commands that require seeking when using non-seekable inputs (e.g. pipes). Playback, buffered frame navigation (A/D), and forward stepping (Shift+D) remain available (#191)
+      - Improved synchronization across multiple right-hand inputs during playback, frame stepping, seeking, and switching inputs with Tab (#191)
+      - Improved seeking accuracy, particularly with MPEG-TS files, and fixed issues when seeking back from the end of a video (#184, #191)
+      - Improved high-DPI handling across Windows, macOS, and Linux, including initial window sizing, mouse panning, scope alignment, and transitions between displays with different pixel densities (#171)
+      - Improved comparison slider responsiveness while paused by limiting GPU texture uploads to the affected regions in both 8-bit and 10-bit display modes (#173, #191)
+      - Fixed spurious FFmpeg warnings during interactive cropping by preserving chroma location information in the video filter graph (#176)
+      - Fixed timestamp rounding issues that could cause skipped frames when comparing videos with different time bases (e.g. MP4 and Matroska) (#191)
+      - Fixed keyframe navigation for videos with non-zero start times
+      - Fixed keyframe navigation while paused near the end of the shorter video (#186)
+      - Fixed timestamp parsing and display, including negative offsets specified via -t/--time-shift (#191)
+      - Fixed on-screen video and UI FPS reporting when playback falls behind or stalls (#192)
+      - Fixed a multithreading issue affecting 10-bit pixel packing and subtraction (#175)
+      - Reduced unnecessary display updates during post-seek resynchronization while preserving intermediate frames during mixed-frame-rate playback (#185, #192)
+      - Reduced CPU usage while waiting for the next frame and improved conversion performance for smaller videos centered with --conversion-fit native (#191)
+      - Reduced memory allocation overhead during pixel format conversion by reusing frame buffers (#172)
+      - Expanded automated unit and integration testing
+      Thanks to @koloved for the ideas behind the high-DPI improvements, frame buffer reuse, and texture upload optimizations.
+      The build for Windows 10 64-bit includes FFmpeg v9.1, SDL2 v2.32.10 and SDL2_ttf v2.24.0 DLLs.
+
+      If you're having trouble comparing videos in real time, see Getting the most out of video-compare on slower hardware for practical tips, command-line examples, and 4K60 benchmarks.
+      This is the final release based on SDL2. The next release will introduce SDL3 and native HDR display support.
+      Merry Christmas! 🌲
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/pixop/video-compare/releases/tag/20261224
+  ReleaseTime: 2026-12-24T07:23:36.0000000Z
