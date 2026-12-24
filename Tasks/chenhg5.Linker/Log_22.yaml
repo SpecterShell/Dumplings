@@ -1,0 +1,38 @@
+StateFormat: 2
+State:
+  Version: 0.7.16
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: linker_v0.7.16_windows_amd64\linker-windows-amd64.exe
+      PortableCommandAlias: linker
+    InstallerUrl: https://github.com/chenhg5/linker/releases/download/v0.7.16/linker_v0.7.16_windows_amd64.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: linker_v0.7.16_windows_arm64\linker-windows-arm64.exe
+      PortableCommandAlias: linker
+    InstallerUrl: https://github.com/chenhg5/linker/releases/download/v0.7.16/linker_v0.7.16_windows_arm64.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      This release fixes internal sites behind a company VPN.
+      - Internal sites through a VPN connect (#445): with a VPN such as Tunnelblick, OpenVPN or a corporate client, an internal address (for example 10.16.x.x) set to direct timed out through Linker. Linker sent the connection out over Wi-Fi instead of through the VPN, even when the address worked without Linker. Direct connections now follow the system's routes: with the system proxy, as for any other app; in Enhanced mode, through the interface the system routes the address to (the VPN's), never back into Linker. With the system proxy, that also means connections to your lines go through a full-tunnel VPN when one is on, as other apps' do.
+      - Internal names in Enhanced mode (#445): names that go direct are now looked up as the system does. The hosts file comes first (/etc/hosts, Windows' hosts). Then come, on a Mac, the DNS servers a VPN sets for its internal domains (scutil --dns). Every other name goes to the network's DNS server, as before. On a Mac, this needs the updated Linker Helper: Linker asks for it when you turn Enhanced mode on, or choose Update now when it says The Linker Helper is from an older version.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      这一版修好了公司 VPN 后面的内网网站。
+      - 通过 VPN 访问内网能连上了（#445）： 开着 Tunnelblick、OpenVPN 或公司 VPN 客户端时，设为直连的内网地址（比如 10.16.x.x）通过 Linker 会超时，因为 Linker 把连接从 Wi-Fi 发出去，而不是走 VPN，即使不经过 Linker 能访问。现在直连跟随系统路由：系统代理模式下和其他 App 一样；「增强模式」下走系统给这个地址选的网卡（也就是 VPN 的），不会绕回 Linker 自己。系统代理模式下这也意味着：开着全局 VPN 时，连到线路的连接也会和其他 App 一样走 VPN。
+      - 「增强模式」下的内网域名（#445）： 直连的域名现在和系统一样解析：先查 hosts 文件（/etc/hosts、Windows 的 hosts），在 Mac 上再用 VPN 为内网域名设置的 DNS（scutil --dns 里能看到），其余域名和以前一样交给网络的 DNS。Mac 上需要更新「Linker Helper」：开启「增强模式」时 Linker 会提示，或者在提示「Linker Helper 是旧版本」时点「立即更新」。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/chenhg5/linker/releases/tag/v0.7.16
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/chenhg5/linker/releases/tag/v0.7.16
+  ReleaseTime: 2026-12-24T17:50:30.0000000Z
