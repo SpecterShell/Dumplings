@@ -1,0 +1,45 @@
+StateFormat: 2
+State:
+  Version: 0.1.9.039
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.039/KuKu-Remote-windows-x64-setup.exe
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.039/KuKu-Remote-windows-x64.msi
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.9.039
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.9.039
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      优化更新存储空间不足提示、自动清理旧安装包与过旧版本信令退避、修复透明代理误报在线、Windows 4K NVENC 零拷贝与 Wi-Fi 局域网 QoS/UDP 抖动、新增开机 Webhook 账号级端到端加密同步（可选）等 7 项更新
+      📋 中文更新说明
+      - [修复 · ota] 下载更新包前自动清理 updates/ 与 Android cacheDir/updates/ 中残留的旧安装包与分片文件；遇到磁盘空间不足（os error 28/112 / ENOSPC）立即中止无意义镜像重试并返回多语言友好提示（建议保留至少 200 MB）；对过旧客户端被拒（client_verification_required）的信令重连退避至 60 秒，避免每 1.2–2.5 秒频繁刷屏。
+      - [修复 · network,video,windows,mobile] 修复 #97：局域网/自定义端点探测升级为 WebSocket 101 + X-KuKu-Host-Proof + 1-RTT KRP X25519 E2EE 活体与身份校验（兼容旧版被控端），不再被 EasyTier/Clash/sing-box 透明代理裸 TCP 握手误报为在线。修复 #96：打通 Windows DXGI/WGC → 共享 ID3D11Device → ID3D11VideoProcessor → D3D11 NVENC 零 CPU 回读直通编码链路（失败或开启 KuKu-GFX/HDR 时自动无感回退 RGBA）；将 KRP-UDP 单帧分片上限提升至 2800（约 2.68 MiB，经 KRP_HELLO_FLAG_LARGE_UDP_FRAGS 兼容旧端 1200 上限），并放宽 Wi-Fi 局域网 LanDirect → WanP2pDirect 误降级阈值（握手 >=55ms / 连续 15 次 ACK min_rtt >=40ms / <18ms 持续 3s 恢复）。修复 #95 #6：双击拖动启动前先刷新未完成的 40ms 点击脉冲抬起事件，消除快速双击拖动时被定时器误抬起按键的竞态。
+      - [优化 · wol/sync] 支持在「远程开机 Webhook」设置中按需开启账号级端到端加密同步（kuku-webhook://enc1/，PBKDF2-SHA256 210k + AES-256-GCM 域隔离 AAD，仅上传密文，基于时间戳与删除墓碑 LWW 合并）；退出登录自动重置本机同步开关防跨账号串传，且默认保持仅本机保存。
+      - [修复 · discovery] 将自定义端点与覆盖网络存活探测从裸 TCP 连接升级为 1-RTT KRP 协议探活与主机身份校验（WS 101 + X-KuKu-Host-Proof + 0x7E X25519 握手），零认证副作用并消除 EasyTier/Clash/TUN 代答 SYN 导致的假在线。
+      - [修复 · input/mobile] 双击并拖动（或双击长按）期间不再发出 buttons=0 的预拖拽悬停偏移，并将拖拽起点严格锚定在第一次点击像素（例如 Windows 1–4px 缩放边框）。
+      - [修复 · input/display] 按下鼠标按键期间禁止未锁定边缘自动平移，并收紧非 DOM 相对鼠标回中边界及延长防抖窗口，解决窗口长按拖拽自动下移；统一 WGC/GPU 零拷贝光标嵌入标记，避免 DXGI→WGC 切换时叠加双光标，并在拖拽期间跳过输入线程同步等待；修复 MttVDD 无线副屏配置同步与重载竞态、补充标准分辨率吸附及 1080p 回退，新增 SetDisplayConfig SDC_ALLOW_CHANGES 扩展拓扑容错，并将创建副屏 RPC 超时从 120s 收紧至 45s 且加入 50s/8s UDP 防误降级宽限期。
+      - [优化 · video/nvenc] Windows D3D11 NVENC 在 nvEncOpenEncodeSessionEx 返回 NV_ENC_ERR_INVALID_VERSION 时串行重试并自动回退至 API v11.1，同时过滤 0 显存/虚拟 DXGI 适配器并丰富降级日志；消除未缩放 padded 行距场景下 rgba_to_nv12_scaled_strided_into_slice 的 packed_scratch 中转与单线程回写拷贝，直接复用 Nv12WorkerPool 并行转换。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      KuKu Remote v0.1.9.039 (2026-12-24)
+      Improve OTA disk-full handling, stale installer cleanup, and outdated client signal backoff, Fix transparent proxy false-online probe, Windows 4K NVENC GPU zero-copy & Wi-Fi LAN QoS/UDP, Add optional E2EE account sync for power-on webhooks & 4 More Updates
+      🐛 Bug Fixes
+      - ota: Automatically prune superseded installers and partial files from updates/ and Android cacheDir/updates/ before downloading, fail fast with a localized storage-full error (suggesting >= 200 MB free) instead of retrying mirrors on ENOSPC/os error 28/112, and back off signal reconnects to 60s on client_verification_required.
+      - network,video,windows,mobile: Fix #97: Upgrade LAN/custom endpoint liveness probing from raw TCP connect to HTTP/1.1 WS 101 + keyed X-KuKu-Host-Proof + 1-RTT KRP X25519 E2EE handshake (backward compatible with legacy hosts), eliminating false-online status behind EasyTier/Clash/sing-box transparent proxies. Fix #96: Wire Windows DXGI/WGC → shared ID3D11Device → ID3D11VideoProcessor → D3D11 NVENC zero-copy GPU encode path with automatic RGBA fallback; raise KRP-UDP max video fragments to 2800 (~2.68 MiB, gated via KRP_HELLO_FLAG_LARGE_UDP_FRAGS for legacy 1200-frag compatibility) and tune Wi-Fi LAN QoS reclassification (handshake >=55ms / 15-ACK min_rtt >=40ms / <18ms 3s recovery). Fix #95 #6: Flush pending 40ms tap pulse before starting double-tap-and-drag to avoid premature mouse-up.
+      - discovery: Upgrade saved endpoint TCP liveness probing from bare TCP connect to zero-side-effect KRP protocol and host-identity verification (WS 101 + X-KuKu-Host-Proof + 1-RTT 0x7E X25519), eliminating false-online peers behind EasyTier/Clash/TUN proxies.
+      - input/mobile: Suppress pre-drag buttons=0 cursor drift during double-tap-and-drag and anchor drag start (and double-tap-hold) strictly to the first tap point on narrow Windows resize borders.
+      - input/display: Pause unlocked edge auto-pan while mouse buttons are held, tighten non-DOM recenter warp margins and expiry window to stop drag-hold downward drift; unify WGC/GPU zero-copy embedded-cursor tracking to prevent stacked double cursors during DXGI->WGC fallback and skip host-guard busy-wait mid-drag; fix MttVDD XML sync and reload race, snap desktop second-display resolutions to standard presets with 1080p fallback, add SDC_ALLOW_CHANGES extend topology handling, tighten CreateVirtualDisplay timeout to 45s, and add a UDP drought grace window.
+      ✨ Improvements & Architecture
+      - wol/sync: Add opt-in end-to-end encrypted account sync for per-device power-on webhooks (kuku-webhook://enc1/ with domain-separated AAD, ciphertext-only upload, LWW merge with deletion tombstones, and sign-out reset to prevent cross-account leakage). Local-only by default.
+      - video/nvenc: Serialize Windows D3D11 NVENC session creation with automatic v12.0->v11.1 fallback on NV_ENC_ERR_INVALID_VERSION and filter virtual/0-VRAM DXGI adapters with richer demotion logs; eliminate the packed_scratch bounce and single-threaded scatter copy in unscaled strided NV12 conversion by writing directly via Nv12WorkerPool.
+  RealVersion: 0.1.9
+  ReleaseTime: 2026-12-24T04:51:00.0000000Z

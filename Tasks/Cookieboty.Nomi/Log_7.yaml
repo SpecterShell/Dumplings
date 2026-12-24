@@ -1,0 +1,48 @@
+StateFormat: 2
+State:
+  Version: 2.6.9
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/Cookieboty/nomi/releases/download/v2.6.9/Nomi-Setup-2.6.9.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      Nomi· 诺米 2.6.9
+      这次补齐了灵动岛与委派审批的「本会话允许」选项和同步委派自动放行，新增空间画板引用缩略图预览，并集中修复了会话导出、分叉、文件编辑、Git 变更与模型质量统计的一批问题。
+      - 完善灵动岛与委派审批：灵动岛、任务审批与委派子任务卡片/抽屉统一支持「本会话允许」等完整权限选项并正确透传授权项。
+      - 接入同步委派自动放行：在沙箱或自动档下自动放行确定性安全命令，同时保留凭据、破坏性、对外操作与计划执行审批，不绕过 Claude 原生自动分类器。
+      - 新增空间画板引用缩略图：输入框与用户消息自动展示 studio://doc/ 引用的图片缩略图（多图最多展示 6 张并带 +N 入口，整篇文档加载封面图），支持灯箱大图查看与文档更新后自动刷新，非图片项展示可读回退标签。
+      - 修复会话导出与分叉截断：Markdown/JSON 导出包含全部历史而不只是已加载分页；分叉「全部轮次」不再被 40 轮上限截断；压缩与分叉后保留中途补充内容。
+      - 修复提问回溯与附件保留：按 ↑ 找回带附件的提问不再露出内部标记，重发时正确沿用新附件。
+      - 修复文件编辑与 Git 变更视图：保留文件名末尾空格与原有文件权限位（撤销脚本修改后仍可执行）；失败、仅预览与剪贴板写入不再误记入「已更改」；Git 子目录正确显示增删数并查看 Diff。
+      细节
+      - 修复 CRLF 文件在 Diff 与编辑间切换时误标未保存的问题，保存时保留原有换行符而不擅自改为 LF。
+      - 修复 replaceAll 多处替换的行数统计偏差，使其反映实际替换次数；无法拿到精确次数时保留 +/- 概览并标注统计不完整。
+      - 修复模型质量请求明细 CSV 导出静默截断到 1000 条的问题，改为导出当前筛选范围内的全部记录。
+      - 修复模型质量记录清理与保留逻辑，按本地日历日比较，跨夏令时结束时不再少保留一天。
+      - 调整权限超时定时器在分发事件前就绪，避免同步回复监听触发残留的待审批条目。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      This release adds "Allow for this session" approval options across Dynamic Island and delegation flows with safe-command auto-allow for synchronous delegations, introduces Studio reference thumbnails in the composer and user messages, and resolves a batch of session, editing, Git, and model-quality bugs.
+      - Completed session approval options: Dynamic Island, task approvals, and delegate cards/drawers now expose full permission options including "Allow for this session" and forward the selected option ID.
+      - Added safe-command auto-allow for synchronous delegations: deterministic safe commands auto-run under sandboxed or auto modes while preserving credential, destructive, outbound, and plan guards and never bypassing Claude's native auto-mode classifier.
+      - Added Studio reference thumbnails: composer and user messages render image thumbnails for studio://doc/ quotes (capped at 6 with a +N trigger, loading cover thumbnails for whole-doc quotes), open a lightbox preview, refresh automatically when a document changes, and show readable fallbacks for non-image items.
+      - Fixed conversation export and fork limits: Markdown/JSON export covers full history instead of only loaded pages; "all turns" forks are no longer capped at 40 turns; interjected messages survive compaction and forking.
+      - Fixed composer recall with attachments: recalling a message via ArrowUp strips internal markers and reattaches files/images for resend with regenerated IDs.
+      - Fixed file editing and Git changes: preserved trailing spaces in filenames and existing executable permission bits on write; excluded failed, dry-run, and clipboard writes from Changed Files; matched subdirectory Git status paths correctly for line counts and diffs.
+      Details
+      - Fixed CRLF files falsely showing unsaved drafts when switching between Diff and Edit views, and preserved CRLF line endings on save instead of converting to LF.
+      - Scaled fs_edit replaceAll diff stats by the actual replacement count, and flagged stats as incomplete when the count is unavailable while keeping approximate +/- counts visible.
+      - Fixed quality request CSV export silently stopping at 1,000 rows so it now exports every record matching the active filter.
+      - Compared local calendar days for quality ledger retention so DST-end transitions no longer drop an extra retained day.
+      - Armed permission timeouts before emitting events so synchronous listeners never leave ghost pending approval entries.
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/Cookieboty/nomi/releases/tag/v2.6.9
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/Cookieboty/nomi/releases/tag/v2.6.9
+  ReleaseTime: 2026-12-24T05:29:29.0000000Z
