@@ -1,4 +1,4 @@
-param($Context)
+﻿param($Context)
 
 $Object1 = Invoke-GitHubApi -Uri 'https://api.github.com/repos/Tianyu199509/DeskBox/releases/latest'
 
@@ -29,7 +29,7 @@ if ($TaskUpdate.NeedsMetadata) {
       $ReleaseNotesTitleNode = $ReleaseNotesObject.SelectNodes('./h1|./h2|./h3').Where({ $_.InnerText -notmatch "[${CJK}]" }, 'First')
       $ReleaseNotesCNTitleNode = $ReleaseNotesObject.SelectNodes('./h1|./h2|./h3').Where({ $_.InnerText -match "[${CJK}]" }, 'First')
       if ($ReleaseNotesTitleNode -and $ReleaseNotesCNTitleNode) {
-        $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode[0].NextSibling; $Node -and -not ($Node.Name -match '^h\d$' -and ($Node.InnerText -match 'Downloads') -or ($Node.InnerText -match "[${CJK}]")); $Node = $Node.NextSibling) { $Node }
+        $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode[0].NextSibling; $Node -and $Node -ne $ReleaseNotesCNTitleNode[0] -and -not ($Node.Name -match '^h\d$' -and $Node.InnerText -match 'Downloads|下载'); $Node = $Node.NextSibling) { $Node }
         # ReleaseNotes (en-US)
         $TaskUpdate.CandidateState.Locale += [ordered]@{
           Locale = 'en-US'
@@ -37,7 +37,7 @@ if ($TaskUpdate.NeedsMetadata) {
           Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
         }
 
-        $ReleaseNotesCNNodes = for ($Node = $ReleaseNotesCNTitleNode[0].NextSibling; $Node -and -not ($Node.Name -match '^h\d$' -and $Node.InnerText -match '下载'); $Node = $Node.NextSibling) { $Node }
+        $ReleaseNotesCNNodes = for ($Node = $ReleaseNotesCNTitleNode[0].NextSibling; $Node -and $Node -ne $ReleaseNotesTitleNode[0] -and -not ($Node.Name -match '^h\d$' -and $Node.InnerText -match 'Downloads|下载'); $Node = $Node.NextSibling) { $Node }
         # ReleaseNotes (zh-CN)
         $TaskUpdate.CandidateState.Locale += [ordered]@{
           Locale = 'zh-CN'
