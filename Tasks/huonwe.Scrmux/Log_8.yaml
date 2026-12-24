@@ -1,0 +1,34 @@
+StateFormat: 2
+State:
+  Version: 2.7.1
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/scrmux/scrmux/releases/download/v2.7.1/scrmux-windows-amd64.exe
+  - Architecture: arm64
+    InstallerType: portable
+    InstallerUrl: https://github.com/scrmux/scrmux/releases/download/v2.7.1/scrmux-windows-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Scrmux v2.7.0
+      ⚠️ Breaking Change (Docker): Default data directory changed from ./data to /data
+      ⚠️ 破坏性变更（Docker）：容器内默认 data 目录由 ./data 改为 /data
+      When upgrading your container, make sure to update the container-side mount path in your docker-compose.yml from ./data to /data so your existing config.yml, scrmux.db, and state are preserved:
+      升级 / 重建容器时，请记得将 docker-compose.yml 中容器内的挂载路径从 ./data 改为 /data，以免丢失现有 config.yml 与 scrmux.db 等数据：
+      Before: 修改前：
+      volumes:
+        - /dev/bus/usb:/dev/bus/usb
+        - ./data:./data
+      After: 修改后：
+      volumes:
+        - /dev/bus/usb:/dev/bus/usb
+        - ./data:/data
+      Scrmux v2.7.1
+      - Added translations for i18n
+      - Plugin Store on the toolbar is now back
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/scrmux/scrmux/releases/tag/v2.7.1
+  ReleaseTime: 2026-12-24T07:32:27.0000000Z
