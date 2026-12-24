@@ -1,0 +1,49 @@
+StateFormat: 2
+State:
+  Version: 5.0.2
+  Installer:
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/norsehorse-dev/RelayPonyDesktop/releases/download/v5.0.2/RelayPony-windows.msi
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/norsehorse-dev/RelayPonyDesktop/releases/tag/v5.0.2
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      RelayPony Desktop 5.0.2 is mostly a Windows release.
+      - The Windows app is now a native program with no Java inside, so it opens in a fraction of a second. The installer updates an older version in place, and the portable zip keeps using its data folder. It needs a 64-bit processor from about 2009 or later. (#7)
+      - On Windows, received files now go to the Downloads folder Windows reports, including when you have moved it to another drive. Before, files sent to an installed copy could show as sent and never arrive. (#5)
+      - If the folder for received files can't be written to, RelayPony says so and turns the transfer down, so the sender doesn't think it went through.
+      - Windows has a command line program, relaypony-cli.exe, next to RelayPony.exe. (#8)
+      - On every system, commands now return an exit code that scripts can check, and errors go to stderr. The README lists the codes. (#8)
+      - On macOS and Linux the window now opens while the app is still loading. These builds still use Java.
+      - Building from source uses rustup's cargo when it is installed, even with another cargo earlier in PATH. (#4)
+      No protocol changes since 5.0.1. The core is the RelayPonyAndroid submodule at its v5.0.1 tag.
+  ReleaseTime: 2026-12-24T04:27:07.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: NorseHorse.RelayPony
+    PackageVersion: 5.0.2
+    SourceVersion: 5.0.2
+    PackageLocale: en-US
+    PublicationBindings:
+    - Mode: PullRequest
+      Writer:
+        Kind: GitHub
+        RepositoryId: "395891736"
+        ManifestPath: manifests
+      Destination:
+        Kind: GitHub
+        RepositoryId: "197275551"
+        ManifestPath: manifests
+      BaseRef: master
+  Lookup:
+    Repository: norsehorse-dev/RelayPonyDesktop
+    Tag: v5.0.2
+    ReleaseId: "495618320"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []

@@ -1,0 +1,24 @@
+StateFormat: 2
+State:
+  Version: 0.2.73
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/hongfaqiu/strata-manager/releases/download/v0.2.73/Strata.Manager_0.2.73_x64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      - component:strata-dsv41 shape engine references in run configs are now recognised (#320): the upstream Strata 0.2.39+ DeepSeek-V4.1-Flash-1214 shape engine strata-dsv41 was missing from the known shapes list, so configs were rejected as an unknown component. It now resolves like the other shape engines, including the component:strata-dsv41/<program> form.
+      - A failed, cancelled or rolled-back update no longer leaves the active profile bound to a deleted runtime folder (#319): cleanup and leftover detection now protect runtimes referenced by registered profiles and the one selected in strataSelectedRuntime, and switch/delete keep strataSelectedRuntime and automaticRuntimeInstallation in sync; a failed or cancelled new install no longer erases the last valid automatic installation record; rollback refuses to rebind a profile to a removed runtime folder; and at startup/service start a stale binding is reconciled to a valid installed runtime (preferring the automatic installation record, then the config cwd, then the newest valid version; a binding that still exists is never switched). When no valid runtime exists the error is a clear bilingual STARTUP_RUNTIME_MISSING instead of a raw file-missing failure.
+      - The Mac engine stays pinned at 0.1.47.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      - 运行配置里的 component:strata-dsv41 形状引擎引用现在能识别了（#320）：上游 Strata 0.2.39+ 的 DeepSeek-V4.1-Flash-1214 形状引擎 strata-dsv41 之前不在已知形状列表里，配置会被判成「运行配置引用了未知组件 strata-dsv41」。现在与其它形状引擎一样可识别（含 component:strata-dsv41/<程序> 形式）。
+      - 更新失败/取消/回滚后不再让活动配置绑到已被删掉的运行环境上（#319）：清理/遗留判定现在会保护已登记配置引用和 strataSelectedRuntime 选中的运行环境，切换和删除时同步更新 strataSelectedRuntime 与 automaticRuntimeInstallation；失败或取消的新装不再抹掉上一次有效的自动安装记录；回滚不再把配置绑回已不存在的运行环境目录；启动和服务启动时会把陈旧绑定自动校正到本机可用的运行环境（优先自动安装记录，其次配置的 cwd，再次最新的可用版本；绑定仍有效时绝不切换），找不到可用运行环境时给出清晰的中英双语 STARTUP_RUNTIME_MISSING 错误而不是原始的文件缺失报错。
+      - Mac 引擎仍固定 0.1.47。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/hongfaqiu/strata-manager/releases/tag/v0.2.73
+  ReleaseTime: 2026-12-24T04:55:19.0000000Z
