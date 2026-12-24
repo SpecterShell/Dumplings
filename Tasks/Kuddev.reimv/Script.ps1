@@ -1,4 +1,4 @@
-param($Context)
+﻿param($Context)
 
 $Release = Invoke-DumplingsTaskSource
 
@@ -21,26 +21,59 @@ if ($Update.NeedsMetadata) {
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
     if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
-      $Sections = $Release.body -split '(?m)^\s*---\s*$', 2
-      if ($Sections.Count -eq 2) {
+      $ReleaseNotesObject = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+      $SectionList = [System.Collections.Generic.List[object]]::new()
+      $CurrentHeading = ''
+      $CurrentNodes = [System.Collections.Generic.List[object]]::new()
+      for ($Node = $ReleaseNotesObject.FirstChild; $Node; $Node = $Node.NextSibling) {
+        if ($Node.Name -eq 'hr' -or $Node.Name -match '^h[1-3]$') {
+          if ($CurrentNodes.Count -gt 0) {
+            $SectionList.Add([pscustomobject]@{ Heading = $CurrentHeading; Nodes = $CurrentNodes.ToArray() })
+            $CurrentNodes = [System.Collections.Generic.List[object]]::new()
+          }
+          if ($Node.Name -match '^h[1-3]$') {
+            $CurrentHeading = $Node.InnerText.Trim()
+            $CurrentNodes.Add($Node)
+          } else {
+            $CurrentHeading = ''
+          }
+        } else {
+          $CurrentNodes.Add($Node)
+        }
+      }
+      if ($CurrentNodes.Count -gt 0) {
+        $SectionList.Add([pscustomobject]@{ Heading = $CurrentHeading; Nodes = $CurrentNodes.ToArray() })
+      }
+
+      $ZhNodes = [System.Collections.Generic.List[object]]::new()
+      $EnNodes = [System.Collections.Generic.List[object]]::new()
+      foreach ($Section in $SectionList) {
+        if ($Section.Heading -match '下载哪个文件|Which file should I download|Downloads?|校验') { continue }
+        $Text = ($Section.Nodes | Get-TextContent | Format-Text)
+        if ([string]::IsNullOrWhiteSpace($Text)) { continue }
+        $CjkCount = ([regex]::Matches($Text, '[\p{IsCJKUnifiedIdeographs}]')).Count
+        $LatinCount = ([regex]::Matches($Text, '[A-Za-z]')).Count
+        if ($CjkCount -gt 0 -and ($CjkCount * 3 -ge $LatinCount -or $Section.Heading -match '[\p{IsCJKUnifiedIdeographs}]')) {
+          foreach ($N in $Section.Nodes) { $ZhNodes.Add($N) }
+        } else {
+          foreach ($N in $Section.Nodes) { $EnNodes.Add($N) }
+        }
+      }
+
+      if ($ZhNodes.Count -gt 0) {
         # ReleaseNotes (zh-CN)
         $Update.CandidateState.Locale += [ordered]@{
           Locale = 'zh-CN'
           Key    = 'ReleaseNotes'
-          Value  = $Sections[0] | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+          Value  = $ZhNodes | Get-TextContent | Format-Text
         }
+      }
+      if ($EnNodes.Count -gt 0) {
         # ReleaseNotes (en-US)
         $Update.CandidateState.Locale += [ordered]@{
           Locale = 'en-US'
           Key    = 'ReleaseNotes'
-          Value  = $Sections[1] | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
-        }
-      } else {
-        # ReleaseNotes (en-US)
-        $Update.CandidateState.Locale += [ordered]@{
-          Locale = 'en-US'
-          Key    = 'ReleaseNotes'
-          Value  = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+          Value  = $EnNodes | Get-TextContent | Format-Text
         }
       }
     } else {
