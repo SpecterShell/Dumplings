@@ -23,10 +23,12 @@ if ($TaskUpdate.NeedsMetadata) {
       $Skip = $false
       $SkippedHeadingLevel = 0
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node -and -not ($Node.Name -match '^h\d$' -and $Node.InnerText -match 'Earlier'); $Node = $Node.NextSibling) {
+        if ($Node.Name -eq 'details' -and $Node.InnerText -match 'Install|Download') { continue }
+        if ($Node.InnerText.Trim() -eq 'All versions') { continue }
         if ($Node.Name -match '^h([1-6])$') {
           $HeadingLevel = [int]$Matches[1]
           if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-            $Skip = $Node.InnerText -match 'Install'
+            $Skip = $Node.InnerText -match 'Install|Download'
             if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
           }
         }
