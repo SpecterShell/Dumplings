@@ -1,0 +1,48 @@
+StateFormat: 2
+State:
+  Version: 1.2.5
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://static.qoder.com.cn/qoder-cli-cn/releases/1.2.5/qoderclicn-windows-x64.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://static.qoder.com.cn/qoder-cli-cn/releases/1.2.5/qoderclicn-windows-arm64.zip
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      优化 Windows 稳定性、启动性能与 Hook 拦截能力
+      - PreModelSwitch 同步 Hook 现支持拦截显式模型切换，拦截后保留当前模型
+      - 优化多个 CLI 实例同时启动时的性能，减少重复读取系统信息的开销
+      - 修复在同一窗口新建、清空或恢复同项目会话时，后台任务被终止的问题
+      - 修复 Windows 下历史工作区不可达时，后台 AI 代码统计可能导致模型无法加载并反复重启的问题
+      - 修复宿主工具审批批准未生效时仍保存会话授权，导致后续调用被错误放行的问题
+      - 修复 Windows 下删除文件时因盘符大小写不一致而误报符号链接的问题
+      - 修复 Windows 慢盘环境下，用户技能目录含子级软链时启动卡顿或超时的问题
+      - 修复 SDK 请求默认被识别为 CLI，导致实时用量与控制台产品识别不一致的问题
+  ReleaseTime: 2026-12-24T11:57:50.0430000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: Alibaba.QoderCLI.CN
+    PackageVersion: 1.2.5
+    SourceVersion: 1.2.5
+    PackageLocale: zh-CN
+    PublicationBindings:
+    - Mode: PullRequest
+      Writer:
+        Kind: GitHub
+        RepositoryId: "395891736"
+        ManifestPath: manifests
+      Destination:
+        Kind: GitHub
+        RepositoryId: "197275551"
+        ManifestPath: manifests
+      BaseRef: master
+  Lookup: {}
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []

@@ -1,0 +1,48 @@
+StateFormat: 2
+State:
+  Version: 1.2.5
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://qoder-ide.oss-accelerate.aliyuncs.com/qodercli/releases/1.2.5/qodercli-windows-x64.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://qoder-ide.oss-accelerate.aliyuncs.com/qodercli/releases/1.2.5/qodercli-windows-arm64.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Improved Windows Stability, Startup Performance, and Hook Controls
+      - Fixed SDK model switches bypassing Hook confirmation: when confirmation cannot be obtained, the current model is retained. Requires an updated CLI
+      - Improved performance when multiple CLI instances start simultaneously, reducing the overhead of repeatedly reading system information
+      - Background tasks now keep running when you start or clear a conversation or resume one in the same project, and remain available to view and stop from the new conversation
+      - Fixed an issue on Windows where background AI code statistics could prevent models from loading and cause repeated restarts when a historical workspace was unreachable
+      - Fixed an issue where session permissions were saved even when the host’s tool approval did not take effect, incorrectly allowing subsequent tool calls
+      - On Windows, deleting a file with mismatched drive-letter casing now provides the exact path to retry instead of incorrectly reporting a symbolic link
+      - Fixed startup stalls or timeouts on Windows with slow disk I/O when user skill directories contain nested symbolic links
+      - Fixed SDK requests being incorrectly identified as CLI, causing inconsistent product identification between real-time usage and the console
+  ReleaseTime: 2026-12-24T11:58:28.6230000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: Alibaba.QoderCLI
+    PackageVersion: 1.2.5
+    SourceVersion: 1.2.5
+    PackageLocale: en-US
+    PublicationBindings:
+    - Mode: PullRequest
+      Writer:
+        Kind: GitHub
+        RepositoryId: "395891736"
+        ManifestPath: manifests
+      Destination:
+        Kind: GitHub
+        RepositoryId: "197275551"
+        ManifestPath: manifests
+      BaseRef: master
+  Lookup: {}
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []

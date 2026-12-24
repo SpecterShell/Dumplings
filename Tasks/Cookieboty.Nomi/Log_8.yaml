@@ -1,0 +1,42 @@
+StateFormat: 2
+State:
+  Version: 2.6.10
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/Cookieboty/nomi/releases/download/v2.6.10/Nomi-Setup-2.6.10.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      Nomi· 诺米 2.6.10
+      这次升级了内存守护两层自愈，修复了 Claude Code 子任务自动放行卡死、后台回写元信息缺失与误报切换底座，并将图片查看器的放大操作改为应用内全窗口灯箱。
+      - 升级内存守护两层自愈：超限时优先只清理暴走的工具子进程（如测试与开发服务器），保留 CLI 主进程并注入降并发提示继续执行；需要整树强杀时先写清中止原因，并在冷却且内存缓解后有界自动续跑完成剩余任务。
+      - 修复 Claude Code 子任务卡死：修复会话级自动放行协议缺陷，补充 15 分钟轮次静默超时看守，并打通后台同步委派的真实活动心跳。
+      - 修复后台任务回写显示：后台任务、委派与跟进结果写回来源会话时保留实际执行底座、模型、耗时与用量，并修正切换底座提示比对逻辑，避免从后台返回后误报「已切换底座」。
+      - 修复图片查看器放大查看：右上角放大按钮改为打开应用内全窗口灯箱，支持按钮、滚轮与触控板缩放、拖拽平移、单步切图、复制、下载与独立 Esc 关闭，点击大图也可直接放大。
+      细节
+      - 内存守护进行精准清理时会保护沙箱包装层、CLI 主进程与轻量 MCP helper，按深度从深到浅先终止叶节点子进程。
+      - 修复托管主对话内存强杀后原因被通用重启文案覆写或误标为「已停止生成」的问题；达到 15 分钟最多 2 次自动续跑上限后显示明确提示并交由用户处理。
+      - 主对话与标签页的「中途换底座 / 换模型」提示比对会跳过后台回写消息、上下文压缩消息及空闲 /bg 纯占位卡片。
+      - 灯箱打开期间暂停底层查看器的方向键监听，防止左右切图连跳两张。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      This release upgrades the memory guard with two-tier self-healing, fixes Claude Code session auto-allow deadlocks, preserves background task metadata without false runtime-switch banners, and replaces broken native fullscreen image zoom with an in-app lightbox.
+      - Two-tier memory guard self-healing: trims runaway child processes first while keeping the CLI process alive with a lower-memory steer prompt; when a full process-tree abort is required, records the exact reason and runs bounded auto-continue after cooldown once memory pressure eases.
+      - Fixed Claude Code subagent stalls: resolved the session auto-allow protocol deadlock, added a 15-minute idle watchdog for Claude turns, and wired real activity heartbeats for synchronous background delegations.
+      - Fixed background task result metadata: preserved the actual runtime backend, model, duration, and token usage on background/delegate/follow-up messages, and excluded background results from runtime-switch comparisons to stop false banners.
+      - Fixed image viewer zoom: replaced native requestFullscreen with the in-app full-window lightbox supporting button/wheel/pinch zoom, drag panning, single-step navigation, copy, download, independent Esc dismissal, and click-to-zoom on the main image.
+      Details
+      - Child-process trimming protects sandbox wrappers, the CLI process, and lightweight MCP helpers, terminating deeper leaf descendants first.
+      - Preserved memory-abort reasons across checkpoint recovery instead of overwriting them with generic restart text or marking turns as manually stopped; shows an explicit exhausted notice after 2 auto-continues within 15 minutes.
+      - Runtime/model switch banners now ignore background results, compaction entries, and plain idle /bg placeholder cards.
+      - Paused underlying viewer arrow-key handlers while the lightbox is open to avoid double-stepping between images.
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/Cookieboty/nomi/releases/tag/v2.6.10
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/Cookieboty/nomi/releases/tag/v2.6.10
+  ReleaseTime: 2026-12-24T12:38:08.0000000Z
