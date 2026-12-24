@@ -1,0 +1,103 @@
+StateFormat: 2
+State:
+  Version: 1.9.0
+  Installer:
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/dividebysandwich/sdroxide/releases/download/v1.9.0/sdroxide-v1.9.0-windows-x86_64.msi
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/dividebysandwich/sdroxide/releases/tag/v1.9.0
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Highlights
+      - RADE V2: FreeDV digital voice moves to the waveform of FreeDV 3.0. It does not work with RADE V1 (FreeDV 2.x), and it is upper sideband on every band. See Notes
+      - I/Q for MAP65 and QMAP: a 96 kHz slice of the band over UDP for EME, with no virtual sound card (#1065)
+      - Sound card receiver: an antenna on a sound card's line input becomes a VLF/LF receiver, up to half the card's sample rate
+      - Hermes Lite 2 power calibration: a wizard that turns the forward detector's reading into watts, also with an external bridge
+      - RSID: fldigi-compatible mode identification. A skimmer finds RSID bursts across the visible band and marks them on the waterfall, and TXID sends one before your own transmissions
+      - TCI: CW from the CW panel now keys a SunSDR or other ExpertSDR radio (#1054), and Windows no longer disconnects periodically
+      - PlutoSDR: a transmitter switch for receive-only use, the AGC on the main bar, an S-meter that reads correctly under AGC, and smooth dragging when fully zoomed out
+      - rigctld server: works with CQRLOG, QLog and Trailwave, and the Servers page shows which radio's server you are editing (#1056, #1058, #1066)
+      - KiwiSDR: proxied receivers are no longer listed or opened, because the KiwiSDR project bans users of apps that connect through its proxy (#1069)
+      What's Changed
+      - RADE: RADE V2, compatible with FreeDV GUI 3.0, replaces RADE V1. USB on every band, where 160, 80 and 40 m used to be LSB
+      - RADE: your callsign goes out alongside the speech and repeats every 4.5 s (longer for a compound call, up to 32 characters), so the far end's appears a few seconds into its over instead of at the end
+      - RADE: the panel shows which way to tune when a signal is too far off to lock (more than 31 Hz), and the two stations' combined clock offset
+      - FreeDV Reporter: reports RADEV2 and the sideband, and keeps reporting a station as heard while its signal stays in sync
+      - I/Q for MAP65 and QMAP: 96 kHz of I/Q over UDP in Linrad's timf2 format, with a fixed centre or following the dial, and a level trim. On the WSJT-X UDP page of the settings, off by default. Needs a radio that delivers I/Q; one polarisation (#1065)
+      - Sound card receiver: direct sampling from 0 Hz to half the card's rate (48 to 384 kHz), left or right channel, with decimation /2, /4 or /8. Receive only by @slomkowski in https://github.com/dividebysandwich/sdroxide/pull/1079
+      - Broadcast spots: 62 VLF/LF transmitters added, among them DCF77, MSF, WWVB, JJY, the naval MSK stations and SAQ by @slomkowski in https://github.com/dividebysandwich/sdroxide/pull/1079
+      - Frequencies below 1 MHz read in kHz on the axis, in the tooltips and in the click-tune label by @slomkowski in https://github.com/dividebysandwich/sdroxide/pull/1079
+      - Hermes Lite 2: transmit power calibration. A wizard records the detector at measured power levels, and the transmit meter reads watts from that curve, with full scales from 10 to 1000 W by @radi8 in https://github.com/dividebysandwich/sdroxide/pull/1067
+      - Hermes Lite 2: "Use logarithmic detectors for SWR", for an external bridge with logarithmic detectors such as the AD8307 by @radi8 in https://github.com/dividebysandwich/sdroxide/pull/1067
+      - RSID: fldigi-compatible RSID. A skimmer finds bursts anywhere in the visible wideband I/Q and boxes them on the waterfall; a click switches to the mode, or only moves the cursor when already in a text mode. A TXID chip in the keyboard-mode and Hell panels sends a burst before each transmission. Off by default by @prof7bit in https://github.com/dividebysandwich/sdroxide/pull/1047
+      - PlutoSDR: a Transmitter switch (on by default). Off publishes no transmit channel, so PTT and the Transmit module go away for a Pluto used only as a receiver. The settings tab is split into PlutoSDR, Receive chain and Transmit by @HDZucht in https://github.com/dividebysandwich/sdroxide/pull/1051
+      - PlutoSDR: an LNA MAN / SLOW / FAST chip beside the receive gain. Under AGC the S-meter takes off the gain the AD9361 reports applying, read back five times a second by @HDZucht in https://github.com/dividebysandwich/sdroxide/pull/1051
+      - PlutoSDR: mDNS discovery asks on every network interface, so a Pluto on its USB link or a second network is found on macOS by @HDZucht in https://github.com/dividebysandwich/sdroxide/pull/1051
+      - PlutoSDR: fewer banners. There is none for the transmit attenuation range, and other assumption notices appear once per board and run. A tune refused for being out of range is answered by the dial going back instead of a banner by @HDZucht in https://github.com/dividebysandwich/sdroxide/pull/1051
+      - Settings → Radio: Apply / reconnect also at the top, shown orange while a change has not reached the running radio. The relay's button reads APPLY RELAY by @HDZucht in https://github.com/dividebysandwich/sdroxide/pull/1051
+      - PlutoSDR: "Mute on transmit" under Full duplex silences the speakers during an over. The panadapter, waterfall and decoders keep receiving, so you still see your own downlink and decode your own FT8 by @slomkowski in https://github.com/dividebysandwich/sdroxide/pull/1061
+      - FT8/FT4: "Hold while DX is busy" in the setup panel (on by default). Switch it off to keep calling a station that answers several callers in turn by @slomkowski in https://github.com/dividebysandwich/sdroxide/pull/1063
+      - Satellite lock: remembered across a restart by @slomkowski in https://github.com/dividebysandwich/sdroxide/pull/1064
+      - Satellite lock: restored only when the dial comes back inside the satellite's downlink passband, and with the rotator off
+      - Icom LAN: switching the radio OFF keeps the network session, so ON works from sdroxide again. A failed power command is shown instead of only logged by @K7MDL2 in https://github.com/dividebysandwich/sdroxide/pull/1004
+      - rigctld: a read-only u SCANNING function, 1 while the scanner runs, so a client that follows the dial can leave the scan's steps alone by @AJ6CU in https://github.com/dividebysandwich/sdroxide/pull/1068
+      - rigctld: a Radio picker on the Servers page, as the TCI server has, and a warning when another radio's rigctld server already holds the port (#1056)
+      - PSK skimmer: the windows on 160, 40, 30 and 10 m run from the dial to 3 kHz above it, where PSK signals are by @prof7bit in https://github.com/dividebysandwich/sdroxide/pull/1046
+      Bug Fixes
+      - DRM: the S-meter measures through the filter you set, as in AM. On a quiet frequency it read about 6 dB too high by @dielectric-coder in https://github.com/dividebysandwich/sdroxide/pull/1078
+      - Recording: the REC popup offers I/Q for every radio that delivers it. It was greyed out for HPSDR at 48 and 96 kHz and Flex at 24 and 48 kHz by @slomkowski in https://github.com/dividebysandwich/sdroxide/pull/1079
+      - TCI (Windows): the stream uses non-blocking reads after the handshake. Periodic "Overlapped I/O operation is in progress (os error 997)" disconnects are gone by @K7MDL2 in https://github.com/dividebysandwich/sdroxide/pull/1048
+      - TCI: closing the connection while transmitting always delivers the unkey
+      - TCI: CW goes to the radio's own keyer as cw_macros, at the panel's speed. A radio in CW ignores TX audio, so before this PTT came up with no RF. Hand keying (KEY) is greyed out on TCI (#1054)
+      - PlutoSDR: a run of queued retunes is written once, with the newest frequency. A drag fully zoomed out follows the hand, with no "Radio disconnected — reconnecting…" by @HDZucht in https://github.com/dividebysandwich/sdroxide/pull/1052
+      - PlutoSDR: with RX2 running, both receive chains are told where the shared LO ended up after a coalesced run of retunes
+      - PlutoSDR: a failed AGC gain read-back replaces the control socket, so the next command does not read a stale reply. The gain that is saved and restored stays the operator's, not the AGC's
+      - rigctld: commands without arguments run together on one line (fmv, CQRLOG's poll) are answered in turn instead of with RPRT -1 (#1066)
+      - rigctld: numbers with a decimal comma are accepted, so QLog, Trailwave and other Hamlib clients running under a Czech, German or similar locale can tune (#1058)
+      - Panadapter pairing: the transceiver uses its own converter offset. A QO-100 uplink rig's knob was being converted with the receiver's LNB offset and refused (#1055)
+      - KiwiSDR: receivers at *.proxy.kiwisdr.com are left out of the Public SDRs list, and sdroxide refuses to connect to or check one. A receiver that answers 403 or 429 is no longer retried (#1069)
+      - AtCHAT: a received file never replaces one already in the receive folder, and only the station that started a transfer can add to it, close it or answer for it
+      - AtCHAT: incoming transfers are capped in memory and in the receive folder (1 GiB). A received picture is scaled to the GPU's texture limit, and decoding one is capped
+      Documentation
+      - User manual: RADE V2, I/Q for MAP65 and QMAP, the sound card receiver, Hermes Lite 2 power calibration, RSID and TXID, the Pluto transmitter switch, gain-control chip, S-meter under AGC and Mute on transmit, Hold while DX is busy, the satellite lock across restarts, rigctl's SCANNING function, the rigctld radio picker, CW over TCI, converter offsets in a panadapter pairing, and why proxied KiwiSDRs are left out
+      Build
+      - CI: dtolnay/rust-toolchain pinned to its current master, and the Windows MSI workflow names its toolchain
+      - RADE: the vocoder is built from the Opus 1.6.1 release tarball, not an Opus snapshot and its 183 MB neural model. To build from a copy fetched beforehand, set SDROXIDE_OPUS_TARBALL; it replaces SDROXIDE_OPUS_MODEL
+      Notes
+      - The network protocol version changed (now 248), so remote clients and servers both need 1.9.0.
+      - RADE V2 and V1 cannot hear each other. The station at the other end needs FreeDV 3.0, or sdroxide 1.9.0 or later. On 160, 80 and 40 m RADE is now USB, and FreeDV 3.0 moved its calling frequencies below 10 MHz down 3 kHz to match: 80 m is 3.622 MHz and 40 m is 7.174 MHz. The band buttons in the RADE panel tune there.
+      - DRM S-meter: it reads about 6 dB lower on noise than in 1.8.1, which is correct. Signals read as before.
+      - PlutoSDR S-meter: the meter now takes the receive gain off what it measures. If you calibrated an S-meter offset for a Pluto on 1.8.1 or earlier, check it again.
+      - PSK skimmer windows: the new windows apply to a fresh bandplan.json. An existing one keeps the old PSK rows; delete the file to get a fresh copy of the defaults (that also undoes any edits you made to it), or edit its psk rows by hand.
+      - KiwiSDR: a radio set up with a *.proxy.kiwisdr.com address now refuses to connect and says why. Pick a receiver that has its own address.
+      - rigctld: each radio has its own rigctld server. With several radios, check the Radio picker on Settings → Servers, so that only the radio you mean serves port 4532.
+  ReleaseTime: 2026-12-24T20:37:13.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: dividebysandwich.SDROxide
+    PackageVersion: 1.9.0
+    SourceVersion: 1.9.0
+    PackageLocale: en-US
+    PublicationBindings:
+    - Mode: PullRequest
+      Writer:
+        Kind: GitHub
+        RepositoryId: "395891736"
+        ManifestPath: manifests
+      Destination:
+        Kind: GitHub
+        RepositoryId: "197275551"
+        ManifestPath: manifests
+      BaseRef: master
+  Lookup:
+    Repository: dividebysandwich/sdroxide
+    Tag: v1.9.0
+    ReleaseId: "485159220"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []
