@@ -1,0 +1,107 @@
+StateFormat: 2
+State:
+  Version: 0.86.0
+  Installer:
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/netbirdio/netbird/releases/download/v0.86.0/netbird_installer_0.86.0_windows_amd64.msi
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/netbirdio/netbird/releases/download/v0.86.0/netbird_installer_0.86.0_windows_amd64.exe
+  - Architecture: arm64
+    InstallerType: wix
+    InstallerUrl: https://github.com/netbirdio/netbird/releases/download/v0.86.0/netbird_installer_0.86.0_windows_arm64.msi
+  - Architecture: arm64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/netbirdio/netbird/releases/download/v0.86.0/netbird_installer_0.86.0_windows_arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Release Notes for v0.86.0
+      Security
+      - The reverse proxy limits credential guessing and abusive sources. Header authentication had no attempt limit, and every unseen header value ran a full argon2id check, so a client could guess without bound and use up proxy CPU and memory. Unseen header values now go through the credential limiter first, with a per-service budget of 10 checks refilled one per second, and each value in a request spends its own check. The per-source rule still applies (5 failures in 5 minutes block the source for 15 minutes), credential limits are keyed by IPv4 address or IPv6 /64, and values that already verified skip the limiter. A full credential table now evicts an idle source instead of refusing every new source on every service. The budgets are tuned with --auth-* flags or NB_PROXY_AUTH_* variables. #8852 · #8962
+      - The reverse proxy can rate-limit a source across every service on an instance. An instance-wide limiter, keyed by IPv4 address or IPv6 /64, caps new and concurrent connections before the TLS handshake, and request rate and distinct hostnames per source. Misses (unknown hosts, refused access checks, unsafe paths, rejected credentials) can block a source from every service for a while. It is off by default and set with --ratelimit-* flags or NB_PROXY_RATELIMIT_* variables; observe mode records would-be refusals in metrics and the access log without refusing anything, so limits can be sized first. Overlay traffic and trusted proxies are exempt. #8853
+      - Relays can require post-quantum key exchange and TLS 1.3. NB_RELAY_FORCE_PQ_CONN on the relay allows only the ML-KEM hybrid groups (X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024) and TLS 1.3, removing the classical fallback. NB_RELAY_FORCE_TLS13 requires TLS 1.3 alone, which in practice changes WebSocket connections, since QUIC already uses it. Both apply to the relay server only, and a value that does not parse enforces the policy. Turning on NB_RELAY_FORCE_PQ_CONN locks out clients older than v0.60.3 and TLS-terminating proxies without ML-KEM, so enable it only when every peer supports it. Certificates stay classical. 📖 Environment variables #8923 · #8929
+      - macOS no longer sends lookups to the LAN's DNS server when DHCP hands out . as the domain. The client copied the root domain into the NetBird-Local resolver as a match domain, which made it a catch-all: lookups with no more specific match could go to the LAN's DNS server in clear text, bypassing the primary nameserver group and the exit node. Empty and root values are now skipped, and a stale NetBird-Local entry is removed when no usable domain remains. #8868
+      - The self-hosted installers pin Traefik v3.7.23, which fixes three Traefik security advisories from December 18 that affected the previous pin, v3.7.18. New configurations get the new image; an explicit image override is kept. 📖 Upgrade self-hosted NetBird #9040
+      Behavior changes
+      - RPM installs now confine the daemon with SELinux. The client RPM recommends the new netbird-selinux package, so dnf installs it along with the client and the daemon runs as netbird_t instead of unconfined_service_t. Install with --setopt=install_weak_deps=False to leave it out. See the highlight below for the booleans that turn on optional access. #8416
+      - Windows no longer registers the overlay address in DNS, in every DNS mode. The registration settings are now written before the address is assigned, so a domain controller no longer puts the overlay address into AD DNS on every netbird up. This also applies with --disable-dns and on groups with DNS management turned off, where Windows used to register the address. #9024
+      - MDM key names are matched case-insensitively on iOS and Android, as on Windows and macOS. A mis-cased key, such as ManagementURL, that was logged as managed but did nothing now applies after the upgrade. #8911
+      Highlights
+      📲 Zero-touch enrollment with a setup key from MDM
+      Managed Windows and macOS devices can now join your account on first start, with no one signing in. Set the new setupKey MDM key to a setup key, together with managementURL.
+      The daemon uses the key whenever Management does not know the device: on a fresh profile, after the peer was removed or logged out, while it waits for a login, and on a login from the CLI or the app, where a refused key falls back to SSO. A device Management already knows never spends a use, so restarts do not use the key up. A key Management refuses is not retried until the policy changes, the service restarts, or a user connects again.
+      - The key is ignored unless the same policy pins managementURL. Without the pin, a local user who can change the Management URL could make the daemon send the key to their own server.
+      - Every local user can read the key, and every domain user when it comes from a domain Group Policy. Use a reusable key with a usage limit, a short expiry, and auto-groups that grant only what a new device needs.
+      - Windows and macOS only. The key is redacted in logs.
+      📖 MDM integration: setupKey · #8965
+      👤 Account picker on peer SSO login
+      Microsoft Entra ID refuses an SSO request that carries both a login hint and prompt=select_account. A new account setting, Show Account Picker on Peer Login, makes peers show the identity provider's account picker and leave the login hint out. It also applies when a session is extended, and a wrong account on extend is still rejected by the user check.
+      Turn it on under Settings → Authentication in the Dashboard, or set peer_login_select_account_enabled in the account settings API. Management records an activity event when it changes.
+      - Versions. Management and clients need v0.86.0. Older clients keep their current login behavior. A peer that is not registered yet has no account, so its first login keeps the defaults.
+      - Dashboard. The switch ships in the Dashboard release listed below.
+
+      📖 Enforce periodic user authentication · #9052, #9054, dashboard#961
+      🛡️ SELinux policy for the NetBird daemon
+      Hosts that enforce SELinux can now confine the NetBird daemon instead of running it unconfined. The policy ships as a separate, signed noarch RPM, netbird-selinux, built on EL9 and loading on newer policy such as Fedora 44. It covers the daemon, DNS, firewall and routing, the SSH server, debug bundles and the desktop app's calls to the daemon. The package's scriptlets load the module, relabel the files it covers and restart a running daemon; removing it unloads the module.
+      Optional access is controlled with booleans (setsebool -P <name>=on):
+
+      | Boolean                | Default | Allows                                                                                         |
+      | ---------------------- | ------- | ---------------------------------------------------------------------------------------------- |
+      | netbird_ssh_sessions   | on      | The built-in SSH server to start user sessions                                                 |
+      | netbird_debug_bundle   | on      | Debug bundles to read the journal and list firewall state                                      |
+      | netbird_bind_all_ports | off     | Binding any unreserved TCP port, for SSH remote port forwarding and the local metrics endpoint |
+      | netbird_read_user_home | off     | Reading user home directories, to add the desktop app log to debug bundles                     |
+
+      To make the files labelable, the daemon now writes its routing table name to /etc/iproute2/rt_tables.d/netbird.conf, uses a fixed temporary name for the SSH client config, and runs wall directly.
+      📖 Install on Linux · #8416
+      What's New
+      Client
+      - Added the disableUpdateNotifications MDM key and the --disable-update-notifications service flag, so admins who pin the client version can hide the new-version indicator, tray icon and notification. Update detection and installs driven by Management are unchanged. 📖 MDM integration #8644
+      - Fixed the device's own NetBird address and domain being unreachable from the device itself on macOS. Looped-back packets skip the userspace firewall, as on Linux; packets from peers are unaffected. #8717
+      - Fixed a userspace connectivity loss where closing a peer's unused relay proxy removed the active TURN proxy's entry, dropping WireGuard packets until the handshake timed out. #8843
+      - Fixed a possible daemon crash in userspace mode from unsynchronized access to the lazy connection inactivity manager's peer set. #8927
+      - Gave a lazy peer woken by a remote offer a full inactivity window, so it is no longer torn down within seconds of its first handshake. A wake that never connects still gives up after one minute. #8940
+      - Showed the login URL with a copy button in the desktop app's browser-login popup, for signing in from another browser profile. #8845
+      - Let the macOS pkg replace a Homebrew install and repair Macs already broken by installing over one, and fixed the Homebrew check behind the update link. #8901
+      - Ran the ML-KEM key rotation through the tunnel on iOS, where the transport socket failed on every rekey and could leave ML-KEM off for the session. #8891
+      - Announced both iOS interface addresses to the tunnel provider in one call. The iOS and Android apps pick this up in their next release. #9029
+      - Renamed the desktop "Enable Quantum-Resistance" toggle to "Enable Rosenpass", as on mobile, now that ML-KEM is the separate post-quantum option. #8902
+      - Added allowGroups to the macOS policy script, and corrected the mlkemStrict description in the MDM templates for accounts where Management requires strict mode. #8919
+      Management
+      - Allowed more than three nameservers in a nameserver group. Lookups only reach a later server when the ones ahead of it fail fast; servers that silently drop queries can use up the 5-second query budget first. 📖 Nameserver groups #8970
+      - Fixed Management crashing on the first peer sync when a Relay section has no CredentialsTTL, or a TURN section uses time-based credentials without one. The 12-hour default now applies, and a TTL below one minute is raised to one minute. #8987
+      - Added the exit nodes API (/api/exit-nodes) and sent enabled exit nodes to clients as 0.0.0.0/0 network resources, with e2e tests. The Dashboard keeps the exit nodes page hidden for now. #8687 · #8705 · #8737
+      - Sped up a peer's initial sync by loading the network map once. #8989
+      - Removed the account-level synthesis of private service DNS zones, and moved the network map metrics out of the shared network map package. #8826 · #9031
+      Relay and Signal
+      - Sent relay control messages on a reliable QUIC stream, so a lost datagram no longer leaves dead peer connections, fails OpenConn after 30 s or hangs the handshake. It is negotiated with a new ALPN, older clients and relays keep using datagrams, and NB_RELAY_DISABLE_QUIC_CTRL_STREAM=true on the relay turns it off. 📖 Environment variables #8912
+      - Stopped doing per-packet work for the relay's peer activity metric; each connection now keeps its own timestamp. #8749
+      Reverse proxy
+      - Replaced the proxy's embedded peer when Management deletes it, for example after it was offline for more than 10 minutes, instead of routing through a dead tunnel until a restart. #8755
+      Infrastructure and Miscellaneous
+      - Fixed the Enterprise migration script with local auth turned off, and made its yes/no prompts accept only y or n, so pasted input such as a license key can no longer answer them. #9000
+      - Added OCI labels (created, version, revision, source) to the container images. #8980
+      - Let Dependabot update the UBI base images. #9003
+      - Let the metrics ingest server collect only from the last N minor versions. #9023
+      - Retried the release workflow's git push on "invalid blob" errors, and stopped announcing canary releases in Discord. #9075 · #8895
+      - Fixed the flaky TestBindReconnect relay test. #8996
+      Dashboard (v2.102.0 to v2.104.0)
+      - Show the account picker on peer login, a new switch under Settings → Authentication. dashboard#961
+      - Send events to several destinations per account (Cloud): the Event Streaming tab lists each provider's destinations, with their own switch and event types. dashboard#931
+      - Choose and reorder table columns from a settings icon on each table, and size more columns by content. dashboard#949 · dashboard#925
+      - Add more than three nameservers to a nameserver group. dashboard#948
+      - Pick current iOS, macOS and Android versions in the posture check OS picker. dashboard#939
+      - Set up Entra SCIM for enterprise logins. dashboard#946
+      - A Wayland notice on the VNC connect screen for Linux peers. dashboard#937
+      - Announcement banners load from pkgs.netbird.io, keep one height and no longer overlap the page; the post-quantum release banner is updated, and the MSP Huntress banner, the "New: Light Mode" link and the Slack help link are removed. dashboard#947 · dashboard#935 · dashboard#934 · dashboard#942 · dashboard#950
+      - Fixed Hetzner options not loading in the cluster setup and the MSP picker scrollbar in Safari at fractional zoom, downgraded react-oidc to 7.26.7, and bumped dependencies and the UBI base image (CVE-2026-114406). dashboard#952 · dashboard#960 · dashboard#955 · dashboard#938 · dashboard#954 · dashboard#956
+      - Exit nodes (page, Control Center and policy destinations) are built but hidden until they are ready to ship. dashboard#907 · dashboard#910 · dashboard#912 · dashboard#959
+      New Contributors
+      - @hacdias made their first contribution in #8717
+      Full Changelog: v0.85.2...v0.86.0
+  - Key: ReleaseNotesUrl
+    Value: https://github.com/netbirdio/netbird/releases/tag/v0.86.0
+  ReleaseTime: 2026-12-24T10:39:13.0000000Z

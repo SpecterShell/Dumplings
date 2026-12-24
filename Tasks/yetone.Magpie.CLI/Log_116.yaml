@@ -1,0 +1,55 @@
+StateFormat: 2
+State:
+  Version: 0.1.7437
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.7437/magpie-cli-windows-amd64.exe
+  - Architecture: arm64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.7437/magpie-cli-windows-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Performance
+      An agent sends its whole conversation with every request. Magpie read all of it once more for a few small facts: which turn the request belongs to and which folder it works in. Now what the earlier messages say about that is remembered, and only the new messages are read. Measured on a test Mac with conversations of 1.3 MB sent again and again, masking and its local model on (300 requests a run, 5 runs each before and after, medians):
+
+      |                                                      | Before (v0.1.7406) | After (v0.1.7437) | Change |
+      | ---------------------------------------------------- | ------------------ | ----------------- | ------ |
+      | Finding a long Claude Code request's turn and folder | 0.98 ms            | 0.18 ms           | −82%   |
+      | Finding a long Codex request's turn and folder       | 1.7 ms             | 0.22 ms           | −87%   |
+      | CPU per Claude Code request, everything included     | 14.2 ms            | 12.5 ms           | −12%   |
+      | CPU per Codex request over HTTP, everything included | 18.2 ms            | 16.4 ms           | −10%   |
+      | Garbage collections in 300 Codex requests            | 75                 | 59                | −21%   |
+
+      - The longer the conversation, the more it saves: the work left is for what is new, not for the whole conversation.
+      - Usage counts the same: turns, folders and branches come out exactly as when the whole conversation is read. Anything unusual is still read whole.
+      What is sent is the same to the byte. This is for conversations over 32 KB; shorter ones are as before. The memory magpie holds did not change measurably. This change rebuilds no cache.
+      Improvements
+      Routing
+      - The gateway now reads the facts of a long conversation from the request before continuing.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      性能
+      Agent 每次请求都会把整段对话重新发一遍。以前 magpie 为了几个小信息（这个请求属于第几轮、在哪个文件夹里工作），要把整段对话再完整读一遍。现在前面的消息说过什么会记下来，只读新增的消息。在一台测试用的 Mac 上实测：反复发送 1.3 MB 的长对话，开着脱敏和本地模型（每轮 300 个请求，前后各 5 轮，取中位数）：
+
+      |                                                   | 之前（v0.1.7406） | 现在（v0.1.7437） | 变化 |
+      | ------------------------------------------------- | ----------------- | ----------------- | ---- |
+      | 找出一个 Claude Code 长请求属于哪一轮、哪个文件夹 | 0.98 ms           | 0.18 ms           | −82% |
+      | 找出一个 Codex 长请求属于哪一轮、哪个文件夹       | 1.7 ms            | 0.22 ms           | −87% |
+      | 每个 Claude Code 请求的总 CPU                     | 14.2 ms           | 12.5 ms           | −12% |
+      | 每个 Codex 请求（普通 HTTP）的总 CPU              | 18.2 ms           | 16.4 ms           | −10% |
+      | 300 个 Codex 请求里的垃圾回收次数                 | 75                | 59                | −21% |
+
+      - 对话越长，省得越多： 剩下的工作只和新增内容有关，和整段对话多长无关。
+      - 用量统计不变： 轮次、文件夹和分支的结果，和把整段对话读一遍完全一样。遇到不寻常的内容仍然整段读。
+      发出去的内容逐字节相同。这项改进针对超过 32 KB 的对话，更短的和以前一样。magpie 占用的内存没有可测出的变化。这个改动不会重建任何缓存。
+      改进
+      路由
+      - 网关现在会在继续之前从请求中读取长对话的事实。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/yetone/magpie/releases/tag/v0.1.7437
+  ReleaseTime: 2026-12-24T12:23:28.0000000Z
