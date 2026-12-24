@@ -3,7 +3,7 @@ param($Context)
 $Object1 = Invoke-GitHubApi -Uri 'https://api.github.com/repos/mibgb65-cloud/OmniMail-APP/releases/latest'
 
 # Version
-$Context.CurrentState.Version = $Object1.tag_name.TrimStart('v')
+$Context.CurrentState.Version = $Object1.tag_name
 
 # Installer
 $InstallerUrl = $Object1.assets.Where({ $_.name.EndsWith('.exe') -and $_.name -match 'windows' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
