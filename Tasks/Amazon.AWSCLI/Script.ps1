@@ -3,7 +3,7 @@ param($Context)
 $Object1 = Invoke-GitHubApi -Uri 'https://api.github.com/repos/aws/aws-cli/tags'
 
 # Version
-$Context.CurrentState.Version = $Object1[0].name -replace '^v'
+$Context.CurrentState.Version = $Object1.Where({ $_.name -match '^v?\d+(?:\.\d+)+$' }, 'First')[0].name -replace '^v'
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
