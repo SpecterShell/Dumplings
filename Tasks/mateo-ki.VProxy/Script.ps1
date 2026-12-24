@@ -1,4 +1,4 @@
-param($Context)
+﻿param($Context)
 
 $Object1 = Invoke-GitHubApi -Uri 'https://api.github.com/repos/mateo-ki/vproxy/releases/latest'
 
@@ -23,12 +23,15 @@ if ($TaskUpdate.NeedsMetadata) {
       $Skip = $false
       $SkippedHeadingLevel = 0
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+        if ($Node.Name -eq 'hr') { break }
         if ($Node.Name -match '^h([1-6])$') {
           $HeadingLevel = [int]$Matches[1]
           if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-            $Skip = $Node.InnerText -match '下载|获取|升级'
+            $Skip = $Node.InnerText -match '下载|获取|升级|Download'
             if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
           }
+        } elseif ($Node.Name -eq 'p' -and $Node.InnerText -match '^\s*(?:Download based on your OS|根据你的操作系统下载)\s*[:：]?\s*$') {
+          break
         }
         if (-not $Skip) { $Node }
       }
