@@ -1,0 +1,53 @@
+StateFormat: 2
+State:
+  Version: 0.1.7406
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.7406/magpie-cli-windows-amd64.exe
+  - Architecture: arm64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.7406/magpie-cli-windows-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Performance
+      An agent sends its whole conversation with every request. With masking on, Magpie remembers the messages it found nothing private in and doesn't read their texts again, but it still went through every one of them, byte by byte, three times over just to get past it. Now the ones known to be clean are passed over together in one step. Measured on a test Mac with conversations of 1.3 MB sent again and again, masking and its local model on (150 requests a run, 4 runs each before and after, medians):
+
+      |                                                         | Before (v0.1.7398) | After (v0.1.7406) | Change |
+      | ------------------------------------------------------- | ------------------ | ----------------- | ------ |
+      | Masking a long Claude Code request with one new message | 1.13 ms            | 0.56 ms           | −50%   |
+      | Masking a long Codex request with one new message       | 1.77 ms            | 0.61 ms           | −65%   |
+      | CPU per Claude Code request, everything included        | 17.2 ms            | 16.0 ms           | −7%    |
+      | CPU per Codex request over HTTP, everything included    | 21.0 ms            | 19.8 ms           | −6%    |
+
+      - The longer the conversation, the more it saves: the work left is for what is new, and one look at each older message to know it again.
+      - Nothing is masked less: a message is passed over only while it is, to the byte, one that was read whole a moment ago with nothing found in it. Everything else is read as before.
+      What is sent is the same to the byte: random conversations, with new messages put in at every place, came out exactly as when every message is read. This is for conversations over 32 KB with masking on; shorter ones are as before. The memory magpie holds did not change measurably, and neither did how soon an answer comes back. This change rebuilds no cache.
+      Performance Improvements
+      Masking
+      - Redaction now skips batches of messages with nothing to redact, making processing faster.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      性能
+      Agent 每次请求都会把整段对话重新发一遍。开着脱敏时，magpie 会记住哪些消息里没有隐私内容，不再重读它们的文字，但以前还是要把每条消息逐字节走上三遍，只为了跳过它。现在，已知干净的消息会连在一起一步跳过。在一台测试用的 Mac 上实测：反复发送 1.3 MB 的长对话，开着脱敏和本地模型（每轮 150 个请求，前后各 4 轮，取中位数）：
+
+      |                                                 | 之前（v0.1.7398） | 现在（v0.1.7406） | 变化 |
+      | ----------------------------------------------- | ----------------- | ----------------- | ---- |
+      | 给一个只多了一条新消息的 Claude Code 长请求脱敏 | 1.13 ms           | 0.56 ms           | −50% |
+      | 给一个只多了一条新消息的 Codex 长请求脱敏       | 1.77 ms           | 0.61 ms           | −65% |
+      | 每个 Claude Code 请求的总 CPU                   | 17.2 ms           | 16.0 ms           | −7%  |
+      | 每个 Codex 请求（普通 HTTP）的总 CPU            | 21.0 ms           | 19.8 ms           | −6%  |
+
+      - 对话越长，省得越多： 剩下的工作只有新内容，以及认出每条旧消息时看的那一眼。
+      - 脱敏不会变少： 只有和刚才完整读过、什么都没找到的那条消息一字不差时才会跳过，其他内容和以前一样读。
+      发出去的内容逐字节相同：在随机对话的每个位置插入新消息，结果都和把每条消息都读一遍完全一样。这项改进针对开着脱敏、超过 32 KB 的对话，更短的和以前一样。magpie 占用的内存和返回速度都没有可测出的变化。这个改动不会重建任何缓存。
+      性能改进
+      脱敏
+      - 脱敏现在会跳过没有需要脱敏内容的消息批次，从而加快处理速度。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/yetone/magpie/releases/tag/v0.1.7406
+  ReleaseTime: 2026-12-24T09:11:17.0000000Z

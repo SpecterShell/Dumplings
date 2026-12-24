@@ -1,0 +1,50 @@
+StateFormat: 2
+State:
+  Version: 0.1.26
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/tablex-org/tablex/releases/download/v0.1.26/tablex-0.1.26-windows-x86_64-setup.exe
+  - Architecture: arm64
+    InstallerType: inno
+    InstallerUrl: https://github.com/tablex-org/tablex/releases/download/v0.1.26/tablex-0.1.26-windows-aarch64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Changes since 0.1.25:
+      - New drivers:
+          - Added the Amazon DynamoDB driver: browse tables and indexes, filter and edit items in their own types, and run PartiQL
+          - DynamoDB is tested with DynamoDB Local so far, not yet with an AWS account: please report what does not work
+      - Connectivity:
+          - Added Amazon DynamoDB to New Connection, with access keys, temporary keys, AWS profiles, and an endpoint for DynamoDB Local
+          - Added a picture for every database in New Connection
+      - Results Grid:
+          - Added Related rows under the Row tab: the rows the selected row points at, and how many rows of other tables point at it
+          - Added the share of NULLs of the page to each column header
+          - Fixed SQL Server filters, related-row counts and Copy as SQL losing letters the database's code page lacks, such as Đ or 東
+      - Sidebar:
+          - Changed the details shown on hover: they open beside the tree, fit their content, and follow the pointer from row to row without closing
+          - Added "Show details when hovering the sidebar" in Settings > Navigation, to turn them off
+      - Data Tools:
+          - Fixed the same loss for SQL Server in Find Data, data transfer and compare, dashboard filters and query parameters
+      - AI Assistant / MCP:
+          - Added skills: write how your database work is done in a SKILL.md file, and the assistant uses it when it fits, or when you pick it with /
+          - Added @ to mention tables: their definitions go with the message
+          - Added files and images to messages, by the paperclip, paste or drag and drop
+          - Added charts to answers: bar, line, area, scatter and pie
+          - Added DynamoDB connections to the assistant and to tablex-mcp 0.1.21
+          - Added search_schema, which finds tables and columns by keyword, and timeout_secs for a statement or a plan
+          - Added update_connection to tablex-mcp, to change the user name or password of saved connections
+      - Settings:
+          - Fixed a search result not scrolling to its setting, and a page opening where the last one was scrolled to
+          - Fixed the note under Refresh in AI Assistant when the Base URL is empty
+      - Windows:
+          - Fixed saved files losing their extension, such as .png or .sql, when Explorer hides known extensions
+          - Fixed a save of the session failing with "Access is denied" when two came at once
+      - Going back to 0.1.25:
+          - Changed the saved data: 0.1.25 does not open chats with skills or attachments or DynamoDB connections, and starts without the open tabs if one had an "is missing" filter
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/tablex-org/tablex/releases/tag/v0.1.26
+  ReleaseTime: 2026-12-24T08:47:45.0000000Z
