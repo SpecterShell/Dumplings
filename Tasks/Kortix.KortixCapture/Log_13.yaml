@@ -1,0 +1,115 @@
+StateFormat: 2
+State:
+  Version: 0.18.28
+  Installer:
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/kortix-ai/CompanyOS/releases/download/v0.18.28/KortixCapture-v0.18.28-x64.msi
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      New
+      - An agent can have its own model fallback chain. Set it on the agent's Model page under "If the model fails". An agent without one follows the workspace routing.
+      - A private session link now offers Request access. The owner gets the request and decides in Review, and the session opens in place once it is approved.
+      - Change requests ask for your approval right above the chat input.
+      - Slack threads have a Switch agent button, and kortix sessions agent does the same from the CLI. The switch is saved, so every app shows the same agent.
+      - A trigger shows who can read its past runs. kortix triggers reconcile-readers applies a narrower setting to runs that started before you changed it.
+      - Take control of the Agent browser asks for an address bar and tabs, where the sandbox platform supports them.
+      - Early work on shared memory stores and on one repository tree per workspace is included. Both are behind flags that are off by default.
+      Improved
+      - The model picker answers at once and applies to your next message. A running task keeps going on its own model.
+      - Artifacts opens on Yours, so you see your own work first.
+      - A first message with files shows upload progress, and you can cancel it while it waits.
+      - Merged change requests and artifact pages open faster.
+      - My Kortix hands engineering work to the agent made for it before it opens any code.
+      - Memory now lives in Files, under Memory. Old bookmarks still open the same page.
+      - Dates and ages follow your language across sessions, files, Review, Board, Spaces and dialogs.
+      - Mobile app crashes now reach our error tracking in the EU. Self-hosted builds send nothing.
+      - The Windows installer is built with NSIS 3.12.
+      Fixed
+      - Sending a first message again after a lost connection opens the session it already made, instead of a second one. This works on web and mobile.
+      - Connect links and Connect cards settle only on a sign-in that started after you were asked. An older sign-in no longer marks them as done.
+      - Switching a paid plan from annual to monthly gives you the normal monthly credits.
+      - Agents post to Slack only when they choose to send. Their final text stays in the session.
+      - Take control gives the embedded browser your keyboard, and the handoff card always opens the Agent browser.
+      - Draft images and text stay in the composer when you switch chats.
+      - Memory pages and read-only agent pages open again, instead of showing an error.
+      - Approval results in chat read as a plain status, not raw JSON.
+      - An enlarged image opens above everything else on the page.
+      - Sessions started from the composer get their automatic title again.
+      - Google Docs and Drive uploads above 5 MB work.
+      - An image message keeps its vision fallback when the first model refuses it.
+      - An expired access request no longer blocks a new one.
+      - A connector with an invalid file path shows a clear reason, instead of a server error.
+      - Closing a tab in the desktop app moves to the next tab in order.
+      - On mobile, a new session keeps the Claude model you picked, and a reconnecting session no longer looks paused.
+      - The Android app closes after a late crash, instead of staying on a blank screen.
+      What's Changed
+      - fix(web): session dates and Share follow your language (KRTX-5934) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14969
+      - test(api): gate the busiest signed-in reads on answers and statement budgets (KRTX-5951) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14977
+      - test(config): agents editing the same config file as GitHub and each other by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14979
+      - feat(infra): config volume watch alarms for the rollout by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14978
+      - feat(config): a workspace can keep its whole repository on the config volume by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14985
+      - fix(slack): require explicit sends for agent replies (KRTX-5956) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14601
+      - fix(api): support larger native Google uploads (KRTX-5961) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14983
+      - fix(web): preserve images when switching chats (KRTX-5954) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14981
+      - fix(mobile): a new session keeps the picked Claude model (KRTX-5964) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14986
+      - fix(gateway): preserve vision fallback after refusal (KRTX-5963) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14984
+      - test(sdk): include config_one_tree in served flag contract (KRTX-5973) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14988
+      - fix(ui): the embedded browser gets the keyboard on Take control (KRTX-5969) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14989
+      - feat(web): change requests ask for approval above the chat input by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/14997
+      - docs(api): correct three early performance results, and gate the cost reads (KRTX-5979) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14993
+      - fix(ui): an enlarged image opens above its backdrop and Ask Kortix (KRTX-5958) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14994
+      - feat(web): Artifacts opens on Yours by default (KRTX-5971) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14995
+      - fix(web): Board, Spaces and dialog ages follow your language (KRTX-5946) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14998
+      - fix(web): approval outcomes in chat show a plain status, not raw JSON (KRTX-5959) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14999
+      - feat(gateway): an agent can have its own model fallback chain (KRTX-5962) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14991
+      - fix(api): a session started from the composer gets its title (KRTX-5970) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14992
+      - fix(web): browser errors on the dev web app reach error tracking (KRTX-5974) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/15001
+      - fix(connectors): Connect stays available until the new sign-in lands (KRTX-5965) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14996
+      - feat(mobile): app crashes and errors reach error telemetry (KRTX-5977) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/15003
+      - fix(web): session, file, review and audit ages follow your language (KRTX-5980) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/15005
+      - fix(api): recover grant-request inserts after an expired ask (KRTX-5531) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/15006
+      - fix(connectors): a connect link settles only on its own sign-in (KRTX-5978) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/15002
+      - fix(web): palette, App, ask and review ages follow your language (KRTX-5986) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/15008
+      - fix(session): the model picker is instant and applies on the next send (KRTX-5960) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/15007
+      - fix(api): degrade invalid repository connector spec paths (KRTX-5988) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/15009
+      - feat(files): one repository tree per workspace, shared file by file with agents by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/15004
+      - fix(browser): the handoff card always opens the Agent browser (KRTX-5957) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/15010
+      - fix(mobile): the Android app closes after a late crash, not a blank screen (KRTX-5985) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/15011
+      - fix(my-kortix): hand engineering work over before opening the code (KRTX-5952) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/15012
+      - fix(ui): memory and agent pages open, and a chat keeps its draft (KRTX-5972) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14990
+      - fix(sessions): switching an agent saves it for every client (KRTX-5912) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14925
+      - fix(billing): fund monthly interval switches (KRTX-5966) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14982
+      - fix(api): stop error log when web search is served by fallback (KRTX-5993) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/15013
+      - fix(desktop): close tabs in browser order (KRTX-5955) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14881
+      - feat(memory): unify scoped Drive-backed memory stores (KRTX-5903) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14939
+      - fix(mobile): a session shows no paused status while its live stream reconnects (KRTX-5997) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/15014
+      - fix(triggers): show and reconcile who can read past runs (KRTX-5999) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/15016
+      - feat(web): a private session link offers Request access to its owner (KRTX-6000) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/15015
+      - fix(ui): show upload progress and reconcile retries on a first send (KRTX-5754) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/15017
+      - fix(mobile): a first prompt sent again after a lost answer opens its session (KRTX-6003) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/15018
+      - refactor(shared): one lost-answer create retry for web and mobile (KRTX-6005) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/15019
+      - feat(browser): Take control asks for an address bar and tabs (KRTX-6007) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/15020
+      - perf(api): an artifact's page reads its row, people and files together (KRTX-6009) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/15021
+      - test(ui): run the UI suite with 4 isolated workers (KRTX-6010) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/15022
+      - fix(browser): sweeps only touch this deployment's session browsers (KRTX-6008) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/15023
+      - chore(release): VERSION → 0.18.28 [skip ci] by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/15025
+      - chore(release): staging VERSION → 0.18.28 [skip ci] by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/15026
+      - test(ci): run the 8 never-run test files (KRTX-6013) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/15024
+      - perf(api): a merged change request's diff skips the fetch its store does not need (KRTX-6016) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/15027
+      - refactor(api): split iam path-access into modules, dedupe rule chain, drop dead flag (KRTX-6015) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/15028
+      - chore(desktop): build the Windows installer with NSIS 3.12 (KRTX-5874) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/14866
+      - test: contract lanes match the merged session and memory behavior by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/15031
+      - refactor(api): remove dead imessage attachment path and leftovers (KRTX-5536) by @agent-kortix in https://github.com/kortix-ai/CompanyOS/pull/15030
+      - fix(manifest): the published kortix.yaml schema lists memory permissions by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/15033
+      - Promote dev cc821659ef to staging by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/15034
+      - fix(cli): a config push reads each file's mode and bytes at one moment by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/15037
+      - fix(build): the API image copies every shared file the daemon imports by @DimitrijeGlibic in https://github.com/kortix-ai/CompanyOS/pull/15070
+      - Release v0.18.28 — Agent model fallbacks, access requests, and steadier sessions by @github-actions[bot] in https://github.com/kortix-ai/CompanyOS/pull/15035
+      Full Changelog: https://github.com/kortix-ai/CompanyOS/compare/v0.18.27...v0.18.28
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/kortix-ai/CompanyOS/releases/tag/v0.18.28
+  ReleaseTime: 2026-12-24T23:44:52.0000000Z

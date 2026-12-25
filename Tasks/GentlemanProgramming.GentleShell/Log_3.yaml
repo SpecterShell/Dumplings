@@ -1,0 +1,126 @@
+StateFormat: 2
+State:
+  Version: 0.1.38
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/Gentleman-Programming/gentle-shell-gpui/releases/download/v0.1.38/gentle-shell-gpui-0.1.38-windows-x86_64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Gentle Shell 0.1.38 turns the phone app into a place to work from: workspaces, /resume and /reload, themes, the whole conversation, queued messages, files and profiles. On the desktop, Profiles is now a library with a quick switch in the composer, you can keep workspaces on other machines, the agent's work folds into one line, themes draw on the GPU, and paths and web addresses in the terminal are links. It also fixes the app closing when Share > Documentation answered. 91 changes (including the release: 0.1.38 PR), from 28 contributors.
+      Release facts: version 0.1.38, tag target b5277427ddcfe5283995702bc3d9803ed438d47b, release workflow run 51693360756.
+      Highlights
+      The phone: Inbox and Spaces
+      Inbox groups sessions by state. Spaces lists the sessions of every connected machine by folder, plus the host's saved workspaces, including empty ones. You can create a workspace from a folder on the host and rename it, while the desktop app is running there. It also works on a host that runs only gentle-shell-server, such as a VPS: the server keeps the workspaces there. Choosing a folder for a workspace on the phone also switches the desktop app to that workspace. If you later install the desktop app on that host, its list replaces the server's on the phone; the two are not merged. The saved workspaces of machines other than the host are not listed, only the folders of their sessions, and the phone cannot delete or reorder workspaces. The redesign is @jenmobo's work.
+      Included work: #1022, #1557.
+      The phone: conversations
+      - Resume and reload: /resume lists the past conversations of the session's folder and opens the one you pick. /reload starts the agent again with the same conversation. Both wait until the agent is idle (#1556).
+      - Full earlier history: scrolling up now reads back to the first message, past any compaction, a page at a time (#1612).
+      - Queued messages: tap one to edit it without stopping the turn, use Send now to stop the turn and send everything queued, and Stop puts the queue back in the composer. Pictures in the queue are lost by any of the three, as on the desktop (#1585); the phone warns when one it sent may be waiting (#1651).
+      - Files: the clip and paste take any file, up to 15 MB in all per message. The agent reads each one by path on the machine that runs the session, and the files go when the session closes. PNG, JPEG, WebP and GIF still travel as images and don't count toward the 15 MB (#1654).
+      - Thinking: what the agent thinks shows as it is written, then folds to five lines. Settings > Thinking in the chat hides it (#1630).
+      - After the lock screen: coming back to the app starts over a connection that is not open, and one that hangs is replaced after 10 seconds. A dead connection that the browser still reports as open is not covered (#1602).
+      /reload, earlier history and files on another machine need that machine's gentle-shell-server updated too.
+      The phone: themes and profiles
+      The phone follows the host's theme by default. Settings > Theme also offers five fixed themes, 18 animated ones with the app's scenes as a backdrop, one you make with nine colors, or the theme of another connected machine. With reduced motion the scene holds still. It includes @barbatdev's work from #968.
+      The Profiles sheet finds a profile by name, model or effort, edits it (all agents, a job or one agent) and applies it to the session. Unsaved edits stay until you save them, discard them or close the page. Saving from the phone needs a Gentle Shell with save_profile (gentle-pi 5.5.0, released separately). An older one lists and applies profiles, and says to update it to edit them. Creating, deleting, importing and exporting profiles, and changing the default, stay on the computer.
+      Included work: #966, #1559, #1659.
+      Profiles is a library
+      With many profiles, finding one and changing it was slow. Profiles now has the list on the left and one profile on the right.
+      - Find: one search over name, model and effort, and filters by model maker. The profiles in use come first; with 10 or more, the rest group by the first word they share.
+      - Change: models are set by job (Orchestrator, Explore, Build, Verify, Review, Judges, Other agents), and a job opens to set one agent. All agents sets the model, the effort or both for every agent at once, including the orchestrator. Fast is a switch where the OpenAI model offers it. Edits are a draft with Save and Discard. Use in this repo, Publish, Duplicate, Rename, Export and Delete are now in the ⋯ menu.
+      - Quick switch: a chip in the composer shows the session's profile and opens a searchable list to change it. With a Gentle Shell older than 5.0.0 it shows only after you apply a profile from the app.
+      - Efforts: each model offers only the efforts it takes. A reasoning model that does not report xhigh or max no longer offers them. An effort you already saved stays until you edit that agent.
+      The search field and the account marks build on @jereok91's work.
+      Included work: #1594, #1655, #1658, #1660.
+      Workspaces on other machines
+      - Create them by hand: a connected machine's + offers Add workspace…, which picks a folder on that machine and starts an agent there. The workspace works like a local one: rename, badge, reorder, new agent, new terminal and Continue last session. You can drag that machine's sessions and terminals onto it. Delete only forgets it in the app. Canvas, Tower and project groups stay local. By @marcoslescano (#1415).
+      - Grouped by folder: the other sessions of a machine group under the folder they run in. By @jonasotoaguilar (#775).
+      - Collapsible machines: a chevron folds a machine to one row, and a button folds or unfolds all of them. A folded row still shows the most urgent state inside it (#1606).
+      - Follow-ups: clicking a row while searching no longer changes its fold, and screen readers hear where a folder is (#1571).
+      The agent's work in one line
+      While the agent works, its tools and notes stay under one line whose title moves on with the work. Click it to see every step. When the turn ends it becomes a summary, such as "Read 2 files · Ran 1 command". Failed steps, pictures, interactive cards and long texts always stay in view. It uses only what the agent already writes, so it costs no tokens. Desktop only.
+      By @decode2. Included work: #1627.
+      Themes on the GPU, and pictures that move
+      Theme backdrops can now draw on the GPU, on a thread of their own. Animate the picture (Configuration > Appearance > Themes > Background) finds the falling water, leaves, sky, lamps and flames in your own image and moves them; it does not detect rivers or lakes, and can take pale rock for falling water. There are four new themes: Boreal, Deep Field, Rainy Window and Hanami (light). Theme authors get layers, built-in shaders or their own WGSL, particles and bloom. Without a real GPU, the window draws the picture, its effects and the scene as before.
+      Included work: #1532.
+      Links in the terminal
+      File paths and http/https addresses printed in a terminal are now links. Click a path to open it, or hover it to reveal it in the file manager. Click a web address to open it in your browser. Paths wrapped over several rows, relative paths, compiler lines and Git diff headers are recognized. Programs that use the mouse get its events, and their clicks are left to them. A path a program wraps while redrawing its own rows may still not link.
+      By @carolitascl. Included work: #1310.
+      Smaller additions
+      - Finished while you looked away: an agent that ends in a tab or pane you are not looking at leaves a green dot on its tab and its workspace until you see it. One that ends while the app is disconnected is not marked. By @mabuabaranlc (#638).
+      - /exit and /quit close the agent's tab and end its session, as its × does (#1166).
+      - Why an agent stopped: the "gentle-shell stopped" card of a local tab shows the exit code and the agent's last error lines (#1365).
+      - Expired logins: the chat says which provider's login expired and offers Sign in, instead of a stack trace (#1599).
+      - Slash menu: the exact name comes first, then names that start with it (#1534).
+      - Recent folders can be removed from the workspace switcher (#1080).
+      - Screen readers: the remaining clickable controls have a name, a role and a state (#1227).
+      - Windows installer: it shows the privacy policy and an unticked option to turn off Gentle AI's telemetry. Every program carries its product name and version (#1605).
+      Fixes
+      The app closing on Share > Documentation
+      Sharing a diagram to Documentation could close the whole app when the answer arrived (#1290). It is the crash in reports #1641 and #1663. The answer now reaches the tab without updating it twice, and the tab shows its notice. The same fix covers the notices of templates and extension commands. By @AlexisVarela2811 (#1302).
+      What changes when you update
+      There is nothing to migrate, but some behavior changes:
+      - In Profiles, a reasoning model that does not report xhigh or max no longer offers them (see Profiles is a library).
+      - On Windows and Linux, Ctrl+K in the composer opens the command palette again, and Ctrl+Shift+K deletes to the end of the line. Both can be changed in Configuration > Keyboard; macOS keeps Ctrl+K (#1409).
+      - On macOS and Linux, the gentle-shell on your PATH now wins over an install managed by gentle-ai, so a stale one no longer takes over. If this changes which install runs, your sign-ins, profiles and sessions may seem to be missing. Nothing is deleted: they stay in the other install's folder. Set GENTLE_SHELL_BIN to the gentle-shell you want to use (#1426).
+      - On macOS, a server that starts with the computer finds gentle-shell again after a failed read of the login PATH. To also store the PATH in an existing service, run gentle-shell-server install or enable Phone access again (#1442).
+      - In a terminal, a plain click on a web address opens it in your browser (#1310).
+      - A server started over SSH no longer uses the SSH agent forwarded by that session. Its agents need keys available on that machine (#1285).
+      - On Windows, the app may restart itself once when it opens. It also replaces a server that still has the installer's protection; that server's agents stop and their sessions come back (#1425).
+      - A page an agent left out of sight stops after 10 minutes without use. It loads again when the agent next uses it, and anything unsaved in it is lost (#1428).
+      - Update gentle-shell-server on every machine you connect to. Older servers lack some of the new features.
+      - If you go back to 0.1.37, the app forgets the workspaces you created on other machines the next time it saves. Their folders and sessions are not touched (#1415).
+      Phone
+      - The page fits the screen and stays above the iOS keyboard (#1353), and the composer stays in sight with the phone on its side and after a screenshot (#1625).
+      - The working line shows whenever the Inbox says the session is working (#1164).
+      Sessions, agents and composer
+      - The model chip follows an automatic model change (#1210).
+      - Couldn't load messages clears when you click to retry (#1441).
+      - The next question takes the keyboard when the one before it times out (#1396).
+      - A running subagent is no longer shown as completed (#1477), and its session counts as working until the subagent ends (#1539).
+      - The Agents window shows the whole model name (#1071), says unavailable instead of $0.0000 while a cost is unknown (#1406), and its detail pane takes its full width (#1489).
+      - The task list's Panel style stops flickering and follows the pane's width (#1448).
+      - Kanban cards keep long content inside the card (#1475).
+      - Large numbers group their digits in the interface language (#1056).
+      Voice
+      - macOS now has the text it needs to ask for the microphone (#1373).
+      - The mic button shows that it is starting and ignores repeated clicks (#1255).
+      - Dictated text no longer sets off the typing kisses, which kept the app redrawing (#1449).
+      Workspace, keyboard and terminal
+      - The keyboard works in an empty workspace restored at launch (#1119), goes to the search when Configuration opens (#1178) and stays in the floating terminal after gsd (#1546).
+      - Pressing on the left sidebar no longer selects text in the conversation (#1444).
+      - The docked browser column widens for the whole drag (#1175).
+      - Unbinding a shortcut and reusing its keys no longer warns at every start (#1494).
+      - On Windows, Ctrl+V reaches full-screen programs such as Vim and still pastes at the prompt (#1126).
+      Git and docs
+      - One git status runs per folder at a time, with a 5 minute deadline and a 64 MiB output cap, so a huge folder no longer piles up processes until the app crashes (#1034).
+      - The docked history keeps its scope and graph mode when you switch workspaces (#1248).
+      - Architecture Docs says it is not available for a remote session, instead of opening this computer's docs (#1395).
+      Profiles, settings and sign-in
+      - Saving a profile re-reads profiles.json first, so it no longer overwrites changes made in a terminal (#1191). If the same profile changed elsewhere, or the file is not valid, the save is refused and nothing is overwritten.
+      - The first move to the standalone configuration keeps your saved profiles when an empty file was already there. It does not recover profiles on an install that already moved (#1483).
+      - Sign in opens for the machine (#1608) and the backend (#1622) of the agent that asks.
+      - The background-subagents switch shows its confirmation right under it (#1450).
+      - Refresh in Usage > Subscription is no longer dropped while another request runs (#1284), and plan limits are translated (#1136).
+      Setup, server and platforms
+      - Windows: the installer no longer passes on a Windows protection that stopped agents from starting in pnpm installs ("no active Gentle Shell version"). An app started with it opens itself again without it (#1425).
+      - Windows: a leftover server.port taken by another program no longer blocks the server (#1222).
+      - WSL: agents get gentle-open and gentle-browser, and the browser and screen tools translate Windows paths. Thanks to @PedroLoa25 and @ArtroxxGames for their earlier work on it (#1339).
+      - Linux: the app opens on XWayland when XAUTHORITY is not set (#646), the browser no longer aborts on X screens that report no physical size (#1427), and a peripheral's battery no longer reads as running on battery while plugged in (#1137).
+      - Setup: it no longer installs a second gentle-pi over a broken launcher, and Retry checks again before installing (#1315).
+      - Browser: pages an agent opened and left out of sight release their web process after 10 minutes. This is part of #976 (#1428).
+      - SSH: a server started over SSH no longer keeps that session's forwarded agent (#1285).
+      - Android: emulators older than version 36 start from the Devices panel, without the camera pictures (#740).
+      Release plumbing, tests and docs (not features)
+      - Tests only: #1314, #1359, #1564, #1624.
+      - CI and lint: #1478, #1479, #1480, #1481, #1542 (solver commands and list), #1642 (Clippy on Rust 1.101).
+      - Server lock released at once when a listener closes, which made CI fail now and then: #1634.
+      - Docs: #1604 adds the MIT license, the code signing and privacy policies and the uninstall steps.
+      - release: 0.1.38 (#1358) bumps the workspace version and updates the credits.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/Gentleman-Programming/gentle-shell-gpui/releases/tag/v0.1.38
+  ReleaseTime: 2026-12-25T01:14:53.0000000Z

@@ -1,0 +1,709 @@
+StateFormat: 2
+State:
+  Version: 1.0.3
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/TencentCloud/Octop/releases/download/v1.0.3/Octop-desktop-windows-amd64-1.0.3.exe
+  - Architecture: arm64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/TencentCloud/Octop/releases/download/v1.0.3/Octop-desktop-windows-arm64-1.0.3.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      新增
+      - 安全与权限：支持 TOTP / Passkey 登录、用户组资源可见范围控制与模块细粒度权限。
+      - 集群与部署：支持 Helm 多实例集群部署（共用 PostgreSQL）、专家按需懒加载，以及 Docker / 飞牛精简版镜像。
+      - 托管专家与 ACP：支持将对话交由后端 Agent（如 OpenCode）托管；新增 DeepSeek Harness、Antigravity、Qwen Code 内置 Runner，Codex 支持 ChatGPT 账号登录。
+      - 知识库：支持知识图谱、父子段索引、重排序（Rerank）、关键词与混合检索、公开网页快照导入及跨库移动文档。
+      - 电脑操控与内网：支持 Octop 电脑操控（本机及远程虚拟桌面），内置 Tailscale 插件以便访问内网。
+      - 渠道、连接器与沙箱：新增 Slack、WhatsApp 渠道；新增 CalDAV、RAGFlow、WeKnora、GitHub、Gitea、金山文档、WPS 知识库等连接器；新增 CubeSandbox 与 E2B 兼容远程沙箱，以及 COS / S3 / TOS / WebDAV 远程备份。
+      - 界面与插件：支持可插拔前端主题、应用品牌定制（Logo / 标题 / 版本号开关）、对话只读分享、任务进度面板与运行轨迹、Token 用量四视图统计及腾讯云 CLS / Langfuse 观测接入。
+      修复
+      - 修复 SOCKS 代理下缺少 socksio 导致模型调用失败的问题。
+      - 修复聊天历史与工具结果匹配错位、刷新后进度回退及文件重复统计问题，支持本轮失败/停止/上限状态展示与断点恢复。
+      - 修复知识库并发索引、稀疏表格导入慢、远程浏览器点击坐标偏移及应用内升级版本显示异常等问题。
+      - 修复云端协同断连、多副本配置同步、专家配额并发校验与存储后端策略绕过等问题。
+      变更
+      - 电脑操控迁移至宿主 CLI 连接器统一配置；桌面端改用 Electron 壳；内置专家并入专家市场。
+      - 新增 octop doctor db 数据库诊断修复及 octop migrate openclaw/hermes 迁移命令。
+      - 升级运行时依赖：octop-harness 1.0.17、octop-gateway 1.0.8、octop-memory 1.0.9、octop-browser 1.0.1。
+      安全
+      - 登录失败统一响应防账号枚举，PostgreSQL 下 MFA / 登录失败计数串行防竞态。
+      - 限制备份 ZIP 解压范围、收紧本机 API 与工作区路径边界、禁止宿主机目录挂载进 Docker 专家，并脱敏日志中的 token / bearer 凭证。
+      新增
+      - 应用配置的品牌定制支持自定义网页标题（登录页、离线页生效，分享页保留对话名），并支持分别替换主标识、浅色和深色横标及控制版本号显示开关。
+      - 新增 CalDAV 连接器，可用地址、用户名和密码连接支持该协议的日历，列出日历并读写日程；配置时可选择常见服务商快捷填入地址。
+      - 聊天中直接显示本轮结果（如失败、停止、迭代上限），回复结束后同步会话状态；任务全部完成且回复结束后进度面板自动隐藏，刷新后保持隐藏，未完成或中断的进度保留到下一个问题，执行中追加指令保留当前进度。
+      - 轨迹观测（Langfuse）为每次对话附加 username、user_display_name、expert_name 和 channel 字段。
+      - 命令行支持为 CLS 链路追踪自定义元数据，并可发送一次性测试轨迹。
+      - 插件支持非 GET 的 dataUrl 代理请求，并支持单文件 iframe 打包。
+      修复
+      - 普通对话使用支持时间注入的 Harness 时，默认提供本轮开始的日期、星期、时分和时区；可通过 inject_current_time 关闭，保留 current_time 工具。
+      - 重启后尚未装入内存的专家在技能校验、斜杠命令、子代理列表、记忆维护和远程工作区访问时按需加载；列表和状态接口增加 loaded，区分“允许使用”和“当前进程已装入”。
+      - 聊天实时显示和历史加载逐一匹配同一批工具调用及其结果，避免刷新后任务进度回退、文件变更遗漏或失败状态显示在其他工具上；同一文件因路径不同不再重复统计。
+      - 聊天加载历史时隔离异常历史消息和附件，保留其余可读内容并记录脱敏的加载失败原因。
+      - 创建专家时以原子方式校验专家数量配额，避免并发创建超限。
+      - 模型服务探测重排（rerank）模型时改用重排端点。
+      - 仪表盘：聊天输入框按服务商分组展示模型；编辑自动化任务时保留原有投递目标；刷新页面时大型缓存不再阻塞重载。
+      变更
+      - 多副本启动时不再把每个已启用专家装进每个节点的内存。创建专家只写入共用数据库；哪一台真正处理它的对话、定时任务或通道消息，哪一台才加载。
+      - 电脑操控从专家工具卡片迁移到宿主 CLI 连接器，在连接器分区统一配置主机平台和 Linux 桌面目标。
+      安全
+      - 备份上传工作区归档时限制读取大小与 ZIP 解压范围。
+      - 登录失败与 MFA 尝试计数在 PostgreSQL 上串行更新，避免并发竞态。
+      - 服务日志对查询参数中的 token 与 bearer 凭证进行脱敏。
+      新增
+      - 会话列表和历史显示执行失败、停止及迭代上限。异常轮次也写入用量账本和已启用的轨迹。支持原生断点恢复的 Harness 可在模型中断后从最新断点继续。专家高级设置中的“每轮自动续跑次数”默认为 0。
+      - 知识库按父段索引子段：带标题的条目、同级列表和操作步骤保留父段边界，检索复用组内最高分和命中子段引用。文档预览显示父段、分组依据和可展开的子段原文。已有索引仍能读取，重建索引后生效。
+      修复
+      - 应用内升级后，更新页会显示实际已安装版本；不会再继续提示升级到同一版本并报「必须高于已安装版本」。
+      - 远程浏览器画面按 object-fit 内容区域映射点击坐标，画面留白时也能点到正确位置。
+      - 浏览器截图和快照写入各专家工作区的 outbound/screenshots，并拒绝越出工作区的路径。
+      - 导入稀疏 XLSX 时不再把空行补齐到工作表声明的最大列宽，避免知识库导入被拖慢。
+      新增
+      - Octop 电脑操控：专家可单独开关，聊天中可操作本机或 Octop 远程桌面（含 Linux / Docker 虚拟桌面），接管时显示边框、横幅和停止按钮。
+      - 内置 Tailscale 插件：管理员连接并登录一次后，实例加入 tailnet，专家可访问内网机器。
+      - ACP 新增内置 DeepSeek Harness Runner（dsh acp）。
+      - 即时消息上的追问与审批共用原生卡片，支持进度和多选。
+      - 知识库支持按库配置、检索护栏、PDF 按页 OCR 回退、命中测试，以及关键词与混合检索。
+      - 知识库可导入并刷新公开网页为 Markdown 快照。
+      - RAGFlow 与 WeKnora 连接器可将文本归档为新文档并开始解析。
+      - 插件可声明侧栏应用并按权限显示；主题管理移到插件管理。
+      - 邀请用户时可选择专家模板。
+      修复
+      - 更新或启动专家时，不能通过省略或清空 backend 绕过存储后端策略。
+      - 托管专家的欢迎卡片保存后再次打开仍能看到。
+      - 知识库按顺序索引同一文档，避免旧任务覆盖新内容。
+      - 知识图谱抽取为卡住的段落设置超时并跳过。
+      - 升级后首次启动前，命令行备份也会迁移已发布专家快照。
+      - 图片附件 MIME 为空或为 application/octet-stream 时，按内容识别真实图片类型。
+      安全
+      - 登录失败对未知账号和错误密码返回相同响应，避免枚举账号。
+      新增
+      - 可插拔前端主题：管理员可在应用设置中安装、切换和删除整套前端，网页与桌面端共用当前主题，多实例之间会同步主题文件。
+      - 存储后端支持兼容 E2B SDK 的自定义远程沙箱，可配置多个实例，按专家或按用户分配，并选择用完销毁或持久复用。
+      - 命令行配置腾讯云 CLS 时，默认把配置写到本机，供下次启动使用。
+      修复
+      - 删除仍被选用的模型服务商时会列出占用位置并拒绝删除，包括专家、会话、记忆辅助模型和主动关心单独指定的模型，以及知识库的嵌入、OCR、重排和图谱。用户的首选聊天模型会在删除时清掉；已经失效且未改动的知识库模型槽可以照常保存。
+      - 桌面端升级时 sidecar 以退出码 0 结束，Windows 安装包解压运行时更可靠，并给进程退出留出更长等待时间。
+      新增
+      - 记忆页可按主题逐层展开记忆树，知识图谱可筛选实体、定位关联节点和查看构建进度。
+      - 聊天输入框上方可展开任务进度，即时消息和定时任务也能查看运行轨迹。
+      - 定时任务可使用知识库，任务页可按团队查看和管理任务。
+      - Codex 支持通过 ChatGPT 账号登录并同步可用模型，ACP 新增内置 Antigravity Runner。
+      - 命令行可配置、绑定和诊断消息渠道，Gitea 连接器可查看分支、提交记录和代码差异。
+      - CubeSandbox 可按专家或按用户分配沙箱。
+      修复
+      - 主机环境设置了 SOCKS 代理（如 ALL_PROXY=socks5h://127.0.0.1:7890）时，httpx 因缺少 socksio 在创建客户端时直接报 ImportError，专家启动、模型调用和模型服务商连通性测试全部失败；现在随 httpx[socks] 一起安装（Fixes #3111）。
+      - 团队成员连续协作时保留对话上下文，刷新聊天后仍可在最新的待审批卡片上操作。
+      - 知识图谱构建中断后可继续，知识库检索只返回已就绪文档的内容。
+      - 删除使用已配置存储后端的专家时，会一并清理其专属 CubeSandbox。
+      - 修正助手读取二进制附件时的命令提示，以及默认专家处理记忆保存请求的指引。
+      - Windows 桌面端升级时显示进度，macOS 服务重启更可靠。
+      变更
+      - 主动关心默认沿用记忆提取模型，也可单独设置模型、思考档和超时。生成超时后，若仍适合推送，会再试一次。
+      - 升级 octop-gateway 至 1.0.7、octop-harness 至 1.0.15。
+      安全
+      - 限制工作区路径和共享专家资源导出，减少未登录时可见的服务信息。
+      - 更新 MCP 连接器配置时保留已保存的密钥，避免被脱敏占位符覆盖。
+      新增
+      - 专家可以代表已确认的对话用户调用本机 API，写入需经过工具审批。
+      - 工作区按轮保存文件快照，团队写入可以回退。
+      - Token 用量四视图统计，定时任务支持脚本。
+      - 连接器新增金山文档、WPS 知识库、CNB、东方财富妙想，以及浏览器与设备码授权。
+      - 腾讯云 TokenHub 完整模型目录与 3D 预览；命令行可配置 CLS 追踪。
+      - 用户列表在 LDAP 启用时显示目录开关；记忆管理收进个性化。
+      修复
+      - 回合写轨迹时仪表盘仍能打开；记忆页跟随宿主主题。
+      - 工作区备份跳过 SQLite -shm；SOCKS 代理下补齐 httpx 依赖。
+      - 即时消息多模态失败可恢复；通道变更后重绑私聊。
+      - 用量统计补齐团队、主动关怀和后台记忆的模型调用。
+      变更
+      - 目录卡片统一布局，运行轨迹放进聊天停靠栏。
+      - 升级 octop-gateway 1.0.6、octop-harness 1.0.14、octop-memory 1.0.8、octop-browser 1.0.1。
+      安全
+      - 收紧专家调用本机 API 的边界，探测失败不再暴露内部异常。
+      新增
+      - 新增 Slack 与双模式 WhatsApp 渠道。
+      - 新增 CubeSandbox 专家沙箱，以及团队技能挂载、头像共享和工作区路径支持。
+      - 新增腾讯云 CLS（AgentObs）可观测接入。
+      - 新增 octop doctor db 与 octop doctor db --fix，用于诊断和修复 SQLite 数据库。
+      - 新增 WebDAV、腾讯云 COS、S3 远程备份目标。
+      - 新增对话只读分享、Git 面板与逐轮文件变更记录。
+      - 新增 Qwen Code ACP Runner，以及 GitHub、Gitea 连接器。
+      - 完善 Codex 与共享记忆服务的终端接入、模型配置和状态管理。
+      修复
+      - 修复 SQLite 损坏恢复、备份恢复及 PostgreSQL 清理相关问题。
+      - 修复工作区、供应商密钥、设置和会话访问的权限隔离问题。
+      - 修复插件安装、下载、覆盖更新失败时的恢复与错误提示。
+      - 修复对话卡顿、历史错序、流式 emoji 丢失及定时任务会话恢复问题。
+      - 修复知识库 Embedding/Rerank 模型复用和个人专家数据隔离问题。
+      变更
+      - 升级 octop-harness 至 1.0.13，升级 octop-memory 至 1.0.7。
+      - 支持通过 octop.extensions 为 Octop 安装扩展包。
+      修复
+      - 中文 Windows（GBK）上，自我更新不再因子进程输出解码失败而中断。仓库内的迁移 SQL 测试按 UTF-8 读取
+      新增
+      - 共享记忆接入独立的 octop-memory 1.0.7 服务。面板按空间管理终端凭据，安装时在终端隐藏输入 Token。Codex 可以跟随聊天模型提取，也可在面板选择 HY4 等模型并应用到终端，分别查看终端回执和实际运行结果。
+      - 工作台「云服务器」页的地域筛选器改为控制台风格下拉面板：按大区分组展示各地域并标注节点数量，只有有节点的地域才显示红点，同时记住最近访问的地域
+      - 托管专家可选会话模式，并能使用连接器、知识库、专家回调和已启用的插件
+      - 云服务器页的地域筛选改为按大区分组的下拉面板
+      变更
+      - 工具调用上限只拦截连续的相同调用
+      - 云服务器页侧栏折叠、字号和未授权提示与对话页对齐
+      修复
+      - Docker 部署时仍可将宿主机目录挂进 Docker 专家
+      - Telegram 回复本机器人时保留引用；记忆列表不再被过期响应覆盖
+      - PostgreSQL 清理孤儿 checkpoint 时只统计，不再误删其他智能体的对话
+      - 带路径的 MCP OAuth 按规范发现授权信息
+      - 窄屏下 Word / PDF 左侧可以滚到；新手引导遮罩铺满窗口
+      新增
+      - 专家市场默认打开「精选」，用书签标出接入市场前随安装包提供的 22 个专家模板
+      - 通道卡片与 /api/health 展示每个通道的入站、出站、重连和丢弃计数；记忆存储页显示 checkpoint 保留窗口与 VACUUM 提示
+      - 支持 Helm 集群部署。多实例共用一个 PostgreSQL
+      - 管理员可以限制创建专家时能选的存储后端
+      - 新增托管专家，对话可以交给后端 Agent，如 OpenCode
+      - 知识库支持知识图谱和重排序
+      - 新增本地模型供应商 Magpie
+      - 定时任务可以跟最新对话，也可以固定到某一场历史对话
+      - 对话里列出本轮改过的文件、所在目录和增删行数
+      修复
+      - 编辑托管专家时，不显示存储后端也能保存
+      安全
+      - 不能再把宿主机目录挂进 Docker 专家
+      - 腾讯云登录按用户隔离
+      - 从模板或已发布专家创建的专家，工作区文件仍在创建时写入，运行时要到第一次对话、定时任务或手动启动才加载。服务重启后，状态为 running 的 Agent 也不会预加载，等到这次进程里的第一次对话或定时任务
+      - 新建和编辑专家时默认只展示名称、描述、标题语等基本信息。存储后端、根目录和工作区目录放在「谁可以使用」前面；自定义 ID、对话模式、模型、轨迹、页面配置、技能和高级选项收进居中的「更多配置」
+      - 技能包编辑抽屉：过滤无中文文案的预设图标；自定义图标 URL 增加 http(s) 校验；复制策略移至自定义图标下方
+      - 云端协同的连接卡片与表格默认隐藏对端地址和账号（地址保留前二后二、IPv4 打码中间两段、账号保留前二后二，过短账号只留首位），顶部开关统一控制，单条连接可临时揭开；避免截图或共享屏幕时泄露
+      新增
+      - 自定义 MCP 可以填写 OAuth 应用凭证（Client ID / Secret、Scope、授权与令牌端点）：授权服务器不支持自动注册客户端，或不提供发现信息时，也能在页面上完成授权并自动刷新令牌
+      - 自定义 MCP 服务器的 OAuth 授权失效或尚未授权时，对话会提示"授权并重试"，在弹窗中授权后自动重发原消息；授权被取消或失败时会提示原因
+      - 新增 octop migrate openclaw / octop migrate hermes：把原有助手的模型供应商、人格与记忆文件、技能、MCP 服务器和通道迁移到一个专家，支持 --dry-run 预演；已存在的内容不会被覆盖，通道默认不启用
+      - 知识库的文档和文件夹可以移动到同一知识库的其他文件夹或根目录：卡片与表格的操作栏新增「移动到…」，文件夹会连同其中的内容一起移动，无需重新上传和索引
+      - 知识库的文档和文件夹也可以移动到其他知识库：移动弹窗按知识库列出目标文件夹，原文件和索引一起迁移，无需重新上传
+      - 知识库检索支持重排序（Rerank）：在「知识库设置」里选择提供重排序模型的供应商后，向量检索会先多取一批候选片段，再按与问题的相关度重排，只保留最相关的几条；重排序请求失败时自动沿用向量顺序
+      - 专家市场默认打开「精选」，用书签标出接入市场前随安装包提供的 22 个专家模板
+      - 通道卡片与 /api/health 展示每个通道的入站、出站、重连和丢弃计数；记忆存储页显示 checkpoint 保留窗口与 VACUUM 提示
+      - 知识库可以构建知识图谱：用所选对话模型从文档片段中抽取实体和关系，在控制台查看关系图和出处，检索时沿图谱补充相关片段和关系
+      修复
+      - 云端协同不再因 20 秒协议 ping 超时反复断开。保活改由应用层心跳负责，对端忙时不会被拆线后立刻重连
+      - 服务端不再因协议 pong 迟到拆掉 WebSocket。演示站事件循环忙碌时，原先会因此挂断云端协同并立刻被重连
+      - 回合进行中，「整理结果中」只出现在当前这条回复上。最终回答不再排到提问前面。手机上提问卡的提交按钮不再被输入框挡住
+      - 关机时会等正在进行的数据库查询结束再关闭连接，避免 Windows 上测试进程被访问冲突打断
+      - 模型池里的优先模型可以取消，并且不再显示为聊天框里的选中模型。聊天框只显示专家默认模型或这场对话的手选模型
+      - 添加云端协同时，权限不足、连接被占用、连到本机或达到条数上限会立刻显示可读错误，不再重试原始关闭帧
+      - 同一专家的不同会话不再互相取消正在等待的提问。侧栏展开时可以拖右缘改宽度
+      - 重名的模型供应商返回冲突，不再报服务器错误。知识库引用只包含实际写进上下文的文档
+      - 备份落到另一块磁盘时不再丢文件。两个账号在同一浏览器里不再共用主题
+      - 未读数字可以打开对应会话。自定义 ACP 显示自己的名称，HTML 预览里的页内链接留在预览框内
+      - 供应商的默认模型可以清空并保持为空。对话里的模型名与选择时一致，能区分不同厂家的同名模型
+      - 服务端升级后，登录页和已登录页面都会提示刷新前端。PostgreSQL 备份缺少客户端工具时会说明原因，Docker 镜像带上该工具
+      - 专家配置文件改为文本框编辑，打开时不再停在编辑器加载中
+      - 飞书通道注册时改用持久化去重库，通道重建或服务重启后仍能识别重投事件
+      - 桌面客户端改为 Electron 壳，登录过期后自动续上
+      - 自定义 MCP 可填写 OAuth 应用凭证并完成授权
+      - 新增 octop migrate openclaw / octop migrate hermes，把原有助手迁到一个专家
+      - 知识库内的文档和文件夹可以移动。共享专家上可以分享对话
+      - 专家市场默认打开「精选」。管理员可按用户查看用量
+      变更
+      - 桌面端不再使用 Wails
+      - 升级 octop-harness 至 1.0.9、octop-memory 至 1.0.4
+      修复
+      - 下线 history v2，启动时把已有归档迁回原有历史表
+      - 云端协同不再因心跳超时反复断开
+      - 共享会话的回复不再重叠。聊天里的模型和提问顺序保持正确
+      新增
+      - 工作台增加云主机页：授权后查看腾讯云 CVM，并由常驻运维专家巡检和变更
+      - 后台标签页的定时提醒改为系统通知
+      - 启动时同步新的预置模型，腾讯云通道支持 HY4
+      修复
+      - 共享专家能用查看者的自定义 MCP 名称
+      - 编辑团队会保存示例头像
+      - Docker 精简镜像在编译器已移除后仍能发布
+      变更
+      - 多实例部署时，腾讯云授权改存在控制面；单机仍用本地文件
+      - 云服务器页移到工作台末尾，并注明目前只支持腾讯云 CVM
+      - 默认 Docker 标签改为精简版，完整版使用 :<version>-full 和 :full
+      - 连接器可按类别筛选，大额 token 用量会缩写
+      - 升级 octop-harness 至 1.0.8
+      新增
+      - PostgreSQL 可存放技能包和知识库。多实例共用定时任务、频道、头像、插件和已发布专家
+      - Docker 与飞牛增加精简版。存储后端增加火山引擎 TOS
+      - 可预建 LDAP 账号，聊天列表可隐藏任意专家
+      修复
+      - 专家工作区落到允许的存储根下。共享连接器只有创建者能改
+      - 聊天历史不再错序，未答完的提问不会被别的会话接走
+      - 超长图片先缩小再发送。失效的默认模型会自动换掉
+      - 升级记忆库：长会话分批提炼，重启后不重跑
+      - 安装清理不再删掉运行环境。PostgreSQL 上的知识库检索和关怀去重恢复正常
+      - IM 通道的对话请求也会带上配置的推理强度，和 Dashboard 路径一致
+      变更
+      - 升级 octop-harness 至 1.0.7
+      - 内置专家并入专家市场，安装包不再自带市场目录
+      新增
+      - 账号支持 TOTP 与 Passkey：二次验证、无密码登录和恢复码
+      - 新增 ragflow 知识库连接器
+      修复
+      - 记住登录会自动续期，改密码会退出其他设备。缺 MFA 表的旧库会自动补齐
+      - 极简模式里，专家会话超过 10 条可以继续展开。长代码在气泡里换行，已结束的一轮不会在历史加载后再出现一次
+      - 停用的会话模型回到 Auto。钉钉和微信切换时，草稿与二维码不再串台，登录回调会保留转发端口
+      - 更早回合生成的文件不会再次发出。对话轨迹记下模型实际收到的系统提示
+      - PostgreSQL 控制面下，ProactiveCareService 写推送去重记录不再报 'Connection' object has no attribute 'executemany'：_PgConnectionProxy 补上 SQLite 风格的 executemany（经 psycopg 游标执行并转换 ? 占位符），care_push_records 恢复为空 → 正常写入，30 天去重生效
+      变更
+      - 通行密钥登录默认关闭，要在应用设置里打开。修改密码放在「账户安全」里
+      - 虚拟桌面和系统浏览器默认不启动。未选 MBTI 时显示「未设置」
+      - 升级 octop-harness 1.0.6
+      新增
+      - 建用户时可以同时创建一个默认专家。权限按页面 Tab 拆开，也可以按组折叠
+      - 用户组可以限制技能包、知识库、连接器、模型、存储和专家谁能看见
+      - 技能包可以共享，并用文件树编辑。创建专家、团队等资源时可以选头像
+      - 表单和对话可以让 AI 润色。搜索增加 DeepSeek 与元宝，模型支持 OpenAI Responses API
+      修复
+      - 记忆配置 API 支持独立开关自动记录对话与自动注入召回结果，显式关闭时正确传递到运行时，避免配置被静默忽略（#2282）。
+      - 云端协同共享后可以直接对话。回复进行中不会被刷新冲掉，也不能删掉这场会话
+      - 手机截图写到专家自己的工作区。只改定时任务文案时，间隔任务不再重新计时
+      - 浏览器工作台恢复中文输入。主动关怀等对话安静后再发
+      - 向导密码随数据目录迁移。Linux 桌面无边框窗口可以拖边缘调整大小
+      变更
+      - 云端协同默认打码对端地址和账号。共享来的资源在头像上做标记
+      - 支持子路径部署。飞牛原生包标记为 x86
+      安全
+      - 密钥改为加密保存，旧明文仍能读出。插件上传和解压限制了体积
+      What's Changed
+      - chore: sync main into develop after 1.0.2 by @github-actions[bot] in https://github.com/TencentCloud/Octop/pull/2186
+      - fix(infra): relocate wizard password file under OCTOP_HOME with legacy fallback (#2171) by @legend91019 in https://github.com/TencentCloud/Octop/pull/2174
+      - fix(dashboard): keep the media provider modal usable when a tool switch is off by @Jay0130-a in https://github.com/TencentCloud/Octop/pull/2105
+      - fix(portable): propagate bundled packages to Python subprocesses by @chqcjq in https://github.com/TencentCloud/Octop/pull/2044
+      - fix(desktop): add frameless edge and corner resize handles for Linux by @jayfeng7 in https://github.com/TencentCloud/Octop/pull/1657
+      - fix(plugins): bound uploads, downloads and ZIP extraction by @AbelTomato in https://github.com/TencentCloud/Octop/pull/1758
+      - feat(skills): shared packages, file tree editor, and BOM-safe frontmatter by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2226
+      - feat(models): 支持选择 Responses API 与受控协议回退 by @Pandakingxbc in https://github.com/TencentCloud/Octop/pull/1984
+      - feat(search): 支持 DeepSeek Search by @Pandakingxbc in https://github.com/TencentCloud/Octop/pull/2180
+      - fix(api): localize JWT middleware auth errors via Accept-Language by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2248
+      - fix(chat): refuse to delete a conversation while a reply is in progress by @huangcheng in https://github.com/TencentCloud/Octop/pull/2222
+      - fix(proactive): send care only after the chat has gone quiet by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/2229
+      - feat(users): limit resource visibility by user group by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/2224
+      - feat(search): add Yuanbao Search to the built-in provider catalog by @Master-Frank in https://github.com/TencentCloud/Octop/pull/2275
+      - feat(dashboard): shared resource avatar picker across create/edit drawers by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2285
+      - fix(browser): restore IME input and editing keys by @fabianxagent in https://github.com/TencentCloud/Octop/pull/970
+      - fix: encrypt secrets at rest, subpath deploy, decision defaults by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2295
+      - feat: unify AI text assist for forms and chat polish by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2300
+      - feat: unify resource visibility UI and extend sharing polish by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2307
+      - feat: share experts by group and separate incoming shares by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2320
+      - fix(fnos): stamp native packages as x86 or arm by @liukewia in https://github.com/TencentCloud/Octop/pull/2323
+      - feat(dashboard): mask peer address and account in bridge connection cards by @ideshun in https://github.com/TencentCloud/Octop/pull/2168
+      - fix(chat): skip vacuum on delete-only conversation removal by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/2261
+      - feat(experts): align built-in templates with the market and the editor by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2338
+      - fix(chat): subscribe WS thread before steer admission awaits by @huangcheng in https://github.com/TencentCloud/Octop/pull/2340
+      - fix: keep remote experts, mentions, cron, and MCP schema errors accurate by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2355
+      - fix(mobile): save screenshots into the agent real workspace so the agent can read them (#2334) by @huangcheng in https://github.com/TencentCloud/Octop/pull/2367
+      - feat: let shared cloud experts be used without owner controls by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2385
+      - feat(dashboard): fold permission groups and left-align mobile AI answers by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2393
+      - fix(chat): keep a live reply on screen and unblock side panels by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2397
+      - fix(chat): show only the cloud icon in the expert nav by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2399
+      - chore: release 1.0.3b1 by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2400
+      - chore: sync main into develop after 1.0.3b1 by @github-actions[bot] in https://github.com/TencentCloud/Octop/pull/2402
+      - feat(connectors): add ragflow knowledge connector (#2308) by @Pandakingxbc in https://github.com/TencentCloud/Octop/pull/2403
+      - fix(channels): prevent repeated requests when switching channel types (#2314) by @Pandakingxbc in https://github.com/TencentCloud/Octop/pull/2390
+      - fix(chat): reset disabled conversation models to Auto (#2316) by @Pandakingxbc in https://github.com/TencentCloud/Octop/pull/2407
+      - feat: opt in bundled desktop and harden chat turns by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2446
+      - fix(chat): don't append a finished turn again after history loads by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/2441
+      - fix: preserve forwarded ports in OAuth callback URLs by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/2460
+      - docs: document which runtime library owns a change by @liukewia in https://github.com/TencentCloud/Octop/pull/2463
+      - fix(chat): wrap long inline code inside message bubbles by @liukewia in https://github.com/TencentCloud/Octop/pull/2411
+      - feat: record the model system prompt and harden chat, connectors, and images by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2700
+      - feat(auth): TOTP/passkey MFA and passwordless passkey login by @huangcheng in https://github.com/TencentCloud/Octop/pull/2350
+      - feat: renew remembered sessions and simplify sharing and chat nav by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2724
+      - feat: gate passkey sign-in and fold password change into account security by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2729
+      - chore: release 1.0.3b2 by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2734
+      - chore: sync main into develop after 1.0.3b2 by @github-actions[bot] in https://github.com/TencentCloud/Octop/pull/2735
+      - fix(db): adapt executemany on the PostgreSQL connection proxy by @wxhking in https://github.com/TencentCloud/Octop/pull/2736
+      - fix(docker): publish a lite image beside the full one by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2746
+      - fix(agents): refresh AUTO agents with stale provider fallback refs by @jayfeng7 in https://github.com/TencentCloud/Octop/pull/2394
+      - fix(knowledge): preserve remote embedding order by @AbelTomato in https://github.com/TencentCloud/Octop/pull/1454
+      - fix(dashboard): restyle the local-shell badge and align account security by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2745
+      - test: match the Docker publish warning after lite image tags by @liukewia in https://github.com/TencentCloud/Octop/pull/2755
+      - feat: keep skill packages and knowledge on the control-plane database by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2757
+      - fix(db): stop fsyncing every SQLite write on Windows by @liukewia in https://github.com/TencentCloud/Octop/pull/2716
+      - fix(fnos): name the x86 native package amd64 and stamp store versions at pack time by @liukewia in https://github.com/TencentCloud/Octop/pull/2751
+      - fix(dashboard): serve Monaco from the page origin by @liukewia in https://github.com/TencentCloud/Octop/pull/2730
+      - feat(market): load plugins and experts from the remote market by @liukewia in https://github.com/TencentCloud/Octop/pull/2418
+      - feat(dashboard): hide any expert from the chat list by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2771
+      - feat: lease cron runs and channel connections across instances by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2774
+      - chore: remove the in-repo marketplace catalog by @liukewia in https://github.com/TencentCloud/Octop/pull/2777
+      - fix(gateway): keep ask_user_question answers on the paused thread by @huangcheng in https://github.com/TencentCloud/Octop/pull/2779
+      - feat(auth): reserve LDAP users and keep hidden directory settings by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2781
+      - refactor(dashboard): join element class names with cx by @liukewia in https://github.com/TencentCloud/Octop/pull/2780
+      - fix(gateway): scale long vision images before the provider call by @seed30 in https://github.com/TencentCloud/Octop/pull/2783
+      - fix: keep the install runtime, bridge OpenSandbox file ops, and add TOS by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2793
+      - feat: share avatars, plugins, and published experts across instances by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2792
+      - docs: point install scripts at download.octop.cloud by @liukewia in https://github.com/TencentCloud/Octop/pull/2798
+      - fix(memory): upgrade octop-memory to 1.0.3 by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/2799
+      - fix(chat): prevent stale cached turns from reordering history by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/2796
+      - docs: add the WeChat search card to Community by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2810
+      - fix: let only the connector owner edit a shared instance by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2809
+      - fix(desktop): use native tray context menu by @JY-M666 in https://github.com/TencentCloud/Octop/pull/827
+      - chore(deps): upgrade octop-harness to 1.0.7 by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/2812
+      - fix: apply the allowed storage root when creating an expert by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2813
+      - chore: release 1.0.3b3 by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2815
+      - chore: sync main into develop after 1.0.3b3 by @github-actions[bot] in https://github.com/TencentCloud/Octop/pull/2822
+      - fix: persist team sample avatars when editing a team by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2844
+      - fix: let Docker publish finish when the compiler is already removed by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2842
+      - feat(providers): sync new preset models on startup and support HY4 by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/2830
+      - fix: map shared custom MCP names onto the expert harness by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2848
+      - Feat/cloud hosts console by @seed30 in https://github.com/TencentCloud/Octop/pull/2778
+      - fix(cloud): keep the cloud tab last and note Tencent-only support by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2850
+      - feat(dashboard): show cron reminders as system notifications in background tabs by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2851
+      - fix(cloud): share Tencent Cloud logins through PostgreSQL by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2854
+      - chore: release 1.0.3b4 by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2855
+      - fix(memory): preserve capture and recall runtime switches by @mmhh256 in https://github.com/TencentCloud/Octop/pull/2296
+      - chore: sync main into develop after 1.0.3b4 by @github-actions[bot] in https://github.com/TencentCloud/Octop/pull/2858
+      - fix(ci): build darwin-arm64 desktop packages on macos-15 by @liukewia in https://github.com/TencentCloud/Octop/pull/2865
+      - fix(models,bridge): keep pool preference out of chat and explain collab failures by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2874
+      - fix: close the open bug batch and mark pre-market experts as featured by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2878
+      - feat(chat): share conversations on a shared expert by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2877
+      - fix: keep provider defaults, model names, and upgrade prompts honest by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2880
+      - fix(packaging): add python-socks for SOCKS proxy browser attach by @huangcheng in https://github.com/TencentCloud/Octop/pull/2852
+      - fix(gateway): resolve reasoning overrides on IM turns like the dashboard path by @wxhking in https://github.com/TencentCloud/Octop/pull/2787
+      - fix: surface checkpoint retention and channel health by @seed30 in https://github.com/TencentCloud/Octop/pull/2832
+      - fix(dashboard): drop the service worker cache before reloading after restart by @liukewia in https://github.com/TencentCloud/Octop/pull/2901
+      - fix: keep live chat status honest and stop websocket keepalive flaps by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2920
+      - feat(knowledge): move documents and folders between folders by @alison-xx in https://github.com/TencentCloud/Octop/pull/2917
+      - feat(cli): migrate an OpenClaw or Hermes Agent setup into an expert by @alison-xx in https://github.com/TencentCloud/Octop/pull/2916
+      - feat(connectors): OAuth app credentials for custom MCP servers without dynamic registration by @alison-xx in https://github.com/TencentCloud/Octop/pull/2915
+      - chore: retire versioned history after startup migration by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/2924
+      - chore(deps): upgrade octop-harness to 1.0.9 by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/2933
+      - fix: stop shared replies from overlapping and allow a chosen workspace by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2934
+      - feat(desktop): replace the Wails shell with an Electron shell by @liukewia in https://github.com/TencentCloud/Octop/pull/2445
+      - chore: release 1.0.3b5 by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2941
+      - chore: sync main into develop after 1.0.3b5 by @github-actions[bot] in https://github.com/TencentCloud/Octop/pull/2942
+      - feat(knowledge): rerank retrieved chunks with a provider's rerank model by @alison-xx in https://github.com/TencentCloud/Octop/pull/2918
+      - feat: deploy multiple replicas on one PostgreSQL and limit expert backends by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2953
+      - feat(dashboard): guided tour for new users by @alison-xx in https://github.com/TencentCloud/Octop/pull/2949
+      - fix(build): raise docker node heap to 4096mb by @liukewia in https://github.com/TencentCloud/Octop/pull/2948
+      - fix(desktop): match the macos dock icon size to other apps by @liukewia in https://github.com/TencentCloud/Octop/pull/2961
+      - feat(telegram): 基于 Gateway 集成配置与原生问答 by @ideshun in https://github.com/TencentCloud/Octop/pull/2335
+      - fix(dashboard): tighten the new-user tour intro by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2965
+      - feat(dashboard): create and sort chat-nav experts without leaving the chat by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2970
+      - feat: publish a Helm chart for multi-replica installs by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2979
+      - feat: edit process config in admin and record last sign-in by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2980
+      - fix: team dispatch briefings and expert drawer settings by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2982
+      - feat(knowledge): build an entity graph per knowledge base and use it in retrieval by @alison-xx in https://github.com/TencentCloud/Octop/pull/2927
+      - fix(experts): stop empty editor placeholders from clobbering seeded expert files by @hefanbo in https://github.com/TencentCloud/Octop/pull/2969
+      - feat(cron): follow the latest conversation or pin one from history by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2986
+      - feat(dashboard): keep the chat column usable beside a narrow side dock by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2988
+      - feat(dashboard): list edited files with line counts in chat by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2990
+      - feat(providers): add Magpie as a local model provider by @Master-Frank in https://github.com/TencentCloud/Octop/pull/2975
+      - feat: add expert compaction and runtime limits, and register ACP runners as experts by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2992
+      - fix: block docker host mounts and isolate cloud logins by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2993
+      - fix: finish Cursor turns when several approvals overlap by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2994
+      - fix(experts): keep the stored backend when saving a managed expert by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2995
+      - chore: release 1.0.3b6 by @jubaoliang in https://github.com/TencentCloud/Octop/pull/2996
+      - chore: sync main into develop after 1.0.3b6 by @liukewia in https://github.com/TencentCloud/Octop/pull/3002
+      - fix(connectors): discover path-scoped MCP OAuth metadata per RFC 8414 by @huangcheng in https://github.com/TencentCloud/Octop/pull/3004
+      - fix(memory): report PostgreSQL orphan checkpoints without deleting them by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/2960
+      - fix(memory): 防止过期响应覆盖当前记忆列表 by @MakerFlyFly in https://github.com/TencentCloud/Octop/pull/1449
+      - fix(dashboard): keep the left edge of wide Word / PDF pages reachable by @alison-xx in https://github.com/TencentCloud/Octop/pull/1286
+      - fix(telegram): 保留普通回复机器人消息的引用上下文 by @ideshun in https://github.com/TencentCloud/Octop/pull/3005
+      - fix(dashboard): cover the whole window with the new-user tour mask by @alison-xx in https://github.com/TencentCloud/Octop/pull/3015
+      - feat(cloud): redesign workbench region picker and unify cloud hosts t… by @seed30 in https://github.com/TencentCloud/Octop/pull/3013
+      - chore(deps): bump Octop runtime libraries by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3017
+      - feat: give managed experts session modes and Octop tools by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3018
+      - chore: release 1.0.3b7 by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3021
+      - chore: sync main into develop after 1.0.3b7 by @github-actions[bot] in https://github.com/TencentCloud/Octop/pull/3023
+      - fix: dispatch Helm Publish after a release tag by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3030
+      - fix: dispatch Helm Publish after a release tag by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3029
+      - feat: share a conversation through a read-only link by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3031
+      - feat(acp): add Qwen Code as built-in ACP runner by @huangcheng in https://github.com/TencentCloud/Octop/pull/3034
+      - feat(backup): cloud-first remote destinations (WebDAV / COS / S3) by @huangcheng in https://github.com/TencentCloud/Octop/pull/3032
+      - fix(config): 修复 PostgreSQL 凭证编码与配置重载 by @MakerFlyFly in https://github.com/TencentCloud/Octop/pull/1364
+      - fix: scope provider keys, workspace paths, and setup access by @liukewia in https://github.com/TencentCloud/Octop/pull/3050
+      - feat(cron): add script jobs and a one-run approval bypass by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3047
+      - feat: add built-in GitHub connector (official remote MCP + PAT) by @wycocoyu in https://github.com/TencentCloud/Octop/pull/3061
+      - fix: send missing sessions to login and let shared teams dispatch by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3069
+      - feat: share one workspace across team turns and local cloud-collab runs by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3068
+      - feat(connectors): add built-in Gitea connector (Closes #3052) by @wycocoyu in https://github.com/TencentCloud/Octop/pull/3067
+      - test: isolate local download artifacts and suppress file reveal by @daguye918 in https://github.com/TencentCloud/Octop/pull/3046
+      - feat: add git review panel with per-turn file checkpoints by @huangcheng in https://github.com/TencentCloud/Octop/pull/3091
+      - fix: keep setup, backups, and agent paths within their owners by @liukewia in https://github.com/TencentCloud/Octop/pull/3082
+      - feat: add a default backend type to user and role policies by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3103
+      - feat: team skill mounts, share portraits, and workspace file paths by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3104
+      - feat(dashboard): redesign the four expert settings drawers by @ideshun in https://github.com/TencentCloud/Octop/pull/3058
+      - docs: add OctopLink (community HarmonyOS client) to Related projects by @DingXiaoWu0512 in https://github.com/TencentCloud/Octop/pull/3097
+      - fix(plugins): support overwrite on URL install and unify install modal by @ideshun in https://github.com/TencentCloud/Octop/pull/3106
+      - fix(acp): start Windows npx runners with Node instead of the npx.cmd shim by @alison-xx in https://github.com/TencentCloud/Octop/pull/3115
+      - fix(desktop): point the Window bridge types at the preload modules by @alison-xx in https://github.com/TencentCloud/Octop/pull/3119
+      - build: declare aiohttp and httpx as runtime dependencies by @alison-xx in https://github.com/TencentCloud/Octop/pull/3121
+      - fix(desktop): run the dashboard dev server's Vite directly by @alison-xx in https://github.com/TencentCloud/Octop/pull/3120
+      - fix(chat): show Copy on assistant replies that have nothing to read aloud by @alison-xx in https://github.com/TencentCloud/Octop/pull/3123
+      - test(dashboard): bring vitest mocks in line with current code by @alison-xx in https://github.com/TencentCloud/Octop/pull/3124
+      - fix(dashboard): name the theme switcher buttons for screen readers by @alison-xx in https://github.com/TencentCloud/Octop/pull/3125
+      - fix(desktop): order pre-releases by stage and number by @alison-xx in https://github.com/TencentCloud/Octop/pull/3118
+      - feat(users): 支持限次邀请链接 by @daguye918 in https://github.com/TencentCloud/Octop/pull/3113
+      - fix(chat): preserve history across split emoji deltas by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3057
+      - fix(history): read_file media is not a user message by @alison-xx in https://github.com/TencentCloud/Octop/pull/3132
+      - build: keep LF line endings on shell scripts by @alison-xx in https://github.com/TencentCloud/Octop/pull/3122
+      - fix(experts): keep the old avatar until the new one is uploaded by @alison-xx in https://github.com/TencentCloud/Octop/pull/3116
+      - fix(proactive): persist care messages to thread history and track replies by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3133
+      - feat(skills): add a built-in office-documents skill by @alison-xx in https://github.com/TencentCloud/Octop/pull/3117
+      - feat(server): octop.extensions entry points for packages built on Octop by @alison-xx in https://github.com/TencentCloud/Octop/pull/3129
+      - fix(plugins): improve installation errors and update reliability by @ideshun in https://github.com/TencentCloud/Octop/pull/2176
+      - fix(dashboard): tell an exhausted balance apart from rate limiting in chat errors by @alison-xx in https://github.com/TencentCloud/Octop/pull/1284
+      - feat(security): let admins allowlist LAN targets for the outbound SSRF guard by @alison-xx in https://github.com/TencentCloud/Octop/pull/2023
+      - fix(cron): recover deleted dashboard sessions at delivery by @Master-Frank in https://github.com/TencentCloud/Octop/pull/3059
+      - feat(knowledge): expose chunking and retrieval settings by @Master-Frank in https://github.com/TencentCloud/Octop/pull/3127
+      - fix: mask stored secrets in configuration APIs by @liukewia in https://github.com/TencentCloud/Octop/pull/3134
+      - docs: remove changelog requirements from contribution templates by @liukewia in https://github.com/TencentCloud/Octop/pull/3139
+      - fix(dashboard): scope Personalization to experts the user owns by @alison-xx in https://github.com/TencentCloud/Octop/pull/1287
+      - fix(knowledge): reuse enabled embedding and rerank models across provider settings by @alison-xx in https://github.com/TencentCloud/Octop/pull/3053
+      - feat(connectors): manage custom connectors from the enabled list by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3126
+      - chore: remove leftover PR evidence screenshots by @liukewia in https://github.com/TencentCloud/Octop/pull/3153
+      - fix(channels): preserve plugin descriptions, field help and defaults by @ideshun in https://github.com/TencentCloud/Octop/pull/2162
+      - 配置 QQ 群聊命令与工具权限并透传回合限制 by @ideshun in https://github.com/TencentCloud/Octop/pull/2395
+      - test: 隔离技能归档下载与 ONNX 依赖安装 by @ideshun in https://github.com/TencentCloud/Octop/pull/2619
+      - ci: verify pip installation and cli command by @liukewia in https://github.com/TencentCloud/Octop/pull/3163
+      - fix(dashboard): increase chat scope tab spacing by @liukewia in https://github.com/TencentCloud/Octop/pull/3168
+      - feat(observability): add Tencent Cloud CLS (AgentObs) integration via Langfuse SDK by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3165
+      - feat(channels): add Slack and dual-mode WhatsApp channel integration by @ideshun in https://github.com/TencentCloud/Octop/pull/3090
+      - chore: bump octop runtime dependencies by @liukewia in https://github.com/TencentCloud/Octop/pull/3164
+      - test(dashboard): fix the vitest cases that drifted behind the code by @alison-xx in https://github.com/TencentCloud/Octop/pull/3143
+      - fix(chat): stop local workspace selection from hanging the turn by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3169
+      - test(dashboard): give the AvatarDropdown test a stable t by @alison-xx in https://github.com/TencentCloud/Octop/pull/3148
+      - feat: integrate CubeSandbox with Octop experts by @liukewia in https://github.com/TencentCloud/Octop/pull/3109
+      - ci: type-check and test the dashboard on pull requests by @alison-xx in https://github.com/TencentCloud/Octop/pull/3145
+      - feat(memory-mcp): 专家记忆 MCP Server（用户级 token 鉴权） by @ArvinQi in https://github.com/TencentCloud/Octop/pull/2887
+      - fix(sqlite): recover corrupted stores, classify stream errors, and harden fnOS lifecycle by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3156
+      - Add global memory defaults with per-expert overrides by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3056
+      - ci: use logical pytest workers in CI by @liukewia in https://github.com/TencentCloud/Octop/pull/3175
+      - refactor(cli): organize doctor checks and use fix flag by @liukewia in https://github.com/TencentCloud/Octop/pull/3178
+      - chore: release 1.0.3b8 by @liukewia in https://github.com/TencentCloud/Octop/pull/3180
+      - chore: sync main into develop after 1.0.3b8 by @github-actions[bot] in https://github.com/TencentCloud/Octop/pull/3183
+      - feat(cli): configure and test Tencent Cloud CLS tracing by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3187
+      - fix: address CodeQL security alerts by @liukewia in https://github.com/TencentCloud/Octop/pull/3188
+      - fix(dashboard): clarify Slack and WhatsApp channel settings by @liukewia in https://github.com/TencentCloud/Octop/pull/3189
+      - chore: update GitHub Actions for Node 24 by @liukewia in https://github.com/TencentCloud/Octop/pull/3191
+      - fix(chat): restrict tool media delivery to allowlisted tools by @liukewia in https://github.com/TencentCloud/Octop/pull/3204
+      - fix(providers): respect explicit model input modalities by @liukewia in https://github.com/TencentCloud/Octop/pull/3205
+      - feat(media): add Tencent Cloud TokenHub full model catalog, fetch-models, and 3D routing by @ideshun in https://github.com/TencentCloud/Octop/pull/3192
+      - feat(dashboard): add interactive 3D model preview for workspace and chat files by @ideshun in https://github.com/TencentCloud/Octop/pull/3197
+      - fix(dashboard): restore model pool probes for masked credentials by @liukewia in https://github.com/TencentCloud/Octop/pull/3217
+      - ci: add desktop shell checks by @liukewia in https://github.com/TencentCloud/Octop/pull/3221
+      - fix(packaging): pull in httpx SOCKS support (#3111) by @dangzitou in https://github.com/TencentCloud/Octop/pull/3215
+      - fix: rebind direct chat sessions after channel changes by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3232
+      - feat(connectors): add KDocs, WPS Knowledge Base, CNB, Eastmoney MXDS and browser/device-code auth by @ideshun in https://github.com/TencentCloud/Octop/pull/3246
+      - fix(plugins): purge plugin submodule cache on reload, disable, and removal by @ideshun in https://github.com/TencentCloud/Octop/pull/3198
+      - fix(gateway,agents): harden IM multimodal 400 recovery, stream checkpoints, and group image vision by @ideshun in https://github.com/TencentCloud/Octop/pull/3199
+      - docs: clarify MIT license for bot creators by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3233
+      - fix(backup): skip SQLite shm files in workspace archives by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3054
+      - feat(dashboard): unify catalog cards on OctopCard and refresh palettes by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3257
+      - feat(dashboard): improve team member selection by @liukewia in https://github.com/TencentCloud/Octop/pull/3250
+      - fix(search): migrate Kimi probe to POST /v1/tools/search by @ideshun in https://github.com/TencentCloud/Octop/pull/3247
+      - fix(experts): cache avatar assets and fade them in by @liukewia in https://github.com/TencentCloud/Octop/pull/3260
+      - feat(dashboard): polish catalog cards, Bridge UI, and dark-mode contrast by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3261
+      - chore(deps): bump octop-memory to 1.0.8 and octop-browser to 1.0.1 by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3262
+      - fix(cron): block host execution for script jobs by @liukewia in https://github.com/TencentCloud/Octop/pull/3263
+      - feat(dashboard): 将记忆管理整合到个性化并适配深浅主题 by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3265
+      - fix(dashboard): hide LDAP account option when disabled by @liukewia in https://github.com/TencentCloud/Octop/pull/3267
+      - chore(deps): bump octop-harness to 1.0.14 by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3274
+      - fix(usage): preserve ledger history on delete, observe write failures, normalize model attribution by @ideshun in https://github.com/TencentCloud/Octop/pull/3269
+      - fix(trajectory): measure full streaming tool call duration without polluting payload by @ideshun in https://github.com/TencentCloud/Octop/pull/3270
+      - fix(usage): record team member streams, proactive care, and background memory LLM usage by @ideshun in https://github.com/TencentCloud/Octop/pull/3271
+      - fix(usage): clarify summary turn semantics, add source/model filters, and surface truncation by @ideshun in https://github.com/TencentCloud/Octop/pull/3272
+      - feat(usage): add four-view token usage analytics domain service and studio dashboard by @ideshun in https://github.com/TencentCloud/Octop/pull/3273
+      - Polish catalog density and knowledge-base cards by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3275
+      - chore(deps): bump octop-gateway to 1.0.6 by @liukewia in https://github.com/TencentCloud/Octop/pull/3281
+      - feat(dashboard): pin token usage command bar and footer by @ideshun in https://github.com/TencentCloud/Octop/pull/3282
+      - fix(gateway): serve dashboard loads while a turn writes by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3284
+      - fix(dashboard): use the host theme across memory pages by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3286
+      - feat(agents): call the API as the confirmed conversation user by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3244
+      - feat: rewind workspace file writes and align catalog cards by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3290
+      - chore: release 1.0.3b9 by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3293
+      - chore: sync main into develop after 1.0.3b9 by @github-actions[bot] in https://github.com/TencentCloud/Octop/pull/3295
+      - fix(knowledge): import XLSX files with malformed document properties by @alison-xx in https://github.com/TencentCloud/Octop/pull/3315
+      - fix(runtime): never install octop itself when adding knowledge packages by @alison-xx in https://github.com/TencentCloud/Octop/pull/3311
+      - docs(docker): say which image tags carry local embedding and OCR by @alison-xx in https://github.com/TencentCloud/Octop/pull/3312
+      - fix(knowledge): reject dot names and answer invalid paths with 400 by @alison-xx in https://github.com/TencentCloud/Octop/pull/3307
+      - fix(knowledge): rank only ready documents when retrieving by @alison-xx in https://github.com/TencentCloud/Octop/pull/3309
+      - fix(knowledge): write document files atomically by @alison-xx in https://github.com/TencentCloud/Octop/pull/3314
+      - fix(knowledge): read editable document content off the event loop by @alison-xx in https://github.com/TencentCloud/Octop/pull/3308
+      - fix(providers): send no reasoning effort when thinking is switched off by @alison-xx in https://github.com/TencentCloud/Octop/pull/3306
+      - fix(knowledge): resume graph builds and stop paying twice for passages by @alison-xx in https://github.com/TencentCloud/Octop/pull/3305
+      - perf(dashboard): optimize frontend loading speed and static asset delivery by @liukewia in https://github.com/TencentCloud/Octop/pull/3318
+      - perf(dashboard): prune redundant deps, memoize theme, unify confirm modals, and add route error boundary by @ideshun in https://github.com/TencentCloud/Octop/pull/3338
+      - refactor(dashboard): add semantic OctopCardState tones, responsive modal/dvh guards, and keyboard a11y by @ideshun in https://github.com/TencentCloud/Octop/pull/3339
+      - feat(dashboard): fix server timezone formatting, tokenize CloudHosts for dark mode, and localize hardcoded copy by @ideshun in https://github.com/TencentCloud/Octop/pull/3340
+      - fix(mcp): ensure sync ask_agent MCP mount and prevent chat session MCP drop by @ideshun in https://github.com/TencentCloud/Octop/pull/3325
+      - fix: isolate CLI logins and lease connector credential refresh by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3348
+      - feat(dashboard): name storage admin for sandboxes and use the WebDAV mark by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3360
+      - feat(acp): add Antigravity CLI (agy) as built-in ACP runner by @wycocoyu in https://github.com/TencentCloud/Octop/pull/3332
+      - Persist approvals, isolate scheduled runs, and let team members follow the room policy by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3364
+      - feat(chat): polish composer resources and session navigation by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3373
+      - fix(update): handle Windows encoding and verify dependencies by @liukewia in https://github.com/TencentCloud/Octop/pull/3166
+      - feat(knowledge): make the graph view readable, navigable and animated by @alison-xx in https://github.com/TencentCloud/Octop/pull/3378
+      - fix(service): harden macOS launchd reload, stop/start, and self-restart by @ideshun in https://github.com/TencentCloud/Octop/pull/3323
+      - fix(security): harden workspace_dir checks and trim unauthenticated disclosure by @ideshun in https://github.com/TencentCloud/Octop/pull/3321
+      - fix(models): enforce AUTO/multimodal group grants and prune stale thread models by @ideshun in https://github.com/TencentCloud/Octop/pull/3328
+      - fix(connectors): protect masked MCP secrets, add env/headers PATCH, and hot-refresh dist by @ideshun in https://github.com/TencentCloud/Octop/pull/3326
+      - feat(connectors): add Gitea branch, commit, and diff read tools (Closes #3255) by @wycocoyu in https://github.com/TencentCloud/Octop/pull/3363
+      - fix(security): block shared agent asset export and sync user role updates by @ideshun in https://github.com/TencentCloud/Octop/pull/3322
+      - fix(cron): unify agent default, validate model, isolate active turn, and unlock mail watch by @ideshun in https://github.com/TencentCloud/Octop/pull/3327
+      - feat(providers): add editable provider display_name without breaking provider refs by @ideshun in https://github.com/TencentCloud/Octop/pull/3329
+      - fix(knowledge): open GB18030 text documents in the editor by @alison-xx in https://github.com/TencentCloud/Octop/pull/3313
+      - fix(knowledge): reject malformed embedding vectors by @alison-xx in https://github.com/TencentCloud/Octop/pull/3310
+      - fix(dashboard): clear the expert unread badge when a push lands in the open chat by @c020627 in https://github.com/TencentCloud/Octop/pull/3347
+      - fix(dashboard): keep the pending ask on the newest card after a history reload by @gujunxiang in https://github.com/TencentCloud/Octop/pull/3380
+      - fix(dashboard): stay idle when subscribe replays a turn parked at an approval by @gujunxiang in https://github.com/TencentCloud/Octop/pull/3371
+      - fix(utils): keep bare hosts with nested URLs in query strings by @CJstate in https://github.com/TencentCloud/Octop/pull/3369
+      - fix(dashboard): include teams in the cron task scope picker by @wzxsdf in https://github.com/TencentCloud/Octop/pull/3377
+      - feat(upload): schedule workspace archives after workspace mutations by @liukewia in https://github.com/TencentCloud/Octop/pull/3367
+      - feat(memory): add a progressively loaded memory tree canvas by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3291
+      - fix(agents): 修正助手技能和文件读取提示中的过期工具名 by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3386
+      - feat(storage): choose CubeSandbox scope per expert or per user by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3387
+      - fix(agents): destroy per-expert CubeSandbox when deleting an expert on a named backend by @liukewia in https://github.com/TencentCloud/Octop/pull/3391
+      - feat: add IM/cron trajectory recording, cron KB & team support, and dashboard fixes by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3393
+      - feat(provider): support Codex ChatGPT OAuth callback and harness capability mapping by @liukewia in https://github.com/TencentCloud/Octop/pull/3245
+      - fix(proactive): 支持独立配置关怀生成并在超时时当轮重试 by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3186
+      - fix(desktop): show upgrade progress and extend the exit grace by @liukewia in https://github.com/TencentCloud/Octop/pull/3374
+      - feat(channels): align CLI setup, binding and diagnostics with the dashboard by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3395
+      - fix(teams): preserve peer history across ask_agent follow-ups by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3385
+      - fix(providers): restore ChatGPT OAuth controls and sync account models by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3396
+      - fix(dashboard): polish tasks security and channel icons by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3394
+      - feat(chat): dock a collapsible task progress card above the composer by @alison-xx in https://github.com/TencentCloud/Octop/pull/3392
+      - chore(deps): bump octop-gateway to 1.0.7 and octop-harness to 1.0.15 by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3400
+      - chore: release 1.0.3b10 by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3404
+      - chore: sync main into develop after 1.0.3b10 by @github-actions[bot] in https://github.com/TencentCloud/Octop/pull/3407
+      - fix(workspace): allow Linux root-home and /root OCTOP_HOME agent workspaces by @liukewia in https://github.com/TencentCloud/Octop/pull/3418
+      - fix(workspace): allow sandbox virtual roots for download and preview by @liukewia in https://github.com/TencentCloud/Octop/pull/3421
+      - fix(chat): keep composer settings when a new chat is promoted by @liukewia in https://github.com/TencentCloud/Octop/pull/3422
+      - feat(observability): support Tencent Cloud CLS API Key auth and CLI config by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3423
+      - chore: release 1.0.3b11 by @liukewia in https://github.com/TencentCloud/Octop/pull/3424
+      - chore: sync main into develop after 1.0.3b11 by @github-actions[bot] in https://github.com/TencentCloud/Octop/pull/3425
+      - fix(providers): block delete while a live model selection still uses it by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3414
+      - feat(themes): add pluggable frontend themes with admin UI, desktop support, and cluster sync by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3446
+      - feat(cli): save CLS configuration locally by default by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3457
+      - fix(desktop): exit the sidecar cleanly and extract the windows runtime reliably by @liukewia in https://github.com/TencentCloud/Octop/pull/3455
+      - docs: drop the duplicate 1.0.3b10 changelog section by @liukewia in https://github.com/TencentCloud/Octop/pull/3464
+      - feat(storage): add support for E2B-compatible custom sandboxes by @liukewia in https://github.com/TencentCloud/Octop/pull/3458
+      - chore: release 1.0.3b12 by @liukewia in https://github.com/TencentCloud/Octop/pull/3465
+      - chore: sync main into develop after 1.0.3b12 by @github-actions[bot] in https://github.com/TencentCloud/Octop/pull/3467
+      - fix(docker): include unzip in runtime image for DingTalk CLI by @KaiDecker in https://github.com/TencentCloud/Octop/pull/3459
+      - test: keep the suite's git commands out of the repository being committed by @alison-xx in https://github.com/TencentCloud/Octop/pull/3475
+      - fix(knowledge): stop slow passages from stalling graph extraction by @alison-xx in https://github.com/TencentCloud/Octop/pull/3474
+      - feat(dashboard): polish layout, PageShell pinBody, OctopCard, and dark/mobile UI consistency by @ideshun in https://github.com/TencentCloud/Octop/pull/3479
+      - feat(auth): return INVALID_CREDENTIALS for login failures by @liukewia in https://github.com/TencentCloud/Octop/pull/3503
+      - feat(knowledge): share semantic segmentation and embeddings across search and graph extraction by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3499
+      - feat(connectors): archive text into RAGFlow and WeKnora by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3438
+      - refactor(backend): configure e2b_compat connection and PG lock via env like cubesandbox by @liukewia in https://github.com/TencentCloud/Octop/pull/3504
+      - feat(plugins): add plugin apps and move themes into plugin admin by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3500
+      - feat(users): choose an expert template when inviting users by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3511
+      - fix(gateway): sniff image media type when channel reports octet-stream by @jayfeng7 in https://github.com/TencentCloud/Octop/pull/1643
+      - refactor(backend): make e2b SDK a direct dependency by @liukewia in https://github.com/TencentCloud/Octop/pull/3522
+      - feat(chat): refresh context usage after compact and add a compact action by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3519
+      - feat(docker): add network probe tools to runtime images by @liukewia in https://github.com/TencentCloud/Octop/pull/3523
+      - chore(build): stop bundling examples into the wheel by @liukewia in https://github.com/TencentCloud/Octop/pull/3524
+      - fix(backup): migrate published expert snapshots before the first offline backup by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3517
+      - feat(knowledge): import and refresh public web pages as Markdown snapshots by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3528
+      - fix(dashboard): drop the ONNX service switch knowledge bases ignore by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3440
+      - feat(computer-use): Octop 电脑操控 — per-expert switch, takeover overlay, bundled runtime by @alison-xx in https://github.com/TencentCloud/Octop/pull/3471
+      - feat(plugins): add author metadata and fix admin workspace drawer by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3532
+      - fix(knowledge): serialize indexing for the same document by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3534
+      - feat(knowledge): add per-base layered config, retrieval guardrails, and per-page PDF OCR fallback by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3539
+      - feat(knowledge): add diagnostic retrieval and backend hit-test API by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3540
+      - feat(knowledge): add zero-dependency hybrid search with SQLite FTS5, PG keyword search, and RRF by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3541
+      - feat(tailscale): built-in plugin that joins the Octop instance to a tailnet by @huangcheng in https://github.com/TencentCloud/Octop/pull/3518
+      - feat(acp): add DeepSeek Harness as a built-in runner by @Master-Frank in https://github.com/TencentCloud/Octop/pull/3546
+      - feat(computer-use): operate the Octop remote desktop from chat, Linux included by @alison-xx in https://github.com/TencentCloud/Octop/pull/3535
+      - feat(dashboard): invite users to star Octop after successful chats by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3555
+      - feat(hitl): present follow-up questions on IM cards by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3556
+      - fix(dashboard,control): computer-use auto-install, tools/chat/desktop UX, ACP & file preview fixes by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3578
+      - fix(experts): save managed welcome cards to the runner manifest by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3585
+      - feat(agents): apply backend type allow-list on start and config updates by @liukewia in https://github.com/TencentCloud/Octop/pull/3588
+      - chore(deps): bump octop-harness to 1.0.16 by @liukewia in https://github.com/TencentCloud/Octop/pull/3589
+      - chore(deps): bump octop-gateway to 1.0.8 by @liukewia in https://github.com/TencentCloud/Octop/pull/3591
+      - refactor(backend): resolve e2b_compat sandboxes through octop-harness by @liukewia in https://github.com/TencentCloud/Octop/pull/3526
+      - docs: reorder Unreleased changelog and drop duplicate b11 heading by @liukewia in https://github.com/TencentCloud/Octop/pull/3607
+      - chore: release 1.0.3b13 by @liukewia in https://github.com/TencentCloud/Octop/pull/3608
+      - fix(chat): 记录轮次终态并支持从模型断点继续执行 by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3533
+      - chore: sync main into develop after 1.0.3b13 by @github-actions[bot] in https://github.com/TencentCloud/Octop/pull/3609
+      - fix(chat): 修复输入框上方会话 Token 累计重复显示 by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3611
+      - chore: remove the bundled theme starter and template download by @liukewia in https://github.com/TencentCloud/Octop/pull/3613
+      - fix(knowledge): avoid padding sparse XLSX rows to the declared sheet width by @rongwei-lab in https://github.com/TencentCloud/Octop/pull/3574
+      - feat(knowledge): index child chunks and preview their parent passages by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3529
+      - fix(agents): isolate browser screenshot paths within agent workspaces by @liukewia in https://github.com/TencentCloud/Octop/pull/3614
+      - fix(dashboard): map browser viewer pointer coordinates through object-fit by @liukewia in https://github.com/TencentCloud/Octop/pull/3616
+      - fix(cli): recreate the embedded runtime after startup or shutdown fails by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3235
+      - fix(update): report the live installed version after in-place upgrades by @Master-Frank in https://github.com/TencentCloud/Octop/pull/3602
+      - fix(dashboard): restore desktop window dragging in the chrome band by @liukewia in https://github.com/TencentCloud/Octop/pull/3617
+      - chore: release 1.0.3b14 by @liukewia in https://github.com/TencentCloud/Octop/pull/3618
+      - chore: sync main into develop after 1.0.3b14 by @github-actions[bot] in https://github.com/TencentCloud/Octop/pull/3620
+      - fix(dashboard): show the real id on computer-use connector cards by @liukewia in https://github.com/TencentCloud/Octop/pull/3624
+      - fix(channels): stop leaking enabled into config and overwriting edit state by @lureiny in https://github.com/TencentCloud/Octop/pull/3615
+      - fix(ci): restore release auto-tagging and allow recovery on main by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3629
+      - docs(publish): confirm release PR merge with y/n by @liukewia in https://github.com/TencentCloud/Octop/pull/3633
+      - fix(agents): skip workspace backup configuration when deleting CubeSandbox experts by @yftx293 in https://github.com/TencentCloud/Octop/pull/3601
+      - fix(dashboard): preserve automation delivery target when editing by @yftx293 in https://github.com/TencentCloud/Octop/pull/3636
+      - fix(fnos): bind native app on :: for IPv4/IPv6 dual-stack access by @liudali333 in https://github.com/TencentCloud/Octop/pull/3604
+      - fix(themes): send theme ZIP uploads as multipart by @dovellx in https://github.com/TencentCloud/Octop/pull/3515
+      - chore(deps): enable octop-harness e2b-compat extra by @liukewia in https://github.com/TencentCloud/Octop/pull/3644
+      - fix(dashboard): reconcile tool history, dismiss finished todos and deduplicate file changes by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3640
+      - fix(logging): redact query-string tokens and bearer credentials in server logs by @Rapeter in https://github.com/TencentCloud/Octop/pull/3579
+      - fix(auth): serialize failed-login and MFA attempt counters on PostgreSQL by @Young-1231 in https://github.com/TencentCloud/Octop/pull/3597
+      - fix(backup): bound workspace archive upload reads and ZIP extraction by @Young-1231 in https://github.com/TencentCloud/Octop/pull/3598
+      - fix(chat): 隔离异常历史消息并记录脱敏的加载失败原因 by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3647
+      - fix(models): probe rerank models with the rerank endpoint by @yftx293 in https://github.com/TencentCloud/Octop/pull/3516
+      - feat(connectors): add a CalDAV calendar connector by @huangcheng in https://github.com/TencentCloud/Octop/pull/3612
+      - fix(dashboard): show knowledge base folders in card view by @yftx293 in https://github.com/TencentCloud/Octop/pull/3593
+      - fix(backend): accept ignore_case in the safe python grep fallback by @Lesereingrape in https://github.com/TencentCloud/Octop/pull/3487
+      - fix(desktop): retry ps when a terminal signal hits the setsid window by @Master-Frank in https://github.com/TencentCloud/Octop/pull/3550
+      - fix(trajectory): resume synthesized turn sequence across restarts by @fengyue-xve in https://github.com/TencentCloud/Octop/pull/3525
+      - fix(auth): prevent cached avatar responses from replacing renewed JWTs by @KaiDecker in https://github.com/TencentCloud/Octop/pull/3510
+      - feat(plugins): support non-GET dataUrl proxy requests and document single-file iframe bundling by @ideshun in https://github.com/TencentCloud/Octop/pull/3557
+      - fix(agents): enforce expert agent quota atomically on create by @Young-1231 in https://github.com/TencentCloud/Octop/pull/3599
+      - feat(cli): support custom CLS trace metadata and one-off test traces by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3661
+      - feat(branding): 在应用配置中支持企业 Logo 定制和版本号显示开关 by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3652
+      - refactor(connectors): move computer use from the expert tool card to a host CLI connector by @liukewia in https://github.com/TencentCloud/Octop/pull/3665
+      - feat(dashboard): group chat model picker by provider by @liukewia in https://github.com/TencentCloud/Octop/pull/3666
+      - feat(observability): add username, expert_name and channel to Langfuse traces by @chenyangdream in https://github.com/TencentCloud/Octop/pull/3662
+      - feat(dashboard): align knowledge-base folder cards with document cards by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3669
+      - fix(dashboard): add timeout to SW/cache cleanup on reload and use theme-aware modal in ThemesPanel by @ideshun in https://github.com/TencentCloud/Octop/pull/3668
+      - feat(dashboard): align knowledge-base folder cards with document cards by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3672
+      - chore(deps): bump octop-harness to 1.0.17 by @liukewia in https://github.com/TencentCloud/Octop/pull/3674
+      - fix(chat): surface turn outcomes and sync session state after turn end by @liukewia in https://github.com/TencentCloud/Octop/pull/3670
+      - fix(dashboard): avoid blocking reload on large caches and guard boot recovery by @liukewia in https://github.com/TencentCloud/Octop/pull/3671
+      - feat(branding): 支持在品牌定制中自定义网页标题 by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3675
+      - fix(agents): configure per-turn local time for chat requests by @Bosheng0422 in https://github.com/TencentCloud/Octop/pull/3649
+      - feat(agents): load experts on first use instead of on every replica boot by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3673
+      - fix(dashboard): 工作区窄屏按钮纯图标化，移除新建托管专家 Beta 标 by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3676
+      - chore: release 1.0.3b15 by @liukewia in https://github.com/TencentCloud/Octop/pull/3677
+      - chore: release 1.0.3 by @jubaoliang in https://github.com/TencentCloud/Octop/pull/3682
+      New Contributors
+      - @legend91019 made their first contribution in https://github.com/TencentCloud/Octop/pull/2174
+      - @Jay0130-a made their first contribution in https://github.com/TencentCloud/Octop/pull/2105
+      - @chqcjq made their first contribution in https://github.com/TencentCloud/Octop/pull/2044
+      - @jayfeng7 made their first contribution in https://github.com/TencentCloud/Octop/pull/1657
+      - @AbelTomato made their first contribution in https://github.com/TencentCloud/Octop/pull/1758
+      - @fabianxagent made their first contribution in https://github.com/TencentCloud/Octop/pull/970
+      - @mmhh256 made their first contribution in https://github.com/TencentCloud/Octop/pull/2296
+      - @hefanbo made their first contribution in https://github.com/TencentCloud/Octop/pull/2969
+      - @wycocoyu made their first contribution in https://github.com/TencentCloud/Octop/pull/3061
+      - @daguye918 made their first contribution in https://github.com/TencentCloud/Octop/pull/3046
+      - @DingXiaoWu0512 made their first contribution in https://github.com/TencentCloud/Octop/pull/3097
+      - @ArvinQi made their first contribution in https://github.com/TencentCloud/Octop/pull/2887
+      - @gujunxiang made their first contribution in https://github.com/TencentCloud/Octop/pull/3380
+      - @CJstate made their first contribution in https://github.com/TencentCloud/Octop/pull/3369
+      - @wzxsdf made their first contribution in https://github.com/TencentCloud/Octop/pull/3377
+      - @KaiDecker made their first contribution in https://github.com/TencentCloud/Octop/pull/3459
+      - @rongwei-lab made their first contribution in https://github.com/TencentCloud/Octop/pull/3574
+      - @lureiny made their first contribution in https://github.com/TencentCloud/Octop/pull/3615
+      - @liudali333 made their first contribution in https://github.com/TencentCloud/Octop/pull/3604
+      - @dovellx made their first contribution in https://github.com/TencentCloud/Octop/pull/3515
+      - @Rapeter made their first contribution in https://github.com/TencentCloud/Octop/pull/3579
+      - @Young-1231 made their first contribution in https://github.com/TencentCloud/Octop/pull/3597
+      - @chenyangdream made their first contribution in https://github.com/TencentCloud/Octop/pull/3662
+      Full Changelog: https://github.com/TencentCloud/Octop/compare/v1.0.2...v1.0.3
+  - Key: ReleaseNotesUrl
+    Value: https://github.com/TencentCloud/Octop/releases/tag/v1.0.3
+  ReleaseTime: 2026-12-25T01:25:58.0000000Z
