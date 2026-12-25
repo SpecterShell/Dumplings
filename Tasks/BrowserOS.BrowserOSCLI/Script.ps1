@@ -1,6 +1,11 @@
 param($Context)
 
-$Object1 = (Invoke-GitHubApi -Uri 'https://api.github.com/repos/browseros-ai/BrowserOS/releases').Where({ -not $_.prerelease -and $_.tag_name.StartsWith('browseros-cli-v') }, 'First')[0]
+$Object1 = $null
+for ($Page = 1; $Page -le 10 -and -not $Object1; $Page++) {
+  $Releases = Invoke-GitHubApi -Uri "https://api.github.com/repos/browseros-ai/BrowserOS/releases?per_page=100&page=$Page"
+  if (-not $Releases) { break }
+  $Object1 = $Releases.Where({ -not $_.prerelease -and $_.tag_name.StartsWith('browseros-cli-v') }, 'First')[0]
+}
 
 # Version
 $Context.CurrentState.Version = $Object1.tag_name -replace '^browseros-cli-v'
