@@ -1,0 +1,64 @@
+StateFormat: 2
+State:
+  Version: 0.21.3
+  Installer:
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/storytold/craft-launcher/releases/download/v0.21.3/artcraft-launcher-0.21.3-windows-x64.msi
+  - Architecture: arm64
+    InstallerType: wix
+    InstallerUrl: https://github.com/storytold/craft-launcher/releases/download/v0.21.3/artcraft-launcher-0.21.3-windows-arm64.msi
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Performance improvements
+      - Moving the pointer within an app card triggers fewer redraws. Downloads, update checks and notifications also wake the window less often.
+      - Hiding the launcher in the tray pauses drawing and the Fonts watcher. Background jobs can still finish.
+      - On Windows, the launcher tries hardware OpenGL before falling back to software rendering when hardware Direct3D 12 is unavailable. The log now identifies the selected graphics adapter.
+      - The launcher does less work at startup and reuses results while browsing Apps, Fonts, Extensions, release notes and themes.
+      - The web launcher now loads several catalog and release requests in parallel.
+      What's Changed
+      - feat(icons): bundle StencilCraft nightly fallback icon by @dylanmtaylor in https://github.com/storytold/craft-launcher/pull/2216
+      - feat(catalog): embed verified nightly icons from launcher-catalog at build time by @dylanmtaylor in https://github.com/storytold/craft-launcher/pull/2218
+      - fix(nightly): admit BoxCraft runtime payloads and macOS helper in nightly archives by @dylanmtaylor in https://github.com/storytold/craft-launcher/pull/2215
+      - Merge release v0.21.2 back into main by @dylanmtaylor in https://github.com/storytold/craft-launcher/pull/2217
+      - Release ArtCraft Launcher v0.21.3 by @dylanmtaylor in https://github.com/storytold/craft-launcher/pull/2219
+      - Clear Rust 1.101 Clippy warnings in download progress by @skylartaylor in https://github.com/storytold/craft-launcher/pull/2230
+      - fix(ui): skip redraws when pointer movement leaves the hover target unchanged by @dylanmtaylor in https://github.com/storytold/craft-launcher/pull/2243
+      - fix(windows): try hardware OpenGL before WARP and log selected graphics adapter by @dylanmtaylor in https://github.com/storytold/craft-launcher/pull/2244
+      - fix(native): limit download progress events to about 10 a second by @dylanmtaylor in https://github.com/storytold/craft-launcher/pull/2141
+      - fix(ui): the app list works out each app's status once per sort, not on every comparison by @dylanmtaylor in https://github.com/storytold/craft-launcher/pull/2142
+      - Redraw the bar with no percentage about 30 times a second, not every frame by @dylanmtaylor in https://github.com/storytold/craft-launcher/pull/2143
+      - fix(ui): stop polling every 50 ms while a job or update check runs by @dylanmtaylor in https://github.com/storytold/craft-launcher/pull/2246
+      - fix(ui): avoid deep-cloning AppEntry releases and redundant asset scans per frame by @dylanmtaylor in https://github.com/storytold/craft-launcher/pull/2247
+      - fix(ui): pace busy spinner at ~30 Hz instead of every display frame by @dylanmtaylor in https://github.com/storytold/craft-launcher/pull/2248
+      - fix(launcher): retry the reduced-motion portal watch like the theme one (#1971) by @dylanmtaylor in https://github.com/storytold/craft-launcher/pull/1979
+      - test(ui): use Arc::make_mut in determinate_download_does_not_poll_for_repaints by @dylanmtaylor in https://github.com/storytold/craft-launcher/pull/2249
+      - fix(ui): wake toast redraw at earliest expiry instead of polling every 250 ms by @dylanmtaylor in https://github.com/storytold/craft-launcher/pull/2250
+      - perf(core): avoid per-asset allocations and wasted version parses in pick_asset by @dylanmtaylor in https://github.com/storytold/craft-launcher/pull/2252
+      - fix(native): reuse cached SystemKinds during download planning by @dylanmtaylor in https://github.com/storytold/craft-launcher/pull/2251
+      - perf(ui): store NightlyState entries in Arc and avoid per-frame tag/date re-parsing by @dylanmtaylor in https://github.com/storytold/craft-launcher/pull/2256
+      - fix(launcher): prefer low power graphics and preserve desktop frame latency by @dylanmtaylor in https://github.com/storytold/craft-launcher/pull/2259
+      - perf(ui): reuse text backgrounds and copy only rows needing contrast fixes by @dylanmtaylor in https://github.com/storytold/craft-launcher/pull/2265
+      - perf(ui): reuse resolved theme colours across Customize and Live preview by @dylanmtaylor in https://github.com/storytold/craft-launcher/pull/2262
+      - perf(ui): release Details screenshots when closing or switching apps by @dylanmtaylor in https://github.com/storytold/craft-launcher/pull/2270
+      - perf(native): stream download SHA-256, buffer archive/relocate I/O, and release budget lock before fsync by @dylanmtaylor in https://github.com/storytold/craft-launcher/pull/2254
+      - perf(ui): pause hidden Extensions carousel and pace glides by @dylanmtaylor in https://github.com/storytold/craft-launcher/pull/2261
+      - perf(core,native): stream typed release/catalog parsing and cache pinned key by @dylanmtaylor in https://github.com/storytold/craft-launcher/pull/2255
+      - perf(ui): defer building version rows until the picker opens by @dylanmtaylor in https://github.com/storytold/craft-launcher/pull/2266
+      - perf(ui): wake the launcher on worker completion instead of polling by @dylanmtaylor in https://github.com/storytold/craft-launcher/pull/2271
+      - perf(native): deduplicate catalog/feed fetch, add ETag 304, skip unchanged releases.json writes by @dylanmtaylor in https://github.com/storytold/craft-launcher/pull/2253
+      - perf(native): deduplicate startup detection and cache OS snapshot lookups by @dylanmtaylor in https://github.com/storytold/craft-launcher/pull/2257
+      - perf(ui): reuse host lookups and visible app lists across redraws by @dylanmtaylor in https://github.com/storytold/craft-launcher/pull/2267
+      - perf(launcher): skip hidden tray rendering and suspend visible-only work by @dylanmtaylor in https://github.com/storytold/craft-launcher/pull/2264
+      - perf(ui): reuse Extensions catalog results and skip off-screen rows by @dylanmtaylor in https://github.com/storytold/craft-launcher/pull/2260
+      - perf(web): overlap catalog and release requests with bounded concurrency by @dylanmtaylor in https://github.com/storytold/craft-launcher/pull/2263
+      - perf(fonts): cache the filtered grid and load previews and source indexes in the background by @dylanmtaylor in https://github.com/storytold/craft-launcher/pull/2269
+      - perf(ui): cache parsed release notes and skip measured offscreen sections by @dylanmtaylor in https://github.com/storytold/craft-launcher/pull/2268
+      - perf(startup): eliminate redundant font installs, eager Nightly backend, and Frame-1 icon churn by @dylanmtaylor in https://github.com/storytold/craft-launcher/pull/2258
+      Full Changelog: https://github.com/storytold/craft-launcher/compare/v0.21.2...v0.21.3
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/storytold/craft-launcher/releases/tag/v0.21.3
+  ReleaseTime: 2026-12-25T22:15:01.0000000Z
