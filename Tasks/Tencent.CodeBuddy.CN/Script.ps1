@@ -2,27 +2,15 @@ param($Context)
 
 # User
 $Object1 = Invoke-RestMethod -Uri 'https://www.codebuddy.cn/v2/update?platform=ide-win32-x64-user'
-# Machine
-$Object2 = Invoke-RestMethod -Uri 'https://www.codebuddy.cn/v2/update?platform=ide-win32-x64-system'
-
-if ($Object1.productVersion -ne $Object2.productVersion) {
-  Write-DumplingsTaskLog -Context $Context -Level Error -Message "Inconsistent versions: User: $($Object1.productVersion), Machine: $($Object2.productVersion)"
-  return
-}
 
 # Version
 $Context.CurrentState.Version = $Object1.productVersion
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'x64'
-  Scope        = 'user'
-  InstallerUrl = $Object1.url
-}
-$Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'x64'
-  Scope        = 'machine'
-  InstallerUrl = $Object2.url
+  Architecture  = 'x64'
+  InstallerType = 'inno'
+  InstallerUrl  = $Object1.url
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
