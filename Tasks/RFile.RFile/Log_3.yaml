@@ -1,0 +1,23 @@
+StateFormat: 2
+State:
+  Version: 0.3.113
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/haskbasirat/RFile-Releases/releases/download/v0.3.113/RFile_0.3.113_x64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Send folders between nearby or paired PCs more reliably with clear error recovery and Restart folder, and browse or extract multi-gigabyte ZIP, 7z and RAR archives faster with parallel pure-Rust extraction.
+      Changed
+      - ZIP, 7z and RAR browsing, testing and extraction now use a pure-Rust parallel archive reader with multi-threaded extraction across CPU cores and support for ZIP64 and split archives (.zip.001, .z01, .7z.001, .r00).
+      - Default archive extraction safety bounds now scale to multi-gigabyte archives (up to 2 TiB archive and total expanded size, 1 TiB per entry and 250,000 entries) while keeping traversal, link, rollback and 200:1 compression-ratio protections active.
+      Fixed
+      - Streamed folder transfers now skip nested Windows symlinks, junctions and cloud placeholders safely and retry reading files held open for writing instead of failing the entire folder at 0 bytes.
+      - Interrupted multi-lane V2 folder streams now propagate real cancel and read errors instead of reporting Connection lost, keep Restart folder available after a drop, handle many small files reliably and exit cleanly on disconnect.
+      - Opening ZIP64 archives larger than 4 GiB no longer fails preflight or Inspector previews.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/haskbasirat/RFile-Releases/releases/tag/v0.3.113
+  ReleaseTime: 2026-12-25T20:38:04.0000000Z
