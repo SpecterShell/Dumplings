@@ -1,0 +1,38 @@
+StateFormat: 2
+State:
+  Version: 0.7.17
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: linker_v0.7.17_windows_amd64\linker-windows-amd64.exe
+      PortableCommandAlias: linker
+    InstallerUrl: https://github.com/chenhg5/linker/releases/download/v0.7.17/linker_v0.7.17_windows_amd64.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: linker_v0.7.17_windows_arm64\linker-windows-arm64.exe
+      PortableCommandAlias: linker
+    InstallerUrl: https://github.com/chenhg5/linker/releases/download/v0.7.17/linker_v0.7.17_windows_arm64.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      This release reaches subscriptions your network blocks, and lets Windows block chosen apps while Linker is off.
+      - Blocked subscription addresses update (V2EX): when a subscription could not be downloaded directly, Linker asked again through itself, but a rule (such as MATCH,DIRECT, or one for the provider's domain) could send that request out directly again, where it failed. The retry now always goes through the line chosen on Home, whatever the rules say. So when your network blocks your provider's address, add a line that works, connect, and update the subscription. Your apps and the proxy port keep the rules.
+      - Windows: block an app when Linker is off: on the Apps page, the lock button at the end of an app's row has Block when Linker is off. That app then reaches only this computer and your local network (printers, NAS) unless Linker is running and carrying its traffic: before Linker starts, and after it quits or crashes. Uninstalling Linker removes the block. With the system proxy, an app that ignores it has no network even while Linker runs; turn on Enhanced mode to let it through. An app set to Direct can't be blocked. Changing it asks Windows for administrator rights. It is off for every app until you turn it on. macOS will follow.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      这一版能更新被网络屏蔽的订阅地址，Windows 上还能在 Linker 未运行时让选定的 App 断网。
+      - 被屏蔽的订阅地址能更新了（V2EX）： 订阅直接下载失败时，Linker 会通过自己再试一次，但规则（比如 MATCH,DIRECT，或者服务商域名的规则）可能又把这次请求送去直连，于是又失败。现在重试一律走首页选的线路，不管规则怎么写。所以网络屏蔽了服务商的地址时：先添加一条能用的线路并连接，再更新订阅。你的 App 和代理端口照常按规则走。
+      - Windows：Linker 未运行时让 App 断网： 在「应用」页，App 那一行末尾的锁按钮里有「Linker 未运行时断网」。打开后，除非 Linker 正在运行并帮它转发，这个 App 只能访问本机和局域网（打印机、NAS）：Linker 启动前、退出或崩溃后都一样。卸载 Linker 会解除断网。系统代理模式下，不走系统代理的 App 在 Linker 运行时也无法联网，打开「增强模式」就能通过 Linker 联网。选了「直连」的 App 不能设置。更改时 Windows 会要管理员权限。默认所有 App 都不开。Mac 版随后推出。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/chenhg5/linker/releases/tag/v0.7.17
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/chenhg5/linker/releases/tag/v0.7.17
+  ReleaseTime: 2026-12-25T07:18:37.0000000Z

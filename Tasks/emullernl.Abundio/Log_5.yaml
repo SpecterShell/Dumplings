@@ -1,0 +1,39 @@
+StateFormat: 2
+State:
+  Version: 4.7.0
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/emullernl/abundio/releases/download/v4.7.0/Abundio_4.7.0_x64-setup.exe
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/emullernl/abundio/releases/download/v4.7.0/Abundio_4.7.0_x64_en-US.msi
+  Locale:
+  - Locale: en-GB
+    Key: ReleaseNotes
+    Value: |-
+      ✨ New Features
+      - Repeating tasks: give an Agent a job once, and it does it again and again. Turn on Repeat in New task and pick an interval, set times, or back-to-back runs. It runs in a new Tab or in the pane of an Agent you already have, until an end date if you believe in those. The new Repeating tasks overview (Cmd+Shift+R, or Ctrl+Shift+R on Windows and Linux) shows every task and how its runs went. Good runs stay quiet, and three failures in a row pause the task, which is more self-awareness than most of us manage. (#346, #347)
+      - Agents on a remote Host keep working while your laptop sleeps. They can now start other Agents, open Tabs, make worktrees, manage Workspaces and run Repeating tasks with no Abundio app connected. When you come back, everything they opened is there, their flags and progress are still up, and you get one summary notification instead of a pile. Naps are now officially productive. (#339, #346)
+      - Agents pick up where they left off after the Abundio server restarts. The server on a remote Host now brings its Agents back by itself, in their own conversations. Claude Code, Codex, Qwen Code, Grok Build and Lumo Code are also told to carry on with the work they were doing. Any Agent that was interrupted but can't continue by itself gets a flag, so it doesn't sulk unnoticed. You can switch this off per Host in Settings ▸ Agents. (#334, #340)
+      - Paste images into Agents on remote Hosts and in containers. Paste a screenshot, drop an image file, or attach one to a Prompt action, and Abundio sends it to the machine where the Agent runs. A small "Sending image…" chip shows it is on its way, and if it can't be delivered, you are told why. (#336)
+      ✨ Improvements
+      - New task lets you choose the Workspace, wherever you open it. It starts on the one you are in, so nothing changes until you change your mind. (#347)
+      - Export and import .env files on either side of the connection. For a Workspace on a remote Host, Abundio now asks which machine the file is on: this computer or the Host. A new file picker lets you browse the Host, hidden files included, and asks before it replaces anything. (#343)
+      - Abundio notices when a Host is stuck in the past. Added yourself to the docker group, but new terminals on the Host haven't heard the news? Check the Host in Settings ▸ Hosts: it now names what changed in your login and, where it can, offers a restart that picks it up. That restart ends the terminals running there, so Abundio asks first. (#344)
+      - Unsaved text survives someone else closing the door. If a Workspace is closed or removed from elsewhere while you have unsaved edits, Abundio keeps the text and offers to save, copy or discard it. And if you and an Agent change the same note at once, both versions are kept, so nobody has to win the argument. (#339)
+      - New worktrees take after their parent. A new worktree's Workspace now starts with the same base branch as the repository's main Workspace, so you no longer have to set it every time. (#341)
+      - New Agents wait to be invited. When an app update adds support for another Agent, it now starts switched off. Turn it on in Settings ▸ Agents if you want it. The Agents you already use stay as they are. (#348)
+      - Resuming Agent sessions is now a setting per Host. Each Host remembers its own choice, starting from the one you already made on this computer. (#339)
+      🐛 Bug Fixes
+      - Clear Terminal now really clears. The old text used to creep back after a reconnect. Clear Terminal and Reset Terminal now remove it for good: from every window, from what Abundio saved, and from what other Agents can read. (#338)
+      - Agents keep their identity after a reconnect. Their icon and name are back right away, and they count in the Overview again, without waiting for your next prompt. The Host also remembers which Agent and conversation each pane had while you were away. (#337)
+      - Closing a Workspace on a remote Host ends all its terminals. Terminals in Tabs you had not looked at used to carry on in secret. If the Workspace is also open in another Abundio window, its terminals keep running, and Abundio says so. (#335)
+      - Worktree setup commands now wait their turn. Add worktree used to glue all your setup commands and the Agent's start into one long line. Each is now typed on its own line, in the order you wrote them, with the Agent last. (#342)
+      - Auto-detect for the base branch now sticks. Choosing it looked fine until the next restart, when the old branch quietly moved back in. (#341)
+      - New task from the Fleet Console stops clinging to the previous Workspace. After you switched Workspace, it could still show the old one's GitHub issues, keep a worktree folder meant for another repository, or start the task in the wrong place. It has learned to let go. (#347)
+      The remote Host features and fixes need the matching server version on the Host, which arrives with the normal server update.
+  - Locale: en-GB
+    Key: ReleaseNotesUrl
+    Value: https://github.com/emullernl/abundio/releases/tag/v4.7.0
+  ReleaseTime: 2026-12-25T06:45:34.0000000Z
