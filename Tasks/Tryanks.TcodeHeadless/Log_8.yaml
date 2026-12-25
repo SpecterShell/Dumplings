@@ -1,0 +1,132 @@
+StateFormat: 2
+State:
+  Version: 0.6.5
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/Tryanks/tcode/releases/download/v0.6.5/tcode-headless-0.6.5-windows-x64.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/Tryanks/tcode/releases/download/v0.6.5/tcode-headless-0.6.5-windows-arm64.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Release notes
+      These notes cover everything since v0.6.4.
+      Protocol 43, still compatible back to v0.6.0
+      The host–client protocol goes from 42 to 43; the oldest protocol it talks to stays 40. Devices on v0.6.0 to v0.6.4 keep connecting to a v0.6.5 host, and the reverse, so machines, phones and browser tabs can be updated one at a time. What is new in this release shows only where both sides have it. v0.5.9 and older still cannot connect to v0.6.0 or later.
+      Dual: two models take turns in one thread
+      A scheme in Settings → Collaboration can now be of the kind Dual: a decision model and an executing model, from any two accounts, work in one thread, one at a time, and share its whole context. The first decides and hands the work over with a note; when the second is done, and nothing it started still runs, the work goes back by itself.
+      - Each model keeps its own native session, so a switch starts from what that model already has in its prompt cache. The row of a hand-over shows the note and how much came from the cache.
+      - A message you send while a model works goes to that model; the other reads it at the next switch. Stop ends the work and starts neither.
+      - Files can be restored on a rewind only where no hand-over follows the message; elsewhere only the conversation is offered.
+      - Cache reuse was measured with Claude and Codex, not with OpenCode, pi, Grok, Cursor or Antigravity.
+      A thread's model can use the thread's terminals
+      A model can now open a terminal in its thread, type into it and read it: the same terminals you see and type into. It can also run one command in the background and is told when it ends, or wait that way for something outside Tcode, such as a CI run, with a label and a deadline. This works with every harness that takes MCP servers.
+      - Background commands are listed on the rail with Stop; click one to open its terminal beside the chat. A terminal tab a model uses is outlined.
+      - Commands run on the machine with your account's access, outside the harness's own sandbox. The harness's permission mode decides what it may run without asking.
+      - It is on by default where Tcode's control tools are. Switch it off in Settings → Plugins → Tcode, a new tab for the plugins built into Tcode; Visualize has moved there too.
+      Continue threads after a restart
+      Settings → Threads → Continue threads when Tcode starts again lets a machine go on by itself with the threads that were at work when it quit, restarted to update or crashed. It is off by default. A thread that is cut off by a crash again before it finishes a turn waits for you, as does a turn started from a shared space.
+      Messages also survive a restart better: one sent while the machine is stopping, or to a thread it has not loaded yet, is delivered instead of ending in Retry / Discard.
+      Images
+      - Sent whole on the local network — An image was always shrunk to 2048 px on its long edge before it was sent, which left a long screenshot unreadable. On this machine and on the local network the original now goes out. Over the internet the shrunk copy is still the default: click the image in the composer to send the original instead, or to go back. An original over 10 MB is shrunk on any connection. The browser cannot tell that it is on a local network, so it shrinks by default there too.
+      - Save image — Save an image from its menu (a long press on a phone) or from the viewer. It covers images in messages, Mermaid diagrams, attachments and images a tool read. A computer asks where to save, a browser downloads the file, iOS adds it to Photos, and Android puts it in Pictures/Tcode.
+      - A message now waits for images that are still uploading, instead of going out without them.
+      Other changes
+      - Network proxy — Settings → About → Network sets an HTTP or SOCKS proxy for Tcode's own requests and downloads and the git and gh commands it runs. Harnesses keep their own proxy environment, and SSH remotes and connections between machines do not use it.
+      - Voice messages — While you record a message for a model that hears, the input field shows a scrolling waveform and the elapsed time. Send or Enter sends it; ✕ or Escape discards it and brings your draft back.
+      - Claude Code workflows — A Workflow run is now one card in the thread that started it, with its phases and agents, and each agent opens in one press. Runs recorded by v0.6.3 and v0.6.4 stay as they were.
+      - Fast mode — On a model without fast mode, tapping the bolt now says why.
+      - Shorter tool descriptions — What Tcode's own tools add to a model's context is about 15% smaller.
+      Fixes
+      - Claude Code commands — A command that ran for a few seconds could show its description in place of its output, and lose its exit code and changed files. Threads already recorded that way are not repaired.
+      - Claude Code models — Turning off Harness update checks no longer stops the model list from updating.
+      - Antigravity — A sign-in made over SSH is now found when Tcode starts agy.
+      - Rewind — Rewinding a Claude thread to a message before the last one is no longer refused.
+      - Grok — A message Grok refuses to take mid-turn goes back to the queue instead of being lost.
+      - Phone — Touches on a sheet or dialog no longer reach what it covers, and a tap right after a flick is no longer lost.
+      - Input methods — Picking a row from the @, / or $ menu while a word is still being composed no longer leaves the trigger behind.
+      - Voice input on Linux — Recording starts sooner under PipeWire, and a message shorter than two seconds is no longer empty.
+      - tcode-headless — It exits with an error when its host stops unexpectedly, so systemd or Docker can start it again.
+      Platform notes
+      - macOS 27+ (Apple silicon): release builds are Developer ID signed and notarized when the maintainer has configured signing credentials. If you downloaded an unsigned build, clear Gatekeeper quarantine after moving the app to Applications with:
+        xattr -dr com.apple.quarantine /Applications/Tcode.app
+      - Windows 11+: the embedded preview uses the WebView2 runtime that ships with Windows. On x64, the speech engine that voice input downloads needs the Microsoft Visual C++ Redistributable.
+      - Linux: requires ALSA, Fontconfig, Wayland/X11 client libraries, libgbm, the Vulkan loader and a working Vulkan ICD/graphics driver. The side-panel preview browser is optional and needs WebKitGTK 4.1, which brings GTK 3 (libwebkit2gtk-4.1-0; webkit2gtk-4.1 on Arch); without it everything else works and the preview panel says it is unavailable. On a Wayland session the embedded preview runs WebKitGTK on a nested compositor of its own (experimental); start Tcode with WAYLAND_DISPLAY unset to embed it through XWayland instead.
+      - Android: the arm64 APK is signed with the project's release key and installs over previous releases signed with it. A build signed with a different key (a local build, or a release from before the key existed) must be uninstalled first.
+      - iOS / iPadOS 27+: the arm64 IPA is unsigned. Re-sign it with your own Apple ID, or install it with a sideloading tool such as AltStore or Sideloadly, before it runs on a device.
+      Windows MSI/NSIS and Linux AppImage packages are not currently produced. SHA256SUMS.txt lists every package; tcode-release.json lists them again with sizes, signed by the Tcode publisher key in tcode-release.json.sig, which is what Tcode's own updater checks before installing anything.
+      Docker (Linux amd64 / arm64)
+      Images: ghcr.io/tryanks/tcode-headless:0.6.5 and ghcr.io/tryanks/tcode-traverse:0.6.5. The agent CLIs named in TCODE_AGENTS (all six by default) install into the data volume on first start.
+      Save this as docker-compose.yml, set TCODE_PASSWORD in .env, then run docker compose up -d. Set TCODE_VERSION=0.6.5 in .env to pin this release.
+      Container login methods and NAS setup: https://github.com/Tryanks/tcode/blob/v0.6.5/docs/docker.md
+      services:
+        tcode:
+          # Pin TCODE_VERSION in .env to a release. TCODE_IMAGE names a local build
+          # instead (docs/docker.md).
+          image: ${TCODE_IMAGE:-ghcr.io/tryanks/tcode-headless}:${TCODE_VERSION:-latest}
+          restart: unless-stopped
+          # Stopping flushes every running agent session first.
+          stop_grace_period: 30s
+          environment:
+            # Run `id -u` / `id -g` on the host. Agents write projects as these IDs.
+            PUID: ${PUID:-1000}
+            PGID: ${PGID:-1000}
+            TZ: ${TZ:-UTC}
+            TCODE_PASSWORD: ${TCODE_PASSWORD:?Set TCODE_PASSWORD in .env}
+            # Installed into the data volume on first start, then updated by each CLI.
+            # Unset means all six; an explicitly empty value means none.
+            TCODE_AGENTS: ${TCODE_AGENTS-claude,codex,pi,opencode,cursor,grok}
+            # Optional API keys, or log in from a Tcode terminal pane (docs/docker.md).
+            # ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+            # OPENAI_API_KEY: ${OPENAI_API_KEY}
+            # CURSOR_API_KEY: ${CURSOR_API_KEY}
+            # XAI_API_KEY: ${XAI_API_KEY}
+            # With the optional socket mount, set this to `stat -c %g /var/run/docker.sock`:
+            # DOCKER_GID: ${DOCKER_GID:?Set DOCKER_GID in .env}
+          # The name devices show for this machine. Add `--traverse https://your.instance`
+          # for a self-hosted Traverse, or `--traverse off` for LAN only.
+          command: [serve, --name, "${TCODE_NAME:-NAS}", --browser-listen, "0.0.0.0:47420"]
+          ports:
+            - "47420:47420/tcp" # Password-protected browser app: http://<host>:47420/
+            - "47420:47420/udp" # Native clients: Traverse and direct LAN connections
+          # For Linux LAN/mDNS discovery, replace ports above with host networking:
+          # network_mode: host
+          volumes:
+            # Contains traverse.json (machine key + pairings), threads and CLI logins.
+            # Keep and back up this volume; `down -v` destroys the machine identity.
+            - tcode-data:/data
+            # Add projects in Tcode using paths under /projects.
+            - ${TCODE_PROJECTS:-./projects}:/projects
+            # Optional sibling containers, NOT Docker-in-Docker. Host-root-equivalent:
+            # - /var/run/docker.sock:/var/run/docker.sock
+            # Install a Docker CLI in a derived image; see docs/docker.md.
+
+      volumes:
+        tcode-data:
+      What's Changed
+      - Say why fast mode is unavailable when its button is tapped by @Tryanks in https://github.com/Tryanks/tcode/pull/1313
+      - Explain a dead button in a bubble, and keep touches on the layer they hit by @Tryanks in https://github.com/Tryanks/tcode/pull/1314
+      - Keep a Claude command's real output, and replace the whole trigger while composing by @Tryanks in https://github.com/Tryanks/tcode/pull/1315
+      - Refresh the Claude model list whatever the Harness update checks say by @Tryanks in https://github.com/Tryanks/tcode/pull/1316
+      - Claude Code: a Workflow run is the lead's own call, and its agents are the lead's subagents by @Tryanks in https://github.com/Tryanks/tcode/pull/1318
+      - Antigravity: a sign-in agy made over SSH is found when Tcode starts agy by @EverClan in https://github.com/Tryanks/tcode/pull/1317
+      - Dual: two models take turns in one thread and share its whole context by @Tryanks in https://github.com/Tryanks/tcode/pull/1320
+      - Continue threads when Tcode starts again; keep messages across a restart by @Tryanks in https://github.com/Tryanks/tcode/pull/1321
+      - Shorten the MCP tool descriptions and instructions, and correct eight of them by @EverClan in https://github.com/Tryanks/tcode/pull/1324
+      - Show a recording as a scrolling waveform with its elapsed time where the field stood by @Tryanks in https://github.com/Tryanks/tcode/pull/1323
+      - Add network proxy settings with SOCKS support by @SparrowAndSnow in https://github.com/Tryanks/tcode/pull/1322
+      - Built-in plugins, and tcode_terminal: a thread's model uses the thread's terminals by @ClanEver in https://github.com/Tryanks/tcode/pull/1326
+      - Add generic condition watch for external jobs by @riccelso in https://github.com/Tryanks/tcode/pull/1282
+      - Save an image from its context menu and from the viewer by @Tryanks in https://github.com/Tryanks/tcode/pull/1327
+      - Send images whole on the local network, and offer the original elsewhere by @Tryanks in https://github.com/Tryanks/tcode/pull/1329
+      - Take the open dependency upgrades: windows-registry 0.101 and the minor-and-patch group by @Tryanks in https://github.com/Tryanks/tcode/pull/1330
+      Full Changelog: https://github.com/Tryanks/tcode/compare/v0.6.4...v0.6.5
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/Tryanks/tcode/releases/tag/v0.6.5
+  ReleaseTime: 2026-12-25T19:42:27.0000000Z
