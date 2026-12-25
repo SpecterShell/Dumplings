@@ -1,0 +1,100 @@
+StateFormat: 2
+State:
+  Version: 0.1.86
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/nimbra-mail/desktop/releases/download/v0.1.86/Nimbra-Setup-0.1.86.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      New
+      - Four more color sets. Catppuccin, Tokyo Night, Gruvbox and Rosé Pine join Settings › Appearance › Colors, each with a light and a dark version, and Custom can start from any of them. Thanks, MDrueke.
+      - Cancel a message that waits to be sent. With no connection, a waiting message now has Cancel under Actions, and Cancel all takes it too. It is not sent, and goes to Drafts with its files once you are online again. Thanks, kwinchester531.
+      Changed
+      - Search results show sooner as you type. With a lot of downloaded mail, the search panel finished looking for every letter you had typed before it got to the whole word. It now drops a search as soon as you type on or close the panel. Thanks, kwinchester531.
+      - Signing out says what hasn't gone out yet. Messages still waiting to be sent, and changes the server hasn't had yet, were deleted with the account without a word, and messages you had scheduled were not sent. The question before signing out now says how many there are of each, so you can wait or cancel.
+      - Emails take less memory and processor time on Linux. An open email now uses about 25 to 35 MB less memory, and more than that on a computer without a graphics card. An email with a moving animation no longer keeps the processor busy.
+      - Linux: Nimbra opens a little faster, and uses less memory until you open or write your first email.
+      - Nimbra opens a little sooner on Linux. It now reads the system's fonts and checks the sandbox that emails are shown in while the window is being made, instead of before it. If that check hangs, the window no longer waits for it.
+      - Nimbra starts faster on Linux and uses less memory. With a graphics card that supports Vulkan, your mail shows a little sooner, Settings and address suggestions open more quickly, and Nimbra takes less of the computer's and the graphics card's memory.
+      - Nimbra opens a little faster on Linux. It read the installed font files several times before showing the window, and now reads each one once. The more fonts you have, the more it saves.
+      - Nimbra rests when nothing moves on X11. On Linux with X11 or XWayland, an open window woke the computer at every refresh of the screen, 60 times a second or more, even with nothing to draw. It now waits until something changes, which saves battery, and what you type shows a little sooner.
+      - Business Logos come from a company's main domain only. Nimbra also asked the exact domain an email was sent from, so a sender could use a different one for each person and learn who had received their email, and when. A few brands that keep their logo there only, such as Target, no longer show one.
+      - Replying no longer moves a conversation up the inbox. It keeps its place, at the time of the last email you received, and moves up when a new one comes in. Sent, Drafts and All Mail still go by the newest message, yours included. Thanks, kwinchester531.
+      - Long lists stay smooth as more accounts answer. In All inboxes and search, Nimbra could stutter for a moment when an account's emails joined a list of thousands. They now go in much faster. Thanks, kwinchester531.
+      Fixed
+      - A message you send with no network says at once that it waits. With Wi-Fi off, Nimbra could take a minute or more to notice: Send now did nothing, and the message wasn't listed as waiting. It now shows as waiting right away and goes out when the network is back. Thanks, kwinchester531.
+      - Mail not sent yet survives an expired sign-in. Messages waiting to go out were deleted when an account's sign-in expired, and so was the message you were writing. The waiting ones now go out after you sign in again, and the one you were writing is in Drafts. Thanks, kwinchester531.
+      - Clearing downloaded mail keeps what isn't on a server yet: messages waiting to be sent, Send later, snoozes, reminders and changes waiting for the connection. Thanks, kwinchester531.
+      - Unsent mail of your other accounts goes out by itself. After a restart it waited, without a word, until you opened its account. Thanks, kwinchester531.
+      - A scheduled message the server refuses says why. It was tried again and again in silence. Thanks, kwinchester531.
+      - Delete forever deletes only what is in Trash. It also erased the conversation's messages outside Trash, such as a reply that came since or your own in Sent. Empty Trash now waits for messages you are restoring. Thanks, kwinchester531.
+      - On IMAP and Microsoft accounts, Archive and Delete never land on another email. They could after the server numbered a folder anew. Thanks, kwinchester531.
+      - Different emails with the same Message-ID all show. Some scanners give every email the same one: only one was listed, and archiving or deleting it erased the others. Thanks, kwinchester531.
+      - Restore puts emails back where they were after a dropped connection, not in the Inbox or in both places. Thanks, kwinchester531.
+      - A search of downloaded mail lists every match. With all your mail downloaded, a common word could list two emails out of thousands, and scrolling brought no more. A search with is:starred, from: or a date could miss older emails too. Thanks, kwinchester531.
+      - A long search goes on past 200 emails in a folder. On IMAP accounts, scrolling stopped there though the server had found more. Thanks, kwinchester531.
+      - from:me and to:me find your own mail. They listed anyone whose name starts with "me", such as Megan, and missed your own address. Thanks, kwinchester531.
+      - Each Bcc recipient of an S/MIME encrypted email gets an email of their own. Sent shows one for each of them, beside the one everyone else gets. If sending stops halfway, only those who have not got theirs yet are left to send to.
+      - Ctrl+Q and Ctrl+, work while you write. On Linux, with the cursor in the text of a message, they did nothing. They now quit Nimbra and open Settings, as they do everywhere else.
+      - Quitting right after signing out keeps other accounts' scheduled messages. One scheduled in an earlier version could be kept with the account you signed out of, and was lost if Nimbra closed before it was handed on.
+      - A check that fails once no longer shows a warning. A slow connection, or a computer that just woke, could show "2 accounts could not be checked". Nimbra now tries again by itself, and tells you only when an account has not answered for five minutes: which one, when it was last updated, and a Try again button. The message goes away once the account answers. When you reload yourself, or an account needs signing in again, you are told right away.
+      - An assistant's answer to encrypted mail stays encrypted. A reply or forward drafted by a connected assistant quoted the decrypted text, and was saved to the mail server, and could be sent, without encryption. It is now encrypted the way the message came, as when you answer it yourself. Thanks, kwinchester531.
+      - An assistant's drafts follow your Sign and Encrypt settings. With either on for new mail in an account, a draft written by a connected assistant was left without it. It now starts the same way as a message you write yourself.
+      - An invitation with an impossible date no longer closes Nimbra. Opening an email with a calendar event dated hundreds of thousands of years away could end the app. Such an event is now left out. Thanks, kwinchester531.
+      - Images wait in mail encrypted with S/MIME. S/MIME can't show that an encrypted email was changed on its way, and a changed one could send its text to someone else through an image. Remote images in such conversations now wait for Load images, except from senders whose images you always load, when the email passed its sender check. Thanks, kwinchester531.
+      - Gmail no longer turns Nimbra away for asking too much. Google lowered its limits for mail apps this year, so a busy Gmail account could stop updating for a while. Nimbra now keeps to the new limits. The first download of a large mailbox takes longer, and new emails and what you open still come first. Accounts added with an app password are not affected.
+      - A slow mail server no longer gets slower with every check. On IMAP accounts, checks Nimbra had given up on still ran one after the other, and could hold up new emails and waiting changes for many minutes.
+      - Search finds what you typed on QQ Mail and Foxmail. The right results showed for a moment, then the list filled with every email in the account. The mail server seems to ignore the words in a search, whatever they are. Nimbra now notices when a server does that and searches the emails it knows itself.
+      - Selecting text scrolls the email. Dragging a selection to the top or bottom edge of a conversation stopped there. It now scrolls on for as long as you hold the mouse button, faster the closer you are to the edge, and selects what comes into view.
+      - Unsubscribe works for lists that showed an error page. Many lists, TikTok's among them, only take the request from a mail app. Nimbra now asks such a list directly, without opening a page, and the button then says Unsubscribed. If the list says no, the next click opens its page. Thanks, corentinclichy.
+      - An API key goes only to the service it was saved for. With Another service in Settings › AI, the saved key was sent to any address typed after it, or set by a restored settings backup. It now stays with its own service, Settings says which one that is, and Nimbra asks again before mail goes to another. Thanks, corentinclichy.
+      - An email full of blank lines no longer freezes Nimbra. One made of nothing else could stop the window for a minute or more, even when only the email next to it was open. Thanks, corentinclichy.
+      - A moving picture can't fill the memory. In the reader view, a small GIF or WebP with thousands of frames could take all of it. A picture that large now shows its first frame only. Thanks, corentinclichy.
+      - A draft can't stop the message editor. Some HTML quoted in a draft kept the editor from working, or opened the draft empty. Thanks, corentinclichy.
+      - Undo of a move puts the email back in the inbox only. It could stay in the folder as well, on servers without an Archive folder, or go back to a folder it had been in before. Thanks, kurrat.
+      - An assistant's edit keeps the quoted email as it was. When an assistant changed a reply or forward it had drafted, the quoted email lost its links, formatting and pictures. Thanks, huwan.
+      - All inboxes opens with every account's mail. With several accounts, Nimbra opened All inboxes with one account's emails, and the others came in only after their servers had answered, or not at all offline. The emails saved on your computer now show straight away for every account, and offline you can scroll on through them.
+      - An email's text no longer waits for a slow picture. On Linux, an email with a picture that was slow to arrive stayed blank for a moment although its text was ready. The text now shows as soon as it is laid out, and the pictures follow.
+      - A draft shows its own sender's picture. In Drafts, a reply you were writing had the picture of the person you were answering beside your name. Thanks, kwinchester531.
+      - Emails you opened stay open in a conversation with a draft. When something new came in, every message you had opened folded again. Thanks, kwinchester531.
+      - A reply's words show as soon as you send it. Its place in the conversation was blank for a moment while it loaded. Thanks, kwinchester531.
+      - A reply sent from Drafts stays in its conversation. The reply could disappear for a while after sending, its draft could show again, and the conversation could leave the inbox. The draft now also leaves Drafts as soon as the reply is sent. Thanks, kwinchester531.
+      - The Drafts count drops as soon as a reply is sent. For a reply written in its conversation, it took several seconds on IMAP accounts. Thanks, kwinchester531.
+      - The Draft tag goes once the draft is sent. Back in the inbox, the conversation could still say Draft. Thanks, kwinchester531.
+      - A reply you close shows in its conversation at once. Its draft took ten seconds or more to appear there on a slow server. Thanks, kwinchester531.
+      - Drafts on a slow connection are saved, once. On IMAP and Microsoft accounts, a draft the server had stored could be reported as not saved, and saving it again left two copies. Thanks, kwinchester531.
+      - A slow mail server no longer says you're offline. When a server takes too long to answer, Nimbra now says so and names it, in the pill above the list too ("Gmail is slow to respond"), and a draft that was not saved gives its reason in your language. Thanks, kwinchester531.
+      - An email the server won't move stays in the list. When the server refused to archive, delete or mark a conversation as spam, it left the inbox for a few minutes though it had never moved, and the error was gone before you could read it. The conversation now stays, and so does the error until you close it. Thanks, kurrat.
+      - Nimbra says why a file window won't open. When the system's Open or Save window failed to appear, clicking Attach, or a button in Settings that opens one, did nothing. Nimbra now shows the reason. Thanks, kua8.
+      - An account you sign out of or turn off takes its emails with it at once. They could stay in All inboxes, Snoozed, search results and their own windows, where they still opened. Signing out also takes its messages out of Scheduled and, on a Mac, deletes the picture Nimbra keeps of the email you had open last.
+      - A window you just opened shows its latest change on X11. On Linux with X11 or XWayland, a new window could stay one step behind until something else in it changed. In Settings, for example, the row that says whether Nimbra is your default mail app could be empty.
+      - Emails open faster after a plain-text one. Opening a plain message shut down what draws formatted emails, so the next one had to start it again. It now stays ready for two minutes. Going back to the email next to the one you're reading also shows it at once, without loading its images again.
+      - A link's address goes away with its email. Archiving an email with the pointer on a link could leave that link's address showing over the next one.
+      - What you type in a menu no longer lands in your message. On Linux, with a menu open over an email you were writing, its keys went into the email as well: letters and empty lines were added to it, Backspace deleted from it, and Escape asked to save the draft. On Hyprland and Sway, a time typed in Send later did the same and could be sent with the email.
+      - A wide email opens at its left edge again. Coming back to one you had scrolled sideways could show it where you had left it, with the start of each line cut off.
+      - The mouse wheel works right after you type on Linux. Over a message you were writing, it did nothing until you moved the pointer. The same went for scrolling a wide email sideways after moving to it with J or K.
+      - A scheduled message goes out at the new time you pick. When you opened one to edit it and picked another time, it could keep the old one. If its time passed while you had it open, it could go out twice, and if you quit before your edits were saved, it could not go out at all.
+      - A scheduled message you discard from Drafts is never sent. Discarded from its row in Drafts, it could still go out at its time on IMAP accounts. Discarding it now takes it off the schedule, as Discard in the message itself did, and Undo leaves it scheduled.
+      - Send later is kept by the account that sends. Signing out of another account, or Clear all in Settings, could lose a scheduled message. Turning an account off could hold back another's, and one message could take the place of another account's: neither happens to messages you schedule from now on. Changing From on a scheduled message now keeps its time. Messages of an account you turn off leave Scheduled, and go out once it is on again.
+      - Scheduled stays filled with All inboxes shown. The list went blank after a few seconds, while the sidebar still counted its messages.
+      - A draft you delete stays deleted if you quit right after. Deleted from the list in Drafts, it was back for good if you quit while Undo could still bring it back. One discarded from the message you were writing could show in Drafts again the next time Nimbra opened, until the server had answered.
+      - All inboxes stays open when the account last shown leaves. Signing out of it, or turning it off, took you to another account's Inbox, and Undo no longer brought back what you had just archived or deleted in your other accounts.
+      - What you type in To right after starting a new message is there on Windows. In the first message after Nimbra started, the keyboard went to the message's text while its editor loaded, and the address you typed was lost.
+      - Clicks made while an email opens count on Windows. One made just as an email was loading could do nothing, so you had to click again.
+      - Notices go with Nimbra's window on Windows. Closing the window while a message was being sent left "Sending" and "Sent" on the desktop on their own. They now go with it, and come back with it if there is still time to undo.
+      - Closing a window no longer quits Nimbra on a Mac with a Touch Bar. Closing Settings, a menu or another window could make the app crash. Thanks, tashimotor.
+      - A long draft keeps its end. A draft of more than 400 lines opened from Drafts lost the rest, and the next save kept it that way. Thanks, kwinchester531.
+      - A draft you erase is gone. Emptying a saved draft and closing it left the old text in Drafts, or an empty draft. It is now discarded, with Undo. Thanks, kwinchester531.
+      - Deleting a draft just after writing it works. Right after it was saved, it could stay in Drafts. Thanks, kwinchester531.
+      - A draft shows your last edits as soon as you close it. Drafts kept showing the old text until the server had saved the new one, and the email flickered then. Thanks, kwinchester531.
+      - A draft you just closed opens again at once, with your last edits. Edit draft and a double-click did nothing until it was saved. Thanks, kwinchester531.
+      - Windows: Nimbra notices at once when the network goes away or comes back. A message sent with no network says right away that it waits, and mail is checked as soon as you are online again. Thanks, kwinchester531.
+      - A search of downloaded mail counts exactly. With all your mail downloaded, “See all results” and the list's header showed the server's estimate, which could be far off. They now show how many there are. Thanks, kwinchester531.
+      - A notice and the Undo pill no longer cover each other. With a notice showing, sending or undoing something put the pill on top of it. The notice now moves up, and both can be read. Thanks, kwinchester531.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/nimbra-mail/desktop/releases/tag/v0.1.86
+  ReleaseTime: 2026-12-25T08:45:52.0000000Z
