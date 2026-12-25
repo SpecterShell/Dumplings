@@ -1,15 +1,16 @@
 param($Context)
 
-$Object1 = Invoke-WebRequest -Uri 'https://fathom.video/download' | ConvertFrom-Html
-$Object2 = $Object1.SelectSingleNode('//*[@id="app"]').Attributes['data-page'].Value | ConvertTo-HtmlDecodedText | ConvertFrom-Json
+$Object1 = Invoke-WebRequest -Uri 'https://electron-update.fathom.video/update/win32/0.0.0/RELEASES' | Read-ResponseContent
+
+# Version
+$Context.CurrentState.Version = [regex]::Matches($Object1, 'FathomVideo-(\d+(?:\.\d+)+)-full\.nupkg')[-1].Groups[1].Value
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  InstallerUrl = $Object2.props.appDownloadUrls.exe | ConvertTo-UnescapedUri
+  Architecture  = 'x64'
+  InstallerType = 'exe'
+  InstallerUrl  = "https://electron-update.fathom.video/download/file/Fathom-$($Context.CurrentState.Version).Setup.exe"
 }
-
-# Version
-$Context.CurrentState.Version = [regex]::Match($Context.CurrentState.Installer[0].InstallerUrl, '(\d+(?:\.\d+)+)').Groups[1].Value
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate
