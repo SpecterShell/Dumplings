@@ -1,0 +1,439 @@
+StateFormat: 2
+State:
+  Version: 1.1.36
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: moli-v1.1.36-x86_64-pc-windows-msvc/moli.exe
+    InstallerUrl: https://github.com/lexmount/moli/releases/download/v1.1.36/moli-x86_64-pc-windows-msvc.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: moli-v1.1.36-aarch64-pc-windows-msvc/moli.exe
+    InstallerUrl: https://github.com/lexmount/moli/releases/download/v1.1.36/moli-aarch64-pc-windows-msvc.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      What's Changed
+      WebGL & Molio Desktop
+      - feat(molio): share audio output between Web Audio and video with audio-ext by @XDLCS in #6058
+      - feat(webgl): support opt-in VROOOM on Linux and benchmark realtime rendering #6420
+      - fix(molio): honor CSS cursor: none over web content by @XDLCS in #6052
+      - perf(molio): trace viewport snapshots and image submission #6245
+      CLI, Fetch & Resource Loading
+      - fix(fetch): follow eval navigation with or without --dump #5995
+      - Deliver stylesheets and CSS image decodes through renderer resource tasks #5795
+      - Deliver complete resource observations in a single renderer turn #5798
+      - fix(modules): reject invalid imports in the importing Window before graph work #6177
+      - perf(serve): share protocol state and release CLI startup data #6396
+      - fix(fetch): honor explicit redirect waits on HTTP 200 pages #6416
+      - fix(fetch): keep navigations working with socket fds at or above 1024 #6473
+      Realtime Layout, Scrolling & Animation
+      - perf(layout): compare equivalent calc dimensions and insets across style reparses #5944
+      - perf(layout): reproject transform changes without positioned dependents #5943
+      - perf(layout): validate tracked style edits before measuring offset sizes #5942
+      - perf(layout): refresh anonymous inline runs in mixed flow #5965
+      - perf(layout): share intrinsic grid track sizing across Taffy trees #5996
+      - perf(style): classify transform and mask damage in Stylo #5982
+      - perf(style): resolve descendant invalidation before retained box traversal #5983
+      - perf(layout): reuse classified style damage in mixed layout updates #5987
+      - perf(animation): invalidate effect targets without discarding document layout #5941
+      - perf(layout): solve disjoint retained roots in one pass #5984
+      - perf(layout): reuse screen geometry around unchanged frames #5986
+      - perf(realtime): reuse outer layout during inline SVG measurements by @XDLCS in #5829
+      - fix(layout): preserve the animation sample when validating frame geometry #6060
+      - perf(realtime): keep animated tooltip layout local during hover and scroll by @XDLCS in #6057
+      - fix(renderer): keep realtime scroll offsets in range when overflow shrinks #6059
+      - fix(cssom-view): read caret offsets and rectangles from the same position #6105
+      - fix(layout): keep nowrap labels on the same line as leading inline boxes #6163
+      - perf(layout): stop independent edits at their nested layout owners #6051
+      - perf(layout): publish disjoint layout roots in one fragment update #6053
+      - perf(layout): reuse clean Grid outputs during retained document layout #6054
+      - perf(layout): update hit eligibility without solving unchanged geometry #6056
+      - perf(layout): publish changed SVG roots and frame viewports independently #6168
+      - perf(layout): publish sparse geometry after document layout #6244
+      - perf(layout): distinguish numeric layout writes from cache fills #6354
+      - perf(layout): reuse fixed block leaf layouts across parent width changes #6167
+      - perf(layout): reuse fixed block subtrees across parent width changes #6243
+      - test(animation): sample the initial pause before advancing the timeline #6061
+      - test(layout): cover independent relayout after style projections #6055
+      Media, WebCodecs & WebVTT
+      - feat(media): implement MediaSession.setPositionState #6307
+      - fix(webvtt): preserve UTF-16 cue IDs through getCueById #5947
+      - fix(webvtt): use resolved WebIDL targets throughout cue bindings #5969
+      - fix(media): look up text tracks by their native ID #5979
+      - perf(media): share the default track eligibility check #5980
+      - fix(media): resolve TextTrack and track list targets through WebIDL #5990
+      - fix(media): read MediaError fields on the resolved native error #6140
+      - fix(media): convert endOfStream errors before checking MediaSource state #6308
+      - fix(media): bind SourceBufferList event handler attributes #6365
+      - refactor(media): share same-value resource selection restarts #5950
+      - refactor(media): borrow track metadata until TextTrack construction #5951
+      - refactor(media): rely on the native volume setter for change detection #5955
+      - refactor(media): resolve MediaSource once at the WebIDL boundary #6098
+      - refactor(media): share the resolved SourceBuffer across buffer operations #6099
+      - refactor(media): resolve stream membership operations at the binding #6100
+      - refactor(media): resolve track updates, cloning and stop through WebIDL #6101
+      - refactor(media): resolve TimeRanges once for length and endpoints #6127
+      - refactor(media): remove duplicate PictureInPictureWindow target resolution #6144
+      - test(webcodecs): keep VideoFrame inputs intact when prototype lookup throws #6344
+      - test(media): distinguish a pending start time from a seek #6345
+      - test(media): cover replacement and reactivation of media key handlers #6343
+      - test(media): check MediaSession action argument ordering #6392
+      - test(media): separate duration conversion errors from MediaSource state errors #6393
+      - test(media): distinguish addSourceBuffer MIME errors on a closed source #6394
+      Web Audio & AudioWorklets
+      - fix(webaudio): use intrinsic constructors for AudioWorklet plumbing #5962
+      - perf(webaudio): reuse the resolved AudioWorklet module URL #5981
+      - perf(webaudio): publish sampled AudioParam values without reclamping #5993
+      - fix(webaudio): apply impulse response changes to the resolved convolver #6015
+      - fix(webaudio): route spatial setters to the resolved panner and listener #6016
+      - fix(webaudio): use the resolved source for AudioNode channels and graph edges #6017
+      - fix(webaudio): resolve scheduled sources before updating playback state #6018
+      - fix(webaudio): install periodic waves on the resolved oscillator #6019
+      - fix(webaudio): return the original gain, delay and stereo pan parameters #6020
+      - fix(webaudio): keep automation and cancellation on the underlying AudioParam #6021
+      - fix(webaudio): use the resolved AudioBuffer for channel copies and metadata #6011
+      - fix(webaudio): compute filter responses from the resolved filter node #6012
+      - fix(webaudio): keep WaveShaper curves and oversampling on the resolved node #6013
+      - fix(webaudio): keep AnalyserNode reads on its resolved FFT state #6014
+      - fix(webaudio): read destination, sample rate and render quantum from the context #6145
+      - fix(webaudio): render the original offline graph through registered contexts #6146
+      - fix(webaudio): bind scheduled source factories to their context realm #6147
+      - fix(webaudio): create channel routing nodes in the resolved graph #6148
+      - fix(webaudio): bind filter factories to the resolved audio context #6149
+      - fix(webaudio): pass the resolved context into delay and stereo panner creation #6150
+      - fix(webaudio): preserve context identity when creating convolution and shaping nodes #6151
+      - fix(webaudio): resolve the graph for paired oscillator and waveform factories #6152
+      - fix(webaudio): keep the listener and panner on the spatial audio graph #6153
+      - fix(webaudio): build gain, compression and analysis stages on the original graph #6154
+      - fix(webaudio): resolve both ends of a media element source binding #6155
+      - fix(webaudio): close the resolved realtime context #6156
+      - fix(webaudio): dispatch decode callbacks through Web IDL #6242
+      - fix(webaudio): schedule immediate AudioParam writes on the context clock #6246
+      - fix(webaudio): invoke decodeAudioData callbacks through Web IDL #6247
+      - refactor(webaudio): share AudioParam schedule tags between storage and playback #5956
+      - refactor(webaudio): apply channel options from the parsed dictionary #5975
+      SVG, MathML, Images & Geometry
+      - feat(mathml): expose URL components and live link metadata on MathML anchors #6181
+      - fix(svg): reflect initial lengths for out-of-range attribute values #5945
+      - perf(svg): attach live list items and mark read-only values in one pass #5963
+      - perf(images): read a ready image and its request identity together #5976
+      - fix(geometry): share DOMMatrix components and flags through registered views #6102
+      - fix(geometry): use native DOMMatrixReadOnly values for transforms and exports #6103
+      - fix(geometry): mutate the backing DOMMatrix and preserve chaining identity #6104
+      - fix(geometry): read DOMRectList snapshots from their registered target #6126
+      - fix(images): load intersecting lazy images with hidden visibility #6180
+      - fix(images): reject initial decode errors in the decode microtask #6175
+      - fix(svg): check transform writability before validating matrix aliases #6306
+      - refactor(svg): resolve value-list owners once for reads and writeback #5953
+      - refactor(svg): use the resolved SVGMatrix in transform operations #6128
+      - test(svg): check marker orientation through registered native proxies #6233
+      - test(svg): exercise malformed filter number pairs and stop percentages #6292
+      - test(svg): keep retained marker orientation values live across setter changes #6309
+      - test(svg): retain independent filter inputs and output after iframe removal #6310
+      - test(svg): distinguish transform copies from detached list items #6311
+      - test(svg): check cross-realm ownership of length list entries #6312
+      - test(svg): cover live anchor rel tokens and atomic validation #6313
+      - test(svg): check first access to text content attributes through a foreign getter #6314
+      - test(svg): track href precedence and XLink fallback on retained values #6315
+      - test(svg): check conversion order for read-only animated lengths #6316
+      - test(svg): scope ID lookup across foreignObject and shadow trees #6406
+      - test(svg): isolate replaced items after transform consolidation #6407
+      - test(svg): resolve retained length units after numeric conversion #6408
+      - test(svg): separate cloned filter enumeration values from their source #6409
+      - test(svg): track matrix writeback from transform creation through list clearing #6462
+      - test(svg): observe reentrant SVG blend mode changes during coercion #6463
+      - test(svg): update duplicate ID lookup after reordering detached SVG children #6464
+      - test(geometry): derive rectangle edges from converted and subsequently edited extents #6465
+      Canvas 2D, ImageData & OffscreenCanvas
+      - fix(canvas): use the native TextMetrics object for measured bounds #6086
+      - fix(canvas): export pixel data from the resolved canvas #6118
+      - fix(canvas): preserve HTML canvas ownership across argument conversion #6117
+      - fix(canvas): gate the context helper re-export on WebGPU #6166
+      - fix(canvas): resolve currentColor when assigning fill and stroke styles #6422
+      - refactor(canvas): share the RGBA8 ImageData declaration across creation paths #5958
+      - test(canvas): check compositing state through a registered context proxy #6232
+      - test(canvas): release retired document hosts with pending blob exports #6285
+      - test(canvas): check the realm of a rejected createImageBitmap promise #6286
+      - test(canvas): preserve foreign ImageData subview offsets and identity #6287
+      - test(canvas): distinguish ImageData length and dimension errors across realms #6289
+      - test(canvas): validate text style enums and restore saved values #6290
+      - test(canvas): recheck pattern source size after repetition conversion #6317
+      - test(canvas): check color stop conversion and validation order #6318
+      - test(canvas): create blank ImageData from detached and shadowed sources #6319
+      - test(canvas): sample the drawImage transform after coordinate conversion #6320
+      - test(canvas): check compositing after reentrant fillRect conversions #6321
+      - test(canvas): preserve OffscreenCanvas ownership on failed transfers #6323
+      - test(canvas): isolate dash arrays across saved drawing states #6395
+      - test(canvas): sample a partially clipped drawImage after scaling #6397
+      - test(canvas): preserve pattern transforms after invalid matrix aliases #6398
+      - test(canvas): keep context event listeners local to each transfer endpoint #6399
+      - test(canvas): snapshot transferred dimensions after graph getters run #6400
+      - test(canvas): check signed dirty rectangles under an empty clip #6401
+      - test(canvas): resolve the putImageData bitmap after coordinate conversion #6402
+      - test(canvas): preserve conversion errors in overlong roundRect sequences #6404
+      - test(canvas): observe transforms changed by roundRect radius getters #6405
+      - test(canvas): preserve pixel order when negative read extents cross the bitmap edge #6435
+      - test(canvas): separate cloned ImageData pixels from a separately cloned view #6436
+      Canvas Paths & Hit Testing
+      - fix(canvas): implement isPointInPath for current and explicit paths #6364
+      - refactor(canvas): share subpath initialization in canvas coordinates #6161
+      - test(canvas): preserve Path2D geometry when addPath conversion fails #6322
+      - test(canvas): cover transformed Path2D self-appends #6403
+      - test(canvas): distinguish filled edges from coincident paths with no interior #6427
+      - test(canvas): validate the fill rule even when a hit coordinate is nonfinite #6428
+      - test(canvas): read canvas paths after reentrant dimension changes #6429
+      - test(canvas): keep implicit closure local to fill hit tests #6430
+      - test(canvas): exercise borrowed hit queries with a foreign Path2D #6431
+      - test(canvas): restore explicit hit geometry after singular transforms #6432
+      - test(canvas): capture Path2D geometry after reading the append transform #6433
+      - test(canvas): choose iterable roundRect radii before point dictionary conversion #6434
+      CSS Parsing, Selectors & Fonts
+      - fix(selectors): use the native select placeholder rule for validity #6027
+      - fix(fonts): keep FontFaceSet membership and readiness on the resolved set #6041
+      - fix(fonts): keep FontFace descriptors and loaded promise on one object #6072
+      - fix(css): preserve Highlight and registry iterator cursors #6121
+      - fix(selectors): keep real elements in mixed pseudo-element queries #6116
+      - refactor(css): validate an open var() body once during recovery #5988
+      - refactor(css): borrow substitution names from the CSS parser #5992
+      - refactor(css): validate nested var() calls without cloning component tokens #6010
+      - refactor(selectors): filter mixed DOM query lists using the parsed selector branches #6182
+      - test(fonts): distinguish generic families from quoted face names #6352
+      CSSOM, Stylesheets & Rules
+      - fix(cssom): use resolved MediaList targets for reads and mutations #5991
+      - fix(cssom): resolve live stylesheet and rule lists before looking up entries #6000
+      - fix(cssom): keep stylesheet state on the resolved native sheet #6001
+      - fix(cssom): keep CSSRule text and parent links on the same native rule #6002
+      - fix(cssom): resolve grouping rules before editing nested rule lists #6003
+      - fix(cssom): apply selector and declaration changes to the resolved style rule #6004
+      - fix(cssom): read conditional rule state from resolved receivers #6005
+      - fix(cssom): preserve scope and layer preludes on registered rule wrappers #6006
+      - fix(cssom): read registered property descriptors through their native rule #6007
+      - fix(cssom): share font feature maps with registered rule wrappers #6008
+      - fix(cssom): dispatch descriptor style setters through their declared rules #6009
+      - fix(cssom): bind legacy MediaQueryList listeners to the resolved list #6035
+      - fix(cssom): resolve import and namespace rules through their WebIDL declarations #6089
+      - refactor(cssom): keep adoptedStyleSheets on the resolved ShadowRoot #6082
+      - test(cssom): refresh sheets on direct style child data changes #6351
+      - test(cssom): keep distinct property rules after decoding escaped names #6466
+      CSS Declarations, Computed Styles & Typed OM
+      - perf(cssom): borrow component tokens while serializing CSS values #6043
+      - fix(typed-om): use one resolved map for property lookup and iteration #6074
+      - fix(cssom): resolve horizontal margins against the sampled layout #6169
+      - fix(cssom): share font width and stretch across CSSOM property accessors #6424
+      - fix(cssom): allocate borrowed computed map results in the map realm #6425
+      - fix(cssom): keep layered shorthands intact in computed style maps #6426
+      DOM Trees, Ranges & Collections
+      - fix(dom): share DOMStringList items with the native name list #6095
+      - fix(dom): keep DOMImplementation factories bound to the owning document #6092
+      - fix(dom): collect rendered descendants for option innerText #6062
+      - fix(dom): wrap splitText results in the current node document realm #6189
+      - refactor(dom): share insertion context checks for adjacent elements and text #5957
+      - refactor(dom): keep the TreeWalker cursor on its native target #6033
+      - refactor(dom): use one NodeIterator reference across native wrappers #6034
+      - refactor(collections): remove redundant static collection metadata #5968
+      - refactor(dom): read live and static boundaries from the resolved AbstractRange #6108
+      - refactor(dom): compare points and intersections against the native Range #6109
+      - refactor(dom): write Range boundaries on the resolved live range #6110
+      - test(dom): verify the realms of rows, cells and options created by borrowed methods #6172
+      - test(dom): cover borrowed adjacent insertion at all four positions #6266
+      - test(dom): interleave writes to two windowless HTML documents #6268
+      - test(dom): finish variadic argument conversion before moving child nodes #6269
+      - test(dom): keep children live across borrowed replaceChildren calls #6270
+      - test(dom): keep foreign nodes in place when replaceChild validation fails #6326
+      - test(dom): distinguish borrowed selector snapshots from live children #6327
+      - test(dom): check insertAdjacentElement conversion and placement order #6330
+      - test(dom): reject Window receivers before converting Document.location writes #6334
+      - test(dom): validate importNode inputs before reading clone options #6366
+      - test(dom): compare zero-argument ChildNode mutation records #6370
+      - test(dom): retain CharacterData code units after import and adoption #6374
+      - test(dom): keep earlier node arguments attached when a later conversion throws #6445
+      - test(dom): retry a rejected document root replacement with the same fragment #6448
+      HTML Elements, Links & Attributes
+      - perf(html): avoid copying the srcdoc markup before returning it #5964
+      - fix(html): remove only the unqualified open attribute in details groups #5972
+      - perf(dom): share borrowed fetchPriority lookup for SVG and HTML #5973
+      - perf(dom): borrow the raw DOMTokenList value for stringification #5977
+      - refactor(dialog): resolve closedBy and its modal fallback from one element #5952
+      - refactor(links): use shared USVString reflection for ping #5959
+      - refactor(html): share keyword reflection for template shadow settings #5960
+      - refactor(html): reuse keyword reflection for referrerPolicy #5961
+      - refactor(dom): share nullable crossOrigin reflection across media and resource elements #5974
+      - refactor(dom): match relList.supports against DOMString code units #5978
+      - refactor(html): use shared boolean reflection for link.disabled #5989
+      - refactor(dom): route NamedNodeMap operations to the original element #6064
+      Shadow DOM & Custom Elements
+      - fix(dom): bind CustomStateSet operations to the resolved element state #6040
+      - fix(dom): keep custom element definitions in their scoped registry #6088
+      - test(shadow-dom): compare slot assignment and notification order across attribute APIs #6188
+      - test(custom-elements): preserve a constructed template and parser target during document.write #6234
+      - test(dom): check declarative shadow registries inside a scoped context #6264
+      - test(dom): exercise registered ShadowRoot proxies across document types #6265
+      - test(dom): read ShadowRoot host and mode through foreign getters #6331
+      - test(dom): resolve the global registry against the factory document #6333
+      - test(dom): reenter custom element registration during whenDefined resolution #6368
+      - test(dom): verify ShadowRoot replacement records on both parents #6369
+      - test(dom): distinguish shadow root import and adoption errors across realms #6375
+      XML, XPath & Serialization
+      - refactor(xpath): use the resolved result for snapshots and iterator state #6063
+      - test(xml): keep a declared namespace prefix in use by descendants #6235
+      - test(dom): preserve comment and CDATA boundaries during normalization #6271
+      - test(xml): round-trip two attributes that request the same prefix #6348
+      - test(xml): keep ordinary xmlns attributes independent after import #6349
+      - test(dom): replace an XML document element with itself #6371
+      - test(dom): preserve HTML text escaping contexts through import #6376
+      - test(xml): keep DocumentType identifiers across native copies #6377
+      - test(xml): round-trip attribute whitespace after importing a subtree #6378
+      - test(xml): round-trip nested default namespace resets across siblings #6454
+      Forms, Submission & WebMCP
+      - fix(forms): use the native FormData entry list for registered wrappers #6067
+      - fix(forms): advance the native FormData iterator through registered views #6119
+      - fix(forms): resolve the original FormDataEvent before projecting formData #6160
+      - fix(forms): keep the original submitter on registered SubmitEvent views #6085
+      - fix(forms): use the original RadioNodeList to read and set its value #6087
+      - fix(forms): inherit the owner document base target for missing form targets #6191
+      - fix(forms): use the default submit button for Enter on non-text controls #6305
+      - refactor(forms): share formNoValidate reflection across submitter types #5948
+      - refactor(forms): read form autocomplete through the keyword reflector #5970
+      - refactor(forms): reuse the HTML integer parser for hard-wrap column widths #6047
+      - refactor(forms): share method and encoding reflection across submitters #6038
+      - refactor(forms): serialize autocomplete tokens once after validation #6029
+      - refactor(forms): centralize explicit form ID lookup and target resolution #6030
+      - refactor(forms): reuse the line break iterator for form submission #6046
+      - test(forms): track activation across hidden select picker attempts #6184
+      - test(webmcp): check form completion at the selected navigation task #6198
+      - test(forms): recheck command support after changing the button target #6260
+      - test(forms): distinguish foreign attributes during enumerated property writes #6383
+      - test(forms): trace owner changes when moving form-associated custom elements #6437
+      Input Values, Validation & Selection
+      - fix(forms): keep focus on descendants exempt from fieldset disabling #5985
+      - perf(forms): share input state across related validity flags #6023
+      - perf(forms): append sanitized email addresses directly into the result #6024
+      - perf(forms): reuse the parsed range minimum and align only the chosen value #6025
+      - perf(forms): borrow input values for type and pattern checks #6028
+      - perf(forms): share strict number parsing between number and range inputs #6044
+      - perf(forms): accumulate decimal step coefficients without a temporary string #6045
+      - fix(forms): reflect input value writes for all default modes #6190
+      - fix(forms): reflect native input values in default value modes #6248
+      - fix(forms): separate date and time Enter activation from text editing #6423
+      - refactor(forms): route defaultChecked through boolean attribute reflection #5949
+      - refactor(forms): check required radio groups in one pass #6022
+      Select Controls & Options
+      - perf(forms): read selectedness directly in multiple selects #6026
+      - fix(forms): replace the selection on a plain listbox mouse click #5998
+      - fix(forms): hide unchecked option children of selectedcontent #5999
+      - fix(forms): preserve option dirtiness through fragment insertion #6081
+      Focus, Editing, Input & Drag and Drop
+      - fix(drag): share DataTransfer effects and payloads across native wrappers #6031
+      - fix(drag): resolve native item and list targets for drag data views #6032
+      - fix(selection): dispatch selection operations on the document selection handle #6111
+      - perf(selection): inspect trailing block indentation without copying the text node #6185
+      - fix(selection): preserve non-breaking and typographic spaces during text collapse #6187
+      - fix(editing): avoid inserting a space when activating editable buttons #6192
+      - fix(selection): trim collapsible spaces when the selection reaches a block end #6194
+      Events & Listener Dispatch
+      - fix(events): rely on the UIEvent declaration for pseudoTarget #6158
+      - fix(events): share relatedTarget access for focus and mouse events #6159
+      - fix(events): preserve ProgressEvent counters on registered wrappers #6083
+      - fix(events): read close details from the resolved CloseEvent #6084
+      - refactor(events): use the derived receiver for modifier state #6157
+      Accessibility & Observers
+      - fix(observers): access IntersectionObserver through its native identity #6036
+      - fix(observers): resolve the ResizeObserver before touching target queues #6037
+      - fix(ax): return empty childIds arrays for leaf nodes #6165
+      - fix(observers): resolve resize records and box sizes before slot access #6115
+      - fix(observers): read intersection records from the resolved entry #6131
+      - fix(observers): deliver queued ResizeObservers in constructor order #6195
+      - refactor(dom): share MutationObserver registrations and the record queue #6065
+      - refactor(observers): keep active ResizeObservers in constructor order #6302
+      - test(accessibility): preserve ElementInternals ARIA references across conversion and tree changes #6179
+      - test(accessibility): separate generated inline text in a button name #6293
+      - test(accessibility): preserve internal ARIA defaults on string conversion failure #6342
+      - test(observers): exercise both ResizeObserver cleanup paths before collection #6347
+      - test(dom): retain MutationRecord sibling identities after adoption #6446
+      - test(dom): order fragment and destination records during replaceChildren #6452
+      Windows, Frames & Messaging
+      - fix(messaging): keep BroadcastChannel handlers and closed state on the channel #6039
+      - fix(messaging): use the native MessagePort for handlers and lifecycle #6073
+      - fix(screen): resolve screen orientation identity and change handlers #6143
+      - fix(fullscreen): expose the legacy Document.fullscreen state #6304
+      - test(frames): replace an opened nested document when srcdoc is assigned #6217
+      - test(popup): resolve relative parser requests against the live base URL #6218
+      - test(window): keep replacement requests alive when a retired Window stops #6224
+      - test(window): check the open receiver before converting window arguments #6225
+      - test(window): keep named lookups independent of inherited proxy traps #6226
+      - test(window): route isolated child messages through the current native window #6227
+      - test(window): receive cloned WebAssembly modules in the popup realm #6277
+      - test(clone): preserve repeated ImageData references and copy pixel storage #6288
+      Performance, Scheduling & Timers
+      - perf(performance): enumerate tracked event counts without repeated key searches #6042
+      - fix(performance): use the native clock for now, timeOrigin and toJSON #6112
+      - fix(performance): keep legacy navigation and timing snapshots on native targets #6113
+      - fix(timers): resolve IdleDeadline once for timeout and budget reads #6137
+      - fix(performance): keep observer registrations and pending batches together #6132
+      - fix(performance): filter entries on the delivered observer list #6133
+      - fix(performance): read entry attributes and JSON from one native record #6134
+      - fix(performance): resolve resource timing fields and serialization together #6135
+      - fix(performance): serialize navigation timing from the resolved document entry #6136
+      - fix(performance): keep user timing operations on the receiver timeline #6141
+      - fix(performance): update the original resource timing buffer through wrappers #6142
+      - test(performance): truncate legacy event timestamps after adding elapsed time #6240
+      - test(scheduling): keep animation frame and timeout cancellation independent #6281
+      - test(scheduling): keep the current frame batch across document.open #6282
+      - test(scheduling): order error reporting and microtasks between frame callbacks #6283
+      - test(scheduling): read frame timestamps independently of window.performance #6284
+      Streams, WebSockets, XHR & File API
+      - fix(streams): resolve compression endpoints through the WebIDL template #6114
+      - fix(streams): release the original reader lock through registered wrappers #6075
+      - fix(streams): share the writer lock, backpressure and promises #6076
+      - fix(streams): acquire readers and iterators on the resolved ReadableStream #6077
+      - fix(streams): resolve the controller before accessing its stream queue #6078
+      - fix(streams): use the source controller for signal and error #6079
+      - fix(streams): respond through the active native BYOB request #6080
+      - fix(streams): share size functions and queue limits through strategy wrappers #6124
+      - fix(streams): queue iterator next and return on the resolved reader #6125
+      - refactor(file-api): expose the active FileReader state on registered wrappers #6070
+      - refactor(file-api): reuse the resolved Blob for reads and slices #6071
+      - test(xhr): retain a reopened request across queued document aborts #6239
+      - test(websockets): check WebSocketError dictionary conversion order #6346
+      IndexedDB & Cache Storage
+      - fix(indexeddb): use the original database connection through wrappers #6093
+      - fix(indexeddb): read transaction scope and lifecycle on the resolved handle #6094
+      - fix(indexeddb): keep IDBRecord key and value caches on one object #6096
+      - fix(indexeddb): keep cursor keys, request and value on the native cursor #6097
+      - fix(indexeddb): use the resolved store or index for single-key reads #6106
+      - test(cache): account for explicit request metadata under a small storage quota #6237
+      - test(indexeddb): verify store and index name rollback after an upgrade abort #6278
+      URLs, Encoding & URLPattern
+      - fix(url): keep URLSearchParams mutations linked to the owning URL #6066
+      - fix(url): serialize and edit the resolved URL record #6068
+      - fix(urlpattern): use the resolved pattern for matching and generation #6091
+      - fix(url): keep search parameter iterators on the live URL list #6120
+      - fix(encoding): keep incremental decode state on the native decoder #6069
+      - test(url): distinguish caret encoding in hierarchical and opaque paths #6272
+      WebIDL, Native Bindings & Browser APIs
+      - fix(webidl): wrap Promise arguments while retaining rejection event identity #5946
+      - fix(speech): let WebIDL bindings validate synthesis receivers #6090
+      - fix(geolocation): use the derived receiver for position errors #6139
+      - fix(webidl): read snapshot iterator values and position from one target #6122
+      - fix(webidl): advance registered setlike iterators on the backing collection #6123
+      - fix(geolocation): preserve position and coordinate snapshots across wrappers #6138
+      - fix(console): convert counter and timer labels before forwarding to V8 #6249
+      - test(bindings): retain constructor metadata after replacing public intrinsics #6236
+      - test(payments): check request closure when no payment handler exists #6238
+      Build, CI & WPT
+      - fix(tests): restore the DevTools gate on radio keyboard input #6048
+      - build: update Moli V8 to moli-158.1.0-r7 #6049
+      - build: upgrade to Rust 1.101.0 and trim paths in release artifacts #6421
+      - fix(ci): handle stale runs, avoid registry limits and stabilize worker error checks #6455
+      - test(wpt): refresh wpt-cross case lists from release 347724dfd7 #6241
+      Full Changelog: https://github.com/lexmount/moli/compare/v1.1.35...v1.1.36
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/lexmount/moli/releases/tag/v1.1.36
+  ReleaseTime: 2026-12-25T05:09:06.0000000Z
