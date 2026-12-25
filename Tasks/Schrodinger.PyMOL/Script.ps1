@@ -21,10 +21,10 @@ if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseTime
     $TaskUpdate.CandidateState.ReleaseTime = [datetime]::ParseExact(
-      [regex]::Match(
+      ([regex]::Match(
         $DownloadInfoNode.InnerText,
         'Updated ([a-zA-Z]+\W+\d{1,2}[a-zA-Z]+\W+20\d{1,2})'
-      ).Groups[1].Value,
+      ).Groups[1].Value -replace ',', ''),
       [string[]]@(
         "MMM d'st' yyyy", "MMMM d'st' yyyy",
         "MMM d'nd' yyyy", "MMMM d'nd' yyyy",
