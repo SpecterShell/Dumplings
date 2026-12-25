@@ -28,7 +28,7 @@ if ($Update.NeedsMetadata) {
         if ($Node.Name -match '^h([1-6])$') {
           $HeadingLevel = [int]$Matches[1]
           if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-            $Skip = $Node.InnerText -match '^\s*(?:Performance Summary\b|Validation\b|Ready-made engines\b|Credits\b|Downloads?|Install(?:ation)?|Checksums?|SHA-256)'
+            $Skip = $Node.InnerText -match '^\s*(?:Performance Summary\b|Validation\b|Ready-made engines\b|Prebuilt Packages\b|Credits\b|Downloads?|Install(?:ation)?|Checksums?|SHA-256)'
             if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
           }
         }
