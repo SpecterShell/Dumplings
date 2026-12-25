@@ -1,0 +1,24 @@
+StateFormat: 2
+State:
+  Version: 0.1.0
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/gowvp/go-zlmediakit/releases/download/v0.1.0/MediaServer-windows-amd64.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      v0.1.0
+      纯 Go 实现的 ZLMediaKit，以接口一比一兼容为目标，可独立运行，也可作为 Go 库接入。具体兼容范围见 README。
+      主要更新
+      - 优化 RTSP、RTMP、GB28181 的收流、分发、缓冲和媒体数据共享。
+      - 国标 TCP 起播：10 路推流 / 1000 路拉流、源预热 4 秒的实测中，GB→RTMP 完整首帧 IDR P95 为 1 ms，GB→RTSP 为 2 ms；完整对比见 README。
+      - 修复 WHIP 直通 RTSP 的 SDP 协商兼容性，以及 HTTP 冲突长度头处理。
+      - 破坏性 API 调整：公开嵌入入口改为 github.com/gowvp/go-zlmediakit/mediaserver，使用 mediaserver.Start()；旧 embedded 导入路径已移除。
+      - 提供 Linux arm64/amd64、macOS arm64、Windows amd64 构建；Linux 二进制采用 UPX 压缩，提供 SHA256SUMS。
+      新包专项测试及外部 Go 项目通过 v0.1.0 的真实导入、编译验证已通过。原完整协议回归仍在后台执行。
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/gowvp/go-zlmediakit/releases/tag/v0.1.0
+  ReleaseTime: 2026-12-25T10:14:07.0000000Z
