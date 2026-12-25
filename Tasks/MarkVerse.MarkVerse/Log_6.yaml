@@ -1,0 +1,41 @@
+StateFormat: 2
+State:
+  Version: 0.2.3
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/markverse-app/markverse/releases/download/v0.2.3/MarkVerse-v0.2.3-windows-x64-setup.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      MarkVerse v0.2.3 — 更新日志 / Release Notes
+      中文更新日志
+      新增与优化
+      - 原生纯 Rust 导出 Word（.docx）：零外部依赖（无需 Pandoc、LibreOffice 或安装 Office），Windows / macOS / Linux 三端开箱即用，支持通过顶部菜单栏、主菜单「导出 ▸ Word (.docx)」与命令面板一键异步导出 @xddcode
+        - 完整文档排版：标准 A4 页面与居中页脚页码（PAGE / NUMPAGES）、原生 Heading 1–6 标题样式（Word / WPS 导航窗格自动生成大纲）、中西文双字体排版，自动剥离 YAML/TOML Frontmatter
+        - 富文本与结构化语法：加粗、斜体、删除线、下划线、高亮（==...== / <mark>）、上下标、行内代码、可点击超链接、脚注、多级有序/无序/任务列表（☑ / ☐）、彩色 GitHub Callout 卡片、带重复表头与列对齐的 GFM 表格、syntect 彩色语法高亮代码块
+        - 原生可编辑数学公式（OMML）：行内 $...$ 与块级 $$...$$ / math 代码块直接转换为 Word 原生 <m:oMath> / <m:oMathPara> 公式（支持分式、根式、上下标、求和/积分、自适应括号、矩阵/分段函数、重音与希腊字母），在 Word / WPS 中可直接双击编辑
+        - 图片与 Mermaid 图表内嵌：本地图片（含相对路径 ./assets/...）与已缓存远程图片按 A4 宽度自动等比缩放嵌入（WebP/BMP/TIFF 自动转 PNG），Mermaid 代码块自动渲染为高清 2× PNG 内嵌
+      - 导出子菜单专属格式图标与极简文案：新增 PDF / Word / HTML 格式专属矢量图标，精简「导出 ▸」子菜单项为 PDF、Word (.docx)、长图 (PNG)、HTML @xddcode
+      补丁修复
+      - 修复未注册图标缺失与菜单悬停点击冲突：修复部分入口误用未注册图标名导致的图标空白，以及悬停展开「最近打开」子菜单后点击反而将其关闭的交互问题 @xddcode
+      - 修复跨平台 CI 检查与缓存：消除 Linux / macOS 条件编译 Clippy 警告，修复 render_check 交互断言并引入 Cargo 编译缓存 @xddcode
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      English Release Notes
+      New & Improved
+      - Native Pure-Rust Word (.docx) Export: Zero external runtime dependencies (no Pandoc, LibreOffice, or Office required) across Windows, macOS, and Linux, available from the menu bar, Export ▸ Word (.docx) submenu, and Command Palette @xddcode
+        - Publication Layout: A4 page setup with centered PAGE / NUMPAGES footer, native Heading 1–6 styles with outlineLvl for automatic Word/WPS Navigation Pane outlines, CJK + Latin font pairing, and automatic YAML/TOML frontmatter stripping
+        - Full Markdown Fidelity: Bold, italic, strikethrough, underline, ==highlight==, sub/superscript, inline code, clickable hyperlinks, footnotes, multi-level bullet/ordered/task lists (☑/☐), color-coded GitHub Callout cards, styled GFM tables with repeating headers and column alignment, and syntect syntax-highlighted code blocks
+        - Native Editable OMML Equations: Converts inline $...$ and display $$...$$ / math blocks into native Word <m:oMath> / <m:oMathPara> equations (fractions, roots, sub/superscripts, n-ary operators, scaled delimiters, matrices/cases, accents, and Greek/math symbols) editable directly in Word and WPS
+        - Embedded Images & Mermaid Diagrams: Embeds local (including ./assets/... relative paths) and cached remote images scaled to A4 width (auto-transcoding WebP/BMP/TIFF to PNG), plus 2× rasterized Mermaid diagrams
+      - Dedicated Export Format Icons & Concise Submenu Copy: Added custom vector icons for PDF, Word, and HTML and streamlined the Export ▸ submenu to PDF, Word (.docx), Image (PNG), and HTML @xddcode
+      Bug Fixes
+      - Fixed Missing Icons & Submenu Hover-Click Toggle: Replaced unregistered file-text icon references and fixed clicking "Recent Documents" closing the already hovered submenu @xddcode
+      - Fixed Cross-Platform CI Checks & Caching: Resolved Linux/macOS conditional Clippy warnings, updated render_check interaction assertions, and enabled Cargo build caching @xddcode
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/markverse-app/markverse/releases/tag/v0.2.3
+  ReleaseTime: 2026-12-25T02:20:20.0000000Z
