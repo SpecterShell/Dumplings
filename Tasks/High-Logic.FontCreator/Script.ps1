@@ -1,9 +1,9 @@
 param($Context)
 
-# x86
+# x64
 $Object1 = Invoke-RestMethod -Uri 'https://www.high-logic.com/process.php' -Body @{
   plt = 'win'
-  tar = 'x86'
+  tar = 'x64'
   app = 'fc'
   ver = $Context.Status.Contains('New') ? '15.0.0.1000' : $Context.LastState.Version
   lid = '0'
@@ -15,38 +15,14 @@ if ($Object1.versioninfo.haveupdate -eq 'false') {
   return
 }
 
-# x64
-$Object2 = Invoke-RestMethod -Uri 'https://www.high-logic.com/process.php' -Body @{
-  plt = 'win'
-  tar = 'x64'
-  app = 'fc'
-  ver = $Context.Status.Contains('New') ? '15.0.0.1000' : $Context.LastState.Version
-  lid = '0'
-  mod = '0'
-}
-
-if ($Object2.versioninfo.haveupdate -eq 'false') {
-  Write-DumplingsTaskLog -Context $Context -Level Info -Message "The version $($Context.LastState.Version) from the last state is the latest, skip checking"
-  return
-}
-
-if ($Object1.versioninfo.installer.version -ne $Object2.versioninfo.installer.version) {
-  Write-DumplingsTaskLog -Context $Context -Message "x86 version: $($Object1.versioninfo.installer.version)"
-  Write-DumplingsTaskLog -Context $Context -Message "x64 version: $($Object2.versioninfo.installer.version)"
-  throw 'Inconsistent versions detected'
-}
-
 # Version
-$Context.CurrentState.Version = $Object2.versioninfo.installer.version
+$Context.CurrentState.Version = $Object1.versioninfo.installer.version
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'x86'
-  InstallerUrl = $Object1.versioninfo.installer.url | ConvertTo-Https
-}
-$Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'x64'
-  InstallerUrl = $Object2.versioninfo.installer.url | ConvertTo-Https
+  Architecture  = 'x64'
+  InstallerType = 'inno'
+  InstallerUrl  = $Object1.versioninfo.installer.url | ConvertTo-Https
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
