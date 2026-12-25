@@ -3,11 +3,11 @@ param($Context)
 $Object1 = Invoke-WebRequest -Uri 'https://turbo.net/download' | ConvertFrom-Html
 
 # EXE
-$Object2 = $Object1.SelectSingleNode('//div[@class="download-product" and contains(., "Turbo for Windows") and not(contains(., "MSI"))]')
+$Object2 = $Object1.SelectSingleNode('//div[contains(@class, "download-product") and contains(., "Turbo Client for Windows") and not(contains(., "MSI")) and not(contains(., "VHD"))]')
 $VersionEXE = [regex]::Match($Object2.SelectSingleNode('./following-sibling::div[@class="download-version"]').InnerText, '(\d+(?:\.\d+)+)').Groups[1].Value
 
 # MSI
-$Object3 = $Object1.SelectSingleNode('//div[@class="download-product" and contains(., "Turbo for Windows (MSI)")]')
+$Object3 = $Object1.SelectSingleNode('//div[contains(@class, "download-product") and contains(., "Turbo Client for Windows (MSI)")]')
 $VersionMSI = [regex]::Match($Object3.SelectSingleNode('./following-sibling::div[@class="download-version"]').InnerText, '(\d+(?:\.\d+)+)').Groups[1].Value
 
 if ($VersionEXE -ne $VersionMSI) {
