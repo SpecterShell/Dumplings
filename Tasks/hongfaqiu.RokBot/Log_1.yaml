@@ -1,0 +1,72 @@
+StateFormat: 2
+State:
+  Version: 0.1.28
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/hongfaqiu/rokbot/releases/download/v0.1.28/RokBot-win-x64-v0.1.28-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Desktop & Web (v0.1.28)
+      New & Improved
+      - Added fast response-header timeout detection (8s default, 5s primary Tailcat failover to direct URL), zero-delay wake from backoff sleeps, and connection staleness tracking for SSE streams.
+      - Desktop automatically probes Tailcat /health on system wake/unlock and after prolonged window blur (≥30s), restarting stale tunnels proactively.
+      Fixes
+      - Fixed Web visibilitychange only reconnecting /notifications/events while leaving /events stale, and fixed ineffective header updates when returning to foreground.
+      - Fixed Desktop fetchWithHeaderTimeout detaching the abort listener after headers arrived, which could leave body streams hanging on restart/stop.
+      - Automatically refreshes roster and flushes pending outbox items when returning to foreground after ≥5s or while disconnected.
+      Android (v0.1.65)
+      New & Improved
+      - Replaced lost-signal wake triggers with monotonic wake sequences (eventsWakeSeq / notifWakeSeq) so intentional foreground reconnects never trigger backoff sleeps or TailcatManager.onRequestFailure probe storms.
+      - Added Connection: close to Tailcat health probes, reused probes completed after the current foreground return, and waited for fresh tunnel readiness before notifying onTunnelReset().
+      Fixes
+      - Fixed messages sent right after foreground resume falsely displaying 待发送队列 / 等待网络… during normal SSE reconnects and staying stuck even after HTTP send succeeded.
+      - Eliminated duplicate back-to-back Tailcat probes caused by onActivityStarted + onActivityResumed.
+      - Flushes backed-off outbox items immediately (ignoreBackoff = true) once reconnected.
+      iOS (v0.1.52)
+      New & Improved
+      - Lowered SSE default headerTimeoutSeconds from 35s to 8s, disabled waitsForConnectivity, and rebuilt owned URLSession instances on stream errors/timeouts to discard dead pooled sockets.
+      - Added synchronous resetConnectionsSync() on foreground resume so ChatView immediately uses fresh HTTP connections.
+      Fixes
+      - Pauses /notifications/events on entering background instead of opening a fresh socket right before process suspension.
+      - Flushes backed-off outbox items immediately upon reconnection, manual reconnect, and refresh.
+      Host (v0.1.20)
+      New & Improved
+      - Enabled TCP setNoDelay(true) and setKeepAlive(true, keepaliveMs) on /events, /notifications/events, and simple SSE streams for faster half-open connection detection.
+      - Hardened legacy Host migration completeness across database tables, settings, and admin diagnostics.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      桌面端 & Web（v0.1.28）
+      新增与优化
+      - SSE 长连接新增快速响应头超时检测（默认 8s，有直连回退时主 Tailcat 线路 5s 快速切换）、零延迟唤醒退避睡眠以及连接陈旧度追踪。
+      - 桌面端在系统唤醒/解锁以及窗口失焦 ≥30s 后自动探测 Tailcat /health，发现失效隧道时主动重启恢复。
+      问题修复
+      - 修复 Web 端切回前台时仅重连 /notifications/events 而遗漏 /events 长连接，以及前景请求头更新未生效的问题。
+      - 修复桌面端 fetchWithHeaderTimeout 在收到响应头后提前移除 abort 监听器、导致 restart()/stop() 无法中断已建立流体的问题。
+      - 离开 ≥5s 或处于非 open 状态返回前台时，自动刷新会话列表并冲刷待发消息队列。
+      Android（v0.1.65）
+      新增与优化
+      - 将易丢失唤醒信号的 SharedFlow 替换为单调递增的唤醒序号（eventsWakeSeq / notifWakeSeq），主动回前台重连不再误触发退避睡眠或 TailcatManager.onRequestFailure 探测风暴。
+      - Tailcat 健康探测增加 Connection: close 避免复用失效连接；复用当前回前台后刚成功的探测结果；重启隧道后等待就绪再通知 onTunnelReset()。
+      问题修复
+      - 修复回到前台刚发消息时误显示「待发送队列 / 等待网络…」，甚至 HTTP 发送成功后仍卡在队列状态的问题。
+      - 消除 onActivityStarted 与 onActivityResumed 连续触发造成的 Tailcat 双重探针。
+      - 连接恢复后立即忽略旧退避计时冲刷待发消息（ignoreBackoff = true）。
+      iOS（v0.1.52）
+      新增与优化
+      - SSE 默认响应头超时从 35s 降至 8s，关闭 waitsForConnectivity，并在超时/异常重连时自动重建 URLSession 丢弃失效连接池。
+      - 新增同步 resetConnectionsSync()，消除回前台时与 ChatView 刷新尾部消息的竞态。
+      问题修复
+      - 进入后台时同步暂停 /notifications/events，避免在系统冻结进程前新开半开连接。
+      - 连接恢复、手动重连及全量刷新时立即忽略退避计时冲刷待发消息队列。
+      Host（v0.1.20）
+      新增与优化
+      - 为 /events、/notifications/events 及 simple SSE 流开启 TCP setNoDelay(true) 与 setKeepAlive(true, keepaliveMs)，更快感知半开断连。
+      - 强化旧版 Host 迁移完整性（数据表、设置项与管理端诊断）。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/hongfaqiu/rokbot/releases/tag/v0.1.28
+  ReleaseTime: 2026-12-25T12:20:06.0000000Z
