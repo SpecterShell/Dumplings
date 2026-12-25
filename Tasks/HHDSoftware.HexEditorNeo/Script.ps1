@@ -53,7 +53,39 @@ $Result = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.Curre
       Values       = @($Context.LastState['LastModifiedArm64'])
     }
   )
-  ReadVersion           = { param($Path) Read-ProductVersionFromExe -Path $Path }
+  ReadVersion           = {
+    param($Path)
+    $Version = Read-ProductVersionFromExe -Path $Path
+    if (-not [string]::IsNullOrWhiteSpace($Version)) { return $Version }
+    $SevenZipCmd = $null
+    foreach ($Name in $(if ($IsWindows) { @('7z.exe', '7z') } else { @('7zz', '7z', '7z.exe') })) {
+      $SevenZipCmd = Get-Command -Name $Name -ErrorAction SilentlyContinue | Select-Object -First 1
+      if ($SevenZipCmd) { break }
+    }
+    if (-not $SevenZipCmd) { throw "No 7-Zip command was found to extract config.xml from '$Path'." }
+    $InstallerFileExtracted = New-TempFolder
+    try {
+      & $SevenZipCmd e -aoa -ba -bd -y -o"${InstallerFileExtracted}" $Path 'config.xml' | Out-Null
+      if ($SevenZipCmd.CommandType -eq 'Application' -and $LASTEXITCODE -ne 0) {
+        throw "Failed to extract config.xml from '$Path' (exit code $LASTEXITCODE)."
+      }
+      $ConfigPath = Join-Path $InstallerFileExtracted 'config.xml'
+      if (-not (Test-Path -LiteralPath $ConfigPath -PathType Leaf)) {
+        throw "config.xml was not extracted from '$Path'."
+      }
+      $Config = ([xml](Get-Content -LiteralPath $ConfigPath -Raw)).Setup.Configuration
+      $Parts = foreach ($Field in 'MAJOR', 'MINOR', 'REVISION', 'BUILD') {
+        $Raw = $Config.$Field
+        if ($Raw -isnot [string] -or $Raw.Trim() -cnotmatch '^\d+$') {
+          throw "config.xml in '$Path' has an invalid or missing '$Field' version field."
+        }
+        $Raw.Trim()
+      }
+      return ($Parts -join '.')
+    } finally {
+      Remove-Item -LiteralPath $InstallerFileExtracted -Recurse -Force -ErrorAction Continue -ProgressAction SilentlyContinue
+    }
+  }
 }
 if ($Result.NeedsMetadata) { Get-ReleaseNotes -State $Result.CandidateState }
 Complete-DumplingsTaskUpdate -Context $Context -Update $Result
