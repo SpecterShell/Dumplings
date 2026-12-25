@@ -1,0 +1,46 @@
+StateFormat: 2
+State:
+  Version: 0.3.5
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/cpnotepad/notepadcp/releases/download/v0.3.5/NotepadCP-0.3.5-windows-x64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      NotepadCP 0.3.5 is an independent native text and code editor built with Rust and CPUI, with no embedded browser engine and no Notepad++ DLL dependency. First-party code and artwork are MIT licensed; third-party components retain their respective licenses.
+      Highlights in 0.3.5
+      - Classic & Modern themes: Light, Dark, and System-following modes with independent per-mode toolbar and tab bar appearance profiles, searchable Preferences, and scalable vector quick actions.
+      - Tabs & split views: Top, bottom, or rotated left tab rails, multi-row wrapping, pinned tabs, drag reordering, Ctrl+Tab MRU switcher, Open Documents manager, same-document cloning across two views, and independent horizontal/vertical synchronized scrolling.
+      - Editing, search & automation: Multi-caret and column editor (text and multi-base number sequences), Normal / Extended / Regular Expression search across current tab, all open documents (with previewed batch replace), or read-only folders, macros, bookmarks, folding, completions, optional auto-pairs, and multiple encodings (UTF-8/BOM, UTF-16 LE/BE, Windows-1252, GBK, Big5, Shift JIS; CRLF/LF/CR).
+      - User-defined languages & Markdown presets: Native 4-tab rule editor for local syntax definitions; Markdown automatically follows system light/dark with built-in presets and per-tab override.
+      - Sessions, exit drafts & background memory trimming: Unsaved drafts are preserved locally on exit by default (without modifying original files) alongside periodic recovery snapshots, NotepadCP JSON sessions, and read-only Notepad++ XML session import; minimized windows can release rebuildable display caches without losing drafts or undo history.
+      - Local JSON plugins: Themes, lexical syntax rules, fixed text commands, and BLAKE3-reviewed import-free WebAssembly selection commands.
+      - UI & desktop integration polish: Removed the redundant visible title from the About dialog while retaining its accessible dialog name; packaged desktop file-opening hooks for Windows installer (Open with and shortcut drop), macOS .app bundle (Finder/Dock open callbacks), and Linux AppImage opt-in --install-desktop-entry / --remove-desktop-entry (without overriding default editors).
+      Verification, Signing & Scope
+      - Verify downloaded artifacts against SHA256SUMS before use.
+      - In-app updates: Windows x64 installer and portable builds include the pinned Ed25519 public key and direct-HTTPS update feed (https://cpnotepad.github.io/updates/latest-windows-x64.json), verifying signed metadata (7-day validity window) and artifact SHA-256 digests before staging. WinPE, Linux, and macOS do not check for updates automatically. Manual downloads remain available on GitHub Releases.
+      - Code signing: Windows binaries are not Authenticode-signed; macOS app bundles carry local ad-hoc signatures only (not Developer ID signed or notarized).
+      - Verification scope: Workspace tests, Windows GUI/installer smoke, WinPE static-CRT import checks, Linux AppImage extract-and-run checks, native macOS Intel unit tests, and macOS x86_64/arm64 bundle checks run in CI (macos-arm64 is cross-compiled with Apple's Xcode SDK on macos-15-intel with lipo/codesign/Info.plist verification, not executed on Apple Silicon CI). Real macOS Finder/Dock/Gatekeeper behavior, physical Apple Silicon execution, and Linux desktop file-manager drop/FUSE mounting are not claimed as physically verified across all environments.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      NotepadCP 0.3.5 是使用 Rust 与 CPUI 构建的独立原生文本与代码编辑器，不内嵌浏览器引擎，也不依赖或加载 Notepad++ 原生 DLL。自有代码与素材采用 MIT 许可，第三方组件保留各自原许可。
+      主要特性与 0.3.5 改进
+      - 经典与现代双主题体系：内置经典（Classic）与现代（Modern）两套主题，均支持浅色、深色与跟随系统，并可按浅深色模式分别配置工具栏、标签密度、状态图标与颜色。
+      - 灵活多标签与分屏视图：支持顶部、底部及左侧旋转标签栏、多行换行、固定标签、拖动重排、Ctrl+Tab 最近使用切换器、文档窗口管理器，以及同文档克隆双视图与独立水平／垂直同步滚动。
+      - 多光标、查找替换与自动化：支持多光标与列编辑器（文本及多进制数字序列），普通／扩展／正则表达式查找、已打开文档批量预览替换与只读目录搜索、宏录制回放、书签、代码折叠、自动补全与可选自动配对。
+      - 自定义语言与 Markdown 预设：在语言菜单中通过原生四页签编辑器创建、编辑和删除本地词法规则；Markdown 默认跟随系统浅深色应用内置配色，也支持为单个标签手动覆盖。
+      - 会话、退出草稿与后台内存回收：退出时默认在本地保留未保存草稿（不写入原文件，下次正常启动自动恢复），支持定期崩溃恢复快照、NotepadCP JSON 会话及只读导入 Notepad++ XML 会话；最小化后可按需释放可重建显示缓存，不丢草稿或撤销历史。
+      - 本地插件：支持基于本地 JSON 清单的主题、词法高亮、固定文本命令，以及经 BLAKE3 核验后手动触发的隔离 WebAssembly 选区命令。
+      - 界面与桌面集成收尾：精简「关于」弹窗顶部重复标题并保留无障碍对话框名称；Windows 安装器登记当前用户「打开方式」与快捷方式拖放，macOS 应用包声明文本／源码类型及 Finder／Dock 打开回调，Linux AppImage 提供可选的 --install-desktop-entry／--remove-desktop-entry（均不接管默认编辑器）。
+      校验、签名与验证边界
+      - 下载后请对照 SHA256SUMS 校验文件完整性；首次试用建议使用文档副本。
+      - 应用内更新说明：Windows x64 安装版与便携版已内置 Ed25519 公钥与直连 HTTPS 更新源（https://cpnotepad.github.io/updates/latest-windows-x64.json），按既有签名协议验证更新元数据与文件 SHA-256（签名元数据有效期 7 天）；WinPE、Linux 与 macOS 不执行自动更新检查。所有平台均可通过 GitHub Releases 手动下载。
+      - 平台签名说明：Windows 包不含 Authenticode 代码签名；macOS 应用包仅使用本地 ad-hoc 签名，未经 Apple Developer ID 签名或公证。
+      - 验证边界：Windows 安装／GUI 冒烟、WinPE 静态运行库与导入表检查、Linux AppImage 解包启动、macOS Intel 原生单元测试与双架构打包校验（macos-arm64 在 macos-15-intel 上通过 Xcode SDK 交叉编译并通过 lipo/codesign/Info.plist 校验，未在 Apple Silicon 实机执行）均在 CI 完成；macOS 真机 Finder／Dock 与 Gatekeeper、Apple Silicon 实机运行、Linux 桌面文件管理器的图标拖放和 FUSE 挂载尚未全部完成实机验收。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/cpnotepad/notepadcp/releases/tag/v0.3.5
+  ReleaseTime: 2026-12-21T14:03:44.0000000Z
