@@ -1,0 +1,30 @@
+StateFormat: 2
+State:
+  Version: 0.5.1
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/lymvista/DeskDive/releases/download/v0.5.1/deskdive-x86_64-pc-windows-msvc.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      DeskDive v0.5.1
+      Patch release fixing a Windows Graphics Capture teardown crash reported immediately after v0.5.0, plus XWayland black-frame diagnostics in deskdive doctor and a docs-only CI fast-path.
+      Fixes
+      - Windows WGC teardown crash (#328, Refs #329): keeps one process-lifetime loader reference for the Windows Graphics Capture factory module and d3d11.dll resolved by address while owned. Prevents 0xC0000005 in d3d11.dll_unloaded across deskdive doctor --json, deskdive self-check, and desktop_observe on Windows 10 and Windows 11. Also scales the Windows HUD scroll test fixture to the actual monitor height.
+      - XWayland all-black capture diagnostics (#327, Refs #312): queries the XWAYLAND extension in deskdive doctor so an all-black XWayland frame fails the X11 image check and points to --session wayland, even under an explicit --session x11 flag. Deduplicates blank-frame detection into frame::is_blank and updates the Hyprland note in docs/wayland.md.
+      Tooling
+      - Docs-only CI fast-path (#326): skips redundant 3-OS Rust build jobs on pull requests that touch only documentation, READMEs, website assets, or skill files, while preserving full multi-OS verification for code and workflow changes.
+      Checksums and build note
+      Official builds ship from GitHub Actions across 5 targets (x86_64-pc-windows-msvc, aarch64-apple-darwin, x86_64-apple-darwin, x86_64-unknown-linux-gnu, aarch64-unknown-linux-gnu) with SHA256SUMS. Windows binaries remain unsigned while SignPath Foundation certificate issuance completes; verify downloads against SHA256SUMS. macOS binaries remain unsigned and not notarized.
+      Upgrading from v0.4.x? See the v0.5.0 architecture and upgrade note.
+      Contributors
+      Changes in v0.5.0..v0.5.1 include contributions from:
+      - @LastMagni (#328)
+      - @SomeoneWithOptions (Andres Castellanos, #327)
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/lymvista/DeskDive/releases/tag/v0.5.1
+  ReleaseTime: 2026-12-25T16:23:34.0000000Z

@@ -1,0 +1,72 @@
+StateFormat: 2
+State:
+  Version: 3.0.0
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/eugeniofciuvasile/ssh-x-term/releases/download/v3.0.0/ssh-x-term-windows-amd64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      SSH-X-Term 3.0.0
+      Open a second shell beside the first, start an SFTP transfer, and check a tunnel without
+      leaving the terminal. The workspace tour walks through these changes
+      with fictional hosts.
+      Before upgrading
+      - Back up your SSH config, included files and SXT data. Run sxt -i to count profiles
+        and sxt -G alias to check a connection offline. See the upgrade guide.
+      - Verify the host keys for the destination and each jump host independently. A changed
+        key stops the connection until you review it.
+      - The Go install path now includes /v3. Install the command with
+        go install github.com/eugeniofciuvasile/ssh-x-term/v3/cmd/sxt@v3.0.0.
+      New features
+      - SSH workspaces. Open tabs with up to nine panes each. Press F12 or Ctrl+]
+        before workspace commands. Move panes with Vim keys and save layouts by profile ID.
+        Restoring a layout opens fresh sessions.
+      - Alternate logins. Press u to choose a saved user or connect once over SSH or
+        SFTP. Each saved login can have its own password in the system keyring.
+      - Background SFTP. Leave Files while a copy runs. Open Q to pause, resume or
+        cancel a job. Press Enter to inspect paths and errors. Jobs end when SXT exits.
+      - Tunnels. Press T for live traffic across saved routes or t for one host.
+        Plan a route using saved hosts and preview where connections arrive.
+      - Bitwarden. Configure separate CLI profiles and press Ctrl+O on the sign-in
+        screen to start browser SSO.
+      Interface and navigation
+      - Filter hosts by tags, favorites or pins. Switch between manual order, tag name and
+        tag number without changing saved names.
+      - Choose a palette, reduce motion, disable the mouse or remap shortcuts in Settings.
+        Press F8 to review notifications after they disappear.
+      - Press I on an imported alias to inspect its SSH settings without connecting.
+        Use Tab to review each jump host.
+      - Shell panes display RGB text and backgrounds. File panes hide optional columns as
+        the terminal narrows so long names stay on one row.
+      Security and connection behavior
+      - SXT reads existing SSH configuration without rewriting it. Profile edits and
+        display preferences live in SXT-owned files.
+      - The native SSH client verifies and authenticates each hop separately. It supports
+        OpenSSH user certificates and keyboard-interactive challenges on the same connection.
+      - Personal rules take precedence over shared defaults supplied with -system-config.
+        See SSH compatibility for supported settings and limits.
+      - Listeners outside loopback require confirmation on every start. SXT skips their
+        automatic startup. See the listener rules.
+      - SXT locks its local vault view after 15 minutes of inactivity and expires copied
+        credentials after 30 seconds by default. Both timers are configurable. Authenticated
+        shells and transfers can continue after a vault lock.
+      - Release builds produce a checksum manifest and request GitHub build attestations.
+        Package jobs verify the manifest before distributing binaries.
+      Bug fixes
+      - Screen scrolling keeps the cursor in place and respects applications that hide it.
+      - A background login prompt stays with the pane that requested it. Late connection
+        results cannot take over a replacement pane.
+      - Reverse tunnel diagrams identify the remote listener and show the request direction.
+        A dropped SSH transport releases the local listener.
+      - Transfer conflicts preserve existing destinations. If cleanup cannot be confirmed,
+        the queue shows Review and identifies the staging file to check before retrying.
+      Known limits
+      SXT implements a subset of OpenSSH configuration. It does not automatically merge system
+      policy, execute proxy commands or directly access hardware security keys.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/eugeniofciuvasile/ssh-x-term/releases/tag/v3.0.0
+  ReleaseTime: 2026-12-25T10:02:10.0000000Z

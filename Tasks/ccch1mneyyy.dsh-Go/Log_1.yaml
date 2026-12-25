@@ -1,0 +1,64 @@
+StateFormat: 2
+State:
+  Version: 2.3.0
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.3.0/dsh-go-windows-x64-2.3.0-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Welcome to DSH Go 2.3.0! This release marks two major milestones: the experimental Skydive Lab on Android arrives on main — letting ChatGPT view your chosen screen live, talk with you by voice, annotate directly on screen, and operate your phone hands-free — alongside full macOS (Apple Silicon & Intel) and Linux x64 Desktop apps joining Windows for complete three-platform desktop parity, plus Companion Room's upgrade into a Hive Super Agent console and WebDSH / official DSH Desktop integration.
+      If DSH Go helps your workflow, please consider giving the repository a Star on GitHub!
+      New Features
+      - Spotlight — Skydive Lab (Android live screen sharing, voice, on-screen annotations & control).
+        - See, speak, and act in real time: Sign into an eligible ChatGPT subscription (credentials encrypted locally), describe a task or simply start speaking, and share your chosen screen (plus optional microphone) live with ChatGPT so it can see what is on screen, respond by voice, and drive actions directly.
+        - Three control modes: Choose Background display (operates on an isolated virtual display while you keep using your phone; default for single tasks), Main screen (via Shizuku, wireless ADB, or Root), or Main screen · Accessibility (works without Shizuku).
+        - Live voice, unlimited on-screen drawings & dual pointer feel: Includes live voice with speaker/interrupt controls and captions, unlimited on-screen pen/callout annotations (older strokes flatten onto a backing bitmap for lag-free rendering with one-tap clear), and selectable pointer modes — Smooth first (default, glides into place and re-checks safety rules before tapping) or Speed first (instant taps).
+        - Refined floating island & safety guardrails: Shares the new jitter-free center-expanding floating island with Phone Control to show sharing, approval, and safety-pause states; sharing starts only on explicit tap, and sensitive screens (banking, payments, passwords) inherit all Phone Control safety blocks.
+      - Full Desktop Trio — New macOS (Apple Silicon & Intel) & Linux x64 alongside Windows.
+        - macOS Desktop (macOS 13+, Apple Silicon & Intel .dmg): Native shell with vertically centered traffic lights in a 40pt title bar, 6-language localized menu bar with ⌘ shortcuts, monochrome template menu bar icon, ⌘V image/file paste & drag-and-drop, sound cues, Launch at Login, hide-on-close / clean ⌘Q host shutdown, Login Keychain storage, bundled Node 22 + npm, and SHA-256/signature-verified in-app .dmg updates (not yet Apple-notarized; allow on first launch in System Settings).
+        - Linux x64 Desktop (.AppImage & .tar.gz): Self-contained Ubuntu 22.04 (glibc 2.35) baseline with bundled Node 22 and automatic autostart path updates when upgrading AppImages.
+        - Windows Desktop (-setup.exe & .zip): Continues in lockstep on the shared desktop shell, managed host, and encrypted gateway.
+      - Agent Hive ecosystem & UX overhaul.
+        - WebDSH & official DSH Desktop integration: Interoperates with WebDSH and official DSH Desktop with native session/plugin reuse, session invites, member picking, and local-log ACP history backfill.
+        - Multi-instance backends & per-seat configuration: Add multiple instances of the same backend into a Hive, configure model / reasoning effort / workspace per seat, and let members invite peers on demand.
+        - Refreshed Hive group chat & overview: Switchable Bubble (default, with embedded reply quotes) and Plain-text styles with explicit sender/recipient headers and timestamps, redesigned overview/member sidebar, and a seekable activity timeline.
+      - Companion Room as Hive Super Agent Console & inline "Always Here" chat.
+        - Super Agent hub & UI polish: Companion Room can orchestrate Hives directly with card-based tool/Hive rows, a default-hide toggle for reasoning/tool traces, refined frameless tri-axis/aurora visuals, and per-device Bubble/Plain-text preference.
+        - Inline chat from screen commentary: Tap your companion or a screen remark to expand the same conversation in place (carrying what was seen on screen) and fold it into memory consolidation.
+      - Expanded media channels: Added Qwen, Zhipu, MiniMax, and xAI provider channels for media and models.
+      Fixes
+      - Cross-host Hive reliability. Hardened cross-host delivery receipts, ordering, and recovery; fixed Hive relay backpressure deadlocks and DSH Remote reconnect issues.
+      - Media, external Agents & UI polish. Fixed image-generation approvals, Windows/OHOS issues, and collapse leaks; fixed 1970 timestamps in external Agent session lists, acp:dsh empty fallback, and stale temp-directory spam; fixed gray background flash on capsule expand/collapse and a pure-black annotation NaN crash in Skydive.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      欢迎来到 DSH Go 2.3.0！本次版本迎来两大里程碑：Android 端全新实验功能 Skydive 实验室正式合入主线，让你能直接与 ChatGPT 实时共享屏幕、开口对话、看它在屏幕上落笔圈画并替你操控手机；与此同时，macOS（Apple 芯片 / Intel）与 Linux x64 桌面端正式加入，与 Windows 一起实现桌面三端齐发；蜂巢（Agent Hive）与伙伴小屋也迎来 Super Agent 总控台与 WebDSH / 官方 DSH Desktop 互通升级。
+      如果 DSH Go 帮到了你，欢迎去 GitHub 给仓库点一颗 Star 支持一下！
+      新功能
+      - 重磅实验功能：Skydive 实验室（Android 实时看屏、语音对话、画屏批注与控屏执行）。
+        - 边看、边说、边操作：在 Android 端开启 Skydive 并登录支持 Skydive 的 ChatGPT 订阅账号（凭据加密存于本机）后，写下任务或直接留空开口说话，即可将所选屏幕（及可选麦克风）实时共享给 ChatGPT，由它实时看懂屏幕内容、语音回应并直接动手执行操作。
+        - 三种操控方式按需切换：支持**「后台屏」（在独立虚拟屏后台干活、你继续正常刷手机，单次任务默认走后台屏）、「主屏」（经 Shizuku / 无线 ADB / Root 直控眼前屏幕）与「主屏 · 无障碍」**（无需 Shizuku，开启系统无障碍即可使用）。
+        - 实时语音、无限画屏批注与双模式可视光标：支持实时语音外放与随时打断播报、实时字幕展示；AI 可在屏幕上自由落笔圈选与箭头批注（取消笔画数量与点数上限，历史笔画自动合成底图、千级笔画零卡顿，支持一键清除）；提供**「丝滑优先」（默认，光标滑到位后二次复核安全规则再点击）与「速度优先」**（零等待即时落点）两种光标手感。
+        - 全新居中展开灵动悬浮岛与严格安全护栏：与手机操控条共用全新的「先宽后高」平滑展开悬浮岛（告别展开抖动），实时显示共享/等你确认/安全暂停状态；须手动点击「开始」才会开启共享，银行、支付、密码等敏感页面完整沿用手机操控安全规则。
+      - 桌面端三平台齐发：新增 macOS（Apple 芯片 & Intel）与 Linux x64，全桌面统一升级。
+        - 全新 macOS 桌面端（macOS 13+，.dmg 双架构）：原生壳深度适配——系统红绿灯居中融入 40pt 标题栏（全屏/缩放/浅深色切换自动归位）、跟随 App 六语切换的原生菜单栏与 ⌘ 快捷键、单色模板菜单栏图标、⌘V 粘贴图/文件与拖拽上传、提示音、登录项自启、关窗收起与 ⌘Q 优雅停主机，密钥安全存入登录钥匙串；内置 Node 22 与 npm 并支持应用内下载 .dmg 校验签名原地更新（暂未 Apple 公证，首次打开请在系统设置放行）。
+        - 全新 Linux x64 桌面端（自包含 .AppImage / .tar.gz）：基于 Ubuntu 22.04（glibc 2.35）基线内嵌 Node 22，解压或双击即用，AppImage 升级后自动更新桌面自启项路径。
+        - Windows 桌面端持续同步（-setup.exe / .zip）：与 macOS / Linux 共用统一桌面壳、独立主机与加密网关。
+      - 蜂巢（Agent Hive）生态互通与体验全面焕新。
+        - 接入 WebDSH 与官方 DSH Desktop：支持与 WebDSH 及官方 DSH Desktop 互通，复用原生会话与插件并支持会话邀请、群成员选择与本地日志补全 ACP 历史。
+        - 同后端多实例成员 & 逐席位精细配置：同一 Agent 后端可在蜂巢中添加多个独立实例成员，支持按席位独立配置模型、思考深度与工作区，普通成员也可按需拉人协作。
+        - 蜂巢群聊与总览重排：群聊支持「气泡（默认，顶嵌被回复原话）」与「纯文字」双排版，抬头清晰标注谁问谁、谁回复谁与时间；重构蜂巢总览、成员侧栏与可拖拽时间轴。
+      - 伙伴小屋升级为蜂巢 Super Agent 总控台 & 「她一直在」原地对话。
+        - Super Agent 总控台与精修视觉：伙伴小屋可直接作为蜂巢总控台调度多 Agent，工具与蜂巢改用卡片呈现；新增思考与工具过程默认隐藏开关，精修无框三轴与流光表现，聊天页支持按设备记忆「气泡 / 纯文字」。
+        - 「她一直在」看屏吐槽原地续聊：点她或点看屏吐槽即可原地展开同一条对话（自动带上当时看到的内容）并汇入记忆整理。
+      - 媒体生图多渠道拓展：拓展 千问、智谱、MiniMax、xAI 渠道支持，完善媒体与模型配置。
+      修复
+      - 蜂巢与跨主机稳定性。 强化跨主机 Agent 提问/接手/撤回回执与投递顺序，修复蜂巢中继回卷流控死锁与 DSH Remote 重连恢复隐患。
+      - 生图、外部 Agent 与 UI 细节修复。 修复生图审批、Windows / 鸿蒙适配与折叠泄漏；修复外部 Agent 会话列表 1970 时间戳、acp:dsh 空白回退与失效临时目录刷屏；修复胶囊/卡片收展换位时露出方形灰底以及 Skydive 纯黑批注色 NaN 闪退问题。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/ccch1mneyyy/dsh-Go/releases/tag/v2.3.0
+  ReleaseTime: 2026-12-22T17:28:23.0000000Z
