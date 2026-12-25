@@ -19,17 +19,17 @@ if ($TaskUpdate.NeedsMetadata) {
     $TaskUpdate.CandidateState.ReleaseTime = $Object1.published_at.ToUniversalTime()
 
     if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
-      # ReleaseNotes (en-US)
+      # ReleaseNotes (zh-CN)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
-        Locale = 'en-US'
+        Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
         Value  = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
     }
 
-    # ReleaseNotesUrl (en-US)
+    # ReleaseNotesUrl (zh-CN)
     $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
       Key    = 'ReleaseNotesUrl'
