@@ -1,0 +1,29 @@
+StateFormat: 2
+State:
+  Version: 0.1.7665
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.7665/magpie-cli-windows-amd64.exe
+  - Architecture: arm64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.7665/magpie-cli-windows-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Improvements
+      Routing
+      - Speed first now counts the upload when a request is large (images, long chats): a provider your uploads reach slowly goes behind. magpie sends nothing extra to measure this, so only big requests tell: from about 1 to 1.5 MB sent directly, or 2 to 5 MB through a local proxy. Until one has gone to a provider in the last hour, the order stays as it was. Requests that a plugin or a CLI sends itself aren't measured.
+      - Fixed: for requests that large, part of the time spent sending was shown as waiting for the vendor. It now counts as sending, with the upload speed beside it, such as "Sending 1.2 s (4.2 MB/s)".
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      改进
+      路由
+      - 请求较大时（带图片、长对话），「速度优先」会把上传时间也算进去，上传慢的供应商排到后面。magpie 不会为了测速多发请求，所以只有大请求才测得出来：直连约 1 到 1.5 MB 起，走本地代理约 2 到 5 MB 起。最近一小时内没有这样的请求发给过某个供应商时，顺序和以前一样。由插件或 CLI 自己发出的请求测不到。
+      - 修复：这类大请求的一部分上传时间以前被算成了等待供应商的时间，现在会算进发送时间，旁边还会显示上传速度。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/yetone/magpie/releases/tag/v0.1.7665
+  ReleaseTime: 2026-12-25T17:07:48.0000000Z
