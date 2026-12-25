@@ -1,0 +1,202 @@
+StateFormat: 2
+State:
+  Version: 1.3.1
+  Installer:
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/karyalabs/matty/releases/download/v1.3.1/Matty-1.3.1-x86_64.msi
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Matty is faster where it was slowest: long member lists, dialogs, code blocks and files with very long lines. Messages no longer go out twice or get lost on a bad connection, search works offline, and several hundred smaller bugs are fixed.
+      Added
+      - Go places with two keys: press G, then T for Threads, D for Drafts, M for mentions, S for saved messages or U for unreads. It's off until you turn on Settings › Keyboard › Go places with G, and in a text field G is still just a letter.
+      - Let urgent messages through Do not disturb and quiet hours. In Settings › Notifications, under Quiet time's More options, add words to Let urgent messages through: a direct message, or a message that names you, notifies anyway when it has one of them. Bots never get through and muted channels stay muted. Why did this notify me? says when a word was the reason.
+      - Search works while you're offline or the server doesn't answer. It finds the messages on this computer, and says that the server may have more.
+      Changed
+      - Search shows the matches on this computer at once, and the server's results take their place when they arrive.
+      - The quick switcher, Settings and other dialogs open and close faster, most of all with many channels in the sidebar.
+      - Team members, User groups and Integrations scroll and filter smoothly however long they are. In a team of 1,000 people, drawing the member list takes about a hundredth of the time it did.
+      - The first code block in a language no longer makes the window stutter, and coloring code takes far less memory.
+      - Matty uses less memory. Sending large files no longer loads them into memory first, attached photos are read at thumbnail size, and on Linux the memory of pictures you scrolled past goes back to the system.
+      - The web app starts sooner, and an update usually downloads about 1 MB instead of the whole app. Copies you host yourself are about a third smaller to download.
+      - The web app now needs Chrome or Edge 91, Firefox 89, or Safari 16.4, or later. An older browser says so.
+      - Pictures in messages load only from public addresses and from your Mattermost server. A picture on another private address, such as an intranet site, no longer shows unless your server loads it through its image proxy.
+      - Links that aren't web, mail or phone links, or links to a page in Matty, ask before another app opens them.
+      Fixed
+      Sending and staying in step
+      - A message whose answer from the server was lost is no longer posted twice.
+      - After you change Wi-Fi or a VPN, channels open and messages send at once. Matty waited up to 30 seconds on the old connections.
+      - A message you send while the local database is busy or full is kept instead of disappearing.
+      - When 20 messages already wait to be sent, a new one stays in the message box with a notice. It pushed out the oldest one waiting.
+      - After a long time offline, a channel shows its latest messages instead of going blank, and an old message no longer sits right above today's.
+      - An edited message, a deleted message and a renamed channel no longer go back to how they were when an older answer arrives late.
+      - A message deleted while Matty was closed goes away, and settings you changed on another device are changed here at the next start.
+      - A new favorite moves to Favorites at once.
+      Freezes and crashes
+      - A comment that ends a line of JavaScript in a code block could freeze Matty for good.
+      - Scrolling a file with one very long line, such as minified JavaScript, no longer freezes the window.
+      - Pressing Up in the message box while you edit a message goes back to that edit. It could crash.
+      - Adding a large file while offline no longer freezes the window while it is copied.
+      Threads, drafts and channels
+      - A thread's reply count no longer goes missing after a restart.
+      - A draft you send or delete in Drafts also leaves split view and pop-out windows, so it can't be sent twice. In split view's second pane, a draft goes out with its files.
+      - A thread reply that is too long stays in the box and shows the count. It could be scheduled and then lost.
+      - A thread or a list that can't be loaded says so and offers Retry, instead of looking empty.
+      - Forwarding from search, saved, pinned, mentions or Threads to another server works.
+      - A held message goes out with its priority, and a weekly message goes out every week on every server. Taking one back takes back every week.
+      - Deleting or dismissing a message leaves you where you were reading.
+      - Alt+Up and Alt+Down skip channels the sidebar doesn't show, and the next unread passes a team whose only unread channel you hid.
+      - Others see that you are typing when you write a thread reply.
+      Notifications, status and privacy
+      - Unmuting a channel with /mute or in its Notifications dialog unmutes it on the server too.
+      - Messages from a server you aren't looking at stay quiet when they come from teams, threads or people you muted there.
+      - Clearing a status that paused notifications turns Do not disturb off again.
+      - A status set to "Don't clear" is accepted by the server.
+      - Screen sharing mode also covers reminders, mention nudges, reactions and messages from your other servers.
+      - With the question before sending where guests can read turned on, thread replies ask too.
+      - Removing a server also removes the drafts, held messages and reminders kept for it.
+      Keyboard focus
+      - Without a mouse, focus no longer gets lost. Closing the right pane goes back to the message box, or to the message you opened the thread from. Closing a dialog goes back to where you were, and closing the emoji picker goes back to the message you picked.
+      - Shift+Tab in the message box scrolls to the newest message, which it picks. If you had scrolled up, it picked a message you couldn't see.
+      - With a reply picked in a thread, Escape goes back to the reply box. It closed the whole thread.
+      - Pressing Enter on Jump in search results, mentions or saved messages takes you to the message, ready for the arrow keys and its shortcuts. Focus stayed in the list.
+      - In Threads, Tab goes to each thread, Enter opens it and Escape goes back to it. Tab skipped the whole list, so opening a thread needed the mouse.
+      - In Team members, Add members and other long lists, Tab scrolls the next row into sight, and Escape still closes the dialog when the focused row is gone.
+      - In a narrow window, closing the sidebar with Escape shows at once that its button has the focus again.
+      Everything else
+      - Editing a webhook, slash command or OAuth app keeps the settings Matty doesn't show.
+      - Offline, creating a team, saving a user group and similar actions say why they can't be done and keep what you typed.
+      - A slow search no longer replaces the results of a newer one for the same words, such as after you switch from This team to All teams.
+      - Pasted pictures survive being offline, and Matty says so when the system can't open its file dialog.
+      - You can sign in to a server with a one-word address when you type http:// or https://.
+      - Clicking a link named after the file it opens on a code site, such as main.rs, no longer warns about another site.
+      - On Windows, Matty reconnects within a few seconds of the computer waking, a pop-out window reopens where it was, and an update that didn't install says so.
+      What's Changed
+      - Update the Nix package to 1.3.0 by @karya-karta[bot] in https://github.com/karyalabs/matty/pull/2321
+      - Give the phone app its design: Home, messages, channels and threads by @devaryakjha in https://github.com/karyalabs/matty/pull/2320
+      - Fill the phone app's Activity tab by @devaryakjha in https://github.com/karyalabs/matty/pull/2322
+      - Finish the phone app's screens to match their design by @devaryakjha in https://github.com/karyalabs/matty/pull/2323
+      - Mobile: sign in to a server, stay signed in and sign out by @devaryakjha in https://github.com/karyalabs/matty/pull/2324
+      - feat(mobile): set your status, profile and appearance in the You tab by @devaryakjha in https://github.com/karyalabs/matty/pull/2325
+      - feat(mobile): edit and delete messages, and try again when one was not sent by @devaryakjha in https://github.com/karyalabs/matty/pull/2326
+      - feat(mobile): attach files, open them, and show integrations' cards by @devaryakjha in https://github.com/karyalabs/matty/pull/2327
+      - feat(mobile): search messages and list the saved ones by @devaryakjha in https://github.com/karyalabs/matty/pull/2328
+      - feat(mobile): browse, join, create and leave channels, and add people by @devaryakjha in https://github.com/karyalabs/matty/pull/2329
+      - feat(mobile): show who is typing, mute channels, and open on the last team by @devaryakjha in https://github.com/karyalabs/matty/pull/2330
+      - fix(mobile): close an account before deleting it when signing out by @devaryakjha in https://github.com/karyalabs/matty/pull/2337
+      - fix(mobile): list a message that was saved a moment ago by @devaryakjha in https://github.com/karyalabs/matty/pull/2343
+      - feat(mobile): add channels to Favorites and change their name and purpose by @devaryakjha in https://github.com/karyalabs/matty/pull/2331
+      - Remove junk tests and speed up the slow ones by @devaryakjha in https://github.com/karyalabs/matty/pull/2342
+      - feat(mobile): channel headers, pinned messages, removing people and archiving by @devaryakjha in https://github.com/karyalabs/matty/pull/2332
+      - Give pull requests from forks a build cache by @devaryakjha in https://github.com/karyalabs/matty/pull/2346
+      - Phone app checks: keep the build tools, and test on a second machine by @devaryakjha in https://github.com/karyalabs/matty/pull/2339
+      - cargo-deny: run the released binary instead of building a container by @devaryakjha in https://github.com/karyalabs/matty/pull/2345
+      - Nightly: run the Windows jobs on GitHub's machines by @devaryakjha in https://github.com/karyalabs/matty/pull/2350
+      - Release: keep a warm build cache for Linux and Windows by @devaryakjha in https://github.com/karyalabs/matty/pull/2348
+      - fix: keep a channel's new name when an older answer arrives late by @devaryakjha in https://github.com/karyalabs/matty/pull/2351
+      - fix: keep an edited message's new text when an older copy arrives late by @devaryakjha in https://github.com/karyalabs/matty/pull/2352
+      - fix: a deleted message stays deleted when an equally old copy arrives late by @devaryakjha in https://github.com/karyalabs/matty/pull/2354
+      - Release builds: compile the app crate on every core by @devaryakjha in https://github.com/karyalabs/matty/pull/2344
+      - Release: build both Mac architectures at once, from a warm cache by @devaryakjha in https://github.com/karyalabs/matty/pull/2347
+      - Fix 13 bugs found by reading the whole codebase by @devaryakjha in https://github.com/karyalabs/matty/pull/2357
+      - fix: show a new favorite without a reload by @devaryakjha in https://github.com/karyalabs/matty/pull/2358
+      - feat(mobile): a channel's files, and files in search by @devaryakjha in https://github.com/karyalabs/matty/pull/2334
+      - feat(mobile): link previews, and links that open in the app by @devaryakjha in https://github.com/karyalabs/matty/pull/2335
+      - feat(mobile): keywords, first names and groups count as mentions by @devaryakjha in https://github.com/karyalabs/matty/pull/2336
+      - feat(mobile): sign in to more than one server by @devaryakjha in https://github.com/karyalabs/matty/pull/2340
+      - feat(mobile): show what is unread on the servers that are not open by @devaryakjha in https://github.com/karyalabs/matty/pull/2341
+      - feat(mobile): show pictures written into messages by @devaryakjha in https://github.com/karyalabs/matty/pull/2349
+      - Remove code, tests and docs that do nothing, part 1 by @devaryakjha in https://github.com/karyalabs/matty/pull/2362
+      - feat(mobile): notifications on an iPhone by @devaryakjha in https://github.com/karyalabs/matty/pull/2355
+      - feat(mobile): change the profile picture by @devaryakjha in https://github.com/karyalabs/matty/pull/2359
+      - feat(mobile): ask before a link that names another site by @devaryakjha in https://github.com/karyalabs/matty/pull/2360
+      - Nightly: don't fail when GitHub has no free Mac by @devaryakjha in https://github.com/karyalabs/matty/pull/2363
+      - feat(mobile): choose what a channel notifies the phone about by @devaryakjha in https://github.com/karyalabs/matty/pull/2364
+      - feat: a server plugin that notifies iPhones by @devaryakjha in https://github.com/karyalabs/matty/pull/2365
+      - docs: set up iPhone notifications on your own server by @devaryakjha in https://github.com/karyalabs/matty/pull/2366
+      - feat(mobile): archived channels, and private or public by @devaryakjha in https://github.com/karyalabs/matty/pull/2367
+      - feat(mobile): change the password and sign out other devices by @devaryakjha in https://github.com/karyalabs/matty/pull/2368
+      - feat(mobile): roles, reminders, message length and AD/LDAP by @devaryakjha in https://github.com/karyalabs/matty/pull/2369
+      - feat(mobile): channel admins, multi-factor authentication and access tokens by @devaryakjha in https://github.com/karyalabs/matty/pull/2370
+      - feat(mobile): choose what notifies you by @devaryakjha in https://github.com/karyalabs/matty/pull/2371
+      - feat(mobile): narrow files, repeat searches and load older threads by @devaryakjha in https://github.com/karyalabs/matty/pull/2372
+      - feat(mobile): keep files with a draft by @devaryakjha in https://github.com/karyalabs/matty/pull/2374
+      - Build with Rust 1.101.0 by @devaryakjha in https://github.com/karyalabs/matty/pull/2375
+      - fix(mobile): long threads, names, Markdown and a dark launch screen by @devaryakjha in https://github.com/karyalabs/matty/pull/2376
+      - feat(mobile): links to your other servers open in Matty by @devaryakjha in https://github.com/karyalabs/matty/pull/2377
+      - feat(mobile): buttons, menus and forms of integrations, and private answers by @devaryakjha in https://github.com/karyalabs/matty/pull/2379
+      - Fix bugs in the build, benchmark and site tools, and wrong docs by @devaryakjha in https://github.com/karyalabs/matty/pull/2380
+      - fix: match an integration's answer to the form it is for by @devaryakjha in https://github.com/karyalabs/matty/pull/2381
+      - Fix sync, store and server request bugs from the audit by @devaryakjha in https://github.com/karyalabs/matty/pull/2384
+      - Fix message, sidebar, split view and thread bugs from the audit by @devaryakjha in https://github.com/karyalabs/matty/pull/2389
+      - feat(mobile): slash commands by @devaryakjha in https://github.com/karyalabs/matty/pull/2388
+      - feat(mobile): forward messages, channel bookmarks, edit history and reporting by @devaryakjha in https://github.com/karyalabs/matty/pull/2393
+      - Fix message box, status, settings and dialog bugs from the audit by @devaryakjha in https://github.com/karyalabs/matty/pull/2392
+      - feat(mobile): HTTPS on Android, links from other apps, and Android fixes by @devaryakjha in https://github.com/karyalabs/matty/pull/2395
+      - Keep a pop-out test off the sync thread by @devaryakjha in https://github.com/karyalabs/matty/pull/2398
+      - feat(mobile): display settings, an About screen, and forms that wait for the server by @devaryakjha in https://github.com/karyalabs/matty/pull/2396
+      - Keep a slash command's autocomplete description when it is edited by @devaryakjha in https://github.com/karyalabs/matty/pull/2409
+      - The next-unread walk passes a team whose only unread channel you hid by @devaryakjha in https://github.com/karyalabs/matty/pull/2401
+      - Hold reminders until screen sharing ends by @devaryakjha in https://github.com/karyalabs/matty/pull/2403
+      - Open mattermost:// page links in Matty without asking by @devaryakjha in https://github.com/karyalabs/matty/pull/2406
+      - Show a reported message again when a reviewer keeps it by @devaryakjha in https://github.com/karyalabs/matty/pull/2408
+      - Clear "Couldn't load newer messages" when the channel is opened again by @devaryakjha in https://github.com/karyalabs/matty/pull/2404
+      - Finish a reply's file upload when the thread is open in two places by @devaryakjha in https://github.com/karyalabs/matty/pull/2402
+      - Remove the finished message list experiment (spikes/s1) by @devaryakjha in https://github.com/karyalabs/matty/pull/2410
+      - Remove repeated code in bookmarks, dialogs and settings by @devaryakjha in https://github.com/karyalabs/matty/pull/2414
+      - Remove repeated code from the right pane and image viewer menu by @devaryakjha in https://github.com/karyalabs/matty/pull/2415
+      - Trim the site build, dead styles, duplicate scripts and old specs by @devaryakjha in https://github.com/karyalabs/matty/pull/2418
+      - fix: followed threads and busy channels survive starting over by @devaryakjha in https://github.com/karyalabs/matty/pull/2399
+      - Open links named after a file or method without asking by @devaryakjha in https://github.com/karyalabs/matty/pull/2405
+      - Remove duplicated logic in spelling and the updater by @devaryakjha in https://github.com/karyalabs/matty/pull/2412
+      - fix: a thread's reply count survives a catch-up by @devaryakjha in https://github.com/karyalabs/matty/pull/2400
+      - Ask before every thread reply guests would read by @devaryakjha in https://github.com/karyalabs/matty/pull/2407
+      - Give the memory of decoded pictures back to Linux by @devaryakjha in https://github.com/karyalabs/matty/pull/2428
+      - Keep less of the message cache in SQLite's memory by @devaryakjha in https://github.com/karyalabs/matty/pull/2432
+      - Load the OpenGL driver on Linux only when it is needed by @devaryakjha in https://github.com/karyalabs/matty/pull/2431
+      - Send the file with a draft shown in split view's second pane by @devaryakjha in https://github.com/karyalabs/matty/pull/2439
+      - ci(mobile): build the iPhone and Android apps by @devaryakjha in https://github.com/karyalabs/matty/pull/2382
+      - Let urgent messages through Do not disturb by @devaryakjha in https://github.com/karyalabs/matty/pull/2383
+      - Take an invite link made with the server's Site URL by @devaryakjha in https://github.com/karyalabs/matty/pull/2440
+      - Web: start the downloads and the server connection at once by @devaryakjha in https://github.com/karyalabs/matty/pull/2421
+      - Share repeated code in people lists, profiles and snoozes by @devaryakjha in https://github.com/karyalabs/matty/pull/2413
+      - feat: optional go-to keys, G then a letter by @devaryakjha in https://github.com/karyalabs/matty/pull/2390
+      - Remove unused API fields and duplicate runtime helpers by @devaryakjha in https://github.com/karyalabs/matty/pull/2411
+      - Fade the scrollbar without drawing the messages again by @devaryakjha in https://github.com/karyalabs/matty/pull/2445
+      - Decode faces and custom emoji at the size they are drawn by @devaryakjha in https://github.com/karyalabs/matty/pull/2434
+      - Say each server gate, shortcut and small helper once by @devaryakjha in https://github.com/karyalabs/matty/pull/2416
+      - feat: search shows this computer's matches first, and offline by @devaryakjha in https://github.com/karyalabs/matty/pull/2391
+      - perf(web): self-hosted copies send the app as Brotli by @devaryakjha in https://github.com/karyalabs/matty/pull/2423
+      - perf(app): scrolling the messages keeps the header and composer as they were by @devaryakjha in https://github.com/karyalabs/matty/pull/2425
+      - Send files from disk instead of holding them in memory by @devaryakjha in https://github.com/karyalabs/matty/pull/2433
+      - Don't redraw a channel's messages for details it already shows by @devaryakjha in https://github.com/karyalabs/matty/pull/2444
+      - feat(mobile): suggestions, integrations, sending later, search, teams, groups and sharing by @devaryakjha in https://github.com/karyalabs/matty/pull/2443
+      - Web: ask the server for the account while the app loads by @devaryakjha in https://github.com/karyalabs/matty/pull/2422
+      - feat(web): an update downloads 1 MB instead of the whole app by @devaryakjha in https://github.com/karyalabs/matty/pull/2420
+      - Decode attached pictures at thumbnail size by @devaryakjha in https://github.com/karyalabs/matty/pull/2429
+      - perf: do less work at every launch, most of all in the browser by @devaryakjha in https://github.com/karyalabs/matty/pull/2424
+      - Shorten four spots in the GPUI patches by @devaryakjha in https://github.com/karyalabs/matty/pull/2417
+      - fix(mobile): bugs, slow lists and screen reader gaps from a review of the phone app by @devaryakjha in https://github.com/karyalabs/matty/pull/2419
+      - Keep keyboard focus when a pane, dialog or picker closes by @devaryakjha in https://github.com/karyalabs/matty/pull/2394
+      - Fix the web build after two merges by @devaryakjha in https://github.com/karyalabs/matty/pull/2447
+      - Free GPUI's memory for large frames and old text lines by @devaryakjha in https://github.com/karyalabs/matty/pull/2430
+      - Fix the bugs found while fixing the audit's, and never post a message twice by @devaryakjha in https://github.com/karyalabs/matty/pull/2442
+      - feat(mobile): a channel opens at its first unread message by @devaryakjha in https://github.com/karyalabs/matty/pull/2449
+      - Build the web app with SIMD: half a megabyte smaller by @devaryakjha in https://github.com/karyalabs/matty/pull/2450
+      - feat(mobile): the search on Home and Messages finds everyone by @devaryakjha in https://github.com/karyalabs/matty/pull/2451
+      - Remove code, tests and docs that do nothing, part 2 by @devaryakjha in https://github.com/karyalabs/matty/pull/2441
+      - feat(mobile): close conversations, mute for a while and hide someone's messages by @devaryakjha in https://github.com/karyalabs/matty/pull/2452
+      - Opening or closing a dialog no longer redraws the whole window by @devaryakjha in https://github.com/karyalabs/matty/pull/2453
+      - fix: send requests on new connections after the network changes by @devaryakjha in https://github.com/karyalabs/matty/pull/2386
+      - Remove code, tests and docs that do nothing, part 3 by @devaryakjha in https://github.com/karyalabs/matty/pull/2455
+      - perf(app): long lists in dialogs draw only the rows in sight by @devaryakjha in https://github.com/karyalabs/matty/pull/2454
+      - fix: scrolling a file with one very long line no longer freezes the app by @devaryakjha in https://github.com/karyalabs/matty/pull/2387
+      - Color code blocks with Oniguruma: no freeze on a language's first block by @devaryakjha in https://github.com/karyalabs/matty/pull/2457
+      - Release 1.3.1 by @devaryakjha in https://github.com/karyalabs/matty/pull/2461
+      Full Changelog: https://github.com/karyalabs/matty/compare/v1.3.0...v1.3.1
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/karyalabs/matty/releases/tag/v1.3.1
+  ReleaseTime: 2026-12-25T11:35:07.0000000Z
