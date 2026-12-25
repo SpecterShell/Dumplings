@@ -1,0 +1,174 @@
+StateFormat: 2
+State:
+  Version: 12.27.6
+  Installer:
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/tlbx-ai/tlbx/releases/download/v12.27.6/tlbx-setup-win-x64.msi
+  - Architecture: x86
+    InstallerType: wix
+    InstallerUrl: https://github.com/tlbx-ai/tlbx/releases/download/v12.27.6/tlbx-setup-win-x86.msi
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/tlbx-ai/tlbx/releases/tag/v12.27.6
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      What's Changed
+      All changes since v12.24.0:
+      v12.24.1-dev: GitHub Copilot ACP interactive/steering/Global Resume and Android 3.1.0 / iOS 1.1.0 Link v3 congruence
+      - Advertise github.com/copilot interactive capability during ACP initialize so Copilot CLI treats tlbx sessions as human-driven
+      - Support live mid-turn _session/steering for GitHub Copilot ACP sessions without cancelling the active turn
+      - Index ~/.copilot/session-state/*/workspace.yaml into Global Resume, expose auto model selection, and support native copilot update
+      - Update Android (3.1.0) and iOS (1.1.0) apps for full lnk.tlbx.ai v0.5.2 congruence: compact /c/ and /p/ QR scanning, Recovery Kit restore, device-card filtering, and configurable biometric grace period
+      v12.24.2-dev: System Health Copilot update/refresh, Link 204-to-502 console spam fix, and ACP history flicker fix
+      - Use native copilot update for all standalone/WinGet copilot.exe installs in System Health and refresh UpdateService on manual System Health refresh
+      - Stop streaming null-body HTTP statuses (204/205/304) in ConnectTunnel and deduplicate peer federation toggles with backoff in remotePeersState so Link workspaces stop flooding 502 errors in the browser console
+      - Synchronously measure newly mounted unmeasured ACP history rows before paint on content updates so incoming tool calls and messages do not flicker/jump
+      v12.24.3-dev: Schedule recurring prompts in Agent Controller sessions
+      - Type /automate in an Agent Controller session to repeat a prompt in the same conversation. Choose an interval, daily times or a five-field cron expression, with optional random timing and a daily pause on the host clock.
+      - Find scheduled sessions under the small A beside each machine. Pause, resume or edit them there, and see the next run, last start, total starts, waiting triggers and skipped triggers.
+      - Busy sessions queue up to three triggers by default. Change the queue size or set it to zero to skip busy triggers. Existing approvals still apply. Set a limit of 1 to 100,000 starts or leave it blank for unlimited runs.
+      - The schedule and queue survive tlbx updates. After an ordinary restart or manual session restore, use /automate again.
+      v12.24.4-dev: iOS 1.1.0 build 13
+      - Record the App Store Connect upload of tlbx for iOS 1.1.0 (build 13). The next mobile build number is 14.
+      v12.24.5-dev: Local Three.js module for UI mods
+      - UI mods can load Three.js r187 on demand with import("/js/three.module.js"). The standalone ES module works offline without a CDN or import map and stays out of the startup bundle.
+      v12.24.6-dev: Faster iOS workspace startup
+      - Reopen the last iOS workspace directly after a cold start, including when Link skips the computer list.
+      - Start WebKit sooner on unlocked devices and defer the computer list until needed. App Lock still requires authentication before opening a protected workspace.
+      - Localize pairing and lock controls in all ten supported languages and update the phone setup instructions.
+      v12.24.7-dev: Current Link labels for mobile apps
+      - Show tlbx Hosts and the new scope pairing labels on iOS and Android.
+      - Translate iOS pairing and host controls in ten languages and update setup instructions for the new Link portal.
+      - Record the App Store Connect upload of iOS 1.1.0 (build 14).
+      v12.24.8-dev: Stream large local HTML files in Link preview and auto-convert local file paths to file:/// URLs
+      - Decide Link tunnel streaming before whole-body gzip in ConnectTunnel and emit exact Content-Length for rewritten local HTML files so large local HTML files (>20 MB) stream cleanly over Link without InvalidDataException
+      - Auto-convert pasted Windows and Unix local file paths (including quoted paths) into properly encoded file:/// URLs in both the browser address bar and WebPreviewService
+      v12.24.9-dev: Fix Windows file:// preview base href, add local video Range support, fast-path large local HTML, and stream over bulk DataChannel
+      - Ensure ComputeBaseHref always inserts a leading slash before Windows file:///C:/... paths so relative video/asset links are no longer prefixed multiple times
+      - Add HTTP Range (206 Partial Content / Accept-Ranges: bytes) support in ProxyFileAsync so local videos start immediately and seek smoothly
+      - Fast-path large self-contained local HTML files (>2 MB) by rewriting only the
+      - Route ConnectTunnel HTTP streams (http-head/http-chunk/http-end) over the bulk DataChannel when open so large preview/file streams do not block interactive terminal traffic
+      v12.24.10-dev: Stop blind background 404/500/502 requests during reconnects and unavailable remote sessions
+      - Deduplicate registered (sessionId, path) pairs in registerFilePaths and apply a 15s per-session cooldown on 404/400 (reset on tlbx-link-restored) so unavailable remote sessions do not flood /api/files/register
+      - Isolate individual harness probes in SystemHealthService and return 499 on client cancellation in SystemHealthEndpoints so /api/system-health does not emit 500s on transient probe errors or tab suspension
+      - Back off /api/connect/v3/peers polling for 30s on failure and skip offline polls in remotePeersState, resuming immediately on online / tlbx-link-restored
+      v12.24.11-dev: Seamless Link reconnects and truthful Claude MCP health
+      - Link sessions resume over a replacement tunnel: sockets, running requests and typed input survive network changes, sleep and dead zones of up to 75 seconds
+      - Replayed requests never run twice, and resumed sessions stay bound to the verified device and end at once on revocation
+      - Connection badge appears only after two seconds, is localized and stays quiet when returning to a tab
+      - System Health reports a missing Claude project MCP entry with a Setup action instead of a green Auto status
+      - MCP repair works repeatedly for service installs, replaces only a foreign tlbx entry, keeps other servers and leaves no backup files
+      - Harness updates that leave the version unchanged are no longer reported as successful
+      v12.24.12-dev: Steady repository chips and terminals that scale to fit
+      - Repository chips in the session header settle on one count at every width instead of flickering between two
+      - The terminal background reaches the footer again when the height is not a whole number of rows
+      - Browsers without size control scale the terminal up or down with a fixed aspect ratio to fill their space and leave rows and columns untouched
+      - Handing size control to another browser no longer garbles the terminal when output arrives before the size update
+      - The Continue working here control stays inside the visible terminal area
+      v12.24.13-dev: MCP repair that works for Windows service installs
+      - MCP repair in System Health sets up Claude Code and Codex under the signed-in Windows user, so the client can read its credentials
+      - Repair reopens credential folders that an earlier repair left accessible to the tlbx service only
+      - System Health checks MCP credentials with the user's access and shows MCP Broken with a repair action instead of MCP OK when they cannot be read
+      - Repair reports a failure instead of success when the Windows user is not signed in or the files cannot be written
+      - Repair also works when a failed client start left its error file next to missing credentials
+      - The elevated_status MCP tool no longer looks for a nonexistent Link peer when none is given
+      v12.24.14-dev: Picture-in-picture is optional and off by default
+      - New setting Picture-in-picture on mobile under Settings, Terminal: the floating terminal window that opens when you leave tlbx on a touch device is now off by default
+      - Existing installations start with picture-in-picture off after the update; switching the setting takes effect immediately without a reload
+      - Fixes the Linux and macOS builds missing from 12.24.13-dev, so its MCP repair changes now reach every platform
+      v12.24.15-dev: Remote Desktop over Link keeps up with large screen updates
+      - Remote Desktop sessions to another computer over tlbx Link no longer disconnect when a large screen update arrives faster than the browser can read it
+      - Failed Remote Desktop and VNC sessions now appear in the tlbx log with their reason
+      v12.24.16-dev: Approved sudo commands without running tlbx as root
+      - On macOS and Linux, elevated_run now works when tlbx runs as a regular user: approve a command, enter the sudo password, and it runs as root through sudo
+      - The sudo password can optionally be kept in the tlbx secret store and removed again under Settings, Security & Remote
+      - Switching between agent sessions keeps the already rendered conversation instead of rebuilding it
+      v12.24.17-dev: Agent MCP recovery and flicker-free session switches
+      - tlbx MCP tools in running agent sessions keep working after a password change and server restart instead of staying rejected
+      - An MCP connection that was rejected picks up renewed credentials by itself once the setup is repaired
+      - Agent conversations no longer disappear for a moment shortly after switching sessions
+      v12.24.18-dev: No more leftover agent host processes
+      - tlbx no longer keeps spare agent processes running: they saved about 55 ms of a start that takes several seconds and were left behind after restarts
+      - Every agent process is recorded as soon as it starts, so a restarted server reconnects to it or cleans it up
+      - Agent processes left over from earlier versions are ended at startup; running agent sessions are kept
+      - The setting 'Pre-warm used ACP agents' is gone
+      v12.24.19-dev: Claude context usage and correct usage history
+      - New and resumed Claude sessions show their context usage right away instead of only after the first reply
+      - Usage history no longer counts a whole conversation again after every server restart
+      - Usage of resumed Claude sessions is counted in full
+      - Repeated totals already in the usage history are left out of the report
+      v12.24.20-dev: Reliable Unix CLI updates, clean terminal startup, and clear downgrade banner
+      - Fix Unix/macOS harness updater startup: pass tool, Node-manager (nvm/fnm/volta/asdf/mise/bun), and Homebrew directories in PATH, detect Homebrew/custom npm prefixes and native Claude binaries, and surface real spawn failure details instead of generic messages
+      - Prevent terminal startup prompt gibberish (such as [2004;1$y[9001;0$y) by guarding DECRPM and Kitty keyboard protocol replies in TerminalCursorQueryGuard (suppressed for Windows ConPTY, deduplicated and freshness-checked on Unix)
+      - Label dev-to-stable channel downgrades clearly as Switch to Stable in the sidebar update banner and settings update card across all locales
+      v12.25.0-dev: Bench for quick notes and agent tasks
+      - Enable Bench in Sessions & Workflow to open a resizable scratchpad to the left of your sessions. Click to write, use Enter to save and Shift+Enter for another line.
+      - Group tasks with a topic prefix, expand notes and attachments, or start one agent session for an item or a whole topic. Notes survive session closure.
+      - Read, update and dispatch Bench items through the bench_read, bench_write and bench_start MCP tools. Bench is off by default.
+      v12.25.1-dev: Keep your place in Bench
+      - Keep writing under the same topic in reading order. Fold long topics and jump back to an unfinished line after an interruption.
+      - Use + for a quick note, start a line with ! followed by a space to pin it, or use the star. Pinned tasks stay visible when new mail arrives.
+      - Jump to incoming items, read mail before editing it, and start sessions from narrow panels without clipped controls. The bench_write MCP tool also accepts pinned.
+      v12.25.2-dev: Compact Bench notes and reliable editing
+      - Prevent Enter and Escape from removing the same Bench editor twice when it loses focus.
+      - Fit more notes on screen with tighter rows and larger controls for adding, expanding and starting sessions.
+      - Move completed notes into a collapsed section at the bottom that appears only when needed.
+      v12.25.3-dev: Borderless RDP/VNC sessions, configurable RDP settings, and RDP audio playback
+      - Remove the blue input-capture/focus border around RDP (iron-remote-desktop shadow DOM) and VNC desktop sessions
+      - Add configurable RDP session settings (color depth 16/24/32-bit, animations, wallpaper, font smoothing, H.264, audio playback) in the RDP sign-in form and desktop menu, defaulting to bandwidth-saving 24-bit without animations or wallpaper
+      - Enable RDP remote-to-browser audio playback via IronRDP rdpsnd and Web Audio API with live Mute/Unmute toggle (microphone input is not yet exposed by iron-remote-desktop-rdp 0.9.0; standard noVNC/RFB has no audio channel)
+      v12.25.4-dev: Expose Remote Desktop (RDP) settings in Settings dialog and search
+      - Add Remote Desktop (RDP) settings section under Settings → Link (color depth, animations, wallpaper, font smoothing, H.264, audio playback), searchable via the Settings search bar (e.g. rdp) and synchronized with the RDP sign-in form and desktop menu
+      v12.26.0-dev: Settings overhaul, recessive dark/dim/light themes, built-in wallpapers, and minimal onboarding
+      - Overhauled Settings with grouped Workspace/System tabs, high-density layout, 2-column grids, pill toggle switches, and cleanup of obsolete/broken controls
+      - Added recessive Dark, Dim, and Light theme system via CSS @layer cascade underneath wallpaper translucency and unlayered UI Mods with zero-FOUC login/app pre-paint
+      - Bundled 3 built-in WebP wallpapers (Alpine Dusk, Studio Slate, Morning Mist) with visual preset gallery, unified 2x2 transparency sliders, and fresh-install transparency defaults (65/55/25/30) while preserving existing installs
+      - Added a minimal skippable 3-step Welcome Setup onboarding wizard for fresh installs with live preview and a re-launch button under Updates & About
+      v12.26.1-dev: Settings deslopify pass, compact controls, and background preview fix
+      - Removed uncontained background preview image in Settings → Appearance and fixed label overlap on the 2x2 transparency sliders
+      - Compacted oversized numeric inputs (96x28px), Settings buttons (28px), and AI provider API key rows onto a single horizontal line
+      - Applied UI deslopify pass: removed colored left borders on active Settings tabs and status notes, made full toggle rows clickable, trimmed verbose hints, reserved badges for exceptions (Unsigned/Offline), and added min-heights to prevent async layout shifts
+      v12.26.2-dev: Browse photo galleries and share annotated images
+      - Open Gallery from the file browser or image viewer to browse photos across subfolders. Thumbnails load as you scroll, and you can group images by the year, month or day they were last modified.
+      - Open a photo and return to the same gallery position and grouping. Use the hover arrows, the four arrow keys or Page Up and Page Down to move between images. Chat attachments follow the order of the current message or draft.
+      - Draw on images with the pen, then copy the result to the clipboard or attach it to the current chat draft. The original stays unchanged and the message stays unsent.
+      v12.27.0-dev: Enterprise Guardrails, OS Policy Engine, OIDC SSO & Audit Log
+      - Added OS-enforced enterprise policy engine reading exclusively from HKLM\SOFTWARE\Policies\tlbx, /Library/Managed Preferences/ai.tlbx.ade.plist, and root-owned /etc/tlbx/policy.json with strict fail-closed startup (exit code 78) and zero pedestrian overhead when unmanaged
+      - Enforced policy across four layers: startup/DI (forced bind/port, disabled Link/Update background loops, Corporate PKI Windows Cert Store / PEM TLS, TLS 1.3 minimum), HTTP/WebSocket middleware and /api/settings (403 TLBX_POLICY_DENIED), MCP tool discovery/invocation filtering, and read-only locked Settings UI
+      - Added granular capability guardrails for Air-Gap egress, Link server URL/scope pinning and Peer MCP Dispatch lock, RDP/VNC/Share/ComputerUse/Elevated/Vault/Mods/Voice kill-switches, WebPreview loopback-only SSRF guard, File DLP roots and secret globs, and Agent --yolo blocking
+      - Added Native-AOT OpenID Connect (Authorization Code + PKCE) SSO with RS256/ES256 JWKS verification, group/email claims, local-password fallback lock, and expiring API keys
+      - Added GDPR/Betriebsrat-safe structured audit logging (metadata only, logTerminalInput=false default) with automatic secret redaction, rotating JSONL files, Windows Event Log, stdout JSON, and RFC 5424 Syslog forwarding
+      - Added opt-in Corporate Mode (default OFF) to install.ps1, install.sh, and WiX MSI (CORPORATE_MODE=1 POLICY_PROFILE=...), plus Windows ADMX/ADML templates, macOS MDM mobileconfig, hardened Linux systemd unit, 5 starter profiles, and CISO Trust Pack documentation
+      v12.27.1-dev: Wear OS watch support in Device View and MCP
+      - Detect Wear OS watches (isWatch/isRound) in android_devices and render round watches with a circular bezel and Watch label in the Device View dock
+      - Add Wear OS crown rotary scrolling (action: rotary with delta, plus mouse-wheel-to-crown scrolling in Device View), long-press tap/key support (durationMs / longPress), and hardware key aliases (CROWN/STEM_PRIMARY, SIDE_BUTTON/STEM_1, WAKEUP, SLEEP/AMBIENT) across REST, live WebSocket control, and MCP
+      - Add Crown, Side, Wake, and Ambient hardware buttons to the Device View controls popover for Wear OS watches (localized across all 10 locales)
+      v12.27.2-dev: Fix enterprise locale keys, UnitTests lockfile, history navigator test fixtures, and CI Java mirror
+      - Flatten enterprise OIDC and policy lock localization keys across all 10 locale files so runtime lookups and localeParity tests pass.
+      - Refresh Ai.Tlbx.Ade.Server.UnitTests/packages.lock.json with transitive Cronos 0.13.0 for locked-mode .NET 10/11 CI builds.
+      - Guard historyContent helpers against undefined bodies and align historyNavigator test fixtures with current layout metrics.
+      - Switch Dependency security audit Java setup in build-system-verify.yml from Adoptium Temurin to Azul Zulu while api.adoptium.net is offline.
+      v12.27.3-dev: Sync Server.Tests packages.lock.json and ClaudeBridge dist bundle
+      - Refresh Ai.Tlbx.Ade.Server.Tests/packages.lock.json with transitive Cronos 0.13.0 for locked-mode CI test builds.
+      - Rebuild src/Ai.Tlbx.Ade.AgentHost/ClaudeBridge/dist/claude-agent-sdk-bridge.mjs so Dependency security audit passes cleanly and installed hosts ship the updated bridge.
+      v12.27.4-dev: Fast startup: cached bootstrap, filtered virtual ICE candidates, warm Link worker
+      - Cache SystemUserProvider.GetSystemUsers with startup warm-up and background SWR refresh, cutting Windows /api/bootstrap latency from ~1.4s to ❤️ms
+      - Filter non-routable virtual/APIPA host ICE candidates (WSL, Hyper-V, VMware, 169.254.x.x, fe80::) in ConnectV3Service and pre-warm one ConnectResponderStandby worker on Link connect
+      - Add ETag and immutable Cache-Control headers on versioned /api/settings/background-image requests and defer secondary frontend startup probes by 350ms so initial session loading gets uncontested tunnel bandwidth
+      v12.27.5-dev: Resolve optional enterprise policy and audit services safely in minimal auth and web preview hosts
+      - Resolve optional EffectivePolicyService, OidcAuthService, and AuditLogService via app.Services.GetService in AuthEndpoints so minimal test hosts without corporate DI registration work cleanly.
+      - Guard context.RequestServices nullability in WebPreviewProxyMiddleware before evaluating corporate web preview policies.
+      v12.27.6-dev: Set explicit settingsDelivery in ClaudeBridge and align Claude SDK 0.3.346 test assertion
+      - Set explicit settingsDelivery='argv' in ClaudeBridge so @anthropic-ai/claude-agent-sdk 0.3.346 no longer emits CLAUDE_SDK_SETTINGS_ARGV_DEPRECATED warnings into Claude sessions while remaining compatible with all Claude Code CLI versions.
+      - Update MtAgentHostClaudeIntegrationTests expected Claude Agent SDK version from 0.3.300 to 0.3.346.
+      Release integrity
+      Native archives include the latest available platform-specific SPDX scan snapshot. Fresh scans run only in Tests (on demand); snapshots may predate this build. Archive and snapshot digests have GitHub build-provenance attestations. Installers and the built-in updater additionally verify a signed manifest and all packaged-file hashes.
+      Verification guide · Security policy
+      Platform availability
+      Available: linux-arm64, linux-x64, osx-arm64, win-x64, win-x86.
+      On demand: osx-x64 (manual Release workflow, platform=osx-x64).
+      Unavailable in this release: none.
+  ReleaseTime: 2026-12-25T03:34:51.0000000Z
