@@ -23,14 +23,16 @@ $Context.CurrentState.Version = $Object1.productVersion
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'x64'
-  Scope        = 'user'
-  InstallerUrl = $Object1.url
+  Architecture  = 'x64'
+  InstallerType = 'inno'
+  Scope         = 'user'
+  InstallerUrl  = $Object1.url
 }
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'x64'
-  Scope        = 'machine'
-  InstallerUrl = $Object2.url
+  Architecture  = 'x64'
+  InstallerType = 'inno'
+  Scope         = 'machine'
+  InstallerUrl  = $Object2.url
 }
 # $Context.CurrentState.Installer += [ordered]@{
 #   Architecture = 'arm64'
@@ -57,18 +59,36 @@ if ($TaskUpdate.NeedsMetadata) {
   $TaskUpdate.CandidateState.RealVersion = $InstallerFile | Read-ProductVersionFromExe
 
   try {
-    $Object2 = Invoke-WebRequest -Uri 'https://docs.qoder.com/release-notes/desktop' | ConvertFrom-Html
+    $Object2 = Invoke-WebRequest -Uri 'https://changelog.qoder.com/ide' | ConvertFrom-Html
 
-    $ReleaseNotesTitleNode = $Object2.SelectSingleNode("//div[contains(./div[last()]/text(), '$($TaskUpdate.CandidateState.Version)')]")
+    $ReleaseNotesTitleNode = $Object2.SelectSingleNode("//div[@data-component-part='update-description' and normalize-space(.)='$($TaskUpdate.CandidateState.Version)']")
     if ($ReleaseNotesTitleNode) {
       # ReleaseNotes (en-US)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesTitleNode.SelectSingleNode('./following-sibling::node()') | Get-TextContent | Format-Text
+        Value  = $ReleaseNotesTitleNode.SelectSingleNode("ancestor::div[contains(@class, 'update')][1]//div[@data-component-part='update-content']") | Get-TextContent | Format-Text
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
+    }
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
+  }
+
+  try {
+    $Object3 = Invoke-WebRequest -Uri 'https://changelog.qoder.cn/ide' | ConvertFrom-Html
+
+    $ReleaseNotesCNTitleNode = $Object3.SelectSingleNode("//div[@data-component-part='update-description' and normalize-space(.)='$($TaskUpdate.CandidateState.Version)']")
+    if ($ReleaseNotesCNTitleNode) {
+      # ReleaseNotes (zh-CN)
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
+        Locale = 'zh-CN'
+        Key    = 'ReleaseNotes'
+        Value  = $ReleaseNotesCNTitleNode.SelectSingleNode("ancestor::div[contains(@class, 'update')][1]//div[@data-component-part='update-content']") | Get-TextContent | Format-Text
+      }
+    } else {
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
