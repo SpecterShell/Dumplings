@@ -1,0 +1,100 @@
+StateFormat: 2
+State:
+  Version: 1.8.0
+  Installer:
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/finch-xu/GetCat/releases/download/v1.8.0/GetCat-windows-x64.msi
+  - Architecture: arm64
+    InstallerType: wix
+    InstallerUrl: https://github.com/finch-xu/GetCat/releases/download/v1.8.0/GetCat-windows-arm64.msi
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      GetCat 1.8.0
+      ✨ Highlights
+      - Built-in Local MCP Server for AI Agents & Bundled CLI:
+        - getcat-cli mcp exposes your GetCat workspaces over JSON-RPC 2.0 Stdio to AI coding agents (Claude Code, Cursor, Windsurf, VS Code, Codex, and more). Strictly read-only by default with automatic secret and sensitive-header redaction plus protected-environment (Prod Guard) blocks, it supports workspace/environment discovery, fuzzy search and sanitized inspection, code generation across all 11 targets, and execution of saved HTTP, unary gRPC, Network Diagnostics, STUN / TURN, WebRTC, S3, and WebDAV requests or folders.
+        - An opt-in --allow-write mode (OFF by default and blocked on read-only workspaces) unlocks atomic authoring tools (upsert_request, create_folder, set_variable, import_collection) guarded by Leak Guard warnings, secret-variable protection, and protected-environment checks.
+        - The left sidebar rail adds a dedicated MCP Server (AI Agents) drawer (also accessible from Settings → Data and the Command Palette) with CLI detection, workspace scope and --allow-write toggles, and one-click copy for AI Prompt, MCP JSON (mcpServers), and CLI Command.
+        - getcat-cli is now bundled inside macOS .app, Linux .tar.gz / .deb, and Windows .msi desktop packages so MCP works out of the box, alongside standalone getcat-cli-<os>-<arch> archives for CI and portable setups.
+      - Visual Git Source Control Workspace Workflow:
+        - Git-backed workspaces gain a titlebar branch/sync capsule (with Quick Git Popover for sync, branch search/switch/create, and quick commit) and a left-rail Git Source Control drawer featuring Changes, a virtualized Bezier Git Graph, and Branches tabs, ULID-to-endpoint mapping, secret-masking semantic vs. raw JSON diffs, commit inspector, single-file discard confirmation, and Keep Local / Take Remote conflict resolution across rebase, merge, cherry-pick, revert, and stash-pop (strictly scoped to the workspace directory, auto-setting upstream on first push, and deterministically maintaining CATALOG.md).
+        - Create Workspace and Migrate Workspace wizards separate shared workspaces into Git Repository, Synced Folder, and Remote Storage (S3 / WebDAV) with 5-state directory preflight cards (.getcat subdirectory guidance for existing code repositories), embedded one-click git init (default branch and optional origin), and a Local-to-Git migration shortcut in Workspace Overview.
+      - Native S3 & WebDAV Object Storage Browser & API Debugger:
+        - The request kind Bento menu adds first-class S3 and WebDAV (DAV) protocol types with dual Explorer and API Debug modes plus a collapsible HTTP Wire Trace drawer.
+        - S3: Provider presets for AWS S3, Cloudflare R2 (including EU jurisdiction), Aliyun OSS, Tencent COS, MinIO, and custom endpoints; delimiter directory browsing, bounded Range preview, single and automatic multipart uploads (abort-on-error), HEAD / DELETE, presigned and public URL generation, full AWS SigV4 canonical request / string-to-sign breakdown, and cURL export.
+        - WebDAV: Presets for Nextcloud, ownCloud, Synology, Jianguoyun, Box, and custom servers with Basic / Bearer / Digest auth, lazy Depth: 1 PROPFIND, recursive MKCOL, upload/download/delete, and 207 Multi-Status table vs. raw XML inspection.
+      - Scheduled Tasks, Unified Activity Panel, All-Protocol History & System Integration:
+        - Scheduled Tasks: Automate saved HTTP requests or folders on Once, Interval, Daily (with weekday masks), or 5-field Cron triggers (schedules.json, included in data-directory migration), managed from the right-hand Scheduled Tasks drawer and collection context menus, with OS scheduler export (getcat-cli, crontab, launchd, schtasks) and getcat-cli run --request.
+        - Activity Sidebar & All-Protocol History: The left History panel is upgraded to Activity with a live numeric running badge, SCHED task cards (with pause and undo), scheduled source filtering, and unified history recording, status pills, search, and reopening across all 13 protocols (HTTP, SSE, GraphQL & Subscriptions, gRPC, WebSocket, Socket.IO, MQTT, MCP, Diagnostics, STUN / TURN, WebRTC, S3, and WebDAV) while preserving unresolved {{variable}} templates.
+        - macOS System Accessibility & Desktop Notifications: Live macOS NSWorkspace integration for Reduce Motion, automatic High Contrast theme switching (toggleable), Differentiate Without Color status indicators, and Reduce Transparency surface flattening; plus opt-in cross-platform OS notifications for scheduled task failures, collection run completions, and long-running requests (≥ 5 s).
+      - Collection Load Testing, Flow Control, Local Mock Server & Capture Proxy:
+        - Load Test, Flow Orchestration & HTML Reports: Collection Runner and getcat-cli run add concurrent Tokio Load Test mode (--concurrency 1–256, duration or total-requests stop criteria, RPS, success rate, P50/P90/P95/P99/Avg latency, status/error breakdown), runner.setNextRequest(target) script branching (with a 500-step loop guard), unary gRPC execution in functional runs, and self-contained dark/light HTML report export (--reporter html).
+        - Mock & Capture: The right tool rail adds Mock & Capture (plus read-only getcat-cli mock) to serve saved HTTP requests and response examples locally on 127.0.0.1 (folder base_url and path-template matching, $request.path/query/header overlays, x-mock-example / x-mock-status selection, per-hit {{var}} and Faker expansion, and CORS preflight) or run a local HTTP capture proxy (with transparent HTTPS CONNECT tunneling) to inspect live exchanges and open them in tabs or save to collections.
+      - Variable Intelligence, Environment Inheritance, Multi-Format Import / Export & API Docs:
+        - Variable Autocomplete, Hover Preview, Inheritance, Pipes & Chaining: Live {{variable}} autocomplete and hover preview across request, GraphQL, script, and WebSocket editors (scope badges, secret masking, undefined warnings); cycle-checked Inherits from environment inheritance (up to 8 levels); 14 $faker.* dynamic variables; inline pipe transforms (| base64, base64url, urlencode, urldecode, sha256, md5, upper, lower, trim); declarative {{$response.<request>.(body.<jsonpath>|header.<name>|status)}} auto-chaining; and opt-in 1Password {{$op.<vault/item/field>}} secret resolution.
+        - Import / Export, Postman pm.* Shim, Docs, Examples, Post-Ops & 11-Target Codegen: Import Bruno (.bru and JSON), Insomnia v4 (JSON/YAML), and HAR 1.2 with auto-detection; preserve Postman v2.1 pre-request and test scripts via a built-in pm.* (environment, globals, variables, request, response, test, Chai-style expect) shim; author Markdown Docs on requests and folders with live preview, save and diff Response Examples, and export folders to OpenAPI 3.1 (JSON/YAML) or offline Markdown / single-file HTML5 API docs; expand visual Post-Ops with DurationMs, BodyText, Cookie, Regex (capture group), and XPath sources plus NotContains, MatchesRegex, numeric comparisons, and pure-Rust JSON Schema assertions; and expand HTTP Code Generation from 3 to 11 targets (adding HTTPie, JS fetch, Node.js axios, Go net/http, Rust reqwest, Java HttpClient, Swift URLSession, and PowerShell).
+      - Rich Response Viewers, Expanded Auth & Network Transport, AI Streaming & Templates:
+        - Rich Response Viewers: Native GPU image preview (PNG, JPEG, WebP, GIF, BMP, SVG up to 32 MiB with dimensions), virtualized binary Hex viewer, streaming XML / HTML pretty-printer, and virtualized JSON Table view for arrays of objects (up to 10,000 rows × 64 columns with sticky headers).
+        - Auth, Per-Request Settings & Network Parity: Dynamic JWT Bearer signing (HS256/HS384/HS512/RS256/ES256/EdDSA), OAuth 2.0 Password (ROPC) and Device Code (RFC 8628) grants (audience, client_auth_in_body, OIDC use_id_token), and Cookie API Key auth; per-request Settings tab (timeout, TLS verify, redirect policy/max/method/auth/referer controls, cookie jar toggle, URL auto-encoding, and Unix domain socket transport on Unix), global default HTTP version, custom Root CA PEM certificates, host DNS resolve overrides, and proxy (HTTP CONNECT / SOCKS5) + custom CA + mTLS parity across WebSocket, GraphQL Subscriptions, gRPC, and MQTT.
+        - AI / LLM Streaming & Workspace Productivity: LLM metrics and SSE/NDJSON parsing now support Google Gemini (generateContent and /v1beta/interactions Interactions API), reasoning/thinking streams and token metrics across OpenAI / DeepSeek / Qwen / Anthropic / Gemini (tracking reasoning tokens and first-answer latency alongside TTFT), and Ollama NDJSON streams; redesigned the Templates drawer into a searchable 37-template showcase across 6 categories (including 3 Gemini Interactions presets); added Saved tree search, Duplicate Request, ⌘/Ctrl-click batch move/delete, and Pin Tab (⌘/Ctrl+W protection).
+      🔄 Changes
+      - Theme-token motion system & sidebar polish: Unified custom drawer slide-in/exit animations and MotionReveal collapsible sections around gpui-kit 1.1.0 MotionTokens (easing transitions in Default mode, critically damped springs in Quality mode, honoring Reduce Motion); centered the sidebar/content resize divider with a hover grab pill; unified Saved, Activity, and Templates card styling; and streamlined Workspace Overview by replacing duplicated inline Git controls with a dedicated Git Source Control entry card.
+      - Windows startup/memory optimizations, gpui-kit 1.1.0 & release packaging: Added Windows DirectWrite IsMonospacedFont pre-filtering, persisted last_update_check_at to throttle automatic launch update checks within 24 hours, enabled Windows HeapCompact trimming after tab closes or large response drops, and deferred getcat-cli probing until opening the MCP Server drawer; upgraded gpui-kit to 1.1.0 and tokio to 1.55.0; added optional Linux .deb packaging, gated Windows Authenticode signing support, and automated Homebrew Cask / Winget / Scoop / Arch AUR manifest generation in release CI.
+      🔧 Fixes
+      - Fixed window focus becoming stranded after opening a tool drawer from a popup menu and closing it, and dispatched Manage Global Headers and Save directly from RequestTab's focus handle (#19).
+      - Prevented long URL-derived tab titles from overflowing or pushing Windows/Linux window control buttons off-screen on narrow windows (using middle/start ellipsis with full-URL hover tooltips), and eliminated right-edge card clipping beside vertical scrollbars in Templates and Running lists.
+      - Kept Git controls visible for external Git-backed workspaces initialized after workspace creation (sync = none), fixed inverted Ours/Theirs conflict resolution during git rebase, flushed pending Store writes and suppressed file-watcher reloads around Git operations, and kept commits strictly scoped to .getcat workspace subdirectories.
+      - Redacted sensitive fields as <redacted> in AuthConfig and ClientCertKind Debug output, and made the HTTP client TLS fallback fail closed instead of disabling certificate verification when custom Root CAs or custom TLS settings were requested.
+      ⚠️ Downgrade Notes
+      Older 1.6.x versions can still read ordinary requests, folders, environments, history, workspace state, and settings.json written by 1.8.0 (new optional fields such as environment parent_id, request/folder Markdown description, saved examples, pinned tabs, per-request settings / Unix socket, custom Root CAs, DNS resolve overrides, desktop notifications, high-contrast sync, and non-HTTP/scheduled history metadata are ignored on read, though editing and re-saving in 1.6.x will drop them; schedules.json is ignored by 1.6.x). However, requests, drafts, or history entries saved with new 1.8.0 enum values—specifically S3 or WebDAV request kinds, JWT Bearer auth, OAuth 2.0 Password / Device Code grants, API Key in Cookie, or visual Post-Ops using the new extraction sources (DurationMs, BodyText, Cookie, Regex, XPath) or assertion operators (NotContains, MatchesRegex, numeric comparisons, JsonSchema)—cannot be parsed by 1.6.x and may be quarantined or skipped on load; back up your data directory before downgrading.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/finch-xu/GetCat/releases/tag/v1.8.0
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      GetCat 1.8.0
+      ✨ 新增与亮点
+      - 内置本地 MCP 服务（AI Agent 接入）与桌面端随附 CLI：
+        - getcat-cli mcp 通过 JSON-RPC 2.0 Stdio 将 GetCat 工作区暴露给 Claude Code、Cursor、Windsurf、VS Code、Codex 等 AI 编码助手。默认严格只读并自动脱敏密钥与敏感请求头、拦截受保护环境（Prod Guard）变更操作，支持工作区 / 环境发现、模糊检索与脱敏检查请求、全部 11 种目标语言代码生成，以及执行已保存的 HTTP、gRPC Unary、网络诊断、STUN / TURN、WebRTC、S3 与 WebDAV 请求或文件夹。
+        - 新增可选 --allow-write 写入模式（默认关闭，对只读工作区始终禁用），开放原子化编辑工具（upsert_request、create_folder、set_variable、import_collection），内置 Leak Guard 警告、密钥变量保护与受保护环境校验。
+        - 左侧边栏底部新增「MCP 服务（AI Agent 接入）」抽屉（亦可从「设置 → 数据」与命令面板打开），提供 CLI 状态检测、工作区范围与 --allow-write 开关，以及一键复制 AI 提示词、MCP JSON（mcpServers）与 CLI 命令。
+        - macOS .app、Linux .tar.gz / .deb 与 Windows .msi 安装包现已内置 getcat-cli（开箱即用），同时提供独立的 getcat-cli-<os>-<arch> 压缩包用于 CI 与便携环境。
+      - 可视化 Git 版本管理工作流：
+        - Git 工作区新增顶部栏分支 / 同步胶囊（点击展开快捷弹层，支持同步、分支搜索 / 切换 / 新建与快捷提交）与左侧栏「Git 版本管理」抽屉，内置「变更」、虚拟化贝塞尔曲线「提交树」与「分支」三页签，支持 ULID 到可读接口路径映射、带密钥脱敏的语义 / 原始 JSON 差异、提交详情检查、单文件丢弃确认，以及覆盖 Rebase、Merge、Cherry-Pick、Revert 与 Stash-Pop 的「保留本地 / 采用远端」冲突解决（提交严格限定在工作区目录内，首次推送自动设置上游追踪，并自动维护 CATALOG.md）。
+        - 新建与迁移工作区向导将共享工作区拆分为「Git 仓库协作」「本地同步文件夹」与「远程存储（S3 / WebDAV）」，提供 5 态目录预检（为现有代码仓库提供 .getcat 子目录指引）、嵌入式一键 git init（默认分支与可选 origin），工作区概览新增本地工作区一键迁移至 Git 目录快捷入口。
+      - 原生 S3 与 WebDAV 对象存储浏览器与接口调试器：
+        - 请求类型 Bento 菜单新增一级协议类型 S3 与 WebDAV（DAV），支持「文件浏览 · 简易模式」与「接口调试 · 开发模式」双视图及可折叠的 HTTP Wire Trace 抽屉。
+        - S3：内置 AWS S3、Cloudflare R2（含 EU 管辖区）、阿里云 OSS、腾讯云 COS、MinIO 与自定义端点预设，支持按分隔符浏览目录、有界 Range 预览、单次与自动分片上传（出错自动中止）、HEAD / DELETE、预签名与公开 URL 生成、完整 AWS SigV4 规范请求 / 待签字符串拆解与 cURL 导出。
+        - WebDAV：内置 Nextcloud、ownCloud、群晖（Synology）、坚果云、Box 与自定义服务预设，支持 Basic / Bearer / Digest 鉴权、按需 Depth: 1 PROPFIND、递归 MKCOL、上传 / 下载 / 删除及 207 Multi-Status 表格 / 原始 XML 切换查看。
+      - 定时任务、统一「活动」侧栏、全协议历史记录与系统集成：
+        - 定时任务：支持为已保存的 HTTP 请求或文件夹配置单次、间隔、每日（含星期掩码）与 5 字段 Cron 触发器（持久化于 schedules.json 并纳入数据目录迁移），可在右侧「定时任务」抽屉与集合右键菜单管理，支持一键导出系统调度配置（getcat-cli、crontab、launchd、schtasks），getcat-cli run 新增 --request 选项。
+        - 「活动」侧栏与全协议历史记录：左侧「历史」面板升级为「活动」，图标栏显示实时运行计数徽章，集成带 SCHED 标签与暂停 / 撤销操作的定时任务卡片及 scheduled 来源筛选；统一记录、展示、筛选、搜索与重新打开全部 13 种协议（HTTP、SSE、GraphQL 及订阅、gRPC、WebSocket、Socket.IO、MQTT、MCP、网络诊断、STUN / TURN、WebRTC、S3、WebDAV）的历史条目，同时保留未展开的 {{变量}} 模板。
+        - macOS 系统辅助功能与可选桌面通知：实时响应 macOS NSWorkspace 的减弱动态效果、自动高对比度主题切换（可关闭）、不使用颜色区分状态指示与降低透明度表面扁平化；新增可选跨平台系统桌面通知，覆盖定时任务失败、集合运行完成与长耗时请求（≥ 5 秒）。
+      - 集合压测模式、流程编排、本地 Mock 服务与抓包代理：
+        - 压测模式、流程控制与 HTML 报告：集合运行器与 getcat-cli run 新增基于 Tokio 的并发「压测模式」（--concurrency 1–256、按持续时长或总请求数停止，实时汇总 RPS、成功率、P50 / P90 / P95 / P99 / 平均耗时与状态 / 错误分布）；响应后脚本新增 runner.setNextRequest(target) 流程跳转（内置 500 步防死循环保护）；功能测试支持执行 gRPC Unary 请求；两种模式均支持导出自包含深浅色 HTML 报告（--reporter html）。
+        - Mock 与抓包代理：右侧工具栏新增「Mock 与抓包代理」抽屉（同步提供只读 getcat-cli mock 子命令）：Mock 服务可在本地 127.0.0.1 依据已保存 HTTP 请求与响应示例提供路径模板匹配（结合文件夹 base_url）、$request.path/query/header 动态替换、x-mock-example / x-mock-status 指定、逐次命中展开 {{变量}} / Faker 与 CORS 预检；抓包代理支持本地 HTTP 代理抓包与 HTTPS CONNECT 透明隧道，实时查看请求往来并一键在新标签页打开或保存到集合。
+      - 变量智能补全、环境继承、多格式导入 / 导出与 API 文档：
+        - 变量补全、悬浮预览、环境继承、管道与链式引用：请求体、GraphQL、脚本与 WebSocket 编辑器新增 {{变量}} 实时自动补全与悬浮预览（展示生效作用域徽章、密钥遮罩与未定义告警）；环境变量支持防环校验的「继承自」多级继承（最多 8 层）；新增 14 个零依赖 $faker.* 动态变量、内联管道转换（| base64、base64url、urlencode、urldecode、sha256、md5、upper、lower、trim）、声明式 {{$response.<请求>.(body.<jsonpath>|header.<名称>|status)}} 自动链式引用，以及可选开启的 1Password {{$op.<vault/item/field>}} 密钥读取。
+        - 多格式导入 / 导出、Postman pm.* 兼容层、文档 / 示例、后置操作与 11 种代码生成：支持自动识别导入 Bruno（.bru 与 JSON）、Insomnia v4（JSON / YAML）与 HAR 1.2；内置 pm.*（environment、globals、variables、request、response、test 及 Chai 风格 expect）脚本兼容层，Postman v2.1 导入 / 导出完整保留前置与测试脚本；请求与文件夹新增带实时预览的 Markdown 文档页签与响应示例保存 / 对比功能，文件夹右键支持导出 OpenAPI 3.1（JSON / YAML）及离线 Markdown / 单文件 HTML5 API 文档；可视化后置操作扩展支持 DurationMs、BodyText、Cookie、Regex（捕获组）与 XPath 数据源及 NotContains、MatchesRegex、数值比较与纯 Rust JSON Schema 校验；HTTP 代码生成由 3 种扩展至 11 种目标（新增 HTTPie、JavaScript fetch、Node.js axios、Go net/http、Rust reqwest、Java HttpClient、Swift URLSession 与 PowerShell）。
+      - 富媒体响应查看器、鉴权与网络增强、AI 推理流式解析与模板库升级：
+        - 富媒体响应查看器：新增原生 GPU 图片预览（支持 PNG、JPEG、WebP、GIF、BMP、SVG，最大 32 MiB 并展示尺寸元信息）、虚拟化二进制 Hex 查看器、流式零 panic XML / HTML 美化器，以及面向对象数组的虚拟化 JSON 表格视图（最高 10,000 行 × 64 列，固定表头）。
+        - 鉴权、单请求设置与跨协议网络对齐：新增动态 JWT Bearer 签名（HS256 / HS384 / HS512 / RS256 / ES256 / EdDSA）、OAuth 2.0 密码模式（ROPC） 与 设备码模式（RFC 8628）（支持 audience、client_auth_in_body 与 OIDC use_id_token）及 Cookie API Key；新增单请求「设置」页签（超时、TLS 校验、重定向策略 / 最大次数 / 保持原方法 / 鉴权头 / 移除 Referer、禁用 Cookie 罐、自动 URL 编码与 Unix 域套接字）及全局默认 HTTP 版本；新增自定义根 CA 证书（PEM） 与主机 DNS 解析覆盖，并将代理（HTTP CONNECT / SOCKS5）、自定义 CA 与 mTLS 能力对齐至 WebSocket、GraphQL 订阅、gRPC 与 MQTT。
+        - AI / LLM 流式解析与效率提升：LLM 指标与 SSE / NDJSON 解析扩展支持 Google Gemini（generateContent 与 /v1beta/interactions Interactions API）、OpenAI / DeepSeek / Qwen / Anthropic / Gemini 的思考 / 推理块及推理 Token / 首个回答延迟指标，以及 Ollama NDJSON 流；「模板」抽屉重构为涵盖 6 大分类共 37 条可搜索示例的模板库（含 3 条 Gemini Interactions 模板）；已保存列表新增树搜索、右键「复制请求」与 ⌘/Ctrl 多选批量移动 / 删除；标签栏新增「固定标签页」（⌘/Ctrl+W 跳过固定页）。
+      🔄 变更
+      - 动效系统接入主题 Token 与侧栏打磨：基于 gpui-kit 1.1.0 的 MotionTokens 统一抽屉滑入 / 滑出过渡与 MotionReveal 折叠动画（默认模式平滑缓动、优先效果模式临界阻尼弹簧，遵守系统减弱动态效果）；侧栏与主内容区拖拽分隔条居中对齐并加入悬停抓手，统一已保存、活动与模板卡片视觉；精简工作区概览，将重复的内联 Git 控件收敛为直达「Git 版本管理」抽屉的专属卡片。
+      - Windows 启动 / 内存优化、依赖升级与发布打包增强：Windows 上新增 DirectWrite IDWriteFont1::IsMonospacedFont 字体预过滤、持久化 last_update_check_at 限制 24 小时内重复启动检查更新、启用 HeapCompact 堆整理并延迟 getcat-cli 探测至打开 MCP 抽屉时执行；升级 gpui-kit 至 1.1.0、tokio 至 1.55.0；Linux 打包脚本新增可选 --deb 支持，Windows 发布流程新增可选 Authenticode 签名钩子，发布流水线自动生成 Homebrew Cask / Winget / Scoop / Arch AUR 包管理器清单。
+      🔧 修复
+      - 修复从临时弹出菜单打开工具抽屉并关闭后窗口焦点悬空的问题，并将「管理全局请求头」与「保存」改为从 RequestTab 焦点句柄直接派发，避免按钮点击偶发失效（#19）。
+      - 修复窄窗口下超长 URL 标题撑破顶部标题栏或将 Windows / Linux 窗口控制按钮挤出视野的问题（支持中间 / 头部省略及完整 URL 悬浮提示），并修复模板与运行中列表卡片右侧紧贴滚动条被裁切的问题。
+      - 修复创建工作区后才初始化 Git 的外部目录（sync = none）隐藏 Git 控件的问题，修正 git rebase 冲突解决中 Ours / Theirs 语义反转，在 Git 操作前刷新待落盘写入并抑制文件监听误重载，确保提交严格限定在 .getcat 子目录范围内。
+      - 对 AuthConfig 与 ClientCertKind 的 Debug 输出中的密钥字段统一脱敏为 <redacted>，并确保指定自定义根 CA 或自定义 TLS 配置时 HTTP 客户端 TLS 回退改为严格失败（fail-closed）而非绕过证书校验。
+      ⚠️ 降级须知
+      旧版（1.6.x）仍可正常读取 1.8.0 写入的普通请求、文件夹、环境、历史记录、工作区状态与 settings.json（环境 parent_id、请求 / 文件夹 Markdown description、响应示例 examples、固定标签页、单请求设置 / Unix 域套接字、自定义根 CA、DNS 解析覆盖、系统通知、跟随高对比度与非 HTTP / 定时任务历史元数据等新增可选字段会被忽略，但降级后若在 1.6.x 编辑并重新保存，这些字段将被丢弃；schedules.json 在 1.6.x 中不会被加载）。若保存的请求、草稿或历史记录使用了 1.8.0 新增枚举值——包括 S3 / WebDAV 请求类型、JWT Bearer 鉴权、OAuth 2.0 密码 / 设备码模式、Cookie 位置 API Key，或含新增提取源（DurationMs、BodyText、Cookie、Regex、XPath）与断言运算符（NotContains、MatchesRegex、数值比较、JsonSchema）的可视化后置操作——旧版（1.6.x）无法解析，加载时可能会隔离或跳过对应条目；降级前请先备份数据目录。
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/finch-xu/GetCat/blob/HEAD/release-notes/1.8.0/zh-CN.md
+  ReleaseTime: 2026-12-25T14:24:38.0000000Z
