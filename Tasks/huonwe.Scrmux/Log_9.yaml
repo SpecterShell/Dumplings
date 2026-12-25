@@ -1,0 +1,26 @@
+StateFormat: 2
+State:
+  Version: 2.7.2
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/scrmux/scrmux/releases/download/v2.7.2/scrmux-windows-amd64.exe
+  - Architecture: arm64
+    InstallerType: portable
+    InstallerUrl: https://github.com/scrmux/scrmux/releases/download/v2.7.2/scrmux-windows-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Security Fixes
+      - Fixed path traversal in User Storage (/api/account/storage): SaveUserStorage and LoadUserStorage previously passed the caller-supplied key_name / key parameter directly into filepath.Join without validation. This allowed any authenticated session (both admin and PIN-only sessions) to read or overwrite arbitrary files accessible to the server process outside the user's storage directory.
+        - Enforced strict allowlist validation on userID and keyName to reject empty values, . / .., path separators, and NUL bytes.
+        - Confined all user storage reads and writes to <DATA_DIR>/users/<userID> using os.OpenRoot.
+        - Updated /api/account/storage to return 400 Bad Request for invalid keys and 404 Not Found for missing entries.
+        - Added path traversal regression tests.
+      Acknowledgements
+      Thanks to Ugur Celik (ucsurf) for responsibly reporting this issue.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/scrmux/scrmux/releases/tag/v2.7.2
+  ReleaseTime: 2026-12-25T07:36:29.0000000Z
