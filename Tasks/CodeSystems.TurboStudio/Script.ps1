@@ -1,14 +1,16 @@
 param($Context)
 
 $Object1 = Invoke-WebRequest -Uri 'https://turbo.net/download' | ConvertFrom-Html
-$Object2 = $Object1.SelectSingleNode('//div[@class="download-product" and contains(., "Turbo Studio")]')
+$Object2 = $Object1.SelectSingleNode('//div[contains(@class, "download-product") and contains(., "Turbo Studio")]')
 
 # Version
 $Context.CurrentState.Version = [regex]::Match($Object2.SelectSingleNode('./following-sibling::div[@class="download-version"]').InnerText, '(\d+(?:\.\d+)+)').Groups[1].Value
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  InstallerUrl = $Object2.SelectSingleNode('./following-sibling::div[contains(@class, "download-link")]//a').Attributes['href'].Value
+  Architecture  = 'x86'
+  InstallerType = 'msi'
+  InstallerUrl  = $Object2.SelectSingleNode('./following-sibling::div[contains(@class, "download-link")]//a').Attributes['href'].Value
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
