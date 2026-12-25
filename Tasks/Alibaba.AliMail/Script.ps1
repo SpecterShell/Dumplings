@@ -8,7 +8,7 @@ $Object1 = Invoke-RestMethod -Uri 'https://alimei-api.aliyun.com/v1/system/appve
   accesstoken = ''
 }
 
-$Prefix = "$($Object1.data.filePath -replace '/$')/$($Object1.data.version)/config/win32/ia32/"
+$Prefix = "$($Object1.data.filePath -replace '/$')/$($Object1.data.version)/config/win32/x64/"
 
 $Object2 = Invoke-RestMethod -Uri "${Prefix}latest.yml" | ConvertFrom-Yaml
 
@@ -17,7 +17,16 @@ $Context.CurrentState.Version = $Object2.version
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  InstallerUrl = Join-Uri $Prefix $Object2.files[0].url
+  Query         = [ordered]@{ Scope = 'user' }
+  Architecture  = 'x64'
+  InstallerType = 'nullsoft'
+  InstallerUrl  = Join-Uri $Prefix $Object2.files[0].url
+}
+$Context.CurrentState.Installer += [ordered]@{
+  Query         = [ordered]@{ Scope = 'machine' }
+  Architecture  = 'x64'
+  InstallerType = 'nullsoft'
+  InstallerUrl  = Join-Uri $Prefix $Object2.files[0].url
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
