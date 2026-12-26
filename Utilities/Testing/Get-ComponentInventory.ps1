@@ -338,7 +338,23 @@ foreach ($Path in $Files.Keys) {
       })
   }
   if (-not $Path.EndsWith('.psm1')) { continue }
-  $OwnFunctions = @($Ast.FindAll({ param($Node) $Node -is [System.Management.Automation.Language.FunctionDefinitionAst] }, $false).Name)
+  $OwnFunctions = [Collections.Generic.List[string]]::new()
+  foreach ($FnName in @($Ast.FindAll({ param($Node) $Node -is [System.Management.Automation.Language.FunctionDefinitionAst] }, $false).Name)) {
+    $OwnFunctions.Add($FnName)
+  }
+  # Follow top-level literal sibling dot-sources (`. (Join-Path $PSScriptRoot 'Foo.ps1')`)
+  # so split facade modules using `Export-ModuleMember -Function *` keep complete ownership.
+  $ModuleDirRel = [IO.Path]::GetDirectoryName($Path).Replace('\', '/')
+  foreach ($DotMatch in [regex]::Matches($Sources[$Path], '(?m)^\s*\.\s*\(\s*Join-Path\s+\$PSScriptRoot\s+[''"]([A-Za-z0-9._-]+\.ps1)[''"]\s*\)')) {
+    $SiblingRel = if ([string]::IsNullOrEmpty($ModuleDirRel)) { $DotMatch.Groups[1].Value } else { "$ModuleDirRel/$($DotMatch.Groups[1].Value)" }
+    if ($Sources.Contains($SiblingRel)) {
+      $SiblingAst = if ($Asts.Contains($SiblingRel)) { $Asts[$SiblingRel] } else { Get-InventoryAst $SiblingRel $Sources[$SiblingRel] }
+      foreach ($SibFn in @($SiblingAst.FindAll({ param($Node) $Node -is [System.Management.Automation.Language.FunctionDefinitionAst] }, $false).Name)) {
+        $OwnFunctions.Add($SibFn)
+      }
+    }
+  }
+  $OwnFunctions = @($OwnFunctions.ToArray())
   $ExportCalls = @($Ast.FindAll({ param($Node) $Node -is [System.Management.Automation.Language.CommandAst] -and $Node.GetCommandName() -eq 'Export-ModuleMember' }, $false))
   $File.exports = [ordered]@{}
   foreach ($Kind in 'Function', 'Alias', 'Variable', 'Cmdlet') {

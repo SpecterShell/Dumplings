@@ -90,8 +90,11 @@ $Report.FixtureSha256 = $FixtureSha256
 $Report.FixtureBytes = (Get-Item -LiteralPath $InstallerPath).Length
 $Report.LifetimePeakWorkingSetBytes = (Get-Process -Id $PID).PeakWorkingSet64
 $Report.ParserSourceSha256 = [ordered]@{}
-foreach ($Name in 'NSIS.psm1', 'NSISFormat.psm1', 'NSISSimulation.psm1', 'NSISFormatCatalog.psd1') {
-  $Report.ParserSourceSha256[$Name] = (Get-FileHash -LiteralPath (Join-Path $Module.ModuleBase $Name)).Hash
+foreach ($Name in 'NSIS.psm1', 'NSISFormat.psm1', 'NSISSimulation.psm1', 'NSISSimulation.State.ps1', 'NSISSimulation.Runtime.ps1', 'NSISSimulation.Projection.ps1', 'NSISFormatCatalog.psd1') {
+  $SourceFile = Join-Path $Module.ModuleBase $Name
+  if (Test-Path -LiteralPath $SourceFile -PathType Leaf) {
+    $Report.ParserSourceSha256[$Name] = (Get-FileHash -LiteralPath $SourceFile).Hash
+  }
 }
 $ManagedSource = Join-Path $Module.ModuleBase '../../Assets/Source/NSIS/NsisStringReader.cs'
 if (Test-Path -LiteralPath $ManagedSource -PathType Leaf) { $Report.ParserSourceSha256['NsisStringReader.cs'] = (Get-FileHash -LiteralPath $ManagedSource).Hash }
