@@ -1,0 +1,27 @@
+StateFormat: 2
+State:
+  Version: 1.4.2
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/Multron-Community/Multron-Download-Manager/releases/download/v1.4.2/Multron-Download-Manager-1.4.2-x64-Setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Multron Download Manager v1.4.2
+      This version fixes the problems with Windows startup and YouTube downloads that were reported for 1.4.0, and small files can now stay in the browser.
+      Changes
+      - Ignore small files. Under Settings → Browser Integration → Ignore files smaller than (KB) you set how large a file must be for Multron to take it over from the browser. Smaller files stay in the browser. 1024 KB is 1 MB, and 0 takes every file. The browser extension had this setting before, but links you clicked on a page ignored it. Now it counts for them too. Torrents, videos and links you send to Multron yourself are always taken.
+      - Starting with Windows. On some computers Windows started Multron twice at sign-in, and the second start opened the main window even though Start minimized to tray was on. Multron now keeps only one startup entry and removes the second one if Windows allows it. A second start at sign-in no longer opens the window.
+      - "ffmpeg not found" on YouTube. Before a video download, Multron now checks that FFmpeg really starts, not only that the file is there. If it does not start, Multron installs it again or uses another FFmpeg on your computer. If none works, the video is saved in a lower quality and you are told why.
+      - Videos no longer start over at 100%. When FFmpeg failed after the download, the finished video was thrown away and downloaded again. Now only the last step is repeated.
+      - 4K is really 4K. With the video format MP4 (H.264, plays everywhere), picking 1440p, 4K or more saved the video in 1080p. Now you get the resolution you picked. YouTube offers these only as VP9 or AV1, which some older devices cannot play. For those, pick 1080p or Best.
+      - The size next to Best quality is right. With the same video format, the app and the extension showed the size of the 4K version for Best quality, although it saves the best H.264 version. They now show the resolution and size you get.
+      - Updates that download in the background. While a new version was downloading, the Updates page still said Checking for updates… and Update now could be pressed, which only gave an error. Now the page and the bar at the bottom show how far the download is. A version you skip while it is downloading is no longer installed.
+      - Open file and folder windows. An open window for choosing a file or folder no longer holds up other work in the app on computers with few processor cores.
+      The browser stores review every update of the extension, so it can arrive there a little later than the app.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/Multron-Community/Multron-Download-Manager/releases/tag/v1.4.2
+  ReleaseTime: 2026-12-26T09:36:45.0000000Z

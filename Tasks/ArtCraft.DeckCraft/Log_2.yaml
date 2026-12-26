@@ -1,0 +1,195 @@
+StateFormat: 2
+State:
+  Version: 0.21.0
+  Installer:
+  - Query:
+      Architecture: x64
+    InstallerUrl: https://github.com/storytold/deckcraft/releases/download/v0.21.0/deckcraft-0.21.0-windows-x64.msi
+  - Query:
+      Architecture: arm64
+    InstallerUrl: https://github.com/storytold/deckcraft/releases/download/v0.21.0/deckcraft-0.21.0-windows-arm64.msi
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      DeckCraft v0.21.0 (prerelease candidate)
+      This is a prerelease candidate for testing, not the stable v0.21.0 release. It succeeds v0.20.0 and contains 322 merged pull requests since that version, including the macOS packaging fix (#175) for strict signature verification of the app inside the DMG. This candidate was remade from main 8569e20b after the first candidate was deleted; stable promotion waits for hands-on testing of this exact candidate on macOS, Linux and Windows and the Flatpak check named below. Please report anything that regresses compared with v0.20.0, with your platform, package format and steps to reproduce.
+      Please test these first
+      - Touch Bar Macs: launch, start Present, enter and leave full screen, close the show and the app, and leave DeckCraft running for more than 15 seconds after launch. The full-screen crash on Touch Bar machines should be gone (#2881); please confirm on real hardware.
+      - Flatpak: install the bundle, open and save a deck, then try Help › Check for Updates. Updates now happen outside the sandbox (software manager or flatpak update; reinstall a newer standalone bundle), and the app should explain that instead of starting an update itself (#3164).
+      - Saving: try Save, Save As and Save a Copy in presentation and export-only formats. Export-only formats can no longer become a presentation's Save destination, and saves DeckCraft cannot write are refused instead of overwriting (#3202, #2909, #2577).
+      - Interface language: switch the interface language (see below) and check menus, dialogs, placeholders and the status bar follow.
+      - The full testing checklist, with owners per platform, is on the tracking issue: https://github.com/storytold/deckcraft/issues/3237
+      Breaking changes and behaviour changes
+      - Flatpak updates moved outside the sandbox (#3164). Stable and Nightly Flatpaks no longer self-update or start host update helpers, and neither Flatpak manifest grants access to the host-command D-Bus service. Document portals, shared fonts, graphics, audio and network access remain available.
+      - Save destinations are stricter (#3202, #2909, #2412, #2806): formats DeckCraft can export but not write as a presentation are refused as Save targets, and export formats that conflict with the chosen path are rejected. If a save fails, Save As is offered instead (#3123).
+      - FreeBSD binaries need FreeBSD 15.1+ (#2613) and declare their runtime package dependencies (#3041); audio uses PulseAudio without requiring ALSA (#2800, #2813).
+      Highlights
+      - Interface translations (craft-i18n): DeckCraft now supports German, French, and Spanish alongside English, and placeholder prompts, format!-built labels, dialog choice lists, and status bar messages follow your chosen interface language (#1488, #2144, #2106, #2759, #2109, #2015, #2111).
+      - Shared craft-ui port & native macOS polish: Moved DeckCraft's interface onto craft-ui (#2449), opened Preferences in its own window on macOS (#2442), enabled dragging the window from the status bar on macOS (#2466), fixed startup on older Intel Macs (HD 4000 / Iris Pro) (#2181), and updated accesskit_macos to 0.27.3 to fix the full-screen crash on Touch Bar Macs (#2881).
+      - Separate Intel and Apple silicon macOS builds: macOS release/nightly artifacts and updates are now split into native x86_64 and arm64 builds, with deckcraft-cli bundled inside DeckCraft.app (#2932, #2931, #2933, #3067, #2596).
+      - Non-blocking Open & Insert Picture dialogs + safer saving: File dialogs no longer freeze the desktop window (#2120), opening an already-open presentation brings it forward (#2194, #3029), and Save refuses formats DeckCraft cannot write, keeps export-only formats out of Save targets, and offers Save As when a native save fails (#2412, #2577, #2909, #3123, #3202).
+      - Open-window automation via ArtCraft Launcher: Agents can drive the open DeckCraft window through the ArtCraft Launcher switch (#2592).
+      - Lower-resolution PDF export & animated GIF fix: Choose lower resolutions when exporting PDFs (#2904), and animated GIFs now play every frame instead of looping only the first ones (#2140).
+      - Security & sandbox hardening: Keeps Flatpak updates outside the document sandbox (#3164), confines font manifest paths to checkout (#1509), and checks fragmented MP4 sample sizes before Symphonia reads them (#2891).
+      Localization & UI
+      - Interface languages from craft-i18n: English and German by @filforce95 in #1488 and follow-ups in #2144
+      - Offer French interface language by @filforce95 in #2106
+      - Offer Spanish interface language by @filforce95 in #2759
+      - Slide placeholder prompts follow the interface language by @filforce95 in #2109
+      - Translate labels built with format! and dialog choice lists by @filforce95 in #2015
+      - Status bar messages follow the interface language by @filforce95 in #2111
+      - Port DeckCraft's UI onto craft-ui by @dylanmtaylor in #2449
+      - Use the shared appearance icon in the title bar by @yoriswind in #3122
+      - Open Preferences in its own window on macOS by @mocenigo in #2442
+      - On macOS, dragging the status bar moves the window like the title bar by @mocenigo in #2466
+      - Desktop Open and Insert Picture dialogs no longer block the window by @Naseq in #2120
+      - Keep the File view open until a Recent presentation finishes loading by @cloutier in #2885
+      - Close the File view when Recent reopens the active presentation by @jweaver3 in #2845
+      - Don't remap Ctrl+= to subscript while the File view is open by @jweaver3 in #2842
+      - Fix keyboard shortcuts for superscript and subscript by @aiongg in #1930
+      - Font Color button applies the last colour picked from its menu by @NallavanVallavan in #2663
+      - Paste from the ribbon and menus now pastes the system clipboard by @Naseq in #2139
+      - Make the layout gallery scroll when there are many layouts by @mahesh-desu in #2414
+      - Animations popup displays large-thumbnail tiles in at most eight rows by @jweaver3 in #2776
+      - Show layout previews when inserting a diagram and larger titled Diagram previews by @yoriswind in #2935, #3096
+      - Frame Designer layout, theme, and shape effect preset previews cleanly by @yoriswind in #3103, #3109
+      - Restore the opened presentation theme from the Design gallery by @yoriswind in #2964
+      - Use the user's measurement unit preference in Paragraph indentation by @yoriswind in #2952
+      - Highlight the current Find match on the slide canvas and reveal its slide thumbnail by @yoriswind in #2951, #2965
+      - Hide and show every selected slide from the thumbnail menu, and drop the single-slide tick from that row by @ZIDAN44 in #2725, #2734
+      - Format Shape › Picture applies typed numbers, not only slider drags by @Naseq in #1847
+      - Hide the About Discord link in embedded DeckCraft Web by @yoriswind in #2989
+      - Explain on macOS why Finder cannot make DeckCraft the default app by @SofiaAFigueredo in #1387
+      - Keep hyperlinks visible on accent fills by @Naseq in #2345
+      - Spell check & proofing improvements:
+        - Keep combining marks inside whole-word search by @Harrison-Booth in #1708
+        - Compound parts take their flags from affixes, and ONLYINCOMPOUND affixes stay in compounds by @Hamza0101 in #2177
+        - Allow a linking s at the end of the first part before a hyphen by @filforce95 in #2760
+        - Gate hyphen compound case forms consistently with check by @jweaver3 in #2855
+      - Accessibility checker improvements:
+        - Report alt text that is only a file name (including spaced names after PPTX round trips, and video/audio shapes) by @Hamza0101 in #2231, @mahesh-desu in #2582, @ZIDAN44 in #2745
+        - Report missing alt text on inserted icons by @cloutier in #2365
+        - Flag tables without a header row, vague link text, and clear text box reading-order inversions by @yoriswind in #2846, #2853, #2899
+      File Formats & Export
+      - Offer lower resolution when exporting to PDF by @yoriswind in #2904
+      - Preserve vertical glyph offsets in raster PDF text by @yoriswind in #2902
+      - Give a single-slide picture export the format's extension when the path has none by @mahesh-desu in #3014
+      - Reject export formats that conflict with the file path by @mahesh-desu in #2806
+      - Refuse save formats DeckCraft cannot write, stop Save from overwriting them, and keep GUI saves in presentation formats by @mahesh-desu in #2412, @autocraft-bot in #2577, @yoriswind in #2909, and keep export-only formats from becoming presentation Save destinations by @Naseq in #3202
+      - Offer Save As when a native save fails, suggest a copy in the format detected on Open, and start PowerPoint copy saves in the source folder by @yoriswind in #3123, #2957, #2977
+      - Bringing an already-open presentation forward instead of opening a second copy by @Luis-0508 in #2194 and @mahesh-desu in #3029
+      - PPTX compatibility & round-trip fixes:
+        - Preserve unchanged charts with deleted series labels by @Naseq in #3142
+        - Preserve empty presentation text styles on save by @cloutier in #2368
+        - Render embedded PPTX picture bullets by @yoriswind in #2937
+        - Write embedded FLAC audio as PCM WAV in PPTX exports by @yoriswind in #2946
+        - Keep audio-only containers as sound in PPTX (including WebM audio test coverage) by @mahesh-desu in #2413, @yoriswind in #2980
+        - Undo the stored rotation of a singly flipped .ppt shape by @mahesh-desu in #2411
+        - Strip VML conditional comments, decode VML before stripping markers, index o:spid, and use the package's declared content type for VML previews by @neilcawse in #1808, @yoriswind in #2949, @mahesh-desu in #2807
+        - Keep a tags part per owner when reusing slides by @chamber074 in #2309
+        - Fix PPTX inherited symbol-font bullets rendering as literal characters and a:sym typeface="Wingdings" runs drawing private-use symbols by @aiongg in #1936, #1917
+      - Outline import & export:
+        - Write CRLF in TXT outline exports (engine and GUI) by @mahesh-desu in #2421, @yoriswind in #2901
+        - Decode BOM-marked UTF-16 and strip UTF-8 BOM in TXT outline import by @chamber074 in #2406
+        - RTF outline import decodes \ansicpg escapes, East Asian code-page escapes, and keeps multibyte characters across formatting words by @chamber074 in #2404, @Zaxaerith in #2603, @yoriswind in #2908
+      - Standalone EMF and WMF files now insert as pictures, and Photo Album lays out metafiles using their own aspect ratio and frame size by @ZIDAN44 in #2534, #2611, @jweaver3 in #2886
+      Editing, Shapes, Tables, Charts & Media
+      - Refuse rotating or flipping tables and charts by @MarekSpodBiedry in #3231
+      - Keep cell ranges and carets owned by the targeted table by @Naseq in #3194
+      - Scale tables when slide size changes by @Harrison-Booth in #1714
+      - table.insertColumn* copies the neighbour's width and cell formatting and preserves table width with keepWidth (also from the Ribbon, with clearer documentation) by @zberry in #1018, @yoriswind in #2956, @mahesh-desu in #3107
+      - Reject table row/column resizes past the table and identify the source of out-of-range resize indices by @chamber074 in #2273, @Zaxaerith in #2587
+      - Read table cell paragraph state in format.state and scale unsized table-cell text by the master's other-text size by @jweaver3 in #2844, #2833
+      - Charts:
+        - Long chart titles wrap and the plot sits below them by @Harrison-Booth in #1524
+        - Apply the active Chart Data cell edit when clicking OK by @yoriswind in #2959
+      - Shapes, connectors & groups:
+        - Connector default sites face the other shape without crossing either box, and glued elbows route cleanly off vertical rectangle sites by @zberry in #1014, @jweaver3 in #2888, @yoriswind in #2924
+        - Keep connectors attached after off-screen shape edits, and allow editing shapes on off-screen slides by ID by @yoriswind in #3049, #2995
+        - Make disconnected Fragment pieces selectable separately by @yoriswind in #2945
+        - Keep selected pictures together on Shift-drag by @yoriswind in #2948
+        - Paste copied shapes while a text box is being edited by @MarekSpodBiedry in #1570
+        - Keep inherited title and body formatting when grouping slide objects by @yoriswind in #3156
+        - Clear the gallery icon tag after Change Shape by @Zaxaerith in #2601
+        - Stop placeholders inheriting the presentation default text style, and never insert text into a picture placeholder by @MarekSpodBiedry in #3095, @jayzed80 in #3152
+        - Formatting set on an empty shape survives the text that is set or typed next by @zberry in #1911
+        - OK in the Font dialog keeps a preset or system text color by @dotCooCoo in #1345
+        - Undo after AutoCorrect reverts only the correction by @Luis-0508 in #2195
+        - Clamp right tab stops beyond the right margin to the margin by @Naseq in #1671
+        - Thai distributed alignment spreads space between clusters by @mastel2 in #2353
+        - Do not draw Symbol code 0x60 as a grave accent in fallback fonts by @jweaver3 in #2882
+        - Skip non-integer colour transform values instead of zeroing them by @Silvertree2010 in #1491
+        - Lay a path gradient's focus rect out inside its tile by @dotCooCoo in #1901 and @mahesh-desu in #3066
+        - Desaturate keeps the text box fill and also grays placeholder/autoshape text, text shadow, glow, and highlight by @ViktorBystrov72 in #2337, @ZIDAN44 in #2741, @yoriswind in #2973
+        - Font fallback checks family cmap coverage before loading and clears caches on rescan by @neilcawse in #1946
+        - Refuse retired Replace Font forms and malformed explicit Replace targets before editing another document by @Naseq in #3196, #3198
+      - Sections, slides & animations:
+        - Ungrouping drops the group's own animations by @jayzed80 in #3209
+        - section.remove keeps the current slide by ID and prunes removed slides from custom shows by @scks1 in #2441, #2423
+        - Accepting a compared slide keeps sections and custom shows in step by @scks1 in #2425
+        - slide.delete reports only the slides it actually deleted by @scks1 in #2427
+        - Set easing when adding or editing an animation by @ViktorBystrov72 in #2336
+        - Stop forcing Morph on shapes that only share a name, and match Morph connectors by their paired endpoint shapes by @mahesh-desu in #2572, @yoriswind in #2955
+      - Media playback:
+        - Animated GIFs play every frame instead of looping only the first ones by @Naseq in #2140
+        - Deselecting a clip or leaving its slide stops editor playback by @xaoseric in #2330
+        - Draw an audio clip's own picture without the speaker glyph (keeping the speaker icon if the picture cannot be drawn) by @xaoseric in #2325
+      Slide Show & Presenter View
+      - Hide audio shapes during the show when marked Hide During Show by @Naseq in #1668
+      - A click during a transition finishes it cleanly by @Luis-0508 in #2198
+      - Each mouse-wheel notch turns a slide without the trackpad cooldown by @gmrmad1 in #2158
+      - Start a slide transition's clock after its first frame is rendered by @SofiaAFigueredo in #1390
+      - Align automatic entrances with the drawn transition clock, and start deferred entrances when a transition is cut by @yoriswind in #2953, #2950
+      - Wait for current-slide audio before automatic advance by @yoriswind in #2944
+      - Prepare animated slide-show frames faster by @vangel76 in #2584
+      - Web Presenter View: let parent embeds disable Presenter View, move retained previews cleanly when receiving snapshots, and send hosted PNG captures as copies by @yoriswind in #2927, #3091, #3093
+      Automation (CLI & MCP)
+      - Allow agents to drive the open DeckCraft window through the ArtCraft Launcher switch by @davidmann4 in #2592
+      - Ship deckcraft-cli inside DeckCraft.app on macOS and guard cross-arch CLI execution by @davidmann4 in #2596, @jasiek in #2756
+      - Add txt to the MCP export tool's format enum by @ZIDAN44 in #2724
+      - Drop the integer enum from the MCP export tool's perPage by @chamber074 in #2212
+      - Route engine.key to an open modal dialog so Escape cancels it, and cancel shape drags with Escape in automation by @jweaver3 in #2782, @yoriswind in #3088
+      - Stricter command validation so invalid calls fail clearly instead of silently misbehaving:
+        - Refuse empty style commands given nothing to set by @zberry in #1476
+        - Reject slide.new text that has no matching placeholder by @yoriswind in #3155
+        - Refuse looping a missing transition sound, unknown textBuild values in animation.options, and invalid slide indices in transition commands and animation.clear by @MarekSpodBiedry in #3212, #3210, #3211
+      - insert.smartArt and smartArt.colors/layout/style return the regenerated {id, ids} by @mahesh-desu in #2963, @zberry in #1882
+      Reliability, Performance & Security
+      - Media hardening:
+        - Check fragmented MP4 fragment sample sizes before Symphonia reads them by @jweaver3 in #2891
+        - Check MP4 sample tables before probe() demuxes for a duration by @autocraft-bot in #2630
+        - Cap Symphonia audio decoding and probe unindexed audio without decoding by @marshiyar in #1586
+      - Security & privacy:
+        - Create the AutoRecover folder owner-only on Unix by @oracola91 in #2751
+        - Add SECURITY.md pointing to private vulnerability reporting by @oracola91 in #3176
+        - Confine font manifest paths to checkout by @Harrison-Booth in #1509
+        - Flatpak: keep updates outside the document sandbox by @Naseq in #3164
+      - Performance & responsiveness:
+        - Resolve background Open aliases off the UI thread by @yoriswind in #3124
+        - Skip OLE preview reparsing for unrelated opaque shapes by @yoriswind in #3113
+        - Skip wgpu indirect-call validation on Intel Macs so DeckCraft starts on HD 4000 / Iris Pro by @Naseq in #2181
+      - Platform & packaging:
+        - Build separate Intel and Apple silicon macOS release/nightly artifacts and native updater feeds by @dylanmtaylor in #2932, #2931, #2933, #3067
+        - macOS: update accesskit_macos to 0.27.3 so full screen no longer crashes on Touch Bar Macs by @sokaiquentin in #2881
+        - FreeBSD: use PulseAudio without requiring ALSA, bound PulseAudio startup on stalls, declare runtime package dependencies, include FreeBSD packages in signed nightlies, and document the FreeBSD 15.1+ requirement by @dylanmtaylor in #2800, #2813, #3041, #2815, #2613
+        - Flatpak: read the shared Craft font store by @dylanmtaylor in #3062; push OCI images only on release publish by @FredApps in #2903
+        - Linux packaging: recommend X11 and Wayland EGL libraries in Debian packages by @yoriswind in #2954, and require library sonames in RPMs so openSUSE can install them by @tydude001 in #735
+      - Tests, refactors, CI & docs:
+        - Soak memory-growth checks (#1425), WASM malformed-command smoke tests (#1578), browser page-API smoke tests (#3080), deep group nesting stack test (#3118), freeform cap boundary/test speedups (#2531, #2972), portable font/timing/fade/regression tests (#2585, #2910, #3081, #1842), wait for each open's terminal state before asserting (FreeBSD x86_64 test fix) by @FredApps in #3238, color cleanup and shared delete cleanup (#1610, #2991).
+        - Automated nightly pipeline, craft-nightly self-isolation, Linux package formats, signing policy sync, craft-common-actions pin, SonarCloud fixes (#2433, #2437, #2443, #2444, #2445, #2451, #2458, #2459, #2461, #3182).
+        - Documentation & module split maps (#1468, #2942, #2943, #3008, #3082, #3084, #3085).
+        - Plus 109 Integration batch merge PRs.
+      Known Limits
+      - Linux X11 driver-error crash on startup (#2119, issue #2086): An X error left by the graphics driver can still abort startup on X11. Fix PR #2119 is blocked waiting on upstream storytold/winit#39 (being updated onto craft/0.30.13 while preserving Windows Alt-code and Wayland pinch fixes).
+      - External file modification check on Save (issue #2233): DeckCraft does not yet detect when another program (or agent) modifies the open file on disk. Saving will overwrite those external changes without warning.
+      - FreeBSD minimum version: Prebuilt FreeBSD binaries require FreeBSD 15.1 or newer (#2613).
+      - Alpha software: Save backups of important decks before editing; report bugs on GitHub and security issues privately via SECURITY.md (#3176).
+      Contributors
+      Changes since v0.20.0 include contributions from 38 human accounts (plus @autocraft-bot):
+      @AxylumRust, @FredApps, @Hamza0101, @Harrison-Booth, @Luis-0508, @MarekSpodBiedry, @NallavanVallavan, @Naseq, @Silvertree2010, @SofiaAFigueredo, @ViktorBystrov72, @ZIDAN44, @Zaxaerith, @aiongg, @chamber074, @cloutier, @davidmann4, @dotCooCoo, @dylanmtaylor, @filforce95, @gmrmad1, @jasiek, @jayzed80, @jweaver3, @mahesh-desu, @marshiyar, @mastel2, @mocenigo, @neilcawse, @oracola91, @scks1, @skylartaylor, @sokaiquentin, @tydude001, @vangel76, @xaoseric, @yoriswind, and @zberry.
+      Full Changelog: https://github.com/storytold/deckcraft/compare/v0.20.0...v0.21.0
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/storytold/deckcraft/releases/tag/v0.21.0
+  ReleaseTime: 2026-12-26T05:49:07.0000000Z
