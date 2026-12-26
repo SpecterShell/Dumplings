@@ -62,17 +62,11 @@ Describe 'Repository governance guards' -Tag Unit {
   }
 
   It 'bans cross-plugin relative or sibling-path module imports inside Modules/Dumplings.Plugins/Plugins' {
-    # Legacy dynamic sibling-plugin path lookups scheduled for Phase 3 migration;
-    # no new cross-plugin path traversal may be introduced.
+    # Only Installer.Toolkit's standalone runspace helper retains a legacy checkout fallback;
+    # all cross-plugin sibling-path workarounds have been eliminated.
     $LegacySiblingAllowlist = [Collections.Generic.HashSet[string]]::new(
       [string[]]@(
-        'Installer.InstallShield/Libraries/Installers/InstallShieldMsi.psm1',
-        'Installer.InstallShield/Libraries/Installers/InstallShieldNative.psm1',
-        'Installer.MSI/Installer.MSI.psm1',
-        'Installer.Toolkit/Invoke-IndependentInstallerCommand.ps1',
-        'Source.GiteeRelease/Runtime.ps1',
-        'Task.InstallerCommands/Initialize.ps1',
-        'WinGet.Update/Initialize.ps1'
+        'Installer.Toolkit/Invoke-IndependentInstallerCommand.ps1'
       ),
       [StringComparer]::OrdinalIgnoreCase
     )
