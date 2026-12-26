@@ -1,0 +1,49 @@
+StateFormat: 2
+State:
+  Version: 0.6.0
+  Installer:
+  - Architecture: x64
+    InstallerType: msi
+    InstallerUrl: https://github.com/wesmar/wsa-next/releases/download/latest/WSA-Next.msi
+    InstallerSha256: 484A60B92682B550B642A627B5449B0CA75C311A7C1753EA341128C8D94C99C1
+  - Architecture: arm64
+    InstallerType: msi
+    InstallerUrl: https://github.com/wesmar/wsa-next/releases/download/latest/WSA-Next-arm64.msi
+    InstallerSha256: CA28BF3E56C3B053235F10C4AA112E72DB925F3B8160EF1003956369A8023699
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      - A refused Virtual Machine Platform comes with the way out: issue #285 by @yosakornw. When Windows would not turn the Virtual Machine Platform on, setup ended with DISM's bare error code. It now also says how to turn it on by hand in Windows Features, that a restart comes after it, and which log has Windows' own reason.
+      - Live TV no longer stops Android: issue #287 by @0o-Sam-o0, whose traces showed where everything waited. A lot of live TV is interlaced H.264, and Android stopped at the third picture of it: Windows makes two pictures out of each interlaced one, Microsoft's WSACodecs.dll took only one of them, and the decoder then waited forever while every app waited for the decoder. IPTV apps such as TiviMate froze together with the rest of Android until WSA was restarted. Now both pictures are taken. Streams that switch between 720p, 1080i and 576i play through, also with fast channel changes. x64 (Windows part, WSACodecs.dll); ARM64 decodes video another way.
+      - Graphics memory of closed windows and videos comes back: issue #217 by @relvinarsenio. Every closed Android window left about 40 MB of graphics memory behind and every video or TV channel 75 to 105 MB, until WSA stopped. Microsoft's graphics host kept a reference to each texture it had shown and never let go of it. 24 windows opened and closed took WSA from 307 to 1255 MB on Intel graphics and from 317 to 1221 MB on an NVIDIA card with the old file. With the new one it stays level on both. x64 and ARM64 (Windows part, gfxstream_backend.dll), checked on x64.
+      - A touchpad scrolls as far as your fingers move: issue #283 by @arasif10. Android apps get the Windows wheel as a finger that swipes, and WSA always moved it as far as one notch of a mouse wheel. A touchpad sends many small steps, so the smallest move threw the list by a whole screen. Now the finger goes as far as the touchpad says, and moving a little to the side no longer cuts a scroll short. A notch of a mouse wheel goes as far as before. x64 and ARM64 (Windows part, WsaClient.exe), checked on x64.
+      - Google Play refreshes itself after an update of Android: issue #284 by @ABDO-TECK, who found the order of events in the log. After an update Play services see a new build and ask Google about the device before they have told Google about that build. Google refuses, and on some PCs Play Store kept showing that until you ran Refresh Google Play check. Now the refresh follows an update by itself, once, as soon as Android is online. If Play Store is open right then, it closes once.
+      Needs WSA-Next 0.4.1 or newer for the image; the clearer setup message needs WSA-Next 0.6.0.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/wesmar/wsa-next/releases/tag/latest
+  InstallerTracking:
+    SchemaVersion: 1
+    Artifacts:
+      auto:F2DD096E0E4C74E31B3246ABC6AB75F1DDE0DAB7EAAB7DAE63B6AE1563B94BD4:
+        RequestIdentity: 9E5858A6D12A09F05809974CA85DFA7F8E686692686784FA1A97257D20BCF13D
+        SourceIdentity: 30EE50609E0D68D2B8830196792D7212A6ECCB00CA3BA2A7960AE5AF0175B62C
+        VersionReaderIdentity: 062CFF72EB3C630DD5CDD2D028B6111BF538FBA80AFF4777B3AF068A5C83D863
+        ValidatorKind: Hash
+        ValidatorName: SHA256
+        AcceptedValues: []
+        Sha256: 484A60B92682B550B642A627B5449B0CA75C311A7C1753EA341128C8D94C99C1
+        Version: 0.6.0
+        RealVersion: ""
+      auto:08687646397C498B21F09838722CDEAFBE0A025E39136634378563D12BFF2D8D:
+        RequestIdentity: 2E0D657377C46BFFA2641D65A1B31DF9F99F82BFBD80070CB3B23433E9AF7CB3
+        SourceIdentity: 317946CA3E58B6831BB54932153D0D9454E63B873B7D64982AFF84C30736627E
+        VersionReaderIdentity: 062CFF72EB3C630DD5CDD2D028B6111BF538FBA80AFF4777B3AF068A5C83D863
+        ValidatorKind: Hash
+        ValidatorName: SHA256
+        AcceptedValues: []
+        Sha256: CA28BF3E56C3B053235F10C4AA112E72DB925F3B8160EF1003956369A8023699
+        Version: 0.6.0
+        RealVersion: ""
+  ReleaseTime: 2026-12-26T22:32:33.0000000Z
