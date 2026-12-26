@@ -1,0 +1,61 @@
+StateFormat: 2
+State:
+  Version: 0.1.7755
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.7755/magpie-cli-windows-amd64.exe
+  - Architecture: arm64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.7755/magpie-cli-windows-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Performance
+      The model catalog takes less than half the memory. Magpie keeps a list of about 10,600 models with their names, prices, context windows and thinking levels. Most of them are the same few thousand models, listed again by another provider. What they have in common is now kept once.
+      Long conversations with masked secrets are read once less. When Magpie masks something in a conversation, it adds a short note that tells the model what the masks are. After that it used to read the whole conversation again to find its way around. Now it remembers where the note went. Plugins that look at each request, such as Agent Office, no longer cause an extra read either.
+
+      |                                                 | Before (v0.1.7750)  | After (v0.1.7755)   | Change              |
+      | ----------------------------------------------- | ------------------- | ------------------- | ------------------- |
+      | Magpie's memory after 40 s of short requests    | 71 and 71 MB        | 67 and 68 MB        | about −3.5 MB (−5%) |
+      | CPU per short request                           | 2.38 and 2.34 ms    | 2.29 and 2.20 ms    | −5%                 |
+      | CPU per request of a long conversation (0.8 MB) | 17.6 and 17.4 ms    | 16.5 and 16.5 ms    | −6%                 |
+      | Processor instructions for the same             | 191 and 189 million | 164 and 164 million | −14%                |
+      | The catalog alone, in memory                    | 5.1 MB              | 2.3 MB              | −56%                |
+      | Reading the catalog                             | 40–41 ms            | 33–36 ms            | about −15%          |
+
+      Nothing changes in what you see or in what is sent. The old and the new version wrote out the names, prices, windows and levels of all 10,593 entries, 34,868 lines, without one difference.
+      The first four rows were measured on an Apple M4 Pro with local test providers, two runs of each version; the long conversations had masking and Agent Office on. The last two are from tests on an Apple M5 Pro. Windows and Linux weren't measured.
+      Performance Improvements
+      Routing
+      - The gateway avoids re-reading a request body after a note is added, reducing latency.
+      Providers
+      - The model catalog now uses less memory per model, from 519 bytes down to 230 bytes.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      性能
+      模型目录占的内存少了一半多。 Magpie 里有一份约 10,600 个模型的目录，记着它们的名字、价格、上下文窗口和思考强度。其中大多数是同样的几千个模型，被不同的供应商反复列出。现在相同的内容只存一份。
+      有内容被脱敏的长对话，少读一遍。 Magpie 给对话脱敏后，会加一小段说明，告诉模型那些占位符是什么。以前加完说明，要把整段对话从头再读一遍；现在记住说明加在哪里，就不用再读了。「Agent 办公室」这类会查看每个请求的插件，也不再让 Magpie 多读一遍。
+
+      |                                           | 之前（v0.1.7750） | 现在（v0.1.7755） | 变化              |
+      | ----------------------------------------- | ----------------- | ----------------- | ----------------- |
+      | 连续处理 40 秒短请求后，Magpie 占用的内存 | 71 和 71 MB       | 67 和 68 MB       | 约 −3.5 MB（−5%） |
+      | 每个短请求的 CPU                          | 2.38 和 2.34 毫秒 | 2.29 和 2.20 毫秒 | −5%               |
+      | 长对话（0.8 MB）每个请求的 CPU            | 17.6 和 17.4 毫秒 | 16.5 和 16.5 毫秒 | −6%               |
+      | 同一请求执行的处理器指令                  | 1.91 和 1.89 亿条 | 1.64 和 1.64 亿条 | −14%              |
+      | 单看这份目录占的内存                      | 5.1 MB            | 2.3 MB            | −56%              |
+      | 读一次目录                                | 40～41 毫秒       | 33～36 毫秒       | 约 −15%           |
+
+      你看到的和发出去的内容都没有变。新旧两个版本把 10,593 条模型的名字、价格、窗口和思考强度全部写出来逐行比对，34,868 行没有一处不同。
+      前四行在 Apple M4 Pro 上用本地测试供应商测得，每个版本各测两次；测长对话时开着脱敏和「Agent 办公室」。后两行是在 Apple M5 Pro 上单独测的。Windows 和 Linux 没有测。
+      性能改进
+      路由
+      - 网关在添加注释后避免重新读取请求体，从而降低延迟。
+      供应商
+      - 模型目录现在每个模型使用的内存更少，从 519 字节降至 230 字节。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/yetone/magpie/releases/tag/v0.1.7755
+  ReleaseTime: 2026-12-26T12:20:26.0000000Z
