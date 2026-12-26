@@ -1,0 +1,38 @@
+StateFormat: 2
+State:
+  Version: 0.7.23
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: linker_v0.7.23_windows_amd64\linker-windows-amd64.exe
+      PortableCommandAlias: linker
+    InstallerUrl: https://github.com/chenhg5/linker/releases/download/v0.7.23/linker_v0.7.23_windows_amd64.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: linker_v0.7.23_windows_arm64\linker-windows-arm64.exe
+      PortableCommandAlias: linker
+    InstallerUrl: https://github.com/chenhg5/linker/releases/download/v0.7.23/linker_v0.7.23_windows_arm64.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      This release fixes subscriptions that wouldn't import, and Android says why a line failed.
+      - Subscriptions with tls on a Shadowsocks or SOCKS5 line: one such line in a Clash subscription stopped the whole subscription with unknown field "tls". Now tls on a Shadowsocks line is ignored, as Clash Meta does. A SOCKS5 line over TLS is skipped with the reason shown, because Linker can't connect with it yet; the other lines import as usual. Share links with security=tls on SOCKS lines are handled the same way.
+      - Android: why a line failed: a line that timed out says Timed out; a line that fails another way still says Not reachable and names the cause on the next line, such as TLS handshake failed or Connection refused. This shows on the Lines page, in policy groups and on the Home line card, as on desktop and iPhone.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      这一版修复了导入不了的订阅，安卓会显示线路为什么连不上。
+      - Shadowsocks 或 SOCKS5 线路带 tls 的订阅： Clash 订阅里只要有一条这样的线路，整个订阅就会报 unknown field "tls" 加不上。现在 Shadowsocks 线路上的 tls 会和 Clash Meta 一样忽略；走 TLS 的 SOCKS5 线路暂时连不了，会跳过并显示原因，其余线路照常导入。分享链接里 SOCKS 线路带 security=tls 的也一样处理。
+      - 安卓：线路为什么连不上： 超时的线路显示超时；其他原因的仍显示连不上，下一行写明原因，比如 TLS 握手失败、拒绝连接。线路页、策略组和首页线路卡片都会显示，和桌面版、iPhone 一致。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/chenhg5/linker/releases/tag/v0.7.23
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/chenhg5/linker/releases/tag/v0.7.23
+  ReleaseTime: 2026-12-26T14:11:31.0000000Z
