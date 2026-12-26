@@ -15,7 +15,7 @@ $Object1 = Use-PlaywrightPage -Stealth -Headless {
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  InstallerUrl = $Object1
+  InstallerUrl = $Object1 -replace '^https://issuepcdn\.baidupcs\.com/', 'https://issuecdn.baidupcs.com/'
 }
 
 # Version
