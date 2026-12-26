@@ -1,0 +1,27 @@
+StateFormat: 2
+State:
+  Version: 0.3.114
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/haskbasirat/RFile-Releases/releases/download/v0.3.114/RFile_0.3.114_x64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Move large folders across drives right away with direct multi-folder Robocopy /MOVE, instant live scanning feedback and a non-blocking transfer journal—alongside PC-to-PC folder sharing and built-in media, PDF and CAD previews.
+      Added
+      - Local copies and moves now show an immediate Scanning card with live folder, file and byte counts, an elapsed timer, a Cancel button and a Status Bar Scanning indicator.
+      - Failed or cancelled local moves now offer Retry move and clear plain-language engine fallback explanations in Transfer Center.
+      Changed
+      - Multi-folder cross-volume moves and copies now run directly through Robocopy (/MOVE and /E with NVMe-tuned multi-threading) and Windows Native (IFileOperation) with parallel background scanning instead of blocking upfront inventory or staging.
+      - The SQLite transfer journal now uses WAL with synchronous=NORMAL, 64 MiB cache and WAL size caps, additive v35 covering indexes, O(roots) multi-root tracking, a dual-lane priority actor with group commit and a dedicated read-only history connection while preserving existing transfer history.
+      - Velocity Rust now skips redundant BLAKE3 re-reads and per-file fsyncs when verification and durable checkpoints are off, fixes Zone.Identifier stream buffer sizing and batches ADS writes, move publications and source deletions.
+      Fixed
+      - Unstarted resumed transfers no longer silently downgrade Requested Robocopy to Velocity Rust with Recovered partial stage.
+      - Large multi-hundred-thousand-file moves no longer time out updating job phase, scheduling retries or refreshing recovery records in the transfer journal.
+      - Conflict preview no longer walks and hashes entire destination subtrees three times synchronously before a transfer can begin.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/haskbasirat/RFile-Releases/releases/tag/v0.3.114
+  ReleaseTime: 2026-12-26T02:49:15.0000000Z
