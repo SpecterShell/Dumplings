@@ -1,0 +1,23 @@
+StateFormat: 2
+State:
+  Version: 0.21.8
+  Installer:
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/cortexkit/magic-context/releases/download/dashboard-v0.21.8/magic-context-dashboard-windows-x64.msi
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/cortexkit/magic-context/releases/download/dashboard-v0.21.8/magic-context-dashboard-windows-x64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Fixed
+      - OpenCode ran without your shell's settings when the dashboard had opened first (macOS and Linux, #1215): To list your models, the dashboard runs an OpenCode command, and with OpenCode 2 that command starts OpenCode's background server. The server then lacked everything your shell sets, such as API keys. The dashboard now gives such commands your login shell's environment. If your shell doesn't answer, it runs no command that could start the server, and says so instead of listing OpenCode's models.
+      - Very long chats of Claude Code, Codex and other programs no longer fill the dashboard's memory without a limit.
+      - An empty XDG_DATA_HOME counts as not set, as in OpenCode.
+      If OpenCode's server still runs without your settings, run opencode service restart once in a terminal.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/cortexkit/magic-context/releases/tag/dashboard-v0.21.8
+  ReleaseTime: 2026-12-26T19:07:26.0000000Z
