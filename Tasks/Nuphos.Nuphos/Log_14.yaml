@@ -1,0 +1,144 @@
+StateFormat: 2
+State:
+  Version: 0.181.3
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://nuphos-releases.s3.amazonaws.com/desktop/Nuphos-0.181.3-x64.exe
+  - Architecture: arm64
+    InstallerType: nullsoft
+    InstallerUrl: https://nuphos-releases.s3.amazonaws.com/desktop/Nuphos-0.181.3-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/nuphos/nuphos/releases
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Highlights
+      - Messages that were not sent: a message the server refused could disappear when a turn from another device was shown or started next. It now moves to the queued messages with the reason, and you can retry it or take it back. The same goes when you send another message yourself, and for the first message of a new chat (#8258, #8264, #8284).
+      - Queued messages: a message that waits behind a turn from another device is now shown as queued, also when the server answers slowly (#8237, #8243).
+      - Group chats: a group chat that was given a parent stays in the sidebar list instead of moving into a Bot's folded tree, and the Archived list always shows it (#8192). When you add a teammate's Bot, Nuphos now says that the Bot's owner can view the chat, and screen readers announce it (#8218, #8248).
+      - Custom providers: Test connection no longer follows a redirect to another address. It says where the URL points, so you can enter the address the provider answers at (#8241, #8267, #8275).
+      - OpenCode: signing in on Windows with an API key now connects the provider. If you signed in on Windows with an earlier version, sign in once more (#8225). Resetting OpenCode also clears its data folder in the gateway home (#8245).
+      - GitHub Copilot and MCP servers: when the names of two MCP servers overlap, such as files and files-team, each call is now approved and shown under its own server and tool name. A call Copilot makes without asking keeps Copilot's own title (#8263, #8305).
+      - GitHub Copilot and the Nuphos tools: the Nuphos tools now use their own name in GitHub Copilot, so they work next to the MCP servers you set up yourself. A conversation continued after this update may show one failed step before Copilot uses the new tool name (#8312).
+      - Agents on Windows: a turn no longer fails to start when Windows refuses the link to a team skill; the skill is copied instead (#8298).
+      - Antigravity: the Google Cloud location field now suggests global, us or eu. Saved regions still work (#8314).
+      - MCP servers: a new server can no longer take a name that reads like one of Nuphos's own (#8263).
+      - Settings: pressing Escape in a dialog closes only the dialog, and Settings stays open (#8261).
+      - Translations: Chinese and Thai now use one spelling for terms such as Base URL and provider (#8286, #8323).
+      The bundled Claude Agent SDK (0.3.358) and Codex CLI (0.180.0) are unchanged.
+      Compatibility
+
+      | Works with    | Minimum version         | Notes                                                                                                                                                     |
+      | ------------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+      | Backend       | Same as Desktop 0.181.2 | With a backend older than 0.201.6, a message can still look like a running turn while it is queued, and archiving a parent still archives its group chat. |
+      | Local runtime | Bundled                 | The same runtime files as Runtime 0.1.121.                                                                                                                |
+      | CLI           | any                     | No dependency changes.                                                                                                                                    |
+      | iOS / Android | any                     | No change.                                                                                                                                                |
+
+      A custom provider whose base URL redirects to another host now fails the connection test. Enter the URL the provider answers at instead.
+      Not verified: the packaged app of this version, the skill link fix on a real Windows computer, and GitHub Copilot with two overlapping MCP server names on macOS or Windows.
+      Upgrading from v0.181.2
+      The app downloads the update in the background, and the local runtime is updated with it. To get it right away, choose Restart in Settings → Updates. Otherwise it installs when you quit the app, or by itself after 10 minutes without keyboard or mouse input while no Task is running, if Install updates automatically is on. With a self-hosted backend, choose Check for updates there first.
+      What's Changed
+      - chore(deploy): use backend 0.201.2 and runtime 0.1.120 in self-hosted setups by @yuaanlin in https://github.com/nuphos/nuphos/pull/8197
+      - fix: keep a group chat with a parent from disappearing by @yuaanlin in https://github.com/nuphos/nuphos/pull/8192
+      - refactor(backend): register the team, member and computer routes by id by @pan93412 in https://github.com/nuphos/nuphos/pull/8191
+      - fix(backend): resend a prompt the runtime has no room for by @yuaanlin in https://github.com/nuphos/nuphos/pull/8196
+      - test(backend): stop minting logged tokens in an open-ended loop by @yuaanlin in https://github.com/nuphos/nuphos/pull/8199
+      - fix(backend): stop startup waiting for Redis once per cron Trigger by @yuaanlin in https://github.com/nuphos/nuphos/pull/8203
+      - test(desktop): wait for the AppImage itself before restarting it in the update e2e by @yuaanlin in https://github.com/nuphos/nuphos/pull/8200
+      - chore(release): backend 0.201.3 by @yuaanlin in https://github.com/nuphos/nuphos/pull/8205
+      - ci: keep backend unit tests from blocking on their own log output by @yuaanlin in https://github.com/nuphos/nuphos/pull/8204
+      - refactor(backend): register the sign-in, MCP and file transfer routes by id by @pan93412 in https://github.com/nuphos/nuphos/pull/8209
+      - fix(ios): return to an unfinished onboarding and let a failed first Bot be skipped by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/8207
+      - test(desktop): resize again on each ask of the terminal size by @yuaanlin in https://github.com/nuphos/nuphos/pull/8212
+      - fix(backend): keep schedules of Triggers enabled during startup by @yuaanlin in https://github.com/nuphos/nuphos/pull/8210
+      - fix(backend): stop startup scanning every panel snapshot by @yuaanlin in https://github.com/nuphos/nuphos/pull/8223
+      - fix(backend): say a Claude Code compaction loop plainly by @yuaanlin in https://github.com/nuphos/nuphos/pull/8215
+      - chore(release): backend 0.201.4 by @yuaanlin in https://github.com/nuphos/nuphos/pull/8236
+      - fix(desktop): tell that a teammate Bot's owner can view a group chat by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/8218
+      - fix(ios): show why a CLI update failed by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/8224
+      - fix(backend): stop reading a conversation's history to place its settings lines by @yuaanlin in https://github.com/nuphos/nuphos/pull/8239
+      - docs: add the Android AI subscription step to the Chinese mobile pages by @pan93412 in https://github.com/nuphos/nuphos/pull/8230
+      - docs: explain attaching photos and videos in chat by @pan93412 in https://github.com/nuphos/nuphos/pull/8231
+      - docs: describe Teammates' chats in Bot details by @pan93412 in https://github.com/nuphos/nuphos/pull/8232
+      - docs: note the iOS update prompt and the permission card time limit by @pan93412 in https://github.com/nuphos/nuphos/pull/8233
+      - fix(runtime): keep OpenCode sign-ins on Windows by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/8225
+      - fix(backend): redact keys in stored runtime state and in post notifications by @pan93412 in https://github.com/nuphos/nuphos/pull/8234
+      - fix: tell a resumed send that its message is queued by @yuaanlin in https://github.com/nuphos/nuphos/pull/8237
+      - chore(release): backend 0.201.5 by @yuaanlin in https://github.com/nuphos/nuphos/pull/8244
+      - fix(desktop): show a message as queued behind another client's turn by @yuaanlin in https://github.com/nuphos/nuphos/pull/8243
+      - fix(backend): keep a turn when the replica that took it over goes away by @yuaanlin in https://github.com/nuphos/nuphos/pull/8229
+      - refactor(backend): register the account and sign-in routes by id by @pan93412 in https://github.com/nuphos/nuphos/pull/8213
+      - fix(android): show when a teammate's Bot is working in a group chat by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/8242
+      - feat(ios): match chat rich text and attachments to Desktop by @leechenghsiu in https://github.com/nuphos/nuphos/pull/8220
+      - fix(scripts): stop the RFB latency probe failing and hanging CI by @yuaanlin in https://github.com/nuphos/nuphos/pull/8226
+      - chore(deploy): use backend 0.201.5 in self-hosted setups by @yuaanlin in https://github.com/nuphos/nuphos/pull/8253
+      - fix(desktop): keep a custom provider test on the provider's own host by @pan93412 in https://github.com/nuphos/nuphos/pull/8241
+      - fix(backend): store and send text redacted like the transcript by @yuaanlin in https://github.com/nuphos/nuphos/pull/8246
+      - fix(desktop): include the gateway data folder in OpenCode reset by @yuaanlin in https://github.com/nuphos/nuphos/pull/8245
+      - fix(desktop): announce the Bot owner note to screen readers by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/8248
+      - fix(backend): keep the newest messages in teammates' chats by @yuaanlin in https://github.com/nuphos/nuphos/pull/8254
+      - test(android): fix the thread race that crashes the integration card device test by @yuaanlin in https://github.com/nuphos/nuphos/pull/8250
+      - fix(backend): share the preset's key shapes with the synchronous scan by @yuaanlin in https://github.com/nuphos/nuphos/pull/8251
+      - refactor(backend): register the agent session routes by id by @pan93412 in https://github.com/nuphos/nuphos/pull/8256
+      - fix(desktop): keep a refused message when another client's turn is shown by @yuaanlin in https://github.com/nuphos/nuphos/pull/8258
+      - fix(desktop): keep Settings open when Escape closes a dialog by @yuaanlin in https://github.com/nuphos/nuphos/pull/8261
+      - fix(backend): keep a device stream open when its presence read fails by @yuaanlin in https://github.com/nuphos/nuphos/pull/8266
+      - chore(release): backend 0.201.6 by @yuaanlin in https://github.com/nuphos/nuphos/pull/8268
+      - fix(backend): redact keys in saved questions and Telegram posts as the chat does by @pan93412 in https://github.com/nuphos/nuphos/pull/8255
+      - fix(desktop): keep a refused message when another client's turn starts next by @yuaanlin in https://github.com/nuphos/nuphos/pull/8264
+      - fix(ios): open Nuphos links in interactive diagrams in the app by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/8260
+      - fix(desktop): name the resource when an Azure test is redirected by @pan93412 in https://github.com/nuphos/nuphos/pull/8267
+      - test(e2e): expect the removed Antigravity runtime's last model read by @yuaanlin in https://github.com/nuphos/nuphos/pull/8270
+      - test(backend): give the three-token redaction split test 30 s by @yuaanlin in https://github.com/nuphos/nuphos/pull/8272
+      - fix: tell two MCP servers with similar names apart by @pan93412 in https://github.com/nuphos/nuphos/pull/8263
+      - fix(desktop): carry headers and honor an aborted signal in one-off requests by @pan93412 in https://github.com/nuphos/nuphos/pull/8275
+      - docs: describe the approval choices for GitHub Copilot by @pan93412 in https://github.com/nuphos/nuphos/pull/8283
+      - fix(backend): check a Better Stack token with the first page only by @pan93412 in https://github.com/nuphos/nuphos/pull/8277
+      - fix(desktop): keep a refused message when another one is sent by @yuaanlin in https://github.com/nuphos/nuphos/pull/8284
+      - test(backend): send the long-run redaction test input in larger pieces by @yuaanlin in https://github.com/nuphos/nuphos/pull/8279
+      - fix(backend): redact keys printed in color or followed by an underscore by @pan93412 in https://github.com/nuphos/nuphos/pull/8304
+      - chore(release): backend 0.201.7, desktop 0.181.3, ios 0.83.0, android 1.60.4 by @yuaanlin in https://github.com/nuphos/nuphos/pull/8302
+      - docs: note attachment zipping and Teammates' chats limits by @pan93412 in https://github.com/nuphos/nuphos/pull/8273
+      - docs(runtimes): remove the Update all action that no app has by @pan93412 in https://github.com/nuphos/nuphos/pull/8289
+      - docs(runtimes): name the Sign in item for a signed-out runtime by @pan93412 in https://github.com/nuphos/nuphos/pull/8290
+      - docs(zh): use the labels the apps show on sign-in and Inbox pages by @pan93412 in https://github.com/nuphos/nuphos/pull/8291
+      - chore(deploy): use backend 0.201.6 in self-hosted setups by @yuaanlin in https://github.com/nuphos/nuphos/pull/8301
+      - fix(backend): do not treat a failed presence read as a free computer by @yuaanlin in https://github.com/nuphos/nuphos/pull/8287
+      - docs: match approval choices on the auto mode, Discord and Copilot pages by @pan93412 in https://github.com/nuphos/nuphos/pull/8299
+      - fix(desktop,docs): unify locale terminology and polish MCP docs wording by @pan93412 in https://github.com/nuphos/nuphos/pull/8286
+      - fix(backend): check the current role when a team MCP server is used by @pan93412 in https://github.com/nuphos/nuphos/pull/8280
+      - fix(desktop): keep the turn when Windows refuses a skill link by @yuaanlin in https://github.com/nuphos/nuphos/pull/8298
+      - fix(backend): do not read a failed presence read as a disconnected computer by @yuaanlin in https://github.com/nuphos/nuphos/pull/8310
+      - fix(backend): send and store text as the transcript keeps it by @yuaanlin in https://github.com/nuphos/nuphos/pull/8274
+      - fix(backend): check the conversation owner's role for shared connectors by @pan93412 in https://github.com/nuphos/nuphos/pull/8282
+      - fix(runtime): keep every Copilot tool call on screen with its description by @pan93412 in https://github.com/nuphos/nuphos/pull/8305
+      - fix(backend): type system sender origins and stop defaulting to GitHub instructions by @yuaanlin in https://github.com/nuphos/nuphos/pull/8307
+      - chore(backend): log large slow Redis replies, large snapshots and reconnect wakes by @yuaanlin in https://github.com/nuphos/nuphos/pull/8317
+      - fix(backend): read a written-out color code as one escape by @yuaanlin in https://github.com/nuphos/nuphos/pull/8318
+      - fix(agent): let an agent start a conversation with fewer connections by @pan93412 in https://github.com/nuphos/nuphos/pull/8288
+      - docs: clarify static-header MCP servers and agent tokens by @pan93412 in https://github.com/nuphos/nuphos/pull/8326
+      - docs: list the Google Cloud locations Antigravity accepts on the mobile page by @pan93412 in https://github.com/nuphos/nuphos/pull/8300
+      - fix(backend): keep the end of long terminal output in runtime snapshots by @yuaanlin in https://github.com/nuphos/nuphos/pull/8315
+      - refactor(backend): use one check for agent tokens in place of agentRun by @pan93412 in https://github.com/nuphos/nuphos/pull/8316
+      - fix(backend): check the member's role for linked resources by @pan93412 in https://github.com/nuphos/nuphos/pull/8325
+      - fix(agent): keep a selection that has only personal accounts by @pan93412 in https://github.com/nuphos/nuphos/pull/8321
+      - chore(release): backend 0.201.8 by @yuaanlin in https://github.com/nuphos/nuphos/pull/8333
+      - fix(backend): name the actions that need a recent verification by route by @pan93412 in https://github.com/nuphos/nuphos/pull/8322
+      - fix(desktop,docs): polish Base URL terminology and MCP docs wording by @pan93412 in https://github.com/nuphos/nuphos/pull/8323
+      - test(desktop): check one spelling per term in Chinese translations by @pan93412 in https://github.com/nuphos/nuphos/pull/8324
+      - fix: use Antigravity's Google Cloud locations and their hosts by @pan93412 in https://github.com/nuphos/nuphos/pull/8314
+      - docs(google-meet): use NUPHOS_COMPOSIO_* env var names for auto-join by @ds1s1s1 in https://github.com/nuphos/nuphos/pull/8311
+      - fix(backend): apply bot and task token rules to more team routes by @yuaanlin in https://github.com/nuphos/nuphos/pull/8340
+      - fix(backend): keep route ids when the registry is regenerated by @pan93412 in https://github.com/nuphos/nuphos/pull/8328
+      - fix(backend): apply the shared connector role rule to the Zeabur conversation routes by @yuaanlin in https://github.com/nuphos/nuphos/pull/8332
+      - fix(runtime): keep the Nuphos tools when Copilot has a server of the same name by @pan93412 in https://github.com/nuphos/nuphos/pull/8312
+      Full Changelog: https://github.com/nuphos/nuphos/compare/v0.181.2...v0.181.3
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/nuphos/nuphos/releases/tag/v0.181.3
+  ReleaseTime: 2026-12-26T21:49:30.0000000Z
