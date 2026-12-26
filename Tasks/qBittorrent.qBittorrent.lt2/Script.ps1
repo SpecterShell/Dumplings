@@ -1,50 +1,43 @@
 param($Context)
 
-$ProjectName = 'qbittorrent'
-$RootPath = '/qbittorrent-win32'
-$PatternFilename = 'qbittorrent-(\d+(?:\.\d+)+)/.+setup\.exe'
-
-$Object1 = Invoke-RestMethod -Uri "https://sourceforge.net/projects/${ProjectName}/rss?path=${RootPath}"
-$Assets = $Object1.Where({ $_.title.'#cdata-section' -match "^$([regex]::Escape($RootPath))/${PatternFilename}$" -and $_.title.'#cdata-section'.Contains('x64') -and $_.title.'#cdata-section'.Contains('lt20') }, 'First')[0]
+$Release = Invoke-DumplingsTaskSource
 
 # Version
-$Context.CurrentState.Version = [regex]::Match($Assets.title.'#cdata-section', "^$([regex]::Escape($RootPath))/${PatternFilename}").Groups[1].Value
+$Context.CurrentState.Version = $Release.tag_name -replace '^release-'
 
 # Installer
+$X64Asset = Select-DumplingsAsset -Assets $Release.assets -NamePattern '_lt20_x64_setup\.exe$' -Label 'Windows x64 libtorrent 2.0 installer'
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture = 'x64'
-  InstallerUrl = $Assets.link | ConvertTo-UnescapedUri
+  Architecture  = 'x64'
+  InstallerType = 'nullsoft'
+  InstallerUrl  = $X64Asset.browser_download_url | ConvertTo-UnescapedUri
 }
 
-$TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
-if ($TaskUpdate.NeedsMetadata) {
+$Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
+if ($Update.NeedsMetadata) {
   try {
     # ReleaseTime
-    $TaskUpdate.CandidateState.ReleaseTime = [datetime]::ParseExact($Assets.pubDate, 'ddd, dd MMM yyyy HH:mm:ss "UT"', (Get-Culture -Name 'en-US')) | ConvertTo-UtcDateTime -Id 'UTC'
-  } catch {
-    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
-  }
+    $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
-  try {
-    $Object2 = Invoke-RestMethod -Uri 'https://raw.githubusercontent.com/qbittorrent/qBittorrent-website/master/src/news.md' | Convert-MarkdownToHtml
-
-    $ReleaseNotesTitleNode = $Object2.SelectSingleNode("/h3[contains(.//text(), '$($TaskUpdate.CandidateState.Version)')]")
-    if ($ReleaseNotesTitleNode) {
-      # Remove the header of the library version table
-      $ReleaseNotesTitleNode.SelectSingleNode('./following-sibling::details/table/thead')?.Remove()
-
-      $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and $Node.Name -ne 'h3'; $Node = $Node.NextSibling) { $Node }
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       # ReleaseNotes (en-US)
-      $TaskUpdate.CandidateState.Locale += [ordered]@{
+      $Update.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+        Value  = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No meaningful release body for version $($Update.CandidateState.Version)"
+    }
+
+    # ReleaseNotesUrl (en-US)
+    $Update.CandidateState.Locale += [ordered]@{
+      Locale = 'en-US'
+      Key    = 'ReleaseNotesUrl'
+      Value  = $Release.html_url
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
 }
-Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate
+Complete-DumplingsTaskUpdate -Context $Context -Update $Update
