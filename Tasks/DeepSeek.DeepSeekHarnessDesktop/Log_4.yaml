@@ -1,0 +1,174 @@
+StateFormat: 2
+State:
+  Version: 0.4.0-rc.1
+  Installer:
+  - InstallerUrl: https://download.deepseek.com/dsh-desk/bin/win-x64/stable/deepseek-harness-0.4.0-rc.1-win-x64.exe
+  Locale:
+  - Key: ReleaseNotesUrl
+    Value: 
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/deepseek-ai/deepseek-harness/releases
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      New Features
+      - Add session full-text search: the sidebar now searches session titles, message text, thinking, and tool calls, and the model search tools use the same index. by @Magolor
+      - Added auxiliary model configuration, letting titles, translation, Timeline, and Auto review choose a model per task. See the upgrade guide for migration. by @tianyicui
+      - Workspaces can now be configured with multiple local folders. by @LegGasai
+      Improvements
+      - Improve responsiveness in long conversations while loading, scrolling, typing, streaming, and switching. by @imccyu
+      - Improved queued messages after Stop, which can now be resumed from the composer's primary button. by @liukx0205
+      - Improved the Session panel background job list: foreground commands are hidden until promoted, and task descriptions are shown first. by @Tuyixiang
+      - Improve chat text quoting: refine quote detection and preserve Markdown formatting in quoted content. by @yudshj
+      - New sessions inherit the agent team toggle state. by @Dudu-0223
+      - Improved CUA mouse and keyboard input with relative mouse movement and better system input authorization and target app activation. by @CreatixChu, @Tuyixiang
+      - CUA now shows a paused state while waiting for approvals, questions, or plan reviews, along with a new status hint pill. by @Tuyixiang
+      - The plugin manager now uses two-column navigation with a sticky search bar, places Connectors and custom MCP servers in the sidebar, and improves the Computer Use details view. by @lsdsjy, @winewill, @Yifffan
+      - Improved MCP server import with Kimi Code, ZCode, and Antigravity sources and refined handling of the import list. by @grllll
+      - Improve the layout, spacing, icons, and error handling of plugin and connector recommendation cards. by @Yifffan
+      - Improved composer statistics: generation speed now appears after the first Session step finishes, and turn and step counts come from Session stats. by @tianyicui
+      - Improved hover interaction responsiveness for large diffs in the Forge changes view. by @yudshj
+      - Improved sidebar PDF and Office previews with smoother scrolling and zooming for long documents. by @yudshj
+      Bug Fixes
+      - Fix forked subagents missing context from the current turn. by @Dudu-0223
+      - Fix unnecessary image quality loss from downscaling under the DeepSeek low pixel budget. by @Kingwl
+      - Fixed requests with tall screenshots being rejected by the model service on custom models. by @CreatixChu
+      - Fixed system prompt identity, runtime context, and tool order edits restarting services instead of applying live. by @LegGasai
+      - Fix Windows CUA clicks and drags being offset when monitors use different display scaling. by @huoyaoyuan
+      - Fixed macOS window captures selecting the CUA overlay and failing. by @yudshj
+      - Fixed macOS CUA reporting unknown key names for common key aliases. by @turtle2099, @CreatixChu
+      - Fix the Test connection button staying disabled after saving a secret on a custom MCP server page until you switch pages. by @grllll
+      - Fixed image display, file uploads, slash command recognition, keyboard button interaction, and post-restart streaming continuity and interruption source detection in QQ and Lark IM channels. by @std-microblock
+      - Fixed intermittent Session listing failures on Windows when multiple processes create Sessions at the same time. by @tianyicui
+      - Fixed the code review page failing to load GitHub data on Windows, and it now prompts to install gh or glab when needed. by @LegGasai
+      - LiveShare now supports sharing PTC sessions and uploading images and files from the composer. by @mektpoy
+      - Fixed workspace change snapshots unexpectedly triggering repository Git filters, hooks, and file monitors. by @CreatixChu
+      - Fix the view agents tool summary counting the root agent as a subagent. by @yudshj
+      - Fixed the model selection menu and context usage panel drifting away from their trigger buttons while model output streams. by @LegGasai
+      - Fixed greetings occasionally appearing on the blank home after sign-in. by @ZiyaZhang
+      - Fixed floating windows continuing to follow the pointer after releasing the mouse in right sidebar embedded pages. by @yudshj
+      - Fixed right sidebar layout transitions causing text reflow and reading position shifts when switching Sessions. by @turtle2099, @07akioni, @Yifffan, @std4453
+      - Fixed Desktop update restarts timing out while plugins keep long-lived connections open, and the confirmation dialog now lists the Sessions and background jobs that will be interrupted. by @winewill
+      - Fixed Desktop potentially losing its update channel subscription. by @winewill
+      - Fix the Windows Python SDK runtime failing to find bundled native modules when launched from a non-system drive. by @LegGasai
+      - Fixed the plus menu closing immediately when opened while typing a path. by @std4453
+      Chores
+      - Adjust context compaction and output limits: compact later and generate summaries directly while keeping tool results intact; replace all answered history with a checkpoint that references recent conversation. Check custom configs against the upgrade guide. by @grllll
+      - Sync upstream Cordis fiber task support: Fiber now exposes signal and task() to abort and await async work during unload. by @shigma
+      - Adjusted the Cordis associated service key separator from . to :, with legacy keys still supported. See the upgrade guide for migration. by @shigma
+      - Adjusted Cordis event listener options so ctx.on() and ctx.once() accept only an EventOptions object. See the upgrade guide for migration. by @shigma
+      - Upgraded the pi-ai dependency to 1.11.0. by @LegGasai
+      - Adjusted model setting defaults: new DeepSeek models now enable text and image input by default, and the Off reasoning level supports editing the API value. by @LegGasai
+      - Computer Use instructions now load on demand through the cua skill, reducing system prompt length and context overhead. by @kermanx
+      - Standardize the PTC runtime on scoped-repl, deprecate other execution-mode options, and follow the upgrade guide to migrate custom configs. by @kermanx
+      - Adjusted the PTC tools:sdk prompt structure to list each tool's description, inputs, and tools. signature in its own section. by @kermanx
+      - Use agents.create instead of AgentLoop.create to create agents; see the upgrade guide for migration. by @Dudu-0223
+      - Refactored Agent startup to use AgentFactory.start. Developers should follow the upgrade guide for migration. by @Dudu-0223
+      - Refactored the Agent and SubAgent interfaces, removing the agentCarrier and parentAgentOptionsForDelegation exports. Plugins should follow the upgrade guide. by @Dudu-0223
+      - The agent/request-finish event now replaces agent/request-error in the Agent Loop. See the upgrade guide for migration. by @grllll
+      - Refactored the Session fork APIs to unify branch Session creation and fixed forks of crashed Sessions including the crashed turn. Developers should follow the migration guide. by @liukx0205
+      - SessionPersistence now exposes capabilities and reserveDeletion interfaces. by @sjw1231
+      - Add an API to delete all sessions in a specified Workspace, and update the workspace/session-stop parameters; see the upgrade guide for migration. by @sjw1231
+      - Removed the workflow and Ralph tools, and custom profiles and plugins should follow the upgrade guide. by @Dudu-0223
+      - Removed the subagent structured-output protocol; callers now read the final reply, and migration steps are in the upgrade guide. by @Dudu-0223
+      - Custom presets and plugins now declare the native or PTC tool registry directly. The @deepseek-ai/dsh-agent-tool-presentation selector was removed; see the upgrade guide for migration. by @tianyicui
+      - Added rendering slots for sidebar workspace actions and marks. by @turtle1999
+      - Update custom MessageSourceMap augmentation to target @deepseek-ai/dsh-llm/types; see the upgrade guide for migration. by @imccyu
+      - Adjusted the system prompt so the coding assistant gives brief progress updates during multi-step tool tasks in Standard, PTC, and Creator modes. by @Dudu-0223
+      - Plugins generated in Creator mode are now enabled automatically, with no manual enable step in the plugin manager. by @Dudu-0223
+      - Tool calls inside run_code now inherit the sandbox escalation approved for the program. by @kermanx
+      - TypeScript 7.1 is now the default compiler, with TypeScript 6 available as the legacy fallback. by @imccyu
+      - Added Thread-as-Chat support to IM channels and unified chat resolution and message delivery. by @std-microblock
+      - Web now follows the same product analytics mechanism as Desktop. by @lsdsjy
+      - Linux desktop now supports installing, repairing, and removing the dsh terminal command from the app menu, with improved app entry points and window behavior. by @winewill
+      - Windows desktop now supports native ARM64 packaging, signing, and updates. by @yudshj
+      - Invalid desktop credential files now show the reason and can be reset. See the upgrade guide for migration. by @LegGasai
+      - Sidebar file previews now use CodeMirror, with smoother scrolling for long files and in-file search. by @yudshj
+      - Split the Forge service and worktree logic: Forge is divided into the status, actions, code, review, discussion, and viewer sub-services, and worktree logic is separated from Forge code review. Migrate related interfaces per the upgrade guide. by @LegGasai
+      Full Changelog: https://github.com/deepseek-ai/deepseek-harness/compare/dsh-v0.3.0-rc.5...dsh-v0.4.0-rc.1
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      新增功能
+      - 新增会话全文搜索：侧边栏可搜索会话标题、正文、思考和工具调用内容，并接入模型搜索工具。 @Magolor
+      - 新增辅助模型配置，可在标题、翻译、时间线和自动审查功能中按任务选择模型，迁移方式见升级指南。 @tianyicui
+      - 工作区支持配置多个本地目录。 @LegGasai
+      体验优化
+      - 改善长会话界面在加载、滚动、输入、输出、切换时的流畅度。 @imccyu
+      - 改善停止后的排队消息体验，可通过输入框主按钮恢复发送队列中的消息。 @liukx0205
+      - 改善会话面板的后台任务列表：隐藏尚未转入后台的前台命令，并优先显示任务描述。 @Tuyixiang
+      - 聊天文本引用优化引用检测机制，保留正文的 Markdown 格式。 @yudshj
+      - 新会话沿用智能体团队协作开关状态。 @Dudu-0223
+      - 改进 CUA 键鼠操作，新增鼠标相对位移，并改善系统键鼠授权与目标应用激活机制。 @CreatixChu, @Tuyixiang
+      - CUA 在审批、提问或方案评审等待时显示暂停状态，同时新增状态提示胶囊。 @Tuyixiang
+      - 插件管理采用双栏导航并固定搜索框，连接器与自定义 MCP 服务器在侧栏呈现，优化 Computer Use 详情。 @lsdsjy, @winewill, @Yifffan
+      - 改进 MCP 服务器导入：新增 Kimi Code、ZCode 和 Antigravity 来源，并优化导入列表的展示与提示。 @grllll
+      - 改善插件与连接器推荐卡布局、间距、图标和异常处理。 @Yifffan
+      - 改善对话输入框的统计展示，生成速度在会话首个步骤结束后显示，轮数和步数按会话统计展示。 @tianyicui
+      - 改善 Forge 变更视图中大型 diff 的悬停交互流畅度。 @yudshj
+      - 改善侧栏 PDF 与 Office 文档预览：长文档滚动和缩放更流畅。 @yudshj
+      问题修复
+      - 修复 Fork 子代理未包含当次轮次上下文的问题。 @Dudu-0223
+      - 修复 DeepSeek 模型低像素预算下图片缩小造成不必要的画质损失的问题。 @Kingwl
+      - 修复自定义模型发送长截图时请求被模型服务拒绝的问题。 @CreatixChu
+      - 修复修改系统提示词的身份、运行时上下文和工具顺序配置时触发服务重启的问题。 @LegGasai
+      - 修复 Windows CUA 在多显示器缩放比例不同时点击和拖拽位置偏移的问题。 @huoyaoyuan
+      - 修复 macOS 系统窗口截屏选中 CUA 提示面板导致失败的问题。 @yudshj
+      - 修复 macOS CUA 对常见按键别名报未知键名的问题。 @turtle2099, @CreatixChu
+      - 修复在自定义 MCP 服务器页面保存密钥后「测试连接」一直不可用、需切换页面才能恢复的问题。 @grllll
+      - 修复 QQ 与飞书 IM 渠道的图片显示、文件上传、斜杠命令识别、键盘按钮交互，以及宿主重启后的流式续写和中断来源判断问题。 @std-microblock
+      - 修复 Windows 上并发创建 Session 时 Session 列表偶发读取失败的问题。 @tianyicui
+      - 修复 Windows 上代码评审页读取 GitHub 数据的问题，并在需要时提示安装 gh 或 glab。 @LegGasai
+      - LiveShare 支持分享 PTC 会话、支持在输入框中上传图片和文件。 @mektpoy
+      - 修复工作区变更快照非预期触发仓库 Git 过滤器、钩子和文件监视器的问题。 @CreatixChu
+      - 修复查看智能体工具摘要把根智能体计入子智能体数量的问题。 @yudshj
+      - 修复模型流式输出时模型选择菜单和上下文用量面板偏离触发按钮的问题。 @LegGasai
+      - 修复登录后空白页面中问候语偶现的问题。 @ZiyaZhang
+      - 修复在右侧栏嵌入页面松开鼠标后浮窗继续跟随指针的问题。 @yudshj
+      - 修复切换会话时右侧栏布局过渡导致正文重排和阅读位置偏移的问题。 @turtle2099, @07akioni, @Yifffan, @std4453
+      - 修复桌面端在插件保持长连接时更新重启超时的问题，确认弹窗会提示将被中断的会话和后台任务。 @winewill
+      - 修复桌面端可能丢失更新渠道订阅的问题。 @winewill
+      - 修复 Windows 版 Python SDK 运行时从非系统盘启动时找不到内置原生模块的问题。 @LegGasai
+      - 修复在路径文本中点击加号菜单立即关闭的问题。 @std4453
+      其他变更
+      - 调整上下文压缩与输出上限：推迟压缩时机，触发时直接生成摘要并完整保留工具结果，以检查点替换全部已应答历史并引用近期对话。自定义配置需按升级指南适配。 @grllll
+      - 同步 Cordis 上游 Fiber 任务能力：Fiber 新增 signal 与 task()，用于在卸载时中止并等待异步任务完成。 @shigma
+      - 调整 Cordis 关联服务键名分隔符由 . 改为 :，历史写法仍兼容，请按升级指南迁移。 @shigma
+      - 调整 Cordis 事件监听选项，ctx.on() 和 ctx.once() 仅接受 EventOptions 对象，请按升级指南迁移。 @shigma
+      - 升级 pi-ai 依赖至 1.11.0。 @LegGasai
+      - 调整模型设置默认值：新增 DeepSeek 模型默认启用文本和图片输入，Off 推理档位支持编辑 API 参数值。 @LegGasai
+      - Computer Use 操作说明改为按需通过 cua 技能加载，减少系统提示词长度和上下文开销。 @kermanx
+      - PTC 运行时统一使用 scoped-repl 执行模式，弃用其他模式配置选项，自定义配置需按升级指南迁移。 @kermanx
+      - 调整 PTC 的 tools:sdk 提示词结构，按工具分节列出说明、入参和 tools. 函数签名。 @kermanx
+      - 使用 agents.create 代替 AgentLoop.create 创建 Agent，请按升级指南迁移。 @Dudu-0223
+      - Agent 重构启动接口至 AgentFactory.start，开发者按升级指南迁移。 @Dudu-0223
+      - Agent/SubAgent 重构接口，移除 agentCarrier、parentAgentOptionsForDelegation 导出，相关插件按升级指南迁移。 @Dudu-0223
+      - Agent Loop 模型请求结束由 agent/request-finish 取代 agent/request-error 事件，请按升级指南迁移。 @grllll
+      - 重构 Session fork 接口，统一分支会话创建流程，并修复崩溃后的 Session 创建分支包含崩溃轮次的问题，开发者请按照指南适配。 @liukx0205
+      - SessionPersistence 新增 capabilities 和 reserveDeletion 接口。 @sjw1231
+      - 支持删除指定 Workspace 所有会话接口，workspace/session-stop 参数调整，请按升级指南迁移。 @sjw1231
+      - 移除 workflow 和 Ralph 工具，相关自定义配置需按升级指南适配。 @Dudu-0223
+      - 移除子代理结构化输出协议，调用方改为读取最终回复，迁移方式见升级指南。 @Dudu-0223
+      - 自定义预设和插件改为直接声明原生或 PTC 工具注册表，移除 @deepseek-ai/dsh-agent-tool-presentation，迁移方式见升级指南。 @tianyicui
+      - 添加侧栏工作区操作和标记渲染插槽。 @turtle1999
+      - 调整自定义消息来源 MessageSourceMap 合并声明来源为 @deepseek-ai/dsh-llm/types，请按升级指南迁移。 @imccyu
+      - 调整系统提示词，在标准、PTC 和创造模式中引导编码助手在多步工具任务中简短汇报进展。 @Dudu-0223
+      - 支持自动启用创造模式生成的插件，不需要在插件管理页面手动启用。 @Dudu-0223
+      - run_code 获得沙箱提权后，程序内工具调用沿用该权限。 @kermanx
+      - 默认 TypeScript 编译器调整为 7.1，TypeScript 6 作为旧版回退选项。 @imccyu
+      - IM 渠道新增 Thread-as-Chat 支持并统一聊天解析与消息发送流程。 @std-microblock
+      - Web 端同步桌面端产品埋点行为机制。 @lsdsjy
+      - Linux 桌面端支持从应用菜单安装、修复和移除 dsh 终端命令，优化应用入口和窗口适配。 @winewill
+      - Windows 桌面端支持 ARM64 原生打包、签名与更新。 @yudshj
+      - 桌面端凭据文件无效时支持查看原因并重置，迁移方式见升级指南。 @LegGasai
+      - 侧边栏文件预览实现切换至 CodeMirror，支持长文件流畅滚动和文件内查找。 @yudshj
+      - 拆分 Forge 服务与工作树逻辑：将 Forge 拆分为 status、actions、code、review、discussion、viewer 六个子服务，工作树相关逻辑独立于 Forge 代码评审，相关接口请按升级指南迁移。 @LegGasai
+      This first release candidate for 0.4.0 summarizes the major user- and developer-facing changes since v0.3.0-rc.5.
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1
+  ReleaseTime: 2026-12-26T16:15:14.7780000Z
