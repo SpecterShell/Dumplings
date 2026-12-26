@@ -1,17 +1,21 @@
 param($Context)
 
-$ReleaseNotesUrl = 'https://www.thunderheadeng.com/docs/latest/pathfinder/'
-$Object1 = curl -fsSLA $DumplingsInternetExplorerUserAgent $ReleaseNotesUrl | Join-String -Separator "`n"
-$ReleaseNotesUrl = Join-Uri $ReleaseNotesUrl ([regex]::Match($Object1, 'var t="([^"]+)"').Groups[1].Value)
-$Object2 = curl -fsSLA $DumplingsInternetExplorerUserAgent $ReleaseNotesUrl | Join-String -Separator "`n"
-
-# Installer
-$Context.CurrentState.Installer += [ordered]@{
-  InstallerUrl = [regex]::Match($Object2, '"(https://www.thunderheadeng.net/releases/Pathfinder-[^"]+?\.msi)"').Groups[1].Value
+$Object1 = Invoke-RestMethod -Uri 'https://api.thunderheadeng.net/version.json'
+$Entry = @($Object1.pathfinder)[0]
+$Revision = ([string]$Entry.revision).Trim()
+if (-not $Revision) {
+  throw 'Pathfinder revision not found in version.json'
 }
 
 # Version
-$Context.CurrentState.Version = [regex]::Match($Context.CurrentState.Installer[0].InstallerUrl, '(\d+(?:-\d+)+)').Groups[1].Value.Replace('-', '.') -replace '^20'
+$Context.CurrentState.Version = $Revision -replace '^20'
+
+# Installer
+$Context.CurrentState.Installer += [ordered]@{
+  Architecture  = 'x64'
+  InstallerType = 'msi'
+  InstallerUrl  = "https://www.thunderheadeng.net/releases/Pathfinder-$($Revision.Replace('.', '-'))-x64-en.msi"
+}
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
@@ -23,6 +27,7 @@ if ($TaskUpdate.NeedsMetadata) {
   }
 
   try {
+    $ReleaseNotesUrl = if ($Entry.address) { [string]$Entry.address } else { 'https://www.thunderheadeng.com/docs/latest/pathfinder/' }
     # ReleaseNotesUrl (en-US)
     $Context.CurrentState.Locale += [ordered]@{
       Locale = 'en-US'
@@ -30,12 +35,15 @@ if ($TaskUpdate.NeedsMetadata) {
       Value  = $ReleaseNotesUrl
     }
 
-    $Object3 = $Object2 | ConvertFrom-Html
-    # ReleaseNotes (en-US)
-    $Context.CurrentState.Locale += [ordered]@{
-      Locale = 'en-US'
-      Key    = 'ReleaseNotes'
-      Value  = $Object3.SelectSingleNode('//main') | Get-TextContent | Format-Text
+    $Object2 = Invoke-WebRequest -Uri $ReleaseNotesUrl | ConvertFrom-Html
+    $MainNode = $Object2.SelectSingleNode('//main')
+    if ($MainNode) {
+      # ReleaseNotes (en-US)
+      $Context.CurrentState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotes'
+        Value  = $MainNode | Get-TextContent | Format-Text
+      }
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_

@@ -1,68 +1,64 @@
 param($Context)
 
-$Response1 = Invoke-WebRequest -Uri 'https://riot-optimizer.com/download/'
-$Object1 = $Response1 | ConvertFrom-Html
+$Version = ([string](Invoke-RestMethod -Uri 'https://riot-optimizer.com/_latest-version')).Trim()
+if ($Version -notmatch '^(\d+\.\d+)(?:\.\d+)*$') {
+  throw "Unexpected RIOT version: $Version"
+}
+$Series = $Matches[1]
 
 # Version
-$Versions = $Response1.Links | ForEach-Object { if ($_.href -match '^/download/thanks/RIOT-(\d+(?:\.\d+)+)-setup\.exe/?$') { $Matches[1] } }
-$Context.CurrentState.Version = $Versions | Select-Object -Unique | Sort-Object -Property { [ChunkVersion]$_ } -Bottom 1
-
-$Response2 = Invoke-WebRequest -Uri "https://riot-optimizer.com/download/thanks/RIOT-$($Context.CurrentState.Version)-setup.exe/"
+$Context.CurrentState.Version = $Version
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'nullsoft'
-  InstallerUrl  = ($Response2.Links | ForEach-Object href).Where({ $_.StartsWith('https://downloads.riot-optimizer.com/') -and $_.EndsWith('-setup.exe') }, 'First')[0]
+  InstallerUrl  = "https://downloads.riot-optimizer.com/$Series/RIOT-$Version-setup.exe"
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
 if ($Update.NeedsMetadata) {
   try {
-    # ReleaseNotesUrl (en-US)
-    $Update.CandidateState.Locale += [ordered]@{
-      Locale = 'en-US'
-      Key    = 'ReleaseNotesUrl'
-      Value  = 'https://riot-optimizer.com/changelog/'
-    }
+    $Changelog = Invoke-RestMethod -Uri 'https://riot-optimizer.com/_gui-changelog'
+    $Entry = @($Changelog).Where({ $_.version -eq $Update.CandidateState.Version }, 'First')[0]
 
-    $Version = $Update.CandidateState.Version
-    $Link = $Object1.SelectSingleNode("//a[@href='/changelog/$Version/' or (starts-with(@href, '/changelog/') and substring-after(@href, '#')='$Version')]").Attributes['href'].Value
-    if (-not $Link) { throw "No changelog link for $Version" }
-    $Uri = [uri]::new([uri]'https://riot-optimizer.com/', $Link)
-    $Object3 = Invoke-WebRequest -Uri $Uri | ConvertFrom-Html
-
-    if ($Uri.Fragment) {
-      $ReleaseNotesTitleNode = $Object3.SelectSingleNode("//article//h2[@id='$Version']")
-      if (-not $ReleaseNotesTitleNode) { throw "Missing changelog section for $Version" }
-      $Date = $ReleaseNotesTitleNode.SelectSingleNode('./following-sibling::*[1][self::p]')
-      $Notes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and $Node.Name -ne 'h2'; $Node = $Node.NextSibling) {
-        if ($Node -ne $Date) { $Node }
+    if ($Entry) {
+      if ($Entry.date) {
+        # ReleaseTime
+        $Update.CandidateState.ReleaseTime = [datetime]::ParseExact([string]$Entry.date, 'yyyy-MM-dd', [cultureinfo]::InvariantCulture)
       }
-      # ReleaseTime
-      $Update.CandidateState.ReleaseTime = [datetime]::ParseExact($Date.InnerText.Trim(), 'd MMMM yyyy', [cultureinfo]::InvariantCulture)
-    } else {
-      $ReleaseNotesTitleNode = $Object3.SelectSingleNode('//article/h1')
-      $Notes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node; $Node = $Node.NextSibling) { $Node }
-      # ReleaseTime
-      $Update.CandidateState.ReleaseTime = $Object3.SelectSingleNode('//article//time[@datetime]').Attributes['datetime'].Value
-    }
 
-    # ReleaseNotesUrl (en-US)
-    $Update.CandidateState.Locale += [ordered]@{
-      Locale = 'en-US'
-      Key    = 'ReleaseNotesUrl'
-      Value  = $Uri.AbsoluteUri
-    }
-    if ($ReleaseNotesTitleNode) {
-      # ReleaseNotes (en-US)
+      if ($Entry.url) {
+        # ReleaseNotesUrl (en-US)
+        $Update.CandidateState.Locale += [ordered]@{
+          Locale = 'en-US'
+          Key    = 'ReleaseNotesUrl'
+          Value  = [string]$Entry.url
+        }
+      }
+
+      if ($Entry.changelog) {
+        $NotesBody = ([string]$Entry.changelog) -replace '^\s*\d{1,2}\s+[A-Za-z]+\s+\d{4}\s*\r?\n+', ''
+        $ReleaseNotes = $NotesBody | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+        if ($ReleaseNotes) {
+          # ReleaseNotes (en-US)
+          $Update.CandidateState.Locale += [ordered]@{
+            Locale = 'en-US'
+            Key    = 'ReleaseNotes'
+            Value  = $ReleaseNotes
+          }
+        }
+      } else {
+        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Update.CandidateState.Version)"
+      }
+    } else {
+      # ReleaseNotesUrl (en-US)
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
-        Key    = 'ReleaseNotes'
-        Value  = $Notes | Get-TextContent | Format-Text
+        Key    = 'ReleaseNotesUrl'
+        Value  = 'https://riot-optimizer.com/changelog/'
       }
-    } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Update.CandidateState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No changelog entry for version $($Update.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
