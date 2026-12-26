@@ -1,0 +1,222 @@
+StateFormat: 2
+State:
+  Version: 2.3.12
+  Installer:
+  - InstallerUrl: https://github.com/lobehub/lobehub/releases/download/v2.3.12/LobeHub-2.3.12-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      From PR #25828: https://github.com/lobehub/lobehub/pull/25828
+      🚀 LobeHub Release (20261226)
+      Release Date: December 26, 2026
+      Since v2.3.11: 369 merged PRs · 11 contributors
+      The app now runs on the Hono server with Next.js removed, remote view reaches other Macs, iOS Simulators and Android phones, knowledge bases and documents share one entry, and memory, skills and models all gain explicit controls.
+
+      ✨ Highlights
+      - Next.js removed, Hono serves the app — the app ships from the Hono server, with translated SPA HTML metadata and inlined small chunks. (#25205, #25369, #25465)
+      - Remote view reaches more devices — another Mac's desktop, iOS Simulators and Android phones stream from the desktop, with clipboard sync, resolution/bitrate limits and Retina detail over the LAN. (#25466, #25492, #25421, #25529, #25537, #25616)
+      - Shared device exec approval — a member can ask for exec on a shared device and wait for approval. (#25270)
+      - Claude Opus 5.6 & Sonnet 5.6, Gemini Helium — new model cards, provider mirrors and Google runtime support, plus per-model preserve-thinking. (#25498, #25551, #25396, #25499)
+      - Memory gets explicit controls — add/update/remove for context, preference and activity memories, one search hit per matter, and a deployment-level lock on the background memory writer's model. (#25497, #25560, #25547)
+      - Artboards show rendered work — rendered work moves onto artboards instead of Canvas, with board tools in a bottom toolbar. (#25591, #25631)
+      - Projects merge goals into tasks — acceptance is dropped and the home composer is simplified. (#25387)
+      - Skills versioned on every write — library skill writes publish a version, the newest 100 versions are kept, and files are no longer copied per version. (#25325, #25568, #25573)
+      - Passkeys on the web — sign in with and manage passkeys from the web. (#25502)
+      - Knowledge base and documents share one entry — one knowledge base entry on by default, one tool for documents and knowledge bases, and agents can read, search and recover their own library. (#25695, #25632, #25630)
+      - Unified search overhaul — search gets a reworked experience with folded-step reveal. (#25633)
+      - An OIDC service in Go — a Go OIDC service lands behind a switch, signs internal tokens and exposes Prometheus metrics; new connectors and OAuth apps move to the OIDC domain. (#25640, #25637, #25736, #25742, #25743)
+      - File storage insight — storage usage is broken down by type, source and uploader, file references are recorded, and file cards gain download and preview. (#25688, #25596, #25723)
+      - MCP server at /mcp — MCP clients connect to a deployment at /mcp with an API key, or sign their user in through OAuth. (#25767, #25816)
+      - More from the command line — lh slide edits PowerPoint decks, lh skill push / pull / sync keeps skill folders and the library in step, and lh agent db works with an agent's hosted databases. (#25730, #25790, #25811)
+      - Find in topic — ⌘F opens a compact find bar over the conversation instead of the right sidebar. (#25758)
+
+      🏗️ Core Agent & Runtime
+      - The app is served from the Hono server after Next.js is removed; SPA HTML metadata is translated in the server bundle. (#25205, #25369)
+      - Caller tool calls stay off the send-path Redis circuit; a scope's circuit opens on a run of failures instead of one timeout. (#25366, #25334)
+      - Agent callbacks stop retrying when the record can never land; topic auto-summary settles content-moderation rejections and defers transient model failures. (#25353, #25336, #25393)
+      - Agent batch runs, knowledge search and document load rules stay within predictable limits; {{...}} written in chat messages is sent as-is. (#25106, #25122)
+      - Stale approval stops and busy-topic continuations answer 409; duplicate tool approvals are prevented and Stop is honored before persistence. (#25344, #25391)
+      - A tool call that keeps returning the same result is stopped; an unresolved tool name is recorded as its own completion reason. (#25473, #23530)
+      - Hetero: running Devin sessions can be steered without cancelling tools; Antigravity steering waits and errors are attributed to the right turn; resume replays are prevented. (#25405, #25477, #25476)
+      - A signed-out Cursor CLI reports auth_required; Claude Code tools that act outside LobeHub are disabled. (#25570, #25605)
+      - Agent context is restored when a topic switches directory on the same machine; runTask and runTasks inherit the dispatching run's device. (#25196, #21019)
+      - A run reports how long it works; group agents return member results to the supervisor. (#25602, #22423)
+      - The execution environment card is redesigned with config directory and env vars; environment settings are simplified and the Claude Code auth switch is restored. (#25187, #25592)
+      - 13 low-usage builtin tools are renamed from lobe- to builtin-, keeping saved permissions and skill lookups. (#25629, #25639)
+      - A deployment can withhold builtin tools, plug in a file editor and retire fully rolled out feature flags. (#25588, #25599, #25593)
+      - Knowledge base: one entry on by default; the knowledge base tool runs without approval except deleting a library; search, read and list show the folder path; discovery is covered with and without the merged tool. (#25695, #25663, #25658, #25731)
+      - Agent documents and knowledge bases share one tool, and agents can read, search and recover their own library. (#25632, #25630)
+      - A Workspace shares one concurrent-run cap; visitor turns are isolated from owner context and shared runs and files are scoped to the visitor. (#25667, #25687, #25697)
+      - A stopped run parked on an async tool ends; thinking that uses up the output limit is reported and the cap is raised at high effort; tool calls in progress show as in progress. (#25682, #25662, #25711)
+      - A browser-run topic continues the model after a tool is approved; a run refused before it starts is explained; managed credential commands say why they got no result. (#25610, #25690, #25684)
+      - Model runtime: adaptive thinking on Claude models that reject a manual budget; the Claude cache stays alive across steps longer than 5 minutes; Claude tool call IDs it accepts; reasoning shows on always-thinking Claude models when the switch was never set. (#25685, #25659, #25613, #25657)
+      - Model bank: audio provider cost and official cards; grok-imagine-image-2.0 gains 1.5k resolution and pricing. (#25643, #25694)
+      - MCP gives the model a tool's structured output once, on devices too; every featured Composio tool loads instead of the first 20; the browser accepts an empty oldText when filling a field. (#25612, #25674, #25678)
+      - Audio and video links without a file extension are analyzed; tool results cut inside an emoji are saved. (#25675, #25676)
+      - Errors: Cloud-only errors are marked with C and CLI agent failures get their own type; the Cloud tier digit is dropped from C references. (#25654, #25668)
+      - 7 more builtin tools are renamed from lobe- to builtin-, keeping saved permissions and skill lookups. (#25680)
+      - The reaper takes over a step that hangs, so a run no longer waits on it forever. (#25661)
+      - Claude Code can run apart from the device its tools act on, with tools proxied over MCP and device file commands in the CLI. (#25754, #25776)
+      - An agent can follow a workspace-level default model; availability and dispatch policy move to a deployment slot. (#25777, #25764)
+      - Agent documents recover from wrong document ids, missing parents and a raw < in edits. (#25752)
+      - Device dispatch, plan and security failures carry their own error codes; the question tool is recognised under its upcoming name. (#25718, #25726)
+
+      🧠 Memory, Skills & Agent Signal
+      - Memory: add/update/remove for context, preference and activity memories; explicit requests are recorded and other matters stay findable; one new matter is filed once. (#25497, #25575, #25638)
+      - Semantic memory search skips unembedded rows; each query matches on its own in the lexical leg; memories extract and consolidate automatically for covered users. (#25448, #25495, #25608)
+      - A deployment can lock the background memory writer's model; less is recorded and dropped rows are hidden. (#25547, #25560)
+      - Skills: a version is published on every library skill write, the newest 100 versions are kept, and updates re-apply on a newer version when there is no conflict. (#25325, #25568, #25475)
+      - Skill versions no longer store a copy of every file; skill replicas stay isolated across workspace switches. (#25573, #25586)
+      - createSkill names the missing arguments; unreadable skill packages answer 4xx; agents are asked to link a created skill by its name. (#25397, #25340, #25430)
+      - Agent signal: operation_analyses labels each turn with feedback; repeated workflows can be saved as skills without the Labs switch; the nightly review finds repeated jobs and the Skill Curator writes the skill. (#25318, #25440, #25561)
+      - "Save as skill" runs show the skill they wrote, and the entry is tracked. (#25648, #25554)
+      - An Agent can own emoji packs, and the run is named from lh emoji. (#25459)
+      - Memory stops filing memories under matters they only resemble. (#25732)
+      - Agent Signal runs the full nightly review for active users. (#25650)
+      - The user persona is kept as a document with history and can refresh weekly for covered users. (#25762)
+      - An agent's skill page opens without the layout skeleton and offers delete and add to library; skill links in chat open beside the conversation. (#25801, #25798, #25791)
+
+      - Self-evolution routes expertise and knowledge through one router, with reference data going to the agent's reference document. (#25509)
+      🖥️ Remote View, Desktop & Streaming
+      - Remote view opens on the desktop, guides missing permissions and sends dropped files; macOS local-network recovery is explained. (#25466, #25377)
+      - Another Mac's desktop and this Mac's Simulators stream in Remote view; Simulators open in the Portal with an optional 3D device frame and real materials. (#25492, #25543)
+      - Android phones stream and can be controlled in Remote view. (#25421)
+      - The viewer limits resolution and bitrate, asks for a keyframe while the picture waits, and receives Retina detail over the LAN. (#25537, #25615, #25616)
+      - Clipboard syncs automatically in remote view; a DevDock switch forces remote view through TURN, and TURN over TLS works behind Surge. (#25529, #25536, #25614)
+      - LobeHub gets its own executable UUIDs so remote view can reach the local network; a locked Mac can be unlocked from remote view. (#25372, #25378)
+      - The packaged stream host loads its native modules; gateway runs left by a quit or update are settled. (#25360, #25154)
+      - The embedded CLI updates over the air as its own OTA component; one-time device secrets (ASC/1) are served from LobeHub Desktop. (#24772, #25449)
+      - The browser agent works across multiple tabs; file links are built on EDGE_URL. (#25231, #25544)
+      - Desktop: sleeping Mac displays wake before capture starts; permission setup is guided on macOS 27.3 and later; dictation clipboard is delivered before the streamed paste. (#25727, #25710, #25656)
+      - Remote view syncs stream titles, keeps the viewer window at the picture's aspect ratio, and takes app shortcuts only while it is streaming. (#25808, #25783)
+      - Hetero agents show external agents' tool images and share a public agent's uploads; Claude Code progress updates show as message text. (#25708, #25500)
+
+      🖥️ CLI & Devices
+      - lh brief and conversations with an open decision; Channels can be listed and posted to from Topics and terminals; --channel reads another Channel from an Agent run. (#25471, #25416, #25414)
+      - lh topic view --text-only; lh message list and the message.listAll endpoint are removed. (#25496, #25512)
+      - lh market mcp refresh shows repo/enrichment diagnostics; lh emoji works from the desktop app on macOS; lh gen tts defaults to Gemini. (#25289, #25457, #25522)
+      - A member can ask for exec on a shared device and wait for approval; own devices are capped per plan and every add-device entry guides when the limit is reached. (#25270, #25538, #25542)
+      - Cloud machine sleep/wake aligns with human activity and file UX; fixed agents can be unbound and their creators are named. (#24397, #25510)
+      - Device commands get the run's own sign-in, run context and a sandbox marker; device runs stay in the topic's directory and refuse home-wide searches. (#25434, #25368, #25470)
+      - A slow device activity report lands, and a failed one is retried sooner. (#25107)
+      - Skills and Memory join the sidebar More menu; the Skills entry opens /agent/:aid/skills/:skillId beside Documents / Skills. (#25521, #25520)
+      - Workspace usage and balance merge into one settings page; Memory gets its own sidebar group under Agent. (#25370, #25451)
+      - Passkeys can move to a new RP ID; signed-in devices are listed with sign out of all devices. (#25501, #25524)
+      - A missing agent CLI installs on a device in one click; a run on the requester's own computer gets the saved keys they allowed; device grants gain scopes. (#25722, #25689, #25552)
+      - lh keeps working while npm is still processing a new CLI release; CLI releases are skipped when packed artifacts match npm latest. (#23324, #25693)
+      - lh file upload is documented and the legacy-plugin command is dropped; agent runs point to lh mcp request when connectors are refused. (#25709, #25714)
+      - Passkeys can be used to sign in and managed from the web. (#25502)
+      - A managed cloud device usage summary business slot is added; agent share config gains a visitor billingMode. (#25759, #25757)
+      - lh device commands reuse a local connection pool and show native cards and code diffs in chat. (#25806, #25805)
+      - Cloud devices show their specs on the card; only shared collaborative devices count toward the own-device quota. (#25774, #25787)
+
+      🖥️ User Experience
+      - Home: Recent conversations open beside the Home sidebar at /topic/:id, Home sends open in place with the composer sliding down, and the Add Agent button hides when the list overflows. (#25361, #25469, #25422)
+      - Sidebar: Recents last, Search beside the inbox, an unread dot, sender avatars on workspace Recent rows, and a # avatar badge on Channel run topics. (#25426, #25431, #25429)
+      - Projects open in their default channel; goals merge into tasks and the home composer is simplified. (#25562, #25387)
+      - Artboards show rendered work; board tools gather in a bottom toolbar; the comment add button uses a return icon. (#25591, #25631, #25598)
+      - Topic copy actions group into a Copy submenu, and the Channel source defaults on when the sidebar is on. (#25582, #25589, #25530, #25572)
+      - Chat input: Lobe Editor 7.4.1 and Lexical 0.46.0; WeType no longer restores deleted text inside quotes; an existing topic can switch its branch from the composer bar. (#24746, #25417, #25453)
+      - Chat: tool-less workflow collapse no longer sticks; Google RPC error reasons are preserved; inline code keeps brackets when converted to plain text. (#25454, #25461, #25526)
+      - The model switch panel gains a settings entry in the footer, and reasoning effort hides when a model has none. (#24316, #25601)
+      - Model bank: Claude Opus 5.6 & Sonnet 5.6 cards, mirrors and locales; Gemini Helium cards and Google runtime support; fal model cards are marked as official prices. (#25498, #25551, #25396, #25450, #25585)
+      - Image: the user's own request is passed to image routing and titles; unsupported param values are sanitized on dynamic routing. (#25460, #25455)
+      - Skills: the detail modal header aligns with its close button; working panel skill rows unify as preview + more menu; the Documents / Skills sidebar body is padded. (#25443, #25394, #25546)
+      - Agent: the saved prompt submits and exports off the Instruction page; the profile gains a bio setting and endpoint. (#25513, #25619)
+      - Agent library cards simplify to a patterned band; knowledge bases of every agent are listed in the Agents tab. (#25625, #25583)
+      - Marketplace: an Add menu with Add MCP server in the app catalog; Cloudflare connects through its full API MCP server. (#25519, #25438)
+      - A2UI inline cards reset leaked Markdown table styles; MCP App confirm dialogs get a proper footer; modal footers are standardized. (#25458, #25481, #25482)
+      - The OAuth consent page is redesigned as one compact card; connector OAuth results report to pages on either official origin. (#25487, #25484)
+      - WriteFile / MoveFiles approval cards render before args stream in; the command menu fixes workspace agent scoping, prompt filtering and recency sort. (#25511, #25603)
+      - Subscription workspace plan copy is added to the subscription namespace. (#25533)
+
+      - Dictation relays across sessions up to 5 minutes with a visible timer; outbound IM sends render as a message with attachments. (#25144, #25321)
+      - Realtime shows runs and briefs another client started without a reload; a link Work opens in the connected app that takes it. (#25472, #25474)
+      - Channel run topics open at the Agent's topic URL; a decision card contract and onBriefResolved slot land. (#25363, #25224)
+      - Environment settings gain a default working directory, the working directory is fixed alongside the device, and the authored document count limit gets a slot and banner. (#25507, #25221, #25539)
+      - Avatar picker offers Chief Agent illustrations; generated avatars cut the backdrop out. (#25456, #25435)
+      - Tasks: a Channel delivery turns the success notification off by default, and the result brief is skipped when a task posts to a Channel. (#25415, #25464)
+      - A site opens for review in site mode; Antigravity effort selection aligns with ACP and prefers native quota queries. (#25441, #25478)
+      - MCP does not call a device too old for app views when it only did not answer; the sandbox storage migration UI is retired. (#25493, #25480)
+      - Chat input keeps its git controls when a device dir still selects an old worktree; expertise gates only turns that ended in failure. (#25404, #25399)
+      - The settings search icon and placeholder align with the nav rows; subscription_account rollout flags are added. (#25356, #25432)
+      - A document whose title contains a dot opens in the editor, not as source; the missing 0256_user_bio snapshot is added. (#25590, #25653)
+      - The SPA bootstrap top-level read is guarded; a business slot is added below chat error cards. (#25516, #25555)
+      - The prompt builder, group and memory prompts align with their real tools; agent-signal feedback reads workspace turns and only the user's own messages. (#25532, #25549)
+      - The legacy plugin update route is retired; the legacy claw agent template and onAgentCreated stub are removed. (#23970, #25587)
+      - Copy: a refused workspace charge, the locked budget tab hint, a BYOK hint without the provider name, the cloud machine create modal description, agent share visitor tips and own device plan keys; the add menu no longer focuses upload file on open. (#25597, #25594, #25579, #25600, #25606, #25578, #25574)
+      - The full-quota connect banner is replaced by an upgrade and manage gate, and the persistent own-device quota banner is removed from the device list. (#25595, #25581)
+      - Sidebar private lock and pinned status icons are unified on agent rows. (#25584)
+      - Agent list: search and filters move into the header and default to all agents; members who left are grouped at the bottom; the label submenu icon aligns. (#25671, #25669, #25704)
+      - Chat: fill-in slots for opening questions; a tool call can be watched beside the conversation while it runs; approval cards show what a call does. (#25649, #25735, #25741)
+      - Chat: a builtin tool can register its own copy; the home model switch applies the model list guard; a business sidebar tab can open by default with its own icon. (#25716, #25672, #25719)
+      - A working directory opens in Finder and switches without waiting; Channel run topics open as regular conversations; the chat header gains space below it and guard banners are clarified. (#25720, #25729, #25646)
+      - Files: file cards gain download and preview; files show where they are used with Attachments & generations; delivered files show and the drive list is unblocked with library settings. (#25723, #25565, #25712)
+      - Library: a library is left as soon as it is deleted; search is added and the knowledge base gallery is capped at four columns; Settings keeps only the memory settings form. (#25753, #25750, #25647)
+      - Connector: an OAuth server that refuses select_account falls back. (#25724)
+      - Copy: workspace top-up balance past plan limits, upgrading past a scheduled change, and when extra file storage is billed. (#25699, #25692, #25681)
+      - Agent profile: 18 handmade avatar styles, CLI config directory and environment variables in the engine settings, a Skills icon, and pages a deployment can add to the sidebar. (#25788, #25800, #25797, #25803, #25789)
+      - Pages: typography follows the language of the text, with full-width Chinese punctuation and a heavier title. (#25784)
+      - Resources show and filter who made each document and file; the works gallery fills every row. (#25755, #25751)
+      - Files: PPT and PPTX files get a slide icon, icons fall back to local ones when the CDN fails, and attachments from clients that name no upload are listed. (#25760, #25772, #25773)
+      - Chat: every reply menu offers message and operation ids; hover no longer flickers during streaming auto-scroll. (#25775, #25771)
+      - Settings: the reasoning effort options of a custom model are tidied up, and the device tabs share the actions row. (#25814, #25796)
+      ⚡️ Performance
+      - Skill versions stop storing a copy of every file, while the newest 100 versions are kept. (#25573, #25568)
+      - Small common chunks are inlined in SPA builds; the app shell stops waiting on serial user-state fetches. (#25465, #25479)
+      - Large images list with resized copies. (#25550)
+      - Database: coverage returns to 100% and the unused MessageModel.queryAll and queryBySessionId are removed. (#25349, #25566, #25548)
+      - Server: large in-memory reads of stored files and remote binaries are capped and logged. (#25331)
+      - Long pages keep typing speed independent of their size. (#25706)
+      - Tool calls that name a file are indexed, so finding unused files no longer reads every tool call. (#25717)
+      - Database: files gain ref columns and file storage usage is broken down by type, source and uploader; a workspace storage cleanup can delete files the admin may not see. (#25596, #25688, #25713)
+
+      🔒 Security & Reliability
+      - Security: file ids are minted from a CSPRNG with 24 random chars. (#25338)
+      - Security: the live credential grant index is scoped by requester and workspace. (#25357)
+      - Security: the Market rejects identifiers that would re-route the server-side request, and @lobehub/market-sdk is upgraded to 0.53.1 for encoded request paths. (#25517, #25577)
+      - Security: Claude Code tools that act outside LobeHub are disabled in hetero agent runs. (#25605)
+      - Reliability: file records are never written without a name; hashless createFile and caller-caused rehostImage failures answer 4xx; 4xx answers log one warn line. (#25346, #25347, #25335)
+      - Reliability: model refusals in goal/criteria drafting answer their 4xx; a missing agent in the Market answers 404. (#25345, #25645)
+      - Reliability: credentials explain why a run cannot use a managed credential, and why a managed credential command returned no result. (#25216, #25569, #20701)
+      - Reliability: agent mail keeps loop-protected mail and suppresses only its wake. (#25439)
+      - Security: password reset links expire once the account email changes. (#25116)
+      - Security: OIDC signs in before the device-code form and keeps payloads out of adapter logs; an expired interaction link answers 400. (#25348, #25339)
+      - Security: a run on the requester's own computer only gets the saved keys they allowed. (#25689)
+      - Reliability: visitor turns are isolated from owner context and shared runs and files are scoped to the visitor. (#25687, #25697)
+      - Reliability: a stopped run parked on an async tool ends; tool calls in progress show as in progress. (#25682, #25711)
+      - Reliability: managed credential commands say why they got no result; a run refused before it starts is explained. (#25684, #25690)
+      - Reliability: a tool's structured output reaches the model once on devices too. (#25612)
+      - Security: operation ids stay out of shared topic messages. (#25799)
+      - Security: agent sharing code that self-hosted deployments do not run is moved out; the remaining slots refuse a visitor run by default. (#25804)
+      - Reliability: OIDC clients such as ChatGPT stay signed in when they ask for it, and clients can sign in with what /api/v1 says about itself. (#25770, #25768)
+
+      🔧 Tooling & CI
+      - Vercel deployment support is removed and docs updated for the Hono runtime; the Hono server deploys as a Vercel Function; PR previews move from Vercel to Railway. (#25373, #25398, #25468)
+      - Micro-app share/workbench previews are gated and the workbench build graph shrinks. (#25483)
+      - Cache, Codecov and overlay token actions run on Node.js 24; tsrs is upgraded to 7.1.0 with --fast. (#25403, #25444)
+      - Coding Plans docs drop API key access. (#25621)
+      - CI: CLI releases are skipped when packed artifacts match npm latest; Go service groundwork lands with a Go CI workflow. (#25693, #25637)
+      - Docs: self-hosting relative card links no longer 404; UX docs keep important and blocking action buttons from being weakened. (#25673, #25652)
+      - OIDC: new connectors and OAuth apps move to the OIDC domain with Edge Config; the server names its OIDC service address to desktop and CLI; OIDC_ISSUER_ORIGIN is removed. (#25743, #25745, #25746)
+      - Internal ConnectRPC calls answer on a port of their own; standalone sign-in pages build again. (#25738, #25739)
+      - OIDC: app owners are guided to the new endpoint and can finish the move; a deployment can serve the sign-in pages on another domain. (#25761, #25817)
+      - CI keeps nested folders when the business repository is overlaid, which unblocks the desktop type check. (#25766)
+
+      ⚙️ Upgrade notes
+      - Database: migrations 0250–0261 run on startup. They add tables, columns and indexes, and rebuild two indexes on device and credential grants; back up before upgrading. Migration 0261 builds two indexes on message_plugins and blocks writes to that table while it runs, so a large self-hosted database can create them with CREATE INDEX CONCURRENTLY first. (#25717)
+      - MCP: the endpoint is /mcp on your own origin. /api/v1/mcp is removed without a redirect. (#25767)
+
+      👥 Contributors
+      Huge thanks to 11 contributors who shipped 369 merged PRs this cycle.
+      @ImSingee · @invzhi · @LeonEvo1103 · @arvinxx · @Innei · @AmAzing129 · @tjx666 · @rdmclin2 · @nekomeowww · @MarioJames · @ONLY-yours
+      Plus @lobehub-coder, @lobehubbot and renovate[bot] for maintenance.
+
+      Full Changelog: v2.3.11...release/weekly-20261226
+
+      🤖 Generated with Claude Code
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/lobehub/lobehub/releases/tag/v2.3.12
+  ReleaseTime: 2026-12-26T04:31:02.0000000Z

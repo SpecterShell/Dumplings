@@ -1,0 +1,263 @@
+StateFormat: 2
+State:
+  Version: 0.1.109
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.1.109/Kettu-0.1.109-x64-setup.exe
+  - Architecture: arm64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.1.109/Kettu-0.1.109-arm64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Desktop, Web, and Daemon v0.1.109: interactive reply cards, a draggable floating side chat window with prompt cache reuse, a rebuilt Marketplace with author profiles, feedback, and tips, interactive diagram and canvas editing, imports from Orca, T3 Code, and Paseo, custom gateway model discovery, SSH host connection modes, power saving mode, and 150+ reliability fixes.
+      What changed
+      Highlight
+      Reply cards, floating side chat, and a rebuilt Marketplace
+      Agents can draw 20 built-in, Marketplace, or saved interactive cards in replies; side chats live in a draggable forked window that reuses prompt cache; and every Marketplace page is redesigned with author profiles, feedback, and tips.
+      New
+      - Sessions Reply cards: Agents draw 20 built-in interactive cards directly in replies from Markdown tables, with a toggle under Settings > Conversation (#11887).
+      - Sessions Save reply pages as cards: Save a drawn reply page as a reusable card with save_card, then edit, publish, or toggle it from replies or Marketplace (#11948).
+      - Sessions Inline generated images: Replies show pictures from any agent or MCP image tool with placeholders while generating and clear error states (#11907).
+      - Sessions Remembered effort per model: Remember your manually chosen reasoning effort per agent and model across new sessions and model switches (#11449).
+      - Sessions Timestamps, outline counts, and turn usage: Hover message times for exact timestamps, see total turns in the outline, and pick cost, tokens, or both per turn (#11431, thanks @DamianD1cky, @WoHenShuai233).
+      - Side chat Floating side chat window: Move side chats into a draggable bottom-right forked session window that reuses prompt cache, defaults to read-only, and sends answers back (#11903, thanks @chansky6, @Hiraly-wang, @jintongxu, @Silhouette-my, @ZC-eto).
+      - Side chat Export side chats: Export side chat conversations from the pane menu to Markdown or export plugins without mixing in main messages (#11464).
+      - Marketplace Rebuilt Marketplace: Redesigned every page with one top bar, uniform cards, clear Install/Connect/Use buttons, scoped search, Recently updated sort, author profiles, feedback, and tips (#11984, #11402, thanks @mjnhmd, @nianlee-official).
+      - Marketplace Cards for replies: Install reply cards from the Marketplace, a folder, or GitHub so agents draw them in offline sandboxes and fall back to plain tables (#11923).
+      - Artifacts Draw and edit diagrams: Diagram Edit mode adds interactive shapes, swimlanes, port chaining, snapping, starter templates, two-way Mermaid sync, and node-level agent locks (#11140).
+      - Artifacts Live embedded diagrams: Embed live references to same-project diagrams in documents and slides, syncing edits live and baking static images on export and publish (#11071).
+      - Artifacts Arrange canvas frames: Move, marquee-select, snap, add, tidy, inspect, and delete canvas frames in Edit mode, with unified save status in the viewer top bar (#11061).
+      - Artifacts Batch comments and review: Collect draft comments across all six artifact kinds, send them in one batch, and review changes one by one with Before/After toggles (#11072).
+      - Artifacts Presence faces and one-press follow: See active agents, paired devices, and published visitors in the artifact bar, and click an agent face to follow its edits (#11351).
+      - Import Orca, T3 Code, and Paseo: Open imports from Orca, T3 Code, and Paseo via the signed migration helper, with missing-folder recovery, cleaner Codex history, and tool icons (#11900).
+      - Agents Custom gateway models: Discover and list models from gateways configured in Claude Code or Codex settings while keeping configured model names, order, and live refreshes (#11865, #11902, #11909).
+      - Agents Antigravity idle /compact threshold: Configure the idle /compact trigger percentage (10%–100% or Off, default 85%) on the Antigravity settings page (#11452, thanks @Junyi-99).
+      - Projects Multi-page project settings: Unified five-page project dialog (General, Folders, Skills, MCP servers, Worktrees) that applies each change immediately (#11822).
+      - Projects Shared linked folders: Projects can link folders belonging to or linked by other projects while keeping sessions under the project they started from (#11807, thanks @yungyu16).
+      - Projects Per-project skills: Scope installed skills to chosen projects or exclude specific projects, matching MCP server project scoping (#11816, thanks @uio-o).
+      - Remote SSH host connection modes: Choose On launch, On demand, or Manual mode per SSH host with Connect/Disconnect controls, idle auto-disconnect, and transparent wake (#11866, #11889, thanks @KirishimaRin).
+      - Remote Followed Live Activity updates: Keep followed Bot, project, session, and task Live Activity cards updated while the mobile app is closed (#11488).
+      - Appearance Power saving mode: Settings > Appearance > Motion adds a local Power saving switch capping streaming redraws at 5 fps, and idle Bot avatars now rest instead of looping (#11825).
+      - Bots Hide paused Bots and Copy session ID: Hide paused idle Bots from sidebar lists with a footer toggle, and copy canonical session IDs from Bot chat menus (#11422).
+      - Bots Session stats in Bot work bar: Watch-only Bot work sessions show model, effort, speed, prompt cache, quota, and context usage in the bottom bar (#11468, #11735).
+      - Files Resizable file list rail: Drag the file list edge in both docked and overlay modes with one remembered width, double-click reset, and truncated-name tooltips (#11417, thanks @usercnmd).
+      - Workflows Configurable parallel step limit: Set per-workflow limits.parallel (1–12, default 3) in the editor and YAML with compatibility notices when sharing (#11445, thanks @Junyi-99).
+      - Notices In-app notice duration: Choose 6s, 15s, 30s, or Until closed under Settings > Notifications, with merged cards, Dismiss all, and auto-dismiss on open (#11447, thanks @cyancity).
+      - Computer User-blocked apps list: Block specific applications in Computer use settings so agents cannot inspect or control them (#11448, thanks @Junyi-99).
+      - App Restart Kettu: Restart directly from the macOS app menu, system tray, or Settings > Advanced while keeping open windows, sessions, and drafts (#11480, thanks @Celer-Chen).
+      - Plugins New-session project context: Pass the selected New session project on composer action and menu clicks to plugins with matching permissions (#11451).
+      Improved
+      - Sessions Faster thread scrolling: Dropped universal sibling CSS selectors so prepending history avoids full subtree style recalculation (#11685, thanks @cyancity).
+      - Sessions Consistent lone tool rows: Standalone tool calls match folded run rows in layout and always show expandable output states (#11827).
+      - Sessions Danger-styled stop button: The Stop button beside running work above the composer matches other danger-styled stop controls (#11789).
+      - Files Sharper Files icon: Redrew the top bar and side panel Files icon as a clean single-path folder outline at 16 px (#11885).
+      - Settings Clearer per-computer relay wording: Rewrote per-computer relay route options in plain language with one-sentence explanations (#11410, thanks @nianlee-official).
+      - Agents Unified model catalog dispatch: Consolidated per-agent model catalog scoping, limit rejection tracking, and options freshness policies (#11450, #11455, thanks @Junyi-99).
+      Fixed
+      - App Long streaming replies arriving in one burst no longer freeze the window while tracking animations (#11792).
+      - App Fresh installs defer Kettu server and update checks until onboarding picks Local or Account mode, and Local mode checks updates strictly from GitHub (#11362, thanks @Karry-cod).
+      - App macOS Beta-to-Stable switches warn when a staged update will still install on quit, and startup cleans orphaned crashpad processes (#11635, thanks @Junyi-99, @nanhua1yue-pixel).
+      - App Packaged macOS builds include localized permission copy and the macOS 15+ Local Network usage description (#11654, thanks @Karry-cod).
+      - App Quit confirmation falls back to a native dialog when unresponsive, tray menus show custom shortcuts, and native full-screen windows restore reliably (#11684, #11848, thanks @Junyi-99, @Karry-cod).
+      - App Stale tray windows no longer clear active tray state, Linux AppImage relaunches keep flags, and cache popovers keep stable timestamps (#11764, thanks @songxff).
+      - App Sharing uploads enforce timeouts, native quit dialogs serialize cleanly, and iOS simulator frame and screenshot requests time out and recover (#11904, #11919, thanks @qq01-hub).
+      - App iOS device helper teardown finishes before reopening streams, and the Linux Wayland sleep inhibitor reacquires with backoff after exits (#11954, thanks @qq01-hub).
+      - App Failed window loads drop queued commands, Windows taskbar badges retry after errors, and filenames strip bidirectional control characters (#11957, thanks @Karry-cod, @qq01-hub).
+      - App External kettu://artifact and kettu://request links validate targets and safely open existing artifacts or Bot requests (#11647, thanks @Karry-cod).
+      - App Clicking session, task, workflow, terminal, or project group titles to rename no longer shifts text at any zoom or font size (#11804).
+      - App Marketplace downloads enforce byte caps, Beta verification votes ignore stale results, and recreated watched folders detect Linux inode reuse (#11976, #11983, thanks @Karry-cod, @qq01-hub).
+      - Sessions Picking an agent's own model on closed or provider-backed sessions keeps the choice and previews staged model, effort, speed, and context accurately (#11354).
+      - Sessions Releasing or restarting right after switching agents keeps the pending thread, and idle auto-archive skips sessions with open reminders (#11579, #11592, thanks @Junyi-99).
+      - Sessions Reasoning effort stays consistent across provider refreshes, alias updates, live model switches, and re-attached sessions (#11580, #11709, thanks @chiamsun, @songxff, @uncledrewzhaopeng, @X-Luminous).
+      - Sessions Finished replies before a steered message, sub-session report, or background task stay unfolded instead of collapsing into steps (#11598, thanks @dashitongzhi, @GaryLee271, @Harukili0321).
+      - Sessions Mid-turn steering falls back cleanly when cancelled or deferred, and local unconfirmed send checks time out with Retry and Dismiss (#11634, #11644, thanks @0717wuwang, @dashitongzhi).
+      - Sessions Sub-agent cards use a separate observer pool so they do not evict user sessions, and large live-patch images transfer by blob reference (#11650, thanks @cyancity).
+      - Sessions Provider handoffs and agent retries preserve permission modes fail-closed, inherit bound providers, and keep queued switches on mid-turn exit (#11682, thanks @songxff).
+      - Sessions Sub-sessions deliver final reports once background work finishes or stalls, and missing remote Bot work sessions reconcile cleanly (#11708, #11850, thanks @DoshideDK).
+      - Sessions Remote session keys are scoped per host across stores, browser tabs, notifications, and drafts, and missing sessions show Retry instead of blank (#11781, #11808, thanks @yxn3hc).
+      - Sessions Scheduled background tasks show a static clock, next trigger time, and working Cancel or quota guidance separate from running tasks (#11806).
+      - Sessions Overlapping session loads, closes, and deletes serialize per session so closing aborts stuck startups without disrupting sibling sessions (#11824, thanks @songxff).
+      - Sessions Copied Bot workspace sessions outside projects stay visible as scratch sessions, and external CLI/SDK writers are detected accurately (#11867, thanks @Soullqs, @Zheng-up).
+      - Sessions Handoff summaries mark undone edits and keep failed tool diagnostics, outline turn counts skip steered messages, and sub-agent menus retry (#11877, thanks @chansky6, @chiamsun, @Karry-cod).
+      - Sessions Streamed Claude thoughts close cleanly, long separator markers wrap in narrow panes, and Role settings list bound provider models clearly (#11880, thanks @Harukili0321, @yuni-xiaochen).
+      - Sessions Queue pause state survives idle releases, restarted terminals stay open, and pairing notices received while focused no longer repeat (#11944, thanks @cyancity, @qq01-hub).
+      - Sessions Turn undo never deletes existing files when snapshots are missing or unchanged, and preserves exact CRLF, CR, and mixed line endings (#11549, thanks @Junyi-99).
+      - Sessions Drag-selecting text reliably shows the Quote/Reply popover, and long links or chips wrap cleanly inside narrow user bubbles (#11358, #11787, thanks @ShawEw).
+      - Sessions Empty or unclosed LaTeX formulas stay raw without flashing, copying keeps LaTeX, Find highlights formulas, and images in tables get room (#11401, #11778).
+      - Sessions Session interactive card drafts persist across switches without saving secrets to disk, and completed remote handoffs clear stale strips (#11575, #11791, thanks @KaisonLiu, @tianlrz).
+      - Composer Bot handoffs, /btw side chat, workflows, and cross-host sends expand quotes and mentions consistently, and thumbnails and undo behave reliably (#11593, thanks @chiamsun, @Karry-cod, @tianlrz).
+      - Side chat Side chat keeps active drafts during tab sync, drops thumbnails before images on cap, scrolls at 50 entries, records models on export, and tightens read-only checks (#11699, #11967, thanks @chiamsun, @Karry-cod).
+      - Agents Leading thinking tags in Codex split into thoughts, agent switches reset suggestion routes, and hidden sessions no longer block auth stops (#11360, #11373).
+      - Agents Closed Codex threads clean up cleanly, Antigravity logout releases idle sessions first, and slow host startups extend ready deadlines while advancing (#11693, #11769, thanks @songxff).
+      - Claude Code Hidden Claude utility sessions use the selected Kettu provider, Windows long-paths env skips sanitizing harnesses, and custom providers keep auto-compact aligned (#11696, #11982, #11993, thanks @Kel077).
+      - Antigravity Idle /compact uses post-compact usage as baseline, failed session/resume falls back to session/load, settings tags strip cleanly, and blocked mode switches warn (#11711, #11714, #11828, thanks @DoraJasmine, @Hi-Jiajun, @songxff).
+      - Kiro Kiro keeps cached models and usage while refreshing expired access tokens and counts unexpired bonus credits instead of showing exhausted (#11786, #11981, thanks @manuelm02).
+      - CodeBuddy CodeBuddy permission modes rank accurately on the shared scale, and explicit routine permission modes enforce gates on unranked harnesses (#11980, thanks @mlosun, @wxai2324).
+      - Model API Corrupt or unreadable providers.json stays read-only with a backup, saves queue on cloned state, and legacy prices missing currency normalize (#11541, #11710, thanks @Junyi-99, @Karry-cod, @songxff).
+      - Artifacts Artifact modified times and sorts use real content update time across all views, and document quote highlights map accurately across math and blocks (#11358, #11446, #11651, thanks @Karry-cod, @nianlee-official, @uncledrewzhaopeng).
+      - Artifacts Diagram saves reject stale version conflicts, align parallel edges, flush edits on unmount, cancel on Escape, lock Shift drags, and rewrite embedded refs (#11542, #11695, thanks @chiamsun, @Karry-cod, @songxff).
+      - Artifacts Canvas Tweak inputs keep live typing, stopping queued comment batches leaves later batches intact, and kettu://artifact links open inside documents (#11586, thanks @chiamsun, @onlunar, @tianlrz).
+      - Artifacts Word exports keep blank table columns, published slides handle missing diagrams, CSV exports escape formulas, and Office XML handles CDATA safely (#11633, #11768, thanks @chiamsun, @Karry-cod).
+      - Artifacts Shift-constrained canvas frame drags snap along the free axis, clearing geometry or card number inputs restores previous values, and exports guard paths and symlinks (#11649, #11835, #11858, #11868, #11928, thanks @chiamsun, @Karry-cod, @qq01-hub, @tianlrz).
+      - Bots Bot Today list and footer count match in local timezone with Show all, and today's failed outgoing handoffs appear in Not done (#11356, #11381, thanks @WJMA-GIT).
+      - Bots Bot moves, deletes, and imports preserve links, permissions, and avatars, validate cross-platform path collisions, warn on Routines/Webhooks/replicas, and guard worktree copies and SSH grants (#11551, #11584, #11683, #11823, thanks @Karry-cod, @songxff, @tianlrz).
+      - Bots Inbound Bot messages note dropped attachments and truncated text, freed concurrency slots wake queued Bots, and partial update_bot edits keep existing grants (#11636, #11784, thanks @Hi-Jiajun, @Karry-cod, @tianlrz).
+      - Bots Bot worktrees stay intact while waiting for usage-limit continuation, externally removed worktree branches auto-archive, and drainer errors no longer stall other Bots (#11810, #11821, #11813, thanks @Hi-Jiajun, @Karry-cod).
+      - Bots Bot targets isolate per host, seen failures clear sidebar errors, built-in Bot chats support selection quotes, form drafts survive delayed creates, paging drops stale hosts, and iPhone Safari plays videos inline (#11863, #11876, #11968, thanks @Amadeus1P048596, @chiamsun, @Karry-cod, @novcky, @qq01-hub, @qybgh, @songxff).
+      - Workflows Review cards stay scrollable at minimum height, back-arrow lanes fit long labels, and waiting task Handle now opens deliverables beside the workbench (#11350, #11582, thanks @Dre-art, @onlunar).
+      - Workflows Local step failures surface clearly, cross-review rechecks separation after fallbacks, circuit breakers exclude pauses and survive sleep/restart, end-merge conflicts show user controls, and initiating Bots can manage their own steps (#11550, #11659, #11819, thanks @a6996660, @songxff, @tianlrz, @uncledrewzhaopeng).
+      - Workflows Failed remote step stops retry with backoff and remote-clock guards, remote steps carry only named tools, waiting-card drafts persist, rejection Cmd/Ctrl+Enter does not approve, and invalid YAML is blocked (#11581, #11591, #11575, #11791, thanks @Karry-cod, @tianlrz).
+      - Routines Routine headers always show a rename button with a 24-hour clock picker, deleting large run histories no longer times out, and one-time waits confirm persistence before starting (#11407, #11689, #11975, thanks @echogyf, @ji233-Sun, @qq01-hub).
+      - Marketplace Editing a GitHub URL clears old scans, invalid URLs and JSON show localized errors, category searches retry cleanly, multi-word queries match skills, OAuth retries keep agents, theme undo confirms conflicts, and server.json validates consistently (#11656, #11712, #11772, thanks @chiamsun, @Karry-cod, @songxff, @tianlrz, @Yezh1i).
+      - Files Unsaved drafts pin automatically against preview eviction, >1 MB external editor opens sanitize AppImage env, Markdown previews load relative images safely, and clamped narrow rails keep remembered width (#11680, #11702, thanks @Karry-cod, @Yezh1i).
+      - Files Split-diff find scrolls horizontally to matches, find bars stay below drawers, read-only checkboxes stay disabled, filename rules align across platforms, file watches evict LRU folders, and wide tables scroll horizontally (#11879, #11908, #11967, #11848, thanks @chiamsun, @Karry-cod, @qq01-hub).
+      - Projects Missing project folders recover automatically on focus, resume, or Recheck, terminal config edits fail closed when backup ledgers are unwritable, and project moves block parent traversal (#11696, #11977, thanks @DamianD1cky, @qq01-hub).
+      - Sidebar Dissolved group undo restores pins and order, group dialogs submit on Enter, Include archived finds archived projects, folded Bot avatars no longer stick +N, workspace menus summarize neatly, and custom New session shortcuts show everywhere (#11905, #11945, #11787, #11575, #11931, thanks @dzshzx, @Karry-cod, @stlyx, @tianlrz, @yepyeel).
+      - Settings Role slugs strip punctuation with start validation, long paths middle-truncate cleanly, sync errors stay on their own rows, and out-of-range appearance numbers revert with hints (#11347, #11787, thanks @Karry-cod, @novcky).
+      - Cloud Sync Cloud Sync prevents name-conflict tombstones and field-loss merges, normalizes legacy settings without loops or duplicate snapshots, guards case-colliding stems, and stops handled reminders from returning (#11652, #11688, #11833, thanks @Az0809, @Karry-cod, @songxff).
+      - Usage Gemini CLI counts sub-agent logs, Antigravity clamps >100% fractions, Claude polling prefers freshest responses, Qwen Code avoids double-counting reasoning, and macOS reads real vm_stat page sizes (#11630, thanks @chiamsun, @Harukili0321, @hbw00111, @tianlrz).
+      - Import Deselecting import rows clears selection styling, discovery skips named pipes and normalizes timestamps, offline migration enforces Bot limits, and Codex Guardian/sub-agent rollouts are excluded (#11768, #11974, #11981, #11990, thanks @iqiuzixuan, @Karry-cod, @soledadvb).
+      - Browser Loading browser menus stay clickable, subframe redirects skip origin prompts, cross-origin POSTs warn instead of downgrading to GET, high-DPI scrolled screenshots align, isolated Bots always use built-in, and extension connections stay profile-isolated (#11358, #11658, #11761, #11848, #11831, thanks @harlanwei, @Junyi-99, @tianlrz).
+      - Terminal Agent terminal runs avoid terminals with unsubmitted typing, large pastes chunk safely, reattach suppresses stale query replies, ssh_exec handles trailing comments/heredocs, and Windows command tracking prompts before closing scripts (#11552, #11583, #11960, #11645, thanks @Hiraly-wang, @Junyi-99, @novcky, @qq01-hub, @tianlrz).
+      - Devices Device log discovery supports Windows and JSON without loops, iOS DDI probing scopes to iOS 27+ with 60s timeout and lease cleanup, and macOS USB iPhone capture errors and permission copy are localized (#11687, #11765, #11871, #11979, thanks @Junyi-99, @Karry-cod, @songxff).
+      - Remote Reconnect aborts stalled offline dials, Remote Desktop syncs controller changes and shows CJK IME preedit, followed Live Activity cards survive restarts and token gaps, and stale relay regions log as info (#11349, #11357, #11767, #11871, #11996, #11508, #11539, #11657, thanks @chiamsun, @Harukili0321, @novcky, @songxff).
+      - Remote Proxy and SSH host validation rejects bad schemes while preserving IPv6, SSH management verifies daemon keys consistently, direct listeners retry port binds, remote links settle/replay cleanly, ports reopen, and restarts resend full session lists (#11686, #11928, #11831, #11906, #11924, #11927, #11940, #11960, thanks @Karry-cod, @qq01-hub, @songxff).
+      - Web Client Touch web clients enforce the 16 px anti-zoom floor, preserve transparent PNG avatars, avoid Safari audio hangs, identify desktop-mode iPads, parse Accept-Language weights, add SHA-256 ETags, and route iPhone/iPad Safari notification clicks by host (#11768, #11869, #11979, #11985, thanks @Karry-cod).
+      - Daemon Hardened settings.json locking and read-only guards, proxy and listen env checks, kettu run output resilience (5 MB macOS service-output.log cap), logs --follow offsets, bounded child output/git reads, service file preservation, and graceful shutdowns (#11340, #11548, #11576, #11694, #11766, #11597, #11830, #11910, #11962, #11998, thanks @Karry-cod, @qq01-hub, @songxff).
+      - MCP Hardened MCP bridge startup deadlines, added stdio fallback for HTTP MCP on Windows Antigravity >= 1.6.4 or unreachable endpoints, drained stdin EOF requests, recovered search rebuilds, capped SSE payloads, and tightened redirect and variable checks (#11641, #11849, #11915, #11953, #11537, #11578, thanks @Karry-cod, @qq01-hub, @songxff, @SX2000CN).
+      - Plugins Installed plugin manifests refresh after updates while gating new privileges, crash-disabled state clears on update or reinstall, and plugin UI frame messages deliver in order (#11596, #11763, thanks @boitar, @DoshideDK, @songxff).
+      - Security Tightened POSIX log permissions (0700/0600) and expanded log and Requests pane redaction for nested objects, arrays, cookies, passphrases, key fields, and quoted or spaced secrets (#11553, #11653, #11928, thanks @Karry-cod).
+      - Computer Computer use matches app IDs consistently across local and remote checks and extracts macOS .app metadata reliably via plutil (#11707, thanks @songxff).
+      - Worktrees Worktree listing falls back cleanly to line-based porcelain output on Git versions earlier than 2.36 lacking git worktree list -z (#11715).
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      桌面端、网页端与守护进程 v0.1.109 发布：推出回复交互卡片、右下角可拖动且复用缓存的浮动侧聊小窗、全新改版的市场（新增作者主页、反馈与积分打赏）、交互式图表与画布编辑、开放 Orca / T3 Code / Paseo 导入、自定义模型网关发现、SSH 按需连接与节能模式，并修复 150 多项问题。
+      本次重点
+      回复卡片、浮动侧聊小窗与全新改版的市场
+      智能体可在回复中直接绘制 20 种内置及市场/自建交互卡片，侧聊升级为右下角可拖动的分叉会话小窗并复用缓存，市场全部页面也重构并新增作者主页、反馈与积分打赏。
+      新功能
+      - 会话 回复卡片：智能体根据 Markdown 表格在回复中绘制 20 种内置交互卡片，可在设置 > 对话开关（#11887）。
+      - 会话 回复页面存为卡片：可用 save_card 将回复中的页面存为可复用卡片，并在回复菜单或市场中修改、发布或停用（#11948）。
+      - 会话 行内展示生成图片：回复直接展示任意智能体或 MCP 图片工具生成的图像，生成中占位显示并在失败时说明原因（#11907）。
+      - 会话 按模型记住思考强度：按智能体与模型记住手动选择的思考强度，并在新建会话与切换模型时自动恢复（#11449）。
+      - 会话 精确时间、大纲轮数与单轮用量：悬停消息时间查看精确时间，大纲显示总轮数，并可切换单轮用量显示费用、Token 或两者（#11431，感谢 @DamianD1cky、@WoHenShuai233）。
+      - 侧聊 浮动侧聊小窗：侧聊移至右下角可拖动的分叉会话小窗并复用缓存，默认只看不改（支持切换允许修改），可将回答送回主输入框（#11903，感谢 @chansky6、@Hiraly-wang、@jintongxu、@Silhouette-my、@ZC-eto）。
+      - 侧聊 导出侧聊对话：支持从侧聊菜单导出为 Markdown 或导出插件格式，附带所属会话来源且不混入主对话（#11464）。
+      - 市场 全新市场改版：全部页面重构为统一顶栏、一致卡片与详情页，明确区分安装/连接/使用，支持分类搜索、最近更新排序，并新增作者主页、反馈与积分打赏（#11984、#11402，感谢 @mjnhmd、@nianlee-official）。
+      - 市场 市场回复卡片：支持从市场、本地文件夹或 GitHub 安装回复卡片，在离线沙箱渲染并在不可用时回退为表格（#11923）。
+      - 产物 交互绘制图表：图表编辑模式支持节点与泳道绘制、端口连线、吸附对齐、空白模板、双向 Mermaid 同步与节点级并发协作（#11140）。
+      - 产物 文档与幻灯片嵌入实时图表：支持在文档与幻灯片引用同项目图表，编辑实时同步，导出与发布时自动烘焙为静态图片（#11071）。
+      - 产物 编排画布页面：画布编辑模式支持移动、框选、吸附、新建、整理与删除页面并支持撤销，各类产物顶栏统一展示保存状态（#11061）。
+      - 产物 批量批注与逐条评审：在六类产物上收集批注草稿一次交由智能体修改，并逐条切换改前/改后对比（#11072）。
+      - 产物 在线头像与一键跟随：产物顶栏显示当前在线的智能体、配对设备与发布页访客，点击智能体头像即可跟随其编辑（#11351）。
+      - 导入 开放 Orca、T3 Code 与 Paseo 导入：启用签名校验的迁移助手导入三款工具的项目、会话与 Bot，支持缺失目录恢复并展示工具图标（#11900）。
+      - 智能体 自定义模型网关自动发现：自动发现 Claude Code 与 Codex 自身配置中的网关模型，保留已配置菜单的名称与顺序并定时同步新增模型（#11865、#11902、#11909）。
+      - 智能体 Antigravity 空闲压缩阈值：在 Antigravity 设置页配置空闲自动 /compact 触发比例（10%–100% 或关闭，默认 85%）（#11452，感谢 @Junyi-99）。
+      - 项目 多页项目设置：整合为五页式项目设置弹窗（常规、文件夹、技能、MCP 服务器、工作树），每项修改即时生效（#11822）。
+      - 项目 共享关联文件夹：多个项目可共同关联同一文件夹或其他项目主目录，会话保持归属发起项目（#11807，感谢 @yungyu16）。
+      - 项目 按项目配置技能范围：可为已安装技能指定仅在部分项目启用或排除特定项目，与 MCP 服务器规则一致（#11816，感谢 @uio-o）。
+      - 远程 SSH 主机连接模式与休眠唤醒：每台 SSH 主机支持启动即连、按需或手动模式，支持手动连断、空闲自动断开与使用时无感唤醒（#11866、#11889，感谢 @KirishimaRin）。
+      - 远程 关注卡片实时活动推送：移动端退出后台后，主机持续推送所关注的 Bot、项目、会话与任务实时活动进度（#11488）。
+      - 外观 节能模式与空闲头像歇息：设置 > 外观 > 动态效果新增本机节能开关（关闭动效并限流式刷新至每秒 5 次），空闲与暂停的 Bot 头像不再持续循环动画（#11825）。
+      - Bot 隐藏已暂停 Bot 与复制会话 ID：侧边栏支持隐藏已暂停且空闲的 Bot，并在 Bot 对话菜单统一提供复制会话 ID（#11422）。
+      - Bot Bot 工作栏显示会话状态：只读 Bot 工作会话底栏同步展示模型、思考强度、速度、缓存、额度与上下文用量（#11468、#11735）。
+      - 文件 文件列表栏双向调宽：停靠与浮层模式下均可拖拽并记住宽度，支持双击复位与超长文件名悬停提示（#11417，感谢 @usercnmd）。
+      - 工作流 可配置并行步骤上限：工作流支持设置单工作流并行步骤数 limits.parallel（1–12，默认 3），分享给旧版本时自动提示（#11445，感谢 @Junyi-99）。
+      - 通知 应用内提示停留时长：设置 > 通知新增停留时长（6 秒、15 秒、30 秒或手动关闭），多条提醒合并展示并支持全部关闭（#11447，感谢 @cyancity）。
+      - 电脑控制 应用禁用名单：电脑控制设置新增禁用应用列表，加入后的应用不可被智能体查看或操作（#11448，感谢 @Junyi-99）。
+      - 应用 重启 Kettu：在 macOS 应用菜单、系统托盘及设置 > 高级新增重启入口，重启保留窗口、会话与草稿（#11480，感谢 @Celer-Chen）。
+      - 插件 新建会话项目上下文：在新建会话点击插件输入栏按钮或菜单时，向具权插件传递当前选中项目（#11451）。
+      改进
+      - 会话 会话滚动提速：移除常驻通用兄弟 CSS 选择器，加载历史消息不再触发大范围样式重算（#11685，感谢 @cyancity）。
+      - 会话 统一单条工具行：独立工具调用与折叠运行组保持一致布局，始终可展开查看输出状态（#11827）。
+      - 会话 统一停止按钮警示色：输入框上方运行栏的停止按钮改用一致的警示红样式（#11789）。
+      - 文件 重绘文件图标：顶栏与侧栏文件图标重绘为单路径简约横线文件夹，16 px 下更清晰（#11885）。
+      - 设置 优化按电脑连接线路文案：用更直白的中英文重写按电脑设置中继线路的选项说明并保留旧搜索词（#11410，感谢 @nianlee-official）。
+      - 智能体 统一模型目录与刷新分发：将各智能体模型目录作用域、额度拒绝记录与刷新策略收拢至智能体定义（#11450、#11455，感谢 @Junyi-99）。
+      修复
+      - 应用 单次到达的长段落流式回复不再因动画追踪导致窗口卡死（#11792）。
+      - 应用 全新安装在引导页选定本地或账号模式前不访问 Kettu 服务器，本地模式仅从 GitHub 检查更新（#11362，感谢 @Karry-cod）。
+      - 应用 macOS 测试版切回正式版时如实提示待装更新，启动时清理残留的旧版崩溃报告进程（#11635，感谢 @Junyi-99、@nanhua1yue-pixel）。
+      - 应用 macOS 安装包补齐中英文系统权限说明与 macOS 15+ 本地网络描述（#11654，感谢 @Karry-cod）。
+      - 应用 窗口无响应时退出确认回退原生弹窗，托盘菜单同步自定义快捷键，原生全屏与静默登录全屏可靠恢复（#11684、#11848，感谢 @Junyi-99、@Karry-cod）。
+      - 应用 旧托盘窗口关闭不再误清托盘状态，Linux AppImage 重启保留参数，缓存气泡时间保持稳定（#11764，感谢 @songxff）。
+      - 应用 分享发布上传增加超时控制，原生退出框串行不叠窗，iOS 模拟器截图与画面请求超时后可恢复（#11904、#11919，感谢 @qq01-hub）。
+      - 应用 iOS 设备助手完全退出后再重开画面流，Linux Wayland 防休眠意外退出后自动退避重连（#11954，感谢 @qq01-hub）。
+      - 应用 窗口加载失败时丢弃积压命令，Windows 任务栏角标失败后可重试，文件名剔除双向控制字符（#11957，感谢 @Karry-cod、@qq01-hub）。
+      - 应用 外部 kettu://artifact 与 kettu://request 链接校验目标后安全打开对应产物或 Bot 任务（#11647，感谢 @Karry-cod）。
+      - 应用 任意缩放与字号下点击会话、任务、工作流、终端或项目分组标题重命名时文字不再跳动（#11804）。
+      - 应用 市场下载按流式上限校验，测试版验收投票忽略切换账号后的旧结果，Linux 重用 inode 重建目录仍可感知（#11976、#11983，感谢 @Karry-cod、@qq01-hub）。
+      - 会话 已关闭或模型服务商会话切回自有模型时保留所选模型，并准确预览待生效的模型、思考强度与上下文（#11354）。
+      - 会话 切换智能体首轮前释放或重启不丢上下文，自动归档跳过仍有未完成提醒的会话（#11579、#11592，感谢 @Junyi-99）。
+      - 会话 思考强度在服务商刷新、模型别名更新、会话内切模型与重新附着连接后保持一致（#11580、#11709，感谢 @chiamsun、@songxff、@uncledrewzhaopeng、@X-Luminous）。
+      - 会话 插话、子会话汇报或中途后台任务前已结束的回复保持展开，不再误折叠进中间步骤（#11598，感谢 @dashitongzhi、@GaryLee271、@Harukili0321）。
+      - 会话 回合中插话按需取消或延后回退，本地未确认发送检查及时结束并提供重试与忽略（#11634、#11644，感谢 @0717wuwang、@dashitongzhi）。
+      - 会话 运行中的子智能体卡片用独立观察池不再挤出用户会话，实时补丁大图改用引用传输（#11650，感谢 @cyancity）。
+      - 会话 切换服务商或换智能体重试安全保留权限模式、继承已绑服务商，中途退出仍落实排队的模型切换（#11682，感谢 @songxff）。
+      - 会话 子会话在后台任务结束或等待卡住时送达最终汇报，不存在的远程 Bot 工作会话及时对账结束（#11708、#11850，感谢 @DoshideDK）。
+      - 会话 远程会话键在存储、浏览器标签、通知与草稿按主机隔离不再串位，缺失会话显示重试页而非白屏（#11781、#11808，感谢 @yxn3hc）。
+      - 会话 定时后台任务与运行中任务明确区分，显示静态时钟、下次触发时间及可用的取消或额度指引（#11806）。
+      - 会话 同一会话加载、关闭与删除串行执行，关闭可中止卡住的启动且不影响其他会话（#11824，感谢 @songxff）。
+      - 会话 未登记项目中的 Bot 工作区副本作为临时会话显示，并准确识别外部 CLI 与 SDK 写入（#11867，感谢 @Soullqs、@Zheng-up）。
+      - 会话 交接摘要标注已撤销修改并保留失败报错，大纲轮数不把插话计为新轮，子智能体菜单加载失败自动重试（#11877，感谢 @chansky6、@chiamsun、@Karry-cod）。
+      - 会话 Claude 流式思考正常收尾，窄窗长分隔标记自动换行，角色设置清晰列出已绑模型服务商模型（#11880，感谢 @Harukili0321、@yuni-xiaochen）。
+      - 会话 空闲释放保留队列暂停状态，重启终端保持打开，主窗口聚焦时收到的配对通知不再重复响铃（#11944，感谢 @cyancity、@qq01-hub）。
+      - 会话 缺少原快照或内容未变时撤销不再误删已有文件，并完整保留 CRLF、混合换行与无尾换行（#11549，感谢 @Junyi-99）。
+      - 会话 划选文字稳定弹出引用/回复浮条，长链接与附件标签在窄气泡内自动换行不溢出（#11358、#11787，感谢 @ShawEw）。
+      - 会话 空/未闭合公式保留原文且流式不闪烁，复制保留 LaTeX，查找高亮正常，表格图片获得合理列宽（#11401、#11778）。
+      - 会话 交互卡片草稿跨会话保留（敏感项不落盘），其他设备完成智能体交接后自动清除待确认条（#11575、#11791，感谢 @KaisonLiu、@tianlrz）。
+      - 输入框 Bot 交接、/btw、工作流与跨主机发送统一展开引用与提及，缩略图安全截断且撤销正常（#11593，感谢 @chiamsun、@Karry-cod、@tianlrz）。
+      - 侧聊 侧聊同步不覆盖草稿、超限时优先弃缩略图、满 50 条正常滚动、导出记实答模型并收紧只读校验（#11699、#11967，感谢 @chiamsun、@Karry-cod）。
+      - 智能体 Codex 开头思考标签拆分为思考项，切换智能体重置建议路由，隐藏会话不再阻止凭据变更停进程（#11360、#11373）。
+      - 智能体 已关 Codex 线程及时清理，Antigravity 登出前先释放空闲会话，宿主慢启动有进展时延长就绪超时（#11693、#11769，感谢 @songxff）。
+      - Claude Code Claude 后台会话遵循选定模型服务商，Windows 长路径环境变量避开过滤型智能体，自定义服务商对齐自动压缩窗口（#11696、#11982、#11993，感谢 @Kel077）。
+      - Antigravity 空闲 /compact 以压缩后用量为基准，resume 失败自动回退 load，过滤系统设置标签，模式切换受阻给出提示（#11711、#11714、#11828，感谢 @DoraJasmine、@Hi-Jiajun、@songxff）。
+      - Kiro Kiro 令牌续期期间保留缓存模型与用量，并计入未过期赠送额度避免误报耗尽（#11786、#11981，感谢 @manuelm02）。
+      - CodeBuddy CodeBuddy 权限模式按统一等级排序，未定级智能体在定时任务显式设权时执行拦截规则（#11980，感谢 @mlosun、@wxai2324）。
+      - 模型服务商 providers.json 损坏或不可读时保持只读并留备份，保存基于克隆状态串行落盘，缺币种历史价格自动补齐（#11541、#11710，感谢 @Junyi-99、@Karry-cod、@songxff）。
+      - 产物 各处产物时间与排序统一采用真实更新时间，文档批注高亮在公式与多段落块中准确映射（#11358、#11446、#11651，感谢 @Karry-cod、@nianlee-official、@uncledrewzhaopeng）。
+      - 产物 图表保存拒绝版本冲突、对齐平行连线、切走前刷写编辑、Esc 取消行内编辑、Shift 单轴吸附并正确发布引用链接（#11542、#11695，感谢 @chiamsun、@Karry-cod、@songxff）。
+      - 产物 画布调参框输入时不过早钳制，停止排队批注不伤后续批次，文档内 kettu://artifact 链接可直接打开（#11586，感谢 @chiamsun、@onlunar、@tianlrz）。
+      - 产物 Word 导出保留空白表列，发布幻灯片妥善处理缺失图表，CSV 转义公式前缀，Office XML 安全解析 CDATA（#11633、#11768，感谢 @chiamsun、@Karry-cod）。
+      - 产物 Shift 拖画布页面仅单轴吸附且撤销保序，清空尺寸或卡片数字恢复原值，新建与导出严格校验路径与符号链接（#11649、#11835、#11858、#11868、#11928，感谢 @chiamsun、@Karry-cod、@qq01-hub、@tianlrz）。
+      - Bot Bot「今日」列表与底栏计数按本地时区统一并支持展开全部，当日失败对外交接显示在「未完成」中（#11356、#11381，感谢 @WJMA-GIT）。
+      - Bot Bot 移动、删除与导入保留符号链接、权限与头像包，校验跨平台路径冲突，提示定时任务/Webhook/同步影响，保护工作树复制与 SSH 授权（#11551、#11584、#11683、#11823，感谢 @Karry-cod、@songxff、@tianlrz）。
+      - Bot Bot 入站消息标注丢弃附件与截断文本，并发名额释放唤醒排队任务，局部更新角色保留原有授权（#11636、#11784，感谢 @Hi-Jiajun、@Karry-cod、@tianlrz）。
+      - Bot 等待额度续跑期间保留工作树，外部删分支后可自动归档，单个 Bot 队列报错不再阻塞其他 Bot（#11810、#11821、#11813，感谢 @Hi-Jiajun、@Karry-cod）。
+      - Bot Bot 目标按主机隔离，已看失败不留侧栏报错，内置 Bot 支持划选引用，延迟创建不覆草稿，分页丢弃过期主机且 iPhone 行内播放视频（#11863、#11876、#11968，感谢 @Amadeus1P048596、@chiamsun、@Karry-cod、@novcky、@qq01-hub、@qybgh、@songxff）。
+      - 工作流 最小窗高下评审卡仍可滚动，回退箭头为长标签留足侧道，待处理任务点击「立即处理」在旁打开对应文档（#11350、#11582，感谢 @Dre-art、@onlunar）。
+      - 工作流 步骤失败清晰呈现，交叉评审回退后复核隔离，熔断器扣除停顿并在休眠重启后生效，收尾合并冲突展示人工控件，发起 Bot 可管理自身步骤（#11550、#11659、#11819，感谢 @a6996660、@songxff、@tianlrz、@uncledrewzhaopeng）。
+      - 工作流 远程步骤停止失败按退避与远端时钟重试且仅携声明工具，待处理卡草稿保留，退回框快捷键不误通过，阻止保存无效 YAML（#11581、#11591、#11575、#11791，感谢 @Karry-cod、@tianlrz）。
+      - 定时任务 定时任务始终显示重命名按钮与 24 小时时钟选择器，删除大量历史运行不再超时，一次性等待确认落盘后再启动（#11407、#11689、#11975，感谢 @echogyf、@ji233-Sun、@qq01-hub）。
+      - 市场 修改 GitHub 地址清旧结果，错误链接与 JSON 显示中文提示，分类搜索可重试且多词匹配技能，OAuth 重试保留智能体，撤删主题遇重名先确认，统一校验 server.json（#11656、#11712、#11772，感谢 @chiamsun、@Karry-cod、@songxff、@tianlrz、@Yezh1i）。
+      - 文件 未保存草稿自动固定防预览覆盖，超 1 MB 外部打开清理 AppImage 环境，Markdown 预览安全加载相对图片，窄窗调宽不覆偏好宽度（#11680、#11702，感谢 @Karry-cod、@Yezh1i）。
+      - 文件 并排对比查找横向滚到匹配项，查找栏位于浮层下，只读复选框不可误点，跨平台文件名规则对齐，文件监听按 LRU 淘汰，宽表格统一横向滚动（#11879、#11908、#11967、#11848，感谢 @chiamsun、@Karry-cod、@qq01-hub）。
+      - 项目 缺失项目目录在聚焦、唤醒或重新检查后自动恢复，备份台账不可写时拒绝改终端配置，项目移动拦截越界路径（#11696、#11977，感谢 @DamianD1cky、@qq01-hub）。
+      - 侧边栏 撤销解散分组恢复置顶与排序，分组框支持回车提交，包含已归档可搜项目，折叠 Bot 展开不留 +N，工作区菜单简洁汇总，两套侧栏均显示自定义新建快捷键（#11905、#11945、#11787、#11575、#11931，感谢 @dzshzx、@Karry-cod、@stlyx、@tianlrz、@yepyeel）。
+      - 设置 角色标识剔除首尾标点并校验开头，长路径中间省略保留文件名，云同步报错留在对应行，外观越界数值回退并提示范围（#11347、#11787，感谢 @Karry-cod、@novcky）。
+      - 云同步 云同步避免同名冲突误删与合并丢字段，宽容归一化旧配置消除循环同步与重复快照，拦截大小写冲突文件名，不再重建已处理提醒（#11652、#11688、#11833，感谢 @Az0809、@Karry-cod、@songxff）。
+      - 用量 Gemini CLI 纳入子智能体日志，Antigravity 钳制超 100% 比例，Claude 轮询优先最新响应，Qwen Code 不重计思考 Token，macOS 按真实页大小统计内存（#11630，感谢 @chiamsun、@Harukili0321、@hbw00111、@tianlrz）。
+      - 导入 取消勾选导入行立即清底色，扫描跳过命名管道并归一化时间戳，离线迁移校验 Bot 上限，排除 Codex 内部评审与子智能体记录（#11768、#11974、#11981、#11990，感谢 @iqiuzixuan、@Karry-cod、@soledadvb）。
+      - 浏览器 加载中浏览器菜单仍可点击，子框架重定向不弹顶层授权，跨域 POST 提示不降级 GET，高分滚动截图对齐，隔离 Bot 固定用内置浏览器，扩展连接不跨配置串用（#11358、#11658、#11761、#11848、#11831，感谢 @harlanwei、@Junyi-99、@tianlrz）。
+      - 终端 智能体命令避开未提交输入终端，大段粘贴安全分块，重连抑制历史查询回显，ssh_exec 兼容末尾注释与 heredoc，修复 Windows 命令追踪与关闭提示（#11552、#11583、#11960、#11645，感谢 @Hiraly-wang、@Junyi-99、@novcky、@qq01-hub、@tianlrz）。
+      - 设备 设备日志探测兼容 Windows 与 JSON 且不死循环，iOS DDI 仅限 iOS 27+ 并增 60 秒超时与租约清理，macOS USB iPhone 报错与权限文案已本地化（#11687、#11765、#11871、#11979，感谢 @Junyi-99、@Karry-cod、@songxff）。
+      - 远程 离线重连中止卡住拨号，远程桌面同步控制权并显示中文输入预编辑文本，关注实时活动跨重启与令牌恢复保持同步，过期区域列表改为普通日志（#11349、#11357、#11767、#11871、#11996、#11508、#11539、#11657，感谢 @chiamsun、@Harukili0321、@novcky、@songxff）。
+      - 远程 代理与 SSH 校验拒绝无效协议并保留 IPv6，SSH 管理统一校验守护进程公钥，直连监听重试端口占用，远程连接可靠重放、重开主端口并在重启后下发全量会话列表（#11686、#11928、#11831、#11906、#11924、#11927、#11940、#11960，感谢 @Karry-cod、@qq01-hub、@songxff）。
+      - 网页端 触控网页端生效 16 px 防缩放下限，保留透明 PNG 头像，避免 Safari 提示音卡死，识别桌面模式 iPad，按权重解析语言，启用 SHA-256 ETag 并将 Safari 通知点击路由至对应主机（#11768、#11869、#11979、#11985，感谢 @Karry-cod）。
+      - 守护进程 加固 settings.json 跨进程锁与只读保护、代理与监听校验、kettu run 输出容错（macOS 日志限 5 MB）、logs --follow 偏移追踪、子进程输出与 Git 读取上限、服务文件保留及优雅退出（#11340、#11548、#11576、#11694、#11766、#11597、#11830、#11910、#11962、#11998，感谢 @Karry-cod、@qq01-hub、@songxff）。
+      - MCP 加固 MCP 桥接超时，Windows Antigravity >= 1.6.4 或不可达时回退 stdio 桥接，完善 stdin EOF 排空与搜索重建恢复，限制 SSE 体积并收紧重定向与命令变量校验（#11641、#11849、#11915、#11953、#11537、#11578，感谢 @Karry-cod、@qq01-hub、@songxff、@SX2000CN）。
+      - 插件 更新后自动重读插件清单并拦截新增高权限，更新或重装清除崩溃禁用状态，插件界面消息按序投递（#11596、#11763，感谢 @boitar、@DoshideDK、@songxff）。
+      - 安全 收紧 POSIX 日志权限（0700/0600），扩展日志与请求面板脱敏范围，覆盖嵌套对象、数组、Cookie、口令、密钥字段及引号/空格密文（#11553、#11653、#11928，感谢 @Karry-cod）。
+      - 电脑控制 电脑控制在本地与远端统一按规范应用 ID 匹配，并改用 plutil 可靠提取 macOS 应用包信息（#11707，感谢 @songxff）。
+      - 工作树 低于 2.36 且不支持 git worktree list -z 的旧版 Git 自动回退至逐行 porcelain 解析（#11715）。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/KettuAI/Kettu/releases/tag/v0.1.109
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/KettuAI/Kettu/releases/tag/v0.1.109
+  ReleaseTime: 2026-12-26T04:43:51.0000000Z
