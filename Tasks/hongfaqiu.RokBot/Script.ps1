@@ -23,31 +23,35 @@ if ($Update.NeedsMetadata) {
       $ReleaseNotesDocument = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
 
       $ReleaseNotesTitleNode = $ReleaseNotesDocument.SelectNodes('./h3[contains(., "Release Notes")]')
-      $ReleaseNotesCNTitleNode = $ReleaseNotesDocument.SelectNodes('./h3[contains(., "更新说明")]')
-      if ($ReleaseNotesTitleNode -and $ReleaseNotesCNTitleNode) {
+      if ($ReleaseNotesTitleNode) {
         $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode[0].NextSibling; $Node -and $Node.Name -notin @('h1', 'h2', 'h3', 'hr'); $Node = $Node.NextSibling) { $Node }
-        # ReleaseNotes (en-US)
-        $Update.CandidateState.Locale += [ordered]@{
-          Locale = 'en-US'
-          Key    = 'ReleaseNotes'
-          Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+        $ReleaseNotes = $ReleaseNotesNodes | Get-TextContent | Format-Text
+        if (-not [string]::IsNullOrWhiteSpace($ReleaseNotes)) {
+          # ReleaseNotes (en-US)
+          $Update.CandidateState.Locale += [ordered]@{
+            Locale = 'en-US'
+            Key    = 'ReleaseNotes'
+            Value  = $ReleaseNotes
+          }
         }
+      } else {
+        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Update.CandidateState.Version)"
+      }
 
+      $ReleaseNotesCNTitleNode = $ReleaseNotesDocument.SelectNodes('./h3[contains(., "更新说明")]')
+      if ($ReleaseNotesCNTitleNode) {
         $ReleaseNotesCNNodes = for ($Node = $ReleaseNotesCNTitleNode[0].NextSibling; $Node -and $Node.Name -notin @('h1', 'h2', 'h3', 'hr'); $Node = $Node.NextSibling) { $Node }
-        # ReleaseNotes (zh-CN)
-        $Update.CandidateState.Locale += [ordered]@{
-          Locale = 'zh-CN'
-          Key    = 'ReleaseNotes'
-          Value  = $ReleaseNotesCNNodes | Get-TextContent | Format-Text
+        $ReleaseNotesCN = $ReleaseNotesCNNodes | Get-TextContent | Format-Text
+        if (-not [string]::IsNullOrWhiteSpace($ReleaseNotesCN)) {
+          # ReleaseNotes (zh-CN)
+          $Update.CandidateState.Locale += [ordered]@{
+            Locale = 'zh-CN'
+            Key    = 'ReleaseNotes'
+            Value  = $ReleaseNotesCN
+          }
         }
       } else {
         Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($Update.CandidateState.Version)"
-        # ReleaseNotes (en-US)
-        $Update.CandidateState.Locale += [ordered]@{
-          Locale = 'en-US'
-          Key    = 'ReleaseNotes'
-          Value  = $ReleaseNotesDocument | Get-TextContent | Format-Text
-        }
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No meaningful release body for version $($Update.CandidateState.Version)"
