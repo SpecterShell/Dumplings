@@ -1,0 +1,87 @@
+StateFormat: 2
+State:
+  Version: 0.8.9
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/jonx/Ferail/releases/download/v0.8.9/Ferail-0.8.9-win-x64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Ferail 0.8.9 - Stash, activity calendar, audio waveforms
+      Changes in 0.8.9
+      - Set files aside from anywhere, then act on them together: the Stash.
+        Drop files and folders on the new Stash row at the end of the sidebar's
+        Locations, or right-click them and choose Add to Stash. Clicking Stash
+        lists everything you set aside in one place, each item with the folder it
+        lives in, and the usual commands work there: compress them into one
+        archive, copy, move, rename, trash. Stashing moves nothing, the list is
+        kept between sessions, and clicking an empty Stash explains it.
+      - See when a folder was active, and jump to a day. The new calendar
+        button in the toolbar (also View ▸ Activity Calendar) puts a year of
+        days above the list, more in a wide window, each one greener the more items were last modified
+        that day. Click a day to list only its items, drag across several for a
+        period, click again to return to everything. Point at a day to read its
+        date and count, and use the arrows beside the month names for earlier
+        years. With Include Subfolders it covers the whole tree, and fills in
+        while a large tree is still being read. It shows the last change of each
+        item, not every change it ever had.
+      - See the shape of a sound in the preview pane. Select an MP3, M4A, FLAC,
+        OGG, WAV or AIFF file and its waveform appears above the cover, so quiet
+        intros, silences and loud passages show before you play anything. Recordings
+        over three hours and files still in the cloud are left alone, and Opus files
+        have no waveform yet.
+      - Going into a folder and back no longer makes the list jump. Folder
+        sizes already measured are shown at once with the rows; they used to appear
+        only after a second and a half without touching anything, so a list sorted
+        by size was first sorted without them, then sorted again. A folder whose
+        contents changed keeps its last known size on screen while it is measured
+        again.
+      - The folder you came from stays selected and in view. When sizes changed
+        the order, the focus frame stayed on whichever row took its place and the
+        list did not follow. The folder now keeps its place on screen, and Back
+        puts it exactly where you left it.
+      - Arriving sizes no longer reorder the list under the pointer. Rows move
+        at most once a second, and only while you are not clicking, typing or
+        scrolling.
+      - Renaming and moving work again on exFAT and FAT32 drives. Since 0.8.2,
+        renaming an item, or moving it within the same USB stick or memory card,
+        failed with "Operation not supported". Those formats lack the macOS call
+        that refuses to overwrite an existing item. Ferail now reserves the new
+        name first on such drives, so nothing gets overwritten there either.
+      - Copying a folder between exFAT or FAT32 drives no longer fails with "File
+        exists". macOS stores extra file information there in hidden ._ files
+        and creates them during the copy, so Ferail found its own names taken. The
+        same files could stop a move, or its undo, while it was removing the
+        originals. Saving a checksum file on such a drive works too.
+      - Converting an archive works on exFAT and FAT32 drives. It always ended
+        with an error there on macOS, because of the same ._ files.
+      - Pasting a large image no longer freezes the window. The picture was read
+        from the clipboard by the part of Ferail that draws the window, so a big
+        screenshot, or an app slow to hand it over, blocked everything. It is now
+        read in the background, like copied files.
+      - Copy Path confirms that it copied. From the path bar, the sidebar or the
+        empty space of a folder, it copied the path without showing anything, so it
+        looked as if it did nothing. It now shows the same "Path copied to
+        clipboard" message as on a file.
+      - A clearer message when a file synced by iCloud Drive won't go to the
+        Trash. A synced Desktop or Documents folder sends deleted files to the
+        iCloud Trash, which macOS guards with its own iCloud Drive permission. The
+        failure used to suggest retrying as administrator, which does not help.
+        It now names the setting to change, System Settings, Privacy & Security,
+        Files and Folders, and offers no administrator retry. The administrator
+        button of other trash failures is shorter and no longer cut off in
+        French, and the advice under the failure list is translated.
+      - Disk Usage reports trash failures like a file tab. The same per-item
+        report, with the administrator retry when it can help.
+      Before updating
+      - The Stash, the activity calendar and the waveform were checked on macOS
+        only. Dropping items on the Stash row was not exercised by an automated
+        capture.
+      - The Windows installer and portable build are unsigned. The macOS disk
+        image uses Developer ID signing and Apple notarization.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/jonx/Ferail/releases/tag/v0.8.9
+  ReleaseTime: 2026-12-26T02:59:41.0000000Z
