@@ -1,36 +1,25 @@
 param($Context)
 
-$DownloadPage = 'https://wiki.bambulab.com/en/software/bambu-connect'
-$Response = Invoke-WebRequest -Uri $DownloadPage
-$Links = @($Response.Links | Where-Object { $_.href -and $_.href.EndsWith('.exe') -and $_.href.Contains('x64') -and $_.href -match 'bambu-connect-v' })
-if ($Links.Count -ne 1) {
-  throw "Expected one Bambu Connect Windows x64 installer link, found $($Links.Count)."
-}
-
-$InstallerUrl = Join-Uri $DownloadPage $Links[0].href | ConvertTo-UnescapedUri
-$VersionMatch = [regex]::Match($InstallerUrl, 'bambu-connect-v([0-9]+(?:\.[0-9]+)+(?:-[A-Za-z0-9.]+)?)-win32-x64\.exe')
-if (-not $VersionMatch.Success) {
-  throw "Failed to extract version from installer URL '$InstallerUrl'."
-}
+$Feed = Invoke-DumplingsTaskSource
+$FeedPrefix = $Context.Config.Source.Options.Uri -replace 'beta\.yml$', ''
 
 # Version
-$Context.CurrentState.Version = $VersionMatch.Groups[1].Value
+$Context.CurrentState.Version = $Feed.Version
 
 # Installer
+$SetupFile = $Feed.Files.Where({ $_.Url -like '*.exe' -and $_.Url.Contains('x64') }, 'First')[0]
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'nullsoft'
-  InstallerUrl  = $InstallerUrl
+  InstallerUrl  = Join-Uri $FeedPrefix $SetupFile.Url | ConvertTo-UnescapedUri
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState
 if ($Update.NeedsMetadata) {
   try {
     # ReleaseTime
-    $HeadResponse = Invoke-WebRequest -Uri $InstallerUrl -Method Head
-    $LastModified = $HeadResponse.Headers['Last-Modified']
-    if ($LastModified) {
-      $Update.CandidateState.ReleaseTime = [datetimeoffset]::Parse(($LastModified | Select-Object -First 1), [System.Globalization.CultureInfo]::InvariantCulture).UtcDateTime
+    if ($Feed.ReleaseDate) {
+      $Update.CandidateState.ReleaseTime = $Feed.ReleaseDate.ToUniversalTime()
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_

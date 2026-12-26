@@ -1,12 +1,11 @@
 param($Context)
 
-$Page = Invoke-WebRequest -Uri 'https://onetalker.org/'
-$Match = [regex]::Match($Page.Content, 'href="(https://downloads\.onetalker\.org/(v\d{4}\.\d+(?:\.\d+)?)/OneTalker-installer\.msi)"')
-$Url = $Match.Groups[1].Value
-$Tag = $Match.Groups[2].Value
+$Feed = Invoke-RestMethod -Uri 'https://downloads.onetalker.org/latest.json'
+$Tag = "v$($Feed.version)"
+$Url = $Feed.channels.installer.windows.url | ConvertTo-UnescapedUri
 
 # Version
-$Context.CurrentState.Version = $Tag -replace '^v'
+$Context.CurrentState.Version = $Feed.version
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
@@ -15,7 +14,7 @@ $Context.CurrentState.Installer += [ordered]@{
   InstallerUrl  = $Url
 }
 
-$Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
+$Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState
 if ($Update.NeedsMetadata) {
   $Context.InstallerFiles[$Url] = $InstallerFile = Get-TempFile -Uri $Url
 

@@ -1,23 +1,23 @@
 param($Context)
 
-$Object1 = Invoke-WebRequest -Uri 'https://wolvix.tv/'
+$Appcast = Invoke-RestMethod -Uri 'https://wolvix.tv/download/latest-windows.json'
+$Payload = $Appcast.payload | ConvertFrom-Json
+
+# Version
+$Context.CurrentState.Version = $Payload.version
 
 # Installer
-$SetupLink = @($Object1.Links | Where-Object { $_.href -and $_.href.EndsWith('.exe') -and $_.href -match 'Wolvix' -and $_.href -match 'Player' -and $_.href -match 'setup' -and $_.href -match 'x64' })
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
   InstallerType = 'inno'
-  InstallerUrl  = $SetupLink[0].href
+  InstallerUrl  = $Payload.url | ConvertTo-UnescapedUri
 }
 
-# Version
-$Context.CurrentState.Version = [regex]::Match($Context.CurrentState.Installer[0].InstallerUrl, '(\d+(?:\.\d+)+)').Groups[1].Value
-
-$Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
+$Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState
 if ($Update.NeedsMetadata) {
   try {
     # ReleaseTime
-    $Update.CandidateState.ReleaseTime = (Invoke-WebRequest -Uri $Update.CandidateState.Installer[0].InstallerUrl -Method Head).Headers['Last-Modified'] | Get-Date -AsUTC
+    $Update.CandidateState.ReleaseTime = [datetimeoffset]::FromUnixTimeSeconds([long]$Payload.issued_at).UtcDateTime
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
