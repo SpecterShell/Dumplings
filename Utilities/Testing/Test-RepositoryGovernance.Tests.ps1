@@ -21,10 +21,6 @@ Describe 'Repository governance guards' -Tag Unit {
     $LegacyAllowlist = [Collections.Generic.HashSet[string]]::new(
       [string[]]@(
         'Modules/Dumplings.Plugins/Plugins/Browser.WebDriver/Libraries/Browser/WebDriver.psm1',
-        'Modules/Dumplings.Plugins/Plugins/Installer.Burn/Libraries/Installers/Burn.psm1',
-        'Modules/Dumplings.Plugins/Plugins/Installer.MSIX/Libraries/Installers/MSIX.psm1',
-        'Modules/Dumplings.Plugins/Plugins/Installer.NSIS/Libraries/Installers/NSISFormat.psm1',
-        'Modules/Dumplings.Plugins/Plugins/Installer.QtInstallerFramework/Libraries/Installers/QtInstallerFramework.psm1',
         'Modules/Dumplings.Plugins/Plugins/Messaging.Core/Libraries/Messaging/MessageQueue.psm1',
         'Modules/Dumplings.Plugins/Plugins/Messaging.Core/Libraries/Messaging/Messaging.psm1',
         'Modules/Dumplings.Plugins/Plugins/Messaging.Matrix/Libraries/Messaging/Matrix.psm1',
@@ -65,36 +61,152 @@ Describe 'Repository governance guards' -Tag Unit {
     $Violations | Should -BeNullOrEmpty
   }
 
-  It 'bans cross-plugin relative ../ module imports inside Modules/Dumplings.Plugins/Plugins' {
+  It 'bans cross-plugin relative or sibling-path module imports inside Modules/Dumplings.Plugins/Plugins' {
+    # Legacy dynamic sibling-plugin path lookups scheduled for Phase 3 migration;
+    # no new cross-plugin path traversal may be introduced.
+    $LegacySiblingAllowlist = [Collections.Generic.HashSet[string]]::new(
+      [string[]]@(
+        'Installer.InstallShield/Libraries/Installers/InstallShieldMsi.psm1',
+        'Installer.InstallShield/Libraries/Installers/InstallShieldNative.psm1',
+        'Installer.MSI/Installer.MSI.psm1',
+        'Installer.Toolkit/Invoke-IndependentInstallerCommand.ps1',
+        'Source.GiteeRelease/Runtime.ps1',
+        'Task.InstallerCommands/Initialize.ps1',
+        'WinGet.Update/Initialize.ps1'
+      ),
+      [StringComparer]::OrdinalIgnoreCase
+    )
+    $PluginsDir = Join-Path $Script:PluginsRoot 'Plugins'
     $Violations = [Collections.Generic.List[string]]::new()
-    $Files = Get-ChildItem -Path (Join-Path $Script:PluginsRoot 'Plugins') -Include '*.ps1', '*.psm1', '*.psd1' -Recurse -File
+    $Files = Get-ChildItem -Path $PluginsDir -Include '*.ps1', '*.psm1', '*.psd1' -Recurse -File |
+      Where-Object { $_.FullName -notmatch '[\\/]Tests[\\/]' }
     foreach ($File in $Files) {
-      $Hits = Select-String -Path $File.FullName -Pattern '(?:Import-Module|using\s+module)\s+[''"]?\.\.[\\/]' -ErrorAction SilentlyContinue
-      foreach ($Hit in @($Hits)) {
-        $Violations.Add("$($File.FullName):$($Hit.LineNumber)")
+      $RelPath = $File.FullName.Substring($PluginsDir.Length + 1).Replace('\', '/')
+      $LiteralHits = Select-String -Path $File.FullName -Pattern '(?:Import-Module|using\s+module)\s+[''"]?\.\.[\\/]' -ErrorAction SilentlyContinue
+      foreach ($Hit in @($LiteralHits)) {
+        $Violations.Add("${RelPath}:$($Hit.LineNumber) (literal relative import)")
+      }
+      if ($LegacySiblingAllowlist.Contains($RelPath)) { continue }
+      # Subdirectory depth inside the plugin root (0 for plugin-root files like Initialize.ps1).
+      $SubdirDepth = ($RelPath -split '/').Count - 2
+      $DynamicHits = Select-String -Path $File.FullName -Pattern 'Join-Path[^\r\n]*((?:\.\.[\\/])+)|Split-Path\s+-Parent\s+\$(?:PSScriptRoot|Script:[A-Za-z0-9_]+Owner)' -ErrorAction SilentlyContinue
+      foreach ($Hit in @($DynamicHits)) {
+        if ($Hit.Line -match '^\s*#') { continue }
+        if ($Hit.Line -match 'Split-Path\s+-Parent\s+\$PSScriptRoot') {
+          if ($SubdirDepth -eq 0) {
+            $Violations.Add("${RelPath}:$($Hit.LineNumber) (dynamic sibling-plugin path traversal)")
+          }
+          continue
+        }
+        if ($Hit.Line -match 'Split-Path\s+-Parent\s+\$Script:[A-Za-z0-9_]+Owner') {
+          $Violations.Add("${RelPath}:$($Hit.LineNumber) (dynamic sibling-plugin path traversal)")
+          continue
+        }
+        $UpMatches = [regex]::Matches($Hit.Line, '(?:\.\.[\\/])+')
+        foreach ($M in $UpMatches) {
+          $UpLevels = ([regex]::Matches($M.Value, '\.\.[\\/]')).Count
+          if ($UpLevels -gt $SubdirDepth) {
+            $Violations.Add("${RelPath}:$($Hit.LineNumber) (dynamic sibling-plugin path traversal)")
+            break
+          }
+        }
       }
     }
     $Violations | Should -BeNullOrEmpty
   }
 
-  It 'keeps GPL parser plugins strictly opt-in under Presets/gpl-parsers.yaml' {
-    $GplOwners = @(
-      'Installer.AdvancedInstaller',
-      'Installer.Inno',
-      'Installer.NSIS',
-      'Installer.QtInstallerFramework',
-      'Installer.SetupFactory'
-    )
-    $CorePreset = [IO.File]::ReadAllText((Join-Path $Script:RepoRoot 'Presets\core.yaml'))
-    $ParsersPreset = [IO.File]::ReadAllText((Join-Path $Script:RepoRoot 'Presets\parsers.yaml'))
-    $GplPreset = [IO.File]::ReadAllText((Join-Path $Script:RepoRoot 'Presets\gpl-parsers.yaml'))
-
-    foreach ($Owner in $GplOwners) {
-      $Pattern = "(?m)^\s*name:\s*$([regex]::Escape($Owner))\s*$"
-      $CorePreset | Should -Not -Match $Pattern
-      $ParsersPreset | Should -Not -Match $Pattern
-      $GplPreset | Should -Match $Pattern
+  It 'bans raw [xml] parsing conversions in Installer.* production modules' {
+    $PluginsDir = Join-Path $Script:PluginsRoot 'Plugins'
+    $Violations = [Collections.Generic.List[string]]::new()
+    $Files = Get-ChildItem -Path $PluginsDir -Include '*.ps1', '*.psm1' -Recurse -File |
+      Where-Object {
+        $Rel = $_.FullName.Substring($PluginsDir.Length + 1).Replace('\', '/')
+        $Rel -like 'Installer.*/*' -and $Rel -notmatch '/Tests/' -and $Rel -notlike 'Installer.Toolkit/Libraries/Infrastructure/Binary.psm1'
+      }
+    foreach ($File in $Files) {
+      $RelPath = $File.FullName.Substring($PluginsDir.Length + 1).Replace('\', '/')
+      $Tokens = $null
+      $Errors = $null
+      $Ast = [Management.Automation.Language.Parser]::ParseFile($File.FullName, [ref]$Tokens, [ref]$Errors)
+      $RealErrors = @($Errors | Where-Object { $_.ErrorId -ne 'TypeNotFound' })
+      if ($RealErrors.Count -gt 0) {
+        $Violations.Add("${RelPath}: parse error")
+        continue
+      }
+      # Catch both `[xml]$Doc = $Text` (TypeConstraintAst on assignment target) and `$Doc = [xml]$Text` (ConvertExpressionAst),
+      # resolving shortened aliases such as [Xml.XmlDocument] to [System.Xml.XmlDocument].
+      $IsXmlDocumentType = {
+        param($TypeNameAst)
+        $Resolved = $TypeNameAst.GetReflectionType()
+        if ($Resolved -eq [System.Xml.XmlDocument]) { return $true }
+        return ($TypeNameAst.FullName -iin @('xml', 'Xml.XmlDocument', 'System.Xml.XmlDocument'))
+      }
+      foreach ($Conv in $Ast.FindAll({ param($Node) $Node -is [Management.Automation.Language.ConvertExpressionAst] }, $true)) {
+        if (& $IsXmlDocumentType $Conv.Type.TypeName) {
+          $Violations.Add("${RelPath}:$($Conv.Extent.StartLineNumber): $($Conv.Extent.Text)")
+        }
+      }
+      foreach ($Assign in $Ast.FindAll({ param($Node) $Node -is [Management.Automation.Language.AssignmentStatementAst] }, $true)) {
+        if ($Assign.Left -is [Management.Automation.Language.ConvertExpressionAst]) {
+          if (& $IsXmlDocumentType $Assign.Left.Type.TypeName) {
+            $Violations.Add("${RelPath}:$($Assign.Extent.StartLineNumber): $($Assign.Left.Extent.Text)")
+          }
+        }
+      }
     }
+    $Violations | Should -BeNullOrEmpty
+  }
+
+  It 'keeps GPL parser plugins strictly opt-in under Presets/gpl-parsers.yaml including transitive dependency closures' {
+    $PluginsDir = Join-Path $Script:PluginsRoot 'Plugins'
+    $Manifests = @(Get-ChildItem -Path $PluginsDir -Filter 'Plugin.psd1' -Recurse -File)
+    $Deps = @{}
+    $GplOwners = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+    foreach ($Known in @('Installer.AdvancedInstaller', 'Installer.Inno', 'Installer.NSIS', 'Installer.QtInstallerFramework', 'Installer.SetupFactory')) {
+      $null = $GplOwners.Add($Known)
+    }
+    foreach ($Manifest in $Manifests) {
+      $Data = Import-PowerShellDataFile -LiteralPath $Manifest.FullName
+      $Id = $Data.Id ?? $Data.Name ?? $Manifest.Directory.Name
+      $Deps[$Id] = @($Data.Dependencies)
+      if ([string]$Data.License -match '\bGPL\b') { $null = $GplOwners.Add($Id) }
+    }
+
+    $GplPreset = [IO.File]::ReadAllText((Join-Path $Script:RepoRoot 'Presets\gpl-parsers.yaml'))
+    foreach ($Owner in $GplOwners) {
+      $GplPreset | Should -Match "(?m)^\s*name:\s*$([regex]::Escape($Owner))\s*$"
+    }
+
+    $PermissivePresetPaths = @(
+      'Presets\core.yaml',
+      'Presets\parsers.yaml',
+      'Presets\winget-repository.yaml',
+      'Presets\winget-publication.yaml'
+    )
+    $Violations = [Collections.Generic.List[string]]::new()
+    foreach ($PresetRel in $PermissivePresetPaths) {
+      $PresetFull = Join-Path $Script:RepoRoot $PresetRel
+      if (-not (Test-Path -LiteralPath $PresetFull)) { continue }
+      $PresetText = [IO.File]::ReadAllText($PresetFull)
+      $Selected = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+      $Queue = [Collections.Generic.Queue[string]]::new()
+      foreach ($Match in [regex]::Matches($PresetText, '(?m)^\s*(?:-\s+)?name:\s*[''"]?([A-Za-z0-9._-]+)[''"]?\s*(?:#.*)?$')) {
+        $Name = $Match.Groups[1].Value
+        if ($Selected.Add($Name)) { $Queue.Enqueue($Name) }
+      }
+      while ($Queue.Count -gt 0) {
+        $Current = $Queue.Dequeue()
+        if ($GplOwners.Contains($Current)) {
+          $Violations.Add("${PresetRel} -> ${Current}")
+        }
+        if ($Deps.ContainsKey($Current)) {
+          foreach ($Dep in $Deps[$Current]) {
+            if ($Selected.Add($Dep)) { $Queue.Enqueue($Dep) }
+          }
+        }
+      }
+    }
+    $Violations | Should -BeNullOrEmpty
     Test-Path -LiteralPath (Join-Path $Script:PluginsRoot 'THIRD-PARTY-NOTICES.md') | Should -BeTrue
   }
 
