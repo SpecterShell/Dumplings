@@ -1,0 +1,78 @@
+StateFormat: 2
+State:
+  Version: 0.1.31
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/hongfaqiu/rokbot/releases/download/v0.1.31/RokBot-win-x64-v0.1.31-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Host & Box (v0.1.24)
+      New & Improved
+      - Multi-Tenant Permission & Isolation Overhaul: Strictly separated the data plane from the control plane — admins now see only their own Bots by default in daily chat, with an opt-in read-only tenant inspection mode (viewAsUserId) for viewing other tenants without cross-tenant writes.
+      - Full-Stack Security & Resource Isolation: Added shared DNS-resolving SSRF protection (assertSafeFetchUrl) across OAuth, Push, Webhooks, local MCP, and plugins; enforced strict per-user ownership and isolation across VNC tickets/WebSockets, cookies, Box/Instabox workspaces, browser/Canvas shares, connectors, plugins, CUA relays, and long-term memory.
+      - Per-User Quotas & Non-Bypassable Guardrails: Added per-user storage/media quotas (enforceMemberMediaQuota) and non-bypassable HIGH_RISK_SHELL_PATTERNS approval guardrails for members while preserving the admin high-risk command toggle.
+      - Unlimited Streaming Chat Uploads: Removed the 25 MB / 200 MB chat file upload size caps; Host now commits chunked uploads via streaming disk SHA-256 writes (attachments.ts) and streams Box attachment sync in 1 MiB chunks (kernel.ts, send_file).
+      Fixes
+      - Hardened Host VNC WebSocket upgrade authorization before protocol switching and enforced fail-closed checks on admin-only endpoints.
+      - Added deterministic DNS lookup injection for SSRF unit tests so CI tests pass cleanly in offline/restricted DNS environments.
+      Desktop & Web (v0.1.31)
+      New & Improved
+      - Added an admin read-only tenant switcher in the sidebar with clear read-only inspection banners and disabled mutations when inspecting another user's Bots.
+      - Removed client-side 25 MB chat file upload restrictions in Composer to support large file uploads end-to-end.
+      - Added pinch-to-zoom, pan, and double-tap reset for mobile Web video playback in LightboxModal.
+      Fixes
+      - Enforced fail-closed role checks across Settings, Admin Console, Connectors, and Desktop dock/menu controls, and purged cached chats/state cleanly on account switch.
+      - Scoped Desktop/Web changelog entries cleanly per platform.
+      Android (v0.1.67)
+      New & Improved
+      - Added pinch-to-zoom, drag pan, and double-tap reset to the fullscreen video viewer in MediaLightbox.
+      - Removed the 25 MB chat file attachment size limit in ChatScreen and HostApiClient for large file uploads.
+      Fixes
+      - Aligned fail-closed admin role gating across Settings/Admin screens and purged local caches cleanly when switching accounts.
+      iOS (v0.1.54)
+      New & Improved
+      - Added pinch-to-zoom, drag pan, and double-tap reset to fullscreen video playback in FullscreenVideoPlayerView and ThemeComponents.
+      - Removed the 25 MB chat attachment upload limit in RokBotHTTPClient.
+      Fixes
+      - Aligned fail-closed role checks and full cache purging on account switch.
+      - Resolved Swift 6 strict concurrency and Xcode 16.4 / iOS 18.5 SDK expression type-checking errors across ChatGestureBridge, FilePreviewSheet, LocalNotificationManager, ThemeComponents, ChatView, and VoiceCallView.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      Host & Box（v0.1.24）
+      新增与优化
+      - 多租户权限与隔离体系全面重构：严格分离数据面与控制面——管理员日常聊天默认仅展示自己名下的 Bot，并新增只读租户视角切换（viewAsUserId），支持按需巡检其他租户且禁止跨租户写入。
+      - 全链路安全与资源隔离：为 OAuth、Push、Webhook、本地 MCP 与插件引入统一 DNS 解析 SSRF 防护（assertSafeFetchUrl）；对 VNC Ticket/WebSocket、Cookie、Box/Instabox 工作区、浏览器/Canvas 分享、连接器、插件、CUA 转发与长期记忆实施严格的用户归属隔离。
+      - 每用户配额与不可绕过防线：新增每用户存储与媒体配额校验（enforceMemberMediaQuota），对普通成员强制启用不可绕过的高风险 Shell 命令拦截（HIGH_RISK_SHELL_PATTERNS），同时保留管理员高风险审批开关。
+      - 放开聊天文件上传上限：移除 25 MB / 200 MB 聊天文件大小限制，Host 改为流式落盘校验 SHA-256（attachments.ts）并以 1 MiB 分片流式同步至 Box（kernel.ts、send_file）。
+      问题修复
+      - 在 VNC WebSocket 升级握手前强制校验管理员权限，全面收紧管理接口的 Fail-Closed 鉴权边界。
+      - 为 SSRF 单测补齐可控 DNS 解析注入，确保 CI 无公网解析环境下测试稳定通过。
+      桌面端 & Web（v0.1.31）
+      新增与优化
+      - 侧边栏新增管理员只读租户视角切换器，切入他人租户时展示只读提示条并禁用写操作。
+      - 移除聊天输入框（Composer）前端 25 MB 文件大小限制，端到端支持大文件上传。
+      - 移动 Web 端视频查看器（LightboxModal）新增双指缩放、拖拽平移与双击复位。
+      问题修复
+      - 对齐设置页、管理后台、连接器与桌面端菜单的 Fail-Closed 角色权限门控，切换账号时彻底清理本地会话缓存。
+      - 规范桌面端/Web 端更新日志的平台归属过滤。
+      Android（v0.1.67）
+      新增与优化
+      - 全屏视频查看器（MediaLightbox）支持双指缩放、拖拽平移与双击复位。
+      - 移除 ChatScreen 与 HostApiClient 中的 25 MB 聊天文件上传大小限制。
+      问题修复
+      - 对齐管理员入口的 Fail-Closed 权限判断，并在切换账号时彻底清理本地缓存。
+      iOS（v0.1.54）
+      新增与优化
+      - 全屏视频播放器（FullscreenVideoPlayerView、ThemeComponents）支持双指缩放、拖拽平移与双击复位。
+      - 移除 RokBotHTTPClient 中的 25 MB 聊天文件上传大小限制。
+      问题修复
+      - 对齐 Fail-Closed 角色权限门控与切换账号时的缓存清理逻辑。
+      - 修复 ChatGestureBridge、FilePreviewSheet、LocalNotificationManager、ThemeComponents、ChatView 与 VoiceCallView 在 Swift 6 / Xcode 16.4（iOS 18.5 SDK）下的并发检查与类型检查超时问题。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/hongfaqiu/rokbot/releases/tag/v0.1.31
+  ReleaseTime: 2026-12-26T14:36:18.0000000Z

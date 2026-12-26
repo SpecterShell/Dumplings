@@ -1,0 +1,55 @@
+StateFormat: 2
+State:
+  Version: 0.1.7762
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.7762/magpie-cli-windows-amd64.exe
+  - Architecture: arm64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.7762/magpie-cli-windows-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Performance
+      A short request leaves a third less memory to clean up. Magpie keeps buffers from one request to use again for the next. The way they were kept, the next request almost never found one and made its own. Now it finds them. Handling a request also stopped copying the list of your providers and keys at each step, and no longer keeps a second copy of the reply that nothing read.
+
+      |                                                               | Before (v0.1.7757)     | After (v0.1.7762)      | Change             |
+      | ------------------------------------------------------------- | ---------------------- | ---------------------- | ------------------ |
+      | Memory allocated in 30 s of short requests, about 92 a second | 1,006 to 1,037 MB      | 650 to 686 MB          | −34%               |
+      | Times Go had to clean up memory in those 30 s                 | 68 to 72               | 43 to 45               | −37%               |
+      | Processor instructions per short request                      | 11.60 to 12.02 million | 11.21 to 11.43 million | −4%                |
+      | CPU per short request                                         | 2.08 to 2.58 ms        | 2.07 to 2.29 ms        | no reliable change |
+      | Magpie's memory after 40 s of short requests                  | 69 to 71 MB            | 69 to 70 MB            | no change          |
+
+      What you would notice is small: the CPU time of the two versions overlaps from run to run, and Magpie takes up as much memory as before. In a long conversation (0.8 MB a request) the instructions went down by 1%, and CPU and memory showed no reliable change.
+      Which keys and models are tried, in what order, and what your agent gets back are the same as before.
+      Measured on an Apple M4 Pro with a local test provider, four runs of each version. Windows and Linux weren't measured.
+      Performance Improvements
+      Routing
+      - The gateway now handles short requests more efficiently by reducing copying and reusing buffers.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      性能
+      处理短请求时，要清理的内存少了三分之一。 Magpie 会把一个请求用过的缓冲区留给下一个请求接着用。但以前的留法，下一个请求几乎总是拿不到，只好自己再新建一份；现在能拿到了。另外，处理请求时不再每一步都把供应商和密钥的列表复制一遍，也不再多存一份没人读的回复。
+
+      |                                           | 之前（v0.1.7757） | 现在（v0.1.7762） | 变化           |
+      | ----------------------------------------- | ----------------- | ----------------- | -------------- |
+      | 30 秒短请求（每秒约 92 个）里申请的内存   | 1,006～1,037 MB   | 650～686 MB       | −34%           |
+      | 这 30 秒里清理内存的次数                  | 68～72 次         | 43～45 次         | −37%           |
+      | 每个短请求执行的处理器指令                | 1,160～1,202 万条 | 1,121～1,143 万条 | −4%            |
+      | 每个短请求的 CPU                          | 2.08～2.58 毫秒   | 2.07～2.29 毫秒   | 没有可靠的变化 |
+      | 连续处理 40 秒短请求后，Magpie 占用的内存 | 69～71 MB         | 69～70 MB         | 没有变化       |
+
+      平时用起来差别不大：两个版本的 CPU 时间在多次测试里互相重叠，Magpie 占用的内存也和以前一样。在长对话里（每个请求 0.8 MB），指令少了 1%，CPU 和内存没有可靠的变化。
+      会用哪些密钥和模型、按什么顺序试、agent 收到什么内容，都和以前一样。
+      在 Apple M4 Pro 上用本地测试供应商测得，每个版本各测四次。Windows 和 Linux 没有测。
+      性能改进
+      路由
+      - 网关现在通过减少复制和重用缓冲区来更高效地处理短请求。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/yetone/magpie/releases/tag/v0.1.7762
+  ReleaseTime: 2026-12-26T14:23:46.0000000Z

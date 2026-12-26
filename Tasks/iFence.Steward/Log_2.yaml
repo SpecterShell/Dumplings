@@ -1,0 +1,206 @@
+StateFormat: 2
+State:
+  Version: 0.4.1
+  Installer:
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/iFence/steward/releases/download/v0.4.1/steward-app-0.4.1-x86_64.msi
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      - WinUI 3 Settings redesign: The Settings window now uses native Windows 11
+        Mica, a 236px WinUI navigation rail with colored icon tiles and selection
+        indicators, page-level headings, independent setting cards, WinUI switches
+        and inputs, and visual accent-color swatches. Existing shortcuts, updates,
+        plugins, and plugin preferences remain in place.
+      - Default shortcut: Alt+Space now summons Steward by default, replacing
+        Ctrl+Alt+Space. Existing saved custom shortcuts remain unchanged.
+      - Marketplace signature recovery: If an older or interrupted refresh leaves
+        the cached remote catalog without its signature, Steward now hides the
+        unverified remote entries instead of exposing a raw file-system error. The
+        next successful refresh downloads and verifies a new catalog/signature pair,
+        while installed plugins remain available. Marketplace errors shown to users
+        no longer direct them to check their network for local cache problems.
+      - Tabbed plugin browser: The Plugins page now has All, Installed,
+        and Not installed tabs to the right of the search field. The separate
+        marketplace refresh button was removed, and installed plugin cards no longer
+        expose rollback.
+      - Launcher input performance: Steward now keeps the status bar pinned when
+        there are only a few results, avoids redundant scrolling and telemetry
+        allocation on repeated key presses, and builds GPUI's Windows accessibility
+        tree only when Windows reports an active screen reader (with an environment
+        override for other assistive technologies). Unrelated UI Automation clients
+        can no longer trigger a full accessibility-tree rebuild on every repaint.
+      - Calendar window: Calendar now opens in an ordinary resizable window that
+        can be moved, minimized, and switched behind other applications. The launcher
+        clears as soon as a windowed plugin starts, and pending launches are processed
+        without waiting for the idle polling interval.
+      - Launcher caret: The main launcher input now draws a 2px caret and
+        selection highlight with the selected theme accent instead of white or the
+        fixed default violet.
+      - Independent plugin updates: Official plugins can now be released and
+        updated without waiting for a Steward app release. Settings > Plugins includes
+        an opt-in switch for compatible stable official plugins; updates adding new
+        permissions are left for manual review, and permissions are never granted
+        automatically. Catalog refreshes run at startup, on demand, and every six
+        hours while Steward is resident.
+      - Signed marketplace catalogs: Steward can now pin one or more Ed25519
+        catalog keys, verify the catalog.json.sig sidecar, and reject tampered or
+        unsigned cached catalog entries whenever trust roots are configured.
+      - Localized plugin settings: Plugin preference titles, descriptions, and
+        select options can now provide per-language text in plugin.json; official
+        Calendar and Git Repositories preferences also work on packages already
+        installed. The Plugins page now uses a single-column Raycast-style layout,
+        places each plugin's settings before marketplace discovery, and keeps
+        publisher keys, package hashes, source labels, and raw categories under
+        developer mode.
+      - Friendlier plugin marketplace: Refreshing now shows a localized
+        up-to-date, updated, or offline message instead of internal archive counts
+        and raw network errors. A failed refresh keeps the last saved catalog without
+        a red technical alert. Normal Settings relies on online marketplace cards for
+        installation; Install ZIP... and Install Folder... remain available
+        in developer mode.
+      - Remote catalog CDN failover: Steward now loads the plugin catalog from
+        the Cloudflare-backed steward.hiaspirin.cc endpoint first and falls back to
+        GitHub Pages when that source is unavailable or stale. Custom ordered mirrors
+        can be configured through STEWARD_REMOTE_MARKETPLACE_URLS, while each source
+        keeps its own sequence rollback and changed-byte checks so incompatible CDN
+        sequences do not disable a valid fallback.
+      - Normal Settings window: Settings now opens as an ordinary application
+        window and clears the launcher's topmost flag when refocused, so switching to
+        another application no longer leaves Settings floating above it.
+      - Legacy plugin updates: Settings now recognizes older/manual plugin
+        installations whose directory name differs from the manifest ID, and update
+        can replace legacy directories that still contain extra build output such as
+        dist/. Update, rollback, and removal operate on the resolved installed
+        directory while still strictly validating the incoming package. Settings no
+        longer offers Update when the marketplace release belongs to a different
+        publisher key; those packages require an explicit remove and reinstall.
+      - Plugin catalog cleanup: Removed the UI Showcase official example and its
+        marketplace package. The remaining official plugins continue to cover the
+        component behaviors it demonstrated.
+      - Online plugin discovery: Steward now refreshes the remote marketplace at
+        startup and includes matching uninstalled stable plugins in launcher search.
+        Choosing a result downloads, verifies, and installs that exact release before
+        opening Settings. Registered steward://plugins/<id> links provide the same
+        install flow from the website, including pinned version, build, and channel.
+        The new Steward website also exposes a dedicated searchable plugin directory
+        with category counts, sorting, plugin details, and declared capabilities.
+      - Deterministic marketplace installs: Marketplace install and update
+        requests now select a stable or preview channel and can pin an exact version
+        and build. Settings installs the release shown on the selected card, installed
+        updates resolve from the stable channel, and the remote catalog cache rejects
+        sequence rollback or changed bytes that reuse an accepted sequence.
+      - Dependency update: Steward now uses Native Shell 0.10.1, GPUI Fast
+        0.1.23, GPUI Kit 1.0.0, and Rust 1.100.0.
+      - Launcher actions: The result action popup now provides working file
+        location, copy path, and Properties commands. Incomplete application-window,
+        recent-file, and alternate-user entries are hidden until they are implemented.
+      - Settings access: The launcher’s original bottom-left status icon is now
+        clickable with hover feedback, and a configurable Settings shortcut opens the
+        settings window while the launcher is visible; the default is Ctrl+,.
+      - About page polish: Check for Updates now has a visible outline, and the
+        duplicate version label beside the update actions has been removed.
+      - Plugin permission consent: Sensitive capabilities are confirmed before
+        the first plugin launch, update additions remain denied until approved, and
+        revocation applies to open plugin windows. Each installed plugin shows a
+        one-line permission summary, and Manage reveals the Allow and Revoke actions
+        and recent denied calls. Marketplace cards state what a plugin needs access
+        to.
+      - Plugin uninstall: Settings now asks for confirmation before removing a
+        plugin. An uninstall deletes the plugin's preferences, permission grants,
+        stored host data, and secrets, so reinstalling asks again for sensitive
+        permissions.
+      - Plugin install picker: Install ZIP and Install Folder now open in the
+        Downloads folder and remember the last-used folder. The ZIP picker only offers
+        .zip files.
+      - External publisher onboarding: steward-plugin can now collect a
+        publisher application, verify DNS TXT domain control, issue and renew
+        certificates with an offline root, recover a compromised release key, revoke
+        certificates, and transfer plugin ID ownership through the audited operator
+        control plane. Signed packages can be submitted for automated quarantine
+        review, manually approved or rejected, published, and withdrawn. Operators
+        can also manage ownership disputes and inspect certificates nearing expiry.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      - WinUI 3 设置页重设计：设置窗口采用 Windows 11 原生 Mica，并使用 236px
+        WinUI 导航栏、彩色图标块与选中指示条、页面级标题、独立设置卡片、WinUI
+        开关和输入控件以及可视化强调色色卡。现有快捷键、更新、插件及插件偏好设置
+        均保持不变。
+      - 默认快捷键：Steward 现在默认使用 Alt+Space 呼出，取代
+        Ctrl+Alt+Space；已保存的自定义快捷键保持不变。
+      - 插件市场签名缓存恢复：如果旧版本或中断的刷新导致缓存目录缺少签名，Steward
+        现在会隐藏未经校验的远程条目，不再向用户显示原始文件系统路径；下次成功刷新时
+        会重新下载并验证目录和签名。已安装插件始终可用，面向用户的错误提示也不再要求
+        因本地缓存问题而检查网络。
+      - 插件页分栏浏览：插件页现在在搜索框右侧提供“全部”“已安装”“未安装”三个
+        标签；独立的插件市场刷新按钮已移除，已安装插件卡片不再显示回滚操作。
+      - 启动器输入性能：结果较少时状态栏现在始终固定在底部；连续按键不再触发多余
+        的列表滚动和遥测数据构造；Windows 上仅当系统报告屏幕阅读器运行时才构建 GPUI
+        辅助功能树（其他辅助技术可通过环境变量显式启用）。无关的 UI Automation
+        客户端不会再导致启动器每次重绘都重建完整的辅助功能树。
+      - 日历窗口：日历插件现在以普通窗口打开，可移动、缩放、最小化，并可在切换到
+        其他应用后置于后方。打开普通插件窗口时启动器会立即收起，待启动结果也会更快被
+        处理，缩短回车后的等待。
+      - 主面板光标：主面板输入框现在绘制 2px 光标，光标和文本选区跟随已选主题色，
+        不再固定为白色或默认紫色。
+      - 官方插件独立更新：官方插件现在无需等待 Steward 主应用发版即可单独发布和
+        更新。设置 > 插件新增可选开关，用于自动更新兼容的官方插件稳定版；新增权限的
+        更新会留待手动确认，权限也绝不会被自动授予。目录会在启动、手动刷新以及常驻
+        期间每六小时自动刷新。
+      - 目录签名校验：配置一个或多个 Ed25519 目录公钥后，Steward 会验证
+        catalog.json.sig 侧车，并拒绝被篡改或未签名的缓存目录条目。
+      - 插件设置本地化与重排：plugin.json 中的偏好标题、说明和下拉选项现在可提供
+        多语言文案；Calendar 与 Git Repositories 已安装的现有版本也能直接显示本地化
+        设置。插件页改用类似 Raycast 的单列布局，并将各插件设置放在市场发现之前；
+        发布者密钥、包哈希、来源和原始分类仅在开发者模式显示。
+      - 插件市场体验优化：刷新插件市场后现在显示本地化的“已更新”“已是最新”或
+        “无法刷新”提示，不再暴露内部归档数量或原始网络错误。刷新失败时会继续显示上次
+        保存的目录，不再弹出红色技术提示。普通设置页通过在线市场卡片安装插件；
+        “安装 ZIP...”和“安装文件夹……”仅保留在开发者模式中。
+      - 远程目录 CDN 回退：Steward 现在优先从 Cloudflare 托管的
+        steward.hiaspirin.cc 端点获取插件目录；主源不可用或内容过旧时自动回退到
+        GitHub Pages。可通过 STEWARD_REMOTE_MARKETPLACE_URLS 配置有序的多个镜像，
+        每个来源分别维护 sequence 防回滚与同序列字节一致性校验，避免不同 CDN
+        使用不兼容序号时导致有效备用镜像无法接管。
+      - 设置窗口普通层级：设置窗口现在作为普通应用窗口打开，并会在重新聚焦时清除
+        启动器的置顶属性；切换到其他应用后，设置窗口不会再悬浮在其上方。
+      - 旧目录插件更新：设置页现在可以识别目录名与清单 ID 不一致的旧版或手动安装
+        插件，并可替换仍包含 dist/ 等额外构建输出的旧目录。更新、回滚和卸载会解析
+        实际安装目录，同时仍严格校验新安装包。市场版本属于不同发布密钥时，设置页
+        不再提供更新按钮，必须先明确移除后重新安装。
+      - 插件目录精简：移除 UI Showcase 官方示例插件及对应市场包，其余官方插件仍覆盖
+        其展示的组件行为。
+      - 在线插件发现：Steward 启动时会刷新远程插件目录，并让尚未安装的稳定版
+        插件出现在启动器搜索结果中。选择结果后会下载、校验并安装对应精确版本，然后
+        打开设置页。已注册的 steward://plugins/<id> 链接让网站可以通过相同的安装
+        流程传递精确版本、构建号和渠道。新官网还提供可搜索的独立插件目录，支持
+        分类计数、排序、插件详情与权限声明。
+      - 可确定的市场安装：市场安装与更新请求现在区分稳定版和预览版渠道，并可固定
+        精确版本与构建号。设置页安装所选卡片展示的版本，已安装插件只从稳定渠道解析
+        更新；远程目录缓存会拒绝序列回退或复用已接受序列的不同字节。
+      - 依赖更新：Steward 现已升级到 Native Shell 0.10.1、GPUI Fast
+        0.1.23、GPUI Kit 1.0.0 和 Rust 1.100.0。
+      - 启动器操作：结果操作弹窗现可正常定位文件、复制路径和查看属性；
+        尚未实现的应用窗口、最近文件和其他用户运行入口会暂时隐藏。
+      - 设置入口：启动器左下角原图标现在可点击，可配置的设置快捷键也能打开
+        设置窗口，默认快捷键为 Ctrl+,；图标保留原有样式并增加悬停底色。
+      - 关于页优化：“检查更新”按钮增加外边框，并移除更新操作旁重复的版本号。
+      - 插件权限授权：敏感能力会在插件首次启动前确认，更新新增的能力在批准前
+        保持拒绝，撤销后立即影响已打开的插件窗口。已安装插件只显示一行权限摘要，
+        点击“管理”才展开逐项的允许、撤销和最近拒绝记录；市场卡片只显示插件需要
+        访问的资源。
+      - 插件卸载：在设置中移除插件前会先确认。卸载会同时清除该插件的偏好设置、
+        权限授权、宿主存储数据和加密秘密，重新安装后会再次请求敏感权限。
+      - 插件安装对话框：“安装 ZIP”和“安装文件夹”现在默认打开“下载”目录，并记住
+        上次使用的目录；ZIP 对话框只列出 .zip 文件。
+      - 外部发布者接入：steward-plugin 现可受理发布者申请、验证 DNS TXT
+        域名控制、使用离线根签发和续期证书、恢复泄露的发布密钥、吊销证书，并通过
+        带审计的运营控制面转移插件 ID 所有权。已签名插件包可提交自动隔离审查、
+        人工批准或拒绝、发布及撤回；运营人员可处理所有权争议，也可查询即将过期的证书。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/iFence/steward/releases/tag/v0.4.1
+  ReleaseTime: 2026-12-26T14:35:55.0000000Z
