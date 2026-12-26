@@ -1,0 +1,51 @@
+StateFormat: 2
+State:
+  Version: 1.2.27
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/generalaction/emdash/releases/download/v1.2.27/emdash-x64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/generalaction/emdash/releases/tag/v1.2.27
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      This release prevents worktree deletion, Stop, and failed state loads from losing work, adds UTF-8 BOM support when reading and updating configuration files, improves Windows command quoting across shells and helpers, fixes startup host-access observer errors, and includes chat file link, Git rename unstaging, SCP remote parsing, and codebase maintenance improvements.
+      Remote machines: workspace server 0.1.31 (protocol 13.8.0) includes the host-side changes for worktree branch cleanup (#3994), UTF-8 BOM configuration files (#3995), and core/plugin maintenance (#3989). Update remote hosts in Settings › Machines › select the machine › Update. Because Emdash 1.2.27 negotiates protocol 13.x minor versions, it stays compatible with 0.1.30 (13.7.0) during upgrades (omitting the new 13.8.0 branch-cleanup option until the remote host is updated to 0.1.31). Let running chats and plain terminals finish before updating; sessions in tmux keep running.
+      Fixes & Improvements
+      - Worktree deletion, Stop & state persistence (#3994): Prevented worktree deletion, Stop actions, and failed state loads from losing work, and passed the expected branch name to deleteWorktree on protocol 13.8.0 hosts.
+      - UTF-8 BOM configuration files (#3995): Stripped leading UTF-8 BOM bytes when reading and updating .emdash.json and host settings files so BOM-prefixed configs load, update, and share cleanly on local and remote hosts instead of being rotated as unparsable.
+      - Windows shell & helper command quoting (#3992, #3996): Improved Windows command quoting for PowerShell, cmd.exe, Git safe-directory suggestions, SSH known-hosts helpers, and hook scripts so paths, special characters, and Unicode quote characters pass through cleanly.
+      - Startup observer & wire typing (#3991, #3993): Guarded unhydrated attachment snapshots in trackHostAccess to stop boot-time State observer failed console errors, and tightened Readable<T> TypeScript inference in @emdash/wire.
+      - Chat links, Git Source Control & remotes (#3986, #3987, #3990): Opened chat file links pointing to line ranges, unstaged both the old and new paths when unstaging a renamed file, and recognized SCP-style Git remotes without an explicit username.
+      - Codebase maintenance & worktree fetch retries (#3989): Consolidated repository-wide cleanup across desktop, core, plugins, and workspace-server, including Git fetch retry handling for newer Git error messages when updating worktrees.
+      Known limits
+      - On Windows, .cmd shims that forward arguments with call perform a second percent-sign parse that caller quoting cannot prevent (prompts containing % are spilled to a file before launch), and a PowerShell setup command before a .cmd agent retains prior behavior.
+  ReleaseTime: 2026-12-26T16:10:56.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: GeneralAction.Emdash
+    PackageVersion: 1.2.27
+    SourceVersion: 1.2.27
+    PackageLocale: en-US
+    PublicationBindings:
+    - Mode: PullRequest
+      Writer:
+        Kind: GitHub
+        RepositoryId: "395891736"
+        ManifestPath: manifests
+      Destination:
+        Kind: GitHub
+        RepositoryId: "197275551"
+        ManifestPath: manifests
+      BaseRef: master
+  Lookup:
+    Repository: generalaction/emdash
+    Tag: v1.2.27
+    ReleaseId: "498568158"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []

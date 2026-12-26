@@ -1,0 +1,78 @@
+StateFormat: 2
+State:
+  Version: 1.0.0
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/sol1560/Captae/releases/download/v1.0.0/Captae_1.0.0_x64-setup.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      Captae 1.0.0：新的播放器和剪辑、用一句话搜画面、双语字幕放进视频、加入 Apple Music，还可以部署在自己的服务器上用浏览器打开；发布前做了一次全仓库安全检查，查出来和这一版有关的问题都修了。
+      从旧版升级
+      - macOS 版现在需要 macOS 12.3 或更高版本。更老的 Mac 先别更新，更新以后会打不开；0.5.0 可以继续用。
+      - 装着 0.3.0 以后版本的，Captae 会自己下载这一版，点「重新打开」就装好（设置 › 关于 Captae 里也能马上检查）。素材、设置、订阅、登录都留着。
+      - 浏览器插件跟着一起更新。更新以后把已经打开的网页刷新一下；插件卡片上版本号没变的话，在扩展页点一下重新加载。
+      新功能
+      - 预览：素材库里的预览换了播放器，macOS 上 MKV、WebM 这些以前放不了的现在都能放，还能调倍速、逐帧看、换字幕轨和音轨、调音量、全屏
+      - 放大看：点预览旁边的「放大」，画面占满整页，旁边是逐句字幕
+      - 剪辑：在时间轴上标出要留的几段，无损或精确导出，可以拼成一条，也可以各自导出；原文件不动，剪错了能撤销
+      - 按字幕剪：在逐句字幕里选中几句删掉，或者只留选中的，时间轴上对应的段跟着变
+      - 搜画面：用一句话找画面，中文、英文都行；模型在你的电脑上运行，画面不会上传。第一次用要下载模型（macOS 约 412 MB，Windows、Linux 约 785 MB）
+      - 一个搜索框：标题和标签、字幕里说到的、「画面相近的」分三组列出来；两个字的中文词也能搜到字幕了
+      - 双语字幕放进视频：生成字幕时，译文可以直接用视频自带的另一种语言的字幕或 YouTube 自动翻译，不一定要 AI 模型；做好的字幕可以作为字幕轨放进视频（不重新编码，几秒就好，播放器里能开关、换语言），也可以烧进画面，有「半透明底」「柔光」两种样子
+      - 加入 Apple Music（macOS）：素材库里的歌和 MV 右键「加入 Apple Music…」，Captae 认出是哪首歌，补上歌名、专辑和封面，带上歌词，剪掉 MV 前后多出来的片头片尾，加进「音乐」App
+      - 多选删除：素材库里选中几条以后能一起删，一次撤销整批放回
+      - 导入 cookies.txt：设置 ›「已登录的网站」里能导入浏览器扩展、yt-dlp 导出的 cookies.txt
+      - 自己部署网页版：Captae 可以运行在你自己的 NAS、VPS 或云平台上，用浏览器打开、用通行密钥登录，做法见部署文档
+      - 浏览器插件：可以连到你自己的 Captae 服务器，在面板里选下载到这台电脑还是「我的服务器」，也能把某个网站的登录状态交给服务器
+      - Captae Engine：下载引擎有了名字，设置里能看到它由哪几样组成、各自的版本和许可证；命令行和 AI 助手不打开 Captae 也能读抖音，抖音图集读不到的问题也修了
+      - 代理：填了 socks 代理时，直链下载也走代理了（以前会悄悄直连）；走不了代理的步骤会直接说明
+      - 修好的问题：选 4K 下成 1080p；同一个视频换一档清晰度再下，拿到的还是原来的文件；装不进 MP4 的视频要整个重新编码、很慢；开着插件时 B 站的页头不见了、插件按钮挡住卡片上的「稍后观看」；X 新版网页上点下载按钮没反应；小红书验证过了还一直要验证；OpenAI 预设的模型停用了（换成 gpt-6.1-terra）；Python 太旧时装不上语音识别；Windows 上 N 卡缺 CUDA 运行库时识别失败（现在自动换 CPU）
+      安全
+      - 发布前对整个仓库做了一次安全检查，查出 27 条，没有严重和高危。和这一版有关的 23 条都修了；另外 4 条只和还没发布的手机 App 有关，这一版里那部分是关着的，随手机 App 修。修了什么、还有哪些拦不住，写在 SECURITY.md。
+      已知情况
+      - Windows 和 Linux 上的预览用系统自带的解码：HEVC 这类格式放不放得了看系统，放不了时会说明，可以用默认程序打开。截一帧、换音轨目前只有 macOS 有。
+      - 搜画面在 Windows 上需要微软的 Visual C++ 运行库，有的电脑没装，设置里会写明原因和下载地址。英文的描述有时找得比中文少。
+      - 复刻的整站里，WebSocket 和嵌在里面的别的网站放不出来；网页要是自己跳到别处，会离开回放。
+      - 网页版还不能回放复刻的整站，可以看定格版。
+      - 央视网的高清画面是加密的，Captae 不解，只下得到 270p。
+      - 手机 App 还没发布。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Captae 1.0.0: a new player with trimming, visual search, bilingual subtitles inside the video, Add to Apple Music, and a web version you can host yourself. Before the release we ran a security review of the whole repository and fixed every finding that affects this version.
+      Upgrading
+      - The macOS version now needs macOS 12.3 or later. On an older Mac, don't update: the new version won't open there. You can keep using 0.5.0.
+      - If you have 0.3.0 or later, Captae downloads this version by itself; click Relaunch to install it (or check now in Settings › About Captae). Your library, settings, subscriptions and sign-ins stay.
+      - The browser extension is updated along with the app. Refresh pages you already have open; if the extension card still shows the old version, click its reload button on the extensions page.
+      What's new
+      - Preview: the Library has a new player. On macOS it now plays MKV, WebM and other files it couldn't before, with playback speed, frame stepping, subtitle and audio tracks, volume and full screen
+      - A bigger view: click “Expand” next to the preview and the picture takes over the page, with the subtitles line by line beside it
+      - Trimming: mark the parts you want to keep on the timeline and export them lossless or exact, as one file or separate files; the original file isn't touched, and you can undo
+      - Cut by subtitles: select lines in the subtitles to delete them or keep only those, and the parts on the timeline follow
+      - Visual search: describe a picture in a sentence, in Chinese or English, to find it. The model runs on your computer and no frames are uploaded. It's downloaded the first time you use it (about 412 MB on macOS, about 785 MB on Windows and Linux)
+      - One search box: titles and tags, what's said in subtitles and “Similar-looking frames” are listed as three groups; two-character Chinese words now find subtitle lines too
+      - Bilingual subtitles in the video: when making subtitles, the translation can come straight from the video's own subtitles in another language or from YouTube's auto-translation, no AI model needed. Put the result in the video as a subtitle track (no re-encoding, done in seconds, and players can turn it on or off and switch languages), or burn it in with a “Translucent box” or “Soft glow” look
+      - Add to Apple Music (macOS): right-click a song or music video in the Library and choose “Add to Apple Music…”. Captae identifies the song, fills in the title, album and artwork, includes the lyrics, cuts the extra intro and outro of a music video, and adds it to the Music app
+      - Delete several at once: select items in the Library and delete them together; one undo brings the whole batch back
+      - Import cookies.txt: in Settings › “Signed-in sites” you can import a cookies.txt exported by a browser extension or yt-dlp
+      - Self-hosted web version: Captae can run on your own NAS, VPS or a cloud platform, opened in a browser and signed in to with a passkey. The deployment guide explains how
+      - Browser extension: connect it to your own Captae server, choose in the panel whether downloads go to this computer or to “My server”, and hand a site's sign-in to the server
+      - Captae Engine: the download engine has a name, and Settings lists what it's made of with each part's version and license. The command line and AI assistants can read Douyin without Captae open, and Douyin photo posts that couldn't be read are fixed
+      - Proxy: with a SOCKS proxy set, direct-link downloads now go through it too (they used to connect directly without saying so); steps that can't use the proxy tell you
+      - Fixed: picking 4K downloaded 1080p; downloading the same video again in another quality gave you the old file; videos that don't fit in MP4 were fully re-encoded, which was slow; with the extension on, Bilibili lost its header and the extension's buttons covered “Watch later” on cards; on the new X site, clicking the download button did nothing; RedNote kept asking for verification after you verified; the OpenAI preset's model was retired (now gpt-6.1-terra); speech recognition wouldn't install with an old Python; recognition failed on Windows with an NVIDIA card but no CUDA runtime (it now falls back to the CPU)
+      Security
+      - We reviewed the whole repository before this release: 27 findings, none critical or high. The 23 that affect this version are fixed. The other 4 only concern the phone apps, which aren't released and are switched off in this version; they'll be fixed with those apps. See SECURITY.md for what changed and what Captae still can't prevent.
+      Known issues
+      - On Windows and Linux the preview uses the system's own decoders, so whether formats like HEVC play depends on your system. When a file can't play, Captae says so and you can open it with your default app. Saving a frame and switching audio tracks are macOS only for now.
+      - On Windows, visual search needs Microsoft's Visual C++ runtime. If it's missing, Settings says so and gives the download link. English descriptions sometimes find fewer frames than Chinese ones.
+      - In cloned sites, WebSockets and other sites embedded in the page don't replay, and a page that redirects itself leaves the replay.
+      - The web version can't replay cloned sites yet; open the snapshot instead.
+      - CCTV's HD video is encrypted. Captae doesn't decrypt it, so only 270p is available.
+      - The phone apps aren't released yet.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/sol1560/Captae/releases/tag/v1.0.0
+  ReleaseTime: 2026-12-26T15:41:38.0000000Z
