@@ -29,11 +29,29 @@ if ($Update.NeedsMetadata) {
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
     if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
-      # ReleaseNotes (en-US)
-      $Update.CandidateState.Locale += [ordered]@{
-        Locale = 'en-US'
-        Key    = 'ReleaseNotes'
-        Value  = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+      $ReleaseNotesObject = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+      $Skip = $false
+      $SkippedHeadingLevel = 0
+      $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+        if ($Node.Name -match '^h([1-6])$') {
+          $HeadingLevel = [int]$Matches[1]
+          if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
+            $Skip = $Node.InnerText -match '^\s*(?:Downloads?|Install(?:ation)?|Hash(?:es)?|Checksums?|SHA-256)\s*:?\s*$'
+            if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
+          }
+        }
+        if (-not $Skip -or ($Node.Name -eq 'p' -and $Node.InnerText -match '^\s*Full Changelog:\s*https?://')) { $Node }
+      }
+      $ReleaseNotes = $ReleaseNotesNodes | Get-TextContent | Format-Text
+      if (-not [string]::IsNullOrWhiteSpace($ReleaseNotes)) {
+        # ReleaseNotes (en-US)
+        $Update.CandidateState.Locale += [ordered]@{
+          Locale = 'en-US'
+          Key    = 'ReleaseNotes'
+          Value  = $ReleaseNotes
+        }
+      } else {
+        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Update.CandidateState.Version)"
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No meaningful release body for version $($Update.CandidateState.Version)"
