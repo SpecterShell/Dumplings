@@ -1,0 +1,28 @@
+StateFormat: 2
+State:
+  Version: 0.7.6
+  Installer:
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/iffiX/neutrino/releases/download/v0.7.6/neutrino-client-0.7.6-windows-amd64.msi
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      0.7.6 puts the desktop client's privileged parts into one client daemon that answers only the installed client, and fixes a security problem in the Linux client (NSEC-2026-001). 0.7.5 upgrades in place.
+      security: the Linux client mounts shares through the client daemon, always from 127.0.0.1 with nosuid and nodev, and the root mount helper and its polkit rule are gone (NSEC-2026-001)
+      change: one client daemon runs EasyTier, NetBird, Tailscale, share mounts and the Windows files adapter, and acts only for the installed client that holds the machine
+      change: the clients take no subnet route broader than a /8
+      change: a virtual network still running when the client starts reads Connected
+      change: on Windows, a folder under C:\ProgramData\Neutrino that another account made or that is a link is renamed aside at install, and a folder moved elsewhere with a junction is no longer supported
+      change: a failed Windows client upgrade puts the earlier version back
+      fix: Android and desktop retry a failed update check at start instead of waiting a day
+      fix: an agent retries a self-update the hub could not serve yet
+      fix: the desktop update button's icon sits on the line of its word
+      fix: nclient hub show and test name the Tailscale and DDNS paths in your language
+      fix: the App share hint lists your own frp server and ChmlFrp
+      fix: a Claude quota window no model has claimed reads One model 7 days
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/iffiX/neutrino/releases/tag/v0.7.6
+  ReleaseTime: 2026-12-24T23:26:38.0000000Z
