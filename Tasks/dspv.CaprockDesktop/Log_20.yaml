@@ -1,0 +1,50 @@
+StateFormat: 2
+State:
+  Version: 0.250.0
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/dspv/caprock/releases/download/v0.250.0/Caprock_0.250.0_x64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Added
+      - cli: caprock cost prints tokens (input, output, cache write, cache read)
+        and estimated cost per project, session, agent, model or day, over any range,
+        as a table or --json.
+      - cli: caprock search "words" finds what your agents wrote, across every
+        project and agent, and prints the command that resumes the session. --agent,
+        --project, --since and --limit narrow it.
+      Changed
+      - cli: caprock --help, the Homebrew, Scoop and winget packages, the
+        Linux service and the installed web app describe Caprock as it is: all your
+        coding agents in one window. They still said mission control for Claude
+        Code.
+      Fixed
+      - cli: caprock report says when its figures are not complete yet: right
+        after a first start Caprock is still reading the sessions already on the
+        computer, and the totals were short with no note.
+      - ui: Home's What should we work on? and Quick chat start an agent this
+        computer has. They started Claude Code even where only Codex was installed
+        and showed the raw error. With no agent installed the box offers the
+        install and keeps what was typed.
+      - ui: A chat whose Claude Code or Codex is not signed in says so and
+        opens its sign-in screen, and the task it was started with stays on
+        screen. It read No messages yet.
+      - cli: caprock up with nobody at a terminal (</dev/null, as agents,
+        cron and services run it) no longer takes the silence for a yes and edits
+        ~/.claude/settings.json.
+      - gemini: tokens read from the cache were counted twice, once at the full
+        input price, so Gemini CLI and Gemini screen figures were too high; and Gemini
+        CLI's thinking tokens, which Google bills as output, were not counted. Both are
+        right now, and sessions already stored are recounted at the first start.
+      - cursor: chats from the editor's newer versions, renamed Grok Build, are
+        read again. They keep a chat's message list and its folder in a new place
+        and number the agent's replies differently, so those chats came in without
+        their messages or not at all.
+      - editor: on a Mac, "Open in editor" finds Cursor under its new app name.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/dspv/caprock/releases/tag/v0.250.0
+  ReleaseTime: 2026-12-26T20:11:54.0000000Z

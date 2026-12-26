@@ -1,0 +1,135 @@
+StateFormat: 2
+State:
+  Version: 0.6.6
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/Tryanks/tcode/releases/download/v0.6.6/tcode-traverse-0.6.6-windows-x64.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/Tryanks/tcode/releases/download/v0.6.6/tcode-traverse-0.6.6-windows-arm64.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Release notes
+      These notes cover everything since v0.6.5.
+      Protocol 44, still compatible back to v0.6.0
+      The host–client protocol goes from 43 to 44; the oldest protocol it talks to stays 40. Devices on v0.6.0 to v0.6.5 keep connecting to a v0.6.6 host, and the reverse, so machines, phones and browser tabs can be updated one at a time. What is new in this release shows only where both sides have it. v0.5.9 and older still cannot connect to v0.6.0 or later.
+      Resume after a usage limit, on more harnesses
+      Resume when the usage limit resets worked for Claude Code only. It now also covers Codex, OpenCode, pi, Grok and Antigravity: when a turn fails on a usage limit and the harness says when that limit resets, Tcode schedules the thread to go on at that time, with the same notice and countdown as before.
+      - Cursor and agents connected over ACP do not report a reset time, so a turn that hits a limit there still just fails.
+      - The Grok and Antigravity parts have not been tried against a real spent limit yet.
+      Threads settle when their work is finished
+      A model can now say that the work of its thread is finished, and a strip above the composer shows it. What happens next follows Automatic settlement in Settings:
+      - With Explicit signals, the default, the thread settles once you have read it to the end and left it. Keep open prevents that.
+      - With Suggest, the strip offers Settle and Dismiss, and nothing settles by itself. Until now this choice never suggested anything.
+      - With Off, nothing changes.
+      Threads that are pinned, parked, on Follow-up or kept active are never settled this way. A new message reopens a settled thread.
+      Download and save from context menus
+      - Files — Download file fetches a file that is on another machine: a link in a reply, an attachment, a changed file or a search hit. Progress and Cancel are shown, and a transfer that breaks off leaves nothing behind.
+      - Text — Save a code block, a message, a plan, a command's whole output or a visualization's HTML as a file.
+      - Phones — A long press opens these menus; for code, messages and plans, long-press their copy button. iOS asks where to save in Files, and Android saves to Downloads.
+      - Attached files open on click — A click on an attached file, in a sent message or in the composer, opens it in the system's default app. A file on another machine is fetched first.
+      Shorter menus, with the project in them
+      Rarely used groups in a thread's menu, such as Reorder and Copy and export, are now submenus. The menu ends with the thread's project, which opens the project's own menu, so a project can be reached from the flat thread list too. Submenus work with the mouse, the keyboard and touch.
+      Other changes
+      - Mention a thread by dragging it — Drag a thread from the sidebar into the composer to mention it. Dropped on the text, it lands at the pointer.
+      - Usage limits as what is left — Settings → Usage → Show limits as can be set to Remaining: the bar starts full and runs down.
+      - Glass effect — A switch in Settings → General → Appearance turns off the translucent sidebar. It is shown only where the window supports the effect.
+      - Videos on iOS — Photo library in the composer's + menu now takes videos as well as images.
+      - @ search — @opus5.6 now finds Claude Opus 5.6. Names of models, files, threads and projects match whatever separates their words.
+      - Thread titles — A thread keeps the title of its main work when you go on to ask it to run, package or merge the result.
+      - tcode-headless on Linux — Where a systemd user manager is available, harnesses and terminals run in systemd scopes of their own instead of inside the service's. Everything a harness or terminal started ends with it.
+      - Icons — All Lucide icons are updated to 1.96.0, and a model without fast mode shows a slashed bolt.
+      Fixes
+      - Antigravity — Messages no longer fail with unknown model key when agy has not loaded its model list, for example after a network drop. The message waits, with the reason shown, until the list is there; Stop hands it back.
+      - Selecting in tables — Dragging across a table in a reply no longer selects everything to the end of the reply.
+      - Clipped text — Lines after a mention, bold text or inline code no longer run past the right edge.
+      - Environment variables — In Settings → Harnesses, a new variable no longer disappears when you switch off Sensitive before naming it.
+      - Visualizations — An SVG that uses an image, gradient or shape defined in another SVG of the page is no longer blank.
+      - Phone — The share items in a thread's menu now work.
+      Platform notes
+      - macOS 27+ (Apple silicon): release builds are Developer ID signed and notarized when the maintainer has configured signing credentials. If you downloaded an unsigned build, clear Gatekeeper quarantine after moving the app to Applications with:
+        xattr -dr com.apple.quarantine /Applications/Tcode.app
+      - Windows 11+: the embedded preview uses the WebView2 runtime that ships with Windows. On x64, the speech engine that voice input downloads needs the Microsoft Visual C++ Redistributable.
+      - Linux: requires ALSA, Fontconfig, Wayland/X11 client libraries, libgbm, the Vulkan loader and a working Vulkan ICD/graphics driver. The side-panel preview browser is optional and needs WebKitGTK 4.1, which brings GTK 3 (libwebkit2gtk-4.1-0; webkit2gtk-4.1 on Arch); without it everything else works and the preview panel says it is unavailable. On a Wayland session the embedded preview runs WebKitGTK on a nested compositor of its own (experimental); start Tcode with WAYLAND_DISPLAY unset to embed it through XWayland instead.
+      - Android: the arm64 APK is signed with the project's release key and installs over previous releases signed with it. A build signed with a different key (a local build, or a release from before the key existed) must be uninstalled first.
+      - iOS / iPadOS 27+: the arm64 IPA is unsigned. Re-sign it with your own Apple ID, or install it with a sideloading tool such as AltStore or Sideloadly, before it runs on a device.
+      Windows MSI/NSIS and Linux AppImage packages are not currently produced. SHA256SUMS.txt lists every package; tcode-release.json lists them again with sizes, signed by the Tcode publisher key in tcode-release.json.sig, which is what Tcode's own updater checks before installing anything.
+      Docker (Linux amd64 / arm64)
+      Images: ghcr.io/tryanks/tcode-headless:0.6.6 and ghcr.io/tryanks/tcode-traverse:0.6.6. The agent CLIs named in TCODE_AGENTS (all six by default) install into the data volume on first start.
+      Save this as docker-compose.yml, set TCODE_PASSWORD in .env, then run docker compose up -d. Set TCODE_VERSION=0.6.6 in .env to pin this release.
+      Container login methods and NAS setup: https://github.com/Tryanks/tcode/blob/v0.6.6/docs/docker.md
+      services:
+        tcode:
+          # Pin TCODE_VERSION in .env to a release. TCODE_IMAGE names a local build
+          # instead (docs/docker.md).
+          image: ${TCODE_IMAGE:-ghcr.io/tryanks/tcode-headless}:${TCODE_VERSION:-latest}
+          restart: unless-stopped
+          # Stopping flushes every running agent session first.
+          stop_grace_period: 30s
+          environment:
+            # Run `id -u` / `id -g` on the host. Agents write projects as these IDs.
+            PUID: ${PUID:-1000}
+            PGID: ${PGID:-1000}
+            TZ: ${TZ:-UTC}
+            TCODE_PASSWORD: ${TCODE_PASSWORD:?Set TCODE_PASSWORD in .env}
+            # Installed into the data volume on first start, then updated by each CLI.
+            # Unset means all six; an explicitly empty value means none.
+            TCODE_AGENTS: ${TCODE_AGENTS-claude,codex,pi,opencode,cursor,grok}
+            # Optional API keys, or log in from a Tcode terminal pane (docs/docker.md).
+            # ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+            # OPENAI_API_KEY: ${OPENAI_API_KEY}
+            # CURSOR_API_KEY: ${CURSOR_API_KEY}
+            # XAI_API_KEY: ${XAI_API_KEY}
+            # With the optional socket mount, set this to `stat -c %g /var/run/docker.sock`:
+            # DOCKER_GID: ${DOCKER_GID:?Set DOCKER_GID in .env}
+          # The name devices show for this machine. Add `--traverse https://your.instance`
+          # for a self-hosted Traverse, or `--traverse off` for LAN only.
+          command: [serve, --name, "${TCODE_NAME:-NAS}", --browser-listen, "0.0.0.0:47420"]
+          ports:
+            - "47420:47420/tcp" # Password-protected browser app: http://<host>:47420/
+            - "47420:47420/udp" # Native clients: Traverse and direct LAN connections
+          # For Linux LAN/mDNS discovery, replace ports above with host networking:
+          # network_mode: host
+          volumes:
+            # Contains traverse.json (machine key + pairings), threads and CLI logins.
+            # Keep and back up this volume; `down -v` destroys the machine identity.
+            - tcode-data:/data
+            # Add projects in Tcode using paths under /projects.
+            - ${TCODE_PROJECTS:-./projects}:/projects
+            # Optional sibling containers, NOT Docker-in-Docker. Host-root-equivalent:
+            # - /var/run/docker.sock:/var/run/docker.sock
+            # Install a Docker CLI in a derived image; see docs/docker.md.
+
+      volumes:
+        tcode-data:
+      What's Changed
+      - HTML: an SVG draws what another SVG of the page defines by @EverClan in https://github.com/Tryanks/tcode/pull/1331
+      - iOS: attach videos from Photos alongside images by @Tryanks in https://github.com/Tryanks/tcode/pull/1334
+      - Headless: isolate child processes in transient systemd user scopes by @EverClan in https://github.com/Tryanks/tcode/pull/1332
+      - Fix Markdown table selection jumping to the end of a reply by @EverClan in https://github.com/Tryanks/tcode/pull/1335
+      - Antigravity: wait for agy's model list before sending, and recover when it is lost by @Tryanks in https://github.com/Tryanks/tcode/pull/1337
+      - Fix clipped Markdown text after agent mentions by @EverClan in https://github.com/Tryanks/tcode/pull/1336
+      - Reach a thread's project from its menu, and fold rarely used groups into submenus by @Tryanks in https://github.com/Tryanks/tcode/pull/1341
+      - Usage limits can show what is left, running down from full by @Tryanks in https://github.com/Tryanks/tcode/pull/1339
+      - Download and save from context menus on desktop, browser and phone by @Tryanks in https://github.com/Tryanks/tcode/pull/1338
+      - Let a model settle a thread whose work is finished, and make Suggest suggest by @Tryanks in https://github.com/Tryanks/tcode/pull/1343
+      - Appearance: add a switch for the sidebar glass effect by @EverClan in https://github.com/Tryanks/tcode/pull/1342
+      - Thread titles: name the main work, not the step that ships it by @Tryanks in https://github.com/Tryanks/tcode/pull/1344
+      - Mentions: match @ queries across word breaks, so @opus5.6 finds Claude Opus 5.6 by @Tryanks in https://github.com/Tryanks/tcode/pull/1345
+      - Open an attached file on click with the system's default app by @Tryanks in https://github.com/Tryanks/tcode/pull/1346
+      - Slash the fast mode bolt when the model has no fast mode by @Tryanks in https://github.com/Tryanks/tcode/pull/1349
+      - Use Lucide's own zap-off icon by @Tryanks in https://github.com/Tryanks/tcode/pull/1350
+      - Update every Lucide icon to 1.96.0 by @Tryanks in https://github.com/Tryanks/tcode/pull/1351
+      - Keep new environment rows when toggling Sensitive before entering a name by @EverClan in https://github.com/Tryanks/tcode/pull/1348
+      - Composer: drag a sidebar thread into a message to mention it by @EverClan in https://github.com/Tryanks/tcode/pull/1347
+      - Resume after a usage limit on every harness that says when it resets by @Tryanks in https://github.com/Tryanks/tcode/pull/1352
+      Full Changelog: https://github.com/Tryanks/tcode/compare/v0.6.5...v0.6.6
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/Tryanks/tcode/releases/tag/v0.6.6
+  ReleaseTime: 2026-12-26T21:13:39.0000000Z
