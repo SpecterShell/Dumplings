@@ -19,7 +19,7 @@ if ($Update.NeedsMetadata) {
   try {
     # ReleaseTime
     if ($Feed.ReleaseDate) {
-      $Update.CandidateState.ReleaseTime = $Feed.ReleaseDate.ToUniversalTime()
+      $Update.CandidateState.ReleaseTime = $Feed.ReleaseDate | Get-Date -AsUTC
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
