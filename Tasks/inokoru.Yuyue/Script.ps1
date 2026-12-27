@@ -1,4 +1,4 @@
-param($Context)
+﻿param($Context)
 
 $Release = Invoke-DumplingsTaskSource
 
@@ -27,26 +27,61 @@ if ($Update.NeedsMetadata) {
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
     if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
-      $ReleaseSections = ($Release.body -split "`r?`n`r?`n", 2)
-      if ($ReleaseSections.Count -eq 2 -and $ReleaseSections[0] -match '\p{IsCJKUnifiedIdeographs}' -and $ReleaseSections[1] -notmatch '\p{IsCJKUnifiedIdeographs}') {
-        # ReleaseNotes (zh-CN)
-        $Update.CandidateState.Locale += [ordered]@{
-          Locale = 'zh-CN'
-          Key    = 'ReleaseNotes'
-          Value  = $ReleaseSections[0] | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+      $ReleaseNotesDocument = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+      $FullChangelogMatch = [regex]::Match($Release.body, '(?m)^\*{0,2}Full Changelog\*{0,2}:\s*(https://\S+)')
+      $FullChangelogLine = if ($FullChangelogMatch.Success) { "Full Changelog: $($FullChangelogMatch.Groups[1].Value)" } else { $null }
+
+      $ZhCnHeading = $ReleaseNotesDocument.SelectNodes('./h2[normalize-space(.)="简体中文"]')
+      $EnHeading = $ReleaseNotesDocument.SelectNodes('./h2[normalize-space(.)="English"]')
+      if ($ZhCnHeading -or $EnHeading) {
+        if ($ZhCnHeading) {
+          $ZhCnNodes = for ($Node = $ZhCnHeading[0].NextSibling; $Node -and $Node.Name -notin @('h1', 'h2', 'hr'); $Node = $Node.NextSibling) { $Node }
+          $ZhCnText = $ZhCnNodes | Get-TextContent | Format-Text
+          if (-not [string]::IsNullOrWhiteSpace($ZhCnText)) {
+            if ($FullChangelogLine) { $ZhCnText = "$ZhCnText`n`n$FullChangelogLine" }
+            # ReleaseNotes (zh-CN)
+            $Update.CandidateState.Locale += [ordered]@{
+              Locale = 'zh-CN'
+              Key    = 'ReleaseNotes'
+              Value  = $ZhCnText
+            }
+          }
         }
-        # ReleaseNotes (en-US)
-        $Update.CandidateState.Locale += [ordered]@{
-          Locale = 'en-US'
-          Key    = 'ReleaseNotes'
-          Value  = $ReleaseSections[1] | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+        if ($EnHeading) {
+          $EnNodes = for ($Node = $EnHeading[0].NextSibling; $Node -and $Node.Name -notin @('h1', 'h2', 'hr'); $Node = $Node.NextSibling) { $Node }
+          $EnText = $EnNodes | Get-TextContent | Format-Text
+          if (-not [string]::IsNullOrWhiteSpace($EnText)) {
+            if ($FullChangelogLine) { $EnText = "$EnText`n`n$FullChangelogLine" }
+            # ReleaseNotes (en-US)
+            $Update.CandidateState.Locale += [ordered]@{
+              Locale = 'en-US'
+              Key    = 'ReleaseNotes'
+              Value  = $EnText
+            }
+          }
         }
       } else {
-        # ReleaseNotes (en-US)
-        $Update.CandidateState.Locale += [ordered]@{
-          Locale = 'en-US'
-          Key    = 'ReleaseNotes'
-          Value  = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+        $ReleaseSections = ($Release.body -split "`r?`n`r?`n", 2)
+        if ($ReleaseSections.Count -eq 2 -and $ReleaseSections[0] -match '\p{IsCJKUnifiedIdeographs}' -and $ReleaseSections[1] -notmatch '\p{IsCJKUnifiedIdeographs}') {
+          # ReleaseNotes (zh-CN)
+          $Update.CandidateState.Locale += [ordered]@{
+            Locale = 'zh-CN'
+            Key    = 'ReleaseNotes'
+            Value  = $ReleaseSections[0] | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+          }
+          # ReleaseNotes (en-US)
+          $Update.CandidateState.Locale += [ordered]@{
+            Locale = 'en-US'
+            Key    = 'ReleaseNotes'
+            Value  = $ReleaseSections[1] | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+          }
+        } else {
+          # ReleaseNotes (en-US)
+          $Update.CandidateState.Locale += [ordered]@{
+            Locale = 'en-US'
+            Key    = 'ReleaseNotes'
+            Value  = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+          }
         }
       }
     } else {
