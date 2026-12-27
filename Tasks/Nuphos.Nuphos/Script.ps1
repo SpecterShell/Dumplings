@@ -37,18 +37,33 @@ if ($TaskUpdate.NeedsMetadata) {
     # ReleaseNotes (en-US)
     if (-not [string]::IsNullOrWhiteSpace($Object2.body)) {
       $ReleaseNotesObject = $Object2.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-      $Skip = $false
-      $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.FirstChild; $Node; $Node = $Node.NextSibling) {
-        if ($Node.Name -eq 'h2') { $Skip = $Node.InnerText -match '^(Download|New Contributors)\b' }
-        if ($Node.Name -eq 'p' -and $Node.InnerText -match '^Full Changelog:') { $Skip = $false }
-        if ($Skip -or $Node.InnerText -match '^macOS builds are signed') { continue }
-        if ($Node.Name -eq 'ul' -and $Node.SelectSingleNode('.//a[contains(@href, "nuphos-releases.s3.amazonaws.com/desktop/")]')) { continue }
-        $Node
+      $FormatNuphosNotes = {
+        param([bool]$DropWhatsChanged)
+        $Skip = $false
+        $Nodes = for ($Node = $ReleaseNotesObject.FirstChild; $Node; $Node = $Node.NextSibling) {
+          if ($Node.Name -eq 'h2') {
+            $Heading = [System.Net.WebUtility]::HtmlDecode($Node.InnerText)
+            $Skip = if ($DropWhatsChanged) {
+              $Heading -match "^(Download|New Contributors|What's Changed)\b"
+            } else {
+              $Heading -match '^(Download|New Contributors)\b'
+            }
+          }
+          if ($Node.Name -eq 'p' -and $Node.InnerText -match '^Full Changelog:') { $Skip = $false }
+          if ($Skip -or $Node.InnerText -match '^macOS builds are signed') { continue }
+          if ($Node.Name -eq 'ul' -and $Node.SelectSingleNode('.//a[contains(@href, "nuphos-releases.s3.amazonaws.com/desktop/")]')) { continue }
+          $Node
+        }
+        $Nodes | Get-TextContent | Format-Text
+      }
+      $ReleaseNotes = & $FormatNuphosNotes $false
+      if ($ReleaseNotes.Length -gt 10000) {
+        $ReleaseNotes = & $FormatNuphosNotes $true
       }
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+        Value  = $ReleaseNotes
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
