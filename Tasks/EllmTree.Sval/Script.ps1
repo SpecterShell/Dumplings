@@ -23,7 +23,7 @@ $Context.CurrentState.Version = [regex]::Match((Get-Content -LiteralPath $Applic
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
-    $Article = $Object1.SelectSingleNode('//section[@id="release-notes"]//article[.//div[contains(@class,"note-version") and normalize-space(text())="' + $ReleaseTag + '"]]')
+    $Article = $Object1.SelectSingleNode('//section[@id="release-notes"]//article[@id="' + $ReleaseTag + '" or .//*[contains(@class,"note-version") and normalize-space(.)="' + $ReleaseTag + '"]]')
     if ($Article) {
       # ReleaseTime
       $NoteDate = $Article.SelectSingleNode('.//div[contains(@class,"note-date")]').InnerText.Trim()
@@ -41,7 +41,7 @@ if ($TaskUpdate.NeedsMetadata) {
         if ($Class -match '(^|\s)badge\s+new(\s|$)') { $CurrentGroup = 'New'; continue }
         if ($Class -match '(^|\s)badge\s+fixed(\s|$)') { $CurrentGroup = 'Fixed'; continue }
         if ($Class -match '(^|\s)badge\s+security(\s|$)') { $CurrentGroup = 'Security'; continue }
-        $Text = $Span.InnerText.Trim()
+        $Text = [System.Net.WebUtility]::HtmlDecode($Span.InnerText.Trim())
         if ($CurrentGroup -and $Text) { $Groups[$CurrentGroup].Add($Text) }
       }
       $Lines = [System.Collections.Generic.List[string]]::new()
@@ -57,6 +57,13 @@ if ($TaskUpdate.NeedsMetadata) {
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
         Value  = ($Lines -join "`n") | Format-Text
+      }
+
+      # ReleaseNotesUrl (en-US)
+      $TaskUpdate.CandidateState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotesUrl'
+        Value  = "https://sval.app/download/#$ReleaseTag"
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
