@@ -17,6 +17,7 @@ if ($TaskUpdate.NeedsMetadata) {
     $InstallerFileExtracted = New-TempFolder
     7z.exe e -aoa -ba -bd -y -o"${InstallerFileExtracted}" $InstallerFile 'MCLS2_Software_Package\Components\xPlatform\xPlatform_Setup.exe' | Out-Host
     $InstallerFile2 = Join-Path $InstallerFileExtracted 'xPlatform_Setup.exe'
+    Import-DumplingsPlugin 'Installer.InstallShield'
     $InstallerInfo = Get-InstallShieldMsiInfo -Path $InstallerFile2 -Name 'xPlatform.msi'
     # RealVersion
     $TaskUpdate.CandidateState.RealVersion = $InstallerInfo.DisplayVersion

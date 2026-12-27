@@ -25,6 +25,7 @@ if ($TaskUpdate.NeedsMetadata) {
   7z.exe e -aoa -ba -bd -y -o"${InstallerFileExtracted}" $InstallerFile 'eurkey_i386.msi' | Out-Host
   $InstallerFile2 = Join-Path $InstallerFileExtracted 'eurkey_i386.msi'
   # RealVersion
+  Import-DumplingsPlugin 'Installer.MSI'
   $TaskUpdate.CandidateState.RealVersion = $InstallerFile2 | Read-ProductVersionFromMsi
   Remove-Item -Path $InstallerFileExtracted -Recurse -Force -ErrorAction 'Continue' -ProgressAction 'SilentlyContinue'
 

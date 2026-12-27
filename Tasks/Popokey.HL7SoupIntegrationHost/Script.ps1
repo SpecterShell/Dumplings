@@ -11,7 +11,7 @@ $Context.CurrentState.Installer += [ordered]@{
 $Result = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -AllowRollback -InstallerTracking @{
   Validator      = 'Header'
   HeaderName     = 'Content-MD5'
-  ReadVersion    = { param($Path) Read-ProductVersionFromMsi -Path $Path }
+  ReadVersion    = { param($Path) Import-DumplingsPlugin 'Installer.MSI'; Read-ProductVersionFromMsi -Path $Path }
   LegacyBaseline = @(
     @{
       Validator  = 'Header'

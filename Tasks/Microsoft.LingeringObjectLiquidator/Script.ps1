@@ -13,7 +13,7 @@ $Context.CurrentState.Installer += [ordered]@{
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -InstallerTracking @{
   Validator      = 'Value'
   ValidatorValue = "$($Object2.url)|$($Object2.datePublished)"
-  ReadVersion    = { param($Path, $Installer) Read-ProductVersionFromMsi -Path $Path }
+  ReadVersion    = { param($Path, $Installer) Import-DumplingsPlugin 'Installer.MSI'; Read-ProductVersionFromMsi -Path $Path }
 }
 if ($TaskUpdate.NeedsMetadata) {
   try {

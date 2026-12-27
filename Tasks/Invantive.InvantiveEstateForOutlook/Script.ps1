@@ -9,6 +9,7 @@ $Update = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
   Validator     = 'ETag'
   ReadVersion   = {
     param($Path)
+    Import-DumplingsPlugin 'Installer.MSI'
     $Path | Read-ProductVersionFromMsi
   }
   AllowRollback = $true

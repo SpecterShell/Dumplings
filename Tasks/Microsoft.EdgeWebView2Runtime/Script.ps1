@@ -37,6 +37,6 @@ $Result = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.Curre
       Values       = @($Context.LastState['ETagARM64'])
     }
   )
-  ReadVersion    = { param($Path) (Get-ChromiumSetupInfo -Path $Path).DisplayVersion }
+  ReadVersion    = { param($Path) Import-DumplingsPlugin 'Installer.ChromiumSetup'; (Get-ChromiumSetupInfo -Path $Path).DisplayVersion }
 }
 Complete-DumplingsTaskUpdate -Context $Context -Update $Result

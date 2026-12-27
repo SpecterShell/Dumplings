@@ -1,5 +1,6 @@
 param($Context)
 
+Import-DumplingsPlugin 'Browser.Playwright'
 $DownloadInfo = Use-PlaywrightPage -Stealth -Headless {
   param($Page)
 

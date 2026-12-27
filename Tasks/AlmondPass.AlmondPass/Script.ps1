@@ -19,6 +19,7 @@ if ($Update.NeedsMetadata) {
   # The page names the marketing version; Windows Installer caps ProductVersion, so the manifest version is read from the MSI.
   $Context.InstallerFiles[$Update.CandidateState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Update.CandidateState.Installer[0].InstallerUrl
   # RealVersion
+  Import-DumplingsPlugin 'Installer.MSI'
   $Update.CandidateState.RealVersion = $InstallerFile | Read-ProductVersionFromMsi
 
   try {

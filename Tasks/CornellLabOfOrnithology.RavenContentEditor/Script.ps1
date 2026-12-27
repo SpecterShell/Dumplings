@@ -1,5 +1,6 @@
 param($Context)
 
+Import-DumplingsPlugin 'Browser.Playwright'
 $Object1 = Invoke-PlaywrightFetch -Uri 'https://www.ravensoundsoftware.com/raven-exhibit-downloads/' -Headless -Stealth -SolveCloudflare | Get-EmbeddedLinks
 
 # Installer

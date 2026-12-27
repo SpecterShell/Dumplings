@@ -1,5 +1,6 @@
 param($Context)
 
+Import-DumplingsPlugin 'Browser.Playwright'
 $Object1 = Invoke-PlaywrightFetch -Uri 'https://www.geekbench.com/download/windows/' -Stealth -Headless -SolveCloudflare | Get-EmbeddedLinks
 
 # Installer

@@ -24,6 +24,7 @@ $Result = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.Curre
     param($Path)
     $Extracted = Expand-TempArchive -Path $Path -RelativeFilePath 'ImpulseSetup.msi' -CollisionAction Rename
     try {
+      Import-DumplingsPlugin 'Installer.MSI'
       Read-ProductVersionFromMsi -Path (Join-Path $Extracted 'ImpulseSetup.msi')
     } finally {
       Remove-Item -LiteralPath $Extracted -Recurse -Force -ErrorAction Continue -ProgressAction SilentlyContinue

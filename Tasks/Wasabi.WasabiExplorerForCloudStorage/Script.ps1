@@ -1,6 +1,7 @@
 param($Context)
 
 # Installer
+Import-DumplingsPlugin 'Browser.Playwright'
 $Context.CurrentState.Installer += [ordered]@{
   InstallerUrl = Use-PlaywrightPage -Stealth -Headless {
     param($Page)

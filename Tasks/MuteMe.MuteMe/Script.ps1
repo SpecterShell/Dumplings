@@ -1,6 +1,7 @@
 param($Context)
 
 $Prefix = "https://muteme.io/update/win64/$($Context.Status.Contains('New') ? '0.25.7' : $Context.LastState.Version)/"
+Import-DumplingsPlugin 'Source.SquirrelReleases'
 $Object1 = Invoke-WebRequest -Uri "${Prefix}RELEASES" | Read-ResponseContent | ConvertFrom-SquirrelReleases | Where-Object -FilterScript { -not $_.IsDelta } | Sort-Object -Property { [ChunkVersion]$_.Version } -Bottom 1
 
 # Version

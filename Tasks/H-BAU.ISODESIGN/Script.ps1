@@ -19,6 +19,7 @@ $Result = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.Curre
     param($Path)
     $Extracted = Expand-TempArchive -Path $Path -Name 'IsoDesign.msi'
     try {
+      Import-DumplingsPlugin 'Installer.MSI'
       Read-ProductVersionFromMsi -Path (Join-Path $Extracted 'IsoDesign.msi')
     } finally {
       Remove-Item -LiteralPath $Extracted -Recurse -Force -ErrorAction 'Continue' -ProgressAction 'SilentlyContinue'

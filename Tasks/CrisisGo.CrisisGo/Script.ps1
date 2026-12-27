@@ -10,7 +10,7 @@ $TrackingOptions = [ordered]@{
   Key                 = 'installer'
   Validator           = 'ETag'
   NotifyOnChanged     = $false
-  ReadVersion         = { param($Path, $Installer) $Path | Read-ProductVersionFromMsi }
+  ReadVersion         = { param($Path, $Installer) Import-DumplingsPlugin 'Installer.MSI'; $Path | Read-ProductVersionFromMsi }
   ResolveInstallerUrl = {
     param($Version, $RealVersion, $Installer, $Path)
     $ArchiveUrl = "https://crisisgoapp.s3.amazonaws.com/Windows/CrisisGo_$($Version.Split('.')[0..2] -join '.').msi"

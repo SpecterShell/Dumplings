@@ -51,6 +51,7 @@ if ($TaskUpdate.NeedsMetadata) {
     #   Value  = $ReleaseNotesUrl = 'https://docs.apifox.com/doc-5807637'
     # }
 
+    Import-DumplingsPlugin 'Browser.Playwright'
     $Object3 = Use-PlaywrightPage -Stealth -Headless {
       param($Page)
       $null = Open-PlaywrightPage -Page $Page -Uri 'https://docs.apifox.com/doc-5807637'

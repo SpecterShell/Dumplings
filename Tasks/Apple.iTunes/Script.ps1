@@ -26,6 +26,7 @@ $InstallerX86FileExtracted = New-TempFolder
 7z.exe e -aoa -ba -bd -y -o"${InstallerX86FileExtracted}" $InstallerX86File 'iTunes.msi' | Out-Host
 $InstallerX86File2 = Join-Path $InstallerX86FileExtracted 'iTunes.msi'
 # AppsAndFeaturesEntries + ProductCode
+Import-DumplingsPlugin 'Installer.MSI'
 $InstallerX86['AppsAndFeaturesEntries'] = @(
   [ordered]@{
     ProductCode   = $InstallerX86['ProductCode'] = $InstallerX86File2 | Read-ProductCodeFromMsi

@@ -11,6 +11,6 @@ $Result = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
   Validator             = 'LastModified'
   AllowRollback         = $true
   SkipOlderLastModified = $true
-  ReadVersion           = { param($Path) $Path | Read-ProductVersionFromNSIS }
+  ReadVersion           = { param($Path) Import-DumplingsPlugin 'Installer.NSIS'; $Path | Read-ProductVersionFromNSIS }
 }
 Complete-DumplingsTaskUpdate -Context $Context -Update $Result

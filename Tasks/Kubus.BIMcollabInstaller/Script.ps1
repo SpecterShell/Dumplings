@@ -14,6 +14,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   $Context.InstallerFiles[$TaskUpdate.CandidateState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $TaskUpdate.CandidateState.Installer[0].InstallerUrl | Rename-Item -NewName { "${_}.exe" } -PassThru | Select-Object -ExpandProperty 'FullName'
   # RealVersion
+  Import-DumplingsPlugin 'Installer.MSI'
   $TaskUpdate.CandidateState.RealVersion = $InstallerFile | Read-ProductVersionFromMsi
 }
 Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

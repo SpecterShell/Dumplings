@@ -1,5 +1,6 @@
 param($Context)
 
+Import-DumplingsPlugin 'Browser.Playwright'
 $Object1 = Invoke-PlaywrightFetch -Uri 'https://www.microchip.com/en-us/tools-resources/develop/mplab-xc-compilers/xc8' -Headless -Stealth | Get-EmbeddedLinks
 
 # Installer

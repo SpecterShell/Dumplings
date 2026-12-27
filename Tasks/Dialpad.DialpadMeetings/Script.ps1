@@ -3,6 +3,7 @@ param($Context)
 # x86
 # $Object1 = Invoke-WebRequest -Uri 'https://storage.googleapis.com/uc_native/stable/win32/ia32/RELEASES' | Read-ResponseContent | ConvertFrom-SquirrelReleases | Where-Object -FilterScript { -not $_.IsDelta } | Sort-Object -Property { [ChunkVersion]($_.Version) } -Bottom 1
 # x64
+Import-DumplingsPlugin 'Source.SquirrelReleases'
 $Object2 = Invoke-WebRequest -Uri 'https://storage.googleapis.com/uc_native/stable/win32/x64/RELEASES' | Read-ResponseContent | ConvertFrom-SquirrelReleases | Where-Object -FilterScript { -not $_.IsDelta } | Sort-Object -Property { [ChunkVersion]($_.Version) } -Bottom 1
 
 # if ($Object1.Version -ne $Object2.Version) {

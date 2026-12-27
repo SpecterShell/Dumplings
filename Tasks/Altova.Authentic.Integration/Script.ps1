@@ -12,6 +12,7 @@ function Read-Installer {
     7z.exe e -aoa -ba -bd -y -o"${InstallerFile2Extracted}" $InstallerFile2 '*.msi' | Out-Host
     $InstallerFile3 = Join-Path $InstallerFile2Extracted '*.msi' | Get-Item -Force | Select-Object -First 1
     # Version
+    Import-DumplingsPlugin 'Installer.MSI'
     $Context.CurrentState.Version = $InstallerFile3 | Read-ProductVersionFromMsi
     # Dependencies
     $Installer.Dependencies = [ordered]@{

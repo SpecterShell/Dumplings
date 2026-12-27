@@ -23,6 +23,7 @@ $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.Curre
 if ($Update.NeedsMetadata) {
   $Context.InstallerFiles[$Update.CandidateState.Installer[1].InstallerUrl] = $MsiFile = Get-TempFile -Uri $Update.CandidateState.Installer[1].InstallerUrl
   # AppsAndFeaturesEntries
+  Import-DumplingsPlugin 'Installer.MSI'
   $Update.CandidateState.Installer[1]['AppsAndFeaturesEntries'] = @([ordered]@{ UpgradeCode = $MsiFile | Read-UpgradeCodeFromMsi })
 
   try {

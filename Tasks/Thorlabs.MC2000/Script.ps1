@@ -24,6 +24,7 @@ if ($TaskUpdate.NeedsMetadata) {
     $InstallerFileExtracted = New-TempFolder
     7z.exe e -aoa -ba -bd -y -o"${InstallerFileExtracted}" $InstallerFile 'setup.exe' | Out-Host
     $InstallerFile2 = Join-Path $InstallerFileExtracted 'setup.exe'
+    Import-DumplingsPlugin 'Installer.InstallShield'
     $InstallerInfo = Get-InstallShieldMsiInfo -Path $InstallerFile2 -Name 'MC2000.msi'
     # RealVersion
     $TaskUpdate.CandidateState.RealVersion = $InstallerInfo.DisplayVersion

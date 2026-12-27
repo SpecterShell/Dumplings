@@ -19,6 +19,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
     # The update-record page is behind a WAF that rejects plain HTTP requests
+    Import-DumplingsPlugin 'Browser.Playwright'
     $Object2 = Use-PlaywrightPage -Stealth -Headless {
       param($Page)
       $null = Open-PlaywrightPage -Page $Page -Uri 'https://pro.lceda.cn/page/update-record'

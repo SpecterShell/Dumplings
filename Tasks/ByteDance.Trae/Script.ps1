@@ -25,6 +25,7 @@ if ($TaskUpdate.NeedsMetadata) {
   $TaskUpdate.CandidateState.RealVersion = $InstallerFile | Read-ProductVersionFromExe
 
   try {
+    Import-DumplingsPlugin 'Browser.Playwright'
     $ReleaseNotesHtml = Use-PlaywrightPage -Stealth -Headless {
       param($Page)
 

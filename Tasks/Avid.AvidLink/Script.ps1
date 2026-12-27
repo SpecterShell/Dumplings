@@ -18,6 +18,7 @@ if ($TaskUpdate.NeedsMetadata) {
     $InstallerFileExtracted = New-TempFolder
     7z.exe e -aoa -ba -bd -y -o"${InstallerFileExtracted}" $InstallerFile 'AvidLinkSetup.exe' | Out-Host
     $InstallerFile2 = Join-Path $InstallerFileExtracted 'AvidLinkSetup.exe'
+    Import-DumplingsPlugin 'Installer.InstallShield'
     $InstallerInfo = Get-InstallShieldMsiInfo -Path $InstallerFile2 -Name 'Avid Link.msi'
     # RealVersion
     $TaskUpdate.CandidateState.RealVersion = $InstallerInfo.DisplayVersion

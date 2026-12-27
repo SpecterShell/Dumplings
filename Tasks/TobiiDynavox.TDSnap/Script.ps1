@@ -1,6 +1,7 @@
 param($Context)
 
 # The CDN pads the response with trailing whitespace, which breaks the XmlDocument conversion inside Get-AppInstallerInfo.
+Import-DumplingsPlugin 'Installer.MSIX'
 $Object1 = Get-AppInstallerInfo -Content ((Invoke-WebRequest -Uri 'https://download.mytobiidynavox.com/Snap/installers/td-distribute/Snap.WindowsUWP.OEM.appinstaller' | Read-ResponseContent).Trim())
 
 # Version

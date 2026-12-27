@@ -1,5 +1,6 @@
 param($Context)
 
+Import-DumplingsPlugin 'Browser.Playwright'
 $Object1 = Use-PlaywrightPage -Stealth -Headless {
   param($Page)
   $null = Open-PlaywrightPage -Page $Page -Uri 'https://www.autodesk.com/support/technical/article/caas/tsarticles/ts/f5IhBc15i0kOwzBb8lcEN.html'

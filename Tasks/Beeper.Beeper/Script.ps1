@@ -23,6 +23,7 @@ if ($TaskUpdate.NeedsMetadata) {
 
   try {
     # TODO: Parse Notion
+    Import-DumplingsPlugin 'Browser.Playwright'
     $ReleaseNotesObject = Use-PlaywrightPage -Stealth -Headless {
       param($Page)
 

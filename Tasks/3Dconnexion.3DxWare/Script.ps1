@@ -73,6 +73,7 @@ if ($TaskUpdate.NeedsMetadata) {
   # RealVersion
   $TaskUpdate.CandidateState.RealVersion = $InstallerFile | Read-ProductVersionFromExe
   # AppsAndFeaturesEntries + ProductCode
+  Import-DumplingsPlugin 'Installer.Burn'
   $TaskUpdate.CandidateState.Installer[0]['AppsAndFeaturesEntries'] = @(
     [ordered]@{
       ProductCode   = $TaskUpdate.CandidateState.Installer[0]['ProductCode'] = $InstallerFile2 | Read-ProductCodeFromBurn

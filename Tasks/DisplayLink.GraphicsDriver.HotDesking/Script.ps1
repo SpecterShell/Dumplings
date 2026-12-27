@@ -35,6 +35,7 @@ if ($TaskUpdate.NeedsMetadata) {
   7z.exe e -aoa -ba -bd -y -o"${InstallerFileExtracted}" $InstallerFile 'HotDesking - Displaylink\DisplayLink_Win10RS.msi' | Out-Host
   $InstallerFile2 = Join-Path $InstallerFileExtracted 'DisplayLink_Win10RS.msi'
   # RealVersion
+  Import-DumplingsPlugin 'Installer.MSI'
   $TaskUpdate.CandidateState.RealVersion = $InstallerFile2 | Read-ProductVersionFromMsi
   Remove-Item -Path $InstallerFileExtracted -Recurse -Force -ErrorAction 'Continue' -ProgressAction 'SilentlyContinue'
 

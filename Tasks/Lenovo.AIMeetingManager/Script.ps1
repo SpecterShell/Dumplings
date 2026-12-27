@@ -2,6 +2,7 @@ param($Context)
 
 $ExportAIMeetingManager = Get-DumplingsTaskExport -From '#Lenovo.AIMeetingManager' -Key 'AIMeetingManager'
 
+Import-DumplingsPlugin 'Browser.Playwright'
 $InstallerUrl = Use-PlaywrightPage -Stealth -Headless {
   param($Page)
 

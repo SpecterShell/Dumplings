@@ -3,6 +3,7 @@ param($Context)
 function Get-ReleaseNotes {
   param([Collections.IDictionary]$CandidateState)
   try {
+    Import-DumplingsPlugin 'Browser.Playwright'
     $ReleaseNotesObject = Use-PlaywrightPage -Stealth -Headless {
       param($Page)
 
@@ -51,7 +52,7 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $DirectETagUpdate = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
   Validator     = 'ETag'
-  ReadVersion   = { param($InstallerFile) $InstallerFile | Read-ProductVersionFromMsi }
+  ReadVersion   = { param($InstallerFile) Import-DumplingsPlugin 'Installer.MSI'; $InstallerFile | Read-ProductVersionFromMsi }
   AllowRollback = $true
 }
 if ($DirectETagUpdate.NeedsMetadata) { Get-ReleaseNotes -CandidateState $DirectETagUpdate.CandidateState }

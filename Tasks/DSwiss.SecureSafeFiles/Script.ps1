@@ -1,5 +1,6 @@
 param($Context)
 
+Import-DumplingsPlugin 'Browser.Playwright'
 $Object1 = Invoke-PlaywrightFetch -Uri 'https://securesafe.com/' -Headless -Stealth -SolveCloudflare | Get-EmbeddedLinks
 
 # Installer

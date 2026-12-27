@@ -43,6 +43,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   $Context.InstallerFiles[$InstallerWiX.InstallerUrl] = $InstallerFile = Get-TempFile -Uri $InstallerWiX.InstallerUrl
   # RealVersion
+  Import-DumplingsPlugin 'Installer.MSI'
   $TaskUpdate.CandidateState.RealVersion = $InstallerFile | Read-ProductVersionFromMsi
 }
 Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

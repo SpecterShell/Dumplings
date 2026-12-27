@@ -1,5 +1,6 @@
 param($Context)
 
+Import-DumplingsPlugin 'Browser.Playwright'
 $Object1 = Use-PlaywrightPage -Stealth -Screenshot {
   param($Page)
   $null = Open-PlaywrightPage -Page $Page -Uri 'https://www.adinstruments.com/support/downloads/windows/glp-client'
@@ -36,6 +37,7 @@ if ($TaskUpdate.NeedsMetadata) {
 
   $Context.InstallerFiles[$TaskUpdate.CandidateState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $TaskUpdate.CandidateState.Installer[0].InstallerUrl
   # RealVersion
+  Import-DumplingsPlugin 'Installer.MSI'
   $TaskUpdate.CandidateState.RealVersion = $InstallerFile | Read-ProductVersionFromMsi
 }
 Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

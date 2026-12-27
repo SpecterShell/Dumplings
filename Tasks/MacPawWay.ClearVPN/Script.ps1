@@ -9,7 +9,7 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $Result = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -InstallerTracking @{
   Validator   = 'Auto'
-  ReadVersion = { param($Path) Read-ProductVersionFromMsi -Path $Path }
+  ReadVersion = { param($Path) Import-DumplingsPlugin 'Installer.MSI'; Read-ProductVersionFromMsi -Path $Path }
 }
 
 if ($Result.NeedsMetadata) {

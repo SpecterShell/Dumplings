@@ -1,5 +1,6 @@
 param($Context)
 
+Import-DumplingsPlugin 'Browser.Playwright'
 $DownloadUrl = Use-PlaywrightPage -Stealth -Headless {
   param($Page)
   $null = Open-PlaywrightPage -Page $Page -Uri 'https://www.thebrain.com/download'

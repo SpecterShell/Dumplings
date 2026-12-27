@@ -1,5 +1,6 @@
 param($Context)
 
+Import-DumplingsPlugin 'Browser.Playwright'
 $Object1 = Invoke-PlaywrightFetch -Uri 'https://www.enercon.de/en/service/scada-remote' -Headless -Stealth -SolveCloudflare | Get-EmbeddedLinks
 
 # Installer

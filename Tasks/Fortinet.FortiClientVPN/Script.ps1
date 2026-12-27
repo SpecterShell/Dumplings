@@ -296,6 +296,7 @@ if ($Result.NeedsMetadata) {
     [IO.File]::WriteAllBytes($MsiPath, $Latin1.GetBytes($SetupText.Substring($Offset)))
     $SetupText = $null
 
+    Import-DumplingsPlugin 'Installer.MSI'
     $MsiInfo = Get-MsiInstallerInfo -Path $MsiPath
     $Candidate.RealVersion = $MsiInfo.DisplayVersion
     if ($Candidate.RealVersion -ne $Candidate.Version) {

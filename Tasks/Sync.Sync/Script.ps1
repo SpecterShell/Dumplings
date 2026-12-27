@@ -18,6 +18,6 @@ $Context.CurrentState.Installer += [ordered]@{
 # The MSI ProductVersion carries a per-architecture fourth build component; the package uses the common three-part version.
 $Result = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -InstallerTracking @{
   Validator   = 'LastModified'
-  ReadVersion = { param($Path) (Read-ProductVersionFromMsi -Path $Path).Split('.')[0..2] -join '.' }
+  ReadVersion = { param($Path) Import-DumplingsPlugin 'Installer.MSI'; (Read-ProductVersionFromMsi -Path $Path).Split('.')[0..2] -join '.' }
 }
 Complete-DumplingsTaskUpdate -Context $Context -Update $Result

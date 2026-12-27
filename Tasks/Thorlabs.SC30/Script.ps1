@@ -31,6 +31,7 @@ if ($TaskUpdate.NeedsMetadata) {
     $InstallerFileExtracted = New-TempFolder
     7z.exe e -aoa -ba -bd -y -o"${InstallerFileExtracted}" $InstallerFile 'SC30_Software_Package\Components\SC30\SC30_Setup.exe' | Out-Host
     $InstallerFile2 = Join-Path $InstallerFileExtracted 'SC30_Setup.exe'
+    Import-DumplingsPlugin 'Installer.InstallShield'
     $InstallerInfo = Get-InstallShieldMsiInfo -Path $InstallerFile2 -Name 'SC30.msi'
     # RealVersion
     $TaskUpdate.CandidateState.RealVersion = $InstallerInfo.DisplayVersion

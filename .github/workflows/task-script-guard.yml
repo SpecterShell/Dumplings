@@ -24,6 +24,7 @@ jobs:
     steps:
     - uses: actions/checkout@v7
       with:
+        submodules: true
         persist-credentials: false
     - name: Verify primary task scripts ban DumplingsStorage and parse cleanly
       run: |
@@ -74,3 +75,5 @@ jobs:
         if ($ParseErrors.Count -gt 0) {
           throw "Parse errors in primary task scripts:`n$($ParseErrors -join "`n")"
         }
+    - name: Verify explicit Import-DumplingsPlugin for Lazy plugin commands
+      run: ./Utilities/Testing/Test-TaskScriptLazyImports.ps1 -ThrowOnViolation

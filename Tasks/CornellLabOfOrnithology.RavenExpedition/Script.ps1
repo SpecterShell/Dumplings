@@ -21,6 +21,7 @@ if ($TaskUpdate.NeedsMetadata) {
     try {
       7z.exe e -aoa -ba -bd -y '-t#' "-o$ExtractedPath" $InstallerFile '2.msi' | Out-Host
       $MsiPath = Join-Path $ExtractedPath '2.msi'
+      Import-DumplingsPlugin 'Installer.MSI'
       $MsiInfo = Get-MsiInstallerInfo -Path $MsiPath
       # RealVersion
       $TaskUpdate.CandidateState.RealVersion = $MsiInfo.DisplayVersion

@@ -24,6 +24,7 @@ if ($TaskUpdate.NeedsMetadata) {
   7z.exe x -aoa -ba -bd -y -o"${InstallerFileExtracted}" $InstallerFile $InstallerX86.NestedInstallerFiles[0].RelativeFilePath | Out-Host
   $InstallerFile2 = Join-Path $InstallerFileExtracted $InstallerX86.NestedInstallerFiles[0].RelativeFilePath
   # RealVersion
+  Import-DumplingsPlugin 'Installer.MSI'
   $TaskUpdate.CandidateState.RealVersion = $InstallerFile2 | Read-ProductVersionFromMsi
   $ZipFile.Dispose()
   Remove-Item -Path $InstallerFileExtracted -Recurse -Force -ErrorAction 'Continue' -ProgressAction 'SilentlyContinue'

@@ -14,6 +14,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   foreach ($Installer in $TaskUpdate.CandidateState.Installer) {
     $Context.InstallerFiles[$Installer.InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Installer.InstallerUrl
+    Import-DumplingsPlugin 'Installer.InstallShield'
     $InstallerInfo = Get-InstallShieldMsiInfo -Path $InstallerFile -Name 'SnelStart.msi'
     # RealVersion
     $TaskUpdate.CandidateState.RealVersion = $InstallerInfo.DisplayVersion

@@ -5,6 +5,7 @@ $ExportBackup4all = Get-DumplingsTaskExport -From '#Softland.Backup4all' -Key 'B
 function Read-Installer {
   $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Context.CurrentState.Installer[0].InstallerUrl
   # Version
+  Import-DumplingsPlugin 'Installer.MSI'
   $Context.CurrentState.Version = $InstallerFile | Read-ProductVersionFromMsi
   # InstallerSha256
   $Context.CurrentState.Installer[0]['InstallerSha256'] = (Get-FileHash -Path $InstallerFile -Algorithm SHA256).Hash

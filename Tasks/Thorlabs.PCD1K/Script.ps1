@@ -24,6 +24,7 @@ if ($TaskUpdate.NeedsMetadata) {
     $InstallerFileExtracted = New-TempFolder
     7z.exe e -aoa -ba -bd -y -o"${InstallerFileExtracted}" $InstallerFile 'Media\Components\PockelsCellDriver\PockelsCellDriver_Setup.exe' | Out-Host
     $InstallerFile2 = Join-Path $InstallerFileExtracted 'PockelsCellDriver_Setup.exe'
+    Import-DumplingsPlugin 'Installer.InstallShield'
     $InstallerInfo = Get-InstallShieldMsiInfo -Path $InstallerFile2 -Name 'PockelsCellDriver.msi'
     # RealVersion
     $TaskUpdate.CandidateState.RealVersion = $InstallerInfo.DisplayVersion

@@ -1,5 +1,6 @@
 param($Context)
 
+Import-DumplingsPlugin 'Browser.Playwright'
 $InstallerUrl = Use-PlaywrightPage -Headless {
   param($Page)
   $null = Open-PlaywrightPage -Page $Page -Uri 'https://community.leap.com.au/s/downloads' -WaitUntil DOMContentLoaded

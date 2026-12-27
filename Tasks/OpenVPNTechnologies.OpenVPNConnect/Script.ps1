@@ -28,6 +28,7 @@ if ($TaskUpdate.NeedsMetadata) {
   foreach ($Installer in $TaskUpdate.CandidateState.Installer) {
     $Context.InstallerFiles[$Installer.InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Installer.InstallerUrl
     # RealVersion
+    Import-DumplingsPlugin 'Installer.MSI'
     $TaskUpdate.CandidateState.RealVersion = $InstallerFile | Read-ProductVersionFromMsi
 
     # Avoid 429

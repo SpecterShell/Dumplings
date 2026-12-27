@@ -28,6 +28,7 @@ if ($TaskUpdate.NeedsMetadata) {
   $Params = @{}
   if (Test-Path -Path $InstallerFile3) { $Params['PatchPath'] = $InstallerFile3 }
   # RealVersion
+  Import-DumplingsPlugin 'Installer.MSI'
   $TaskUpdate.CandidateState.RealVersion = $InstallerFile2 | Read-ProductVersionFromMsi @Params
   # AppsAndFeaturesEntries + ProductCode
   $TaskUpdate.CandidateState.Installer[0]['AppsAndFeaturesEntries'] = @(

@@ -18,6 +18,7 @@ $Result = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.Curre
     param($Path, $Installer)
     $Extracted = Expand-TempArchive -Path $Path -RelativeFilePath 'AccountResetInstaller.exe' -CollisionAction Rename
     try {
+      Import-DumplingsPlugin 'Installer.AdvancedInstaller'
       (Get-AdvancedInstallerMsiInfo -Path (Join-Path $Extracted 'AccountResetInstaller.exe') -Architecture $Installer.Architecture).DisplayVersion
     } finally {
       Remove-Item -LiteralPath $Extracted -Recurse -Force -ErrorAction Continue -ProgressAction SilentlyContinue

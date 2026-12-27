@@ -8,7 +8,7 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $DirectETagUpdate = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
   Validator     = 'ETag'
-  ReadVersion   = { param($InstallerFile) (Get-MsiInstallerInfo -Path $InstallerFile).DisplayVersion }
+  ReadVersion   = { param($InstallerFile) Import-DumplingsPlugin 'Installer.MSI'; (Get-MsiInstallerInfo -Path $InstallerFile).DisplayVersion }
   AllowRollback = $true
 }
 Complete-DumplingsTaskUpdate -Context $Context -Update $DirectETagUpdate

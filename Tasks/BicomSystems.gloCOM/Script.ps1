@@ -54,6 +54,7 @@ if ($TaskUpdate.NeedsMetadata) {
 
   $Context.InstallerFiles[$UrlMSIX] = $InstallerFile = Get-TempFile -Uri $UrlMSIX
   # RealVersion
+  Import-DumplingsPlugin 'Installer.MSIX'
   $TaskUpdate.CandidateState.RealVersion = $InstallerFile | Read-ProductVersionFromMSIX
 }
 Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

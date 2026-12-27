@@ -14,6 +14,7 @@ $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.Curre
     param($Path)
     $Extracted = Expand-TempArchive -Path $Path -RelativeFilePath 'setup.exe' -CollisionAction Rename
     try {
+      Import-DumplingsPlugin 'Installer.Inno'
       Read-ProductVersionFromInno -Path (Join-Path $Extracted 'setup.exe')
     } finally {
       Remove-Item -LiteralPath $Extracted -Recurse -Force -ErrorAction Continue -ProgressAction SilentlyContinue

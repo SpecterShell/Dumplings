@@ -22,7 +22,7 @@ $Result = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
   Installers            = @(
     @{
       InstallerIndex = 0
-      ReadVersion    = { param($Path) ($Path | Read-ProductVersionFromMsi) -replace '\.\d+$', '' }
+      ReadVersion    = { param($Path) Import-DumplingsPlugin 'Installer.MSI'; ($Path | Read-ProductVersionFromMsi) -replace '\.\d+$', '' }
     }
   )
 }

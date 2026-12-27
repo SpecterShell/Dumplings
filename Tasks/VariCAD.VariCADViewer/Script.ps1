@@ -20,6 +20,7 @@ if ($TaskUpdate.NeedsMetadata) {
       Value  = 'https://www.varicad.com/en/home/products/news/'
     }
 
+    Import-DumplingsPlugin 'Browser.Playwright'
     $Object2 = Use-PlaywrightPage -Stealth -Headless {
       param($Page)
       $null = Open-PlaywrightPage -Page $Page -Uri 'https://www.varicad.com/en/home/products/news/'

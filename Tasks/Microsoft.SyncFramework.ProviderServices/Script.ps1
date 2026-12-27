@@ -33,6 +33,7 @@ switch -Regex ($TaskUpdate.StatusFlags -join '|') {
 
     $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Context.CurrentState.Installer[0].InstallerUrl
     # RealVersion
+    Import-DumplingsPlugin 'Installer.MSI'
     $Context.CurrentState.RealVersion = $InstallerFile | Read-ProductVersionFromMsi
 
     Show-DumplingsTaskState -Context $Context

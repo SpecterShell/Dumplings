@@ -1,5 +1,6 @@
 param($Context)
 
+Import-DumplingsPlugin 'Browser.Playwright'
 $InstallerUrl = Use-PlaywrightPage -Stealth -Headless {
   param($Page)
 
@@ -22,6 +23,7 @@ if ($TaskUpdate.NeedsMetadata) {
   7z.exe e -aoa -ba -bd -y -o"${InstallerFileExtracted}" $InstallerFile 'BankID.msi' | Out-Host
   $InstallerFile2 = Join-Path $InstallerFileExtracted 'BankID.msi'
   # RealVersion
+  Import-DumplingsPlugin 'Installer.MSI'
   $TaskUpdate.CandidateState.RealVersion = $InstallerFile2 | Read-ProductVersionFromMsi
   Remove-Item -Path $InstallerFileExtracted -Recurse -Force -ErrorAction 'Continue' -ProgressAction 'SilentlyContinue'
 }

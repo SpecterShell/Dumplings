@@ -23,6 +23,7 @@ $Context.CurrentState.Installer += [ordered]@{
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   $Context.InstallerFiles[$TaskUpdate.CandidateState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $TaskUpdate.CandidateState.Installer[0].InstallerUrl | Rename-Item -NewName { "${_}.exe" } -PassThru | Select-Object -ExpandProperty 'FullName'
+  Import-DumplingsPlugin 'Installer.NSIS'
   $NSISInfo = Get-NSISInfo -Path $InstallerFile
   # RealVersion
   $TaskUpdate.CandidateState.RealVersion = $NSISInfo.DisplayVersion.Split('/')[-1].Trim()

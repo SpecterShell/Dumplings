@@ -26,6 +26,7 @@ if ($TaskUpdate.NeedsMetadata) {
   # x86
   $InstallerFile2 = Join-Path $InstallerFileExtracted 'Busylight4WebexSetup.msi'
   # RealVersion
+  Import-DumplingsPlugin 'Installer.MSI'
   $TaskUpdate.CandidateState.RealVersion = $InstallerFile2 | Read-ProductVersionFromMsi
   # x64
   $InstallerFile3 = Join-Path $InstallerFileExtracted 'Busylight4WebexSetup64.msi'

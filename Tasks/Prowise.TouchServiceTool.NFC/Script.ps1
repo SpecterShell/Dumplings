@@ -1,5 +1,6 @@
 param($Context)
 
+Import-DumplingsPlugin 'Browser.Playwright'
 $Object1 = Use-PlaywrightPage -Stealth -Headless {
   param($Page)
   $null = Open-PlaywrightPage -Page $Page -Uri 'https://service.prowise.com/hc/en-gb/articles/4403331598225-Touch-Service-Tool-with-NFC'
@@ -13,7 +14,7 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $DirectETagUpdate = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
   Validator     = 'ETag'
-  ReadVersion   = { param($InstallerFile) $InstallerFile | Read-ProductVersionFromNSIS }
+  ReadVersion   = { param($InstallerFile) Import-DumplingsPlugin 'Installer.NSIS'; $InstallerFile | Read-ProductVersionFromNSIS }
   AllowRollback = $true
 }
 Complete-DumplingsTaskUpdate -Context $Context -Update $DirectETagUpdate

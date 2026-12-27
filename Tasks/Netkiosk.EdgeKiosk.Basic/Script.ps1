@@ -16,6 +16,7 @@ $Result = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.Curre
     $ExtractedPath = Expand-TempArchive -Path $Path -Name '*.exe' -CollisionAction Error
     try {
       $InnerInstaller = Get-ChildItem -LiteralPath $ExtractedPath -Filter '*.exe' | Select-Object -First 1
+      Import-DumplingsPlugin 'Installer.Inno'
       (Get-InnoInfo -Path $InnerInstaller.FullName).AppVersion
     } finally {
       Remove-Item -LiteralPath $ExtractedPath -Recurse -Force

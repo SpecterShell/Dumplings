@@ -13,6 +13,7 @@ $Update = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
     param($Path)
     $Extracted = Expand-TempArchive -Path $Path -RelativeFilePath 'ADPhotoEditFreeSetup.exe' -CollisionAction Rename
     try {
+      Import-DumplingsPlugin 'Installer.AdvancedInstaller'
       (Get-AdvancedInstallerMsiInfo -Path (Join-Path $Extracted 'ADPhotoEditFreeSetup.exe')).DisplayVersion
     } finally {
       Remove-Item -LiteralPath $Extracted -Recurse -Force -ErrorAction Continue -ProgressAction SilentlyContinue

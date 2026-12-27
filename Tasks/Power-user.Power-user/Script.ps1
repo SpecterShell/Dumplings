@@ -37,7 +37,7 @@ $Result = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.Curre
       Values    = @($Context.LastState['LastModified'])
     }
   )
-  ReadVersion           = { param($Path) Read-ProductVersionFromMsi -Path $Path }
+  ReadVersion           = { param($Path) Import-DumplingsPlugin 'Installer.MSI'; Read-ProductVersionFromMsi -Path $Path }
 }
 if ($Result.NeedsMetadata) { Get-ReleaseNotes -State $Result.CandidateState }
 Complete-DumplingsTaskUpdate -Context $Context -Update $Result

@@ -3,6 +3,7 @@ param($Context)
 function Read-Installer {
   $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Context.CurrentState.Installer[0].InstallerUrl
   # Version
+  Import-DumplingsPlugin 'Installer.NSIS'
   $Context.CurrentState.Version = $InstallerFile | Read-ProductVersionFromNSIS
   # InstallerSha256
   $Context.CurrentState.Installer[0]['InstallerSha256'] = (Get-FileHash -Path $InstallerFile -Algorithm SHA256).Hash

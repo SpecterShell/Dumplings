@@ -12,6 +12,7 @@ $Result = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.Curre
     try {
       7z.exe e -aoa -ba -bd -y -o"${InstallerFileExtracted}" $Path 'Adobe Acrobat\*.msp' | Out-Host
       $InstallerFile2 = Join-Path $InstallerFileExtracted '*.msp' | Get-Item -Force | Select-Object -First 1
+      Import-DumplingsPlugin 'Installer.MSI'
       [regex]::Match((Read-MsiProperty -Path $InstallerFile2 -PatchFile -Query "SELECT Value FROM MsiPatchMetadata WHERE Property='DisplayName'"), '(\d+(\.\d+)+)').Groups[1].Value
     } finally {
       Remove-Item -LiteralPath $InstallerFileExtracted -Recurse -Force -ErrorAction Continue -ProgressAction SilentlyContinue

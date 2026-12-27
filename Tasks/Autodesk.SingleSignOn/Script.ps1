@@ -1,5 +1,6 @@
 param($Context)
 
+Import-DumplingsPlugin 'Browser.Playwright'
 $Object1 = Invoke-PlaywrightFetch -Uri 'https://www.autodesk.com/support/technical/article/caas/tsarticles/ts/A785RG35hP8oUR96WrYkn.html' -Stealth -Headless | Get-EmbeddedLinks
 
 # Installer
@@ -13,6 +14,7 @@ $Result = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.Curre
     param($Path)
     $Extracted = Expand-TempArchive -Path $Path -RelativeFilePath 'AdSSO.msi' -CollisionAction Rename
     try {
+      Import-DumplingsPlugin 'Installer.MSI'
       Read-ProductVersionFromMsi -Path (Join-Path $Extracted 'AdSSO.msi')
     } finally {
       Remove-Item -LiteralPath $Extracted -Recurse -Force -ErrorAction Continue -ProgressAction SilentlyContinue

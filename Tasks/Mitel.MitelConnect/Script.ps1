@@ -7,7 +7,7 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $Result = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -AllowRollback -InstallerTracking @{
   Validator      = 'ETag'
-  ReadVersion    = { param($Path) (Get-InstallShieldMsiInfo -Path $Path -Name 'Mitel Connect.msi').DisplayVersion }
+  ReadVersion    = { param($Path) Import-DumplingsPlugin 'Installer.InstallShield'; (Get-InstallShieldMsiInfo -Path $Path -Name 'Mitel Connect.msi').DisplayVersion }
   LegacyBaseline = @(
     @{
       Validator = 'ETag'

@@ -44,6 +44,7 @@ if ($TaskUpdate.NeedsMetadata) {
   # The custom installer (github.com/win32ss/supermium-installer) writes DisplayVersion
   # as a hardcoded string literal, stored right before the "DisplayVersion" field
   # name in its uninstall registration data
+  Import-DumplingsPlugin 'Installer.SevenZipSfx'
   $SetupFile = Expand-SevenZipSfx -Path $InstallerFile -Name 'setup.exe' -CollisionAction Rename | Select-Object -First 1
   $SetupBytes = [System.IO.File]::ReadAllBytes($SetupFile)
   $AnchorOffset = (Find-BinaryPattern -Bytes $SetupBytes -Pattern ([System.Text.Encoding]::Unicode.GetBytes('DisplayVersion')) -Maximum 1)[0]

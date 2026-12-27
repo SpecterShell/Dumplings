@@ -16,6 +16,7 @@ $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.Curre
 if ($Update.NeedsMetadata) {
   $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Context.CurrentState.Installer[0].InstallerUrl
   # RealVersion
+  Import-DumplingsPlugin 'Installer.MSI'
   $Update.CandidateState.RealVersion = $InstallerFile | Read-ProductVersionFromMsi
 
   try {

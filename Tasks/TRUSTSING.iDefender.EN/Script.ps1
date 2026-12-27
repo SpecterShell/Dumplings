@@ -10,6 +10,7 @@ function Get-ReleaseNotes {
       Value  = $ReleaseNotesUrl = 'https://www.idefender.net/changelog'
     }
 
+    Import-DumplingsPlugin 'Browser.Playwright'
     $Object2 = Use-PlaywrightPage -Stealth -Headless {
       param($Page)
       $null = Open-PlaywrightPage -Page $Page -Uri $ReleaseNotesUrl

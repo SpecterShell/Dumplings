@@ -17,6 +17,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   $Context.InstallerFiles[$TaskUpdate.CandidateState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $TaskUpdate.CandidateState.Installer[0].InstallerUrl
   # RealVersion
+  Import-DumplingsPlugin 'Installer.AKInstaller'
   $TaskUpdate.CandidateState.RealVersion = $InstallerFile | Read-ProductVersionFromAKInstaller
 }
 Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

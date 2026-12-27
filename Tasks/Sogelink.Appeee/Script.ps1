@@ -1,5 +1,6 @@
 param($Context)
 
+Import-DumplingsPlugin 'Source.SquirrelReleases'
 $Object1 = Invoke-WebRequest -Uri 'https://web.appeee.nl/Files/UpdateWinApp/appeee/RELEASES' | Read-ResponseContent | ConvertFrom-SquirrelReleases | Where-Object -FilterScript { -not $_.IsDelta } | Sort-Object -Property { [ChunkVersion]$_.Version } -Bottom 1
 
 # Version

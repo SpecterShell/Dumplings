@@ -63,6 +63,7 @@ if ($Result.NeedsMetadata) {
       7z.exe e -aoa -ba -bd -y -o"${InstallerFileExtracted}" $Result.Artifacts[0].Path '$PLUGINSDIR\setup.msi' | Out-Host
       $InstallerFile2 = Join-Path $InstallerFileExtracted 'setup.msi'
       # ProductCode
+      Import-DumplingsPlugin 'Installer.MSI'
       $Result.CandidateState.Installer[0]['ProductCode'] = $InstallerFile2 | Read-ProductCodeFromMsi
       # AppsAndFeaturesEntries + ProductCode
       $Result.CandidateState.Installer[0]['AppsAndFeaturesEntries'] = @(

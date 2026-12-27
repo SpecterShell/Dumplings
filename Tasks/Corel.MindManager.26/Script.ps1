@@ -19,6 +19,7 @@ if ($TaskUpdate.NeedsMetadata) {
     7z.exe e -aoa -ba -bd -y -o"${InstallerFileExtracted}" $InstallerFile 'MindManager *.msi' | Out-Host
     $InstallerFile2 = Join-Path $InstallerFileExtracted 'MindManager *.msi' | Get-Item -Force | Select-Object -First 1
     # RealVersion
+    Import-DumplingsPlugin 'Installer.MSI'
     $Context.CurrentState.RealVersion = $InstallerFile2 | Read-ProductVersionFromMsi
   } finally {
     Remove-Item -Path $InstallerFileExtracted -Recurse -Force -ErrorAction 'Continue' -ProgressAction 'SilentlyContinue'

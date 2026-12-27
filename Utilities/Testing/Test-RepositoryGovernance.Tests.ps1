@@ -389,4 +389,20 @@ Describe 'Repository governance guards' -Tag Unit {
     $LazyCount | Should -BeGreaterThan 0
     $Violations | Should -BeNullOrEmpty
   }
+
+  It 'requires tracked primary Tasks/*/Script.ps1 to explicitly import Lazy plugins before calling their commands' {
+    $Tracked = @(& git -c core.quotepath=false -C $Script:RepoRoot ls-files -- 'Tasks/*/Script.ps1' 2>$null)
+    if ($LASTEXITCODE -ne 0 -or $Tracked.Count -eq 0) {
+      Set-ItResult -Skipped -Because 'Tracked Tasks/*/Script.ps1 are not present in this checkout'
+      return
+    }
+    $Present = @($Tracked | Where-Object { Test-Path -LiteralPath (Join-Path $Script:RepoRoot $_) })
+    if ($Present.Count -eq 0) {
+      Set-ItResult -Skipped -Because 'Tasks directory is omitted in this copy'
+      return
+    }
+    $Validator = Join-Path $Script:RepoRoot 'Utilities\Testing\Test-TaskScriptLazyImports.ps1'
+    $Violations = @(& $Validator -RepositoryRoot $Script:RepoRoot)
+    $Violations | Should -BeNullOrEmpty
+  }
 }

@@ -28,6 +28,6 @@ $Result = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.Curre
       Values       = @($Context.LastState['ETagARM64'])
     }
   )
-  ReadVersion    = { param($Path) Read-ProductVersionFromMsi -Path $Path }
+  ReadVersion    = { param($Path) Import-DumplingsPlugin 'Installer.MSI'; Read-ProductVersionFromMsi -Path $Path }
 }
 Complete-DumplingsTaskUpdate -Context $Context -Update $Result

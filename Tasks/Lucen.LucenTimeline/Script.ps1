@@ -12,6 +12,7 @@ $ReadInstallerInfo = {
     $InstallerFileExtracted = New-TempFolder
     7z.exe e -aoa -ba -bd -y -o"${InstallerFileExtracted}" $Path $RelativeFilePath | Out-Host
     $InstallerFile2 = Join-Path $InstallerFileExtracted $RelativeFilePath | Get-Item -Force | Select-Object -First 1
+    Import-DumplingsPlugin 'Installer.MSI'
     [ordered]@{
       Version              = $InstallerFile2 | Read-ProductVersionFromMsi
       NestedInstallerFiles = @([ordered]@{ RelativeFilePath = $RelativeFilePath })

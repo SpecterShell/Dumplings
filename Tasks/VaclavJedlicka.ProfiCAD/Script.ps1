@@ -43,6 +43,7 @@ $Result = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.Curre
   Validator   = 'ETag'
   ReadVersion = {
     param($Path)
+    Import-DumplingsPlugin 'Installer.Inno'
     $InnoInfo = Get-InnoInfo -Path $Path
     [regex]::Match(
       $InnoInfo.DisplayName,

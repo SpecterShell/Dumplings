@@ -2,6 +2,7 @@ param($Context)
 
 $Prefix = 'https://airsdk.wxlift.com/runtime'
 
+Import-DumplingsPlugin 'Browser.Playwright'
 $Object1 = Use-PlaywrightPage -Stealth -Headless {
   param($Page)
   $null = Open-PlaywrightPage -Page $Page -Uri $Prefix

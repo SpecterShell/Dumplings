@@ -1,6 +1,7 @@
 param($Context)
 
 # x64
+Import-DumplingsPlugin 'Source.SquirrelReleases'
 $Object1 = Invoke-WebRequest -Uri 'https://packages.element.io/desktop/update/win32/x64/RELEASES' | Read-ResponseContent | ConvertFrom-SquirrelReleases | Where-Object -FilterScript { -not $_.IsDelta } | Sort-Object -Property { [ChunkVersion]($_.Version) } -Bottom 1
 
 # arm64

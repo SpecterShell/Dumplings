@@ -4,6 +4,7 @@ $ExportMindGeniusDownloadPage = Get-DumplingsTaskExport -From '#MindGenius.MindG
 
 $ReadInstallerInfo = {
   param([string]$Path)
+  Import-DumplingsPlugin 'Installer.InstallShield'
   Get-InstallShieldMsiInfo -Path $Path -Name 'MindGenius AI.msi'
 }
 

@@ -10,7 +10,7 @@ $Context.CurrentState.Installer += [ordered]@{
 $TrackingOptions = [ordered]@{
   Validator           = 'ETag'
   NotifyOnChanged     = $false
-  ReadVersion         = { param($Path, $Installer) $Path | Read-ProductVersionFromMsi }
+  ReadVersion         = { param($Path, $Installer) Import-DumplingsPlugin 'Installer.MSI'; $Path | Read-ProductVersionFromMsi }
   ResolveInstallerUrl = {
     param($Version, $RealVersion, $Installer, $Path)
     $ArchiveUrl = "https://d1wo6wuaox5vq3.cloudfront.net/windows-x86_64/${Version}/ConnectivityClientInstaller.msi"

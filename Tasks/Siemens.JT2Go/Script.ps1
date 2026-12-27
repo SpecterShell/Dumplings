@@ -11,6 +11,7 @@ $ReadInstallerInfo = {
     $InstallerFile2Extracted = New-TempFolder
     7z.exe e -aoa -ba -bd -y -o"${InstallerFile2Extracted}" $InstallerFile2 'JT2Go.msi' | Out-Host
     $InstallerFile3 = Join-Path $InstallerFile2Extracted 'JT2Go.msi'
+    Import-DumplingsPlugin 'Installer.MSI'
     [ordered]@{
       Version                = $InstallerFile3 | Read-ProductVersionFromMsi
       ProductCode            = $InstallerFile3 | Read-ProductCodeFromMsi

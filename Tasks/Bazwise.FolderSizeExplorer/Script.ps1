@@ -66,6 +66,7 @@ $Result = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.Curre
     $Extracted = New-TempFolder
     try {
       7z.exe e -aoa -ba -bd -y -o"$Extracted" $Path 'FolderSizeExplorer.msi' | Out-Host
+      Import-DumplingsPlugin 'Installer.MSI'
       Read-ProductVersionFromMsi -Path (Join-Path $Extracted 'FolderSizeExplorer.msi')
     } finally {
       Remove-Item -LiteralPath $Extracted -Recurse -Force -ErrorAction Continue -ProgressAction SilentlyContinue

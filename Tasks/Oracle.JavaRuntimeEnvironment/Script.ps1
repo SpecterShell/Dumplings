@@ -42,6 +42,7 @@ if ($TaskUpdate.NeedsMetadata) {
   7z.exe e -aoa -ba -bd -y '-t#' -o"${InstallerFile2Extracted}" $InstallerFile2 '2.msi' | Out-Host
   $InstallerFile3 = Join-Path $InstallerFile2Extracted '2.msi'
   # RealVersion
+  Import-DumplingsPlugin 'Installer.MSI'
   $TaskUpdate.CandidateState.RealVersion = $InstallerFile3 | Read-ProductVersionFromMsi
   # AppsAndFeaturesEntries + ProductCode
   $InstallerX86['AppsAndFeaturesEntries'] = @(

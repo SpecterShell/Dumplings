@@ -19,6 +19,7 @@ $Update = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
     param($Path)
     $Extracted = Expand-TempArchive -Path $Path -RelativeFilePath 'ADTidyClient.exe' -CollisionAction Rename
     try {
+      Import-DumplingsPlugin 'Installer.AdvancedInstaller'
       (Get-AdvancedInstallerMsiInfo -Path (Join-Path $Extracted 'ADTidyClient.exe') -Architecture x64).DisplayVersion
     } finally {
       Remove-Item -LiteralPath $Extracted -Recurse -Force -ErrorAction Continue -ProgressAction SilentlyContinue

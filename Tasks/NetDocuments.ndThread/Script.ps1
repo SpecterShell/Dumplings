@@ -23,6 +23,7 @@ if ($TaskUpdate.NeedsMetadata) {
 
   try {
     # ReleaseNotes (en-US)
+    Import-DumplingsPlugin 'Browser.Playwright'
     $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotes'

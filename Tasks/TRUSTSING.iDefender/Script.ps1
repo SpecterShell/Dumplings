@@ -10,6 +10,7 @@ function Get-ReleaseNotes {
       Value  = $ReleaseNotesUrl = 'https://idefender.trustsing.com/changelog'
     }
 
+    Import-DumplingsPlugin 'Browser.Playwright'
     $Object2 = Invoke-PlaywrightFetch -Uri $ReleaseNotesUrl -Stealth -Headless -WaitMilliseconds 2000 | ConvertFrom-Html
 
     $ReleaseNotesTitleNode = $Object2.SelectSingleNode("//div[@class='markdown-body']/h3[contains(., '$($State.Version.Split('.')[0..2] -join '.')')]")

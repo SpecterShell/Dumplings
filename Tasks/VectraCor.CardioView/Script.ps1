@@ -24,6 +24,7 @@ $Result = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.Curre
     try {
       $MsiFiles = @(Get-ChildItem -LiteralPath $Extracted -Recurse -File -Filter '*.msi')
       if ($MsiFiles.Count -ne 1) { throw "Expected exactly one MSI in $Path, found $($MsiFiles.Count)." }
+      Import-DumplingsPlugin 'Installer.MSI'
       Read-ProductVersionFromMsi -Path $MsiFiles[0].FullName
     } finally {
       Remove-Item -LiteralPath $Extracted -Recurse -Force -ErrorAction SilentlyContinue

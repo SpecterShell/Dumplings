@@ -2,6 +2,7 @@ param($Context)
 
 $ExportLenovoVoice = Get-DumplingsTaskExport -From '#Lenovo.LenovoVoice' -Key 'LenovoVoice'
 
+Import-DumplingsPlugin 'Browser.Playwright'
 $InstallerUrl = Use-PlaywrightPage -Stealth -Headless {
   param($Page)
 

@@ -10,7 +10,7 @@ $Context.CurrentState.Installer += [ordered]@{
 $TrackingOptions = [ordered]@{
   Validator           = 'ETag'
   NotifyOnChanged     = $false
-  ReadVersion         = { param($Path, $Installer) $Path | Read-ProductVersionFromMsi }
+  ReadVersion         = { param($Path, $Installer) Import-DumplingsPlugin 'Installer.MSI'; $Path | Read-ProductVersionFromMsi }
   ResolveInstallerUrl = {
     param($Version, $RealVersion, $Installer, $Path)
     $ArchiveUrl = "https://s3.amazonaws.com/amazon-ec2launch-v2/windows/amd64/$($Version.Split('.')[0..2] -join '.')/AmazonEC2Launch.msi"

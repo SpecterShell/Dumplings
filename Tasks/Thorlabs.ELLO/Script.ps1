@@ -56,6 +56,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   $Installer = $TaskUpdate.CandidateState.Installer.Where({ $_.Architecture -eq 'x64' }, 'First')[0]
   $Context.InstallerFiles[$Installer.InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Installer.InstallerUrl
+  Import-DumplingsPlugin 'Installer.InstallShield'
   $InstallerInfo = Get-InstallShieldMsiInfo -Path $InstallerFile -Name 'Thorlabs ELLO.msi'
   # RealVersion
   $TaskUpdate.CandidateState.RealVersion = $InstallerInfo.DisplayVersion

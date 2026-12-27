@@ -20,7 +20,7 @@ $Result = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
     ChecksumAlgorithm = 'SHA256'
     Mode              = 'Enforce'
   }
-  ReadVersion         = { param($Path, $Installer) $Path | Read-ProductVersionFromMsi }
+  ReadVersion         = { param($Path, $Installer) Import-DumplingsPlugin 'Installer.MSI'; $Path | Read-ProductVersionFromMsi }
   ResolveInstallerUrl = {
     param($Version, $RealVersion, $Installer, $Path)
     $ShortVersion = $Version -replace '(\.0)+$'

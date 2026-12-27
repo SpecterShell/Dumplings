@@ -6,7 +6,7 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $DirectETagUpdate = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
   Validator     = 'ETag'
-  ReadVersion   = { param($InstallerFile) $InstallerFile | Read-ProductVersionFromMSIX }
+  ReadVersion   = { param($InstallerFile) Import-DumplingsPlugin 'Installer.MSIX'; $InstallerFile | Read-ProductVersionFromMSIX }
   AllowRollback = $true
 }
 Complete-DumplingsTaskUpdate -Context $Context -Update $DirectETagUpdate

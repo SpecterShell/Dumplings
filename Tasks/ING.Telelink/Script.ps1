@@ -13,6 +13,7 @@ $Update = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
     $InstallerFileExtracted = New-TempFolder
     try {
       7z.exe e -aoa -ba -bd -y -o"${InstallerFileExtracted}" $Path 'Telelink6.msi' | Out-Host
+      Import-DumplingsPlugin 'Installer.MSI'
       Join-Path $InstallerFileExtracted 'Telelink6.msi' | Read-ProductVersionFromMsi
     } finally {
       Remove-Item -LiteralPath $InstallerFileExtracted -Recurse -Force -ErrorAction Continue -ProgressAction SilentlyContinue

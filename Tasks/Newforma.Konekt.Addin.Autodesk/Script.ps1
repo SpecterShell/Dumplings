@@ -1,5 +1,6 @@
 param($Context)
 
+Import-DumplingsPlugin 'Browser.Playwright'
 $Object1 = Invoke-PlaywrightFetch -Uri 'https://www.newforma.com/app_market/autocad-plant-3d/autocad-plant-3d-newforma-konekt/' -Headless -Stealth -SolveCloudflare | Get-EmbeddedLinks
 
 $Context.CurrentState.Installer += [ordered]@{
@@ -8,7 +9,7 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $DirectETagUpdate = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
   Validator     = 'ETag'
-  ReadVersion   = { param($InstallerFile) $InstallerFile | Read-ProductVersionFromMsi }
+  ReadVersion   = { param($InstallerFile) Import-DumplingsPlugin 'Installer.MSI'; $InstallerFile | Read-ProductVersionFromMsi }
   AllowRollback = $true
 }
 Complete-DumplingsTaskUpdate -Context $Context -Update $DirectETagUpdate

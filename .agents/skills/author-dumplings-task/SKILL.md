@@ -7,7 +7,7 @@ description: Create, review, or debug Dumplings tasks, including provider config
 
 ## Runtime
 
-Use PowerShell 7.6 or later (`pwsh`). Core loads the task provider and command modules selected through `Preset.yaml` and task configuration. For standalone checks or missing commands, use [Load Dumplings plugins](../use-dumplings-functions/references/plugin-loading.md). Do not add imports or a PackageModule bootstrap to task scripts.
+Use PowerShell 7.6 or later (`pwsh`). Core loads Eager task providers and command modules selected through `Preset.yaml` and task configuration. When `Script.ps1` calls a command exported by an `Activation = 'Lazy'` plugin (such as `Browser.Playwright`, `Installer.MSI`, `Installer.NSIS`, `Installer.Inno`, `Installer.MSIX`, `Installer.InstallShield`, `Installer.AdvancedInstaller`, `Source.SquirrelReleases`, `Data.ProtocolBuffers`), explicitly call `Import-DumplingsPlugin '<PluginId>'` inside the branch or callback that needs it (for example inside `if ($Update.NeedsMetadata)` or `ReadVersion`) before invoking the command. For standalone checks, use [Load Dumplings plugins](../use-dumplings-functions/references/plugin-loading.md). Do not add `Import-Module` paths or a PackageModule bootstrap to task scripts.
 
 ## Hard gate
 

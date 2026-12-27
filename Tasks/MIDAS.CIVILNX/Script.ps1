@@ -6,6 +6,7 @@ $ReadInstallerInfo = {
   try {
     7z.exe e -aoa -ba -bd -y -o"${InstallerFileExtracted}" $Path 'MIDAS CIVIL NX.msi' | Out-Host
     $InstallerFile2 = Join-Path $InstallerFileExtracted 'MIDAS CIVIL NX.msi'
+    Import-DumplingsPlugin 'Installer.MSI'
     [ordered]@{
       Version                = $InstallerFile2 | Read-ProductVersionFromMsi
       ProductCode            = $InstallerFile2 | Read-ProductCodeFromMsi

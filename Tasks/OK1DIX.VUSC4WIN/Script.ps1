@@ -46,6 +46,7 @@ if ($TaskUpdate.NeedsMetadata) {
   )
   $InstallerFile2Extracted = New-TempFolder
   # InstallationMetadata > Files > FileSha256
+  Import-DumplingsPlugin 'Installer.Inno'
   $InstallerFile3 = Expand-InnoInstaller -Path $InstallerFile2 -DestinationPath $InstallerFile2Extracted -Name 'VUSC.exe' -Language 'en' -CollisionAction Rename | Select-Object -First 1 -ExpandProperty 'FullName'
   $FileSha256 = (Get-FileHash -Path $InstallerFile3 -Algorithm SHA256).Hash
   $TaskUpdate.CandidateState.Installer | ForEach-Object -Process { $_.InstallationMetadata.Files[0]['FileSha256'] = $FileSha256 }

@@ -135,6 +135,7 @@ if ($TaskUpdate.NeedsMetadata) {
     7z.exe e -aoa -ba -bd '-t#' -o"${InstallerFileExtracted}" $InstallerFile '*.msi' | Out-Host
     $InstallerFile2 = Join-Path $InstallerFileExtracted '*.msi' | Get-Item -Force | Select-Object -First 1
     # ProductCode
+    Import-DumplingsPlugin 'Installer.MSI'
     $Installer['ProductCode'] = $InstallerFile2 | Read-ProductCodeFromMsi
     Remove-Item -Path $InstallerFileExtracted -Recurse -Force -ErrorAction 'Continue' -ProgressAction 'SilentlyContinue'
   }

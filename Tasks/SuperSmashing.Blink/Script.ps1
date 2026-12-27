@@ -1,6 +1,7 @@
 param($Context)
 
 $Prefix = 'https://www.joinblink.com/download'
+Import-DumplingsPlugin 'Browser.Playwright'
 $Object1 = Invoke-PlaywrightFetch -Uri $Prefix -Headless -Stealth -SolveCloudflare | Get-EmbeddedLinks
 
 $Context.CurrentState.Installer += [ordered]@{

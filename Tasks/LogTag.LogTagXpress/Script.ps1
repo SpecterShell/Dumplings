@@ -19,6 +19,7 @@ if ($TaskUpdate.NeedsMetadata) {
   $InstallerFileExtracted = Expand-TempArchive -Path $InstallerFile -RelativeFilePath $TaskUpdate.CandidateState.Installer[0].NestedInstallerFiles[0].RelativeFilePath -CollisionAction Rename
   try {
     # RealVersion
+    Import-DumplingsPlugin 'Installer.AdvancedInstaller'
     $TaskUpdate.CandidateState.RealVersion = (Get-AdvancedInstallerMsiInfo -Path (Join-Path $InstallerFileExtracted $TaskUpdate.CandidateState.Installer[0].NestedInstallerFiles[0].RelativeFilePath)).DisplayVersion
   } finally {
     Remove-Item -Path $InstallerFileExtracted -Recurse -Force -ErrorAction 'Continue' -ProgressAction 'SilentlyContinue'

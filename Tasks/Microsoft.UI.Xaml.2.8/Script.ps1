@@ -47,6 +47,7 @@ if ($TaskUpdate.NeedsMetadata) {
         return
       }
 
+      Import-DumplingsPlugin 'Installer.MSIX'
       $Info = Get-MSIXInfo -Path $AppxFile.FullName -InstallerTypeHint 'appx'
       if ($Info.Architecture -ne $Architecture) {
         Write-DumplingsTaskLog -Context $Context -Level Error -Message "The nested AppX at tools\AppX\$Architecture\Release\$($AppxFile.Name) reports architecture $($Info.Architecture)."

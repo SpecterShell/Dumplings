@@ -10,7 +10,7 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $DirectETagUpdate = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
   Validator     = 'ETag'
-  ReadVersion   = { param($InstallerFile) (Get-InstallShieldMsiInfo -Path $InstallerFile -Name 'WiFi Sensor Software.msi').DisplayVersion }
+  ReadVersion   = { param($InstallerFile) Import-DumplingsPlugin 'Installer.InstallShield'; (Get-InstallShieldMsiInfo -Path $InstallerFile -Name 'WiFi Sensor Software.msi').DisplayVersion }
   AllowRollback = $true
 }
 Complete-DumplingsTaskUpdate -Context $Context -Update $DirectETagUpdate

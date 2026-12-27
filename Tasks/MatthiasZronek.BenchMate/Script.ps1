@@ -13,6 +13,7 @@ $Context.CurrentState.Installer += [ordered]@{
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   $Context.InstallerFiles[$TaskUpdate.CandidateState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $TaskUpdate.CandidateState.Installer[0].InstallerUrl | Rename-Item -NewName { "${_}.exe" } -PassThru | Select-Object -ExpandProperty 'FullName'
+  Import-DumplingsPlugin 'Installer.AdvancedInstaller'
   $MsiInfo = Get-AdvancedInstallerMsiInfo -Path $InstallerFile
   # RealVersion
   $TaskUpdate.CandidateState.RealVersion = $MsiInfo.DisplayVersion

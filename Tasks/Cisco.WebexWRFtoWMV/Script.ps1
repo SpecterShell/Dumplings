@@ -1,5 +1,6 @@
 param($Context)
 
+Import-DumplingsPlugin 'Browser.Playwright'
 $Object1 = Use-PlaywrightPage -Stealth -Headless {
   param($Page)
   $null = Open-PlaywrightPage -Page $Page -Uri 'https://help.webex.com/en-us/article/WBX000026388/WRF2WMV-Converter'
@@ -27,6 +28,7 @@ $Result = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.Curre
     $InstallerFileExtracted = New-TempFolder
     try {
       7z.exe e -aoa -ba -bd -y -o"${InstallerFileExtracted}" $Path 'atwrf2wmv.msi' | Out-Host
+      Import-DumplingsPlugin 'Installer.MSI'
       Join-Path $InstallerFileExtracted 'atwrf2wmv.msi' | Read-ProductVersionFromMsi
     } finally {
       Remove-Item -LiteralPath $InstallerFileExtracted -Recurse -Force -ErrorAction Continue -ProgressAction SilentlyContinue

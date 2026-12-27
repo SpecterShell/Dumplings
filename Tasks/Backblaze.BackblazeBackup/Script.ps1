@@ -8,6 +8,6 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
   Validator   = 'ContentLength'
-  ReadVersion = { param($InstallerFile) $InstallerFile | Read-ProductVersionFromMsi }
+  ReadVersion = { param($InstallerFile) Import-DumplingsPlugin 'Installer.MSI'; $InstallerFile | Read-ProductVersionFromMsi }
 }
 Complete-DumplingsTaskUpdate -Context $Context -Update $Update

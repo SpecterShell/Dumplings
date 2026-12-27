@@ -13,6 +13,6 @@ $Result = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.Curre
       Values    = @($Context.LastState['LastModified'])
     }
   )
-  ReadVersion           = { param($Path) (Get-AdvancedInstallerMsiInfo -Path $Path -Name 'SIClient.msi').DisplayVersion }
+  ReadVersion           = { param($Path) Import-DumplingsPlugin 'Installer.AdvancedInstaller'; (Get-AdvancedInstallerMsiInfo -Path $Path -Name 'SIClient.msi').DisplayVersion }
 }
 Complete-DumplingsTaskUpdate -Context $Context -Update $Result

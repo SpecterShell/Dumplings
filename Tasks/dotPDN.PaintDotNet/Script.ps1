@@ -56,6 +56,7 @@ if ($TaskUpdate.NeedsMetadata) {
   7z.exe e -aoa -ba -bd -y -o"${InstallerFileX642Extracted}" $InstallerFileX642 'x64\PaintDotNet_x64.msi' | Out-Host
   $InstallerFileX643 = Join-Path $InstallerFileX642Extracted 'PaintDotNet_x64.msi'
   # AppsAndFeaturesEntries + ProductCode
+  Import-DumplingsPlugin 'Installer.MSI'
   $InstallerX64['AppsAndFeaturesEntries'] = @(
     [ordered]@{
       ProductCode   = $InstallerX64['ProductCode'] = $InstallerFileX643 | Read-ProductCodeFromMsi

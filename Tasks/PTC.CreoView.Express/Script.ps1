@@ -25,6 +25,7 @@ if ($TaskUpdate.NeedsMetadata) {
   7z.exe e -aoa -ba -bd -y -o"${InstallerFile2Extracted}" $InstallerFile2 'pvexpress\*.msi' | Out-Host
   $InstallerFile3 = Join-Path $InstallerFile2Extracted '*.msi' | Get-Item -Force | Select-Object -First 1
   # RealVersion
+  Import-DumplingsPlugin 'Installer.MSI'
   $TaskUpdate.CandidateState.RealVersion = $InstallerFile3 | Read-ProductVersionFromMsi
   # ProductCode
   $TaskUpdate.CandidateState.Installer[0]['ProductCode'] = $InstallerFile3 | Read-ProductCodeFromMsi

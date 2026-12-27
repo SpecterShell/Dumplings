@@ -14,6 +14,7 @@ $Context.CurrentState.Installer += [ordered]@{
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
+    Import-DumplingsPlugin 'Browser.Playwright'
     $ReleaseNotesNode = Use-PlaywrightPage -Stealth -Headless {
       param($Page)
 

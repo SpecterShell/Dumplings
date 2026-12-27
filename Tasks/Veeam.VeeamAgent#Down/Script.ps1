@@ -26,6 +26,7 @@ if ($TaskUpdate.NeedsMetadata) {
   7z.exe e -aoa -ba -bd -y -o"${InstallerFileExtracted}" $InstallerFile 'Endpoint\Endpoint\Veeam_B&R_Endpoint_x64.msi' | Out-Host
   $InstallerFile2 = Join-Path $InstallerFileExtracted 'Veeam_B&R_Endpoint_x64.msi'
   # AppsAndFeaturesEntries + ProductCode
+  Import-DumplingsPlugin 'Installer.MSI'
   $TaskUpdate.CandidateState.Installer[0]['AppsAndFeaturesEntries'] = @(
     [ordered]@{
       ProductCode   = $TaskUpdate.CandidateState.Installer[0]['ProductCode'] = $InstallerFile2 | Read-ProductCodeFromMsi

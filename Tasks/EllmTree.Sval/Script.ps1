@@ -16,6 +16,7 @@ $Context.CurrentState.Installer += [ordered]@{
 # Version: taken from the payload's application.ini, because that is the value the installer writes into ARP.
 # The 7-Zip SFX wrapper reports its own ProductVersion (18.05) and the release tag is a marketing tag, so neither matches.
 $Context.InstallerFiles[$Context.CurrentState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Context.CurrentState.Installer[0].InstallerUrl
+Import-DumplingsPlugin 'Installer.SevenZipSfx'
 $ApplicationIni = Expand-SevenZipSfx -Path $InstallerFile -Name 'core/application.ini' -CollisionAction Rename | Select-Object -First 1
 $Context.CurrentState.Version = [regex]::Match((Get-Content -LiteralPath $ApplicationIni -Raw), '(?m)^Version=(.+?)\s*$').Groups[1].Value
 

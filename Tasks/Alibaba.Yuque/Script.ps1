@@ -30,6 +30,7 @@ if ($TaskUpdate.NeedsMetadata) {
       Value = 'https://www.yuque.com/yuque/yuque-desktop/'
     }
 
+    Import-DumplingsPlugin 'Browser.Playwright'
     $Object2 = Use-PlaywrightPage -Stealth -Headless {
       param($Page)
 

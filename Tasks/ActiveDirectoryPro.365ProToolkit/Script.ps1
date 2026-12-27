@@ -6,6 +6,6 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $Result = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -AllowRollback -InstallerTracking @{
   Validator   = 'ETag'
-  ReadVersion = { param($Path) (Get-AdvancedInstallerMsiInfo -Path $Path -Name '365 Pro Toolkit.msi').DisplayVersion }
+  ReadVersion = { param($Path) Import-DumplingsPlugin 'Installer.AdvancedInstaller'; (Get-AdvancedInstallerMsiInfo -Path $Path -Name '365 Pro Toolkit.msi').DisplayVersion }
 }
 Complete-DumplingsTaskUpdate -Context $Context -Update $Result

@@ -15,6 +15,7 @@ $Result = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.Curre
     param($Path, $Installer)
     $Extracted = Expand-TempArchive -Path $Path -Name 'FileConverterPro.exe' -CollisionAction Rename
     try {
+      Import-DumplingsPlugin 'Installer.AdvancedInstaller'
       (Get-AdvancedInstallerMsiInfo -Path (Join-Path $Extracted 'FileConverterPro.exe') -Architecture $Installer.Architecture).DisplayVersion
     } finally {
       Remove-Item -LiteralPath $Extracted -Recurse -Force -ErrorAction Continue -ProgressAction SilentlyContinue

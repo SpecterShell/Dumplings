@@ -1,3 +1,4 @@
+Import-DumplingsPlugin 'Browser.Playwright'
 $Export_CiscoDownloadPage = Use-PlaywrightPage -Stealth -Headless {
   param($Page)
   $null = Open-PlaywrightPage -Page $Page -Uri 'https://www.webex.com/video-recording.html'

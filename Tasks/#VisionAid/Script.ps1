@@ -1,5 +1,6 @@
 # The site serves a Cloudflare managed challenge to plain HTTP clients, so the page is
 # fetched through the browser. Dependents select installers from the extracted links.
+Import-DumplingsPlugin 'Browser.Playwright'
 $Page = Invoke-PlaywrightFetch -Uri 'https://www.visionaid.co.uk/visionaid-international---voice-downloads' -Headless -Stealth -SolveCloudflare
 $Links = $Page.Content | Get-EmbeddedLinks
 if (-not $Links) {

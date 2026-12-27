@@ -22,6 +22,7 @@ if ($TaskUpdate.NeedsMetadata) {
   }
 
   try {
+    Import-DumplingsPlugin 'Browser.Playwright'
     $ReleaseNotesObject = Use-PlaywrightPage -Stealth -Headless {
       param($Page)
 

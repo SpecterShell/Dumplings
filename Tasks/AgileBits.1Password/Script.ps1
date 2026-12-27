@@ -27,6 +27,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   $Context.InstallerFiles[$InstallerMSIX.InstallerUrl] = $InstallerMSIXFile = Get-TempFile -Uri $InstallerMSIX.InstallerUrl
   # RealVersion
+  Import-DumplingsPlugin 'Installer.MSIX'
   $TaskUpdate.CandidateState.RealVersion = ($InstallerMSIXFile | Get-MSIXManifest | ConvertFrom-Xml).GetElementsByTagName('Package')[0].Version
   # RawVersion
   $RawVersion = $TaskUpdate.CandidateState.RealVersion.Split('.').ForEach({ [int]$_ })

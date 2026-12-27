@@ -10,7 +10,7 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $DirectETagUpdate = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
   Validator     = 'ETag'
-  ReadVersion   = { param($InstallerFile) $InstallerFile | Read-ProductVersionFromNsis }
+  ReadVersion   = { param($InstallerFile) Import-DumplingsPlugin 'Installer.NSIS'; $InstallerFile | Read-ProductVersionFromNsis }
   AllowRollback = $true
 }
 Complete-DumplingsTaskUpdate -Context $Context -Update $DirectETagUpdate

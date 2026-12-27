@@ -52,6 +52,7 @@ switch -Regex ($TaskUpdate.StatusFlags -join '|') {
       7z.exe e -aoa -ba -bd -y -o"${InstallerFileExtracted}" $InstallerFile 'BluebeamOCR x64 21.msi' | Out-Host
       $InstallerFile2 = Join-Path $InstallerFileExtracted 'BluebeamOCR x64 21.msi'
       # Version
+      Import-DumplingsPlugin 'Installer.MSI'
       $ModuleState.Version = $InstallerFile2 | Read-ProductVersionFromMsi
 
       Submit-DumplingsTaskManifest -Context $Context -CurrentState $ModuleState -SubmissionOptions @{

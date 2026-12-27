@@ -2,6 +2,7 @@ param($Context)
 
 $Prefix = 'https://www.bullzip.com/products/pdf/download.php'
 
+Import-DumplingsPlugin 'Browser.Playwright'
 $Object1 = Use-PlaywrightPage -Stealth -Headless {
   param($Page)
 

@@ -6,6 +6,6 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $Result = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -InstallerTracking @{
   Validator   = 'LastModified'
-  ReadVersion = { param($Path) Read-ProductVersionFromInstallBuilder -Path $Path }
+  ReadVersion = { param($Path) Import-DumplingsPlugin 'Installer.InstallBuilder'; Read-ProductVersionFromInstallBuilder -Path $Path }
 }
 Complete-DumplingsTaskUpdate -Context $Context -Update $Result

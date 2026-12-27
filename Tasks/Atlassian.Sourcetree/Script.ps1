@@ -2,6 +2,7 @@ param($Context)
 
 $Prefix = 'https://product-downloads.atlassian.com/software/sourcetree/windows/ga/'
 
+Import-DumplingsPlugin 'Source.SquirrelReleases'
 $Object1 = Invoke-WebRequest -Uri "${Prefix}RELEASES" | Read-ResponseContent | ConvertFrom-SquirrelReleases | Where-Object -FilterScript { -not $_.IsDelta } | Sort-Object -Property { [ChunkVersion]$_.Version } -Bottom 1
 
 # Version

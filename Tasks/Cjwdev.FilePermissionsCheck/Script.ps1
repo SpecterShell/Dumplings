@@ -19,6 +19,7 @@ $Update = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
     param($Path)
     $Extracted = Expand-TempArchive -Path $Path -RelativeFilePath 'FilePermissionsCheckInstaller.exe' -CollisionAction Rename
     try {
+      Import-DumplingsPlugin 'Installer.AdvancedInstaller'
       (Get-AdvancedInstallerMsiInfo -Path (Join-Path $Extracted 'FilePermissionsCheckInstaller.exe') -Architecture x64).DisplayVersion
     } finally {
       Remove-Item -LiteralPath $Extracted -Recurse -Force -ErrorAction Continue -ProgressAction SilentlyContinue

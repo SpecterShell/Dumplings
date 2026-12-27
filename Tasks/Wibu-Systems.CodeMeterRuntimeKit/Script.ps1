@@ -27,6 +27,7 @@ if ($TaskUpdate.NeedsMetadata) {
   }
 
   $Context.InstallerFiles[$TaskUpdate.CandidateState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $TaskUpdate.CandidateState.Installer[0].InstallerUrl | Rename-Item -NewName { "${_}.exe" } -PassThru | Select-Object -ExpandProperty 'FullName'
+  Import-DumplingsPlugin 'Installer.DotNetInstaller'
   $DotNetInstallerInfo = Get-DotNetInstallerInfo -Path $InstallerFile
   $MsiPayloads = @($DotNetInstallerInfo.ExecutedPayloads | Where-Object { [System.IO.Path]::GetExtension($_) -ieq '.msi' })
   if ($MsiPayloads.Count -ne 1) { throw "Expected one dotNetInstaller MSI payload, but found $($MsiPayloads.Count)" }
@@ -34,6 +35,7 @@ if ($TaskUpdate.NeedsMetadata) {
   try {
     $ExtractedMsiFiles = @(Expand-DotNetInstaller -Path $InstallerFile -DestinationPath $InstallerFileExtracted -Name $MsiPayloads[0] -CollisionAction Rename)
     if ($ExtractedMsiFiles.Count -ne 1) { throw "Expected one extracted dotNetInstaller MSI, but found $($ExtractedMsiFiles.Count)" }
+    Import-DumplingsPlugin 'Installer.MSI'
     $MsiInfo = Get-MsiInstallerInfo -Path $ExtractedMsiFiles[0]
     # RealVersion
     $TaskUpdate.CandidateState.RealVersion = $MsiInfo.DisplayVersion

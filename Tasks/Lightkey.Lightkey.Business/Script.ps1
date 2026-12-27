@@ -1,5 +1,6 @@
 param($Context)
 
+Import-DumplingsPlugin 'Browser.Playwright'
 $Object1 = Invoke-PlaywrightFetch -Uri 'https://www.lightkey.io/post/lightkey-s-step-by-step-installation-guide' -Headless -Stealth -SolveCloudflare -MaximumRetryCount 2 | Get-EmbeddedLinks
 
 $InstallerUrl = $Object1.Where({ try { $_.href.EndsWith('.exe') -and $_.href.Contains('business') } catch {} }, 'First')[0].href

@@ -10,7 +10,7 @@ $Result = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.Curre
   Validator      = 'Header'
   HeaderName     = 'x-goog-hash'
   SelectValue    = { param($Values) @($Values) -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_.StartsWith('md5=') } | ForEach-Object { $_.Substring(4) } }
-  ReadVersion    = { param($Path) Read-ProductVersionFromMsi -Path $Path }
+  ReadVersion    = { param($Path) Import-DumplingsPlugin 'Installer.MSI'; Read-ProductVersionFromMsi -Path $Path }
   LegacyBaseline = @(
     @{
       Architecture = 'x64'

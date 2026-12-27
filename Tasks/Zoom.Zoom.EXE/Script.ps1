@@ -1,5 +1,6 @@
 param($Context)
 
+Import-DumplingsPlugin 'Data.ProtocolBuffers'
 $Object1 = Invoke-WebRequest -Uri 'https://zoom.us/releasenotes' -Method Post -UserAgent 'Mozilla/5.0 (ZOOM.Win 10.0 x64)' -Form @{
   os           = 'win7'
   type         = 'manual'

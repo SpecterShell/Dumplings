@@ -23,6 +23,7 @@ $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.Curre
 if ($Update.NeedsMetadata) {
   $InstallerUrl = $Context.CurrentState.Installer[0].InstallerUrl
   $Context.InstallerFiles[$InstallerUrl] = $InstallerFile = Get-TempFile -Uri $InstallerUrl
+  Import-DumplingsPlugin 'Installer.Inno'
   $Update.CandidateState.RealVersion = $InstallerFile | Read-ProductVersionFromInno
 
   try {

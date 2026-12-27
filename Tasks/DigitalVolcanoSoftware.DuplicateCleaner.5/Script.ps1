@@ -48,7 +48,7 @@ $Result = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
   Validator             = 'LastModified'
   AllowRollback         = $true
   SkipOlderLastModified = $true
-  ReadVersion           = { param($Path) $Path | Read-ProductVersionFromMsi }
+  ReadVersion           = { param($Path) Import-DumplingsPlugin 'Installer.MSI'; $Path | Read-ProductVersionFromMsi }
 }
 if ($Result.NeedsMetadata) { Get-ReleaseNotes -State $Result.CandidateState }
 Complete-DumplingsTaskUpdate -Context $Context -Update $Result

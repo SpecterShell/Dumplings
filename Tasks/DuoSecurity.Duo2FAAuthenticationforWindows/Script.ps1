@@ -28,6 +28,7 @@ if ($TaskUpdate.NeedsMetadata) {
   # x86
   $InstallerFile2 = Join-Path $InstallerFileExtracted '2.msi'
   # RealVersion
+  Import-DumplingsPlugin 'Installer.MSI'
   $TaskUpdate.CandidateState.RealVersion = $InstallerFile2 | Read-ProductVersionFromMsi
   # ProductCode
   $InstallerX86['ProductCode'] = $InstallerFile2 | Read-ProductCodeFromMsi

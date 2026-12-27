@@ -40,6 +40,7 @@ switch -Regex ($TaskUpdate.StatusFlags -join '|') {
       7z.exe e -aoa -ba -bd -y '-t#' -o"${InstallerFileExtracted}" $InstallerFile '2.msi' | Out-Host
       $InstallerFile2 = Join-Path $InstallerFileExtracted '2.msi'
       # Version
+      Import-DumplingsPlugin 'Installer.MSI'
       $Context.CurrentState.Version = $InstallerFile2 | Read-ProductVersionFromMsi
       # ProductCode
       $Installer['ProductCode'] = $InstallerFile2 | Read-ProductCodeFromMsi

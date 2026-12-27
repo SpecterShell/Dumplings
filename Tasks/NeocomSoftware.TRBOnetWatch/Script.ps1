@@ -25,6 +25,7 @@ if ($TaskUpdate.NeedsMetadata) {
   $InstallerFile2 = Join-Path $InstallerFileExtracted $TaskUpdate.CandidateState.Installer[0].NestedInstallerFiles[0].RelativeFilePath
   try {
     # RealVersion
+    Import-DumplingsPlugin 'Installer.AdvancedInstaller'
     $TaskUpdate.CandidateState.RealVersion = (Get-AdvancedInstallerMsiInfo -Path $InstallerFile2 -Name 'msi.x64.msi').DisplayVersion
   } finally {
     Remove-Item -Path $InstallerFileExtracted -Recurse -Force -ErrorAction 'Continue' -ProgressAction 'SilentlyContinue'

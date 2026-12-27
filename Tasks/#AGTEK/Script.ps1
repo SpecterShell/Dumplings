@@ -1,5 +1,6 @@
 # agtek.com serves a Cloudflare managed challenge to plain HTTP clients, so the page is
 # fetched through the browser. Dependents query the download table through SelectSingleNode.
+Import-DumplingsPlugin 'Browser.Playwright'
 $Page = Invoke-PlaywrightFetch -Uri 'https://agtek.com/services-support/product-downloads/' -Headless -Stealth -SolveCloudflare
 
 $AGTEKDownloadPageHtml = [string]$Page.Content

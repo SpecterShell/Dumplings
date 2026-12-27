@@ -25,6 +25,7 @@ if ($TaskUpdate.NeedsMetadata) {
   }
 
   try {
+    Import-DumplingsPlugin 'Browser.Playwright'
     $Object2 = Use-PlaywrightPage -Stealth -Headless {
       param($Page)
       $null = Open-PlaywrightPage -Page $Page -Uri 'https://superwhisper.com/changelog?platform=windows'

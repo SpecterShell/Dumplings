@@ -1,5 +1,6 @@
 param($Context)
 
+Import-DumplingsPlugin 'Data.ProtocolBuffers'
 $Object1 = Invoke-WebRequest -Uri 'https://zoom.us/product/version' -UserAgent 'Mozilla/5.0 (ZOOM.Win 10.0 x64)' -Body @{
   productName = 'vdi'
   platform    = 'Universal'
@@ -30,6 +31,7 @@ $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   $Context.InstallerFiles[$TaskUpdate.CandidateState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $TaskUpdate.CandidateState.Installer[0].InstallerUrl
   # RealVersion
+  Import-DumplingsPlugin 'Installer.MSI'
   $TaskUpdate.CandidateState.RealVersion = $InstallerFile | Read-ProductVersionFromMsi
 }
 Complete-DumplingsTaskUpdate -Context $Context -Update $TaskUpdate

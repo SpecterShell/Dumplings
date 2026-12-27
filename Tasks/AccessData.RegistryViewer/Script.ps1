@@ -1,5 +1,6 @@
 param($Context)
 
+Import-DumplingsPlugin 'Browser.Playwright'
 $Object1 = Invoke-PlaywrightFetch -Uri ($Prefix = 'https://www.exterro.com/ftk-downloads') -Headless -Stealth -SolveCloudflare | Get-EmbeddedLinks
 
 $Object2 = Invoke-WebRequest -Uri ($Prefix = Join-Uri $Prefix $Object1.Where({ try { $_.href.Contains('ftk-downloads/registry-viewer') } catch {} }, 'First')[0].href)

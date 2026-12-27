@@ -15,6 +15,7 @@ $Update = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
     try {
       7z.exe e -aoa -ba -bd -y -o"${Extracted}" $Path 'AdInfoInstaller.msi' | Out-Host
       if ($LASTEXITCODE -ne 0) { throw "7-Zip extraction failed with exit code $LASTEXITCODE" }
+      Import-DumplingsPlugin 'Installer.MSI'
       Join-Path $Extracted 'AdInfoInstaller.msi' | Read-ProductVersionFromMsi
     } finally {
       Remove-Item -LiteralPath $Extracted -Recurse -Force -ErrorAction Continue -ProgressAction SilentlyContinue

@@ -19,6 +19,7 @@ if ($Update.NeedsMetadata) {
   $Context.InstallerFiles[$Url] = $InstallerFile = Get-TempFile -Uri $Url
 
   # RealVersion
+  Import-DumplingsPlugin 'Installer.MSI'
   $Update.CandidateState.RealVersion = $InstallerFile | Read-ProductVersionFromMsi
 
   try {

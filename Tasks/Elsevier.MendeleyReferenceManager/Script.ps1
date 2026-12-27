@@ -29,6 +29,7 @@ if ($TaskUpdate.NeedsMetadata) {
 
     $ReleaseNotesUrl = "https://www.mendeley.com/release-notes-reference-manager/v$($TaskUpdate.CandidateState.Version)"
 
+    Import-DumplingsPlugin 'Browser.Playwright'
     $ReleaseNotesObject = Use-PlaywrightPage -Stealth -Headless {
       param($Page)
 
