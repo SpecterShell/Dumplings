@@ -1,0 +1,56 @@
+StateFormat: 2
+State:
+  Version: 1.3.2
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/KHWLGH/aicsiy/releases/download/v1.3.2/aicsiy-v1.3.2-windows-amd64-setup.exe
+  - Architecture: arm64
+    InstallerType: inno
+    InstallerUrl: https://github.com/KHWLGH/aicsiy/releases/download/v1.3.2/aicsiy-v1.3.2-windows-arm64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      This release adds a one-click Pin Always On Top (P) button in the top-right title bar, restores localized toast feedback across all pinning triggers, fixes gallery column misalignment on incomplete last rows and selected borders, significantly reduces cold-startup latency and large-image CPU spikes without compromising display speed, and improves Linux AppImage naming and POSIX locale detection (see the User Guide and Development Guide).
+      Added
+      - Top-Right One-Click Pin Always On Top Button (P): Added a persistent pushpin button to the right of Settings (left of window controls on Windows / flush top-right on macOS) across Welcome, Inspect, Gallery, Quick Edit, and Settings modes. Features outline/filled SVG states (IconPin / IconPinFilled) with an accent highlight when pinned, dynamic shortcut-aware bilingual tooltips, zero-acrylic persistent chrome, and narrow-window layout spacing (640–1280px) with no overlap.
+      Changed
+      - Startup Speed & Large-Image CPU Spike Optimization:
+        - Single-Read Display Decode & Streaming FitProxy: Added single-read DecodeForDisplay to eliminate double file reads/decodes on FitProxy misses, added header-only DecodeConfig pre-checks before opening WIC/ICC/EXIF, and enabled large (>4.5 MP) static PNG & WebP streaming strip downsampling (copyAndDownsampleWICFitRGBA using <=6 MiB pooled strips) instead of full-frame RGBA allocations.
+        - Lower Thread Contention & Lazy Initialization: Replaced eager 6-thread WIC COM startup with a lazy on-demand pool (1 thread on cold start, max 4), capped row-parallel pixel workers (<=6 with pixel threshold), built deferred FitProxy sub-mipmaps strictly on demand in Asset.DisplayBitmap, made directory push watcher & display change monitoring startup non-blocking, and guarded Filmstrip against duplicate local non-RAW decodes while RingCache is already loading.
+        - Measured Gains (16-thread Windows host): On a 24 MP PNG folder (10 images, filmstrip off), settled CPU dropped from 1.125–1.156s to 266ms (~4.3× lower) and cache RAM dropped from 147.7 MB to 23.9 MB (6.2× lower) with slightly faster wall time (216–232ms → 205–212ms). 24 MP JPEG settled CPU dropped from 156–203ms to 63–78ms (~2.5× lower), and <=4.5 MP HEIC FitProxy miss overhead dropped from 24–26ms to 1ms.
+      - Linux AppImage Packaging & Desktop Metadata: Renamed AppImage artifacts to Aicsiy-v1.3.2-x86_64.AppImage and Aicsiy-v1.3.2-aarch64.AppImage (dropping the redundant linux token) and updated .desktop Name=Aicsiy to match AppImageHub conventions while keeping Exec=aicsiy %U, Icon=aicsiy, and StartupWMClass=aicsiy.
+      Fixed
+      - Gallery Column Misalignment on Incomplete Trailing Rows & Selection Borders: Wrapped populated gallery tiles in unpadded, borderless flex slots (gslot-*) matching trailing empty placeholders so Grow(1).Basis(0) flexbox sizing produces identical column widths across every row (fixing cumulative rightward drift on incomplete last rows). Compensated inner padding by border width so normal (1px), current (1.5px), and multi-selected (2px) cards share identical outer bounds and inner inset, and aligned KeyHome scroll snapping to preserve topPad.
+      - Missing Always On Top Toast Feedback: Routed every pinning trigger — the new top-right button, P shortcut, Welcome & Stage context menus, Command Palette (cmd-pin), and Settings toggle — through a unified AppUI.togglePin helper so toggling Always On Top consistently emits localized ToastPinned / ToastUnpinned feedback and wakes chrome immediately.
+      - Linux POSIX Locale Detection & Empty-Canvas Hint: Added resolveOSPreferredLanguages on Linux to fall back through LC_ALL, LC_MESSAGES, LANG, and LANGUAGE (treating C/C.UTF-8/POSIX and bare environments as English) and refined the English empty-canvas hint wording ("Drop a photo here, or press Ctrl+O to open") without altering the minimalist layout.
+      Maintenance
+      - Tests & Benchmarks: Added regression tests for gallery column alignment across densities/resizes, top-right pin button hit-testing/active states/toasts/narrow layouts, Linux POSIX locale resolution, AppImage asset matching without "linux", single-read DecodeForDisplay, and startup/CPU optimizations.
+      - Binary Sizes & Screenshots: Windows x64 aicsiy.exe is 20.85 MiB (21,859,840 bytes, below the 30 MiB cap), aicsiy-raw.dll is 6.17 MiB, and aicsiy-thumb.dll is 4.65 MiB; refreshed all 21 headless GPU screenshots.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      本版本在右上角新增一键**窗口置顶（P）**按钮并恢复所有置顶入口的本地化提示，修复图库末行不满与选中粗边框导致的卡片列错位，显著降低冷启动延迟与大图启动 CPU 峰值（不妥协显示速度），并改进 Linux AppImage 命名与系统语言检测（详见使用手册与开发指南）。
+      新增
+      - 右上角一键置顶按钮（P）：在欢迎页、看图、图库、快编与设置全部模式下，于顶栏右上角（设置按钮右侧、窗口控制按钮左侧 / macOS 贴右）常驻一键置顶图钉按钮，支持未置顶轮廓与已置顶实心强调色高亮两种状态（IconPin / IconPinFilled）、动态快捷键双语提示、零亚克力常驻底栏以及 640–1280px 窄窗无重叠布局。
+      变更
+      - 启动速度与大图启动 CPU 峰值优化：
+        - 单次读盘解码与流式 FitProxy：新增单次读盘的 DecodeForDisplay 消除 FitProxy 未命中时的重复读写与解码；在打开 WIC/ICC/EXIF 前先做轻量 header 尺寸校验；为静态大图（>4.5 MP）PNG 与 WebP 启用流式条带缩放 copyAndDownsampleWICFitRGBA（复用 <=6 MiB 条带缓冲，避免百兆级全尺寸 RGBA 瞬时分配）。
+        - 降低线程争用与按需初始化：WIC COM 线程池由急切拉起 6 线程改为按需懒启动（冷启动 1 线程，上限 4）；限制行并行像素工作线程上限（<=6 并设像素阈值）；Asset.DisplayBitmap 的 FitProxy 子 Mipmap 改为严格按需构建；目录与显示器变更监听改为异步启动；防止胶片栏对 RingCache 正在加载的本地非 RAW 邻图重复盘解码。
+        - 实测对比（16 线程 Windows）：24 MP PNG 10 图目录（关闭胶片栏）稳定期总 CPU 从 1.125–1.156s 降至 266ms（降低约 4.3×），缓存内存从 147.7 MB 降至 23.9 MB（降低 6.2×），耗时同步略快（216–232ms → 205–212ms）；24 MP JPEG 稳定期 CPU 从 156–203ms 降至 63–78ms（降低约 2.5×）；<=4.5 MP HEIC 的 FitProxy 未命中开销从 24–26ms 降至 1ms。
+      - Linux AppImage 命名与桌面元数据规范化：AppImage 产物改为 Aicsiy-v1.3.2-x86_64.AppImage 与 Aicsiy-v1.3.2-aarch64.AppImage（移除冗余的 linux 字段），并将 .desktop 中的 Name= 改为 Aicsiy 以符合 AppImageHub 规范（保留 Exec=aicsiy %U、Icon=aicsiy、StartupWMClass=aicsiy）。
+      修复
+      - 图库末行卡片与选中边框错位：为每个图库卡片外层包一层无内边距/无边框的等宽 flex 槽位（gslot-*），与末行补位空槽保持一致，消除 Grow(1).Basis(0) 在末行不满时因 padding + border 计入基准宽度导致的向右逐列漂移；按边框宽度动态补偿内边距，使常规（1px）、当前（1.5px）和多选（2px）卡片外框与内缩完全一致，并在 KeyHome 回到顶部时保留完整 topPad。
+      - 置顶提示缺失：新增统一的 AppUI.togglePin 辅助函数，将顶栏按钮、P 快捷键、欢迎页与舞台右键菜单、命令面板（cmd-pin）及设置页开关全部汇流，切换置顶状态时立即刷新顶栏状态并弹出本地化 HUD 提示。
+      - Linux POSIX 语言检测与空画布英文提示：新增 resolveOSPreferredLanguages，在 Linux 下按 LC_ALL / LC_MESSAGES / LANG / LANGUAGE 顺序回退解析（C / C.UTF-8 / POSIX 及无 locale 环境默认英文），并在保持极简空画布外观不变的前提下微调英文提示文案（"Drop a photo here, or press Ctrl+O to open"）。
+      维护
+      - 测试与基准：补充图库多列数/密度/选中边框对齐回归测试、右上角置顶按钮点击/高亮态/提示/窄窗测试、Linux POSIX 语言解析与无 linux 字样 AppImage 更新匹配测试，以及单次读盘 DecodeForDisplay 与启动 CPU 基准。
+      - 体积与截图：Windows x64 aicsiy.exe 为 20.85 MiB（21,859,840 字节，低于 30 MiB 上限），aicsiy-raw.dll 为 6.17 MiB，aicsiy-thumb.dll 为 4.65 MiB；刷新全部 21 张实机 GPU 渲染截图。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/KHWLGH/aicsiy/releases/tag/v1.3.2
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/KHWLGH/aicsiy/releases/tag/v1.3.2
+  ReleaseTime: 2026-12-27T05:02:51.0000000Z

@@ -1,0 +1,61 @@
+StateFormat: 2
+State:
+  Version: 0.21.0
+  Installer:
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/vicanso/zedis/releases/download/v0.21.0/zedis-windows-x86_64.msi
+  - Architecture: arm64
+    InstallerType: wix
+    InstallerUrl: https://github.com/vicanso/zedis/releases/download/v0.21.0/zedis-windows-aarch64.msi
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      0.21.0 - 2026-12-27
+      ⛰️ Features
+      - (alerts,tray) Add alert webhook delivery and system tray alert indicator - (1d1f99c)
+      - (codec) Add pure-Rust Hessian2 decoder with safe auto-detection - (f740854)
+      - (editor,db) Persist key-pattern view-as format bindings - (734e655)
+      - (redis) Support Redis 8.4-8.8 features, bump deps, and surface connect DENIED errors - (295b4e6)
+      - (ui) Use single-row Select dropdown for add-key category picker - (6385f5d)
+      - Optimize cluster/bridge batching and key-tree state, sync alert rules and MCP previews, and polish forms, cards, and navigation - (b32653a)
+      🐛 Bug Fixes
+      - (alerts) Hide desktop-only alert webhook configuration in browser builds - (0a15527)
+      - (alerts) Drain full HTTP request in webhook test servers to avoid Windows TCP RST - (56a349a)
+      - (bridge) Purge deleted account rows on handover error, chunk audit pruning, and reset group sort_order - (b8de08f)
+      - (bridge) Run page_data local row test cross-platform to fix windows lint - (7dcc2f3)
+      - (bridge,connection) Fix inspect_key partial flag and exact-boundary stream sampling - (ab54e56)
+      - (codec) Preserve wrapped protobuf previews, scalar json flags, and multi-member gzip - (3c61843)
+      - (collection) Fix filtered stream auto-paging, hash expiring filter, zset offset, and offline loading state - (7b037db)
+      - (editor) Update edited ViewAsRule in place and expose per-server rule deletion - (3f08bcf)
+      - (editor) Restrict persisted ViewAsRule bindings to full String keys and preserve unsaved drafts - (0c9dfe0)
+      - (key-tree) Isolate folder scan state from root scan and preserve prefix folders on refresh - (9b90453)
+      - (key-tree) Expose load-more action when filtered root scan pauses with zero matches - (240e62e)
+      - (kv-table) Keep entry panel open when row update validation fails - (8072797)
+      - (release) Point git-cliff issue links to zedis repo and recover wrapped commit headers - (b10f1c2)
+      - (timeseries) Gate NaN samples on Redis 8.6 floor and add inline dialog validation - (159b0c5)
+      - (transfer) Support lossless export file resume, advance finished pattern cursors, and avoid double serialization - (77ed8a1)
+      - (tray) Focus existing alerting tab and database when opening server alerts - (60ee07b)
+      - (ui) Preserve keyboard focus on section nav buttons and localize memory report heat - (28458ed)
+      - (ui) Expose form validation alert errors to accessibility tree (#312) - (565ff13)
+      - (web) Recover deferred session restore after initial fetch retry and pre-load navigation - (f88ee4c)
+      🚜 Refactor
+      - (bridge) Lift store invariants into deep domain modules - (a56f924)
+      - (codec,preview) Unify decode pipeline and bounded key sampling - (f9f2cc8)
+      - (connection) Share bridge wire contracts and add RespCarrier state tests - (36baeca)
+      - (key-tree) Encapsulate KeyScan state machine and reconcile query state - (a496196)
+      - (state,ui) Centralize server tool catalog and split app state persistence - (848b148)
+      - (state,ui) Unify paged collection engines and collapse kv table fetchers - (ca5c552)
+      - (state,views) Split server state, bytes editor, and monitor below line-count targets - (69b67f3)
+      - (transfer) Extract headless key transfer and cross-key scan runners - (96b35cf)
+      - (ui) Migrate remaining clickable rows and fixed px columns to accessible rem layouts - (514ccbd)
+      - (ui,i18n) Centralize view timer pacing, localize duration labels, and scale dialogs in rems - (fadec93)
+      📚 Documentation
+      - (changelog) Recover omitted wrapped-header commits in released sections - (c7d03ef)
+      ⚡ Performance
+      - (db,codec) Index deterministic key-pattern rules and prefilter hessian2 auto-detect - (f90abb4)
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/vicanso/zedis/releases/tag/v0.21.0
+  ReleaseTime: 2026-12-27T02:55:24.0000000Z

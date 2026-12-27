@@ -1,0 +1,424 @@
+StateFormat: 2
+State:
+  Version: 1.1.37
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: moli-v1.1.37-x86_64-pc-windows-msvc/moli.exe
+    InstallerUrl: https://github.com/lexmount/moli/releases/download/v1.1.37/moli-x86_64-pc-windows-msvc.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: moli-v1.1.37-aarch64-pc-windows-msvc/moli.exe
+    InstallerUrl: https://github.com/lexmount/moli/releases/download/v1.1.37/moli-aarch64-pc-windows-msvc.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      What's Changed
+      CSS Typed OM Values, Math & Transforms
+      - feat(typed-om): bind custom property tokens as CSSUnparsedValue #6610
+      - feat(typed-om): expose native CSS numeric algebra and calculated values #6611
+      - feat(typed-om): bind native transform lists and URL images #6612
+      - feat(typed-om): parse specified values with Stylo and expose generated images #6614
+      - fix(cssom): serialize CSSKeywordValue as a CSS identifier #6487
+      - fix(typed-om): recognize relative lengths and the percent unit alias #6517
+      - fix(typed-om): serialize CSS unit values with CSS numeric precision #6530
+      - fix(typed-om): preserve percentage magnitudes in computed unit values #6531
+      - fix(typed-om): reify background sizes with an automatic second axis #6534
+      - fix(typed-om): serialize transform calculations in canonical units #6618
+      - fix(typed-om): preserve keyword types across specified and computed values #6626
+      - fix(typed-om): preserve object math operands and fold parsed text #6839
+      - fix(typed-om): preserve specified values below the float range #6840
+      - perf(typed-om): reuse the resolved receiver when stringifying style values #6860
+      - perf(typed-om): let V8 own CSSImageValue snapshots #6913
+      - fix(typed-om): expose CSS numeric factories in workers #6911
+      - refactor(typed-om): compute numeric variants and remove text adjustment reparsing #6631
+      - refactor(typed-om): use Stylo sum values for numeric conversions #6633
+      - refactor(typed-om): snapshot math and transform inputs for native writes #6635
+      - refactor(typed-om): declare math and transform bindings once per class #6637
+      - refactor(typed-om): validate perspective from the live keyword slot #6693
+      - refactor(typed-om): share transform constant folding with Stylo #6838
+      - test(typed-om): cover standalone and compound grid line identifiers #6872
+      - test(typed-om): reject math writes to opaque property values atomically #6873
+      - test(typed-om): cover numeric column counts and range validation #6876
+      - test(typed-om): keep scoped identifiers distinct from opaque lists #6878
+      - test(typed-om): cover percentage objects for text-size-adjust #6875
+      - test(typed-om): distinguish built-in and named font palettes #6877
+      - test(typed-om): distinguish historical font alternates from functions #6879
+      - test(typed-om): keep oblique angles distinct from font-style keywords #6883
+      - test(typed-om): cover variation settings and optical sizing across font resets #6890
+      CSS Typed OM Style Maps & Declarations
+      - feat(typed-om): bind live inline and rule declaration maps #6615
+      - fix(cssom): keep single-token shorthands opaque in computed style maps #6486
+      - fix(typed-om): retain compound property values across comma separators #6532
+      - fix(typed-om): read computed sizes and line heights before used-value resolution #6533
+      - fix(typed-om): reify computed values from the shared style sample #6553
+      - fix(typed-om): preserve computed values when a typed item has no JS binding #6555
+      - perf(typed-om): share one sampled style per computed map iteration #6557
+      - fix(typed-om): preserve numeric input through declaration and animation updates #6616
+      - perf(typed-om): enumerate computed longhands by ID #6679
+      - perf(typed-om): count map entries without materializing property names #6822
+      - perf(typed-om): check map presence without materializing style values #6842
+      - fix(typed-om): reject standalone writes of pending shorthand components #6852
+      - perf(typed-om): let V8 own property-bound style snapshots #6859
+      - perf(typed-om): avoid resolving style map receivers twice #6861
+      - refactor(typed-om): project computed map items directly from Stylo #6559
+      - refactor(typed-om): apply native declaration writes in the destination context #6628
+      - refactor(typed-om): project sampled colors and custom property tokens directly #6629
+      - refactor(typed-om): share specified snapshots and preserve precise text inputs #6630
+      - refactor(typed-om): write native image values across documents #6809
+      - refactor(typed-om): pass parsed property IDs through map lookups #6836
+      - refactor(typed-om): write property-bound values from native snapshots #6849
+      - refactor(typed-om): share computed shorthand projections with CSSOM #6850
+      - test(typed-om): preserve property identity for computed shorthands #6892
+      - test(typed-om): compare background snapshots with live computed style #6889
+      WebGL, ANGLE & Canvas
+      - perf(webgl): use a GPU blit for Metal drawing-buffer snapshots #6490
+      - perf(webgl): skip alpha conversion for opaque snapshot blocks #6495
+      - fix(canvas): convert 2D options before reusing a canvas context #6484
+      - perf(webgl): avoid two full-frame copies for graphics helper byte replies #6491
+      - perf(webgl): run ANGLE on one in-process rendering thread #6550
+      - fix(canvas): retain ImageData pixel view identity through native wrappers #6541
+      - fix(canvas): avoid script timeouts when drawing wrapped WebGL textures #6683
+      - perf(canvas): skip transparent runs during RGBA conversion and compositing #6684
+      - fix(webgl): present transferred OffscreenCanvas frames in Molio #6696
+      - perf(canvas): reuse the current and previous parsed fonts #6700
+      - perf(canvas): resolve stroke settings in one native state lookup #6748
+      - refactor(canvas): keep the parsed bitmap font in drawing state #6687
+      Layout, Geometry & Scrolling
+      - perf(geometry): use native DOMRect snapshots and fold client rects in place #6497
+      - perf(geometry): avoid repeated class scans and flow lookups in mock layout #6499
+      - fix(cssom): expose enumerable scrolling methods on Element #6513
+      - perf(layout): reuse stable boxes and line placements during synchronous geometry reads #6554
+      - perf(layout): reuse geometry for safe shadow-tree restyles and track slot inheritance #6494
+      - fix(layout): clip blur and drop-shadow output at ancestor overflow boundaries #6622
+      - perf(layout): reuse geometry when an ordinary child is reinserted in place #6556
+      - perf(layout): reuse principal box locality across geometry reads #6646
+      - fix(layout): start the contents of text areas at the top by @deveshsangwan in #6667
+      - perf(layout): refresh only changed paths in stable block trees #6474
+      - perf(layout): prepare numeric styles only for replaced blocks #6475
+      - fix(layout): apply z-index only to positioned boxes and flex or grid items by @deveshsangwan in #6654
+      - fix(layout): keep the text of text inputs on one line by @deveshsangwan in #6664
+      - fix(geometry): reject dependent and nonfinite DOMMatrix transformations #6731
+      - fix(cssom): use the receiving window for scrolling and matchMedia #6749
+      - fix(layout): give empty inline elements no height on empty lines by @deveshsangwan in #6816
+      - fix(cssom-view): settle scroll promises once per operation #6712
+      - refactor(geometry): convert native CSS transforms into DOMMatrix values #6724
+      - test(layout): compare retained geometry with a warm full projection on resize #6832
+      Paint, Animation & Style Invalidation
+      - perf(paint): accelerate opaque RGBA and BGRA viewport output #6493
+      - fix(rendering): keep CSS animation boundaries on the realtime frame clock #6613
+      - perf(paint): reuse Vello CPU preparation across full viewport frames #6617
+      - perf(paint): reuse stable blurred text shadows across viewport frames #6621
+      - perf(style): check inherited changes at consumers before relayout #6558
+      - perf(style): publish visibility and classify filter damage in retained layout #6478
+      - fix(paint): paint the canvas of dark color schemes by @deveshsangwan in #6666
+      - fix(paint): paint outlines below the positioned layers of their context by @deveshsangwan in #6655
+      - fix(animations): commit sampled values as native declarations #6762
+      - fix(style): restyle descendants when an unmeasured container changes size #6775
+      - fix(animations): sample CSS functions in the keyframe tree scope #6776
+      - fix(animation): preserve attr provenance through commitStyles and cancellation #6851
+      - perf(paint): borrow text shadow keys during cache lookup #6795
+      - fix(style): stop leaking style buffers with every closed page by @deveshsangwan in #6640
+      - refactor(animations): carry playback direction as an enum #6797
+      - refactor(animations): resolve script keyframe properties once #6811
+      - refactor(animation): resolve registered keyframe values in Stylo #6848
+      Markdown Export, CDP & Benchmarks
+      - docs(readme): update Web Fetch results and link to Webstone by @lanyue-llk in #5591
+      - fix(cdp): stop copying the console history for every message by @deveshsangwan in #6649
+      - fix(benchmark): follow CDP navigation loaders and wait for standalone SVG #6820
+      - fix(dump): inline child frame documents in markdown with --with-frames by @lanyue-llk in #2808
+      - test(cdp): unblock the isolated popup clock fixture before awaiting Page.enable #6373
+      CSSOM Stylesheets, Rules & Media Queries
+      - fix(cssom): specialize LinkStyle.sheet for each stylesheet owner #6508
+      - fix(cssom): forward rule style assignments through the exposed declaration #6515
+      - fix(cssom): forward media assignments to the observable MediaList #6516
+      - perf(css): evaluate retained media queries for matches and change events #6704
+      - perf(cssom): cache requested media strings until the native list changes #6726
+      - fix(cssom): evaluate supports conditions in their original context #6764
+      - perf(cssom): read individual rule fields from native rules #6798
+      - fix(cssom): invalidate nested declaration mutations #328
+      - perf(cssom): read only the requested grouping rule field #6813
+      - perf(cssom): track constructed sheet adopters by native owner ID #6824
+      - refactor(css): keep native media snapshots on stylesheet sources #6705
+      - refactor(cssom): share read-only indexed handlers across rule lists #6706
+      - refactor(cssom): read and edit MediaList through the native owner #6707
+      - refactor(cssom): bind page and margin declarations directly to native rules #6725
+      - refactor(cssom): edit native font face descriptors through the rule owner #6727
+      - refactor(cssom): apply CSSRule text replacements from a single native parse #6729
+      - refactor(cssom): parse rule selectors once in their destination context #6730
+      - refactor(cssom): serialize mutable media lists on demand #6732
+      - refactor(cssom): pass parsed font families to font feature rules #6760
+      - refactor(cssom): retire the stylesheet snapshot facade #6808
+      - test(cssom): exercise the live rule API and retire the parallel fixture parser #6733
+      - test(cssom): cover animation rules through live styles and effects #6736
+      Computed Styles, Declarations & Shorthands
+      - perf(cssom): reuse canonical property names and resolved style receivers #6498
+      - fix(cssom): resolve box sizes, margins and insets from the cascade #6641
+      - fix(cssom): use cascaded animation and transition lists #6645
+      - fix(cssom): resolve ranges, zoom and shorthands from the sampled cascade #6658
+      - fix(cssom): coordinate shorthand lists on their controlling longhand #6668
+      - fix(cssom): serialize sampled paints and typed font families #6673
+      - fix(cssom): preserve cascaded shadow colors and reuse text shorthands #6680
+      - perf(cssom): skip viewport preparation for live inline declarations #6777
+      - fix(cssom): read positioned insets from published layout geometry #6833
+      - fix(cssom): resolve shorthands from sampled longhands #6835
+      - fix(cssom): keep resolved percentage margins finite #6845
+      - perf(cssom): skip discarded values when deleting declarations #6841
+      - fix(cssom): bound resolved percentage lengths after unzooming #6919
+      - refactor(cssom): read timing functions from the sampled style #6634
+      - refactor(cssom): reuse sampled dimensions, font metrics and resolved colors #6638
+      - refactor(cssom): evaluate custom function conditions with native container queries #6639
+      - refactor(cssom): use typed transforms and frame dimensions #6669
+      - refactor(cssom): compare resolved border sides before serialization #6682
+      - refactor(cssom): get custom function scope from the sampled cascade #6688
+      - refactor(cssom): use native border components and cascade keywords #6691
+      - refactor(dom): retire the parallel CSS shorthand serializer #6728
+      - refactor(cssom): read inline properties from the declaration block #6734
+      - refactor(dom): retire string entry lists for inline declarations #6759
+      - refactor(cssom): use one computed read and the inline declaration block #6761
+      - refactor(cssom): keep pseudo-elements typed through style and layout reads #6765
+      - refactor(cssom): derive declaration accessors from Stylo properties #6806
+      - refactor(cssom): derive resolution context from the active style read #6834
+      - refactor(cssom): reuse property IDs across reads, writes and removals #6843
+      - refactor(cssom): share native shorthand projections with Typed OM #6855
+      - test(cssom): cover wide numeric expressions and declaration snapshots #6829
+      - test(cssom): preserve background priorities and pending shorthand ownership #6884
+      - test(cssom): check extended mask composite operators across declaration edits #6912
+      CSS Parsing, Selectors & Fonts
+      - fix(css): share Stylo's gradient grammar across CSS.supports and style writes #6676
+      - fix(css): align Highlight and registry collection prototype descriptors #6592
+      - fix(css): validate Highlight ranges and registry values before mutation #6590
+      - perf(css): retain parsed custom functions on immutable stylesheet inputs #6703
+      - fix(selectors): validate DOM selectors before deciding whether they match #6769
+      - perf(selector): stop querySelector on a document at its first match by @deveshsangwan in #6739
+      - perf(fonts): serialize stylesheet sources on demand #6812
+      - perf(fonts): reuse prepared stylesheets for font discovery #6847
+      - refactor(css): share numeric literal serialization across CSSOM and Typed OM #6552
+      - refactor(css): use Stylo source sizes and shared named colors #6670
+      - refactor(css): keep observer margins and rendered state typed #6671
+      - refactor(css): consume sampled styles for selection, focus and inset geometry #6677
+      - refactor(fonts): use Stylo longhands and ranges for face matching #6686
+      - refactor(fonts): share native face descriptors with font resources #6689
+      - refactor(fonts): bind FontFace to native descriptors #6690
+      - refactor(selector): build native HTML and SVG presentation hints #6692
+      - refactor(css): share component serialization across CSSOM separators #6735
+      - refactor(selectors): retire the duplicate CSSOM selector serializer #6758
+      - refactor(css): resolve scoped functions once during cascade #6763
+      - refactor(css): remove unused parser facades and stylesheet snapshots #6766
+      - refactor(selectors): share matching state within a DOM traversal #6799
+      - refactor(css): parse DOMMatrix input through the native transform grammar #6803
+      - refactor(css): share author contexts across standalone parsers #6810
+      - refactor(fonts): keep resolved source URLs through font loading #6844
+      - refactor(fonts): match font rules by descriptors and occurrence #6846
+      - test(fonts): count the per-descriptor recovery check in both realms #6699
+      - test(css): cover text-size-adjust computation before inheritance #6874
+      SVG & Images
+      - fix(svg): distinguish polygon and polyline point list receivers #6510
+      - fix(svg): validate viewBox attributes against the declaring SVG element #6511
+      - fix(html): expose imageSizes on responsive preload links #6519
+      - fix(svg): reflect decoding hints on SVG image elements #6521
+      - fix(images): parse HTML integer prefixes in image dimensions #6522
+      - fix(html): expose live area collections on image maps #6524
+      - fix(svg): do not lay out HTML inside masks, patterns and markers by @deveshsangwan in #6656
+      - perf(svg): share compatible resources within each scene build #6757
+      - fix(svg): preserve numeric values and units across reflected length writes #6767
+      - perf(images): reuse parsed sizes and reselect against the current device #6779
+      - perf(svg): share local clip and mask geometry across reference boxes #6805
+      - fix(images): use published content width for lazy auto sizes #6837
+      - fix(svg): preserve finite SVGAngle values across unit conversions #5735
+      - fix(images): validate raster pixels for explicit decode in metadata-only pages #6780
+      - refactor(svg): read angles and enumerations from native values #6768
+      - refactor(svg): keep transform lists parsed across reads and writes #6770
+      - refactor(svg): consume parsed marker orientation and filter lengths #6800
+      - refactor(svg): reflect pathLength and preserveAspectRatio from native values #6801
+      - refactor(svg): tokenize transform arguments with cssparser #6802
+      - test(svg): check handler registration order on animated SVG elements #6888
+      - test(svg): cover SVGTransform matrix conversion and read-only ordering #6891
+      - test(svg): exercise animated property and text method receivers across realms #6898
+      - test(svg): validate transform list and item receivers before conversion #6901
+      - test(svg): exercise transform list ownership and matrix identity #6902
+      Media, Media Session & WebRTC
+      - feat(media): register picture-in-picture handlers on video elements #6583
+      - feat(media): retain the preservesPitch preference on media elements #6593
+      - feat(media): expose a live controlsList on audio and video elements #6594
+      - fix(media): retain default playback rates and queue ratechange events #6529
+      - fix(media): reflect disablePictureInPicture on video elements #6538
+      - fix(webrtc): serialize session descriptions through their native target #6540
+      - fix(media): keep devicechange handlers on the MediaDevices backing object #6545
+      - fix(media): share text track lists and manual tracks across wrappers #6548
+      - fix(webrtc): retain ICE candidate metadata through native wrappers #6549
+      - fix(webrtc): operate on the resolved RTCPeerConnection state #6564
+      - fix(mediasession): resolve the window-owned session before slot access #6599
+      - fix(media): reject invalid play receivers with a promise #6708
+      - perf(media): share the Stylo device across a document environment #6778
+      - perf(media): reuse the window device for parser media checks #6804
+      - perf(media): reuse parsed media attributes within a document #6814
+      DOM, Collections, XML & XPath
+      - fix(dom): bind relList to its owners and forward token list writes #6505
+      - fix(dom): bind ChildNode and sibling accessors to their owning interfaces #6506
+      - fix(dom): bind element mixin attributes to their declaring prototypes #6507
+      - fix(dom): resolve Attr arguments through their registered backing object #6539
+      - fix(dom): reuse stable IDs for identical live collection queries #6571
+      - fix(dom): use native collection targets for indexing and select updates #6563
+      - fix(dom): allocate getAttributeNames snapshots in the element realm #6601
+      - perf(dom): stop HTMLCollection.namedItem at the first matching element #6714
+      - fix(dom): keep class collections live and honor quirks mode #3536
+      - fix(dom): reuse the wrapper cache after iframe teardown #3704
+      - perf(xpath): let V8 own compiled expressions and remove NativeValueSlot #6914
+      - fix(dom): back document.all with a live HTMLAllCollection #6920
+      - test(dom): verify clone metadata and independent document base URLs #6903
+      - test(dom): preserve windowless document identity across split writes #6904
+      - test(xml): check entity decoding and conversion errors at fragment sinks #6906
+      - test(dom): check child replacement boundaries and mutation history #6894
+      - test(dom): validate attribute node receivers and arguments across realms #6895
+      - test(dom): check fragment records for ChildNode before and after #6908
+      - test(dom): verify native node validation before replacement #6909
+      - test(dom): track live views and observer snapshots through replaceChild #6910
+      HTML, Shadow DOM & Custom Elements
+      - feat(html): reflect hrefTranslate on HTMLAnchorElement #6573
+      - feat(html): reflect the legacy iframe allowPaymentRequest flag #6575
+      - feat(html): reflect virtualKeyboardPolicy using its known keywords #6576
+      - fix(html): check owners of shared name, align and compact accessors #6504
+      - fix(html): enumerate structural methods on the table prototype #6512
+      - fix(html): reflect input and embed spacing as unsigned dimensions #6501
+      - fix(html): reflect marquee behavior and direction as DOMStrings #6520
+      - fix(html): expose interestForElement on HTML and SVG hyperlinks #6528
+      - fix(dom): expose pointerLockElement on ShadowRoot #6535
+      - fix(html): validate iframe src before converting the assigned URL #6560
+      - perf(dom): reuse document registry resolution during serialization #2190
+      - perf(dom): skip form reaction walks when custom elements are idle #5678
+      - fix(custom-elements): check the HTML interface when consuming a construction #4655
+      - fix(dom): notify both manual slots when moving assignments across roots #6863
+      - perf(dom): reuse the cached document registry for explicit shadow defaults #6870
+      - fix(dom): reflect invoker hosts with missing shadow targets #6917
+      - fix(shadow-dom): serialize the reference target before the registry flag #6918
+      - fix(shadow-dom): reflect shadowRootReferenceTarget on template elements #6923
+      Forms & Controls
+      - feat(forms): reflect incremental across input type changes #6574
+      - fix(forms): use the effective range maximum for overflow checks #6485
+      - fix(forms): derive receiver validation for shared form members #6503
+      - fix(html): expose the HTMLSelectedContentElement interface #6502
+      - fix(forms): derive the select type from its multiple state #6518
+      - fix(forms): report input dimensions only in the image state #6523
+      - fix(forms): give HTMLFormControlsCollection its own namedItem operation #6562
+      - fix(forms): create datalist options in the receiver realm #6561
+      - fix(forms): keep FormData snapshots and iterators in the form data realm #6604
+      - fix(forms): share named lookup while preserving form property identity #6715
+      - fix(forms): dirty only the option the user picks #6865
+      - fix(forms): refresh disabled styles when the first legend changes #6869
+      - test(forms): preserve submission behavior after EOF inside a select #6830
+      - test(forms): guard early exits in named collection lookups #6796
+      - test(forms): check explicitly selected options during bulk removal #6905
+      - test(forms): separate keyboard option picks from click and reset coverage #6921
+      Events & Event Handlers
+      - feat(events): implement ContentVisibilityAutoStateChangeEvent construction #6525
+      - feat(events): register prerenderingchange handlers on Document #6578
+      - feat(events): register search handlers on elements, documents and windows #6580
+      - feat(events): install beforexrselect as an IDL event handler #6582
+      - fix(events): register content visibility and scroll snap handlers #6536
+      - fix(events): resolve native acceleration and rotation vectors before reading components #6544
+      - fix(events): share dispatch flags and core fields across Event wrappers #6567
+      - fix(events): read declared event payloads from the resolved wrapper target #6568
+      - fix(events): retarget command and toggle sources from the resolved event #6570
+      - fix(events): reinitialize UI event subclasses through their resolved target #6608
+      - fix(events): register mousewheel on document and element handler surfaces #6581
+      - fix(events): clear non-node related targets after shadow dispatch #2168
+      - test(events): distinguish popup content attributes from IDL handlers #6887
+      - test(events): check click event realms across document adoption #6893
+      - test(events): preserve exact event type strings on native targets #6907
+      Editing, Selection, Clipboard & Input
+      - feat(events): expose legacy beforecopy, beforecut and beforepaste handlers #6579
+      - fix(clipboard): share ClipboardItem data and type lists through native aliases #6543
+      - fix(input): preserve target range snapshots on borrowed InputEvent calls #6569
+      - fix(clipboard): resolve native event targets before reading clipboard payloads #6607
+      - fix(pointerevents): copy coalesced and predicted samples from the resolved event #6609
+      - fix(selection): resolve Document.getSelection through its associated window #6597
+      - fix(selection): convert getComposedRanges options before checking for ranges #6598
+      - fix(dnd): freeze DataTransfer types in the owner realm #6596
+      - fix(gamepad): expose actuator type and both playEffect parameters #6586
+      - fix(selection): keep the drag range stable over unselectable gaps #6303
+      - fix(pointerevents): keep a mouse pointer active until the last release #5753
+      - fix(dom): scope editing commands to the receiving document and editable selection #6750
+      - fix(focus): queue a focus check when an element becomes inert #6871
+      Navigation, Windows & Document Lifecycle
+      - feat(dom): expose WebKit visibility aliases on Document #6577
+      - fix(window): read bar visibility from the registered BarProp owner #6546
+      - fix(navigation): count only the URL as required by navigate #6585
+      - fix(navigation): keep the current address until a location navigation commits by @deveshsangwan in #6661
+      - fix(dom): route document stream methods to the receiver's parser #6698
+      - fix(dom): prevent destructive late writes and honor document.open window targets #6753
+      - fix(history): publish committed child document URLs before entry events #3326
+      - fix(window): preserve popup roots for nested frames #3306
+      - fix(dialog): expose zero required arguments for close #6868
+      - fix(parser): keep script-created iframe documents interactive until completion #6867
+      - test(dom): exercise document streams across frame retirement #6882
+      - test(dom): allow document.open for inherited opaque origins #6885
+      Workers, Service Workers & Content Security Policy
+      - fix(workers): apply the policy of the page to new Worker() by @deveshsangwan in #6741
+      - fix(workers): check creator origins before CSP and make load errors cancelable #6751
+      - fix(workers): apply the creator’s CSP to nested Worker scripts #6754
+      - fix(workers): make SharedWorker startup errors cancelable #6793
+      - fix(service-worker): derive cross-origin isolation from the worker response COEP #3387
+      - refactor(workers): share script checks and carry one CSP snapshot through startup #6756
+      - test(workers): align constructor and bootstrap fixtures with Chromium HTTP behavior #6774
+      - test(service-worker): cover registration identity and stale update receivers #6880
+      - test(trusted-types): preserve public overrides during lazy initialization #6881
+      Fetch, URLs, Scripts & Resource Loading
+      - fix(url): allocate URLSearchParams results in their owner realm #6603
+      - fix(fetch): allocate Headers iterators and cookie lists in the Headers realm #6605
+      - fix(fetch): preserve opaque nosniff rejection during body sniffing #2253
+      - fix(modulepreload): evaluate scanned media in the destination document #6823
+      - fix(xhr): deliver local responses on receiver-owned networking tasks #2472
+      - test(dom): preserve the blocked state of an adopted popup script #6886
+      - test(scripts): cover reinsertion after legacy and nomodule filtering #6896
+      Performance, Observers & Accessibility
+      - fix(performance): restrict detail access to the declaring entry type #6509
+      - fix(performance): reflect the element timing identifier on Element #6537
+      - fix(performance): read heap sample fields from the branded MemoryInfo target #6542
+      - fix(performance): expose supported entry types as a frozen observer attribute #6514
+      - fix(observer): read winning overflow axes from inline declarations #6675
+      - fix(observers): drain queued records in the observer realm #6606
+      - fix(performance): read mark and measure detail from the resolved entry #6565
+      - fix(performance): expose elementTiming as an enumerable Element attribute #6589
+      - fix(performance): share lazy timing objects across registered Performance wrappers #6600
+      - fix(accessibility): follow shadow reference targets in aria-labelledby #6864
+      - fix(accessibility): use decimal AX node IDs for WebArena #6924
+      Files, IndexedDB, Encoding & Notifications
+      - feat(file): expose a fresh lastModifiedDate from native file metadata #6595
+      - fix(encoding): read the TextEncoder encoding label through the native instance #6547
+      - fix(encoding): allocate encoder results in the TextEncoder realm #6602
+      - fix(notifications): read persistent and display fields from the native notification #6572
+      - fix(notifications): share close through the Notification prototype #6587
+      - fix(notifications): expose permission and maxActions as readonly static attributes #6588
+      - fix(indexeddb): deliver accepted write errors before clone-triggered abort #3202
+      - fix(encoding): decode JSON documents as UTF-8 regardless of charset #6866
+      V8, WebIDL & Renderer
+      - fix(webidl): inherit HTML constructors from the public parent interface #6500
+      - fix(webidl): report zero required arguments for Image and Audio #6584
+      - fix(webidl): validate the receiver of CaretPosition.getClientRect #6710
+      - fix(webidl): declare attachInternals on HTMLElement #6709
+      - refactor(v8): share weak native value slots with XPath #6807
+      - test(renderer): recover standalone DOM, worker and CSS regressions #6788
+      - test(webidl): exercise DOMParser and MediaStream construction across realms #6897
+      - test(webidl): check table method descriptors and instance placement #6899
+      WPT, Regression Tests & CI
+      - fix(ci): restore the Linux Clippy build dependencies for main and Molio #6492
+      - fix(ci): run OffscreenCanvas and MediaSource tests with their renderer features #6551
+      - fix(wpt): scope Linux Ahem availability to the cross-browser worker #6821
+      - fix(wpt-cross): resolve testdriver selectors through shadow roots #6858
+      - test(web-api): cover 45 regression cases across DOM, forms, media and related APIs #6489
+      - test(wpt): refresh wpt-cross case lists from release 57ea787c2a #6854
+      - test(web): cover DOM, form, CSS and WebIDL regressions from wpt-misc-fix #6916
+      - test(web): cover DOM, SVG, form and event behavior across document realms #6922
+      New Contributors
+      - @deveshsangwan made their first contribution in #6667
+      Full Changelog: https://github.com/lexmount/moli/compare/v1.1.36...v1.1.37
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/lexmount/moli/releases/tag/v1.1.37
+  ReleaseTime: 2026-12-27T09:11:31.0000000Z
