@@ -1,0 +1,171 @@
+StateFormat: 2
+State:
+  Version: 0.9.6
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/AmintaCCCP/GithubStarsManager/releases/download/v0.9.6/GitHub.Stars.Manager.Setup.0.9.6.exe
+  - Architecture: arm64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/AmintaCCCP/GithubStarsManager/releases/download/v0.9.6/GitHub.Stars.Manager.Setup.0.9.6-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      GitHub Stars Manager v0.9.6
+      本次更新共包含 48 个已合并 PR（范围 #882 至 #932，其中 #900、#905、#908 为已关闭 Issue；另含 1 个版本记录直接提交 2a314e0e），重点带来 Raycast 风格全局命令面板与桌面端全局快捷搜索、全库 RAG AI 问答与个人笔记隐私开关、多仓库并排对比与星标总览治理、桌面端 Release 流式下载器与 SHA-256 端到端校验、Fork 内联差异预览与只读定时巡检、Gist 模板填充与多格式安全预览、Obsidian 插件化多文件导出，以及 WCAG 2.2 AA 无障碍全面升级、三层日志脱敏加固与服务端性能提升。
+      This release includes 48 merged PRs (spanning #882 through #932, where #900, #905, and #908 are closed issues, plus 1 direct release-record commit 2a314e0e), highlighted by a Raycast-style global command palette and desktop quick search, Global RAG Chat with personal-notes privacy control, side-by-side repository comparison and Star Overview governance, a desktop Release streaming downloader with end-to-end SHA-256 verification, Fork inline diff previews and read-only scheduled monitoring, Gist template placeholders with multi-format sandboxed previews, plugin-based Obsidian multi-file export, comprehensive WCAG 2.2 AA accessibility upgrades, three-tier log sanitizer hardening, and backend performance optimizations.
+
+      ✨ 新功能与体验提升 / New Features & UX
+      1. ⌘K Raycast 风格全局命令面板与桌面端全局快捷搜索 / Command Palette & Global Quick Search (#902, #909, #916, #923, #931, #932)
+      - ZH:
+        - 新增并全面重设计 Cmd/Ctrl+K 全局命令面板，采用 Raycast 风格桌面启动器视觉，修复输入框焦点硬边框与裁切问题（#902, #909, #916）。
+        - 新增快捷命令：「增量索引仓库向量」（#923）和「刷新 Release」（#932）。
+        - 新增桌面端全局快捷搜索（默认热键 CommandOrControl+Shift+K，可在「设置 → 通用 → 桌面选项」中开关与自定义），支持从后台/托盘直接唤起搜索并按 Cmd/Ctrl+C 一键复制当前选中项（Gist 正文、仓库链接或分类名称）（#931）。
+      - EN:
+        - Added and redesigned the Cmd/Ctrl+K global command palette with a Raycast-inspired desktop launcher aesthetic, fixing input focus outline and clipping issues (#902, #909, #916).
+        - Added quick commands for "Incremental index repository vectors" (#923) and "Refresh Releases" (#932).
+        - Added desktop-wide global quick search (default hotkey CommandOrControl+Shift+K, configurable under Settings → General → Desktop) to summon search from the background/tray and copy the selected item (Gist body, repo URL, or category name) with Cmd/Ctrl+C (#931).
+
+      2. 🤖 全库 RAG AI 问答与个人笔记隐私控制 / Global RAG Chat & Personal Notes Privacy (#894, #915, #918, #925)
+      - ZH:
+        - 新增全库 RAG 问答模式（#915），可基于整个星标仓库库进行跨仓库检索问答与来源引用。
+        - 新增独立的「不将个人备注发送至远程 AI 服务」隐私开关（#915），在 AI 配置、向量搜索与问答顶栏三向同步，开启后在向量嵌入、重排、对比与问答提示词中自动排除个人备注。
+        - 优化对话历史搜索框一键清空与会话计数显示（#894），优化「新建全库问答」按钮布局（#918），并将 AI 问答数值设置改为草稿态提交（按 Enter 或失焦后生效）且补齐区间提示与全库问答真实执行指标/召回来源展示（#925）。
+      - EN:
+        - Added Global Starred-Library RAG Chat (#915) for cross-repository Q&A with source citations across all starred repositories.
+        - Added a standalone "Exclude personal notes from remote AI" privacy toggle (#915), synced across AI Config, Vector Search, and Chat, excluding personal notes from embeddings, reranking, comparisons, and chat prompts.
+        - Added clear-search buttons and accurate session counts in chat history panels (#894), refined the "New Global Chat" button layout (#918), and switched AI chat numeric inputs to draft-commit on Enter/blur with range hints plus real execution metrics and recall source attribution in global chat (#925).
+
+      3. 🗂️ 个人 Markdown 笔记、多仓库并排对比与星标总览治理 / Notes, Compare, Analytics & Hygiene (#902, #904, #907, #915, #916, #920, #926)
+      - ZH:
+        - 为仓库新增独立的别名与个人 Markdown 笔记（分屏实时预览，与原始描述及 AI 摘要完全隔离），并同步纳入本地/后端持久化与检索索引（#902）。
+        - 批量选择 2–5 个仓库即可打开右侧「并排对比」抽屉，支持维度对比、流式 AI 选型结论、多轮追问、一键复制报告（#902）、对比 AI 状态机与失败恢复（#915），以及随界面语言输出中/英文 AI 提示词（#920）。
+        - 新增结构化 AI 搜索匹配解释条与批量 AI 分类草稿审阅抽屉（#902），强化明确「未分类」状态与智能视图互斥（#916）。
+        - 仓库页非 AI 搜索按仓库名/别名命中优先级排序（#904，关闭 #905）；新增统一分类排序（「按名称排序」按钮）与可搜索分类下拉框（#916，关闭 #908）。
+        - 为「查找同类仓库」补充即时加载反馈、骨架屏、取消与重试，并新增「复制仓库链接」卡片操作（#907）。
+        - 新增「星标总览」仪表盘与「卫生治理」面板（#916），统一图表下钻前的筛选重置与撤销提示，并为墓碑记录永久删除补齐危险操作二次确认（#926）。
+      - EN:
+        - Added standalone repository aliases and personal Markdown notes (with split live preview, isolated from original descriptions and AI summaries), synced across local/backend storage and search indexes (#902).
+        - Added a side-by-side RepositoryCompareSheet for 2–5 selected repositories with streaming AI verdicts, follow-ups, report copy (#902), compare AI state machine recovery (#915), and UI-language-matched AI prompts (#920).
+        - Added structured AI search explanation strips and a batch AI categorization draft review drawer (#902), with explicit uncategorized state and smart-view mutual exclusion (#916).
+        - Prioritized repository name and alias matches in non-AI search (#904, closes #905), and added unified category sorting (one-click Sort by Name) plus searchable category pickers (#916, closes #908).
+        - Added instant loading feedback, skeletons, cancellation, and retry for "Find Similar Repositories", plus a "Copy repository link" card action (#907).
+        - Added the Star Overview analytics dashboard and Star Hygiene panel (#916), with unified filter reset + Undo toast on chart drill-down and danger confirmation for permanent tombstone deletions (#926).
+
+      4. 📦 桌面端 Release 流式下载器、SHA-256 校验、监控推送与跨版本对比 / Release Downloader, Checksums, Monitor & Range Diff (#901, #917, #921, #929, #932)
+      - ZH:
+        - 新增 Release ETag 增量定时后台轮询、单仓版本规则（全部/稳定版/大版本/正则，支持免打扰时段），以及桌面通知与多通道 Webhook 推送（飞书、企业微信、钉钉、Slack、Discord 与自定义 JSON）（#901）。
+        - 桌面端新增内置 Release 流式下载器（写入 .part 临时文件并在完成后原子重命名，支持取消、重试、进度气泡与在文件夹中定位）（#917）。
+        - 支持自定义下载目录、资产整行点击及刷新进度反馈（#921）。
+        - 新增端到端 SHA-256 自动校验（支持 GitHub 原生 digest、正文哈希与校验清单文件）、跨版本范围 Changelog 汇总对比、统一桌面下载控件与失效文件自愈（#929）。
+        - 统一 Release 刷新横条样式（#932）。
+      - EN:
+        - Added ETag-based background release polling, per-repo version rules (all/stable/major-only/regex with quiet hours), desktop notifications, and multi-channel Webhook pushes (Feishu, WeCom, DingTalk, Slack, Discord, custom JSON) (#901).
+        - Added a built-in desktop streaming Release downloader using atomic .part writes with cancel, retry, progress popover, and reveal-in-folder support (#917).
+        - Added custom download directory configuration, full-row asset clicking, and refresh progress feedback (#921).
+        - Added automatic end-to-end SHA-256 verification (via GitHub native digest, release notes, or checksum manifests), cross-version changelog range aggregation, unified download controls, and missing-file self-healing (#929).
+        - Unified the Release refresh banner style (#932).
+
+      5. 🔀 Fork 同步 PR、内联差异预览、定时巡检与卫生清理 / Fork Sync PR, Diff Preview, Monitor & Hygiene (#896, #901, #927)
+      - ZH:
+        - 持久化 Fork 同步状态（#896）；新增冲突时一键创建/复用 Sync PR 工作流，以及上游已归档/长期未修改的 Fork 卫生清理向导（#901）。
+        - 单仓库同步弹窗新增零额外 API 请求的内联差异预览（变更文件/上游提交切换及工作流变更警告徽章），新增前后端只读定时巡检（含免打扰时段与并发限制）、工作流独立运行锁与分级错误提示（#927）。
+      - EN:
+        - Persisted Fork sync state (#896), added one-click Sync PR creation/reuse on conflicts, and introduced a Fork hygiene cleanup wizard for upstream-archived and stale forks (#901).
+        - Added a zero-extra-request inline diff preview (files/commits tabs with workflow-change warning badges) in the single-repo sync modal, read-only scheduled monitoring (frontend and backend with quiet hours and concurrency limits), independent workflow run locks, and graded error messages (#927).
+
+      6. 📝 Gist 历史 Diff、模板占位符填充、多格式预览与批量导出 / Gist Diff, Templates, Previews & Bulk Export (#901, #911, #919, #930)
+      - ZH:
+        - 新增 Gist 版本历史与行级 Diff（双栏/统一视图）、侧边栏标签与语言分组（支持标签置顶）及批量操作工具栏（#901）。
+        - 新增模板占位符提取与实时填充（{{var}} / {{var:default}}）、Markdown / Mermaid / 沙箱化 SVG 多格式渲染预览、卡片正文直拷，以及批量导出时自动按需并发补拉未打开或截断的文件正文（#930）。
+      - EN:
+        - Added Gist commit history with line-level Split/Unified Diff, sidebar tag and language grouping with tag pinning, and a bulk action toolbar (#901).
+        - Added template placeholder extraction and live substitution ({{var}} / {{var:default}}), Markdown / Mermaid / sandboxed SVG rendering previews, direct body copy on cards, and bounded on-demand content fetching during bulk export (#930).
+      7. 🧩 插件化 Obsidian / Vault 导出与发现页体验升级 / Obsidian Plugin Export & Discovery UX (#893, #896, #910, #917, #919, #921, #928, #931)
+      - ZH:
+        - 将 Obsidian 导出与 Vault 同步从硬编码内置模块迁移为官方可选 V1 插件（examples/plugins/obsidian-exporter）（#917, #921），并支持多文件导出与本地 Vault 目录直写（#931）。
+        - 发现页优化搜索频道筛选去重、统一各频道「停止刷新」交互与语义主题令牌（#893），新增频道状态工具（#896），将趋势页「榜单变化」改为默认收起（#919）。
+      - EN:
+        - Migrated Obsidian export and Vault sync from hardcoded built-in modules into an optional official V1 plugin (examples/plugins/obsidian-exporter) (#917, #921) with multi-file Vault direct write support (#931).
+        - Streamlined Discovery search filters, unified stop-refresh controls across channels with semantic theme tokens (#893), added a channel state helper (#896), and collapsed the Trending history panel by default (#919).
+
+      8. ♿ WCAG 2.2 AA 无障碍全面升级 / WCAG 2.2 AA Accessibility Upgrades (#882, #883, #884, #885, #886)
+      - ZH: 为 15 套内置主题补齐高对比度文字与不透明焦点环令牌及粘性滚动留白（#882）；设置页标签迁至 Radix Tabs 并新增共享 Listbox 组件（#883）；补齐 SearchBar Combobox ARIA 与实时状态播报（#884）；新增双跳转链接、语义地标、标题层级与无障碍卡片触发器（#885）；Markdown 图片灯箱支持键盘操作并全面本地化 ARIA 文本（#886）。
+      - EN: Added surface-safe contrast tokens, opaque focus rings, and sticky scroll padding across 15 curated themes (#882); migrated Settings tablists to Radix Tabs with a shared Listbox primitive (#883); added SearchBar combobox ARIA, live regions, and composeAccessibleName (#884); added dual skip links, landmarks, heading hierarchy, and accessible card triggers (#885); made the Markdown lightbox keyboard-accessible and localized ARIA labels with i18n guardrails (#886).
+      9. ⚙️ 设置中心、数据备份与多账号壳层打磨 / Settings, Backup & App-Shell Polish (#896, #897, #907, #914, #931)
+      - ZH: 重构向量搜索设置草稿态与前提检查清单，升级备份导入预览（全选/清空、11 类分组展示）（#896）；升级应用壳层未保存更改守卫（琥珀色圆点提示）、三态后端冲突对话框与多账号危险区隔离（#897）；支持浅色/深色模式自定义主题色独立隔离、设置搜索去重及 WebDAV/后端设置优化（#914）；支持后端设置原子校验保存（#931）。
+      - EN: Unified Vector Search draft state and prerequisite checks and upgraded Backup/Import previews with select-all/clear and 11-category grouping (#896); upgraded app-shell unsaved-change guards with amber indicators, a 3-state backend conflict dialog, and danger-zone account removal (#897); isolated custom theme colors per light/dark mode, deduplicated settings search, and refined WebDAV/backend panels (#914); added atomic validation and save for backend settings (#931).
+
+      🔒 安全加固 / Security Hardening
+      - 三层日志与诊断脱敏加固（CWE-532）/ Three-Tier Log Sanitizer Hardening (#912)
+        - ZH: 同步加固 Electron、后端与前端三层日志脱敏器：剥离 URL 内嵌账号密码（含 socks*://）、调整 URL 优先于邮箱识别、扩展 GitHub Token 覆盖范围（ghp_、gho_、ghu_、ghs_、ghr_、github_pat_）、统一脱敏敏感请求头，并以共享测试向量锁定三端一致行为。
+        - EN: Hardened Electron, backend, and frontend sanitizers consistently with shared test vectors: stripped embedded URL credentials (including socks*://), evaluated URLs before email masking, expanded GitHub token detection (ghp_, gho_, ghu_, ghs_, ghr_, github_pat_), and redacted sensitive headers.
+      - Release 下载与 aria2 安全防护 / Download & aria2 Safety (#929)
+        - ZH: 阻断 GitHub PAT 在 302 重定向或非官方域名间外泄，并为 aria2 RPC out 文件名增加路径穿越防护。
+        - EN: Blocked GitHub PAT leakage across 302 redirects or non-official hosts, and added path-traversal protection for aria2 RPC out filenames.
+      - Webhook SSRF、SVG 沙箱与插件导出护栏 / SSRF, SVG Sandbox & Export Guardrails (#901, #930, #931)
+        - ZH: Release Webhook 推送内置私网/SSRF 拦截（#901）；Gist SVG 预览运行于无权限 <iframe sandbox="" srcDoc> 严格 CSP 沙箱中（#930）；Obsidian 多文件插件导出强制校验相对路径并限制单次最多导出 20,000 个仓库（#931）。
+        - EN: Release Webhook push blocks private/SSRF targets (#901); Gist SVG preview is isolated inside <iframe sandbox="" srcDoc> with strict CSP (#930); multi-file Obsidian plugin exports enforce relative-path validation and a 20,000-repository cap (#931).
+
+      ⚡ 性能优化 / Performance
+      - 服务端事务级 sync_revisions 与复合索引 / Server Transaction Revisions & Composite Indexes (#887)
+        - ZH: 移除 21 个 SQLite 逐行触发器，改为事务级显式递增 sync_revisions；迁移 v6 新增 3 个与默认排序对齐的复合索引，并将 MCP searchRepos 优化为单次扫描窗口查询。
+        - EN: Dropped 21 row-level SQLite triggers in favor of transaction-scoped sync_revisions bumps; migration v6 added 3 sort-aligned composite indexes and converted MCP searchRepos to a single-scan window query.
+      - 前端并行分页与 GraphQL 批量预览 / Parallel Pagination & GraphQL Batch Preview (#895)
+        - ZH: 统一将监听仓库、组织与 Fork 分页迁移至有界并发 fetchAllPages（并发度 4），批量 Star 预览改用单次 GraphQL 别名查询（保留 REST 回退）。
+        - EN: Unified pagination for watched repos, orgs, and forks onto bounded fetchAllPages (concurrency 4), and switched batch Star preview to a single GraphQL alias query with REST fallback.
+      - 有界并发翻译调度与构建瘦身 / Bounded Translation Concurrency & Smaller Modern Bundle (#888, #891)
+        - ZH: 在翻译服务与双语渲染器引入按引擎分级的有界并发调度并抽取 AIService 公共逻辑（#891）；关闭 @vitejs/plugin-legacy 的 modernPolyfills，避免现代浏览器与 Electron 下载冗余 core-js 垫片（保留旧浏览器 nomodule 入口）（#888）。
+        - EN: Introduced engine-tiered bounded concurrency for translation and bilingual rendering alongside AIService deduplication (#891); disabled modernPolyfills in @vitejs/plugin-legacy so modern browsers and Electron skip redundant core-js polyfill chunks while retaining legacy nomodule builds (#888).
+      - Electron 异步插件管理器与线性化诊断包裁剪 / Async Plugin Manager & Linear Diagnostics Trimming (#898)
+        - ZH: 插件页面与下载资产读取全面异步化，诊断包大小裁剪改为按桶预计算 UTF-8 字节长度，消除重复全量 JSON.stringify。
+        - EN: Made plugin page and download-asset lookups fully async, and switched diagnostics bundle trimming to precomputed UTF-8 byte lengths to eliminate duplicate full JSON.stringify passes.
+
+      🐛 问题修复与稳定性 / Bug Fixes & Stability
+      - 设置页 GitHub Token 回显与误报未保存更改（#900）/ Token Echo & False Unsaved Guard (#899, #903, #922)
+        - ZH: 修复浏览器密码管理器自动填充导致通用设置误报脏状态及登出确认顺序边界（#899, #903），并修复设置页已保存 GitHub Token 未回显导致看起来丢失的问题（#922）。
+        - EN: Fixed password-manager autofill false-dirty warnings and logout guard ordering (#899, #903), and restored echoing saved GitHub Tokens in General Settings without reintroducing dirty-state bugs (#922).
+      - 向量搜索索引管理区块顺序恢复 / Vector Search Section Order (#906)
+        - ZH: 将「索引管理」恢复至「启用向量搜索」下方、模型与 Worker 配置上方，并补充 DOM 顺序防回归测试。
+        - EN: Restored "Index Management" directly below the enable toggle and above Embedding/Worker settings, with a DOM-order regression test.
+      - 弹窗主按钮层级、草稿拦截与关闭锁 / Modal Hierarchy & Draft Guards (#890)
+        - ZH: 统一 6 个配置/编辑弹窗的唯一主按钮层级，补齐输入草稿关闭拦截与异步弹窗关闭锁。
+        - EN: Standardized primary button hierarchy across 6 modals and added inline draft close guards plus async close locking.
+      - 仓库批量选择、工具栏裁切与搜索筛选死锁 / Bulk Selection, Toolbar Clipping & Search Deadlock (#892, #920)
+        - ZH: 将批量选择严格限定在当前可见筛选范围内并提示已自动裁剪项，修复代码搜索零结果隐藏分面筛选死锁（#892）；修复批量工具栏按钮边框/阴影被裁切与搜索框回车触发（#920）。
+        - EN: Scoped bulk selection to visible filtered repositories with pruned-count notices and kept code-search facets visible on empty results (#892); fixed bulk toolbar border/shadow clipping and search Enter handling (#920).
+      - Release 侧栏重叠、本地下载重定向与 Toast 遮挡 / Release Row Overlap, Redirect Cancel & Toast Position (#917, #932)
+        - ZH: 修复 Releases 侧栏来源行重叠与红色悬停问题（#917）；修复本地下载遇到 302/307 跳转时报 Redirect was cancelled 错误，以及 aria2 下载 Toast 遮挡底部操作按钮的问题（#932）。
+        - EN: Fixed Releases sidebar source-row overlap and hover styling (#917); fixed Redirect was cancelled errors on local manual redirects and repositioned aria2 download toasts so they no longer block bottom action buttons (#932).
+      - 全库问答与分页/删除恢复 / Global Chat & Recovery Fixes (#915, #918, #925)
+        - ZH: 修复分页与删除恢复问题（#915），以及点击「新建全库问答」后无限加载和输入框永久禁用的缺陷（#918）。
+        - EN: Fixed pagination and delete recovery (#915), plus infinite skeleton loading and permanently disabled input after opening a new Global Chat session (#918).
+      - Gist 与发现页一致性修复 / Gist & Discovery Fixes (#910, #911, #919, #928)
+        - ZH: 修复 Gist 侧栏溢出、标签置顶键盘焦点、AI 搜索竞态与 Diff 缓存（#911）及内容预览长行自动换行（#919）；修复发现页平台筛选器在 1280px 桌面视口下的标签可见性与激活态（#910），统一频道筛选签名自动刷新并在语义搜索模式下禁用平台筛选器（#928）。
+        - EN: Fixed Gist sidebar overflow, tag-pin keyboard focus, AI search race conditions, diff cache (#911), and preview line wrapping (#919); fixed Discovery platform filter label visibility/active state on 1280px viewports (#910), unified channel filter signatures for auto-refresh, and disabled the platform filter during semantic search (#928).
+      - Electron、插件市场与设置可靠性 / Electron, Plugin Marketplace & Settings Reliability (#898, #914, #917)
+        - ZH: 优化诊断日志与增量 MCP 快照同步（#898）；修复 RPC/AI 结构化诊断与插件市场交互问题（#917）；加固账户菜单、登出、WebDAV 与后端设置校验（#914）。
+        - EN: Improved diagnostic logs and incremental MCP snapshot sync (#898); added structured RPC/AI diagnostics and fixed plugin marketplace interactions (#917); hardened account menu, logout, WebDAV, and backend settings flows (#914).
+
+      🛠️ 架构重构、文档、CI 与工程规范 / Architecture, Docs, CI & Tooling
+      - 文档与桌面截图同步 / Documentation & Screenshots (#889, #913, #924)
+        - ZH: 同步双语 README、Docker 指南、架构/后端 API（迁移 v1–v7）/桌面架构文档与 V1 插件说明，并刷新与新增多张 2x 桌面端截图（含全库 RAG 问答与星标总览治理界面）。
+        - EN: Synced bilingual READMEs, Docker guides, architecture/API (migrations v1–v7)/desktop docs, and V1 plugin guides, plus refreshed and added 2x desktop screenshots (including Global RAG Chat and Star Overview/Hygiene).
+      - 代码重构与死代码清理 / Refactoring & Cleanup (#887, #891, #894, #895, #897)
+        - ZH: 清理服务端与前端服务层死代码，抽取 AIService 公共解析逻辑，迁移残留 Lucide 图标别名，统一搜索管线与全局 z-index 语义令牌。
+        - EN: Cleaned up dead server and frontend service code, extracted shared AIService parsing helpers, migrated remaining Lucide icon aliases, and unified the search pipeline and global z-index semantic tokens.
+      - 构建配置与 CI 门禁 / Build Config & CI Gates (#888, #899)
+        - ZH: 清理 docker-compose.yml 废弃的顶层 version 字段（#888），并将 check-modern-polyfills.test.cjs 接入 test:ci-gates 门禁（#899）。
+        - EN: Removed the deprecated top-level version field from docker-compose.yml (#888) and wired check-modern-polyfills.test.cjs into test:ci-gates (#899).
+
+      🙏 致谢 / Acknowledgments
+      - ZH: 本版本共包含 48 个已合并 PR，均由仓库维护者 @AmintaCCCP 与自动化协作机器人提交，无外部人类贡献者 PR。感谢所有提交 Issue 反馈问题的社区用户（包括 #900、#905、#908 等）。
+      - EN: All 48 merged PRs in this release were authored by the maintainer @AmintaCCCP and automation bots (no external human PR contributors in this cycle). Thanks to everyone in the community who reported issues and shared feedback (including #900, #905, and #908).
+
+      📦 Full Changelog
+      https://github.com/AmintaCCCP/GithubStarsManager/compare/v0.9.5...v0.9.6
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/AmintaCCCP/GithubStarsManager/releases/tag/v0.9.6
+  ReleaseTime: 2026-12-27T12:44:40.0000000Z

@@ -1,0 +1,198 @@
+StateFormat: 2
+State:
+  Version: 0.9.0
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/forgeplane/pinrail/releases/download/v0.9.0/pinrail-cli-x86_64-pc-windows-msvc.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Fixed
+      - Draw a session only once it has loaded. A long session showed only its
+        messages to other sessions and its runs for a moment.
+      - Leave everything Pinrail draws on a page out of the screenshots that
+        agents take. The outline of Follow agent, pick markers and the
+        recording bar could show in them.
+      - Keep the first letters you type right after Ctrl+K or Ctrl+P on Windows.
+        On a busy computer the search could open without them.
+      - Keep the last click and its screenshot when you stop a Record button
+        recording right after it. The browser extension could lose them, and a
+        recording with no other step was dropped.
+      - Reconnect to a remote host as soon as the network changes, such as when
+        you turn on Tailscale. It could take up to a minute.
+      - Send queued messages to an agent as soon as its host reconnects.
+      - Draw scrollbars as thin bars in the theme's colours, in the app and in
+        plugin views. The system's grey track no longer shows when the pointer
+        is over a scrollbar.
+      - Make your SSH agent available to the agents that Pinrail starts on this
+        computer, for commands such as git push, and to the terminal in which
+        you log in to a remote host.
+      - Draw a single line at the edge of the sidebar. A second line showed
+        beside it on every page.
+      - Fix an Esc key press that could be lost while a review was opening in
+        the side panel.
+      - Fix a plugin that could be missing from the list right after it was
+        installed.
+      - Align the text of a long answer choice to the left when it wraps onto
+        a second line.
+      - Fit a session's terminal to its view when you open it. It could keep an
+        earlier size until you clicked it.
+      - Keep a session under its repository when its agent runs a pinrail
+        command from a clone inside the checkout, such as one in a vendor
+        folder.
+      - Open a review as a page from a session that is still loading. The click
+        could be lost.
+      - Keep a session running until its last agent ends, when it is open both
+        in Pinrail and in your own terminal.
+      - Keep options menus inside the window. The last items of a menu opened
+        near the bottom, such as the sidebar's sessions menu, could not be clicked.
+      - Sort the work items in a session's details by latest activity within each
+        status.
+      - Remove npm's warning about install scripts from the plugins that
+        pinrail plugins new creates with the typescript and react templates.
+      Added
+      - Run agents and terminals on remote Windows hosts, on x86-64 and ARM64. Add
+        one with SSH or by pairing it with a code, and connect to it directly
+        over Tailscale or the local network.
+      - Add an install script for Windows. Run
+        irm https://pinrail.dev/install.ps1 | iex in PowerShell to install the
+        app and the pinrail command. With -Server, it installs what a host
+        paired with a code needs.
+      - Add --host to pinrail start, which starts an agent on a remote host.
+      - Show in Settings › Hosts which computer is using a remote host, and since
+        when. Take over now asks first and says how many agents run there. The
+        computer that lost the host can take it back.
+      - Show the terminals open on each host in Settings › Hosts, and close one
+        or all of them. Click a terminal to show it in the terminal panel.
+      - Set up the agents found on a remote host when you add it, and list each
+        agent's remote hosts in Settings › Agents. Update all also updates the
+        agents on remote hosts.
+      - Show the remote host a session runs on as a badge beside the session's title.
+        Click it to open the host's page. While the host is not connected,
+        the badge says why, and a click shows the step that failed.
+      - Add pinrail resume, which resumes a stopped session from the command
+        line, as Resume in the app does. The session keeps its handle, so an
+        agent can give the agents it started more work.
+      - Add pinrail browser a11y, which checks the accessibility of a shared tab
+        or of one element with axe-core. It reports problems such as low contrast,
+        missing labels, wrong roles and focus order, with how to fix each one.
+      - Show the host of each agent that runs on a remote one in pinrail runs.
+        pinrail runs --json gives its name as host_name.
+      - List the computers paired with a remote host in Settings › Hosts, and unpair
+        the ones that should no longer connect to it. The list shows once a
+        second computer is paired.
+      - Connect to a remote host directly, without SSH, over Tailscale, the local
+        network or a VPN. Choose the address under Route on the host's
+        page in Settings › Hosts. Pinrail uses SSH when the address cannot be
+        reached, switches back to the direct connection once it works again,
+        and shows which way each host is connected.
+      - Add a remote host without SSH by pairing it with a code. In Settings › Hosts ›
+        Add a remote host, Pair with a code shows the two commands to run on the
+        host. Paste the link they print, and confirm on the host that both
+        show the same code. A service on the host starts Pinrail's host there.
+      - Keep open terminals running when the connection to their host drops for
+        a moment or switches to a faster route. They no longer reconnect.
+      - Search across Settings with / or the search field in the sidebar.
+        Choose a result to open its page and highlight the setting.
+      - Add workspaces, such as Work and Personal, which group projects and
+        repositories. The switcher at the top of the sidebar, ⌃1 to ⌃9 and the
+        command palette select one, and the inbox, the sidebar, the Sessions
+        page, the history and the Work items page then show its work alone.
+        Each workspace opens on the page you last had open in it. You manage
+        workspaces in Settings › Projects, where a workspace can stay quiet
+        while another is selected.
+      - Add a Hosts page to Settings that lists the machines Pinrail starts
+        agents on. You can add a remote host from your SSH config or by its SSH
+        destination, which Pinrail checks before adding it, and rename or
+        remove it. A host added by its IP address is named after its
+        machine. Each host has an icon for its system, and Change icon in
+        its menu gives it another, such as a cloud or a GPU. The hosts are
+        listed with what runs on each, or what is wrong, beside the page of
+        the selected host. The page lists the sessions that run there, its
+        agents, its connection and its paired devices. While a host is set
+        up or cannot be used, the page shows the steps that make it ready,
+        with the button for the current one. A host that needs a password or
+        a two-factor code shows Log in, which opens a terminal on its page
+        where you log in once. Install puts Pinrail on a Linux or Windows
+        host, or on a Mac with the same kind of processor, and shows its
+        progress.
+        Upgrade updates it to the app's version. Reinstall on its page
+        installs the same version again, and Uninstall Pinrail stops what
+        runs on the host and deletes Pinrail there. Once Pinrail is
+        installed, the app connects to the host, and the page shows whether
+        it is connected, or when it tries to reconnect. A connected host
+        lists its agents, and Connect connects each one so that it reports
+        its status to Pinrail. Agents that Pinrail starts on a host can run
+        the pinrail command there. Their statuses and hook reports reach the
+        app in order once a dropped connection is back. A session on a host
+        shows the host's name in the sidebar, its header and its details,
+        and its header says when the host is not connected. Agents lists
+        the agents on a connected host and sets them up, so that they report
+        their status and have the Pinrail skill, also when you start them
+        yourself over SSH. Their skills follow the app's. Pinrail turns on
+        lingering on a Linux host, so that its agents keep running after you
+        log out, or shows the command to run when the host refuses. New
+        session has a Host choice: pick a host, and the folder picker
+        offers its recent folders, and the ones its agents worked in before,
+        and completes a typed path, such as ~/code, from the folders on the
+        host. Files you attach to a message for a session on a host are
+        uploaded to the host, and the message names their path there. The
+        connection to a host is compressed, and typing stays responsive
+        while a file uploads. Agents installed in ~/.local/bin on a host,
+        as Claude Code's installer puts it, are found there. Agents on a
+        host can still run pinrail commands after Pinrail's host there is
+        upgraded or restarted.
+      - Show how much is left of your agents' subscription limits. The new
+        button beside Settings in the sidebar lists the limits of Claude Code,
+        Codex, Antigravity CLI and Grok CLI, with the time until each one
+        resets. The button turns amber when 20% or less of a limit is left, and
+        red when nothing is left.
+      - Add a panel for your own terminals, at the bottom of the window. ⌘J
+        shows and hides it, and ⌘T opens a terminal in the folder of the session
+        or review you look at. The menu beside + opens one in another folder
+        or on a remote host, and Open terminal here in a session's menu opens one
+        in the session's folder. The terminals keep running while the panel is
+        hidden, and when Pinrail updates.
+      Changed
+      - Archive the sessions that a session started when you archive it, and stop
+        their agents.
+      - Move the running agents to Settings › Hosts and remove the Running agents
+        page. The page of each host lists its sessions, with Stop for each and
+        Stop all.
+      - Show Settings as a page that fills the window. Press Esc or Back to the
+        app to return.
+      - Rename Remove to Disconnect on a connected agent in Settings ›
+        Agents, and Update agents automatically to Connect agents
+        automatically, which also connects the agents on a remote host you add.
+      - Show connected browsers in order of recent activity in Settings. Expand
+        a browser to see its permissions or remove it.
+      - Group the Settings sidebar into Preferences, Workspace, Agents & tools
+        and System. General now separates closing and quitting from startup.
+      - Scroll only the sessions in the sidebar. The workspace switcher, the pages
+        and the settings button stay in view.
+      - Show Send feedback as an icon beside the settings button.
+      - Include your terminals when you quit Pinrail. The dialog lists those in
+        which a program runs, and stopping the agents also closes the
+        terminals. The setting is now Quitting with agents or terminals
+        running.
+      - Move the Projects page into Settings. Open it with ⌘4, or with Manage
+        projects… at the end of the Project or repository filter. You create
+        and edit projects, and change a repository's key prefix, in place in
+        the list.
+      Security
+      - Stop the browser extension's screenshots from showing a tab or a site you
+        did not share. An agent, a recording or a pick could get such a picture
+        if you switched tabs, or the tab went to another site, just as the
+        screenshot was taken.
+      - Block WebRTC in plugin views in the app. A plugin could use it to send
+        data over the network. On macOS, also block preconnect links, which
+        could open a connection. The block is tested on macOS only.
+      - Update es-toolkit in the markdown plugin to 1.54.0 for
+        GHSA-mc5p-3gj7-h877.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/forgeplane/pinrail/releases/tag/v0.9.0
+  ReleaseTime: 2026-12-27T13:18:29.0000000Z

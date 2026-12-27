@@ -1,0 +1,94 @@
+StateFormat: 2
+State:
+  Version: 0.4.2
+  Installer:
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/iFence/steward/releases/download/v0.4.2/steward-app-0.4.2-x86_64.msi
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      - Plugin detail pages: The Plugins page now separates Installed and
+        Discover views. Selecting an installed plugin or marketplace entry opens a
+        detail page where update, reload, removal, permissions, and preferences are
+        reviewed in context. Marketplace plugins are installed only after the user
+        confirms on the detail page; launcher results and steward:// links open
+        that page instead of installing immediately.
+      - Required preference setup: Required plugin preferences are marked and
+        surfaced as Needs setup. Launching a plugin with missing or invalid
+        required values opens its detail page, and pending permission reviews are
+        also shown directly in the installed list.
+      - Resizable plugin windows: All official plugins now use ordinary resizable
+        windows, even when an older installed package declares embedded presentation.
+        Each plugin window uses the manifest icon in its title bar and taskbar, with a
+        generic plugin fallback instead of Steward's application icon.
+      - Localized plugin feedback: Plugin installation, removal, updates,
+        capability changes, reloads, and official auto-update results use clear,
+        localized messages in the selected interface language.
+      - Plugin catalog cleanup: Retired UI Showcase installations are removed on
+        startup together with package history, preferences, permissions, private
+        data, encrypted secrets, and cached marketplace entries.
+      - Marketplace artifact checksums: Generated catalog entries now include the
+        plugin archive SHA-256 checksum, matching the published checksum manifest.
+      - Launcher first-frame stability: Windows now renders the hidden launcher
+        once off-screen at startup, preventing an unpainted white flash on the first
+        summon while the swapchain, shaders, and glyph atlas initialize. Steward also
+        remembers the last-used launcher height and creates the window at that size,
+        avoiding a visible jump from short to tall on startup.
+      - Launcher reset: Resetting the launcher now clears the caret and collapsed
+        selection together with the query.
+      - Launcher translucency: The launcher's frosted glass lets more of the
+        blurred backdrop through over dim content (the scrim floor is now 60%
+        instead of 75%), while the adaptive scrim still darkens the panel over
+        bright backdrops to keep text readable.
+      - Launcher edges: The faint light strips along the launcher's left, right,
+        and bottom edges are gone. The window's non-client frame is removed via
+        WM_NCCALCSIZE, so the Acrylic backdrop ends exactly at the panel edge.
+      - Launcher frosted glass and rounded corners: The launcher's Acrylic
+        backdrop was hidden behind an opaque theme layer, leaving the panel solid
+        and square. The panel is now genuinely translucent with Windows 11 rounded
+        corners, and the backdrop follows it edge to edge.
+      - Translucent selection: The selected launcher row is now a translucent
+        wash that follows the frosted panel instead of an opaque gray block. The
+        wash tracks the panel's scrim, brightening slightly over light backdrops
+        so the selection stays readable.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      - 插件详情页：插件页现在分为“已安装”和“发现”两个视图。点击已安装插件或
+        市场条目会打开详情页，在上下文中查看并操作更新、重新加载、移除、权限与偏好
+        设置。市场插件只有在用户于详情页确认后才会安装；启动器结果和
+        steward:// 链接现在会打开详情页，不再直接安装。
+      - 必填偏好配置：必填的插件偏好会显示“必填”标记和“待配置”状态。缺少必填值
+        或值无效时，启动插件会打开对应详情页；待处理的权限审核也会直接显示在已安装
+        插件列表中。
+      - 可调整大小的插件窗口：所有官方插件现在都以普通可调整大小的窗口打开，即使
+        本机旧版插件包仍声明嵌入式展示方式。每个插件窗口的标题栏和任务栏都会显示
+        插件清单中的专属图标；没有图标时使用通用插件图标，不再显示 Steward 应用图标。
+      - 插件操作提示本地化：插件安装、移除、更新、权限变更、重新加载和官方插件
+        自动更新后的提示现在会使用清晰、友好的当前界面语言。
+      - 插件目录清理：Steward 启动时会清理已退役的 UI Showcase 安装，以及对应的
+        包历史、偏好设置、权限、私有数据、加密秘密和缓存市场条目。
+      - 市场产物校验和：生成的插件目录条目现在包含插件归档的 SHA-256 校验和，
+        与发布的校验清单保持一致。
+      - 启动器首帧稳定性：Windows 现在会在启动时于屏幕外预渲染一次隐藏的主面板，
+        避免首次呼出时在交换链、着色器和字形图集初始化完成前闪现未绘制的白色表面。
+        Steward 还会记住上次使用的主面板高度并据此创建窗口，避免启动时从短到高发生
+        可见跳变。
+      - 启动器重置：主面板重置时会同时清空光标位置和折叠选区，与查询文本的复位
+        保持一致。
+      - 主面板通透度：主面板毛玻璃在暗色背景下更加通透（遮罩不透明度下限从
+        75% 降至 60%）；在明亮背景下自适应遮罩仍会加深面板，保证文字可读。
+      - 主面板边缘：主面板左、右和底部的浅色细边已移除。窗口的非客户区边框
+        通过 WM_NCCALCSIZE 去除，Acrylic 背景现在与面板边缘完全对齐。
+      - 主面板毛玻璃与圆角：主面板的 Acrylic 背景此前被一层不透明主题色完全遮住，
+        面板看起来是纯深色直角。现在面板真正呈现毛玻璃效果，并使用 Windows 11
+        圆角，背景与面板边缘完全对齐。
+      - 选中行半透明：主面板选中行现在使用半透明白色洗色，跟随毛玻璃面板而不是
+        不透明的灰色块；洗色透明度会跟随面板遮罩，在明亮背景下略微增强，保证选中
+        效果清晰可读。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/iFence/steward/releases/tag/v0.4.2
+  ReleaseTime: 2026-12-27T12:51:31.0000000Z
