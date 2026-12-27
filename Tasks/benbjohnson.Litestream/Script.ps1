@@ -29,11 +29,26 @@ if ($Update.NeedsMetadata) {
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
     if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
+      $ReleaseNotesObject = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+      $Skip = $false
+      $SkippedHeadingLevel = 0
+      $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+        if ($Node.Name -match '^h([1-6])$') {
+          $HeadingLevel = [int]$Matches[1]
+          if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
+            $HeadingText = [System.Net.WebUtility]::HtmlDecode($Node.InnerText)
+            $Skip = $HeadingText -match '(?i)^\W*(?:(?:Downloads?|Install(?:ation)?)(?:\s*(?:&|and|/|\+)\s*(?:Downloads?|Install(?:ation)?))?|VFS Extension(?:\s*\([^)]*\))?|Hash(?:es)?|Checksums?|SHA-?256)\W*$'
+            if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
+          }
+        }
+        if (-not $Skip) { $Node }
+      }
+
       # ReleaseNotes (en-US)
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No meaningful release body for version $($Update.CandidateState.Version)"
