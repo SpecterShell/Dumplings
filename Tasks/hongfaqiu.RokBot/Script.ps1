@@ -24,7 +24,11 @@ if ($Update.NeedsMetadata) {
 
       $ReleaseNotesTitleNode = $ReleaseNotesDocument.SelectNodes('./h3[contains(., "Release Notes")]')
       if ($ReleaseNotesTitleNode) {
-        $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode[0].NextSibling; $Node -and $Node.Name -notin @('h1', 'h2', 'h3', 'hr'); $Node = $Node.NextSibling) { $Node }
+        $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode[0].NextSibling; $Node; $Node = $Node.NextSibling) {
+          if ($Node.Name -in @('h1', 'h2')) { break }
+          if ($Node.Name -eq 'h3' -and [System.Net.WebUtility]::HtmlDecode($Node.InnerText) -match '(?i)Quick Installation|Install(?:ation)?|Links?\s*(?:&|and)\s*License|Downloads?|Checksums?') { break }
+          if ($Node.Name -ne 'hr') { $Node }
+        }
         $ReleaseNotes = $ReleaseNotesNodes | Get-TextContent | Format-Text
         if (-not [string]::IsNullOrWhiteSpace($ReleaseNotes)) {
           # ReleaseNotes (en-US)
@@ -40,7 +44,11 @@ if ($Update.NeedsMetadata) {
 
       $ReleaseNotesCNTitleNode = $ReleaseNotesDocument.SelectNodes('./h3[contains(., "更新说明")]')
       if ($ReleaseNotesCNTitleNode) {
-        $ReleaseNotesCNNodes = for ($Node = $ReleaseNotesCNTitleNode[0].NextSibling; $Node -and $Node.Name -notin @('h1', 'h2', 'h3', 'hr'); $Node = $Node.NextSibling) { $Node }
+        $ReleaseNotesCNNodes = for ($Node = $ReleaseNotesCNTitleNode[0].NextSibling; $Node; $Node = $Node.NextSibling) {
+          if ($Node.Name -in @('h1', 'h2')) { break }
+          if ($Node.Name -eq 'h3' -and $Node.InnerText -match '快速安装|安装|相关链接|许可协议|下载|校验和') { break }
+          if ($Node.Name -ne 'hr') { $Node }
+        }
         $ReleaseNotesCN = $ReleaseNotesCNNodes | Get-TextContent | Format-Text
         if (-not [string]::IsNullOrWhiteSpace($ReleaseNotesCN)) {
           # ReleaseNotes (zh-CN)
