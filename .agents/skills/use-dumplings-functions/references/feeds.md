@@ -6,7 +6,7 @@ For a plain public feed, use a selected task source provider when its contract f
 
 ### `ConvertFrom-SquirrelReleases`
 
-- **Owner:** `Plugins/Source.SquirrelReleases/Libraries/ConvertFrom-SquirrelReleases.ps1`. The provider dot-sources this script inside its reader; selecting the provider alone does not export the command. `Installer.Squirrel` still exports it from `Libraries/Installers/Squirrel.psm1`.
+- **Owner:** `Plugins/Source.SquirrelReleases/Libraries/ConvertFrom-SquirrelReleases.ps1` (`Source.SquirrelReleases`, `Activation = 'Lazy'`). Task scripts calling `ConvertFrom-SquirrelReleases` directly must declare `Import-DumplingsPlugin 'Source.SquirrelReleases'` first (verified by `Test-TaskScriptLazyImports.ps1` and CI).
 - **Schema:** `ConvertFrom-SquirrelReleases [-Content] <string>`.
 - **Pipeline:** Accepts feed text by value or property name.
 - **Returns:** Pipeline records with `Version`, `Sha1`, `Filename`, `Filesize`, `IsDelta`, `BaseUrl`, `Query`, and `StagingPercentage`. Absolute HTTP(S) entries split into base URL, leaf filename, and query; a staged rollout percentage is a fraction, so 25% becomes 0.25.
@@ -14,6 +14,7 @@ For a plain public feed, use a selected task source provider when its contract f
 - **Example:**
 
 ```powershell
+Import-DumplingsPlugin 'Source.SquirrelReleases'
 $Releases = @($FeedText | ConvertFrom-SquirrelReleases)
 ```
 

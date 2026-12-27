@@ -2,7 +2,7 @@
 
 ## External modules loaded by Core
 
-`Preference.yaml` lists [PowerHTML](https://github.com/JustinGrote/PowerHTML) and [powershell-yaml](https://github.com/cloudbase/powershell-yaml) as external modules. `PowerShellModules.psd1` pins PowerHTML 0.2.0 and powershell-yaml 0.4.12 in this checkout. They are not Dumplings plugin IDs. See [Load Dumplings plugins](plugin-loading.md) for standalone setup; do not add imports to task scripts.
+`Preference.yaml` lists [PowerHTML](https://github.com/JustinGrote/PowerHTML) and [powershell-yaml](https://github.com/cloudbase/powershell-yaml) as external modules. `PowerShellModules.psd1` pins PowerHTML 0.2.0 and powershell-yaml 0.4.12 in this checkout. They are not Dumplings plugin IDs. See [Load Dumplings plugins](plugin-loading.md) for standalone setup; do not add `Import-Module` for external modules in task scripts (use `Import-DumplingsPlugin '<PluginId>'` only for Lazy Dumplings plugins).
 
 ### `ConvertFrom-Html`
 

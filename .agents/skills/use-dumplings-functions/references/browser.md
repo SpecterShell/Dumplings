@@ -2,7 +2,7 @@
 
 ## Scoped Playwright access
 
-Use Playwright when HTTP and structured APIs cannot expose the source. Follow the [task source recipes](../../author-dumplings-task/references/sources/wrappers-and-providers.md) for browser-only sources. The commands below come from `Browser.Playwright`, which declares `Browser.WebDriver` for the shared lease broker and lifecycle helpers. Do not acquire a raw session in a task or retain a page, locator, context, browser, response, or JavaScript handle beyond the scoped call.
+Use Playwright when HTTP and structured APIs cannot expose the source. Follow the [task source recipes](../../author-dumplings-task/references/sources/wrappers-and-providers.md) for browser-only sources. The commands below come from `Browser.Playwright` (`Activation = 'Lazy'`), which declares `Browser.WebDriver` for the shared lease broker and lifecycle helpers. In task scripts, call `Import-DumplingsPlugin 'Browser.Playwright'` before invoking these commands. Do not acquire a raw session in a task or retain a page, locator, context, browser, response, or JavaScript handle beyond the scoped call.
 
 The owner's preset row accepts `config.LeaseDurationSeconds` (default 30) and `config.OperationTimeoutMilliseconds` (default 30,000). Standalone imports use the same `Defaults.psd1`. The lease duration sets a contention quantum and does not impose a hard duration limit on the script block. Core's positive `Timeout` bounds queue waiting; without it the queue wait is unbounded. The scope releases the lease in `finally`, resetting a successful session or recycling a failed one. Runner hooks also clean up task leases and close the pool on forced stop or shutdown.
 
@@ -16,6 +16,7 @@ The owner's preset row accepts `config.LeaseDurationSeconds` (default 30) and `c
 - **Example:**
 
 ```powershell
+Import-DumplingsPlugin 'Browser.Playwright'
 $InstallerUrl = Use-PlaywrightPage -Headless -Stealth -ScriptBlock { param($Page) $null = Open-PlaywrightPage -Page $Page -Uri $DownloadPage; Read-PlaywrightLocator -Page $Page -Selector 'a.download' -Property Attribute -AttributeName href }
 ```
 
@@ -33,6 +34,7 @@ If `-Channel` is omitted, Chromium uses `msedge`, or `chrome` with `-Stealth`. F
 - **Example:**
 
 ```powershell
+Import-DumplingsPlugin 'Browser.Playwright'
 $Evidence = Invoke-PlaywrightFetch -Uri $DownloadPage -Headless -WaitSelector 'a.download' -GoogleSearch:$false
 ```
 

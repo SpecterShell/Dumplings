@@ -63,6 +63,7 @@ For a public `RELEASES` feed that needs only an HTTP GET, set `Source.Provider: 
 For direct retrieval as in `Amazon.AppStream`, use [BOM-aware response decoding and feed conversion](../../../use-dumplings-functions/references/feeds.md#convertfrom-squirrelreleases):
 
 ```powershell
+Import-DumplingsPlugin 'Source.SquirrelReleases'
 $Release = Invoke-WebRequest -Uri $ReleasesUrl | Read-ResponseContent | ConvertFrom-SquirrelReleases | Where-Object { -not $_.IsDelta } | Sort-Object -Property { [ChunkVersion]$_.Version } -Bottom 1
 ```
 

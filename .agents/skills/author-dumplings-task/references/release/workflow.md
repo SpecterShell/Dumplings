@@ -32,6 +32,7 @@ if ($Update.NeedsMetadata) {
   # Required installer evidence must fail the task when it cannot be read.
   $Url = $Candidate.Installer[0].InstallerUrl
   $Context.InstallerFiles[$Url] = $InstallerFile = Get-TempFile -Uri $Url
+  Import-DumplingsPlugin 'Installer.MSI'
   $Candidate.RealVersion = Read-ProductVersionFromMsi -Path $InstallerFile
 
   # Use a verified human-facing fallback, or null if none is available.

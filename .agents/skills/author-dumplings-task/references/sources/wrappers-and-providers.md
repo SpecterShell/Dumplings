@@ -65,6 +65,7 @@ try {
     throw 'The expected nested MSI was not extracted.'
   }
 
+  Import-DumplingsPlugin 'Installer.MSI'
   $MsiInfo = Get-MsiInstallerInfo -Path $MsiPath
   $Context.CurrentState.RealVersion = $MsiInfo.DisplayVersion
 
@@ -113,4 +114,4 @@ Use the [shared vendor data pattern](../task/dependencies-and-providers.md#share
 
 ## Browser-only sources
 
-Use the [scoped browser helper](../../../use-dumplings-functions/references/browser.md#use-playwrightpage) only after ordinary HTTP, source inspection, and official APIs fail. `BLife.CustomCursor` returns a detached value from its lease. Keep browser objects in the lease and do installer parsing or release-note formatting after it ends.
+Use the [scoped browser helper](../../../use-dumplings-functions/references/browser.md#use-playwrightpage) only after ordinary HTTP, source inspection, and official APIs fail; declare `Import-DumplingsPlugin 'Browser.Playwright'` before calling it in a task script. `BLife.CustomCursor` returns a detached value from its lease. Keep browser objects in the lease and do installer parsing or release-note formatting after it ends.

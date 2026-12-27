@@ -12,7 +12,7 @@ $Context.CurrentState.Installer += [ordered]@{
 }
 $Result = Get-DumplingsTaskUpdate -Context $Context -InstallerTracking @{
   Validator = 'ETag'
-  ReadVersion = { param($Path, $Installer) Read-ProductVersionFromMsi -Path $Path }
+  ReadVersion = { param($Path, $Installer) Import-DumplingsPlugin 'Installer.MSI'; Read-ProductVersionFromMsi -Path $Path }
 }
 if ($Result.NeedsMetadata) {
   # Fetch optional release notes in a separate guarded block.

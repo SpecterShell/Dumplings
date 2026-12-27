@@ -7,7 +7,7 @@ description: Select and use shared Dumplings plugin, Core, PowerHTML, and powers
 
 ## Execution context
 
-Use PowerShell 7.4 or later (`pwsh`). Core loads the selected command modules for tasks. For checkout commands, standalone imports, store registration, or owner settings, follow [Load Dumplings plugins](references/plugin-loading.md). Registering a store does not activate all its plugins.
+Use PowerShell 7.6 LTS (`pwsh`). Core loads Eager command modules before invoking a task; tasks calling commands owned by `Activation = 'Lazy'` plugins (such as `Installer.*`, `Task.InstallerCommands`, `Browser.Playwright`, `Provider.Tauri`, or `Data.ProtocolBuffers`) must explicitly call `Import-DumplingsPlugin '<PluginId>'` first (enforced by `Utilities/Testing/Test-TaskScriptLazyImports.ps1` and CI). For checkout commands, standalone imports, store registration, or owner settings, follow [Load Dumplings plugins](references/plugin-loading.md). Registering a store does not activate all its plugins.
 
 After loading the selection, use `Get-Command <Name> -Syntax` to check parameters against an older example. Reuse commands from their owning plugins; do not copy their implementations.
 
