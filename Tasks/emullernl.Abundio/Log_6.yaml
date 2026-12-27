@@ -1,0 +1,26 @@
+StateFormat: 2
+State:
+  Version: 4.8.0
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/emullernl/abundio/releases/download/v4.8.0/Abundio_4.8.0_x64-setup.exe
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/emullernl/abundio/releases/download/v4.8.0/Abundio_4.8.0_x64_en-US.msi
+  Locale:
+  - Locale: en-GB
+    Key: ReleaseNotes
+    Value: |-
+      ✨ New Features & Improvements
+      - Agents can now manage Repeating tasks themselves. Ask an Agent to "check the open pull requests every morning", and it can set that up with the new abundio task commands: list, create, change, pause, run, stop and delete. The Repeating tasks overview shows which Agent made a task and which one changed it last, so nobody can blame the intern. While a run is going, its Agent can only change or pause its own task, so tasks don't quietly breed more tasks. (#350)
+      - Back-to-back runs can say there is nothing to do. An Agent that finds an empty to-do list can now end its run and say how long to wait before the next one. It counts as neither a failure nor one of your Stop after runs, and several in a row are folded into one line. An honest "nothing today" beats looking busy. (#349)
+      🐛 Bug Fixes
+      - A Repeating task no longer fails because its Agent is waiting. A run used to be marked as failed when its Agent went quiet, even if it was only waiting for another Agent or a long build. Abundio now leaves it alone during an abundio wait, and is far more patient when Claude Code, Qwen Code or Grok Build say they have work running in the background. Other Agents get a reminder, and an answer keeps the run going. (#351)
+      - One memory-hungry program no longer takes the whole Abundio server down. When Linux stopped a program on a remote Host for using too much memory, the Abundio server and all its terminals could go with it. The server is now set up to keep running, and only the glutton has to leave the table. Hosts pick this up at their next server update, or when you restart the server from Settings. (#352)
+      - Starting many terminals at once is safer. They used to elbow each other through the same door, which could crash the Abundio server. We suspect this caused a crash seen while several Agents were starting together. They now go in one at a time. (#353)
+      The remote Host features and fixes need the matching server version on the Host, which arrives with the normal server update.
+  - Locale: en-GB
+    Key: ReleaseNotesUrl
+    Value: https://github.com/emullernl/abundio/releases/tag/v4.8.0
+  ReleaseTime: 2026-12-27T14:05:27.0000000Z

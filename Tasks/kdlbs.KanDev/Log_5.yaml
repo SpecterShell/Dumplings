@@ -1,0 +1,245 @@
+StateFormat: 2
+State:
+  Version: 0.111.0
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/kdlbs/kandev/releases/download/v0.111.0/kandev-desktop-windows-x64-Kandev_0.111.0_x64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/kdlbs/kandev/releases/tag/v0.111.0
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Warning
+      macOS, Windows desktop installers in this release are unsigned development builds.
+      They may require manual OS security bypasses and are not trusted downloads.
+      If macOS blocks Kandev after you verify the checksum, run:
+      xattr -d com.apple.quarantine /Applications/Kandev.app
+      Highlights
+      Warnings
+      - Warning · You can roll back to v0.110.0 while both SSO schema versions remain at 1, but running offline Team SSO preparation ends that option even before you enable provider sign-in. Release (#6270) by @carlosflorencio
+      - Warning · Scratch `gh` commands use the workspace-selected CLI/PAT account, with its full provider permissions including writes; use only trusted executors. Chat also shows repository preparation progress before the agent starts. GitHub App access still requires a repository. Release (#6140) by @carlosflorencio
+      Features
+      - Use unified Grok in Kandev and create a separate Grok profile from Cursor in Settings > Agents. You can also run Grok in a terminal on Linux or macOS with a dedicated local worktree. Release (#6282) by @carlosflorencio
+      - Stop now keeps an agent stopped: finished background jobs and scheduled prompts cannot restart it until you send a message or choose Allow wakeups. Release (#6251) by @carlosflorencio
+      - Click the background jobs chip above the chat composer to toggle a floating popover on desktop or an inset bottom drawer on phone without replacing the status chips row. Release (#6254) by @carlosflorencio
+      - You can now follow Oh My Pi's background shell commands, code cells and subagents in the Background Work tab. See what is running and how each job ended, with the output of finished commands and cells. Release (#6141) by @Fclem
+      - When starting an agent session rather than a terminal session, you can continue as soon as Kandev accepts the launch; the new session shows its prompt and preparation progress. Release (#6177) by @carlosflorencio
+      - You can now open files named in task chat in embedded VS Code: on desktop, right-click a file path and select Open in VS Code to go to the referenced line. Release (#6172) by @ZenitK
+      - Configure workflow steps with natural-language completion rules in the workflow editor, backed by verified owners, durable waits, review renewal, and recovery status on desktop and phone. Release (#6088) by @carlosflorencio
+      - Local operators can now review and approve team Single sign-on policy and exact group coverage, manage scoped unit access, and let members connect or cancel their own SSO identity in Settings. Release (#6132) by @carlosflorencio
+      - You can now choose a supported Copilot Fusion tier in your Copilot agent profile for new sessions. Release (#6145) by @carlosflorencio
+      - Remote sessions now survive backend restarts and cold wakes. Kandev reclaims or reattaches the verified remote owner, keeps drafts and queued messages, pauses affected Git reads, and shows clear progress, Check again, or Resume actions on desktop and phone. Release (#6129) by @carlosflorencio
+      - Follow the agent's latest grouped work, reopen completed activity, see your model and effort in the chat composer, and inspect running background jobs inline. Release (#6127) by @carlosflorencio
+      - Team SSO logins now reconcile managed workspace access, sessions, and revocation atomically, with eight-hour deadlines and safer tenant cleanup for shared installations. Release (#6084) by @carlosflorencio
+      Bug Fixes
+      - After you click Stop with queued messages waiting, your next accepted message now turns Auto-run back on automatically. Silent cancellations also clear retained prompt failures so Send Now and follow-ups no longer leave a session stuck or drop unsent queued messages. Release (#6293) by @carlosflorencio
+      - When a fixed agent profile hits a usage limit, the task now shows the wait and keeps your messages queued. Choose Try now to retry early, for example after upgrading your plan. Release (#6303) by @carlosflorencio
+      - Deleting or archiving a Local Docker task now removes its container even if Kandev had been killed or crashed beforehand. Release (#6294) by @carlosflorencio
+      - Agents that wake up after background work can now complete their workflow step without waiting for a message from you. Release (#6288) by @carlosflorencio
+      - Retry runtime now works when a Docker task's first agent start fails: Kandev keeps the container instead of removing it. Release (#6291) by @carlosflorencio
+      - Stopping an agent now settles its running tool cards as cancelled, and a result that arrives after Stop still shows its output or error. Release (#6262) by @carlosflorencio
+      - Docker account fallback now preserves your uncommitted work, and Remote Docker reconnects after SSH interruptions without losing the agent's answer. Release (#6278) by @carlosflorencio
+      - Queued messages now stay with the workflow handoff when a task switches agents, avoiding delivery interruptions during the move. Release (#6266) by @carlosflorencio
+      - Child tasks now keep each repository on its own base branch, so a branch available only in the primary repository no longer blocks setup for secondary repositories. Release (#6263) by @carlosflorencio
+      - Queued messages delivered during startup no longer unnecessarily block session recovery after a restart. Release (#6259) by @carlosflorencio
+      - When an agent starts a session on a new task you have opened, the waiting session and its model are now used if it is the only session, unused, on the same agent and executor profile, and no workflow step owns it. Release (#6241) by @carlosflorencio
+      - A parent task's agent is no longer stopped mid-work when a finished subtask or PR event moves it to a step that starts the agent; the step prompt now waits for the current turn. Release (#6194) by @carlosflorencio
+      - When an agent no longer offers a saved launch setting, Kandev removes that stale choice, continues the session, and explains the change. Release (#6199) by @carlosflorencio
+      - GitLab merge requests now trigger the When PR Merged and When PR Closed workflow events, so linked cards move on their own. A merged GitHub PR now also waits for any open GitLab merge request on the same task. Release (#6185) by @nova28
+      - You can now follow an agent's work in Task Chat without the “Working...” row flickering between tool calls; the live status stays in one row. Release (#6191) by @carlosflorencio
+      - Copilot background commands now stay visible, and every new stretch of silence brings back the waiting notice. Release (#6174) by @carlosflorencio
+      - Typing in repository pickers now searches all accessible GitHub and GitLab repositories instead of only the 100 most recently active, and shows loading or error states instead of "No repositories found." Release (#6200) by @carlosflorencio
+      - If your SSH connection drops during a prompt, Kandev can reconnect and show the answer even if the agent finished while you were offline. Release (#6198) by @zeval
+      - Mid-turn provider failover now launches the next account after a usage limit, including for agent-started turns, and continues from saved context instead of resending your last prompt. Release (#6201) by @carlosflorencio
+      - Sessions no longer stay stuck showing as working after a queued message races a refused message; they return to idle when the agent finishes. Release (#6190) by @carlosflorencio
+      - SSH sessions can resume after the remote host reboots instead of leaving new messages queued. Release (#6110) by @arturict
+      - ACP v2 tasks no longer stay stuck on "Background work is running" after a background shell finishes. Release (#6184) by @HarryMtv
+      - Remote tasks reconnect more reliably when you return, with quieter progress and clearer recovery guidance. Release (#6169) by @carlosflorencio
+      - Claude five-hour usage limits now appear as a localized quota recovery card with model and reset details instead of a generic ACP foreground error. Release (#6175) by @HarryMtv
+      - Low disk pressure no longer strands a session: once storage stays writable for 60 seconds, Kandev can resume the session automatically while honoring user actions and limiting repeated attempts. Release (#6126) by @carlosflorencio
+      - Deleting an agent session on macOS now succeeds when the OS briefly refuses to signal an already-exiting process group; sessions with live or unconfirmed work are still kept. Release (#6171) by @carlosflorencio
+      - Your original instruction now stays saved during automatic fallback, and its blocked warning clears only after the successor accepts it. Release (#6156) by @carlosflorencio
+      - Stopping Copilot agent-started work now confirms the agent has exited before Send Now dispatches a queued message, preventing stale work from continuing or competing with the replacement prompt. Release (#6152) by @carlosflorencio
+      - You now retain reported usage from failed prompts, recover attributable spend after session resumes, and see when a session total may be incomplete. Release (#6121) by @carlosflorencio
+      - Managed code-server installs now preserve native hard-linked module aliases, including the argon2 binding that embedded VS Code needs on Linux ARM64. Release (#6150) by @carlosflorencio
+      - Context reset now replays saved boolean preferences from pre-ACP v2 sessions as `true` or `false`, allowing resets to complete with agents that reject legacy `on` and `off` values. Release (#6151) by @carlosflorencio
+      - Select your host GitHub account in a trusted single-user Sprites profile to attach PR screenshots and push task branches. Replace retired GitHub CLI selections to enable access. Release (#6142) by @carlosflorencio
+      - Messages sent while changing models now reach the new agent with their attachments, including when Kandev reuses a Kubernetes workload. Release (#6153) by @carlosflorencio
+      - Archive cleanup now removes files created by repository cleanup scripts, so affected worktree archives can finish. Release (#6149) by @carlosflorencio
+      - The Settings menu no longer marks the Dynamic agent as not installed. Release (#6111) by @arturict
+      - Antigravity CLI turns that hit a quota limit now fail instead of looking successful, so dynamic profiles can fall back to their next candidate. Release (#6137) by @PiotrKrzyzek
+      - Repeated Resume now succeeds when an agent is already working, so long-running tasks no longer fail after the launch timeout. Release (#6119) by @carlosflorencio
+      - ACP v2 sessions now preserve sanitized quota errors, letting eligible dynamic routes switch accounts when a provider limit is reached. Release (#6118) by @carlosflorencio
+      - You’ll now receive an alert when an agent turn stops and waits for you to resume the session. Release (#6120) by @carlosflorencio
+      - Single-repository SSH sessions now use their verified current branch for change-request creation and generated title updates, including when a missing observation is recovered after launch. Release (#6109) by @carlosflorencio
+      - When you open a task on a sleeping Sprites v1 or v2 workspace, Kandev wakes eligible sessions and reconnects to your existing conversation. Release (#6108) by @carlosflorencio
+      - You can connect an existing GitHub App installation to independent workspaces through verified OAuth without reinstalling it or changing repository access. Release (#6092) by @SanderKnape
+      - Pull requests from secondary task repositories now attach correctly after a push, even when the checkout directory retains the previous branch name. Release (#6106) by @carlosflorencio
+      - Antigravity users can now view native rich output, including file previews, in the chat. Release (#6105) by @carlosflorencio
+      - Claude background jobs now appear once with their description and can be stopped from job details when supported; idle context compaction no longer leaves sessions stuck working. Release (#6113) by @carlosflorencio
+      - Remote executor setup failures now show clear recovery steps instead of misleading continuity warnings, OpenCode credential errors identify the failing stage, and failed sibling tabs can still browse the shared workspace. Release (#6112) by @carlosflorencio
+      - You can create another Sprites.dev profile from the executor page and select a separate API token for it. Release (#6100) by @carlosflorencio
+      - Session Cost settings now reflect saved changes immediately and open Token Usage for the workspace you selected. Release (#6103) by @carlosflorencio
+      - On OpenCode 2.4.2, 2.5.1 and 2.6.3, Pause wakeups keeps background jobs running and prevents them from restarting the agent after you stop a response. Release (#6085) by @carlosflorencio
+      Performance
+      - Tasks with long tool runs now open on the conversation without the scroll position jumping; tool activity loads when you expand a group. Release (#6176) by @carlosflorencio
+      All merged PRs (122)
+      Features (21)
+      - support unified Grok CLI (#6282) by @carlosflorencio
+      - wait for quick checks before requesting full CI (#6261) by @carlosflorencio
+      - keep agents stopped after explicit Stop (#6251) by @carlosflorencio
+      - show background jobs in a toggleable popover and phone drawer (#6254) by @carlosflorencio
+      - show OMP background jobs in Background Work (#6141) by @Fclem
+      - return new agent dialog on launch acceptance (#6177) by @carlosflorencio
+      - resize and auto-fit workflow step instructions (#6192) by @carlosflorencio
+      - open chat file references in embedded VS Code (#6172) by @ZenitK
+      - let plugins contribute repository providers for workflow and prompt sync (#6139) by @JnManso
+      - quiet inline status items above the chat composer (#6186) by @carlosflorencio
+      - enforce workflow completion ownership and recovery (#6088) by @carlosflorencio
+      - use workspace GitHub identity and show startup progress (#6140) by @carlosflorencio
+      - add team SSO access management UI (#6132) by @carlosflorencio
+      - expose agent identity for session usage (#6155) by @carlosflorencio
+      - add Copilot Fusion profile support (#6145) by @carlosflorencio
+      - recover retained remote sessions across restarts (#6129) by @carlosflorencio
+      - improve chat activity and model selection (#6127) by @carlosflorencio
+      - reconcile team SSO logins atomically (#6084) by @carlosflorencio
+      - add on-demand Go build diagnostics (#6095) by @carlosflorencio
+      - evaluate offline Go package impact evidence (#6089) by @carlosflorencio
+      - add built-in Mistral Vibe ACP agent with read-only login guard (#6074) by @eapetitfils
+      Bug Fixes (83)
+      - ignore autovacuum workers in sso recovery peer checks (#6306) by @carlosflorencio
+      - keep session targets valid when a step is deleted (#6245) by @sakur35a
+      - count fork pull request runs in Full CI Gate (#6297) by @carlosflorencio
+      - repair Cursor launch tests and serde_json audit failure (#6300) by @carlosflorencio
+      - deliver queued messages after Stop and Send Now (#6293) by @carlosflorencio
+      - show provider limit waits and let users try again early (#6303) by @carlosflorencio
+      - remove docker container of a task deleted after a crash (#6294) by @carlosflorencio
+      - let self-started turns complete their workflow step (#6288) by @carlosflorencio
+      - select one matching repository for observation links (#6287) by @carlosflorencio
+      - keep docker container when first agent start fails (#6291) by @carlosflorencio
+      - make ACP cancellation ordered and keep tool outcomes accurate (#6262) by @carlosflorencio
+      - clean up detached OpenCode servers on Linux (#6275) by @jcfs
+      - preserve binary rollback before Team SSO preparation (#6270) by @carlosflorencio
+      - preserve Docker workspaces and reconnect interrupted delivery (#6278) by @carlosflorencio
+      - keep agent review requests advisory (#6274) by @carlosflorencio
+      - reconcile Codex background shell exits on resume (#6277) by @carlosflorencio
+      - correct background work and ACP auth advisories (#6273) by @carlosflorencio
+      - align background indicators with Claude job state (#6265) by @carlosflorencio
+      - polish chat status and composer indicators (#6267) by @carlosflorencio
+      - restore Codex rich output from opening updates (#6268) by @carlosflorencio
+      - protect queued prompts during agent switches (#6266) by @carlosflorencio
+      - scope child base overrides by repository (#6263) by @carlosflorencio
+      - preserve queued handoff delivery across restarts (#6259) by @carlosflorencio
+      - preserve fresh start after context reset (#6258) by @carlosflorencio
+      - show accurate status icons for failed and unfinished tool cards (#6260) by @iceyy-y
+      - compact background work delivery payloads (#6202) (#6256) by @carlosflorencio
+      - allow promotion after ceiling deferral clears (#6257) by @carlosflorencio
+      - start the unused prepared session on explicit spawn (#6241) by @carlosflorencio
+      - keep a busy parent's turn when a move auto-starts its next step (#6194) by @carlosflorencio
+      - recover from cursor stream reset and duplicate worktree reports (#6237) by @carlosflorencio
+      - refresh SSH status while tasks launch (#6247) by @zeval
+      - show when executor policy blocks MCP servers in a task (#6196) by @zeval
+      - bind recovery to the original launch receipt (#6197) by @zeval
+      - confirm CI changes and label workflow notifications (#6216) by @zeval
+      - continue without unavailable launch settings (#6199) by @carlosflorencio
+      - move cards when a linked GitLab merge request is merged or closed (#6185) by @nova28
+      - keep the chat working row stable (#6191) by @carlosflorencio
+      - surface background work during silent agent stalls (#6174) by @carlosflorencio
+      - search all remote repositories in pickers (#6114) (#6200) by @carlosflorencio
+      - replay deferred prompt_ensure without waiting for the turn (#5812) by @dreampiler
+      - recover interrupted prompts without resending them (#6198) by @zeval
+      - launch mid-turn failover successors and agent-started turns (#6201) by @carlosflorencio
+      - release unused turns after refused peer messages (#6190) by @carlosflorencio
+      - release recovery guard after a verified controller absence (#6110) by @arturict
+      - record turn boundaries for background parking (#6184) by @HarryMtv
+      - surface refused turns and repair ACP replay, GitLab links and route recovery (#6187) by @carlosflorencio
+      - restore remote task sessions seamlessly (#6169) by @carlosflorencio
+      - reconnect promptly when a workspace becomes ready (#6173) by @ZenitK
+      - show Claude quota recovery card from typed diagnostics (#6175) by @HarryMtv
+      - resume sessions after disk pressure (#6126) by @carlosflorencio
+      - restore workspace path of re-adopted sessions (#6158) by @ZenitK
+      - confirm process group exit after signal errors (#6171) by @carlosflorencio
+      - align chat command headers (#6168) by @carlosflorencio
+      - preserve message delivery across automatic fallback (#6125) (#6156) by @carlosflorencio
+      - reserve remote recovery generation on PostgreSQL (#6160) by @carlosflorencio
+      - keep Changes panel commit rows on one line (#6159) by @carlosflorencio
+      - confirm Copilot interruption before replacement (#6152) by @carlosflorencio
+      - preserve usage from interrupted turns (#6027) (#6121) by @carlosflorencio
+      - recover stalled preview pages (#6146) by @carlosflorencio
+      - restore hard links in managed tool archives (#6150) by @carlosflorencio
+      - replay boolean config after context reset (#6151) by @carlosflorencio
+      - enable GitHub CLI access and Git push (#6142) by @carlosflorencio
+      - preserve full message on model change (#6138) (#6153) by @carlosflorencio
+      - rewind directory before removal (#6124) (#6149) by @carlosflorencio
+      - stop marking the Dynamic agent as not installed (#6111) by @arturict
+      - read agy CLI error steps behind end_turn (#6135) (#6137) by @PiotrKrzyzek
+      - prevent active resume timeout failures (#6116) (#6119) by @carlosflorencio
+      - preserve ACP v2 provider errors for failover (#6115) (#6118) by @carlosflorencio
+      - notify on recoverable turn failures (#6120) by @carlosflorencio
+      - resolve SSH clone session heads (#6097) (#6109) by @carlosflorencio
+      - reconnect sleeping workspaces on task focus (#6108) by @carlosflorencio
+      - connect existing app installations through OAuth (#6092) by @SanderKnape
+      - keep passive recovery out of active startup (#6107) by @HarryMtv
+      - expand secret binding placeholders in headers and env (#6081) by @sebacaccaro
+      - discover PRs from secondary checkouts (#6106) by @carlosflorencio
+      - restore Antigravity rich output calls (#6105) by @carlosflorencio
+      - unify Claude background jobs and compaction turns (#6113) by @carlosflorencio
+      - stabilize remote failure recovery and workspace continuity (#6112) by @carlosflorencio
+      - open Sprites profile form from Add action (#6100) by @carlosflorencio
+      - refresh import settings and preserve session agent identity (#6103) by @carlosflorencio
+      - isolate durable delivery for each wake (#6094) by @carlosflorencio
+      - retain quiet Claude background shell output (#6093) by @carlosflorencio
+      - let users pause background wakeups (#6085) by @carlosflorencio
+      Performance (1)
+      - load the conversation first and fetch tool activity on demand (#6176) by @carlosflorencio
+      Documentation (1)
+      - add provider usage reporting spec pair (#5817) by @dreampiler
+      Other changes (16)
+      - stabilize stale process group handle coverage (#6304) by @carlosflorencio
+      - run team sso validation only for sso changes (#6296) by @carlosflorencio
+      - exempt repository-branch PRs from workflow approval (#6295) by @carlosflorencio
+      - keep run-full-ci active across commits (#6286) by @carlosflorencio
+      - start labeled Full CI runs when quick checks pass (#6289) by @carlosflorencio
+      - bound backend static checkout and add quick-admission check (#6284) by @carlosflorencio
+      - cover all release upgrade summary scenarios (#6283) by @carlosflorencio
+      - reduce redundant review-first gate and verdict jobs (#6269) by @carlosflorencio
+      - verify affected Vitest selection offline (#6279) by @carlosflorencio
+      - stabilize trusted gate and browser fixtures (#6255) by @carlosflorencio
+      - add review-first CI admission and trusted gate (#6239) by @carlosflorencio
+      - stabilize browser and upgrade checks (#6238) by @carlosflorencio
+      - guard plan packages from large media (#6144) by @carlosflorencio
+      - enforce Copilot skill prompt budget (#6143) by @carlosflorencio
+      - bound windows go vet memory and keep every finding (#6104) by @carlosflorencio
+      - evaluate affected frontend unit tests (#6090) by @carlosflorencio
+      External agents
+      - Portable skill ZIP
+      - OpenAPI document
+  ReleaseTime: 2026-12-27T13:40:25.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: kdlbs.KanDev
+    PackageVersion: 0.111.0
+    SourceVersion: 0.111.0
+    PackageLocale: en-US
+    PublicationBindings:
+    - Mode: PullRequest
+      Writer:
+        Kind: GitHub
+        RepositoryId: "395891736"
+        ManifestPath: manifests
+      Destination:
+        Kind: GitHub
+        RepositoryId: "197275551"
+        ManifestPath: manifests
+      BaseRef: master
+  Lookup:
+    Repository: kdlbs/kandev
+    Tag: v0.111.0
+    ReleaseId: "499587187"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []
