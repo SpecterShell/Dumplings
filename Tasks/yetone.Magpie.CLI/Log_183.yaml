@@ -1,0 +1,29 @@
+StateFormat: 2
+State:
+  Version: 0.1.7873
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.7873/magpie-cli-windows-amd64.exe
+  - Architecture: arm64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.7873/magpie-cli-windows-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Performance Improvements
+      Masking
+      - With masking on, a request with a very long key or deep nesting no longer takes memory or time out of all proportion to its size. A 402 KB request made magpie allocate 783 MB; now it is at most 40 times the request's size. One of under 300 KB nested about 5,000 deep took 2.5 seconds to mask; now under 20 ms. Anyone holding a gateway key, or a program on this computer, could send one.
+      - A request with a signed block under an empty key is now masked in the rest of it too, and when a key is written twice, only the value that is signed goes as it is.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      性能改进
+      脱敏
+      - 开着脱敏时，键名特别长或嵌套特别深的请求，不再占用远超自身大小的内存和时间。以前一个 402 KB 的请求要分配 783 MB 内存，现在最多是请求大小的 40 倍；一个不到 300 KB、嵌套约 5,000 层的请求，脱敏要 2.5 秒，现在不到 20 毫秒。持有网关密钥的人或本机上的程序都能发出这样的请求。
+      - 请求里有签名内容放在空键名下时，其余部分现在也会脱敏；同一个键写了两次时，只有带签名的那个值保持原样。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/yetone/magpie/releases/tag/v0.1.7873
+  ReleaseTime: 2026-12-27T19:45:28.0000000Z
