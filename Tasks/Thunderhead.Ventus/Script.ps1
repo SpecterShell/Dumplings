@@ -13,7 +13,7 @@ $Context.CurrentState.Version = $Revision -replace '^20'
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
-  InstallerType = 'msi'
+  InstallerType = 'wix'
   InstallerUrl  = "https://www.thunderheadeng.net/releases/Ventus-$($Revision.Replace('.', '-'))-x64-en.msi"
 }
 
