@@ -1,0 +1,53 @@
+StateFormat: 2
+State:
+  Version: 0.1.7880
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.7880/magpie-cli-windows-amd64.exe
+  - Architecture: arm64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.7880/magpie-cli-windows-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Performance
+      The main window takes about 3 MB (5%) less memory until you open the Library page.
+      Opening the main window used to load the code of every page at once. The two biggest pages, Library and Routing, are 2 MB of code together, and it was loaded even if you never opened them. Now each of them is loaded the first time you go to it, or a moment before, as the pointer goes down on its entry in the sidebar.
+
+      |                                              | Before (v0.1.7870) | After (v0.1.7880) | Change |
+      | -------------------------------------------- | ------------------ | ----------------- | ------ |
+      | Memory of the window's process at start      | 64.7 MB            | 61.9 MB           | −4%    |
+      | The same a little later, once it has settled | 64.0 MB            | 60.9 MB           | −5%    |
+      | Its memory once Routing was opened           | 66.5 MB            | 62.7 MB           | −6%    |
+
+      You gain it as long as the window is open and you haven't been to both pages. Once both have been opened, all the code is loaded, and we measured no reliable difference. The CPU time to start the window is almost the same (0.49 s before, 0.47 s now). The first time you open Routing or Library costs about 0.02 to 0.03 s more than before, because that is when its code is read; after that it is the same.
+      What the window shows and does stays the same.
+      Averages of 41 starts of each version (13 for the last row), the two versions taking turns, on an Apple M4 Pro with a copy of real data. Measured on macOS; Windows and Linux get the same page but weren't measured.
+      Performance Improvements
+      Library
+      - The app starts faster and uses less memory by not loading the Library and Routing pages' scripts at startup.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      性能
+      在你打开资源库之前，主窗口的内存一直少占大约 3 MB（5%）。
+      以前一打开主窗口，就会把所有页面的代码一次全部加载进来。其中最大的两个页面是资源库和路由，代码加起来有 2 MB，就算你从来不打开它们也会加载。现在这两个页面的代码会等到你第一次打开它们时才加载，鼠标在侧边栏的入口上按下的那一刻就开始。
+
+      |                      | 之前（v0.1.7870） | 现在（v0.1.7880） | 变化 |
+      | -------------------- | ----------------- | ----------------- | ---- |
+      | 窗口进程启动后的内存 | 64.7 MB           | 61.9 MB           | −4%  |
+      | 过一会儿稳定下来之后 | 64.0 MB           | 60.9 MB           | −5%  |
+      | 打开过路由之后       | 66.5 MB           | 62.7 MB           | −6%  |
+
+      窗口开着、这两个页面又没有都打开过的时候，就能一直省下这些内存。两个页面都打开过以后，代码就全部加载了，我们没有测到可靠的差别。启动窗口用的 CPU 时间几乎没变（之前 0.49 秒，现在 0.47 秒）。第一次打开路由或资源库时，会比以前多花大约 0.02 到 0.03 秒，因为代码是在那时才读取的；之后再打开就和以前一样了。
+      窗口的显示和操作都和以前一样。
+      以上是两个版本轮流启动、各 41 次的平均值（最后一行是各 13 次），机器是 Apple M4 Pro，数据是真实数据的副本。只在 macOS 上测过；Windows 和 Linux 用的是同一个页面，但没有测量。
+      性能改进
+      资源库
+      - 应用启动更快，占用内存更少，因为启动时不再加载 Library 和 Routing 页面的脚本。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/yetone/magpie/releases/tag/v0.1.7880
+  ReleaseTime: 2026-12-27T21:20:35.0000000Z

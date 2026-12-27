@@ -1,0 +1,47 @@
+StateFormat: 2
+State:
+  Version: 0.1.9.050
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.050/KuKu-Remote-windows-x64-setup.exe
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.050/KuKu-Remote-windows-x64.msi
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.9.050
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.9.050
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      P2P 与局域网直连全链路稳定性修复与自动化回归、合入 PR #115 输入法修复、修复 RTX 4090 D NVENC 零拷贝 (#113)、Win10 虚拟屏零输出恢复、Ubuntu 登录前服务自愈与 macOS SCStream 零帧假活
+      📋 中文更新说明
+      - [修复 · net] 修复局域网直连首帧前 UDP 降级连发误触 1 小时熔断、随机 UDP 端口 59664 混入 TCP 探活池及健康局域网 0 帧误拆连切中继问题
+      - [修复 · net] 修复被控端 list_targets 同步阻塞、macOS 断连捕获锁竞争、listener EMFILE 静默空转与 Fake-IP/VPN/跨网段/休眠唤醒/OTA 续连重连稳定性问题
+      - [优化 · net] 优化 4K 大 IDR UDP 重组窗口、伪局域网判定防抖与对称 NAT prflx 竞速窗口，新增 62 项确定性全场景 P2P 自动化回归测试套件
+      - [修复 · input] 合入社区 PR #115（修复 #114，感谢 @Ryan119911）：移除 Windows 跨进程 WM_IME_CONTROL(IMC_SETOPENSTATUS) 与 25ms 重抑延迟线程、失焦自动恢复本机窗口 IME；Windows 被控端 ReleaseAll 仅释放实际按下或记录的修饰键；Linux 已解锁会话下 wake_screen 不再误点按 KEY_LEFTSHIFT 导致 fcitx/搜狗输入法循环切换
+      - [修复 · windows] 修复 Windows NVENC GPU 零拷贝在 RTX 4090 D 等全系显卡上因 SharedD3d11BgraTexture 仅设 D3D11_BIND_SHADER_RESOURCE 导致 CreateVideoProcessorInputView 返回 0x80070057 回退 CPU 拷贝的问题（#113），并补齐 60/1 帧率描述、CheckVideoProcessorFormat 校验与关闭驱动自动后处理；修复 Windows 虚拟屏在 MttVDD 管道可达但 0 输出时 fast_path_pipe 误走 cmd=none 死锁、跳过二轮 PnP/安全 XML 恢复、状态误报就绪及漏识别 Zako 适配器的问题，补齐 os_build 与 Win10 兼容诊断
+      - [修复 · linux] 修复 Ubuntu Linux 桌面版更新重启后登录前服务离线与诊断混淆：为 kuku-remote.service 补齐 StartLimitIntervalSec=0 与 (deleted) 路径清洗，postinst 与 install-linux.sh 升级时执行单元自愈、reset-failed 与 enabled 服务 restart（不再误用 try-restart）；登录前服务启动不再阻塞在云端探测，新增开机 DHCP 网卡变更检测与周期局域网发现广播；kuku-remote-agent status 支持识别并展示桌面登录前服务状态；补齐 NVIDIA DPMS 息屏下 prefer_drm 的 monitor_count=0 占位唤醒恢复
+      - [修复 · macos] 修复 macOS SCStream 在静止/锁屏状态下 _active=YES 但 0 帧假活（_lastPixelBuf=NULL, _h264Seq=0）永不自愈且 requestRemoteKeyframe 为空操作的问题（新增限频单次抓屏首帧回退与 1.5s 零帧自动重启）；修复断连 2.5s 清理线程在快速重连热复用后误杀活跃捕获会话的竞态；异步化 server.rs 剩余 5 处同步 list_targets() 调用、补齐首帧前单包 VIDEO_ACK_FLAG_DEMOTE_UDP、修复 App.tsx 3 处 TypeScript 类型错误及并行单测全局云租约隔离
+      🙏 Community Contributors & Acknowledgements / 社区贡献致谢
+      - @Ryan119911 (#115): Fix Windows global IME switch to English during remote sessions and nested remote (Win->Win->Ubuntu) IME oscillation (#114 / #115) · 修复 Windows 远控强切本机全局英文输入法与嵌套远控（Win→Win→Ubuntu）静置输入法中英文循环切换（#114 / #115）
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      KuKu Remote v0.1.9.050 (2026-12-28)
+      Comprehensive P2P & LAN direct stability fixes and automated regression suite & Merge PR #115 IME fixes, fix NVENC zero-copy 0x80070057 (#113), Win10 MttVDD recovery, Linux pre-login self-healing, and macOS SCStream zero-frame stall
+      🐛 Bug Fixes
+      - net: Fix pre-frame0 UDP demote burst triggering 1h breaker lockout, ephemeral UDP port leakage into TCP probe pools, and healthy LAN zero-frame teardown to relay
+      - net: Fix host list_targets blocking on session runtime, macOS disconnect capture lock contention, EMFILE listener spin, Fake-IP/VPN/cross-subnet/wakeup/OTA reconnect resilience
+      - input: Merge community PR #115 (fixes #114, thanks @Ryan119911): remove cross-process WM_IME_CONTROL(IMC_SETOPENSTATUS) and 25ms reassert thread with blur IME restore; only emit KEYEVENTF_KEYUP for tracked/OS-down modifiers in Windows ReleaseAll; restrict Linux wake_screen KEY_LEFTSHIFT tap to pre-login/lockscreen sessions
+      - windows: Fix Windows NVENC GPU zero-copy CreateVideoProcessorInputView E_INVALIDARG (0x80070057) (#113) by adding D3D11_BIND_RENDER_TARGET (with BindFlags=0 fallback), nominal 60/1 rates, CheckVideoProcessorFormat, and disabling auto-processing; fix MttVDD pipe-alive 0-output cmd=none lockout with RELOAD_DRIVER/safe-XML/PnP bounce recovery, accurate host status, Zako adapter classification, and Win10 os_build telemetry
+      - linux: Harden Ubuntu Linux pre-login kuku-remote.service upgrades and reboot recovery: add StartLimitIntervalSec=0 and strip (deleted) ExecStart paths, heal units with reset-failed + restart in postinst/install-linux.sh, avoid blocking boot bind on cloud profile refresh, add DHCP NIC-change LAN beacon re-broadcast, show Desktop pre-login service state in kuku-remote-agent status, and add DPMS-off DRM monitor fallback for wake recovery
+      - macos: Fix macOS stalled zero-frame SCStream (_active=YES, _lastPixelBuf=NULL) with rate-limited single-shot Frame-0 fallback and 1.5s stalled auto-restart; fix pause_capture_on_disconnect killing active reconnected sessions at 2.5s; offload remaining 5 sync backend.list_targets() calls on kuku-krp-session; send single VIDEO_ACK_FLAG_DEMOTE_UDP on is_pre_frame0_cold; fix 3 TS errors in App.tsx and parallel test cloud-lease isolation
+      ✨ Improvements & Architecture
+      - net: Tune 4K IDR UDP reassembly window, pseudo-LAN detection hysteresis, and symmetric NAT prflx tiebreak; add 62-case deterministic P2P regression suite
+  RealVersion: 0.1.9
+  ReleaseTime: 2026-12-27T20:00:58.0000000Z
