@@ -365,4 +365,28 @@ Describe 'Repository governance guards' -Tag Unit {
     }
     $Violations | Should -BeNullOrEmpty
   }
+
+  It 'requires every Lazy plugin with modules to declare valid Exports in Plugin.psd1' {
+    $LayoutMod = Import-Module (Join-Path $Script:CoreRoot 'Libraries\PluginLayout.psm1') -Scope Local -PassThru -ErrorAction Stop
+    $PluginsDir = Join-Path $Script:PluginsRoot 'Plugins'
+    $Manifests = @(Get-ChildItem -Path $PluginsDir -Filter 'Plugin.psd1' -Recurse -File | Sort-Object FullName)
+    $Violations = [Collections.Generic.List[string]]::new()
+    $LazyCount = 0
+    foreach ($Manifest in $Manifests) {
+      try {
+        $Desc = & $LayoutMod.ExportedCommands['Read-DumplingsPluginDescriptor'] -Path $Manifest.FullName
+      } catch {
+        $Violations.Add("$($Manifest.Directory.Name): $($_.Exception.Message)")
+        continue
+      }
+      if (($Desc['Activation'] ?? 'Eager') -ceq 'Lazy' -and @($Desc.Modules).Count -gt 0) {
+        $LazyCount++
+        if (-not $Desc.Contains('Exports')) {
+          $Violations.Add("$($Desc.Id): Activation='Lazy' with Modules requires declarative Exports in Plugin.psd1")
+        }
+      }
+    }
+    $LazyCount | Should -BeGreaterThan 0
+    $Violations | Should -BeNullOrEmpty
+  }
 }
