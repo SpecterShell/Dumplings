@@ -1,0 +1,34 @@
+StateFormat: 2
+State:
+  Version: 0.99.29
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/LingCore/WinShun/releases/download/v0.99.29/WinShun-0.99.29-x64-offline-setup.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      Win 顺 0.99.29 新增搜索框关闭超时自动清空、搜索面板按名称包含的词筛选和桌面盒子多标签合并。修复空格预览失效、贴图菜单被自动识字打断、鼠标手势启动程序不置顶及按意思找本机嵌入超时，并全面优化列表、设置、索引和插件流畅度。WinShun 0.99.29 adds idle auto-clear for the search box, name-contains filtering in the search panel and multi-tab merging in Desktop Boxes, while fixing Space preview drops, pin menu interruptions, mouse gesture foreground handoff, local embedding timeouts and overall UI, search and plugin responsiveness.
+      新功能
+      - 搜索框闲置自动清空（#874）在 设置 › 结果列表 › 操作习惯 › 重新打开时清空搜索 中，可按关闭后经过 1、5、10、30 分钟或每次打开自动清空上次输入并回到全部，短时间连续使用时保留原搜索词，隔久再开自动归零。
+      - 搜索面板按名称词筛选 侧栏和顶部筛选栏共用名称输入框，新增按名称包含的词筛选（多个词用空格隔开且全部匹配），在搜索文件内容时可继续按文件名收敛结果，正文关键词保持不变。
+      - 桌面盒子 1.12.0 拖动任意盒子到目标盒标题栏即可合并为多标签页（卷起状态也支持），右键菜单新增合并到与重命名，标签过多时支持滚轮切换与下拉选择；收紧相邻盒子吸附间距与网格间距，按类型收纳时保留回收站和此电脑，并防止菜单和盒子激活把桌面抬到其他程序前面。
+      改进与修复
+      - 空格预览与快捷交互 分开判断各键连发并在发现漏收后自动恢复监听，修复空格预览偶发失效（#875）。鼠标手势 2.14.1 启动程序或网址前将前台权限交给 Win 顺，使启动的软件稳定浮在最上层（#878）。
+      - 截图、按意思找与本地模型 截图与录屏 1.9.1 在贴图右键菜单打开时静默接收自动识字结果，不再打断菜单操作（#877），并优化俄语鼠标穿透提示与马赛克计算。按意思找 1.3.10 与本地模型 1.2.10 修复本机嵌入批量超时与假停机，自动检测休眠唤醒、拆半重试并丢弃客户端已断开的排队请求（#879）。
+      - 流畅度与内存优化 剪贴板、搜索面板与设置页精简绑定和委托重建，设置切分类改用异步分批预建并替换缺字图标消除首次建组卡顿；名字搜索加速表采用紧凑存储并随快照持有匹配缓存防止并发归还闪退；同步优化 22 个官方插件与内置插件的排序、缓存与匹配热路径。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      What's new
+      - Idle auto-clear for the search box (#874) upgrades Clear search on open into a selector under Settings › Results › Habits: Never, After 1, 5, 10 or 30 minutes, or Every open, keeping recent searches during quick back-to-back use and resetting to All after longer breaks.
+      - Name-contains filter in the search panel unifies the sidebar and top filter bar inputs and adds a Contains field (multiple space-separated words all match), letting you narrow file-content results by filename without changing the content query.
+      - Desktop Boxes 1.12.0 lets you drag any box onto another title bar to merge them into tabs (including collapsed boxes), adds Merge into and Rename to the menu, handles overflowing tabs with wheel scrolling and a picker, tightens snapping gaps, preserves Recycle Bin and This PC during category organizing and stops menus or activation from lifting the desktop over other apps.
+      Improvements and fixes
+      Space preview now tracks key repeats per key and recovers its listener after missed events (#875). Mouse gestures 2.14.1 hands foreground permission to WinShun before launching programs or URLs so opened windows surface reliably (#878).
+      Screenshot and recording 1.9.1 receives automatic OCR results silently while a pin context menu is open (#877), shortens a truncated Russian hint and optimizes blur. Search by meaning 1.3.10 and Local models 1.2.10 fix local embedding batch timeouts and false stalls with sleep-aware split retries and disconnected-client pruning (#879).
+      Clipboard, search panel and settings views cut delegate churn and switch pages asynchronously without glyph-fallback stalls; the file-name search accelerator compacts entry storage and binds its match cache to the snapshot for safe concurrent trimming; 22 official plugins and bundled plugins receive hot-path optimizations.
+  - Key: ReleaseNotesUrl
+    Value: https://github.com/LingCore/WinShun/releases/tag/v0.99.29
+  ReleaseTime: 2026-12-27T06:39:25.0000000Z

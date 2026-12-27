@@ -1,0 +1,30 @@
+StateFormat: 2
+State:
+  Version: 0.15.1
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/SlassGear/magi-dock/releases/download/v0.15.1/magi-dock_0.15.1_windows_amd64.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/SlassGear/magi-dock/releases/download/v0.15.1/magi-dock_0.15.1_windows_arm64.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Highlights
+      - Idle sessions go to sleep again. MCP servers that started after an agent was ready (or for a Codex subagent) were taken for work left running, so the agent never slept. Claude and Codex sessions now stay awake only for commands and subagents still at work, or processes that outlived their command. On Windows the old rule still applies.
+      - Other things that kept an agent running for good are fixed: an agent that failed to start, a preview whose dev server is gone (after 5 minutes), and log lines from MCP servers.
+      - A message Codex refuses no longer leaves the queue stuck. The queue pauses, as after a failed turn, and you can resume it.
+      - A Codex subagent's background commands now show in the background tray and can be stopped there.
+      Changelog
+      - 8c8a68835909b77919fb03e39978d95035a6ee11 fix(codex): let an engine sleep whose MCP servers started late
+      - 422f43e97208101e69d388e6e1001daf12ded9b7 fix: put engines to sleep that failed to start or only look busy
+      - 80fead7460222434b1572894270fcf223bf19fd6 test: give each manager its own terminal retry wait
+      - aeb013647efc510f9ae8f2f964de0c0126d0d825 test: keep tests away from the developer's Claude and Codex sessions
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/SlassGear/magi-dock/releases/tag/v0.15.1
+  ReleaseTime: 2026-12-27T06:15:24.0000000Z
