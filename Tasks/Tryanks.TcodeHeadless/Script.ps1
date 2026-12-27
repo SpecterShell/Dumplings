@@ -29,11 +29,38 @@ if ($Update.NeedsMetadata) {
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
     if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
+      $ReleaseNotesObject = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+      $FormatTcodeNotes = {
+        param([bool]$DropWhatsChanged)
+        $Skip = $false
+        $SkippedHeadingLevel = 0
+        $Nodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+          if ($Node.Name -match '^h([1-6])$') {
+            $HeadingLevel = [int]$Matches[1]
+            if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
+              $HeadingText = [System.Net.WebUtility]::HtmlDecode($Node.InnerText)
+              $Skip = if ($DropWhatsChanged) {
+                $HeadingText -match "(?i)^\W*(?:Docker\b|Downloads?|Install(?:ation)?|Checksums?|SHA-?256|What's Changed\b|New Contributors\b)"
+              } else {
+                $HeadingText -match '(?i)^\W*(?:Docker\b|Downloads?|Install(?:ation)?|Checksums?|SHA-?256)'
+              }
+              if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
+            }
+          }
+          if ($Node.Name -eq 'p' -and $Node.InnerText -match '^\s*Full Changelog:') { $Skip = $false }
+          if (-not $Skip) { $Node }
+        }
+        $Nodes | Get-TextContent | Format-Text
+      }
+      $ReleaseNotes = & $FormatTcodeNotes $false
+      if ($ReleaseNotes.Length -gt 10000) {
+        $ReleaseNotes = & $FormatTcodeNotes $true
+      }
       # ReleaseNotes (en-US)
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+        Value  = $ReleaseNotes
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No meaningful release body for version $($Update.CandidateState.Version)"
