@@ -3,7 +3,20 @@ param($Context)
 $Object1 = Invoke-GitHubApi -Uri 'https://api.github.com/repos/stablyai/orca/releases/latest'
 
 # Version
-$Context.CurrentState.Version = $Object1.tag_name -replace '^v'
+$Version = $Object1.tag_name -replace '^v'
+
+# Verify both x64 and arm64 feeds match the release version so stale carry-over assets are rejected
+$X64FeedAsset = $Object1.assets.Where({ $_.name -in @('stable.yml', 'latest.yml') }, 'First')[0]
+$Arm64FeedAsset = $Object1.assets.Where({ $_.name -in @('stable-arm64.yml', 'latest-arm64.yml') }, 'First')[0]
+if ($X64FeedAsset -and $Arm64FeedAsset) {
+  $X64Feed = Invoke-RestMethod -Uri ($X64FeedAsset.browser_download_url | ConvertTo-UnescapedUri) | ConvertFrom-ElectronBuilderUpdateFeed
+  $Arm64Feed = Invoke-RestMethod -Uri ($Arm64FeedAsset.browser_download_url | ConvertTo-UnescapedUri) | ConvertFrom-ElectronBuilderUpdateFeed
+  if ($X64Feed.Version -cne $Version -or $Arm64Feed.Version -cne $Version) {
+    throw "Inconsistent versions detected: release=$Version, x64=$($X64Feed.Version), arm64=$($Arm64Feed.Version)"
+  }
+}
+
+$Context.CurrentState.Version = $Version
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
