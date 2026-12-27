@@ -1,0 +1,99 @@
+StateFormat: 2
+State:
+  Version: 0.1.111
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.1.111/Kettu-0.1.111-x64-setup.exe
+  - Architecture: arm64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.1.111/Kettu-0.1.111-arm64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Inbox replaces Overview with a persistent Request Bar, each agent gains per-agent quota exhaustion handling, model labels can be arranged in Settings, the plan popover and image-generation placeholders are redesigned, and startup, memory, reply cards, and security receive broad fixes.
+      What changed
+      New
+      - Inbox Inbox and Request Bar: Replaces Overview with an Inbox grouped by sender (with automatic turn finish updates and sender muting) alongside a persistent Request Bar for waiting approvals and questions (#12574, #12581).
+      - Agents Quota exhaustion handling: Choose per agent on its page whether to continue after reset, switch through a custom ordered list of agents with model and effort, or stop, with agent marks shown on the quota card (#12742, #12796, thanks @dashitongzhi, @Junyi-99, @keleus).
+      - Settings Custom model label layout: Drag and toggle model name, effort, and source parts in Settings › Conversation › Composer and choose short or full source wording across the app (#12826).
+      - Sessions Redesigned plan popover: Replaces the session top-bar plan popover with a state-colored progress ring, segmented bar, folded completed steps, and gliding hover rows (#12823).
+      - Sessions Image-generation placeholders: Loading tiles use a calm generative dot-matrix with aspect-ratio badges that pause off-screen, and failed tiles show a cohesive halted state with error details (#12904).
+      - Desktop Unresponsive agent host notice: Detects when the background agent host stops answering, surfaces status in the sidebar card without shifting the page, and lets you restart it safely (#12901).
+      - Browser Auto-close temporary tabs: Automatically closes temporary agent-opened external browser tabs when a turn ends while keeping user-focused, dragged-out, or explicitly kept tabs open (#12810).
+      - Plugins Composer draft API: Plugins can open New session in a target project, preselect an approved workflow, and fill a draft without auto-sending or overwriting unsent text (#12710, thanks @caprimoon).
+      Improved
+      - Sessions Decoupled auto-compaction: Separates post-turn threshold compaction from idle cache-expiry compaction with dedicated timeline dividers and configurable idle settings (#12835).
+      - Desktop Faster startup and lower memory: Computes each agent state once during startup, defers archived thread indexing, and keeps built desktop and daemon scripts in one-byte Latin-1 encoding (#12837, #12844).
+      - Marketplace Faster plugin downloads: Downloads plugin files with 16 parallel workers, fails fast on error, and displays file download progress right on the install button (#12552, thanks @Harukili0321).
+      Fixed
+      - Replies Reply cards stop spinning or pulsing progress indicators once a reply finishes, and cards opened from history start at rest (#12900).
+      - Replies Reply cards keep wide and narrow layouts stable around panel widths without frame-by-frame flipping, prevent long side columns from crushing main text, and keep labels, charts, stats, code notes, and drafts bounded (#12834, #12836, #12856, thanks @person2217, @xy3xy3).
+      - Replies Inline Markdown stays intact inside comparison cells, links, and enlarged dialogs, and opaque theme hover fills no longer cover gliding list rows (#12855, thanks @Harukili0321, @matrixc7).
+      - Replies Gallery reply cards preserve portrait screenshots without cropping, group gallery images in the full-screen viewer, and support click-to-retry on failed tiles (#12849).
+      - Replies Multiple draft cards send distinct prompts and mark only the chosen draft sent, ask cards parse multi-select wording accurately, and decimal form inputs keep full precision (#12548, thanks @chiamsun).
+      - Agents Model names display their nearest upstream origin once at the end instead of repeating gateway prefixes (#12801).
+      - Agents Opening the model menu checks whether an installed agent program has been updated and refreshes its model list in the background (#12847).
+      - Sessions Rewinding or forking Claude Code sessions streams large transcripts without hitting string size limits and restores state cleanly on failure (#12599, thanks @why680).
+      - Sessions Steering a direct message or answering an async question card mid-turn keeps the session attended so subsequent question cards are not rejected (#12593, thanks @Oct1AtJoe).
+      - Inbox Approval follow-up notes deliver reliably via session queueing and steering, and keep the note with a Retry option when delivery fails (#12565, thanks @tianlrz).
+      - Sidebar Bot tasks already listed under an active project are no longer duplicated under the Bot row, and a Bot's main chat keeps its distinct title and status (#12804).
+      - Bots Dispatching or reworking later Bot tasks no longer overwrites a personal chat title once settled by AI titling, manual rename, or its first task (#12582, thanks @qybgh).
+      - Workflows Workflow steps with pinned or locked models no longer loop endlessly in the queue, and repeated startup failures automatically hold broken workflow tasks so the host can open (#12817, #12832).
+      - Browser Archiving or deleting a session detaches user-clicked link tabs cleanly instead of closing them (#12575, thanks @tianlrz).
+      - Marketplace Navigating away while a plugin is being inspected keeps the staged install active and notifies you when it is ready to review (#12544, thanks @Harukili0321).
+      - Remote Pairing rejects unconfirmed welcome frames before 6-digit code verification and binds each pairing prompt to its own attempt nonce (#12816, thanks @Junyi-99).
+      - Security Git subprocesses neutralize repository-local config hooks, filters, and external diff commands by default (#12708, thanks @Junyi-99).
+      - Security Blocks Node.js SIGUSR1 inspector activation by default outside explicit debug runs and adds graceful SIGUSR2 teardown (#12800, thanks @Karry-cod).
+      - Security Locks Codex side-question forks to read-only non-interactive mode and evaluates all normalized Pi path variants against permission gates (#12821, thanks @Junyi-99).
+      - Security Caps Routine creation and updates at the caller's permission level and enforces workflow step permission ceilings (#12822, thanks @Junyi-99).
+      - Security Hashes the full loadable plugin package tree into MCP update digests and rejects registry or config overrides in package-runner MCP servers (#12824, thanks @Junyi-99, @Karry-cod).
+      - Security Guards provider probes against redirects to local or metadata addresses and unifies HTML embed validation across interactive cards and previews (#12831, thanks @Karry-cod, @qq01-hub).
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      「收件箱」取代「概览」并新增常驻待办请求栏，各智能体支持独立配置额度用完策略，可在设置中自定义模型名称排布，任务进度弹层与生图占位卡片全面重做，同时带来启动速度、内存占用、回复卡片与安全性的多项修复。
+      新功能
+      - 收件箱 收件箱与请求栏：以按发送者分组的「收件箱」取代原「概览」（支持自动汇报完成进度与静音发送者），并在工作台常驻待办请求栏以便随时处理审批与提问（#12574、#12581）。
+      - 智能体 额度用完策略：可在每个智能体页面独立选择等待重置后继续、按自定义顺序切换其他智能体（含模型与强度）或直接停止，额度卡片与切号详情同步展示智能体图标（#12742、#12796，感谢 @dashitongzhi、@Junyi-99、@keleus）。
+      - 设置 自定义模型显示顺序：在「设置 › 对话 › 输入框」中拖拽排序或隐藏模型名、强度与来源，并可选择精简或完整来源写法，全应用同步生效（#12826）。
+      - 会话 重做任务进度弹层：会话顶栏任务进度弹层换用按状态着色的进度环与分段进度条，支持折叠已完成步骤并接入滑动悬停样式（#12823）。
+      - 会话 重做生图占位卡片：生图等待态采用柔和点阵动效与比例角标并在离屏时自动暂停，失败态改用同系列静止卡片并可点击查看报错（#12904）。
+      - 桌面端 后台无响应提示与重启：自动检测后台智能体宿主无响应并在侧栏底部卡片提示而不挤动页面，支持安全重启并保留中断会话继续入口（#12901）。
+      - 浏览器 自动关闭临时标签页：对话轮次结束时自动关闭智能体临时打开的外部浏览器标签页，同时保护用户切入、拖出分组或明确要求保留的页面（#12810）。
+      - 插件 输入框草稿接口：插件可免额外权限打开目标项目的新会话、预选已批准工作流并填入草稿，不会自动发送或覆盖未发送内容（#12710，感谢 @caprimoon）。
+      改进
+      - 会话 拆分自动压缩设置：将轮次后阈值压缩与空闲缓存到期压缩彻底解耦，区分时间线提示文案并开放空闲压缩阈值、提前量与短缓存开关（#12835）。
+      - 桌面端 启动更快、内存更低：启动时每个智能体状态只计算一次并延后已归档会话索引，同时将桌面端与守护进程构建脚本转为单字节编码以降低内存占用（#12837、#12844）。
+      - 市场 加快插件下载：插件文件下载并发提升至 16 路并在出错时立即中止，安装按钮实时显示文件下载进度（#12552，感谢 @Harukili0321）。
+      修复
+      - 回复 回复结束后，回复卡片中的进行中动效与旋转指示器自动静止，从历史记录打开的卡片默认保持静止（#12900）。
+      - 回复 修复回复卡片在侧栏较窄宽度下逐帧来回切换布局的问题，防止过长侧列挤压正文，并收紧文件、图表、统计、代码注解与草稿卡片的边界与折行（#12834、#12836、#12856，感谢 @person2217、@xy3xy3）。
+      - 回复 修复对比卡片、链接卡片与放大弹窗中行内 Markdown 被拆散或丢失样式的问题，并避免不透明主题的悬停背景盖住列表文字（#12855，感谢 @Harukili0321、@matrixc7）。
+      - 回复 优化图集回复卡片对竖屏截图的完整无裁切展示，将图集图片归组接入全屏查看器并支持点击失败图片重试（#12849）。
+      - 回复 同一回复中有多张草稿卡片时分别生成精确指令且仅标记所选草稿已发送，提问卡片准确识别多选措辞，表单小数输入保留完整精度（#12548，感谢 @chiamsun）。
+      - 智能体 模型名称仅在末尾显示一次最近来源，不再重复拼接网关前缀（#12801）。
+      - 智能体 打开模型菜单时会检查本地智能体程序是否已更新，并在后台刷新对应的模型列表（#12847）。
+      - 会话 回退或分叉 Claude Code 会话时改为流式读取超大记录文件以避免超出字符串长度上限，失败时完整恢复状态并提示用户（#12599，感谢 @why680）。
+      - 会话 对话进行中直接插入消息或回答异步提问卡片后保持用户参与状态，后续提问卡片不再被误拒（#12593，感谢 @Oct1AtJoe）。
+      - 收件箱 审批时附带的跟进说明改由会话排队与插队可靠送达，发送失败时保留已写内容并提供重试入口（#12565，感谢 @tianlrz）。
+      - 侧边栏 已在活跃项目下展示的 Bot 任务不再在 Bot 行下重复显示，Bot 主对话保持独立的标题与运行状态（#12804）。
+      - Bot 派发或返工后续任务时，不再覆盖已由 AI 命名、手动重命名或首个任务确定的个人对话标题（#12582，感谢 @qybgh）。
+      - 工作流 修复绑定固定模型的工作流步骤反复入队死循环的问题，连续启动失败时自动挂起卡住的工作流任务以确保宿主正常启动（#12817、#12832）。
+      - 浏览器 归档或删除会话时仅解绑用户点击链接打开的浏览器标签页，不再将其关闭（#12575，感谢 @tianlrz）。
+      - 市场 检查插件期间切换页面不再丢弃安装确认流程，检查完成后会及时提醒查看并确认（#12544，感谢 @Harukili0321）。
+      - 远程 配对流程在 6 位验证码确认前拒绝未验证的主机欢迎帧，并将每次配对确认绑定独立尝试标识（#12816，感谢 @Junyi-99）。
+      - 安全 默认隔离 Git 子进程中的仓库本地配置钩子、过滤器与外部差异命令，防止打开仓库时触发非预期执行（#12708，感谢 @Junyi-99）。
+      - 安全 默认屏蔽非调试模式下的 Node.js SIGUSR1 调试端口激活，并为守护进程补齐 SIGUSR2 优雅退出（#12800，感谢 @Karry-cod）。
+      - 安全 强制 Codex 侧边提问分叉运行于只读免审批模式，并在 Pi 权限校验中覆盖全部路径规范化变体以防符号链接绕过（#12821，感谢 @Junyi-99）。
+      - 安全 限制直接创建与修改定时任务的权限不超过调用方级别，并严格执行工作流步骤的权限上限（#12822，感谢 @Junyi-99）。
+      - 安全 将插件完整可加载目录树纳入 MCP 更新校验摘要，并拦截包运行器 MCP 服务中的源与配置覆盖参数（#12824，感谢 @Junyi-99、@Karry-cod）。
+      - 安全 拦截模型服务商探测请求向本机或元数据地址的重定向，并统一互动卡片与预览中的 HTML 嵌入校验（#12831，感谢 @Karry-cod、@qq01-hub）。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/KettuAI/Kettu/releases/tag/v0.1.111
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/KettuAI/Kettu/releases/tag/v0.1.111
+  ReleaseTime: 2026-12-27T16:27:38.0000000Z

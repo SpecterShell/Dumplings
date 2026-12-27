@@ -1,0 +1,779 @@
+StateFormat: 2
+State:
+  Version: 1.3.4
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/inkeep/openknowledge/releases/download/v1.3.4/OpenKnowledge-Setup-x64.exe
+  - Architecture: arm64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/inkeep/openknowledge/releases/download/v1.3.4/OpenKnowledge-Setup-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Patch Changes
+      - A formula in a table cell such as $\|x_{1}\|$ now shows single bars, an absolute value, instead of double ones.
+      - One click on Add saves a new property. Before, the first click after typing a value only left the field, so it took a second one.
+      - Add to chat closes once the selected text is out of sight, and stays beside the text while any of it shows.
+      - When an agent's command-line tool isn't installed and the agent offers several sign-ins in the terminal, its chat now shows a button for each.
+      - JSON that a tool returns in an agent chat now shows every number as the tool sent it.
+      - Selecting text in an agent chat a little upward and then far down now copies all of it.
+      - Saved agent chats take less space when an agent reports a command's long output in one piece. They keep its last 64,000 characters, as much as the command's card shows.
+      - In agent chat, a command's card now shows what the command printed with more agents, Codex included, and a failed command's error can be copied. Saved chats show it too.
+      - Agent chats now list each of a brain's skills on its own line, even when a skill's description spans several lines or contains Markdown.
+      - In agent chat, a tool's card shows only the newest text when an agent sends the text again.
+      - A chat with an agent that was closed or resumed in another window now shows its whole history.
+      - Agent chats say so when a chat can't be deleted, when your answer about a brain's agent config isn't saved, and when a saved mode is skipped. Settings > Agent connections names the file to fix when its switches are locked.
+      - On OpenKnowledge Cloud, when an AI tool finishes a %% comment by adding its closing mark to the end of a page, the visual editor now shows the text as a comment.
+      - Settings › Agent connections now gives the real reason when it can't connect a tool: a settings file over 10 MB or, in the desktop app, the file and the error when a file can't be changed.
+      - If you switch brains while Agent connections is saving a tool, the brain you open now shows its own tool statuses, and a tool dialog you have open there stays open.
+      - Agent connections no longer offers an MCP address on this computer that nothing answers while a newer version's background process is running.
+      - When an agent's sign-in ends in the middle of a chat, signing in again or choosing Try again continues the same conversation. If the agent can't reopen it, it starts over, in the same mode if it still offers that, and the chat says so.
+      - When the agent service fails to start twice in a row, the app no longer records an unexpected error in its diagnostics.
+      - For an AI tool that is installed but was never opened, Agent connections and the terminal now say to open it once and check again, instead of opening a setup window where nothing can be chosen.
+      - Chats now start when npm's release-age wait blocks an agent version you exempted from it. npx ignores that exemption, so the chat uses the newest version that is past the wait.
+      - When an AI tool undoes several of its edits that someone already removed, then writes again right away, undoing the new edit no longer removes an earlier one with it.
+      - If the agent service fails to start, you can retry directly in the Agents pane.
+      - Help for AI tools now says that the brain list shows only the pinned brain's folder, that a local brain's alias can be changed, which characters an uploaded file's name keeps, and when an empty list of broken links proves nothing.
+      - Connecting or disconnecting an AI tool no longer reshapes a neighbouring server, moves or removes its comment, or changes line endings elsewhere in the settings file.
+      - When a page gives an image, a video or an embed a wrong align, AI tools now see the values it can take.
+      - When OpenKnowledge Cloud refuses a change because the request arrived too slowly, the CLI and agents no longer warn that it may have been applied. The API reference also lists more of the errors Cloud can return.
+      - The buttons that align a selected image, video or embed now work from the keyboard.
+      - On Windows, choosing "Always open files and folders from" a computer now keeps other computers added to the list a moment earlier.
+      - On Linux and Windows, the app's openknowledge command now follows HTTPS_PROXY, HTTP_PROXY and NO_PROXY for its own connections, as on macOS. Behind a proxy, importing a skill from a website needs that site in NO_PROXY, or NODE_USE_ENV_PROXY=0 to connect directly.
+      - Links to OpenKnowledge on the web now show a preview card in chats such as Slack and WhatsApp, and on social networks. The card is the same for every link and never names a page, brain or workspace.
+      - A local brain now opens in a browser that blocks site data. Before, the page only said "Couldn't display this tab".
+      - On Windows, the local editor now sends its usual page headers however an app page's file name is written in the address.
+      - Listing a workspace's approved email domains through the Cloud API no longer fails at the next page when a page ends with a very long domain.
+      - The agent you pick for an unsent Ask AI prompt now stays with that prompt until you send or delete it. If that agent is no longer available, OpenKnowledge asks you to choose another one.
+      - Two windows on the same brain each keep their own unsent Ask AI prompt when you reload them.
+      - If a question you ask AI about a passage can't be sent, for example because no agent is set up, it is still there when you ask about that passage again. Questions on other passages also stay when you go to Settings and back.
+      - When OpenKnowledge can't check whether the desktop app you chose for Ask AI is installed, your prompt still goes to that app instead of to another agent.
+      - A question you send about a passage while the agents panel is still loading, or after it failed to load, no longer disappears. The app says that it wasn't sent, and it is there when you ask about that passage again, until you reload.
+      - A question you send about a passage while a chat with the same agent is still starting now waits and starts its own chat, instead of being refused with "try again in a moment".
+      - Ask AI under a page looks for the brain's folder again each time you send, so a prompt that couldn't be sent goes out on the next try.
+      - When you remove the folder from Ask AI on a folder's page, your prompt no longer goes out as if it were about that folder.
+      - A long question asked about a selected passage with Ask AI now reaches the agent whole. Before, everything after the first 4,000 characters was dropped without a word.
+      - In the editor that openknowledge start opens in a browser, dropping a file into Ask AI with no agent set up now suggests installing one instead of naming a settings page that editor doesn't have.
+      - AVIF pictures from tools that write a generic image header are now recognized as AVIF when you add them, so slide decks can show them. Pictures you added earlier keep the type they have.
+      - Warnings from the background process, such as a themes folder that can't be read, now reach ~/.openknowledge/logs/background-host.log and the reports you send.
+      - The app's background process starts sooner and uses less memory.
+      - A formula with a | in a table cell no longer breaks the table when you save the page.
+      - In the exec command and tool, bash and sh take their usual options, such as bash -lc '…', bash -e and bash -euo pipefail, instead of looking for a file with that name.
+      - Leaving only spaces in the Src field of an Excalidraw or Mirror block now clears it, so the block no longer shows a load error.
+      - The small buttons on code blocks, embeds, diagrams and other components now share one look and are easier to press, by mouse and by touch.
+      - The first click on a block's handle or + button now counts after you correct a component's source.
+      - After you click a block's handle, a key you press right away, such as Backspace, now always acts on that block.
+      - Formatted paragraphs, lists, tables and code pasted at the very start of a heading stand above it, without an empty heading left behind.
+      - Editing one paragraph no longer breaks bold, italic or struck links elsewhere on the page when a letter touches them, as is usual in Chinese, Japanese and Korean.
+      - A footnote that contains a footnote mark broken across two lines no longer freezes its page or slide. Text with thousands of unmatched square brackets now opens much faster.
+      - With a brain ID that has letters such as 山，openknowledge no longer says that the command may have run when nothing ran.
+      - When an AI tool writes a page, the answer now also names broken links and missing pictures in nested list items indented by four spaces or a tab.
+      - Bug reports no longer carry your computer's name in their logs, your note or an attached agent chat. A screenshot, recording or crash dump can still show it, and so can plain text if the name is a single word, such as Mac.
+      - Bug reports without Detailed diagnostics now say whether they come from the x64 (Intel and AMD) or the ARM build of the app.
+      - Creating a bug report in the desktop app no longer hangs when an attached image was moved or deleted. The report form names the image and keeps your draft.
+      - Bug reports now name the files in them that weren't redacted.
+      - A bug report in the desktop app is now created without its automatic screenshot, the app's recording or the conversation you added when that file doesn't fit on the disk, instead of failing.
+      - When a bug report can't be sent because its email address isn't valid or, in the browser, because it is too large, the form scrolls to the reason.
+      - In the desktop app, Try again under Previous reports no longer adds an email address that you left out of the report. After a restart, or from another window, it sends none.
+      - Sending a desktop bug report you just created uses the email address its form showed, even if your account finishes loading later.
+      - When a bug report can't be deleted, the message no longer says "Try again", the name of the button that sends the report.
+      - openknowledge bug-report now ends normally on a Linux computer that has no program to show the report's folder.
+      - A bullet whose text starts with [ ] or [x] now stays a bullet when the page is read again. Before, it came back as a checkbox.
+      - Buttons fade between colors when you point at them, and a disabled button no longer shrinks when you press it.
+      - Buttons in the Links panel, page properties, tag results and the row of people now show the same focus outline as the rest of the app.
+      - The calendar of a date property starts its weeks on the day your language does, reads its buttons and lists to a screen reader in your language, and shows when the month or year list has keyboard focus.
+      - Dragging from between or just under the lines of a callout, accordion or other block now selects text. Drag a block by its handle, icon or title bar.
+      - In the desktop app, canceling a bug report while it is being created no longer leaves an unsent copy under Previous reports.
+      - After you cancel a Mac logout or shutdown, an open OpenKnowledge app again restarts its background process by itself when that process stops unexpectedly.
+      - After pasting several paragraphs, a list, a quote, a heading or a code block into a page, the cursor stands behind the pasted text, so what you type next continues it. After a pasted table, picture or divider you type below it.
+      - Your cursor stays where you are typing when the page is renamed, by you or by someone else.
+      - In a brain on this computer, a page keeps saving to its file when another program changes the file twice, or its folder is renamed, during a save, unless the change can't be merged or brings Git conflict markers. Most pages that already stopped start saving again.
+      - A chat whose saved history can't be read once is asked for again, so its new messages keep arriving. If that fails too, the app says so.
+      - While you write in the chat, an agent's request for approval no longer takes the keyboard out of the text box, so your sentence stays whole. Screen readers say that the agent is waiting and what for, as soon as you pause.
+      - In agent chat, a file:// link to a file on your computer now works in the desktop app instead of reading "[blocked]". It opens a page or a file in the brain, and shows any other file in its folder. In a browser it reads as plain text.
+      - In agent chat, a full file address written as plain text, such as file:///notes/a.html, no longer opens a page of the brain that only shares the end of its path. The address of a page in the brain now links to that page.
+      - In dark themes, the rename and delete icons in the chat history no longer get a gray square behind them.
+      - In the desktop app, an agent chat that needs you to sign in now offers the agent's own sign-in in the app's terminal when that agent's command line isn't installed.
+      - When you continue a chat after OpenKnowledge closed unexpectedly, an approval request from before no longer looks as if it still waits, and screen readers no longer say so.
+      - Agents in the desktop app's chats and terminals are now told how to save page text so that apostrophes and quotes aren't lost.
+      - Screen readers now announce every failed send in an agent chat, also when the same reason comes twice in a row.
+      - When an agent is stopped because its chat wasn't open in any window for 10 minutes, the chat now gives that reason instead of only saying that it was interrupted.
+      - Screen readers announce complete agent replies in the chat, even in long conversations, and just the first sentence while you work elsewhere on the page.
+      - Text you select in an agent's reply now stays selected, with Add to chat, when the brain's list of pages finishes loading.
+      - When something in your settings file blocks changing what new chats start with, the chat settings menu and the "Not saved" message now name the file and the line to fix.
+      - With Fast on, chats and the message box again show Fast beside the model for Claude and Codex. Codex's Ultrafast shows too.
+      - When chats from more than one brain are open in the Agents panel, each tab now names its brain, also when you go to another brain while the window is still loading.
+      - A chat whose saved data can't be removed stays in Chat history with a message, instead of disappearing and coming back empty after a restart.
+      - Times beside chat messages show the right day after your computer sleeps past midnight.
+      - Connecting Claude Code now works when it still uses its older settings file, ~/.claude/.config.json. If Claude Code reads as not connected after this update, connect it again under Settings › Agent connections.
+      - Connecting Claude Code now works when OpenKnowledge starts with CLAUDE_CONFIG_DIR set: OpenKnowledge adds its MCP server to that folder. The Skill still goes to ~/.claude, which Claude Code doesn't read then. If Claude showed as connected before, connect it again under Settings › Agent connections.
+      - If you answer No to Claude's question about the folder, your prompt stays in the box, ready to send again.
+      - Undoing Clear formatting brings the formatting back without also removing the words you typed just before it.
+      - The CLI's --color flag now forces colored output even when NO_COLOR is set.
+      - When folder sync is not running, openknowledge and AI tools no longer say that the icon is turned off in settings. They say that the app is closed and its icon is not running.
+      - An openknowledge command that needs an operation, such as openknowledge workspaces, now lists its operations when you leave the operation out or mistype it.
+      - A mistyped openknowledge command is now named as unknown, with a pointer to --help, instead of an error about the number of arguments or about an option that exists.
+      - Pressing Ctrl+C or Ctrl+D when openknowledge asks before an uninstall, a folder upload or a switch of the synced branch now cancels with exit code 130 instead of printing an error. Nothing is removed, uploaded or switched.
+      - When openknowledge cannot open a brain on this computer, it now says why, for example that another OpenKnowledge app has it open. Failures worth retrying exit 75 instead of 69.
+      - Clicking a link to a missing page no longer closes the toolbar that resting the pointer on it had opened, so Create page stays within reach.
+      - A mode picked on a closed chat is the one it reopens in.
+      - Closing the tab of a chat that couldn't start keeps its unsent message until you open another brain or reload. Open the chat from Chat history to send or discard it.
+      - Deleting, moving or renaming something in a folder that your account may not open now says so. Before, it ended in "Internal Server Error".
+      - Deleting a page right after closing its tab no longer offers a recovery copy when you typed nothing in it.
+      - Closing a page just after opening the app on a slow connection no longer loses the words you typed in it. They are offered back as an unsaved copy.
+      - In a Cloud brain in the desktop app, Cmd+L (Ctrl+L on Windows and Linux) now asks AI about the text you selected. With nothing selected, it shows or hides Agents.
+      - A Cloud brain that couldn't open because OpenKnowledge Cloud couldn't be reached, or asked the app to wait, now opens by itself once Cloud answers.
+      - The desktop app now explains when a download fails because OpenKnowledge Cloud couldn't find the file.
+      - Downloading a text file, such as a .csv or .txt, from a File card in the desktop app now works for OpenKnowledge Cloud brains without a synced folder.
+      - When OpenKnowledge Cloud asks the app to wait, the file list now says it is retrying and comes back by itself.
+      - After you sign out, Cloud pages you left open in separate windows no longer reopen for another account on the same computer.
+      - In the web app, a picture on a page of a brain now appears by itself, without reloading, if it could not load because OpenKnowledge Cloud was briefly unavailable or the connection dropped.
+      - When a proxy or firewall in front of OpenKnowledge Cloud limits requests, agent tools and their commands now report rate-limited, with the time to wait when one is given, instead of saying that the brain is unavailable. A command that is safe to repeat then exits with 75, not 69.
+      - OpenKnowledge Cloud requests no longer fail for a few seconds when someone else closes their page while the server is looking up its sign-in keys.
+      - Files in a shared Cloud page load faster while the page is unchanged. Large MCP answers from one account no longer crowd out other accounts, and an attachment refused during a move to Cloud no longer leaves its uploaded copy behind.
+      - An empty line or a space changed in a fenced code block in the Markdown view now shows in the visual editor right away. Before, it could stay hidden there, and later edits in the visual editor took it out of the file again.
+      - Editing one paragraph no longer removes a backslash from \\" in the title or options of a code block elsewhere on the page.
+      - Changing a code block's title no longer damages another entry on its first line whose name ends in -title, such as data-title=x.
+      - Links, Graph and tags leave out what stands in a code block inside a quote or callout, and renames leave that code as it is. After the update, Links and Graph are read again once and say so until they are ready.
+      - In agent chat, a finished Codex edit now says how many files it changed, or names the file when there is only one.
+      - A code block with colors, copied with a page or part of one, now arrives whole when pasted into a mail or another rich text field in Chrome.
+      - The openknowledge command now gives advice that fits when uninstall can't clear a saved sign-in on Windows or Linux, when an update check meets an app that is closing, and when it can't read a brain's answer.
+      - A command or an AI tool's call that is still arriving when you quit OpenKnowledge no longer says that it may have run. It is answered by the next start.
+      - openknowledge help now says that bug_report assumes no brain when you leave out --brain, and no longer says that deleting a brain is only possible in the app.
+      - The help of the openknowledge command now says what keeps a started server running, that an update check may start the download, which operations take a flag, and where --brain needs the brain's ID.
+      - Help for brains create, members add and publish unpublish_page no longer points to commands that don't exist.
+      - On a Mac, connecting an AI tool from openknowledge start now installs the instructions that match that command, not those of an OpenKnowledge app of another version in Applications.
+      - Commands such as openknowledge brains --json now write warnings to standard error, so standard output holds only the answer.
+      - The command line and local AI tools now work in folders whose path has letters such as Ł or 山，an emoji or, on a Mac, an accent. Before, commands there failed whenever the app was running.
+      - Commands, local brain servers and the background process start faster.
+      - In a folder that has been deleted, an openknowledge command now says so in one line instead of ending in a stack trace, and works when --cwd gives the full path of another folder.
+      - When the connection drops just after an agent took a request from a comment, the comment now shows the agent working. Before, it could show Stopped with a Retry that made the agent do the work twice.
+      - Agent names mentioned in comments now use a darker violet in the light theme, so they are easier to read.
+      - An agent you ask in a comment now starts in the brain where you wrote it, also when you switch brains right after. If it could not start, the comment offers Retry.
+      - Code you type into a comment between two ``` lines, with Shift+Enter after each line, is now posted as you typed it, without added backslashes or links.
+      - Jumping to a comment or passage in a long table now shows its row below the table's pinned header instead of behind it.
+      - New comment notifications from a brain now appear in your Inbox in the order the comments were made, even when one takes longer to arrive, and deleting a thread right after a comment no longer leaves its notification behind.
+      - When you ask an agent again in a comment and its closed chat needs your approval to start, the chat now opens and shows the question.
+      - Searching comments now tells you when more comments match than the list shows, so you know to type more specific words.
+      - Add Comment now sends on the first press when you wrote the comment while the brain was still opening.
+      - When every comment is resolved, the Comments panel now says there are no open comments instead of saying there are no comments yet.
+      - The Agents panel now shows a command once when its shell wrapper repeats the same script.
+      - Joining your company's workspace now says to ask an admin or have them contact support when the workspace's members or sharing need fixing first, instead of telling you to try again.
+      - In a Timeline comparison, footnote links now scroll only the comparison. The arrow back to a footnote's number no longer moves the page underneath instead.
+      - A comparison written without spaces, such as a <b then, or an unfinished tag no longer breaks the quote, callout or underlined text further down the page. This includes comparisons inside code.
+      - Copying part of a page into a mail or another app now brings the words of callouts, accordions, tabs and other components in it, with their titles and formatting.
+      - When you resolve a sync conflict, Keep this computer's version and Keep both as separate files keep the version that the conflict shows, also when another program has opened the file or saved it unchanged meanwhile.
+      - Conflicted files in the sidebar are now as easy to tap on touch screens as other rows.
+      - When a page stops taking your edits, an open code block language menu, a tab rename and a resize in progress end at once, and menus, settings and title fields that were open no longer reopen by themselves later.
+      - Lines copied, cut or dragged out of a code block now arrive exactly as selected, without added backslashes, codes or a line end, and keep their indentation in mail and other rich text.
+      - Copying text with a picture you have not scrolled to yet, or with one inside a callout or accordion, keeps the picture in its place (as Markdown in other apps) instead of losing it and repeating nearby words. Warning and caution callouts keep their icon in other apps.
+      - A link definition such as [x]: https://example.com keeps its name, address and title when you copy or cut it in the editor and paste it.
+      - A word or line copied from a list item and pasted into a sentence or heading goes in as words, instead of starting a new bullet that splits the text.
+      - Copying a whole page into another app now keeps its web and email links, and leaves out attributes only OpenKnowledge reads.
+      - Copy as Markdown in the page menu now leaves hidden comments (%%…%% and <!-- … -->) out in other apps, as ordinary copying does. They come back when you paste into another OpenKnowledge page.
+      - The menu bar and tray no longer mark a brain as "Couldn't open" because a different folder had failed to open at the same place.
+      - Bug reports made after a page or helper process crashes can now name the error, the program file it happened in and your processor type, even when you leave out the crash dump.
+      - After one window or a helper process crashes, the desktop app's offer to report it says that part of OpenKnowledge stopped, not that the app quit.
+      - The desktop app no longer blurs the page behind a dialog on computers without graphics acceleration, so it starts faster after a crash.
+      - When another process holds a folder and doesn't finish opening it, openknowledge brains create_local now says that it can be retried. On a Mac it mentions the Files & Folders permission where that may be the cause.
+      - If the search for Cursor times out or its command is missing, a prompt from Home stays in the box with a message that it wasn’t sent.
+      - When the server of a brain on your computer restarts while you type, the cursor returns to where you were typing instead of the start of the page.
+      - A folder with a custom icon on macOS no longer makes folder sync show Needs attention or pause for review because of the icon's hidden file.
+      - When a brain can't save a skill change right now, the error now tells an AI tool to try again instead of asking it to narrow a command it never sent.
+      - In a list, Delete now removes the words you selected across items, as Backspace does. Before, it joined two items and kept the words.
+      - Deleting a brain on a busy or slow computer is no longer refused with "The check of the brain's folder did not answer." while the program that checks the folder is still starting.
+      - A line with a bold, italic or struck link stays deleted when you select it and press Backspace, and moves when you cut and paste it.
+      - If undoing a theme's deletion fails, the notice keeps an Undo button, so you can still bring the theme back.
+      - OpenKnowledge Desktop now verifies page origin on window-scoped actions, rejects built-in file paths containing a colon, and excludes local .env and .dev.vars files from packaged internal dependencies.
+      - When the desktop app can't be started, openknowledge now says so in one line and ends with exit code 1.
+      - In the desktop app, an Excalidraw block's Src now keeps a path typed relative to the page, such as ./board.excalidraw.
+      - In the desktop app, Close tab (Cmd+W, or Ctrl+W on Windows and Linux) now closes a page's own window or a single file's window, instead of leaving it open and empty.
+      - In the desktop app, Copy link on a page in a Cloud brain now looks up the address again if the brain's details couldn't be loaded, so it works once you're back online.
+      - After a crash, the desktop app offers to send a report in a window you can see. If every window is hidden or minimized, it waits until you open one.
+      - In the desktop app, a Cloud page that shows a deleted image now says "Image not found" instead of offering a Retry that can't work.
+      - The desktop bug report form now says that detailed diagnostics includes when your window, or another showing the same brain, gained or lost focus.
+      - In the desktop app, New file, New folder, Duplicate, Rename, Move to Trash and Close tab are greyed out in the menu while brain settings are open, instead of doing nothing when chosen.
+      - The desktop app keeps each account's synced folder and pending uploads separate when you sign out or switch accounts, shows hidden characters in notifications and file errors, and keeps the download warning on files you add.
+      - In the desktop app, Set up OpenKnowledge integrations opens its dialog whenever a window of the app that can show it is open.
+      - The desktop app no longer shows a system notification when someone is invited to or joins your workspace, when you are added to a workspace, or when your role in a brain changes. These still appear in the bell.
+      - The desktop app keeps the search at the top, and its shortcut, when you are signed out. It finds this device's settings.
+      - In the desktop app, shortcuts such as New file, Show Terminal and Hide sidebar no longer act on the page behind an open dialog, menu or search.
+      - In the desktop app, a window that stopped responding and stays blank can be closed on a Mac, and offers to reload again when you come back to it.
+      - In the desktop app, a window opened for a workspace now says when your account couldn't be loaded and offers Try again, instead of showing this device's brains.
+      - An OpenKnowledge app built without a Cloud server now says when it can't open a brain and offers Try again, instead of showing Loading forever.
+      - openknowledge diagnose bundle now names --yes and ends with exit code 1 when nobody can answer its question, instead of printing program code and ending with 13.
+      - openknowledge diagnose health reports a running brain server as healthy, no longer asks for Bun, and points to openknowledge stop when a server doesn't answer.
+      - If you turned off diagnostics recording, open desktop windows no longer start recording again when this device's settings file or its diagnostics setting becomes unreadable. Running local brains keep recording off too when that setting is invalid.
+      - When an AI tool writes a Mermaid diagram that can't be drawn, it is now told so even if the diagram starts on a list item's line or sits in a quote.
+      - Disconnecting an AI tool, or uninstalling, no longer discards a change that Claude Code saves to its settings at the same moment.
+      - Closing the unsaved sign-in notice keeps it closed as you move around the same desktop window.
+      - Choosing "Don't ask again" for one AI app no longer undoes the same choice just made for another app in a second window.
+      - On macOS and Linux, openknowledge read_asset --out no longer gives a different group more access when it replaces a file.
+      - Opening a downloaded page while offline no longer waits about 20 seconds when the connection dropped just after the download.
+      - A block or text you drag in the visual editor now lands with what somebody else, or an agent, typed into it meanwhile. If they deleted or replaced it, letting go changes nothing.
+      - Text you select in a private note, between two %% marks, no longer reaches other apps when you drag it out of a page. Copying it already left it out.
+      - On macOS, commands can finish when a program such as head stops reading a long stream of errors.
+      - Text, links and pages dropped into a page from another app now land where you drop them, and words you had selected stay in place.
+      - The Edit source window of an HTML preview, a Mermaid diagram or a formula keeps what you typed when the page stops taking edits for a while, and can save it once the page takes them again.
+      - When you edit one line of a table, list, quote or code block while another app changes a different line of it in the file, the block now keeps both edits instead of appearing twice. Where joining them isn't safe, both versions still stay.
+      - Edits to a local brain now reach their files within seconds while hundreds of files are being copied into its folder, instead of waiting until all of them are taken in.
+      - An Embed block now explains a refused address in the app's language instead of always in English.
+      - The desktop bug report form describes and attaches the on-device recording only when there is something recorded.
+      - On Linux, your pages keep saving when an empty text file is created right after a page was deleted from the folder.
+      - In a brain on this computer, emptying the Trash or deleting a page for good now also clears its text from the database's write-ahead log. Traces can still remain in unused space inside the database.
+      - A desktop window that suddenly went empty now gets its page back by itself after a few seconds, instead of staying empty until you closed it or restarted OpenKnowledge.
+      - Opening OpenKnowledge Cloud after your session has ended now also clears the workspace and brain you last had open from this device.
+      - In a selected block, Enter on a link such as "Open board" now follows the link, and Enter or Space on an accordion's title folds it. Both used to open the block's properties.
+      - Two equal entities side by side, such as   , stay entities when you edit their line in the visual editor. They used to be saved as their letters.
+      - Pressing Escape while writing, or an arrow key past a divider or picture, no longer selects a whole block, so the next letter you type can't replace it. After Escape your cursor stays in the text; press Escape again to leave the editor.
+      - An escaped sign such as \* in the first paragraph of a callout no longer adds an extra character to that paragraph.
+      - A tag escaped with a backslash, such as \<u>this\</u> or \<Callout>, now shows as the letters you wrote. Before, it worked as a real tag and the words in front of it could appear twice.
+      - When an AI tool's command on a Cloud brain is cut off before its save begins, the command now asks for a retry. If the save had begun, it reports write-outcome-unknown and says the changes may have landed.
+      - An AI tool's awk command no longer leaves lines out of a page when a loop's last pass ends in continue. It used to skip the statements after the loop and still report success.
+      - An AI tool's awk command now runs all of its END block when the last line was skipped with next or nextfile. It used to stop after the block's first statement, so it could print too little or nothing.
+      - An AI tool's awk command can now search a page paragraph by paragraph, where it used to get single lines. A calculated number with decimals now gets six digits when it is joined to text: 0.1 + 0.2 reads 0.3, and 12345.67 reads 12345.7. printf can give more.
+      - An AI tool's awk command edits a column of a Markdown table or leaves out the end of a page without wrecking the rest. In your own awk programs, write v+0 to compare a changed value as a number, and k+0 for the keys of a loop.
+      - Fixes awk commands, mostly ones with their own functions, that gave an AI tool a wrong result without an error, so a page could be saved wrong.
+      - A shell command that reads an image or other binary file and also runs an unknown command such as constructor now answers "command not found" instead of failing as a whole.
+      - When the connection to a Cloud brain's read copy drops while an AI tool's command reads files, the command asks for a retry and no longer advises a narrower command.
+      - When exec saves an empty file while a pipe or a file is its input, it now reminds you to use -i to read that text.
+      - When the answer to an exec command is lost, the error now asks you to check the current state only if the command changes files, so a failed ls or cat no longer sends agents to check for a change it could not make.
+      - When exec is refused before it reaches a brain, for example because Cloud is unreachable, the error now carries appliedNothing: true, so scripts and agents can retry without reading the file first. It is still missing when the background process could not be started or reached.
+      - When rg --files or another search runs past its 20-second limit, the message now says that the limit includes walking folders.
+      - On a local brain, an AI tool's command that keeps the processor busy past 60 seconds is now stopped and reported as over the limit, and none of its changes are saved.
+      - When one AI tool command reads more than 50 files, the notice now says that versions are listed in the order the files were read, so match them by path.
+      - Paging slowly through a brain's files no longer claims that they changed when the listing had only expired.
+      - Browsing a repository's skills now lists all of them, including those with 1,000 or more installs. Importing a repository that holds several skills now asks which one, so a script has to name the skill.
+      - Browsing, importing and updating skills by a repository's earlier name now uses its present name, instead of showing none or fetching an outdated copy.
+      - Explore skills now lists up to 50 matches for a search instead of 30, and says when it shows only the best ones.
+      - In the desktop app, sending a prompt or page to Claude, Codex or Cursor no longer opens the app's download page when OpenKnowledge couldn't check whether the app is installed.
+      - When you send a prompt and open another brain, a notice now tells you if that chat couldn't start. Your text stays in the message box of the brain you sent it from.
+      - After a Mac update fails while you log out and you then cancel the logout, the OpenKnowledge app again restarts its background process by itself when that process stops unexpectedly.
+      - The feedback form now explains an unfinished email address in the app's own words and language.
+      - Fields that suggest pages, files or headings now work the same way everywhere. Enter in an emptied field keeps it empty instead of picking the first row, and the Section field of a link offers the headings as you type.
+      - Leaving a brain right after you duplicate, rename, move or delete something in Files no longer shows that it failed when it went through. If a move or delete of several items was cut short, the notice now says when an item's outcome isn't known.
+      - In the default light theme, the arrows of folders and the icons of pages in the file list are easier to see.
+      - When OpenKnowledge doesn't know the folder of a brain on your computer, Open with AI, Full path and Show in Finder in the File menu now look it up again and say so if that fails, instead of doing nothing.
+      - Widening the window while Back is focused in Files keeps keyboard focus in Files.
+      - A folder that fails to load in Files keeps its error until it loads or you close it, even when other folders load.
+      - While you move through Files with the keyboard, someone else renaming or deleting what you have open no longer moves you to another row.
+      - A long folder in Files keeps loading when its contents change while you scroll.
+      - When a list of files is lost on a bad connection, Files says so and loads it once the connection is back, instead of looking empty or incomplete.
+      - Screen readers now announce the menu on empty space in Files by name.
+      - Hovering Hidden files or Sort by in Files now shows why the option is unavailable.
+      - Files no longer hides a folder that was deleted and then created again under the same name.
+      - After a reconnect, Files shows the contents of a folder that replaced another one of the same name.
+      - When checks for changes overlap, Files keeps a folder that was replaced by another of the same name and shows its new files.
+      - Clicking a page in Files just after someone else renamed, moved or deleted it no longer opens an empty page under the old name. A renamed or moved page opens where it is now.
+      - A search in Files stops and says that results can be incomplete when a folder keeps changing, instead of searching without end.
+      - During a folder's first sync into an empty brain, the Files sidebar says its files are on the way instead of "No files yet."
+      - With Find open in the Markdown source editor, dialogs and menus now open above the Find bar instead of being partly covered by it.
+      - Find now shows and selects the exact words it matched, in comments and after letters such as İ, and Replace changes only those. Earlier replacements on lines with such letters may have changed the wrong text.
+      - After you press Replace or Replace all on the last match, the cursor moves to the Find box, so your next key goes there.
+      - Firefox now asks only once whether OpenKnowledge may keep data in persistent storage, instead of at every visit.
+      - In Firefox, the web app now asks to keep data in persistent storage once you open a brain, instead of on the sign-in page.
+      - The first chat with an agent now waits as long as its download keeps arriving, instead of giving up after 30 seconds on a slow connection.
+      - When the desktop app opens slowly, the chat that opens by itself and New chat now wait up to two seconds for your agent choices, so they don't use an agent you turned off if the choices arrive in time.
+      - On a slow computer, the first openknowledge command or MCP tool call no longer fails while OpenKnowledge is still starting. It waits up to 30 seconds and says so in a terminal.
+      - In Firefox 128 to 147, the first diagram on a page appears at once instead of after ten seconds or more.
+      - A screen reader now announces when the first sync of a folder goes on to checking files and when it is done, and the folder button keeps keyboard focus until you leave it.
+      - When setup can't add OpenKnowledge to one of your AI tools, the message now names the tool as you know it, such as Cursor or GitHub Copilot.
+      - On a new Mac, setting Start at login from the command line no longer times out while checking an empty list of local brains. If an earlier attempt timed out, run it again.
+      - OpenKnowledge starts in your language instead of showing English first and changing a moment later.
+      - Choosing who an "Unknown user" mention is for now uses the same picker as the rest of the app. It lists up to 50 people, and Tab returns to the page.
+      - The search icon in the folded Settings sidebar now lines up with the icons below it.
+      - Resting the pointer on the setup progress ring in the folded sidebar no longer flashes a tooltip as the sidebar opens.
+      - In the desktop app, a new agent chat in a brain with a folder on your computer now starts with OpenKnowledge's own skill, even if you haven't installed it for that AI tool.
+      - On macOS, OpenKnowledge now refuses your home, system and settings folders as brains even when they are named through /System/Volumes/Data. If you already made your whole home folder a brain that way, move its notes into a folder of their own.
+      - Deleting a page from a synced folder just as a change from Cloud is saved to it now deletes the page in Cloud too, instead of leaving it there until folder sync restarts.
+      - Moving a folder no longer points its pages' links back to the old folder when a link's target is not written yet or its capitals differ from the file name.
+      - While Hidden files is off, a folder's page no longer lists pages and folders whose names start with a dot, like the Files tree beside it.
+      - A folder's page now lists the links in it and marks one whose target is missing.
+      - Renaming or deleting a page's file in a synced folder now reaches OpenKnowledge Cloud even after Cloud refused a paste that made the page too large.
+      - When sync is paused, you can now resolve a conflict on a page whose folder was moved in the cloud. Your choice applies to the page at its new location.
+      - A page you emptied in a synced folder is no longer listed as changed by both you and the cloud, and blocked files in Folder sync settings use the same button names as in Files.
+      - The app no longer links a cloud brain to a folder that is already a local brain, and points to Move to cloud instead. The command line and AI tools warn you when they ask before uploading such a folder.
+      - When the background process stops during a folder-sync or start-at-login command, a command that only reads asks the next one, and any other says that the change may have been made and how to check.
+      - If reading a Cloud brain's folder fails, Folder sync settings now read it again when you open them again, instead of staying on the loading placeholder until you leave the brain.
+      - folder-sync status now says why a file isn't syncing and what to do next. For a file over the upload limit, it gives the file's size and the limit.
+      - Commands and AI tools can now receive a folder sync result even when the background process takes more than five minutes to answer.
+      - Folder views now list the files in the folder, such as images and PDFs, along with its pages and subfolders.
+      - When a page cites the same footnote more than once, the note's back arrow in the editor now returns to the citation you came from, not always to the first one.
+      - Turning selected text into a footnote now keeps its wiki links, tags, mentions, equations, images and formatting.
+      - A new footnote's note now goes after the page's last one, wherever on the page you add it. Before, it could split another note or not be added at all.
+      - Clicking a footnote number now brings its note into view even on a long page or when something above it changes on the way. Current Safari and Firefox often missed it.
+      - Text fields in most dialogs and forms now look alike, and screen readers read each one's label, hint and error.
+      - Editing a page in the visual editor no longer adds symbols to, or drops characters from, formatted text next to an escaped character, an entity such as & or a backslash, or text typed between two escaped characters.
+      - Someone removed from a Cloud workspace can now come back as a Guest even if a brain they once started there never finished setting up.
+      - A brain on your computer keeps running when the disk fills up. What you typed stays on the page and is saved once there is space again.
+      - When the disk is full, the desktop app no longer shows "A JavaScript error occurred in the main process" or freezes. Keep the window open until there is space again, because words that aren't saved yet are only there.
+      - Folder sync settings now show the folder's Git branches right after you link it, without leaving the page first.
+      - When the desktop app can't check a synced folder's Git repositories, it now says so once, in the dialog.
+      - In a local brain, OpenKnowledge no longer overwrites a file that Git left with conflict markers while your edits to its page were waiting to be saved. It saves them once the markers are gone.
+      - OpenKnowledge no longer runs programs that a folder's Git settings name. On Windows, it no longer follows those settings or .git files to network shares: cloud folder sync pauses until you remove the network path or sync a local clone. Add files only the share's rules excluded to .gitignore.
+      - A skill imported from the top of a Git repository now records its own name instead of a random one.
+      - Saving, creating, or renaming a Global skill no longer fails after a linked skill file was edited outside OpenKnowledge.
+      - When your AI tools hold different copies of a global skill, clicking a copy in Skills Studio now opens and marks that copy. One of them can be edited, and the others open read-only.
+      - Importing a global skill while its skills-lock.json is damaged now stops before anything is installed and names the file to repair, instead of installing the skill and ending in a general error.
+      - A skill's name inside a Global skill now opens the Global one, also when the brain has a skill of the same name.
+      - The warning that Global may hold the only copy of several skills now stays until you close it, also after you switch brains.
+      - In Graph, a page's hover card no longer shows a comment written behind the page's category or tags. Cards of pages indexed before this update change after the page's next edit.
+      - The graph now draws a folder once when pages link to it both with and without a closing slash.
+      - Graph groups a page by the cluster value that Properties shows, also when the key is quoted or repeated; a page you already have follows after its next edit. In a brain with more than 10,000 pages and linked web addresses, Graph leaves out web addresses before pages.
+      - When several pages link to one web address with different words, Graph now always shows the words from the page whose path sorts first. Some names in existing graphs change.
+      - In a brain's People and access settings, keyboard focus no longer gets lost after you resend or cancel a guest invitation with reduced motion on.
+      - A connection that runs openknowledge mcp, made by following a tool's guide, now shows as connected in Settings › Agent connections, where you can remove it. openknowledge uninstall removes it too.
+      - The line under the message box no longer says that the agent doesn't offer a slash command while you are still typing it and the menu offers a match.
+      - A link to a heading that contains a link or formatting now opens the page at that heading, whether you choose it in the [[Page# menu or build it from the slug the API returns. Choose the heading again to repair a link you already made.
+      - Connecting or disconnecting Hermes now changes only the OpenKnowledge entry in ~/.hermes/config.yaml. Long numbers such as Discord channel IDs, comments and layout stay exactly as you wrote them.
+      - On computers where the terminal can't use graphics acceleration, a window that reopens with a terminal in a background tab no longer freezes for several seconds.
+      - In Windows High Contrast, keyboard focus is now outlined on buttons, links, tabs, rows and text fields across the app. Switches, choices and toggles now show whether they are on.
+      - In a low window, the highlighted entry of the slash menu, mentions, links and tags stays in view as you move through the list.
+      - Clicking Home, another brain or a workspace right after opening a brain now takes you there, even if that brain is still opening its first page.
+      - A question sent from Home with files is no longer sent to an agent you turn off while the files load. It stays in the box with the reason.
+      - The preview of a page on Home now shows a heading that is underlined with === or --- as a heading instead of as plain text.
+      - A prompt sent from Home right after the app starts now waits for your agent settings, so it no longer goes to an agent you turned off.
+      - A prompt sent from Home to an outside app or a terminal agent now goes out once the brain's folder is known, instead of sitting unsent without a message.
+      - A request from Home that is too long for an agent in the terminal is shortened, and a notice lets you copy the full text.
+      - The notice about requests an HTML preview blocked now goes away when the block changes, and shows for pages that load slowly.
+      - In the editor, the icon picker is ready for typing as soon as it opens, and both it and the code block language menu open on the current choice.
+      - If you move or rename an image in a synced folder just as a page that newly links to it syncs, Cloud now gets the move within seconds instead of minutes later.
+      - An image that you rename in a synced folder just as someone else renames it in Cloud keeps their name, and OpenKnowledge tells you so, instead of staying under both names.
+      - On a phone or in a narrow window, the image viewer's Previous and Next buttons now stand below the photo and its caption instead of covering the photo. In any window, pressing one that is switched off no longer closes the viewer.
+      - In the editor, an image with a width and a height that match the picture is no longer cut off along its bottom edge.
+      - In the desktop app, importing a skill from a git address that holds several skills now lets you choose which one, instead of ending in an error.
+      - The Inbox now names both people when two with the same name act on the same thread, file or brain.
+      - Typing below a callout, tabs or another component whose closing tag is indented no longer cuts letters off the page.
+      - Inline images written as ![plan](plan.png) now show in a skill's files and in deleted lines of version history. In Cloud, returning to a page or renaming it no longer asks for them at a wrong address. A path that climbs above the top folder says "Image not found".
+      - When a problem with a workspace's members or sharing keeps you from accepting its invitation, the message now says to ask an admin to check them or to contact support.
+      - Opening a workspace or brain you've been invited to from an older notification or a desktop app window now shows the invitation, instead of saying it isn't available. In the desktop app, Review opens a brain's invitation in your browser.
+      - In the Invite people dialog, the list of brains everyone gets now scrolls, so you can reach every name in a long list.
+      - When you invite people to a workspace or a brain, an address you typed but didn't finish now stays in the field with the reason it can't be invited, and the dialog stays open.
+      - An agent's settings button no longer disappears from the Ask AI box when two windows start chats with different agents at the same moment.
+      - Bold, italic and other formatting that you switch on before typing now stays on when somebody else changes the page.
+      - When an agent, or someone in the Markdown editor, changes a word on the line you are typing in, your cursor now stays at the end of that line, even right after you type a space.
+      - In the desktop app, graph and Skills Studio panel choices made just after a window opens no longer jump back to the earlier ones while the panel is open.
+      - Changing what new chats start with, which agents show in menus, or whether a brain's agent config is allowed now keeps what another window already saved for a different agent or brain.
+      - When you press Enter in a quote, the new empty line now stays and takes your next words. It used to disappear right away, so they landed in another line.
+      - Edits to a prompt from Home survive leaving the brain, even if the original prompt reaches the agent later.
+      - If deleting an attachment in a local brain fails and the file is put back, the attachment now stays listed with its original ID.
+      - After an update can't finish and you choose Keep OpenKnowledge open, a window with an unfinished upload asks again before it closes.
+      - Typing after you insert an image or diagram and fill in its details now goes below it. Before, the text could land in the paragraph above, or replace the whole page when it held only images.
+      - Signing out now keeps a comment on this device if the server turned it away and the app went offline before it could try again.
+      - In the desktop app on Windows and Linux, changing spelling languages no longer undoes a language another window just added or removed.
+      - A file you pick for a chat or an upload request is no longer lost when the browser frees memory while the file dialog is open, which could happen in Safari.
+      - When the connection drops while OpenKnowledge Cloud is answering that it is busy, folder sync and the app's file list now wait as long as Cloud asked before trying again, and commands that call the Cloud API say how long to wait.
+      - After you close the terminal or a tab, leave the Ask AI box or send a comment by keyboard, you can type on at your cursor in the page. Escape on a name returns the keyboard to where the rename began: the page or the row in the file list.
+      - Brains on this computer open and OpenKnowledge stays connected while the system keychain is slow to answer or its question is still open. Your account loads by itself once the keychain answers.
+      - In Settings, every name in the Language list now starts with a capital letter.
+      - Large brains stay responsive when you copy, move, delete or rename many files, search past many binary files or list oversized skills. Skills over 16 MiB or 512 files can no longer be duplicated or updated from their source, and new folder paths over 4,096 characters are refused.
+      - Opening a folder with many thousands of pages for the first time no longer makes the page list time out, unless you sort it by size.
+      - A very large formatted paste into the Markdown editor now reaches the page whole or not at all, never only in part. If it is too large to save, your pasted text stays in a recovery copy.
+      - Pages with very large frontmatter, or with many links or images that share one address or title, are now processed much faster.
+      - Resolve in Folder sync settings opens a conflict on a page larger than about 85 KB again. When most of a page's text was deleted on one side, it now shows both versions to choose from, instead of a blank view that applied the short one.
+      - Previewing a skill stays fast when its SKILL.md has very large frontmatter. Skills, tags and shell results now treat frontmatter over 64 KiB as unreadable, like invalid YAML: shorten it so agents can load the skill.
+      - At the end of a page, the last line stays visible when Ask AI grows or reopens, also on a busy computer.
+      - When several windows are open and you cancel a Mac logout with Stay, OpenKnowledge now always keeps running normally and restarts its background process if that process stops.
+      - When you leave a local brain just as you create a page, OpenKnowledge now finishes saving your latest typing before deciding whether it’s safe to leave.
+      - Leaving a Cloud workspace while a brain you created is still being set up now tells you to try again once it's ready, instead of asking for a new Owner it can't have yet.
+      - When OpenKnowledge only rewrites how a line is spelled and another app changes that line in the file at the same time, the page now takes the other app's line instead of showing the paragraph, list or table twice.
+      - Pages that repeat an incomplete web address thousands of times, or hold thousands of words or dots after an unclosed square bracket, now open and save much faster.
+      - Resting the pointer on a link to a section whose heading holds a link, a wiki link or an image now shows that section, not the opening of the page.
+      - Resting the pointer on a link to a section far down a long page now shows that section, not the opening of the page.
+      - Link cards and the page previews on Home show code such as <Widget> and escaped characters as the page does, and a heading without its closing # marks.
+      - Resting the pointer on a link to a code or text file now quotes its first lines. Text in angle brackets, such as <Widget>, used to be left out.
+      - Clicking a link while a page is still scrolling to a heading now opens it instead of doing nothing.
+      - Creating a cloud brain from a folder now links the folder in about a second, and files start uploading as soon as the brain is ready.
+      - Hovering over a link shows the page as it is now. Before, the preview kept the first text it had read until you reloaded.
+      - Rebuilding a brain's link index no longer leaves a healthy page with outdated backlinks when another page fails or the database is busy or full.
+      - A heading that holds only a wiki link, a tag, a formula, a mention or an image can be linked to: it shows the Copy link mark, and a link to it opens the page at that heading.
+      - A link to a heading such as matrix[0][1] or indexOf(value[, start][, end]), picked from the [[Page# menu or built from the API’s list, opens the page at that heading.
+      - With two pages side by side, resting the pointer on a link in one page no longer opens a second toolbar in the other.
+      - A link's toolbar no longer closes by itself when you rest the pointer on its icon, its name or a button.
+      - A linked folder now opens when its target goes through another link written with different capitals. Before, it opened "Page not found".
+      - Links and tags below a line that starts with triple-backtick code, or below a code block on a list item's line, show up in Links, Graph and tags again, and renames update them. After the update, Links and Graph are read again once and say so until they are ready.
+      - Folder sync no longer removes a link from your computer when its name is one OpenKnowledge never syncs, such as node_modules. The link stays where it is and isn't uploaded.
+      - The Links and graph panels say right away when links are still being prepared, instead of showing a spinner for several seconds first.
+      - A Ctrl-click or Cmd-click on an sms, ftp or file link in a page now says so when OpenKnowledge can't open it.
+      - On Linux, and on macOS when TMPDIR is unset or shared, OpenKnowledge now keeps its startup cache in your own cache folder instead of /tmp, so other accounts can't change it.
+      - A change you make to a list in Properties no longer lands on another item when someone else changes that list at the same time. If the item can no longer be told apart, your change is not saved and a message says so.
+      - Saving a page no longer changes the shape of lists, wrapped lines or code in a quote. Pressing Enter in a quoted list could merge the new item into the one above, and quoted code could lose its indent, even when you edited another part of the page.
+      - The local API reference no longer promises that a brain keeps its ID when its folder is moved or renamed outside the app. List the brains again before you use an ID you stored.
+      - On Windows, when the server of a brain on your computer stops unexpectedly, its window now reconnects instead of showing "Couldn't open this brain" with a disk error.
+      - When an agent looks for people to mention on a local brain, it is now told to post the comment without a mention.
+      - Picking a model or effort in a chat no longer shows a false "Not saved" message in the editor that openknowledge start opens.
+      - Agent chats in the editor that openknowledge start opens no longer ask for permission to read OpenKnowledge's own skill: its text now comes with your first message.
+      - The editor that openknowledge start opens no longer shows a settings menu in the message box whose choices were all greyed out. Set the model, effort and mode in the chat itself.
+      - A file you add to a brain on this computer now keeps flags, skin tones and joined emoji in its name. A new or renamed skill file whose name ends in a dot is saved without that dot.
+      - In a brain on this computer, a picture in a page that couldn't load while the brain's server was away now appears by itself once the server is back. A picture linked by its fingerprint also loads from another copy when one can't be read.
+      - Leaving an already saved page in a local brain no longer triggers a false warning about unsent edits while the browser is loading its copy.
+      - When the server found for a local brain serves a different brain, AI tools are now told that and to stop it, instead of that the brain did not answer.
+      - Connecting an AI tool or uninstalling no longer fills the terminal with "cleared stale file lock" when an old lock file can't be deleted. Only the error that names the lock appears.
+      - On a Mac whose keychain is locked, commands and agent tools that use a Cloud brain now say to unlock the keychain instead of saying that OpenKnowledge Cloud cannot be reached.
+      - A single backtick no longer makes underlined or highlighted text in a later paragraph, quote, list item or table cell show its tags as letters.
+      - A Markdown file opened beside another OpenKnowledge window no longer gets a window that hangs off a small or scaled screen.
+      - A long Ask AI request now reaches a chat in the app whole, and a message tells you when a terminal agent couldn't take all of it. For the Claude, ChatGPT or Cursor app, a quoted passage is now shortened or left out so that your request arrives whole.
+      - openknowledge start --idle-shutdown now waits out durations of 25 days or more, such as 600h, instead of stopping the server right after it starts.
+      - In the desktop app, Chrome and Edge, pressing Enter and opening the slash menu respond faster on long pages.
+      - Pressing and holding a word on an Android phone now selects it, even on a page you haven't tapped yet. Dragging the mouse across a single character keeps it selected.
+      - A page with a very long run of punctuation inside a web address no longer takes seconds to save or to open in the Markdown editor.
+      - Requests from a new tab to Claude and Codex keep more of their text in languages such as Hindi, Bengali and Russian. If a request sent to a desktop app is still too long, a message says so and lets you copy the whole text.
+      - You can now save a file with a very long name inside a skill, and folder sync can bring down pages with such names.
+      - Without a connection, Settings lists the chat agents saved on this computer, updating or reverting a skill answers at once, and opening Stripe says that it couldn't.
+      - If the reply to a settings change is lost, the app no longer says "There was a problem" when the change was in fact saved.
+      - In a low chat, such as split view on a laptop, the newest part of an answer stays in sight while the agent writes. Scrolling up still stops that.
+      - On a Mac, Cmd+W and File > Close tab now close a slide presentation's window when it is in front.
+      - On a Mac, openknowledge notes.md and openknowledge start --mode app open the app again when you use the command that the app installed.
+      - On a Mac, the app's openknowledge command now starts when HTTPS_PROXY or HTTP_PROXY has no scheme, as in proxy.example.com:8080. It says that it can't use that address and connects directly.
+      - When macOS asks whether OpenKnowledge may use a folder such as Documents, making a brain from that folder or syncing it now waits for your answer, and your other brains keep working meanwhile. If you close the window first, nothing is made.
+      - When macOS keeps OpenKnowledge out of a folder such as Documents, Open folder and Folder sync settings now say so and name the System Settings switch to turn on, instead of blaming the folder or its drive.
+      - On a Mac, if you finish setup while OpenKnowledge runs from its disk image, the terminal command and Start at login now work once you quit it and open it from Applications. A command that already broke this way is repaired at the next start, together with Start at login.
+      - On a Mac, the window's red, yellow and green buttons no longer cover the sidebar button when you zoom out, and they stay centered in the top bar at every zoom level.
+      - A newsletter, receipt or web page built of tables inside tables pastes as readable lines with its links, instead of with codes such as
+       between the words.
+      - If the answer to Make private gets lost, the dialog now reports success only when everyone you kept has the role you picked and no one else you saw there still has access. Otherwise it stays open with your choices.
+      - Try again shows the prompt as sending in every matching box of the same window, so pressing Send there during the retry can’t send it twice.
+      - A Markdown edit now shows in the visual editor right away on pages with Windows line endings. It could stay hidden until the next edit.
+      - Text copied or cut in the visual editor keeps its Markdown comments (%%) and mentions when you paste it into the Markdown editor.
+      - A backslash, a list's first number or bold around inline code changed in the Markdown view now shows in the visual editor right away. Before, such a change could stay hidden there, and later edits in the visual editor took it out of the file again.
+      - After a very large formatted paste into the Markdown editor that fits the page's size limit, emoji stay intact and the cursor stands behind the pasted text. One Undo takes the whole paste back and restores the text it replaced.
+      - In the Markdown view, a page that someone else renames no longer briefly shows its visual view without the words you typed offline.
+      - An AI tool keeps its OpenKnowledge tools when one of its calls is refused while OpenKnowledge is still starting. Before, the connection ended and the tools were gone until the session restarted.
+      - An MDX expression on its own line, such as a comment, is now labeled "expression" instead of "unknown", and screen readers no longer call it broken.
+      - An image, video, audio, PDF or file block whose address isn't text, such as <img src={42} />, now shows as a block without a file instead of an error.
+      - When a problem with a workspace's permissions means only support can change a member's role, the notice now says to contact support instead of only "Not saved".
+      - In a workspace's Members settings, keyboard focus no longer gets lost after you approve or remove a company domain or resend an invitation.
+      - If someone mentions you just as a Cloud brain moves to another workspace, you now get the email about it, with a link that opens the thread in the new workspace.
+      - A pasted sentence with a mention of a person stays in one piece, also when it holds a formula or a date.
+      - OpenKnowledge merges simultaneous edits to long Markdown pages faster.
+      - Rows and columns of a table that still has merged cells can no longer be dragged. Before, the drag moved the wrong values or did nothing.
+      - Buttons in messages are now full size on touch screens, and the agent menu marks the chosen terminal agent or external app for screen readers.
+      - openknowledge migrate notion now also converts a callout inside a callout and removes icons made of several emoji.
+      - Home stops offering to migrate from an earlier OpenKnowledge once you send the prompt that Migrate projects under Resources (?) opens.
+      - A footnote in a page that shows a Mirror now opens its own note, and its back link returns to where you were, even when the Mirror has a footnote with the same name. The back link also stays in its page when another open page has that footnote.
+      - A link to a named Mirror Source no longer lands on a mirrored video or audio player that carries the same name in its tag.
+      - The Mirror component reference now tells AI tools to write the source page with its extension, such as api-spec.md, so the path names one page. Paths without an extension still work.
+      - The source list of a Mirror no longer offers pages that only mention MirrorSource in their text or in a code example.
+      - A Mirror with a page but no name now always asks for the name, and takes none of the places for boards and mirrors that can show at once.
+      - Picking a model for new chats before the agent's model list has loaded no longer turns off Larger context window when the model supports it.
+      - The API reference now says that a move can stop updating links because you lost edit access to the brain, not only because it could not be confirmed.
+      - The review before Move to cloud now says how a file that stays on your computer because of its size can sync later.
+      - In Move to cloud, pressing Enter after you name the brain now opens the review, and pressing it again there starts the move.
+      - On Windows, Move to cloud and opening a brain no longer fail with "Access is denied" when another program has one of the brain's own files open for a moment.
+      - Move to cloud tries again when Cloud is too busy to take your brain settings, and its last screen tells you when they didn't move, so you can choose them again.
+      - When a Move to cloud fails or stops, Try again and Start again keep the workspace, brain name and access you chose, instead of going back to the first workspace with access for everyone in it. They always move the same brain.
+      - After a Cloud brain moves to another workspace, you can still share pages directly with a Guest there who accepted an invitation to the whole brain, and moving it again keeps those pages shared with them if they are a Guest where it goes.
+      - A file or folder moved outside OpenKnowledge while a local brain is being scanned now keeps its pages, with their history and links, instead of being taken for deleted and coming back as new pages.
+      - Moving or renaming a picture or file now updates pages that name it in a reference definition, such as [logo]: /notes/logo.png. Moving such a page keeps its pictures too.
+      - When a local brain's folder was moved, openknowledge and AI tools now say how to get the brain back: put the original folder back. They no longer promise that opening it at its new place reconnects it.
+      - A Global skill that you move to a brain now stays open in Skills Studio.
+      - Moving a page keeps the last slash of its HTML links to folders, so such a link still opens the folder and not a page of the same name.
+      - In a synced folder, a page you move and edit at once now gets its new text in the cloud, even when another file is saved a moment later. If the cloud still shows a moved page's old text, edit the page again on your computer.
+      - After a page is moved, another window no longer keeps listing it as not saved under its old name until you reload.
+      - A page now almost always stays open, with its links intact, when you move or rename its file outside OpenKnowledge just as it saves.
+      - Moving a page that is open in two windows keeps what you type in it, and keeps saving it on your device.
+      - On a page an agent wrote, dragging a table column keeps every value under its heading, also in rows that have fewer cells than the header.
+      - Moving a page while it is still loading no longer offers a copy of words that are already in the page, unless unsent typing from another window or an earlier page waits there too.
+      - Moving a page while it is still loading no longer mixes in unsaved words from a removed page that had the same name. Those words are offered as their own copy.
+      - On Node.js 18, 20 and 22, the openknowledge command from npm now says that Node.js is too old, which version it needs and where to get it.
+      - A menu's Delete on a selection that starts in a callout and ends below it no longer leaves a second callout inside the first.
+      - Inside an unavailable local brain, commands and AI tools ask which brain to use before accessing the surrounding synced folder’s Cloud brain.
+      - Sending to an AI app that is installed but was never opened now says to open it with your request and set it up next time, instead of asking you to choose from a setup with nothing to choose.
+      - A new agent chat gets its head start again after an earlier attempt to prepare the agent failed.
+      - Create new brain now says right under the location when a brain can't be made there, such as in the Trash, and no longer leaves an empty folder behind.
+      - A new destination that you give a web or email address, in its link panel or the text toolbar, is now saved.
+      - New file in a brain's skill now tells you when it can't create a file of that type.
+      - Opening an invitation you just accepted no longer says you are no longer a member while your access to the brain is still being applied.
+      - When the answer to saving a new color theme is lost, the app no longer opens another window's theme of the same name as yours.
+      - When the desktop app is too old to open a workspace you just created or joined, the page no longer says "Try again" before it says to update.
+      - On Windows, a note directly on a network share, or on a drive letter that points at one, opens and saves instead of ending in "Cannot open this file". A note at the top of any other drive now saves what you type, too.
+      - A private note in a sentence, such as %%ask Ada%%, stays hidden when a line break gets into it.
+      - When two notifications reach you at almost the same moment, you now see the toast or system banner for both.
+      - Clicking "new notifications" on the desktop opens the workspace those notifications are about, also when you are a guest there.
+      - Callouts copied from a Notion page paste as callouts instead of as text between <aside> lines.
+      - Notion rows with the same name now link to their pages when other properties identify them, even if the export wrote their relations differently.
+      - openknowledge migrate notion now explains how to unpack a ZIP or export HTML pages again as Markdown & CSV.
+      - Notion imports keep line breaks in database properties and include the properties that follow them.
+      - Notion imports now link rows from named data sources and show the database and source names in the table heading.
+      - Plain paragraphs pasted from Notion no longer come with empty lines between them.
+      - When you remove Notion IDs, relations in row properties now use the new page names.
+      - Notion tables link related pages in your brain and flag relations that the import could not match.
+      - A long to-do list pasted from Notion keeps its checkboxes, unless that would lose its links to other Notion pages.
+      - After you update with npm install -g, OpenKnowledge switches to the new version once running work finishes, instead of continuing on the old one while you use it. This first update still needs a restart or ten idle minutes.
+      - With OpenKnowledge installed from npm and no desktop app, an AI tool can now upload a file to a Cloud brain by its path, from the uploads folder or a folder synced to that brain.
+      - While OpenKnowledge Cloud can't be reached, AI tools now keep listing your Cloud brains and say so, whether you signed in through the app or openknowledge login. Commands ask you to check your internet connection.
+      - On a slow connection, downloading the pages of a Cloud brain for offline use no longer stops partway until you reload.
+      - Files you add to a synced folder just as the connection drops now show "Waiting to upload" while you're offline.
+      - OpenKnowledge in the browser now works from Safari 16.4, Chrome 111 and Firefox 128. Before, browsers that weren't up to date could show no way to sign in, an empty file list or PDFs that failed to load.
+      - An agent working in a brain on your computer no longer shows twice at the top of a page when one session both uses OpenKnowledge's tools and edits another way.
+      - openknowledge now writes "1 file" instead of "1 files" when it asks before a folder upload or shows a waiting review.
+      - A window that shows a single file now says when that file was moved, renamed or deleted outside the app, instead of dropping to an empty start page. The file opens again if it comes back.
+      - A screen reader no longer hears a second full stop after some descriptions in Settings.
+      - Changing a property of a callout or other component written on one line now keeps the text inside it, including mentions, bold text and links. Before, the edit dropped them from the file.
+      - When a page is deleted elsewhere while you type in it, your words are now kept in one recovery copy per editor, visual and Markdown, instead of many that differ by a few letters.
+      - Opening an Excalidraw board written by an AI tool or an older Excalidraw no longer removes shapes from its file or changes it, unless it holds a picture Excalidraw has to convert or can't show. Your edits to such a board are saved.
+      - openknowledge open ./Page.md now shows the page in a cloud brain, and folder notices of OpenKnowledge Beta name the Beta command.
+      - When a local brain is already open from another folder, the message now says how to stop its server. uninstall now names only the app of the edition you run it from, so OpenKnowledge Beta's steps no longer name the Stable app.
+      - openknowledge notes.md now says so and ends with exit code 1 when the desktop app could not be opened, instead of reporting that it is opening the file.
+      - Stop it and open here now ends a local brain's server that hangs, and opens the brain. A server that accepts the stop or has begun to shut down is left to finish saving.
+      - An open Inbox now lists a new notification when the number on the bell goes up. The desktop app says so when it can't open a link, and Copy Link no longer copies a wrong address when you switch brains right after it.
+      - With the slash, link, tag or mention list open in a wide table, scrolling the table sideways now moves the list along with the text.
+      - AI tools that stay open during a CLI update can keep syncing folders, linking them to existing brains, and creating brains from folders without a restart.
+      - When OpenClaw's settings file uses a form that OpenKnowledge can't edit, Settings › Agent connections now says so and points to the manual steps, instead of asking you to fix a file that works.
+      - Agent connections now sees an OpenKnowledge entry in OpenCode's opencode.jsonc, connects in the settings file you already have, and removes OpenKnowledge from every OpenCode settings file when you disconnect or uninstall.
+      - On Windows, OpenKnowledge now connects OpenCode through .config\opencode in your user folder, where OpenCode reads its settings. Connect OpenCode again under Settings › Agent connections.
+      - When you open a folder as a local brain for the first time, its pages now show when their files were last modified, not when you opened the folder.
+      - The message that says your request opened in a desktop app, such as “Opened in Claude.”, now appears in your language.
+      - When the desktop app is too old to read your account or the brains shared with you, the page now says so and offers Update.
+      - Outline now lists and jumps to headings after inline code wrapped in three or more backticks and after fenced code blocks in lists. Link checks and page previews no longer skip what follows such inline code.
+      - The Outline, the API’s list of headings and link cards now know headings underlined with === or --- and headings in a quote or a list or behind spaces.
+      - In a brain on your computer, the Timeline again labels changes made by Git, another editor or a script as Outside change, beside your name, instead of showing them as your own edits.
+      - Changing only the capital letters of a folder's name outside OpenKnowledge, on a Mac or Windows disk, now keeps its pages with their history and comments instead of moving them to Trash.
+      - In a local brain, when another app changes a diagram, drawing, code or text file while you edit its page, changes that don't overlap now both stay. Where they overlap or can't be joined safely, the page's version stays.
+      - Copying from one page to another in the open app keeps callouts, embedded files, links and tags. A copy made in another app can still lose them.
+      - Ctrl+End, or Cmd+Down on a Mac, takes the cursor to the end of a long page instead of the start of its last block. Ctrl+Shift+End, or Shift+End on a Mac, includes the last block in what you copy, cut or delete.
+      - Editing one property of a page no longer changes or loses another.
+      - After a paste that is too large to save, the page now reopens as last saved even when the paste briefly freezes the app. Your pasted text stays in a recovery copy.
+      - After a paste that is too large to save, the page now reopens as last saved even when the browser can't delete its old copy of the page.
+      - Pages stop saving far less often when another program renames or changes their file during a save, and many pages that had already stopped are saved again the next time OpenKnowledge starts.
+      - In the desktop app, an open page or chat no longer crashes when it changes while a screen reader or a similar program is on.
+      - A page's Timeline now keeps its versions when one refresh fails, and a restore you started carries on.
+      - Pressing Enter right after typing in the command palette now runs the command that matches everything you typed, not one from the list before it.
+      - Clicking a command in the palette now runs it even if the list shifts before you release the mouse.
+      - The small counts in the Comments, Outline, Links and Graph panels are now easier to read.
+      - In a code block, the Markdown editor now pastes text as it was copied, without turning it into Markdown.
+      - If an edit gets lost on its way to your brain, pasting over text right after it no longer empties the page for everybody else, even when the pasted text is too large to save.
+      - Pasted bold, italic or struck words right beside other letters, common in Chinese and Japanese, no longer put codes or stars into the text.
+      - Pasting bold, italic or struck text that ends with a space no longer puts codes such as 6 into the words beside it.
+      - Formulas in pasted text, such as an answer copied with ChatGPT's Copy button, arrive as formulas instead of disappearing. When a copy holds no source for a formula, as when you select it on a page in Chrome, its letters stay as plain text.
+      - Several lines pasted into a table cell, or into a heading without a blank line between them, stay in it when the page is saved, with their line breaks.
+      - Pasting a list item over selected words in a list item now replaces them, with no empty or nested item left behind. Pasting a list item or heading inside a nested item, quote, heading or table no longer damages the list.
+      - A table with merged cells pasted from another editor is now saved with every value under its own heading. Before, values beside or below a merged cell moved to the left in the file.
+      - A pasted list inside another list now stays a list when its numbers do not start at 1.
+      - Pasting a web page or a list from another app now keeps its headings, links, pictures, quotes, tables, code and nested items when its text happens to look like Markdown. Copied Markdown is still read as Markdown.
+      - Text pasted from Google Docs, and from other web pages that style words the same way, keeps its bold, italic, underline and strikethrough.
+      - A table pasted from a web page keeps the links, bold text, pictures and formulas of a cell that also holds a list or another block, and the text of that cell stays on its line.
+      - Tables pasted from Excel, Google Sheets, Word or LibreOffice use their first row as the heading row instead of getting an empty one above it.
+      - An AI tool using the npm command can now upload a file by path to a Cloud brain when the first look-up of that brain fails, instead of being told that the background process is not running.
+      - When a local brain's server keeps stopping and OpenKnowledge pauses it, the window now says in about how many minutes it can start again.
+      - A PDF that can't be opened now says in your language whether it couldn't be loaded, isn't a valid PDF or is protected by a password, instead of showing a technical error.
+      - The PDF viewer's layout menu now works from the keyboard: arrows move through it, Enter picks a layout and Escape closes it.
+      - Text copied from a PDF in Chrome keeps its line breaks when you paste it into a page or into the Markdown editor.
+      - While folder sync is paused because the folder is on another Git branch, permanently deleting an attachment is refused, as moving it to the Trash already is. It used to remove the file from the branch you had checked out.
+      - In a narrow editor, choosing who an unknown mention is for no longer covers what is beside the page.
+      - Open file and Open folder in the desktop app start in the folder you last picked from again, also after a restart, instead of in Downloads. Some Linux desktops choose the starting folder themselves.
+      - Pictures kept in a top-level api or v1 folder of a brain on your computer now show on the page.
+      - Moving a page or a picture now also updates a picture inside a reference-style link, such as [![Logo](logo.png)][site].
+      - Commands and agent tools that are set to one local brain now open it by its short name whenever OpenKnowledge Cloud can't be checked, for example because it limits requests, not only while you are offline.
+      - Setting a previewed HTML code block to Plain no longer leaves the word "preview" behind as its language.
+      - Plain text pasted into a heading joins it only up to the first blank line. The rest becomes paragraphs below it, on the page and in the file.
+      - Paragraphs pasted as plain text come into the page editor as separate paragraphs, so a heading or a list you apply next takes only the one you are in.
+      - An agent prepared for a new chat that you don't start no longer keeps running for as long as the desktop app reconnects to its agents. It now stops within ten minutes.
+      - A slide presentation now comes back by itself after its brain was unreachable or the computer slept, instead of sometimes staying on the error page until you choose Try again. While its window is open, it keeps trying to reach the brain.
+      - Try again on a slide presentation's failure page is no longer ignored while an earlier attempt to open the slides is still waiting.
+      - If you added a file to a Global skill and its source later ships one with the same name, updating now stops and names the file so you can move it. Skills that came with a plugin or OpenKnowledge can still take the source's file on their first update.
+      - Clicking, double-clicking or dragging exactly on somebody else's cursor in the visual editor now works as it does on the text around it. Before, the click took your cursor off the page and what you typed next was lost.
+      - When a list in the sidebar changes while you press a brain, page or skill, letting go no longer opens a different one or its menu. Click again to open the one you want.
+      - While a prompt you sent is on its way to an agent, every message box in the same window that holds it shows it as being sent, so Send there doesn't send it again. A prompt that can't be sent comes back where you wrote it.
+      - In the desktop app, a prompt you send with files now starts its chat in the brain or Home you sent it from, with its files, even when you open another brain while the files are still being checked.
+      - In Properties, the tags row of a page without tags and the hints in empty fields are now easier to read.
+      - Selecting a comment on a property now goes to that property, nested ones included, also when it is on another page.
+      - Changing one property of a picture, a video or another component keeps its other attributes as your file has them. For example, width="200" stays in quotes, and a video keeps its controls.
+      - When a page property's text or a tag can't be saved as typed, its field is now marked as an error, as number and date fields already were.
+      - Changing a page property to a text whose line ends in a colon no longer breaks the page's properties.
+      - openknowledge ps no longer says that a background process it can't verify is not running.
+      - openknowledge ps and openknowledge stop now name the folder or file they refuse to trust, and what is wrong with it, instead of saying only "untrusted record".
+      - After you publish a page, the list of changes no longer stops after 20 lines. The names of files that were left out still appear only in English.
+      - On a published page, a list item or quote that holds only a hidden HTML comment no longer leaves an empty bullet or an empty quote. Pages already published change the next time you publish changes to them.
+      - On a published page, a link to a heading on the same page now lands there as in the app, or is plain text when that place isn't published. Pages already published change the next time you publish changes to them.
+      - On a published page, a link to an equation without a formula, or to a tab that isn't in a tab group, is now plain text and you get a warning. A page that is already live shows this once you publish it again.
+      - The Markdown version of a published page keeps code, link and image titles, and typed backticks as the page shows them, and saving keeps backslashes and pipes in link titles. Publishing refuses a page that repeats very long link or image targets too many times.
+      - When you scroll a wide table sideways, text from other columns no longer shows at the edges of its first column, on published pages and in the editor. In Safari on a standard-density monitor, a sliver can remain at the left edge.
+      - When the local server restarts, an unsent edit that another window left waiting under the same page name is no longer lost. It stays in a recovery copy.
+      - Your computer goes quiet within seconds of a large cloud brain finishing its first sync to a folder, and edits you make right then sync much sooner.
+      - The desktop app no longer asks for a crash report after you quit it and its last clean-up was cut short.
+      - Quit in the icon's menu now quits OpenKnowledge while a newly installed version you just opened is still taking over, instead of doing nothing.
+      - Quitting or updating right after a change to a Cloud brain no longer cuts it off: OpenKnowledge keeps sending for up to five seconds. If you quit the app and not its menu bar or tray icon, some changes can still wait until you open the brain again.
+      - Quitting from the menu bar or tray, or restarting for an update, no longer stops waiting for Cloud too early when an open window sends several edits in quick succession.
+      - Choosing Quit from the menu bar or system tray icon now also works while a window is loading.
+      - Quitting OpenKnowledge from the menu bar or system tray now works even when the app is closing at that same moment.
+      - read_asset on a brain kept on this computer now points to the brain's folder and, over MCP, to exec with cat for small images. Before, it reported a server failure.
+      - On a page you can only read, you can now highlight and copy text inside callouts, accordions, tabs and other blocks with the mouse.
+      - Home cards show long brain names on up to three lines, and search matches, example prompts and file names in agent chats are easier to read.
+      - In the visual editor, what you are reading stays in place when something above it changes: a late image, a section that folds, or an edit by an agent or another person.
+      - Reading from OpenKnowledge Cloud no longer fails when a proxy or HTTP client declares an empty body on the request.
+      - Recent brains in the desktop app shows a Cloud brain's new name after it was renamed in a browser or by someone else.
+      - With Caps Lock on and nothing to redo, Ctrl+Shift+Z no longer undoes your last typing in a page, in the message box or in a comment.
+      - Redoing a delete in Files and then switching brains can no longer move a page in the brain you switched to into its Trash.
+      - Links and backlinks now include reference-style links, such as [Plan][p], in nested list items indented by four spaces or a tab.
+      - Existing mentions now show the person’s name when a later lookup succeeds, without reloading the page.
+      - When an agent refuses a mode, a model or another setting that you pick in a chat, OpenKnowledge now says so with the agent's reason. A failed start, prompt or sign-in also gives that reason where it only said "Internal error".
+      - When a network filter refuses the connection to a Cloud brain, the app no longer says you're signed out. It says the cloud can't be reached.
+      - When a local brain can't be deleted because its server could not be stopped, the reason now says so, instead of that the server was stopped by force.
+      - A new agent chat whose saved mode the agent refuses now starts in the mode that a chat without a saved one gets, also when the agent was prepared early with another mode.
+      - After you choose Relaunch to install an update, "Relaunching to update…" now stays on screen until the window closes, the update fails or, on a Mac, you choose to stay when a window with unfinished work asks.
+      - The notice that asks you to reload no longer says your account changed when it may not have. It says your edits are saved on this device first, for the account you made them with.
+      - A browser tab left open on a local brain now offers to reload after you update OpenKnowledge and start it again.
+      - Reloading a Cloud brain in the browser no longer hangs while the app is still saving the page for offline use.
+      - Sending an Ask AI prompt to a desktop app, or a file from the File menu or an Open with AI menu, right after opening a page opens that app, instead of saying it isn't installed and opening its download page.
+      - You can now remove a member from a Cloud workspace while brains they are creating are still being set up. Removing them cancels those unfinished brains and frees their URLs.
+      - AI tools are no longer sent to a terminal command you removed, and Agent connections shows when two tools share the OpenKnowledge skill through a linked folder.
+      - A page you take out of an agent chat now stays out of that chat when you change its agent or reload the app. Opening another page offers that page as before.
+      - Removing the openknowledge terminal command, in Settings or with openknowledge uninstall, no longer leaves blank lines in your shell files.
+      - Renaming a page keeps the file ending of links written as Draft.MD or Draft%2Emd, so other Markdown tools can still follow them.
+      - Renaming or moving pages and files finishes sooner in brains with many files.
+      - Wiki links to a page or file keep working when you rename it to a name with #, [, ] or |, because they become Markdown links. Embeds and links in headings stay as written.
+      - A long page that is renamed while you read it stays at the line you were reading.
+      - Renaming a cloud page to another file type with exec, such as mv notes.md notes.bak, now moves the original page to the trash with its history and comments, so you can restore it.
+      - When part of the app keeps updating in a loop, detailed diagnostics in a bug report now name it.
+      - Opening the desktop app again just as its background process ends now starts a new one. Before, the app said it couldn't open a brain until you chose Try again.
+      - After an update, a brain on your computer that you open again no longer loses its server for several seconds when its old server is slow to stop. Restarting a brain then waits for the old server instead of failing at once.
+      - Asking an agent again in a comment now shows the chat's earlier messages when another window had closed that chat.
+      - When a chat is opened again and its agent refuses the mode the chat was in, the chat says so and its settings no longer show that mode.
+      - A slide presentation you hide and show again now stays open when a request from before you hid it fails or answers late.
+      - In the web app, Open the report again no longer loses the description when another bug report is open or the form closes before it appears.
+      - When edits to a page with many identical lines come together, such as a checklist edited offline, they now land on the right lines more often.
+      - Screen readers announce the error again when sending a prompt fails twice in a row with the same message.
+      - On a computer that isn't signed in, a repeated API request to delete a custom theme no longer removes the theme after you restore it.
+      - In a narrow window, Replace now keeps your place when a match uncovers the page, so pressing Enter again replaces the next match.
+      - On macOS and Linux, saved local pages, Cloud folder sync, and file uploads no longer give a different group more access when they replace a file.
+      - Files no longer keeps showing the old contents of a folder that was replaced by another of the same name while you deleted a file.
+      - Replacing, updating or reverting a skill in a brain now sends the files it removes to the trash. Skill copies whose images or other stored files differ count as different versions. An import stops if its folder already holds other files, unless you choose to replace them.
+      - A page opened at the name another page just moved away from now shows its own content, instead of an empty editor.
+      - Replies you write while offline are now posted in the order you wrote them.
+      - Report problem on a file that isn't syncing now says to finish the bug report you have open first, instead of doing nothing while you record the screen for it.
+      - In the light and dark themes, the bars that resize an HTML preview or an embed are blue, like the line that resizes a table column. In the light theme they were nearly black.
+      - Making the window narrow and wide again many times now leaves less memory in use.
+      - Restart terminal, after an agent in the desktop app's terminal has ended, starts the same agent without giving it your last request again.
+      - In a local brain, Undo and Restore bring deleted pages back, and folders can be deleted, while its folder holds files OpenKnowledge leaves out, such as a note with a second hard link.
+      - On a workspace's Home, keyboard focus no longer gets lost when its brains finish restoring while you are on the support link.
+      - Going back to a long page shows the line you were reading, instead of a spot further up or down.
+      - Right-clicking an entry in an open menu, such as Chat width or New chat, no longer opens the menu of the bar behind it.
+      - In the desktop app, a right-click on a link in Help or in a notice no longer opens it.
+      - In Safari, VoiceOver now reads the first item as soon as a menu opens while you type, such as after / or @.
+      - When two of your workspaces share a name, Move to cloud shows their URL names. Small lines in agent chats are easier to read, and on a Mac, Create new brain says why a name can't end in .app.
+      - In a wide window with word wrap on, a page's text stays where it is when you switch between rich text and Markdown, and Markdown lines end where the rich text ends.
+      - In the desktop app, Export as PDF lets you choose where to save the page and warns if images are missing. Both desktop and browser exports include offscreen images and clickable web links.
+      - In the desktop app on Windows, downloading a file and exporting a page as a PDF now also work when Windows can't find your Downloads folder.
+      - In the browser, a Cloud brain that opens offline keeps doing so after a new version comes out, even if the connection drops while the brain loads or an older tab is still open.
+      - When something goes wrong after a command's change to a brain was saved, or may have been, AI tools are now told so instead of that nothing was applied.
+      - Pages with two dots in a row in their name or folder, such as v1..v2 notes.md, now appear in search, show their size, and keep their links when a page they link to is renamed. In Cloud, an existing page's text and size appear after its next edit.
+      - Search finds a Chinese, Japanese or Korean word of one or two characters anywhere in a page. In brains with more than about 8,000 documents, it still finds such a word only where a run of characters starts.
+      - Searching one brain from Home now lists up to 50 results instead of 8, and search from Home says when there are more matches than it lists.
+      - Search results for pages saved with an upper-case ending, such as README.MD, now open the page instead of saying it can't be found.
+      - The search tool and command now answer truncated: true when more pages, folders or files match than they list, so an agent knows to raise limit or search more exactly.
+      - Search in an open brain now says when there are more matches than it lists, and docs mentioning a person say when that list can be incomplete.
+      - If you rename an image twice in a synced folder and restart OpenKnowledge during sync, links to the image now follow its final name.
+      - Checking for updates in another window while an update installs no longer offers Relaunch again. The progress stays on screen.
+      - A link to a section opens at that section in the Markdown editor, and in the right tab of a tabs block, even when the file list is slow to load.
+      - Select All in the source box of a component OpenKnowledge does not know now selects that box. Before, it selected the whole page, and the next key replaced it.
+      - In high contrast mode, a selected file block now shows an outline.
+      - Selecting nothing but a mention of a person now shows the selection menu, as a selected link or tag does. It has no Comment button, because a comment needs text to quote.
+      - A word you select on an Android phone is less likely to lose its selection while the page is still opening.
+      - Sending an Ask AI prompt no longer deletes a newer draft you are typing for the same brain in another window.
+      - A prompt you send while another chat with the same agent is starting now still starts, with its files, when you go to another Home or open a brain before it is ready.
+      - Text between single dollar signs that starts with a digit and holds two words in a row stays text, as in Paper costs $12. Each extra roll costs 18$ today. If it is a formula, write $$ on both sides.
+      - OpenKnowledge no longer says that a brain's server stopped when it only gives no answer, no longer asks you to check again where nothing checks, and shows two messages about pasting in your language.
+      - A setting you change on this computer just as OpenKnowledge finishes moving its settings to your account no longer goes back to its default there.
+      - When a hand-written YAML alias in a settings file blocks a change, the error now says to write the value out in place of that alias.
+      - If a single page was shared with you, the back link in Settings now returns to that page instead of Home.
+      - The back link in Settings returns you to the page or Home you opened Settings from, also when you opened it with ⌘, or the menu in the desktop app.
+      - In languages other than English, a component that still needs setting up now shows its properties button. Before, only an empty bar appeared until you pointed at the component.
+      - First-run setup now offers the AI tools Settings › Agent connections finds, including one you installed but never started, and no longer a tool you removed that left its folder behind. Both now also find the Antigravity app when agy isn't installed.
+      - When part of first-run setup can't be written, setup now names that part, in your language, and says to press Finish setup again or use Settings › Agent connections. It no longer promises to come back at the next launch.
+      - On a slow computer, pressing Finish setup early no longer fails to turn on the menu bar or tray icon and Start at login: setup now waits until the background process has started.
+      - With the cursor in the empty "Add people" field, Escape now closes Share on the first press.
+      - Help for sharing a page by account in the Cloud API, MCP tools and CLI now says that Guests who accepted an invitation to the whole brain can be added directly, without a new invitation.
+      - In Share, an address you typed without pressing Enter is now invited when you choose Invite. Text that isn't a person or a full address yet stays in the field instead of disappearing.
+      - Text dragged with Shift held, or dragged out of a code block, moves to where you drop it. Before, it stayed in place and could gain Markdown symbols.
+      - Shift+Tab now takes a top-level bullet out of its list when you selected the bullet with its handle, as it already did with the cursor in the bullet.
+      - In AI tools, a short name no longer selects a cloud brain while a local brain that can't be checked may have the same name. Use the longer name, such as acme/handbook.
+      - Typing in a table, or pasting one, no longer moves values under another heading when two neighboring rows, or the heading row, have fewer cells than the others.
+      - A Markdown edit now shows in the visual editor right away on pages where a table row has fewer cells than its heading, and a word being typed in such a row's empty last cell stays in that cell.
+      - Undoing bold, a heading, a list or another change made with a keyboard shortcut no longer also removes the words you typed just before or after it.
+      - When the connection stops halfway through looking up the Cloud sign-in, OpenKnowledge now asks you to check your internet connection instead of reporting a configuration that could not be read.
+      - When a sign-in gets no answer from OpenKnowledge Cloud in time, the message now says so instead of telling you to check your internet connection.
+      - If you leave Profile while OpenKnowledge checks for unsent comments, you can now finish signing out or choose to stay signed in on the next page.
+      - Signing out in the app, or switching accounts on an invitation or during setup, now asks before it deletes comments, replies and comment edits that haven't been sent. Any the app already tried to send stay on the device.
+      - Signing out or closing the tab you wrote in now asks first when your writing hasn't reached a Cloud brain that is still being set up, even if the browser's storage is full.
+      - Signing out of the desktop app no longer waits for an added file whose current version already reached Cloud while the app was closed.
+      - A sign-out you ask for while the system keychain's question is open now holds if you quit before answering.
+      - In the browser, a window still opening a brain no longer saves its settings and your account's name on the device after you sign out or switch accounts on the sign-in pages.
+      - If you start a comment in another tab while deciding whether to sign out with unsynced page edits, OpenKnowledge now asks before deleting the comment.
+      - When you sign out in one window, another window that is still opening the same Cloud brain no longer puts back the offline copy of its settings and account name that signing out removed.
+      - In the desktop app, a link to a brain now opens in the signed-out window that is already on it, and after a restart that brain's note windows come back once you sign in.
+      - After you sign out, your other windows on Cloud brains stay signed out until you sign in again.
+      - Formulas between single dollar signs, such as $95\%$, show as written and stay that way in the file when you type beside them. A backslash that was there only for Markdown, as in $x^\*$, now counts: write $$x^*$$ instead.
+      - In the desktop app, Download in the image viewer now saves the picture when you opened a single file on its own.
+      - When the connection drops during a skill change, OpenKnowledge now says the change could not be confirmed instead of saying it failed, and refreshes the skills list so you can check.
+      - Saving, renaming, or deleting a file of a Global skill you opened from the Skills panel now changes the copy you opened, not a different copy that another AI tool keeps under the same name. Delete and Resolve leave copies whose SKILL.md leads elsewhere alone.
+      - The read-only preview of a plugin's skill, or of another AI tool's copy of a skill, now shows the text currently on disk when you open it or return to the window.
+      - A file opened from one copy of a skill now shows that copy's text. It could show the text of another copy with the same name.
+      - The filters above the list of skills to install are now one stop for the Tab key, and the arrow keys move between them.
+      - Searching for a skill by its folder's exact name now lists the folder above the files inside it, such as a changelog.
+      - Importing a skill from owner/repo/folder, or updating it, no longer brings in a same-named skill from another folder. Without Git, and in a cloud brain, it is refused when the folder shows a different skill.
+      - After you update both OpenKnowledge and OpenKnowledge Beta, AI tools stay with the edition you connected them from while it’s installed. To switch, open Settings › Agent connections in the app you want, choose Update for the tool, turn on Skill and save.
+      - Importing a skill from a repository now finds Git in its usual install folder when Git isn't on the search path, such as on Windows with Git Bash only.
+      - Importing a skill from a Git address on a computer without Git now tells you to install Git instead of showing a technical error.
+      - A skill added by an agent or a teammate now appears in skill links and the slash menu without a reload, and a skills list that failed to load the first time is tried again.
+      - When a skill or the list of skills can't be read because the server's answer arrived damaged, the message now says so in your language and suggests trying again.
+      - A skill name over 64 characters is now explained at the field before anything is saved.
+      - AI tools that use the openknowledge skill are now told how to save page text without losing apostrophes and quotes. On Windows, they and agents in the app's chats are also told how to write page names with spaces and other signs.
+      - In a brain on your computer, a picture in a skill's folder now shows on a page when its name contains &, # or ?.
+      - Reverting a skill in a local brain no longer adds .md to the names of its SVG pictures or of scripts without a file ending. To repair a skill this already happened to, revert it again, which also undoes edits made since.
+      - When an SVG stored with a skill can't be shown in a page, the page now links to the file instead of showing a broken picture.
+      - An SVG picture that belongs to a skill now shows on the pages of a local brain, as its PNG pictures already did.
+      - Deleting a brain's skill no longer says that a separate copy in another tool's folder goes with it, and Update all from this source says why when it didn't try a skill.
+      - Nested lists selected and copied in Slack keep their levels when you paste them, and so do nested bullets copied with Slack's Copy message.
+      - Typing the full name of a block after a slash now offers that block first, so /embed and Enter inserts an Embed instead of a Mirror.
+      - If OpenKnowledge stops unexpectedly while a slide preview is open, the slide compiler now always ends with it.
+      - Dropping an SVG from the sidebar into a slide deck no longer stops the slide preview, and the message for an image a deck can't show now names the supported formats.
+      - In the desktop app, slides now open when one of their pictures is in a top folder whose name starts with two underscores, such as __media.
+      - Slide previews and presentations now show decks whose file name starts with two underscores or contains characters such as % or #.
+      - Slide previews now check a deck's settings on every edit, so an edited deck cannot show files from outside it. Previews also always load from OpenKnowledge, even when another program on your computer uses the same port.
+      - Slide previews and presentations now pick up edits that follow each other quickly, instead of stopping for about 20 seconds and starting again.
+      - While Slidev installs, its download size no longer leaves out Node.js when a page asks for it just as Node.js arrives.
+      - Turning on Slidev now works on Windows computers without Node.js. If it failed there before, choose Retry download in Settings › Plugins.
+      - When you switch brains and the open one takes more than a second to save, a notice says which brain is opening.
+      - On a slow computer, the desktop app no longer says it can't open a brain while its background process is still starting.
+      - Copying some whole items of a list now keeps their bullets, numbers, to-do boxes and ticks, as copying the whole list already did.
+      - In the Markdown source, your caret stays put when an agent rewrites the lines around it, and a small change above you no longer moves the text you are reading. In Safari, the text holds only while your caret is in it.
+      - On Windows and Linux, Settings now marks a saved spelling language that OpenKnowledge doesn't have as not found.
+      - Cells copied from Excel, Google Sheets, LibreOffice or a web page and pasted into a table fill the neighboring cells and replace what stands in them, instead of landing as lines in one cell. The table grows where needed.
+      - On Linux, OpenKnowledge's background process starts when another edition of OpenKnowledge ran first. If that edition left ~/.openknowledge writable by your own group, the next start makes the folder private to you.
+      - On macOS 13, setup and settings no longer offer Start at login, which only works on macOS 14 or later. The menu bar icon still works.
+      - The first openknowledge start in a folder on Linux no longer prints a line of raw log data. The line goes to the brain's log files.
+      - When a server you started or the app runs is already serving a brain, openknowledge start now names Ctrl+C and openknowledge stop as the ways to end it, instead of kill.
+      - OpenKnowledge now starts even if the list of brains on this computer can't be read, for example while a network home folder doesn't respond.
+      - openknowledge ps now says that the background process is stopping when it shuts down during the command, instead of reporting an unexpected failure.
+      - openknowledge status reports that no one is signed in and exits 0 on a Mac without a default keychain, instead of failing.
+      - When someone else renames the page you have open and you open another page or folder before the rename finishes, you stay there. Before, the app took you back to the renamed page.
+      - Steer now no longer sends an attached file a second time when you keep typing while it is on its way.
+      - openknowledge stop now ends a server left by an earlier run that has stopped responding, unless the background process had taken it over before it hung. A server that is still shutting down is left to finish.
+      - openknowledge stop no longer shuts down a server that took over a brain's folder while the one it was stopping exited.
+      - openknowledge stop no longer says a brain isn't running while a server you started with openknowledge start still runs it. It tells you to press Ctrl+C in that server's terminal.
+      - openknowledge stop <brain> no longer reports only "Stopped" when another server with that name may still be running. It names each server it couldn't confirm stopped, and now exits with an error.
+      - openknowledge stop and openknowledge ps now name the background process's record and exit with an error when its owner or permissions are wrong. stop also does so when it can't read the record, after stopping what it could.
+      - openknowledge stop <brain> no longer says a brain isn't running when it couldn't read a process record or the brain's server lock. It names the file it couldn't read, and exits with an error.
+      - openknowledge stop now stops every local server it can when two share a name, even if one of them has to wait for a Git operation.
+      - Stop sharing now says that a person may still open the file if the brain or the workspace gives them access.
+      - When folder sync stops because of a page, openknowledge and AI tools now say that the page needs you to resolve it. They no longer claim that it changed on both sides.
+      - After a restart during Move to cloud, the window that shows the brain now switches to the cloud brain when the move finishes, and reopens the local brain when you cancel.
+      - In the desktop app, Files now shows when this computer has stopped uploading a file to the cloud, with the reason and a way to try again, instead of showing it as uploading.
+      - After an update, a page you edited here keeps links, formatting and words that the older version had left out of a line in its file, or had written in a form that no longer reads the same.
+      - A command on a local brain no longer waits forever when OpenKnowledge's check of the brains on your computer is stuck. It continues with a new check, or says to try again.
+      - SVG pictures that start with a comment or a DOCTYPE are now recognized as SVG when you add them to a brain on your computer. Pictures you added earlier keep the type they have.
+      - In the browser, Switch account on an invitation or during setup now deletes the earlier account's comments, replies and comment edits that haven't been sent. Any the app already tried to send stay on the device.
+      - Switching accounts while you connect an app now signs out your other OpenKnowledge windows in the same browser too, as Sign out in the app does.
+      - In the desktop app, switching from a brain on your computer right after opening a page no longer stops with "Waiting to sync" when nothing was edited.
+      - Pressing Tab in a numbered list now nests the item as a numbered item instead of a bullet. A nested bullet keeps the marker its list is written with.
+      - With a blank tab between two pages, Cmd or Ctrl with a number and Ctrl+Tab now follow the order the tabs are shown in. They used to skip the blank tab and open another page.
+      - Shift+Tab into a page in the visual editor now reaches its last link when that is a Markdown link, as it already did for a wiki link. The link shows its toolbar, and Enter follows it.
+
+      Changelog truncated to fit GitHub's 125,000-character release-body limit. The notes for every release are at https://github.com/inkeep/openknowledge/releases
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/inkeep/openknowledge/releases/tag/v1.3.4
+  ReleaseTime: 2026-12-27T17:44:53.0000000Z
