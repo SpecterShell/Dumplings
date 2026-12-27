@@ -1,0 +1,98 @@
+StateFormat: 2
+State:
+  Version: 0.182.0
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://nuphos-releases.s3.amazonaws.com/desktop/Nuphos-0.182.0-x64.exe
+  - Architecture: arm64
+    InstallerType: nullsoft
+    InstallerUrl: https://nuphos-releases.s3.amazonaws.com/desktop/Nuphos-0.182.0-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/nuphos/nuphos/releases
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Highlights
+      - Claude Code on Windows: turns start again when Claude Code was installed with pnpm, or is version 2.1.112 or older installed with npm. Before, the runtime looked installed and the first turn failed with spawn EINVAL. Yarn global installs are not covered (#8533).
+      - Oh My Pi (preview): you can add Oh My Pi as a runtime on your computer: install it, sign in and sign out from the app (#7941).
+      - Agent memory: an administrator can turn agent memory off for the team in Settings → General. It is on by default, and saved memories are kept while it is off (#7803).
+      - Instructions switch: the Instructions settings can turn off team Instructions (administrators) or your personal Instructions, without deleting them. The switch appears only when the backend supports it, which Backend 0.202.0 does not yet (#7820).
+      - Background tasks: the output of a running command shows live while the command runs (#8487).
+      - Nuphos tools behind a system proxy: when the proxy from your system settings blocks the Nuphos tools, they connect directly instead (#8482).
+      - Edit Bot: the instructions stay current until you start to edit them, so an edit no longer starts from old text (#8423).
+      - Deleted conversations: when files in a conversation's folder cannot be removed, the cleanup is tried again instead of being marked as done (#8404).
+      - Escape key: with a detail panel open in Settings, Escape closes only the panel (#8381).
+      - Signed-in devices: the advice asks you to turn on two-factor authentication only if it is off (#8397).
+      - Reports and diagnostics: secret values are recognised by their field name in more formats before a report is sent (#8386).
+      In a team with end-to-end encryption, chat messages people post are encrypted, a message sent during a turn is kept as typed, and MCP tool names from Codex and Antigravity are kept (#8424, #8430, #8436). No released app can turn this encryption on yet.
+      The bundled Claude Agent SDK (0.3.358) and Codex CLI (0.180.0) are unchanged.
+      Compatibility
+      Codex config: if a Codex config file (user or project level) defines an MCP server named nuphos-tools or nuphos-credentials, new and existing conversations will not open. Rename or remove that entry. The error message names the file and the entry (#8427).
+
+      | Works with    | Minimum version              | Notes                                                                                                                                                              |
+      | ------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+      | Backend       | 0.202.0 for the new features | The agent memory setting, Oh My Pi and live command output need it. With an older self-hosted backend these do not work, and the rest works as in Desktop 0.181.4. |
+      | Local runtime | Bundled                      | The same runtime files as Runtime 0.1.124.                                                                                                                         |
+      | CLI           | any                          | No dependency changes.                                                                                                                                             |
+      | iOS / Android | any                          | No change.                                                                                                                                                         |
+
+      Not verified: the packaged app of this version, Claude Code from pnpm on a real Windows computer, and an Oh My Pi install and sign-in on macOS or Windows.
+      Upgrading from v0.181.4
+      The app downloads the update in the background, and the local runtime is updated with it. To get it right away, choose Restart in Settings → Updates. Otherwise it installs when you quit the app, or by itself after 10 minutes without keyboard or mouse input while no Task is running, if Install updates automatically is on. With a self-hosted backend, update it to 0.202.0 first, then choose Check for updates there.
+      What's Changed
+      - fix(backend): don't treat a connected channel as the owner's chat with a Bot by @pan93412 in https://github.com/nuphos/nuphos/pull/8380
+      - fix: ask to turn on two-factor authentication only if it is off by @pan93412 in https://github.com/nuphos/nuphos/pull/8397
+      - fix: never report a session home reclaimed while a leftover remains by @yuaanlin in https://github.com/nuphos/nuphos/pull/8404
+      - fix(android): don't offer Update for an offline computer by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/8407
+      - fix(android): show why a CLI update failed by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/8412
+      - fix(backend): run a browser hand-back turn as the person who handed back by @yuaanlin in https://github.com/nuphos/nuphos/pull/8405
+      - refactor(backend): stop checking for the old agent run flag by @pan93412 in https://github.com/nuphos/nuphos/pull/8401
+      - fix(ios): open the first Bot when its face can't be picked by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/8409
+      - fix(ios): say which models an Antigravity usage limit covers by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/8410
+      - fix(ios): show when a teammate's Bot is working in a group chat by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/8413
+      - fix(ios): stop repeating the version after a failed CLI update by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/8414
+      - docs(android): the app does not set or reset passwords by @pan93412 in https://github.com/nuphos/nuphos/pull/8415
+      - fix(backend): leave calls in encrypted teams by @yuaanlin in https://github.com/nuphos/nuphos/pull/8379
+      - fix(desktop): keep Settings open when Escape closes a panel by @yuaanlin in https://github.com/nuphos/nuphos/pull/8381
+      - test(e2e): wait for the parent's notices before archiving it by @pan93412 in https://github.com/nuphos/nuphos/pull/8416
+      - test(backend): check which handler serves each agent session path by @pan93412 in https://github.com/nuphos/nuphos/pull/8419
+      - fix(runtime): keep no terminal output in the runtime state by @pan93412 in https://github.com/nuphos/nuphos/pull/8406
+      - fix(android): keep the @ menu open while a Bot starts or ends its turn by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/8411
+      - fix(runtime): name Copilot calls titled like other tool name forms by @yuaanlin in https://github.com/nuphos/nuphos/pull/8420
+      - fix(desktop): encrypt the chat messages people post by @yuaanlin in https://github.com/nuphos/nuphos/pull/8424
+      - fix(backend): apply bot and task token rules to runtime sign-in by @yuaanlin in https://github.com/nuphos/nuphos/pull/8390
+      - fix(desktop): keep Edit Bot's instructions current until the owner edits them by @yuaanlin in https://github.com/nuphos/nuphos/pull/8423
+      - fix(redaction): read field names in encoded JSON and object fields by @yuaanlin in https://github.com/nuphos/nuphos/pull/8386
+      - fix(backend): keep the approval time on MCP OAuth grants by @yuaanlin in https://github.com/nuphos/nuphos/pull/8475
+      - fix(backend): keep a Task archived when only a server notice waits by @yuaanlin in https://github.com/nuphos/nuphos/pull/8432
+      - chore(release): backend 0.201.11 by @yuaanlin in https://github.com/nuphos/nuphos/pull/8485
+      - fix(backend): keep the event loop free while reading a Bot import by @yuaanlin in https://github.com/nuphos/nuphos/pull/8434
+      - fix(runtime): refuse Codex config that defines a Nuphos MCP server name by @yuaanlin in https://github.com/nuphos/nuphos/pull/8427
+      - fix(e2ee): send a mid-turn message as typed in encrypted teams by @yuaanlin in https://github.com/nuphos/nuphos/pull/8430
+      - fix(backend): simplify the Bot import content check by @yuaanlin in https://github.com/nuphos/nuphos/pull/8439
+      - test(backend): give the bot bundle secret test a longer timeout by @yuaanlin in https://github.com/nuphos/nuphos/pull/8526
+      - fix(backend): build the conversation read scope from one base by @yuaanlin in https://github.com/nuphos/nuphos/pull/8519
+      - fix(e2ee): store only known fields of an uploaded transcript in encrypted teams by @yuaanlin in https://github.com/nuphos/nuphos/pull/8435
+      - test(e2e): read the added Codex's config.toml without walking its directory by @yuaanlin in https://github.com/nuphos/nuphos/pull/8531
+      - fix: keep MCP tool names from Codex and Antigravity in an encrypted team by @yuaanlin in https://github.com/nuphos/nuphos/pull/8436
+      - fix(runtime): connect directly when the system proxy fails the MCP bridge by @yuaanlin in https://github.com/nuphos/nuphos/pull/8482
+      - feat(teams): let an administrator turn agent memory off by @yuaanlin in https://github.com/nuphos/nuphos/pull/7803
+      - fix(backend): general access hardening by @yuaanlin in https://github.com/nuphos/nuphos/pull/8525
+      - fix(desktop): start Claude Code behind pnpm and older npm shims on Windows by @yuaanlin in https://github.com/nuphos/nuphos/pull/8533
+      - fix(backend): do not count offline tries as runtime refusals by @yuaanlin in https://github.com/nuphos/nuphos/pull/8442
+      - feat: list Oh My Pi as a computer runtime on Desktop and the backend by @pan93412 in https://github.com/nuphos/nuphos/pull/7941
+      - fix(agent): stream redacted live terminal output over run SSE by @yuaanlin in https://github.com/nuphos/nuphos/pull/8487
+      - chore(release): backend 0.202.0, ios 0.83.2 by @yuaanlin in https://github.com/nuphos/nuphos/pull/8545
+      - docs: use the app's labels in the mobile, Google Meet and MCP pages by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/8457
+      - feat(instructions): let teams and members turn Instructions off by @yuaanlin in https://github.com/nuphos/nuphos/pull/7820
+      - feat(ios): record where new accounts stop in onboarding by @VitaChen1109 in https://github.com/nuphos/nuphos/pull/8198
+      - fix(backend): keep a pending request listed after its run ends by @yuaanlin in https://github.com/nuphos/nuphos/pull/8444
+      - chore(release): runtime 0.1.124, desktop 0.182.0, cli 0.41.14, android 1.60.6 by @yuaanlin in https://github.com/nuphos/nuphos/pull/8549
+      Full Changelog: https://github.com/nuphos/nuphos/compare/v0.181.4...v0.182.0
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/nuphos/nuphos/releases/tag/v0.182.0
+  ReleaseTime: 2026-12-27T17:13:00.0000000Z

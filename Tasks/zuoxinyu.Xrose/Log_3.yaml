@@ -1,0 +1,44 @@
+StateFormat: 2
+State:
+  Version: 0.6.2
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/zuoxinyu/xrose/releases/download/v0.6.2/Xrose-0.6.2-windows-amd64-full.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/zuoxinyu/xrose/releases/download/v0.6.2/Xrose-0.6.2-windows-arm64-full.zip
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      重点更新
+      异地组网设备配对与配置授权
+      - 新增同组网设备限时配对：在网络卡片「⋯ → 设备权限…」开启配对窗口后，双方核对一致的校验值即可完成配对；设备记录与授权独立加密存储，支持暂停请求、逐项撤销授权、阻止设备与解除配对。 #13
+      - 新增按需申请与定向发布配置共享：支持按节点、节点订阅、组网配置及单条自定义规则细粒度勾选，自动列明必需依赖与敏感内容提示；含凭据内容仅允许单次共享；接收端继续通过差异预览确认合并，不自动覆盖冲突项。 #13
+      - 保留 10 分钟临时共享码作为未配对或旧版设备的兼容方式；新版不再发布无认证公开共享，旧版公开共享需显式确认接收。
+      - 收紧外部访问与传输确认：终端 SSH 与 TailRemote 远程桌面打开前需核对本机目标（不再自动开启 TailRemote LAN / VPN 直连监听，仅保存无凭据地址），原生 Taildrop 发送前明确提示接收端无预审批；顶栏后台任务浮窗独立显示待确认请求与倒计时，并修复从设备菜单发起配对时的界面崩溃问题。
+      EasyTier 远端配置服务器与组网出口分流
+      - 新增 EasyTier 远端配置服务器（Web 控制台托管）支持：分离服务器地址前缀（默认官方 udp://config-server.easytier.cn:22020，支持 udp/tcp/ws/wss）与掩码用户名/令牌输入，自动生成稳定的单网络 Machine ID 并新增「等待控制台下发配置」在线状态；托管配置不落盘明文且严格维持受管网卡、局部 DNS、端口监听与远端子网白名单边界。 #16
+      - 路由规则新增「异地组网出口」动作（同时支持代理模式与直连模式，兼容 sing-box 与 Xray）：可直接将指定规则流量分流至 EasyTier 或 Tailscale 出口节点而无需切换整机至组网模式，并支持在组网已连接状态下在线绑定出口规则。
+      - 网络卡片操作菜单新增管理控制台快捷入口（支持官方及自建 Tailscale 与官方 EasyTier 配置服务器），并修复配置服务器用户名输入框宽度异常。
+      - 优化 EasyTier 与代理 TUN 共存及选路稳定性：为独立组网工作进程在 TUN 规则前直连放行，避免组网传输受代理规则或 FakeIP 干扰；按虚拟 IP 去重 EasyTier 对端重启换 ID 后残留的离线出口记录，按有效下一跳与最低跳数选路并在无可用出口时快速失败。
+      出站网卡绑定、TUN DNS 回退与代理链修复
+      - 新增「设置 → 网络与代理 → 出站网卡」选项（自动 / 系统路由 / 指定网卡），并在「自动」模式下识别 macOS PPPoE 拨号等点对点主接口自动绑定默认出站网卡，解决拨号环境下 auto_detect_interface 选错网卡导致无法联网的问题。 #19
+      - 修复关闭自定义 DNS 且启用 TUN 模式时的解析回退：自动提供本地解析器并接管 TUN DNS 查询，避免 DNS 请求被转发至代理出站；新增缺失默认出站网卡与 SOCKS5 拒绝 UDP ASSOCIATE 的失败连接中文诊断提示。 #19
+      - 修复 sing-box 启动、重载及重启时缓存选择覆盖新配置默认值的问题：将默认选择还原扩展至所有多选出站组（解决新建或切换代理链不生效），支持点击重新同步状态，为超过 30 分钟的 urltest 间隔补全 idle_timeout，并排除裸 ShadowTLS 节点作为代理链入口。 #18
+      - 完善代理链与组入口的 UDP 转发能力建模与诊断：TUN 模式下选中仅 TCP 出站时给出提示，节点详情与 STUN 实测结果联动显示；内核等待 sing-box 就绪后再恢复出站组选择。
+      - 内核热重载或繁忙期间不再阻塞路由规则、分组、导入及草稿编辑，变更自动合并并在相关控件与菜单显示加载状态和提示。 #11
+      macOS、Windows 与跨平台体验改进
+      - macOS：新增「隐藏 Dock 图标」设置选项（状态栏可用时生效，启动不闪现图标并支持通过 Spotlight / Finder 重新唤起主窗口）；修复多显示器下状态栏浮窗固定弹出在主屏的问题，主窗口按光标所在显示器居中恢复并接入原生「窗口」菜单。 #15
+      - macOS：捕获与还原系统代理时自动跳过已移除的网络服务，并优先通过 SCDynamicStore 精确匹配主网络服务。
+      - Windows：重启后保留并自动恢复上次启用的系统代理偏好，待内核代理端口监听就绪后再应用（感谢 @zeyi1688）。 #14
+      - Windows：增强系统休眠/待机唤醒后的代理与已连接组网自动恢复能力，以及组网分流 DNS 写入重试与过期任务取消；提升提权助手与网络工作进程优先级并放宽短暂 TUN 轮询抖动容忍度，避免高负载下网络工作进程饥饿或误判退出。
+      - 跨平台界面：升级 gpui-kit 至 1.1.0，非 macOS 平台输入框与节点/订阅页支持 Shift+Insert 剪贴板粘贴；为英文 README 补充全套英文界面截图。 #7
+      Full Changelog: https://github.com/zuoxinyu/xrose/compare/v0.6.1...v0.6.2
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/zuoxinyu/xrose/releases/tag/v0.6.2
+  ReleaseTime: 2026-12-27T16:38:33.0000000Z
