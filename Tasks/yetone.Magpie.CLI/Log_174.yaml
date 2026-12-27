@@ -1,0 +1,33 @@
+StateFormat: 2
+State:
+  Version: 0.1.7844
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.7844/magpie-cli-windows-amd64.exe
+  - Architecture: arm64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.7844/magpie-cli-windows-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Bug Fixes
+      Gateway
+      - Security: someone with a gateway key of yours on another computer, or a web page you had let in, could have run_code save a skill into your Library through the MCP router, and your own agents would then use it. Now only agents on this computer, or a gateway key whose Library API lets it write from any computer, can save one.
+      - run_code no longer hands your Library's skills to a web page or to a gateway key held to some models, accounts, MCP servers or a spend limit.
+      - A gateway key held to some MCP servers can no longer read your whole Library (skills and prompts) from another computer.
+      If an agent of your own on another computer or in Docker saves skills with run_code, allow its key with magpie gateway-key library <id> any. A Remote magpie added with a key held to some MCP servers stops getting Library updates: give it another key.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      错误修复
+      网关
+      - 安全修复： 之前，在另一台电脑上持有你网关密钥的人，或你放行过的网页，可以经 MCP 路由用 run_code 往你的资源库里存技能，你自己的 Agent 随后就会用到它。现在只有这台电脑上的 Agent，或资源库 API 允许从任意电脑写入的网关密钥才能保存。
+      - run_code 不再把资源库里的技能交给网页，也不再交给限定了模型、账号、MCP 服务器或花费上限的网关密钥。
+      - 限定了 MCP 服务器的网关密钥，不能再从另一台电脑读取整个资源库（技能和提示词）。
+      如果你自己在另一台电脑或 Docker 里的 Agent 要用 run_code 保存技能，请用 magpie gateway-key library <id> any 放行它的密钥。用限定了 MCP 服务器的密钥添加的远程 magpie 不会再收到资源库更新，请换一把密钥。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/yetone/magpie/releases/tag/v0.1.7844
+  ReleaseTime: 2026-12-27T09:57:29.0000000Z
