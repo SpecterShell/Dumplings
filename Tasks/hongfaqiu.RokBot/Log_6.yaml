@@ -1,0 +1,118 @@
+StateFormat: 2
+State:
+  Version: 0.3.0
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/hongfaqiu/rokbot/releases/download/v0.3.0/RokBot-win-x64-v0.3.0-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Component Versions
+
+      | Platform / Component              | Version                                                              |
+      | --------------------------------- | -------------------------------------------------------------------- |
+      | Host Server                       | v0.3.0                                                               |
+      | Cloud Box (GHCR multi-arch)       | v0.3.0 (linux/amd64 + linux/arm64)                                   |
+      | Desktop (macOS / Windows / Linux) | v0.3.0                                                               |
+      | Web UI                            | v0.3.0                                                               |
+      | Android Native                    | v0.3.0 (versionCode 70)                                              |
+      | iOS Native                        | v0.2.0 (build 58, marketing version preserved per TestFlight policy) |
+
+      Desktop & Web (v0.3.0)
+      New & Improved
+      - Proactive Incoming Calls & Full-Stack Voice Upgrades (#443, #438, #434, #426, #451): Added opt-in Bot-initiated incoming voice calls with popups and background wake-up; added live voice screen freshness indicators, Watch-Along screen memory, and Teach-by-Demonstration recording with cursor tracking and annotation canvas; voice memo bubbles now stream before TTS completes and auto-play when synthesis is ready with a buffering state (no speechSynthesis fallback); aligned desktop voice memo controls with Android (#408); compacted the desktop call hero for inline transcripts (#425); and localized update notes & push notifications.
+      - Dual-Brain Background Progress & Flicker-Free UX (#427, #431, #433, #436, #437, #439, #450): Keeps the bottom-left living Bot visible while background tasks run, with a lightweight semantic Task Capsule popover (removed noisy badges, chevrons, stop buttons, and footer spinner flicker); added a multi-context worker inspector with independent compaction and reset; standardized Bot phrasing to natural first-person voice.
+      - Multi-Thread Context Window & Usage Analytics (#415, #435): Context window inspection and compaction now span main and worker threads; usage analytics separate frontdesk vs. worker roles and expose cache hit rate, TTFT, token speed, and compact token counts in request details.
+      - Rich Sidebar Previews, Coding Workbench & Settings Split (#414, #420, #430, #432): Upgraded sidebar previews with media and tone badges; unified the coding-workbench plugin (with agy-remote and official icons); added a unified MCP bridge panel, cross-tool handoff prefill, and multi-tool installer; split Settings into Plugins and Connected Apps with per-computer tool permissions and screenshot previews.
+      - RokBot 0.3 Website, Interactive Demo & Engineering Blog (#445, #453): Upgraded the website, interactive 0.3 demo, 1080p launch films, and all 5 localized READMEs (including the QQ community group), plus published the bilingual 7 Agent Runtime Patterns engineering blog.
+      Fixes
+      - Inline Link Favicon Flicker & Caching (#425, #452): Fixed horizontal flicker and decoding issues for inline link favicons and cached failed probes.
+      - Markdown & Fullscreen Table Modals (#409, #410): Rendered bare <br> tags as line breaks without rehype-raw; fitted fullscreen table modals to window width, kept macOS Chromium table scrollbars visible, and bounded AgentExchangeDrawer tables.
+      - Chart Hover Jitter, Selection & Smooth Scrolling (#406, #448): Fixed UsageStackedTrendChart hover jitter and height shift; preserved chat text selection and smoothed image-heavy transcript scrolling.
+      - Windows Mic & CallBar State (#405, #428): Improved Windows desktop microphone pickup, AGC, device selection, and STT language handling; reset floating CallBar expanded state/height between calls; fixed voice-note echo bubbles (#432) and plugin markdown settings anchor links (#421).
+      Host & Cloud Box (v0.3.0)
+      New & Improved
+      - Dual-Brain Frontdesk Enabled by Default, Parallel Dispatch & Optional JEV Routing (#427, #442, #449): Dual-Brain Frontdesk orchestration (dualBrainFrontdesk) is now enabled by default and takes effect immediately after upgrading to v0.3.0 (can be toggled off in Admin UI or tenant-settings API); keeps the frontdesk fast and responsive while dispatching heavy tasks to parallel non-blocking worker threads (auto-ending the frontdesk turn in a single call after dispatch); adds worker-only adaptive routing (optional JEV decision model) and 4-way + NEW_TASK running-turn interjection; persists worker-lane hints as hidden anchored runtime-context entries before the user message so cross-turn KV cache prefixes stay byte-identical and user prompts remain unmutated.
+      - Cross-Turn KV Cache Stabilization & Harness v3 (#416, #419, #422, #424, #440): Added dsh-inspired context deltas, warm compaction, canonical tool ordering, and forked subagents to eliminate KV cache cliffs and restore voice cache hits; upgraded read-only concurrency, spill-to-disk, subagent parity & durable resume, deferred ToolSearch, Plan Mode, Goal/Ralph loops, and dual-channel persona protection; added long-turn progress nudges, earlier step warnings, liveStep progress, and a 45s default box_exec timeout.
+      - Memory v2, Vault & Unified Model/Media Registry (#402, #407, #417, #447): Added Memory v2 auto-extraction, Auto Dream, and pluggable external memory providers (Mem0 / Supermemory / Honcho / Hindsight) with Admin config and repeatable Vault secret editing; unified voice & media providers under /model (removing Fish hardcoding); wired catalog defaultHeaders and Perplexity X-Pplx-Integration headers.
+      - CUA Overhaul (#411, #413): Integrated the trycua cua-driver persistent MCP backend and computer_driver tool, and overhauled CUA speed, long-polling, native daemons, batch GUI actions, and routing.
+      - Unified MCP Bridge, ACP & Live Activity Schema (#429, #430): Added unified MCP bridge, cross-tool handoff, ACP workbench engine, and unified Task Capsule / Smart Widget / Live Activity protocol schemas.
+      Fixes
+      - Worker Video & File Artifact Delivery (#450): Published worker send_file / box_send_file / GenerateVideo / render_pdf artifacts back to chat and returned videoAttachment for video/* files.
+      - Duplicate Wakeups, Unread Badges & Voice Isolation (#423, #434, #446): Suppressed duplicate wakeups when await_subagent consumes a worker, auto-reconciled stale activity_inbox unread badges, isolated voice-call workers from main chat (stopping blocking and duplicate speech), preserved post-voice summaries with instant status replies & tool abort, and added exploration & secret-scan guards.
+      - Cache, Logging & Compaction/Approval Hardening (#412, #418, #434, #440): Silenced offline/abort log spam; kept compaction history visible, fixed approval expiry timer overflow and approved-tool continuation; fixed OpenRouter fish-audio/s3-pro:free TTS (#426), streaming PCM TTS sentence-end clipping, and Windows UTF-8 CUA encoding (#434).
+      Android (v0.3.0 · build 70)
+      New & Improved
+      - Proactive Calls & Full-Stack Voice Upgrades (#403, #408, #426, #441, #443, #451): Added opt-in Bot incoming call popup and background wake-up; upgraded dual-threshold VAD hysteresis with 4 pacing presets; preserved barge-in opening speech for ASR; added streaming voice memo placeholders, auto-play on synthesis ready with buffering UI, transcript tap-to-seek, and fixed streaming PCM TTS sentence-end clipping.
+      - Widget Customization & Unified Live Updates (#429, #444): Unified Task Capsule, Smart Widget, and Live Updates surfaces; added widget style settings, live preview, and quick pin.
+      - Mobile Coding Workbench & Parity (#414, #415, #432, #435): Added mobile coding workbench support; added cache hit rate, TTFT, and token speed to usage request details; upgraded sidebar previews with media/tone badges; synced Plugins vs. Connected Apps settings and per-computer tool permissions (#420).
+      Fixes
+      - Tailcat Discovery, Failover & Keep-Alive (#404): Enabled mobile Tailcat discovery, dual-path failover, keep-alive, and async FS.
+      - Widget Layout & Living Bot Visibility (#444, #450): Fixed the 4×2 widget layout and kept the bottom-left living Bot visible during active background work.
+      iOS (v0.2.0 · build 58)
+      New & Improved
+      - Proactive Calls & Full-Stack Voice Upgrades (#403, #426, #441, #443, #451): Added opt-in Bot incoming call popup and background wake-up; upgraded dual-threshold VAD hysteresis with 4 pacing presets; preserved barge-in opening speech for ASR; added streaming voice memo placeholders, auto-play on synthesis ready with buffering UI; fixed streaming PCM TTS sentence-end clipping.
+      - WidgetKit Customization & Dynamic Island (#429, #444): Unified Task Capsule, Smart Widget, and Live Activity surfaces; added widget style settings, live preview, and quick pin guidance.
+      - Mobile Coding Workbench & Parity (#414, #415, #432, #435): Added mobile coding workbench support; added cache hit rate, TTFT, and token speed to usage request details; upgraded sidebar previews with media/tone badges; synced Plugins vs. Connected Apps settings and per-computer tool permissions (#420).
+      Fixes
+      - Tailcat Discovery & Failover (#404): Hardened mobile Tailcat discovery, dual-path failover, keep-alive, and async FS.
+      - Widget Layout & Living Bot Visibility (#444, #450): Fixed the 4×2 widget layout and kept the bottom-left living Bot visible during active background work.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      组件版本清单
+
+      | 平台 / 组件                               | 版本                                                     |
+      | ----------------------------------------- | -------------------------------------------------------- |
+      | Host 服务端                               | v0.3.0                                                   |
+      | Cloud Box（GHCR 多架构镜像）              | v0.3.0（linux/amd64 + linux/arm64）                      |
+      | Desktop 桌面端（macOS / Windows / Linux） | v0.3.0                                                   |
+      | Web UI                                    | v0.3.0                                                   |
+      | Android 原生端                            | v0.3.0（versionCode 70）                                 |
+      | iOS 原生端                                | v0.2.0（build 58，遵循 TestFlight 策略保持营销版本不变） |
+
+      桌面端与 Web 端（v0.3.0）
+      新增与优化
+      - 主动来电与全端语音通话体验升级（#443、#438、#434、#426、#451）：支持可选开启的 Bot 主动发起语音来电与来电弹窗/后台唤醒；实时看屏通话新增画面新鲜度指示与 Watch-Along 屏幕记忆，支持边讲边画「演示教学」录屏（光标轨迹 + 批注画布）；语音备忘录在 TTS 完成前即可流式弹出气泡，合成就绪后自动播放并显示缓冲态（不再回退 speechSynthesis）；桌面端语音备忘录进度条与 Android 端对齐（#408）；收缩桌面通话顶部 Hero 以保留内联转写（#425）；并按用户语言本地化更新说明与推送通知。
+      - 双脑后台实时进度与去闪烁体验（#427、#431、#433、#436、#437、#439、#450）：后台任务运行期间左下角动态 Bot 始终保持可见，弹出轻量级任务胶囊与语义进度气泡（移除冗余徽章、折叠箭头、停止按钮与底部加载转圈）；新增多上下文 Worker 检查器，支持独立查看、压缩与重置工作线程上下文；多语言 Bot 话术统一改为自然第一人称表达。
+      - 多维度用量分析与上下文窗口（#415、#435）：上下文窗口不再局限于主线程，支持分线程查看与按作用域压缩；用量分析拆分为前台/后台角色视角，请求明细新增缓存命中率、TTFT、生成速度与紧凑 Token 统计。
+      - 侧边栏富媒体预览、插件与设置重构（#414、#420、#430、#432）：侧边栏会话预览支持媒体类型与语气徽章；统一 coding-workbench 插件（整合 agy-remote 与官方图标）；新增统一 MCP 桥接面板、跨工具交接预填与多工具安装器；设置中心拆分为「插件」与「已连接应用」，并新增按电脑维度的工具权限控制与截图预览。
+      - 官网 RokBot 0.3、互动演示与工程博客（#445、#453）：全面升级官网、0.3 在线互动演示、1080p 宣传片与五语种 README（新增 QQ 交流群），上线《7 个 Agent 运行时模式》双语工程博客。
+      问题修复
+      - 链接 Favicon 水平抖动与缓存（#425、#452）：修复行内链接 Favicon 加载时的水平闪烁与解码问题，并缓存失败探测结果。
+      - Markdown 与表格弹窗显示（#409、#410）：无需 rehype-raw 即可正确将裸 <br> 渲染为换行；修复全屏表格弹窗宽度适配与 macOS Chromium 表格滚动条常显问题，并约束 AgentExchangeDrawer 表格宽度。
+      - 图表悬停抖动、文本选择与滚动流畅度（#406、#448）：修复 UsageStackedTrendChart 悬停抖动与高度跳变；恢复聊天正文划选体验并优化多图对话滚动流畅度。
+      - Windows 麦克风与语音通话状态（#405、#428）：改进 Windows 桌面端麦克风拾音、AGC、设备选择与 STT 语言处理；修复悬浮 CallBar 在多次通话间展开状态与高度未重置的问题，并修正语音备忘录回声气泡（#432）与插件 Markdown 设置锚点跳转（#421）。
+      Host 与 Cloud Box（v0.3.0）
+      新增与优化
+      - 双脑前台默认开启、并行非阻塞派单与可选 JEV 决策路由（#427、#442、#449）：主从模式（双脑前台统筹模式 dualBrainFrontdesk）现已默认开启，升级至 v0.3.0 后直接生效（管理后台 UI 与租户设置 API 可随时关闭）；主线程专注即时沟通与轻量问答，重任务并发派发至独立后台线程并在派单后单轮自动收尾；支持仅作用于工作线程的自适应路由（可选接入 JEV 决策模型）；运行中消息支持 4 向 + NEW_TASK 智能插话分流；路由提示改为持久化隐藏锚点（仅在派发工作线程时注入于用户消息前），避免破坏跨轮 KV 缓存前缀与污染用户消息正文。
+      - 跨轮 KV 缓存稳定化与 Harness v3 加固（#416、#419、#422、#424、#440）：借鉴 dsh 上下文增量、热压缩、规范化工具序列与分叉子代理策略，彻底消除跨轮 KV 缓存悬崖并恢复语音缓存命中；升级只读工具并发、超长结果落盘、子代理持久化恢复、延迟 ToolSearch、Plan Mode、Goal/Ralph 循环与双通道人格保护；长任务增加进度催促、提前步数提醒、liveStep 实时进展与默认 45s box_exec 超时。
+      - Memory v2、Vault 与统一模型/媒体注册表（#402、#407、#417、#447）：新增 Memory v2 自动提取、Auto Dream 与可插拔外部记忆提供商（Mem0 / Supermemory / Honcho / Hindsight），支持管理后台配置与 Vault 密钥重复编辑；语音与媒体提供商统一收归 /model 注册表并移除 Fish 硬编码；支持目录级 defaultHeaders 与 Perplexity X-Pplx-Integration 请求头。
+      - CUA 后台无感操控全面升级（#411、#413）：接入 trycua cua-driver 持久化 MCP 后端与 computer_driver 工具，重构 CUA 长轮询、原生守护进程、批量 GUI 操作与路由性能。
+      - 统一 MCP 桥接与 ACP 编码工作台引擎（#430）：支持统一 MCP 桥接、跨工具会话交接、ACP 工作台引擎与任务胶囊/小组件/实时活动协议统一（#429）。
+      问题修复
+      - 后台任务视频与文件产物交付（#450）：修复后台工作线程执行 send_file / box_send_file / GenerateVideo / render_pdf 后视频与文件附件未发布到聊天界面的问题，并为 video/* 返回标准 videoAttachment。
+      - 重复唤醒、未读角标与语音隔离（#423、#434、#446）：抑制 await_subagent 消费后的重复唤醒通知，自动对账清理 activity_inbox 残留未读角标；彻底隔离语音通话工作线程与主聊天，避免相互阻塞与重复播报；保留通话后摘要并支持即时状态回复与工具中止，补充探索与敏感信息扫描防护。
+      - 缓存、日志与压缩/审批恢复（#412、#418、#434、#440）：消除离线/中止日志刷屏；加固压缩记录可见性、审批卡片过期计时器溢出与审批通过后的续跑流程；修复 OpenRouter fish-audio/s3-pro:free TTS（#426）、流式 PCM TTS 句尾截断及 Windows CUA UTF-8 编码（#434）。
+      Android（v0.3.0 · build 70）
+      新增与优化
+      - 主动来电与全端语音体验升级（#403、#408、#426、#441、#443、#451）：支持 Bot 主动语音来电弹窗与后台唤醒；升级 VAD 双阈值回差与 4 档断句节奏；打断说话（Barge-in）时完整保留开口语音送入 ASR；语音备忘录支持流式占位、合成就绪自动播放、缓冲态显示与转写点按跳转进度；优化流式 PCM TTS 句尾播放完整性。
+      - 智能小组件定制与实时任务胶囊（#429、#444）：统一 Task Capsule、Smart Widget 与 Live Updates 数据模型；新增小组件样式设置、实时预览与一键固定到桌面。
+      - 移动编码工作台与多上下文对齐（#414、#415、#432、#435）：支持移动端查看与操作编码工作台会话；用量明细补齐缓存命中率、TTFT 与生成速度；侧边栏支持媒体/语气徽章富预览；同步「插件」/「已连接应用」设置拆分与按电脑工具权限控制（#420）。
+      问题修复
+      - Tailcat 连接稳定性与后台保活（#404）：启用移动端 Tailcat 自动发现、双路径故障切换、连接保活与异步文件 I/O。
+      - 小组件与后台动态 Bot 可见性（#444、#450）：修复 4×2 小组件布局问题，并确保后台任务进行期间左下角动态 Bot 保持可见。
+      iOS（v0.2.0 · build 58）
+      新增与优化
+      - 主动来电与全端语音体验升级（#403、#426、#441、#443、#451）：支持 Bot 主动语音来电弹窗与后台唤醒；升级 VAD 双阈值回差与 4 档断句节奏；Barge-in 打断期间完整保留开头语音送入 ASR；语音备忘录支持流式占位、合成就绪自动播放与缓冲态显示；优化流式 PCM TTS 句尾截断问题。
+      - WidgetKit 小组件定制与灵动岛统一（#429、#444）：统一 Task Capsule、Smart Widget 与 Live Activity 状态模型；新增小组件样式设置、实时预览与快捷固定指引。
+      - 移动编码工作台与用量/预览升级（#414、#415、#432、#435）：新增移动编码工作台体验；用量请求明细补齐缓存命中率、TTFT 与速度指标；侧边栏升级富媒体/语气徽章预览；同步插件与已连接应用设置拆分及电脑工具权限控制（#420）。
+      问题修复
+      - Tailcat 自动发现与双路径切换（#404）：加固移动端 Tailcat 发现、双路径故障切换、保活与异步 FS。
+      - 小组件 4×2 布局与后台动态 Bot（#444、#450）：修复 4×2 小组件排版问题，后台任务进行期间左下角动态 Bot 始终保持可见。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/hongfaqiu/rokbot/releases/tag/v0.3.0
+  ReleaseTime: 2026-12-27T21:26:32.0000000Z
