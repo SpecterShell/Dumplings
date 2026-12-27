@@ -1,0 +1,321 @@
+StateFormat: 2
+State:
+  Version: 19.8.15
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/can1357/oh-my-pi/releases/download/v19.8.15/omp-windows-x64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/can1357/oh-my-pi/releases/tag/v19.8.15
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      @oh-my-pi/pi-agent-core
+      Added
+      - Agent.carryWireTools() can now redefine declared tools on supported providers. The original tool definitions remain available in WireTools.superseded.
+      - Added transformSideProviderContext to customize provider context for requests made outside the main agent loop (#24267 by @Xytronix).
+      - Context usage estimates now include audio and video sent to the model (#22567 by @qt715).
+      Fixed
+      - Soft compaction now preserves the original conversation when a history or turn summary is blank (#24351 by @iFwu).
+      - Shake and tool-output pruning presets now preserve answered ask calls and their results (#24075).
+      @oh-my-pi/pi-ai
+      Breaking Changes
+      - Removed the ANTHROPIC_OAUTH_GRANT_TTL_MS export. Use authPolicyFor("anthropic")?.grantTtlMs from @oh-my-pi/pi-catalog/compat/auth instead.
+      Added
+      - Preserved prompt caching when a tool’s schema or description changes mid-conversation on the Anthropic API, or when a tool is added mid-conversation on GPT-5.4 and later.
+      - Added native audio and video input for Gemini via Generative AI, Vertex, and Interactions, and native video input for Chat Completions models that support it (#22567 by @qt715).
+      Fixed
+      - Fireworks Nexus Auto now reports the public name of the model that served each turn and preserves that turn’s reasoning when you switch to the same pinned model (#24574 by @eggpeat).
+      - The auth gateway now honors structured output formats across compatible upstreams. /v1/responses forwards text.format (json_schema or json_object) to OpenAI Responses, Azure, Codex, and Chat Completions upstreams, and returns HTTP 400 when the upstream cannot honor it instead of silently returning free text. /v1/chat/completions now also forwards response_format to Responses, Azure, and Codex upstreams (#24499).
+      - Fixed credential isolation for scoped auth-gateway clients: requesting a service tier no longer changes which credential the gateway uses (#24196 by @eggpeat).
+      - Claude conversations through OpenAI-compatible gateways now recover from thinking-block signature errors after changes to the system prompt, tools, or earlier messages, matching direct Anthropic and Bedrock connections (#24119 by @nopnoppwn).
+      - The tool loop guard now stops a run of 16 identical consecutive tool calls so the turn can continue instead of exhausting the output limit (#24320 by @nick-maderight).
+      - Antigravity CLI now resumes conversations after local history is shortened, avoiding full replays that can exceed the replay size limit (#24174 by @eggpeat, #24220 by @eggpeat).
+      - Antigravity CLI now refreshes or rotates expired credentials instead of failing sign-in immediately (#24172 by @eggpeat).
+      - Adding a 21st image to a Claude conversation no longer resizes earlier images over 2,000 pixels and causes cached input to be billed at uncached rates (#24267 by @Xytronix).
+      - Claude requests now skip and report tools with unsupported parameter names, such as $filter, instead of failing the entire request (#24290).
+      - Custom Anthropic endpoints now show Claude progress updates and thinking titles as live status instead of treating progress updates as reasoning or omitting the titles (#24227).
+      - Devin usage reporting now shows limits for enterprise accounts billed by plan-period spend or ACUs, and includes the organization name for ACU-billed enterprise accounts (#24244 by @DusKing1, #22677 by @DusKing1).
+      - A brief lock on the local account database no longer makes a signed-in account unavailable for five minutes across running omp sessions (#23751, #24068 by @wolfiesch).
+      - Requests now retry when a concurrent login refresh outlasts its lease, rather than incorrectly reporting a missing API key. Sessions started with a locked keychain also pick up credentials refreshed by another session on the next request after unlocking, without a restart (#24358 by @eggpeat, #24328).
+      - Composer predictions on Claude models with per-message effort no longer cause cached conversation history to be billed as uncached input in sessions with 30 or more user turns (#24491).
+      - DeepSeek requests on Stencil no longer fail with HTTP 400 when an extension or MCP tool uses a top-level anyOf or oneOf to specify alternative parameter objects (#24278).
+      - The request that detects a revoked stored login no longer reports a missing API key or switches to another account or key when the intended account remains usable (#24507 by @will-bogusz).
+      - omp usage clients now excludes requests outside the selected time window, even for continuously active clients (#24367 by @will-bogusz).
+      - The auth gateway now preserves the provider’s Retry-After header on HTTP 429 responses to non-streaming chat requests (#24366 by @will-bogusz).
+      @oh-my-pi/pi-catalog
+      Added
+      - Added the tool-redefinition model capability to distinguish models that can redefine any tool mid-conversation from those that can only redefine tools added mid-conversation. GPT models on Stencil Cloud now preserve the prompt cache when you enable a tool mid-conversation.
+      - Added many-image-max-edge to specify the maximum length of an image’s longest edge regardless of how many images are in the request (#24267 by @Xytronix).
+      - Added the video input modality. The catalog now declares supported audio and video inputs for Gemini on Google APIs and OpenCode, and for MiMo V2.6 Flash and GLM 5.3 Flash on OpenCode Go (#22540 by @qt715).
+      Changed
+      - Removed the expired Devin SWE-2 Flash enterprise promotion from fallback pricing. omp models --json no longer includes its timeBased field; the list price is unchanged (#24434 by @will-bogusz).
+      - On Devin’s official endpoint, Gemini 4 Hydrogen and Neon now support up to 80 images per request, and Carbon supports up to 72, up from 60. Limits for other models are unchanged, and custom Devin endpoints still allow up to 40 images per request (#21881 by @will-bogusz).
+      Fixed
+      - Fixed prompt-cache affinity on Fireworks, Fireworks Nexus, and Fire Pass, and preserved reasoning across tool calls for MiniMax, Qwen, GLM, router models, and Kimi K3.1 Pro’s -ultrafast, -fast, and -us variants. Kimi models also continue reasoning after tool calls that contain no reasoning, while preserving compatibility with Moonshot and Kimi Code (#24574 by @eggpeat).
+      - Custom chat models such as deepseek retain native tool calling and no longer inherit metadata from bundled search engines with the same ID (#24388).
+      - Devin plan status now supports reporting dollar spend and ACU usage (#24244 by @DusKing1, #22677 by @DusKing1).
+      - Kilo models without built-in limits now use gateway-reported context windows, output limits, and image support. Newly listed NanoGPT models also accept images when the gateway reports support (#24424 by @will-bogusz).
+      - Long GPT-5.6 and later sessions on OpenAI or the omp pass (stencil) no longer compact prompts that are still cached when you return after 5–30 minutes of inactivity. Idle wait can now block for up to 10 minutes instead of 4 (#24478 by @will-bogusz).
+      - Claude sessions on the omp pass (stencil) now keep the five-minute prompt cache warm while idle when providers.cacheWarming is enabled, matching direct Anthropic sessions (#24479 by @will-bogusz).
+      @oh-my-pi/pi-coding-agent
+      Added
+      - Use --untrusted-project to ignore project-provided configuration, prompts, and code and disable LSP. Start omp outside the untrusted project and point --cwd at it.
+      - When web_search shortens a source excerpt, it now provides a local:// path to read the full excerpt returned by the search provider without fetching the page (#23426 by @will-bogusz).
+      - omp reminds you once a day during the final three days before your Claude login expires and points you to /login to renew it.
+      - Send video directly to compatible models through read, paste, or @ mentions, and send audio to Gemini through read. The read tool accepts local files and URLs, including clips selected with path:start-end. Pasted or mentioned MKV, AVI, WMV, and M4V videos are converted to MP4. Requests omit the oldest media if needed to fit provider limits, and omp shows how to install ffprobe when it is missing (#22568 by @qt715, #22571 by @qt715, #22570 by @qt715).
+      - Use read recording:transcript to get a timestamped transcript of an audio or video file, or add a time range to transcribe just a clip. Transcription uses an audio-capable active model or one configured for the vision or default role (#16611 by @will-bogusz).
+      Changed
+      - Custom models can declare video input in models.yml, and an explicit input list now takes precedence over the catalog’s supported input types (#22540 by @qt715).
+      - tab.screenshot() captures JPEG and WebP in a single pass when change detection is off (#24648 by @wolfiesch).
+      - /btw and mid-turn asides can search files, code, and the web and use read-only LSP queries; lookups that aren’t read-only, such as ssh:// paths, are refused. In Tern, asides can also list and read blocks and open new blocks, tabs, sessions, or files on request. Disable btw.ternActions to prevent those opening actions.
+      - Mid-turn asides stay in their own cards where you sent them, and starting a new aside collapses the previous one in place.
+      - /reload and /reload keep refresh extensions, extension shortcuts, and standalone custom tools without restarting the session. Load failures are reported and the last working version stays active. Reloading during a reply waits for the agent to yield; extensions receive session_shutdown with reason: "reload" before replacement (#15774 by @mvid).
+      - /extended-context now affects only the current session. Set the saved default under Extended Context in /settings. Changing or resetting a setting in /settings now takes effect even if a command or launch flag previously overrode it for the session.
+      - Compatible Claude models pick up tool changes from reloads, settings, and MCP servers immediately without invalidating the prompt cache, including with /reload keep. GPT-5.4 and later support the same behavior for newly added tools on the OpenAI API, Stencil Cloud, and OpenCode Go.
+      - Claude requests can now include up to 90 images on NanoGPT and 20 on Snowflake, up from five on each, subject to provider request-size limits (#24243 by @Xytronix).
+      - Usage-aware fallback automatically returns to the original model when its usage recovers. While the fallback is active, the /switch picker and bare /switch or /model show which model it will return to (#23395 by @will-bogusz).
+      - When an update changes the default for a setting you’ve customized, omp asks once whether to keep your value or try the new default, and explains the difference. This first applies to steeringTarget, whose default changes from steer to aside.
+      Fixed
+      - The editor stays responsive while large sessions are saved after compaction, without losing history (#24664).
+      - Chromium screenshots capture the selected element even if scrolling changes whether it matches the selector. A page that cannot render no longer breaks later screenshots; errors explain the cause, and fallback captures warn when they may be stale or show only the viewport (#24648 by @wolfiesch, #24492 by @will-bogusz).
+      - Switching sessions or working directories discards pending tool approvals instead of carrying them into the new context (#23884 by @geibos).
+      - Long-running bash loops no longer make typing progressively slower. Their cards show the latest 10 tool calls and count earlier ones.
+      - /btw and aside follow-ups retain their conversation history after a failed or stopped reply or a restart. Messages forwarded by an aside also preserve ultrathink and chillax (#24073).
+      - omp no longer starts duplicate background daemons when a startup hangs, and identifies the hung process. Open sessions reconnect after daemon restarts or upgrades and continue saving after a slow daemon response (#24061, #24173 by @wolfiesch).
+      - /compact spotlight retries access after a refusal instead of continuing to fail after permission is granted (#24537).
+      - Reloading a symlinked extension picks up its new target. /reload tree and /reload from a subagent view refresh running subagents with the parent’s current rules, skills, and context files.
+      - Suggested retries for unmatched multiline edits correct each line without duplicating code. Cursor’s StrReplace no longer writes Spotlight continuation markers into files, and apply_patch preserves unchanged context exactly as written (#24199 by @eggpeat, #24232 by @eggpeat, #24585 by @alphastorm).
+      - Image publishing backends configured through images.urls.backends no longer overwrite earlier images with the same filename (#24326).
+      - Tern’s /btw history supports keyboard scrolling, opens or sends follow-ups at the end, and starts at the top when you select a different question. /btw and aside answers render images, embedded pages, and SVGs instead of showing their markup (#24211).
+      - Eval’s sh() warns when shell output stops early, and eval’s read() makes truncated web responses and continuation instructions clear without appending them to requested line ranges (#24397 by @will-bogusz, #24385 by @will-bogusz).
+      - task reports failure when the background-job limit prevents every agent from starting, and bash services report failure when they exit with an error before becoming ready (#24383 by @will-bogusz, #24384 by @will-bogusz).
+      - Spotlight preserves TypeScript errors and Bun test totals when shortening long logs (#24425 by @will-bogusz).
+      - wait no longer claims that a subagent or judge_batch job with visible progress has produced no output. It includes images from completed jobs, including eval cells that moved to the background (#24430 by @will-bogusz, #24586 by @alphastorm).
+      - edit rejects changes to lines the agent never saw because a read, grep, or ast_grep result was shortened (#24401 by @will-bogusz).
+      - Image omission notices stay stable across requests. Images omitted to meet provider limits stay omitted after a resume, fork, session switch, or rewind, and /btw, advisors, and auto-learn no longer change which images the main conversation sends. Oversized tool-result images no longer cause the accompanying text to be dropped (#23687 by @koeria, #24267 by @Xytronix, #24243 by @Xytronix).
+      - When saved credentials can’t be decrypted, such as when the macOS keychain is locked, omp explains the credential problem and how to unlock the keychain instead of reporting a missing API key (#24328).
+      - Reading a web page returns its content rather than substituting a linked PDF. Web matches from grep and ast_grep show the original URL and no longer disappear when different jq filters query the same JSON URL (#24587 by @alphastorm, #24404 by @will-bogusz).
+      - Rust definitions and references work in checkouts that pin their own toolchain even if the session started elsewhere. Empty lookups explain when rust-analyzer hasn’t loaded a crate containing the file. LSP failures are reported as errors, and shell invocations exit with status 1 and write the error to stderr (#24588 by @alphastorm, #24589 by @alphastorm, #24393 by @will-bogusz).
+      - GitHub resource reads, including issue:// and pr://, retry once when the connection drops (#24590 by @alphastorm).
+      - Overlapping bash calls no longer misreport live background jobs as killed. wait and kill recognize those jobs, and jobs shows their exit status once they finish (#24596 by @alphastorm).
+      - todo append rejects a non-empty list with guidance on the accepted format instead of silently dropping tasks (#24286).
+      - Local read requests accept audio clips starting at zero and clip or video-frame timestamps ending in :00 (#24613 by @will-bogusz).
+      - Background job results and wait progress no longer include intermediate pipeline output. You can still inspect it explicitly through proc://<id>/streams (#24279).
+      - wait immediately explains when a parent agent and its subagents are waiting on one another, and an idle wait returns within 10 minutes (#24146, #24224 by @ArcueidMP).
+      - The setup wizard again previews each composer layout with its status line, including the default Status Band (#23640, #24171 by @ArcueidMP).
+      - Fixed bash pipelines that could skip or reorder input when a child process inherited the pipeline but left some input unread (#23555, #24225 by @ArcueidMP).
+      - Stop now stops the subagent you’re viewing without losing your draft, and returns queued messages to the editor. Agents running outside the session offer Kill but no longer show the misleading Stop turn action (#24369 by @Xytronix).
+      - Multi-file magic edits work with the Antigravity CLI provider and no longer leave the editing session open (#24285 by @eggpeat).
+      - Scripts on PATH are found by omp bash and omp sh on Windows and by bash, sh, and zsh -o pathscript in the bash tool (#24331, #24514).
+      - On Chromium and cmux, tab.waitForText() accepts regular expressions, matches strings case-insensitively, and finds non-exact text matches inside open shadow roots (#24405 by @will-bogusz, #24625 by @will-bogusz).
+      - Budgeted history:// and session:// views skip individual messages that are too large rather than returning an empty history (#24421 by @will-bogusz).
+      - Temporary browser profiles are cleaned up when the terminal closes during browser sign-in or an SDK process exits with a headless tab open (#24506 by @will-bogusz).
+      - Accessibility references from tab.ariaSnapshot() stay attached to their original elements as the page changes, and models that start with tab.snapshot() get an accessibility snapshot on the first call (#24453 by @will-bogusz, #24450 by @will-bogusz).
+      - tab.text(), tab.html(), and tab.extract() wait for the page body on Chromium, WebKit, and Tern, including inside Chromium frames. WebKit and Tern keep readable pages open when a resource stalls and no longer mistake a previous page for the new one during navigation or reopening (#24451 by @will-bogusz, #24449 by @will-bogusz, #24493 by @will-bogusz).
+      - Completed Chromium browser calls return their results even when the page is busy. tab.expect() checks the page after the preceding click or tab.act(), rather than the earlier state (#24516 by @will-bogusz, #24517 by @will-bogusz).
+      - Sessions with many subagents stay responsive when launching agents, opening Agent Hub, or reading agent:// and history:// after subagents finish (#21921 by @will-bogusz).
+      - Killing a background job or subagent reports its final status and last output once, without leaving a stale running entry or sending a second completion notice. SnapCompact preserves background job results and matching job and service output in archived history (#24422 by @will-bogusz, #23394 by @will-bogusz).
+      - Eval’s commit.draft() no longer silently targets the session repository after a cell changes into a different repository. It identifies both repositories and asks for an absolute repo path (#24463 by @will-bogusz).
+      - tab.frame() accepts partial frame URLs on Chromium, WebKit, and Tern, using the same matching rules as waitForUrl, and lists the candidates when a match is ambiguous (#21661 by @will-bogusz).
+      - Chromium text/ selectors match visible button labels with CSS capitalization or nonbreaking spaces. Browser fill and type recognize when a field reformats the entered value instead of reporting a failure (#24497 by @will-bogusz, #24495 by @will-bogusz).
+      - Entering /vibe with an open checkpoint no longer causes repeated replies about being unable to run rewind (#23720, #24077 by @wolfiesch).
+      - Sessions can be resumed and prompted again even if saved assistant messages lack model information, as in some imported sessions (#24448).
+      - Lines containing only tool commands no longer trigger a critical bash approval prompt just because a quoted argument contains shell metacharacters (#24201).
+      - Answers to ask forms survive /shake, automatic shake, and Spotlight compaction, so the agent doesn’t ask the same questions again (#24075).
+      @oh-my-pi/pi-metaharness
+      Fixed
+      - Fixed an issue where raw template tags appeared in snapcompact benchmark handoffs when no additional focus was specified (#24353).
+      @oh-my-pi/pi-natives
+      Changed
+      - The computer tool’s find() is about one-third faster in macOS windows with long lists (#24512 by @will-bogusz).
+      Fixed
+      - Fixed computer.ax() incorrectly reporting elements in macOS Contacts rows as unreadable (#24512 by @will-bogusz).
+      - Fixed macOS takeover clicks and mouse holds being ignored in Blender and other apps that rely on the last pointer position (#24509 by @will-bogusz).
+      - The embedded shell’s env NAME=VALUE command now preserves non-UTF-8 bytes in environment values passed to the command (#24638).
+      - Improved Windows accessibility performance: ax() and find() took less than half as long in tests across six built-in apps (#24447 by @will-bogusz).
+      - Fixed false Windows input failures when background type or press closes a dialog with Return, or when takeover input opens or closes a window (#24496 by @will-bogusz, #24489 by @will-bogusz).
+      - Fixed shell builtins losing piped or here-document input shared with a running external program (#23555, #24225 by @ArcueidMP).
+      - Fixed terminating process group 1 incorrectly sending the signal to every process the caller could signal (#24034, #24060 by @koeria).
+      - macOS installations via npm and Bun now receive the same Developer ID–signed and notarized native addon as the standalone binary.
+      - Fixed background clicks on macOS 27 unexpectedly stretching resizable windows and background drags pressing controls twice (#24508 by @will-bogusz).
+      - On macOS, press(), perform(), and raise() now throw AxUnconfirmed when the action’s outcome cannot be verified instead of reporting a definite failure (#24510 by @will-bogusz).
+      - Sped up computer screenshots, zoom operations, and window lookups on macOS (#24511 by @will-bogusz).
+      - Fixed computer shortcuts sending the wrong keys or failing under some Windows and X11 keyboard layouts. On X11, press("a") now sends lowercase a even with Caps Lock on (#24475 by @will-bogusz, #24477 by @will-bogusz).
+      - On Windows, background typing now warns when text may still be queued in an unresponsive app instead of reporting it as delivered, helping avoid duplicate input on retry (#24518 by @will-bogusz).
+      - On macOS, computer.apps.open() now selects the running copy when an app name or ID matches multiple installations and only one is running (#24395 by @will-bogusz).
+      - Fixed macOS setValue incorrectly throwing AxFailed after successfully writing to a password field (#24381 by @will-bogusz).
+      - Fixed cancelled or timed-out macOS computer calls still pressing controls, raising windows, or writing values after a slow app responded (#24382 by @will-bogusz).
+      - Fixed macOS el.press() reporting success without activating controls in Electron 35–44 apps. el.click() now scrolls offscreen Chromium controls into view before clicking them (#24426 by @will-bogusz).
+      @oh-my-pi/snapcompact
+      Fixed
+      - Fixed Snapcompact handoff benchmarks sending raw template tags to the model when no additional focus was specified (#24353).
+      @oh-my-pi/omp-stats
+      Fixed
+      - Fixed a delay in the omp stats dashboard on macOS: new requests from active sessions now appear within about a second instead of taking up to five minutes (#24433 by @will-bogusz).
+      @oh-my-pi/pi-tui
+      Fixed
+      - Fixed dropped scroll requests when Tern rebuilds a pane in the same update (#24211).
+      - Fixed inline images disappearing when displayed again or lingering after being moved or removed in terminals that support Kitty graphics without placeholders, such as Konsole (#24556).
+      - Fixed deleted text remaining visible in the Tern prompt after inserting, deleting, or replacing an emoji next to another emoji (#24128 by @jefgen).
+      @oh-my-pi/pi-utils
+      Added
+      - Added isProjectTrusted() to check whether a project is trusted and distrustProject() to revoke that trust.
+      - Added configBaseDir() to get the base configuration directory.
+      - Added LRUCache.entries() to iterate over cached key-value pairs (#24267 by @Xytronix).
+      Fixed
+      - Fixed login retries that occurred too early when a provider reported a rate-limit wait time in multiple units, such as minutes and seconds or days and hours (#24423 by @will-bogusz).
+      What's Changed
+      - feat(ai,catalog): report ACU usage for ACU-billed Devin accounts by @DusKing1 in https://github.com/can1357/oh-my-pi/pull/22677
+      - feat(catalog): add video input modality, provider media rules, and media tokenization by @qt715 in https://github.com/can1357/oh-my-pi/pull/22540
+      - feat(ai,agent): encode native audio and inline video for Gemini, OpenRouter and Chat Completions by @qt715 in https://github.com/can1357/oh-my-pi/pull/22567
+      - feat(coding-agent): read audio and video natively, with clips and one shared audio prep path by @qt715 in https://github.com/can1357/oh-my-pi/pull/22568
+      - fix(ai): keep a locked store from blocking an account by @wolfiesch in https://github.com/can1357/oh-my-pi/pull/24068
+      - feat(coding-agent): return to the preferred model when its quota recovers by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/23395
+      - fix(coding-agent): show the status line in setup's composer previews by @ArcueidMP in https://github.com/can1357/oh-my-pi/pull/24171
+      - fix(coding-agent): stopped a parent and its subagents from waiting on each other by @ArcueidMP in https://github.com/can1357/oh-my-pi/pull/24224
+      - fix(shell): stopped builtins from skipping input buffered for an external command by @ArcueidMP in https://github.com/can1357/oh-my-pi/pull/24225
+      - feat(catalog,coding-agent): give Claude its own image limits behind gateways by @Xytronix in https://github.com/can1357/oh-my-pi/pull/24243
+      - fix(coding-agent,ai): keep images already sent unchanged in later requests by @Xytronix in https://github.com/can1357/oh-my-pi/pull/24267
+      - fix(session): apply remembered and new image evictions in one pass so the omission note renders once by @koeria in https://github.com/can1357/oh-my-pi/pull/23687
+      - fix(shell): reject process group 1 by @koeria in https://github.com/can1357/oh-my-pi/pull/24060
+      - fix(coding-agent): stop asking for a rewind vibe mode cannot run by @wolfiesch in https://github.com/can1357/oh-my-pi/pull/24077
+      - fix(ai): drop stale signed thinking on prefix-binding rejection behind OpenAI-compatible gateways by @koeria in https://github.com/can1357/oh-my-pi/pull/24119
+      - fix(tui): stopped emoji edits from leaving stale text in Tern by @jefgen in https://github.com/can1357/oh-my-pi/pull/24128
+      - fix(ai): report Antigravity CLI sign-in failures as 401s by @eggpeat in https://github.com/can1357/oh-my-pi/pull/24172
+      - fix(coding-agent): stopped idle sessions freezing while the daemon restarts by @wolfiesch in https://github.com/can1357/oh-my-pi/pull/24173
+      - fix(antigravity-cli): resume live chats after shake trims prose by @eggpeat in https://github.com/can1357/oh-my-pi/pull/24174
+      - fix(ai): ignore scoped clients' service tier when picking credentials by @eggpeat in https://github.com/can1357/oh-my-pi/pull/24196
+      - fix(edit): stop sloppy retries from shortening multi-line finds by @eggpeat in https://github.com/can1357/oh-my-pi/pull/24199
+      - fix(ai): restore antigravity-cli checkpoints across local elisions by @eggpeat in https://github.com/can1357/oh-my-pi/pull/24220
+      - fix(cursor): keep Spotlight markers out of StrReplace edits by @eggpeat in https://github.com/can1357/oh-my-pi/pull/24232
+      - fix(bash): kept pipe contents out of background job results by @roboomp in https://github.com/can1357/oh-my-pi/pull/24284
+      - fix(coding-agent): give each magic edit file its own provider session by @eggpeat in https://github.com/can1357/oh-my-pi/pull/24285
+      - fix(ai): cut a reply that repeats one tool call 16 times by @nick-maderight in https://github.com/can1357/oh-my-pi/pull/24320
+      - fix(blob-broker): named uploaded images by content hash by @roboomp in https://github.com/can1357/oh-my-pi/pull/24332
+      - fix(ai): recovered logins sealed while the vault was locked by @roboomp in https://github.com/can1357/oh-my-pi/pull/24336
+      - fix(agent): reject blank soft compaction summaries before saving by @iFwu in https://github.com/can1357/oh-my-pi/pull/24351
+      - fix(ai): mark stalled OAuth refresh takeover errors as transient by @eggpeat in https://github.com/can1357/oh-my-pi/pull/24358
+      - feat(extensions): hot-reload extensions without restarting sessions by @mvid in https://github.com/can1357/oh-my-pi/pull/15774
+      - fix(agent): kept answered ask forms through shake by @roboomp in https://github.com/can1357/oh-my-pi/pull/24165
+      - fix(bash): treated quoted shell characters as tool-command arguments by @roboomp in https://github.com/can1357/oh-my-pi/pull/24204
+      - fix(prompting): preserve Jinja tags and render benchmark handoffs by @roboomp in https://github.com/can1357/oh-my-pi/pull/24356
+      - fix(shell): split script operand PATH lookup by platform by @roboomp in https://github.com/can1357/oh-my-pi/pull/24357
+      - fix(session): filled in missing assistant model on session load by @roboomp in https://github.com/can1357/oh-my-pi/pull/24454
+      - fix(ai): cached the persisted reply on minimized-effort side turns by @roboomp in https://github.com/can1357/oh-my-pi/pull/24494
+      - fix(ai): honored text.format on the gateway responses route by @roboomp in https://github.com/can1357/oh-my-pi/pull/24513
+      - fix(coding-agent): backed off daemon starts that hang by @roboomp in https://github.com/can1357/oh-my-pi/pull/24156
+      - fix(ai): preserved narration on custom anthropic streams by @roboomp in https://github.com/can1357/oh-my-pi/pull/24236
+      - fix(todo): stopped append errors from recommending init-only list by @roboomp in https://github.com/can1357/oh-my-pi/pull/24288
+      - fix(catalog): isolated web search from model references by @roboomp in https://github.com/can1357/oh-my-pi/pull/24391
+      - fix(spotlight): asked again after a cached refusal on explicit use by @roboomp in https://github.com/can1357/oh-my-pi/pull/24552
+      - fix(shell): searched path for nested shell script operands by @roboomp in https://github.com/can1357/oh-my-pi/pull/24524
+      - fix(coding-agent): applied magic keywords to passed-on asides by @roboomp in https://github.com/can1357/oh-my-pi/pull/24168
+      - fix(coding-agent): scrolled /btw answers with keys in Tern by @roboomp in https://github.com/can1357/oh-my-pi/pull/24222
+      - fix(ai): typed root union tool schemas for deepseek by @roboomp in https://github.com/can1357/oh-my-pi/pull/24280
+      - fix(tui): kept repeated kitty images visible by @roboomp in https://github.com/can1357/oh-my-pi/pull/24562
+      - docs: updated leftover Handlebars syntax to Jinja-style by @jefgen in https://github.com/can1357/oh-my-pi/pull/24352
+      - fix(catalog): fix Fireworks reasoning replay, Kimi dot placeholders, prompt_cache_key, and K3.1/K3.2 lanes by @eggpeat in https://github.com/can1357/oh-my-pi/pull/24574
+      - test(sdk): repaired the Rust, Python and Go omp-rpc tests by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24365
+      - fix(ai): keep a busy client's old requests out of recent usage windows by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24367
+      - fix(task): report an error when no background agent could start by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24383
+      - fix(bash): report a service that fails before it is ready as an error by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24384
+      - fix(eval): return whole web pages to read() in eval cells by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24385
+      - fix(eval): say when sh() lost the end of a command's output by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24397
+      - fix(browser): take a RegExp and ignore case in waitForText on Chromium and cmux by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24405
+      - fix(session): keep messages that fit when one exceeds a transcript budget by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24421
+      - fix(utils): add up every unit of a stated rate-limit wait by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24423
+      - fix(catalog): fill in limits and image input for new Kilo and NanoGPT models by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24424
+      - fix(spotlight): keep tsc errors and Bun counts in shortened test logs by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24425
+      - fix(wait): stop calling a working subagent silent by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24430
+      - chore(catalog): drop Devin SWE-2 Flash's ended promo card by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24434
+      - fix(natives): read each Windows accessibility element in one request by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24447
+      - fix(bazel): macOS builds no longer fail when Apple deletes the pinned SDK by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24472
+      - fix(natives): let a background Return close its window on Windows by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24496
+      - fix(browser): remove a temporary browser profile when omp exits before closing it by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24506
+      - fix(ai): keep a request on its account when an earlier login is revoked by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24507
+      - fix(natives): stop background clicks on macOS 27 from resizing the window by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24508
+      - fix(natives): move the pointer to a macOS takeover click before pressing by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24509
+      - fix(natives): report a macOS press the app answered with an error as unconfirmed, not failed by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24510
+      - fix(natives): stop repeating a slow permission check in macOS screenshots and window lists by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24511
+      - fix(browser): keep an ariaSnapshot ref on its element by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24453
+      - fix(browser): stop goto on WebKit from returning the page it left by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24493
+      - fix(browser): keep a WebKit tab whose page never finishes loading by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24449
+      - fix(browser): stop whole-page reads answering null while a page is arriving by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24451
+      - fix(browser): keep a tab's screenshots working after a stylesheet never arrives by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24492
+      - fix(browser): answer a finished call while the page is busy by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24516
+      - fix(browser): made tab.expect() judge the page a step brought, not the one before it by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24517
+      - fix(coding-agent): stop re-reading the whole session file after each subagent finishes by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/21921
+      - fix(coding-agent): preserve background job results in SnapCompact archives by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/23394
+      - fix(ai): forward the provider's retry wait on auth-gateway chat 429s by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24366
+      - fix(natives): count a macOS secure text field's own mask character as a confirmed setValue by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24381
+      - fix(natives): send no macOS AX action or write once its run is cancelled by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24382
+      - fix(natives): open the running copy when two installed copies of an app share a name by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24395
+      - fix(coding-agent): named web pages by URL in search results by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24404
+      - fix(coding-agent): report a killed & job or subagent once, by how it ended by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24422
+      - fix(natives): deliver macOS presses and clicks that Chromium pages silently dropped by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24426
+      - fix(stats): poll recent transcripts for appends macOS does not report by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24433
+      - fix(natives): press Windows shortcuts on the key each layout uses for them by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24475
+      - fix(natives): press X11 shortcuts in a layout with Latin letters by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24477
+      - fix(natives): report a Windows takeover that opened a window as done by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24489
+      - perf(natives): read macOS action names only for the elements find() returns by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24512
+      - fix(natives): say when the target of Windows background typing is not responding by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24518
+      - fix(coding-agent): made Stop stop the viewed subagent and never kill an agent by @Xytronix in https://github.com/can1357/oh-my-pi/pull/24369
+      - fix(edit): keep unchanged apply_patch context lines as the file has them by @alphastorm in https://github.com/can1357/oh-my-pi/pull/24585
+      - fix(eval): deliver the images of a backgrounded cell by @alphastorm in https://github.com/can1357/oh-my-pi/pull/24586
+      - fix(web): keep a page that has content instead of a PDF it links by @alphastorm in https://github.com/can1357/oh-my-pi/pull/24587
+      - fix(lsp): let rust-analyzer use each checkout's own toolchain by @alphastorm in https://github.com/can1357/oh-my-pi/pull/24588
+      - feat(coding-agent): transcribe audio files and video soundtracks in read with a model that hears audio by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/16611
+      - fix(lsp): say when rust-analyzer has no crate for the file by @alphastorm in https://github.com/can1357/oh-my-pi/pull/24589
+      - fix(github): retry a read whose connection dropped by @alphastorm in https://github.com/can1357/oh-my-pi/pull/24590
+      - fix(shell): show a busy shell's jobs as they are in an overlapping call by @alphastorm in https://github.com/can1357/oh-my-pi/pull/24596
+      - fix(coding-agent): discard pending tool approvals after a session or directory change by @geibos in https://github.com/can1357/oh-my-pi/pull/23884
+      - fix(browser): keep selector screenshots working when scrolling changes what matches by @wolfiesch in https://github.com/can1357/oh-my-pi/pull/24648
+      - fix(builtins): kept non-UTF-8 bytes in env assignments by @roboomp in https://github.com/can1357/oh-my-pi/pull/24646
+      - fix(catalog): stop treating GPT prompt caches as expired after five minutes by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24478
+      - fix(coding-agent): find a browser frame by part of its URL by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/21661
+      - fix(catalog): let Gemini 4 Carbon, Hydrogen and Neon on Devin's own host carry 80 images by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/21881
+      - fix(lsp): report failed lookups as tool errors by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24393
+      - fix(browser): answer tab.snapshot() with the accessibility snapshot by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24450
+      - fix(eval): refuse a commit draft when chdir left its repository unclear by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24463
+      - fix(catalog): keep Claude's prompt cache warm on Stencil by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24479
+      - fix(coding-agent): read audio clips from zero and frames on the minute by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24613
+      - feat(coding-agent): saved full web_search excerpts behind a local:// range per shortened source by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/23426
+      - fix(edit): refused edits to lines a shortened result never showed by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24401
+      - fix(browser): match text/ by the label the page shows on Chromium by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24497
+      - fix(browser): find text inside web components in waitForText by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24625
+      - fix(browser): accepted fill and type values a page only formatted by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24495
+      - feat(ai,catalog): report dollar spend usage for enterprise Devin accounts by @DusKing1 in https://github.com/can1357/oh-my-pi/pull/24244
+      New Contributors
+      - @qt715 made their first contribution in https://github.com/can1357/oh-my-pi/pull/22540
+      - @ArcueidMP made their first contribution in https://github.com/can1357/oh-my-pi/pull/24171
+      - @geibos made their first contribution in https://github.com/can1357/oh-my-pi/pull/23884
+      Full Changelog: https://github.com/can1357/oh-my-pi/compare/v19.8.14...v19.8.15
+  ReleaseTime: 2026-12-27T16:19:23.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: can1357.oh-my-pi
+    PackageVersion: 19.8.15
+    SourceVersion: 19.8.15
+    PackageLocale: en-US
+    PublicationBindings:
+    - Mode: PullRequest
+      Writer:
+        Kind: GitHub
+        RepositoryId: "395891736"
+        ManifestPath: manifests
+      Destination:
+        Kind: GitHub
+        RepositoryId: "197275551"
+        ManifestPath: manifests
+      BaseRef: master
+  Lookup:
+    Repository: can1357/oh-my-pi
+    Tag: v19.8.15
+    ReleaseId: "499746911"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []

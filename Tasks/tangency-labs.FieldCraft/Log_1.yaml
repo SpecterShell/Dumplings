@@ -1,0 +1,95 @@
+StateFormat: 2
+State:
+  Version: 0.11.0
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/tangency-labs/fieldcraft/releases/download/v0.11.0/fieldcraft-0.11.0-windows-x64.zip
+    NestedInstallerFiles:
+    - RelativeFilePath: fieldcraft-0.11.0-windows-x64\fieldcraft-cli.exe
+    - RelativeFilePath: fieldcraft-0.11.0-windows-x64\fieldcraft.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      FieldCraft is open-source CAE pre-processing in Rust: it turns geometry into analysis-ready
+      finite element models, writes Abaqus, Nastran and LS-DYNA decks, and solves linear static and
+      modal problems with its own solver. AI agents can drive it over MCP (fieldcraft-cli mcp).
+      README ·
+      roadmap ·
+      issues
+      FieldCraft 0.11
+      A new look. FieldCraft 0.11 brings its own design system: a ribbon grouped by task, a dockable layout, a Study panel that follows the analysis from mesh to results, and a full set of original icons.
+      Also new:
+      - New results storage: the results of every analysis kind are now stored in a Zarr store packed inside the model file, replacing the separate results.bin. Models are saved as .fc; .fieldcraft files and their older results still open.
+      - Quad shell meshes: all-quadrilateral shells (quad4), smoothed on the surface, with warp and quality reported.
+      - Factor of safety against yield on static stress results.
+      - Beam and rod members between two nodes.
+      - Several bodies in one Grid Static solve, held together by bonds; cyclic symmetry as one sector; 2D axisymmetric elements in explicit dynamics.
+      - Faster solves: parallel modal reduction and PSD superposition.
+      - SolidCraft v0.65.0: FieldCraft 0.11 is built on SolidCraft v0.65.0 and opens SolidCraft designs saved in design format 92 or earlier.
+      Which file?
+      - macOS 11+ (Apple silicon): open fieldcraft-0.11.0-macos-aarch64.dmg and
+        drag FieldCraft.app onto Applications. The command-line tool is included at
+        /Applications/FieldCraft.app/Contents/MacOS/fieldcraft-cli and also available separately in
+        fieldcraft-cli-0.11.0-macos-aarch64.zip.
+      - Linux (x86_64, glibc 2.35+: Ubuntu 22.04, Debian 12, Fedora 36 or newer):
+        fieldcraft-0.11.0-linux-x86_64.AppImage (chmod +x, then run it), or unpack
+        fieldcraft-0.11.0-linux-x86_64.tar.gz and run bin/fieldcraft (bin/fieldcraft-cli is the
+        command-line tool). With Flatpak: flatpak install --user https://tangency-labs.github.io/fieldcraft/flatpak/fieldcraft.flatpakref (updates with
+        flatpak update), or install fieldcraft-0.11.0-linux-x86_64.flatpak directly.
+      - Windows 10+ (x64): unzip fieldcraft-0.11.0-windows-x64.zip and run fieldcraft.exe
+        (fieldcraft-cli.exe is the command-line tool).
+      - SHA256SUMS.txt: sha256sum -c SHA256SUMS.txt --ignore-missing (macOS:
+        shasum -a 256 -c SHA256SUMS.txt --ignore-missing).
+      To start with a sample model, run the app with --sample cantilever (macOS:
+      /Applications/FieldCraft.app/Contents/MacOS/FieldCraft --sample cantilever).
+      Updates. SHA256SUMS.txt is signed with the FieldCraft release key (SHA256SUMS.txt.minisig), so FieldCraft's Help › Check for Updates can verify and install this release.
+      Signing. The macOS app is signed with a Developer ID and notarized by Apple. The Linux and Windows builds are not signed; on Windows, SmartScreen
+      may say "Windows protected your PC": choose More info, then Run anyway.
+      Every package carries LICENSE-MIT, LICENSE-APACHE, NOTICE and THIRD-PARTY-LICENSES.txt.
+      Known issues
+      0.11 ships with these meshing issues open, each tracked in its own issue.
+      - Structured hex meshing offered on fewer parts. The perforated plate and the spline vase no longer get a structured hex mesh, and several corpus parts have worse worst elements than in 0.10 (#1512). The sphere-on-plate octree mesh's volume is 5% off the solid's.
+      - A coarse round hole loses its O-grid, and a merged face keeps its seam in the hex mesh (#1504).
+      - Quad shells can turn an element over on some parts, such as a perforated plate (#1509): meshing stops with an error naming the place and suggests another size or tolerance.
+      - Extrusion meshing of a crank arm at size 5 mm folds a cross-section triangle on a held edge (#1501).
+      - The octree mesher's worst element on a ramp on a plate is below the quality it reached before (#1510).
+      - A self-crossing face in a STEP file is now tessellated instead of refused (#1514), so its measurements are wrong; check imported STEP files for self-crossing faces.
+      What's Changed
+      - mesh: drop super-triangle corners in planar triangulation (#1334) by @AXKore in https://github.com/tangency-labs/fieldcraft/pull/1384
+      - solver, io: check GPS edges/contacts per surface and frame reference_points (#1302) by @AXKore in https://github.com/tangency-labs/fieldcraft/pull/1386
+      - spacemouse, ui, engine: the deferred minor review comments of #1201 by @Wookie1974 in https://github.com/tangency-labs/fieldcraft/pull/1380
+      - model, solver, io, engine: a driven step's stored result, results.sparameters, results.port_modes, results.far_field (RFC 0001 phase 5 prerequisites) by @dbambus in https://github.com/tangency-labs/fieldcraft/pull/1443
+      - solver: parallelize Reductionreduce and make Csrmirror_lower O(nnz) by @AXKore in https://github.com/tangency-labs/fieldcraft/pull/1412
+      - solver: parallelize, cache-tile, and symmetrize PSD modal superposition by @AXKore in https://github.com/tangency-labs/fieldcraft/pull/1418
+      - mesh, engine: all-quadrilateral shell meshes, mesh.shell "kind": "quad4" (#1267) by @Wookie1974 in https://github.com/tangency-labs/fieldcraft/pull/1382
+      - Improve structured hex cuts at thin rib roots (#1268) by @jb510 in https://github.com/tangency-labs/fieldcraft/pull/1423
+      - Grid Static: several bodies in one solve, held to each other by bonds by @eaglechlapf in https://github.com/tangency-labs/fieldcraft/pull/1454
+      - explicit, fem, engine, docs: support 2D axisymmetric continuum elements (#696) by @AXKore in https://github.com/tangency-labs/fieldcraft/pull/1389
+      - mesh: a deterministic orientation (cross) field over a whole shell (#1400) by @smathles in https://github.com/tangency-labs/fieldcraft/pull/1407
+      - mesh, engine, testkit: warp, quad quality in the mesh.shell reply, a midsurface corpus and its baseline (#1397) by @smathles in https://github.com/tangency-labs/fieldcraft/pull/1406
+      - fcm, engine: a wall that stands on a face is not found to touch it by @eaglechlapf in https://github.com/tangency-labs/fieldcraft/pull/1485
+      - ui: the 3D mouse follows the orbit style: with Free orbit it rolls and turns over the poles by @Wookie1974 in https://github.com/tangency-labs/fieldcraft/pull/1484
+      - Replace mesh prompt fits the window with many meshed bodies (#1481) by @Wookie1974 in https://github.com/tangency-labs/fieldcraft/pull/1483
+      - model, engine: cyclic symmetry as one sector and its cut pairing (#1248 step 1) by @dbambus in https://github.com/tangency-labs/fieldcraft/pull/1449
+      - ui, model: frequencies in THz, GHz, MHz or kHz, and grid lines on the line plot by @dbambus in https://github.com/tangency-labs/fieldcraft/pull/1451
+      - mesh, engine: worst-element smoothing of quad4 shells on the surface (#1405) by @smathles in https://github.com/tangency-labs/fieldcraft/pull/1469
+      - mesh.member.create: a straight beam or rod member between two nodes (#1487) by @3Djuche in https://github.com/tangency-labs/fieldcraft/pull/1490
+      - Factor of safety against yield on a static stress result (#1316) by @3Djuche in https://github.com/tangency-labs/fieldcraft/pull/1491
+      - mesh.member.create: a straight member keeps the coordinates its ends share by @3Djuche in https://github.com/tangency-labs/fieldcraft/pull/1496
+      - io: format 7: every analysis kind's results in a Zarr store packed in the model file; models saved as .fc by @jyviko in https://github.com/tangency-labs/fieldcraft/pull/1429
+      - solver: accelerate Huygens surface locate with spatial grid and parallel locate/evaluate by @AXKore in https://github.com/tangency-labs/fieldcraft/pull/1410
+      - ui: the FieldCraft design system (components, icons, ribbon, dock, Study) by @jyviko in https://github.com/tangency-labs/fieldcraft/pull/1465
+      - release: the .deb and the .rpm install the model files' MIME type by @jyviko in https://github.com/tangency-labs/fieldcraft/pull/1506
+      - Heavy suite: skip surface bodies in the fcm corpus test; expect the new duplicate-check counts by @jyviko in https://github.com/tangency-labs/fieldcraft/pull/1508
+      - deps: repin SolidCraft to v0.65.0 by @jyviko in https://github.com/tangency-labs/fieldcraft/pull/1507
+      - release: 0.11.0 by @jyviko in https://github.com/tangency-labs/fieldcraft/pull/1515
+      New Contributors
+      - @3Djuche made their first contribution in https://github.com/tangency-labs/fieldcraft/pull/1490
+      Full Changelog: https://github.com/tangency-labs/fieldcraft/compare/v0.10.1...v0.11.0
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/tangency-labs/fieldcraft/releases/tag/v0.11.0
+  ReleaseTime: 2026-12-16T16:16:50.0000000Z

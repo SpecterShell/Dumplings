@@ -1,0 +1,27 @@
+StateFormat: 2
+State:
+  Version: 3.12.30
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/yvgude/lean-ctx/releases/download/v3.12.30/lean-ctx-x86_64-pc-windows-msvc-cuda.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Fixed
+      - The time limit of ctx_search covers the whole call (#2364): it only started once the files were listed, so on a very large tree a search could run far beyond the 10 seconds. Checking the index and listing the files now count too. If the time runs out there, you get the matches found so far and a note that the search is incomplete.
+      - find_related accepts the paths that search results show (#2365): on Windows, results print / while the index holds \, so a copied path was answered with "no indexed chunk found". Paths with /, \ or a leading ./ and absolute paths now work. The error messages name ctx_index(action="build") instead of the removed reindex action.
+      - The npm install works from Git Bash on Windows (#2366): it called the tar of Git Bash, which cannot read the zip file. The installer now uses the tar that comes with Windows, gives the reason if unpacking fails and keeps the previous binary in that case.
+      Upgrade
+      lean-ctx update                 # recommended (auto-downloads + refreshes shell hooks)
+      cargo install lean-ctx          # or
+      npm update -g lean-ctx-bin      # or
+      brew upgrade lean-ctx
+      Note: After upgrading via cargo/npm/brew, run lean-ctx setup to refresh shell aliases. lean-ctx update does this automatically.
+      Full Changelog: https://github.com/yvgude/lean-ctx/compare/v3.12.29...v3.12.30
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/yvgude/lean-ctx/releases/tag/v3.12.30
+  ReleaseTime: 2026-12-27T16:16:39.0000000Z

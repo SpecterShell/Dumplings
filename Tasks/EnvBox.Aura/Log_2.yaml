@@ -1,0 +1,23 @@
+StateFormat: 2
+State:
+  Version: 0.3.19
+  Installer:
+  - Architecture: x64
+    InstallerUrl: https://github.com/NGLSL/Aura/releases/download/v0.3.19/aura-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Aura v0.3.19
+      Changes
+      - 修复长时间运行的应用频繁启动子进程时，envbox-broker.exe 持续占用更多内存的问题。每个会话注册表只保留最近 256 条诊断事件，子进程重复注册时也无需扫描全部历史记录。
+      - 独立保存进程的启动放行状态，旧诊断事件移出队列后，仍能正确确认启动结果。
+      - 会话宿主每 10 秒检查一次已登记的进程，清理未发送退出通知就已结束的子进程。清理前核对进程创建时间，防止误删复用了同一 PID 的新进程记录。
+      Validation
+      - 本地回归测试模拟 1 万轮子进程创建、握手和退出。旧版保留了全部 3 万条事件，新版仅保留最近 256 条。
+      - 按子进程注册、握手和运行时身份确认三类消息进行隔离压测，累计写入 150 万条消息后，诊断队列仍保持在 256 条。
+      - 在 Windows 上验证了子进程未通知退出时的清理、PID 复用保护，以及诊断事件淘汰后的启动放行确认。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/NGLSL/Aura/releases/tag/v0.3.19
+  ReleaseTime: 2026-12-27T15:44:51.0000000Z
