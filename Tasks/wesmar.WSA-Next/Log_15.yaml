@@ -1,0 +1,50 @@
+StateFormat: 2
+State:
+  Version: 0.6.1
+  Installer:
+  - Architecture: x64
+    InstallerType: msi
+    InstallerUrl: https://github.com/wesmar/wsa-next/releases/download/latest/WSA-Next.msi
+    InstallerSha256: 3B74FE479DBD8E399003E407B9BD96F4081CAF8EB6E91D3ADB5FCB7759B6DD1C
+  - Architecture: arm64
+    InstallerType: msi
+    InstallerUrl: https://github.com/wesmar/wsa-next/releases/download/latest/WSA-Next-arm64.msi
+    InstallerSha256: DE4134B51E240BF8C99EEFB5950BC775A045FD5CED5D7B77C34EA6EF641DAF01
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      - ReStrike starts, and so can other ARM64 apps that check themselves: issue #288 by @rbmagalhaes2. It showed Unity's "failed to load libunity.so" and closed. The game compares the system files in its memory with the ones on the disk, and opens them through their folder. That way WSA's ARM64 translator gave it the x86_64 linker64, not the ARM64 one. Right after the sign-in it closed again, because one way to ask the system about the CPU (prctl(PR_GET_AUXV)) still answered for the PC's Intel or AMD processor. Files, CPU features and the memory map are the ARM64 ones now whichever way an app asks. x64; ARM64 PCs run these apps without a translator. Careful with your account: the game starts, but it banned mine for good the next morning, as "third-party software". I had root and debugging tools in that Android, so I can't tell if WSA alone is enough for it. Ask its developers before you sign in with an account you care about.
+      - ARM64 apps get exact results from more instructions: I ran the same 15,000 ARM64 instructions through WSA's translator and over Tailscale on my own 2 GB Raspberry Pi 5 back at home, a Cortex-A76 board running Linux 6.18 with 16 KB pages, and compared register and memory hashes bit for bit. It costs next to nothing in hardware, yet as a real reference CPU it acted like a professor and caught what documentation alone hides: swapping one or two bytes between threads - swpb, casb and their family - left old bits in the result, so a lock could wait forever, and a few instructions every ARM64 CPU has, such as fcvtzs to fixed point in a SIMD register, closed the app. Both are corrected, so loads, stores, atomics and integer math now agree with real ARM64 silicon on every bit. On top of that, a separate check of all 1,817 OpenGL and Vulkan entry points found zero differences between ARM64 and x86_64. x64.
+      - ARM64 apps that handle their own memory faults keep running: some apps protect a page and make it readable at the first touch. If that touch was a copy with SIMD registers, WSA's translator closed the app and never asked it. Now the app's handler gets the fault, with the same address and registers as on a phone, and brk gives SIGTRAP as it should. x64.
+      - Vulkan games no longer take WSA down while they load, and no texture stays empty: this one was my own mistake, in every release since 0.5.6, with Vulkan for Android apps on. That release moved the unpacking of ASTC textures to the CPU, and the CPU part of gfxstream only knows a texture that comes whole and in one piece. A cube map or a texture array made it read past the end of its data, Direct3D gave up and WSA closed with every app in it. A texture sent size by size or in parts stayed black. Now the CPU takes what it can do and the GPU the rest. I wrote a test that uploads textures in 11 ways and checks every pixel: 2 of them were right before, now all 11 are. x64, checked on Intel and NVIDIA.
+      - A bad drawing command of one app stays with that app: all Android apps with Vulkan share one Direct3D device, and Direct3D gives the whole device up when it gets a command list with an error in it. WSA-Next's Vulkan driver now leaves such a list out, so that app may lose a frame and the others go on. x64 and ARM64, checked on x64.
+      - Closing a Vulkan app no longer freezes Android: when a game with Vulkan was closed or killed in the middle of a frame, one of its threads could wait forever for a command that never came, and with it everything Android shows, until WSA was restarted. Even Stop took half a minute from there. I found it when Stick War was closed at the wrong moment, and a small test app killed while it draws did it at the first try. Now WSA lets such a thread go after 2 seconds. 60 apps killed that way, no freeze. x64 and ARM64 (Windows part, gfxstream_backend.dll), checked on x64.
+      Needs WSA-Next 0.4.1 or newer. The Windows app itself has no changes this time, its number moves together with Android.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/wesmar/wsa-next/releases/tag/latest
+  InstallerTracking:
+    SchemaVersion: 1
+    Artifacts:
+      auto:F2DD096E0E4C74E31B3246ABC6AB75F1DDE0DAB7EAAB7DAE63B6AE1563B94BD4:
+        RequestIdentity: 9E5858A6D12A09F05809974CA85DFA7F8E686692686784FA1A97257D20BCF13D
+        SourceIdentity: 30EE50609E0D68D2B8830196792D7212A6ECCB00CA3BA2A7960AE5AF0175B62C
+        VersionReaderIdentity: C4CBB021E7248D36DEFA8894A35545990FD515AAFE847AA538870999C1371BFC
+        ValidatorKind: Hash
+        ValidatorName: SHA256
+        AcceptedValues: []
+        Sha256: 3B74FE479DBD8E399003E407B9BD96F4081CAF8EB6E91D3ADB5FCB7759B6DD1C
+        Version: 0.6.1
+        RealVersion: ""
+      auto:08687646397C498B21F09838722CDEAFBE0A025E39136634378563D12BFF2D8D:
+        RequestIdentity: 2E0D657377C46BFFA2641D65A1B31DF9F99F82BFBD80070CB3B23433E9AF7CB3
+        SourceIdentity: 317946CA3E58B6831BB54932153D0D9454E63B873B7D64982AFF84C30736627E
+        VersionReaderIdentity: C4CBB021E7248D36DEFA8894A35545990FD515AAFE847AA538870999C1371BFC
+        ValidatorKind: Hash
+        ValidatorName: SHA256
+        AcceptedValues: []
+        Sha256: DE4134B51E240BF8C99EEFB5950BC775A045FD5CED5D7B77C34EA6EF641DAF01
+        Version: 0.6.1
+        RealVersion: ""
+  ReleaseTime: 2026-12-27T10:31:59.0000000Z

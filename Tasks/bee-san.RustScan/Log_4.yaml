@@ -1,0 +1,55 @@
+StateFormat: 2
+State:
+  Version: 4.0.1
+  Installer:
+  - Architecture: x86
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/bee-san/RustScan/releases/download/4.0.1/x86-windows-rustscan.zip
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/bee-san/RustScan/releases/download/4.0.1/x86_64-windows-rustscan.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/bee-san/RustScan/releases/tag/4.0.1
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      If you use --nuclei, please update. A hostile server could crash RustScan 4.0.0 by using up its memory. If you scan without --nuclei, this doesn't affect you.
+      --nuclei came with 4.0.0, so older versions don't have the problem.
+      Fixed
+      - The crash. RustScan kept all the text that a template extracted from a server's answers, without a limit. It now keeps at most 16 KB for each finding.
+      - Missed findings. If a server closed the connection before the end of its answer, RustScan threw the answer away. It now looks at the part that arrived, as nuclei does. (#1012)
+      - False findings from compressed answers. Some servers compress an answer although RustScan didn't ask for it. Templates were then checked against the compressed bytes. Now only templates that need nothing but the status and the headers look at such an answer, and RustScan says how many requests it left out. (#1012)
+      - Patterns that meant something else than in nuclei. Templates with a few unusual patterns, such as -- in a character class, are now skipped and counted. (#1012)
+      Nothing else changed.
+      Update
+      cargo install rustscan, or take a file from below. SHA256SUMS has the checksums.
+  ReleaseTime: 2026-12-27T10:52:37.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: bee-san.RustScan
+    PackageVersion: 4.0.1
+    SourceVersion: 4.0.1
+    PackageLocale: en-US
+    PublicationBindings:
+    - Mode: PullRequest
+      Writer:
+        Kind: GitHub
+        RepositoryId: "395891736"
+        ManifestPath: manifests
+      Destination:
+        Kind: GitHub
+        RepositoryId: "197275551"
+        ManifestPath: manifests
+      BaseRef: master
+  Lookup:
+    Repository: bee-san/RustScan
+    Tag: 4.0.1
+    ReleaseId: "499446865"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []
