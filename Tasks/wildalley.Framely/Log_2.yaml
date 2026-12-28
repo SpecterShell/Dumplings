@@ -1,0 +1,32 @@
+StateFormat: 2
+State:
+  Version: 0.6.8
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/wildalley/framely/releases/download/v0.6.8/framely-0.6.8-windows-amd64-setup.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      Framely · 取景 v0.6.8 — Windows 11 液态玻璃质感、钉图拖动与菜单留白全面修复
+      本次更新重点修复 Windows 11 原生毛玻璃与液态玻璃模式下的多项视觉及交互问题，恢复钉图左键拖动，消除原生弹出菜单空白勾选列，并全面打磨浅色浮空玻璃、双层对比描边、设置侧栏图标与编辑器工具栏体验。
+      主要修复与改进
+      - Windows 11 / macOS 液态玻璃卡片与浮空栏视觉升级：
+        - 修复原生窗口毛玻璃（Vibrancy）开启时，设置、OCR、录屏与长截图窗口内的玻璃卡片因采样透明帧缓冲而发暗变深灰、灰字难以辨认的问题。
+        - 浅色模式独立浮空玻璃（外置工具栏、录屏条、倒计时、长截图浮条、钉图胶囊、样式弹窗）改用高通透亮白渐变与顶部 1px 镜面高光边，消除银灰发闷感。
+        - 统一 OCR 窗口未激活切换按钮与表格页在液态玻璃下的半透明配色，并补齐图片框选窗口的 Vibrancy 与玻璃外框。
+      - 钉住窗口与编辑窗口移动修复：
+        - 修复钉图窗口同时挂接 Focusable() 与 DragWindow() 导致无法拖动移动的问题：拆分为外层聚焦容器与内层拖动表面，直接鼠标左键按住钉图即可移动，同时完整保留双击返回编辑、滚轮缩放、Ctrl/Alt+滚轮 调透明度、右键菜单与 Tab 键盘导航。
+        - 液态玻璃外置工具栏宽度上限放宽至 1060px（大屏完整展开「钉在屏幕上 / 保存 / 截图 / 长截图 / 录屏 / 设置」），并在 Windows / macOS 工具栏左侧新增 6 点拖动抓手；全平台支持任意绘图或裁剪模式下按住 Alt+左键拖动 画布移动窗口。
+      - 消除下拉与右键菜单左侧大块空白列：
+        - 修复 Windows 11 原生弹出菜单因未勾选的 Checkbox / Radio 项强制预留 28px 左侧勾选列导致的留白问题：工具栏「钉在屏幕上 / 识别文字 / 裁剪」溢出项改用普通动作项，画布未钉图右键菜单及非预设缩放/不透明度菜单不再生成空勾选列。
+      - 细节与视觉打磨：
+        - 选区框与钉图窗口升级为双层高对比描边（「极致石墨灰」在暗色 IDE / 终端上也能一眼看清边界）。
+        - 校准浅/深色文字对比度与 Success / Warning 语义色，收敛 Windows 中文字号与字重；设置页侧栏新增 5 枚线性导航图标并优化键帽立体深度，快捷键占位符按平台显示 Win+Shift+L / Win+Shift+R。
+        - 宽屏编辑器 10 枚标注工具加入微分组竖线，样式弹窗加宽至 300px；修复录屏倒计时圆形浮窗在玻璃模式下右下角 4px 裁切、录屏图片框选提示文案写死长截图尺寸，以及截图恢复多窗口时的父子浮窗顺序。
+      - 依赖更新：升级 MyGo 至 v0.11.1、golang.org/x/image 至 v0.49.0。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/wildalley/framely/releases/tag/v0.6.8
+  ReleaseTime: 2026-12-28T01:28:22.0000000Z

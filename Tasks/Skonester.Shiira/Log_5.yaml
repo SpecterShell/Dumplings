@@ -1,0 +1,50 @@
+StateFormat: 2
+State:
+  Version: 1.2.0
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/skonester/Shiira/releases/download/v1.2.0/Shiira-Setup-1.2.0.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/skonester/Shiira/releases/tag/v1.2.0
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/skonester/Shiira/blob/HEAD/README.md
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Version 1.2.0 fixes security holes and lost tabs in the desktop browser, and gets sending pages between devices working again. Everyone using 1.1.0 or older should update.
+      Important
+      On a Mac, download 1.2.0 yourself. Shiira for Mac can't install updates on its own yet. On Android, download the new APK from the release page.
+      Passwords and private tabs (desktop)
+      - Web pages can no longer read saved passwords. In 1.1.0 and older, a page could get a saved login without you doing anything.
+      - Logins are offered only on their own site. Look-alike addresses used to get them too.
+      - You pick a login before it is filled in. A single saved login no longer fills itself in, and a login saved for a secure site isn't offered on an unencrypted page.
+      - "Delete all passwords" leaves the Safe Folder alone. It used to make the files in it unreadable.
+      - Private tabs stay private. Links opened from them no longer land in a normal tab, and their site names are no longer kept on disk.
+      - Shield never falls back to normal DNS, and no longer sends sites a false referrer. If Cloudflare can't be reached, pages won't load until you turn Shield off.
+      - Extensions have to ask before they get extra permissions.
+      Tabs that come back (desktop)
+      - Quitting with more than one window open keeps the tabs of every window.
+      - A crash soon after startup no longer loses your open tabs.
+      Devices now uses PairDrop (desktop and Android)
+      - The PeerPayload server that Devices needed has shut down, so Devices didn't work in 1.0.0 and 1.1.0. Settings → Devices and Send to Device now open PairDrop, which also sends files and text.
+      - PairDrop has to be open on both devices, and you need to pair them again. Private tabs are never sent.
+      Android
+      - Newer browser engine: GeckoView 162.0.20261218144139.
+      - Developer options turn off properly. The screen matches the switch, a changed user agent goes back to normal, and the JavaScript console shows what websites write to it.
+      Known problems
+      - History shows each page with the title of the page before it.
+      - Email links do nothing, and websites can't send notifications.
+      - Password import reads Chrome's file format only.
+      The full list is in the 1.2 audit.
+      Release checks
+      - On Windows, all 291 desktop unit tests and 15 desktop app suites pass. Sending pages both ways was tested on a computer through the real pairdrop.net.
+      - On Android, 356 of 357 unit tests pass. The remaining one fails only because of how Windows writes file paths.
+      - Not tested: Shiira for Android on a real phone, PairDrop between a real phone and a computer, updating from 1.1.0, macOS and Linux. Paid streaming services aren't supported.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/skonester/Shiira/blob/HEAD/README.md#latest-release-120
+  ReleaseTime: 2026-12-28T00:15:26.0000000Z

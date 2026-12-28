@@ -1,0 +1,33 @@
+StateFormat: 2
+State:
+  Version: 0.9.0
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/lmammino/jwtinfo/releases/download/v0.9.0/jwtinfo-x86_64-pc-windows-msvc.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/lmammino/jwtinfo/releases/download/v0.9.0/jwtinfo-aarch64-pc-windows-msvc.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Release Notes
+      Version 0.9.0 removes the Rust library API, which was deprecated in
+      0.7.0, and fixes a timing side channel in RSA decryption. The CLI
+      behaves as in 0.8.0.
+      Removed
+      - The Rust library API, deprecated since 0.7.0: the crate no longer has a
+        library target, only the jwtinfo binary. Code that depends on the
+        library can stay on 0.8. The CLI is unchanged.
+      Security
+      - Upgraded rsa to 0.10, fixing the Marvin timing side channel in RSA
+        decryption (RUSTSEC-2023-0071),
+        used here for RSA-OAEP and RSA-OAEP-256 JWEs. sha1 and sha2 move
+        to 0.11 with it.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/lmammino/jwtinfo/releases/tag/v0.9.0
+  ReleaseTime: 2026-12-11T16:18:20.0000000Z

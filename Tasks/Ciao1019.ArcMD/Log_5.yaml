@@ -1,0 +1,28 @@
+StateFormat: 2
+State:
+  Version: 1.0.1
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/Ciao1019/ArcMD/releases/download/v1.0.1/arcmd-setup-1.0.1-amd64.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      Important
+
+      ArcMD 1.0.1 将内置 Git 升级为 全空间统一单仓库——开启一次即可跨空间协同提交、同步各空间的主题与图标元数据；同时带来 跨版本更新日志聚合与历史版本切换。
+      全空间统一 Git 仓库与空间元数据同步
+      内置 Git 版本控制从「单空间单仓库」升级为「主空间目录全局单仓库」（默认 ~/.arcmd/spaces）：开启一次即可统一管理 ArcMD 内的全部空间，切换空间时时间线、未提交改动、提交草稿与后台拉取推送始终保持连续。点击其他空间中的变更文件或冲突卡片会自动切换至对应空间并在页内展示结构化差异或合并界面。
+      仓库根目录新增 .arcmd-spaces.json 清单，自动记录并按字段三路合并各空间的名称、Emoji / 图标、主题配色、置顶、手动文档排序与附件目录设置；在新设备上连接同一远端拉取后即可自动还原全部空间与个性化外观。
+      跨版本更新日志聚合与历史版本切换
+      应用内重启升级时会自动记录升级前版本：若跨越了多个版本升级（例如从 v0.9.5 直接升级至 v1.0.1），升级提示卡中的「新功能」会自动聚合展示期间全部版本的更新内容，不再遗漏中间版本的改动。
+      内置更新日志页面右上角新增版本切换下拉菜单，可随时在「本次更新（vX → vY）」与任意历史版本之间切换查阅，并在窄窗口下自动紧凑排布控件。
+      迁移与稳定性修复
+      - 旧版单空间 .git 无损归档与外部空间一键迁入 开启全局 Git 时若检测到子空间内残留旧版 .git 目录，会自动无损归档至配置目录 git-backups/，并自动迁移原有的远端地址、认证凭据与提交署名，避免被 Git 跳过为子模块；位于主目录外的空间支持在版本控制面板内一键「迁入主目录」。
+      - 仓库级根文件页内差异与多空间数据库合并 支持直接在页内查看 .arcmd-spaces.json 等仓库根目录文件的变更差异，修复顶部与分屏地址栏处理无所属空间文件时的空指针问题；多空间仓库合并与记录重编号严格限定在各自空间目录作用域内，完整保留数据库的手动排序与记录路径。
+      下载、安装与升级说明
+      可在应用内点击「检查更新…」，通过 Homebrew（桌面版 brew upgrade --cask arcmd 或 brew install --cask ciao1019/tap/arcmd，独立命令行 brew upgrade arcmd-cli 或 brew install ciao1019/tap/arcmd-cli）升级，或前往 GitHub Releases 下载 macOS、Windows、Linux 和 Android 正式版安装包。
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/Ciao1019/ArcMD/releases/tag/v1.0.1
