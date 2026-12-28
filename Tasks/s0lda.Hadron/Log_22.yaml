@@ -1,0 +1,32 @@
+StateFormat: 2
+State:
+  Version: 0.34.25
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: hadron-v0.34.25-x86_64-pc-windows-msvc\hadron.exe
+    - RelativeFilePath: hadron-v0.34.25-x86_64-pc-windows-msvc\hadron-forge-mcp.exe
+    - RelativeFilePath: hadron-v0.34.25-x86_64-pc-windows-msvc\hadron-gluon.exe
+    InstallerUrl: https://github.com/s0lda/hadron/releases/download/v0.34.25/hadron-v0.34.25-x86_64-pc-windows-msvc.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Added
+      - Live Merge-Gate Capsule Transparency & Long-Wait Warnings (hadron-chamber):
+        - Surfaced the gated quark name directly on Doing::Gating live capsules in Chamber's chat live strip and appended non-blocking long-wait indicators when a gate remains "queued for merge gate" past 180s or actively running past 900s (pure display helper with zero render-thread disk I/O).
+      - Promoted Bounded Http Client Guard & Per-Call Timeout Subprocess Check (hadron-gatekeeper):
+        - Promoted Bounded Http Client Guard in InvariantLinter blocking unbounded reqwest clients/helpers (Client::new, Client::default, get) in added production Rust code (requiring builder timeouts), and tightened Backend Unbounded Subprocess Guard to allow per-call direct tokio::time::timeout(..., <expr>.wait()).await while still blocking sibling .wait() calls and unawaited async blocks.
+      Fixed
+      - Superseded-Branch Merge-Gate Self-Deadlock & Non-Blocking Gate Dispatch (hadron-gluon):
+        - Eliminated a permanent self-deadlock on 1-permit gate_semaphore repositories where inline superseded-branch merge_gate calls inside run_until_quiesce waited for a permit held by a completed sibling gate waiting unread in gates: JoinSet. All superseded-branch gates now execute asynchronously on gates (GateTaskKind::Superseded), with parked continuations flowing back through every standard dispatch guard (max_concurrent_turns, session cost budget, exchange backstop, enabled/depleted/skill/ledger gates, and orchestrator deferral).
+        - Offloaded synchronous git/AST gate operations (runner.sync, audit_branch_diff, forge_block_conflicts, runner.land_with_strategy) onto tokio::task::spawn_blocking, bounded detect_cross_worktree_conflicts to 15s, and emitted terminal QuarkState::Error + Severity::Error + live::clear on prepare_async_gate, StepEvent::Gate, finish_turn_with_gate, and superseded gate errors so quarks never stay stranded as Excited.
+      - Progress-Tied CLI/ACP Heartbeats, Error-State Watchdog & Bounded Local/Runner Timeouts (hadron-gluon):
+        - Bounded CLI background heartbeats (CLI_SILENT_HEARTBEAT_GRACE_SECS = 180s since last real stdout) and removed unconditional _/unchanged-UsageUpdate ACP heartbeats so silent hung subprocesses trip the 15m silence watchdog instead of running to the 4h wall-clock ceiling.
+        - Fixed until_silent_with_error_grace so repeating error-state live updates pin error_started without resetting last_sign (and ignore stale non-error timestamps), replaced bare reqwest::Client::new() in adapter/local.rs with bounded 30s connect / 300s read timeouts, and bounded post-select ProcessRunner child waits to 10s (wait_child_bounded) with forced process-group teardown on expiry.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/s0lda/hadron/releases/tag/v0.34.25
+  ReleaseTime: 2026-12-28T09:44:14.0000000Z
