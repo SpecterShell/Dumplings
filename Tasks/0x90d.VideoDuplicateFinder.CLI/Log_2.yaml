@@ -1,0 +1,75 @@
+StateFormat: 2
+State:
+  Version: 4.2.0
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/0x90d/videoduplicatefinder/releases/download/v4.2.0/CLI-win-x64.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/0x90d/videoduplicatefinder/releases/download/v4.2.0/CLI-win-arm64.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/0x90d/videoduplicatefinder/releases/tag/v4.2.0
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Before you update
+      - Older PCs: on x64, VDF now needs a CPU with SSE4.2 and POPCNT, because .NET 11 does. If yours lacks one of them, stay on 4.1.1 (Docker: ghcr.io/0x90d/vdf-web:4.1.1).
+      - Native FFmpeg binding: it needs FFmpeg 9 now. If VDF finds an older version, it tells you and offers the download.
+      - AVI and WMV files: with the native binding, some of them were compared using pictures from the wrong moment. Files that were already scanned keep those pictures until they are scanned again.
+      - Hard disks and network drives: thumbnails now follow the setting "Parallel files per hard disk". If they load slower from a fast network drive, raise that number.
+      - Exclude patterns: entries such as *sample* in the exclude list had no effect since 4.0. They work again, so a scan may find fewer files than before.
+      Your database and settings carry over.
+      New
+      - Arabic, with the interface laid out from right to left, and Russian
+      - Compare metadata: see all tags of a group's files side by side, with the odd value marked (desktop and Web)
+      - Languages of audio and subtitle tracks, as an optional column and in the details
+      - A filter that shows only groups with AI matches
+      Better duplicate detection
+      - Partial clips: excerpts cut between two full seconds of their source were often missed, now they are found
+      - The file pair test shows the real audio score instead of 0.0%
+      - Native decoding returns the right picture for AVI and WMV files that lack timestamps
+      - Native decoding no longer gives up on some HEVC files
+      Fixed
+      - A deleted file among the results no longer stops the scan
+      - "All CPU cores" could start far more workers than there are cores
+      - Custom selections lost their path filters when saved as a template or loaded from a file
+      - Custom open commands with a quoted program path did not get the files
+      - AI matching: if the AI runtime can't be loaded, VDF says why instead of crashing
+      - The bitrate column showed the audio bitrate for some MKV files
+      - Chinese Windows now starts in Simplified Chinese
+      - A new language was forgotten if you started a scan before restarting
+      - Thumbnails were gone after a Windows shutdown was cancelled
+      - FFmpeg no longer keeps running if VDF crashes (Windows and Linux)
+      Thanks
+      To everyone who contributed code or translations: @cdayne, @MrTheenD, @imateusdev, @keysmon, dajiaohuang, @cyrax72, @abdulamalik and @ABDDDDDDDDDD.
+  ReleaseTime: 2026-12-28T04:21:18.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: 0x90d.VideoDuplicateFinder.CLI
+    PackageVersion: 4.2.0
+    SourceVersion: 4.2.0
+    PackageLocale: en-US
+    PublicationBindings:
+    - Mode: PullRequest
+      Writer:
+        Kind: GitHub
+        RepositoryId: "395891736"
+        ManifestPath: manifests
+      Destination:
+        Kind: GitHub
+        RepositoryId: "197275551"
+        ManifestPath: manifests
+      BaseRef: master
+  Lookup:
+    Repository: 0x90d/videoduplicatefinder
+    Tag: v4.2.0
+    ReleaseId: "500342405"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []

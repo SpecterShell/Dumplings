@@ -1,0 +1,42 @@
+StateFormat: 2
+State:
+  Version: 0.65.1
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/BytePioneer-AI/codex-host/releases/download/v0.65.1/codexhost-0.65.1-windows-x64.exe
+  - Architecture: arm64
+    InstallerType: inno
+    InstallerUrl: https://github.com/BytePioneer-AI/codex-host/releases/download/v0.65.1/codexhost-0.65.1-windows-arm64.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      ⬇️ 前往下载 / Download
+      本次更新重点优化了长对话运行期间的用量刷新与任务委派性能，并修复了工作区侧栏多显历史会话、跨页线程上传附件失败与交互卡片过期等待卡死等稳定性问题。
+      ⚡ 长对话实时用量与任务响应提速
+      长对话运行期间直接复用实时用量状态，同时精简委派与取消路径上的历史读取开销，大幅减少大对话下的延迟波动与卡顿。
+      — @nisekoe
+      💬 修复连续追问误报忙与工作区侧栏跳动
+      发送消息前自动核对可能过期的本地运行状态，减少连续追问时的误报阻断；修复工作区内会话运行时侧栏多显示一条历史会话并在结束后消失的跳动现象。
+      — @nisekoe · @omsd512-W
+      🧩 修复跨页线程附件上传与交互卡片过期卡死
+      修复在未加载到首页的较早原生 Codex 会话中上传图片附件报错导致消息投递卡住的问题，以及归档或删除会话与群聊时等待中的交互卡片偶发无法及时结束的问题。
+      — @iruriQ · @NymphPhysics
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      This release speeds up live usage updates and task handling in long conversations, and fixes workspace sidebar row jumping, off-page attachment uploads, and stalled card expiry waits.
+      ⚡ Faster live usage & long-thread task responsiveness
+      Active turns now reuse live in-memory usage instead of repeatedly rescanning large history files, and delegation/cancellation paths use lightweight Thread reads to cut latency spikes.
+      — @nisekoe
+      💬 Fix false busy rejections & workspace sidebar row jumps
+      Refreshes stale local turn state before sending follow-up messages to avoid false busy rejections, and keeps running workspace sessions within the sidebar row cap without popping an extra historical row.
+      — @nisekoe · @omsd512-W
+      🧩 Fix off-page attachment uploads & card expiry hangs
+      Resolves off-page native Codex Thread ownership before validating image uploads so remote group delivery no longer stalls, and ensures pending UI card waiters always unblock during batch expiry.
+      — @iruriQ · @NymphPhysics
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/BytePioneer-AI/codex-host/releases/tag/v0.65.1
+  ReleaseTime: 2026-12-28T04:58:26.0000000Z
