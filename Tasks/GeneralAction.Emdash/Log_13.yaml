@@ -1,0 +1,48 @@
+StateFormat: 2
+State:
+  Version: 1.2.29
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/generalaction/emdash/releases/download/v1.2.29/emdash-x64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/generalaction/emdash/releases/tag/v1.2.29
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      This release improves tmux session reliability across non-UTF-8 locales and deleted worktrees, keeps shared remote workspaces active for unopened sibling tasks when archiving or terminating a task, and fixes shell setup handling in Windows cmd, Git Bash, and WSL.
+      Remote machines: workspace server 0.1.33 (protocol 13.8.0) includes the host-side updates for non-UTF-8 locale tmux listing (#4020), stable shared tmux server working directories (#4022), and Windows cmd, Git Bash, and WSL shell setup handling (#4024). Update remote hosts in Settings › Machines › select the machine › Update. Because Emdash 1.2.29 and 0.1.33 both use protocol 13.8.0, existing 0.1.32 hosts remain compatible while you update. Let running chats and plain terminals finish before updating; sessions in tmux keep running.
+      Fixes & Improvements
+      - Shared remote workspaces on archive (#4021): Keeps a shared remote workspace active when archiving or terminating a task after an app restart if other active, unopened tasks still belong to that workspace, while ending the archived task's own terminals and ACP conversations cleanly and deactivating the workspace once the final task is archived.
+      - Stable tmux server working directory (#4022): Starts the shared tmux server from / while preserving omitted or relative task working directories and recovering panes if an existing tmux server was anchored to a deleted worktree, preventing getcwd errors after worktree removal.
+      - Non-UTF-8 locale tmux session listing (#4020): Passes -u when listing tmux sessions so Emdash session metadata parses reliably under LANG=C, LC_ALL=C, or unset locales on Linux and remote SSH hosts.
+      - Windows cmd, Git Bash, and WSL shell setup (#4024): Runs multiline setups, comments, alternatives (||), caret continuations, indented quoted commands, and multiline scripts cleanly in cmd.exe, allows Git Bash and WSL setups ending in ; or comments, and opens WSL interactive terminals after shell setup while preserving verbatim argument delivery.
+      - Documentation (#4023): Fixes Mermaid diagram syntax in packages/chat-ui/ARCHITECTURE.md so architecture diagrams render cleanly.
+  ReleaseTime: 2026-12-28T04:01:54.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: GeneralAction.Emdash
+    PackageVersion: 1.2.29
+    SourceVersion: 1.2.29
+    PackageLocale: en-US
+    PublicationBindings:
+    - Mode: PullRequest
+      Writer:
+        Kind: GitHub
+        RepositoryId: "395891736"
+        ManifestPath: manifests
+      Destination:
+        Kind: GitHub
+        RepositoryId: "197275551"
+        ManifestPath: manifests
+      BaseRef: master
+  Lookup:
+    Repository: generalaction/emdash
+    Tag: v1.2.29
+    ReleaseId: "500303912"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []
