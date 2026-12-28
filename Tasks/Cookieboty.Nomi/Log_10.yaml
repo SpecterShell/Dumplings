@@ -1,0 +1,44 @@
+StateFormat: 2
+State:
+  Version: 2.6.11
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/nomi-agents/nomi/releases/download/v2.6.11/Nomi-Setup-2.6.11.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      Nomi· 诺米 2.6.11
+      这次将角色、主题、工作台扩展与模型供应商统一收口为独立插件市场，新增视频生成与按能力路由生图，接入全链路系统代理与断点续传更新，并修复了订阅额度手动刷新与顶栏短标题省略问题。
+      - 解耦角色、主题与工作台扩展：将官方角色、主题以及空间画板和产物库拆出至独立官方市场仓（nomi-characters、nomi-themes、nomi-workbench、nomi-plugins），在「设置 → 插件市场」一站式浏览、校验摘要并一键安装启用，同时支持 URL、深度链接与本地包导入。
+      - 统一外观设置与 Bot 体验：合并外观、主题、布局、动态背景与应用图标至「设置 → 外观」，升级 Bot 头像配置并优化市场扩展预览图与角色展示舞台。
+      - 新增视频生成与新版生图能力：新增 Seedance 与万相文生 / 图生视频工具，支持对话内直接播放视频与 HTTP Range 进度拖动，并按模型能力自动路由万相、千问、Gemini 与火山方舟 Seedream 新版生图协议。
+      - 接入全链路系统代理与断点续传更新：桌面端模型网关、自动更新与插件市场均支持系统代理，更新包下载支持断点续传。
+      细节
+      - 修复 Antigravity CLI 与 Grok 手动点击「刷新」订阅额度时被 5 分钟缓存误判为「本机数据还很新」而不拉起官方 CLI 的问题，恢复 60 秒节流提示并对齐 agy /usage 剩余百分比向下取整。
+      - 修复顶栏会话标题按钮残留负边距在 fit-content 居中布局下倒扣宽度，导致短标题与项目名被无故截断省略的问题。
+      - 修复托管主对话各 CLI 底座输出 base64 内联图片未统一落盘为 chat-asset、Claude 大截图单行超限及 Codex MCP 工具调用重复产出图片的问题。
+      - 火山方舟生图按模型能力决定是否发送 sequential_image_generation，避免 Seedream 5.5 / 5.0 pro / 5.0 flash 返回 400（#576）。
+      - 主仓保留通用 Studio 微内核、插件宿主与对话轻预览并自动清理已退休内置插件，原有空间画板与产物库可在插件市场按需安装。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      This release unifies characters, themes, workbench extensions, and model providers under standalone plugin marketplaces, adds video generation and capability-based image routing, routes desktop traffic through the system proxy with resumable updates, and fixes manual quota refresh and titlebar truncation.
+      - Decoupled characters, themes, and workbench extensions: extracted official characters, themes, Spatial Canvas, and Artifact Library into standalone official marketplaces (nomi-characters, nomi-themes, nomi-workbench, nomi-plugins) with one-click verified installation, URL/deeplink import, and local package import under Settings → Plugin Marketplace.
+      - Unified Appearance and Bot customization: consolidated appearance, themes, layouts, dynamic backgrounds, and app icons under Settings → Appearance, refreshed Bot avatar customization, and upgraded marketplace extension previews and character showcases.
+      - Added video generation and capability-based image routing: added Seedance and Wan text/image-to-video tools with inline chat playback and HTTP Range seeking, and routed newer Wan, Qwen, Gemini, and Ark Seedream image protocols by model capability.
+      - System proxy and resumable updates: routed desktop gateway, auto-updater, and plugin marketplace traffic through the active system proxy and enabled resumable update downloads.
+      Details
+      - Fixed manual subscription quota refresh for Antigravity CLI and Grok being blocked for 5 minutes as "fresh local data" without invoking the official CLI, restoring the 60-second throttle and matching agy /usage floor rounding for remaining percentages.
+      - Fixed a leftover negative margin-left on the centered titlebar session trigger that subtracted width under fit-content and unnecessarily truncated short session titles and project names.
+      - Normalized base64 inline images emitted by managed CLI runtimes into stored chat-asset URLs, raised the Claude stdout line limit for large screenshots, and stopped Codex MCP tool calls from emitting duplicate images.
+      - Sent sequential_image_generation on Ark image generation only for models that support it, preventing HTTP 400 on Seedream 5.5, 5.0 pro, and 5.0 flash (#576).
+      - Kept the generic Studio microkernel, plugin host, and lightweight chat previews in the core app while pruning retired builtin plugins so Spatial Canvas and Artifact Library can be installed on demand from the marketplace.
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/nomi-agents/nomi/releases/tag/v2.6.11
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/nomi-agents/nomi/releases/tag/v2.6.11
+  ReleaseTime: 2026-12-28T12:41:39.0000000Z
