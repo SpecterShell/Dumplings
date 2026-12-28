@@ -27,27 +27,42 @@ if ($Update.NeedsMetadata) {
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
     if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
-      $CleanBody = $Release.body -replace '(?s)<!-- kona:downloads-start -->.*$', '' -replace '(?m)^Full Changelog:.*$', ''
-      $Parts = $CleanBody -split '(?m)^\s*---\s*$'
-      if ($Parts.Count -ge 2) {
-        # ReleaseNotes (zh-CN)
-        $Update.CandidateState.Locale += [ordered]@{
-          Locale = 'zh-CN'
-          Key    = 'ReleaseNotes'
-          Value  = $Parts[0] | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
-        }
-        # ReleaseNotes (en-US)
-        $Update.CandidateState.Locale += [ordered]@{
-          Locale = 'en-US'
-          Key    = 'ReleaseNotes'
-          Value  = $Parts[1] | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
-        }
+      $CleanBody = $Release.body -replace '(?s)(?:\r?\n---\s*)?\r?\n*<!-- kona:downloads-start -->.*$', '' -replace '(?m)^\s*\[中文\]\(#[^)]+\)\s*\|\s*\[English\]\(#[^)]+\)\s*$', ''
+      $CnPart = $null
+      $EnPart = $null
+      if ($CleanBody -match '(?s)(<h[1-6]\s+id="cn-[^"]*">.*?)(?=<h[1-6]\s+id="en-[^"]*">)(.*)$') {
+        $CnPart = $Matches[1]
+        $EnPart = $Matches[2]
       } else {
-        # ReleaseNotes (en-US)
-        $Update.CandidateState.Locale += [ordered]@{
-          Locale = 'en-US'
-          Key    = 'ReleaseNotes'
-          Value  = $CleanBody | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+        $Parts = @($CleanBody -split '(?m)^\s*---\s*$' | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
+        if ($Parts.Count -ge 2) {
+          $CnPart = $Parts[0]
+          $EnPart = $Parts[1]
+        } else {
+          $EnPart = $CleanBody
+        }
+      }
+
+      if (-not [string]::IsNullOrWhiteSpace($CnPart)) {
+        $CnNotes = $CnPart | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+        if (-not [string]::IsNullOrWhiteSpace($CnNotes)) {
+          # ReleaseNotes (zh-CN)
+          $Update.CandidateState.Locale += [ordered]@{
+            Locale = 'zh-CN'
+            Key    = 'ReleaseNotes'
+            Value  = $CnNotes
+          }
+        }
+      }
+      if (-not [string]::IsNullOrWhiteSpace($EnPart)) {
+        $EnNotes = $EnPart | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+        if (-not [string]::IsNullOrWhiteSpace($EnNotes)) {
+          # ReleaseNotes (en-US)
+          $Update.CandidateState.Locale += [ordered]@{
+            Locale = 'en-US'
+            Key    = 'ReleaseNotes'
+            Value  = $EnNotes
+          }
         }
       }
     } else {
