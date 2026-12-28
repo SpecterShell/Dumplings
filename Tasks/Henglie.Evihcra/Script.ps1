@@ -7,22 +7,37 @@ $Context.CurrentState.Version = $Version = $Object1.tag_name -replace '^v'
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture        = 'x86'
-  InstallerType       = 'zip'
-  NestedInstallerType = 'portable'
-  InstallerUrl        = $Object1.assets.Where({ $_.name.EndsWith('.zip') -and $_.name.Contains('x86') -and $_.name -match 'windows' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
+  Architecture         = 'x86'
+  InstallerType        = 'zip'
+  NestedInstallerType  = 'portable'
+  NestedInstallerFiles = @(
+    [ordered]@{
+      RelativeFilePath = "Evihcra-$Version-windows-x86\Evihcra.exe"
+    }
+  )
+  InstallerUrl         = $Object1.assets.Where({ $_.name.EndsWith('.zip') -and $_.name.Contains('x86') -and $_.name -match 'windows' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
 }
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture        = 'x64'
-  InstallerType       = 'zip'
-  NestedInstallerType = 'portable'
-  InstallerUrl        = $Object1.assets.Where({ $_.name.EndsWith('.zip') -and $_.name.Contains('x64') -and $_.name -match 'windows' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
+  Architecture         = 'x64'
+  InstallerType        = 'zip'
+  NestedInstallerType  = 'portable'
+  NestedInstallerFiles = @(
+    [ordered]@{
+      RelativeFilePath = "Evihcra-$Version-windows-x64\Evihcra.exe"
+    }
+  )
+  InstallerUrl         = $Object1.assets.Where({ $_.name.EndsWith('.zip') -and $_.name.Contains('x64') -and $_.name -match 'windows' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
 }
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture        = 'arm64'
-  InstallerType       = 'zip'
-  NestedInstallerType = 'portable'
-  InstallerUrl        = $Object1.assets.Where({ $_.name.EndsWith('.zip') -and $_.name.Contains('arm64') -and $_.name -match 'windows' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
+  Architecture         = 'arm64'
+  InstallerType        = 'zip'
+  NestedInstallerType  = 'portable'
+  NestedInstallerFiles = @(
+    [ordered]@{
+      RelativeFilePath = "Evihcra-$Version-windows-arm64\Evihcra.exe"
+    }
+  )
+  InstallerUrl         = $Object1.assets.Where({ $_.name.EndsWith('.zip') -and $_.name.Contains('arm64') -and $_.name -match 'windows' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
