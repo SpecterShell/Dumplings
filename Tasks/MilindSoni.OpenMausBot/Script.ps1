@@ -18,11 +18,32 @@ if ($TaskUpdate.NeedsMetadata) {
     $TaskUpdate.CandidateState.ReleaseTime = $Object1.published_at.ToUniversalTime()
 
     if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
+      $ReleaseNotesDocument = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+      $ReleaseNotesText = $ReleaseNotesDocument | Get-TextContent | Format-Text
+      if ($ReleaseNotesText.Length -gt 10000) {
+        # Drop the auto-generated "What's Changed" and "New Contributors" sections when the full body exceeds 10000 chars.
+        $Skip = $false
+        $SkippedHeadingLevel = 0
+        $ReleaseNotesNodes = for ($Node = $ReleaseNotesDocument.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+          if ($Node.Name -match '^h([1-6])$') {
+            $HeadingLevel = [int]$Matches[1]
+            if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
+              $Skip = $Node.InnerText -match "(?i)^\s*(?:What'?s Changed|New Contributors|Contributors)\s*:?\s*$"
+              if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
+            }
+          }
+          if (-not $Skip) { $Node }
+        }
+        $TrimmedText = $ReleaseNotesNodes | Get-TextContent | Format-Text
+        if (-not [string]::IsNullOrWhiteSpace($TrimmedText) -and $TrimmedText.Length -le 10000) {
+          $ReleaseNotesText = $TrimmedText
+        }
+      }
       # ReleaseNotes (en-US)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+        Value  = $ReleaseNotesText
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
