@@ -1,0 +1,51 @@
+StateFormat: 2
+State:
+  Version: 0.3.10
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/mcxen/ScriptBoard/releases/download/v0.3.10/scriptboard-setup-0.3.10-amd64.exe
+  - Architecture: arm64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/mcxen/ScriptBoard/releases/download/v0.3.10/scriptboard-setup-0.3.10-arm64.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      - 社区页并发安全与稳定性：修复社区市场实时预览在后台 worker 线程操作 UI 构建栈导致的偶发崩溃与数据竞争，预览统一在主线程串行执行且网络预载放在锁外；图表渲染改为响应式 ui.Watch 同步，消除渲染期写入 signal 告警。-race 下社区预览全包测试与带 24 个已装社区插件的桌面进程实测 0 条 DATA RACE。
+      - 首页与卡片视觉细节：修复步进器数值被 +/- 按钮裁切、天气卡片误导性大百分比涨跌角标（增加 layout.delta 开关）、日历农历小字行距挤压、常驻「详情」按钮遮挡正文标题；组件管理中已最新的社区卡片不再重复显示两个「社区」标签。
+      - 内置脚本真实性与四语契约：修复金价 K 线字符串 period 导致整卡反序列化失败、BTC 字符串 range 使实时模式失效、IP 看板分组分类英文残留与字符串 group 失效，以及内置 Ping 解析不到延迟时误报「不可达」（改为中性警告态）；修复 Token 用量卡 lines 类型错误与多语言混串，汇率与天气移除断网伪造曲线（改为诚实报错与缓存提示，补全曲线前导值回填），金价在周大福仅有金条价时提供兜底展示，AQI 低值缺测时按 PM2.5/PM10 折算等级避免污染误报「优」，世界时钟改用真实 IANA 夏令时偏移，体重周涨跌按时间窗口取基线；老用户内置脚本按历史指纹自动升级。
+      - MCP 与组件创作体验：bar_run/bar_preview/bar_detail_preview 支持 ja/ru 四语透传；修复预览与托盘图标校验缺少 Lucide 回退导致图标丢失或未知图标假通过的问题；托盘菜单兼容 action/onClick 回调；bar_detail_validate strict 不再因信息性 detail_fallback 阻塞；script_run 新增 metrics、settings、now、netprobe 入参；引擎与组件注册表正式支持 area 面积图。
+      - 镜像入口与多语言界面：社区化妆镜（含 <camera-preview> 权限且根 id 为 sb-mirror 的演进版本）在显式授权摄像头后支持原生相机浮层；补齐日语/俄语界面词条与设置侧栏短标签（避免日语「データゲートウェイ」截断省略号），桌面完成中/英/日/俄、浅色/深色、Mac OS 9 风格及全部主页面与设置子页实测。
+      - 社区市场 24 插件多轮联合优化：与 ScriptBoard-Market 协作完成 41 个组件（17 内置 + 24 社区）的功能契约、视觉响应式与性能安全多轮遍历优化，修复假数据兜底、菜单点击类型、时区夏令时、窄宽截断与详情空态等问题，并逐轮升级组件版本与市场索引。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      - Community page concurrency and stability: Fixed intermittent crashes and data races caused by background workers mutating the global UI build stack during live community previews; previews now serialize on the main thread with network image preloading outside the lock. Charts sync via ui.Watch to eliminate render-time signal write warnings. Race-detector package tests and a desktop session with 24 installed community widgets recorded zero data races.
+      - Home and card visual polish: Fixed stepper values clipped by +/- controls, misleading weather change badges (added layout.delta), cramped lunar calendar subtext, and pinned "Details" buttons overlapping card titles; up-to-date community cards no longer show duplicate "Community" chips in Component Management.
+      - Honest fallback and i18n for built-in widgets: Coerced string period/range/group dims (preventing a K-line render crash, BTC live-view regression, and IP group filter miss), localized IP dashboard category labels, and made sb-ping show a neutral warning instead of "Unreachable" when RTT cannot be parsed. Fixed Token usage lines contract and mixed-locale strings; removed fabricated offline curves for FX and weather in favor of explicit errors and cache status; added fallback rows when Chow Tai Fook only reports bar gold; derived reference AQI levels from PM2.5/PM10 when primary AQI is missing; used real IANA DST offsets for world clocks; anchored weekly weight deltas to the 7-day window; legacy installs auto-upgrade via historical source fingerprints.
+      - MCP and widget authoring: bar_run/bar_preview/bar_detail_preview honor ja and ru; fixed missing Lucide icon lookup in previews and tray icon validation (unknown icons now fail validation instead of silently passing); tray menus accept action as well as onClick; bar_detail_validate strict ignores informational detail_fallback; script_run accepts metrics, settings, now, and netprobe; registered the area chart type.
+      - Mirror entry and localized UI: Community makeup-mirror versions declaring <camera-preview> with root sb-mirror can use the native camera flyout once camera permission is granted; added Japanese/Russian translations and shortened the Japanese gateway sidebar tab so it no longer truncates. Verified Chinese/English/Japanese/Russian, light/dark, and Mac OS 9 styles across main pages and all settings tabs.
+      - Market-wide optimization: Partnered with ScriptBoard-Market on multi-round contract, visual responsiveness, performance, and security passes across all 41 widgets (17 built-in + 24 market), fixing fake offline fallbacks, menubar click modes, DST math, narrow-width truncation, and empty detail states, with bumped versions and a rebuilt market index.
+  - Locale: ja-JP
+    Key: ReleaseNotes
+    Value: |-
+      - コミュニティページの並行処理安全：ライブプレビュー時にバックグラウンドスレッドが UI 構築スタックを操作して発生するクラッシュと競合状態を修正。プレビューをメインスレッドで直列化し、画像プリロードをロック外へ移動。チャートは ui.Watch で同期し、レンダー中の signal 書き込み警告を解消。-race 単体テストと 24 個の市場コンポーネントを入れた実機テストで DATA RACE 0 件を確認。
+      - ホームカードの見た目改善：ステッパー数値の +/- による欠け、天気カードの誤解を招く変動バッジ（layout.delta 追加）、旧暦小文字の行間圧迫、「詳細」ボタンとタイトルの重なりを修正。最新状態のコミュニティカードで「コミュニティ」チップが二重表示されないように改善。
+      - 内蔵ウィジェットの信頼性と多言語化：Token 使用量の lines 型不一致を修正し、為替・天気のオフライン偽データ曲線を撤廃（エラーとキャッシュ状態を明示）。周大福で金条のみ値段がある場合のフォールバック、PM2.5/PM10 からの参考 AQI 推定、世界時計の IANA 夏時間オフセット、体重の週間変化の基準点補正を実施。既存利用者の内蔵スクリプトもフィンガープリント照合で自動更新。
+      - MCP と開発者体験：bar_run/bar_preview/bar_detail_preview が日本語・ロシア語に対応。プレビューとトレイアイコンの Lucide 解決を修正し、未知アイコンを検証エラーに変更。トレイメニューの action/onClick 両対応、strict 検証での情報用 detail_fallback 除外、script_run への metrics/settings/now 追加、area グラフ登録を行った。
+      - ミラー入口と UI 多言語：<camera-preview> 権限を明示した sb-mirror 系コミュニティ版ミラーもカメラ許可後にネイティブ浮動パネルを利用可能に。日本語・ロシア語の翻訳漏れを補い、設定サイドバーの日本語「ゲートウェイ」表記が省略されないよう修正。中・英・日・露、ライト/ダーク、Mac OS 9 スタイルの実機検証を完了。
+      - 市場 24 コンポーネントの多段階最適化：ScriptBoard-Market と連携し、全 41 コンポーネント（内蔵 17＋市場 24）の契約・視覚・性能・セキュリティ検証を複数ラウンド実施。偽フォールバック、メニュー種別、夏時間計算、狭幅での文字欠け、空の詳細表示を修正し、バージョンと市場インデックスを更新。
+  - Locale: ru-RU
+    Key: ReleaseNotes
+    Value: |-
+      - Безопасность многопоточности в «Сообществе»: Устранены сбои и состояния гонки из-за изменения общего стека построения UI фоновыми потоками при живом предпросмотре. Предпросмотр выполняется последовательно в главном потоке, предзагрузка изображений вынесена за пределы блокировки. Графики синхронизируются через ui.Watch, устраняя предупреждения записи в signal во время рендера. Тесты с -race и сессия с 24 установленными виджетами прошли с 0 отчётов DATA RACE.
+      - Внешний вид карточек: Исправлено обрезание значений степперов кнопками +/-, вводящий в заблуждение бейдж изменения погоды (добавлен layout.delta), сжатые подписи лунного календаря и наложение кнопки «Подробнее» на заголовки. У актуальных карточек сообщества больше не дублируется чип «Сообщество».
+      - Достоверные данные и локализация встроенных скриптов: Исправлен тип lines в карточке квот и смешение языков; удалены фиктивные офлайн-графики валют и погоды (честные ошибки и кэш-статус); добавлен резервный показ слитков Chow Tai Fook, расчёт справочного AQI по PM2.5/PM10 при отсутствии основного индекса, точные смещения IANA DST для мировых часов и недельная база веса по окну в 7 дней. Старые встроенные скрипты обновляются по отпечаткам версий.
+      - MCP и создание компонентов: bar_run/bar_preview/bar_detail_preview поддерживают ja и ru; исправлен поиск иконок Lucide в превью и проверке иконок трея (неизвестные иконки теперь дают ошибку проверки); меню трея принимает и action, и onClick; strict в bar_detail_validate не блокируется на информационном detail_fallback; в script_run добавлены metrics, settings, now; зарегистрирован тип графика area.
+      - Зеркало и многоязычный интерфейс: Обновлённые версии зеркала из сообщества с правом <camera-preview> и корнем sb-mirror используют нативную камеру после разрешения доступа. Дополнены японский и русский переводы, короткая вкладка шлюза на японском больше не обрезается. Проверены китайский, английский, японский и русский языки, светлая/тёмная темы и стиль Mac OS 9.
+      - Многоэтапная доработка 24 виджетов маркета: Совместно с ScriptBoard-Market проведено несколько раундов проверки контрактов, визуала и адаптивности, производительности и безопасности для всех 41 компонента (17 встроенных и 24 из маркета), исправлены ложные офлайн-данные, режимы меню, расчёт летнего времени, обрезание текста и пустые состояния деталей, обновлены версии и индекс маркета.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/mcxen/ScriptBoard/releases/tag/v0.3.10
+  ReleaseTime: 2026-12-28T09:03:56.0000000Z
