@@ -23,6 +23,31 @@ if ($TaskUpdate.NeedsMetadata) {
     # ReleaseTime
     $TaskUpdate.CandidateState.ReleaseTime = $Object1.published_at.ToUniversalTime()
 
+    if (Test-HasMeaningfulReleaseBody -Body $Object1.body) {
+      $ReleaseNotesDocument = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+      $FilteredNodes = for ($Node = $ReleaseNotesDocument.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+        if ($Node.Name -eq 'blockquote' -and $Node.InnerText -match 'Download the latest Nightly') { continue }
+        $Node
+      }
+      $ReleaseNotesText = $FilteredNodes | Get-TextContent | Format-Text
+      if ($ReleaseNotesText.Length -gt 10000) {
+        # Drop the collapsible <details> full changelog when the body exceeds the 10000-character manifest limit.
+        $SummaryNodes = @($FilteredNodes | Where-Object { $_.Name -ne 'details' })
+        $SummaryText = $SummaryNodes | Get-TextContent | Format-Text
+        if (-not [string]::IsNullOrWhiteSpace($SummaryText) -and $SummaryText.Length -le 10000) {
+          $ReleaseNotesText = $SummaryText
+        }
+      }
+      if (-not [string]::IsNullOrWhiteSpace($ReleaseNotesText) -and $ReleaseNotesText.Length -le 10000) {
+        # ReleaseNotes (en-US)
+        $TaskUpdate.CandidateState.Locale += [ordered]@{
+          Locale = 'en-US'
+          Key    = 'ReleaseNotes'
+          Value  = $ReleaseNotesText
+        }
+      }
+    }
+
     # ReleaseNotesUrl (en-US)
     $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
