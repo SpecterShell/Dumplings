@@ -24,7 +24,12 @@ if ($TaskUpdate.NeedsMetadata) {
     }
 
     $Html = Invoke-RestMethod -Uri 'https://vibe42.ai/changelog.md' -UserAgent $DumplingsBrowserUserAgent | Convert-MarkdownToHtml
-    $ReleaseNotesTitleNode = $Html.SelectSingleNode("//h2[normalize-space() = '$MinorVersion']")
+    $MatchedVersion = $TaskUpdate.CandidateState.Version
+    $ReleaseNotesTitleNode = $Html.SelectSingleNode("//h2[normalize-space() = '$MatchedVersion']")
+    if (-not $ReleaseNotesTitleNode) {
+      $MatchedVersion = $MinorVersion
+      $ReleaseNotesTitleNode = $Html.SelectSingleNode("//h2[normalize-space() = '$MatchedVersion']")
+    }
     if ($ReleaseNotesTitleNode) {
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and $Node.Name -ne 'h2'; $Node = $Node.NextSibling) { $Node }
       # ReleaseNotes (en-US)
@@ -37,7 +42,7 @@ if ($TaskUpdate.NeedsMetadata) {
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotesUrl'
-        Value  = 'https://vibe42.ai/changelog#' + ($MinorVersion -replace '\.', '')
+        Value  = 'https://vibe42.ai/changelog#' + ($MatchedVersion -replace '\.', '')
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
@@ -49,13 +54,18 @@ if ($TaskUpdate.NeedsMetadata) {
   try {
     # ReleaseNotesUrl (zh-CN)
     $TaskUpdate.CandidateState.Locale += [ordered]@{
-      Locale = 'en-US'
+      Locale = 'zh-CN'
       Key    = 'ReleaseNotesUrl'
       Value  = 'https://vibe42.ai/zh-HANS/changelog'
     }
 
     $Html = Invoke-RestMethod -Uri 'https://vibe42.ai/zh-HANS/changelog.md' -UserAgent $DumplingsBrowserUserAgent | Convert-MarkdownToHtml
-    $ReleaseNotesTitleNode = $Html.SelectSingleNode("//h2[normalize-space() = '$MinorVersion']")
+    $MatchedVersion = $TaskUpdate.CandidateState.Version
+    $ReleaseNotesTitleNode = $Html.SelectSingleNode("//h2[normalize-space() = '$MatchedVersion']")
+    if (-not $ReleaseNotesTitleNode) {
+      $MatchedVersion = $MinorVersion
+      $ReleaseNotesTitleNode = $Html.SelectSingleNode("//h2[normalize-space() = '$MatchedVersion']")
+    }
     if ($ReleaseNotesTitleNode) {
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and $Node.Name -ne 'h2'; $Node = $Node.NextSibling) { $Node }
       # ReleaseNotes (zh-CN)
@@ -68,7 +78,7 @@ if ($TaskUpdate.NeedsMetadata) {
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotesUrl'
-        Value  = 'https://vibe42.ai/zh-HANS/changelog#' + ($MinorVersion -replace '\.', '')
+        Value  = 'https://vibe42.ai/zh-HANS/changelog#' + ($MatchedVersion -replace '\.', '')
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
