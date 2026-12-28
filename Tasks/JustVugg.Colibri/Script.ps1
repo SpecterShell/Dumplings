@@ -6,7 +6,7 @@ $Release = Invoke-DumplingsTaskSource
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
-$X64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name.EndsWith('.zip') -and $_.name -match 'windows' -and $_.name -match 'x86_64' -and $_.name -notmatch 'cuda' } -Label 'Windows x64 portable zip'
+$X64Asset = Select-DumplingsAsset -Assets $Release.assets -NamePattern '^colibri-v.+-windows-x86_64\.zip$' -Label 'Windows x64 portable zip'
 $Context.CurrentState.Installer += [ordered]@{
   Architecture        = 'x64'
   InstallerType       = 'zip'
