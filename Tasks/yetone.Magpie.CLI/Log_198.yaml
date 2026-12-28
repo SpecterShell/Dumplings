@@ -1,0 +1,29 @@
+StateFormat: 2
+State:
+  Version: 0.1.7929
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.7929/magpie-cli-windows-amd64.exe
+  - Architecture: arm64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.7929/magpie-cli-windows-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Bug Fixes
+      Routing
+      - An agent that talks to the gateway as Ollama no longer loses the whole reply when the model writes two tool calls by turns, a piece of one and then a piece of the other. Other routes already passed such a reply on.
+      - A request to /api/chat with a great many tool results in another order than their calls no longer keeps a CPU core busy: 150,000 results took 26–28 seconds to match, now under 3 seconds.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      错误修复
+      路由
+      - 以 Ollama 接口连接网关的 Agent，在模型交替写出两个工具调用（这个写一段、那个写一段）时，不再丢掉整条回复。其他接口此前就能正常传回这样的回复。
+      - 发到 /api/chat 的请求里有大量工具结果、且顺序与调用不同时，不再长时间占满一个 CPU 核心：15 万条结果的匹配从 26–28 秒降到 3 秒以内。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/yetone/magpie/releases/tag/v0.1.7929
+  ReleaseTime: 2026-12-28T20:02:40.0000000Z

@@ -1,0 +1,96 @@
+StateFormat: 2
+State:
+  Version: 0.3.4
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/hongfaqiu/rokbot/releases/download/v0.3.4/RokBot-win-x64-v0.3.4-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Component Versions
+
+      | Platform / Component              | Version                              |
+      | --------------------------------- | ------------------------------------ |
+      | Host Server                       | v0.3.4                               |
+      | Cloud Box (GHCR multi-arch)       | v0.3.0 (unchanged)                   |
+      | Desktop (macOS / Windows / Linux) | v0.3.4                               |
+      | Web UI                            | v0.3.4                               |
+      | Android Native                    | v0.3.4 (versionCode 74)              |
+      | iOS Native                        | v0.3.0 (build 64, TestFlight update) |
+
+      Desktop & Web (v0.3.4)
+      New & Improved
+      - Memory v3 UI & Live Sync (#517): Added transparent bounded memory views with per-Bot vs. shared global scope isolation, WriteGuard validation feedback, pluggable provider configuration, and live SSE synchronization.
+      - Drag-and-Drop Sidebar Section Reordering (#519): Reorder sidebar sections directly by dragging and dropping, persisted across sessions.
+      - Collapsed Sidebar Unread Indicator (#523): Added a pulsing unread dot on collapsed sidebar sections whenever contained Bots have unread messages.
+      Fixes
+      - Immediate Routine Deletion Sync (#515): Dropped deleted routine cards immediately from the UI and bypassed stale SWR cache entries on refresh.
+      Host & Cloud Box (v0.3.4 Host · Cloud Box v0.3.0 unchanged)
+      New & Improved
+      - Memory v3 Architecture (#517): Introduced transparent bounded memory, anti-poisoning WriteGuard, strict per-Bot/global scope isolation, and pluggable memory providers with ManageMemory tooling.
+      - Compact Chinese Base Prompt Preset & Admin Editor (#520): Added a compact Chinese base prompt preset, upgrade-resilient prompt overrides, and an Admin UI editor for live prompt tuning.
+      - Deferred Tool Schemas & Categorized Catalog (#516): Deferred heavy CUA/GUI/browser schemas behind ToolSearch with a compact categorized catalog and slimmer system prompt.
+      - On-Demand Built-In rokbot-app-ui Skill (#521): Moved RokBot App UI & settings deep-link guidance into an on-demand built-in read-only skill to further trim default prompt tokens.
+      - Hybrid Non-Apple Release Pipeline & Dynamic /latest CDN (#518): Updated release automation so CI handles non-apple targets in parallel with local macOS/iOS signing, and serves /latest/* dynamically from R2 manifests.
+      Fixes
+      - Unified Silent Reply Contract & Background Wakeup Fix (#526): Standardized silent-turn completion on empty output or exact NO_REPLY, removed the [no reply] wakeup prompt instruction that caused Chinese [无回复] bubbles after background commands, aligned role: 'automation' prompts and inbound webhook routing for quiet routines, stopped EMPTY_RESPONSE_NUDGE_PROMPT from overriding intentional silent replies, buffered sentinel/invisible streaming prefixes, and normalized legacy invisible-only (\u200B/\uFEFF/\p{Cf}) transcript entries to '' on read so Web, Android, and iOS hide them automatically with zero client hacks.
+      - Lazy Stateful Streamable-HTTP MCP Session Init (#509): Lazily initialized MCP sessions for stateful streamable-HTTP servers to eliminate startup and reconnect failures.
+      - ToolSearch Ranking, Context Alignment & Echo Guard (#514): Improved ToolSearch ranking, compacted the deferred catalog, aligned context usage reporting, and guarded message_agent against self-echo loops.
+      - Antigravity Remote Plugin Improvements (#522): Hardened Antigravity remote plugin caching and workbench metadata handling.
+      Android (v0.3.4 · build 74)
+      New & Improved
+      - Memory v3 Support & Structured Editor (#517): Added per-Bot and shared memory management UI aligned with Memory v3.
+      - Persistent Antigravity Workbench Cache (#522): Added persistent WorkbenchWebViewCache for faster repeat opens and smoother tab switching.
+      Fixes
+      - Eliminated Rich-Link Chat Scroll Jank (#522): Reworked Markdown and link preview caching/rendering to eliminate scroll stutter on chats with rich links.
+      iOS (v0.3.0 · build 64)
+      New & Improved
+      - Memory v3 Support (#517): Updated Bot detail and shared memory settings to support Memory v3 scopes, budgets, and live updates.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      组件版本清单
+
+      | 平台 / 组件                               | 版本                                |
+      | ----------------------------------------- | ----------------------------------- |
+      | Host 服务端                               | v0.3.4                              |
+      | Cloud Box（GHCR 多架构镜像）              | v0.3.0（未变更）                    |
+      | Desktop 桌面端（macOS / Windows / Linux） | v0.3.4                              |
+      | Web UI                                    | v0.3.4                              |
+      | Android 原生端                            | v0.3.4（versionCode 74）            |
+      | iOS 原生端                                | v0.3.0（build 64，TestFlight 更新） |
+
+      桌面端与 Web 端（v0.3.4）
+      新增与优化
+      - Memory v3 界面与实时同步（#517）：新增透明有界记忆视图，支持单 Bot / 全局共享作用域隔离、WriteGuard 写入校验反馈、可插拔 Provider 配置与 SSE 实时同步。
+      - 侧边栏分组拖拽排序（#519）：支持直接拖拽调整侧边栏分组顺序并持久化保存。
+      - 折叠分组未读呼吸圆点（#523）：当已折叠分组内有未读 Bot 时，分组标题旁显示呼吸未读圆点提醒。
+      问题修复
+      - 删除例行任务卡片立即生效（#515）：删除例行任务后立即移除对应卡片并绕过过期 SWR 缓存。
+      Host 与 Cloud Box（Host v0.3.4 · Cloud Box v0.3.0 未变更）
+      新增与优化
+      - Memory v3 架构（#517）：引入透明有界记忆、防投毒 WriteGuard、单 Bot / 全局作用域严格隔离与可插拔记忆 Provider，并提供 ManageMemory 工具。
+      - 精简中文基础提示词预设与管理后台编辑器（#520）：新增紧凑中文 Base Prompt 预设、升级弹性覆盖机制以及管理后台实时编辑器。
+      - 重型工具 Schema 延迟加载与分类目录（#516）：将 CUA/GUI/浏览器等重型工具延迟至 ToolSearch 按需加载，并提供精简分类目录与压缩后的系统提示词。
+      - 按需内置 rokbot-app-ui 只读技能（#521）：将 RokBot App UI 与设置深链说明拆入按需加载的只读内置技能，进一步降低常驻 Token 开销。
+      - 混合非 Apple CI 发版流水线与动态 /latest CDN 路由（#518）：CI 并行构建 non-apple 产物并与本地 macOS/iOS 签名合并发布，/latest/* 改为由 Worker 根据 R2 清单动态路由。
+      问题修复
+      - 统一静默回复契约并修复后台唤醒 [无回复] 与零宽空气泡（#526）：所有唤醒/自动化/主动检查统一采用空输出或精确 NO_REPLY 静默协议；移除后台命令结束唤醒中诱发中文 [无回复] 气泡的 [no reply] 文案；补齐 role: 'automation' 提示与入站 Webhook 静音路由；防止 EMPTY_RESPONSE_NUDGE_PROMPT 强迫显式静默回合继续发话；流式期间缓冲占位词/不可见前缀；并在 db.ts:sanitizeTranscriptEntryForRead 将历史零宽/不可见字符消息归一化为 ''，让 Web/Android/iOS 自动隐藏无需各端打补丁。
+      - 有状态 Streamable-HTTP MCP 会话延迟初始化（#509）：为有状态 Streamable-HTTP MCP 服务器启用会话延迟初始化，修复启动与重连失败。
+      - ToolSearch 排序、上下文对齐与 message_agent 回声防护（#514）：优化延迟工具检索排序、精简目录、对齐上下文占用口径，并防止 message_agent 自回声循环。
+      - Antigravity Remote 插件改进（#522）：完善插件缓存与工作台元数据稳定性。
+      Android（v0.3.4 · build 74）
+      新增与优化
+      - Memory v3 支持与结构化记忆编辑器（#517）：对齐 Memory v3 的单 Bot / 全局共享记忆管理界面。
+      - Antigravity 工作台持久化 WebView 缓存（#522）：新增 WorkbenchWebViewCache 持久化缓存，显著加快重复打开与标签切换速度。
+      问题修复
+      - 消除富链接聊天滚动卡顿（#522）：重构 Markdown 与链接预览缓存渲染路径，消除包含富链接消息时的滚动掉帧。
+      iOS（v0.3.0 · build 64）
+      新增与优化
+      - Memory v3 支持（#517）：在 Bot 详情与共享记忆设置中支持 Memory v3 作用域、预算视图与实时更新。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/hongfaqiu/rokbot/releases/tag/v0.3.4
+  ReleaseTime: 2026-12-28T19:10:02.0000000Z
