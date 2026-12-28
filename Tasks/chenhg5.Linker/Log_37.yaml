@@ -1,0 +1,52 @@
+StateFormat: 2
+State:
+  Version: 0.8.0
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: linker_v0.8.0_windows_amd64\linker-windows-amd64.exe
+      PortableCommandAlias: linker
+    InstallerUrl: https://github.com/chenhg5/linker/releases/download/v0.8.0/linker_v0.8.0_windows_amd64.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: linker_v0.8.0_windows_arm64\linker-windows-arm64.exe
+      PortableCommandAlias: linker
+    InstallerUrl: https://github.com/chenhg5/linker/releases/download/v0.8.0/linker_v0.8.0_windows_arm64.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      This release adds chained lines, subscriptions that bring their own rules and policy groups, and two new kinds of lines.
+      - Chained lines: a line made of two, an entry and an exit. Traffic goes to the entry first and leaves through the exit, so the exit's server sees the entry's address, not yours. Make one under Policy groups > Chained lines > New chain; the entry can be a line, a group or another chain. The chain is a line of its own: groups, rules and Home can use it, and the exit line stays as it is. On the command line: linker chain add. (#438)
+      - Rules and policy groups from a subscription: when your provider's subscription is a whole Clash config, turn on Also use its rules and policy groups in the subscription's settings. Its rules, policy groups and rule lists then come with every update, as an entry on the Modules page. Your own groups and rules are never overwritten: editing one of its groups keeps your own copy, and Re-attach goes back to the subscription's. Off by default. (#552)
+      - Mieru lines: lines with the mieru protocol work, from share links and subscriptions.
+      - Lines over a DNS tunnel (DNSTT): for networks where little but DNS gets through. Add one from a SlipNet (slipnet://) link. They are slow.
+      - Menu bar speed: Settings > General > Speed counts chooses whether the speed in the menu bar or tray counts All traffic (as before) or only what goes Through lines. (#549)
+      - IPv6 off in enhanced mode: with IPv6 off, some apps could stall for a while, for example when WeChat sends a picture on Windows. Linker now always refuses their IPv6 attempts at once, so they move to IPv4 straight away. (#573)
+      - Backups in "Add lines": choosing a Linker backup there failed with a message that did not say what was wrong. Linker now says it is a backup, and a button opens Backup & restore.
+      - This version updates the Linker Helper.
+      - This release was built outside GitHub Actions, so its files have no build attestations: gh attestation verify does not apply to v0.8.0. Check downloads against SHA256SUMS. The Mac app is signed with the Developer ID and notarized as usual.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      这一版新增链式线路、订阅自带的规则和策略组，以及两种新线路。
+      - 链式线路： 由入口和出口两条线路组成。流量先到入口，再从出口出去，所以出口服务器看到的是入口的地址，而不是你的。在「策略组 → 链式线路 → 新建链式线路」里创建，入口可以是线路、策略组或另一条链式线路。链式线路本身就是一条线路，策略组、规则和首页都能用它，出口线路保持不变。命令行：linker chain add。(#438)
+      - 订阅自带的规则和策略组： 如果机场的订阅是一整份 Clash 配置，在订阅设置里打开「同时使用它的规则和策略组」。它的规则、策略组和规则列表会随每次更新一起来，显示为「模块」页里的一项。你自己的策略组和规则不会被覆盖：改了它的某个策略组，就保留你自己的副本；「恢复为订阅版本」可以改回订阅里的。默认关闭。(#552)
+      - Mieru 线路： 支持 mieru 协议的线路，可以来自分享链接或订阅。
+      - DNS 隧道线路（DNSTT）： 用于几乎只有 DNS 能通的网络。可以用 SlipNet 的 slipnet:// 链接添加，速度较慢。
+      - 菜单栏网速： 「设置 → 通用 → 网速统计」可以选菜单栏或托盘里的网速算「全部流量」（和以前一样），还是「只算走线路的」。(#549)
+      - 增强模式下关闭 IPv6： 关闭 IPv6 时，有些 App 会卡一阵，比如 Windows 上微信发图片。现在 Linker 会立刻拒绝它们的每一次 IPv6 连接，让它们马上改用 IPv4。(#573)
+      - 在「添加线路」里选了备份： 以前会报一个看不出原因的错误。现在 Linker 会说明这是一份备份，并有按钮打开「配置备份」页。
+      - 这一版会更新 Linker Helper。
+      - 这一版不是在 GitHub Actions 里编译的，所以文件没有构建证明（attestation），gh attestation verify 对 v0.8.0 不适用。下载后请用 SHA256SUMS 核对。Mac 版照常用 Developer ID 签名并经过公证。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/chenhg5/linker/releases/tag/v0.8.0
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/chenhg5/linker/releases/tag/v0.8.0
+  ReleaseTime: 2026-12-28T15:40:56.0000000Z
