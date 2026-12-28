@@ -31,9 +31,11 @@ if ($TaskUpdate.NeedsMetadata) {
   try {
     $Object2 = [System.IO.StreamReader]::new((Invoke-WebRequest -Uri 'https://onecommander.com/releasenotes.txt').RawContentStream)
 
+    $VersionBase = $TaskUpdate.CandidateState.Version -replace '(\.0)+$'
+    $VersionPattern = "^$([regex]::Escape($VersionBase))(?:\.0)*(?:\s|\(|$)"
     while (-not $Object2.EndOfStream) {
       $String = $Object2.ReadLine()
-      if ($String.StartsWith($TaskUpdate.CandidateState.Version -replace '(\.0)+$')) {
+      if ($String -match $VersionPattern) {
         try {
           # ReleaseTime
           $TaskUpdate.CandidateState.ReleaseTime = [regex]::Match($String, '\((\d{4}-\d{1,2}-\d{1,2})\)').Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
