@@ -1,0 +1,72 @@
+StateFormat: 2
+State:
+  Version: 0.6.10
+  Installer:
+  - InstallerType: nullsoft
+    InstallerUrl: https://github.com/MayDay-wpf/snow-app/releases/download/v0.6.10/Snow-App-Setup-0.6.10.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      New Features
+      - Git Panel Overhaul: the Git panel gains full history operations (cherry-pick, revert, reset, amend, merge, rebase and interactive squash/reword/fixup), conflict detection with a resolver banner and dialog, a stash panel, tag and remote managers, reflog, commit compare, blame, file history, commit signature status, hunk and line-level staging, .gitignore updates, force push, pull strategies, branch divergence and upstream management, workspace change badges and Git panel shortcuts, with matching SSH remote implementations.
+      - GitHub/GitLab PR and CI: a PR panel creates, merges and lists pull/merge requests with CI status; GitHub tokens fall back to the gh CLI when no environment token is set, and platform API errors surface as readable messages.
+      - Git AI Assist: streaming AI tasks explain commits, review staged changes, suggest conflict resolutions, draft PR descriptions and generate branch names; a commit convention check hints on messages that do not follow Conventional Commits.
+      - Plugin Local Listeners: resident background modules can serve local HTTP and WebSocket endpoints through ctx.net.listen, gated behind a new listen privacy scope; port and LAN access are configurable in plugin.json and overridable per plugin on the detail page.
+      - Clipboard Config Transfer: API profiles, model configs, system prompts and custom header schemes can be exported to and imported from the clipboard in addition to files.
+      - SSH Connection Proxy: SSH connections support a per-connection network proxy (follow system, direct, or a specified HTTP/HTTPS CONNECT or SOCKS5 proxy), persisted with credentials and configured in the connection wizard.
+      - Todo Tool Rendering: todo tool calls render the todo list with status icons and a content preview.
+      - Chrome UA Client Hints: the built-in browser completes Chrome UA Client Hints request headers and navigator.userAgentData brands.
+      - Reply Prediction Role: reply prediction reads the ROLE.md role definition from the session worktree or working directory to match the user's language and tone.
+      Improvements
+      - The tool watchdog resets by execution phase (preparing / executing / finalizing), and aborted remote commands return a structured timed_out / cancelled result carrying the output already produced.
+      - Read-only command detection supports pipeline segmentation and safe redirection stripping, adds cut / tr, and excludes find write operations.
+      - Remote before-snapshots and the fingerprint cache are stored in batches, so an aborted scan resumes with only the remaining files.
+      - The sidebar running group keeps parent conversations that have running sub-agents.
+      - The stash panel gains a persisted collapse toggle and the tag manager gains ascending/descending sorting.
+      - Input box padding and popover offsets derive from shared CSS variables, and commit graph rows and expanded details share variables so indentation and lines stay consistent in compact density.
+      Bug Fixes
+      - Failed non-normalized attempts are retried when "any error retry" is allowed.
+      - CI queries are skipped for unpushed commits, and a 422 response is treated as no CI.
+      - Writing the fingerprint cache now overwrites the old value.
+      - The remote workspace system prompt uses the SSH login shell description instead of local terminal settings.
+      - Private repositories no longer fail with 404 when the gh CLI provides the token.
+      - Swarm board writes are hardened, and sub-agent rollback retains dispatch history when no unique boundary exists.
+      Full Changelog: https://github.com/MayDay-wpf/snow-app/compare/v0.6.9...v0.6.10
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/MayDay-wpf/snow-app/releases/tag/v0.6.10
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/MayDay-wpf/snow-app/blob/HEAD/RELEASE_NOTES_ZH.md
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      新功能
+      - Git 面板全面扩展：Git 面板新增完整的历史操作（cherry-pick、revert、reset、amend、merge、rebase 与交互式 squash / reword / fixup）、冲突检测与解决横幅和对话框、Stash 面板、标签与远端管理、操作历史（Reflog）、提交对比、Blame、文件历史、提交签名状态、按块与行级暂存、.gitignore 更新、强制推送、拉取策略、分支分叉与上游管理、工作区变更徽标与 Git 面板快捷键，并提供对应的 SSH 远端实现。
+      - GitHub / GitLab PR 与 CI：PR 面板支持创建、合并与列出 PR / MR 并显示 CI 状态；未设置环境变量令牌时回退到 gh CLI 获取 GitHub 令牌，平台 API 错误以可读信息呈现。
+      - Git AI 辅助：流式 AI 任务可解释提交、审查暂存区、给出冲突合并建议、生成 PR 描述与分支名；提交规范校验在提交信息不符合 Conventional Commits 时给出提示。
+      - 插件本地监听：常驻后台模块可通过 ctx.net.listen 提供本地 HTTP 与 WebSocket 服务，受新增的 listen 隐私域约束；端口与局域网访问可在 plugin.json 中配置，并在插件详情页按插件覆盖。
+      - 剪贴板配置传输：API 配置、模型配置、系统提示词与自定义请求头方案除文件外，还支持导出到剪贴板与从剪贴板导入。
+      - SSH 连接级代理：SSH 连接支持按连接选择网络代理（跟随系统、直连或指定 HTTP/HTTPS CONNECT 与 SOCKS5 代理），随凭证持久化，并在连接向导中配置。
+      - Todo 工具渲染：todo 工具调用渲染待办列表，带状态图标与内容预览。
+      - Chrome UA Client Hints：内置浏览器补全 Chrome UA Client Hints 请求头与 navigator.userAgentData 品牌。
+      - 回复预测接入角色：回复预测读取会话 worktree 或工作目录中的 ROLE.md 角色定义，保持用户的语言与口吻。
+      改进
+      - 工具 watchdog 按执行阶段（preparing / executing / finalizing）重置；远程命令中止时返回结构化的 timed_out / cancelled 结果并带回已产生的输出。
+      - 只读命令检测支持管道分段与安全重定向剥离，新增 cut / tr，并排除 find 的写操作。
+      - 远程 before 快照与指纹缓存改为批量存储，扫描中止后下次只处理剩余文件。
+      - 侧栏运行中分组保留仍有运行中子代理的父会话。
+      - Stash 面板新增持久化的折叠开关，标签管理支持升序 / 降序排序。
+      - 输入框内边距与弹层偏移改为由共享 CSS 变量派生；提交图行与展开详情共用变量，紧凑密度下缩进与连线保持一致。
+      修复
+      - 允许「任意错误重试」时，重试失败的非规范化尝试。
+      - 未推送的提交跳过 CI 查询，422 响应视为无 CI。
+      - 修复指纹缓存写入未覆盖旧值的问题。
+      - 远程工作区系统提示词改用 SSH 登录 shell 描述，不再套用本地终端设置。
+      - 私有仓库在 gh CLI 提供令牌时不再 404。
+      - 加固蜂群看板写入；子代理回滚在没有唯一边界时保留派发历史。
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/MayDay-wpf/snow-app/blob/HEAD/RELEASE_NOTES_ZH.md#v0610
+  ReleaseTime: 2026-12-29T03:00:34.0000000Z

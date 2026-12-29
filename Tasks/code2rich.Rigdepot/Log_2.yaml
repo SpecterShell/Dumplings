@@ -1,0 +1,73 @@
+StateFormat: 2
+State:
+  Version: 0.2.1
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/code2rich/rigdepot/releases/download/v0.2.1/rgd_0.2.1_windows_amd64.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/code2rich/rigdepot/releases/download/v0.2.1/rgd_0.2.1_windows_arm64.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      This version fixes several ways a personal secret or a repository token could reach the wrong host, and is built with a Go version without the known vulnerabilities of the one before. Upgrading both the server and rgd is recommended. It also adds two AI tools and a local MCP server for skills.
+      What is in it
+      - Two more AI tools: Pi and DeepSeek Harness. Both receive skills. DeepSeek Harness also reads ~/.agents/skills, so a skill already there for Codex is not written a second time. Checked with Pi 1.5.2 and DeepSeek Harness 0.2.2-rc.5 on macOS.
+      - The shortest local account password is a platform setting. Administrators choose 8 to 12 characters under Settings; the default stays 12 and the maximum 256. It applies to new passwords (setup, invitations, password changes, rgd-server reset-admin); existing passwords keep working.
+      - rgd mcp skills: a local MCP server for skills. An AI tool can list the skills a person can use, preview the installation of one skill, and export local edits of an installed skill as a Git patch. Nothing leaves the computer. Installing needs --allow-install, and applies only the plan that was previewed.
+      - Skills MCP: submit drafts, and hand a skill over to Git. With --draft-source <dir> (repeatable), an AI tool can preview a local skill and submit it as a draft; with --allow-draft-update also local edits of a published skill. Only the named directories are read, a preview lasts 10 minutes and covers exactly the files it lists, and nothing is published without a person. Administrators can bind an uploaded skill to a resource repository that holds the identical content. The console has a page with the setup steps.
+      Needs attention
+      - PUT /api/v1/resources/{code}/draft and PUT /api/v1/resources/{code}/draft/bundle now reject stale If-Match headers when no draft exists. Previously, If-Match was ignored if the resource had no pending draft (e.g., after publish or on initial creation); both endpoints now return 412 Precondition Failed so clients do not overwrite a newly published state with a stale draft ETag.
+      - An MCP server that sends a personal secret in a header to a plain http:// address on another computer is now a must-fix finding. The secret would cross the network unencrypted. Use https://; localhost and loopback addresses may still use http.
+      - Redirects of an MCP server to another host, or from https to http, are no longer followed by rgd mcp run, serve and call. If a server moved, put its new address into server.url. Redirects on the same host still work.
+      - A resource repository's token is no longer taken along to another host. When its address changes to another host (or port), the change has to bring a token for it or remove the saved one; over the API, PATCH /api/v1/sources/{source_id} answers credential: required otherwise. When the repository's server redirects to another host, the pull fails and names that host: change the address. Redirects on the same host, such as after a rename, still work.
+      Fixes
+      - After rgd sync --repo <address>, rgd status said that no resource repository was configured, and the commands it suggested failed. It now compares with the repository of the last sync, and the commands carry --repo, --branch, --dir and --product.
+      - Bundles packed on a Mac (tar, or Compress in Finder) were refused on upload because of the metadata macOS adds (._*, __MACOSX/, .DS_Store). The server now leaves it out.
+      - On Windows, directories were shown with mixed separators (%USERPROFILE%\.rigdepot\backup/) by sync, status and uninstall; they now end with a backslash. The message for a Git program that cannot be found no longer doubles the backslashes of its path.
+      - Security: when an MCP server answered with a redirect, rgd repeated the personal secrets in the request headers at the new address, even on another host or over plain http.
+      - Security: built with Go 1.26.12, and with go-jose 4.1.6 and golang.org/x/net 0.64.0, which fix known vulnerabilities in the versions used before.
+      - rgd mcp run and rgd mcp serve kept running after the AI tool had closed its input when an MCP server did not answer. They now wait 5 seconds for outstanding answers. One HTTP server that accepted the connection and never answered also held up all the others behind rgd mcp serve; it is now given up after 30 seconds.
+      - The deployment guide's command for running rgd-server commands in a package installation failed with "Permission denied" on /etc/rigdepot/server.env.
+      - Security: the read-only token of a resource repository was sent to another host when the repository's server redirected there, or when an administrator changed the address and left the token.
+      - Security: wrong passwords sent at the same moment could get past an account's lock, as each was counted only after it had been checked. They are now counted first.
+      - A sign-in with the old password at the very moment the password was being changed could put the old password back.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/code2rich/rigdepot/releases/tag/v0.2.1
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/code2rich/rigdepot/blob/HEAD/CHANGELOG.zh-CN.md
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      这一版修好了几处个人密钥或仓库令牌可能发到错误主机的问题，并改用没有已知漏洞的 Go 版本构建，建议服务端和 rgd 都升级。另外多支持两个 AI 工具，加上本机的 Skill MCP 服务。
+      包含什么
+      - 多支持两个 AI 工具：Pi 和 DeepSeek Harness。 都能收到 Skill。DeepSeek Harness 还会读 ~/.agents/skills，Codex 已经装在那里的 Skill 不会再写第二份。在 macOS 上用 Pi 1.5.2 和 DeepSeek Harness 0.2.2-rc.5 核对过。
+      - 本地账号密码的最短长度成为平台设置。 管理员可以在「设置」里选 8 到 12 个字符；默认仍是 12，上限仍是 256。只检查新设的密码（首次设置、邀请、改密码、rgd-server reset-admin），已有的密码照常可用。
+      - rgd mcp skills：本机的 Skill MCP 服务。 AI 工具可以列出本人能用的 Skill、预览安装某一个，并把已安装 Skill 的本机改动导出成 Git 补丁，不向外发送任何内容。安装要加 --allow-install，而且只执行预览过的那份计划。
+      - Skill MCP：提交草稿，以及把 Skill 交给 Git 管理。 加上 --draft-source <目录>（可写多次），AI 工具可以预览本机的 Skill 并提交为草稿；再加 --allow-draft-update，也能提交已发布 Skill 的本机改动。只读取写明的目录，预览 10 分钟内有效、提交的正是列出的那些文件，没有人发布就不会生效。管理员可以把上传的 Skill 绑定到内容完全相同的资源仓库。控制台多了一页接入说明。
+      需要注意
+      - 资源没有草稿时，PUT /api/v1/resources/{code}/draft 和 PUT /api/v1/resources/{code}/draft/bundle 现在会拒绝过期的 If-Match。 以前资源没有待发布的草稿时（例如刚发布过，或第一次创建），If-Match 会被忽略；现在两个接口都返回 412 Precondition Failed，免得客户端拿着旧草稿的 ETag 覆盖刚发布的内容。
+      - MCP 的请求头带个人密钥、地址又是别的电脑的明文 http:// 时，现在是必须修复的问题。 否则密钥会不加密地经过网络。请改用 https://；localhost 和回环地址仍可用 http。
+      - rgd mcp run、serve、call 不再跟随 MCP 服务到别的主机、或从 https 到 http 的跳转。 服务换了地址的话，请把新地址写进 server.url。同一主机上的跳转照常可用。
+      - 资源仓库的令牌不再带到别的主机。 仓库地址改到另一台主机（或端口）时，必须同时填新令牌，或者删除已保存的；走 API 时，PATCH /api/v1/sources/{source_id} 否则返回 credential: required。仓库的服务器跳转到别的主机时，拉取会失败并写明是哪台主机：请改成新地址。同一主机上的跳转（例如仓库改名）照常可用。
+      修复
+      - rgd sync --repo <地址> 之后，rgd status 说没有配置资源仓库，提示的命令照着敲会失败。现在它和上次同步的仓库比对，命令带上 --repo、--branch、--dir、--product。
+      - 在 Mac 上打的资源包（tar 或访达的「压缩」）因为 macOS 加的元数据（._*、__MACOSX/、.DS_Store）上传时被拒。现在服务端会去掉它们。
+      - Windows 上 sync、status、uninstall 显示目录时混用两种分隔符（%USERPROFILE%\.rigdepot\backup/），现在统一以反斜杠结尾。找不到 Git 程序时，提示里的路径不再把反斜杠写成两个。
+      - 安全：MCP 服务返回跳转时，rgd 会把请求头里的个人密钥原样带到新地址，即使是别的主机或明文 http。
+      - 安全：改用 Go 1.26.12 构建，go-jose 升到 4.1.6，golang.org/x/net 升到 0.64.0，修复之前所用版本的已知漏洞。
+      - MCP 服务不回答时，AI 工具关闭输入后 rgd mcp run 和 rgd mcp serve 不会退出。现在最多再等 5 秒。另外，只要有一个 HTTP 服务接受连接却不回答，rgd mcp serve 后面的其他服务也都用不了；现在 30 秒后放弃它。
+      - 部署文档里给安装包运行 rgd-server 命令的写法，会因为读不了 /etc/rigdepot/server.env 报「Permission denied」。
+      - 安全：资源仓库的服务器跳转到别的主机，或者管理员改了地址却没换令牌时，只读令牌会被发到那台主机。
+      - 安全：同一时刻发来的多个错误密码可以绕过账号锁定，因为每次都是检查完才计数。现在先计数再检查。
+      - 正在改密码的那一刻，如果有人用旧密码登录，可能把旧密码写回去。
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/code2rich/rigdepot/blob/HEAD/CHANGELOG.zh-CN.md#0212026-12-29
+  ReleaseTime: 2026-12-29T03:13:18.0000000Z
