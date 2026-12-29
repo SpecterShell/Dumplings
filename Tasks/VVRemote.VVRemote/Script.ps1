@@ -53,5 +53,9 @@ if ($Update.NeedsMetadata) {
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
+
+  $Context.InstallerFiles[$Update.CandidateState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Update.CandidateState.Installer[0].InstallerUrl
+  # RealVersion
+  $Update.CandidateState.RealVersion = $InstallerFile | Read-ProductVersionFromExe
 }
 Complete-DumplingsTaskUpdate -Context $Context -Update $Update
