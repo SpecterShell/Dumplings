@@ -1,0 +1,47 @@
+StateFormat: 2
+State:
+  Version: 0.2.5
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/markverse-app/markverse/releases/download/v0.2.5/MarkVerse-v0.2.5-windows-x64-setup.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      MarkVerse v0.2.5 — 更新日志 / Release Notes
+      中文更新日志
+      新增与优化
+      - 思维导图 4 套场景视觉样式一键切换：底部控制条新增「卡片 / 线条 / 彩块 / 折线」4 种样式，支持经典 Markmap 无框彩色下划线样式（GPU 同画布基线齐平、任意缩放一笔连贯）、XMind 柔和彩块胶囊及共享主干直角折线；支持 360° 自由拖动且连线永远锁定从父节点 ○ 圆点出发，并完整覆盖 SVG / PNG 导出 @xddcode
+      - 原生 GIF 动图播放：正文图片卡片与放大灯箱（Lightbox）支持纯 Rust 多帧 GIF 解码与流畅动画播放，自动嗅探本地与远程缓存 GIF（按帧延迟播放、滚动离屏自动暂停、静态单帧图零额外开销） @xddcode
+      - 行内 <kbd> 键盘键帽渲染：在段落、标题、列表、引用及表格单元格中自动将 <kbd>Ctrl</kbd> + <kbd>Enter</kbd> 渲染为适配 16 套明暗主题的 3D 键帽徽章，点击即可原样编辑源码；同步覆盖 HTML / PDF / 长图 / Word / QuickLook 全链路导出 @xddcode
+      - 升级底层引擎至 gpui-kit v1.2.0（gpui-fast 0.1.25）：带来 Windows 多线程文本排版与更快按键连按响应、静止滚动条零空转重绘、标题栏超宽防溢出、阴影穿透及 18 项上游依赖安全修复 @xddcode
+      补丁修复
+      - 修复源码模式键入 ``` 回车闪退（#113）：修复未闭合围栏代码块带末尾换行时 markdown::code_range 切片越界触发的 panic @xddcode
+      - 全链路导出排版与心智对齐：长图 / PDF / HTML / Word / QuickLook 统一合并转义拆分的文本片段，彻底修复可视化模式下输入的 <kbd> 与单行 $$...$$ 公式导出变纯文本问题；修复 MathML 普通括号异常拉高，并将 \prod / \sum / \lim 等巨算符上下限改为标准正上/正下堆叠 @xddcode
+      - 修复中文全角标点包裹加粗/斜体/删除线失效及行内代码截断外层样式（#115）：新增零改动原文件的 CJK 全角标点 flanking 预处理（覆盖编辑器与 HTML / PDF / 长图 / Word 导出），使 这里**「示例」**后面 正常渲染；放开行内 code mark 与外层 bold / link / strike 共存并补齐粘贴守卫 @xddcode
+      - 修复 Linux Wayland 输入法候选框闪烁与跨行拼音下划线异常（#116）：在 ProseEngine::set_preedit 去重重复预编辑帧、区分布局版本防止 bounds_for_range 返回旧帧坐标并在 prepaint 后主动 invalidate_character_coordinates() 补刷精确坐标，同时修正 0..0 边界与 caret_downstream 复位；将 preedit 下划线改为按软折行逐行绘制，彻底修复跨行拼音只剩 4px 短杠的问题 @xddcode
+      - 修复 Auto-pairs 边界手感、上下键列记忆丢失与源码多行拖选高亮（#117）：自动配对前统计光标前奇数未闭合定界符，避免手动包裹已有文字时多吐闭合符；(**bold**) 等场景改按文档实际缩减量判定移出不再倒扣光标；修正可视化模式上下键 preferred_x 被清空问题；源码模式 selection_rects 改用整数行索引消除非整数行高下的选区漂移 @xddcode
+      - 修复长文档（>140 块）虚拟化漏段与状态串台（#114）：跳过折叠/视口外块时递归推进 code_idx / task_idx / table_idx 避免表格列宽与代码块滚动位错位；在程序滚动或折叠尾部大段后自动校正 scroll_y 并重算虚拟窗口；使用 Node::ptr_eq 前后缀精准对齐高度缓存 @xddcode
+      - 修复图片下方空白行无法删除：当空白行夹在图片与下方其他块之间时，按 Backspace 直接删除该空行，不再误选上方图片导致空行卡死 @xddcode
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      English Release Notes
+      New & Improved
+      - 4 Switchable Mindmap Visual Styles: Added one-click Cards / Line / Pills / Elbow style switching to the Markmap toolbar—including the classic frameless Markmap underline style (GPU baseline-aligned with zero step at any zoom), soft tinted XMind-style pills, and shared-trunk orthogonal elbows—with free 360° node dragging always anchored to the parent's ○ junction and full SVG / PNG export fidelity @xddcode
+      - Native Animated GIF Playback: Pure-Rust multi-frame GIF decoding and playback inside both prose image cards and the zoom Lightbox, automatically sniffing local and cached remote GIFs with frame-accurate timing, automatic off-screen pause, and zero overhead for static images @xddcode
+      - Inline <kbd> Keycap Badges: Renders paired <kbd>Ctrl</kbd> + <kbd>Enter</kbd> tags as 3D keyboard keycap badges across paragraphs, headings, lists, blockquotes, and table cells (matching all 16 Light/Dark palettes) while preserving raw Markdown bytes on click-to-edit, plus full parity across HTML / PDF / Long Image / Word / QuickLook exports @xddcode
+      - Upgraded to gpui-kit v1.2.0 (gpui-fast 0.1.25): Delivers multi-threaded text shaping and faster key repeat on Windows, zero idle redraws on always-visible scrollbars, titlebar overflow protection, shadow click-through, and 18 upstream dependency security fixes @xddcode
+      Bug Fixes
+      - Fixed Source-Mode Crash on ``` + Enter (#113): Guarded slice bounds in markdown::code_range so unclosed fenced code blocks with trailing newlines no longer panic @xddcode
+      - Unified Export Fidelity (HTML / PDF / Long Image / Word / QuickLook): Coalesced backslash-split text events so visual-mode <kbd> and single-line $$...$$ math render properly across every export format; fixed stretched ordinary MathML parentheses (stretchy="false") and stacked big-operator limits (\prod, \sum, \lim) via <munderover> @xddcode
+      - Fixed CJK Fullwidth Punctuation Emphasis & Inline Code Splitting Outer Marks (#115): Added non-mutating CJK punctuation flanking preprocessing across editor and HTML / PDF / Long Image / Word exports so 这里**「示例」**后面 renders cleanly; allowed inline code marks to coexist with outer bold/link/strike marks with paste-rule guards @xddcode
+      - Fixed Wayland IME Candidate Window Flicker & Wrapped Preedit Underline (#116): Deduplicated identical preedit frames in ProseEngine::set_preedit, tracked layout revision in bounds_for_range with post-prepaint invalidate_character_coordinates() sync, fixed 0..0 range handling and caret_downstream reset, and painted IME preedit underlines row-by-row across soft wraps @xddcode
+      - Fixed Auto-pairs Edge Cases, Vertical preferred_x Loss & Source Selection Rects (#117): Check odd unclosed delimiters before auto-pairing manual wraps, measure actual doc shrink in try_commit_auto_pair_on_leave so (**bold**) never pulls the caret backward, preserve preferred_x after changed() during vertical navigation, and compute source-mode selection_rects with integer visual row indices @xddcode
+      - Fixed Large-Document Virtualization Missing Blocks & Index Drift (#114): Recursively advance code_idx, task_idx, and table_idx across skipped/folded blocks so table widths and code scroll positions never drift; clamp scroll_y and recompute the virtual window after programmatic scroll or tail folding; align measured_heights via O(N) Node::ptr_eq prefix/suffix matching @xddcode
+      - Fixed Undeletable Blank Line Below Images: Pressing Backspace in an empty paragraph between an image and a following block now deletes the empty line cleanly instead of trapping selection on the image above @xddcode
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/markverse-app/markverse/releases/tag/v0.2.5
+  ReleaseTime: 2026-12-29T06:00:58.0000000Z

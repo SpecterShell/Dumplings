@@ -1,0 +1,27 @@
+StateFormat: 2
+State:
+  Version: 0.45.10012026122900
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/gfire-sigs/gvx/releases/download/v0.45.10012026122900/rungvx-v0.45.10012026122900-windows-amd64.zip
+    NestedInstallerFiles:
+    - RelativeFilePath: rungvx-v0.45.10012026122900-windows-amd64/rungvx.exe
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/gfire-sigs/gvx/releases/download/v0.45.10012026122900/rungvx-v0.45.10012026122900-windows-arm64.zip
+    NestedInstallerFiles:
+    - RelativeFilePath: rungvx-v0.45.10012026122900-windows-arm64/rungvx.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Finish or restart workloads before upgrading. Changes to the cgroup registry's saved layout prevent this build from restoring older checkpoints, even if the workload didn't use cgroup v1.
+      Updated gVisor to release-20261229.0 (bd9b8da28e). Removing an empty kernfs directory from a context without a mount namespace no longer panics. A mount point in the caller's namespace still blocks removal with EBUSY.
+      For embedders that register cgroup v1, children inherit named hierarchies even when no controller is attached. If a hierarchy retires during task creation, a child that doesn't join it no longer counts toward its PID limit.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/gfire-sigs/gvx/releases/tag/v0.45.10012026122900
+  ReleaseTime: 2026-12-29T05:53:40.0000000Z

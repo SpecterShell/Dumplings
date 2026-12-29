@@ -1,0 +1,26 @@
+StateFormat: 2
+State:
+  Version: 0.74.0
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/ihou/DiffCode/releases/download/v0.74.0/DiffCode-Setup-x64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/ihou/DiffCode/releases/tag/v0.74.0
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      New
+      - Commit messages for large changes say what changed in all of it. Until now the AI got only the first 30 KB, which left most files out, or up to 120 KB, slowly and at a cost in tokens. Now DiffCode makes a digest on your computer first, about 13 KB: every file, the functions that changed, and the lines that say most. It no longer asks how much to send. Small changes still go whole, and so does the commit in a review.
+      Fixed
+      - Files that may hold keys are left out with every git setting. With git's diff.suppressBlankEmpty turned on, which it is not by default, what came after a blank line in a .env or a key file was sent to the AI.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      新增
+      - 改动很大时，AI 写的提交说明能覆盖全部改动了。以前要么只发前 30 KB，后面的文件 AI 看不到；要么最多发 120 KB，又慢又费 token。现在会先在本机做一份约 13 KB 的摘要再交给它：所有文件、改到的函数和最能说明问题的几行。也不再弹框问要发多少。小改动仍然发完整的 diff，审查提交也是。
+      修复
+      - 不管 git 怎么设置，可能存着密钥的文件都不会发给 AI。以前打开了 git 的 diff.suppressBlankEmpty（默认是关的）时，.env 和密钥文件里空行之后的内容会发出去。
+  ReleaseTime: 2026-12-29T05:25:33.0000000Z
