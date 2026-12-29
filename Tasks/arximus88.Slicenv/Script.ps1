@@ -33,11 +33,37 @@ if ($Update.NeedsMetadata) {
         }
         if (-not $Skip) { $Node }
       }
+      $ReleaseNotes = $Nodes | Get-TextContent | Format-Text
+      if ($ReleaseNotes.Length -gt 10000) {
+        $Skip = $false
+        $SkippedHeadingLevel = 0
+        $CompactNodes = for ($Node = $Document.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+          if ($Node.Name -match '^h([1-6])$') {
+            $Level = [int]$Matches[1]
+            if (-not $Skip -or $Level -le $SkippedHeadingLevel) {
+              $Skip = ($Node.InnerText -match '^\s*(Downloads?|Install|Installation|Hash(?:es)?|Checksums?|SHA-256)\s*$') -or ($Level -eq 3 -and $Node.InnerText -notmatch '^\s*Highlights\s*$')
+              if ($Skip) { $SkippedHeadingLevel = $Level }
+            }
+          }
+          if (-not $Skip) { $Node }
+        }
+        $ReleaseNotes = $CompactNodes | Get-TextContent | Format-Text
+      }
+      if ($ReleaseNotes.Length -gt 10000) {
+        $Kept = [System.Collections.Generic.List[string]]::new()
+        $Len = 0
+        foreach ($Line in ($ReleaseNotes -split '\r?\n')) {
+          if ($Len + $Line.Length + 1 -gt 10000) { break }
+          $Kept.Add($Line)
+          $Len += $Line.Length + 1
+        }
+        $ReleaseNotes = ($Kept -join "`n").Trim()
+      }
       # ReleaseNotes (en-US)
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $Nodes | Get-TextContent | Format-Text
+        Value  = $ReleaseNotes
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message 'No release notes in the GitHub body.'
