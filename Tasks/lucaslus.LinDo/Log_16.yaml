@@ -1,0 +1,30 @@
+StateFormat: 2
+State:
+  Version: 1.2.3
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/lucaslus/LinDo/releases/download/v1.2.3/Lindo-1.2.3-windows-x64-setup.exe
+  - Architecture: arm64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/lucaslus/LinDo/releases/download/v1.2.3/Lindo-1.2.3-windows-arm64-setup.exe
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/lucaslus/LinDo/releases/download/v1.2.3/Lindo-1.2.3-windows-x64.msi
+  - Architecture: arm64
+    InstallerType: wix
+    InstallerUrl: https://github.com/lucaslus/LinDo/releases/download/v1.2.3/Lindo-1.2.3-windows-arm64.msi
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      更新内容
+      - 修复 Android 用户资料卡点击关注后关闭重开恢复为「未关注」的问题：全端资料卡统一直接读取 /u/{username}.json 权威 user.is_followed 状态，并同步更新本地卡片状态
+      - 适配 linux.do 社区新版关注列表接口：全端关注/粉丝列表（fetch_user_follow_list）切换至 following_v2.json / followers_v2.json（保留旧版 404 兼容回退），彻底修复全端关注/粉丝列表 HTTP 400 报错
+      - 移除 Desktop / Android / 鸿蒙资料卡打开时对已废弃 /u/{me}/follow/following.json 的冗余请求，并为 /u/*.json 与 /follow/* 强制 no-store 避免缓存旧关注状态
+
+      完整变更记录：v1.2.2...v1.2.3
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/lucaslus/LinDo/releases/tag/v1.2.3
+  ReleaseTime: 2026-12-29T14:05:20.0000000Z
