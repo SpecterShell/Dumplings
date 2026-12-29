@@ -1,0 +1,392 @@
+StateFormat: 2
+State:
+  Version: 2.100.39
+  Installer:
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/lidge-jun/opencodex/releases/download/v2.100.39/OpenCodex-2.100.39-windows-x64.msi
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/lidge-jun/opencodex/releases/tag/v2.100.39
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Published to npm as @bitkyc08/opencodex@2.100.39 with dist-tag latest.
+      Upgrade notes & known caveats
+      - Upgrading from v2.100.38 runs v2.100.38's installed updater. The new update guards in v2.100.39 (prepare-before-stop single-unpack, 360 s Windows npm timeout, and pre-swap state snapshots) take effect starting on your next upgrade out of v2.100.39.
+      - Slow Windows PCs upgrading from v2.100.38: v2.100.38 enforces a 180 s npm install limit. If that initial upgrade times out, subsequent retries may be refused for up to 15 minutes — wait 15 minutes and retry, or run npm install -g @bitkyc08/opencodex@latest directly.
+      - Multi-home Windows \opencodex-proxy Task Scheduler stop/update block: applies only when upgrading from v2.100.38 and is fixed in v2.100.39 (#10511).
+      - Windows orchestrated updates (ocx update --yes --json): may report runtime-unhealthy (exit code 12) even after installation and restart have already succeeded. Run ocx status to confirm the active version (fix in progress in #10525 for the next release).
+      New Features
+      - Default-open delegation, account quota probe and pool selector (#10310)
+      - Add standalone Codex (App Server) provider adapter (#10316)
+      - Add pure zero-I/O ocx-core-wasm Rust crate and TypeScript bridge (#10317)
+      - Link ocx-acp for 0-turn quota reporting and local fallback (#10321)
+      - Add acp-core primitives, multi-profile grok-acp adapter, and grok-legacy-oauth foundation (#10320)
+      - Unify multi-account pool contract, routing health, and shared UI controls (#10315)
+      - Add unified check:i18n gate, retire locale special cases, and close translation gaps (#10322)
+      - Unified quota projection API and shared UI component family (#10314)
+      - Open Antigravity ACP by default with account quota, pool failover and dashboard cards (#10319)
+      - Make the command registry truthful and gate dashboard parity (#10333)
+      - Account quota for Claude, Codex, Grok and Muse, and a capture-only MCP server (#10338)
+      - 5-tab AddProviderModal, ACP actions, Anthropic credit badge, and agy login --status email/plan display (#10334)
+      - Keep client tool calls open across requests over loopback MCP (#10339)
+      - Show remaining Codex quota in the dashboard and macOS menu bar (#10340)
+      - Edit every dashboard provider field with ocx provider edit (#10350)
+      - Connect codex-app-server, grok-acp, grok-legacy-oauth, and ocx-wasm-bridge into live production (#10337)
+      - Pair a loopback browser on a wildcard standalone proxy to spend resets (#10348)
+      - Lock every client config across processes and recover abandoned locks (#10342)
+      - One-click re-login for existing Antigravity CLI accounts (#10355)
+      - Show the ACP quota an ocx-child reports on its Home (#10357)
+      - Register on-disk formats and record them in state-manifest.json (#10365)
+      - Add parity harness schemas and strict loader (#10368)
+      - Capture v2.100.38 release home fixture and harness (#10370)
+      - Share goat2-secret-redaction unchanged with goat2, and check it in CI and releases (#10362)
+      - Add ocx quota, ocx budget and ocx inspect accounts (#10352)
+      - Keep linked Children usable across a downgrade (#10376)
+      - Send images, audio and turn options natively (#10373)
+      - Compare the TypeScript and Rust engines in the Rust workflow (#10377)
+      - Capture v2.100.38 release home fixture on Windows (#10378)
+      - Ship an update contract and check it before the npm swap (#10379)
+      - Show the OpenAI API prepaid balance state in the dashboard and CLI (#10374)
+      - Verify that native files belong to the running build (#10383)
+      - Set the remaining dashboard settings on the running proxy (#10345)
+      - Edit context, cooldown and JEV policies in both Combo workspaces (#10385)
+      - Add ocx connections, claude tier-model controls and gemini policy switch (#10384)
+      - Settle client config changes a crash interrupted (#10366)
+      - Promote Claude Code (SDK) to first-class multi-account adapter (#10328)
+      - Isolate parity harness engines, egress and process trees (#10382)
+      - Give ocx account one usage-error contract, optional profile labels and the owed quota commands (#10394)
+      - Resume isolated client tool calls across responses (#10388)
+      - Share answer vectors between the Bun and Rust suites of the pure core (#10380)
+      - Enforce Rust porting rules and add a parity PR template (PH-14) (#10397)
+      - Elevate Mistral Vibe ACP and Meta Muse MSP 1.4 to 1st-class unified quota/pool (#10349)
+      - Add account quota/diagnostics, pool policy flags, and retire legacy pool routes (CLI-4+5) (#10399)
+      - Add cross-worktree native build lease (PH-11) (#10401)
+      - Turn single features off with kill switches (#10363)
+      - Add remaining-quota, preserve-signed-in, guarded resume, and quota diagnostics to Modern Accounts (CLI-9A) (#10405)
+      - Enforce a single writer engine per OpenCodex home lease (#10381)
+      - Move provider registry to validated data files and export route inventory (U-18) (#10402)
+      - Refuse newer store formats without modifying files on disk (#10372)
+      - Preserve unknown config fields and guard newer config versions (#10371)
+      - Compare engine output byte-for-byte with strict rules, secrets, and known-differences (PH-05) (#10406)
+      - Add Modern Logs History and Remote Link parity controls (CLI-9C) (#10417)
+      - Track owned child processes for post-lease orphan cleanup and harden home-lease fences (U-20b) (#10411)
+      - Preserve unknown credential fields and guard newer/corrupt auth stores (U-04b) (#10420)
+      - Expose engine identity and authenticated system capabilities (U-14 TS) (#10416)
+      - Import goat2-usage verbatim into ocx-acp (F-05) (#10433)
+      - Add signed Home x Child capability negotiation (U-22) (#10421)
+      - Add Rust ocx-protocol mirror for U-14 runtime capabilities (Step 3) (#10436)
+      - Wire ocx-core-wasm quota parsing to goat2-usage (F-06) (#10437)
+      - Add proxy-wide engine preference and structured blockers (U-19) (#10435)
+      - Unify client integration states and recovery (P3-5c) (#10431)
+      - Guard an open dashboard against a different server version (U-23) (#10447)
+      - Add release holds and the preview promotion check (U-25a) (#10443)
+      - In-place patching for OpenCode/OpenClaw and new Gemini CLI integration (P3-5d) (#10440)
+      - Add ocx client and share one client contract with the dashboard (P3-5f) (#10446)
+      - Add signed preview update channel and version-bound signatures (U-25b) (#10453)
+      - Reconcile published config writes and fence stale dashboard mutations (CLI-9B) (#10445)
+      - Manage the accounts of CLI-backed providers from the terminal (#10463)
+      - Snapshot and selectively restore restorable state before npm swaps (U-06) (#10448)
+      - Add LKG preservation and activation journal for npm/Bun/pnpm updates (U-07a) (#10469)
+      - Add pre-start state snapshot, healthcheck, and rollback guide (U-24e) (#10452)
+      - Send a combo write fence on GET /api/combos (#10494)
+      - Wire out-of-tree startup selector into launchd, systemd, and Windows services (U-07b) (#10486)
+      - Prepare and verify npm updates before stopping the proxy (U-09a) (#10490)
+      - Unify Codex, Claude Code and Grok writes with integration recovery (#10464)
+      - Send every refresh token once and recover interrupted refreshes (U-05b) (#10488)
+      - Eliminate triple tarball unpack in npm prepare with lockfile-pinned shallow staging (#10513)
+      Bug Fixes
+      - Avoid repeated bundle scans on settings reads (#10309)
+      - Stop translated turns that stream only empty reasoning (#10313)
+      - Resolve Phase 100 wave 1 shell, usage, remote-link, and codex-pick defects (#10325)
+      - Reclaim finished image request bodies while other turns run (#10279) (#10324)
+      - Close review gaps in the dashboard parity gate (#10341)
+      - Make ocx-child, its npm sources and the privacy scan work with the new ocx-acp (#10347)
+      - Keep OpenCodex's own command wrappers out of the quota checks (#10343)
+      - Never invite a retry of a turn the Home may hold (#10354)
+      - Sync codex-app-server reasoning snapshots and strip comments in grok writer scan (#10359)
+      - Keep auxiliary stores readable across versions (#10361)
+      - Keep the previous npm version until the new one serves (#10353)
+      - Keep every dashboard page readable on phones and in small windows (#10367)
+      - Keep a rotated refresh token when the config lock is busy (#10344)
+      - Stop losing refresh tokens on ambiguous, partial and contended refreshes (#10364)
+      - Never resend a refresh token after an unknown outcome (#10369)
+      - Follow up on refresh races, wrong login requests and lost tokens (#10375)
+      - Show a slightly newer provider reading when it differs (#10386)
+      - Let a downgrade pass stores added at format 1 (#10389)
+      - Keep an inherited GIT_DIR out of the native parity harness (#10387)
+      - Prevent conflicting JEV edits from overwriting combo drafts (#10391)
+      - Reserve all workers before testing control header cutoffs (#10393)
+      - Ask the Home downgrade guard before a plain update goes to an older version (#10395)
+      - Await budget history import before first spend in Gemini and Ollama inbound suites (#10396)
+      - Exclude model-scoped windows from account-wide quota exhaustion (#10398)
+      - Use host filesystem platform for POSIX mode checks in account-profiles (#10400)
+      - Avoid double-escaping Windows executable paths in build-lease metadata (#10407)
+      - Include mode, uid, and gid in kill-switch cache signature (#10408)
+      - Allocate unique monotonic .ocx-backup-* directories on same-millisecond swaps (#10410)
+      - Bound pool token refreshes by what upstream already refused (#10409)
+      - Register /api/request-history in headless GUI parity coverage (#10425)
+      - Security(launcher): isolate cwd and bunfig.toml preload across bin/ocx.mjs Bun probes (#10426)
+      - Harden symlink forward-format guards and macOS store tests (#10372 follow-up) (#10418)
+      - Resolve agy executable check, pending spill pruning, and Windows test flakes (#10454)
+      - Keep concurrent macOS spawns from inheriting each other's pipes (#10457)
+      - Retry client lifecycle lock briefly in ocx stop restore (#10458)
+      - Preserve user Codex profiles, allow uninstall after manual removal, and report all Aside evidence (#10459)
+      - Stop repeating lease claims, permission steps and module searches in ocx start and stop (#10455)
+      - Report the real outcome of the Grok device sign-in (#10466)
+      - Block stale-server joins during home-lease checks (#10465)
+      - Align failed-update recovery docs and CLI guidance (#10448 follow-up) (#10468)
+      - Enroll a fresh Child without config.json and keep its real error in the hint (#10475)
+      - End failed rollbacks and interrupted updates safely (#10469 follow-up) (#10480)
+      - Run .cmd ACP/CLI launchers safely, order tree kill before stdin EOF, and fix windows-full suites (#10485)
+      - Resume managed launches after a late child exit (#10471)
+      - Fix macOS replant test path and Windows Rust 1.95 clippy (#10498)
+      - Gate Unix-only integration test imports and helpers for Windows clippy (#10501)
+      - Avoid Git Bash 5.2 64KB here-string deadlock in batch runner (#10496)
+      - Pass namespaced Windows paths to icacls in state snapshot and restore (#10502)
+      - Raise Windows npm prepare install timeout to 360s (#10510)
+      - Verify scheduler task ownership in checked stop and settle update journal on stop-abort (#10511)
+      - Create snapshots in homes with non-ASCII paths on Windows (#10515)
+      Documentation
+      - Fix a Spanish guide anchor and state the empty reasoning limit's scope (#10323)
+      - Address #10486 review feedback on selector recovery and tests (#10499)
+      Chores
+      - Fix the four files that fail in the full Windows suite (#10312)
+      - Compact the release evidence policy and version its job shape (#10327)
+      - Unify Home, Route, Subagents, and Cmd+K shared UI primitives (#10326)
+      - Check an evidence entry before writing it and name pins without effect (#10331)
+      - Fix Windows CLI fixtures in paginated transition tests (#10329)
+      - Check every native Rust crate and pack the sources ocx-child builds from (#10336)
+      - Remove avoidable waits from the slowest test files (#10335)
+      - Decompose Models page and unify multi-family top quota strip (#10346)
+      - Retire the test layout manifests, add check:arch and a test case roster (#10351)
+      - Find Bun on Windows, and report every failing Rust test target (#10356)
+      - Add a static job, start fewer jobs and run two Ubuntu shards (#10358)
+      - Separate engine ports from changes to existing parity oracles (#10390)
+      - Finalize Phase 100 CLI cleanup, help, capabilities, and skills parity (CLI-10 + 100-C4) (#10403)
+      - Add N-1/N/N+1 update compatibility matrix workflow and peer fixtures (U-11a) (#10414)
+      - Add in-process raw HTTP/SSE simulator and data-driven M1 cases (PH-06) (#10415)
+      - Add PH-15 moving-target freeze guard and empty manifest (#10412)
+      - Freeze 7 shared format vectors and add wire-order/HTTP parity recorder (U-16b) (#10419)
+      - Unify PH-10 WASM golden vectors and real-Bun JS semantics corpus (#10422)
+      - Add PH-12 published home swap harness and v2.100.38 synthetic home case (#10423)
+      - Always select cli-headless-parity.test.ts when gui/src/ changes (#10427)
+      - Update dashboard healthz parity rules for U-14 (Step 2 oracle) (#10434)
+      - Remove classic dashboard (D15) (#10432)
+      - Add PH-08 recorded trace mutation and live-engine fault injection engines (#10438)
+      - Align the health oracle with U-19 engine selection (#10441)
+      - Run a restore again when a concurrent append refuses it (#10442)
+      - Give the macOS shards 45 minutes and the Windows shards 60 (#10444)
+      - Enforce netns parity e2e suites on hosted ubuntu-latest with zero skips (#10439)
+      - Add real-process ACP child simulator and D12 pool cases (U-17 / PH-09) (#10413)
+      - Prepare netns parity job for ocx-child suite and standalone D12 (PH-13 prereq) (#10450)
+      - Cover ACP CLIs and remote ocx-child with real processes (PH-13) (#10451)
+      - Read the D12 simulator ledger while a row is being written (#10456)
+      - Split all 12 GUI locale catalogs into domain modules (1.1-i18n-4) (#10460)
+      - Release SQLite probes before cleaning up the home lease fixture (#10470)
+      - Check the combo write fence and accept it as a value of the run (#10493)
+      - Eliminate netns probe race, harden teardown and ledger checks (#10491)
+      - Refresh the test time tables from completed dev jobs (#10497)
+      - Fix Windows tar/8.3 and macOS symlink harness mismatches and split slow rollback launcher suite (#10514)
+      Changelog
+      Full Changelog: https://github.com/lidge-jun/opencodex/compare/v2.100.38...v2.100.39
+      - #10309 fix(codex): avoid repeated bundle scans on settings reads @terrytan95
+      - #10310 feat(native/ocx-acp): default-open delegation, account quota probe and pool selector @lidge-jun
+      - #10312 test(windows): fix the four files that fail in the full Windows suite @lidge-jun
+      - #10313 fix(claude): stop translated turns that stream only empty reasoning @lidge-jun
+      - #10314 feat(quota): unified quota projection API and shared UI component family @lidge-jun
+      - #10315 feat(pool): unify multi-account pool contract, routing health, and shared UI controls @lidge-jun
+      - #10316 feat(adapters): add standalone Codex (App Server) provider adapter @lidge-jun
+      - #10317 feat(wasm): add pure zero-I/O ocx-core-wasm Rust crate and TypeScript bridge @lidge-jun
+      - #10319 feat(agy-acp): open Antigravity ACP by default with account quota, pool failover and dashboard cards @lidge-jun
+      - #10320 feat(acp,grok): add acp-core primitives, multi-profile grok-acp adapter, and grok-legacy-oauth foundation @lidge-jun
+      - #10321 feat(native/ocx-child): link ocx-acp for 0-turn quota reporting and local fallback @lidge-jun
+      - #10322 feat(i18n): add unified check:i18n gate, retire locale special cases, and close translation gaps @lidge-jun
+      - #10323 docs(claude): fix a Spanish guide anchor and state the empty reasoning limit's scope @lidge-jun
+      - #10324 fix(server): reclaim finished image request bodies while other turns run (#10279) @lidge-jun
+      - #10325 fix(gui): resolve Phase 100 wave 1 shell, usage, remote-link, and codex-pick defects @lidge-jun
+      - #10326 refactor(gui): unify Home, Route, Subagents, and Cmd+K shared UI primitives @lidge-jun
+      - #10327 ci: compact the release evidence policy and version its job shape @lidge-jun
+      - #10328 feat(claude-cli): promote Claude Code (SDK) to first-class multi-account adapter @lidge-jun
+      - #10329 test(codex): fix Windows CLI fixtures in paginated transition tests @lidge-jun
+      - #10331 ci: check an evidence entry before writing it and name pins without effect @lidge-jun
+      - #10333 feat(cli): make the command registry truthful and gate dashboard parity @lidge-jun
+      - #10334 feat(gui,agy-acp): 5-tab AddProviderModal, ACP actions, Anthropic credit badge, and agy login --status email/plan display @lidge-jun
+      - #10335 test: remove avoidable waits from the slowest test files @lidge-jun
+      - #10336 ci: check every native Rust crate and pack the sources ocx-child builds from @lidge-jun
+      - #10337 feat(wire): connect codex-app-server, grok-acp, grok-legacy-oauth, and ocx-wasm-bridge into live production @lidge-jun
+      - #10338 feat(native/ocx-acp): account quota for Claude, Codex, Grok and Muse, and a capture-only MCP server @lidge-jun
+      - #10339 feat(acp-core): keep client tool calls open across requests over loopback MCP @lidge-jun
+      - #10340 feat(quota): show remaining Codex quota in the dashboard and macOS menu bar @lidge-jun
+      - #10341 fix(cli): close review gaps in the dashboard parity gate @lidge-jun
+      - #10342 feat(integrations): lock every client config across processes and recover abandoned locks @lidge-jun
+      - #10343 fix(native/ocx-acp): keep OpenCodex's own command wrappers out of the quota checks @lidge-jun
+      - #10344 fix(codex): keep a rotated refresh token when the config lock is busy @lidge-jun
+      - #10345 feat(cli): set the remaining dashboard settings on the running proxy @lidge-jun
+      - #10346 refactor(gui): decompose Models page and unify multi-family top quota strip @lidge-jun
+      - #10347 fix(ci): make ocx-child, its npm sources and the privacy scan work with the new ocx-acp @lidge-jun
+      - #10348 feat(gui): pair a loopback browser on a wildcard standalone proxy to spend resets @lidge-jun
+      - #10349 feat(vibe-acp,meta-muse): elevate Mistral Vibe ACP and Meta Muse MSP 1.4 to 1st-class unified quota/pool @lidge-jun
+      - #10350 feat(cli): edit every dashboard provider field with ocx provider edit @lidge-jun
+      - #10351 refactor(ci): retire the test layout manifests, add check:arch and a test case roster @lidge-jun
+      - #10352 feat(cli): add ocx quota, ocx budget and ocx inspect accounts @lidge-jun
+      - #10353 fix(update): keep the previous npm version until the new one serves @lidge-jun
+      - #10354 fix(native/ocx-child): never invite a retry of a turn the Home may hold @lidge-jun
+      - #10355 feat(agy-acp,gui): one-click re-login for existing Antigravity CLI accounts @lidge-jun
+      - #10356 test(ocx-acp): find Bun on Windows, and report every failing Rust test target @lidge-jun
+      - #10357 feat(link): show the ACP quota an ocx-child reports on its Home @lidge-jun
+      - #10358 ci: add a static job, start fewer jobs and run two Ubuntu shards @lidge-jun
+      - #10359 fix(tests): sync codex-app-server reasoning snapshots and strip comments in grok writer scan @lidge-jun
+      - #10361 fix(compat): keep auxiliary stores readable across versions @lidge-jun
+      - #10362 feat(native): share goat2-secret-redaction unchanged with goat2, and check it in CI and releases @lidge-jun
+      - #10363 feat(safety): turn single features off with kill switches @lidge-jun
+      - #10364 fix(oauth): stop losing refresh tokens on ambiguous, partial and contended refreshes @lidge-jun
+      - #10365 feat(state): register on-disk formats and record them in state-manifest.json @lidge-jun
+      - #10366 feat(integrations): settle client config changes a crash interrupted @lidge-jun
+      - #10367 fix(gui): keep every dashboard page readable on phones and in small windows @lidge-jun
+      - #10368 feat(e2e): add parity harness schemas and strict loader @lidge-jun
+      - #10369 fix(grok-legacy-oauth): never resend a refresh token after an unknown outcome @lidge-jun
+      - #10370 test(update): capture v2.100.38 release home fixture and harness @lidge-jun
+      - #10371 feat(config): preserve unknown config fields and guard newer config versions @lidge-jun
+      - #10372 feat(state): refuse newer store formats without modifying files on disk @lidge-jun
+      - #10373 feat(codex-app-server): send images, audio and turn options natively @lidge-jun
+      - #10374 feat(quota): show the OpenAI API prepaid balance state in the dashboard and CLI @lidge-jun
+      - #10375 fix(oauth): follow up on refresh races, wrong login requests and lost tokens @lidge-jun
+      - #10376 feat(ocx-child): keep linked Children usable across a downgrade @lidge-jun
+      - #10377 ci(native): compare the TypeScript and Rust engines in the Rust workflow @lidge-jun
+      - #10378 test(windows): capture v2.100.38 release home fixture on Windows @lidge-jun
+      - #10379 feat(update): ship an update contract and check it before the npm swap @lidge-jun
+      - #10380 feat(native): share answer vectors between the Bun and Rust suites of the pure core @lidge-jun
+      - #10381 feat(state): enforce a single writer engine per OpenCodex home lease @lidge-jun
+      - #10382 feat(e2e): isolate parity harness engines, egress and process trees @lidge-jun
+      - #10383 feat(native): verify that native files belong to the running build @lidge-jun
+      - #10384 feat(cli): add ocx connections, claude tier-model controls and gemini policy switch @lidge-jun
+      - #10385 feat(gui): edit context, cooldown and JEV policies in both Combo workspaces @lidge-jun
+      - #10386 fix(cli): show a slightly newer provider reading when it differs @lidge-jun
+      - #10387 fix(ci): keep an inherited GIT_DIR out of the native parity harness @lidge-jun
+      - #10388 feat(codex-app-server): resume isolated client tool calls across responses @lidge-jun
+      - #10389 fix(update): let a downgrade pass stores added at format 1 @lidge-jun
+      - #10390 ci(native): separate engine ports from changes to existing parity oracles @lidge-jun
+      - #10391 fix(gui): prevent conflicting JEV edits from overwriting combo drafts @lidge-jun
+      - #10393 test(ocx-child): reserve all workers before testing control header cutoffs @lidge-jun
+      - #10394 feat(cli): give ocx account one usage-error contract, optional profile labels and the owed quota commands @lidge-jun
+      - #10395 fix(update): ask the Home downgrade guard before a plain update goes to an older version @lidge-jun
+      - #10396 test(server): await budget history import before first spend in Gemini and Ollama inbound suites @lidge-jun
+      - #10397 Enforce Rust porting rules and add a parity PR template (PH-14) @lidge-jun
+      - #10398 fix(gui): exclude model-scoped windows from account-wide quota exhaustion @lidge-jun
+      - #10399 feat(cli): add account quota/diagnostics, pool policy flags, and retire legacy pool routes (CLI-4+5) @lidge-jun
+      - #10400 fix(claude-cli): use host filesystem platform for POSIX mode checks in account-profiles @lidge-jun
+      - #10401 feat(build): add cross-worktree native build lease (PH-11) @lidge-jun
+      - #10402 feat(providers): move provider registry to validated data files and export route inventory (U-18) @lidge-jun
+      - #10403 refactor(cli): finalize Phase 100 CLI cleanup, help, capabilities, and skills parity (CLI-10 + 100-C4) @lidge-jun
+      - #10405 feat(gui): add remaining-quota, preserve-signed-in, guarded resume, and quota diagnostics to Modern Accounts (CLI-9A) @lidge-jun
+      - #10406 feat(e2e): compare engine output byte-for-byte with strict rules, secrets, and known-differences (PH-05) @lidge-jun
+      - #10407 fix(build): avoid double-escaping Windows executable paths in build-lease metadata @lidge-jun
+      - #10408 fix(features): include mode, uid, and gid in kill-switch cache signature @lidge-jun
+      - #10409 fix(codex): bound pool token refreshes by what upstream already refused @lidge-jun
+      - #10410 fix(update): allocate unique monotonic .ocx-backup-* directories on same-millisecond swaps @lidge-jun
+      - #10411 feat(state): track owned child processes for post-lease orphan cleanup and harden home-lease fences (U-20b) @lidge-jun
+      - #10412 ci(parity): add PH-15 moving-target freeze guard and empty manifest @lidge-jun
+      - #10413 test(e2e): add real-process ACP child simulator and D12 pool cases (U-17 / PH-09) @lidge-jun
+      - #10414 ci(update): add N-1/N/N+1 update compatibility matrix workflow and peer fixtures (U-11a) @lidge-jun
+      - #10415 test(e2e): add in-process raw HTTP/SSE simulator and data-driven M1 cases (PH-06) @lidge-jun
+      - #10416 feat(runtime): expose engine identity and authenticated system capabilities (U-14 TS) @lidge-jun
+      - #10417 feat(gui): add Modern Logs History and Remote Link parity controls (CLI-9C) @lidge-jun
+      - #10418 fix(state): harden symlink forward-format guards and macOS store tests (#10372 follow-up) @lidge-jun
+      - #10419 test(e2e): freeze 7 shared format vectors and add wire-order/HTTP parity recorder (U-16b) @lidge-jun
+      - #10420 feat(auth): preserve unknown credential fields and guard newer/corrupt auth stores (U-04b) @lidge-jun
+      - #10421 feat(link): add signed Home x Child capability negotiation (U-22) @lidge-jun
+      - #10422 test(e2e): unify PH-10 WASM golden vectors and real-Bun JS semantics corpus @lidge-jun
+      - #10423 test(e2e): add PH-12 published home swap harness and v2.100.38 synthetic home case @lidge-jun
+      - #10425 fix(tests): register /api/request-history in headless GUI parity coverage @lidge-jun
+      - #10426 security(launcher): isolate cwd and bunfig.toml preload across bin/ocx.mjs Bun probes @lidge-jun
+      - #10427 ci(test): always select cli-headless-parity.test.ts when gui/src/ changes @lidge-jun
+      - #10431 feat(integrations): unify client integration states and recovery (P3-5c) @lidge-jun
+      - #10432 refactor(gui): remove classic dashboard (D15) @lidge-jun
+      - #10433 feat(family): import goat2-usage verbatim into ocx-acp (F-05) @lidge-jun
+      - #10434 test(e2e): update dashboard healthz parity rules for U-14 (Step 2 oracle) @lidge-jun
+      - #10435 feat(engine): add proxy-wide engine preference and structured blockers (U-19) @lidge-jun
+      - #10436 feat(protocol): add Rust ocx-protocol mirror for U-14 runtime capabilities (Step 3) @lidge-jun
+      - #10437 feat(wasm): wire ocx-core-wasm quota parsing to goat2-usage (F-06) @lidge-jun
+      - #10438 test(parity): add PH-08 recorded trace mutation and live-engine fault injection engines @lidge-jun
+      - #10439 ci(parity): enforce netns parity e2e suites on hosted ubuntu-latest with zero skips @lidge-jun
+      - #10440 feat(clients): in-place patching for OpenCode/OpenClaw and new Gemini CLI integration (P3-5d) @lidge-jun
+      - #10441 test(parity): align the health oracle with U-19 engine selection @lidge-jun
+      - #10442 test(usage): run a restore again when a concurrent append refuses it @lidge-jun
+      - #10443 feat(release): add release holds and the preview promotion check (U-25a) @lidge-jun
+      - #10444 ci: give the macOS shards 45 minutes and the Windows shards 60 @lidge-jun
+      - #10445 feat(combos): reconcile published config writes and fence stale dashboard mutations (CLI-9B) @lidge-jun
+      - #10446 feat(cli): add ocx client and share one client contract with the dashboard (P3-5f) @lidge-jun
+      - #10447 feat(gui): guard an open dashboard against a different server version (U-23) @lidge-jun
+      - #10448 feat(update): snapshot and selectively restore restorable state before npm swaps (U-06) @lidge-jun
+      - #10450 ci(parity): prepare netns parity job for ocx-child suite and standalone D12 (PH-13 prereq) @lidge-jun
+      - #10451 test(parity): cover ACP CLIs and remote ocx-child with real processes (PH-13) @lidge-jun
+      - #10452 feat(docker): add pre-start state snapshot, healthcheck, and rollback guide (U-24e) @lidge-jun
+      - #10453 feat(desktop): add signed preview update channel and version-bound signatures (U-25b) @lidge-jun
+      - #10454 fix(windows): resolve agy executable check, pending spill pruning, and Windows test flakes @lidge-jun
+      - #10455 fix(windows): stop repeating lease claims, permission steps and module searches in ocx start and stop @lidge-jun
+      - #10456 test(parity): read the D12 simulator ledger while a row is being written @lidge-jun
+      - #10457 fix(desktop): keep concurrent macOS spawns from inheriting each other's pipes @lidge-jun
+      - #10458 fix(cli): retry client lifecycle lock briefly in ocx stop restore @lidge-jun
+      - #10459 fix(clients): preserve user Codex profiles, allow uninstall after manual removal, and report all Aside evidence @lidge-jun
+      - #10460 refactor(i18n): split all 12 GUI locale catalogs into domain modules (1.1-i18n-4) @lidge-jun
+      - #10463 feat(cli): manage the accounts of CLI-backed providers from the terminal @lidge-jun
+      - #10464 feat(clients): unify Codex, Claude Code and Grok writes with integration recovery @lidge-jun
+      - #10465 fix(runtime): block stale-server joins during home-lease checks @lidge-jun
+      - #10466 fix(cli): report the real outcome of the Grok device sign-in @lidge-jun
+      - #10468 fix(update): align failed-update recovery docs and CLI guidance (#10448 follow-up) @lidge-jun
+      - #10469 feat(update): add LKG preservation and activation journal for npm/Bun/pnpm updates (U-07a) @lidge-jun
+      - #10470 test(windows): release SQLite probes before cleaning up the home lease fixture @luvs01
+      - #10471 fix(runtime): resume managed launches after a late child exit @lidge-jun
+      - #10475 fix(link): enroll a fresh Child without config.json and keep its real error in the hint @lidge-jun
+      - #10480 fix(update): end failed rollbacks and interrupted updates safely (#10469 follow-up) @lidge-jun
+      - #10485 fix(windows): run .cmd ACP/CLI launchers safely, order tree kill before stdin EOF, and fix windows-full suites @lidge-jun
+      - #10486 feat(update): wire out-of-tree startup selector into launchd, systemd, and Windows services (U-07b) @lidge-jun
+      - #10488 feat(oauth): send every refresh token once and recover interrupted refreshes (U-05b) @lidge-jun
+      - #10490 feat(update): prepare and verify npm updates before stopping the proxy (U-09a) @lidge-jun
+      - #10491 test(parity): eliminate netns probe race, harden teardown and ledger checks @lidge-jun
+      - #10493 test(parity): check the combo write fence and accept it as a value of the run @lidge-jun
+      - #10494 feat(ocx-host): send a combo write fence on GET /api/combos @lidge-jun
+      - #10496 fix(ci): avoid Git Bash 5.2 64KB here-string deadlock in batch runner @lidge-jun
+      - #10497 ci: refresh the test time tables from completed dev jobs @lidge-jun
+      - #10498 fix(ocx-child): fix macOS replant test path and Windows Rust 1.95 clippy @lidge-jun
+      - #10499 docs(update): address #10486 review feedback on selector recovery and tests @lidge-jun
+      - #10501 fix(ocx-child): gate Unix-only integration test imports and helpers for Windows clippy @lidge-jun
+      - #10502 fix(update): pass namespaced Windows paths to icacls in state snapshot and restore @lidge-jun
+      - #10510 fix(update): raise Windows npm prepare install timeout to 360s @lidge-jun
+      - #10511 fix(windows): verify scheduler task ownership in checked stop and settle update journal on stop-abort @lidge-jun
+      - #10513 perf(update): eliminate triple tarball unpack in npm prepare with lockfile-pinned shallow staging @lidge-jun
+      - #10514 test: fix Windows tar/8.3 and macOS symlink harness mismatches and split slow rollback launcher suite @lidge-jun
+      - #10515 fix(update): create snapshots in homes with non-ASCII paths on Windows @luvs01
+      Code signing
+      Windows binaries follow the code signing policy.
+      Free code signing provided by SignPath.io, certificate by SignPath Foundation.
+      The Windows files in this release are not code-signed.
+  ReleaseTime: 2026-12-29T16:45:27.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: lidge-jun.OpenCodex
+    PackageVersion: 2.100.39
+    SourceVersion: 2.100.39
+    PackageLocale: en-US
+    PublicationBindings:
+    - Mode: PullRequest
+      Writer:
+        Kind: GitHub
+        RepositoryId: "395891736"
+        ManifestPath: manifests
+      Destination:
+        Kind: GitHub
+        RepositoryId: "197275551"
+        ManifestPath: manifests
+      BaseRef: master
+  Lookup:
+    Repository: lidge-jun/opencodex
+    Tag: v2.100.39
+    ReleaseId: "502697359"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []
