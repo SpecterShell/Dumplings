@@ -22,13 +22,6 @@ if ($TaskUpdate.NeedsMetadata) {
   }
 
   try {
-    # ReleaseNotesUrl (en-US)
-    $TaskUpdate.CandidateState.Locale += [ordered]@{
-      Locale = 'en-US'
-      Key    = 'ReleaseNotesUrl'
-      Value  = "https://github.com/kirodotdev/KiroCrew/releases"
-    }
-
     $Object2 = Invoke-GitHubApi -Uri "https://api.github.com/repos/kirodotdev/KiroCrew/releases/tags/v$($TaskUpdate.CandidateState.Version)"
 
     if (-not [string]::IsNullOrWhiteSpace($Object2.body)) {
