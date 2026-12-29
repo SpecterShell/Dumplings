@@ -25,20 +25,29 @@ if ($Update.NeedsMetadata) {
       $EnNodes = [System.Collections.Generic.List[object]]::new()
       $InEnglish = $false
       for ($Node = $ReleaseNotesDocument.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
-        if ($Node.Name -match '^h[1-6]$' -and $Node.InnerText -match '\(English\)\s*$') { $InEnglish = $true }
+        if ($Node.Name -match '^h[1-6]$' -and $Node.InnerText.Trim() -match '(?:^English$|\(English\)\s*$)') {
+          $InEnglish = $true
+          if ($Node.InnerText.Trim() -eq 'English') { continue }
+        }
         if ($InEnglish) { $EnNodes.Add($Node) } else { $ZhNodes.Add($Node) }
       }
-      # ReleaseNotes (zh-CN)
-      $Update.CandidateState.Locale += [ordered]@{
-        Locale = 'zh-CN'
-        Key    = 'ReleaseNotes'
-        Value  = (($ZhNodes | Get-TextContent | Format-Text) -replace ' \(English\)', '').Trim()
+      $ZhNotes = (($ZhNodes | Get-TextContent | Format-Text) -replace ' \(English\)', '').Trim()
+      if (-not [string]::IsNullOrWhiteSpace($ZhNotes)) {
+        # ReleaseNotes (zh-CN)
+        $Update.CandidateState.Locale += [ordered]@{
+          Locale = 'zh-CN'
+          Key    = 'ReleaseNotes'
+          Value  = $ZhNotes
+        }
       }
-      # ReleaseNotes (en-US)
-      $Update.CandidateState.Locale += [ordered]@{
-        Locale = 'en-US'
-        Key    = 'ReleaseNotes'
-        Value  = (($EnNodes | Get-TextContent | Format-Text) -replace ' \(English\)', '').Trim()
+      $EnNotes = (($EnNodes | Get-TextContent | Format-Text) -replace ' \(English\)', '').Trim()
+      if (-not [string]::IsNullOrWhiteSpace($EnNotes)) {
+        # ReleaseNotes (en-US)
+        $Update.CandidateState.Locale += [ordered]@{
+          Locale = 'en-US'
+          Key    = 'ReleaseNotes'
+          Value  = $EnNotes
+        }
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No meaningful release body for version $($Update.CandidateState.Version)"
