@@ -28,7 +28,7 @@ if ($Update.NeedsMetadata) {
         if ($Node.Name -match '^h([1-6])$') {
           $HeadingLevel = [int]$Matches[1]
           if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-            $Skip = $Node.InnerText -match '^\s*(Quick Install|One-Command Install|Native Linux Distro Packages.*|Verification(?:\s+Summary)?|Downloads?|Install(?:ation)?|Hash(?:es)?|Checksums?|SHA-256)\s*$'
+            $Skip = $Node.InnerText -match '^\s*(Quick Install|One-Command Install|Install or upgrade|Release checks|Native Linux Distro Packages.*|Verification(?:\s+Summary)?|Downloads?|Install(?:ation)?|Hash(?:es)?|Checksums?|SHA-256)\s*$'
             if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
           }
         }
