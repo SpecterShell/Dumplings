@@ -45,11 +45,18 @@ if ($TaskUpdate.NeedsMetadata) {
     $ReleaseNotesObject = if ($ReleaseNotesHtml) { $ReleaseNotesHtml | ConvertFrom-Html }
 
     if ($ReleaseNotesObject) {
+      $ReleaseNotes = $ReleaseNotesObject | Get-TextContent | Format-Text
+      if ($ReleaseNotes.Length -gt 10000) {
+        $SummaryNodes = $ReleaseNotesObject.SelectNodes(".//*[contains(@class, 'rn-headline') or contains(@class, 'rn-summary')]")
+        if ($SummaryNodes) {
+          $ReleaseNotes = $SummaryNodes | Get-TextContent | Format-Text
+        }
+      }
       # ReleaseNotes (en-US)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesObject | Get-TextContent | Format-Text
+        Value  = $ReleaseNotes
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
