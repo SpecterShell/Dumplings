@@ -1,0 +1,48 @@
+StateFormat: 2
+State:
+  Version: 0.8.1
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: linker_v0.8.1_windows_amd64\linker-windows-amd64.exe
+      PortableCommandAlias: linker
+    InstallerUrl: https://github.com/chenhg5/linker/releases/download/v0.8.1/linker_v0.8.1_windows_amd64.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: linker_v0.8.1_windows_arm64\linker-windows-arm64.exe
+      PortableCommandAlias: linker
+    InstallerUrl: https://github.com/chenhg5/linker/releases/download/v0.8.1/linker_v0.8.1_windows_arm64.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Fixes for chained lines and the AI assistant, and subscription updates that no longer cut your connections.
+      - Chained lines on Home: a new chained line now joins your main policy group, as imported lines do, so you can pick it on Home and the Lines page straight away. A chain made before this version stays where it is: add it with Policy groups > Edit on the main group. (#602)
+      - Via menu: the Via menus on the Policy groups page all have the same width now; before, a menu grew once the pointer had passed over it. (#602)
+      - Subscription updates keep your connections: an update that brings the same lines as before no longer restarts the core, so open connections (downloads, calls, games) are not cut. An update that changes something reloads as before.
+      - AI assistant with newer models: some OpenAI-compatible providers refused requests with tools for models that need the Responses API (HTTP 400). Linker now switches to it by itself and remembers that for the model. AI assistant > Request format can also be set by hand (Automatic by default), and Reasoning effort offers none, minimal and xhigh too. (#578)
+      - Requests: when an app has a choice of its own on the Apps page, the request's details say so: that choice goes first, and a choice for the site changes it for other apps only.
+      - Agent skill: linker skill install can also install into ~/.agents/skills, which several coding agents read (--agent universal; --agent all includes it when that folder exists). (#580)
+      - This release was built outside GitHub Actions, so its files have no build attestations: gh attestation verify does not apply to v0.8.1. Check downloads against SHA256SUMS. The Mac app is signed with the Developer ID and notarized as usual.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      修复链式线路和 AI 助手的问题，订阅更新也不再打断连接。
+      - 首页可以选链式线路： 新建的链式线路会加入主策略组，和导入的线路一样，可以直接在首页和「线路」页选。之前建好的链式线路不会自动移动，可以在「策略组」页编辑主策略组，把它加进去。(#602)
+      - 「经由」菜单： 「策略组」页里的「经由」菜单现在宽度一致；以前鼠标经过后菜单会变宽。(#602)
+      - 订阅更新不再打断连接： 如果更新后的线路和之前一样，就不再重启核心，正在进行的连接（下载、通话、游戏）不会断。有变化的更新还和以前一样重新加载。
+      - AI 助手支持更新的模型： 有些 OpenAI 兼容服务商在需要 Responses API 的模型上，会拒绝带工具的请求（HTTP 400）。现在 Linker 会自动改用它，并为这个模型记住。「AI 助手 → 请求格式」也可以手动设置（默认「自动」），「推理强度」新增 none、minimal 和 xhigh。(#578)
+      - 请求： 如果某个 App 在「应用」页有自己的设置，请求详情里会说明：它的设置优先，对网站的选择只对其他 App 生效。
+      - Agent 技能： linker skill install 也可以安装到 ~/.agents/skills，不少编程 agent 会读这个目录（--agent universal；该目录存在时，--agent all 也会包含它）。(#580)
+      - 这一版不是在 GitHub Actions 里编译的，所以文件没有构建证明（attestation），gh attestation verify 对 v0.8.1 不适用。下载后请用 SHA256SUMS 核对。Mac 版照常用 Developer ID 签名并经过公证。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/chenhg5/linker/releases/tag/v0.8.1
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/chenhg5/linker/releases/tag/v0.8.1
+  ReleaseTime: 2026-12-29T07:16:51.0000000Z
