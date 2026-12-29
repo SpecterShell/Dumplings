@@ -1,0 +1,50 @@
+StateFormat: 2
+State:
+  Version: 0.2.23
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/the-snowpear/omp-studio/releases/download/v0.2.23/OMP-Studio-Setup-0.2.23-windows-x64.exe
+  - Architecture: arm64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/the-snowpear/omp-studio/releases/download/v0.2.23/OMP-Studio-Setup-0.2.23-windows-arm64.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      一、OMP 上游升级至 19.8.14（Runtime 19.8.14-studio.11）
+      固定上游提交 b5d5c0788df0edc83b960a1765eae2158de9b53e（涵盖 19.8.3–19.8.14 共 12 个版本），模型目录更新至 e7d372e094e2224a（6,772 条模型，较上版增加 133 条），按上游同步移除已下线的年度回顾 Wrapped 界面。
+      - Agent Hub 多选代理控制与待办进度：新增多选代理控制弹窗，支持按运行代次围栏批量执行「引导」「停止当前轮」「切换模型」「终止代理」，并展示每个目标的回执与失败/未知状态；「切换模型」提供可视化对话模型列表与 :low / :medium / :high / :xhigh / :fast 快捷后缀。代理详情中的待办进度升级为带进度条、阶段计数与状态图标的折叠卡片。
+      - 神经元剂量（/dose）与模型指令：模型配置新增神经元剂量面板（支持预设叠加、切换模型时自动暂停并在切回后恢复，不支持该能力的模型自动折叠降噪）与用户/项目级 Markdown 模型指令编辑器（支持 Frontmatter models / exclude / at 及按任意模型检查匹配状态）。
+      - 会话级模型角色与 Web 路由联动：支持在当前会话内临时覆盖或还原角色模型而不改写全局配置，当 Web 路由受会话角色锁定时提供「前往角色」快捷跳转。
+      - 文本工具调用权限与默认值变更审查：tools.textToolCalls 新增按模型授权、撤销与恢复继承面板，所有开启/恢复继承的高风险操作采用内联 alertdialog 风险确认（纯对话会话自动锁定按模型授权）；steeringTarget 等默认值变更提供「当前设置 → 新默认值」双栏对比确认卡。
+      - 本机桌面 Live 实时语音与空闲挂断：支持通过本机桌面音频设备发起原生 Live 语音通话（支持通话中确认切换模型与 live.idleStopMinutes 空闲自动结束），并修复本机控制管道的分帧边界。
+      - 本地交接仅保存与指定重置券兑换：/handoff --local 新增「仅保存」能力，在不切换会话的前提下生成本地交接摘要并提供路径一键复制；账户状态页支持在确认后定向兑换单张 OAuth 重置券，并在兑换后只读核对余额。
+      二、工作台体验与问题修复
+      - 侧栏后台完成未读标记（#136）：后台会话完成后在侧栏显示绿点与「已完成」标签，直到前景对话加载完成或开始新一轮对话才清除；可在「设置 → 对话与输入 → 会话操作」调整为 10 分钟后自动清除。
+      - 子 Agent 顶部实时思考档位（#140）：在子 Agent 对话顶部的模型名旁实时显示当前思考档位，区分自动判档（Auto · XHigh）与固定档位（High），与「模型与思考」详情共用同一份实时读数。
+      - 对话与 Git 稳定性修复：加载更早历史消息分页失败时不再使当前可见对话区退回错误态；打开 Git 提交差异时保留原始文件名（#135）。
+      - 文档与界面截图刷新：使用统一截图流程刷新 README 与官网界面图，展示 Agent Hub 轨道视图与首页完整 Token 趋势图。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      1. Upstream OMP 19.8.14 upgrade (Runtime 19.8.14-studio.11)
+      Pins upstream commit b5d5c0788df0edc83b960a1765eae2158de9b53e (covering 12 upstream releases from 19.8.3 through 19.8.14), refreshes the model catalog to e7d372e094e2224a (6,772 models, +133), and retires Wrapped in line with upstream.
+      - Agent Hub multi-agent controls & todo progress: Added a generation-fenced multi-select modal for batch Steer, Stop turn, Switch model (with a visual chat model picker and :low / :medium / :high / :xhigh / :fast suffix buttons) and Kill agent, reporting per-target outcomes. Redesigned the agent dossier todo progress panel into a structured disclosure card with progress meters and phase counts.
+      - Neuron doses (/dose) & Model instructions: Added session-scoped neuron dose controls (with presets, auto-pause across model switches, and automatic collapse on unsupported models) alongside a user/project Markdown instruction editor with models / exclude / at frontmatter and live match inspection.
+      - Session model roles & Web routing integration: Override or restore model roles per session without altering global config, with a direct Open Roles action when Web search routing is locked to session roles.
+      - Text-tool call permissions & default-change reviews: Added per-model allow/revoke/reset controls for tools.textToolCalls using an inline alertdialog prompt-injection confirmation panel (locked in Chat sessions), plus a side-by-side Current → New default comparison card for default changes such as steeringTarget.
+      - Local desktop Live audio & idle timeout: Added a local desktop microphone/speaker Live call route with mid-call model switching, live.idleStopMinutes auto-disconnect, and fixed newline framing on the local control pipe.
+      - Save-only local handoff & exact saved-reset redemption: /handoff --local now supports Save only (keeping the current session open and showing a copyable saved-path card). Account status supports confirmed exact redemption of an OAuth saved reset followed by read-only balance verification.
+      2. Workbench improvements and fixes
+      - Sidebar unread completion markers (#136): Background completions show a green dot and “Completed” label in the sidebar until the foreground transcript finishes loading or another turn begins, with an optional 10-minute auto-clear setting under Settings → Conversation and input → Session actions.
+      - Subagent header live thinking level (#140): Displays the live thinking level beside the model name in subagent conversation headers, distinguishing auto (Auto · XHigh) from fixed levels (High) using the same live reading as Models and thinking.
+      - Conversation and Git reliability: Keeps visible transcripts ready when older message pages fail to load, and preserves original filenames when opening Git commit diffs (#135).
+      - Refreshed screenshots: Updated README and website screenshots via the unified capture workflow, featuring the Agent Hub Orbit view and full Home Token chart.
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/the-snowpear/omp-studio/releases/tag/v0.2.23
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/the-snowpear/omp-studio/releases/tag/v0.2.23
+  ReleaseTime: 2026-12-29T10:49:45.0000000Z
