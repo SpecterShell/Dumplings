@@ -1,0 +1,101 @@
+StateFormat: 2
+State:
+  Version: 0.2.0
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/arximus88/slicenv/releases/download/v0.2.0/slicenv-0.2.0-x86_64-windows-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Slicenv is a free, open-source desktop app for 3D printing: arrange models, preview the sliced layers and send jobs to your printer, while OrcaSlicer or Bambu Studio does the slicing underneath. Website: slicenv.borys.app.
+      From Claude 3D Builds straight to your print plate. Claude designs the model in a chat, and Slicenv gets it ready to print. Version 0.2.0 also makes the way from the first launch to a print shorter and safer, and opens large plates several times faster. There was no 0.1.9: this release covers everything since 0.1.8.
+      What's new
+      Highlights
+      - Works with Claude 3D Builds (Experimental). 3D Builds designs a model in a Claude chat. Now the chat can also put its parts on plates in Slicenv on your computer, change settings, slice and check the layers. You sign in with a code from Slicenv, and only you can start a print (details below).
+      - One bar that always knows the next step. Below the scene, Prepare and Preview show the print time, filament weight and material next to a single button: Add model, Slice, then Print. When something is in the way, such as a model that does not fit or changes made after slicing, the bar says so and offers the fix. It replaces the old Slice and Print buttons at the top, the second print button and the status bar. Print still opens the print dialog first.
+      - First slice in five clicks. With an engine already installed, the setup wizard only asks for your printer; without one, it adds a single step that installs it. Home now shows Recent files, and models or folders can be dropped onto the window.
+      - Your work stays safe. Closing the window or quitting lists the projects with unsaved changes and lets you save them all. If the system shuts down first, they come back as tabs at the next launch.
+      - Problems are visible before slicing. Prepare marks models that do not fit the bed, with a Scale to N % button that accounts for layer height, raft and skirt, and objects that overlap, with Arrange. New models go into free space instead of inside existing ones.
+      - One print time. The bar below the scene, notifications, Preview and the print dialog now show the same time, including the printer's preparation. For Bambu Studio slices some places used to leave the preparation out and showed 6–7 minutes less in our tests.
+      - Large plates open faster. Reading a 29 MB G-code file and preparing its layers and Photo view takes 2.4 times less time, a 201 MB file 3.1 times less, and a 3MF project opens about twice as fast (conditions below).
+      Claude 3D Builds (Experimental)
+      - From the chat to the plate. You no longer have to download a 3MF and open it by hand: Claude sends the model, lays the parts out on plates, sets the numeric print settings you ask for, slices, and looks at the render and at individual layers. A new version of one part replaces only that part; its place and settings stay.
+      - You stay in control. For each connection you choose what Claude may do: view and slice, or also edit. Editing is off unless you choose it. Claude has no printer commands, does not see file paths, and cannot read or change custom G-code. You review the result and print it yourself.
+      - Connect with a code. Turn on the connection in Claude and MCP, add https://mcp.slicenv.borys.app/mcp as a custom connector in Claude, and enter the code that Slicenv shows. You then confirm the request in Slicenv and can disconnect at any time.
+      - Models pass through a server. The shared Slicenv server does not store models or answers. The connection is not end-to-end encrypted, so the server administrator is technically able to view this data. To avoid the shared server, run your own Cloudflare Worker from the relay/ folder; this takes a terminal. Guide (in Ukrainian): docs/RELAY.md.
+      - Runs without a window. With Keep running in the background when the window is closed, Slicenv stays in the system tray and the chat can keep working. Start with the system is a separate switch. Both are off by default and available on Linux and Windows.
+      Prepare
+      - Click what you see. Selection follows the shape of the part under the cursor, not its bounding box, so a small part inside a larger one can be picked.
+      - Orbit around what you see. The view turns around the surface under the cursor or in the middle of the screen, so the turning point no longer drifts away from the plates, and zooming no longer gets stuck close to a model.
+      - Save as 3MF or STL. Save as offers both types. STL exports the printable objects of the active plate; the project itself still needs a 3MF.
+      - Plates. Move plate left and Move plate right reorder plates, Save plate as project… writes one plate to its own 3MF, and the view moves to a new plate when you add it. Changing one plate no longer makes the slices of the others outdated.
+      - Safer auto-orient. Parts are no longer balanced on a corner, left inside one another or moved off the bed.
+      - Section view has a clear name and icon, starts in the middle of the model, and closes with Esc or its close button.
+      - Multiple selection has Arrange, Duplicate and Delete, and Collapse all (Alt+L) folds the object list.
+      - Shorter object menu. Adding parts and file actions moved into submenus.
+      - Opening 3MF files. The saved filament color is applied even when the file's filament profile is missing or different, and variable layer height, pauses and color changes stay with their object and plate. Loading is hardened against damaged and malicious files.
+      - Height ranges without a layer height no longer crash the slicing engine.
+      Settings, filaments and printers
+      - Filament catalog. Filament catalog… at the bottom of the filament list shows 42 Bambu Lab materials with a rendered sample in every color, strength and heat resistance, temperatures, drying and AMS notes. Use this filament applies the matching profile and color. It works offline.
+      - One filament color. The profile, Preview and Photo share one color picker, and changing the color no longer requires slicing again unless the G-code itself uses the color.
+      - Plain-language help. The descriptions of 71 common settings start with a sentence on what the setting changes in the print. 219 engine settings that had no Ukrainian translation now have one.
+      - Printers. On the first launch Slicenv picks up the printer selected in Bambu Studio or OrcaSlicer. Create printer has a Custom (no vendor base) group in OrcaSlicer for Klipper, Marlin or RepRapFirmware printers, and dual-nozzle printers keep correct nozzle areas on a smaller bed.
+      - Switches stay as you left them. Advanced and the switch that shows only changed settings are kept after a restart and when you pick another profile.
+      - Withdraw consent in the settings removes the Bambu Lab plugin that Slicenv downloaded.
+      - More forgiving settings files. One unreadable value no longer resets all settings, and a damaged file is kept as a copy.
+      Preview and Photo
+      - Fast layer preview. Turn it on in the settings to see the outline of every layer while the engine is still slicing. It uses slicenv-engine, our own small engine (about 100 KB), downloaded from GitHub when you turn it on. Off by default; Linux x86_64 and Windows x64.
+      - No waiting for a repeat. Slicing again with the same models and settings reuses the earlier result, and going back to a recently opened plate does not read its G-code again.
+      - All plates summary with total time, filament by slot, the list of unsliced plates and a Copy button.
+      - Timelapse reserve. The engine always counts the timelapse moves in the total time; the summary now names that part and explains it.
+      - Acceleration is a new color scheme for moves.
+      - More accurate time and filament for OrcaSlicer files, including those made for Klipper printers.
+      - Photo materials closer to real prints. Sloped and curved walls are shaded smoothly, Silk has the bright streak of real prints, light PLA glows through thin walls, and both colors of dual-color Silk are visible from the default view. Your preset and sliders survive slicing again.
+      Printing
+      - Checks before printing. The print dialog tells you when the printer is busy or reports an error, and when the sliced nozzle, bed type or filament does not match. If Print is unavailable, the reason is next to the button. The printer card shows its state, progress, temperatures and the external spool.
+      - Changes made by a chat are listed. When Claude or another AI agent changed print settings, the print and export dialogs show each old and new value above the buttons, and Restore previous brings the old values back and slices again.
+      - Advice that fits your printer. Klipper users are no longer sent to Bambu Connect, and neither are Linux users, for whom it does not exist.
+      - The camera reconnects by itself when the cloud video stream drops, up to three times.
+      - Open plugin on Linux. Downloading the optional third-party open plugin works again after its files moved. The print dialog now warns when the installed version is out of date, because a printer with newer firmware may reject such jobs without a message, and Update plugin opens its settings.
+      Windows and keyboard
+      - Every dialog has a close button; Enter runs the main action, but never a print or an action that cannot be undone, and Tab stays inside the dialog. Shortcuts keep working after you edit a field.
+      - Dialogs and background work stay with the project they were started in when you switch tabs.
+      - Warnings after slicing can be opened again from the bar below the scene, engine and network errors are explained in plain words, and the window title shows the file name with a dot for unsaved changes.
+      - Opening a file while Slicenv is running adds a tab instead of starting a second copy. Several files can be opened at once, and Preview accepts dropped files too.
+      - A .gcode file, or a .gcode.3mf without models, opens straight in Preview, also when it starts Slicenv.
+      For AI agents on your computer (MCP)
+      - Models and plates. new_project, add_model, replace_model, update_plates, delete_plate, move_to_plate, duplicate_object, delete_objects, rename_object, set_layer_ranges and select_profiles.
+      - Seeing the result. render_view and pick draw and inspect a plate without a GPU or a window; render_layers shows the sliced layers.
+      - Comparing. compare_engines slices one plate with several installed engines and reports the differences.
+      - A slice made by an agent is the window's slice: you can preview and print it at once. Reference: docs/MCP.en.md.
+      Speed
+
+      |                                                       | 0.2.0 compared with the code before this work |
+      | ----------------------------------------------------- | --------------------------------------------- |
+      | 29 MB G-code, 832,000 segments: layers and Photo      | 2.4× faster                                   |
+      | 201 MB G-code, 5.8 million segments: layers and Photo | 3.1× faster                                   |
+      | 1.4 MB G-code                                         | about the same                                |
+      | 3MF project with 124,000 triangles                    | 2.1× faster                                   |
+
+      Medians of alternating runs on a Ryzen 7 7840HS with a Radeon 780M, against the development build just before this work, not against 0.1.8. Other programs were running at the same time, so we give ratios instead of seconds. The gain is smaller on processors with few cores: 1.2–1.3× on four cores for the 29 MB file. Slicing itself is done by the engine and is not faster. Full tables (in Ukrainian): docs/research/v020-perf.md.
+      Known limits
+      - Claude 3D Builds is Anthropic's beta for paid plans, so it can change or be unavailable to you. The connection needs a running Slicenv and the internet. The shared server has daily limits and can be paused. Models are limited to 30 MB. Slicenv is an independent project and is not affiliated with Anthropic.
+      - Background mode is not available on macOS. GNOME shows the tray icon only with the AppIndicator extension; starting Slicenv again opens the window.
+      - Printing over Bambu Cloud is not possible from Slicenv: Bambu Lab accepts cloud jobs only from its own signed software. Print over your local network, or over the internet through Bambu Connect on Windows and macOS. On Linux you can choose the third-party open plugin at your own risk.
+      - Memory. Peak memory while opening a G-code file is 6–11% higher than before the speed work. A 3MF project with a million triangles now takes about 340 MB once open, up from about 285 MB in 0.1.8.
+      - Fast layer preview draws outer walls only, for viewing. It ignores negative volumes, modifiers and variable or per-object layer height. It is not available on macOS.
+      - The print dialog cannot assign filaments to AMS slots: jobs are sent for the external spool. The printer list in it cannot be used with the keyboard.
+      - Checks in the print dialog are advice. The printer does not report which build plate is installed, so the bed type is compared with your choice on Prepare.
+      - LAN camera streaming works with A1 and P1 printers; the cameras of X1, P2S and H2D are not shown over LAN yet.
+      - Klipper support has been tested only against a Moonraker emulator, not on a real printer.
+      - In OrcaSlicer, process and filament profiles with an empty compatible_printers list, including the generic @System filaments, are not shown yet. A custom printer without a vendor base therefore has no filament profiles to choose from.
+      - render_view and pick support .3mf and .stl plates up to 1,000,000 triangles, with flat lighting and no textures.
+      - While a plate you started is slicing, you cannot switch to another project tab.
+      - Edit in SolidCraft needs SolidCraft installed.
+      - macOS is experimental: the builds are not signed and were not tested on a real Mac. The Windows build is not signed.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/arximus88/slicenv/releases/tag/v0.2.0
+  ReleaseTime: 2026-12-29T15:58:55.0000000Z

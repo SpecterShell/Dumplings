@@ -1,0 +1,22 @@
+StateFormat: 2
+State:
+  Version: 0.21.2
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/coleam00/Archon/releases/download/v0.21.2/archon-windows-x64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      A security fix for everyone who runs archon serve, most of all without web login. Nothing else changes.
+      Security
+      - A website open in your browser could call an Archon server on your machine or network. Without web login it could read your projects and runs, add a project and start a workflow, which runs commands. The server now answers web pages of its own console only. If you run archon serve, update now. Until you have, stop the server while you browse.
+      - The console works as before on localhost, an IP address, a local or Tailscale name, and behind an https proxy. Three setups need a setting:
+        - The console over plain http under a full domain name, also in Docker: set WEB_UI_ORIGIN to that address, such as http://archon.example.com:3090.
+        - A page of your own at another address that calls the API, also on another localhost port: set WEB_UI_ORIGIN to its address. Several are separated by commas. * is no longer taken.
+        - Scripts that read from the server under a public name without a token: set ARCHON_PUBLIC_URL to that address. /api/health stays open under any name.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/coleam00/Archon/releases/tag/v0.21.2
+  ReleaseTime: 2026-12-29T15:40:43.0000000Z
