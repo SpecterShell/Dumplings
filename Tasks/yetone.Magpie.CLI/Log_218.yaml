@@ -1,0 +1,33 @@
+StateFormat: 2
+State:
+  Version: 0.1.8013
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.8013/magpie-cli-windows-amd64.exe
+  - Architecture: arm64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.8013/magpie-cli-windows-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Improvements
+      Other
+      - Added 华龙算力 to the list of partners on the Plugins page.
+      Bug Fixes
+      Security
+      - A video id that names no single video is now answered 404, and the provider isn't asked. The vendor's own id inside a video id is written by whoever asks: with "." there, magpie asked the provider for /videos/., which a server that tidies paths reads as the list of every video on that account, prompts included. This took a gateway key and a video id seen before from that provider. It covers OpenAI-shaped video providers, another magpie, and DashScope and WorkBuddy tasks.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      改进
+      其他
+      - 在插件页面的合作伙伴列表中添加了华龙算力。
+      错误修复
+      安全
+      - 视频 id 里如果写的不是某一个具体的视频，现在直接回答 404，不再去问供应商。视频 id 里带着供应商自己的编号，这部分由请求方填写：填「.」时，magpie 会向供应商请求 /videos/.，会整理路径的服务器会把它当成「列出这个账号的全部视频」，连提示词一起返回。要做到这一点，需要有网关密钥，并且见过这个供应商的某个视频 id。OpenAI 格式的视频供应商、另一台 magpie、DashScope 和 WorkBuddy 的任务都已覆盖。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/yetone/magpie/releases/tag/v0.1.8013
+  ReleaseTime: 2026-12-29T19:12:27.0000000Z

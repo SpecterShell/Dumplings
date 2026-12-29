@@ -1,0 +1,28 @@
+StateFormat: 2
+State:
+  Version: 0.45.10022026122900
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/gfire-sigs/gvx/releases/download/v0.45.10022026122900/rungvx-v0.45.10022026122900-windows-amd64.zip
+    NestedInstallerFiles:
+    - RelativeFilePath: rungvx-v0.45.10022026122900-windows-amd64/rungvx.exe
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/gfire-sigs/gvx/releases/download/v0.45.10022026122900/rungvx-v0.45.10022026122900-windows-arm64.zip
+    NestedInstallerFiles:
+    - RelativeFilePath: rungvx-v0.45.10022026122900-windows-arm64/rungvx.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      - On arm64, KVM no longer repeats a system call when a guest reads a CPU ID register or executes a trapped WFI or WFE. Unsupported system register accesses raise SIGILL at the faulting instruction.
+      - A signal during KVM startup on arm64 no longer causes a spurious "out of slots" crash.
+      - If platform shutdown fails, Sandbox.Close still stops and waits for extension helpers. On Windows, concurrent calls to HelperProcess.Close now all wait for the job and process handles to close.
+      You can restore checkpoints from v0.45.10012026122900.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/gfire-sigs/gvx/releases/tag/v0.45.10022026122900
+  ReleaseTime: 2026-12-29T19:03:07.0000000Z
