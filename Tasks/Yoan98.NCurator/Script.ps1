@@ -1,7 +1,7 @@
 param($Context)
 
 
-$Object1 = Invoke-GitHubApi -Uri 'https://api.github.com/repos/Yoan98/Ncurator/releases?per_page=100'
+$Object1 = Invoke-GitHubApi -Uri 'https://api.github.com/repos/Yoan98/CubeBun/releases?per_page=100'
 $VersionedReleases = foreach ($Release in $Object1) {
   if (-not $Release.draft -and -not $Release.prerelease -and $Release.tag_name -match '^windows-v(?<Version>\d+(?:\.\d+)*)$') {
     [pscustomobject]@{
