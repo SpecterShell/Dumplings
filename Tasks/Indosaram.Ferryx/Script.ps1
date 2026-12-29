@@ -21,24 +21,29 @@ if ($Update.NeedsMetadata) {
 
     if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       $ReleaseNotesObject = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-      $Skip = $false
-      $SkippedHeadingLevel = 0
-      $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
-        if ($Node.Name -match '^h([1-6])$') {
-          $HeadingLevel = [int]$Matches[1]
-          if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-            $Skip = (($Node.InnerText -replace '&amp;', '&').Trim()) -match '^(Refactoring|Documentation|Maintenance & Internal|Session survival)$'
-            if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
+      $SkipPattern = '^(Refactoring|Documentation|Maintenance & Internal|Session survival)$'
+      foreach ($AttemptPattern in @($SkipPattern, '^(Features|Bug Fixes|Performance|Refactoring|Documentation|Maintenance & Internal|All other changes|Session survival)$')) {
+        $Skip = $false
+        $SkippedHeadingLevel = 0
+        $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+          if ($Node.Name -match '^h([1-6])$') {
+            $HeadingLevel = [int]$Matches[1]
+            if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
+              $Skip = (($Node.InnerText -replace '&amp;', '&').Trim()) -match $AttemptPattern
+              if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
+            }
           }
+          if (-not $Skip) { $Node }
         }
-        if (-not $Skip) { $Node }
+        $ReleaseNotes = $ReleaseNotesNodes | Get-TextContent | Format-Text
+        if ($ReleaseNotes.Length -le 10000) { break }
       }
 
       # ReleaseNotes (en-US)
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+        Value  = $ReleaseNotes
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Update.CandidateState.Version)"
