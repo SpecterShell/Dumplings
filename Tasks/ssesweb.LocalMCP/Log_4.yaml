@@ -1,0 +1,26 @@
+StateFormat: 2
+State:
+  Version: 0.3.2
+  Installer:
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/ssesweb/local-mcp/releases/download/v0.3.2/LocalMCP-0.3.2-win-x64.msi
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      - 核心稳定性与终端弹窗修复：修复 OpenCode 大库配额扫描全表读取引发的 OOM，后端堆上限提升至 512 MB 并补齐不断隧道崩溃自愈（#149）；修复 Windows 下 npm 版 @openai/codex 弹出空白终端的问题，改为直调原生 codex.exe（#148）
+      - 常见文档/音视频多端预览与文件定位：内置支持 PDF、DOCX（含修订/洁本视图切换）、XLSX/ODS、PPTX、ZIP/ODT、RTF 与 MKV/FLV/HLS/音频预览（含宿主机 ffmpeg 兜底转码），新增右键与 ··· 菜单在文件浏览器定位，read_file 自动提取 Office/ZIP 纯文本并标注内嵌图片
+      - 多引擎实时流式同步与底层修复：为 Antigravity、DSH、OpenCode/MiMo 及全引擎活跃任务接入未落盘步骤实时同步；修复 Windows NTFS 亚毫秒时间戳误判、WorkBuddy 续聊路径隔离与路由模型名投递问题
+      - 协作信封、设备互信与 macOS 锁屏保护：任务派发统一强制附带 [Task ... | from: ...] ... [/Task] 来源与结束标签，修复替身旧失败记录误显阻塞，放行自有设备/手机节点连接信息代理，并新增 macOS 锁屏探测（MAC_SCREEN_LOCKED）阻止无效截图与桌面操作
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      - Core stability & console-popup fixes: eliminated OpenCode large-DB quota scan OOM via streaming reads and incremental caching, raised desktop backend heap ceiling to 512 MB with tunnel-preserving crash auto-recovery (#149), and invoked native codex.exe directly on Windows to stop blank @openai/codex console popups (#148)
+      - Multi-device document/media preview & file reveal: added built-in preview for PDF, DOCX (with Track Changes / Clean view toggle), XLSX/ODS, PPTX, ZIP/ODT, RTF, and MKV/FLV/HLS/audio (with host ffmpeg fallback transcoding), added right-click and ... file reveal menus, and added Office/ZIP plain-text extraction with image markers to read_file
+      - Live streaming sync & engine fixes: added live unflushed step streaming for Antigravity, DSH, OpenCode/MiMo, and active tasks across all engines; fixed Windows NTFS sub-millisecond timestamp races and WorkBuddy resume path isolation / routed model delivery
+      - Dispatch envelopes, peer trust & macOS lock guard: enforced [Task ... | from: ...] ... [/Task] source and boundary envelopes across dispatches, stopped stale failures from blocking Bot avatars, enabled owner connection-info proxying for trusted internal/mobile-node peers, and added macOS screen-lock detection (MAC_SCREEN_LOCKED) to block invalid desktop/screenshot calls
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/ssesweb/local-mcp/releases/tag/v0.3.2
+  ReleaseTime: 2026-12-29T15:16:10.0000000Z
