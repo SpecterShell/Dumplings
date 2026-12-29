@@ -1,0 +1,163 @@
+StateFormat: 2
+State:
+  Version: 19.8.16
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/can1357/oh-my-pi/releases/download/v19.8.16/omp-windows-x64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/can1357/oh-my-pi/releases/tag/v19.8.16
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      @oh-my-pi/pi-agent-core
+      Fixed
+      - Cancelling conversation compaction no longer triggers a follow-up summary request (#24620 by @eggpeat).
+      @oh-my-pi/pi-ai
+      Added
+      - DeepSeek V4.1 Flash and Muse Glimmer 1.5 on Stencil now generate edits in the edit tool’s required format, without leading Markdown fences or missing file headers.
+      - Added ContextSnapshot.archiveFrames to show how many snapcompact archive frames were included in the request that produced a reply (#24363 by @will-bogusz).
+      - Codex usage reports now show the purchased credit balance, whether those credits can still be used, and whether the plan reports any included usage remaining. These details are available through UsageReport.credits, the auth broker and gateway /v1/usage endpoint, and omp usage --json (#23397 by @will-bogusz).
+      Fixed
+      - Codex usage reports now distinguish an unavailable cache-read count from a reported count of zero (#23211 by @will-bogusz).
+      - Codex now retries interrupted gateway streams if no output has been delivered, instead of ending the turn immediately (#24654 by @nakayama-shizuno).
+      - Large streamed tool calls, such as write and edit, now stay responsive with the Google Interactions provider (#24639 by @eggpeat).
+      - Antigravity CLI setup no longer times out while the managed download is progressing. Startup and initialization still have a timeout (#24637 by @eggpeat).
+      - HTTP errors now preserve the correct type, param, and code labels even when some fields are missing (#24521 by @eggpeat).
+      - Antigravity CLI follow-up side requests no longer incorrectly hit the 150,000-byte replay limit after an earlier side chat is deleted (#24455 by @eggpeat).
+      - When Bun’s fetch loses a connection before receiving a response, the error now reports the elapsed time and request body size instead of showing only ECONNRESET (#19513 by @will-bogusz).
+      @oh-my-pi/pi-catalog
+      Added
+      - Added the supportsArgumentGrammars compatibility flag for Chat Completions hosts that enforce x-grammar constraints on string tool arguments.
+      - Added StepFun China (stepfun-cn) and Step Plan (stepfun-plan, stepfun-plan-cn) providers, plus step-5 and deepseek-v4.1-flash on stepfun. Step 5 Preview reports its documented 64K output limit and 0.1 cache-read price (#24500 by @RND332).
+      Fixed
+      - Codex consumers can use Usage.cacheReadMissing to distinguish an unreported cache-read count from a cache miss (#23211 by @will-bogusz).
+      - Chat model listings now include custom endpoints named local, web, cloudflare-workers-ai, liquid, nace, or typesafe in models.yml (#23825, #24484 by @baisiqi6).
+      - Claude on Stencil no longer rejects and resends turns when tools, the system prompt, or earlier messages change. It preserves the prompt cache when you change the thinking level or toggle tools mid-conversation, and can display thinking titles or progress updates between tool calls.
+      @oh-my-pi/pi-coding-agent
+      Added
+      - Connect StepFun China and Step Plan accounts through /login or their respective API-key environment variables. The stepfun provider now supports Step 5, DeepSeek V4.1 Flash, and video input (#24500 by @RND332).
+      - Extensions can check the session’s approval mode at any time with ctx.getApprovalMode() and veto final tool inputs with tool_call_final after rewrites and host approval. Approval handlers can inspect the input and what triggered the prompt through tool_approval_requested, and pass a reason to ctx.resolveToolApproval(id, answer, { reason }). Denial reasons are shown to the model (#23878 by @geibos, #23883 by @geibos).
+      - Terminals that support OSC 7501 program status, such as Rex, now show the agent’s current activity, what a paused run is waiting for, and each running background job or agent separately. Once support is confirmed, the window title no longer duplicates the run status (#23712 by @ryanskidmore).
+      - In Spotlight experiment sessions, web_search surfaces the most relevant passages from long snippets without lengthening results (#23424 by @will-bogusz).
+      - omp usage, /usage, and the status line show purchased Codex credits separately from saved resets and indicate when credits are paying for requests or a cap prevents their use (#23397 by @will-bogusz).
+      - After SnapCompact, grep and read can recover earlier tool inputs and outputs from history://current/archive on the current branch since the last /clear. Enable compaction.snapcompactReminder to remind the model after each SnapCompact (#23419 by @will-bogusz).
+      Changed
+      - Clipboard paste can read Finder selections directly on macOS and no longer requires clipboard utilities on X11 or on Wayland with data-control support.
+      - Reading or mentioning audio files is more efficient, and recordings rejected for length or size are no longer saved in the session (#24630 by @eggpeat).
+      - The /rewind filter keeps the selection near your starting point as you type. /copy and /annotate session now use the same navigation as /rewind: ← and → jump between user turns, f filters by words, and Tab browses blocks within a turn. /copy also hides context messages, so pressing Enter after resuming copies the last reply.
+      - On Linux and macOS, each project or app browser profile limits cached pages and compiled scripts to about 100 MB each without clearing logins or site data. Windows retains Chromium’s default limits (#24581 by @will-bogusz).
+      Fixed
+      - Switching back to a recently used model compacts context before your next message when enough has accumulated. Resuming a long session shortly after a recap or composer prediction no longer compacts a prompt the provider still has cached (#24502 by @will-bogusz).
+      - Tern updates background job cards in place instead of posting a new card for every progress update.
+      - /review pr://<N> reviews the pull request in the checkout’s repository, and /review accepts pr:// references on GitHub Enterprise hosts (#24054 by @pwagland).
+      - Spotlight keeps tool-call secrets out of the search-ranking model even when secret masking is disabled, and preserves section headers when shortening non-test bash output (#23878, #24432 by @will-bogusz).
+      - An extension that suspends itself during tool_call no longer causes the next extension’s veto to be skipped. Extension asides can also start a turn in an idle session again after you interrupt the agent with Enter to send a queued message (#23878, #24597).
+      - Automatic compaction no longer repeats requests at every step when it can’t reach the configured limit. It reports the failure and tries again at the end of the turn while shake continues trimming. It also moves on when smolscan would free too little context and retries temporary Spotlight or @smol failures once.
+      - Fixed intermittent timeouts when reading multiple PDF pages with Chromium as the fallback renderer.
+      - Chromium downloads and mailto: links no longer delay the next browser call while the current page is loading. Click and tab.check() timeouts for hidden checkboxes and radio buttons now suggest a label selector when one uniquely identifies the label (#24662 by @will-bogusz, #21724 by @will-bogusz).
+      - On macOS and Windows, omp preserves PYTHONPATH, NODE_OPTIONS, and BUN_OPTIONS set before startup or exported in a bash call. With the shell minimizer enabled, changes to omp-provided variables such as CI and PAGER now apply to the rest of the command (#24844 by @alphastorm, #24846 by @alphastorm).
+      - The Codex cache indicator, its tooltip, and /session show actual cache usage for the last reply instead of predicting the next request’s cache hit (#23211 by @will-bogusz).
+      - Text-only retry models are no longer skipped when they can fit the text of a compacted session archive but not its images (#24363 by @will-bogusz).
+      - Session ownership is reported as unknown rather than available when the daemon stalls while registering an offline claim (#24659 by @eggpeat).
+      - Rejected edits that overlap an earlier operation in the same call now show a single explanation (#24534 by @eggpeat).
+      - read returns the requested bioRxiv or medRxiv preprint revision with version-specific article and PDF links. If the revision doesn’t exist, it returns the latest version and explains why (#24528 by @gudkovWay).
+      - In eval, Python tasks that outlive their cells can still write files with write(). If they attempt a tool call, the error now explains why it failed (#24845 by @alphastorm).
+      - Starting /live mid-chat no longer fails when truncating an earlier message would split an emoji or icon (#24515 by @camjac251).
+      - tab.waitForText matches case-insensitively on non-native Tern tabs unless exact is set (#24482 by @eggpeat).
+      - help://read and its topics work in omp read and through read, grep, and bash when a read override delegates without providing its own documentation (#24436 by @DragonFSKY).
+      - Hindsight warns when a loaded mental model failed its last refresh, explains how to refresh it, and flags it in /memory mm list (#24407 by @rgeraskin).
+      - Fixed a Linux startup hang when an ldd wrapper took over terminal input during the update check (#24605).
+      - Manual subagent effort changes can exceed task.capEffortAtParent and task.maxEffort and persist when a subagent is revived. Automatic and agent-initiated changes still respect those caps using the child model’s effort aliases. Model selectors, /effort, and model mentions now apply and display the actual tier each alias represents.
+      @oh-my-pi/pi-natives
+      Added
+      - Read Finder file selections from the macOS clipboard with readMacFileUrlsFromClipboard(), and preserve original clipboard image formats on Linux with readImageFromClipboard({ preserveEncoding: true }).
+      Changed
+      - SVG and PDF previews now render text even when no fonts are installed. PDF extraction also recognizes headings, lists, and tables from the page layout.
+      - Linux accessibility queries with ax() and find() now read Chrome windows about 15% faster and gedit windows about 8% faster (#24458 by @will-bogusz).
+      Fixed
+      - Fixed letter shortcuts such as ctrl+c in computer on Wayland when a non-Latin keyboard layout is active and a Latin layout is also configured (#24486 by @will-bogusz).
+      - PTY runs now resolve with cancelled or timedOut instead of rejecting with a setup error if they are cancelled or time out before the child process starts (#24567 by @Komzpa).
+      - Built-in pgrep now includes the calling host process if it matches and ancestor processes are not excluded (#24473 by @eggpeat).
+      @oh-my-pi/pi-utils
+      Changed
+      - isUnexpectedSocketCloseMessage now recognizes “connection lost after …, no response received” errors as unexpected socket closures (#19513 by @will-bogusz).
+      What's Changed
+      - feat(coding-agent): reported run activity and background jobs over OSC 7501 by @ryanskidmore in https://github.com/can1357/oh-my-pi/pull/23712
+      - fix(browser): answer at once after a link that opens no page by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24662
+      - fix(ai,coding-agent): show the last Codex cache read instead of predicting a hit by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/23211
+      - feat(ai,coding-agent): show Codex purchased credits in usage by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/23397
+      - fix(coding-agent): price a text-only fallback's archive text, not billed frames, in the fit check by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24363
+      - fix(natives): ask about the next AT-SPI element of a walk sooner by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24458
+      - fix(natives): press Wayland shortcuts the active layout has no letters for by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24486
+      - feat(ai): log which rule moved a session to another OAuth account by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24498
+      - fix(browser): name the label of a hidden checkbox or radio when its click times out by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/21724
+      - feat(web-search): show Spotlight-ranked passages of long search snippets by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/23424
+      - fix(coding-agent): warn about paused Hindsight mental models by @rgeraskin in https://github.com/can1357/oh-my-pi/pull/24407
+      - fix(read): keep help://read available in standalone and delegated reads by @DragonFSKY in https://github.com/can1357/oh-my-pi/pull/24436
+      - fix(antigravity-cli): skip stale side chats when restoring history by @eggpeat in https://github.com/can1357/oh-my-pi/pull/24455
+      - fix(browser): ignore case in waitForText on non-native Tern tabs by @eggpeat in https://github.com/can1357/oh-my-pi/pull/24482
+      - fix(catalog): scope runner-only provider kind rules to their APIs by @baisiqi6 in https://github.com/can1357/oh-my-pi/pull/24484
+      - fix(live): kept emoji whole when shortening conversation history by @camjac251 in https://github.com/can1357/oh-my-pi/pull/24515
+      - fix(ai): preserve error suffix labels when fields are missing by @eggpeat in https://github.com/can1357/oh-my-pi/pull/24521
+      - fix(web): preserve requested bioRxiv/medRxiv preprint version by @gudkovWay in https://github.com/can1357/oh-my-pi/pull/24528
+      - fix(edit): show overlap notes once on rejected sloppy edits by @eggpeat in https://github.com/can1357/oh-my-pi/pull/24534
+      - fix(natives): report a PTY cancelled before spawn as cancelled instead of rejecting by @Komzpa in https://github.com/can1357/oh-my-pi/pull/24567
+      - fix(session): resumed aside wakes after interrupt-and-send by @roboomp in https://github.com/can1357/oh-my-pi/pull/24600
+      - fix(cli): detached the update check's ldd probe from the terminal by @roboomp in https://github.com/can1357/oh-my-pi/pull/24611
+      - test(browser): request PNG in screenshot tests that use decodePng by @jasonharrison in https://github.com/can1357/oh-my-pi/pull/24615
+      - fix(agent): skip summary requests after compaction is cancelled by @eggpeat in https://github.com/can1357/oh-my-pi/pull/24620
+      - docs(site): say that /rewind and /branch stay in the same session by @Xytronix in https://github.com/can1357/oh-my-pi/pull/24624
+      - perf(coding-agent): skip unused waveforms and copies of rejected audio by @eggpeat in https://github.com/can1357/oh-my-pi/pull/24630
+      - fix(antigravity-cli): keep managed downloads outside the setup deadline by @eggpeat in https://github.com/can1357/oh-my-pi/pull/24637
+      - perf(ai): throttle tool argument parsing in Google Interactions by @eggpeat in https://github.com/can1357/oh-my-pi/pull/24639
+      - fix(ai): retry Codex upstream_stream_break failures before output by @nakayama-shizuno in https://github.com/can1357/oh-my-pi/pull/24654
+      - docs: sync zh-CN README with English README by @bigHippoZz in https://github.com/can1357/oh-my-pi/pull/24657
+      - fix(session-leases): report unknown ownership when enrollment times out by @eggpeat in https://github.com/can1357/oh-my-pi/pull/24659
+      - fix(builtins): let pgrep match the host unless ancestors are excluded by @eggpeat in https://github.com/can1357/oh-my-pi/pull/24473
+      - feat(coding-agent): expose the current approval mode to extensions by @geibos in https://github.com/can1357/oh-my-pi/pull/23883
+      - feat(coding-agent): let extensions veto final tool input before dispatch by @geibos in https://github.com/can1357/oh-my-pi/pull/23878
+      - test(coding-agent): declare thinking efforts on fake /effort models by @H4vC in https://github.com/can1357/oh-my-pi/pull/24682
+      - feat(catalog): added StepFun China and Step Plan providers by @RND332 in https://github.com/can1357/oh-my-pi/pull/24500
+      - feat(coding-agent): recover shortened tool output after SnapCompact by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/23419
+      - fix(spotlight): keep section labels above the lines they name in shortened bash output by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24432
+      - fix(coding-agent): count side turns toward the prompt cache lifetime by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24502
+      - fix(browser): cap the page caches of the browser profiles omp keeps by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/24581
+      - fix(ai,utils): say how long a request ran and how large it was when its connection drops by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/19513
+      - fix(review): resolve short pr://N URIs against the checkout repository by @pwagland in https://github.com/can1357/oh-my-pi/pull/24054
+      - fix(shell): keep a session's PYTHONPATH, NODE_OPTIONS and BUN_OPTIONS across bash calls by @alphastorm in https://github.com/can1357/oh-my-pi/pull/24844
+      - fix(eval): let a task that outlives its cell write files, and say why its tool calls fail by @alphastorm in https://github.com/can1357/oh-my-pi/pull/24845
+      - fix(shell): honor export and unset of the run's own variables in a minimized chain by @alphastorm in https://github.com/can1357/oh-my-pi/pull/24846
+      New Contributors
+      - @nakayama-shizuno made their first contribution in https://github.com/can1357/oh-my-pi/pull/24654
+      - @RND332 made their first contribution in https://github.com/can1357/oh-my-pi/pull/24500
+      - @pwagland made their first contribution in https://github.com/can1357/oh-my-pi/pull/24054
+      Full Changelog: https://github.com/can1357/oh-my-pi/compare/v19.8.15...v19.8.16
+  ReleaseTime: 2026-12-29T03:30:19.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: can1357.oh-my-pi
+    PackageVersion: 19.8.16
+    SourceVersion: 19.8.16
+    PackageLocale: en-US
+    PublicationBindings:
+    - Mode: PullRequest
+      Writer:
+        Kind: GitHub
+        RepositoryId: "395891736"
+        ManifestPath: manifests
+      Destination:
+        Kind: GitHub
+        RepositoryId: "197275551"
+        ManifestPath: manifests
+      BaseRef: master
+  Lookup:
+    Repository: can1357/oh-my-pi
+    Tag: v19.8.16
+    ReleaseId: "501815505"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []

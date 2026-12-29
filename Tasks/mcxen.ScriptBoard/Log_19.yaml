@@ -1,0 +1,55 @@
+StateFormat: 2
+State:
+  Version: 0.3.11
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/mcxen/ScriptBoard/releases/download/v0.3.11/scriptboard-setup-0.3.11-amd64.exe
+  - Architecture: arm64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/mcxen/ScriptBoard/releases/download/v0.3.11/scriptboard-setup-0.3.11-arm64.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      - 核心内存与启动性能大幅优化：统一引入按字节限额的 LRU 位图与社区预览缩放解码（桌面 280px / 移动 220px）及离页自动释放；社区快照改为按需流式读取，图标目录重构为零指针紧凑哈希表，Mac OS 9 的 6.8 MB 像素字体改为按需注册；补充 JS 模块编译缓存、Data Fabric 快速词法预判、Store 零分配版本号与启动/最小化托盘后的内存回收及 GC 调优。实测社区页堆内存由 ~50 MB 降至 ~21 MB，最小化托盘后约 16 MB（后台 goroutine 由 11 降至 3）。
+      - 统一组件调度器与 .bar 暖池休眠：将原先 5 条独立后台轮询循环合并为单一 componentScheduler（单 goroutine + 单可复用定时器）；新增共享 .bar JS VM 暖池（桌面上限 4、移动上限 2），超出上限的组件以轻量快照保活休眠并支持点击透明唤醒重映射动作。
+      - Android 兼容性与滚动修复：修复内嵌滚动劫持、SAF 导出、平台权限守卫、紧凑菜单刷新隔离及预览焦点与布局抖动；修复无 <command> 权限的旧版 shell 标签误判阻塞问题。
+      - Linux 字体预览（可选）：支持通过 SCRIPTBOARD_LINUX_FONT=board-sans 启用内置无衬线拉丁字形预览并保留按语言回退的系统汉字渲染。
+      - Detail 悬浮菜单：详情内容区右上角新增可选悬浮工具栏、下拉菜单和独立详情卡，不挤压正文；支持主题一致的 Lucide 图标、键盘操作与 Esc 逐层关闭、焦点恢复和窄屏滚动。打开、关闭及菜单到详情卡的动画遵循系统减少动态效果设置。
+      - 加载布局优化：Split 的骨架与实际页面共用折叠阈值和侧栏宽度；CollectionView 网格骨架继承列数、媒体比例和间距，列表继承密度与缩略图尺寸，彩色卡片继承列数。补齐 18 种骨架文档并保留现有 API。
+      - 社区浏览：纳入 main 上已有的紧凑桌面筛选、Paper & Ink 卡片样式及安装位置引导。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      - Major memory and startup performance optimizations: Switched card/community previews to downscaled decoding with byte-budgeted LRU caches (280px desktop / 220px mobile) and automatic release on route leave; made the embedded community snapshot lazy/streaming, rebuilt the Kubai icon catalog as a zero-pointer compact hash table, and loaded the 6.8 MB Mac OS 9 pixel font lazily on demand. Added shared JS module compile caches, fast lexical Data Fabric pre-checks, zero-alloc store revisions, post-startup/tray-hide memory trimming, and Go GC tuning. Measured community-page heap dropped from ~50 MB to ~21 MB and tray-idle heap to ~16 MB (background goroutines reduced from 11 to 3).
+      - Unified component scheduler and .bar warm-VM pool: Consolidated 5 independent polling loops into a single componentScheduler (1 goroutine, 1 reusable timer). Added a shared .bar JS VM warm pool (cap 4 desktop / 2 mobile) that hibernates older widgets with compact snapshots and transparently wakes/remaps actions on click.
+      - Android compatibility and scroll fixes: Resolved scroll hijacking, SAF exports, platform capability guards, compact menu refresh isolation, and preview/layout jank; ignored stale legacy shell labels when verified .bar sources declare no command permissions.
+      - Linux opt-in font preview: Added SCRIPTBOARD_LINUX_FONT=board-sans preview support with locale-aware system Han fallback.
+      - Detail floating menu: Added an optional upper-right floating toolbar, dropdown and independent inspector card that overlays rather than displaces content. Unified Lucide icons, keyboard interaction, layered Esc dismissal, focus restoration and narrow-screen scrolling; transitions respect Reduce Motion.
+      - Loading layout alignment: Split skeletons share the live layout's breakpoint and sidebar width. CollectionView placeholders inherit grid columns, media proportions and spacing, list density and thumbnail dimensions, and color-card column counts. Documented all 18 skeleton variants while preserving the existing API.
+      - Community browsing: Includes the compact desktop filters, Paper & Ink card styling and installation placement guidance already on main.
+  - Locale: ja-JP
+    Key: ReleaseNotes
+    Value: |-
+      - メモリ消費量と起動性能の大幅改善：コミュニティプレビューを縮小デコード（デスクトップ 280px / モバイル 220px）とバイト制限 LRU キャッシュに変更し、画面離脱時に自動解放。埋め込みスナップショットの遅延読み込み、ゼロポインタのアイコンカタログ化、6.8 MB の Mac OS 9 ピクセルフォントのオンデマンド登録を実装。さらに JS モジュールキャッシュ、Data Fabric の高速判定、Store のゼロアロケーション更新番号、トレイ最小化時のメモリ解放と GC 調整を追加し、コミュニティ画面のヒープを約 50 MB → 約 21 MB、待機時を約 16 MB に削減（バックグラウンド goroutine は 11 → 3）。
+      - 統合スケジューラーと .bar ウォームプール：5 本の独立ポーリングループを単一 goroutine・単一再利用タイマーの componentScheduler に統合。.bar JS VM のウォームプール（デスクトップ最大 4 / モバイル最大 2）を導入し、休眠中は軽量スナップショットを保持しつつ操作時に透過的に復帰。
+      - Android 互換性とスクロール修正：スクロール競合、SAF エクスポート、プラットフォーム権限制御、コンパクトメニュー更新分離、プレビュー焦点とレイアウト揺れを修正。コマンド権限のない旧式 shell ラベルによる誤ブロックも解消。
+      - Linux オプションフォントプレビュー：SCRIPTBOARD_LINUX_FONT=board-sans によるオプトイン表示と、ロケールに応じたシステム漢字フォールバックに対応。
+      - Detail フローティングメニュー：本文を押しのけない右上のオプションツールバー、ドロップダウン、独立した詳細カードを追加。Lucide アイコン、キーボード操作、Esc による段階的な閉じ方、フォーカス復元、狭い画面でのスクロールに対応。アニメーションは視差効果を減らす設定に従う。
+      - 読み込みレイアウトの改善：Split のスケルトンと実際の画面で折りたたみ幅とサイドバー幅を共通化。CollectionView の骨格にグリッドの列数・画像比率・間隔、リスト密度・サムネイル寸法、カラーカードの列数を反映。既存 API を維持したまま 18 種の骨格を文書化。
+      - コミュニティ閲覧：main のコンパクトなデスクトップフィルター、Paper & Ink カードスタイル、インストール先の案内を収録。
+  - Locale: ru-RU
+    Key: ReleaseNotes
+    Value: |-
+      - Значительная оптимизация памяти и запуска: Превью сообщества переведены на уменьшенное декодирование (280px на десктопе / 220px на мобильных) с LRU-кэшем по объёму байт и автоосвобождением при уходе со страницы; встроенный снимок каталога читается лениво, каталог иконок переписан в компактную хэш-таблицу без указателей, а пиксельный шрифт Mac OS 9 (6,8 МБ) загружается по требованию. Добавлены кэш компиляции JS-модулей, быстрая проверка Data Fabric, ревизии хранилища без аллокаций, очистка памяти при сворачивании в трей и настройка GC. Куча страницы сообщества снижена с ~50 МБ до ~21 МБ, в простое в трее — до ~16 МБ (фоновых goroutine: 11 → 3).
+      - Единый планировщик компонентов и пул .bar: 5 независимых циклов опроса объединены в один componentScheduler (1 goroutine и 1 переиспользуемый таймер). Добавлен общий пул прогретых JS VM для .bar (лимит 4 на десктопе / 2 на мобильных) с усыплением по лёгким снимкам и прозрачным пробуждением при нажатии.
+      - Совместимость Android и прокрутка: Исправлены перехват прокрутки, экспорт SAF, проверки платформенных возможностей, изоляция компактного меню и рывки превью/макета; устаревшие метки shell больше не блокируют виджеты без прав команд.
+      - Предпросмотр шрифта Linux (опционально): Поддержка SCRIPTBOARD_LINUX_FONT=board-sans с системным откатом для иероглифов по локали.
+      - Плавающее меню Detail: Добавлены необязательная панель инструментов в правом верхнем углу, выпадающее меню и отдельная карточка сведений поверх содержимого. Единые значки Lucide, клавиатурное управление, поэтапное закрытие через Esc, восстановление фокуса и прокрутка на узких экранах; анимация учитывает настройку уменьшения движения.
+      - Согласованные каркасы загрузки: Split использует общие с реальным макетом порог сворачивания и ширину боковой панели. Заглушки CollectionView наследуют число столбцов, пропорции медиа и интервалы сетки, плотность списка, размер миниатюр и число столбцов цветных карточек. Документированы все 18 вариантов с сохранением существующего API.
+      - Просмотр сообщества: Включены компактные фильтры для десктопа, оформление карточек Paper & Ink и подсказки о месте установки из main.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/mcxen/ScriptBoard/releases/tag/v0.3.11
+  ReleaseTime: 2026-12-29T04:01:41.0000000Z
