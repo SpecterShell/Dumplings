@@ -1,0 +1,190 @@
+StateFormat: 2
+State:
+  Version: 0.112.0
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/kdlbs/kandev/releases/download/v0.112.0/kandev-desktop-windows-x64-Kandev_0.112.0_x64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/kdlbs/kandev/releases/tag/v0.112.0
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Warning
+      macOS, Windows desktop installers in this release are unsigned development builds.
+      They may require manual OS security bypasses and are not trusted downloads.
+      If macOS blocks Kandev after you verify the checksum, run:
+      xattr -d com.apple.quarantine /Applications/Kandev.app
+      Highlights
+      Breaking Changes
+      - Breaking change · Database cleanup can now finish on large instances: each repository's history is backed up once. Backups from this version cannot be restored by older Kandev builds, and shrink refuses to start when free space is too small. Release (#6366) by @carlosflorencio
+      Warnings
+      - Warning · SQLite upgrades can reuse a verified snapshot made up to 24 hours earlier, even after new work is written. Restoring it loses all changes since it was created; take a manual backup before a risky upgrade. Release (#6363) by @carlosflorencio
+      Features
+      - You can now choose Compact, Wide, or Full Markdown previews in Settings > Preferences > Terminal & Editors > Editors. Release (#6431) by @carlosflorencio
+      - After a restart, Kandev now reloads pages you have not touched and shows other app problems in one slim bar instead of large warnings. Release (#6426) by @carlosflorencio
+      - The background jobs chip now shows verified OpenCode commands, their results, and guidance when OpenCode has yet to continue. Release (#6414) by @carlosflorencio
+      - Workflow usage now includes costs saved by the Session Cost plugin and shows them on the workflow step that ran the work. Turn on Usage history in Settings > System > Feature Toggles to use it. Totals that were counted twice before can go down. Release (#6419) by @carlosflorencio
+      - Workflow steps with a WIP limit now skip tasks that still wait for a dependency and take the next task that can start. A waiting task is admitted when its last dependency resolves. Release (#6400) by @onebird
+      - Workflow profiles now stay pinned when Settings change after a task starts, and you can pick a different agent for one step of one task from its move options. Release (#6396) by @carlosflorencio
+      - You can now see cost, turns, and time for each workflow step in Stats > Workflows and in a task's usage panel, so you can find the expensive or slow steps in your workflows. Release (#6387) by @carlosflorencio
+      - You can now tell which model a named session uses from its task tab, preview tab, reopen menu, and phone session list. Release (#6379) by @carlosflorencio
+      - You can now see Git-ignored files, such as images an agent wrote to an ignored folder, by choosing Show ignored files under View settings in Changes or Files. Release (#6376) by @carlosflorencio
+      - Rich-output cards now stay in Task and Office chat after reload, and workflow completion guidance follows the active step and owner. Release (#6332) by @carlosflorencio
+      - You can now download workspace files of any size, such as large database backups, from the file tree or file viewer. Release (#6340) by @carlosflorencio
+      - On Linux and macOS SSH hosts, you can now scan for leftover task directories and remove them from the executor page. Removal is permanent and includes ignored files. Release (#6343) by @carlosflorencio
+      - Database cleanup prepares its backup folder automatically, shows the exact removable data and required backup or shrink space, and keeps outcomes and safe retries visible after reload. Release (#6311) by @carlosflorencio
+      - Local Docker now runs ARM64 images natively on ARM64 hosts instead of needing CPU emulation. Set the image tag in your Docker executor profile. Release (#6323) by @carlosflorencio
+      - Cursor todo lists now show above the chat input, and the todo chip opens on click or tap like the queue and background work chips. Release (#6329) by @carlosflorencio
+      - New profile drafts discover models automatically, and duplicates reuse recent model results. Release (#6325) by @carlosflorencio
+      - You can now follow live OpenCode subagent output and nested tool activity in Background Work on desktop and phone, with completed output retained after reload. Release (#6309) by @carlosflorencio
+      Bug Fixes
+      - Resuming an agent after adding a repository to its task now restores the conversation instead of reporting an unknown session. Release (#6416) by @carlosflorencio
+      - You can ask agents to work in any workflow step, including asking them to implement during Analysis. Release (#6413) by @carlosflorencio
+      - Background subagents can now ask for permission while the main agent is idle. Previously their commands were refused without a prompt and reported to the agent as declined by you. Release (#6402) by @carlosflorencio
+      - GitHub sync no longer hangs until a restart when a workspace connected with a personal access token updates a pull request's status. Release (#6397) by @carlosflorencio
+      - Workflow steps can now complete from reused ACP conversations that support session/load. When Kandev cannot attach the completion route, automated prompts stay held with clear recovery choices instead of being sent into a step that cannot finish. Release (#6390) by @carlosflorencio
+      - Delivery cleanup on large SQLite databases no longer sorts every waiting receipt before it picks the next ones, which could make it time out. Release (#6392) by @carlosflorencio
+      - Kandev no longer marks System Health unhealthy when no GitHub connection is configured; Improve Kandev still guides you to connect GitHub when a contribution needs it. Release (#6383) by @carlosflorencio
+      - New sessions keep the request and attachments you provide during workflow review. Step prompts continue going to their assigned sessions. Release (#6384) by @carlosflorencio
+      - Delivery now explains why required GitHub checks are blocked, including access gaps and approval holds, and links you to the action that can resolve them. Release (#6382) by @carlosflorencio
+      - Changes shows each pull request once and keeps outside files below the repository timeline. Release (#6359) by @carlosflorencio
+      - Stop now finishes when you cancel a turn Claude started on its own, instead of staying in cancelling until Kandev is restarted. Release (#6371) by @carlosflorencio
+      - Claude prompt suggestions and OpenCode wakeup pause now work with current agent releases. If you turned on Suggest next prompt, Claude makes one extra model request per turn again. Release (#6373) by @carlosflorencio
+      - The Environment tab now explains when a session can't be compared with your settings and how to fix it. You can dismiss unverified environment notices in chat, and environment changes stay tracked when a session resumes. Release (#6336) by @point-source
+      - Images generated by ACP agent tools now appear directly in task chat and remain available after reload on desktop and phone. Release (#6321) by @carlosflorencio
+      - Stopping an agent now completes when its output queue is full, and the Linux desktop uses a patched D-Bus library. Release (#6330) by @carlosflorencio
+      - Session Cost can save new usage after an agent session completes, while keeping earlier costs available. Release (#6324) by @carlosflorencio
+      - Kandev starts faster when you have many past agent turns waiting for workflow decisions. Release (#6320) by @carlosflorencio
+      - You can install Claude Code without global npm permissions and set up Antigravity with its official CLI from Settings > Agents > Browse. Release (#6319) by @carlosflorencio
+      - You can select Docker profiles that use their own credentials and switch accounts without losing uncommitted work. Release (#6305) by @carlosflorencio
+      All merged PRs (93)
+      Features (26)
+      - add configurable Markdown preview widths (#6431) by @carlosflorencio
+      - composer draft commands and shortcut editing in plugin sections (#6433) by @carlosflorencio
+      - improve outside repositories in changes (#6428) by @carlosflorencio
+      - replace app error alerts with slim recovery notices (#6426) by @carlosflorencio
+      - show verified command waits (#6414) by @carlosflorencio
+      - show saved plugin costs in workflow usage (#6419) by @carlosflorencio
+      - skip blocked tasks in WIP-limited pulls (#6400) by @onebird
+      - pin task profiles and choose step agents (#6396) by @carlosflorencio
+      - add workflow step usage statistics (#6029) (#6387) by @carlosflorencio
+      - label named sessions with selected model (#6379) by @carlosflorencio
+      - add a show ignored files option to Files and Changes (#6376) by @carlosflorencio
+      - humanize turn durations and unify PR and MR status popovers (#6375) by @carlosflorencio
+      - align workflow guidance and publish rich output (#6332) by @carlosflorencio
+      - stream large downloads and polish chat and sidebar (#6340) by @carlosflorencio
+      - simplify task archive confirmation and clarify subtask scope (#6333) by @carlosflorencio
+      - let plugins safely replace an agent profile's model (#6315) by @Fclem
+      - finish SSH setup in place and manage task directories on the host (#6343) by @carlosflorencio
+      - improve database cleanup safety and flow (#6311) by @carlosflorencio
+      - store personal cost estimates by task and session (#6335) by @carlosflorencio
+      - run arm64 images with a native arm64 agentctl helper (#6323) by @carlosflorencio
+      - show Cursor todos and align the todo status chip (#6329) by @carlosflorencio
+      - improve agent profile setup (#6325) by @carlosflorencio
+      - allow inline installation forms in plugin settings (#6317) by @carlosflorencio
+      - add Maki ACP agent (#6161) by @ilanbenb
+      - show OpenCode subagent output in Background Work (#6309) by @carlosflorencio
+      - filter the board and task list by several workflows and repositories (#6134) by @nova28
+      Bug Fixes (52)
+      - keep paused job output in place (#6430) by @carlosflorencio
+      - clear superseded PR check failures and color open chat PRs green (#6425) by @carlosflorencio
+      - support Unicode contribution branches (#6422) by @carlosflorencio
+      - allow Remote Docker for multi-repo tasks (#6418) by @SaeedNassar
+      - handle reaped processes in walkthrough cleanup (#6423) by @carlosflorencio
+      - restore workflow completion after agent re-adoption (#6421) by @carlosflorencio
+      - resume native sessions in their recorded workspace (#6416) by @carlosflorencio
+      - keep workflow guidance advisory (#6413) by @carlosflorencio
+      - load stylesheets for the installed version (#6415) by @carlosflorencio
+      - hide paused wakeups after jobs finish (#6411) by @carlosflorencio
+      - keep transcript at latest reply after panel return (#6408) by @carlosflorencio
+      - answer requests from background subagents (#6402) by @carlosflorencio
+      - stop PR status sync deadlocking the workspace connection (#6397) by @carlosflorencio
+      - prevent D-Bus autolaunch in agent shells (#6398) by @carlosflorencio
+      - handle reused sessions without completion endpoints (#6390) by @carlosflorencio
+      - restore spawn defaults and keep the chosen primary session (#6395) by @carlosflorencio
+      - stop delivery receipt discovery at its row limit (#6392) by @carlosflorencio
+      - keep agent delivery and queued prompts running after failures (#6388) by @carlosflorencio
+      - submit chat composer on Cmd/Ctrl+Enter during IME (#6386) by @sakur35a
+      - separate optional GitHub health from setup readiness (#6383) by @carlosflorencio
+      - keep ad hoc prompts independent (#6384) by @carlosflorencio
+      - verify required workflow check registration (#6382) by @carlosflorencio
+      - keep Changes PR badges unique and sections separated (#6359) by @carlosflorencio
+      - stop cancel of agent-started turns deadlocking (#6371) by @carlosflorencio
+      - remove 404 avatar and wrap welcome line cleanly (#6370) by @carlosflorencio
+      - remove the remaining provider release lists (#6373) by @carlosflorencio
+      - back up each repository once so database cleanup can finish (#6366) by @carlosflorencio
+      - let owners add workspace members when Organizations are off (#6349) by @nova28
+      - report remote Docker container state and check dynamic profile environments (#6364) by @carlosflorencio
+      - gate provider features on evidence, not release lists (#6369) by @carlosflorencio
+      - tighten download version binding, sidebar counts, and diagram fit (#6354) by @carlosflorencio
+      - clear the completion banner after a task leaves the step (#6360) by @carlosflorencio
+      - stop main E2E flakes by fixing reconnect, scroll and commit state bugs (#6358) by @carlosflorencio
+      - refresh sign-in status after login and drop recommended label (#6351) by @carlosflorencio
+      - ignore lifecycle-only turns in step completion checks (#6355) by @carlosflorencio
+      - explain untracked environment status and keep tracking across resume (#6336) by @point-source
+      - stop idle history cleanup from blocking the database (#6348) by @carlosflorencio
+      - refresh backend cleanup workflow pin (#6347) by @carlosflorencio
+      - replace stale ceiling deferral when a new launch is refused (#6345) by @Raj-Vaghela
+      - hide voice request IDs from chat (#6334) by @carlosflorencio
+      - restore backend build for organization cleanup (#6339) by @carlosflorencio
+      - show session deletion progress on the tab close button (#6326) by @carlosflorencio
+      - show generated tool images in task chat (#6321) by @carlosflorencio
+      - restore failing main CI checks (#6330) by @carlosflorencio
+      - preserve saved costs after session completion (#6324) by @carlosflorencio
+      - skip idle delivery settlements during startup (#6320) by @carlosflorencio
+      - install Claude and Antigravity CLIs locally and prioritize current agents (#6319) by @carlosflorencio
+      - allow 256 MiB unpacked packages and report size limits (#6316) by @carlosflorencio
+      - keep local agents after a short overload instead of cutting them off for good (#6276) by @nova28
+      - append steps created without a position (#6243) by @sakur35a
+      - cancel obsolete direct PR runs after merge (#6310) by @carlosflorencio
+      - restore Docker profile selection and protect prompt dispatch during shutdown (#6305) by @carlosflorencio
+      Performance (2)
+      - speed up SQLite upgrade backups (#6363) by @carlosflorencio
+      - reduce background Git scans and idle work under load (#6365) by @carlosflorencio
+      Documentation (1)
+      - batch QA corrections before full CI (#6328) by @carlosflorencio
+      Other changes (12)
+      - restore workflow and phone regression coverage (#6436) by @carlosflorencio
+      - stabilize MCP connection evidence checks (#6410) by @carlosflorencio
+      - stabilize delivery and browser tests and fix workflow lint (#6401) by @carlosflorencio
+      - delist DeepSeek API Balance for Provider Usage (#6378) by @Fclem
+      - stabilize E2E flakes from the post-merge main run (#6377) by @carlosflorencio
+      - gate expensive PR suites on run-full-ci label (#6346) by @carlosflorencio
+      - wait on settled UI in flaky main E2E specs (#6367) by @carlosflorencio
+      - update managed runtime pins (#6352) by @carlosflorencio
+      - restore wrapped reuse readback coverage (#6341) by @carlosflorencio
+      - reduce flakes in main E2E coverage (#6337) by @carlosflorencio
+      - reuse exact quick-check evidence in full ci (#6313) by @carlosflorencio
+      - cover the packaged voice dictation check on mobile (#6314) by @carlosflorencio
+      External agents
+      - Portable skill ZIP
+      - OpenAPI document
+  ReleaseTime: 2026-12-29T21:41:06.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: kdlbs.KanDev
+    PackageVersion: 0.112.0
+    SourceVersion: 0.112.0
+    PackageLocale: en-US
+    PublicationBindings:
+    - Mode: PullRequest
+      Writer:
+        Kind: GitHub
+        RepositoryId: "395891736"
+        ManifestPath: manifests
+      Destination:
+        Kind: GitHub
+        RepositoryId: "197275551"
+        ManifestPath: manifests
+      BaseRef: master
+  Lookup:
+    Repository: kdlbs/kandev
+    Tag: v0.112.0
+    ReleaseId: "503058477"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []

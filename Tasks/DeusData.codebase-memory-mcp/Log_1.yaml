@@ -1,0 +1,384 @@
+StateFormat: 2
+State:
+  Version: 0.13.0
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/DeusData/codebase-memory-mcp/releases/download/v0.13.0/codebase-memory-mcp-windows-amd64.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/DeusData/codebase-memory-mcp/releases/download/v0.13.0/codebase-memory-mcp-windows-arm64.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Passed on retry. This build went green on attempt 2. Earlier attempts failed in:
+      - attempt 1: soak / soak-asan (macos-15-intel, darwin, amd64, cc, c++) in Upload metrics
+      A pass on retry measures a flaky test; it does not fix it. The jobs above stay open until the cause is found.
+      v0.13.0 is a stabilisation and accuracy release. Since v0.12.1, 336 pull requests went in, 187 of them from 92 community contributors. Almost all of them make the graph more correct or the tool more robust: fewer wrong edges, the same graph on every run, fewer crashes, and steadier behaviour on large and unusual repositories. Larger core work, starting with a shared cross-file resolution layer, keeps going in the background and lands in the next releases.
+      Accuracy, measured
+      We score CALLS edges against compiler-derived call truth on 120 open-source repositories in 13 languages. Comparing this release's code with main as of 2026-11-13 (that covers the last three weeks of this release's window, not all of it):
+      - Precision 84.4% → 87.7%, and wrong call edges fell from about 233,000 to 174,000 (−25%).
+      - Recall 66.5% → 68.4%, and correct call pairs found rose from about 1.38 million to 1.43 million.
+      - Precision rose or held in every language, for example Java 73.3% → 84.5%, C# 69.0% → 83.6%, Rust 77.2% → 83.2%, Scala 49.1% → 60.6%, and C++ 73.1% → 81.3%. Recall rose in most of them (Go 90.1% → 94.1%, Java 80.3% → 88.6%, C++ 16.7% → 22.6%).
+      - C# (72.9% → 67.2%) and Rust (73.2% → 72.6%) traded some recall for precision: the resolver now refuses name-only guesses that used to be wrong more often than right.
+      Only CALLS is judged. Other edge kinds changed too, as described below, without a truth set to score them.
+      Highlights
+      - A more trustworthy graph.
+        - Name-only member calls are no longer bound when nothing ties the target to the receiver (#2977).
+        - Go, Python and Java resolve declared types in the scope of the file that wrote them (#3034, #3105).
+        - Two causes of run-to-run graph variation and three silent content losses are fixed (#2974, #2989).
+      - Language accuracy. A large Python batch covers package namespaces, nested classes, C3 method resolution order and TYPE_CHECKING imports. Ruby gets hybrid LSP resolution. Go, Rust, C#, C/C++, TypeScript, Java, Kotlin, Scala, PHP and Dart all get fixes; see below.
+      - New languages: VB.NET and IEC 61131-3 Structured Text. There are now 165 grammars.
+      - Faster, leaner indexing.
+        - One Python index went from about 180 s to 113 s, with peak memory down from 962 MB to 246 MB (#2418–#2422).
+        - A 16,000-case GoogleTest file resolves in 2.9 s instead of 18.1 s (#3049, #3054).
+      - Infrastructure in the graph.
+        - Dockerfiles, Compose files, Terraform, workflows, kustomizations, Make prerequisites and rendered Helm template images link to the files and images they use (#3093–#3099, #2677, #3101).
+        - deploy/ and env/ directories are indexed (#3037).
+      - HTTP routes and clients: Next.js App Router, ASP.NET Core, Go net/http client calls, Retrofit (#2747, #2688, #3193, #2905).
+      - Stability.
+        - Indexes over 4 GiB publish on Windows, and a file named nul no longer aborts every Windows index (#2622, #2903).
+        - It builds against glibc 2.44 (#2731), a macOS crash on Ansible repositories is fixed (#3032), and a data race in the Rust macro matcher is gone (#3214).
+        - Index freshness is reported truthfully, and snippets are checked against the file's content (#1561, #2600).
+      - Agents reach for the graph. Tools load upfront, Codex and Copilot get hooks, and there's a Claude Code plugin marketplace (#2698, #2708, #2719, #2801, #2716).
+      Upgrade notes
+      - Every project re-indexes in full once after upgrading. The index format changed, so v0.12.1 indexes are rebuilt on first use (#3102).
+      - Some qualified names change, so saved queries that name them need an update:
+        - Go methods include their receiver type (#1913).
+        - Each Go init() gets its own node (#1915).
+        - Scala companion objects take a $ suffix (#2361).
+        - Repeated Markdown headings are qualified by their parent headings (#2613).
+      Graph accuracy
+      Across languages
+      - Two causes of run-to-run graph variation are fixed. With two manifests declaring the same package name, the winner no longer depends on which worker parsed which (on cli/cli, 3 of 70 runs had 690 IMPORTS edges instead of 3,869), and the vendored Jsonnet scanner no longer shares state between parser threads. Three silent content losses are fixed with them: an edge the buffer could not take, the stored resolver data of a whole repository whose source held one byte that is not UTF-8, and C# using directives past the 256th (#2974, #2989).
+      - Go and Python resolve a declared type (a return, parameter or field annotation) in the scope of the file that wrote it, so a call on a value from another file reaches the right class. On repositories never used during development, Go recall of resolvable calls rose from 89.4% to 94.1% and Python recall from 79.6% to 80.2%, with precision equal or higher (#3034).
+      - A name-only member call is no longer bound when nothing ties the target to the receiver (#2977), and an external package import never binds a same-named project symbol (#1766; thanks @Yyunozor).
+      - Definitions in test files rank as test code, judged by the extractor's verdict rather than the name, so production callers prefer production definitions (#2968, #2427; thanks @BobbieBarker).
+      - In repositories of 50 files or fewer, and on one-worker hosts, a method defined in a file read before its type's file keeps its DEFINES_METHOD edge (#2678).
+      - Wide definitions (long signatures, decorator or parameter lists) keep every property, including their MinHash fingerprint and structural profile, instead of losing the last ones to a fixed buffer (#2687).
+      - C# operator declarations become functions that own the calls in their body, C x++ and --x count as writes, and extraction plus eight language passes now do linear work where they grew quadratically (#2981).
+      - A deduplicated CALLS edge keeps the earliest call site (#3150; fixes #3149; thanks @AlexSimionGeorge), and Git history keeps a File node's existing properties when it adds change_count (#3146; fixes #3145; thanks @AlexSimionGeorge).
+      - A requirements.txt that starts with a byte-order mark is read the way pip reads it (#2996; fixes #2941; thanks @b84330808).
+      Python
+      - Package namespaces: names re-exported through a package resolve (#2704); docstrings, from __future__ imports and top-level calls of harmless same-module functions no longer hide a package's namespace (#2712, #2713); from . import x names the importing package, not its parent (#2680); a base class spelled through a root-binding import resolves (#2679).
+      - Nested definitions: functions and classes nested in a function body are extracted, and bare names resolve lexically (#2686; fixes #1548). A class nested in a class, decorated or not, is extracted under its outer class (#2690, #2691), and its base may be an earlier sibling in the class body (#2695).
+      - Inheritance: attribute lookups and super() follow the C3 method resolution order (#2696, #2697), and method lookups run through the shared member walk (#3159). Annotations imported under if TYPE_CHECKING: resolve (#2700).
+      - ClassName() calls resolve to __init__ (#2424; thanks @mvanhorn).
+      - FastAPI Depends() dependencies are linked on the parallel pipeline too, including results spilled to disk (#3072; fixes #2945; thanks @mlubbad).
+      Go
+      - Method qualified names include the receiver type, so same-named methods of different types in one package no longer fuse into one node (#1913; fixes #1909; thanks @ilyabrykau-orca). Every init() gets its own node (#1915; fixes #1910; thanks @ilyabrykau-orca), and a bare init never binds a package init or an init method (#2862).
+      - Field type hints bind by the owning qualified-name segment, not a substring match (#1936; fixes #1927; thanks @ilyabrykau-orca).
+      - A type alias declared in another file of the package is followed (#2769; fixes #2033; thanks @gaurav0107), and variables bound from cross-file multi-value and named results are typed (#2703).
+      Rust
+      - use paths resolve inside the importing crate (#2943), and grouped use imports expand (#2932; fixes #2922; thanks @kasheeesh08).
+      - Turbofish calls (f::<T>()) keep their callees (#3156; fixes #3152; thanks @WarGloom), impl methods publish their declared return type (#3081; thanks @AlexSimionGeorge), and generic impl methods own their calls (#2685).
+      - Rust calls never bind definitions of other languages (#2681).
+      Java, Kotlin and Scala
+      - Java declared types resolve in the scope of the file that wrote them (its imports, its package, java.lang). An interface call binds the interface's method, as javac names it, and qualified types in extends/implements lists are no longer lost (#3105).
+      - A call on a receiver proven to be external is not guessed by name (#2667; fixes #2660; thanks @tfactor2). Record accessor calls resolve, and a call never binds a data definition (#2295; thanks @MopicMP).
+      - is_exported follows the access keyword rather than the name's case, in Java and C# (#3148; fixes #3147; thanks @AlexSimionGeorge).
+      - Kotlin calls through typed class properties resolve (#2682; fixes #1555).
+      - Scala companion objects stay distinct from their classes (#2361; fixes #2154; thanks @htarnacki), import selectors parse and package-aware imports resolve (#2360; fixes #2153; thanks @htarnacki), and a call's same-file candidate ranks first (#3039).
+      C#
+      - Nested types resolve through type qualifiers, and global-namespace types bind (#2867; from #2401, thanks @ersintarhan).
+      - Local function calls are attributed to their enclosing method (#2972; fixes #2964; thanks @dannyward630), and a method's return type is read from its returns field (#3080; thanks @AlexSimionGeorge).
+      - C# 14 extension block members are recovered (#2231; fixes #2071; thanks @yasmoradi), and lower-case type keywords are recognized in receiver chains (#2170; thanks @AmirF194).
+      C and C++
+      - #include resolves against the indexed repository root (#3030; fixes #2993) and binds its exact path instead of a node found by name (#3107).
+      - A bare C reference never binds a struct field (#2754; fixes #2666; thanks @gaurav0107), and a CRLF line splice inside a C-family string reads like an LF one (#2983; fixes #1546; thanks @b84330808).
+      - A call in a GoogleTest body is attributed to the test, named like its definition (#3048).
+      TypeScript and JavaScript
+      - Calls through renamed named imports resolve (#2746; fixes #2297; thanks @gaurav0107), and so do JSX calls from top-level arrow components (#2579; fixes #2559; thanks @lorenzozanee).
+      - An ES import of a missing file or an outside package binds nothing (#3038). Explicit ./ and ../ imports never fall back to a same-named sibling (#2802; fixes #2797; thanks @harshitaajoshi), and import-bound or builtin receivers are never treated as same-module (#1128; thanks @sahil-mangla).
+      - Path-alias imports with dotted file names, and alias imports of non-JS files, stay on their module (#2975; thanks @chidev, @antespi). Parent-relative Astro and CSS imports resolve (#2595; fixes #2558; thanks @lorenzozanee).
+      - Wide files keep every declaration: the TypeScript engine's AST walks grow instead of stopping at 256 nodes (#2091; thanks @CaptainMittens).
+      PHP
+      - Symbols after an inline-HTML ?> block reach the graph (#2389; fixes #2000; thanks @harshitaajoshi).
+      - Trait methods are indexed by receiver while flattening (#2706; fixes #1265), and the single-file type registry is indexed (#2702).
+      - A global function or constant use no longer hides the file's class imports (#3103), and an unaliased global class use the project does not define is proven absent (#2705).
+      - When a receiver's class is not indexed, no name guess is drawn (#2710; thanks @wazum). Member lookups run through one shared walk over a type's ancestry (#3053).
+      Ruby, Swift, Dart, Elixir, Haskell and more
+      - Ruby gains hybrid LSP resolution, per file and across files (#1711, #1712, #1713; fixes #1701; thanks @benrfairless), and A::B.new resolves to the constant (#1710; thanks @benrfairless).
+      - Swift reads the binding in scope at a call (#2947), keeps declaration identities and compatible call edges (#2436; thanks @DavidHLP), and attributes lifecycle calls (#2395; fixes #2379; thanks @Studnicky).
+      - Dart resolves a bare call to a method of its own class (#3223) and resolves import URIs to files (#3176).
+      - Elixir handles guarded def heads, multi-clause spans and typespecs (#2371; thanks @BobbieBarker), extracts Phoenix channels (#1730; thanks @henry-hz), and gives functions their complexity, fingerprint and line count (#1731; thanks @henry-hz).
+      - Haskell: an escaped char literal no longer swallows the next definition (#2547; fixes #2439; thanks @Zhuoxi2000), and infix-form definitions are named after the operator (#2457; fixes #2440; thanks @Zhuoxi2000).
+      - Solidity modifier invocations are tracked as decorators (#2090; thanks @sanskar717), and CFML template includes become edges (#3079; thanks @jvdub).
+      Routes and HTTP
+      - Go net/http client calls become HTTP_CALLS (#3193; thanks @x-labb), and Go 1.22 ServeMux method and host patterns are read (#2752; fixes #2537; thanks @gaurav0107).
+      - Next.js App Router handlers become routes (#2747; fixes #759; thanks @petterip), and ASP.NET Core attribute routes are extracted (#2688; fixes #1692).
+      - Retrofit interface methods emit HTTP_CALLS (#2905; fixes #2723; thanks @divakantpandey), and Angular and verb-suffix client calls get their HTTP method (#2854; fixes #2768; thanks @divakantpandey).
+      - Rust URL-helper arguments (#3121; fixes #3115; thanks @sebastian-de) and Python prefixed or triple-quoted string URLs (#2774; thanks @RithvikReddy0-0) fold into the request URL.
+      - Protobuf google.api.http rpc options link to HTTP routes (#3126; fixes #3118; thanks @sebastian-de).
+      - DATA_FLOWS links every caller and handler of a route, and no longer pairs across the test-file boundary (#2689, #2707). Route properties are written and read back as valid JSON (#2738; thanks @petterip).
+      Infrastructure and build files
+      - Dockerfiles, Compose services, Terraform blocks, GitHub workflows and kustomizations now reference the files they copy, mount, read or call (REFERENCES_FILE) (#3093, #3094, #3095, #3096, #3097).
+      - A Make rule depends on the rules its prerequisites name, even inside a region the grammar could not parse (#3098, #3099).
+      - Protobuf and Make imports go to the file their path names, and Protobuf references resolve through their scope (#3052, #3092).
+      - Helm: images in templates are rendered from values and helpers, images named only by a default value are marked, a chart deploys its crds/, and a werf .helm/ directory is a chart (#2677).
+      - Terragrunt stack sources link and stack locals resolve (#3056; fixes #3013; thanks @sebastian-de). YAML walkers grow their stacks instead of capping content (#2760; thanks @gaurav0107).
+      Documents
+      - A repeated Markdown heading's Section is qualified by its parent headings, so ## Implementation under two different parents is two sections (#2613; fixes #2586; thanks @bline).
+      - A doc link to a missing path::member, or into a moved directory, is reported as missing instead of bound (#2601, #2602; fixes #2587, #2588; thanks @bline).
+      Stability & crash fixes
+      - Binaries built against glibc 2.44 no longer crash before main: mimalloc 3.5.3 makes a free(NULL) before the allocator starts safe (#2731; from #2562, thanks @futile).
+      - Indexing a repository of 50 files or fewer (or any repository with one worker) that holds an Ansible playbook with a role or an include no longer crashes on macOS (#3032).
+      - Hangs fixed:
+        - a C file whose #if error-recovers into the rest of the file no longer pins a core forever (#3122; thanks @tomholford)
+        - COBOL comment scanning stops at end of file (#3000; fixes #2998; thanks @skynetdqdkfa)
+        - hook-augment no longer spins on a Bash word longer than 255 characters (#3184; fixes #3170; thanks @GDemay)
+      - A Python lambda that reaches itself is walked once per call chain: mpmath now indexes in about 1.5 s within 190 MB, where memory used to climb past 1.3 GB within two seconds (#2422; fixes #2415; thanks @Fieldnote-Echo).
+      - A PlantUML message to or from the diagram edge no longer crashes the diagram reader (#2827; fixes #2818; thanks @nefayran), an empty ObjectScript scanner state is handled safely (#2800; fixes #2799; thanks @WarGloom), and TypeScript member and method lookups through cyclic or deep hierarchies are bounded (#2623; thanks @dianshu).
+      - A data race between parallel workers in the Rust macro matcher is fixed (#3214).
+      - An unreadable subdirectory no longer aborts the whole index (#2085; fixes #2001; thanks @AmirF194).
+      Indexing & performance
+      - Python indexes faster and leaner.
+        - The shared cross-registry build checks type membership in constant time: on a Python 3.14 stdlib plus site-packages tree it fell from about 70 s to 0.2 s, and the whole index from about 180 s to 113 s (#2420; fixes #2413; thanks @Fieldnote-Echo).
+        - Scope-directive checks climb the walk cursor: one sympy file's definitions pass fell from 8.7 s to 53 ms (#2419; fixes #2417; thanks @Fieldnote-Echo).
+        - The sequential definitions pass frees trees and compacts results: peak memory on 40 large Python files fell from 962 MB to 246 MB (#2418; fixes #2416; thanks @Fieldnote-Echo).
+      - Test-heavy files resolve calls fast. Both resolvers read one per-file index of engine answers: a 16,000-case GoogleTest file indexes in 2.9 s instead of 18.1 s, and the calls pass of a large Kotlin test file fell from 25 s to under 0.5 s (#3049, #3054).
+      - Linear work, less memory. Channel walkers (#3187; thanks @GDemay) and config-variable scans (#3208; thanks @GDemay) run in linear cursor passes; Java class fields are batched, cutting the memory a 500-field class takes by 59% (#3222; thanks @GDemay); the Rust engine shares a sealed standard library and a per-file work arena, so each Rust file retains over 99% less memory after its walk (#3211; thanks @GDemay).
+      - Background indexing leaves room for you. Automatic refreshes of an existing index use the background worker policy (#2022; fixes #1084; thanks @mvanhorn), and supervised index workers run at below-normal CPU priority, so CLI and MCP queries stay responsive during a full index (#2838; thanks @halindrome).
+      - Opt-in worker watchdogs. index_max_rss_mb caps the resident memory of an index worker and its children, and index_max_duration_seconds caps the attempt's wall-clock time. Both are off by default (#1724; thanks @liuchong).
+      - More of your repository is indexed.
+        - Directories named deploy, deployed and env are indexed (Kubernetes manifests, Helm charts, Terraform, Dockerfiles); env is skipped only when it is a Python virtual environment (#3037).
+        - A symlink no longer aborts the bounded file count, so a repository holding one can be auto-indexed (#2720; fixes #2701; from #1803, thanks @lgerard42).
+        - Fast mode keeps external source directories (#2161; fixes #2151; thanks @htarnacki), and JVM packages named like build directories are kept (#2724; thanks @tmonestudio).
+      - Choosing what is indexed.
+        - The new ignore_worktrees setting skips linked Git worktrees (#1430; thanks @vitalNohj).
+        - codebase-memory-mcp allow-root --approve-broad <path> approves one exact top-level directory that is refused as too broad, such as /work or /app in a container; filesystem, drive and share roots cannot be approved (#2017; thanks @kobaz).
+        - An unterminated ignore-rule character class such as [abc is rejected instead of silently matching (#3252; thanks @GDemay).
+      - Language detection: C-family .inc fragments parse as C++ (#2826; fixes #2825; thanks @knewstimek), make/cargo .d dep-info files stay out of the D grammar (#2421; fixes #2414; thanks @Fieldnote-Echo), and jinja/jinja2 work in the user language table (#2568; fixes #2563; thanks @Totopo27).
+      - An incremental update refreshes the project's stored root path (#2430; fixes #2276; thanks @AmirF194).
+      - Indexes built before the new configuration-file edges rebuild once in full, so an incremental run gives the same graph as a fresh index (#3102).
+      MCP tools & search
+      - Freshness you can trust.
+        - Verbose index_status tells the live checkout from the indexed one: current, stale, or unknown when the evidence is incomplete (#1561; thanks @tmonestudio).
+        - check_index_coverage and get_code_snippet judge a file by its content. A snippet is sliced from the exact buffer that was verified and withheld when the file drifted, and both responses carry a publication id (#2600; thanks @bline).
+        - check_index_coverage lists unresolved call sites with their reason and the candidate the resolver considered (#2305; fixes #2265; thanks @pcristin).
+      - Agents reach for the graph. In clients that defer MCP tools, the structural tools load upfront, and the server instructions of each profile state which structural questions the graph answers (#2698, #2708).
+      - trace_path:
+        - opt-in listing of possible override callees (#2978; from #2374, thanks @lorenzozanee)
+        - recursion metadata (#2842; fixes #2816; thanks @pcristin)
+        - deploy mode follows the rules a Make rule needs first (#3101)
+      - search_graph:
+        - BM25 applies the label filter inside its candidate window and ranks every candidate when later filters would hide them (#2423, #2819; fixes #2386; thanks @harshitaajoshi)
+        - empty semantic queries are ignored and mode conflicts explained (#3016; fixes #3015; thanks @Cianidos)
+        - a hint when file_pattern looks like a regex, and clearer descriptions of query, name_pattern and the pattern filters (#3271, #3273, #3174; fixes #3241, #3131, #2050; thanks @GDemay)
+      - search_code:
+        - a file_pattern with a directory matches the repository-relative path (#2841; fixes #2836; thanks @halindrome)
+        - a POSIX project root containing $ can be scanned (#3212; fixes #3151; thanks @GDemay)
+        - tab-separated multi-word queries are normalized (#3185; thanks @GDemay)
+      - query_graph (Cypher):
+        - property-to-property comparisons in WHERE (#2744; fixes #2591; thanks @harshitaajoshi)
+        - an ungrouped aggregate over empty input returns one row (#2764; fixes #2742; thanks @gaurav0107)
+        - WITH COUNT ignores unbound values (#3028; thanks @fishOfOUC)
+        - an =~ pattern that does not compile is reported (#3069; fixes #3022; thanks @Zhuoxi2000)
+        - the early WHERE pass waits for function-argument aliases (#2502; fixes #2250; thanks @lorenzozanee)
+      - Tool descriptions: check_index_coverage says it needs paths or scopes, and get_architecture's expected_generation is marked optional (#3143, #3142; fixes #3130, #3133; thanks @rodrigooler).
+      - get_code_snippet on a Markdown Section returns the section body, not just its heading (#3067; thanks @WarGloom).
+      - get_architecture with system_structure answers when an indexed path is not valid UTF-8 (#3064; thanks @chuenchen309).
+      - detect_changes seeds from the changed hunks when Git's diff.mnemonicPrefix is set (#2809; thanks @DavidHLP).
+      - ADRs: a manage_adr write survives a concurrent reindex (#2315, #2864; thanks @0xb007ab1e), and filling an empty section keeps the heading that follows it (#3284; fixes #3280; thanks @GDemay).
+      - CBM Lens: Galaxy and Architecture draw when layout text holds malformed UTF-8 (#2913; fixes #2907; thanks @mvanhorn), framework route handlers are no longer marked dead code (#2234; thanks @lorenzozanee), and a stale focus warning is hidden while the graph is arranged (#2753).
+      CLI / install / hooks / client integrations
+      - Search hooks for more agents.
+        - Codex shell searches get graph context through a PreToolUse hook (#2719), and Copilot searches through a PostToolUse hook (#2801).
+        - Every search augmentation names the graph tools to follow up with (#2714).
+        - A Claude Code session that keeps searching text without calling the graph gets a short note (#2817).
+        - Subagents without MCP tools are told how to reach the graph through the CLI (#2839; fixes #2837; thanks @halindrome).
+      - Claude Code plugin marketplace. claude plugin marketplace add DeusData/codebase-memory-mcp, then claude plugin install codebase-memory@codebase-memory (#2716; from #1188, thanks @Geek0x0).
+      - Clients:
+        - agentty support in the install CLI (#2906; thanks @davidwed)
+        - OpenCode 2 hooks register through the setup context (#2385; fixes #2204; thanks @HazielMagallanes), a user-owned OpenCode module is left untouched (#2641; thanks @crisacm), and the emitted augment() is bounded by a timeout and a stdin guard (#2694; fixes #2693; thanks @woodsonl)
+        - the Codex skill moves to the documented user path (#1781; thanks @agn-7)
+        - the Hermes hook editor accepts an emptied hooks: {} mapping (#2896)
+        - the Pi adapter emits string enums as Type.String({ enum }) (#2807; fixes #2787; thanks @divakantpandey)
+      - Agent detection and activation: symlinked agent config directories are recognized (#2833; thanks @divakantpandey), an externally managed install writes the managed binary path into agent configs (#2822; fixes #2722; thanks @divakantpandey), and root-owned per-user /home entries are trusted during activation (#2309; fixes #2306; thanks @BumaldaOverTheWater94).
+      - Install and uninstall:
+        - a hook opt-out persists across installs (#1862; fixes #1857; thanks @Andy11-cpu)
+        - a skipped installation keeps the existing binary (#2994; thanks @Bowen-Xue-ac2)
+        - uninstall --dir honours the directory when it checks agent entry ownership (#3019; thanks @ravenpride)
+        - the npm and PyPI wrappers wait up to 5 minutes for the binary's --version check (#3091), and the Go wrapper waits for verification instead of a fixed deadline (#2946; fixes #2877; thanks @DavidHLP)
+        - install.ps1 reports a checksum-verified layout mismatch separately from an unsafe archive (#2766; fixes #1218; thanks @RithvikReddy0-0)
+        - unsupported Android portable installs are refused (#2245; thanks @lorenzozanee)
+      - Building from source: musl builds work (#2675; thanks @attilaolah), and the Nix flake's npm dependency hash is refreshed, with ONNX Runtime downloads prevented (#3198; thanks @wilsonsk0).
+      - CLI:
+        - with CBM_GATE=1, index_repository exits with distinct codes for a partial index, a missing repository and a pipeline failure (#2092; thanks @Blysspeak)
+        - --help lists daemon start|stop|status (#2443; thanks @bmcnaboe)
+        - the installed guidance shows the correct graph query syntax (#3029; thanks @fishOfOUC) and states how tool calls are made (#3272; fixes #3050; thanks @GDemay)
+      - Programs that call the library through FFI can release call-edge arrays, community-detection results and layout JSON with matching free functions (#1996; fixes #1762; thanks @Jumaga2015).
+      Daemon & runtime
+      - Watching: watches persist across client disconnects (#1833; thanks @LeoLan-Digital), an explicit index_repository target is watched (#2737; fixes #2733; thanks @WarGloom), and re-indexes are paced by the cost of the last successful run (#2840; thanks @halindrome).
+      - Recovery:
+        - unsent requests are recovered after the daemon is lost (#1784; thanks @Pxx500)
+        - an abandoned hook request stops its cache scans (#2971; thanks @potto007)
+        - held runtime files stay fresh, and the daemon exits when one is lost (#2289; fixes #2178; thanks @halindrome)
+        - the lifetime-lock probe no longer drops a held lock (#2207; thanks @AmirF194)
+        - a persisted socket identity is rebased after device renumbering (#3162; fixes #2931; thanks @Enferlain)
+      - Startup: the executable's SHA-256 fingerprint is computed once per process instead of twice, and missed hook deadlines are announced (#1767; fixes #1335; thanks @bmcnaboe).
+      - A manual daemon start keeps a disabled UI disabled (#2205; fixes #2114; thanks @vincentkoc).
+      - Under a Landlock sandbox that withholds directory listing on /, the daemon now starts: private-directory checks walk through O_PATH handles (#3023; fixes #3014; thanks @codr1).
+      - On FreeBSD the daemon reads the peer pid through LOCAL_PEERCRED (#2967; from #2492, thanks @romanov).
+      - Logs: expected states log at info instead of warn (#3270, #2556; fixes #3247, #2433; thanks @GDemay, @mvanhorn), mcp.request carries request timing (#2372; fixes #965; thanks @lorenzozanee), and daemon.autoindex.skipped names the effective auto_index_limit (#2777; fixes #1818; thanks @gaurav0107).
+      Windows
+      - Large indexes publish: the SQLite page writer uses 64-bit file offsets, so a staging database past 4 GiB no longer ends in persist_failed (#2622; fixes #2399; thanks @Lixsp11).
+      - The TypeScript type budget is 64-bit on Windows too. On a project with more than about 32,000 definitions it overflowed there and ran without a bound; Windows now applies the same budget as Linux and macOS (#3207).
+      - A file named nul no longer aborts every index (#2903; fixes #2646; thanks @tanishqbaweja).
+      - Non-ASCII paths: watcher repository and cache paths (#2639; thanks @H4M4CHi-ttr), UTF-8 environment values (#2290; thanks @knewstimek) and agent profile paths (#2244; thanks @lorenzozanee).
+      - CLI detection works with a long PATH and npm, mise or scoop shims (#2381; fixes #221; thanks @wcy12378).
+      - / and \ count as the same separator in root matching, so --approve-sensitive works for paths under Program Files (#1786; thanks @umi008).
+      - CRT aligned blocks are released with the matching deallocator (#2281; thanks @knewstimek), and local teardown waits out contention instead of failing (#2599; fixes #2598; thanks @pcristin).
+      - The Windows x86_64 binary is built with LLVM 22.1.8 and the mingw-w64 r426 runtime, pinned to the toolchain our Windows CI ran on before MSYS2 moved to LLVM 23 in early December; that move coincided with intermittent crashes in our Windows x86_64 test runs, which we're still investigating (#3289).
+      Security & supply chain
+      - The POSIX unscoped search_code scan runs as argument-vector stages, with no shell (#2749; thanks @tahodev).
+      - Ten CodeQL findings in JavaScript input handling are fixed, among them graph node ids escaped in CSS selectors, XML facts read from the original input, and smoke-server assets confined to their roots (#2757).
+      - Vite moves past three published advisories in the UI build toolchain, and certifi past one in the PyPI publishing toolchain (#2739), plus Dependabot updates to the UI toolchain (#2762, #2861, #3161).
+      New languages & grammars
+      - IEC 61131-3 Structured Text (.st), with a content gate for the shared extension (#2397; thanks @SarletteD).
+      - VB.NET (.vb): classes, modules, structures, interfaces and enums, with real-world WinForms code as the bar, on a vendored MIT grammar that parses real-world generated-code forms (#1179, #2948, #3116; fixes #1178; thanks @ankitsusheel, @wadimk).
+      - ObjectScript grammars refreshed to v1.11.0, with the extraction changes that go with them (#2979; fixes #1261; from #2368, thanks @isc-tdyar).
+      - GLSL compute, geometry and tessellation shader stages are mapped (#2761; thanks @tmonestudio).
+      - Valid SQLite migrations are no longer reported as partially parsed (#2957; from #2246, thanks @kerfern).
+      Documentation
+      - A Windows troubleshooting guide (#2717; thanks @oscarbol09) and openSUSE build dependencies (#3172; thanks @Avinesh).
+      - The configuration reference documents ui-lang, ui_enabled and ui_port (#3276; thanks @kevinWangSheng), and the Smart CI page states its current limit for portable views (#3275; thanks @kevinWangSheng).
+      - The language benchmark scores are explained (#3183; fixes #1873; thanks @GDemay).
+      - The README and website are refreshed, with Lens walkthroughs and recordings and corrected claims (#2726, #2729, #2735).
+      Build / CI / release infrastructure (internal)
+      Releases now come from scheduled release candidates with token-free publishing and automatic retries, take npm from a pinned Node release, and carry a revised VirusTotal policy (#3190, #3202, #3217, #3218). CodeQL runs per language inside PR CI, with a full scan on main, dry runs and releases (#2727, #2734, #2732). CI builds, cppcheck and the language-count check run in parallel and are cached (#2755, #3210); PR test selection from the graph narrows for real, with fixes to its gate and its shadow job (#2676, #2684, #2959, #2970, #3216). macOS runners move to macos-15 with a 14.0 deployment target, an informational FreeBSD build workflow is added, and apt mirror stalls fail fast (#2849, #2911, #2872). Build fixes cover GCC 15, the MinGW test allocator, MemorySanitizer runs and the msys2 toolchain (#3163, #2850, #2962, #3177, #3224), alongside routine GitHub Actions updates.
+      Tests only (internal)
+      Test-only changes split long-running suites, stop hashing the test runner and stage a realistic image probe in the install and update tests, isolate benchmark runtimes, and add regression guards for Windows MCP stdio startup, idle maintenance cadence, Unicode project names, TSX fragments, template fetch URLs and project discovery (#3219, #3206, #3035, #3164, #2198, #2952, #2951, #2950, #2512, #2555, #2508).
+      Contributors
+      Thank you to the 92 community contributors whose pull requests are in this release:
+      - @0xb007ab1e (#2315)
+      - @agn-7 (#1781)
+      - @alejo2005001-commits (#2966)
+      - @AlexSimionGeorge (#3080, #3081, #3146, #3148, #3150)
+      - @AmirF194 (#2085, #2170, #2207, #2430)
+      - @Andy11-cpu (#1862)
+      - @ankitbuilds99 (#2499)
+      - @ankitsusheel (#1179)
+      - @astandrik (#2198)
+      - @attilaolah (#2675)
+      - @Avinesh (#3172)
+      - @b84330808 (#2983, #2996)
+      - @benrfairless (#1710, #1711, #1712, #1713)
+      - @bline (#2600, #2601, #2602, #2613)
+      - @Blysspeak (#2092)
+      - @bmcnaboe (#1767, #2443)
+      - @BobbieBarker (#2371, #2427)
+      - @Bowen-Xue-ac2 (#2994)
+      - @BumaldaOverTheWater94 (#2309)
+      - @CaptainMittens (#2091)
+      - @chidev (#2975)
+      - @chuenchen309 (#3064)
+      - @Cianidos (#3016)
+      - @codr1 (#3023)
+      - @crisacm (#2641)
+      - @dannyward630 (#2972)
+      - @DavidHLP (#2436, #2809, #2946)
+      - @davidwed (#2906)
+      - @dianshu (#2623)
+      - @divakantpandey (#2807, #2822, #2833, #2854, #2905)
+      - @Enferlain (#3162, #3163, #3164)
+      - @Fieldnote-Echo (#2418, #2419, #2420, #2421, #2422)
+      - @fishOfOUC (#3028, #3029)
+      - @gaurav0107 (#2746, #2752, #2754, #2760, #2764, #2769, #2777)
+      - @GDemay (#3174, #3183, #3184, #3185, #3187, #3208, #3209, #3210, #3211, #3212, #3219, #3222, #3252, #3270, #3271, #3272, #3273, #3279, #3284)
+      - @H4M4CHi-ttr (#2639)
+      - @halindrome (#2289, #2838, #2839, #2840, #2841)
+      - @harshitaajoshi (#2389, #2423, #2744, #2802)
+      - @HazielMagallanes (#2385)
+      - @henry-hz (#1730, #1731)
+      - @htarnacki (#2161, #2360, #2361)
+      - @ilyabrykau-orca (#1913, #1915, #1936)
+      - @Jumaga2015 (#1996)
+      - @jvdub (#3079)
+      - @kaNEGY (#2431)
+      - @kasheeesh08 (#2932)
+      - @kevinWangSheng (#3175, #3275, #3276)
+      - @knewstimek (#2281, #2290, #2826)
+      - @kobaz (#2017)
+      - @LeoLan-Digital (#1833)
+      - @liuchong (#1724)
+      - @Lixsp11 (#2622)
+      - @lorenzozanee (#2234, #2244, #2245, #2372, #2502, #2508, #2512, #2555, #2579, #2595)
+      - @mikemikimike (#1999)
+      - @mlubbad (#3072)
+      - @MopicMP (#2295)
+      - @mvanhorn (#2022, #2424, #2556, #2913)
+      - @nefayran (#2827)
+      - @oscarbol09 (#2717)
+      - @pcristin (#2305, #2599, #2842)
+      - @petterip (#2738, #2747)
+      - @potto007 (#2971)
+      - @Pxx500 (#1784)
+      - @ravenpride (#3019)
+      - @RithvikReddy0-0 (#2766, #2774)
+      - @rodrigooler (#3142, #3143)
+      - @sahil-mangla (#1128)
+      - @sanskar717 (#2090)
+      - @SarletteD (#2397)
+      - @sebastian-de (#3056, #3121, #3126)
+      - @skynetdqdkfa (#3000)
+      - @Studnicky (#2395)
+      - @tahodev (#2749)
+      - @tamerbak (#2261)
+      - @tanishqbaweja (#2903)
+      - @tfactor2 (#2667)
+      - @tmonestudio (#1561, #2724, #2761)
+      - @tomholford (#3122)
+      - @Totopo27 (#2568)
+      - @umi008 (#1786)
+      - @vincentkoc (#2205)
+      - @vitalNohj (#1430)
+      - @wadimk (#3116)
+      - @WarGloom (#2737, #2800, #3067, #3156)
+      - @wazum (#2710)
+      - @wcy12378 (#2381)
+      - @wilsonsk0 (#3198)
+      - @woodsonl (#2694)
+      - @x-labb (#3193)
+      - @yasmoradi (#2231)
+      - @Yyunozor (#1766)
+      - @Zhuoxi2000 (#2457, #2547, #3069)
+      And to those whose work was carried into maintainer branches or co-authored, with credit in the commits:
+      - @antespi (co-author of #2975)
+      - @ersintarhan (#2867 from #2401)
+      - @futile (#2731 from #2562)
+      - @Geek0x0 (#2716 from #1188)
+      - @isc-tdyar (#2979 from #2368)
+      - @kerfern (#2957 from #2246)
+      - @lgerard42 (#2720 from #1803)
+      - @lorenzozanee (#2950 from #2219; #2951 from #2215; #2952 from #2217; #2978 from #2374)
+      - @lzl51230 (#2715 from #1127)
+      - @PR9000 (#2911 from #1422)
+      - @romanov (#2967 from #2492)
+      - @Shinken009 (#2952 from #2217)
+      336 pull requests merged since v0.12.1: 187 from the community, 128 from maintainers and 21 dependency updates.
+      Full Changelog: https://github.com/DeusData/codebase-memory-mcp/compare/v0.12.1...v0.13.0
+      Security Verification
+      Every binary published below was scanned by VirusTotal before smoke and soak testing, and the verdict for the exact shipped bytes is linked per product (decisive engines: 60–67).
+      Every shipped binary was clean.
+
+      | Product              | Shipped binary                                                   | VirusTotal verdict |
+      | -------------------- | ---------------------------------------------------------------- | ------------------ |
+      | linux-amd64          | 5f0607774d6f84eabc72f1cda98f3dc8d57423a0189e4679921996753dea596e | clean              |
+      | linux-arm64          | 40dbe434a6ed4e3afe5f6503bf74eeed28374cb787c2955b9d61e692a375b136 | clean              |
+      | linux-amd64-portable | 5de0b8c9dcf511fe1960c5f42f1b06f3bb9426a3a1beb5e7b3c7bb12567b090e | clean              |
+      | linux-arm64-portable | 3760b10a83dc2a1589f829088da74f2b236f52b864e5fa010c98d6d57f70f4d3 | clean              |
+      | darwin-amd64         | 4fb55ff65d71e8393e17c22049cbd723bd112d2340cd3a966d504d80733a5507 | clean              |
+      | darwin-arm64         | df8711411e27b5b5c9898f7a4a24e44327e082f333152e6fddb0c6de8265e9a3 | clean              |
+      | windows-amd64        | cff0f3e761b3ac63200447f3673be7f087de87393c0e671978b22efb3ecc68dd | clean              |
+      | windows-arm64        | 4320f994ab781eebf14816f838be32fdabf5e4780e83ca8deeae7e37aa4b1ab1 | clean              |
+
+      Selection is tuple-local and defaults to stripped. The selected executable SHA-256 was verified again after packaging; archive containers were not redundantly submitted to VirusTotal. Their hashes remain available in checksums.txt.
+      Durable evidence: candidate provenance, candidate VirusTotal results, selection decisions.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/DeusData/codebase-memory-mcp/releases/tag/v0.13.0
+  ReleaseTime: 2026-12-09T20:37:26.0000000Z
