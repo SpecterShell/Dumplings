@@ -39,7 +39,11 @@ if ($Update.NeedsMetadata) {
       $ReleaseBody = $Release.body
       $FormattedNotes = $ReleaseBody | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
       if ($FormattedNotes.Length -gt 10000 -and $ReleaseBody.IndexOf('### Changes list') -gt 0) {
-        $FormattedNotes = $ReleaseBody.Substring(0, $ReleaseBody.IndexOf('### Changes list')).TrimEnd("`r", "`n", '-', ' ') | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+        $TrimmedBody = $ReleaseBody.Substring(0, $ReleaseBody.IndexOf('### Changes list')).TrimEnd("`r", "`n", '-', ' ')
+        if ($ReleaseBody -match '(?m)^.*Full Changelog.*$') {
+          $TrimmedBody = "$TrimmedBody`n`n$($Matches[0].Trim())"
+        }
+        $FormattedNotes = $TrimmedBody | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
       }
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
