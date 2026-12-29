@@ -1,4 +1,4 @@
-﻿param($Context)
+param($Context)
 
 $Object1 = Invoke-GitHubApi -Uri 'https://api.github.com/repos/Liu-Bot24/dsh-tunnel-client/releases/latest'
 
@@ -20,7 +20,7 @@ if ($TaskUpdate.NeedsMetadata) {
 
     if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
       $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-      $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node -and -not ($Node.Name -match '^h[1-6]$' -and $Node.InnerText -match '下载|Downloads?|SHA-256|校验|更新预览插件'); $Node = $Node.NextSibling) { $Node }
+      $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node -and -not ($Node.Name -match '^h[1-6]$' -and $Node.InnerText -match '下载|Downloads?|SHA-256|校验|选择安装包|更新预览插件'); $Node = $Node.NextSibling) { $Node }
       $ReleaseNotes = $ReleaseNotesNodes | Get-TextContent | Format-Text
       if (-not [string]::IsNullOrWhiteSpace($ReleaseNotes)) {
         # ReleaseNotes (zh-CN)
