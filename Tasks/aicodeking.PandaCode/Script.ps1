@@ -34,18 +34,29 @@ if ($Update.NeedsMetadata) {
         if ($Node.Name -match '^h([1-6])$') {
           $HeadingLevel = [int]$Matches[1]
           if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-            $Skip = $Node.InnerText -match "^\s*(?:What'?s Changed|New Contributors|Installing)\s*$" -or ($Node.InnerText -match '^\s*\[' -and $Node.InnerText -notmatch [regex]::Escape($Version))
+            $Skip = $Node.InnerText -match "^\s*(?:What'?s Changed|New Contributors|Verification|Installing)\s*$" -or ($Node.InnerText -match '^\s*\[' -and $Node.InnerText -notmatch [regex]::Escape($Version))
             if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
           }
         }
         if ($Skip -and $Node.Name -eq 'p' -and $Node.InnerText -match '^\s*Full Changelog') { $Skip = $false }
         if (-not $Skip) { $Node }
       }
+      $ReleaseNotes = $ReleaseNotesNodes | Get-TextContent | Format-Text
+      if ($ReleaseNotes.Length -gt 10000) {
+        $Kept = [System.Collections.Generic.List[string]]::new()
+        $Len = 0
+        foreach ($Line in ($ReleaseNotes -split '\r?\n')) {
+          if ($Len + $Line.Length + 1 -gt 10000) { break }
+          $Kept.Add($Line)
+          $Len += $Line.Length + 1
+        }
+        $ReleaseNotes = ($Kept -join "`n").Trim()
+      }
       # ReleaseNotes (en-US)
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+        Value  = $ReleaseNotes
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No meaningful release body for version $($Update.CandidateState.Version)"
