@@ -1,0 +1,37 @@
+StateFormat: 2
+State:
+  Version: 1.0.2
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/Ciao1019/ArcMD/releases/download/v1.0.2/arcmd-setup-1.0.2-amd64.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      Important
+
+      ArcMD 1.0.2 支持自由选择 单空间独立 Git 仓库或全空间共享仓库，新增 Mermaid 四大原生数据图表（桑基图、饼图、四象限图、XY 柱状/折线图）与 正文图片路径原地查看和修复预览，并显著优化长中文与公式混排文档的滚动流畅度，同时补齐局域网本地 AI 服务、macOS 单字重字体合成加粗、⌘/Ctrl 滚轮缩放开关与 Linux AppImage 增量更新支持。
+      Git 仓库模式自由选择（单空间 / 全空间）
+      兼顾「多空间打包迁移」与「工作/私人空间分库推送」两种习惯：升级后自动保留你原有的 Git 配置不变（1.0.1 全空间共享仓库与 1.0.0 单空间独立仓库均不受影响）；首次启用 Git 时由面板引导选择（默认单空间独立仓库），后续可随时在面板「⋯」菜单、设置 → 空间或命令栏切换。切换前会清晰说明受影响仓库与未提交改动，不迁移历史也不改动文档，另一套仓库原样保留以便随时切回；切回单空间模式时自动将 1.0.1 归档在 git-backups/ 中的旧 .git 目录还原到各空间。同时防止单空间与共享远端混用、按仓库隔离登录凭据，并在面板标题清晰标示当前所属仓库。#565
+      原生 Mermaid 四大类数据图表与流程图增强
+      原生渲染引擎新增四大类常用数据图表：桑基图（sankey / sankey-beta，支持 RFC-4180 CSV 流向解析、环路检测与悬停节点/流向高亮）、饼图（pie，支持 showData、智能百分比格式与首尾切片防撞色）、四象限图（quadrantChart，四色象限与 8 方向防重叠点标签避让）与 XY 柱状/折线图（xychart / xychart-beta，支持垂直与水平方向、自动类目扩展与多行换行、坐标轴自动防溢出）。已同步集成至 / 菜单、格式工具栏图表子菜单与命令栏，支持屏幕绘制、矢量 PDF、PNG 与 HTML SVG 导出；语法报错精确对应原始行号。流程图同步扩展至 9 套色板并支持按分支自动着色，平行带标签连线不再重叠。#552 #548
+      正文图片路径原地查看、复制与修复预览
+      点击正文图片右上角的 </> 按钮（小图可通过右键菜单进入，失效图片可直接从错误卡片进入），即可在图片上方展开路径源码输入框并自动选中地址，方便一键查看、复制或修改。编辑路径时原地实时预览图片加载效果，按 Enter 或勾选应用、按 Esc 或点外部取消；草稿不会触发自动保存，仅更新当前引用而不改动原图文件，确认修改仅记一次撤销记录。#559
+      长中文与公式混排文档滚动性能优化
+      针对超长虚拟化文档中混合中文正文与行内 LaTeX 公式的渲染路径完成深度优化：消除 Pretty 智能断行在纯中文与行内公式段落上触发的无效重复排版搜索（混合段落排版微基准耗时降低 82.3% / 提速 5.66×，内存分配减少 65.9%），同时在滚轮平滑滚动期间引入有界帧间预排版（按滚动方向提前预热 400 DIP、单次上限 3 段 / 750 μs 预算，切换导航或调整窗口时即时取消），在 120 Hz 实测中将普通与快速滚动掉帧率分别降低 77.0% 与 67.6%。#551
+      体验增强、字体排版与稳定性修复
+      - 支持关闭 ⌘ / Ctrl + 滚轮（或触控板）页面缩放 在「设置 → 快捷键 → 视图与分屏」的「批注栏」下方新增「按住 ⌘ 滚动缩放」（Windows / Linux 显示 Ctrl）开关，默认开启以保持兼容；关闭后按住修饰键滚动鼠标滚轮或触控板双指滚动仅正常滚屏，不再误触页面缩放，双指捏合、快捷键、比例按钮与菜单缩放仍保持可用，即时应用于已打开的正文、书籍阅读器与更新日志。#531
+      - 局域网私有 IP 本地 AI 服务支持 HTTP 并免填 API Key 内置空间问答 AI 服务地址校验放宽至本地与局域网私有 IP（IPv4 / IPv6 私有地址及 localhost / 回环地址），可直接通过 http://192.168.x.x 等局域网地址连接 Ollama、vLLM、LM Studio 等自部署模型服务且无需填写 API Key；公网域名与公网 IP 仍强制要求 HTTPS 与 API Key；界面文案同步统一为「本地服务」。#560
+      - macOS 单字重字体合成加粗与本地字体字重名修正 修复 macOS 下仅安装常规字重的字体（如霞鹜文楷 Regular、华文仿宋、华文楷体等）加粗后与普通文字外观无异的问题：按中文与拉丁字形分别检测是否解析到同一字形面，仅在缺失独立粗体时自动施加轻量合成加粗描边，原生粗体/Medium 字体渲染保持像素一致；同时「设置 → 外观 → 本地字体」优先读取 OpenType 排版子族名（name ID 17），修复如霞鹜文楷 Medium 误显示为 Regular 的问题（已有导入字体重启即自动修正）。#562 #564
+      - 修复窗口缩放后平滑光标失效与后台 CPU 占用 修复虚拟化长文档在拖拽调整窗口、最大化或半屏后批量补排循环误判缓存导致 resizing 状态卡死的问题，恢复平滑光标移动并消除空载 CPU 占用；同步补全 AI 问答侧栏滑动与侧边栏拖拽释放后的编辑器状态通知。#555
+      - 数据库 CSV 欧洲小数逗号识别与 PDF 展示体字重过滤 CSV 导入数据库时按整列智能推断逗号语义，自动正确读取 1,5、0,125、1.234,56 等逗号小数而不丢失小数点，同时完整保留 $1,200、12%、1,234 等传统格式（覆盖新建数据库、追加导入与 Notion 导出）；PDF 导出发现系统字体时自动跳过 Black / Heavy / Condensed / Outline / Rounded / -Blk / -Cn 等极端展示体字重并结合 OpenType name 表校验，防止装饰或极粗字重劫持正文默认无衬线体。#558 #548
+      - Linux AppImage 内嵌更新元数据与 .zsync 增量更新 为 AppImage 内嵌 X-AppImage-* 桌面元数据与 gh-releases-zsync 更新标识，并随 Release 同步发布 .AppImage.zsync 校验文件与 SHA-256 清单，支持通过 AppImageUpdate 进行增量更新。#550
+      Tip
+
+      感谢 @tajiaoyezi、@zhoustack、@M3tar、@DevilGenius、@Fullzoon 和 @flaviomartil 为 1.0.2 正式版贡献代码与修复！
+      下载、安装与升级说明
+      可在应用内点击「检查更新…」，通过 Homebrew（桌面版 brew upgrade --cask arcmd 或 brew install --cask ciao1019/tap/arcmd，独立命令行 brew upgrade arcmd-cli 或 brew install ciao1019/tap/arcmd-cli）升级，或前往 GitHub Releases 下载 macOS、Windows、Linux（含支持 .zsync 增量更新的 .AppImage）和 Android 正式版安装包。
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/Ciao1019/ArcMD/releases/tag/v1.0.2

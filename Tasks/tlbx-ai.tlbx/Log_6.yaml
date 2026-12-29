@@ -1,0 +1,122 @@
+StateFormat: 2
+State:
+  Version: 12.32.0
+  Installer:
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/tlbx-ai/tlbx/releases/download/v12.32.0/tlbx-setup-win-x64.msi
+  - Architecture: x86
+    InstallerType: wix
+    InstallerUrl: https://github.com/tlbx-ai/tlbx/releases/download/v12.32.0/tlbx-setup-win-x86.msi
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/tlbx-ai/tlbx/releases/tag/v12.32.0
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      What's Changed
+      All changes since v12.27.6:
+      v12.27.7-dev: Stabilize Android Device View H.264 streaming
+      - Increased Android ADB screenrecord read buffer to 64 KiB and idle tail-NAL flush delay from 12 ms to 65 ms to stop cutting H.264 NAL units mid-frame over Wi-Fi and USB bursts
+      - Upgraded AnnexBNalParser to assemble multi-slice H.264 access units, detect mid-NAL flush truncations, suppress dependent deltas until keyframe resync, and trigger immediate screenrecord restarts for clean IDR recovery
+      - Raised Android screenrecord streaming bitrate from 1 Mbps to 4 Mbps and bounded segment duration to 60 s for sharper UI text and periodic clean keyframes
+      - Added WebSocket H.264 resync control handshake and automatic WebCodecs decoder recovery before falling back to PNG frame polling
+      v12.27.8-dev: Persistent mobile AI consent, RDP/VNC username memory & Passkey vault unlock
+      - Replaced per-session mobile AI sharing prompt with a one-time 'Always allow' consent persisted on device until explicitly revoked in app settings
+      - Added automatic RDP/VNC username memory per peer and protocol with prefill, clickable suggestion chips, and smart password focus
+      - Extended tlbx Secret Vault login saving and unlocking to both RDP and VNC connections
+      - Added WebAuthn Passkey and biometric unlock (Windows Hello, Touch ID, Face ID, Android Biometrics, security keys) for tlbx Secret Vault alongside the installation password fallback
+      v12.27.9-dev: Claude provider-started turns and MCP TLS interception diagnostics
+      - Own provider-started Claude Code turns (e.g. background task notifications, ScheduleWakeup, Monitor) without requiring an active native /goal, preserving stream, assistant, tool, and result events in Agent Controller history (PR #946, co-authored with @Lockt4r)
+      - Surface TLBX_MCP_TLS_INTERCEPTED with the intercepting certificate issuer and origin-appropriate remediation when the native MCP stdio adapter's TLS pin fails, with fail-fast handling and reconnect state reset (PR #947, co-authored with @Lockt4r)
+      - Add GitHub issue and PR templates and refresh README quickstart and contributor docs (PR #949)
+      v12.27.10-dev: Best-match ML-KEM-1024 + P-256 hybrid Link v3 handshake
+      - Added best-match OS-native ML-KEM-1024 + P-256 ECDH hybrid key agreement to Link v3 (.NET 11 MLKem.IsSupported) with automatic classic P-256 fallback
+      - Advertised host ML-KEM-1024 capability in encrypted Link v3 presence for green/yellow PQ status indicators on lnk.tlbx.ai
+      v12.28.0-dev: Pixel Watch Voice Session, Meeting Recorder & Sessions App
+      - Add Pixel Watch Wear OS companion app with real live session viewer (ACP chat history and terminal output) and voice prompt button replacing text input
+      - Add full-duplex Watch Voice Session bridged over Wear ChannelClient and phone WebView into tlbx /ws/voice with hardware AEC/NS and wrist tool confirmations
+      - Add background Watch meeting audio recorder (hardware AAC-LC .m4a with 55-minute auto-rollover, durable offline phone queue, chunked server upload, and Web UI playback with on-demand OpenAI transcription)
+      - Redesign tlbx Cockpit WFF Watch Face with 0-FPS Voice, Recorder, and tlbx App action buttons below the preserved total/active/idle status row, battery capsule, and Health Connect sleep display
+      - Extend Android release packaging to export matching signed tlbx-wear.apk and DEX-free tlbx-watchface.apk alongside tlbx.apk and tlbx.aab
+      v12.28.1-dev: Dependabot dependency updates (Claude SDK 0.3.353, Frontend, Android Gradle 9.9.4, Actions)
+      - Updated ClaudeBridge to @anthropic-ai/claude-agent-sdk 0.3.353, @anthropic-ai/sdk 1.23.0, @modelcontextprotocol/sdk 1.32.3, and hono 4.13.28 with rebuilt bridge bundle
+      - Updated Server frontend dependencies (markdown-it 15.1.1, prosemirror-inputrules 1.7.0, prosemirror-model 1.25.13, postcss-selector-parser 7.2.1, eslint 10.17.0, typescript-eslint 8.76.0, stylelint 18.2.0, vitest 5.1.2, TypeScript compiler 7.1.2)
+      - Updated Android connector build chain (Gradle 9.9.4, AGP 9.5.3, Kotlin 2.5.0, Protobuf 4.37.1, Netty 4.2.22, ZXing 3.6.0, play-services-wearable 20.0.1) with refreshed lockfiles, verification metadata, and ThreadConstraint lint fix
+      - Updated GitHub Actions workflows and marketing tooling dependencies
+      v12.28.2-dev: Subscription-backed Cloud Devices in Sidebar
+      - Added Cloud Devices to the sidebar alongside Link remote devices with distinct CLOUD badges and provider icons for subscription-authenticated CLIs (OpenAI Codex Cloud, Anthropic Claude Cloud, GitHub Copilot agent tasks, and Google Antigravity remote agents) without pay-per-token API key cost traps
+      - Added live GitHub Copilot cloud task discovery (gh agent-task list) and persistent cloud session tracking for starting, attaching by session ID or URL, browsing, opening in web, and teleporting Claude cloud sessions (--teleport) into terminals with automatic focus deduplication
+      - Added Settings toggle (Show Cloud Devices in Sidebar) across all 10 locales, air-gapped enterprise policy enforcement for /api/cloud/*, and Windows LocalSystem user-context boundary compliance
+      v12.29.0-dev: Google Gemini 4 Live Voice with Direct ACP Tools & Secret Vault AI Keys
+      - Add Google Gemini 4 Live as direct voice engine via Google AI Studio API key (no separate worker model required) with 24 kHz to 16 kHz audio resampling for browser and Pixel Watch compatibility
+      - Add 9 direct server-side ACP and terminal voice tools (list_sessions, read_session, send_prompt, interrupt_session, create_acp_session, create_terminal_session, resolve_approval, select_session, close_session with confirmation)
+      - Add Voice model selector in AI & Voice settings to switch back to OpenAI GPT-Live 1.1 worker orchestration at any time, with dynamic sidebar voice options
+      - Store and link AI & Voice provider API keys inside the encrypted tlbx Secret Vault with safe unlink for custom entries, automatic legacy migration, and Vault import auto-discovery
+      - Update Ai.Tlbx.VoiceAssistant.Provider.OpenAi and Provider.Google to 11.18.0 and Ai.Tlbx.Inference to 2.12.0
+      v12.29.1-dev: Unified Cloud Devices UX, Live Discovery & New Session Targets
+      - Unified Cloud Devices in the sidebar to match in-scope tlbx Link peers: removed the inline '+' header buttons and empty-state New/Attach/Browse action bar, replacing them with calm 'No open sessions' status and automatic refresh on expand
+      - Added Cloud Devices as first-class targets in the New Session dialog (with inline prompt and environment/repo inputs plus local folder repo context), also reachable via right-click 'New Terminal' on any Cloud Device header
+      - Added live subscription-backed cloud session discovery and auto-attach for OpenAI Codex Cloud (/backend-api/wham/tasks/list and /wham/environments), Anthropic Claude Cloud (/v1/sessions), GitHub Copilot (gh agent-task list), and Google Antigravity remote conversations
+      v12.29.2-dev: Voice Sidebar Redesign & Secret Vault Key Setup Modal
+      - Open a searchable tlbx Secret Vault key-setup modal when starting Voice without a configured provider API key, allowing one-click secret linking or direct vault save and immediate session start
+      - Include Secret Vault entry descriptions and tags in /api/ai/settings metadata to power provider-aware secret search without exposing secret values
+      - Redesign Voice Assistant sidebar controls with a full-width primary Start/Stop button, clean icon Chat button, inline Recordings count pill, clickable missing-key status, and untruncated voice dropdown labels
+      v12.29.3-dev: Intentional Claude Cloud Threads in Agent Chat
+      - Anthropic Cloud opens an empty Agent Controller chat thread from Start a New Session; the first message creates the remote Claude Code session using your signed-in Claude subscription OAuth (no pay-per-token API key), and follow-up turns stream directly in the same chat.
+      - Removed the prompt input box from Start a New Session for all cloud targets so cloud sessions keep only optional environment/repository/project selection.
+      - Clicking an existing Anthropic Cloud session in the sidebar attaches directly in the normal Agent Controller chat, replays its history, and supports follow-up turns.
+      - Added Anthropic Cloud environment discovery (/v1/environment_providers) and automatic OAuth token refresh for Cloud Devices.
+      v12.30.0-dev: Voice Cross-Device Tools, Agent Config, NativeAOT Schema Fix & Voice History API
+      - Fix NativeAOT trimming of Gemini 4 Live voice tool parameter schemas via VoiceToolRoots.xml and explicit [Required]/[Description] metadata so read_session, send_prompt, and all 13 voice tools receive complete parameter schemas
+      - Add cross-device Link v3 scope support (peer parameter + list_peers), bookmark/path discovery (list_bookmarks), harness/model catalog (list_harnesses), live ACP agent configuration (configure_session for model, effort, plan/permission/fast mode, native configOptions, and topic), and enhanced stop controls (interrupt_session with tool-call cancel and automation/queue stop)
+      - Fix idle ACP session state reporting (idle_ready + canSendPrompt=true instead of bare completed) and switch send_prompt to EnsureAttachedAsync + SendComposerTurnAsync so voice reliably delivers prompts to idle and running ACP sessions
+      - Add server-side VoiceHistoryStore persisted to voice-history.json for both Gemini 4 Live and OpenAI GPT-Live sessions with REST endpoints (/api/ai/voice/history, /api/ai/voice/history/{id|latest}), native tlbx MCP tools (voice_history_list, voice_history_get, voice_recordings_list, voice_recording_get), and automatic browser chat panel hydration on reload
+      v12.30.1-dev: Compact Mobile Agent-Chat Tools & Changes Spacing
+      - Reduce coarse-pointer min-height on collapsed Agent Chat Tools, Changes, and command disclosure summaries from 44px to 26-28px on mobile so adjacent summary rows sit tightly without wasted vertical gaps
+      - Preserve compact vertical padding and consistent horizontal column inset for tool-activity, file-changes, compact-tool, and command entries under the 720px mobile breakpoint
+      v12.30.2-dev: Show Cloud Devices in Sidebar Only While Active
+      - Cloud device sections (OpenAI Cloud, Anthropic Cloud, GitHub Copilot, Google Cloud) now appear in the sidebar only while at least one active cloud session is running, queued, or attached locally.
+      - Background polling continues for all signed-in cloud subscriptions so newly active remote sessions automatically appear in the sidebar, while all signed-in cloud targets remain available in Start a New Session.
+      - Separated idle cloud session status from running so finished Anthropic and Google cloud threads do not show as active in the sidebar.
+      v12.31.0-dev: UI State Machine Reliability (AgentView, ACP, SmartInput, Voice, Web Preview & Action Graphs)
+      - AgentView: fix scroll snap-back on disclosure toggles, frozen resize anchors, stuck scrollbar drag-preview mode, stalled history window commits/jumps, broken activation/stream/hidden-tab resume states, dropped Usage History period switches, and /btw, automation, file-review, and request DOM state glitches
+      - ACP, Session Launcher, SmartInput & Voice: preserve Escape/Stop across optimistic session migration, guard overlapping turn submissions, prevent QuickSettings/Goals/WebSocket state races, fix Session Launcher clone/target-switch lockups and Resume picker stale responses, harden SmartInput/RichComposer/Pending Queue/DraftSync/Push-to-Talk synchronization, and fix Voice/WebAudio/Recordings lifecycle races
+      - Action Graphs, Web Preview, Files, Devices, Mods & Transport: fix Action Graphs view-close UI lockup and stuck canvas gestures, Web Preview/Detached Popup tab-switch and detach races, File Viewer/Browser/PDF modal/diff/print deadlocks, Android device switch/stream stalls, Mod live-update recovery, Mux/Terminal hidden-tab recovery without false DOM-renderer downgrade, and Auth/Update/Layout/Settings/Commands state races
+      v12.31.1-dev: Frontend Idle CPU & RAM Footprint Reduction
+      - Eliminate idle frontend CPU/GPU churn: replace non-composited mask-position/box-shadow/left/background-position animations with GPU-composited transitions, remove heavy backdrop-filter stack from scrolling AgentView canvas and footer, fix hidden always-on spinners in terminal transfer overlay and collapsed network section, pause ambient pulses when window is inactive/hidden, and suspend WebAudio AudioContext when voice playback/recording is idle
+      - Stop unnecessary polling and layout cascades: diff remote peers and cloud devices polls before re-rendering sidebar, skip forced reflows on collapsed session notes inputs, pause hidden-tab heartbeats and web-preview status pollers, fix managerBar ResizeObserver self-observation and modRuntime ctx.raf cleanup leak, and avoid redundant Action Graphs redraws
+      - Cut frontend RAM footprint: lazily allocate KittyVirtualImages canvases only when images exist, stop eager xterm.js creation for unvisited sessions, detach hidden terminal WebGL contexts after 15s idle, lower default scrollback to 3000 lines, tighten AgentView hidden render cache and clear measurement buckets, and clean up all subsystem resources when sessions close remotely
+      v12.31.2-dev: Instant ACP Switching with Lightweight Background Streams & Idle Preview/Worker Cleanup
+      - AgentView background streaming: keep hidden ACP sessions subscribed for instant 0ms switching with up-to-date user and assistant messages, while stripping heavy tool, diff, and reasoning bodies/streams until the session is focused, and batch starting/working turn bursts
+      - Web Preview cleanup: recover saved previews on startup only for the active session, remove closed iframe elements from the DOM on unload instead of keeping offscreen 1280x800 layout alive, and automatically unload untouched hidden preview iframes after 3 minutes
+      - Worker and composer memory hygiene: lazily spawn NativeHistoryDecoder and terminate idle background Web Workers (history decoder, compressed frame decoder, terminal path scanner) after 30s idle, and prune empty inactive ProseMirror editor states on session switch
+      v12.31.3-dev: Fix ACP History Scroll Snap-Backs & Streaming Paging
+      - Keep scrolled-up ACP readers anchored to their current window instead of snapping back to the bottom on foreground refreshes, busy-stream watchdog probes, and busy-to-idle transitions
+      - Allow upward history paging and slice merging while an ACP session is actively streaming new patches on the live tail
+      - Separate committed viewport swaps from rejected pending snapshots so rejected windows never consume wheel deltas or clear scroll anchors
+      - Clear orphaned pending layout anchors after window replacements and preserve reading anchors when hidden session DOM is released across 3+ sessions
+      - Render navigator jump targets before flushing queued history requests so progress-bar seeks cannot snap back
+      v12.31.4-dev: Default Agent Start Directory & Watch Instant Session
+      - Add Default Agent Start Directory setting (Settings → Voice & Agents) as the default workspace for new ACP/agent sessions and watch instant sessions
+      - Add Wear OS Instant Session flow (magic-star button) to dictate a prompt and launch a new tlbx agent session directly in the configured agent start directory
+      - Upgrade tlbx Cockpit watchface with 5 selectable chronograph styles, functional bezel arcs (steps, battery, live active/idle agent ratio, minute pointer), 2-way chat Voice icon, and 1-tap neutral notepad audio recorder toggle
+      v12.31.5-dev: Zero-Firewall Loopback Link, Mobile Cold-Start & Launcher Polish
+      - Added loopback-only (127.0.0.1 ephemeral port) Link v3 WebSocket listener with strict Origin validation and full mutual P-256 + ML-KEM-1024 + AES-256-GCM E2EE so same-machine browsers connect directly without OS firewall rules
+      - Accelerated mobile cold starts and eliminated empty-shell/touch-bar flash states, parallelized ACP attach with history restore, added Resuming conversation status for existing sessions, deferred startup cloud/background probes, warmed ConnectV3 standby workers eagerly, and cached TURN DNS
+      - Enlarged pasted and inline ACP prompt images with hover-only single-line non-wrapping labels
+      - Made Session Launcher bookmarks compact with drag-and-drop reordering, MachineName (here) host label, and persistent Cloud Agents toggle (default off)
+      - Added headless phone wake with 0-ms WebView handoff for Pixel Watch, single-flight Watch state sync without startup history storm, and round-display-safe Wear OS layouts
+      v12.31.6-dev: Fix ACP Prompt Image Overlap & Android Loading Spinner
+      - Fixed virtualized ACP history rows with inline or attached images overlapping following assistant output when optimistic user prompts settle into canonical rows or async thumbnails finish loading
+      - Reset ResizeObserver subscriptions on mutated history rows, added capture-phase canvas media load re-measurement, bound already-registered image thumbnails synchronously with cached natural dimensions, and included image height in initial row estimates
+      - Added a centered GPU-composited loading spinner in the Android app hydration state (link.js) during cold starts
+      Release integrity
+      Native archives include the latest available platform-specific SPDX scan snapshot. Fresh scans run only in Tests (on demand); snapshots may predate this build. Archive and snapshot digests have GitHub build-provenance attestations. Installers and the built-in updater additionally verify a signed manifest and all packaged-file hashes.
+      Verification guide · Security policy
+      Platform availability
+      Available: linux-arm64, linux-x64, osx-arm64, win-x64, win-x86.
+      On demand: osx-x64 (manual Release workflow, platform=osx-x64).
+      Unavailable in this release: none.
+  ReleaseTime: 2026-12-29T00:02:52.0000000Z

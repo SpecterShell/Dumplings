@@ -1,0 +1,56 @@
+StateFormat: 2
+State:
+  Version: 0.11.1
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/fwilhe2/grind/releases/download/v0.11.1/grind-win32-0.11.1-x86_64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      What changed
+      Changes
+      - There are samples for converting uploaded documents to PDF on Knative, Google Cloud Run, AWS Lambda and Azure
+        Container Apps: a container file to build and what each platform needs to run it.
+      - Typing in a large spreadsheet is much faster: an edit recalculates only the formulas that depend on it. With
+        50,000 formulas, every edit used to recalculate all of them. The first edit after opening a file still does.
+      - Saving a large spreadsheet after an edit takes about half as long, and opening one is about a quarter faster. Every
+        check that nothing in the file is lost is still made.
+      - Every language setting is in one place: Languages… in every window opens the page of Preferences with the
+        language of menus and messages, what spelling checks and what grammar checks. It replaces Interface Language…
+        and the Spelling Language menus, and is :languages in the terminal. The status bar's picker still chooses the
+        spelling language. A change to spelling or grammar in Preferences applies at once to the open document.
+      - The Windows app gives unsaved work back after a crash or a power cut, as the other clients do: it offers it at
+        the next start, or when the file is opened again.
+      - Opening a large spreadsheet, Excel, Word or CSV file in the browser no longer freezes the page: a dialog says what
+        is opening, and Cancel leaves everything as it was.
+      - A screen reader can read a spreadsheet in the browser: every cell with its row and column, the heading the column
+        has, whether a formula made it, its comment and what is selected. A number too wide for its column is read in full,
+        and what a formula being typed may be completed with is said.
+      - A screen reader can explore a spreadsheet in the Windows, GNOME and Mac apps: every cell with its row, its column and their
+        headings, what it shows, whether a formula made it, its comment and what is selected.
+      - In the GNOME and Mac spreadsheets a screen reader also says the heading of the column or row you move to, and
+        that a formula made the value.
+      - grind-wasi --wasm also runs a component that was compiled before, so its first run is as fast as the others.
+      Fixes
+      - In the GNOME spreadsheet, going far past the cells in use, with Page Down or to an address, left the selected
+        cell out of the window. The sheet now scrolls to it.
+      - In the browser with grind serve, renaming, saving or deleting a document right after another of
+        these is no longer refused with “Still busy with the server” while the list of documents loads.
+      - In the Windows app, Ctrl+S while a cell is being typed stores the cell and saves. It did nothing. After saving
+        that way the title no longer says that the document has unsaved changes.
+      - In the Windows app, closing the window, starting a new document or opening another in the middle of typing
+        the first change into a cell lost what was typed without asking. It now asks whether to save.
+      - In the GNOME spreadsheet, closing the window or opening another document in the middle of typing the first change
+        into a cell lost what was typed without asking. It now asks. Ctrl+S in the middle of typing now saves the cell too.
+      - In the browser, leaving the page in the middle of typing the first change into a cell lost what was typed without
+        asking. The browser now asks.
+      - On the Mac, saving, closing or quitting in the middle of typing a cell left out what was typed. It is now stored
+        first. A formula that cannot be read keeps the window open.
+      - Undo and redo in a text document put the caret where the text changed. After a redo it could stand one letter
+        short of the end.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/fwilhe2/grind/releases/tag/v0.11.1
+  ReleaseTime: 2026-12-29T00:15:36.0000000Z
