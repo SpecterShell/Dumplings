@@ -1,0 +1,170 @@
+StateFormat: 2
+State:
+  Version: 5.1.203
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.203/omo-windows-x64.exe
+  - Architecture: arm64
+    InstallerType: portable
+    InstallerUrl: https://github.com/code-yeongyu/oh-my-openagent/releases/download/v5.1.203/omo-windows-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      What changes for you
+      Full access decides about tool calls only. Trusting a project is a separate decision: type /trust once and restart, or start with --approve for one run.
+      If you rely on a project's own MCP servers or extensions, type /trust in that project once before you update.
+      Changed
+      - Settings of a project that start a program (npmCommand, shellPath, sessionDir and a few others in .omo/settings.json or .pi/settings.json) count once you have trusted the project with /trust, or for one run with --approve. The same holds for a project's choice of built-in extensions, and for permission rules that would allow more than your own. A project's rules that are stricter than yours always count.
+      - defaultProjectTrust: "always" covers a project's extensions, hooks, packages, MCP servers, skills, prompts and themes. It doesn't cover the settings and rules above. OmO says so at the start.
+      - No trust needed: a project's AGENTS.md, its rule files, skills that are only text, and omo.jsonc. Some keys in omo.jsonc count only in your own file; OmO ignores them in a project's.
+      - A task that runs inside the session but works in another folder, such as an isolated copy, follows the trust you saved for that folder or for a folder above it.
+      - deny and ask rules may use the names of the tools, such as write, glob, find and ls. An allow under such a name is ignored, and OmO tells you which name to use instead. If a deny or ask rule for bash names more than the command, OmO tells you at the start which spelling to use.
+      Fixed: scrolling back no longer shows the conversation several times. In a terminal multiplexer and on Windows, each switch between light and dark wrote the whole conversation into the scrollback again. Now only the visible part is drawn again; with an image on the screen the old way can still happen. Lines that arrived while you came back to the window could be missing there; now they are kept (senpi#10002). We saw the light and dark switch work better in a real DoriTerm window and in tmux and herdr panes on Linux. The missing lines we reproduced and cured in a herdr pane only. We didn't test on Windows. When a short conversation grows quickly, an old input box is no longer left in the scrollback; that part is covered by the renderer's own tests only (senpi#9989).
+      Fixed: a visible browser opens without an empty extra window, and its pages follow the window's size. When an agent opens the first page in a browser it starts itself, you see one window. Each further page still gets a window of its own. When you resize a window, its page follows, unless a fixed size was set (omowright#476). We tested this with a real Chrome window on Linux and on a Mac, where we made the window smaller but not larger again. We didn't test on Windows.
+      Changed
+      - Full access decides about tool calls only; trusting a project is a separate decision (/trust or --approve) (senpi 2026.12.29-3). (#18172) (#18172)
+      - The remote SDK leaves two decisions to the device itself: whether to trust a project, and changes to a project's trust or settings. Make them on that device, in its terminal or its desktop app. An answer sent with command must name a question that is open there. (#18172) (#18172)
+      - A task that runs inside the session's own process but in another folder, such as an isolated copy, follows the project trust you saved for that folder, or for a folder above it. A decision you saved for a subfolder keeps counting there. Tasks in the session's own folder are unchanged. (#18172) (#18172)
+      Fixed
+      - The file tools of reflection and dream runs are limited to the memory folder and the files prepared for each run. (#18172) (#18172)
+      - Dream runs know all of their inputs, such as the skills usage, the memory audit and the token target, so expect them to tidy more. (#18172) (#18172)
+      - Scrolling back in a terminal multiplexer no longer shows the conversation several times after a switch between light and dark, and lines that arrive while you come back to the window are kept; with an image on the screen the repetition can still happen (senpi 2026.12.29-3, code-yeongyu/senpi#10002, code-yeongyu/senpi#9989). (#18172) (#18172)
+      - A visible browser opens without an empty extra window, and its pages follow the window's size (omowright 0.5.5). (#18172) (#18172)
+      - ef90db213e tracked internally): ask the engine for its trust choices once, while the file loads
+      - e1f26e99c0 docs(changes): add the change notes for #18172
+      - 6cf0c30789 docs(changelog): correct two entries of 5.1.202
+      - d43cd9b2f4 Merge release v5.1.202
+      - 27d9328730 chore(deps): pin omowright to 0.5.5
+      - 7269147a51 fix(task): follow the project trust saved for a child task's own folder
+      - bb83cc51e3 fix(remote): leave project trust and settings to the device itself
+      - 74660372c3 fix(memory): limit reflection and dream runs to their own files and name their inputs
+      - 2a7646867c Merge pull request #18152 from code-yeongyu/ci/pwsh-on-dedicated-macs
+      - c7cd01db18 Merge pull request #18128 from code-yeongyu/fix/close-test-children
+      Thank you to 1 community contributor:
+      - @doribot-ai:
+        - fix(computer): macOS QA helpers post no input while off the console
+        - fix(computer): stopping a sentinel helper survives its closed pipe
+        - fix(computer): read the console from this session's own dictionary key
+        - fix(computer): sentinel cleanup never replaces the cause of a stopped run
+        - feat(computer): add a seam for element actions and a cell stop to the report
+        - feat(computer): verify values and page changes in the session
+        - feat(computer): run several verified actions in one cell
+        - feat(computer): keep a lost answer blocking input when the engine is replaced
+        - fix(computer): keep a stop when the engine that made it is replaced
+        - tracked internally): model the steps of a verified cell
+        - tracked internally): cover cancelled input in the cell latch
+        - fix(computer): read the refs of the 14-step cell from its tree lines
+        - tracked internally): give the input latch its own tracked internally file
+        - Merge branch 'feat/cu1222-o4' into feat/cu1222-o6
+        - Merge branch 'feat/cu1222-o4' into feat/cu1222-o6
+        - fix(computer): tie a stop to the window its input went to
+        - fix(computer): count a page load only when it began after the Return
+        - refactor(computer): drop a latch rule that cannot apply
+        - Merge branch 'feat/cu1222-o4' into feat/cu1222-o6
+        - Merge branch 'feat/cu1222-o4' into feat/cu1222-o6
+        - feat(computer): generate the eval skill from one source and check its helper names
+        - tracked internally): run the skill's examples over the real engine in both kernels
+        - fix(computer): point the eval binding at its own skill
+        - tracked internally): prove what the page wait and the value read may not claim
+        - Merge branch 'feat/cu1222-o6' into feat/cu1222-k3
+        - Merge the app handle branch with current dev into the verified actions branch
+        - docs(changelog): note the verified actions of the computer eval binding
+        - Merge the verified actions branch with current dev into the eval skill branch
+        - Merge the changelog note of the verified actions branch
+        - docs(changelog): note the skill of the computer eval helpers
+        - fix(computer): confirm an unanswered write only by a change of its element
+        - fix(computer): let only the host decide what stops a Python cell
+        - fix(computer): find skill helpers named on a variable or without a call
+        - fix(computer): keep screen text from choosing the element in the skill example
+        - docs(computer): say where a click lands, what a busy batch sent and why a web field refuses
+        - Merge the app handle branch with its review fixes into the verified actions branch
+        - Merge the verified actions branch with its review fixes into the eval skill branch
+        - fix(computer): empty the event queue before a Return without a wait
+        - Merge the verified actions branch into the eval skill branch
+        - Merge the app handle branch into the verified actions branch
+        - Merge the verified actions branch into the eval skill branch
+        - fix(computer): let input through again only once the caller has the read
+        - Merge the verified actions branch into the eval skill branch
+        - docs(computer): say in which order to aim a click and when an error has no step
+        - fix(computer): keep an engine's stop when its answer never reached the caller
+        - Merge the verified actions branch into the eval skill branch
+        - Merge the branch below it, with dev, and rebuild the bundle
+        - Merge the branch below it, with dev, and rebuild the bundle
+        - docs(computer): tell the two kinds of error without a step apart
+        - fix(computer): close the input guard before reading its final signal
+        - fix(computer): drain the keys an ended lease withheld from the apps
+        - tracked internally): check the input guard's report under every interleaving
+        - tracked internally): prove how a guarded lease ends for every input
+        - fix(computer): give each lease its own limit for the keys it withholds
+        - fix(computer): withhold what the engine repeats after its lease ended
+        - tracked internally): check the shared drain under every interleaving
+        - tracked internally): show an entry overruling the user's click on a sibling window
+        - fix(computer): leave the user where he clicked while a window was being entered
+        - tracked internally): show what the guard and the entry miss of the user's input
+        - fix(computer): name a guard that was lost while its lease was set up
+        - fix(computer): judge a click during an entry by what the guard did with it
+        - tracked internally): end a guarded lease with the answer of the disarm
+        - Merge the branch below it, with dev, and rebuild the bundle
+        - Merge the branch below it, with dev, and rebuild the bundle
+        - Merge the branch below it, with dev, and rebuild the bundle
+        - Merge the branch below it, with dev, and rebuild the bundle
+        - Merge the branch below it, with dev, and rebuild the bundle
+        - Merge the branch below it, with dev, and rebuild the bundle
+        - Merge the branch below it, with dev, and rebuild the bundle
+        - Merge the branch below it, with dev, and rebuild the bundle
+        - Merge dev into the input guard branch
+        - Merge the branch below it, with dev, and rebuild the bundle
+        - Merge the branch below it, with dev, and rebuild the bundle
+        - Merge dev (70505f9df5) and rebuild the bundle
+        - Merge the branch below it, with dev, and rebuild the bundle
+        - tracked internally): model a read that never reached the caller, and plant faults in the verified cell
+        - Merge dev (e21ccfad35) and rebuild the bundle
+        - Merge dev (70505f9df5) and let the Windows guard answer the end of its lease
+        - tracked internally): plant the faults of the lease's end where the model has them now
+        - docs(changes): note how a computer-use lease ends (#18015)
+        - tracked internally): catch two faults of the held keys that no normal tracked internally saw
+        - Merge dev and take the QA helpers as the O8 branch has them
+        - tracked internally): let the hosted press probe use the shared way to a second desktop
+        - tracked internally): go back to the first desktop also when a probe fails
+        - Merge dev (4a482d2f14) and rebuild the bundle
+        - Merge the branch below it, with dev, and rebuild the bundle
+        - docs(computer): put three rules of the eval helpers right
+        - fix(codex-plugin): limit Windows submodule downloads and end the tree
+        - Merge dev (4f17486975) and rebuild the bundle
+        - Merge the branch below it, with dev, and rebuild the bundle
+        - Merge dev (4f17486975)
+        - Merge dev (230acdde43) and rebuild the bundle
+        - Merge the branch below it, with dev, and rebuild the bundle
+        - Merge pull request #18128 from code-yeongyu/fix/close-test-children
+        - Merge dev c7cd01db18 into fix/18126-windows-submodule-timeout
+        - Merge dev
+        - docs(changes): add the change note for #18150
+        - Merge pull request #18015 from code-yeongyu/feat/cu1225-guard-end
+        - fix(ci): require both platforms for an empty PR diff
+        - feat(ci): track added and removed lines with their source positions
+        - feat(ci): read native dependency graphs from both lock revisions
+        - fix(ci): select PR platforms from changed lines and OS inputs
+        - fix(ci): keep unselected native parity rows off platform runners
+        - fix(ci): distinguish manifest commands from file references
+        - fix(ci): pass the step summary path through the parity status tracked internally
+        - tracked internally): exercise changed-line canary and parity placement
+        - Merge pull request #17907 from code-yeongyu/feat/cu1222-o6
+        - Merge pull request #17909 from code-yeongyu/feat/cu1222-k3
+        - fix(memory): limit reflection and dream runs to their own files and name their inputs
+        - fix(remote): leave project trust and settings to the device itself
+        - fix(task): follow the project trust saved for a child task's own folder
+        - Merge pull request #18150 from code-yeongyu/fix/18126-windows-submodule-timeout
+        - Merge pull request #18159 from code-yeongyu/ci/narrow-platform-legs
+        - chore(deps): pin omowright to 0.5.5
+        - Merge release v5.1.202
+        - docs(changelog): correct two entries of 5.1.202
+        - docs(changes): add the change notes for #18172
+        - Merge dev into v5.1.203
+        - tracked internally): ask the engine for its trust choices once, while the file loads
+      omo-ai remains on 5.1.164 pending npm review.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.203
+  ReleaseTime: 2026-12-29T11:51:07.0000000Z
