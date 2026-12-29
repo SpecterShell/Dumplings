@@ -39,18 +39,27 @@ if ($Update.NeedsMetadata) {
         if ($Node.Name -match '^h([1-6])$') {
           $HeadingLevel = [int]$Matches[1]
           if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-            $Skip = $Node.InnerText -match "^\s*(?:What'?s Changed|New Contributors|Installing|Downloads?)\s*$" -or ($Node.InnerText -match '^\s*\[' -and $Node.InnerText -notmatch [regex]::Escape($Version))
+            $Skip = $Node.InnerText -match "^\s*(?:What'?s Changed|New Contributors|Installing|Downloads?|Flathub and Packaging)\s*$" -or ($Node.InnerText -match '^\s*\[' -and $Node.InnerText -notmatch [regex]::Escape($Version))
             if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
           }
         }
         if ($Skip -and $Node.Name -eq 'p' -and $Node.InnerText -match '^\s*Full Changelog') { $Skip = $false }
         if (-not $Skip) { $Node }
       }
-      # ReleaseNotes (en-US)
-      $Update.CandidateState.Locale += [ordered]@{
-        Locale = 'en-US'
-        Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+      $ReleaseNotes = $ReleaseNotesNodes | Get-TextContent | Format-Text
+      if ($ReleaseNotes.Length -gt 10000) {
+        $SummaryText = ($ReleaseNotesNodes | Where-Object { $_.Name -notin @('ul', 'ol') }) | Get-TextContent | Format-Text
+        if (-not [string]::IsNullOrWhiteSpace($SummaryText) -and $SummaryText.Length -le 10000) {
+          $ReleaseNotes = $SummaryText
+        }
+      }
+      if (-not [string]::IsNullOrWhiteSpace($ReleaseNotes)) {
+        # ReleaseNotes (en-US)
+        $Update.CandidateState.Locale += [ordered]@{
+          Locale = 'en-US'
+          Key    = 'ReleaseNotes'
+          Value  = $ReleaseNotes
+        }
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Update.CandidateState.Version)"
