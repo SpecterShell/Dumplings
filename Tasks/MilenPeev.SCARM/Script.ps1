@@ -1,22 +1,15 @@
 param($Context)
 
-$Object1 = Invoke-WebRequest -Uri 'https://www.scarm.info/index.php?page=download'
-$Candidates = [regex]::Matches($Object1.Content, 'SCARMsetup(\d+_\d+_\d+)\.exe') | ForEach-Object {
-  [pscustomobject]@{
-    FileName = $_.Value
-    Version  = $_.Groups[1].Value -replace '_', '.'
-  }
-} | Sort-Object { [ChunkVersion]$_.Version } -Descending
-$Latest = $Candidates | Select-Object -First 1
+$Object1 = Invoke-RestMethod -Uri 'https://www.scarm.info/scarm2.xml'
 
 # Version
-$Context.CurrentState.Version = $Latest.Version
+$Context.CurrentState.Version = $Object1.XML_DIZ_INFO.Program_Info.Program_Version.Trim()
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x86'
   InstallerType = 'inno'
-  InstallerUrl  = "https://www.scarm.info/$($Latest.FileName)"
+  InstallerUrl  = $Object1.XML_DIZ_INFO.Web_Info.Download_URLs.Primary_Download_URL.Trim() -replace '^http://', 'https://'
 }
 
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context
