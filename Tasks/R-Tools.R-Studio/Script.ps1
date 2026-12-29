@@ -1,9 +1,35 @@
 param($Context)
 
-$Page = Invoke-WebRequest -Uri 'https://www.r-studio.com/Data_Recovery_Download.shtml'
+$Session = [Microsoft.PowerShell.Commands.WebRequestSession]::new()
+$SessionResponse = (Invoke-WebRequest -Uri 'https://secure.r-tt.com/cgi-bin/Update' -Method Post -WebSession $Session -Body @{
+  action       = 'establish_session'
+  output       = 'text'
+  request_uuid = [guid]::NewGuid().ToString('N').Substring(0, 27)
+}).Content
+if ($SessionResponse -notmatch '(?m)^session=(\S+)') {
+  throw 'Failed to establish R-TT update session.'
+}
+
+$ProductsResponse = (Invoke-WebRequest -Uri 'https://secure.r-tt.com/cgi-bin/Update' -Method Post -WebSession $Session -Body @{
+  session      = $Matches[1].Trim()
+  action       = 'list_products'
+  output       = 'text'
+  request_uuid = [guid]::NewGuid().ToString('N').Substring(0, 27)
+}).Content
+if ($ProductsResponse -notmatch '(?ms)^\[rbuild:rsd:win32\]\r?\n(.*?)(?:\r?\n\[|\z)') {
+  throw 'Missing [rbuild:rsd:win32] entry in R-TT product list.'
+}
+
+$Product = [ordered]@{}
+foreach ($Line in ($Matches[1] -split '\r?\n')) {
+  if ($Line -match '^([^=]+)=(.*)$') { $Product[$Matches[1].Trim()] = $Matches[2].Trim() }
+}
+
+# Version
+$Context.CurrentState.Version = "$($Product['version']).$($Product['build'])"
 
 # Installer
-$InstallerUrl = ($Page.Links | Where-Object { $_.href -and $_.href.EndsWith('.exe') -and $_.href.Contains('/downloads/RStudio9.exe') } | Select-Object -First 1 -ExpandProperty href) | ConvertTo-UnescapedUri
+$InstallerUrl = $Product['url'] | ConvertTo-UnescapedUri
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x86'
   InstallerType = 'nullsoft'
@@ -15,26 +41,14 @@ $Context.CurrentState.Installer += [ordered]@{
   InstallerUrl  = $InstallerUrl
 }
 
-$PageText = $Page.Content -replace '(?s)<[^>]+>', ' '
-$Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -InstallerTracking @{
-  Validator   = 'ETag'
-  ReadVersion = {
-    param($Path)
-    $Info = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($Path)
-    if ($Info.FileDescription -notmatch '^R-Studio ([0-9]+[.][0-9]+[.][0-9]+)$') { throw 'Unexpected R-Studio file description.' }
-    $Version = $Matches[1]
-    if ($Info.FileVersion.Replace('.', '') -notlike ($Version.Replace('.', '') + '*')) { throw 'Inconsistent R-Studio version resources.' }
-    $Version
-  }
-}
+$Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
 if ($Update.NeedsMetadata) {
   try {
     # ReleaseTime
-    $DateMatch = [regex]::Match($PageText, 'Date Released:\s*([A-Za-z]{3}\s+\d{1,2}\s+20\d{2})')
-    if ($DateMatch.Success) {
-      $Update.CandidateState.ReleaseTime = [DateTime]::ParseExact($DateMatch.Groups[1].Value, 'MMM d yyyy', [Globalization.CultureInfo]::GetCultureInfo('en-US'), [Globalization.DateTimeStyles]'AssumeUniversal, AdjustToUniversal')
+    if ($Product['date'] -match '^\d{8}$') {
+      $Update.CandidateState.ReleaseTime = [datetime]::ParseExact($Product['date'], 'yyyyMMdd', [System.Globalization.CultureInfo]::InvariantCulture, [System.Globalization.DateTimeStyles]'AssumeUniversal, AdjustToUniversal')
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message 'No release date on the download page.'
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message 'No valid release date in R-TT product list.'
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
@@ -45,7 +59,7 @@ if ($Update.NeedsMetadata) {
     $Update.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
-      Value  = $ReleaseNotesUrl = 'https://forum.r-tt.com/viewtopic.php?t=4853'
+      Value  = $ReleaseNotesUrl = $Product['history_url']
     }
 
     $Document = Invoke-WebRequest -Uri $ReleaseNotesUrl | ConvertFrom-Html
