@@ -13,6 +13,13 @@ $Context.CurrentState.Installer += [ordered]@{
     Silent             = '--silent'
     SilentWithProgress = '--silent'
   }
+  Dependencies      = [ordered]@{
+    PackageDependencies = @(
+      [ordered]@{
+        PackageIdentifier = 'Microsoft.VCRedist.2015+.x64'
+      }
+    )
+  }
   InstallerUrl      = $Object1.assets.Where({ $_.name.EndsWith('.exe') -and $_.name.Contains('x64') -and $_.name -match 'setup' }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
 }
 
