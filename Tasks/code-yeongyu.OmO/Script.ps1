@@ -27,15 +27,23 @@ if ($TaskUpdate.NeedsMetadata) {
       $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
         if ($Node.Name -eq 'table' -and $Node.InnerText -match 'sha256') { continue }
-        if ($Node.Name -eq 'li' -and $Node.InnerText -match '^\s*[0-9a-f]{7,40}\s') { continue }
         if ($Node.Name -eq 'pre' -and $Node.InnerText -match '(?m)^\s*(bun|npm|pnpm|yarn|pip|winget|scoop)\s+(add|install)\b') { continue }
+        if ($Node.Name -eq 'p' -and $Node.InnerText.Trim() -match '^Thank you to \d+ community contributor') { break }
+        if ($Node.Name -eq 'ul') {
+          $Items = @($Node.SelectNodes('./li'))
+          if ($Items.Count -gt 0 -and $Items[0].InnerText.Trim() -match '^[0-9a-f]{7,40}\s') { break }
+          foreach ($Item in $Items) {
+            if ($Item.InnerText.Trim() -match '^[0-9a-f]{7,40}\s') { [void]$Item.Remove() }
+          }
+          if (-not $Node.SelectSingleNode('./li')) { continue }
+        }
         $Node
       }
       $ReleaseNotes = $ReleaseNotesNodes | Get-TextContent | Format-Text
       if ($ReleaseNotes.Length -gt 10000) {
-        $DetailedIndex = [regex]::Match($Object1.body, '(?m)^#{2,3}\s').Index
-        if ($DetailedIndex -gt 0) {
-          $ReleaseNotes = $Object1.body.Substring(0, $DetailedIndex) | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+        $Cut = [regex]::Matches($Object1.body, '(?m)^#{2,3}\s') | Where-Object { $_.Index -gt 0 -and $_.Index -le 10000 } | Select-Object -Last 1
+        if ($Cut) {
+          $ReleaseNotes = $Object1.body.Substring(0, $Cut.Index) | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
         }
       }
       # ReleaseNotes (en-US)
