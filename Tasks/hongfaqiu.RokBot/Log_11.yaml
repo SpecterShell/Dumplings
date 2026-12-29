@@ -1,0 +1,109 @@
+StateFormat: 2
+State:
+  Version: 0.3.6
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/hongfaqiu/rokbot/releases/download/v0.3.6/RokBot-win-x64-v0.3.6-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Component Versions
+
+      | Platform / Component              | Version                              |
+      | --------------------------------- | ------------------------------------ |
+      | Host Server                       | v0.3.6                               |
+      | Cloud Box (GHCR multi-arch)       | v0.3.0 (unchanged — skipped)         |
+      | Tailcat helper                    | v0.3.5 (unchanged — skipped)         |
+      | Desktop (macOS / Windows / Linux) | v0.3.6                               |
+      | Web UI                            | v0.3.6                               |
+      | Android Native                    | v0.3.6 (versionCode 76)              |
+      | iOS Native                        | v0.3.0 (build 66, TestFlight update) |
+
+      Host (v0.3.6)
+      New & Improved
+      - Massive Wire Payload & Tool Schema Reduction (#541, #545, #567): Reduced restricted coding-bot wire payloads from 28,274 B to 16,286 B (−42.4%), trimmed active tool schemas from 53 / 22.4 KB down to 16 / 4.9 KB (−78.0%), switched deferred tool discovery to append-only ordering, compacted box_grep/box_glob search output (−36%..−75%), and added sandbox-enforced box_read_files and atomic box_apply_edits (refactor 9 → 2 calls).
+      - CUA Efficiency Wave 2 (#538): Zero-encode unchanged-frame transport (699 KB → 0 B), adaptive expectChange polling (152 → 42 ms), and compactUiTree AX pruning (−52.5% bytes).
+      - 5-Way × 10-Scenario Competitor Benchmark & Parity Mode (#540, #542, #567): Added head-to-head benchmarking across rokbot, claude, codex, omp, and opencode with PARITY=MATCH, --rokbot-api-format openai|anthropic, reasoningTokens tracking, Winner Matrix, and --concurrency.
+      - Architecture Cleanup — 0 Cyclic SCCs & Modular Monoliths (#539, #546, #550, #551, #552, #567): Eliminated all 4 cyclic SCCs across 492 files, bounded runtime caches, primed ToolRunner.getToolsForAgent LRU (~11.3× faster), and decomposed kernel.ts (13,940 → 1,149 LOC, −91.8%), server/app.ts (2,535 → 610), prompt-assembler.ts (2,341 → 91), router.ts, voice.ts, rpc.ts, vnc.ts, oauth-providers.ts, box/client.ts, plugins/engine.ts, plugins/agy-remote.ts, admin-ui-core.ts, legacy-migrate.ts, host-os-drivers.ts, and external-services.ts. Strict 52/52 deterministic benchmark reached 89.13/100 (P0=0 P1=0, warmAppendRatio=97.4%).
+      - Quoted Reply Context (#543): Injects replyTo quoted message context into model history.
+      - CI / Docker Self-Contained Node 24 Image (#558): Triggers GHCR publish on host/web/v* tags and makes Host Dockerfile self-contained.
+      Fixes
+      - Non-Claude Anthropic Adaptive Thinking Fix (#567): Stops forcing Claude adaptive thinking and 64K max_tokens onto unknown non-Claude models (auto/deepseek-v4.1-flash) over /v1/messages.
+      - KV Cache Reminder Continuity & Worker Schema Stability (#567): Fixed internal reminders stripping earlier same-turn reasoning on OpenAI Chat, isolated worker discoveries across resumes, separated parent vs worker schema comparisons, and enforced supplied SHA checks even with force=true.
+      - Deferred Tool Hydration & Strict-Gateway Recovery (#559): Hydrates deferred tools across restarts and recovers cleanly from strict-gateway tool stripping.
+      - Multi-Tenant Isolation & SSRF Hardening (#554, #555): Enforces multi-tenant MCP, RPC, and OAuth account isolation; blocks SSRF redirects across push, webhooks, OAuth, and connectors with hardened timeouts and ntfy headers.
+      - Worktree Subagent Path Rebasing (#556): Rebases worktree subagent file and shell tool paths into the isolated worktree.
+      - Box Updater Safety (#557): Guards updater commit point, rollback statuses, and stale baked env vars.
+      Web UI (v0.3.6)
+      New & Improved
+      - Truthful Composer Acks & SSE Cursor Dedupe (#538): Persists draft clientNonce, keeps drafts on HTTP 409 conflict, and adds independent 256-ID SSE dedupe windows suppressing duplicate callbacks.
+      - Quoted Reply Context (#543): Sends replyTo metadata so models see quoted message context.
+      Fixes
+      - Suppress Initial Reconnecting Banner (#549): Hides the transient reconnecting banner during initial SSE handshake.
+      - Theme Color Sync (#548): Keeps desktop colors synchronized when switching themes.
+      Desktop (v0.3.6 — macOS / Windows / Linux)
+      New & Improved
+      - Bundled Web UI Updates (#538, #543, #548, #549): Includes truthful Composer acks, SSE dedupe, quoted reply context, initial SSE banner fix, and theme color sync.
+      Fixes
+      - Theme Color Synchronization (#548): Keeps native desktop chrome colors in sync when switching themes.
+      - Windows Setup Wizard Shadow (#544): Removes the clipped outer shadow on the Windows setup wizard.
+      Android (v0.3.6 · versionCode 76)
+      New & Improved
+      - Quoted Reply Context (#543): Passes replyTo quoted message context into the conversation model history.
+      iOS (v0.3.0 · build 66)
+      New & Improved
+      - Quoted Reply Context (#543): Passes replyTo quoted message context into the conversation model history.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      组件版本
+
+      | 平台 / 组件                               | 版本                                |
+      | ----------------------------------------- | ----------------------------------- |
+      | Host 服务端                               | v0.3.6                              |
+      | Cloud Box（GHCR 多架构镜像）              | v0.3.0 （无改动，本版跳过）         |
+      | Tailcat 辅助组件                          | v0.3.5 （无改动，本版跳过）         |
+      | Desktop 桌面端（macOS / Windows / Linux） | v0.3.6                              |
+      | Web UI                                    | v0.3.6                              |
+      | Android 原生端                            | v0.3.6（versionCode 76）            |
+      | iOS 原生端                                | v0.3.0（build 66，TestFlight 更新） |
+
+      Host 服务端（v0.3.6）
+      新增与优化
+      - 线缆体积与工具 Schema 大幅瘦身（#541、#545、#567）：受限编程 Bot 线载从 28,274 B 降至 16,286 B（−42.4%），常驻工具 Schema 从 53 / 22.4 KB 降至 16 / 4.9 KB（−78.0%）；延迟工具发现改为追加式排序；精简 box_grep/box_glob 输出（−36%..−75%）；新增沙箱化批量读 box_read_files 与带回滚原子编辑 box_apply_edits（重构调用 9 → 2）。
+      - CUA 桌面操控效率 Wave 2（#538）：未变化帧零编码传输（699 KB → 0 B）、自适应 expectChange 轮询（152 → 42 ms）、compactUiTree AX 树剪枝（−52.5% 字节）。
+      - 5 竞品 × 10 场景基准与协议透明化（#540、#542、#567）：支持 rokbot/claude/codex/omp/opencode 同模型公平对比（PARITY=MATCH），新增 --rokbot-api-format openai|anthropic、reasoningTokens 统计、胜出矩阵与 --concurrency。
+      - 架构去耦合与巨型文件拆分（#539、#546、#550、#551、#552、#567）：清零全部 4 个循环依赖（492 文件 0 cyclic SCCs）；有界化运行时缓存；ToolRunner.getToolsForAgent LRU 缓存提速 ~11.3×；系统拆分 kernel.ts（13,940 → 1,149 LOC，−91.8%）、server/app.ts、prompt-assembler.ts 等核心模块。严格 52/52 基准达 89.13/100（P0=0 P1=0，warmAppendRatio=97.4%）。
+      - 引用回复上下文注入（#543）：将 replyTo 引用消息注入模型历史。
+      - Docker / CI 自包含 Node 24 镜像（#558）：支持按 tag 自动触发 GHCR 构建。
+      问题修复
+      - 修复非 Claude 模型 Anthropic 模式误开自适应思考（#567）：避免对 auto/deepseek-v4.1-flash 等非 Claude 模型强制发送 thinking: { type: 'adaptive' } 与 64K max_tokens。
+      - KV 缓存连续性与子代理 Schema 稳定性（#567）：修复内部提醒抹掉同轮 OpenAI Chat reasoning 的问题；隔离子代理跨恢复工具发现并分离父子 schema 对比；force=true 下仍强制校验已提供的 SHA。
+      - 延迟工具重启水化与严格网关恢复（#559）：重启后正确水化延迟工具并从严格网关工具剥离中恢复。
+      - 多租户隔离与 SSRF 重定向加固（#554、#555）：强制 MCP/RPC/OAuth 多租户账户隔离；阻断推送、Webhook、OAuth 与连接器中的 SSRF 重定向。
+      - Worktree 子代理路径重映射（#556） 与 Box 更新器提交点/回滚安全保护（#557）。
+      Web UI（v0.3.6）
+      新增与优化
+      - Composer 诚实回执与 SSE 去重窗（#538）：持久化草稿 clientNonce，HTTP 409 冲突保留草稿，独立 256-ID SSE 去重窗抑制重复回调。
+      - 引用回复上下文（#543）：透传 replyTo 引用消息上下文。
+      问题修复
+      - 隐藏首次 SSE 握手期间的重连提示条（#549）。
+      - 主题切换颜色同步（#548）：保持桌面端配色随主题同步更新。
+      Desktop 桌面端（v0.3.6 — macOS / Windows / Linux）
+      新增与优化
+      - 同步内置 Web UI 更新（#538、#543、#548、#549）：包含 Composer 诚实回执、SSE 去重、引用回复上下文、首次重连条抑制与主题同步。
+      问题修复
+      - 主题切换颜色同步（#548）。
+      - 修复 Windows 安装向导外阴影被裁剪的问题（#544）。
+      Android 原生端（v0.3.6 · versionCode 76）
+      新增与优化
+      - 引用回复上下文（#543）：支持将 replyTo 引用消息上下文注入模型对话历史。
+      iOS 原生端（v0.3.0 · build 66）
+      新增与优化
+      - 引用回复上下文（#543）：支持将 replyTo 引用消息上下文注入模型对话历史。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/hongfaqiu/rokbot/releases/tag/v0.3.6
+  ReleaseTime: 2026-12-29T04:53:56.0000000Z

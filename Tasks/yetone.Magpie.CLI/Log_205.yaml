@@ -1,0 +1,33 @@
+StateFormat: 2
+State:
+  Version: 0.1.7954
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.7954/magpie-cli-windows-amd64.exe
+  - Architecture: arm64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.7954/magpie-cli-windows-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Performance Improvements
+      Library
+      - What a remote MCP server you added lists is held in bounds: at most 10,000 tools and 32 MB of them over all its pages (10,000,000 empty tools held 546 MB before), and a tool with more than 32 fields is left out. The arguments it wants sent as headers are bounded too (a 1.3 MB schema nested 2,000 levels deep held 325 MB), and 4 KB of its error message are kept, not all of it.
+      - A schema with a very long list of required arguments no longer takes many times its size to read (8 MB of them took 1.5 GB of allocations).
+      - When one round of a tool call wants to ask you more than 32 questions, none is asked and the call fails, saying so; 1,000 could be asked one after another before.
+      - Listing a server's tools again while a call is on its way no longer writes into the header table that call is reading.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      性能改进
+      资源库
+      - 你添加的远程 MCP 服务器给出的工具列表现在有上限：所有分页合计最多 10,000 个工具、32 MB（以前 10,000,000 个空工具会占住 546 MB），字段超过 32 个的工具会被略过。要求放进请求头的参数也有上限（以前一个 1.3 MB、嵌套 2,000 层的 schema 会占住 325 MB），服务器的报错只保留前 4 KB。
+      - 必填参数列表特别长的 schema，读取时不再用掉数倍内存（以前 8 MB 的列表要分配 1.5 GB）。
+      - 一次工具调用的一轮里要问你的问题超过 32 个时，一个都不会问，调用会失败并说明原因；以前可以连着问 1,000 个。
+      - 调用还在路上时重新获取工具列表，不再改写这次调用正在读的请求头表。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/yetone/magpie/releases/tag/v0.1.7954
+  ReleaseTime: 2026-12-29T05:20:39.0000000Z
