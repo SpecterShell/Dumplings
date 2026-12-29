@@ -25,6 +25,9 @@ switch -Regex ($TaskUpdate.StatusFlags -join '|') {
       $Object3 = Invoke-WebRequest -Uri 'https://pinyin.sogou.com/changelog.php' | ConvertFrom-Html
 
       $ReleaseNotesTitleNode = $Object3.SelectSingleNode("//*[@class='changebox']/h2[contains(text(), '$($Context.CurrentState.Version -creplace 'a$', '')')]")
+      if (-not $ReleaseNotesTitleNode -and $Context.CurrentState.Version -match '^(\d+\.\d+)\.') {
+        $ReleaseNotesTitleNode = $Object3.SelectSingleNode("//*[@class='changebox']/h2[contains(text(), '$($Matches[1])')]")
+      }
       if ($ReleaseNotesTitleNode) {
         # ReleaseTime
         $Context.CurrentState.ReleaseTime = [regex]::Match($ReleaseNotesTitleNode.InnerText, '(20\d{2}\W+\d{1,2}\W+\d{1,2})').Groups[1].Value | Get-Date -Format 'yyyy-MM-dd'
