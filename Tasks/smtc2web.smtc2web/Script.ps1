@@ -1,4 +1,4 @@
-param($Context)
+﻿param($Context)
 
 $Release = Invoke-DumplingsTaskSource
 
@@ -34,7 +34,7 @@ if ($Update.NeedsMetadata) {
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = ($EnNode | Get-TextContent | Format-Text) -replace "`u{200B}", ''
+        Value  = ((($EnNode | Get-TextContent | Format-Text) -replace "`u{200B}", '') -replace '(?s)\r?\nDownload\r?\n.*$', '').Trim()
       }
       # ReleaseNotesUrl (en-US)
       $Update.CandidateState.Locale += [ordered]@{
@@ -58,7 +58,7 @@ if ($Update.NeedsMetadata) {
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'zh-CN'
         Key    = 'ReleaseNotes'
-        Value  = ($ZhNode | Get-TextContent | Format-Text) -replace "`u{200B}", ''
+        Value  = ((($ZhNode | Get-TextContent | Format-Text) -replace "`u{200B}", '') -replace '(?s)\r?\n下载\r?\n.*$', '').Trim()
       }
       # ReleaseNotesUrl (zh-CN)
       $Update.CandidateState.Locale += [ordered]@{
