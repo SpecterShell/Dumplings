@@ -1,0 +1,56 @@
+StateFormat: 2
+State:
+  Version: 1.5.0
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/KHWLGH/aicsiy/releases/download/v1.5.0/aicsiy-v1.5.0-windows-amd64-setup.exe
+  - Architecture: arm64
+    InstallerType: inno
+    InstallerUrl: https://github.com/KHWLGH/aicsiy/releases/download/v1.5.0/aicsiy-v1.5.0-windows-arm64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      You can now resume an archive at the last page you read and return to an unfinished Quick Edit. This release also improves gallery filters, batch exports and protection for original images. User guide
+      Added
+      - Archive reading progress and bookmarks. Reopen an unencrypted archive at the last entry you viewed, even if earlier pages have been added. Use Ctrl+K to bookmark pages, jump to a bookmark or start from the first page. Recent files show page counts. Clearing recent files removes reading progress and bookmarks.
+      - Local Quick Edit drafts. Keep adjustments, crop, rotation, spot healing and annotations between sessions. Reopen the image and enter Quick Edit to restore the draft. If the source size or timestamp has changed, recovery offers preview and Save As. Auto-save is enabled by default under Settings → Export.
+      Changed
+      - Gallery filters check animation and image dimensions in the background. The gallery shows pending items and invalid filter expressions, remembers the search and scroll position when you return, and prioritizes visible thumbnails. Background probes for filters and Date Taken skip offline cloud files.
+      - Batch operations show hidden selections and use visible selections by default. Batch conversion skips animations and multi-page files unless you choose to export the first frame or page. Review individual results and retry unfinished or failed items. You can also cancel animation frame export.
+      - Batch Rename reuses the preview plan, checks conflicts in the background and renders visible rows. Renaming a chain of files or swapping names keeps the current photo selected.
+      - The save dialog fits smaller windows. Export controls include HEIC and WebP lossless options. File pickers distinguish grading presets and 3D LUTs.
+      Fixed
+      - Animated WebP files now appear under Animated, including prefetched neighbors and images reopened from cache. Replacing a file at the same path and refreshing updates both the decoded image and its classification.
+      - Refreshing a directory preserves resolved Date Taken values and sort order. Explicit file lists reorder after external modification time changes, keep the current image selected and exclude other files in the folder.
+      - Dual Compare detects edits to the second image even when a delayed folder watcher event arrives after the change.
+      - Saving without edits avoids re-encoding the original. Save As recognizes paths through linked folders. Overwrite, EXIF editing and privacy cleanup recheck the source before replacement.
+      - Frame and watermark export preserves HDR highlights. Edited exports remove stale embedded previews, and metadata cleanup preserves image orientation. Batch conversion can retain metadata from archive entries.
+      Thanks to Chuan81 for the reports and regression cases in #6, #7, #8 and PR #9.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      现在可以从压缩包上次读到的页面继续阅读，也可以在下次打开图片时接着编辑草稿。本版还改进了图库筛选、批量导出和原图保护。使用手册
+      新增
+      - 压缩包续读与页面收藏。重新打开未加密的压缩包时，即使前面新增了页面，也会按包内文件名回到上次阅读的位置。按 Ctrl+K 可收藏当前页、跳转至收藏页或从首页阅读。最近打开列表会显示阅读进度，清空记录时一并清除进度和收藏。
+      - 本地快编草稿。可保留调色、裁剪、旋转、点修和标注，下次打开图片并进入快编时恢复。检测到源图大小或修改时间变化时，恢复后仅允许预览和另存副本。自动保存默认开启，可在设置 → 导出中切换。
+      变更
+      - 图库在后台识别动图和分辨率，显示待识别数量与无效筛选条件。返回图库时恢复搜索和滚动位置，优先加载屏幕内的缩略图。筛选和拍摄时间扫描会跳过离线云文件。
+      - 批处理显示隐藏的选中项数量，默认处理可见选中项。批量转码默认跳过动图和多页图片，也可选择导出第一帧或第一页。取消或出错后可查看逐项结果并重试剩余项目。动画拆帧导出也支持取消。
+      - 批量重命名复用预览结果，在后台检查冲突，只绘制可见行。连续改名或互换文件名后仍会选中原来的图片。
+      - 保存弹窗适配小窗口，完善 HEIC 格式与 WebP 无损选项，调色预设和 3D LUT 使用各自的文件筛选器。
+      修复
+      - 动态 WebP 在相邻图片预加载、从缓存重新打开后均可正确归入「动图」。同路径替换文件后刷新，解码内容和图库分类会同步更新。
+      - 刷新目录后保留已识别的拍摄时间与排序。只打开指定的多张图片时，外部修改文件时间后刷新会重新排序，继续选中当前图片，列表仅包含原先选定的文件。
+      - 双图对比时，即使目录监听事件延迟到达，也能识别第二张图片在此期间发生的外部修改。
+      - 无修改时保存可避免重复编码原图。另存时可识别指向原图的目录链接。覆盖保存、修改 EXIF 和清理隐私信息会在替换前重新核对源文件。
+      - 添加相框或水印时保留 HDR 高光。编辑导出会移除过期的内嵌缩略图，清理隐私信息时保留图像方向。批量转码可保留压缩包内图片的元数据。
+      感谢 Chuan81 在 #6、#7、#8 与 PR #9 中提供问题报告和回归用例。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/KHWLGH/aicsiy/releases/tag/v1.5.0
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/KHWLGH/aicsiy/releases/tag/v1.5.0
+  ReleaseTime: 2026-12-29T09:37:42.0000000Z
