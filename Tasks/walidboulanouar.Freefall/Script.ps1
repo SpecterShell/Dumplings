@@ -27,17 +27,36 @@ if ($Update.NeedsMetadata) {
         if ($Node.Name -match '^h([1-6])$') {
           $HeadingLevel = [int]$Matches[1]
           if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-            $Skip = $Node.InnerText -match '^\s*(?:Download(?:s| and install)?|Install(?:ation)?|Hash(?:es)?|Checksums?|SHA-?256|Verify downloads?)\s*:?\s*$'
+            $Skip = $Node.InnerText -match '^\s*(?:Download(?:s| and install)?|Install(?:ation)?|Hash(?:es)?|Checksums?|SHA-?256|Verify downloads?|Links|Mac|macOS|Linux(?:\s*\(preview\))?)\s*:?\s*$'
             if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
           }
         }
         if (-not $Skip) { $Node }
       }
+      $ReleaseNotes = $ReleaseNotesNodes | Get-TextContent | Format-Text
+      if ($ReleaseNotes.Length -gt 10000) {
+        $Skip = $false
+        $SkippedHeadingLevel = 0
+        $CompactNodes = for ($Node = $ReleaseNotesDocument.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+          if ($Node.Name -match '^h([1-6])$') {
+            $HeadingLevel = [int]$Matches[1]
+            if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
+              $Skip = $Node.InnerText -match '^\s*(?:Download(?:s| and install)?|Install(?:ation)?|Hash(?:es)?|Checksums?|SHA-?256|Verify downloads?|Links|Mac|macOS|Linux(?:\s*\(preview\))?|Benchmark summary|Known limits)\s*:?\s*$'
+              if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
+            }
+          }
+          if (-not $Skip) { $Node }
+        }
+        $CompactText = $CompactNodes | Get-TextContent | Format-Text
+        if (-not [string]::IsNullOrWhiteSpace($CompactText)) {
+          $ReleaseNotes = $CompactText
+        }
+      }
       # ReleaseNotes (en-US)
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+        Value  = $ReleaseNotes
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No meaningful release body for version $($Update.CandidateState.Version)"
