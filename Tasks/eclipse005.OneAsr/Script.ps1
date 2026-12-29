@@ -52,31 +52,49 @@ if ($Update.NeedsMetadata) {
     $Skip = $false
     $SkippedHeadingLevel = 0
     $InChinese = $false
+    $H1Count = 0
     $EnNodes = [System.Collections.Generic.List[object]]::new()
     $ZhNodes = [System.Collections.Generic.List[object]]::new()
     for ($Node = $ReleaseNotesDocument.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
       if ($Node.Name -match '^h([1-6])$') {
         $HeadingLevel = [int]$Matches[1]
+        if ($HeadingLevel -eq 1) {
+          $H1Count++
+          if ($H1Count -gt 1 -or $Node.InnerText -match '——|\p{IsCJKUnifiedIdeographs}') {
+            $InChinese = $true
+            $Skip = $false
+          }
+        }
         if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
           $Skip = $Node.InnerText -match '^\s*(?:Download|下载|macOS 安装|macOS Install)\s*$'
           if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
         }
-        if ($HeadingLevel -eq 1 -and $Node.InnerText -match '——') { $InChinese = $true; $Skip = $false }
       }
       if ($InChinese) { if (-not $Skip) { $ZhNodes.Add($Node) } } elseif (-not $Skip) { $EnNodes.Add($Node) }
     }
 
-    # ReleaseNotes (zh-CN)
-    $Update.CandidateState.Locale += [ordered]@{
-      Locale = 'zh-CN'
-      Key    = 'ReleaseNotes'
-      Value  = $ZhNodes | Get-TextContent | Format-Text
+    $ZhReleaseNotes = $ZhNodes | Get-TextContent | Format-Text
+    if (-not [string]::IsNullOrWhiteSpace($ZhReleaseNotes)) {
+      # ReleaseNotes (zh-CN)
+      $Update.CandidateState.Locale += [ordered]@{
+        Locale = 'zh-CN'
+        Key    = 'ReleaseNotes'
+        Value  = $ZhReleaseNotes
+      }
+    } else {
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($Update.CandidateState.Version)"
     }
-    # ReleaseNotes (en-US)
-    $Update.CandidateState.Locale += [ordered]@{
-      Locale = 'en-US'
-      Key    = 'ReleaseNotes'
-      Value  = $EnNodes | Get-TextContent | Format-Text
+
+    $EnReleaseNotes = $EnNodes | Get-TextContent | Format-Text
+    if (-not [string]::IsNullOrWhiteSpace($EnReleaseNotes)) {
+      # ReleaseNotes (en-US)
+      $Update.CandidateState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotes'
+        Value  = $EnReleaseNotes
+      }
+    } else {
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Update.CandidateState.Version)"
     }
   } else {
     Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No meaningful release body for version $($Update.CandidateState.Version)"
