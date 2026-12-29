@@ -1,0 +1,101 @@
+StateFormat: 2
+State:
+  Version: 0.10.1
+  Installer:
+  - Architecture: arm64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/Ray-lea/Argus/releases/download/v0.10.1/Argus_0.10.1_arm64-setup.exe
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/Ray-lea/Argus/releases/download/v0.10.1/Argus_0.10.1_x64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      v0.10.1 lets you arrange the desktop and taskbar monitors right in their preview: drag readings into groups, change graphs, colors and spacing one by one, and save your own styles. More processors, motherboards, memory and SSDs show fan speeds, temperatures, timings and health readings.
+      This release fixes lists that could not be used in the first-run setup, notifications hidden behind dialogs, and PCs that could not install or remove the privileged service. Read “Upgrading” before you look for the new hardware readings.
+      Features
+      - Edit monitors in the preview: Click a reading in the preview of the monitor editor to rename, move or remove it. The settings are on six pages with tabs above them. “Undo” and “Redo” (Ctrl+Z, Ctrl+Y) take back or restore the last 60 changes, and “Presets” replaces the readings with a ready-made set.
+      - Groups of readings: Drag a reading into another group or into one of its own. Readings of different devices can share a group. Disk read and write, and network receive and send, can be split and placed separately. On the “Order and groups” page, “By device” and “By use” arrange all readings anew.
+      - Graphs, colors and My styles: Change the graph, background, alignment and color separately, for the whole monitor or for a single group or reading. The Tiles style of the desktop monitor adds “Side curve” and “Ring”. Save the result in “My styles”, up to 12 for each monitor. (#1056)
+      - Font and number format: The desktop monitor also has a font and a number format of its own. Both monitors add the “Even” number format, which shows rates with three significant figures so that their width changes less.
+      - Spacing and separators: Set the spacing of both monitors to “Compact”, “Standard” or “Loose”, or adjust each gap. The taskbar monitor can show a line or a dot between groups. (#986, #993, #1074)
+      - Monitor names: Clear a name to show none on the monitor, and click “Restore default” to bring it back. On the taskbar monitor, network receive and send, and disk read and write, can be named separately. (#1054)
+      - Report incorrect readings: If a hardware reading is wrong or missing, click “Report incorrect readings” in “About → Hardware support” to create a report on that reading. In a hardware support report, choose a “Primary issue”, then click “Copy and open form” and paste the report on GitHub.
+      Device support
+      - Dual-socket Xeon: Dual-socket platforms such as Xeon E5-2600 v3, v4 and Gold 6242R show package temperature and per-core readings for each socket, and the combined package power of both processors. (#953, #1003, #1120)
+      - Ryzen mobile processors: Some Ryzen 7045HX and 8040HX series processors show power limits, voltage rails, memory clock, and the temperature, power and C-state residency of each core. (#1023, #1033, #1077, #1086)
+      - Ryzen AI 9 HX 470: With some firmware versions, the PPT, TDC and EDC limits and their usage are shown. The current PPT value and its usage appear only when they agree with the package power measured at the same time. (#1073)
+      - Memory timings: Ryzen 7 6800HS and Ryzen AI 9 HX 370 show live LPDDR5 timings. Mobile processors such as Core i7-8550U and i7-10710U show live LPDDR3 timings. (#1037, #1045, #1052, #1062, #1113)
+      - Fans on MSI motherboards: Some MSI motherboards with an NCT6687D or NCT6687D-R chip show fan speeds, up to 16 channels as enabled by the firmware. (#866, #976)
+      - Fans on other motherboards: Motherboards with an NCT6701D, IT8613E, IT8638E, IT8689E or IT8696E chip show fan speeds. Fans are numbered by hardware channel. (#1015, #1017, #1018, #1022, #1052)
+      - Samsung and SanDisk SSDs: Samsung PM851a mSATA 1 TB and some versions of SanDisk SSD PLUS 240 GB, Ultra Plus 128 GB and CloudSpeed Gen II show remaining life and total reads and writes. (#979, #1010, #1064, #1093)
+      - SSDs with Silicon Motion controllers: Kingtiger tigo SSD 120GB, ROMSIA A400128G and some drives labeled “SSD 1TB” or “SATA SSD” show remaining life and total reads and writes. The readings depend on the firmware version. (#974, #1007, #1020, #1094)
+      - Other SATA SSDs: ZhiTai SC001 XT 2 TB, HPE MK0800GCTZB, Phison SSO512GTLC9-SBC-4 and Great Wall GW500 240GB show remaining life, temperature and power-on time with some firmware versions. The Phison drive also shows total writes, and the Great Wall drive total reads and writes. (#1063, #1099, #1100, #1121)
+      Fixes
+      - Drop-down lists: The lists in the first-run setup and in “Run new task” open and accept a choice again. (@purusfons #1006, #1025)
+      - Notifications: With a dialog open, notifications appear above it and their buttons can be clicked. (@BassemZouari #1026, #1024)
+      - Keys in lists: After you click a row on the Processes, Services, Startup or Connections page, the arrow keys, Home, End, Page Up and Page Down work again and no longer collapse a category by mistake. (@qetqet910 #1083, #995)
+      - Privileged service and uninstalling: PCs on which version 0.5 or earlier replaced Task Manager can install and update the privileged service and turn on starting as administrator. Uninstalling no longer fails because another program is using a parent folder. (#1030)
+      - Settings file: If the settings file cannot be parsed at startup and backing it up fails, the original file is kept and no longer overwritten with the default settings. (@kiko-love #997)
+      - Disk reads and writes in history: Disk reads and writes in the history are no longer too high when a process exits partway through. (@kiko-love #1001)
+      - NPU utilization in history: Processes with high NPU utilization are kept when older history is merged into one entry per minute. Processes that use several GPUs at once no longer lack NPU utilization. (@thejesh23 #1091)
+      - Column width on the Startup page: Columns can still be widened by dragging the divider once the page scrolls horizontally. (@LDH1103 #1065, #1058)
+      - Connections page: Several connections of one process at the same endpoint can be selected row by row. (@Plastic-time #888)
+      - Leftover process alerts: Git's background file monitor is no longer reported as a leftover process. (@MTamas831 #1105, #1080)
+      - RAM disks: The Performance page shows the type of Romex RAM disks as “RAM disk”. (@Renakoni #961, #955)
+      - Russian interface: Searching Settings and Components for е also finds entries with ё. On the desktop monitor, the period of abbreviations such as “Выкл.” no longer stands apart from the word. (@hayxe1 #932)
+      - Taskbar monitor: Adjacent readings of one device start a new column, so that GPU utilization and temperature, for example, line up. The width of the monitor may change as a result. In the Large figures style, each name is centered above its value. Arrows stand right beside their rates, and curves no longer extend beyond the rounded corners of the card. (@DearVa #1048)
+      - Desktop monitor: In the Matrix style, the readings after the first of each group are right-aligned in columns. The Tiles style follows the order set in the editor and no longer moves the temperature to the front. Swapping read and write, or receive and send, now applies to all styles.
+      Other
+      - Reopen from tray: The description of the setting now says that it also decides the page when a click on the taskbar monitor opens the hidden window. (@Renakoni #963, #690)
+      Upgrading
+      - Privileged service: The privileged service provides the new processor, motherboard and memory readings, so update it to this version as well, and turn on “Settings → Permissions → Kernel sensors”. The installer updates the service if it is installed. With a portable copy, or if setup did not update the service, click “Update service” in “Settings → Permissions → Privileged service”.
+      - Monitor settings: Your styles, readings and their order are kept, and “Compact layout” becomes “Compact” under “Spacing”. After a downgrade to 0.10.0 or earlier, groups, individual settings, “My styles” and other new settings no longer apply, and are lost as soon as you change any setting in the older version.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      v0.10.1 可以直接在预览上编排桌面监控和任务栏监控：拖动读数自由分组，单独更改图形、颜色与间距，并保存自己的样式。更多处理器、主板、内存和固态硬盘可查看风扇转速、温度、时序与健康读数。
+      本版修复了首次启动引导的下拉列表无法选择、通知被对话框挡住，以及部分电脑无法安装或卸载特权服务的问题。查看新增的硬件读数前，请先阅读“升级提示”。
+      新功能
+      - 在预览上编辑监控：在监控编辑窗口中单击预览里的读数，即可改名、调整顺序或移除。设置分为六页，可用上方的标签直接切换。“撤销”和“重做”（Ctrl+Z、Ctrl+Y）可收回或恢复最近 60 步更改，“常用组合”可一次换成一组读数。
+      - 读数分组：拖动读数可将其放入其他组或单独成组，不同设备的读数也可同组。磁盘的读写与网络的收发可拆成两项，分别排序。在“顺序与分组”页单击“按设备”或“按用途”，可重新排列全部读数。
+      - 图形、颜色与我的样式：图形、背景、对齐与颜色可以单独更改，也可以只为一组或一项读数设定。桌面监控的磁贴新增“侧边曲线”和“圆环”。调整后的外观可存为“我的样式”，两个监控各最多 12 个。（#1056）
+      - 字体与数值格式：桌面监控也可更换字体与数值格式。两个监控的数值格式均新增“等宽”，以三位有效数字显示速率，减少宽度变化。
+      - 间距与分隔：两个监控的间距均可选择“紧凑”“标准”或“宽松”，也可逐项调整。任务栏监控的组之间可显示细线或圆点。（#986、#993、#1074）
+      - 监控名称：清空名称后，监控上不再显示该名称，单击“恢复默认”可改回。任务栏监控中，网络的接收与发送、磁盘的读取与写入可分别命名。（#1054）
+      - 反馈读数异常：某项硬件读数有误或缺失时，在“关于 → 硬件适配”中单击“反馈读数异常”，可为该项读数生成报告。硬件适配报告可选择“主问题”，单击“复制并打开表单”即可前往 GitHub 粘贴提交。
+      设备适配
+      - 双路至强：至强 E5-2600 v3、v4 和 Gold 6242R 等双路平台可按插槽查看封装温度和每核读数，还可查看两颗处理器的合计封装功耗。（#953、#1003、#1120）
+      - 锐龙移动处理器：部分锐龙 7045HX、8040HX 系列处理器可查看功耗限制、供电、内存频率，以及每核温度、功耗和 C 状态驻留率。（#1023、#1033、#1077、#1086）
+      - 锐龙 AI 9 HX 470：部分固件支持查看 PPT、TDC、EDC 的上限和使用率。PPT 当前值与同期封装功耗相符时，才显示该值及使用率。（#1073）
+      - 内存时序：锐龙 7 6800HS 和锐龙 AI 9 HX 370 可查看 LPDDR5 实时时序，酷睿 i7-8550U、i7-10710U 等移动处理器可查看 LPDDR3 实时时序。（#1037、#1045、#1052、#1062、#1113）
+      - 微星主板风扇：使用 NCT6687D、NCT6687D-R 芯片的部分微星主板可查看风扇转速，按固件启用的通道读取，最多 16 路。（#866、#976）
+      - 其他主板风扇：使用 NCT6701D、IT8613E、IT8638E、IT8689E 或 IT8696E 芯片的主板可查看风扇转速，风扇按硬件通道编号显示。（#1015、#1017、#1018、#1022、#1052）
+      - 三星和闪迪固态硬盘：三星 PM851a mSATA 1 TB，以及部分闪迪 SSD PLUS 240 GB、Ultra Plus 128 GB 和 CloudSpeed Gen II 可查看剩余寿命和累计读写量。（#979、#1010、#1064、#1093）
+      - 慧荣主控固态硬盘：金泰克 tigo SSD 120GB、ROMSIA A400128G 及部分标为“SSD 1TB”或“SATA SSD”的硬盘可查看剩余寿命和累计读写量，具体读数取决于固件版本。（#974、#1007、#1020、#1094）
+      - 其他 SATA 固态硬盘：致态 SC001 XT 2 TB、HPE MK0800GCTZB、群联 SSO512GTLC9-SBC-4 和长城 GW500 240GB 的部分固件可查看剩余寿命、温度和通电时间。群联这款硬盘还可查看累计写入量，长城这款硬盘还可查看累计读写量。（#1063、#1099、#1100、#1121）
+      修复
+      - 下拉列表：首次启动引导和“运行新任务”中的下拉列表可正常展开和选择。（@purusfons #1006、#1025）
+      - 通知：对话框打开时，通知显示在对话框上方，通知中的按钮可正常单击。（@BassemZouari #1026、#1024）
+      - 列表按键：单击进程、服务、启动或连接页的一行后，方向键、Home、End 和翻页键不再失灵，也不再误折叠分类。（@qetqet910 #1083、#995）
+      - 特权服务与卸载：曾在 0.5 或更早版本中开启任务管理器替换的电脑，可正常安装、更新特权服务和开启管理员启动。其他程序占用上级文件夹时，卸载不再因此失败。（#1030）
+      - 设置文件：启动时设置文件无法解析且备份失败的情况下，保留原文件，不再用默认设置覆盖。（@kiko-love #997）
+      - 历史磁盘读写量：修正进程中途退出时，历史记录中的磁盘读写量偏高的问题。（@kiko-love #1001）
+      - 历史 NPU 利用率：较早的历史记录合并为每分钟一条时，保留 NPU 利用率高的进程。同时使用多块显卡的进程也不再缺少 NPU 利用率。（@thejesh23 #1091）
+      - 启动页列宽：启动页出现横向滚动条后，仍可拖动分隔线拉宽列。（@LDH1103 #1065、#1058）
+      - 连接页：同一进程在同一端点上有多个连接时，可逐行选中。（@Plastic-time #888）
+      - 残留进程提醒：Git 的后台文件监视器不再被误报为残留进程。（@MTamas831 #1105、#1080）
+      - 内存盘：性能页将 Romex 内存盘的类型显示为“内存盘”。（@Renakoni #961、#955）
+      - 俄语界面：搜索设置和组件时，输入 е 也能找到含 ё 的条目。桌面监控中“Выкл.”等缩写词的句点不再与单词分开。（@hayxe1 #932）
+      - 任务栏监控：同一设备的相邻读数从新的一列开始，GPU 利用率与温度等读数上下对齐，监控的宽度可能随之变化。“大数字”样式的名称在数值上方居中显示，速率的箭头紧靠数值，曲线不再超出卡片的圆角。（@DearVa #1048）
+      - 桌面监控：“矩阵”样式中，每组首项之后的读数逐列靠右对齐。“磁贴”中的读数按编辑窗口中的顺序排列，不再把温度提到最前。对调读写或收发的先后后，所有样式均按新的顺序显示。
+      其他
+      - 从托盘打开：设置说明补充，单击任务栏监控打开已隐藏的窗口时，同样按“从托盘打开”选择页面。（@Renakoni #963、#690）
+      升级提示
+      - 特权服务：处理器、主板与内存的新增读数由特权服务提供，请将其一并更新到本版，并开启“设置 → 权限 → 内核传感器”。安装版升级时会更新已安装的服务。使用免安装版，或服务未随安装版更新时，在“设置 → 权限 → 特权服务”中单击“更新服务”。
+      - 监控设置：升级后沿用原有的样式、读数与顺序，已开启的“紧凑布局”改为“间距”中的“紧凑”。降级到 0.10.0 或更早版本后，分组、单独设定与“我的样式”等新增设置不再生效，在旧版中更改任何设置后都会丢失。
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/Ray-lea/Argus/releases/tag/v0.10.1
+  ReleaseTime: 2026-12-29T19:19:58.0000000Z
