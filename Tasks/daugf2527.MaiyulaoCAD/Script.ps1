@@ -39,14 +39,34 @@ if ($Update.NeedsMetadata) {
         }
         if (-not $Skip) { $Node }
       }
-      # ReleaseNotes (en-US)
-      $Update.CandidateState.Locale += [ordered]@{
-        Locale = 'en-US'
-        Key    = 'ReleaseNotes'
-        Value  = $Notes | Get-TextContent | Format-Text
+      $ReleaseNotesText = $Notes | Get-TextContent | Format-Text
+      if (-not [string]::IsNullOrWhiteSpace($ReleaseNotesText)) {
+        $CjkCount = ([regex]::Matches($ReleaseNotesText, '[\u4e00-\u9fff]')).Count
+        $LatinCount = ([regex]::Matches($ReleaseNotesText, '[A-Za-z]')).Count
+        if ($CjkCount -gt 30 -and $CjkCount / [Math]::Max(1, $CjkCount + $LatinCount) -gt 0.15) {
+          # Clear any legacy en-US ReleaseNotes when upstream notes are Chinese
+          $Update.CandidateState.Locale += [ordered]@{
+            Locale = 'en-US'
+            Key    = 'ReleaseNotes'
+            Value  = $null
+          }
+          # ReleaseNotes (zh-CN)
+          $Update.CandidateState.Locale += [ordered]@{
+            Locale = 'zh-CN'
+            Key    = 'ReleaseNotes'
+            Value  = $ReleaseNotesText
+          }
+        } else {
+          # ReleaseNotes (en-US)
+          $Update.CandidateState.Locale += [ordered]@{
+            Locale = 'en-US'
+            Key    = 'ReleaseNotes'
+            Value  = $ReleaseNotesText
+          }
+        }
       }
     } else {
-      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Update.CandidateState.Version)"
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes for version $($Update.CandidateState.Version)"
     }
 
     # ReleaseNotesUrl (en-US)
