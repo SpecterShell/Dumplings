@@ -25,11 +25,15 @@ if ($Update.NeedsMetadata) {
     # ReleaseTime
     $Update.CandidateState.ReleaseTime = $Manifest.extra.upload_date | ConvertFrom-UnixTimeMilliseconds
 
-    # ReleaseNotes (zh-CN)
-    $Update.CandidateState.Locale += [ordered]@{
-      Locale = 'zh-CN'
-      Key    = 'ReleaseNotes'
-      Value  = $Object1.data.releaseNote | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+    if (-not [string]::IsNullOrWhiteSpace($Object1.data.releaseNote)) {
+      # ReleaseNotes (zh-CN)
+      $Update.CandidateState.Locale += [ordered]@{
+        Locale = 'zh-CN'
+        Key    = 'ReleaseNotes'
+        Value  = $Object1.data.releaseNote | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+      }
+    } else {
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($Update.CandidateState.Version)"
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
