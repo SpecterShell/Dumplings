@@ -1,0 +1,39 @@
+StateFormat: 2
+State:
+  Version: 1.0.1
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/bfloat16/codex/releases/download/v1.0.1/codex-1.0.1-x86_64-pc-windows-msvc.zip
+    NestedInstallerFiles:
+    - RelativeFilePath: codex-1.0.1-x86_64-pc-windows-msvc\bin\codex.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      更新
+      - 后台任务协调与 yield 工具
+        - 新增事件驱动的 yield 工具，并在后台任务移交队列期间通过 background_deliveries token 防止通知丢失或提前唤醒。
+        - 在 codex exec 与回合结束检查中纳入运行中的后台 MCP 任务；精简并收紧后台子代理、shell、monitor 与 MCP 调用的提示词和工具描述。
+      - 发布流程
+        - 发行版号升级至 1.0.1。
+        - Release CI 新增 Changes since <prev_tag>，逐行展示自上一个版本 tag 以来的 commit 链接和标题。
+      Bug 修复
+      - Messages API 与 Responses 流处理
+        - 完善 anthropic_style 协议支持：自适应 thinking 与 output_config、基于 max_context_window / context_window 的自动 context-1m-2025-08-07 beta header、远端按需 compaction（remotev1 / remotev2，compact-2026-09-04）、live web_search 与引用回放、防冲突且满足 64 字符限制的工具名映射及 tool_search、/messages/count_tokens 与 /responses/input_tokens 计数接口。
+        - 延迟派发 tool_use 直到 message_stop 正常结束，避免截断或非法响应触发副作用；区分 stop_reason 终态与 thinking_tokens 统计；处理 assistant 开头的 compaction 合并并对重复引用链接去重。
+        - 修复流式前 HTTP / SSE / WebSocket 错误分类、retry-after 解析、不可重试错误的重试阻断、image_generation_call 的 null 结果解析、refusal 文本流式透传，以及未知回退模型的 max_context_window 限制。
+        - 修复 Persistent 推理努力度在 Messages API 中被错误映射为 "disabled" 的问题，并在切换协议恢复会话时清理 provider 专有块。
+      - TUI
+        - 修复 AgentPanel 窄屏与切换代理时的左槽对齐、提示截断、选中项可见性以及悬停状态残留。
+        - 修复 /status-line 设置页在导航和缩放后未占满可用高度的问题。
+        - 调整 ask_user_question 预览区隐藏行数提示样式为暗色（dim）。
+        - 统一流式完成、回放和分页历史中的 reasoning 投影，避免重复拼接；支持工具组跨越仅 transcript 可见的 reasoning 节点进行折叠，并保持点击目标与实时预览一致。
+      优化与重构
+      - 清理全仓 clippy 警告：为 TurnInput::ResponseItem 装箱、FromStr 补齐常用 ID/路径类型、去重 windows_path_units、替换 TUI 启动流程中的 expect 链，并简化 slash 命令、媒体恢复、MCP 启动状态通知等辅助接口。
+      - 将原有的单文件 fake_llm_server.py、mock_responses_websocket_server.py 与 test_fake_llm_server_reasoning.py 拆分为模块化的 scripts/fake_server/ 测试包。
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/bfloat16/codex/blob/HEAD/changelog.md#101-2026-12-30
+  ReleaseTime: 2026-12-30T16:47:57.0000000Z
