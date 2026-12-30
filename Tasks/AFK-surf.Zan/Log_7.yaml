@@ -1,0 +1,21 @@
+StateFormat: 2
+State:
+  Version: 0.6.9
+  Installer:
+  - Architecture: x64
+    InstallerType: exe
+    InstallerUrl: https://zan.bz/r/releases/0.6.9/Zan-Setup-0.6.9-win32-x64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Google account avatar in Settings → Sync, 200-icon desktop Space parity, hardened cross-account Sync isolation, and native UI runtime & dual-OS engine host refresh
+      - Settings → Sync account avatar: Displays your Google account profile picture in the Settings → Sync header row with zero-layout-shift letter-circle fallback and a subtle edge ring in light and dark themes.
+      - Desktop Space icon parity: Resolves all 200 mobile custom Space icon keys cleanly on desktop.
+      - Windows multi-window & CJK text GPU atlas fix: Cuts the Windows remote GPU glyph atlas memory footprint by 8× via a compact non-square D3D11 atlas (invar@fed52ca7) so multi-window sessions and dense CJK tab titles stay well within the default 128 MiB GPU budget instead of triggering sidebar or top-toolbar fallback, and logs exact D3D11 error codes on replay failures.
+      - Optional Sync reliability & cross-account isolation (off by default): Deduplicates offline-copied bookmark zan_sync_id values before export or removal, prevents legacy single-label Boost entries from resurrecting across sync inbox space patches, tightens avatar read cancellation guards during sign-out and teardown, consolidates account ownership and in-flight operation lifecycle into a single LoginSession state machine, clears per-profile syncTombstones and global space tombstones on sign-out and account switch with rollback on partial failure while serializing owner verification against account operations so previous accounts' deletion tombstones never leak into a newly signed-in account, and caches unchanged peer files across sync rounds in zan-sync to avoid redundant Drive downloads.
+      - Toolchain, native UI runtime & dual-OS engine host refresh: Updates Pion (2e5f4ea7), pion-packages (75e17b81, including updater/zstd), and Invar (fed52ca7) across desktop UI, sync helper, and updater, paired with rebuilt macOS and Windows Chromium 159 Stable release hosts and 0.6.8 → 0.6.9 binary deltas.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://zan.bz/changelog#v0.6.9
+  ReleaseTime: 2026-12-30T12:29:01.0000000Z

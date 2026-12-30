@@ -1,0 +1,59 @@
+StateFormat: 2
+State:
+  Version: 0.1.8070
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.8070/magpie-cli-windows-amd64.exe
+  - Architecture: arm64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.8070/magpie-cli-windows-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Performance
+      With masking on, magpie uses 5% to 20% less memory while many agents are sending at once.
+      A model on your computer looks for private details in what your agents send. When it can't keep up, the rest of a request's text waits for its turn to be read. Agents send their whole history every time, so many requests were waiting for the same text, and each one kept long lists of its own. Now they share one, and a text is let go as soon as it has been read.
+
+      |                                                                                  | Before (v0.1.8061) | After (v0.1.8070) | Change |
+      | -------------------------------------------------------------------------------- | ------------------ | ----------------- | ------ |
+      | Many short messages: highest memory                                              | 218 MB             | 174 MB            | −20%   |
+      | Many short messages: average memory                                              | 206 MB             | 168 MB            | −18%   |
+      | Real coding sessions, with longer texts: highest memory                          | 150 MB             | 142 MB            | −5%    |
+      | Real coding sessions, with longer texts: average memory                          | 146 MB             | 135 MB            | −8%    |
+      | Many short messages, if you turned the masking model on yourself: highest memory | 211 MB             | 195 MB            | −8%    |
+      | Kept by one waiting request, for 1,000 texts not read yet                        | 154 KB             | 5 KB              | −97%   |
+
+      You gain most if you run many agents at the same time with masking on, and their history is made of many short messages. Half a minute after the rush, memory was the same in both versions (102 to 106 MB). In ordinary use, with a few conversations at a time, both versions used about 90 MB and the same CPU.
+      The same words are masked as before.
+      Averages of 2 to 4 runs of each version, the two versions taking turns: 1,500 requests in 15 to 25 seconds, on an Apple M4 Pro with a copy of real data and a stand-in for the provider. Measured on macOS; Windows and Linux run the same code but weren't measured this way.
+      Performance Improvements
+      Masking
+      - PII scanning now uses less memory while waiting for text.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      性能
+      开着脱敏、很多 agent 同时发请求时，magpie 的内存占用少了 5% 到 20%。
+      脱敏时，电脑上的一个模型会在 agent 发出的内容里找隐私信息。它一时读不完，剩下的文字就排队等着。agent 每次都会把整段历史再发一遍，所以很多请求等的是同一批文字，以前却各自留着一份很长的清单。现在它们共用一份，读完一段就立刻放掉一段。
+
+      |                                              | 之前（v0.1.8061） | 现在（v0.1.8070） | 变化 |
+      | -------------------------------------------- | ----------------- | ----------------- | ---- |
+      | 短消息很多：内存最高到                       | 218 MB            | 174 MB            | −20% |
+      | 短消息很多：平均内存                         | 206 MB            | 168 MB            | −18% |
+      | 真实的编程会话，文字较长：内存最高到         | 150 MB            | 142 MB            | −5%  |
+      | 真实的编程会话，文字较长：平均内存           | 146 MB            | 135 MB            | −8%  |
+      | 短消息很多，且自己打开了脱敏模型：内存最高到 | 211 MB            | 195 MB            | −8%  |
+      | 每个在等的请求，为 1,000 段没读完的文字留着  | 154 KB            | 5 KB              | −97% |
+
+      开着脱敏、同时跑很多 agent，而且历史里短消息很多的人省得最多。忙完半分钟后，两个版本的内存一样（102 到 106 MB）。平时只有几个会话在跑时，两个版本都是约 90 MB，CPU 也一样。
+      脱敏的词和以前一样。
+      每个版本跑 2 到 4 次，取平均值，两个版本轮流测：15 到 25 秒内发 1,500 个请求，机器是 Apple M4 Pro，用的是真实数据的副本，供应商是模拟的。在 macOS 上测的；Windows 和 Linux 是同样的代码，但没有这样测过。
+      性能改进
+      脱敏
+      - PII 扫描现在在等待文本时使用更少内存。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/yetone/magpie/releases/tag/v0.1.8070
+  ReleaseTime: 2026-12-30T13:22:41.0000000Z

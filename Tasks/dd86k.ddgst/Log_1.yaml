@@ -1,0 +1,35 @@
+StateFormat: 2
+State:
+  Version: 3.1.0
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/dd86k/ddgst/releases/download/v3.1.0/ddgst-3.1.0-x86_64-windows-msvc.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Changes since v3.0.1.
+      New
+      - BLAKE3 support (--blake3, alias --b3), including keyed mode via
+        --key (key must be exactly 32 bytes).
+      -  --list added as an easier-to-remember alias for --hashes.
+      -  --hidestats hides the summary line (total/mismatch/error) when checking
+        lists.
+      Improvements
+      - Faster file reads thanks to a cache-line aligned read buffer.
+      - Better multi-threaded directory hashing: work is handed to another thread
+        when one is busy, and the job queue now waits instead of failing when full.
+      - Empty lists and unrecognized line formats now produce a warning instead
+        of an error.
+      -  --version output is easier to read and now shows the available CPU core
+        count.
+      - Updated SHA-3 and BLAKE2 dependencies.
+      Documentation
+      - Manpage now includes the full table of supported hashes and their aliases.
+      - README updated for BLAKE3.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/dd86k/ddgst/releases/tag/v3.1.0
+  ReleaseTime: 2026-10-08T16:50:32.0000000Z
