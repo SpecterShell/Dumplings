@@ -1,0 +1,65 @@
+StateFormat: 2
+State:
+  Version: 2.84.0
+  Installer:
+  - Architecture: x64
+    InstallerUrl: https://github.com/tianma-if/edgeever/releases/download/v2.84.0/EdgeEver-2.84.0-windows-x64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      - Raise the structured table row limit to 20,000 with server-side paged queries and lightweight backups, and exclude skipped shared-table revisions from backup state counts.
+      - Support importing CSV rows into existing structured tables with column mapping.
+      - Preserve and display original attachment source modified timestamps across uploads, downloads, and structured table attachment fields on all platforms.
+      - Add Copy Markdown actions across Web, Desktop, Android, and iOS editors to copy the current note as Markdown in one click.
+      - Rank title matches ahead of body hits across all note search engines.
+      - Support exporting a notebook and its sub-notebooks as a Markdown ZIP archive. Thanks to @sivdead (#1325).
+      - Support pinning tags to the notebook sidebar with drag-and-drop reordering for quick cross-notebook filtering. Thanks to @imanty (#1323).
+      - Support copying and pasting selected diagram nodes along with their internal connections. Thanks to @Bivectorfoil (#1361).
+      - Support Chinese pinyin and initials search in the editor slash command menu. Thanks to @firefly293 (#1356).
+      - Differentiate ordered and unordered list markers by nesting level in the editor. Thanks to @Duskva (#1349).
+      - Refine Markdown table styling in the editor by removing row hover highlights and aligning zebra stripe shading.
+      - Improve multi-attachment handling in structured tables and center the share dialog transition animation. Thanks to @sivdead (#1348).
+      - Support rotating API tokens in place while preserving name, permissions, and notebook scopes and immediately revoking the previous secret. Thanks to @AdoShan (#1355).
+      - Mark one-shot desktop ACP plugin tasks as ephemeral sessions for Codex so background tasks no longer clutter the recent threads list.
+      - Support creating new notebooks inline directly from the Web Clipper editor. Thanks to @hexwander (#1345).
+      - Show Pro upgrade prompts for public sharing and custom handle settings on the Free cloud tier.
+      - Retire the legacy public demo entry across clients and API in favor of cloud account or self-hosted sign-in.
+      - Fix HTTP 411 errors on external S3/OSS object storage uploads by sending an explicit Content-Length header.
+      - Fix /api/health falsely returning 503 when external S3 storage is enabled without a RESOURCES R2 binding. Thanks to @Jeffropz (#1334).
+      - Fix public share pages rendering a duplicate raw Markdown fallback below the note when the shell includes a boot loader. Thanks to @akang943578 (#1333).
+      - Prevent 404 immutable asset cache poisoning in the web app and add boot-time self-healing recovery.
+      - Fix desktop backup export failures caused by sending an undefined cursor to tablePropertyHistory.
+      - Keep picker search inputs and results visible above the Android soft keyboard. Thanks to @hexwander (#1329).
+      Related Issue: #1381, #1299, #1300, #1308, #1313, #1314, #1319, #1328, #1330, #1337, #1339, #1346, #1347, #1353, #1354
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      - 多维表格单表行数上限提升至 20,000 行，改用服务端分页查询与轻量化备份快照，并修复备份统计包含已跳过修订记录的问题。
+      - 多维表格支持将 CSV 文件行导入现有表格并映射字段。
+      - 全端上传、下载及多维表格附件字段支持保留并展示附件原始修改时间。
+      - Web、桌面端、Android 与 iOS 编辑器新增「复制 Markdown」操作，支持一键复制当前笔记的 Markdown 内容。
+      - 优化全端笔记搜索排序策略，标题匹配的结果优先展示在正文匹配结果之前。
+      - 支持按笔记本及其子目录批量导出 Markdown ZIP 压缩包。感谢 @sivdead（#1325）。
+      - 支持将常用标签固定到左侧笔记本栏并拖拽排序，便于跨笔记本快速检索。感谢 @imanty（#1323）。
+      - 流程图与架构图支持复制并粘贴选中的多个节点及其内部连线。感谢 @Bivectorfoil（#1361）。
+      - 编辑器斜杠命令菜单（/）支持中文全拼与拼音首字母检索。感谢 @firefly293（#1356）。
+      - 编辑器有序列表与无序列表按嵌套层级自动区分项目符号与编号样式。感谢 @Duskva（#1349）。
+      - 优化编辑器内 Markdown 表格样式，移除行悬停背景色并统一斑马纹配色。
+      - 优化多维表格多附件查看与操作体验，并统一共享弹窗的居中过渡动画。感谢 @sivdead（#1348）。
+      - 设置页支持原地轮换 API Token，保留原有名称、权限与笔记本范围的同时立即使旧密钥失效。感谢 @AdoShan（#1355）。
+      - 桌面端一次性 ACP 插件后台任务为 Codex 标记临时会话，避免占用「最近」会话列表。
+      - 网页剪藏扩展支持在剪藏编辑器中直接创建新笔记本并自动选中。感谢 @hexwander（#1345）。
+      - 云端免费版在公开分享和个性域名句柄设置处新增 Pro 升级引导提示。
+      - 移除全端登录页及服务端的旧公开演示入口，统一通过云端账号或自建服务登录。
+      - 修复配置外部 S3/OSS 对象存储时上传附件缺少显式 Content-Length 导致返回 411 错误的问题。
+      - 修复未绑定 R2 RESOURCES 但已启用外部 S3 对象存储时 /api/health 误报 503 的问题。感谢 @Jeffropz（#1334）。
+      - 修复带启动加载壳的公开分享页底部重复显示原始 Markdown 内容的问题。感谢 @akang943578（#1333）。
+      - 修复 Web 端静态资源 404 被错误缓存导致白屏的问题，并增加启动阶段自动恢复机制。
+      - 修复桌面端导出备份时向 tablePropertyHistory 请求传入 undefined 游标参数导致备份失败的问题。
+      - 修复 Android 端底部选择器弹窗中搜索框与搜索结果被输入法键盘遮挡的问题。感谢 @hexwander（#1329）。
+      关联 Issue：#1381, #1299, #1300, #1308, #1313, #1314, #1319, #1328, #1330, #1337, #1339, #1346, #1347, #1353, #1354
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/tianma-if/edgeever/releases/tag/v2.84.0
+  ReleaseTime: 2026-12-30T18:18:26.0000000Z

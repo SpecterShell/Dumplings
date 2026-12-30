@@ -1,0 +1,85 @@
+StateFormat: 2
+State:
+  Version: 0.62.0
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/spacering-net/codeg/releases/download/v0.62.0/codeg_0.62.0_x64-setup.exe
+  - Architecture: arm64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/spacering-net/codeg/releases/download/v0.62.0/codeg_0.62.0_arm64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      This release opens questions and sub-agents beside the conversation instead of on top of it, and lets you change Codex's settings while it works. It also fixes a number of problems with sign-ins, question cards and computer use found after 0.61.0.
+      New features
+      - Questions about a conversation and its sub-agents open in a panel you can resize, so you can read them next to the original and keep writing there. (#1608, @Cuinnchen)
+      - Codex's settings can be changed while it works: pick a model, effort or mode at any time, and it applies once the turn ends, before your next message goes out.
+      - Full file diffs can be switched between inline and side by side, and Codeg remembers your choice. (#1614, @yuliyang2023)
+      - Suggestions for your next message can be turned off for Codex and Claude Code, in the agent's settings under Defaults, which saves one model request per turn. (#1619)
+      - You can set which client features Codeg reports to a custom agent, such as form questions and token usage; the default, Automatic, suits most agents.
+      Agent updates
+      - Kimi Code updated to 2.12.0. Its questions come as one form where you can also answer in your own words, and its replies show which model wrote them.
+      - Antigravity updated to 1.6.6. If its model list doesn't load, Codeg tries again and then tells you, instead of failing on your first message. (#1629)
+      - Factory Droid's questions now show up as cards you can answer, instead of being cancelled right away. (#1627)
+      Improvements and fixes
+      - Signing in to an added account works again for Codex, Antigravity, Cursor and Pi.
+      - Sign-in problems are explained better: Codeg says when the agent isn't installed, and how to sign in to a custom agent. (#1610)
+      - Questions asked with Codeg's own tool show their card again in Claude Code, Codex, Pi, OpenCode and ZCode, so the agent no longer waits for an answer you can't give.
+      - Your answer to a question Codex asks while it goes on working stays in the question's card, instead of appearing as a message full of code. (#1618, @Cuinnchen)
+      - Answers to questions of several lines are shown correctly, no longer as "no selection".
+      - Replies that were stopped, failed or were interrupted by your message can be folded too. (#1620)
+      - Work handed out by an assistant starts with a clear card, not with the raw text written for the agent. (#1626)
+      - An assistant on Antigravity gets your messages while its background tasks run, without you having to stop it first. (#1615)
+      - A model you pick for an assistant while it replies is really used from its next turn on.
+      - Failed work that was handed to an assistant can be ignored from its card, and comes back only if it fails again.
+      - Agents that aren't installed can be turned off, and are off by default. (#1622)
+      - Settings show the version of an agent that Codeg really starts, and tell you when an older copy on your computer gets in the way of an upgrade.
+      - Claude Code no longer asks about your home folder in every new conversation if its own settings already trust it. (#1621)
+      - Line numbers in the diffs of a conversation are right when a file was changed in several places (#1611, @kstanghere), and are no longer missing when it was moved. (#1612, @pgqihere)
+      - Browser notifications work in Chrome on Android. (#1624, @AyushRajSinghParihar)
+      - On macOS, the system now asks you when an agent's tool wants to control another app, instead of refusing without a word. (#1617)
+      - On Linux, computer use in the background no longer crashes the desktop or other apps, and it works on Cinnamon. (#1625)
+      - On Windows, input method candidates no longer jump to the top-left corner after the built-in find bar was used. (#1613)
+      After the update, built-in agents you have neither installed nor used are turned off once; you can turn them on again in Settings → Agents. This update also changes the database, and 0.61.0 can't open it afterwards. If you may want to go back, quit Codeg and copy its data directory before you update.
+      Thanks to @AyushRajSinghParihar, @Cuinnchen, @kstanghere, @pgqihere and @yuliyang2023 for contributing to this release.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      本版把提问和子智能体放到对话旁边打开，不再挡住正在看的内容；Codex 工作时也可以随时改它的设置。同时修复了 0.61.0 发布后发现的一批登录、提问卡片和电脑操作问题。
+      新功能
+      - 就对话提问、查看子智能体时，会在可调大小的分栏中打开，可以对照原文阅读，主对话也能继续输入。（#1608，@Cuinnchen）
+      - Codex 工作时也可以改设置：随时选择模型、推理强度或模式，本轮结束后、下一条消息发出前生效。
+      - 完整文件差异可以在内联和左右并排之间切换，并会记住你的选择。（#1614，@yuliyang2023）
+      - 可以关闭「建议下一条消息」：在 Codex 和 Claude Code 设置的「默认值」中关闭后，每轮可以少用一次模型请求。（#1619）
+      - 可以设置 Codeg 告诉自定义智能体自己支持哪些功能，例如表单提问和 Token 用量；一般保持默认的「自动」即可。
+      智能体更新
+      - Kimi Code 已更新至 2.12.0。 它的提问会合成一张表单，也可以用自己的话回答；回复会显示由哪个模型给出。
+      - Antigravity 已更新至 1.6.6。 没有取到模型列表时，Codeg 会先重试，仍然不行就明确告诉你，不再等到发出第一条消息才报错。（#1629）
+      - Factory Droid 的提问现在会显示成可以回答的卡片，不再一出现就被取消。（#1627）
+      改进与修复
+      - Codex、Antigravity、Cursor 和 Pi 新增的账号又可以正常登录了。
+      - 登录遇到问题时说得更清楚：智能体没有安装时会直接说明，自定义智能体会告诉你该怎么登录。（#1610）
+      - 智能体用 Codeg 自带的工具提问时，卡片会正常显示，Claude Code、Codex、Pi、OpenCode 和 ZCode 不再一直等着你无法给出的回答。
+      - Codex 边工作边提问时，你的回答会显示在原来的提问卡片里，不再多出一条满是代码的消息。（#1618，@Cuinnchen）
+      - 多行问题的回答会正确显示，不再显示成未选择。
+      - 被停止、出错或被你插话打断的回复，现在也可以收起。（#1620）
+      - 助手派出的工作，开头会显示清晰的交接卡，不再露出写给智能体的原文。（#1626）
+      - 使用 Antigravity 的助手在等后台任务时，也能收到你的消息，不用先强行停止。（#1615）
+      - 在助手回复时给它换模型，下一回合起会真正生效。
+      - 交给助手处理的失败工作可以直接在卡片上忽略，再次失败时才会重新出现。
+      - 没有安装的智能体也可以关闭，并且默认就是关闭的。（#1622）
+      - 设置中显示的是 Codeg 实际启动的智能体版本；电脑上另有旧版本导致升级不生效时，也会告诉你。
+      - Claude Code 自己的设置已经信任主目录时，不再每次新建对话都询问。（#1621）
+      - 对话中的文件差异行号更准确：同一文件有多处改动时不再错位（#1611，@kstanghere），文件被移动时也不再缺少行号。（#1612，@pgqihere）
+      - 安卓版 Chrome 可以正常收到网页通知了。（#1624，@AyushRajSinghParihar）
+      - 在 macOS 上，智能体的工具要控制其他应用时，系统会先询问你，不再直接拒绝。（#1617）
+      - 在 Linux 上，后台操作电脑不再导致桌面或其他应用崩溃，并且可以在 Cinnamon 桌面上使用。（#1625）
+      - 在 Windows 上，用过自带的查找框后，输入法候选框不再跑到屏幕左上角。（#1613）
+      更新后，既没有安装也没有用过的内置智能体会被统一关闭一次，需要时可以在「设置 → 智能体」中重新开启。这次更新还会改动数据库，之后 0.61.0 无法再打开它。如果可能要退回旧版，请在更新前退出 Codeg，并复制它的数据目录。
+      感谢 @AyushRajSinghParihar、@Cuinnchen、@kstanghere、@pgqihere 和 @yuliyang2023 为本版本做出的贡献。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/spacering-net/codeg/releases/tag/v0.62.0
+  ReleaseTime: 2026-12-30T17:52:18.0000000Z

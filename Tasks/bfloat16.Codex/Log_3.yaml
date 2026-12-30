@@ -1,0 +1,28 @@
+StateFormat: 2
+State:
+  Version: 1.0.3
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/bfloat16/codex/releases/download/v1.0.3/codex-1.0.3-x86_64-pc-windows-msvc.zip
+    NestedInstallerFiles:
+    - RelativeFilePath: codex-1.0.3-x86_64-pc-windows-msvc\bin\codex.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      更新
+      - 思考展示与详情切换
+        - app-server-protocol 的 ThreadItem::Reasoning 新增可选 durationMs 字段，用于统一实时流与历史回放中的思考耗时（已同步 JSON/TS schema）。
+        - TUI 将思考合并进活动分组（Thought for ...），将 Ctrl+T 改为就地切换会话详情视图（含内联终端临时 alt-screen 模式），切换时保持当前可见消息锚定。
+      - 发布流程
+        - 发行版号升级至 1.0.3。
+        - GitHub Release 工作流升级 actions/checkout、actions/upload-artifact、actions/download-artifact 至原生 Node.js 24 版本。
+      Bug 修复
+      - 统一思考横幅与 reasoning 文本/摘要前景色（明暗主题与 ANSI 回退），显式覆盖 markdown 与换行子 span 样式。
+      - 修复手动 /compact 在 turn/started 重置横幅指标时丢失 Compacting 状态的问题。
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/bfloat16/codex/blob/HEAD/changelog.md#103-2026-12-31
+  ReleaseTime: 2026-12-30T17:48:56.0000000Z
