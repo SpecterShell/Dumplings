@@ -1,0 +1,65 @@
+StateFormat: 2
+State:
+  Version: 0.1.8060
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.8060/magpie-cli-windows-amd64.exe
+  - Architecture: arm64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.8060/magpie-cli-windows-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Performance
+      While several agents work through the gateway with masking on, magpie takes about 14 MB (15%) less memory.
+      An agent sends its whole conversation again with every request. magpie keeps the text of the last requests, for Recent calls and the Prompt tab and to give masked words back. Until now it kept a full copy of each, so the same conversation was in memory many times over. Now text that requests share is kept once, and compressed. Requests that wait for the masking model, and that model's memory of what it has already read, hold less too.
+
+      |                                                                         | Before (v0.1.8059) | After (v0.1.8060) | Change |
+      | ----------------------------------------------------------------------- | ------------------ | ----------------- | ------ |
+      | Memory while 8 long conversations are at work                           | 91 MB              | 77 MB             | −15%   |
+      | Peak memory in a burst: 1,500 requests of ~190 conversations in 20–24 s | 351 MB             | 243 MB            | −31%   |
+      | Memory 30 s after that burst                                            | 131 MB             | 115 MB            | −13%   |
+      | The masking model's full memory of what it has read                     | 7.41 MB            | 2.67 MB           | −64%   |
+
+      You gain the most with long conversations, several agents at once, and masking on. If no agent is sending requests, little changes. CPU use is about the same (2.3% of one core before, 2.2% after, while those 8 conversations are at work).
+      What you see stays the same: as many calls in Recent calls and in the Prompt tab as before, with their text whole, and the same words masked.
+      Averages of 5 runs before and 4 after at the 8 conversations, and 3 of each version of the burst, the two versions taking turns, on an Apple M4 Pro with a copy of real data. Measured on macOS; Windows and Linux run the same code but weren't measured. Two more pairs at the 8 conversations, run right after a burst, aren't counted: 96 and 107 MB before, 74 and 88 MB after.
+      Performance Improvements
+      Routing
+      - The gateway now stores each conversation's text once in compressed form, reducing memory use.
+      Masking
+      - The PII findings cache stores each text hash only once, reducing memory use.
+      Bug Fixes
+      Masking
+      - PII scanning now keeps leftover text for later reading when it waits for the model, so content is not missed.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      性能
+      开着脱敏、好几个 agent 同时走网关干活时，magpie 少占大约 14 MB 内存（15%）。
+      agent 每发一次请求，都会把整段对话重新发一遍。magpie 会留着最近这些请求的文字，用来显示「最近调用」和提示词，也用来把脱敏的词换回来。以前每个请求都各存一份完整的，同一段对话在内存里会重复很多遍。现在相同的文字只存一份，而且是压缩过的。排队等脱敏模型的请求，还有脱敏模型记住的「哪些已经读过」，占的内存也都变少了。
+
+      |                                                      | 之前（v0.1.8059） | 现在（v0.1.8060） | 变化 |
+      | ---------------------------------------------------- | ----------------- | ----------------- | ---- |
+      | 8 段长对话同时进行时的内存                           | 91 MB             | 77 MB             | −15% |
+      | 20 多秒内涌来约 190 段对话的 1500 个请求，内存最高到 | 351 MB            | 243 MB            | −31% |
+      | 这波请求结束 30 秒后的内存                           | 131 MB            | 115 MB            | −13% |
+      | 脱敏模型的已读记录存满时                             | 7.41 MB           | 2.67 MB           | −64% |
+
+      对话越长、同时干活的 agent 越多，又开着脱敏，省得就越多。没有 agent 在发请求时，变化很小。CPU 占用基本没变（8 段对话同时进行时，之前是一个核心的 2.3%，现在是 2.2%）。
+      你看到的内容不变：「最近调用」和提示词里能看到的条数和以前一样，文字也是完整的，脱敏的词也一样。
+      8 段对话的场景旧版跑 5 次、新版跑 4 次，突发请求的场景每个版本跑 3 次，取平均值，两个版本轮流测，机器是 Apple M4 Pro，用的是真实数据的副本。在 macOS 上测的；Windows 和 Linux 是同样的代码，但没有单独测。另有两组紧跟在突发请求之后跑的没有计入：旧版 96 和 107 MB，新版 74 和 88 MB。
+      性能改进
+      路由
+      - 网关现在以压缩形式仅存储每个对话的文本一次，从而减少内存使用。
+      脱敏
+      - PII 发现缓存仅存储每个文本哈希一次，从而减少内存使用。
+      错误修复
+      脱敏
+      - PII 扫描现在在等待模型时保留剩余文本以供稍后读取，因此内容不会被遗漏。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/yetone/magpie/releases/tag/v0.1.8060
+  ReleaseTime: 2026-12-30T12:08:50.0000000Z
