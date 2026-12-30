@@ -1,0 +1,32 @@
+StateFormat: 2
+State:
+  Version: 0.45.10032026122900
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/gfire-sigs/gvx/releases/download/v0.45.10032026122900/rungvx-v0.45.10032026122900-windows-amd64.zip
+    NestedInstallerFiles:
+    - RelativeFilePath: rungvx-v0.45.10032026122900-windows-amd64/rungvx.exe
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/gfire-sigs/gvx/releases/download/v0.45.10032026122900/rungvx-v0.45.10032026122900-windows-arm64.zip
+    NestedInstallerFiles:
+    - RelativeFilePath: rungvx-v0.45.10032026122900-windows-arm64/rungvx.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      - Programs such as cat can inspect redirected standard output on macOS without getting “Remote address changed”. Nonblocking reads on an empty pipe now report that the operation would block.
+      - Starting containers or running commands in them no longer exhausts the session keyring quota when old keyrings have no users. Keyrings still in use count toward the configured limit.
+      - Guests with many network interfaces can read complete link, address and route listings. This fixes net.Interfaces() failures that stopped Tailscale from starting.
+      - ipset listings now return addresses that Istio can read when removing a pod. Netfilter clients receive each batch acknowledgement in its own datagram.
+      - A synchronous fault such as a seccomp SIGSYS reaches its handler before an unrelated pending SIGCHLD.
+      - Programs can read and update extended attributes through an open cgroup v2 directory, just as they can by path.
+      - SO_ORIGINAL_DST finds the original destination of IPv4 connections accepted on a dual-stack TCP socket.
+      You can restore checkpoints from v0.45.10022026122900.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/gfire-sigs/gvx/releases/tag/v0.45.10032026122900
+  ReleaseTime: 2026-12-30T09:37:52.0000000Z

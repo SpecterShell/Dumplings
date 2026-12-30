@@ -1,0 +1,245 @@
+StateFormat: 2
+State:
+  Version: 1.1.38
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: moli-v1.1.38-x86_64-pc-windows-msvc/moli.exe
+    InstallerUrl: https://github.com/lexmount/moli/releases/download/v1.1.38/moli-x86_64-pc-windows-msvc.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: moli-v1.1.38-aarch64-pc-windows-msvc/moli.exe
+    InstallerUrl: https://github.com/lexmount/moli/releases/download/v1.1.38/moli-aarch64-pc-windows-msvc.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      What's Changed
+      Molio on OpenHarmony & macOS CLI
+      - feat(molio-ohos): share desktop UI through GPUI-CE on OpenHarmony by @SpringCorel in #7354
+      - perf(macos): limit moli CLI exports at link time by @XDLCS in #7213
+      Network Access, Fetch & Cookies
+      - feat(network): block private networks with exact host exceptions #7179
+      - fix(network): apply address policies to embedded IPv4 addresses #7014
+      - fix(websocket): reuse the handshake cookie context for responses #7016
+      - fix(cookies): distinguish host-only and domain cookies in storage #7018
+      - perf(fetch): retain native body identity through XHR preparation #7043
+      - perf(fetch): borrow private response bytes during body completion #7070
+      - fix(fetch): use the committed sandbox origin for top-level document requests #7281
+      - fix(fetch): validate RequestInit before reporting an aborted request #7327
+      CSS Typed OM Colors & Channels
+      - feat(cssom): implement Typed OM color values and channel conversion #6931
+      - fix(typed-om): preserve authored color components and live calculations #7008
+      - perf(typed-om): keep color parsing out of ordinary property reads #7010
+      - fix(typed-om): make parsed calculations assignable to their color channels #7013
+      - perf(typed-om): resolve unit slot keys once per color #7021
+      - perf(typed-om): share unit bindings across property lists and color channels #7041
+      - fix(typed-om): preserve color arithmetic across live channel edits #7053
+      - perf(typed-om): defer parsed color components until first observation #7054
+      - perf(typed-om): release the native color after installing live components #7084
+      - perf(typed-om): store fixed color components directly on the wrapper #7088
+      - perf(typed-om): defer unrelated color expressions on component reads #7101
+      - refactor(typed-om): share native color channels across parsing and writes #7007
+      - refactor(typed-om): use Stylo's color projection ranges on write-back #7083
+      CSS Typed OM Units, Math & Style Maps
+      - perf(typed-om): return primitive value slots directly from V8 #6949
+      - perf(typed-om): bind numeric factories with their existing V8 unit strings #6950
+      - perf(typed-om): borrow canonical property names from Stylo #6963
+      - perf(typed-om): reuse unparsed text when CSS token boundaries are unchanged #6952
+      - perf(typed-om): write standalone CSS variable references natively #6953
+      - fix(typed-om): preserve font weight bounds and signed grid fractions #7012
+      - perf(typed-om): use exact integer tokens and preserve escaped units #7022
+      - perf(typed-om): reuse unit bindings across math and transform operands #7052
+      - perf(typed-om): drop the adjacent unit name cache #7082
+      - perf(typed-om): reuse the Web API template for batches of units #7085
+      - perf(typed-om): reuse the realm template for numeric arrays #7087
+      - perf(typed-om): prepare the unit template once per isolate #7089
+      - perf(typed-om): keep up to four property list handles inline #7120
+      - perf(typed-om): store common numeric types in the V8 slot #7099
+      - perf(typed-om): share native math snapshots and borrow scalar units #7129
+      - perf(typed-om): collect the first map value without allocating a list #7131
+      - perf(typed-om): share inline result storage for parse and getAll #7132
+      - refactor(typed-om): project computed maps only from sampled values #6951
+      - refactor(typed-om): route numeric writes through the native property grammar #7009
+      - refactor(typed-om): adopt shared numeric property grammar adapters #7051
+      - refactor(typed-om): reuse parsed unit names and numeric leaves #7086
+      - refactor(typed-om): borrow unit names when constructing CSSUnitValue #7111
+      - refactor(typed-om): derive Worker exposure from the constructor registry #7128
+      - test(typed-om): exercise scalar values through registered proxies #6566
+      CSS, CSSOM, Fonts & Layout
+      - fix(style): give the generic monospace family its 13px default size by @deveshsangwan in #6737
+      - fix(css): resolve random() percentage bounds against their current basis #6946
+      - perf(css): derive text stylesheet metadata from a single Stylo parse #6948
+      - perf(fonts): index live FontFace wrappers by stylesheet rule identity #6989
+      - fix(cssom): preserve named decoration colors through explicit inheritance #6853
+      - fix(style): align Typed OM, layout and SVG with one Stylo update #7102
+      - build(css): update Stylo and adapt CSSOM, selectors and computed values #7219
+      - perf(layout): reuse fixed-width blocks independently of height #7237
+      - perf(layout): share final cache keys across block children #7238
+      - fix(cssom): scope stylesheet titles to the document tree #7262
+      - fix(layout): shape upright and sideways text in vertical writing modes by @x22x22 in #3892
+      - fix(layout): collapse white space through floats by @deveshsangwan in #6819
+      - perf(layout): avoid full scans for out-of-order principal box queries #7348
+      - refactor(layout): share principal box lookup for text control carets #7352
+      Canvas, Images & SVG
+      - fix(images): park decode-only inputs early and require recoverable raster data #6990
+      - fix(canvas): throw InvalidStateError when drawing a closed ImageBitmap #6997
+      - fix(images): reuse available higher-density srcset candidates #7033
+      - fix(canvas): convert createImageBitmap options before reading image data #7050
+      - fix(svg): accept mutable DOMPoint values in SVG point lists #7076
+      - fix(canvas): draw images from other origins and read those that pass CORS by @deveshsangwan in #6674
+      CDP, WebDriver & Protocol
+      - fix(webdriver): replace the initial history entry on the first tab navigation #7126
+      - fix(cdp): accept PUT on the target close endpoint #7176
+      - fix(cdp): resolve iframe DOM nodes in their owning document by default #7177
+      - fix(network): preserve ERR_UNSAFE_PORT in CDP navigation failures #7180
+      - fix(cdp): distinguish default preloads from anonymous isolated worlds #7178
+      - perf(cdp): move owned request and response data into event envelopes #7189
+      - docs(smoke): list all eleven default WebDriver groups by @ktwu1997 in #7231
+      - fix(protocol): reduce file descriptor use and reject new contexts on exhaustion #7235
+      - test(cdp): expect the SecurityError of cross-origin dedicated workers by @deveshsangwan in #6964
+      - test(cdp): cover Browser4 discovery, frame worlds and navigation against Chromium #7184
+      - test(cdp): stabilize the stalled iframe screenshot comparison #7183
+      Markdown, Downloads & Accessibility
+      - fix(accessibility): follow shadow reference targets in computed labels #6932
+      - fix(dom): follow light DOM children of shadow hosts in implicit labels #6992
+      - fix(dom): mirror list markers in their listitem childIds by @XDLCS in #6945
+      - fix(downloads): share collision-safe saves across desktop and protocol #7023
+      - fix(markdown): preserve assigned content in inactive shadow tab panels by @lanyue-llk in #6969
+      - fix(markdown): respect computed CSS visibility across shadow DOM and code #7047
+      - fix(navigation): keep binary downloads out of document parsers #7284
+      - test(cli): check the list marker before list item text in semantic dumps #7006
+      Windows, Viewports & Navigation
+      - feat(viewport): expose single-segment snapshots on Window #6957
+      - fix(window): make CSSOM View dimensions and scroll offsets replaceable #6935
+      - fix(navigation): inherit document encoding from eligible containers #6959
+      - fix(window): reject invalid promise method receivers in the callee realm #7003
+      - fix(dom): preserve iframe insertion order during Window and Document lookups #7002
+      - fix(window): validate method receivers before argument conversion #7035
+      - fix(window): resolve named iframe targets from the receiving Window #7030
+      - fix(navigation): suppress legacy fragment events on intercepted commits #7061
+      - fix(navigation): fulfill NavigationTransition.committed with undefined #7060
+      - fix(window): use the tab fallback for split window requests #7195
+      - fix(cssom-view): retain Screen on first read after frame removal #7257
+      - fix(html): honor base targets across frame realms #7277
+      - fix(html): return iframe windows from document named access #7300
+      - fix(navigation): scroll frames to their URL fragments by @deveshsangwan in #7182
+      HTML, Forms, Dialogs & WebMCP
+      - feat(dom): track live value ranges in text controls #6930
+      - feat(html): reflect and parse declarative window features #7218
+      - feat(dialog): implement requestClose with cancel and reentry handling #7276
+      - perf(dom): disconnect value ranges within removed subtrees #6993
+      - perf(webmcp): notify only affected tool forms on DOM changes #7028
+      - fix(menu): expose the menubar and submenu element interfaces #7194
+      - fix(html): reflect focusGroupRow on HTMLElement #7197
+      - fix(dialog): clear outside focus when an inert modal opens #7314
+      - fix(forms): check input mutability and consume activation in showPicker #7323
+      - fix(forms): handle step-up and step-down commands on number inputs #7322
+      DOM, Parsing, XML & XPath
+      - perf(dom): inline short static NodeLists and share mutation slices #6943
+      - fix(parser): keep XHTML scripts waiting for parser-discovered stylesheets #6954
+      - fix(parser): complete script-created iframe documents before close returns #6967
+      - perf(dom): avoid allocating lowercase tag names during wrapper lookup #7027
+      - perf(dom): register tag query candidates once at creation #7029
+      - perf(dom): avoid temporary UTF-16 buffers for textContent #7026
+      - perf(dom): use a bidirectional cursor for live child collections #7025
+      - perf(dom): reuse converted strings and first-child mutation records #7055
+      - perf(dom): initialize parser nodes once and share fragment insertion walks #7056
+      - fix(xpath): resolve IDs from detached attributes in their owner document #7058
+      - perf(dom): skip connection-only scans on detached insertions #7067
+      - perf(dom): reuse traversal storage across fragment roots #7081
+      - fix(xml): keep the separator for empty processing instruction data #7077
+      - perf(dom): compact text and element names in native nodes #7211
+      - fix(parser): preserve decoded text across HTML and XML feeds #7210
+      - perf(dom): keep short borrowed text inline for document text nodes #7245
+      - perf(domparser): parse directly into the destination document #7247
+      - test(dom): cover Element, DOMTokenList and SVG bindings across realms #6938
+      Scripts, Modules & Workers
+      - fix(scripts): queue errors for rejected script starts in child documents #6787
+      - fix(scripts): keep child classic load events after script exceptions #6785
+      - fix(scripts): run dynamically inserted modules in their child document #6786
+      - fix(workers): preserve opaque origins for sandboxed Blob workers #6968
+      - fix(scripts): match module and importmap types without trimming #6955
+      - fix(scripts): resolve whitespace-only src against the document base URL #6956
+      - fix(scripts): share dynamic script ordering across main and child documents #6988
+      - fix(modules): settle evaluated dynamic imports in the current turn #7032
+      - fix(modules): preserve error constructors during graph instantiation #7331
+      - refactor(scripts): share document load delays and script event policy across frames #6972
+      - test(scripts): gate ordered iframe scripts across successful and failed requests #6991
+      Content Security Policy & Reporting
+      - feat(reporting): implement the Window crash report context #7203
+      - fix(csp): reuse script element checks in lightweight popups #7015
+      - perf(csp): reuse connected tree roots for inline style checks #7024
+      - fix(csp): check frame style attributes against the frame's own policy by @carlosalaniz in #7185
+      - perf(csp): reuse document meta policies across inline style checks #7241
+      - fix(csp): ignore a policy in a meta element outside of head by @deveshsangwan in #6742
+      - refactor(csp): preserve inline style decisions and route events by document #7207
+      Events, Messaging, Selection & Drag and Drop
+      - fix(selection): preserve composed state across shadow trees #6958
+      - perf(events): resolve native message sources once per conversion #7045
+      - fix(messaging): process transfers even when a MessagePort has no peer #7196
+      - fix(dnd): replace string items when DataTransfer.setData overwrites a format #7199
+      - fix(dnd): expose live read-only indices on DataTransferItemList #7204
+      - perf(events): reuse dispatch state and skip empty light-tree phases #7192
+      Web Audio, Media & WebRTC
+      - perf(web-audio): reuse node identities in channel checks and graph rendering #7038
+      - perf(web-audio): resolve disconnect overloads only for one argument #7046
+      - fix(webaudio): expose output zero on AudioDestinationNode #7091
+      - fix(webaudio): respect AudioContext render size and Web IDL option order #7090
+      - fix(webrtc): convert peerIdentity in RTCConfiguration #7215
+      - fix(media): expose MediaMetadata and bind it to MediaSession #7249
+      - fix(media): expose native VideoPlaybackQuality snapshots #7334
+      IndexedDB, Storage & Files
+      - fix(indexeddb): keep object store and index identity across renames #6936
+      - fix(indexeddb): use the resolved store for index methods #6973
+      - fix(file-api): reject oversized buffer copies in Blob and File #6974
+      - fix(blob): resolve resource URLs with the owning storage key #7017
+      - fix(storage): expose StorageBucket.persist only on Window #7123
+      - fix(indexeddb): keep same-name requests queued through database deletion #7193
+      - perf(sqlite): share blocking cleanup for rejected database jobs #7344
+      - refactor(indexeddb): key transaction handles by stable schema IDs #6947
+      - refactor(v8): allocate concrete IndexedDB wrappers directly #7040
+      V8, WebIDL & Renderer
+      - perf(v8): reuse the resolved interface when allocating intrinsic objects #7020
+      - perf(v8): reuse the interface registry during realm materialization #7036
+      - perf(v8): reuse resolved receivers across interface checks #7039
+      - perf(v8): share registered live queries and streamline node reads #7057
+      - perf(v8): materialize small static NodeLists with local handles #7068
+      - perf(webidl): convert DOM and USV strings directly from V8 #7100
+      - fix(renderer): handle JavaScript termination across V8 bindings and page teardown by @XDLCS in #7236
+      - fix(renderer): publish in-flight replies before page retirement #7317
+      - perf(webapi): share the exception boundary across native callbacks #7341
+      - refactor(webapi): reserve field zero for native interface identity #7191
+      Benchmarks, WPT & CI
+      - feat(benchmark): add blood-bench for paired Moli and Chromium Field runs #7186
+      - bench(cdp): measure same-profile tab concurrency against the HTTP connection limit #7175
+      - bench(dom): add cross-browser DOM component and retention probes #7190
+      - fix(wpt-cross): discard Moli profiles when WebDriver stops #7212
+      - fix(ci): allow zero-byte output for one WebMainBench font-loading fixture #7285
+      - fix(ci): install Fontconfig for native Linux builds #7338
+      - test(web): cover Canvas 2D, Typed OM, namespaced attributes and SVG links #6926
+      - test(webapi): cover serialization, mutation records, SVG filters and readable streams #6961
+      - test(wpt): cover DOM and form behavior and record 33 verified passes #6987
+      - test(web): extend DOM, SVG, XML and encoding conformance coverage #7005
+      - test(web): cover DOM and SVG bindings, module loading and stream transfer #7034
+      - test(web APIs): exercise DOM mutations, canvas operations and XML namespace bindings #7064
+      - test(web APIs): cover SVG lists, canvas state and transfers, DOM normalization and XML #7079
+      - test(web): cover constructors, serialization and form control values #7095
+      - test(webapi): cover canvas composition, DOM conversion and handler dispatch #7116
+      - test(web-platform): expand regression coverage for DOM, media and Fetch #7127
+      - test(wpt): cover Typed OM values and update 34 verified WPT results #7206
+      - test(wpt): refresh wpt-cross case lists from release deeadfd506 #7316
+      - test(wpt): extend coverage for existing web platform behavior #7279
+      - test(web): cover CSSOM, Typed OM, DOM and encoding regressions #7337
+      - test(cssom): move the devtools guard back to the test that needs it by @deveshsangwan in #7343
+      New Contributors
+      - @carlosalaniz made their first contribution in #7185
+      Full Changelog: https://github.com/lexmount/moli/compare/v1.1.37...v1.1.38
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/lexmount/moli/releases/tag/v1.1.38
+  ReleaseTime: 2026-12-30T09:28:03.0000000Z
