@@ -89,7 +89,7 @@ try {
       $env:DUMPLINGS_TEST_FIXTURE_ROOT = $TemporaryFixtures
     }
   }
-  Import-Module Pester -MinimumVersion 6.2.0
+  Import-Module Pester -MinimumVersion 6.3.0
   $Configuration = New-PesterConfiguration
   $RunPaths = @($TestPath) + @(if ($Component -eq 'Plugins') {
       Get-ChildItem -LiteralPath (Join-Path $Root 'Modules/Dumplings.Plugins/Plugins') -Directory |
