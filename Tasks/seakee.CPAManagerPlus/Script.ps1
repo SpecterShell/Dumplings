@@ -7,19 +7,27 @@ $Context.CurrentState.Version = $Object1.tag_name -replace '^v'
 
 # Installer
 $AssetX64 = $Object1.assets.Where({ $_.name.EndsWith('.zip') -and $_.name.Contains('amd64') -and $_.name -match 'windows' }, 'First')[0]
+$PrefixX64 = $AssetX64.name | Split-Path -LeafBase
 $Context.CurrentState.Installer += [ordered]@{
   Architecture         = 'x64'
   InstallerType        = 'zip'
   NestedInstallerType  = 'portable'
-  NestedInstallerFiles = @([ordered]@{ RelativeFilePath = "$($AssetX64.name | Split-Path -LeafBase)/cpa-manager-plus.exe" })
+  NestedInstallerFiles = @(
+    [ordered]@{ RelativeFilePath = "$PrefixX64\bin\cpamp.exe" }
+    [ordered]@{ RelativeFilePath = "$PrefixX64\bin\cpamp-launcher.exe" }
+  )
   InstallerUrl         = $AssetX64.browser_download_url | ConvertTo-UnescapedUri
 }
 $AssetArm64 = $Object1.assets.Where({ $_.name.EndsWith('.zip') -and $_.name.Contains('arm64') -and $_.name -match 'windows' }, 'First')[0]
+$PrefixArm64 = $AssetArm64.name | Split-Path -LeafBase
 $Context.CurrentState.Installer += [ordered]@{
   Architecture         = 'arm64'
   InstallerType        = 'zip'
   NestedInstallerType  = 'portable'
-  NestedInstallerFiles = @([ordered]@{ RelativeFilePath = "$($AssetArm64.name | Split-Path -LeafBase)/cpa-manager-plus.exe" })
+  NestedInstallerFiles = @(
+    [ordered]@{ RelativeFilePath = "$PrefixArm64\bin\cpamp.exe" }
+    [ordered]@{ RelativeFilePath = "$PrefixArm64\bin\cpamp-launcher.exe" }
+  )
   InstallerUrl         = $AssetArm64.browser_download_url | ConvertTo-UnescapedUri
 }
 
