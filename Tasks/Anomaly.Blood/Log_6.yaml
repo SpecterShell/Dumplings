@@ -1,0 +1,108 @@
+StateFormat: 2
+State:
+  Version: 0.0.27
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/anomalyco/blood/releases/download/v0.0.27/blood-0.0.27-windows-x86_64.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Blood 0.0.27
+      Blood 0.0.27 moves TLS and cryptography across the first-party stack onto explicit tls.Tls and crypto.Crypto capabilities, expands the MCP package suite with eight new packages (bringing the catalog to 128), and adds a pure-Blood font parser and Parquet writer. It also tightens ownership, capability, and manifest checks, brings linear values in std.Box and default parameters on service operations, and ships a dedicated UPGRADE.md migration sheet alongside these release notes.
+      Warning
+      Early pre-alpha; no backward compatibility before 1.0. Crypto and TLS (std.crypto, pkg/crypto, pkg/bls, pkg/jwt, pkg/kzg, pkg/merkle, pkg/secp256k1, pkg/tls) and their bindings are unaudited; do not use in production.
+      Highlights
+      Explicit tls.Tls and crypto.Crypto capabilities
+      Networking and auth packages now declare TLS and cryptography in needs instead of calling a fixed backend directly (#12110, #12111, #12114, #12131, #12139). You choose the backend once at main or test: tls.Unaudited for the unaudited pure-Blood implementation, tls.openssl where enabled, or the new fail-closed tls.Disabled layer for plaintext-only services and tests.
+      - tls.Tls gains server operations (open_server, accept, close_server), tls.Server, and tls.Disabled, plus P-384 ECDHE negotiation (#4851).
+      - tls.io and its callers across http, http.tls, grpc, otel.grpc, pg, sql.pg, redis, and ui.terminal now require needs { tls.Tls }. The duplicate http.ClientTls service and tls.UnauditedStore are gone; the HTTP reactor routes directly through tls.Tls.
+      - jwt signing and verification and pg / sql.pg SCRAM authentication now require needs { crypto.Crypto }.
+      Expanded MCP package suite
+      The first-party catalog grows from 119 to 128 packages, led by eight new pkg/mcp/* packages for building both clients and servers:
+      - pkg/mcp/client and pkg/mcp/testing: sans-I/O dual-era client and in-memory test pair (#12081).
+      - pkg/mcp/http: sans-I/O Streamable HTTP core (#12094), plus a live dual-era pkg/http client and server adapter (#12226).
+      - pkg/mcp/oauth: sans-I/O MCP OAuth 2.1 authorization and discovery helpers (#12220).
+      - pkg/mcp/process: stdio child-process client runner (#12109).
+      - pkg/mcp/skills, pkg/mcp/events, and pkg/mcp/tasks: beta MCP Skills, Events, and Tasks extensions (#12120, #12122, #12138).
+      Core pkg/mcp also adds _meta and clientCapabilities preservation (#11264), per-reply resources/read cache policy (#11288), non-object outputSchema and structuredContent (#12052), outbound and field limits with a 16 MiB default message cap (#12056), tools/list pagination and Tool.Visibility (#12080), unhandled request forwarding and extensions (#12082), Session.cancel, request_id, and reply_raw (#12141), sans-I/O 2026-07-28 subscriptions/listen helpers across mcp, mcp.client, and mcp.tasks (#12286), single-shot 2026-07-28 input_required (SEP-2322) and form/URL elicitation helpers in mcp and mcp.client (#12290), and 2026-07-28 conformance fixes for headers, subscriptions, and HTTP error mapping (#12259, #12272).
+      gRPC compression, gRPC-Web, and typed status details
+      pkg/grpc now supports deflate and zstd compression alongside gzip and identity (#4847), adds gRPC-Web codecs (#4849), and adds typed status details with a 64 KiB cap on decoded grpc-status-details-bin trailers (#4848). http.h2.grpc_content_type now always accepts optional whitespace before ; (#11300).
+      New data and font packages
+      - pkg/text/font: a new pure-Blood TrueType and OpenType parser (#3534), including cmap format 13 many-to-one range mappings (#11224).
+      - pkg/parquet: streaming and in-memory Parquet writer (#11424), with a gzip stored-block fallback when compressed output exceeds page_cap (#12232).
+      - pkg/bsqlite and pkg/sql/sqlite: OpenBytes and export_bytes for loading and snapshotting SQLite databases directly in memory (#11390), plus per-connection seeded ChaCha20 randomness for SQL random() and randomblob().
+      Linear values in std.Box, default service-op params, and pinned FFI archives
+      - std.Box now accepts linear types (<T: ?Discard> on new, is_empty, view, and view_of) and adds std.Box.into_inner to move the value out and free the backing cell (#10984).
+      - Service operations can now declare default parameter values (#11050).
+      - Ffi.archives lets packages pin per-target prebuilt native archives (#12066).
+      - Source fork { ... } expressions now lower to typed BirOp.Fork (#10374).
+      Stricter ownership, capability, and WebAssembly defaults
+      - Ownership & std repeat-fill: std repeat-fill constructors now require T: std.Clone, mutated literal and constant owning locals settle as owned, and ownership verification rejects implicit acquires and copies of owned interior-mutable values.
+      - Capabilities & manifests: root Grant entries now declare source: (.Blood or .Git { url, path? }), @deriver outputs intersect the capability ceiling of their transitive external helper cone, fork rejects inner stateful or cleanup-bearing provide layers (and detached workers reject cleanup-bearing stateless layers), and non-entry provide of raw extern service must be declared directly in the enclosing body's needs.
+      - HTTP & WebAssembly: http.open_static_file and http.serve_file return 404 Not Found for dot-prefixed segments by default (with http.DotfilePolicy.WellKnown for leading /.well-known routes such as mcp.oauth discovery), cross-origin redirects no longer re-attach stripped sensitive headers via Client.Bearer or Client.DefaultHeader, and wasm32 instances retire after a trap.
+      Separate UPGRADE.md and release notes
+      Releases now ship a dedicated, agent-friendly UPGRADE.md (up to 64 KiB) with the complete migration sheet, while the GitHub Release body and releases/v0.0.27.md stay focused on what changed and why (#11381).
+      Performance
+      - Compiler & linker: adds 2- and 4-shard Release tiers so small apps rebuild only the edited slice (#12107), enables in-process libLLVM for wasm32 Dev and Test builds on Linux hosts with WebAssembly target support (#11426), bulk-copies large constant Vec literals in LLVM (#12030), skips mirroring non-loop split loop wrappers (#12189), frees predecoded bodies earlier during partial emit and multi-lane plans (#11882, #11902), releases decoded units before known rewrites and streams link frames (#11645, #11709), seeds release leaves from direct call sites (#11786, #11987), reuses type memos in ownership loan setup (#11606), and cuts query/store page reads and tag sizes (#11602, #11605, #11611, #11623, #11644, #11657).
+      - Runtime & std: replaces double-double paths in std.f64.{expm1, sinh, cosh, tanh} with FMA-free, table-driven paths reusing existing tables (1.74x to 13.27x across 15 finite-range rows and 1,536 B smaller .text in #12237), lends bounded runnable tokens past overdue CPU quanta (#3672), adds a single-NaN-check float ordering path (#12130) and a plain-f64 fast path for std.f32.erfc (#11757), adds optional zstd frame checksum skipping via compress_options_with_scratch_into (#11634), and shrinks Map and text.replace wasm32 code size (#11597).
+      - Packages & tooling: trims bsqlite single-page autocommit, B-tree split/insert, rowid seek, overflow streaming, and FFI slot-borrow overhead (#11629, #11801, #11893, #11895, #11913, #12003, #12073, #12177); fast-paths disjoint and skewed Roaring64.intersection (#11580); reserves bulk drains in pool (#11589); decodes escaped fuzzy query tokens in one allocation (#12021); attributes multi-error shared test refusals in one wave (#11972); and keeps the LSP session warm on fault with a reused stat cache (#11582).
+      Improvements and fixes
+      Language & compiler
+      - Default parameter values on service operations (#11050) and typed BirOp.Fork lowering for source fork { ... } (#10374).
+      - Aligned effect_kind_mismatch and needs diagnostics with composite layer / never a concrete layer wording (#11638).
+      - Bound NativeBuildProof.begin_dev options fully to DevNativePin (#12243) and rejected COFF symtab_off values overlapping headers (#12271).
+      - Bumped blood_core.CACHE_FORMAT (43 → 47), SIG_HASH_DOMAIN (b2.sig.v16 → b2.sig.v17), BIR WIRE_VERSION (32 → 33), and hot-reload ABI (std.hot.HOT_LEASE_UNWIND_ABI 1 → 2, blood.hot_state_abi v13 → v14, blood.hot_box_tag v1 → v2); FORM_VERSION and SLOT_FORM_VERSION stay 5.
+      Standard library & packages
+      - std.text: promoted Unicode 18.0.0 UAX #15 scalar tables (#11255).
+      - std.path: added std.path.anchor_in for same-drive paths (#11790).
+      - std.os: UnixPeer.pid now reports the peer PID via LOCAL_PEERPID on open macOS Unix-domain sockets (#7499).
+      - image, color, audio, & mermaid: added crop, resample_region, bmp_decode_dib, and BI_ALPHABITFIELDS support (#11166, #11216), ColorMatrix.to_linear_srgb with Bradford adaptation (#11165), bandlimited resampling in Track.grains when step.abs() > 1.0 (#12268), and cleaner short detoured legs in mermaid routing (#12161).
+      - ui, ui.doc, terminal, & vt: inset Scroll and List horizontal layout by border_w (#12182), raised uploaded image slot limit to 1024 (#11714), exposed TextRun/IconRun size_pt and RUN_OVERLAY (#11564), added grapheme-safe LengthLimit helpers (#11194), centered single-line field caret/selection on line height (#10482), restored recorded caret on undo/redo (#11062), added terminal blend_rect preserving Kitty placeholders (#11195), decoded legacy LF as Ctrl-J (#12037), and switched vt SgrPixel (1016) mouse reports to 1-based pixels (#10971).
+      - otel: added default SDK resource metadata (otel.Resource.standard()) and unknown_service fallback in otel.resource_from_env and otel.http.LogSink (#11109), retry jitter, total-export deadline, and Retry-After dates in otel.http (#11048), and preserved unknown parent and link locality in OTLP (#11108).
+      - proto.gen / bproto: added an opaque owning Merger companion struct for messages holding or reaching map fields (lazy std.BTreeMap key index past 8 entries) and extended E04 collision checks to all generated item bindings.
+      - yaml, regex, tree_sitter, & verify: rejected untagged plain integers in yaml.Doc.as_f64 and yaml.Doc.as_f64_with (#11993), added regex.PcreOptions.script_extensions (#11121), accepted tree_sitter ABI 13 tables (#10926), and changed verify.WitnessOrigin.Trial.campaign_seed to Option<u64> (#11198).
+      - bsqlite: moved the standalone oracle harness from pkg/bsqlite/oracle/ to tools/bsqlite-trust/oracle/ and pinned SQLite 3.55.0 (#11650).
+      CLI & tooling
+      - blood rewrite: scoped untyped dot-call notes to reachable packages, skipped paired same-leaf renames with live targets and declaring packages under --to, grouped text notes, and removed circular --to hints (#11025).
+      - blood lsp: preferred file:// URIs in workspaceFolders (#12267) and cleared stale std symbols when a replaced std-store is refused (#12186).
+      - blood build: added --wasm-stack-size (#11359).
+      - blood lint: gated Blood-repo-only path rules behind {"blood_repo": true} and std//pkg/ naming rules behind {"lexicon": true} in blood-lint.json (#11570); classified unloaded files from discovery (#11337).
+      - blood-dev & blood-loc: replaced the shell CI test selector with blood-dev ci select-tests (#7501), enforced migration notes on breaking PRs via kaizen and ci api-diff --migrations-base (#12199), added bench-rebuild for http + sql.sqlite --dev rebuilds (#11271), added opt-in pkg-snapshot build/verify/promote (#10405) and a kaizen guard for unaudited TLS/crypto and secret-key std.crypto usage (#12140), and fixed quote scanning inside Ruby regexp literals in blood-loc (#11971).
+      - Docs & contributor workflow: clarified package/std lookup and repair idioms (#10965) and required a matching releases/migrations/to-<next>.blood entry on every breaking PR (#12194).
+      Upgrading and breaking changes
+      Update the toolchain and dependencies, then preview and apply the v0.0.27 migration notes (if your manifest has root Grant entries and pins toolchain: "0.0.26", add source: first and run the steps below with BLOOD_TOOLCHAIN=local; see UPGRADE.md for the exact order):
+      blood update
+      blood pkg update
+      blood rewrite --to 0.0.27 --from 0.0.26
+      blood rewrite --to 0.0.27 --from 0.0.26 --apply
+      See the attached UPGRADE.md for the complete migration sheet (including every exact qualified symbol) and api-diff.txt for all 41 removed, 297 changed, and 757 added signatures.
+      Silent behavior changes to watch for:
+      - http static files & redirects: http.open_static_file and http.serve_file return 404 Not Found for dot-prefixed segments by default (and 8.3 short-name-shaped segments on Windows); set dotfiles: .WellKnown for a leading /.well-known (such as mcp.oauth root discovery routes) or .Allow for all dotfiles. Client.Bearer and Client.DefaultHeader no longer re-attach stripped sensitive headers on cross-origin redirect hops.
+      - otel (#11109, #11048): otel.resource_from_env and otel.http.LogSink now merge over otel.Resource.standard() (adding telemetry.sdk.* and unknown_service fallback). otel.http.Config.timeout caps total per-export time across retries and backoff (previously per attempt).
+      - wasm32 traps: after a trap, abandoned frame, or nonzero WASI exit, the instance is retired and rejects re-entry (including blood_alloc/blood_free); recreate the instance and avoid unconditional blood_free in finally.
+      - blood lint (#11570): unwired_export now checks pkg/ by default (move test-only helpers into *_tests.blood); naming rules in std/ and pkg/ require {"lexicon": true} in blood-lint.json.
+      - terminal (#12037): legacy LF (0x0A) now decodes as Ctrl-J instead of KEY_ENTER (ESC LF and 8-bit Meta 0x8A decode as MOD_CTRL | MOD_ALT).
+      - yaml (#11993): yaml.Doc.as_f64 and yaml.Doc.as_f64_with return .None for untagged plain integers; tag !!float or fall back to as_i64/as_u64.
+      - vt (#10971): SgrPixel (DEC mode 1016) mouse reports emit 1-based pixel coordinates instead of 0-based.
+      - std.os.UnixPeer.pid (#7499): returns .Some(pid) on open macOS Unix-domain sockets (previously .None).
+      - bsqlite.Val.JsonText (#11005): now indexes the row buffer instead of the aggregate buffer (use AggJsonText for aggregate/temporary JSON slices).
+      - grpc (#4847, #4848): advertises identity,gzip,deflate,zstd, raises the H2Conn gRPC OK header-list budget from 173 to 186 bytes, and caps decoded grpc-status-details-bin at 64 KiB.
+      - mcp (#12041, #12052, #12056, #12259, #12272): mcp.DEFAULT_MAX_MESSAGE_BYTES is raised from 4 MiB to 16 MiB; server/discover supportedVersions and mcp.unsupported_protocol_version now list only ["2026-07-28"]; mcp.Tool.Result.structured accepts any JSON value and fails with InvalidJsonValue instead of InvalidJsonObject; 2026-07-28 returns -32601 directly for resources/subscribe and resources/unsubscribe.
+      - Hot-reload: rebuild --export-rt hosts and --dylib plugins together and restart running hot-reload processes cleanly (std.hot.HOT_LEASE_UNWIND_ABI 1 → 2, blood.hot_state_abi v13 → v14, blood.hot_box_tag v1 → v2).
+      Full breaking-change summary (41 removed, 297 changed)
+      - Language, ownership, & manifests: root Grant requires source:; mutated literal/constant owning locals settle as owned; implicit acquires and copies of owned interior-mutable values are rejected; @deriver outputs intersect external helper-cone capability ceilings and restrict priv fn ops to home-package/vouched-std cones; fork rejects inner stateful or cleanup-bearing provide layers and detached workers reject cleanup-bearing stateless layers; non-entry provide of raw extern service requires non-@indirect declaration in the enclosing body's needs.
+      - std (#10374, #10984, #11111): std.NonEmptyVec.filled, std.Vec.filled, std.arena.Arena.filled, std.buf.filled, and std.slice.new now require T: std.Clone; std.hot.HOT_LEASE_UNWIND_ABI is 2 (was 1); custom std.tasks.Tasks.fork layers cannot forward job to non-inlined custom helpers; removed unused std.sys.win_join_wide_path; std.Box.{new,is_empty,view,view_of} compatibly relax <T> to <T: ?Discard>.
+      - bsqlite & sql.sqlite (#11005, #11390, #11650): bsqlite, bsqlite.cabi, and sql.sqlite add .Random to caps; SQL random()/randomblob() fail with bsqlite.Error.UnseededRandom until seeded; bsqlite.SqlState is sealed (added priv rng); bsqlite.execute_script_stdio, sql.sqlite.Memory, sql.sqlite.MemoryWith, sql.sqlite.Open, and sql.sqlite.OpenBytes require std.sys.Random; bsqlite.Val adds LitJsonText and AggJsonText; bsqlite.acid.main moved to tools/bsqlite-trust/oracle/; sql.sqlite.Sqlite adds required export_bytes.
+      - tls & tls.io (#4851, #12111, #12131, #12139): tls.Tls adds open_server, accept, and close_server; tls.Step adds ServerEstablished { peer }; tls.Error adds Disabled. tls.GROUPS widens to [Group; 3] (adds Secp384r1); tls.Group.from_code(0x0018) returns .Some(.Secp384r1); tls.ClientConfig and tls.Client.from_shared add defaulted groups. tls.io.Handshake constructors take tls.Server (for server), declare needs { std.sys.Net, tls.Tls }, and fail with tls.Error. tls.io.Stream.from_session → Stream.from_conn; tls.io.Wire.step_client_handshake → Wire.step_handshake. tls.io.Stream I/O/close and downstream callers in pg, redis, sql.pg, http, http.tls, grpc, otel.grpc, and ui.terminal now require needs { tls.Tls }. tls.UnauditedStore and tls.UnauditedFromStore are removed.
+      - http (#12131, #12139, #11300): http.FileOptions adds dotfiles: http.DotfilePolicy = .Forbid. http.ClientTls (plus companion types ClientTlsHost, ClientTlsRoots, ClientTlsStep, ClientTlsOpen, ClientTlsError, ClientTls.Issuer, ClientTls.Conn), http.ClientTls.Native, and http.Client.ReactorWithTls are removed. http.Client.Live, http.Client.Reactor, http.ClientFetch, http.ClientReactorCore, http.PipeLane.Live, http.ReactorTlsHandshake, http.ReactorTlsStream, and http.tls.Live now require tls.Tls in needs. http.ReactorTlsHandshake.open drops port: u16 (7 → 6 args) and takes server_name: tls.ServerName and roots: std.sync.Shared<tls.TrustStore>. http.accept_tls and http.BoundServer.run_tls* take tls.Server instead of tls.TlsServer. http.h2.GrpcContentTypeMode is removed and http.h2.grpc_content_type drops its mode parameter.
+      - jwt, pg, & sql.pg (#12110, #12114): jwt.SigningKey.verifying_key, sign*, and verify* now declare needs { crypto.Crypto }; jwt.Error adds Crypto(crypto.Error). pg.ScramClient.handle_server_first, pg.connect*, sql.pg.Pool.{acquire,warmup}*, and sql.pg.{Open,OpenWithRoots,Pooled,PooledWithRoots} now require crypto.Crypto in needs (plus tls.Tls on pg.connect* and sql.pg.*).
+      - grpc & http.h2 (#4847): grpc.AcceptedEncodings is now a struct of codec bools; grpc.Compression and http.h2.GrpcEncoding add Deflate and Zstd; grpc.RequestHead.accepts_gzip → accepted_encodings; grpc.peer_accepts_gzip, ServerCall.peer_accepts_gzip, ServerCall.enable_gzip_response, and http.h2.grpc_accepts_gzip are replaced by accepted_encodings, enable_response_encoding, and grpc_accepts_encoding; ServerCall.negotiate_response_encoding adds preferred: Compression; http.H2GrpcHead.grpc_encoding_kind adds 4 (deflate) and 5 (zstd).
+      - mcp (#11264, #11288, #12052, #12056, #12080, #12082, #12286, #12290): adds mcp.Error.Kind.InvalidJsonValue and mcp.Event.Request; adds fields to Catalog.Spec, Prompt.Get, RequestMetadata, Resource.Contents, Resource.Read, Session.Config (incl. modern_subscriptions and resource_subscriptions), Tool, Tool.Call, and Tool.Result; changes Tool.output_schema / with_output_schema to JsonObject and Tool.Result.structured to Option<JsonValue>; adds defaulted cache (and fails { mcp.Error }) to Session.reply_resource_contents and defaulted message to mcp.resource_not_found.
+      - otel, proto.gen, regex, ui, verify, blood_core: otel.Span/SpanData replace parent_is_remote with parent_locality; otel.Link adds locality_known; otel.http.Config adds jitter; proto.gen/bproto emits Merger companions for map-bearing messages, checks E04 across all generated bindings, and emits tls.Tls in .grpc.blood stubs (regenerate and add Dep { name: "tls", source: .Blood, caps: [.Fs] }); regex.PcreOptions adds script_extensions; ui.FieldLine is sealed; ui.doc.Change is priv; verify.WitnessOrigin.Trial.campaign_seed is Option<u64>; blood_core.CACHE_FORMAT is 47 (was 43).
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/anomalyco/blood/releases/tag/v0.0.27
+  ReleaseTime: 2026-12-30T03:19:07.0000000Z
