@@ -1,0 +1,31 @@
+StateFormat: 2
+State:
+  Version: 1.2.0
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/qxii2027/Qxai-Screen-Control/releases/download/v1.2.0/Qxai-Screen-Control-1.2.0-setup.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      后台隔离执行：换到新桌面，任务留在原桌面
+      v1.2.0 把「在新桌面执行」改为 后台隔离执行。勾选后：
+      - QxAI 把你切到虚拟桌面 「QxAI 工作区」，操作流留在原桌面继续运行；
+      - 点击 / 双击 / 滚轮通过 PostMessage 定向投递到原桌面的目标窗口；
+      - 文字通过 WM_CHAR 送到目标窗口的焦点控件（会枚举 WebView2 / Chromium 的子线程焦点窗口）；
+      - 截图通过 PrintWindow 逐窗口合成整屏，被遮挡或位于非活动桌面的窗口也能绘制；
+      - 全程不调用 SendInput / SetCursorPos / SetForegroundWindow，你的鼠标、光标和前台焦点不受影响。
+      因此你可以在新桌面正常工作的同时让流程继续跑：流程不会因为你在新桌面而暂停。只有你主动切到原桌面时才会暂停，避免自动化和你的真实键鼠互相打架；切回工作桌面自动继续。需要审批时，覆盖层会自动固定到所有桌面，审批框直接出现在你的新桌面上。右下角的浮条仍然可以随时 中断 或在两个桌面之间切换。
+      限制
+      - UWP / WinUI3 的合成界面、依赖真实光标位置的拖拽、跨窗口拖拽无法后台投递；
+      - 除 Ctrl+A/C/V/X/Z 与 Alt+F4 之外的组合键映射不到窗口消息，会提示失败；
+      - 目标窗口以管理员权限运行时，普通权限的 QxAI 无法投递消息；
+      - 需要 Windows 11。
+      需要这些操作时，取消「后台隔离执行」即可回到真实输入。
+      其他
+      - 应用图标、托盘图标与发布页图标统一换成 Kipfel。
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/qxii2027/Qxai-Screen-Control/releases/tag/v1.2.0
+  ReleaseTime: 2026-12-12T08:58:11.0000000Z
