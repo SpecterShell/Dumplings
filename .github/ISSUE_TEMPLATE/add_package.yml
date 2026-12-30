@@ -1,0 +1,55 @@
+name: Add package task
+description: Request automated Dumplings tracking for an existing winget-pkgs package or a new package.
+title: "[Add Package]: "
+labels:
+- enhancement
+body:
+- type: input
+  id: package_id
+  attributes:
+    label: Package identifier
+    description: Existing winget-pkgs PackageIdentifier, or a proposed `Publisher.Package` identifier for a new package.
+    placeholder: Publisher.PackageName
+  validations:
+    required: true
+- type: dropdown
+  id: winget_status
+  attributes:
+    label: Current status in winget-pkgs
+    options:
+    - Already in winget-pkgs (maintained manually)
+    - Already in winget-pkgs (maintained by another bot such as Komac)
+    - Not yet in winget-pkgs
+  validations:
+    required: true
+- type: input
+  id: source_url
+  attributes:
+    label: Official release page or update source
+    description: Official download page, GitHub Releases URL, or update feed where new versions are published.
+    placeholder: https://github.com/owner/repo/releases
+  validations:
+    required: true
+- type: input
+  id: installer_url
+  attributes:
+    label: Direct installer URL (optional)
+    description: Direct link to a current Windows installer or portable archive, if available.
+    placeholder: https://example.com/downloads/app-1.0.0-x64-setup.exe
+- type: checkboxes
+  id: eligibility
+  attributes:
+    label: Installer eligibility
+    description: |
+      WinGet supports standalone `.exe`, `.msi`, `.msix`/`.appx` installers, portable `.exe` binaries, or those formats packaged inside `.zip`.
+      Scripts (`.ps1`, `.bat`, `.sh`) and `.7z`/`.rar`/`.tar.gz` archives are not supported directly.
+    options:
+    - label: The installer is publicly downloadable and uses a WinGet-supported format.
+      required: true
+    - label: I have checked existing tasks and issues and did not find a duplicate request.
+      required: true
+- type: textarea
+  id: notes
+  attributes:
+    label: Technical notes (optional)
+    description: Mention whether the installer URL is static or versioned, where the version number can be read (e.g. file metadata, feed, or tag), available architectures, or any anti-bot/redirect quirks.

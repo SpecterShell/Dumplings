@@ -1,0 +1,45 @@
+name: Package task issue
+description: Report a problem or improvement for an existing Dumplings package task (missed updates, wrong installer, broken link, or metadata mismatch).
+title: "[Package Issue]: "
+labels:
+- bug
+body:
+- type: input
+  id: package_id
+  attributes:
+    label: Package identifier
+    description: The `PackageIdentifier` or task folder name under `Tasks/`.
+    placeholder: Publisher.PackageName
+  validations:
+    required: true
+- type: dropdown
+  id: category
+  attributes:
+    label: Issue category
+    options:
+    - Missed update or version detection error
+    - Wrong installer, product, or architecture picked up
+    - Broken download, 403/anti-bot error, or mirror issue
+    - Incorrect manifest metadata, switches, or scope
+    - Task source or configuration improvement
+    - Other
+  validations:
+    required: true
+- type: input
+  id: version
+  attributes:
+    label: Version (optional)
+    description: Affected version or expected upstream version, if applicable.
+    placeholder: 1.2.3
+- type: textarea
+  id: details
+  attributes:
+    label: Details
+    description: Describe what happened, include any error output or relevant `microsoft/winget-pkgs` PR links, and share the expected upstream URL or behavior if known.
+  validations:
+    required: true
+- type: textarea
+  id: proposed_fix
+  attributes:
+    label: Proposed change (optional)
+    description: Suggest an alternate official download source, selection rule, or task fix if you have one.

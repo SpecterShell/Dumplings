@@ -89,7 +89,27 @@ try {
       $env:DUMPLINGS_TEST_FIXTURE_ROOT = $TemporaryFixtures
     }
   }
-  Import-Module Pester -MinimumVersion 6.2.0
+  $ModulesLockPath = Join-Path -Path $PSScriptRoot -ChildPath 'Modules.psd1'
+  $ModulesLock = Import-PowerShellDataFile -LiteralPath $ModulesLockPath
+  $PesterSpec = @($ModulesLock.Modules | Where-Object { $_.Name -eq 'Pester' }) | Select-Object -First 1
+  if (-not $PesterSpec -or -not $PesterSpec.Version) {
+    throw "Pester version is not pinned in $ModulesLockPath."
+  }
+  $MinPesterVersion = [version]$PesterSpec.Version
+  $HadOlderLoadedPester = @(Get-Module -Name Pester | Where-Object { $_.Version -lt $MinPesterVersion }).Count -gt 0
+  if ($HadOlderLoadedPester) {
+    Remove-Module -Name Pester -Force
+  }
+  try {
+    Import-Module -Name Pester -MinimumVersion $MinPesterVersion -ErrorAction Stop
+  } catch {
+    $Guidance = if ($HadOlderLoadedPester) {
+      "An older Pester version was already loaded in this session and its .NET assemblies cannot be unloaded in-process; rerun in a fresh 'pwsh -NoProfile' session with Pester $MinPesterVersion or later installed (Install-PSResource -Name Pester -Version $MinPesterVersion)."
+    } else {
+      "Install it with: Install-PSResource -Name Pester -Version $MinPesterVersion."
+    }
+    throw "Pester $MinPesterVersion or later (pinned in $ModulesLockPath) is required to run regressions. $Guidance Original error: $($_.Exception.Message)"
+  }
   $Configuration = New-PesterConfiguration
   $RunPaths = @($TestPath) + @(if ($Component -eq 'Plugins') {
       Get-ChildItem -LiteralPath (Join-Path $Root 'Modules/Dumplings.Plugins/Plugins') -Directory |

@@ -405,4 +405,165 @@ Describe 'Repository governance guards' -Tag Unit {
     $Violations = @(& $Validator -RepositoryRoot $Script:RepoRoot)
     $Violations | Should -BeNullOrEmpty
   }
+
+  It 'derives the Invoke-Regression Pester floor from Utilities/Testing/Modules.psd1 (>= 6.3.0) and rejects older Pester versions' {
+    $LockPath = Join-Path $Script:RepoRoot 'Utilities\Testing\Modules.psd1'
+    $RunnerPath = Join-Path $Script:RepoRoot 'Utilities\Testing\Invoke-Regression.ps1'
+    $Lock = Import-PowerShellDataFile -LiteralPath $LockPath
+    $PesterSpec = @($Lock.Modules | Where-Object { $_.Name -eq 'Pester' }) | Select-Object -First 1
+    $PesterSpec | Should -Not -BeNullOrEmpty
+    $PinnedVersion = [version]$PesterSpec.Version
+    $PinnedVersion | Should -BeGreaterOrEqual ([version]'6.3.0')
+
+    $Tokens = $null
+    $Errors = $null
+    $Ast = [Management.Automation.Language.Parser]::ParseFile($RunnerPath, [ref]$Tokens, [ref]$Errors)
+    $Errors | Should -BeNullOrEmpty
+    $ImportCommands = @($Ast.FindAll({
+          param($Node)
+          $Node -is [Management.Automation.Language.CommandAst] -and $Node.GetCommandName() -ieq 'Import-Module'
+        }, $true))
+    $ImportCommands.Count | Should -BeGreaterThan 0
+    foreach ($Cmd in $ImportCommands) {
+      $Elements = $Cmd.CommandElements
+      for ($i = 1; $i -lt $Elements.Count; $i++) {
+        if ($Elements[$i] -is [Management.Automation.Language.CommandParameterAst] -and
+          $Elements[$i].ParameterName -ieq 'MinimumVersion' -and
+          ($i + 1) -lt $Elements.Count) {
+          $Elements[$i + 1] | Should -Not -BeOfType [Management.Automation.Language.StringConstantExpressionAst]
+        }
+      }
+    }
+    $RunnerText = [IO.File]::ReadAllText($RunnerPath)
+    $RunnerText | Should -Match 'Modules\.psd1'
+
+    # Behavioral check 1 (negative): a child pwsh process whose PSModulePath exposes only Pester 6.2.0 must be rejected.
+    $FakeRoot = Join-Path $TestDrive ('pester-floor-' + [guid]::NewGuid().ToString('N'))
+    $FakePesterDir = Join-Path $FakeRoot 'Pester\6.2.0'
+    $null = New-Item -Path $FakePesterDir -ItemType Directory -Force
+    [IO.File]::WriteAllText((Join-Path $FakePesterDir 'Pester.psm1'), "function Invoke-Pester {}`r`n", [Text.UTF8Encoding]::new($false))
+    [IO.File]::WriteAllText(
+      (Join-Path $FakePesterDir 'Pester.psd1'),
+      "@{ RootModule = 'Pester.psm1'; ModuleVersion = '6.2.0'; FunctionsToExport = @('Invoke-Pester') }`r`n",
+      [Text.UTF8Encoding]::new($false)
+    )
+    $PwshExe = (Get-Process -Id $PID).Path
+    $ProbeScript = Join-Path $FakeRoot 'probe-negative.ps1'
+    $ProbeBody = @(
+      "`$env:PSModulePath = '$($FakeRoot.Replace("'", "''"))'"
+      "Import-Module -Name Pester -RequiredVersion 6.2.0 -ErrorAction Stop"
+      "& '$($RunnerPath.Replace("'", "''"))' -Component Core -Offline"
+    ) -join "`r`n"
+    [IO.File]::WriteAllText($ProbeScript, $ProbeBody, [Text.UTF8Encoding]::new($false))
+    $ProbeOutput = (& $PwshExe -NoProfile -NonInteractive -File $ProbeScript 2>&1 | Out-String)
+    $LASTEXITCODE | Should -Not -Be 0
+    $ProbeOutput | Should -Match ([regex]::Escape($PinnedVersion.ToString()))
+    $ProbeOutput | Should -Match 'Modules\.psd1'
+    $ProbeOutput | Should -Match 'pwsh -NoProfile'
+
+    # Behavioral check 2 (positive): when 6.2.0 is preloaded and the pinned version is also discoverable,
+    # Invoke-Regression must unload 6.2.0 so only the pinned version remains loaded when tests run.
+    $FakePinnedDir = Join-Path $FakeRoot ("Pester\$PinnedVersion")
+    $null = New-Item -Path $FakePinnedDir -ItemType Directory -Force
+    $MarkerPath = Join-Path $FakeRoot 'loaded-pester.txt'
+    $PinnedPsm1 = @(
+      'function New-PesterConfiguration {'
+      '  [pscustomobject]@{'
+      '    Run        = [pscustomobject]@{ Path = @(); PassThru = $false }'
+      '    TestResult = [pscustomobject]@{ Enabled = $false; OutputPath = "" }'
+      '    Filter     = [pscustomobject]@{ Tag = @(); ExcludeTag = @() }'
+      '  }'
+      '}'
+      'function Invoke-Pester {'
+      '  param($Configuration)'
+      '  $null = $Configuration'
+      '  $Versions = @(Get-Module -Name Pester | ForEach-Object { $_.Version.ToString() } | Sort-Object)'
+      "  [IO.File]::WriteAllText('$($MarkerPath.Replace("'", "''"))', (`$Versions -join ','))"
+      '  [pscustomobject]@{ FailedCount = 0; FailedContainersCount = 0; PassedCount = 1 }'
+      '}'
+    ) -join "`r`n"
+    [IO.File]::WriteAllText((Join-Path $FakePinnedDir 'Pester.psm1'), "$PinnedPsm1`r`n", [Text.UTF8Encoding]::new($false))
+    [IO.File]::WriteAllText(
+      (Join-Path $FakePinnedDir 'Pester.psd1'),
+      "@{ RootModule = 'Pester.psm1'; ModuleVersion = '$PinnedVersion'; FunctionsToExport = @('New-PesterConfiguration', 'Invoke-Pester') }`r`n",
+      [Text.UTF8Encoding]::new($false)
+    )
+    $PosProbeScript = Join-Path $FakeRoot 'probe-positive.ps1'
+    $PosProbeBody = @(
+      "`$env:PSModulePath = '$($FakeRoot.Replace("'", "''"))'"
+      "Import-Module -Name Pester -RequiredVersion 6.2.0 -ErrorAction Stop"
+      "& '$($RunnerPath.Replace("'", "''"))' -Component Core -Offline -Container PluginRuntime.Tests.ps1"
+    ) -join "`r`n"
+    [IO.File]::WriteAllText($PosProbeScript, $PosProbeBody, [Text.UTF8Encoding]::new($false))
+    $null = (& $PwshExe -NoProfile -NonInteractive -File $PosProbeScript 2>&1 | Out-String)
+    $LASTEXITCODE | Should -Be 0
+    Test-Path -LiteralPath $MarkerPath | Should -BeTrue
+    [IO.File]::ReadAllText($MarkerPath) | Should -BeExactly $PinnedVersion.ToString()
+  }
+
+  It 'keeps GitHub issue templates valid, Dumplings-scoped, and consistently structured' {
+    Import-Module -Name powershell-yaml -ErrorAction Stop
+    $TemplateDir = Join-Path $Script:RepoRoot '.github\ISSUE_TEMPLATE'
+    $YamlFiles = @(Get-ChildItem -Path $TemplateDir -Filter '*.yml' -File | Sort-Object Name)
+    $YamlFiles.Count | Should -BeGreaterThan 0
+
+    $ValidLabels = @('bug', 'documentation', 'duplicate', 'enhancement', 'good first issue', 'help wanted', 'invalid', 'question', 'wontfix')
+    $ValidBodyTypes = @('markdown', 'textarea', 'input', 'dropdown', 'checkboxes', 'upload')
+    $Violations = [Collections.Generic.List[string]]::new()
+
+    foreach ($File in $YamlFiles) {
+      $Raw = [IO.File]::ReadAllText($File.FullName)
+      $Doc = ConvertFrom-Yaml -Yaml $Raw -Ordered
+      if ($File.Name -ieq 'config.yml') {
+        if ($Doc.Contains('contact_links')) {
+          foreach ($Link in @($Doc['contact_links'])) {
+            foreach ($Key in @('name', 'url', 'about')) {
+              if ([string]::IsNullOrWhiteSpace([string]$Link[$Key])) {
+                $Violations.Add("$($File.Name): contact_links entry missing '$Key'")
+              }
+            }
+          }
+        }
+        continue
+      }
+
+      foreach ($RequiredKey in @('name', 'description')) {
+        if ([string]::IsNullOrWhiteSpace([string]$Doc[$RequiredKey])) {
+          $Violations.Add("$($File.Name): missing top-level '$RequiredKey'")
+        }
+      }
+      foreach ($Label in @($Doc['labels'])) {
+        if ([string]$Label -notin $ValidLabels) {
+          $Violations.Add("$($File.Name): unknown repository label '$Label'")
+        }
+      }
+      $Body = @($Doc['body'])
+      if ($Body.Count -eq 0) {
+        $Violations.Add("$($File.Name): empty body")
+        continue
+      }
+      $SeenIds = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+      foreach ($Item in $Body) {
+        $ItemType = [string]$Item['type']
+        if ([string]::IsNullOrWhiteSpace($ItemType)) {
+          $Violations.Add("$($File.Name): body item missing 'type'")
+          continue
+        }
+        if ($ItemType -cnotin $ValidBodyTypes) {
+          $Violations.Add("$($File.Name): unsupported body item type '$ItemType'")
+          continue
+        }
+        if ($ItemType -ine 'markdown') {
+          $ItemId = [string]$Item['id']
+          if ([string]::IsNullOrWhiteSpace($ItemId)) {
+            $Violations.Add("$($File.Name): '$ItemType' body item missing 'id'")
+          } elseif (-not $SeenIds.Add($ItemId)) {
+            $Violations.Add("$($File.Name): duplicate body item id '$ItemId'")
+          }
+        }
+      }
+    }
+
+    $Violations | Should -BeNullOrEmpty
+  }
 }
