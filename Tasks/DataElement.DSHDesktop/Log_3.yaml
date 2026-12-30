@@ -1,0 +1,63 @@
+StateFormat: 2
+State:
+  Version: 0.17.0
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/dataelement/dsh-desktop/releases/download/v0.17.0/dsh-desktop-windows-x64-setup.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      本版本升级 Harness 至 0.3.0 rc.4，重点增强插件故障隔离与启动恢复，并改进桌面弹窗、手机配对和跨平台打包体验。
+      新增功能
+      - 插件故障恢复：按插件来源区分可选功能与必需项，提供故障提示、重试和停用操作；支持启动时跳过持续故障插件，并在启用或重试时反馈实际状态。
+      - 桌面弹窗：关于和检查更新弹窗改由桌面壳层展示，启动页或登录遮罩覆盖应用内容时仍可见；分离更新检查与安装就绪时机。
+      - 手机配对与企业入口：整合侧栏设置菜单并改版配对窗口，支持扫码、密码、断开和重连，适配深浅主题及减少动态效果，并补充企业入口。
+      - 重启提示：为 Harness 重启提示增加关闭操作，避免遮挡会话区域；同一原因保持隐藏，出现新原因时重新提示。
+      体验优化
+      - 启动与恢复：启动配置刷新失败或超时时可在加载页重试；恢复流程按当前实例的激活状态处理超时记录，并在独立卸载成功后解除持久跳过。
+      - 会话排序：手动排序时，新会话写入已保存顺序前部；fork 会话置于源会话上方，并保留未保存会话的顺序。
+      - 主题与窗口：修复进入维修模式和重载页面时的主题闪烁；调整配对说明换行和窗口布局，避免默认窗口内容溢出。
+      问题修复
+      - 插件加载与隔离：修复可选插件故障误影响必需插件或电脑操作归因的问题；改善手写插件连续超时后的跳过、重试及迟到激活处理，并避免重试影响市场管理权限。
+      - 插件恢复交互：修复故障提示条无法停用插件、Profile 读取退出和超时提示残留等问题；热替换前保护同批健康实例，限制 HMR 整批导入等待。
+      - Harness 重启与页面加载：修复安装插件后重启 Harness 导致应用页卡住的问题；超时会停止当前页面加载，刷新失败时回退到已发布的注入配置，并忽略失效文档的延迟结果。
+      - 电脑操作与配置：复用官方页面失败和更新操作，避免误改电脑操作共享 YAML；保持 Remote 卸载参数兼容，并补充 Windows 官方源包校验及安装锚点归属识别。
+      - 移动端连接：修复手机连接切换失败后配对状态未恢复的问题，并限制配对窗口外链。
+      - 进程与重启稳定性：修复标准输出或错误输出断开时日志写入触发未捕获 EPIPE；避免正常 Windows 重启被测试时序误判。
+      其他变更
+      - Office 与分发包：移除 5 个内置 Office 业务 Skill 及相关模板、测试引用；缩减桌面分发包，并完善 Office 资源、WASM 输入及 PPT 图表入口的打包校验。
+      - Windows 与平台构建：修复 Windows Office 回退临时目录和探测诊断；更新 Windows 重新打包后的资源校验与发布流程。
+      - 文档与测试：整理文档目录，将历史记录和设计方案分类归档，用例仅保留在本地；补充插件恢复、弹窗、打包和 Windows 回归检查。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      This release upgrades Harness to 0.3.0 rc.4, strengthens plugin fault isolation and startup recovery, and improves desktop dialogs, mobile pairing, and cross-platform packaging.
+      Features
+      - Plugin recovery: Distinguish optional features from required plugins by origin, with failure notices, retry and disable actions. Persistently skip plugins that keep failing at startup and report their actual status when enabled or retried.
+      - Desktop dialogs: Show About and update-check dialogs through the desktop shell so they remain visible over startup or sign-in screens; separate update checks from install-ready timing.
+      - Mobile pairing and enterprise access: Consolidate sidebar settings and redesign pairing with QR codes, passwords, disconnect, and reconnect controls. Support light and dark themes, reduced motion, and an enterprise entry point.
+      - Restart notice: Add a dismiss action to the Harness restart notice to keep it from covering the conversation area. Keep it hidden for the same cause and show it again for a new cause.
+      Improvements
+      - Startup recovery: Allow configuration refresh to be retried from the loading page after failure or timeout. Track timeout records against current activation state and clear persistent skips only after a separate uninstall succeeds.
+      - Session ordering: Place new sessions at the front of the saved manual order, keep forked sessions above their source, and preserve unsaved sessions when saving order.
+      - Theme and windows: Prevent theme flicker when entering repair mode or reloading, and improve pairing instructions and window layout to avoid overflow.
+      Bug Fixes
+      - Plugin loading and isolation: Prevent optional-plugin failures from being misattributed to required plugins or computer use. Improve skip, retry, and late-activation handling for manually configured plugins without affecting market-management permissions.
+      - Plugin recovery controls: Fix disable actions in failure notices, Profile-read exits, and stale timeout notices. Protect healthy instances during hot replacement and bound HMR batch import waits.
+      - Harness restart and page loading: Fix application pages getting stuck after plugin installation triggers a Harness restart. Stop timed-out page loads, fall back to published injections when refresh fails, and ignore delayed results from invalid documents.
+      - Computer use and configuration: Reuse official page-failure and update operations to avoid modifying shared computer-use YAML. Preserve the Remote uninstall signature and validate the official Windows source package and installation-anchor ownership.
+      - Mobile connections: Restore pairing state after a failed connection switch and restrict external links in the pairing window.
+      - Process and restart stability: Prevent uncaught EPIPE errors when writing logs after stdout or stderr is closed, and avoid misclassifying normal Windows restarts due to test timing.
+      Chores
+      - Office and distribution: Remove five built-in Office business Skills and their related template and test references. Reduce the desktop distribution package and strengthen packaging checks for Office resources, WASM inputs, and PPT chart entry points.
+      - Windows packaging: Fix the temporary directory and diagnostics used by the Windows Office fallback, and update resource validation and release steps after Windows repackaging.
+      - Documentation and tests: Reorganize documentation into current, historical, and design materials, keep test cases local, and add plugin recovery, dialog, packaging, and Windows regression coverage.
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/dataelement/dsh-desktop/releases/tag/v0.17.0
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/dataelement/dsh-desktop/releases/tag/v0.17.0
+  ReleaseTime: 2026-12-30T10:29:27.0000000Z
