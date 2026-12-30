@@ -1,0 +1,66 @@
+StateFormat: 2
+State:
+  Version: 0.12.0
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/fwilhe2/grind/releases/download/v0.12.0/grind-win32-0.12.0-x86_64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      What changed
+      Breaking changes
+      - A date typed or pasted the way people write it is a date: 30.12.2026, 12/30/2026 and 2026/12/30 all show as
+        2026-12-30. Where 1/5/2026 could be two days, the document's language decides and a message names the other one;
+        in a paste, the other dates of the column decide. A script that wants the text back uses grind sheet set --text.
+      - A whole number with more digits than a number can keep, such as 12345678901234567890, stays text, typed, pasted or
+        imported, and a message says so. One button makes it a number all the same.
+      - A date that does not exist, such as 2026-02-30, is text and no longer 2 March, and in a formula it is an error.
+      - Numbers that differ only by a rounding error are equal, as in LibreOffice: =0.1+0.2=0.3 is TRUE, and =0.1+0.2-0.3
+        is 0. COUNTIF, SUMIF, MATCH, VLOOKUP, XLOOKUP, SWITCH and their like follow. A formula that relied on such
+        a difference gives another answer; to compare more loosely or strictly, compare the size of the difference yourself.
+      - TODAY and NOW give the date and time where the computer is, not in UTC. For UTC as before, run grind with TZ=UTC
+        on Linux and the Mac. As a WASI component grind has no time zone to ask for and stays at UTC.
+      - grind text kind takes Title and Subtitle off the paragraph it changes, as every window does. To keep one, set
+        it again afterwards with grind text style --style Title.
+      - grind text image goes by what is in the file, not by its name, and refuses a file that is no picture. For a picture
+        in a format it does not know, name the type with --mime.
+      Changes
+      - Ctrl+; enters today's date, and it stays that date. While a cell is being edited it goes in at the cursor. It is
+        Insert Today's Date in the menus, :today in the terminal and grind sheet set book.ods A1 --today on the command
+        line.
+      - Pick a Date… opens a calendar for the active cell, and so does Alt+Down on a cell that holds a date; :date in the
+        terminal.
+      - A date with a two-digit year, 30.12.26, stays text, with a button that makes it a date.
+      - A whole number of sixteen digits shows and is edited with all of them, not as 1.23456789012346E+15.
+      - Choosing a heading, Paragraph or Title changes every selected paragraph in every window, not only the one the
+        cursor is in, and one undo takes it back. grind text kind takes a range too, such as p3:p7.
+      - Saving a new document on Linux, Windows or the Mac suggests its title as the file name, or else what it begins with,
+        as in the browser.
+      Fixes
+      - =TODAY() and =NOW() no longer stop the browser window from working.
+      - MOD is right for large whole numbers: =MOD(1E17;3) is 1, not 0. With fractions, a remainder that is only a
+        rounding error is 0, so =MOD(0.3;0.1) is 0 as =MOD(1;0.1) already was.
+      - SUM, AVERAGE and every other function that adds up keep small amounts beside large ones: =SUM(1E16;1;-1E16) is
+        1, not 0, and ten times 0.1 is exactly 1.
+      - ISODD and ISEVEN are right for numbers of twenty digits and more.
+      - Fill Down and Fill Right over several columns or rows are one undo step, not one for each.
+      - Ctrl+D or Ctrl+R with a single cell selected on Linux no longer overwrites the cell beside it: it asks for a larger
+        selection, as in the other windows.
+      - Making a paragraph a heading in the browser no longer takes off a style of the document's own.
+      - Page Setup on Windows, on the Mac and in the browser no longer makes margins that differ all the same when nothing
+        is changed in it.
+      - Freeze Rows and Columns with the cursor in A1 says why nothing is frozen.
+      - Un-nest in the browser makes a list item of the first level a paragraph again, as Shift+Tab does.
+      - TRUE, FALSE and errors are centred in the terminal, and in a merged cell in the browser, as in the other windows.
+      - :eval in the terminal reads a formula without its = too: :eval A1*2.
+      - A picture inserted on Windows or Linux is saved as what it is even when its file has the wrong extension, and a file
+        that is no picture is refused.
+      - Replace in a spreadsheet on Windows and the Mac says how many cells changed even when it could not recalculate, and
+        on the Mac it says when no cell holds the word.
+      - A date fits a column of the usual width on the Mac instead of showing as ########.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/fwilhe2/grind/releases/tag/v0.12.0
+  ReleaseTime: 2026-12-30T18:56:41.0000000Z
