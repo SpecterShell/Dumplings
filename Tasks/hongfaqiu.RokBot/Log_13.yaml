@@ -1,0 +1,88 @@
+StateFormat: 2
+State:
+  Version: 0.3.8
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/hongfaqiu/rokbot/releases/download/v0.3.8/RokBot-win-x64-v0.3.8-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Component Versions
+
+      | Platform / Component              | Version                                |
+      | --------------------------------- | -------------------------------------- |
+      | Host Server                       | v0.3.8                                 |
+      | Cloud Box (GHCR multi-arch)       | v0.3.0 (unchanged — skipped)           |
+      | Tailcat helper                    | v0.3.5 (unchanged — skipped)           |
+      | Desktop (macOS / Windows / Linux) | v0.3.8                                 |
+      | Web UI                            | v0.3.8                                 |
+      | Android Native                    | v0.3.8 (versionCode 78)                |
+      | iOS Native                        | v0.3.0 (build 67 — unchanged, skipped) |
+
+      Host (v0.3.8)
+      New & Improved
+      - Plugin Platform v3 Permissions, Tool Approvals & Trigger Enforcement (#635, #636): Routes plugin tools through resolveToolPermission (plugin:<id> connector scope, readOnlyHint preservation, and ask default for non-read-only third-party tools), enforces multi-tenant agentId authorization and 404/403 command errors, replaces unimplemented echo fallbacks with explicit PLUGIN_TOOL_UNIMPLEMENTED / PLUGIN_ACTION_UNHANDLED errors, funnels admin plugin operations through PluginEngine, normalizes apiVersion: 1 | 2 | 3 scope/object permissions and settingsSchema, and enforces enabled / bot:wake / notifications on live triggers.
+      - Unattended Automation Approval Policies & Bounded TTLs (#638): Adds unattendedPolicy (ask / allow-read-only / allow-all / skip) with admin auth checks, strict read-only shell allowlisting, approval TTL clamping below runTimeoutMs, timeout cleanup (run_timeout: / approval_timeout:), and clean expiry resumption without re-prompt loops.
+      - KV Cache Hardening, Replay Parity & Triage Efficiency (#602, #620, #630, #637, #640, #641): Aligns static coding prompt sizing and tool-schema digests in cohort cache keys, stabilizes ToolLookupCache catalog identity via unwrapImmutableToolCatalog and stepToolSurfaceCache keys, bounds scalar messageDigest memoization, keeps unchanged conversation suggestions cached in a bounded LRU, runs lazy deadline-guarded dispatch triage without unhandled rejections, and preserves batched tool-call replay ordering across send_file calls.
+      Fixes
+      - Voice Session Lifecycle & Speech Synthesis Reliability (#618, #621, #630, #640, #641): Disarms completed voice subagents from pending_work_ledger, enforces post-upgrade WS eviction with 30s heartbeats and same-callId reconnect state retention, prevents stale hangup races on displacement, uses streaming fatal UTF-8 decoding in TTS sniffing, and fixes speech URL/punctuation normalization edge cases.
+      - PDF Extraction, Media Routing & Attachment Streaming (#602, #618, #640): Replaces regex PDF scanning with linear lexical scanning (scanPdfTopLevel), detects %PDF- magic headers across attachment paths, hardens vision/text-only image routing, and emits ASCII-safe filename fallbacks alongside filename* headers for CJK attachments.
+      - Background Wakeups, Task Capsule & Idle Compaction (#593, #603, #619): Coalesces/dedupes exited background job wakeups to prevent repeat-reply storms, scopes active task capsule done counts to the last 24h (excluding canceled tasks), and honors configured summaryThresholdTokens ahead of idle window-percent checks while preserving emergency capPercent guards.
+      - Internal-Peer Exchange Isolation, Vault Env & Runtime Hygiene (#613, #614, #617, #626, #631, #633): Records internal-peer exchanges without leaking into unread counts or previews, aligns ROKBOT_VAULT_KEY / ROKBOT_VAULT_MASTER_KEY resolution and child env stripping, supports leading {{config.*}} in declarative httpActions URLs, syncs host.pid across restarts, installs built-in plugins via PluginEngine, and rejects truncated JSON suggestion fragments.
+      Desktop (v0.3.8 — macOS / Windows / Linux)
+      New & Improved
+      - Plugin SDK apiVersion: 3 & Permission Normalization (#636): Adds apiVersion: 3 to SUPPORTED_PLUGIN_API_VERSIONS in the desktop plugin SDK and translates Host string[] permission scopes into Desktop object permissions (botWake, notifications, network, filesystem, shell).
+      - Bundled Web UI v0.3.8 Sync: Ships the updated in-app v0.3.8 changelog aligned with Host v0.3.8.
+      Web UI (v0.3.8)
+      New & Improved
+      - Changelog & Parity Test Sync (#631): Updates the built-in v0.3.8 changelog and aligns internal-peer exchange visibility/preview isolation tests with Host v0.3.8 (no breaking UI changes).
+      Android (v0.3.8 · versionCode 78)
+      Fixes
+      - Home Bot List Visibility in Default Flat & Bot-Group Modes (#632): Computes computeHomeVisibleCount from flatAgents and botSections when not in status-grouped mode so populated rosters no longer flash an empty state after refresh.
+      - Task Progress Capsule Completion Visibility (#593): Requires activeProgress.open > 0 (alongside running state or visible workers) in TaskProgressOverlay so the capsule clears cleanly once all tasks finish.
+      iOS (v0.3.0 · build 67)
+      - No code changes since v0.3.7; skipped for v0.3.8.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      组件版本
+
+      | 平台 / 组件                               | 版本                                   |
+      | ----------------------------------------- | -------------------------------------- |
+      | Host 服务端                               | v0.3.8                                 |
+      | Cloud Box（GHCR 多架构镜像）              | v0.3.0 （无改动，本版跳过）            |
+      | Tailcat 辅助组件                          | v0.3.5 （无改动，本版跳过）            |
+      | Desktop 桌面端（macOS / Windows / Linux） | v0.3.8                                 |
+      | Web UI                                    | v0.3.8                                 |
+      | Android 原生端                            | v0.3.8（versionCode 78）               |
+      | iOS 原生端                                | v0.3.0（build 67 —— 无改动，本版跳过） |
+
+      Host 服务端（v0.3.8）
+      新增与优化
+      - 插件平台 v3 权限、工具审批与触发器实时鉴权（#635、#636）：插件工具统一经 resolveToolPermission 走连接器权限审批（plugin:<id> 作用域、保留 tools[].readOnlyHint，非只读三方工具默认 ask）；强化多租户 agentId 鉴权与 /command 的 404/403 明确错误返回；移除未实现工具/动作的伪成功回退，返回 PLUGIN_TOOL_UNIMPLEMENTED / PLUGIN_ACTION_UNHANDLED；管理后台插件接口统一经 PluginEngine 落库；支持 apiVersion: 1 | 2 | 3 与字符串/对象权限互转及 settingsSchema 互操作，并在触发器执行前强制校验启用状态与 bot:wake / notifications 权限。
+      - 自动化无人值守审批策略与有界 TTL（#638）：为定时与自动化任务新增 unattendedPolicy（ask / allow-read-only / allow-all / skip）及管理员权限校验、只读命令严格白名单、审批卡片 TTL 钳位（严格低于 runTimeoutMs）、超时清理（run_timeout: / approval_timeout:）与过期后无循环恢复。
+      - KV 缓存加固、重放一致性与路由分诊效率（#602、#620、#630、#637、#640、#641）：对齐静态编码提示体积并在队列缓存键中纳入工具 Schema 摘要；通过 unwrapImmutableToolCatalog 保持不可变工具目录引用并完善 stepToolSurfaceCache 键维度；收紧 messageDigest 标量白名单记忆化；移除无变动会话建议的 5 分钟短 TTL（保留有界 LRU）；统一分诊超时守卫并杜绝未捕获异步拒绝；保持同批次多 send_file 工具重放合并一致。
+      问题修复
+      - 实时语音生命周期与 TTS 语音合成可靠性（#618、#621、#630、#640、#641）：语音后台子任务结束后正确从 pending_work_ledger 销账；升级后旧 WS 连接同步驱逐、增加 30 秒心跳与同 callId 重连状态保留；语音抢占切话时幂等中止并忽略陈旧挂断请求；TTS 嗅探使用流式严格 UTF-8 解码，并修复语音播报正则对尖括号链接、转义标题与 CJK URL 边界的误切。
+      - PDF 解析、媒体路由与附件下载头（#602、#618、#640）：doc-extract 改用线性词法扫描 scanPdfTopLevel；统一基于 %PDF- 魔数头与 MIME 路由媒体/视觉负载；为含中文等非 ASCII 文件名的附件返回 ASCII 回退 filename 与完整 filename* 响应头。
+      - 后台任务唤醒去重、任务胶囊与空闲压缩阈值（#593、#603、#619）：合并去重集中退出的后台任务唤醒，避免语音通话期间重复播报风暴；任务胶囊 done 仅统计最近 24 小时已完成任务（排除已取消任务）；空闲压缩优先遵循 Profile 配置的 summaryThresholdTokens 并保持紧急 capPercent 保护。
+      - 内部同级交流隔离、Vault 密钥变量与运行态修复（#613、#614、#617、#626、#631、#633）：记录 internal-peer 同级协作历史的同时彻底隔离目标会话未读角标与预览；统一 ROKBOT_VAULT_KEY 与 ROKBOT_VAULT_MASTER_KEY 读取回退及子进程剥离；支持 httpActions 的 urlTemplate 以 {{config.*}} 开头；重启同步更新 host.pid 防止端口占用假重启；管理端内置插件经 PluginEngine 安装并自愈残缺清单；拦截建议生成被截断的 JSON 片段并提升 maxOutputTokens。
+      Desktop 桌面端（v0.3.8 — macOS / Windows / Linux）
+      新增与优化
+      - 桌面插件 SDK 支持 apiVersion: 3 与权限规范化（#636）：SUPPORTED_PLUGIN_API_VERSIONS 新增 3，支持将 Host 字符串权限数组转换为桌面端对象权限（botWake、notifications、network、filesystem、shell）。
+      - 同步内置 Web UI v0.3.8 更新日志：内置应用内 v0.3.8 双语更新说明，与 Host v0.3.8 保持对齐。
+      Web UI（v0.3.8）
+      新增与优化
+      - 更新日志与测试对齐（#631）：新增 v0.3.8 内置更新日志，并对齐 internal-peer 内部同级协作历史可见性与预览隔离测试覆盖（无破坏性界面改动）。
+      Android 原生端（v0.3.8 · versionCode 78）
+      问题修复
+      - 修复默认列表与自定义分组模式下的首页可见计数（#632）：computeHomeVisibleCount() 在非状态分组模式下正确统计 flatAgents 与 botSections，解决刷新完成后误闪空态页“还没有 Bot”的回归问题。
+      - 修复任务进度胶囊完成后的收起条件（#593）：TaskProgressOverlay 要求 activeProgress.open > 0（或运行中/可见子任务）才显示胶囊，全部任务完成后及时收起。
+      iOS 原生端（v0.3.0 · build 67）
+      - 自 v0.3.7 起无代码改动，本版跳过发布。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/hongfaqiu/rokbot/releases/tag/v0.3.8
+  ReleaseTime: 2026-12-30T05:58:31.0000000Z
