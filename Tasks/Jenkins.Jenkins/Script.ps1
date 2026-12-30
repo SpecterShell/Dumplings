@@ -12,6 +12,12 @@ $Context.CurrentState.Installer += [ordered]@{
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
 if ($Update.NeedsMetadata) {
+  $Context.InstallerFiles[$Update.CandidateState.Installer[0].InstallerUrl] = $InstallerFile = Get-TempFile -Uri $Update.CandidateState.Installer[0].InstallerUrl
+
+  # RealVersion
+  Import-DumplingsPlugin 'Installer.MSI'
+  $Update.CandidateState.RealVersion = $InstallerFile | Read-ProductVersionFromMsi
+
   try {
     $Release = Invoke-GitHubApi -Uri "https://api.github.com/repos/jenkinsci/jenkins/releases/tags/jenkins-$($Update.CandidateState.Version)"
 
