@@ -42,11 +42,19 @@ if ($Update.NeedsMetadata) {
     $ReleaseNotesTitleNode = $ChangelogDocument.SelectSingleNode("/h2[contains(text(), '$($Update.CandidateState.Version)')]")
     if ($ReleaseNotesTitleNode) {
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and $Node.Name -ne 'h2'; $Node = $Node.NextSibling) { $Node }
+      $ReleaseNotes = $ReleaseNotesNodes | Get-TextContent | Format-Text
+      if ($ReleaseNotes.Length -gt 10000) {
+        $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and $Node.Name -ne 'h2'; $Node = $Node.NextSibling) {
+          if ($Node.Name -eq 'h3' -and $Node.InnerText.Trim() -eq 'Fixed') { break }
+          $Node
+        }
+        $ReleaseNotes = $ReleaseNotesNodes | Get-TextContent | Format-Text
+      }
       # ReleaseNotes (en-US)
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+        Value  = $ReleaseNotes
       }
 
       # ReleaseNotesUrl (en-US)
