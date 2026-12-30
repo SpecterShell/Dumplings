@@ -1,0 +1,24 @@
+StateFormat: 2
+State:
+  Version: 1.17.23
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/mateo-ki/vproxy/releases/download/v1.17.23/vproxy-1.17.23-windows-x64-setup.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      🚀 VProxy v1.17.23 发布说明 / Release Notes
+      🎉 VProxy v1.17.23 正式发布！本版本对齐上游 VP-Core v1.7.21 稳定性大改，并集中修复连接审计规则筛选/快捷加规、订阅分流规则隔离、数据库分片索引一致性、测速取消竞态及 Windows 安装包换目录升级（#27, #28）。
+      🎯 连接与 DNS 审计、规则覆盖准确性（gui/views/proxy/connections.rs, rules.rs, gui/mod.rs）
+      - 未匹配列表与 ➕ 规则 按钮完全联动：筛选未匹配规则 与行尾 ➕ 规则 按钮统一只对尚未被生效规则覆盖的连接/DNS 记录出现，并保留已命中规则的匹配列表项（修复在 VP-Core 下 destinationIP 为空及 Subscription 模式下规则覆盖误判）。
+      - Subscription 与规则模式严格隔离 & 匹配补齐：修复添加/保存规则时误把订阅规则覆盖写坏 IP-CIDR6/DOMAIN-REGEX/策略组名或重复发射的问题；为规则覆盖判定增加 60FPS 解析缓存，补齐 RuleMatcher::Quic、冒号端口段、no-resolve 语义、裸 IPv6 端口防护与 DNS 页 兜底 MATCH/FINAL 状态同步。
+      🛠️ 性能、并发安全与工程化加固（#27 / #28 高收益项）
+      - SQLite 分片并发与索引代次保护（db/mod.rs, node_index.rs, nodes.rs, stats.rs）：新增 node_index_epoch 单调代次防重建并发写入漂移、任意分片扫描失败拒写并回退全扫；open_node_pool_if_exists 与换名阶段纳入同源 open_lock 串行防止误建空库；对齐统计分组 SQL 过滤、清理死代码并收敛热路径锁定。
+      - 测速取消竞态与 FFI 边界（speedtest/mod.rs, ffi.rs, gui/mod.rs）：查库等待期之前即注册 run_cancel 防止用户点"停止测速"被吞；为单节点测速补齐互斥守卫；vpn_compile_config 统一 ffi_catch、serde_json 错误转义、区分 NULL 与非法 UTF-8 options_json 并拦截至 \0 错误响应。
+      - Windows 安装脚本与 Geo 目录清理（installer/vproxy.iss, geo.rs, Cargo.toml）：InitializeSetup 预缓存旧安装目录、PrepareToInstall 在文件占用检测前按目录前缀精确释放进程并拒绝盘符根目录；移除 Geo 同步额外新建冗余 vp_core 目录的逻辑；对齐 VP-Core 兜底标签至 v1.7.21。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/mateo-ki/vproxy/releases/tag/v1.17.23
+  ReleaseTime: 2026-12-30T04:27:22.0000000Z
