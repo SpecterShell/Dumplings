@@ -1,0 +1,130 @@
+StateFormat: 2
+State:
+  Version: 2.0.1
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: cpamp-native-v2_v2.0.1_windows_amd64\bin\cpamp.exe
+    - RelativeFilePath: cpamp-native-v2_v2.0.1_windows_amd64\bin\cpamp-launcher.exe
+    InstallerUrl: https://github.com/cpamp-hq/cpamp/releases/download/v2.0.1/cpamp-native-v2_v2.0.1_windows_amd64.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: cpamp-native-v2_v2.0.1_windows_arm64\bin\cpamp.exe
+    - RelativeFilePath: cpamp-native-v2_v2.0.1_windows_arm64\bin\cpamp-launcher.exe
+    InstallerUrl: https://github.com/cpamp-hq/cpamp/releases/download/v2.0.1/cpamp-native-v2_v2.0.1_windows_arm64.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/cpamp-hq/cpamp/releases/tag/v2.0.1
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/cpamp-hq/cpamp/releases/tag/v2.0.1
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Release Highlights
+      - Faster quota detail queries and lower background database overhead: Adds a dedicated index and bounded candidate scan for quota snapshot history on long-lived accounts (#1592), dramatically speeding up quota detail views on large databases. Also trims unnecessary writes, scans, and lock contention during idle cleanup, lineage history lookups, stalled backfill retries, and cancelled gateway waits.
+      - Much clearer 1.x-to-v2 migration visibility and pre-stop guidance (#1611):
+        - The migration CLI now streams stage updates, byte/row progress, and a 10-second heartbeat to stderr across preflight, backup, restore, and reconciliation instead of going silent during large migrations. Also fixes Linux native preflight summary parsing when stderr contains progress lines.
+        - Disables inherited server healthchecks on one-shot Docker migration and storage-prep containers so active workers are no longer falsely flagged unhealthy while keeping healthchecks intact on production containers.
+        - Before stopping an existing 1.x Manager, the Docker upgrade script now estimates source database size, highlights --history-mode deferred when the database is at least 512 MiB, and verifies in --mode managed that the chosen image includes the bundled CPA binary.
+      - Clearer runtime state and leaner external-mode polling: Keeps an unknown current gateway state distinct from the last known ready state, scopes initial model refreshes to the active session, and trims redundant status requests in external CPA mode.
+      - UI interaction and monitoring fixes:
+        - Passive background refreshes no longer cancel an in-flight quota detail read; instead, a single follow-up refresh runs after the active read completes, while manual refresh still applies immediately.
+        - Prevents Escape and Enter pressed during CJK IME composition from prematurely closing modals/drawers or selecting dropdown items.
+        - Fixes lingering overlay scroll locks, nested main-content scrolling, and model price synchronization across retained monitoring routes.
+      Upgrade Summary
+      - Upgrading from v2.0.0 or v2 Beta / RC: Delivered across the stable, rc, and beta channels. On Linux / Docker, install the signed update from System Updates or pull seakee/cpamp:latest (Slim) / seakee/cpamp:full (Full) or exact tags 2.0.1 / 2.0.1-full. On native macOS / Windows, stop CPAMP and replace it with the package for your architecture.
+      - Migrating from 1.x: Upgrade your source CPA to v8.0.55+ (v8.1.29+ recommended) before migrating via the controlled upgrade script. For databases of 512 MiB or larger, follow the pre-stop guidance to evaluate --history-mode deferred for shorter downtime. Never mount v2 directly over an existing 1.x /data volume. Upgrade and rollback guide
+      - Backups and rollback: Stop writes and back up the data directory, SQLite files, data.key, configuration, and auth files before upgrading. The new quota snapshot index is created automatically on first startup; to roll back, restore the complete pre-upgrade backup and do not open an upgraded database with an older binary.
+      Acknowledgements
+      - @adamllll - Reported slow quota detail candidate ranking on long-lived accounts (#1592) and contributed the fix keeping in-flight quota detail reads alive across passive background refreshes (#1596)
+      - @arrenxxxxx - Provided detailed reproduction evidence for silent large-database Docker migrations and false worker unhealthy status (#1611)
+
+      Deployment options, image tags, and all 13 release assets (click to expand)
+      Container Image Tags (Docker Hub / GHCR)
+
+      | Variant                    | Docker Hub                                                                                           | GHCR                                                                                                                                                   | Notes                                                          |
+      | -------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------- |
+      | Slim (external CPA)        | seakee/cpamp:latest<br>seakee/cpamp:slim<br>seakee/cpamp:2.0.1<br>seakee/cpamp:2.0<br>seakee/cpamp:2 | ghcr.io/cpamp-hq/cpamp:latest<br>ghcr.io/cpamp-hq/cpamp:slim<br>ghcr.io/cpamp-hq/cpamp:2.0.1<br>ghcr.io/cpamp-hq/cpamp:2.0<br>ghcr.io/cpamp-hq/cpamp:2 | CPAMP only; connects to external CPA v8.1.29+                  |
+      | Full (bundled CPA v8.1.29) | seakee/cpamp:full<br>seakee/cpamp:2.0.1-full                                                         | ghcr.io/cpamp-hq/cpamp:full<br>ghcr.io/cpamp-hq/cpamp:2.0.1-full                                                                                       | All-in-one managed deployment with bundled CLIProxyAPI v8.1.29 |
+
+      # Docker Full (all-in-one managed deployment)
+      docker pull seakee/cpamp:full
+      # Or pin exact version
+      docker pull seakee/cpamp:2.0.1-full
+
+      # Docker Slim (external CPA v8.1.29+)
+      docker pull seakee/cpamp:latest
+      # Or pin exact version
+      docker pull seakee/cpamp:2.0.1
+      The legacy seakee/cpa-manager-plus repository remains isolated for 1.x; stay on seakee/cpa-manager-plus:1.14 (or :1) for 1.x maintenance releases.
+      Release Assets (13)
+      - Native packages (6 platforms):
+        - cpamp-v2.0.1-linux-amd64.tar.gz / cpamp-v2.0.1-linux-arm64.tar.gz
+        - cpamp-v2.0.1-darwin-amd64.tar.gz / cpamp-v2.0.1-darwin-arm64.tar.gz
+        - cpamp-v2.0.1-windows-amd64.zip / cpamp-v2.0.1-windows-arm64.zip
+      - Linux signed slot updates: cpamp-linux-amd64-v2.0.1.tar.gz / cpamp-linux-arm64-v2.0.1.tar.gz
+      - Offline panel and metadata: management.html, docker-compose.v2-embedded.yml, embedded-release-pairing.json, release-info.json, checksums.txt
+      The windows/arm64 native archive is cross-compiled and verified for PE metadata and SHA-256 in the official pipeline without physical ARM64 Windows runtime testing.
+      Full Changelog: https://github.com/cpamp-hq/cpamp/compare/v2.0.0...v2.0.1
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/cpamp-hq/cpamp/blob/HEAD/docs/release-notes/v2.0.1-en.md
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      本次版本重点
+      - 大库额度查询与后台维护性能优化：为长期账号的额度候选快照查询补齐专用索引并收窄扫描范围（#1592），显著缩短大库下额度详情打开耗时；同时降低空闲清理、血缘历史查询、失败历史回填重试及已取消网关等待请求的无效磁盘 I/O 与锁争用。
+      - 1.x 到 v2 迁移体验与状态可见性全面改善（#1611）：
+        - 迁移命令行在预检、备份复制、恢复与对账阶段通过标准错误流持续输出阶段提示、字节/行数进度与每 10 秒心跳，不再长时间静默；同步修复 Linux 原生迁移脚本在标准错误有输出时丢失预检阻断摘要的问题。
+        - 禁用 Docker 一次性迁移与存储检查容器继承的服务健康检查，消除迁移期间临时容器误报 unhealthy（正式运行容器继续保留原健康检查）。
+        - Docker 升级脚本在停止旧版 Manager 前增加源库体积估算与大库延迟回填（--history-mode deferred）引导，并在托管模式下提前校验目标镜像是否包含内置 CPA，避免停机后才发现镜像选错。
+      - 运行态页面更准确、外接模式更轻量：清晰区分「当前网关状态未知」与「上次已就绪状态」，将模型首读与刷新限定在当前活跃会话内；外接 CPA 模式下减少冗余状态探测请求。
+      - 界面交互与监控数据修复：
+        - 被动后台轮询不再打断正在加载的账号额度详情，待当前读取结束后再合并补读一次；手动刷新仍可立即生效。
+        - 修复中文/日文/韩文输入法选词或取消候选按 Esc/Enter 时误关弹窗、抽屉或下拉选项的问题。
+        - 修复弹窗/抽屉关闭后页面残留滚动锁或主内容区嵌套滚动异常，并修复切换路由后监控模型价格与分析视图同步不一致的问题。
+      升级摘要
+      - 从 v2.0.0 或 v2 Beta / RC 升级：stable、rc 与 beta 更新通道均会收到本版。Linux / Docker 可直接在「系统更新」安装签名更新，或切换至 seakee/cpamp:latest（Slim）/ seakee/cpamp:full（Full）或精确标签 2.0.1 / 2.0.1-full。macOS / Windows 原生部署请停机后使用对应架构原生包替换。
+      - 从 1.x 迁移：请先将源 CPA 升级至 v8.0.55+（推荐 v8.1.29+），并使用受控迁移脚本执行；数据规模达到 512 MiB 以上时可按停机前提示考虑 --history-mode deferred 缩短停机窗口。切勿直接用 v2 挂载覆盖原 1.x /data 卷。升级与回退指南
+      - 升级前备份与回退边界：升级前请停止写入并完整备份数据目录、SQLite、data.key、配置与认证文件。本版首次启动会自动补齐额度快照索引，无需手工迁移；如需回退，请恢复升级前的完整备份，切勿让旧版本直接打开已升级数据库。
+      致谢
+      - @adamllll - 反馈长期账号额度详情慢查询（#1592），并提交修复被动后台轮询打断在途额度详情加载的改进（#1596）
+      - @arrenxxxxx - 详细反馈大库 Docker 迁移静默与临时容器健康检查误报问题（#1611）
+
+      部署方式、镜像标签与 13 项发行资产清单（点击展开）
+      镜像标签（Docker Hub / GHCR）
+
+      | 变体                     | Docker Hub                                                                                           | GHCR                                                                                                                                                   | 说明                                     |
+      | ------------------------ | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------- |
+      | Slim（外接 CPA）         | seakee/cpamp:latest<br>seakee/cpamp:slim<br>seakee/cpamp:2.0.1<br>seakee/cpamp:2.0<br>seakee/cpamp:2 | ghcr.io/cpamp-hq/cpamp:latest<br>ghcr.io/cpamp-hq/cpamp:slim<br>ghcr.io/cpamp-hq/cpamp:2.0.1<br>ghcr.io/cpamp-hq/cpamp:2.0<br>ghcr.io/cpamp-hq/cpamp:2 | 仅包含 CPAMP，需对接外部 CPA v8.1.29+    |
+      | Full（内置 CPA v8.1.29） | seakee/cpamp:full<br>seakee/cpamp:2.0.1-full                                                         | ghcr.io/cpamp-hq/cpamp:full<br>ghcr.io/cpamp-hq/cpamp:2.0.1-full                                                                                       | 一体化托管部署，内置 CLIProxyAPI v8.1.29 |
+
+      # Docker Full（一体化托管部署）
+      docker pull seakee/cpamp:full
+      # 或锁定精确版本
+      docker pull seakee/cpamp:2.0.1-full
+
+      # Docker Slim（外接已有 CPA v8.1.29+）
+      docker pull seakee/cpamp:latest
+      # 或锁定精确版本
+      docker pull seakee/cpamp:2.0.1
+      1.x 旧镜像仓库 seakee/cpa-manager-plus 完全独立隔离；如需维持 1.x 维护线请使用 seakee/cpa-manager-plus:1.14（或 :1）。
+      发行资产（13 项）
+      - 六平台原生运行包：
+        - cpamp-v2.0.1-linux-amd64.tar.gz / cpamp-v2.0.1-linux-arm64.tar.gz
+        - cpamp-v2.0.1-darwin-amd64.tar.gz / cpamp-v2.0.1-darwin-arm64.tar.gz
+        - cpamp-v2.0.1-windows-amd64.zip / cpamp-v2.0.1-windows-arm64.zip
+      - Linux 签名槽位更新包：cpamp-linux-amd64-v2.0.1.tar.gz / cpamp-linux-arm64-v2.0.1.tar.gz
+      - 单文件离线面板与元数据：management.html、docker-compose.v2-embedded.yml、embedded-release-pairing.json、release-info.json、checksums.txt
+      windows/arm64 原生包当前由官方发布流程交叉编译并附带 PE 与 SHA-256 校验，尚未在实体 ARM64 Windows 设备上做全流程交互实测。
+      Full Changelog: https://github.com/cpamp-hq/cpamp/compare/v2.0.0...v2.0.1
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/cpamp-hq/cpamp/blob/HEAD/docs/release-notes/v2.0.1-zh.md
+  ReleaseTime: 2026-12-30T08:06:04.0000000Z
