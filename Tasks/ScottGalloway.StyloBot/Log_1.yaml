@@ -1,0 +1,31 @@
+StateFormat: 2
+State:
+  Version: 9.0.0
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/scottgal/stylobot/releases/download/allbot-v9.0.0/stylobot-win-x64.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/scottgal/stylobot/releases/download/allbot-v9.0.0/stylobot-win-arm64.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      StyloBot 9.0 brings server-rendered dashboards and tighter trust boundaries for proxies, dashboard users and automation. Read the 9.0 upgrade guide before upgrading.
+      Upgrade changes
+      - Executable hosts use .NET 11. The native console downloads include their runtime, and the ASP.NET Core NuGet libraries retain .NET 10 compatibility.
+      - Configure the immediate trusted proxy peers before restarting. Forwarded client identity from other peers is rejected.
+      - Existing dashboard sign-ins need an explicit operator grant. Initial setup requires a secret, and dashboard and LLM automation need keys with the relevant write permission.
+      - Managed gateway deployments must apply compatible database migrations before starting the new gateway.
+      What changed
+      - Dashboard traffic charts and tables are in the initial HTML. Visitors can refresh manually or enable a one-minute timer.
+      - Visitor lists and signature details use the same current client name, which can gain a version or observed qualifier as evidence improves. Scoped endpoint reads keep domain data separate.
+      - Dashboard writes check request origin. Imported LLM nodes use a configured hostname allowlist.
+      - The Node, Go, Caddy, and .NET dependency updates address known security advisories.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/scottgal/stylobot/releases/tag/allbot-v9.0.0
+  ReleaseTime: 2026-12-12T20:27:55.0000000Z

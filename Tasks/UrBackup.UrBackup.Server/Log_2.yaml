@@ -1,0 +1,15 @@
+StateFormat: 2
+State:
+  Version: 2.5.40
+  Installer:
+  - InstallerType: nullsoft
+    InstallerUrl: https://hndl.urbackup.org/Server/2.5.40/UrBackup Server 2.5.40.exe
+  - InstallerType: wix
+    InstallerUrl: https://hndl.urbackup.org/Server/2.5.40/UrBackup Server 2.5.40(x64).msi
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Security fixes:
+      - Filter UDP discovery responses by source subnet. Previous versions were accepting and then connecting to any server that can send UDP packets to server UDP port 35623. This change introduces a filter that rejects all messages that do not come from the local subnet or the dicovery hint clients.
+      - Use constant time comparisons to compare secrets. This prevents attackers from using using repsonse times to reconstruct secrets (reported by kta1kri)

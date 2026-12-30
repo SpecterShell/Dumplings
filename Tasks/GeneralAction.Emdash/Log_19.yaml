@@ -1,0 +1,46 @@
+StateFormat: 2
+State:
+  Version: 1.2.35
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/generalaction/emdash/releases/download/v1.2.35/emdash-x64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/generalaction/emdash/releases/tag/v1.2.35
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      This release guards the Codex POSIX SessionStart hook before reading stdin, improves loopbackCurlCommand compatibility with mksh and POSIX shells, and updates the JS/TS agent hook plugins to post directly to loopback when proxy environment variables are configured.
+      Remote machines: workspace server 0.1.39 (protocol 13.8.0) includes the host-side updates for the Codex POSIX SessionStart hook guard (#4072), mksh-compatible loopback command handling (#4073), and direct loopback delivery for JS/TS agent hook plugins (#4074). Update remote hosts in Settings › Machines › select the machine › Update. Because Emdash 1.2.35 and 0.1.39 both use protocol 13.8.0, existing 0.1.38 hosts remain compatible while you update. Let running chats and plain terminals finish before updating; sessions in tmux keep running.
+      Fixes & Improvements
+      - Codex POSIX SessionStart hook guard (#4072): Checks whether the hook is running inside an Emdash session before reading stdin so standalone Codex sessions outside Emdash exit immediately instead of waiting on stdin, streams stdin directly when no positional payload argument is passed, and accepts platform command options in buildCodexHookConfig.
+      - mksh loopback command compatibility (#4073): Uses shell-builtin formatting (printf with a print -r -- fallback and shadowed function cleanup) in loopbackCurlCommand so agent hooks and the Git credential helper run cleanly under mksh and other POSIX shells without invoking external printf binaries.
+      - Direct loopback delivery for JS/TS agent hook plugins (#4074): Updates the OpenCode, Kilo Code, MiMo Code, Amp, Oh My Pi, Pi, and Prime Agent hook plugins to send loopback notifications directly to 127.0.0.1 over a shared node:net helper so hook delivery stays reliable when HTTP_PROXY or related proxy environment variables are set under Node 24 or Bun.
+  ReleaseTime: 2026-12-30T22:46:45.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: GeneralAction.Emdash
+    PackageVersion: 1.2.35
+    SourceVersion: 1.2.35
+    PackageLocale: en-US
+    PublicationBindings:
+    - Mode: PullRequest
+      Writer:
+        Kind: GitHub
+        RepositoryId: "395891736"
+        ManifestPath: manifests
+      Destination:
+        Kind: GitHub
+        RepositoryId: "197275551"
+        ManifestPath: manifests
+      BaseRef: master
+  Lookup:
+    Repository: generalaction/emdash
+    Tag: v1.2.35
+    ReleaseId: "504576551"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []

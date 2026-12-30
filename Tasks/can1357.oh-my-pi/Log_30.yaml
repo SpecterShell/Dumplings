@@ -1,0 +1,235 @@
+StateFormat: 2
+State:
+  Version: 19.9.1
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/can1357/oh-my-pi/releases/download/v19.9.1/omp-windows-x64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/can1357/oh-my-pi/releases/tag/v19.9.1
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      @oh-my-pi/pi-agent-core
+      Fixed
+      - Telemetry cost estimation and usage events for direct Anthropic turns now report the provider's served tier instead of the requested Fast tier when a turn is downgraded or unattested (#24985 by @eggpeat).
+      - Remote compaction no longer splits an emoji or other supplementary character when shortening a kept user message, which made every later request fail with HTTP 400 (#24857).
+      @oh-my-pi/pi-ai
+      Added
+      - Auth brokers can take a login over from another store with POST /v1/credential/adopt (AuthBrokerClient.adoptCredential): the broker refreshes it first and says whether it now owns it
+      - A tool whose schema or description changes mid-conversation reaches Claude on the Anthropic API without breaking the prompt cache, as does one added mid-conversation on GPT-5.4 and later
+      - Audio and video reach Gemini (Generative AI, Vertex and Interactions), and video reaches Chat Completions models that take it, instead of a placeholder or preview (#22567 by @qt715)
+      Fixed
+      - Direct Anthropic Fast mode turns now report the served priority tier, count as premium requests, and reflect Anthropic's 2x Fast mode pricing without attributing primary Fast speed to unattested server-side fallbacks (#24985 by @eggpeat).
+      - Several long replies streaming at once through omp auth-gateway to omp clients no longer use up its memory (#24919)
+      - omp auth-gateway serve now limits conversations kept between turns by memory (1 GB by default) as well as to 256, and drops the least recently used past it (#24772).
+      - When a provider rejects an API key, auth broker clients can now retry with another stored key for that provider (#24936 by @DragonFSKY).
+      - Azure OpenAI Responses no longer replays a request after a transient HTTP error response that its transport already retried or chose not to retry (#24960 by @sjawhar)
+      - Provider retries no longer treat a non-400 client error as Aliyun's flaky multimodal gateway error because its message matches that error's text (#24977 by @sjawhar)
+      - The auth broker no longer retries background refreshes for logins without a refresh token or warns that an access-only MCP login has expired based on a guessed lifetime (#24999).
+      - Mistral requests no longer emit orphaned or duplicate assistant bridge messages when empty user or developer messages follow tool results (#25009 by @eggpeat)
+      @oh-my-pi/pi-catalog
+      Fixed
+      - Added Anthropic's 2x Fast mode pricing multiplier for direct Anthropic models with published Fast mode rates (claude-opus-5, claude-opus-5-5, claude-opus-5-6, claude-fable-5-2, and claude-mythos-5-2) (#24985 by @eggpeat).
+      - Muse Ember 1.1 and MiniMax M4 on Command Code now accept image attachments, expose thinking levels, and show their published prices without model overrides (#24900).
+      @oh-my-pi/pi-coding-agent
+      Added
+      - omp auth-gateway serve --session-memory=<MB> sets how much memory the gateway uses for conversations kept between turns, for running it on small devices (#24772).
+      - models.yml now documents and checks compat.supportsObfuscationOptOut; false stops omp sending stream_options on Responses requests, for proxies that reject it.
+      - ACP clients receive automatic session titles and live title changes, and can rename sessions with session/set_title (#23021 by @Phoenix-)
+      Changed
+      - Fuzzy search in large lists like the model picker is faster as you type, with the same result order (#24820 by @wraithen0).
+      - Typing and rendering stay smoother while a bash command with a busy loop or a lot of output runs: its live view is prepared off the UI thread.
+      Fixed
+      - Prompt-cache warming now weighs refreshes and compaction at the price of the speed you were actually served, and keeps the billed Fast mode cost when a refresh is cancelled (#24985 by @eggpeat).
+      - Subagents start faster when an extension only registers a stream handler for a provider: the model catalog is no longer rebuilt for each one (#24398 by @iliaal).
+      - Print, RPC and other non-interactive sessions start with less CPU and memory: cached model lists of providers you have no credential for are built only when something reads them (#24276 by @iliaal).
+      - Fixed the subagent worker prewarm counting task calls over the whole session instead of per assistant message, which could start workers no subagent used or none for a wide fan-out (#24275 by @iliaal).
+      - An ACP session that an extension moved to a new conversation shows as one entry in the client's list, and opening, renaming or forking it uses that conversation (#23021 by @Phoenix-)
+      - When an apply_patch hunk misses in a list of similar records, the error shows the record the hunk names instead of a neighbour (#25153 by @alphastorm).
+      - Reviewers that finish while a security scan is stopping no longer stay behind after it, and SDK sessions with bindProcessState: false and no agentId no longer end the host's subagents (#24945 by @Xytronix)
+      - On Windows, Bash and Eval file tracking no longer probes named pipes such as the ConPTY input pipe before node-pty opens them (#24762).
+      - In the browser tool, tab.requests({ limit: 0 }) now returns an empty list instead of every recorded request (#24768)
+      - find now reports an error when an explicitly named file cannot be read instead of reporting no hits (#24853 by @eggpeat)
+      - In bash, kill $! now ends what a background ( … ) or pipeline runs, which kept running unseen, and its traps run (#25154 by @alphastorm).
+      - On macOS, Node commands run through the bash tool no longer resolve the und locale from an empty LC_ALL and format dates as M01 4 (#24880 by @cthulhu-bot).
+      - In bash, a loop that a killed background job was waiting for no longer runs on unseen, and output sent to >(tee log) is no longer lost when the script or subshell exits first (#25155 by @alphastorm).
+      - tab.uploadFile() finds the file chooser that a button opens even when the click takes longer than 400 ms, as on a busy machine (#24918 by @nick-maderight).
+      - lsp names the longer name when a symbol is only part of one, instead of saying it occurs nowhere in the file (#25156 by @alphastorm).
+      - wait no longer watches, reports, or consumes background /tan jobs, so a finished tangent still delivers its result card instead of interrupting the owner's wait (#24952 by @eggpeat)
+      - Hidden managed skills stay hidden and disabled skills stay disabled after an update (#24975 by @jasonharrison)
+      - An eval cell's sh() command with its own timeout now runs to that timeout instead of being cut off when the cell's shorter timeout expires (#25010 by @eggpeat)
+      - tool_call and tool_result hooks now get the real target files in path/paths for edit calls in every edit format, including the default sloppy one; before, the fields were missing or held a bracketed row of file text (#25012)
+      - proc:// and wait reports now name a running task's agent:// handle when its job id differs from its agent's id (workpool batches, woken turn jobs, /tan clones), so the worker can be messaged (#25024 by @eggpeat)
+      - Sessions stuck on HTTP 400 because remote compaction cut an emoji in half work again when reopened (#24857).
+      - Resumed long sessions no longer repeatedly plan a history trim while a turn is running (#25001).
+      - Goal and other automatic follow-up turns stay blocked after a failed compaction pass even when the turn ends just over the trigger, where a background summary used to stand in for the retry (#25014 by @eggpeat)
+      - In Tern, /mcp reauth shows the OAuth instructions, link, and progress in the same native text style, without fallback markers (#24790).
+      - Typing in a password field inside an ask form in Tern no longer jumps the cursor back to the start of the field after each character (#24805 by @jackjinke).
+      - When Ctrl+P can't cycle models, omp identifies unset cycle roles and points to /model → Roles (#24871).
+      - ! and $ runs started while the agent works move into the transcript when the turn ends or pauses, instead of staying pinned above the editor until your next message (#24872).
+      - In Tern, /usage Details keeps the Account column when an account name is long, shortening the name instead, and no longer repeats the email for Anthropic accounts with the default organization name (#24892).
+      - /usage no longer truncates the Last 30 days headline figure beside its sparkline (wrapping the sparkline below on narrow views), and hovering Past year, Last 30 days, or Busiest day now shows the full cost and request counts (#24947 by @sjha2048).
+      - Plan Review now ignores Enter and Approve actions during the first 500 ms after opening, and says so, so a stray key already in flight cannot approve a plan (#24948 by @azharpratama, fixes #24930).
+      - Collapsed write previews now fold long lines, including single-line JSON files created by Bash (#25006 by @hexwander)
+      - In Python eval cells on Python 3.9, write() no longer fails with unexpected keyword argument 'newline' when it runs after an interrupted cell or without a tool bridge (#24770).
+      - Closing an SDK session releases its model registry subscriptions without disconnecting caller-owned registries (#24819 by @wraithen0).
+      - Browser open reports an error when argv is passed without an executable path in app, instead of silently dropping the flags (#24826 by @koeria).
+      - omp auth-broker migrate --include-oauth now moves OAuth logins to the broker instead of leaving a second active copy locally, finishes moves that were cut short, and reports a login whose refresh token no longer works as failed instead of uploaded. This also works with brokers that run an older version
+      - Automatic compaction that cannot get context under your compaction limit no longer repeats Spotlight, @smol or summary requests at every step: omp reports the failure, finishes the turn, and tries them again at the end of each turn. shake still trims as it goes.
+      - Automatic smolscan that would free too little now lets the next compaction method try first, and temporary Spotlight or @smol failures are retried once.
+      - An aside or /btw follow-up no longer loses the earlier questions and answers of its side conversation after one of them fails or is stopped, or after a restart.
+      - omp no longer starts another background daemon while the last one it started is still hanging, which could pile up thousands of processes; the error names the hung process (#24061)
+      - /compact spotlight asks for Spotlight access again after a refusal, instead of failing for up to six hours after you get access (#24537)
+      - ultrathink and chillax now apply when a message sent while the agent works is passed on by the side conversation (#24073)
+      - Reloading a symlinked extension follows the link to its new target, as after a NixOS or home-manager switch
+      - /reload tree, and /reload in a subagent's view, give running subagents their parent's current rules, skills and context files instead of leaving them on those of their start
+      - When a multi-line edit does not match, the suggested retry now corrects every line instead of replacing them all with one, which could duplicate code (#24199 by @eggpeat)
+      - Cursor's StrReplace edits no longer write Spotlight's continuation markers into the file (#24232 by @eggpeat)
+      - Images published through images.urls.backends destinations that store files by name (shared folder, S3, R2, FTP, cloud drives) no longer overwrite each other, so the model no longer gets a newer image in place of an older one (#24326)
+      - In Tern, the arrow, Page Up/Down, Home and End keys now scroll the answer in the /btw history, opening or sending a follow-up jumps to its end, and picking another question starts at its top (#24211).
+      - Fixed eval's sh() returning cut output as if complete when the shell stopped delivering it early; it now starts with the same notice as bash (#24397 by @will-bogusz)
+      - task now reports an error instead of success when the background job limit let none of its agents start (#24383 by @will-bogusz)
+      - Fixed Spotlight treating tsc errors and Bun's pass, fail, skip and todo counts as ordinary output when it shortened a long test log (#24425 by @will-bogusz)
+      - Fixed wait saying a working subagent or judge_batch job had produced "no output since launch" under its progress line (#24430 by @will-bogusz)
+      - Fixed image omission notices changing on a later request, which rewrote the cached prompt (#23687 by @koeria)
+      - A prompt that fails because a stored login cannot be decrypted, as with a locked macOS keychain, now says so and how to unlock it instead of reporting a missing API key (#24328)
+      - Fixed images dropped to fit a provider's limit coming back after a resume, fork, session switch or rewind, which rewrote the cached prompt (#24267 by @Xytronix)
+      - Fixed /btw, advisors and auto-learn changing which images the main conversation sends (#24267 by @Xytronix)
+      - Fixed large tool results sent as images being dropped, text and all, to fit an image size limit (#24243 by @Xytronix)
+      - todo append errors no longer tell the model to use list, which only init accepts; an append with a non-empty list is now rejected with the accepted shape instead of dropping those tasks (#24286).
+      - Images, pages and SVG figures in /btw and aside answers now show as pictures instead of raw <img>, <iframe> or SVG source.
+      - Background job results and wait progress no longer show what crosses a job's internal pipes, such as the unfiltered JSON in echo "$json" | jq .field > /dev/null; proc://<id>/streams still reads it on request (#24279).
+      - A parent and its subagents no longer sit blocked for minutes when all of them wait on each other: the last one to wait is told at once who is waiting on it (#24146, #24224 by @ArcueidMP).
+      - The setup wizard's composer step again previews each layout with its status line, including the default Status Band (#23640, #24171 by @ArcueidMP).
+      - In bash on Linux, cmd | diff - <(program) and cmd | while read f; do program "$f" & done no longer skip or reorder input that a running program inherited but never read (#23555, #24225 by @ArcueidMP).
+      - A magic edit that touches several files at once no longer fails on the Antigravity CLI provider, and its session ends when the edit does (#24285 by @eggpeat)
+      - On Windows, omp bash script.sh and omp sh script.sh now find a script that is in a PATH directory instead of failing with No such file or directory (#24331).
+      - In the bash tool, bash script.sh, sh script.sh and zsh -o pathscript script.sh now find a script that is only on PATH (#24514).
+      - Fixed read() of a web URL in an eval cell returning only the first 300 lines or 50 KiB with no sign that the rest was cut, and line ranges ending in a note on how to continue (#24385 by @will-bogusz)
+      - Fixed a bash service that exits with an error before passing its ready check showing as a successful call (#24384 by @will-bogusz)
+      - On Chromium and cmux tabs, tab.waitForText now takes a RegExp instead of throwing, and finds a string in any case (#24405 by @will-bogusz)
+      - Fixed history:// and session:// views with a budget returning no messages when one message at full detail was larger than the budget; only that message is dropped now (#24421 by @will-bogusz)
+      - Closing the terminal while a browser sign-in window is open no longer leaves that browser's temporary profile folder behind, nor does an SDK program that exits with a headless tab open (#24506 by @will-bogusz)
+      - Browser refs from tab.ariaSnapshot() stay with their element when a later snapshot sees a changed page, instead of clicking or typing into whichever element took the number (#24453 by @will-bogusz)
+      - tab.text(), tab.html() and tab.extract() no longer return null or fail when called before a new page's <body> has arrived (Chromium, WebKit and Tern; frames in Chromium only) (#24451 by @will-bogusz)
+      - Fixed browser.open on omp's WebKit browser closing a page that had arrived but never finished loading (a hung image, script or iframe): the tab now stays open to read, as on Chromium (#24449 by @will-bogusz)
+      - Fixed browser.open in Tern closing a page that had arrived but never finished loading: the tab now stays open to read, as on Chromium and WebKit
+      - On omp's WebKit browser and in Tern, tab.goto and a reopened tab no longer return the previous page as the new one when a frame on it had not finished loading (#24493 by @will-bogusz)
+      - On Chromium, tab.screenshot() of a page that can't draw yet, such as one whose stylesheet never arrives, no longer breaks every later screenshot in that tab, and its error names the cause (#24492 by @will-bogusz)
+      - On Chromium, a screenshot of a page that stopped drawing now says that it may be out of date, and that it shows the whole viewport when an element or the full page was asked for
+      - On Chromium, a browser call that has finished no longer waits for a busy page before answering, which could end with its result lost and the tab closed (#24516 by @will-bogusz)
+      - tab.expect() right after a click or tab.act() no longer judges a Chromium page from before that step had landed, which returned false for steps that worked (#24517 by @will-bogusz)
+      - Fixed sessions that run many subagents re-reading their whole session file after each subagent finished, on the next subagent launch, agent:// or history:// read, or Agent Hub open (#21921 by @will-bogusz)
+      - Killing an & job or a subagent now tells the agent once how it ended, with its last output, instead of also listing it as running or completed and sending a completion notice later (#24422 by @will-bogusz)
+      - SnapCompact keeps background job results and matching output lines from jobs and services in archived history (#23394 by @will-bogusz)
+      - grep and ast_grep now head matches from web pages with the page's URL instead of a cache file name, and no longer lose matches when two jq filters (?q=) read one JSON URL (#24404 by @will-bogusz)
+      @oh-my-pi/pi-natives
+      Breaking Changes
+      - RunTrace.snapshotSince() now returns a promise and serializes the update off the JS thread.
+      Fixed
+      - On Windows, file change tracking no longer opens named pipes and devices that a tracked program or shell command is about to open (#24762).
+      - Pressing Enter now opens URLs typed by the computer tool into Helium's address bar on macOS (#24950 by @krax1337).
+      - The embedded direnv builtin now reads a watch list from direnv releases before 2.32.3, which name the fields Path, Modtime and Exists. An .envrc whose watch_file ran one of those releases re-executed on every command instead of being reused (#24972 by @sjawhar).
+      - Fixed async WASM initialization staying stuck on the first error, so a later call can retry with a different source (#24825 by @eggpeat).
+      @oh-my-pi/pi-tui
+      Fixed
+      - Releasing a native Tern slider now updates the extension's bound value and display (#24939).
+      @oh-my-pi/pi-utils
+      Added
+      - ACP clients can rename sessions with ClientSideConnection.setSessionTitle and its request and response types (#23021 by @Phoenix-).
+      - ACP agents can report an unknown session with RequestError.sessionNotFound, which carries the sessionId the protocol recommends (#23021 by @Phoenix-).
+      Fixed
+      - Fixed ssh:// host listings rejecting read selectors such as ssh://:raw or ssh://:1-10 (#24969 by @eggpeat).
+      @oh-my-pi/pi-wire
+      Fixed
+      - TspEvent now includes the numeric change event sent when a native slider is released (#24939).
+      What's Changed
+      - fix(coding-agent): keep parked subagents resumable after a security scan by @Xytronix in https://github.com/can1357/oh-my-pi/pull/24945
+      - feat(acp): support session titles and client renames by @Phoenix- in https://github.com/can1357/oh-my-pi/pull/23021
+      - fix(tracking): kept windows pipes out of touch tracking by @roboomp in https://github.com/can1357/oh-my-pi/pull/24793
+      - fix(eval): wrote files from the python prelude on 3.9 by @roboomp in https://github.com/can1357/oh-my-pi/pull/24795
+      - fix(browser): returned no requests for a zero request limit by @roboomp in https://github.com/can1357/oh-my-pi/pull/24798
+      - fix(coding-agent): keep native ask password cursor at the caret by @jackjinke in https://github.com/can1357/oh-my-pi/pull/24805
+      - fix(natives): let callers retry after a WASM source fails to load by @eggpeat in https://github.com/can1357/oh-my-pi/pull/24825
+      - fix(browser): reject ignored argv for managed Chromium by @koeria in https://github.com/can1357/oh-my-pi/pull/24826
+      - fix(agent): kept surrogate pairs whole in v2 retained text by @roboomp in https://github.com/can1357/oh-my-pi/pull/24858
+      - fix(tui): explained unset model roles on ctrl+p by @roboomp in https://github.com/can1357/oh-my-pi/pull/24874
+      - fix(tui): moved deferred shell runs into the transcript at settle by @roboomp in https://github.com/can1357/oh-my-pi/pull/24876
+      - fix(coding-agent): leave LC_ALL unset on macOS so Node resolves the locale by @cthulhu-bot in https://github.com/can1357/oh-my-pi/pull/24880
+      - test(browser): use a solid target for the stale screenshot test by @jasonharrison in https://github.com/can1357/oh-my-pi/pull/24889
+      - fix(coding-agent): kept long account names in /usage details in tern by @roboomp in https://github.com/can1357/oh-my-pi/pull/24898
+      - test(ai): keep large Devin request fixtures out of test names by @shoucandanghehe in https://github.com/can1357/oh-my-pi/pull/24899
+      - fix(catalog): corrected command code ember and m4 metadata by @roboomp in https://github.com/can1357/oh-my-pi/pull/24902
+      - test(coding-agent): named the h264 encoder of the media fixture by @nick-maderight in https://github.com/can1357/oh-my-pi/pull/24910
+      - test(coding-agent): waited for the tray to hold what the tray tests act on by @nick-maderight in https://github.com/can1357/oh-my-pi/pull/24914
+      - fix(browser): waited for a file chooser after its click instead of during it by @nick-maderight in https://github.com/can1357/oh-my-pi/pull/24918
+      - test(browser-relay): stopped the install test from quitting the developer's Chrome by @nick-maderight in https://github.com/can1357/oh-my-pi/pull/24921
+      - test: gave three tests time enough on a busy machine by @nick-maderight in https://github.com/can1357/oh-my-pi/pull/24923
+      - fix(ai): let broker clients rotate to another API key after a 401 or 403 by @DragonFSKY in https://github.com/can1357/oh-my-pi/pull/24936
+      - fix(tui): accepted native slider release events by @roboomp in https://github.com/can1357/oh-my-pi/pull/24942
+      - fix(coding-agent): kept 30-day usage stat value from truncating beside sparkline by @sjha2048 in https://github.com/can1357/oh-my-pi/pull/24947
+      - fix(coding-agent): guard Plan Review against early Enter approval by @azharpratama in https://github.com/can1357/oh-my-pi/pull/24948
+      - fix(natives): treat Helium as Chromium in macOS computer use by @krax1337 in https://github.com/can1357/oh-my-pi/pull/24950
+      - fix(ai): stop the Azure Responses replay from re-sending transport-decided HTTP errors by @sjawhar in https://github.com/can1357/oh-my-pi/pull/24960
+      - fix(autolearn): preserve managed skill visibility on update by @jasonharrison in https://github.com/can1357/oh-my-pi/pull/24975
+      - fix(ai): retry the Aliyun gateway text only on a 400 by @sjawhar in https://github.com/can1357/oh-my-pi/pull/24977
+      - fix(auth): skipped broker refreshes for access-only logins by @roboomp in https://github.com/can1357/oh-my-pi/pull/25000
+      - fix(compaction): deferred cold-resume previews during active runs by @roboomp in https://github.com/can1357/oh-my-pi/pull/25004
+      - fix(coding-agent): fold long lines in collapsed write previews by @hexwander in https://github.com/can1357/oh-my-pi/pull/25006
+      - fix(ai): skip assistant bridge for empty messages after tool results by @eggpeat in https://github.com/can1357/oh-my-pi/pull/25009
+      - fix(eval): honor sh() timeouts longer than the cell timeout by @eggpeat in https://github.com/can1357/oh-my-pi/pull/25010
+      - fix(coding-agent): reported real edit targets to tool_call hooks by @roboomp in https://github.com/can1357/oh-my-pi/pull/25018
+      - fix(proc,wait): show agent handles when job and agent IDs differ by @eggpeat in https://github.com/can1357/oh-my-pi/pull/25024
+      - fix(tui): rendered mcp oauth prompts as native tern text by @roboomp in https://github.com/can1357/oh-my-pi/pull/24797
+      - fix(compaction): keep automatic follow-ups blocked after a failed pass by @eggpeat in https://github.com/can1357/oh-my-pi/pull/25014
+      - fix(coding-agent): dispose owned model registries without disconnecting shared ones by @wraithen0 in https://github.com/can1357/oh-my-pi/pull/24819
+      - perf(coding-agent): reduce per-word work in fuzzy ranking by @wraithen0 in https://github.com/can1357/oh-my-pi/pull/24820
+      - fix(find): refuse unreadable explicit files instead of reporting no hits by @eggpeat in https://github.com/can1357/oh-my-pi/pull/24853
+      - fix(wait): preserve result cards for background /tan jobs by @eggpeat in https://github.com/can1357/oh-my-pi/pull/24952
+      - fix(utils): peel read selectors on bare ssh:// host listings by @eggpeat in https://github.com/can1357/oh-my-pi/pull/24969
+      - fix(builtins): read pre-2.32.3 direnv watch lists by @sjawhar in https://github.com/can1357/oh-my-pi/pull/24972
+      - perf(coding-agent): kept the model catalog when a handler-only provider is rebound by @iliaal in https://github.com/can1357/oh-my-pi/pull/24398
+      - fix(coding-agent): counted the subagent spawns of each message apart by @iliaal in https://github.com/can1357/oh-my-pi/pull/24275
+      - perf(coding-agent): left cached rows of providers without a credential unbuilt at start by @iliaal in https://github.com/can1357/oh-my-pi/pull/24276
+      - fix(shell): end loops a killed job leaves behind and let >(tee log) finish by @alphastorm in https://github.com/can1357/oh-my-pi/pull/25155
+      - fix(edit): show the record a missed apply_patch hunk names by @alphastorm in https://github.com/can1357/oh-my-pi/pull/25153
+      - fix(lsp): say when a symbol is only part of a name by @alphastorm in https://github.com/can1357/oh-my-pi/pull/25156
+      - fix(shell): let kill $! reach a background subshell or pipeline by @alphastorm in https://github.com/can1357/oh-my-pi/pull/25154
+      - fix(ai,catalog): record first-party Anthropic Fast mode serviceTier, premiumRequests, and 2x cost by @eggpeat in https://github.com/can1357/oh-my-pi/pull/24985
+      - perf(shell): serialized live bash trace updates off the JS thread by @roboomp in https://github.com/can1357/oh-my-pi/pull/25170
+      New Contributors
+      - @cthulhu-bot made their first contribution in https://github.com/can1357/oh-my-pi/pull/24880
+      - @sjha2048 made their first contribution in https://github.com/can1357/oh-my-pi/pull/24947
+      - @krax1337 made their first contribution in https://github.com/can1357/oh-my-pi/pull/24950
+      - @hexwander made their first contribution in https://github.com/can1357/oh-my-pi/pull/25006
+      - @wraithen0 made their first contribution in https://github.com/can1357/oh-my-pi/pull/24819
+      Full Changelog: https://github.com/can1357/oh-my-pi/compare/v19.9.0...v19.9.1
+  ReleaseTime: 2026-12-30T21:49:17.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: can1357.oh-my-pi
+    PackageVersion: 19.9.1
+    SourceVersion: 19.9.1
+    PackageLocale: en-US
+    PublicationBindings:
+    - Mode: PullRequest
+      Writer:
+        Kind: GitHub
+        RepositoryId: "395891736"
+        ManifestPath: manifests
+      Destination:
+        Kind: GitHub
+        RepositoryId: "197275551"
+        ManifestPath: manifests
+      BaseRef: master
+  Lookup:
+    Repository: can1357/oh-my-pi
+    Tag: v19.9.1
+    ReleaseId: "504557449"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []
