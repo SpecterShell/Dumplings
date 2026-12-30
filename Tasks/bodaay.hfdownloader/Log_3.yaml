@@ -1,0 +1,72 @@
+StateFormat: 2
+State:
+  Version: 3.6.0
+  Installer:
+  - Architecture: x64
+    InstallerUrl: https://github.com/bodaay/HuggingFaceModelDownloader/releases/download/v3.6.0/hfdownloader_windows_amd64_v3.6.0.exe
+  Locale:
+  - Key: ReleaseNotesUrl
+    Value: https://github.com/bodaay/HuggingFaceModelDownloader/releases/tag/v3.6.0
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Less Disk Work for Large Files
+      Highlights
+      Large files are checked while their parts are joined, so the disk reads them
+      once instead of twice after downloading. The web UI's settings page now
+      works in small windows.
+      Checking While Joining (#104)
+      - A large file downloads in several parts. They used to be joined first, and the
+        finished file was then read again to check its SHA256. Now both happen in one
+        pass. This should help most on hard drives and with files bigger than the free
+        memory.
+      - On by default. Turn it off if you don't trust the disk (an old drive, a USB
+        stick, a network share): the file is then joined first, read back and checked,
+        which takes longer but can catch a disk that stored it wrongly. Use
+        --verify-while-joining=false with download or serve,
+        "verify-while-joining": false in the config file, or "Check large files while
+        joining them" in the web UI's settings.
+      - Either way every large file is checked, and one that doesn't match is deleted
+        and reported as failed.
+      - On a hard drive, --max-active 1 helps too: each file is downloaded, joined
+        and checked before the next one starts.
+      - More in docs/CLI.md.
+      Web UI
+      - Settings: in small windows (for example 1024x768) the cards collapsed to their
+        titles and no setting could be reached. They now scroll.
+      Behavior Changes
+      -  --json: by default, large files no longer send file_verify events. Their
+        file_assemble events carry "message": "verifying" instead.
+      - Progress shows "merging+verifying" (or "assembling and verifying") for the
+        combined step.
+      - Go library: new Settings.VerifyAfterJoining; false, the default, checks while
+        joining.
+      Thanks
+      @3dluvr for the suggestion.
+      Full Changelog: https://github.com/bodaay/HuggingFaceModelDownloader/compare/v3.5.0...v3.6.0
+  ReleaseTime: 2026-12-30T00:16:23.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: bodaay.hfdownloader
+    PackageVersion: 3.6.0
+    SourceVersion: 3.6.0
+    PackageLocale: en-US
+    PublicationBindings:
+    - Mode: PullRequest
+      Writer:
+        Kind: GitHub
+        RepositoryId: "395891736"
+        ManifestPath: manifests
+      Destination:
+        Kind: GitHub
+        RepositoryId: "197275551"
+        ManifestPath: manifests
+      BaseRef: master
+  Lookup:
+    Repository: bodaay/HuggingFaceModelDownloader
+    Tag: v3.6.0
+    ReleaseId: "503213292"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []

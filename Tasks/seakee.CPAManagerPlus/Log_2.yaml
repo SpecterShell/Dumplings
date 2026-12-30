@@ -1,0 +1,118 @@
+StateFormat: 2
+State:
+  Version: 2.0.0
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: cpamp-native-v2_v2.0.0_windows_amd64/cpa-manager-plus.exe
+    InstallerUrl: https://github.com/cpamp-hq/cpamp/releases/download/v2.0.0/cpamp-native-v2_v2.0.0_windows_amd64.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: cpamp-native-v2_v2.0.0_windows_arm64/cpa-manager-plus.exe
+    InstallerUrl: https://github.com/cpamp-hq/cpamp/releases/download/v2.0.0/cpamp-native-v2_v2.0.0_windows_arm64.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/cpamp-hq/cpamp/releases/tag/v2.0.0
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/cpamp-hq/cpamp/releases/tag/v2.0.0
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Release Highlights
+      - Full CLIProxyAPI v8 support with managed and external modes: Adapted to the CLIProxyAPI v8 management API and routing model. The full image bundles CLIProxyAPI v8.1.29 out of the box, while slim and native binaries connect to external CPA v8.1.29+.
+      - Six-platform native packages and signed online updates: Ships native packages for Linux, macOS, and Windows (amd64 / arm64) plus the standalone offline management.html Panel Lite asset. Linux and Docker deployments support signed slot-based online updates with automatic rollback on health failure.
+      - High-reliability usage accounting, quota tracking, and monitoring: Batched subscription writes, execution-ID deduplication, and background write pacing reduce missed records during traffic bursts, alongside multi-workspace management, unified pricing, provider quota cycle tracking (including Codex), and archived history queries.
+      - Extensible plugin platform and MIT license: Supports installing and running plugins via the official and community plugin stores, with the repository and release artifacts licensed under MIT.
+      - Isolated from 1.x with controlled migration: v2 publishes to its own image repositories (seakee/cpamp / ghcr.io/cpamp-hq/cpamp) and update index and never overwrites an existing 1.x container or data volume. Use the dedicated migration workflow (including deferred history backfill for large databases) to move from v1.14.x while keeping the original volume read-only.
+      Upgrade Summary
+      - Upgrading from v2 Beta / RC: Delivered across the stable, rc, and beta channels. On Linux / Docker, install the signed update from System Updates or pull seakee/cpamp:latest (Slim) / seakee/cpamp:full (Full) or exact tags 2.0.0 / 2.0.0-full. On native macOS / Windows, stop CPAMP and replace it with the package for your architecture.
+      - Migrating from 1.x and maintenance window: The 1.x line (seakee/cpa-manager-plus:1.14 / :1, with :latest frozen on 1.x) remains isolated and receives limited maintenance for 90 days through 2027-03-30. Upgrade your source CPA to v8.0.55+ (v8.1.29+ recommended) before migrating, and never mount v2 directly over an existing 1.x /data volume. Upgrade and rollback guide
+      - Backups and rollback: Stop writes and back up the data directory, SQLite files, data.key, configuration, and auth files before upgrading. To roll back, restore the complete pre-upgrade backup; do not open an upgraded database with an older binary.
+      - Release baseline: v2.0.0 is frozen from the validated v2.0.0-rc.8 build with only release-workflow and documentation-link polish and no unverified runtime changes.
+      Acknowledgements
+      Thanks to everyone who tested and reported feedback throughout the v2 Beta and RC cycle, especially @piqiuni for sharing detailed burst-traffic reconciliation data and redacted logs (#1586).
+
+      Deployment options, image tags, and all 13 release assets (click to expand)
+      Container Image Tags (Docker Hub / GHCR)
+
+      | Variant                    | Docker Hub                                                                                           | GHCR                                                                                                                                                   | Notes                                                          |
+      | -------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------- |
+      | Slim (external CPA)        | seakee/cpamp:latest<br>seakee/cpamp:slim<br>seakee/cpamp:2.0.0<br>seakee/cpamp:2.0<br>seakee/cpamp:2 | ghcr.io/cpamp-hq/cpamp:latest<br>ghcr.io/cpamp-hq/cpamp:slim<br>ghcr.io/cpamp-hq/cpamp:2.0.0<br>ghcr.io/cpamp-hq/cpamp:2.0<br>ghcr.io/cpamp-hq/cpamp:2 | CPAMP only; connects to external CPA v8.1.29+                  |
+      | Full (bundled CPA v8.1.29) | seakee/cpamp:full<br>seakee/cpamp:2.0.0-full                                                         | ghcr.io/cpamp-hq/cpamp:full<br>ghcr.io/cpamp-hq/cpamp:2.0.0-full                                                                                       | All-in-one managed deployment with bundled CLIProxyAPI v8.1.29 |
+
+      # Docker Full (all-in-one managed deployment)
+      docker pull seakee/cpamp:full
+      # Or pin exact version
+      docker pull seakee/cpamp:2.0.0-full
+
+      # Docker Slim (external CPA v8.1.29+)
+      docker pull seakee/cpamp:latest
+      # Or pin exact version
+      docker pull seakee/cpamp:2.0.0
+      The legacy seakee/cpa-manager-plus repository remains isolated for 1.x; stay on seakee/cpa-manager-plus:1.14 (or :1) for 1.x maintenance releases.
+      Release Assets (13)
+      - Native packages (6 platforms):
+        - cpamp-v2.0.0-linux-amd64.tar.gz / cpamp-v2.0.0-linux-arm64.tar.gz
+        - cpamp-v2.0.0-darwin-amd64.tar.gz / cpamp-v2.0.0-darwin-arm64.tar.gz
+        - cpamp-v2.0.0-windows-amd64.zip / cpamp-v2.0.0-windows-arm64.zip
+      - Linux signed slot updates: cpamp-linux-amd64-v2.0.0.tar.gz / cpamp-linux-arm64-v2.0.0.tar.gz
+      - Offline panel and metadata: management.html, docker-compose.v2-embedded.yml, embedded-release-pairing.json, release-info.json, checksums.txt
+      The windows/arm64 native archive is cross-compiled and verified for PE metadata and SHA-256 in the official pipeline without physical ARM64 Windows runtime testing.
+      Full Changelog: https://github.com/cpamp-hq/cpamp/compare/v1.14.14...v2.0.0 (since final RC: https://github.com/cpamp-hq/cpamp/compare/v2.0.0-rc.8...v2.0.0)
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/cpamp-hq/cpamp/blob/HEAD/docs/release-notes/v2.0.0-en.md
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      本次版本重点
+      - 全面支持 CLIProxyAPI v8 与托管/外接双模式：适配 CLIProxyAPI v8 管理接口与路由模型；full 镜像继续内置 CLIProxyAPI v8.1.29 实现开箱即用，slim 镜像与原生二进制支持外接独立 CPA v8.1.29+。
+      - 六平台原生运行包与签名在线更新：同步提供 Linux / macOS / Windows（amd64 / arm64）六平台原生包及 Panel Lite 离线单文件 management.html；Linux 与 Docker 部署支持签名槽位在线更新与自动健康回滚。
+      - 高并发用量采集、配额与全景监控：支持实时订阅批量落盘、执行标识去重与高并发写锁让路，显著降低突发流量漏录风险；提供多工作空间、精确计费定价、Codex 等供应商配额周期监控及历史归档查询。
+      - 插件扩展体系与 MIT 许可：开放原生插件安装与运行能力，配合官方与社区插件商店按需扩展管理面板；仓库与发行制品全面采用 MIT 许可。
+      - 与 1.x 完全隔离并支持受控迁移：v2 使用独立镜像仓库（seakee/cpamp / ghcr.io/cpamp-hq/cpamp）与独立更新通道，不会自动覆盖运行中的 1.x 容器或数据卷；支持通过专用迁移脚本将 v1.14.x 数据（含大库延迟历史回填）安全迁移到 v2 并保留原卷只读备份。
+      升级摘要
+      - 从 v2 Beta / RC 升级：stable、rc 与 beta 更新通道均会收到本版。Linux / Docker 可直接在「系统更新」安装签名更新，或切换至 seakee/cpamp:latest（Slim）/ seakee/cpamp:full（Full）或精确标签 2.0.0 / 2.0.0-full。macOS / Windows 原生部署请停机后使用对应架构原生包替换。
+      - 从 1.x 迁移与维护周期：1.x 稳定通道（seakee/cpa-manager-plus:1.14 / :1，:latest 冻结保留在 1.x）继续独立运行并提供 90 天有限维护至 2027-03-30。迁移到 v2 请务必先将源 CPA 升级至 v8.0.55+（推荐 v8.1.29+），再按受控迁移脚本执行，切勿直接用 v2 挂载覆盖原 1.x /data 卷。升级与回退指南
+      - 升级前备份与回退边界：升级前请停止写入并完整备份数据目录、SQLite、data.key、配置与认证文件。如需回退，请恢复升级前的完整备份，切勿让旧版本直接打开已升级数据库。
+      - 发行基线说明：v2.0.0 基于已验证的 v2.0.0-rc.8 冻结构建，仅包含正式版发布流程与文档链接收尾，未引入未验证的运行时行为变更。
+      致谢
+      感谢所有在 v2 Beta 与 RC 周期中参与测试、提交日志与提出建议的社区成员，特别感谢 @piqiuni 在 RC 阶段提供详实的突发流量对账数据与脱敏日志（#1586）。
+
+      部署方式、镜像标签与 13 项发行资产清单（点击展开）
+      镜像标签（Docker Hub / GHCR）
+
+      | 变体                     | Docker Hub                                                                                           | GHCR                                                                                                                                                   | 说明                                     |
+      | ------------------------ | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------- |
+      | Slim（外接 CPA）         | seakee/cpamp:latest<br>seakee/cpamp:slim<br>seakee/cpamp:2.0.0<br>seakee/cpamp:2.0<br>seakee/cpamp:2 | ghcr.io/cpamp-hq/cpamp:latest<br>ghcr.io/cpamp-hq/cpamp:slim<br>ghcr.io/cpamp-hq/cpamp:2.0.0<br>ghcr.io/cpamp-hq/cpamp:2.0<br>ghcr.io/cpamp-hq/cpamp:2 | 仅包含 CPAMP，需对接外部 CPA v8.1.29+    |
+      | Full（内置 CPA v8.1.29） | seakee/cpamp:full<br>seakee/cpamp:2.0.0-full                                                         | ghcr.io/cpamp-hq/cpamp:full<br>ghcr.io/cpamp-hq/cpamp:2.0.0-full                                                                                       | 一体化托管部署，内置 CLIProxyAPI v8.1.29 |
+
+      # Docker Full（一体化托管部署）
+      docker pull seakee/cpamp:full
+      # 或锁定精确版本
+      docker pull seakee/cpamp:2.0.0-full
+
+      # Docker Slim（外接已有 CPA v8.1.29+）
+      docker pull seakee/cpamp:latest
+      # 或锁定精确版本
+      docker pull seakee/cpamp:2.0.0
+      1.x 旧镜像仓库 seakee/cpa-manager-plus 完全独立隔离；如需维持 1.x 维护线请使用 seakee/cpa-manager-plus:1.14（或 :1）。
+      发行资产（13 项）
+      - 六平台原生运行包：
+        - cpamp-v2.0.0-linux-amd64.tar.gz / cpamp-v2.0.0-linux-arm64.tar.gz
+        - cpamp-v2.0.0-darwin-amd64.tar.gz / cpamp-v2.0.0-darwin-arm64.tar.gz
+        - cpamp-v2.0.0-windows-amd64.zip / cpamp-v2.0.0-windows-arm64.zip
+      - Linux 签名槽位更新包：cpamp-linux-amd64-v2.0.0.tar.gz / cpamp-linux-arm64-v2.0.0.tar.gz
+      - 单文件离线面板与元数据：management.html、docker-compose.v2-embedded.yml、embedded-release-pairing.json、release-info.json、checksums.txt
+      windows/arm64 原生包当前由官方发布流程交叉编译并附带 PE 与 SHA-256 校验，尚未在实体 ARM64 Windows 设备上做全流程交互实测。
+      Full Changelog: https://github.com/cpamp-hq/cpamp/compare/v1.14.14...v2.0.0（相对最终候选：https://github.com/cpamp-hq/cpamp/compare/v2.0.0-rc.8...v2.0.0）
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/cpamp-hq/cpamp/blob/HEAD/docs/release-notes/v2.0.0-zh.md
+  ReleaseTime: 2026-12-29T23:38:00.0000000Z

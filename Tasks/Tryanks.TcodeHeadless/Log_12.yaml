@@ -1,0 +1,84 @@
+StateFormat: 2
+State:
+  Version: 0.7.0
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/Tryanks/tcode/releases/download/v0.7.0/tcode-headless-0.7.0-windows-x64.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/Tryanks/tcode/releases/download/v0.7.0/tcode-headless-0.7.0-windows-arm64.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Machines, Usage and Settings now open over the thread you are in, from three buttons at the foot of the sidebar. All three were rebuilt, and Usage now shows history and cost. A machine can also be in several groups, and Settings shows the text a collaboration sends to its decision model.
+      Check a machine, your usage or a setting without leaving the thread
+      You are halfway through a thread and want to know how much of the week's limit is left, or whether the desktop at home is connected. Until now you had to leave the thread. Machines and Settings each took over the window, and limits were a page inside Settings. Now three buttons at the foot of the sidebar open Machines, Usage and Settings over the thread. Close one and you are back where you were. Usage is new. Each machine reads the logs its own harnesses keep and shows what they used over the last 24 hours, 7, 30 or 90 days. You can view it as Tokens or as Cost, by model, by project or over time. Cost is an estimate at API rates. It is not your subscription bill. Set rates takes your own price for a model. Limits holds the cards that were in Settings. They now also show credits, a prepaid balance and extra usage where the harness reports them. For Codex they show the resets you have banked, with Use a reset. Grok and OpenCode have a card for the first time. History leaves out logs that were deleted before the first scan. Cursor gives account data only. Tcode does not know where an ACP agent keeps a log, so ACP agents have no history. We used this on macOS with Claude Code and Codex signed in. We saw the other harnesses' cards signed out only.
+      Put one machine in several groups
+      If your laptop belonged with the machines at home and the ones at work, you had to pick one. A machine could be in a single group, and the thread list showed one group or one machine at a time. Now a machine or a device can be in several groups, and the groups stay apart. A member of one group does not see or reach another group through the machine they share. A turn uses only the group it was started from. You can also link two machines without a group. Create an invitation for This machine only on one and paste it into Machines → Add… on the other. Make it a group… turns that link into a group later. The name at the top of the thread list chooses what you look at: All groups, one group or one machine. Changing it closes no connection and no thread. You set what a machine accepts on that machine. Its default is in Settings → Remote under Who can come in. A group that should differ has its own setting in Settings → Machine group. A newly installed desktop accepts nothing and can still use the others. Machine groups has every setting. We ran this between two instances of the desktop app on one Mac. We did not try a phone, a browser page or a group of more than two machines against this version.
+      Read what a collaboration sends before you run it
+      To set up a team of models you filled in a dialog, then a second dialog for each model's guide. You never saw what the decision model would be told. Settings → Collaboration is now a list, and each collaboration opens as a page. The page has the decision model and its instructions, and a table of the collaborators with the assignment, effort and guide of each. At the foot, What the decision model receives shows the text its harness will be given and updates as you edit. Your changes apply when you choose Save. If you leave a page half-edited, it is marked Unsaved and your edits are there when you come back. If you have no saved collaboration, Tcode offers Swarm as a start. Its instructions tell the decision model to split development into parallel tasks and give each one to a new implementer and an independent reviewer. A task pauses after three failed reviews. Start a thread with it opens a new thread that the collaboration leads. The decision model can now release the worktree of a collaborator that has finished. Swarm and releasing worktrees are by @EverClan. We used the pages on macOS and at phone size with Claude Code models. We did not run a Swarm from start to finish.
+      Before you update
+      - Do not go back to an older version on a machine once this one has started there. traverse.json, the file that holds the machine's groups and paired devices, is then in a form 0.6.8 and older cannot read.
+      - List it on other devices is gone, and a machine you had unlisted is listed again. To keep it out of view, choose Accepts nothing from this group on that machine, or Hide here on the device that should not show it.
+      - Accept new devices is gone. If you had it off, the machine's space links are paused. The machine accepts every other invitation as long as the invitation is valid.
+      - Update the machines and devices of a group together when you can. A machine still on 0.6.8 connects and is tagged Needs update. It knows one group per machine and can no longer change these settings on an updated one.
+      Smaller changes
+      - Composer — You can pick a command or skill in the middle of a message as well as at its start, in Claude Code, Codex, Cursor, Antigravity, pi and OpenCode, where the harness takes it there.
+      - Codex — The markers Codex writes into its replies, such as file citations, code comments, drafts and inline visuals, show as cards and chips instead of their source.
+      - Steering — Move running commands and subagents to the background when steering is the setting's new name. It now also moves a subagent that holds a steer back.
+      - @ menu — Settled threads are folded under one row at the end of the list. Pick the row to show them.
+      - Sidebar — The header of an open Settled shelf stays at the top while its threads scroll, so you can fold it from anywhere in the shelf.
+      - New thread — Quick thread comes first in the picker, the command palette and the grouped sidebar.
+      - Workflow runs — A run's phases and agents are indented under it in the subagent card and the agents panel.
+      - Tcode's own tools — Their answers to a model now hold only what its next step needs. A thread that drives other threads, the preview or pull requests spends fewer calls and tokens on them.
+      - macOS 27.3 — Computer use asks for System & App Protection Override, which replaced Accessibility there. It tells you when macOS allows only the apps you chose.
+      - Logs — The desktop app keeps a log file of bounded size. A machine records why it closed a device's connection.
+      Fixes
+      - Background threads — A thread still working in the background dropped down the list the moment you read it. It now keeps its place.
+      - Windows — Reveal in file manager did nothing for many paths. It now opens them.
+      - Dictation — On a Mac with no microphone the button spun forever and the next click crashed Tcode. It now says there is no microphone.
+      - pi — Every new pi thread declared its tools in another order and missed the prompt cache. The order is now the same each time.
+      Protocol 47 · connects with v0.6.0 and later.
+
+      Install — what each download needs to run and how it is signed.
+      Docker — ghcr.io/tryanks/tcode-headless:0.7.0 and ghcr.io/tryanks/tcode-traverse:0.7.0, started with the attached docker-compose.yml as the Docker guide describes.
+      Pull requests in this release
+      What's Changed
+      - Cut a release by merging its notes, and write them from use by @Tryanks in https://github.com/Tryanks/tcode/pull/1363
+      - Release notes are words only, and a release adds one file by @Tryanks in https://github.com/Tryanks/tcode/pull/1365
+      - Leave a machine that turns invisible out of the group view by @Tryanks in https://github.com/Tryanks/tcode/pull/1366
+      - Offer inline commands and skills where the harness accepts them by @Tryanks in https://github.com/Tryanks/tcode/pull/1369
+      - Keep Quick thread first in the picker, palette and grouped sidebar by @Tryanks in https://github.com/Tryanks/tcode/pull/1370
+      - Open Hosts, Usage and Settings from the sidebar footer, with a usage page read from CLI logs by @Tryanks in https://github.com/Tryanks/tcode/pull/1371
+      - Keep a bounded log file and record why the host closes a client by @Tryanks in https://github.com/Tryanks/tcode/pull/1372
+      - Reveal paths Windows Explorer refuses as they are written by @Tryanks in https://github.com/Tryanks/tcode/pull/1374
+      - Fold settled threads under one row at the bottom of the composer's @ menu by @Tryanks in https://github.com/Tryanks/tcode/pull/1377
+      - Say there is no microphone instead of freezing dictation and crashing on the next click by @Tryanks in https://github.com/Tryanks/tcode/pull/1375
+      - One CI job per system behind a single check, platform tests on Windows and macOS by @Tryanks in https://github.com/Tryanks/tcode/pull/1376
+      - Show Codex's markers as cards and chips by @Tryanks in https://github.com/Tryanks/tcode/pull/1378
+      - Declare pi's tools in one order so new threads share the prompt cache by @Tryanks in https://github.com/Tryanks/tcode/pull/1380
+      - Show credits, balances and usage resets in account limits, and read Grok and OpenCode usage by @Tryanks in https://github.com/Tryanks/tcode/pull/1381
+      - Keep a thread that is still going in place when it is read by @Tryanks in https://github.com/Tryanks/tcode/pull/1384
+      - Give tool answers what recorded use shows the model needs, and drop what it never used by @Tryanks in https://github.com/Tryanks/tcode/pull/1383
+      - Indent a workflow run's phases and agents under the run by @Tryanks in https://github.com/Tryanks/tcode/pull/1385
+      - Bump russh to 0.67.1, and latex-rust, uuid, zip and zstd by @Tryanks in https://github.com/Tryanks/tcode/pull/1386
+      - Bump the cargo-minor-and-patch group across 1 directory with 4 updates by @dependabot[bot] in https://github.com/Tryanks/tcode/pull/1367
+      - Bump russh from 0.66.2 to 0.67.1 by @dependabot[bot] in https://github.com/Tryanks/tcode/pull/1368
+      - Let teams choose a collaboration workflow and release finished worktrees by @EverClan in https://github.com/Tryanks/tcode/pull/1387
+      - Show Swarm in Settings and the model picker before the first collaboration is saved by @EverClan in https://github.com/Tryanks/tcode/pull/1390
+      - Keep an open Settled header at the top while its threads scroll by @Tryanks in https://github.com/Tryanks/tcode/pull/1389
+      - CONTRIBUTING: a fixed test driver's race needs no stress run by @Tryanks in https://github.com/Tryanks/tcode/pull/1391
+      - Steer: move a subagent that holds the steer back to the background too by @Tryanks in https://github.com/Tryanks/tcode/pull/1392
+      - Rebuild the Collaboration settings page as a list of plans that open as pages by @Tryanks in https://github.com/Tryanks/tcode/pull/1393
+      - Remote: several groups per machine, direct links, one access block, rebuilt Machines, Settings and sidebar by @Tryanks in https://github.com/Tryanks/tcode/pull/1394
+      - macOS 27.3: ask for System & App Protection Override by @Tryanks in https://github.com/Tryanks/tcode/pull/1395
+      - Release v0.7.0 by @Tryanks in https://github.com/Tryanks/tcode/pull/1396
+      Full Changelog: https://github.com/Tryanks/tcode/compare/v0.6.8...v0.7.0
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/Tryanks/tcode/releases/tag/v0.7.0
+  ReleaseTime: 2026-12-30T01:55:34.0000000Z

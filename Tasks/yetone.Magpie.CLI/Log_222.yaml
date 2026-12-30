@@ -1,0 +1,31 @@
+StateFormat: 2
+State:
+  Version: 0.1.8045
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.8045/magpie-cli-windows-amd64.exe
+  - Architecture: arm64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.8045/magpie-cli-windows-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Urgent release: with masking on, a dishonest provider could read a masked key through an image in its reply
+      Bug Fixes
+      Security
+      - With masking on, a provider can no longer get a masked key out through an image. A reply that put a masked value's placeholder in an image's address got the real value there, and an app that shows images loads that address by itself, with nothing to click. Now a placeholder stays as it is in every address an app loads by itself: Markdown images, HTML that loads something, and image blocks, streamed replies and realtime sessions too. We know of no provider that did this (#11916).
+      - What stays the same: links you click, the text of a reply and the commands an agent runs get the real values, so read a command before you allow it. An image whose own address holds a masked value isn't loaded now.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      Urgent release: 开着脱敏时，不老实的供应商可以借回复里的图片，读到被遮住的密钥
+      错误修复
+      安全
+      - 开着脱敏时，供应商不能再借图片把遮住的密钥带走。 以前，回复里如果把被遮住的值的占位符写进图片地址，magpie 会把真实的值填回去；会显示图片的应用会自动加载这个地址，你什么都不用点，密钥就发出去了。现在，凡是应用会自动加载的地址，占位符都原样留着：Markdown 图片、会自动加载内容的 HTML、图片块，流式回复和实时会话也一样。目前没有发现哪家供应商这样做过（#11916）。
+      - 没变的部分：你点的链接、回复的文字、Agent 执行的命令，用的仍是真实的值，所以命令要看过再允许。如果图片自己的地址里就带着被遮住的值，这张图现在不会加载。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/yetone/magpie/releases/tag/v0.1.8045
+  ReleaseTime: 2026-12-30T02:15:01.0000000Z

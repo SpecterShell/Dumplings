@@ -1,0 +1,37 @@
+StateFormat: 2
+State:
+  Version: 2.2.1
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/eclipse005/OneAsr/releases/download/v2.2.1/OneAsr_2.2.1_windows_setup.exe
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/eclipse005/OneAsr/releases/download/v2.2.1/OneAsr_2.2.1_windows_cli.zip
+    NestedInstallerFiles:
+    - RelativeFilePath: bin/ffmpeg.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/eclipse005/OneAsr/releases/tag/v2.2.1
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/eclipse005/OneAsr/releases/tag/v2.2.1
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      OneAsr 2.2.1
+      修复
+      - 加固长视频退化段的切半重试：按子段时长收紧 max_new_tokens 并限制共享重试次数，取消后不再继续启动后续重试，修复完成前进度不再提前跳满 100%；开启 VAD 精修时保留子段静音压缩映射并跳过纯静音子段。
+      - 退化重试与去热词重试遇到真实引擎或 I/O 错误时不再静默吞掉，GPU 设备丢失或显存不足可正常触发自动回退 CPU。
+      - 可选的 VAD 精修（默认关闭）叠加保守的 FireRedVAD AED 过滤：仅剔除时长 ≥2 秒且在 ±0.25 秒容差内无 speech 重叠的非语音段，保留短口头禅；AED 全程零检出、返回异常区间或运行失败时自动回退保留原 VAD 结果。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      OneAsr 2.2.1
+      Fixed
+      - Hardened degenerate-segment split recovery in long videos: split retries now scale max_new_tokens to segment duration under a shared retry cap, stop cleanly on cancel before launching further retries, avoid jumping progress to 100% before recovery finishes, and keep compressed silence maps (skipping silent child spans) when VAD refinement is enabled.
+      - Engine and I/O errors during degenerate-segment retries are now surfaced instead of being silently swallowed, allowing automatic CPU fallback on GPU device loss or out-of-memory errors.
+      - Opt-in VAD refinement (off by default) now applies a conservative FireRedVAD AED filter that drops non-speech segments of 2 seconds or longer with no overlapping speech (within ±0.25 s tolerance), while keeping short utterances and failing open when AED detects no speech, returns invalid intervals, or fails to run.
+  ReleaseTime: 2026-12-30T00:43:36.0000000Z
