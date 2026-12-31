@@ -43,14 +43,25 @@ if ($TaskUpdate.NeedsMetadata) {
       }
 
       # ReleaseNotes (en-US)
-      $ReleaseNotesObjects = foreach ($Object3 in $ReleaseNotesArticleNode.SelectNodes(".//section[contains(@class, 'changelog-group')]")) {
+      $ReleaseNotesGroups = @($ReleaseNotesArticleNode.SelectNodes(".//section[contains(@class, 'changelog-group')]"))
+      $ReleaseNotesObjects = foreach ($Object3 in $ReleaseNotesGroups) {
         ($Object3.SelectSingleNode('.//h3') | Get-TextContent) -replace '\d+$'
         $Object3.SelectNodes('.//li') | Get-TextContent
+      }
+      $ReleaseNotesText = $ReleaseNotesObjects | Format-Text
+      if ($ReleaseNotesText.Length -gt 10000) {
+        $ReleaseNotesObjects = foreach ($Object3 in $ReleaseNotesGroups) {
+          $GroupTitle = ($Object3.SelectSingleNode('.//h3') | Get-TextContent) -replace '\d+$'
+          if ($GroupTitle -match '^\s*Fixed\s*$') { continue }
+          $GroupTitle
+          $Object3.SelectNodes('.//li') | Get-TextContent
+        }
+        $ReleaseNotesText = $ReleaseNotesObjects | Format-Text
       }
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesObjects | Format-Text
+        Value  = $ReleaseNotesText
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
