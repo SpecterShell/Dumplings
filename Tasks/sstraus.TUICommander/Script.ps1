@@ -21,7 +21,29 @@ if ($TaskUpdate.NeedsMetadata) {
     $ReleaseNotes = $null
     if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
       # The body may only carry HTML comments
-      $ReleaseNotes = $Object1.body -replace '<!--.*?-->' | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+      $ReleaseNotesDocument = ($Object1.body -replace '<!--.*?-->') | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+      $Skip = $false
+      $SkippedHeadingLevel = 0
+      $ReleaseNotesNodes = for ($Node = $ReleaseNotesDocument.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+        if ($Node.Name -match '^h([1-6])$') {
+          $HeadingLevel = [int]$Matches[1]
+          if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
+            $Skip = $Node.InnerText -match '^\s*(?:Install(?:ation)?|Downloads?|Checksums?|SHA-?256)\b'
+            if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
+          }
+        }
+        if (-not $Skip) { $Node }
+      }
+      $ReleaseNotes = $ReleaseNotesNodes | Get-TextContent | Format-Text
+      if ($ReleaseNotes.Length -gt 10000) {
+        $FixedNode = $ReleaseNotesNodes.Where({ $_.Name -match '^h[1-6]$' -and $_.InnerText -match '^\s*Fixed\s*$' }, 'First')[0]
+        if ($FixedNode) {
+          $FixedIndex = [array]::IndexOf($ReleaseNotesNodes, $FixedNode)
+          if ($FixedIndex -gt 0) {
+            $ReleaseNotes = $ReleaseNotesNodes[0..($FixedIndex - 1)] | Get-TextContent | Format-Text
+          }
+        }
+      }
     }
     if (-not [string]::IsNullOrWhiteSpace($ReleaseNotes)) {
       # ReleaseNotes (en-US)
