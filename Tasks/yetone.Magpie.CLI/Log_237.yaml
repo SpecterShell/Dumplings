@@ -1,0 +1,59 @@
+StateFormat: 2
+State:
+  Version: 0.1.8096
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.8096/magpie-cli-windows-amd64.exe
+  - Architecture: arm64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.8096/magpie-cli-windows-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Performance
+      The first time you open Usage after a start, its figures are ready up to twice as fast.
+      To show the totals, magpie goes through every call of the period you picked. Each call counts in up to eight places: the total, its bar in the chart, its agent, its model and so on. magpie used to work out the same call again for each of them: its price, its tokens, its speed. Now it does that once and adds the result everywhere.
+
+      |                                                  | Before (v0.1.8092)        | After (v0.1.8096) | Change |
+      | ------------------------------------------------ | ------------------------- | ----------------- | ------ |
+      | All, first time: until the figures are ready     | 1.23 s                    | 0.62 s            | −50%   |
+      | Work for it                                      | 14.8 billion instructions | 8.1 billion       | −45%   |
+      | Most memory meanwhile                            | 92 MB                     | 86 MB             | −7%    |
+      | 30 days, first time: until the figures are ready | 0.77 s                    | 0.48 s            | −38%   |
+      | Work for it                                      | 9.5 billion instructions  | 5.9 billion       | −38%   |
+
+      - You gain most with a long history and the longer periods.
+      - Every figure on the page is the same as before: the answers of both versions are identical to the last byte.
+      - Opening a period again was quick already and stays as it was.
+      Middle values of 4 to 6 starts per version. Measured on an Apple M4 Pro with a copy of about 25,000 real sessions, both versions in turns.
+      Performance Improvements
+      Usage
+      - Usage is now calculated once per call when summarizing.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      性能
+      启动后第一次打开「用量」，数字最快只要原来一半的时间就能算好。
+      要算出各项合计，magpie 得把所选时间段里的每一次调用都过一遍。一次调用最多会计入八个地方：总数、图表里的柱子、所属的 agent、模型等等。以前每计入一处，都要把这次调用的价格、token 和速度重新算一遍；现在只算一次，结果直接加到各处。
+
+      |                                   | 之前（v0.1.8092） | 现在（v0.1.8096） | 变化 |
+      | --------------------------------- | ----------------- | ----------------- | ---- |
+      | 第一次打开「全部」，数字算好用时  | 1.23 秒           | 0.62 秒           | −50% |
+      | 所需计算量                        | 148 亿条指令      | 81 亿条           | −45% |
+      | 期间最高内存                      | 92 MB             | 86 MB             | −7%  |
+      | 第一次打开「30 天」，数字算好用时 | 0.77 秒           | 0.48 秒           | −38% |
+      | 所需计算量                        | 95 亿条指令       | 59 亿条           | −38% |
+
+      - 历史越长、选的时间段越长，受益越多。
+      - 页面上的每个数字都和以前一样：两个版本返回的内容逐字节相同。
+      - 再次打开同一个时间段本来就很快，这次没有变化。
+      表里是每个版本启动 4 到 6 次的中间值。在 Apple M4 Pro 上测量，用的是约 2.5 万个真实会话的副本，两个版本轮流运行。
+      性能改进
+      用量
+      - 现在总结时，每次调用只计算一次使用量。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/yetone/magpie/releases/tag/v0.1.8096
+  ReleaseTime: 2026-12-31T00:15:03.0000000Z
