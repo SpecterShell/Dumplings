@@ -1,4 +1,4 @@
-﻿param($Context)
+param($Context)
 
 $Release = Invoke-DumplingsTaskSource
 
@@ -27,7 +27,7 @@ if ($Update.NeedsMetadata) {
         if ($Node.Name -match '^h([1-6])$') {
           $HeadingLevel = [int]$Matches[1]
           if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-            $Skip = $Node.InnerText -match '^\s*(Downloads?|Hash(es)?|Checksums?|SHA-?256|Verifying downloads?|First installation)\b'
+            $Skip = $Node.InnerText -match '^\s*(?:Downloads?|Hash(es)?|Checksums?|SHA-?256|Verifying downloads?|First installation|[^\p{L}\p{Nd}\r\n]*Note for macOS users)\b'
             if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
           }
         }
@@ -39,8 +39,8 @@ if ($Update.NeedsMetadata) {
       for ($i = 0; $i -lt $NotesNodes.Count; $i++) {
         $Node = $NotesNodes[$i]
         if ($Node.Name -match '^h[1-6]$') {
-          if ($EnglishHeadingIndex -lt 0 -and $Node.InnerText -notmatch '[一-鿿]') { $EnglishHeadingIndex = $i }
-          if ($ChineseHeadingIndex -lt 0 -and $Node.InnerText -match '[一-鿿]') { $ChineseHeadingIndex = $i }
+          if ($EnglishHeadingIndex -lt 0 -and $Node.InnerText -notmatch '[\u4e00-\u9fff]') { $EnglishHeadingIndex = $i }
+          if ($ChineseHeadingIndex -lt 0 -and $Node.InnerText -match '[\u4e00-\u9fff]') { $ChineseHeadingIndex = $i }
         }
       }
       if ($ChineseHeadingIndex -ge 0 -and $EnglishHeadingIndex -ge 0) {
@@ -81,6 +81,12 @@ if ($Update.NeedsMetadata) {
     # ReleaseNotesUrl (en-US)
     $Update.CandidateState.Locale += [ordered]@{
       Locale = 'en-US'
+      Key    = 'ReleaseNotesUrl'
+      Value  = $Release.html_url
+    }
+    # ReleaseNotesUrl (zh-CN)
+    $Update.CandidateState.Locale += [ordered]@{
+      Locale = 'zh-CN'
       Key    = 'ReleaseNotesUrl'
       Value  = $Release.html_url
     }
