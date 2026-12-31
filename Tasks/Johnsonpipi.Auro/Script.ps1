@@ -20,9 +20,23 @@ if ($Update.NeedsMetadata) {
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
     if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
-      $BodyParts = $Release.body -split '(?m)^##\s+English\s*$', 2
-      if ($BodyParts.Count -eq 2) {
-        $EnRaw = ($BodyParts[1] -split '(?m)^#{1,6}\s+(?:验证范围|Verification|Downloads?|Install(?:ation)?|SHA-256|Checksums?|校验)\b', 2)[0]
+      $TrimmedBody = ($Release.body -split '(?m)^#{1,6}\s+(?:\u9A8C\u8BC1\u8303\u56F4|Verification|Downloads?|Install(?:ation)?|SHA-256|Checksums?|\u6821\u9A8C)\b', 2)[0]
+      $EnRaw = $null
+      $ZhRaw = $null
+
+      $EnSplit = $TrimmedBody -split '(?m)^#{2,3}\s+English\s*$', 2
+      if ($EnSplit.Count -eq 2) {
+        $ZhRaw = $EnSplit[0]
+        $EnRaw = $EnSplit[1]
+      } else {
+        $ZhSplit = $TrimmedBody -split '(?m)^#{2,3}\s+\u4E2D\u6587\u66F4\u65B0\u8BF4\u660E\s*$', 2
+        if ($ZhSplit.Count -eq 2) {
+          $EnRaw = $ZhSplit[0]
+          $ZhRaw = $ZhSplit[1]
+        }
+      }
+
+      if ($EnRaw -and $ZhRaw) {
         $EnDocument = $EnRaw | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
         $Skip = $false
         $SkippedHeadingLevel = 0
@@ -32,13 +46,14 @@ if ($Update.NeedsMetadata) {
           if ($Node.Name -match '^h([1-6])$') {
             $HeadingLevel = [int]$Matches[1]
             if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-              $Skip = $Node.InnerText -match '^\s*(?:Downloads?|Install(?:ation)?|Verification|验证范围|SHA-256|Checksums?|校验)\b'
+              $Skip = $Node.InnerText -match '^\s*(?:Downloads?|Install(?:ation)?|Verification|\u9A8C\u8BC1\u8303\u56F4|SHA-256|Checksums?|\u6821\u9A8C)\b'
               if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
             }
           }
           if ($Skip) { continue }
           if ($Node.Name -eq 'table' -and $Node.InnerText -match '\.(?:exe|dmg|msi|zip)\b|Download|Installer') { continue }
           if ($Node.Name -in @('ul', 'ol') -and $Node.InnerText -match '\b(?:DMG|EXE installer|Setup-x64\.exe|-arm64\.dmg|ad hoc signed|notarized|SmartScreen)\b') { continue }
+          if ($Node.Name -eq 'p' -and $Node.InnerText -match 'On Mac, drag|per-user installer|Website\s*\u00B7') { continue }
 
           $Text = $Node | Get-TextContent | Format-Text
           if ($Node.Name -in @('p', 'blockquote')) {
@@ -55,7 +70,7 @@ if ($Update.NeedsMetadata) {
           }
         }
 
-        $ZhDocument = $BodyParts[0] | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+        $ZhDocument = $ZhRaw | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
         $Skip = $false
         $SkippedHeadingLevel = 0
         $ZhBlocks = [System.Collections.Generic.List[string]]::new()
@@ -64,17 +79,18 @@ if ($Update.NeedsMetadata) {
           if ($Node.Name -match '^h([1-6])$') {
             $HeadingLevel = [int]$Matches[1]
             if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-              $Skip = $Node.InnerText -match '^\s*(?:下载与安装|下载|安装|验证范围|SHA-256|校验)\b'
+              $Skip = $Node.InnerText -match '^\s*(?:\u4E0B\u8F7D\u4E0E\u5B89\u88C5|\u4E0B\u8F7D|\u5B89\u88C5|\u9A8C\u8BC1\u8303\u56F4|SHA-256|\u6821\u9A8C)\b'
               if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
             }
           }
           if ($Skip) { continue }
-          if ($Node.Name -eq 'table' -and $Node.InnerText -match '\.(?:exe|dmg|msi|zip)\b|下载|安装方式|Installer|Download') { continue }
-          if ($Node.Name -in @('ul', 'ol') -and $Node.InnerText -match '\.(?:exe|dmg)\b|拖入|安装向导') { continue }
+          if ($Node.Name -eq 'table' -and $Node.InnerText -match '\.(?:exe|dmg|msi|zip)\b|\u4E0B\u8F7D|\u5B89\u88C5\u65B9\u5F0F|Installer|Download') { continue }
+          if ($Node.Name -in @('ul', 'ol') -and $Node.InnerText -match '\.(?:exe|dmg)\b|\u62D6\u5165|\u5B89\u88C5\u5411\u5BFC') { continue }
+          if ($Node.Name -eq 'p' -and $Node.InnerText -match '\u62D6\u5165|\u5B89\u88C5\u5411\u5BFC|Website\s*\u00B7') { continue }
 
           $Text = $Node | Get-TextContent | Format-Text
           if ($Node.Name -in @('p', 'blockquote')) {
-            $Text = ($Text -replace '[^。！？\r\n]*(?:SHA-256|校验值|临时签名|未经 Apple 公证|未签名|SmartScreen)[^。！？\r\n]*[。！？]?', '') | Format-Text
+            $Text = ($Text -replace '[^\u3002\uFF01\uFF1F\r\n]*(?:SHA-256|\u6821\u9A8C\u503C|\u4E34\u65F6\u7B7E\u540D|\u672A\u7ECF Apple \u516C\u8BC1|\u672A\u7B7E\u540D|SmartScreen)[^\u3002\uFF01\uFF1F\r\n]*[\u3002\uFF01\uFF1F]?', '') | Format-Text
           }
           if (-not [string]::IsNullOrWhiteSpace($Text)) { $ZhBlocks.Add($Text) }
         }
@@ -87,14 +103,14 @@ if ($Update.NeedsMetadata) {
           }
         }
       } else {
-        $FallbackDocument = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+        $FallbackDocument = $TrimmedBody | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
         $Skip = $false
         $SkippedHeadingLevel = 0
         $FallbackNodes = for ($Node = $FallbackDocument.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
           if ($Node.Name -match '^h([1-6])$') {
             $HeadingLevel = [int]$Matches[1]
             if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-              $Skip = $Node.InnerText -match '^\s*(?:Downloads?|Install(?:ation)?|Verification|验证范围|SHA-256|Checksums?|校验)\b'
+              $Skip = $Node.InnerText -match '^\s*(?:Downloads?|Install(?:ation)?|Verification|\u9A8C\u8BC1\u8303\u56F4|SHA-256|Checksums?|\u6821\u9A8C)\b'
               if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
             }
           }
