@@ -1,0 +1,46 @@
+StateFormat: 2
+State:
+  Version: 0.8.2
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: linker_v0.8.2_windows_amd64\linker-windows-amd64.exe
+      PortableCommandAlias: linker
+    InstallerUrl: https://github.com/chenhg5/linker/releases/download/v0.8.2/linker_v0.8.2_windows_amd64.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: linker_v0.8.2_windows_arm64\linker-windows-arm64.exe
+      PortableCommandAlias: linker
+    InstallerUrl: https://github.com/chenhg5/linker/releases/download/v0.8.2/linker_v0.8.2_windows_arm64.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Fixes for router mode on Linux, automatic groups that stuck on a dead line, and Windows enhanced mode, plus DNS hosts per network.
+      - Automatic groups no longer stay on a line that does not work: when every line failed a group's test (the network was down for a moment, or the test URL from your subscription no longer answers), an automatic group used its first line until its next test, up to an hour later with some subscriptions, even if that line was dead. Now it tests again within about 30 seconds while you use it, and when no line passes the group's own test URL it tests with Linker's instead. This applies to Automatic and Smart groups. In Enhanced mode, this needs the updated Linker Helper.
+      - DNS hosts for one network: a network under Settings > Switch by network can now have DNS hosts of its own, used only while you are on that network, over Settings > DNS > Hosts. For example, an office service can resolve to its LAN address in the office and to its public address elsewhere. A network can now have only DNS hosts, with no mode or line. On the command line: --host on linker netpolicy set. (#607)
+      - Router mode beside a main router (Linux): when the main router forwards a port to a LAN server whose gateway is Linker, connections from the internet to that port work now; before, they were reset. This needs the nft command (package nftables); without it Linker works as before and says so in its log. (#635)
+      - Router mode, the router's own lookups (Linux): with systemd-resolved, the computer running Linker in router mode got fake addresses for its own lookups, so its time sync and other programs could not connect. Its own lookups now go to its usual DNS again. (#632)
+      - Windows, enhanced mode: the proxy core's log lines now show up in Linker's log; before, they were missing while enhanced mode was on. When the system routes an address to a network interface that cannot be found, Linker no longer reads the list of interfaces again for every connection. (#627)
+      - "Is it Linker?" from the command line: linker diag speed checks in about 10 seconds whether a slow connection comes from Linker, the line or your network, and linker diag samples shows the core's memory, connections and DNS times over the last hour. Both are also in the diagnostics export.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      修复 Linux 路由器模式的问题、自动策略组卡在失效线路上的问题，以及 Windows 增强模式的问题；按网络切换也可以设置本地映射了。
+      - 自动策略组不再停在不能用的线路上： 以前，如果组里每条线路都没通过测速（比如网络刚断了一下，或者订阅里的测速地址不再响应），自动策略组会一直用第一条线路，直到下一次测速，有些订阅要等一个小时，哪怕这条线路已经不通。现在使用中会在大约 30 秒内重新测速；如果没有线路能通过组自己的测速地址，就改用 Linker 的测速地址。「自动」和「智能」策略组都适用。增强模式下需要更新后的 Linker Helper。
+      - 按网络设置本地映射： 「设置 → 按网络自动切换」里的网络现在可以有自己的「本地映射」，只在连着这个网络时生效，优先于「设置 → DNS → 本地映射（Hosts）」。比如公司内部服务在公司解析到局域网地址，在别处解析到公网地址。一个网络也可以只设置本地映射，不改模式和线路。命令行：linker netpolicy set 的 --host。(#607)
+      - 主路由旁的路由器模式（Linux）： 主路由把端口转发到一台以 Linker 为网关的局域网服务器时，外网访问这个端口现在可以连通了，以前连接会被重置。需要系统里有 nft 命令（nftables 软件包）；没有的话一切照旧，日志里会有提示。(#635)
+      - 路由器模式下本机的域名解析（Linux）： 使用 systemd-resolved 时，以路由器模式运行 Linker 的这台电脑自己解析域名会拿到假地址，导致对时等程序连不上。现在本机的解析会回到它原来的 DNS。(#632)
+      - Windows 增强模式： 代理核心的日志现在会出现在 Linker 的日志里，以前开着增强模式时会缺失。系统把某个地址路由到一个找不到的网卡时，Linker 不再为每个连接重新读取网卡列表。(#627)
+      - 命令行查「是不是 Linker 的问题」： linker diag speed 大约 10 秒就能判断网速慢是 Linker、线路还是你自己的网络造成的；linker diag samples 显示核心最近一小时的内存、连接数和 DNS 耗时。两者也都包含在诊断导出里。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/chenhg5/linker/releases/tag/v0.8.2
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/chenhg5/linker/releases/tag/v0.8.2
+  ReleaseTime: 2026-12-31T08:00:54.0000000Z
