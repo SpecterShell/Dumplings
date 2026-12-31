@@ -1,0 +1,59 @@
+StateFormat: 2
+State:
+  Version: 0.1.8145
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.8145/magpie-cli-windows-amd64.exe
+  - Architecture: arm64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.8145/magpie-cli-windows-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Performance
+      When many conversations take turns through magpie's Responses endpoint, magpie no longer keeps a full copy of each one at every turn: 167 MB of memory after 36 turns each, where it was 555 MB.
+      An app may refer back to an earlier reply by its id, so magpie keeps each reply with its conversation for six hours. An app that sends its whole conversation every time should cost only what is new in each turn. That held for up to four conversations at a time; with five or more, every turn was kept as a full copy. Now each conversation finds its own last turn, however many others came in between.
+
+      |                                                  | Before (v0.1.8135) | After (v0.1.8145) | Change               |
+      | ------------------------------------------------ | ------------------ | ----------------- | -------------------- |
+      | Memory after 12 conversations took 36 turns each | 555 MB             | 167 MB            | −70%                 |
+      | The same, at rest afterwards                     | 526 MB             | 121 MB            | −77%                 |
+      | Memory after 12 turns each                       | 246 MB             | 126 MB            | −49%                 |
+      | CPU time of a request                            | about 10 ms        | about 10 ms       | no measurable change |
+
+      - Who gains: apps that use the Responses endpoint, send the whole conversation each time and don't switch storing off (store: false), with five or more conversations going at once. The longer the conversations, the more it saves.
+      - Codex over HTTP switches storing off, and Claude Code and chat completions don't use this store: for them nothing changes. With three conversations at a time the two versions could not be told apart (163 to 182 MB before, 144 to 178 MB now).
+      - Kept replies past their six hours are now dropped within 15 minutes even when no request comes. Before, the last of a day's work stayed in memory until the next request.
+      - An earlier reply can be referred to by its id for as long as before, and one gateway key still never reads another's.
+      Measured on an Apple M4 Pro with magpie serve and made-up conversations of about 0.7 MB a request, sent to a stand-in vendor, both versions in turns, three runs each for the 36 turns, four before and two now for the 12 turns, middle values.
+      Improvements
+      Routing
+      - In gateway conversations, agents taking turns now share the parts of the conversation that are kept.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      性能
+      很多会话轮流走 magpie 的 Responses 接口时，magpie 不再每一轮都把整个会话完整地再存一份：各聊 36 轮后占用 167 MB 内存，以前是 555 MB。
+      应用可以用 id 接着之前的某条回复往下聊，所以 magpie 会把每条回复连同它的会话保留六小时。如果应用每次都把整个会话重新发一遍，本来只该多存这一轮新增的内容。以前最多四个会话同时进行时确实如此；到了五个以上，每一轮都会把整个会话完整地再存一份。现在每个会话都能找到自己的上一轮，中间隔了多少别的会话都不影响。
+
+      |                             | 之前（v0.1.8135） | 现在（v0.1.8145） | 变化       |
+      | --------------------------- | ----------------- | ----------------- | ---------- |
+      | 12 个会话各聊 36 轮后的内存 | 555 MB            | 167 MB            | −70%       |
+      | 同上，之后空闲时            | 526 MB            | 121 MB            | −77%       |
+      | 各聊 12 轮后的内存          | 246 MB            | 126 MB            | −49%       |
+      | 每个请求的 CPU 时间         | 约 10 毫秒        | 约 10 毫秒        | 测不出变化 |
+
+      - 谁受益：走 Responses 接口、每次发送整个会话、又没有关闭保存（store: false）的应用，并且同时有五个以上会话在进行。会话越长，省得越多。
+      - Codex 走 HTTP 时会关闭保存，Claude Code 和 chat completions 接口用不到这份保留：对它们没有变化。同时只有三个会话时，两个版本分不出高下（以前 163 到 182 MB，现在 144 到 178 MB）。
+      - 保留超过六小时的回复，现在就算没有新请求也会在 15 分钟内清掉。以前一天里最后的那些会一直留在内存里，直到下一个请求到来。
+      - 用 id 接着之前的回复往下聊，能用的时间和以前一样；一个网关密钥仍然读不到另一个的内容。
+      在 Apple M4 Pro 上用 magpie serve 测得：会话是造出来的，每个请求约 0.7 MB，发给一个替身供应商；两个版本轮流跑，36 轮的各跑三次，12 轮的以前跑四次、现在跑两次，取中间值。
+      改进
+      路由
+      - 在网关对话中，轮流发言的智能体现在会共享对话中被保留的部分。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/yetone/magpie/releases/tag/v0.1.8145
+  ReleaseTime: 2026-12-31T16:11:23.0000000Z
