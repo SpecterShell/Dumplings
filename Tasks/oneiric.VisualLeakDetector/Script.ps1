@@ -8,7 +8,7 @@ $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 # Installer
 $Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name -match '^vld-.*-setup\.exe$' } -Label 'Windows Inno installer'
 $Context.CurrentState.Installer += [ordered]@{
-  Architecture  = 'x86'
+  Architecture  = 'x64'
   InstallerType = 'inno'
   InstallerUrl  = $Asset.browser_download_url | ConvertTo-UnescapedUri
 }
