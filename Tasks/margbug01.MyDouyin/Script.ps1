@@ -20,8 +20,11 @@ if ($TaskUpdate.NeedsMetadata) {
 
     if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
       $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-      # Drop the trailing separator and the third-party R2 mirror paragraph.
-      $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.FirstChild; $Node -and $Node.Name -ne 'hr'; $Node = $Node.NextSibling) { $Node }
+      # Drop the mobile APK/IPA download callout and the trailing separator/R2 mirror paragraph.
+      $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.FirstChild; $Node -and $Node.Name -ne 'hr'; $Node = $Node.NextSibling) {
+        if ($Node.Name -eq 'blockquote' -and $Node.InnerText -match 'mobile-latest|\.apk|\.ipa|Android|iOS') { continue }
+        $Node
+      }
 
       # ReleaseNotes (zh-CN)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
