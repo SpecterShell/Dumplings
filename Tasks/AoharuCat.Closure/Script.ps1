@@ -21,21 +21,49 @@ if ($TaskUpdate.NeedsMetadata) {
     if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
       $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
       $ReleaseNotesENStart = $ReleaseNotesObject.SelectSingleNode('./h3[normalize-space(.)="New Features"]')
-      $ReleaseNotesCNNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node -and $Node -ne $ReleaseNotesENStart -and -not ($Node.Name -match '^h[12]$' -and $Node.InnerText -match '安装包|交流'); $Node = $Node.NextSibling) { $Node }
-      # ReleaseNotes (zh-CN)
-      $TaskUpdate.CandidateState.Locale += [ordered]@{
-        Locale = 'zh-CN'
-        Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesCNNodes | Get-TextContent | Format-Text
+      $Skip = $false
+      $SkippedHeadingLevel = 0
+      $ReleaseNotesCNNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node -and $Node -ne $ReleaseNotesENStart; $Node = $Node.NextSibling) {
+        if ($Node.Name -match '^h([1-6])$') {
+          $HeadingLevel = [int]$Matches[1]
+          if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
+            $Skip = $Node.InnerText -match '安装包|首次安装|安装与升级|首次运行|交流|下载|校验'
+            if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
+          }
+        }
+        if (-not $Skip -and -not ($Node.Name -eq 'p' -and $Node.InnerText -match '多平台安装包与首次运行指南|SHA256SUMS')) { $Node }
+      }
+      $ReleaseNotesCN = $ReleaseNotesCNNodes | Get-TextContent | Format-Text
+      if (-not [string]::IsNullOrWhiteSpace($ReleaseNotesCN)) {
+        # ReleaseNotes (zh-CN)
+        $TaskUpdate.CandidateState.Locale += [ordered]@{
+          Locale = 'zh-CN'
+          Key    = 'ReleaseNotes'
+          Value  = $ReleaseNotesCN
+        }
       }
 
       if ($ReleaseNotesENStart) {
-        $ReleaseNotesENNodes = for ($Node = $ReleaseNotesENStart; $Node -and -not ($Node.Name -match '^h[12]$' -and $Node.InnerText -match '安装包|交流'); $Node = $Node.NextSibling) { $Node }
-        # ReleaseNotes (en-US)
-        $TaskUpdate.CandidateState.Locale += [ordered]@{
-          Locale = 'en-US'
-          Key    = 'ReleaseNotes'
-          Value  = $ReleaseNotesENNodes | Get-TextContent | Format-Text
+        $Skip = $false
+        $SkippedHeadingLevel = 0
+        $ReleaseNotesENNodes = for ($Node = $ReleaseNotesENStart; $Node; $Node = $Node.NextSibling) {
+          if ($Node.Name -match '^h([1-6])$') {
+            $HeadingLevel = [int]$Matches[1]
+            if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
+              $Skip = $Node.InnerText -match '安装包|首次安装|安装与升级|首次运行|交流|下载|校验|Downloads?|Install(?:ation)?|Checksums?'
+              if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
+            }
+          }
+          if (-not $Skip) { $Node }
+        }
+        $ReleaseNotesEN = $ReleaseNotesENNodes | Get-TextContent | Format-Text
+        if (-not [string]::IsNullOrWhiteSpace($ReleaseNotesEN)) {
+          # ReleaseNotes (en-US)
+          $TaskUpdate.CandidateState.Locale += [ordered]@{
+            Locale = 'en-US'
+            Key    = 'ReleaseNotes'
+            Value  = $ReleaseNotesEN
+          }
         }
       }
     } else {
