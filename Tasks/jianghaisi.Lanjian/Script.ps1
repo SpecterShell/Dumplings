@@ -25,7 +25,7 @@ if ($TaskUpdate.NeedsMetadata) {
         if ($Node.Name -match '^h([1-6])$') {
           $HeadingLevel = [int]$Matches[1]
           if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-            $Skip = $Node.InnerText -match '下载|文件摘要'
+            $Skip = $Node.InnerText -match '\u4e0b\u8f7d|\u6587\u4ef6\u6458\u8981|\u9a8c\u8bc1\u4e0e\u9650\u5236'
             if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
           }
         }
