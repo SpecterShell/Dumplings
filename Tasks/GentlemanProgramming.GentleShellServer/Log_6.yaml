@@ -1,0 +1,124 @@
+StateFormat: 2
+State:
+  Version: 0.2.0
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/Gentleman-Programming/gentle-shell-gpui/releases/download/v0.2.0/gentle-shell-server-0.2.0-windows-x86_64.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Gentle Shell Desktop 0.2.0 lets you use your own Claude and Gemini subscriptions in the same tabs as every other model, through the official claude and agy programs. You can change from one to another in the middle of a conversation, and give each role to a different one. The Command center now shows who told what to whom, and updates no longer leave an old server running.
+      Before you update
+      - Let your agents finish. The first time the new app opens, it restarts the server on this computer. Your sessions come back with their conversations, but what was running at that moment is cut.
+      - Update gentle-shell-server on your other machines too. Without it, they don't offer Claude and Gemini by subscription, and long conversations there don't scroll back to the start. Install the new server on each one and run gentle-shell-server install again with the same options as before (for example --tailnet): it restarts the service, so let the agents there finish first.
+      - If you installed that service with --web, this also matters for the phone: until you run install again, the old options replace what you change later in the app, each time it starts (#1865).
+      - Update Gentle Shell to gentle-pi 5.8.0. Choosing and testing the microphone, your list of words and the voice level need 5.7.0 or later, and 5.7.1 fixes the setup of Engram on networks that reach GitHub's request limit. If you use the old Gentle Shell Desktop for Herdr, which is another program, run gentle-shell desktop --uninstall before you update: 5.7.0 removes it.
+      - Update Engram to 3.10.0. Gemini's memory hooks need it, together with gentle-pi 5.8.0, and with one older than 3.9.1 an agent can fail to save the first memory of a new project (notes).
+      What works differently
+      - Choosing a past session no longer replaces the conversation you are in. It opens in a new tab, or goes to the tab that already has it (#1997). On the phone, /resume still changes the session you are in.
+      - If a plugin of yours has a provider called claude-code or antigravity, the app no longer offers its models: those two names are now your own claude and agy (#1912).
+      - Programs are looked for only in the full paths of your PATH. Relative and empty entries are ignored (#2002).
+      Release facts: version 0.2.0, tag target 91d5ae887ee8d2fedf8ed01297700c11d6c980d0, release workflow run 53010793291.
+      Highlights
+      Your Claude and Gemini subscriptions
+      Everything in this section is #1912, except where it says another.
+      - Two providers more: Anthropic · subscription and Gemini · subscription are in the model picker and in Profiles, beside the same companies by API key. The app runs the official claude and agy, unmodified, on the computer where the session runs. Each person uses their own account and signs in with the program itself: your password never goes through the app.
+      - One kind of tab: the model you choose decides what runs it. Questions, diagrams, reviews of a change, Gentle Design, your Engram memory and the plan's limits are there too, in the app, the Command center and on the phone.
+      - Change in the middle of a conversation: the conversation, your draft and your permissions stay. If the agent is working, the change waits for the end of its turn. The last messages go to the new provider; start a new tab if you don't want that.
+      - One memory for all: Claude, Gemini and Gentle Shell models share your Engram memory. They start light and look in it when they need something from before, and your messages are saved. In the app's tabs, Claude's own automatic memory is off, so nothing is kept in two places; your claude in a terminal doesn't change. For Claude this uses Engram's own plugin, which needs jq and curl: without them it can still search and save, but your messages aren't saved by themselves (#2014).
+      - Roles across providers: Claude, Gemini or a Gentle Shell model can lead and give work to the others. Each role shows beside the subagents, with its questions and Stop.
+      - Install and Sign in buttons: they use the maker's own installer and sign-in page, with nothing to type in a terminal. They work for your other machines too. If a provider's models are missing, the picker says why.
+      - A guided first run: the home screen says when no provider is connected, then helps you choose a model and keep it in Profiles. If Engram is missing, it is installed by itself (on a Mac this needs Homebrew).
+      - Your trust first: a project's own Claude or Antigravity settings, which can run commands, wait until you say yes.
+      Before you sign in, read how subscription agents handle your data. It also links each provider's terms. How it all works: Claude and Gemini by subscription.
+      The Command center and the phone
+      - A welcome when nothing is open: a question, the box and three ideas to start from. You don't need a folder to begin: the app asks for one when you send. New users start with the Rosefall Pink theme; yours doesn't change (#1964).
+      - Follow what a session tells the others: who got the message, who answered and what, and who couldn't be reached. A light goes from card to card, also between machines (#1837, #1875, #1892, #1908).
+      - Resources: the panel of a session lists the pull requests, issues, pages and files of its conversation, one click away (#1840).
+      - Many sessions at once: Minimal view leaves only name, project and state on each card, and Load all loads every session. All their agents start together, which takes memory (#1893). The latest subagents come first, and you can fold them away (#1846).
+      - Easier to read: the panel beside the map is now in a box, so an animated theme doesn't show behind its text (#1906).
+      - The phone without Tailscale: Phone access can go behind your own HTTPS proxy, with your own sign-in in front. It is off until you set it up; read the guide first (#814, #1865).
+      Dictation
+      - The microphone button is bigger, turns red while it listens, and its halo follows your voice. In a session, hold the dictation keys to talk and release them to stop (#1873, #1909).
+      - Configuration → Devices → Dictation lets you choose and test the microphone, and list names and terms it should favor (#1874).
+      - Your text is safe: what you correct while dictating stays, words don't join, and the text on screen isn't lost if the last step fails (#1872).
+      - Closing a tab always ends the Command center's dictation that was using it (#2009).
+      Sessions and history
+      - Scroll up to the first message of a long conversation, also past its compactions (#1833).
+      - When a server stops in the middle of a turn, the session says that it was interrupted, on the computer and on the phone. Nothing runs again by itself. The phone goes back to the session when the server returns, and a server that is killed while it starts no longer loses sessions (#2006).
+      - Hide the tab sidebar with the first button of the title bar. Your choice is kept (#1964).
+      Agents that use desktop apps
+      An agent can send several clicks, keys and waits in one step (#1824). On macOS it can also read a window as a numbered list of buttons and texts, so a model that can't see pictures can use an app too (#1826, #1866). It never takes over a copy of an app that you already had open (#1866), and two apps opened at the same time are no longer confused (#1933).
+      Music
+      Save the piece you hear, export it as WAV, change its groove, and keep your pieces in playlists. If you already have the player, press Update in Configuration → Music; it stops the music (#1907). The app also uses much less processor while music is available on macOS and Linux (#1896).
+      Install, update and performance
+      - An update now replaces the server too. If an old one was left behind, the app replaces it, and Configuration → Remote access shows its version (#2007). The Windows installer no longer stops because the server is running (#2008).
+      - When your network reaches GitHub's request limit, the updates of the app, Engram and Maestro still find the latest version. On a Mac, Setup installs Engram without Homebrew (#1912).
+      - Themes with a still scene use much less processor. In our test on Linux, drawing the window with Aurora went from 233 to 44 ms (#1973).
+      Fixes
+      Sessions and messages
+      - A message sent just as a turn begins reaches the agent instead of coming back, and you can stop that turn. Closing the tab or the app then asks first (#1928).
+      - An answer that was being written when a tab connected again now shows, also on the phone (#1547).
+      - Renaming a session changes only that one, and only once its agent accepts it (#1931).
+      - The model picker shows your changes to models.json without restarting anything (#1998, #1912).
+      - A long conversation keeps its title, and its notices and command output stay where they were (#1912).
+      - The Files panel follows a folder without Git, and the Memory panel says why it can't read Engram (#1912).
+      - Your profiles show when Gentle Shell is linked to your Pi folder and loads gentle-pi from npm (#1912).
+      - Some messages with certain headings no longer close the app: they show as plain text (#1788).
+      - Profiles no longer offers agents whose names a profile can't keep (#1941).
+      Terminal, browser and files
+      - On Windows, the mouse wheel scrolls in the terminals instead of recalling earlier prompts (#1990). Fewer paths there become links by themselves (#1894).
+      - Web pages stay visible under a notification on macOS and Linux. On Windows, only a page right under it hides (#1586, #1814).
+      - On Linux, pasting what you copied in a page no longer freezes the app (#1935), text copied in the app can be pasted in Wayland programs (#1984), and with a Wayland window pages open in your browser (#1976).
+      - The file viewer has a button to show the file in its folder (#1410).
+      - Mermaid diagrams with a front matter are drawn (#1711), and tables keep their words whole above 100% interface size (#1975).
+      Starting the app
+      - It opens when the folder of the last tab is gone (#1548).
+      - On Linux without a usable graphics card, the window is no longer empty with older Mesa versions (#1925).
+      - On Macs with a Touch Bar, closing a window should no longer close the app. Nobody has tried this one on such a Mac yet (#1926).
+      - The command palette opens without waiting for slow disks (#1929).
+      Other machines and WSL
+      - This computer no longer shows twice when your host lists it (#1549), and a device that has just connected doesn't miss a change in the list of machines (#2005).
+      - Agents in WSL use the proxy and certificates of your shell there (#2004), and an install made by gentle-ai there is recognized (#1821).
+      - Agents find Node again when the server couldn't read your shell's PATH at first (#1942). Installing Gentle Shell while the app is open works without a restart (#2002).
+      - On the phone, a conversation you resume shows that it is loading (#1832), and your place is kept better when the screen changes size (#2000). Stats tries another session when one doesn't answer (#1912).
+      - Phone access always opens as a page of its own (#1882). It starts again on the same port without waiting, and if its settings can't be read it stays off and says why (#1865).
+      Memory
+      - On a computer with several users, the Memory panel no longer shows another user's memories. If two accounts use Engram at the same time, give one its own ENGRAM_PORT: the panel says so (#2019).
+      - Updating Engram brings its new hooks to your Claude and Gemini tabs without waiting for an update of the app (#2017).
+      Panels, bots and themes
+      - With an animated background, screen readers no longer lose the window's buttons. Not tried yet with VoiceOver itself (#2016).
+      - Pinning an expanded panel takes it to the side (#1646, #1692). Dragging a card on a board only moves it, and the count of changes is right (#1670, #1672). A click on a row that just appeared isn't lost (#1704).
+      - Esc closes a bot's sheet before it stops the agent (#1943), and a sheet that closes doesn't take the keyboard (#1979).
+      - Workspace rows act on the right workspace after a change from outside, each one keeps its own scroll, and a right click on a machine or a bot opens the right menu (#2003).
+      - Icons keep the theme's own accent color more often (#1702), and two settings saved at once no longer undo each other (#1600).
+      Known limits
+      Claude and Gemini by subscription
+      - Gentle Shell's own reviews (RDD) don't run with Antigravity. With it as the orchestrator none starts, and its models are disabled for the review roles. With Claude they run, but they haven't been tried by people yet.
+      - Normal asks for different things in each agent. Claude and Gemini ask before editing files and before most commands. Gentle Shell models ask only before guarded commands and edits outside the project. Antigravity writes without asking in a project inside the system's temporary folder. The permission picker says what each one asks.
+      - The $ in a subscription tab is an estimate of what the same use would cost by API, not a charge. Antigravity doesn't say its cost. For your real use and charges, look at your provider's page.
+      - Not tried by people yet: the Sign in button on macOS. It was tried with real accounts on Windows (both) and on Linux (Gemini). We have no reports from Intel Macs either.
+      - They don't run in WSL, in a container or through a command of yours.
+      - With only subscriptions signed in, a new tab starts without a model until you make a profile with Claude or Gemini the default.
+      - Engram's hooks for Gemini haven't been tried yet with agy on a real Windows computer.
+      - After Gemini compacts a long conversation, it isn't reminded of its memories, because agy doesn't say when it does it. It can still search them.
+      - Review mode, fork, clone, export and automatic titles are only for Gentle Shell models. The full list of limits.
+      The rest
+      - Many fixes were tested by hand on one system only, or only by automated tests. Each pull request says which.
+      - On Windows, if you update from inside the app, it downloads about 38 MB more the next time it starts, for the terminals (#1990).
+      - On Windows, running the installer with the app open can still fail and leave the old version. Close the app and run it again (#2008).
+      - Changing who can use Phone access changes its address: open the new one and turn on notifications again (#1865).
+      - On Windows and in WSL, the player can't export the piece that is playing. Save it and export it from the library (#1907).
+      Something not working? Open an issue and tell us your system and the version.
+      Thanks to @kno (#814, #1865), @decode2 (#1812, #1869, #1872, #1873, #1874, #1894, #1909), @ogreyesp (#1646, #1670, #1672, #1692, #1704, #1711), @hectormr206 (#1586, #1747), @egdev6 (#1702), @WilberC (#1906), @developerFer (#1410), @jereok91 (#1600), @adrianbeep (#1530), @limkinZero (#1236) and @ismaelosuna7824, who made most of the fixes, for their work in this release. Thanks also to @aaronsg-rc, whose #1334 worked on the same problem as #1928.
+      And thanks to those who tried the subscriptions before the release, or reviewed them: @facundomv01, @developerFer, @hectormr206, @mgaldamez, @fisidj, @alvarolongoria, @cesarmarquezdev, @alfonsojms, @jseramn, @Guajilodev, @aleka, @lfdmdeieme07-droid, @ciltocruz and @aiorellana502.
+      Full changelog: https://github.com/Gentleman-Programming/gentle-shell-gpui/compare/v0.1.40...v0.2.0
+      Code signing and privacy
+      The Windows files in this release are not signed, except the two from Microsoft for the terminals (conpty.dll and OpenConsole.exe). This project is applying for free code signing provided by SignPath.io, certificate by SignPath Foundation. See the code signing policy and privacy policy.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/Gentleman-Programming/gentle-shell-gpui/releases/tag/v0.2.0
+  ReleaseTime: 2026-12-31T18:12:35.0000000Z
