@@ -20,11 +20,13 @@ if ($Update.NeedsMetadata) {
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
     if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
-      # ReleaseNotes (zh-CN)
+      $ReleaseNotesText = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+      $ReleaseNotesLocale = if ($ReleaseNotesText -match '[\u4E00-\u9FFF]') { 'zh-CN' } else { 'en-US' }
+      # ReleaseNotes
       $Update.CandidateState.Locale += [ordered]@{
-        Locale = 'zh-CN'
+        Locale = $ReleaseNotesLocale
         Key    = 'ReleaseNotes'
-        Value  = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+        Value  = $ReleaseNotesText
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No meaningful release body for version $($Update.CandidateState.Version)"
