@@ -22,26 +22,36 @@ if ($Update.NeedsMetadata) {
 
     if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       $ReleaseNotesDocument = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-      $Skip = $false
-      $SkippedHeadingLevel = 0
-      $ReleaseNotesNodes = for ($Node = $ReleaseNotesDocument.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
-        if ($Node.Name -match '^h([1-6])$') {
-          $HeadingLevel = [int]$Matches[1]
-          if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-            $Skip = $Node.InnerText -match '^\s*(?:Assets|Downloads?|Checksums?|SHA-256)\s*:?\s*$'
-            if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
+      $FilterNodes = {
+        param([string]$SkipHeadingPattern)
+        $Skip = $false
+        $SkippedHeadingLevel = 0
+        for ($Node = $ReleaseNotesDocument.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+          if ($Node.Name -match '^h([1-6])$') {
+            $HeadingLevel = [int]$Matches[1]
+            if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
+              $Skip = $Node.InnerText -match $SkipHeadingPattern
+              if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
+            }
+          } elseif ($Node.Name -eq 'hr') {
+            $Skip = $true
+            $SkippedHeadingLevel = 1
           }
-        } elseif ($Node.Name -eq 'hr') {
-          $Skip = $true
-          $SkippedHeadingLevel = 1
+          if (-not $Skip) { $Node }
         }
-        if (-not $Skip) { $Node }
+      }
+      $ReleaseNotesText = (& $FilterNodes '^\s*(?:Assets|Downloads?|Checksums?|SHA-256)\s*:?\s*$') | Get-TextContent | Format-Text
+      if ($ReleaseNotesText.Length -gt 10000) {
+        $ReleaseNotesText = (& $FilterNodes '^\s*(?:Improvements and fixes|Upgrading and breaking changes|Assets|Downloads?|Checksums?|SHA-256)\s*:?\s*$') | Get-TextContent | Format-Text
+      }
+      if ($ReleaseNotesText.Length -gt 10000) {
+        $ReleaseNotesText = (& $FilterNodes '^\s*(?:Performance|Improvements and fixes|Upgrading and breaking changes|Assets|Downloads?|Checksums?|SHA-256)\s*:?\s*$') | Get-TextContent | Format-Text
       }
       # ReleaseNotes (en-US)
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+        Value  = $ReleaseNotesText
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No meaningful release body for version $($Update.CandidateState.Version)"
