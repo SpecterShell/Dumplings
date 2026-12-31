@@ -1,0 +1,28 @@
+StateFormat: 2
+State:
+  Version: 2026.12.3
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/tabletist/tabletist/releases/download/v2026.12.3/tabletist-v2026.12.3-x86_64-pc-windows-msvc-setup.exe
+  - Architecture: arm64
+    InstallerType: inno
+    InstallerUrl: https://github.com/tabletist/tabletist/releases/download/v2026.12.3/tabletist-v2026.12.3-aarch64-pc-windows-msvc-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      This maintenance release updates the SSH libraries Tabletist uses for database tunnels. If you use SSH tunnels, especially with Pageant on Windows, we recommend upgrading.
+      Security fixes
+      - RSA keys. Tabletist now uses rsa 0.10.0, which fixes a timing side channel in the RSA library.
+      - Pageant on Windows. The updated Pageant client rejects oversized SSH agent messages before buffering them, preventing excessive memory use.
+      The same update also resolved 13 alerts in the tools used to build tabletist.com. The desktop app and CLI don't include those tools.
+      Homebrew
+      The formula for building Tabletist from source on macOS and Linux has moved to the Tabletist organization. For a new installation, run brew install tabletist/tap/tabletist. The macOS app still installs with brew install --cask tabletist.
+      New guides
+      The redesigned Tabletist website includes step-by-step guides to joining a local CSV to a PostgreSQL table without a staging table and editing Parquet files.
+      Full changelog since v2026.12.2
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/tabletist/tabletist/releases/tag/v2026.12.3
+  ReleaseTime: 2026-12-31T20:29:53.0000000Z
