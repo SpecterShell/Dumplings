@@ -27,11 +27,26 @@ if ($TaskUpdate.NeedsMetadata) {
     $TaskUpdate.CandidateState.ReleaseTime = $Object1.published_at.ToUniversalTime()
 
     if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
+      $FullChangelogMatch = [regex]::Match($Object1.body, '(?m)^\*\*Full Changelog\*\*:.*$')
+      $FullChangelogLine = if ($FullChangelogMatch.Success) { $FullChangelogMatch.Value | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text } else { '' }
+
+      $ReleaseNotesText = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+      if ($ReleaseNotesText.Length -gt 10000) {
+        $TrimmedBody = ($Object1.body -split '(?m)^##\s+New Contributors\b', 2)[0]
+        $ReleaseNotesText = $TrimmedBody | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+        if ($ReleaseNotesText.Length -gt 10000) {
+          $TrimmedBody = ($Object1.body -split "(?m)^##\s+What's Changed\b", 2)[0]
+          $ReleaseNotesText = $TrimmedBody | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+        }
+        if (-not [string]::IsNullOrWhiteSpace($FullChangelogLine) -and $ReleaseNotesText -notmatch 'Full Changelog:' -and ($ReleaseNotesText.Length + $FullChangelogLine.Length + 1) -le 10000) {
+          $ReleaseNotesText = "$ReleaseNotesText`n$FullChangelogLine" | Format-Text
+        }
+      }
       # ReleaseNotes (en-US)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+        Value  = $ReleaseNotesText
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
