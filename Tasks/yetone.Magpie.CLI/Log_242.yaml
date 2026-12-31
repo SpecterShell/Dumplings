@@ -1,0 +1,61 @@
+StateFormat: 2
+State:
+  Version: 0.1.8125
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.8125/magpie-cli-windows-amd64.exe
+  - Architecture: arm64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.8125/magpie-cli-windows-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Performance
+      With Usage › Requests open, magpie now uses about 129 MB of memory instead of 168 MB, and a quarter less work for each update.
+      While the Requests tab is open, it updates every few seconds. If you have a very long session, magpie used to unpack all of it several times for each update, to show only a few of its calls. Now it reads only the calls near the days shown, and gives the large block of memory back.
+
+      |                                                         | Before (v0.1.8114)        | After (v0.1.8125) | Change |
+      | ------------------------------------------------------- | ------------------------- | ----------------- | ------ |
+      | Memory while Requests is open (30 days)                 | 168 MB                    | 129 MB            | −23%   |
+      | Memory 12 seconds after the last update                 | 151 MB                    | 120 MB            | −21%   |
+      | Highest memory in that time                             | 187 MB                    | 170 MB            | −9%    |
+      | Work for a minute of updates                            | 18.9 billion instructions | 14.0 billion      | −26%   |
+      | CPU time for a minute of updates                        | 1.47 s                    | 1.31 s            | −11%   |
+      | Memory while open, with many calls in the last two days | 191 MB                    | 158 MB            | −17%   |
+
+      - You gain most if you have sessions with more than 16,000 calls. The longest one in this test has 114,009. Without such sessions, little changes.
+      - The first time you open the tab after a start takes as long and as much memory as before.
+      - The numbers on the page are the same as before.
+      Measured on an Apple M4 Pro with a copy of real sessions (about 25,000 session files) while ten sessions were being written to. Middle values of 3 to 6 runs of each version, with magpie running in the browser (magpie web).
+      Performance Improvements
+      Usage
+      - Opening the Requests tab for an old, long session now loads only recent calls, so it opens faster and uses less memory.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      性能
+      打开「用量 › 请求」时，magpie 的内存从约 168 MB 降到 129 MB，每次刷新的计算量少了四分之一。
+      「请求」页开着时，每隔几秒就会刷新一次。如果你有特别长的会话，以前每次刷新都要把整个会话解开好几遍，其实只用到其中几条调用。现在只读所显示日期附近的调用，用完就把那一大块内存还回去。
+
+      |                                    | 之前（v0.1.8114） | 现在（v0.1.8125） | 变化 |
+      | ---------------------------------- | ----------------- | ----------------- | ---- |
+      | 「请求」页开着时的内存（30 天）    | 168 MB            | 129 MB            | −23% |
+      | 最后一次刷新 12 秒后的内存         | 151 MB            | 120 MB            | −21% |
+      | 这段时间的内存最高值               | 187 MB            | 170 MB            | −9%  |
+      | 刷新一分钟的计算量                 | 189 亿条指令      | 140 亿条          | −26% |
+      | 刷新一分钟的 CPU 时间              | 1.47 秒           | 1.31 秒           | −11% |
+      | 最近两天调用很多时，页面开着的内存 | 191 MB            | 158 MB            | −17% |
+
+      - 有超过 1.6 万次调用的长会话时，效果最明显。这次测试里最长的一个有 114,009 次调用。没有这么长的会话，变化不大。
+      - 启动后第一次打开这个页面，用时和内存跟以前一样。
+      - 页面上的数字和以前一样。
+      在 Apple M4 Pro 上用真实会话的副本（约 2.5 万个会话文件）测得，测试时有十个会话在持续写入。每个版本测 3 到 6 次，取中间值，magpie 在浏览器里运行（magpie web）。
+      性能改进
+      用量
+      - 对于旧的长时间会话，打开 Requests 标签页现在只加载最近的调用，因此打开速度更快且内存占用更少。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/yetone/magpie/releases/tag/v0.1.8125
+  ReleaseTime: 2026-12-31T12:20:39.0000000Z

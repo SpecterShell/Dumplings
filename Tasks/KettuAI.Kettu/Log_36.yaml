@@ -1,0 +1,47 @@
+StateFormat: 2
+State:
+  Version: 0.2.3
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.2.3/Kettu-0.2.3-x64-setup.exe
+  - Architecture: arm64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.2.3/Kettu-0.2.3-arm64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Fixes Marketplace Bot and Role template loading, trims cold-start JavaScript further, and resolves reliability issues across memory sync, daemon shutdown, Claude Code context metering, screen windows, and Excel filters.
+      What changed
+      Improved
+      - Performance Lighter cold startup: Evicts Marketplace tile art, BotRig, Overview model, and closed composer popovers from the initial bundle (#14528).
+      Fixed
+      - Marketplace Accepts bot-template and role listings in the main and daemon API client, parses their summary metadata, and shows retry errors across all multi-scope category tabs (#14610).
+      - Agents Defers initial streaming estimates at the auto-compact threshold so Claude Code context usage no longer spikes briefly to 100% (#14478, thanks @xvhuan).
+      - Memory Reports memory sync writes rejected at the layer cap so they retry cleanly instead of being marked applied (#12839, thanks @Karry-cod, @Luojqq).
+      - Memory Keeps sync deletion records when a secondary scan fails during memory deletion (#13403, thanks @Luojqq, @muuanjacker).
+      - Remote Continues remaining daemon shutdown steps after an individual step error so stores flush and sockets release cleanly (#12594, thanks @Luojqq, @qq01-hub).
+      - UI Retries lazy screen window loads after a transient failure instead of dropping future screen window events (#14536, thanks @chiamsun, @Karry-cod).
+      - Sheets Skips unsupported wildcard text filters when importing Excel spreadsheets so matching rows stay visible (#14330, thanks @chiamsun, @Karry-cod).
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      修复市场 Bot 模板与角色模板无法打开的问题，进一步瘦身冷启动脚本体积，并修复记忆同步、守护进程停机、Claude Code 上下文估算、屏幕窗口事件与 Excel 筛选等多处稳定性问题。
+      改进
+      - 性能 冷启动进一步瘦身：将市场瓷砖图、BotRig、总览模型与未打开的输入框浮层移出首屏脚本（#14528）。
+      修复
+      - 市场 主进程与守护进程市场接口放行 bot-template 与 role 类型、完整解析模板摘要元数据，并补齐多源分类报错提示（#14610）。
+      - 智能体 达到自动压缩阈值时延后初始流式估算，避免 Claude Code 上下文占用短暂跳到 100%（#14478，感谢 @xvhuan）。
+      - 记忆 达到层上限被拒的记忆同步写入不再误报成功，确保后续正常重试（#12839，感谢 @Karry-cod、@Luojqq）。
+      - 记忆 删除记忆遇到二次扫描异常时仍保留同步删除记录（#13403，感谢 @Luojqq、@muuanjacker）。
+      - 远程 守护进程停机单步失败时继续完成其余步骤，确保数据刷盘与套接字释放（#12594，感谢 @Luojqq、@qq01-hub）。
+      - 界面 屏幕窗口懒加载偶发失败后自动重试，不再永久丢弃后续窗口事件（#14536，感谢 @chiamsun、@Karry-cod）。
+      - 表格 导入 Excel 时跳过不支持的通配符文本筛选，避免匹配行被意外隐藏（#14330，感谢 @chiamsun、@Karry-cod）。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/KettuAI/Kettu/releases/tag/v0.2.3
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/KettuAI/Kettu/releases/tag/v0.2.3
+  ReleaseTime: 2026-12-31T09:35:14.0000000Z

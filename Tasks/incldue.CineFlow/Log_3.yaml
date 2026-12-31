@@ -1,0 +1,57 @@
+StateFormat: 2
+State:
+  Version: 4.0.4
+  Installer:
+  - InstallerType: nullsoft
+    InstallerUrl: https://github.com/incldue/CineFlow/releases/download/V4.0.4/CineFlow-4.0.4-Setup.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/incldue/CineFlow/releases/tag/V4.0.4
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      v4.0.4 更新了以下内容：
+      1. 新增内置片源
+      - 搜索 / 详情 / 播放页解析全链路接入，新增 LibVIO 内置源
+      - __cdn_verified 隐藏验证窗口、5 秒搜索限流与自动重试、签名播放地址按过期时间缓存
+      - 解析结果带 requiresProxy 时自动走本地媒体代理，播放带正确的 Referer/UA 防盗链头
+      2. 播放画质三档增强
+      - .player-actions 三态画质按钮 + 更多菜单项：标准 / 鲜艳 / 生动
+      - SVG 卷积滤镜注入播放舞台，CSS 自动降级，选择 localStorage 持久化
+      3. 播放首帧提速
+      - 片源主机 preconnect + dns-prefetch：打开播放器瞬间、乃至资源线路刚渲染时就开始握手
+      - 启动空闲预载 hls.js 引擎，首播不再在关键路径上等动态 import
+      - 实测首帧 2475ms 基线中的 645ms 握手与 451ms 引擎等待从关键路径移除
+      4. CMS 片源直连加速
+      - 新增 Node 原生直连通道（directFetchText）：系统 DNS 缓存 + 按 host 复用 keepAlive 连接池 + GBK 编码探测
+      - DNS 被污染 / 不可达的源主机：3 秒快失败 + 60 秒黑名单，不再拖累整体聚合；有代理时自动走代理回退
+      5. 搜索联想与关键词加强
+      - 片源搜索页新增「联想影片」行：输入片名 260ms 防抖查 TMDB，海报卡片直达详情；场景自然语言搜索与既有过滤完全不受影响
+      - 修复搜索页点空白处不可退出
+  ReleaseTime: 2026-12-31T10:43:33.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: incldue.CineFlow
+    PackageVersion: 4.0.4
+    SourceVersion: 4.0.4
+    PackageLocale: zh-CN
+    PublicationBindings:
+    - Mode: PullRequest
+      Writer:
+        Kind: GitHub
+        RepositoryId: "395891736"
+        ManifestPath: manifests
+      Destination:
+        Kind: GitHub
+        RepositoryId: "197275551"
+        ManifestPath: manifests
+      BaseRef: master
+  Lookup:
+    Repository: incldue/CineFlow
+    Tag: V4.0.4
+    ReleaseId: "505229775"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []
