@@ -38,7 +38,7 @@ if ($Update.NeedsMetadata) {
             if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
           }
         }
-        if (-not $Skip) { $Node }
+        if (-not $Skip -and -not ($Node.Name -in @('p', 'blockquote') -and $Node.InnerText -match 'Authenticode-signed|SmartScreen')) { $Node }
       }
       # ReleaseNotes (en-US)
       $Update.CandidateState.Locale += [ordered]@{
