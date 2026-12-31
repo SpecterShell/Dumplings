@@ -1,0 +1,59 @@
+StateFormat: 2
+State:
+  Version: 0.5.4
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/AoharuCat/Closure/releases/download/v0.5.4/Closure-Full-Setup-0.5.4.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      Closure v0.5.4 多平台安装包与首次运行指南（全量云端构建 + SHA256SUMS.txt 校验清单）。
+      安装包选型指南（Lite vs. Full）
+
+      | 安装包                                                         | 适用人群                               | 说明                                                                                                                                                                                                                          |
+      | -------------------------------------------------------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+      | Closure-Setup-*.exe (Windows x64 Lite)                         | 推荐大多数 Windows 用户                | 标准轻量安装器（含完整创作 IDE、60 张白盒风格卡、20 本流派手册、架空地图、生图工作台与 llama-server / ONNX 轻量运行时，支持应用内自动更新；大模型权重按需下载）。                                                             |
+      | Closure-Full-Setup-*.exe (Windows x64 Full)                    | 离线 / 弱网 / 开箱即用本地向量检索用户 | 离线语义模型安装包（云端直连官方上游并逐文件 SHA-256 校验打包，开箱内置 llama-server、ONNX 运行时、EmbeddingGemma 2 本地语义嵌入与 GTE 多语言重排模型；PDF/OCR 可直接选用系统原生 OCR、MinerU 托管 API 或自建 MinerU 服务）。 |
+      | Closure-portable-*-win-x64.zip                                 | Windows 免安装便携版                   | 解压即用，不写入系统安装表，不含应用内自动更新。                                                                                                                                                                              |
+      | *-win-arm64.exe / *-mac-*.{dmg,zip} / *-linux-*.{AppImage,deb} | macOS · Linux · ARM64 用户             | 实验性构建：已通过 CI 编译与打包校验，尚未覆盖全量真机深度实测。                                                                                                                                                              |
+
+      首次安装与升级必读
+      - 完整性核验：所有产物的 SHA-256 校验值均随本次发布附于 SHA256SUMS.txt。
+      - Windows SmartScreen 提示：当前安装包暂未附加商业代码签名证书。首次打开若提示「Windows 已保护你的电脑」，请点击 「更多信息」→「仍要运行」。
+      - macOS 未签名打开方式与手动升级：macOS 产物暂未签名公证。将 Closure.app 拖入 /Applications 后若提示「已损坏」或无法打开，请在终端执行 xattr -cr /Applications/Closure.app；代码签名落地前暂不支持应用内自动更新，升级新版本请手动下载最新 .dmg 或 .zip 覆盖安装。
+      - Linux 安装与密钥库提示（AppImage / .deb）：
+        - AppImage：赋予可执行权限后直接启动（chmod +x Closure-*.AppImage && ./Closure-*.AppImage）。Ubuntu 24.04+ 因 AppArmor 限制非特权用户命名空间（userns），推荐优先安装 .deb；若需运行 .AppImage 且遇到 setuid_sandbox_host 报错，可配置本地 AppArmor profile 或附加 --no-sandbox 启动。
+        - Debian / Ubuntu .deb：执行 sudo apt install ./Closure-*-linux-amd64.deb（ARM64 请换用 -arm64.deb）安装，系统会自动补齐依赖并注册桌面快捷方式。
+        - 安全密钥存储：Closure 在 Linux 上通过 libsecret-1-0 对接系统密钥环（GNOME Keyring / KWallet）加密 API 密钥；在最小化桌面或无头环境中请先安装并解锁 gnome-keyring（或 kwalletmanager），否则无法安全持久化 API 密钥。
+      - 升级提示：升级前请先备份作品与配置。
+      - 官网与完整更新日志：Closure 官方网站与指南 · 完整更新日志（CHANGELOG.md）
+
+      Closure v0.5.4 multi-platform release packages, installation notes, and upgrade guidance (100% cloud-built with SHA256SUMS.txt).
+      Choosing Your Package (Lite vs. Full)
+
+      | Artifact                                                       | Best For                                                       | Notes                                                                                                                                                                                                                                                                                                        |
+      | -------------------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+      | Closure-Setup-*.exe (Windows x64 Lite)                         | Recommended for most Windows users                             | Standard lightweight installer with the full Narrative IDE, 60 white-box style cards, 20 genre playbooks, World Atlas, Visual Studio, llama-server + ONNX runtime, and in-app auto-update; download model weights on demand.                                                                                 |
+      | Closure-Full-Setup-*.exe (Windows x64 Full)                    | Offline / air-gapped / out-of-the-box local semantic retrieval | Offline semantic model bundle fetched directly from official upstream sources with strict per-file SHA-256 verification (llama-server, ONNX Runtime, EmbeddingGemma 2, and GTE multilingual reranker bundled out of the box; PDF/OCR uses built-in OS Native OCR, MinerU Hosted API, or self-hosted MinerU). |
+      | Closure-portable-*-win-x64.zip                                 | Portable Windows workflows                                     | Unzip and run directly without system installation; does not include in-app auto-update.                                                                                                                                                                                                                     |
+      | *-win-arm64.exe / *-mac-*.{dmg,zip} / *-linux-*.{AppImage,deb} | macOS · Linux · ARM64 users                                    | Experimental builds: verified via CI compilation and packaging checks, pending comprehensive hardware testing.                                                                                                                                                                                               |
+
+      Installation & Upgrade Notes
+      - Checksum Verification: Verify downloaded installers against the attached SHA256SUMS.txt.
+      - Windows SmartScreen: Installers are currently unsigned. If Windows SmartScreen appears on first launch, click More info → Run anyway.
+      - macOS Gatekeeper & Manual Updates: macOS builds are unsigned and unnotarized. After dragging Closure.app into /Applications, run xattr -cr /Applications/Closure.app in Terminal before opening; in-app auto-update is unavailable on macOS until code signing lands — download the latest .dmg or .zip manually to upgrade.
+      - Linux Installation & Keyring Notes (AppImage / .deb):
+        - AppImage: Mark executable and launch directly (chmod +x Closure-*.AppImage && ./Closure-*.AppImage). On Ubuntu 24.04+ (AppArmor unprivileged userns restrictions), installing the .deb package is recommended; if you need to run .AppImage and encounter a setuid_sandbox_host error, configure a local AppArmor profile or launch with --no-sandbox.
+        - Debian / Ubuntu .deb: Install with sudo apt install ./Closure-*-linux-amd64.deb (use -arm64.deb on ARM64) to resolve dependencies and register desktop integration automatically.
+        - Secure Secret Storage: On Linux, Closure encrypts API keys through libsecret-1-0 backed by GNOME Keyring or KWallet. On minimal desktops or headless sessions, install and unlock gnome-keyring (or kwalletmanager) so API keys can be persisted securely.
+      - Upgrade Notes: Back up your projects and configuration before upgrading.
+      - Website & Full Changelog: Official Website & Guides · Full Bilingual CHANGELOG.md
+      What's Changed
+      - Release v0.5.4 by @AoharuCat in https://github.com/AoharuCat/Closure/pull/17
+      Full Changelog: https://github.com/AoharuCat/Closure/compare/v0.5.3...v0.5.4
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/AoharuCat/Closure/releases/tag/v0.5.4
+  ReleaseTime: 2026-12-31T04:46:41.0000000Z

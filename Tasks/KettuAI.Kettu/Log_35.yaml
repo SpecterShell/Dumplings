@@ -1,0 +1,81 @@
+StateFormat: 2
+State:
+  Version: 0.2.2
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.2.2/Kettu-0.2.2-x64-setup.exe
+  - Architecture: arm64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.2.2/Kettu-0.2.2-arm64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Redesigns inline Mermaid and SVG reply diagrams, makes workflows stop cleanly on demand, introduces Bot and Role templates with a refreshed 6-category Marketplace, switches multi-question cards to one-at-a-time by default, cuts cold-start bundle size and live streaming latency across four performance rounds, and delivers wide community fixes across agents, MCP, memory, inbox, sheets, git, proxy, and browser.
+      What changed
+      New
+      - Marketplace Bot and Role templates: Browse, publish, install, and manage Bot templates and Role templates end-to-end alongside a 6-category top bar, infinite scroll, full sidebar state retention, and new HuaLongAI and QunaAPI partner presets (#14426, #14449, #14457, #14458, #14482, #14483, #14520).
+      - Workflows Stop on demand and clean recovery: Hold workflow steps cleanly when you stop or interrupt them, add step hold controls and a concise stopped state row, harden stop-intent detection, and prevent stopped tasks from prompting or auto-restarting (#14461, #14467, #14485, #14488).
+      - Diagrams Redesigned inline reply diagrams: Custom orthogonal layout, 8-hue light/dark semantic palettes, wide-diagram breakout with narrow-window reflow, floating controls, and theme-aware SVG cleanup for Mermaid and SVG replies (#14492).
+      - Sessions One-question-at-a-time cards: Displays multi-question rounds and ui ask reply cards one question at a time by default, with a Settings toggle to switch back to all-at-once (#14476).
+      Improved
+      - Performance Cold startup and bundle trimming: Evicts yaml, remote desktop engine, rare cards/dialogs, and lazy-page CSS from cold boot (cutting eager startup JS by over 250 KB and startup CSS rules by 23.7%) and splits heavy Settings subpages (#14464, #14486, #14527).
+      - Performance Streaming, typing, files and RPC responsiveness: Reduces main-thread overhead during live streaming and typing, isolates paired-device session reads from slow RPC calls, speeds up workspace file scans and editor startup, and optimizes dense cron lookups (#14444, #14459, #14487).
+      - UI Renaming, composer and Settings polish: Selects existing text by default when renaming items, uses a pencil icon to edit queued composer messages, keeps empty-page composers centered, and keeps Settings nav focus rings contained (#14253, #14429, #14441, #14463, thanks @tianlrz).
+      Fixed
+      - Agents Uses the effective auto-compact window across harnesses and UI (#14453).
+      - Agents Stops OpenCode account servers cleanly before Windows updates (#14215, thanks @Sisyphe42).
+      - Agents Shows failures of every Claude hook (#13988, thanks @Harukili0321), keeps custom Claude model names on gateways (#13846, thanks @XiaChuerwu), keeps quick Claude replies in their turn (#14205, thanks @chiamsun), and stops pending flush recursion (#14211).
+      - Permissions Leaves mustAsk permission requests to the user (#14228, thanks @Harukili0321).
+      - MCP Deduplicates held MCP tools across session resumes (#14179, thanks @KaisonLiu).
+      - Reply cards Rejects resubmitting settled GenUI cards (#14255, thanks @XiaChuerwu) and preserves submitted card state on updates (#14166).
+      - Composer Carries composer drafts to the first project (#14003, thanks @Harukili0321).
+      - Bots Reports Routine timeouts to main chat (#13854, thanks @XiaChuerwu), clarifies Bot avatar docs and pack summaries (#14359, thanks @KiLiminal), routes remote-host handoff events to main (#14334, thanks @Sunshow), and fixes kept side-chat notifications and shell passthrough (#14456).
+      - Memory Validates moves to global memory and builtin undo content, and rolls back failed unindexed entry updates or moves (#14099, #14201, #14268, #14341).
+      - Inbox Rejects invalid inbox page sizes and limits (#14433, thanks @KaisonLiu), preserves snoozes on auto-archive (#14347, thanks @chiamsun), skips closed items in same-turn dedupe (#14163), and keeps the inbox undo strip on one line (#14256, thanks @XiaChuerwu).
+      - Relay Ignores stale self-hosted webhook relay probes (#14394, thanks @chiamsun) and shows self-hosted relays in daemon status (#14171).
+      - Network Preserves literal % and bare % in proxy and SOCKS5 credentials (#14156, #14206, thanks @chiamsun) and preserves remote provider discovery IDs (#14270, thanks @chiamsun).
+      - Files Detects uploaded image types from magic bytes (#14307, thanks @KaisonLiu) and recognizes voice clip MIME types (#14161, thanks @chiamsun).
+      - Sheets Guards formula prefixes and keeps long formulas as text on CSV save (#14133, #14395, thanks @chiamsun).
+      - Git Matches git history author filters against original identities and avoids double-counting recreated paths (#14162, #14283, thanks @chiamsun, @KaisonLiu).
+      - Browser Rechecks newly idle browser tabs (#14231, thanks @flinzhao).
+      - Windows Guards Windows helper stdin errors (#14226, thanks @chiamsun).
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      全面重设计会话内 Mermaid 与 SVG 图表渲染，落地工作流「停得下」能力，升级 6 分类市场并端到端支持 Bot 模板与角色模板，默认以分步卡片展示多轮问答，连续推进冷启动与流式打字性能优化，并带来智能体、MCP、记忆、收件箱、表格、Git、代理与浏览器等大量社区修复。
+      新功能
+      - 插件市场 Bot 模板与角色模板：端到端支持浏览、发布、安装与管理 Bot 模板与角色模板；新增 6 分类顶栏、无限滚动与侧栏状态保持，并新增华龙算力与去哪 API 合作预设（#14426、#14449、#14457、#14458、#14482、#14483、#14520）。
+      - 工作流 叫停即停与可靠恢复：在步骤中叫停或插话时自然拿住步骤，新增步骤停驻操作栏与简洁的「工作流已停止」状态行，强化叫停意图识别并防止已停任务继续催报或自动重启（#14461、#14467、#14485、#14488）。
+      - 图表 会话内图表重设计：为 Mermaid 与手写 SVG 引入正交排版与 8 色浅/深色语义配色、宽图突破列宽与窄窗自动竖排、悬浮毛玻璃工具条以及主题变量自适应清理（#14492）。
+      - 会话 问答卡片默认分步展示：多问题轮次与 ui ask 回复卡片默认改为逐题展示，同时在设置中保留切换回一次全铺的选项（#14476）。
+      改进
+      - 性能 冷启动与首屏体积瘦身：将 yaml、远程桌面引擎、稀缺弹窗/卡片及懒加载页样式移出冷启动路径（首屏 JS 减少超 250 KB、冷启动 CSS 规则减少 23.7%），并拆分重型设置子页（#14464、#14486、#14527）。
+      - 性能 流式输出、打字、文件与 RPC 响应提速：降低流式输出与打字时的主线程阻塞，隔离配对设备会话读取与慢 RPC，加速文件扫描与编辑器启动，并优化密集定时表达式查找（#14444、#14459、#14487）。
+      - 界面 重命名、输入框与设置打磨：重命名时默认全选文本，队列消息编辑图标改为铅笔，保持空白页输入框居中，并修正设置导航焦点环溢出（#14253、#14429、#14441、#14463，感谢 @tianlrz）。
+      修复
+      - 智能体 全端与多智能体统一按有效自动压缩窗口计算用量（#14453）。
+      - 智能体 Windows 更新前安全停止 OpenCode 账号服务（#14215，感谢 @Sisyphe42）。
+      - 智能体 展示全部失败的 Claude hook（#13988，感谢 @Harukili0321），网关下保留 Claude 自定义模型名（#13846，感谢 @XiaChuerwu），保留快速回复归属轮次（#14205，感谢 @chiamsun），并消除待刷写队列递归（#14211）。
+      - 权限 必须询问用户的权限请求不再被绕过（#14228，感谢 @Harukili0321）。
+      - MCP 恢复会话时对被拦 MCP 工具提示去重（#14179，感谢 @KaisonLiu）。
+      - 回复卡片 拒绝重复提交已结算 GenUI 卡片（#14255，感谢 @XiaChuerwu），并在更新时保留已提交卡片状态（#14166）。
+      - 输入框 草稿自动带入首个项目（#14003，感谢 @Harukili0321）。
+      - 机器人 定时任务超时按策略向主对话汇报（#13854，感谢 @XiaChuerwu），修正机器人头像文档与头像包摘要（#14359，感谢 @KiLiminal），正确将远端交接事件路由至主会话（#14334，感谢 @Sunshow），并修复保留侧聊的通知与 shell 透传（#14456）。
+      - 记忆 校验迁入全局记忆与撤销内容，并在失败时回滚未索引的更新与迁移（#14099、#14201、#14268、#14341）。
+      - 收件箱 拒绝非法的收件箱分页大小与 limit（#14433，感谢 @KaisonLiu），自动归档时保留稍后提醒（#14347，感谢 @chiamsun），同轮去重跳过已关闭项（#14163），并保持撤回条单行展示（#14256，感谢 @XiaChuerwu）。
+      - 中继 忽略过期的自建中继探测（#14394，感谢 @chiamsun），并在守护进程状态中展示自建中继（#14171）。
+      - 网络 正确处理代理与 SOCKS5 凭据中的裸 %（#14156、#14206，感谢 @chiamsun），并保留远端服务商发现 ID（#14270，感谢 @chiamsun）。
+      - 文件 按文件头字节识别上传图片类型（#14307，感谢 @KaisonLiu），并识别语音附件 MIME（#14161，感谢 @chiamsun）。
+      - 表格 CSV 导出防护公式前缀并保留长公式为文本（#14133、#14395，感谢 @chiamsun）。
+      - Git 按原始作者身份匹配 Git 历史筛选且不重复统计重建路径（#14162、#14283，感谢 @chiamsun、@KaisonLiu）。
+      - 浏览器 重检新空闲浏览器标签页（#14231，感谢 @flinzhao）。
+      - Windows 防护 Windows 辅助进程 stdin 异常（#14226，感谢 @chiamsun）。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/KettuAI/Kettu/releases/tag/v0.2.2
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/KettuAI/Kettu/releases/tag/v0.2.2
+  ReleaseTime: 2026-12-31T03:15:20.0000000Z

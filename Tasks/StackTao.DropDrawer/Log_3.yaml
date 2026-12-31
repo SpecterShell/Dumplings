@@ -1,0 +1,25 @@
+StateFormat: 2
+State:
+  Version: 0.2.4
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/StackTao/DropDrawer/releases/download/v0.2.4/DropDrawer-Windows-x64-Setup.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      DropDrawer v0.2.4
+      修复多屏拖入文件时接收窗口留在原屏的问题，改进 Google Drive 授权失败提示，并修复断线重连期间的剪贴板同步问题。建议自建用户先备份数据库、配套密钥和存储文件，再升级服务端及客户端。
+      Google Drive 授权
+      - 修复 #10 发现的凭据校验和报错问题。手动添加或更换凭据时，服务端会先向 Google 验证，失败时保留原配置和默认存储。错误信息不再包含令牌端点返回的原文。
+      - 已有绑定出现 invalid_client 时，请核对 Google Cloud 中的 Client ID 和配套的 Client Secret。若只轮换了密钥，可在编辑页更新。若客户端已删除或 ID 有误，请使用有效客户端和原 Google 账号新增存储，先保留旧绑定。新客户端可能无法访问旧文件。
+      - 出现 invalid_grant 时，请用原 Google 账号重新授权。手动填写的刷新令牌必须来自同一 OAuth 客户端。详见配置说明。
+      桌面拖放和重连
+      - macOS、Windows 和 Linux 的贴边抽屉跟随外部拖拽切换屏幕。接收窗口已经展开时，继续跨屏也能跟随。手动打开或固定的抽屉保留原位置。
+      - 重连时重新确认账号加密状态，在确认前暂停明文剪贴板同步和个人投递。状态查询暂时失败后，可手动刷新重试。
+      - 读取中继配置发生临时错误时先重试，减少误切公共中继。新增可选的线路测速工具，实际传输速度仍取决于网络和中继。
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/StackTao/DropDrawer/releases/tag/v0.2.4
+  ReleaseTime: 2026-12-31T04:04:26.0000000Z

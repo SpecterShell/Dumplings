@@ -1,0 +1,34 @@
+StateFormat: 2
+State:
+  Version: 0.1.9.061
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.061/KuKu-Remote-windows-x64-setup.exe
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.061/KuKu-Remote-windows-x64.msi
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.9.061
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/kukuvm/kuku-remote/releases/tag/v0.1.9.061
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      修复 iOS 16.4 渲染挂起、Haswell QSV/局域网信号测速、Ubuntu deb 升级卡死（#135）、Android 僵尸屏（#136）并合入 PR #134
+      📋 中文更新说明
+      - [修复 · ios-haswell-android-linux] 1) iOS 16.4 渲染唤醒（fb_7b04c0e6）：前台 scheduleDrawLatest 新增 >=50ms rAF 卡死逃生直绘与 iOS < 17 64ms 单帧看门狗，2D Canvas 提升 GPU 层并在 drawImage 后触发零回流合成 nudge，彻底消除需双指缩放才刷帧与速率归零；2) Haswell QSV 与局域网体验（fb_df9c2f06）：Auto 模式下 Gen 7/7.5 老 Intel 核显（HD 2500/4000..5200）默认退让 Microsoft H264 MFT 彻底根治首行以下 QP=51 巨型宏块（保留手动强选 QSV），老 Intel 封顶 ⇐60fps，清晰度底线覆盖 1366x768，修复 3ms 局域网误显红字/1 红格及测速细分超时/拒绝并回显活跃 RTT；3) 合入社区 PR #134（@yixing233）：支持 Android 外接鼠标滚轮事件精准转发至远端桌面；4) Ubuntu 24 .deb 升级卡死（#135）：postinst 改非阻塞超时 systemctl --no-block </dev/null，linux_service.rs 加 TimeoutStopSec=10 与 2s 停机超时，双份 install.sh 补 --reinstall --allow-downgrades 与非交互参数并修正 ku-ku-remote 包名；5) Android 13/MIUI 14 僵尸屏（#136）：KukuMediaProjectionService 补齐 RGBA 0 帧看门狗与 API ⇐ 33 单次安全重建 VirtualDisplay，确认录屏被抢占后即时发重授权通知并在主控端弹窗提示。
+      🙏 Community Contributors & Acknowledgements / 社区贡献致谢
+      - @yixing233 (#134): Fix Android external mouse wheel forwarding to remote desktop · 修复 Android 外接鼠标滚轮事件向远端桌面转发
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      KuKu Remote v0.1.9.061 (2026-12-31)
+      Fix iOS 16.4 rAF freeze, Haswell QSV/LAN signal & speedtest, Ubuntu deb hang (#135), Android zombie VD (#136) & merge PR #134
+      🐛 Bug Fixes
+      - ios-haswell-android-linux: 1) Fix iOS 16.4 rAF/2D canvas stall (fb_7b04c0e6) via foreground >=50ms rAF escape, 64ms legacy iOS watchdog, and zero-reflow GPU compositor nudge; 2) Fix Haswell HD 4600 macroblocks & LAN UX (fb_df9c2f06): deprioritize Gen 7/7.5 Intel QSV below Microsoft H264 MFT in Auto mode, cap legacy Intel at ⇐60fps, extend clarity floor to 1366x768, decouple RTT color & healthy <40ms LAN signal bars, and add structured endpoint speedtest errors + live RTT fallback; 3) Merge PR #134 (@yixing233) forwarding Android external mouse wheel events to remote desktop; 4) Fix Ubuntu 24 .deb upgrade hang (#135) via non-blocking timed postinst systemctl, TimeoutStopSec=10 + 2s runtime shutdown, and synced --reinstall --allow-downgrades noninteractive install.sh; 5) Fix Android 13/MIUI 14 zombie VirtualDisplay (#136) with 3.5s RGBA 0-frame watchdog, 1x API<=33 VirtualDisplay recreate, automatic reauth notification, and localized controller disconnect toast.
+  RealVersion: 0.1.9
+  ReleaseTime: 2026-12-31T03:10:29.0000000Z

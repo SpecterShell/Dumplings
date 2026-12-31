@@ -1,0 +1,28 @@
+StateFormat: 2
+State:
+  Version: 0.45.10042026122900
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/gfire-sigs/gvx/releases/download/v0.45.10042026122900/rungvx-v0.45.10042026122900-windows-amd64.zip
+    NestedInstallerFiles:
+    - RelativeFilePath: rungvx-v0.45.10042026122900-windows-amd64/rungvx.exe
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/gfire-sigs/gvx/releases/download/v0.45.10042026122900/rungvx-v0.45.10042026122900-windows-arm64.zip
+    NestedInstallerFiles:
+    - RelativeFilePath: rungvx-v0.45.10042026122900-windows-arm64/rungvx.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Finish or restart workloads before upgrading. This security update changes the checkpoint format. Older checkpoints won't load, even if the guest didn't use io_uring.
+      - Asynchronous file operations retain the submitting process's credentials and namespaces until completion. Pending Linux AIO requests can finish after the submitting task exits.
+      - Reads across adjacent file mappings now return the complete requested range in file order.
+      - On macOS, hvf can map read-only EROFS image pages directly from the host file cache. If the hypervisor requires a copy, the copy stays read-only.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/gfire-sigs/gvx/releases/tag/v0.45.10042026122900
+  ReleaseTime: 2026-12-31T03:00:39.0000000Z

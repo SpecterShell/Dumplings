@@ -1,0 +1,32 @@
+StateFormat: 2
+State:
+  Version: 1.2.6
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/lucaslus/LinDo/releases/download/v1.2.6/Lindo-1.2.6-windows-x64-setup.exe
+  - Architecture: arm64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/lucaslus/LinDo/releases/download/v1.2.6/Lindo-1.2.6-windows-arm64-setup.exe
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/lucaslus/LinDo/releases/download/v1.2.6/Lindo-1.2.6-windows-x64.msi
+  - Architecture: arm64
+    InstallerType: wix
+    InstallerUrl: https://github.com/lucaslus/LinDo/releases/download/v1.2.6/Lindo-1.2.6-windows-arm64.msi
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      更新内容
+      - 全端默认网络策略调整为「代理优先」（一次性覆盖迁移历史默认选项），开代理使用时固定 linux.do 与 challenges.cloudflare.com 为同一节点即可稳定同步阅读计数与时长
+      - 直连选项重命名为「内置直连」，仅在设置页手动切换时弹出合规与阅读计数、阅读时长上报受限提示，并彻底移除所有验证与登录弹窗中的「切换内置直连」救援引导
+      - 修复浏览器一键授权（/session/otp）与应用内网页登录（/login）遇 Cloudflare 挑战反复循环问题：自动清理旧一级票据并一跳 /challenge 签发二级可写票据后原位返回完成登录，兼容 Android SDK 37（Chromium WebView 159+）预启动回调时序
+      - 优化站点安全确认一跳直达 /challenge 与 Closed Shadow DOM Turnstile 快速显窗体验
+      - 新增桌面端、Android 与鸿蒙三端统一远程静态公告能力（支持首页顶部横幅与居中弹窗、事件驱动节流拉取与远程实时撤回）
+
+      完整变更记录：v1.2.5...v1.2.6
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/lucaslus/LinDo/releases/tag/v1.2.6
+  ReleaseTime: 2026-12-31T04:31:09.0000000Z
