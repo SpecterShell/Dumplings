@@ -1,0 +1,44 @@
+StateFormat: 2
+State:
+  Version: 3.0.4
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/mizorewww/course2md/releases/download/v3.0.4/course2md-desktop-windows-x64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      course2md 3.0.4: backup AI services, and tasks that go on when the window is closed on Windows.
+      - Backup AI services take over, in order, when the AI service is rate limited, out of credit, refuses the key or cannot be reached (#108, thanks @Sorel-Verrieres). Choose them in Settings → Note generation → Backup AI services, or with [[llm.backups]] in the configuration file. Adding one and pressing Retry on a partly finished note sends only the unfinished part.
+      - On Windows, closing the window no longer quits the app (#105, thanks @Lsgo). It stays in the notification area and its tasks go on; click the icon to open the window, right-click to quit.
+      - Proofreading and summaries follow the video's own language (#109, thanks @Sorel-Verrieres).
+      - YouTube works again: yt-dlp 2026.12.12 is bundled, and an outdated yt-dlp installed on the computer is named as the cause (#111, thanks @necan).
+      - Text is cut at slide changes between sentences, and black screenshots are left out (#110, thanks @Sorel-Verrieres). The stray dot at the end of the task progress bar is gone (#107, thanks @Sorel-Verrieres). Retrying a note now also asks again for paragraphs whose answer had run out of output.
+      What's Changed
+      - chore(deps): update gpui-kit-material to material-v0.7.0 by @mizorewww in https://github.com/mizorewww/course2md/pull/104
+      - chore(deps): update gpui-kit-material to material-v0.7.1 by @mizorewww in https://github.com/mizorewww/course2md/pull/112
+      - Fix the open issues for 3.0.4 by @mizorewww in https://github.com/mizorewww/course2md/pull/113
+      - Release v3.0.4 by @mizorewww in https://github.com/mizorewww/course2md/pull/114
+      Full Changelog: https://github.com/mizorewww/course2md/compare/v3.0.3...v3.0.4
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      3.0.4 处理了 3.0.3 以来反馈的全部问题。
+      新功能
+      - 备用 AI 服务：AI 服务限流、额度用完、拒绝密钥或连不上时，按顺序改用备用服务完成剩下的校对、翻译和摘要，不再让大半篇保留原文（#108，感谢 @Sorel-Verrieres）。在「设置 → 生成笔记 → 备用 AI 服务」里选择，也可以在「服务与账号」里把某个服务设为备用。
+        - 中途失败的笔记，加上备用服务后点「重试」，只处理没完成的部分，已完成的不会重新发送，默认服务也不用改。
+        - 校对附带截图时，只有通过「截图辅助校对」测试的备用服务会收到截图，其他的只收到文字。
+        - 命令行在配置文件里用 [[llm.backups]] 填写，course2md config init 生成的模板里有示例。
+      - Windows 关闭窗口不再退出：点关闭后应用留在通知区域，任务继续运行。点图标重新打开窗口，右键可退出；再次启动应用会显示已经在运行的窗口（#105，感谢 @Lsgo）。
+      - 校对和摘要跟随视频的语言：按整段文字判断视频说的是什么语言，并告诉 AI 用同一种语言输出，不会把英文课写成中文摘要。语音识别本来就会自动判断语言，不需要设置（#109，感谢 @Sorel-Verrieres）。
+      修复
+      - YouTube 视频解析失败：内置的 yt-dlp 更新到 2026.12.12，能处理 YouTube 新的播放器。如果电脑上另装的 yt-dlp 太旧，现在会直接说明需要更新（#111，感谢 @necan）。
+      - 卡片文字断在半句：换页时，文字在离换页最近的句子结尾处分开；没有标点的字幕在两条字幕之间或停顿处分开（#110，感谢 @Sorel-Verrieres）。已有的笔记不会改变，重新生成后生效。
+      - 黑屏截图：转场和淡入淡出留下的黑色画面不再单独成为一张卡片（#110）。
+      - 重试后仍有段落没完成：AI 回答超出长度上限的段落，之前重试时不会再发送，现在会重新处理。
+      - 任务进度条右端的小圆点：已去掉（#107，感谢 @Sorel-Verrieres）。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/mizorewww/course2md/releases/tag/v3.0.4
+  ReleaseTime: 2026-12-31T07:06:21.0000000Z

@@ -1,0 +1,150 @@
+StateFormat: 2
+State:
+  Version: 2.0.2
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: cpamp-native-v2_v2.0.2_windows_amd64\bin\cpamp.exe
+    - RelativeFilePath: cpamp-native-v2_v2.0.2_windows_amd64\bin\cpamp-launcher.exe
+    InstallerUrl: https://github.com/cpamp-hq/cpamp/releases/download/v2.0.2/cpamp-native-v2_v2.0.2_windows_amd64.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: cpamp-native-v2_v2.0.2_windows_arm64\bin\cpamp.exe
+    - RelativeFilePath: cpamp-native-v2_v2.0.2_windows_arm64\bin\cpamp-launcher.exe
+    InstallerUrl: https://github.com/cpamp-hq/cpamp/releases/download/v2.0.2/cpamp-native-v2_v2.0.2_windows_arm64.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/cpamp-hq/cpamp/releases/tag/v2.0.2
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/cpamp-hq/cpamp/releases/tag/v2.0.2
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Release Highlights
+      - Multi-key Client API Key filtering in Live Monitor and Usage Analytics (#1626, #1207):
+        - Replaces the single-key dropdown with a shared multi-select filter so you can combine multiple Client API Keys across KPIs, charts, and request tables, with URL query sync, persisted UI state, and cross-page drill-down support.
+        - Keeps retained metrics, charts, and realtime rows steady while toggling keys, preventing skeleton flashes, empty-table flashes, and dropdown width jitter (#1639).
+      - Re-associate and pin models.dev model prices (#1634, #555, #1639):
+        - Adds a row-level Re-associate models.dev price action on the Model Prices page to search the models.dev catalog, preview input/output rates, pin a custom mapping (shown as models.dev · Pinned), or restore automatic matching at any time. Remains backward-compatible with older model_prices tables.
+      - Improved Gateway Payload Rules experience (#1637, #1631, #1632):
+        - Unifies compact summaries across all 6 rule families (default, default-raw, override, override-raw, filter, replace) with protocol, condition, operation, and parameter previews, preserves exact JSON types/64-bit integers/raw whitespace, and masks common auth headers and credential keys.
+        - Keeps read-only rule inspection (Details / Hide details) available in External CPA mode without exposing edit controls, renders payload-only diffs in the Unsaved Changes dialog, adds three-way conflict comparison (Original baseline / Latest remote / Local draft), and introduces local rule search with folded-parameter match indicators.
+      - Sticky control bars on Configuration and Gateway pages (#1629, #1620, #1625):
+        - Keeps action control bars pinned below the header while scrolling long configuration pages on desktop and tablet, resets scroll on tab/mode switches, dynamically aligns the Panel Lite visual config quick-nav, and falls back cleanly to static flow on mobile.
+      - Linux non-root user-mode external CPA deployment and read-only rollback verification (#1636, #1627):
+        - Adds a rootless linux-user-external deployment mode managed via systemd --user for connecting to an independently running external CPA, complete with install, 1.x migration, and offline package upgrade scripts, plus an external-only Fresh Setup Wizard view.
+        - Adds upgrade rollback-check to inspect whether new v2 usage occurred after cutover and verify source backup integrity before rolling back to 1.x.
+      - Faster large-database 1.x-to-v2 upgrades and dependency maintenance (#1630, #1633, #1635, #1611, #1638):
+        - Eliminates duplicate SHA-256 hashing across upgrade staging and fresh bundles, reuses one continuous source lock during upgrade run while allowing concurrent shared-lock upgrade preflight checks, and narrows upgrade reconcile admission after copy-in to shorten downtime. Updates js-yaml to 4.3.3.
+      Upgrade Summary
+      - Upgrading from v2.0.0 / v2.0.1 or v2 Beta / RC: Delivered across the stable, rc, and beta channels. On Linux / Docker, install the signed update from System Updates or pull seakee/cpamp:latest (Slim) / seakee/cpamp:full (Full) or exact tags 2.0.2 / 2.0.2-full. For Linux user-mode (linux-user-external) and native macOS / Windows deployments, stop CPAMP and perform an offline package replacement for your architecture.
+      - Migrating from 1.x: Upgrade your source CPA to v8.0.55+ (v8.1.29+ recommended) before migrating via the controlled upgrade script. For databases of 512 MiB or larger, evaluate --history-mode deferred to shorten downtime. Never mount v2 directly over an existing 1.x /data volume. Upgrade and rollback guide
+      - Backups and rollback: Stop writes and back up the data directory, SQLite files, data.key, configuration, and auth files before upgrading. Existing model_prices tables are migrated seamlessly on startup; before rolling back, run upgrade rollback-check and restore the full pre-upgrade backup rather than opening an upgraded database with an older binary.
+      Acknowledgements
+      - @crmky - Suggested manual re-association of models.dev model prices (#555)
+      - @lpoto - Suggested combined multi-key Client API Key filtering across monitoring and usage analytics (#1207)
+      - @arrenxxxxx - Provided detailed large-database 1.x-to-v2 upgrade timing and lock-contention feedback (#1611)
+      - @lzlQWQ - Suggested improving scrolling and action ergonomics on the configuration page (#1620)
+      - @tuandtb0801 - Contributed the initial sticky configuration controls proposal and PR (#1625)
+      - @ramonmi - Requested rootless non-root native deployment support on Linux (#1627)
+      - @hurleychin - Reported and contributed the initial PR for showing configured parameters in Gateway payload rule summaries (#1631, #1632)
+
+      Deployment options, image tags, and all 13 release assets (click to expand)
+      Container Image Tags (Docker Hub / GHCR)
+
+      | Variant                    | Docker Hub                                                                                           | GHCR                                                                                                                                                   | Notes                                                          |
+      | -------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------- |
+      | Slim (external CPA)        | seakee/cpamp:latest<br>seakee/cpamp:slim<br>seakee/cpamp:2.0.2<br>seakee/cpamp:2.0<br>seakee/cpamp:2 | ghcr.io/cpamp-hq/cpamp:latest<br>ghcr.io/cpamp-hq/cpamp:slim<br>ghcr.io/cpamp-hq/cpamp:2.0.2<br>ghcr.io/cpamp-hq/cpamp:2.0<br>ghcr.io/cpamp-hq/cpamp:2 | CPAMP only; connects to external CPA v8.1.29+                  |
+      | Full (bundled CPA v8.1.29) | seakee/cpamp:full<br>seakee/cpamp:2.0.2-full                                                         | ghcr.io/cpamp-hq/cpamp:full<br>ghcr.io/cpamp-hq/cpamp:2.0.2-full                                                                                       | All-in-one managed deployment with bundled CLIProxyAPI v8.1.29 |
+
+      # Docker Full (all-in-one managed deployment)
+      docker pull seakee/cpamp:full
+      # Or pin exact version
+      docker pull seakee/cpamp:2.0.2-full
+
+      # Docker Slim (external CPA v8.1.29+)
+      docker pull seakee/cpamp:latest
+      # Or pin exact version
+      docker pull seakee/cpamp:2.0.2
+      The legacy seakee/cpa-manager-plus repository remains isolated for 1.x; stay on seakee/cpa-manager-plus:1.14 (or :1) for 1.x maintenance releases.
+      Release Assets (13)
+      - Native packages (6 platforms):
+        - cpamp-v2.0.2-linux-amd64.tar.gz / cpamp-v2.0.2-linux-arm64.tar.gz
+        - cpamp-v2.0.2-darwin-amd64.tar.gz / cpamp-v2.0.2-darwin-arm64.tar.gz
+        - cpamp-v2.0.2-windows-amd64.zip / cpamp-v2.0.2-windows-arm64.zip
+      - Linux signed slot updates: cpamp-linux-amd64-v2.0.2.tar.gz / cpamp-linux-arm64-v2.0.2.tar.gz
+      - Offline panel and metadata: management.html, docker-compose.v2-embedded.yml, embedded-release-pairing.json, release-info.json, checksums.txt
+      The windows/arm64 native archive is cross-compiled and verified for PE metadata and SHA-256 in the official pipeline without physical ARM64 Windows runtime testing.
+      Full Changelog: https://github.com/cpamp-hq/cpamp/compare/v2.0.1...v2.0.2
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/cpamp-hq/cpamp/blob/HEAD/docs/release-notes/v2.0.2-en.md
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      本次版本重点
+      - 实时监控与用量分析支持多选客户端 API Key（#1626、#1207）：
+        - 将客户端 API Key 筛选升级为多选下拉器，支持一次勾选多个 Key 合并查看汇总、图表与明细，并支持 URL 参数分享、本地状态保留与分析洞察跨页钻取。
+        - 同步优化多选切换过渡体验，勾选或切换 Key 时保持当前数据与列表稳定展示，消除整页骨架屏闪烁、列表闪空与下拉宽度跳动（#1639）。
+      - 模型价格支持重新关联并固定 models.dev 映射（#1634、#555、#1639）：
+        - 模型价格表新增行内「重新关联 models.dev 价格」入口，可搜索目录、对比输入/输出费率并固定映射（列表中显示 models.dev · 已固定），随时可一键恢复自动匹配；同时兼容读取不含新字段的旧版数据库价格表。
+      - 网关配置 Payload 规则体验全面升级（#1637、#1631、#1632）：
+        - 6 类规则（default、default-raw、override、override-raw、filter、replace）统一展示紧凑摘要（协议、匹配条件、操作标签与已配置参数预览），保留 JSON 数值/布尔/大整数与原始文本空白保真，并自动脱敏常见鉴权头与凭据字段。
+        - 外部 CPA 只读模式下仍可点击展开查看完整规则详情且不暴露写入按钮；未保存变更弹窗完整展示纯 Payload 规则增删改移 Diff；并发修改冲突时提供「原始基线 / 最新远端 / 本地草稿」三方对比；新增本地规则搜索并提示折叠参数命中。
+      - 系统配置与网关配置控制栏滚动吸顶（#1629、#1620、#1625）：
+        - 桌面与平板端长页面滚动时操作控制栏自动吸顶，切换页签自动回顶；Panel Lite 可视化配置的左侧快捷导航动态适配吸顶高度与短视口，移动端自动退回静态布局。
+      - Linux 非 root 用户级外接 CPA 原生部署与只读回退核验（#1636、#1627）：
+        - 新增面向普通 Linux 用户的 linux-user-external 无 root 部署模式，支持通过 systemd --user 托管 CPAMP 接管外部已运行 CPA，配套安装、1.x 迁移与离线整包升级脚本，并在首次配置向导中自动收窄为连接外部 CPA 模式。
+        - 新增只读回退核验命令（upgrade rollback-check），回退 1.x 前可核查 v2 期间是否产生新用量并校验源备份完整性。
+      - 大库 1.x 到 v2 升级链路持续提速与依赖更新（#1630、#1633、#1635、#1611、#1638）：
+        - 消除升级复制与新归档包的重复 SHA-256 哈希校验，合并 upgrade run 预检与复制阶段的源库锁并支持独立 upgrade preflight 共享锁并发执行，收敛 upgrade reconcile 重复全量预检，显著减少大库停机耗时；同步升级 js-yaml 至 4.3.3。
+      升级摘要
+      - 从 v2.0.0 / v2.0.1 或 v2 Beta / RC 升级：stable、rc 与 beta 更新通道均会收到本版。Linux / Docker 可直接在「系统更新」安装签名更新，或切换至 seakee/cpamp:latest（Slim）/ seakee/cpamp:full（Full）或精确标签 2.0.2 / 2.0.2-full。Linux 用户级（linux-user-external）以及 macOS / Windows 原生部署请停机后使用对应架构原生包离线替换升级。
+      - 从 1.x 迁移：请先将源 CPA 升级至 v8.0.55+（推荐 v8.1.29+），并使用受控迁移脚本执行；数据规模达到 512 MiB 以上时建议按提示评估 --history-mode deferred 缩短停机窗口。切勿直接用 v2 挂载覆盖原 1.x /data 卷。升级与回退指南
+      - 升级前备份与回退边界：升级前请停止写入并完整备份数据目录、SQLite、data.key、配置与认证文件。本版兼容读取旧版 model_prices 表并自动补齐字段，无需手工迁移；如需回退，请先通过 upgrade rollback-check 核查状态并恢复升级前完整备份，切勿让旧版本直接打开已升级数据库。
+      致谢
+      - @crmky - 提出支持手动重新关联 models.dev 模型价格的建议（#555）
+      - @lpoto - 提出在监控与用量分析中合并查看多个客户端 API Key 的建议（#1207）
+      - @arrenxxxxx - 持续提供大库 1.x 到 v2 迁移耗时与锁争用排查反馈（#1611）
+      - @lzlQWQ - 提出优化配置页滚动与操作体验的建议（#1620）
+      - @tuandtb0801 - 提交配置控制栏滚动吸顶的改进思路与初版 PR（#1625）
+      - @ramonmi - 提出 Linux 非 root 用户级原生部署需求（#1627）
+      - @hurleychin - 反馈并提交网关 Payload 规则摘要显示已配置参数的改进（#1631、#1632）
+
+      部署方式、镜像标签与 13 项发行资产清单（点击展开）
+      镜像标签（Docker Hub / GHCR）
+
+      | 变体                     | Docker Hub                                                                                           | GHCR                                                                                                                                                   | 说明                                     |
+      | ------------------------ | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------- |
+      | Slim（外接 CPA）         | seakee/cpamp:latest<br>seakee/cpamp:slim<br>seakee/cpamp:2.0.2<br>seakee/cpamp:2.0<br>seakee/cpamp:2 | ghcr.io/cpamp-hq/cpamp:latest<br>ghcr.io/cpamp-hq/cpamp:slim<br>ghcr.io/cpamp-hq/cpamp:2.0.2<br>ghcr.io/cpamp-hq/cpamp:2.0<br>ghcr.io/cpamp-hq/cpamp:2 | 仅包含 CPAMP，需对接外部 CPA v8.1.29+    |
+      | Full（内置 CPA v8.1.29） | seakee/cpamp:full<br>seakee/cpamp:2.0.2-full                                                         | ghcr.io/cpamp-hq/cpamp:full<br>ghcr.io/cpamp-hq/cpamp:2.0.2-full                                                                                       | 一体化托管部署，内置 CLIProxyAPI v8.1.29 |
+
+      # Docker Full（一体化托管部署）
+      docker pull seakee/cpamp:full
+      # 或锁定精确版本
+      docker pull seakee/cpamp:2.0.2-full
+
+      # Docker Slim（外接已有 CPA v8.1.29+）
+      docker pull seakee/cpamp:latest
+      # 或锁定精确版本
+      docker pull seakee/cpamp:2.0.2
+      1.x 旧镜像仓库 seakee/cpa-manager-plus 完全独立隔离；如需维持 1.x 维护线请使用 seakee/cpa-manager-plus:1.14（或 :1）。
+      发行资产（13 项）
+      - 六平台原生运行包：
+        - cpamp-v2.0.2-linux-amd64.tar.gz / cpamp-v2.0.2-linux-arm64.tar.gz
+        - cpamp-v2.0.2-darwin-amd64.tar.gz / cpamp-v2.0.2-darwin-arm64.tar.gz
+        - cpamp-v2.0.2-windows-amd64.zip / cpamp-v2.0.2-windows-arm64.zip
+      - Linux 签名槽位更新包：cpamp-linux-amd64-v2.0.2.tar.gz / cpamp-linux-arm64-v2.0.2.tar.gz
+      - 单文件离线面板与元数据：management.html、docker-compose.v2-embedded.yml、embedded-release-pairing.json、release-info.json、checksums.txt
+      windows/arm64 原生包当前由官方发布流程交叉编译并附带 PE 与 SHA-256 校验，尚未在实体 ARM64 Windows 设备上做全流程交互实测。
+      Full Changelog: https://github.com/cpamp-hq/cpamp/compare/v2.0.1...v2.0.2
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/cpamp-hq/cpamp/blob/HEAD/docs/release-notes/v2.0.2-zh.md
+  ReleaseTime: 2026-12-31T05:25:31.0000000Z
