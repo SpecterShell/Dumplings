@@ -37,11 +37,46 @@ if ($TaskUpdate.NeedsMetadata) {
         }
         if (-not $Skip) { $Node }
       }
-      # ReleaseNotes (en-US)
-      $TaskUpdate.CandidateState.Locale += [ordered]@{
-        Locale = 'en-US'
-        Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+      $WhatsChangedNode = $ReleaseNotesNodes.Where({ $_.Name -match '^h[1-6]$' -and $_.InnerText -match "What'?s Changed" }, 'First')[0]
+      if ($WhatsChangedNode) {
+        $WhatsChangedIndex = [array]::IndexOf($ReleaseNotesNodes, $WhatsChangedNode)
+        $ZhNodes = if ($WhatsChangedIndex -gt 0) { @($ReleaseNotesNodes[0..($WhatsChangedIndex - 1)]) } else { @() }
+        $EnNodes = @($ReleaseNotesNodes[$WhatsChangedIndex..($ReleaseNotesNodes.Count - 1)])
+        $ZhText = $ZhNodes | Get-TextContent | Format-Text
+        $EnText = $EnNodes | Get-TextContent | Format-Text
+        if ($EnText.Length -gt 10000) {
+          $EnLines = @()
+          $Len = 0
+          foreach ($Line in ($EnText -split '\r?\n')) {
+            if ($Len + $Line.Length + 1 -gt 9900) { break }
+            $EnLines += $Line
+            $Len += $Line.Length + 1
+          }
+          $EnText = $EnLines -join "`n"
+        }
+        if (-not [string]::IsNullOrWhiteSpace($ZhText)) {
+          # ReleaseNotes (zh-CN)
+          $TaskUpdate.CandidateState.Locale += [ordered]@{
+            Locale = 'zh-CN'
+            Key    = 'ReleaseNotes'
+            Value  = $ZhText
+          }
+        }
+        if (-not [string]::IsNullOrWhiteSpace($EnText)) {
+          # ReleaseNotes (en-US)
+          $TaskUpdate.CandidateState.Locale += [ordered]@{
+            Locale = 'en-US'
+            Key    = 'ReleaseNotes'
+            Value  = $EnText
+          }
+        }
+      } else {
+        # ReleaseNotes (en-US)
+        $TaskUpdate.CandidateState.Locale += [ordered]@{
+          Locale = 'en-US'
+          Key    = 'ReleaseNotes'
+          Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+        }
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
