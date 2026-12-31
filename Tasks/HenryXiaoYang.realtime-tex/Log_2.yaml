@@ -1,0 +1,42 @@
+StateFormat: 2
+State:
+  Version: 0.0.12
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/HenryXiaoYang/realtime-tex/releases/download/v0.0.12/rtex-x86_64-pc-windows-msvc.zip
+    NestedInstallerFiles:
+    - RelativeFilePath: rtex-0.0.12-x86_64-pc-windows-msvc\bin\rtex.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Thank you @kenny-21342 for restored layouts and custom template support, @dfshfghj for the faster page walk, and @PengLeyi, @WangMeng20152019 and @EvanMa1 for the reports!
+      The biggest release so far: many more edits update live, documents reopen at once, and the live engine no longer dies on half-typed commands.
+      Added
+      - Reopening a document shows its last layout at once. Each layout is saved in the build folder, so the pages are there and edits go live before the first full compile is done. The saved copy contains your text; turn this off with rtex serve --no-restore-layout or restore_layout: false. (#73)
+      Faster
+      - More edits are live: theorems, lists and environments defined by your own class or package, stored abstracts such as mcmthesis's (#87), text inside spacing, multicols, CJK* and landscape (#92), AMS class headings, REVTeX paragraphs across pages, and German documents with babel shorthands. (#80)
+      - Papers with many figures open faster: an 8-figure example went from 3.3 s to 0.9 s per compile. (#91)
+      - Structural edits show sooner. A new heading in a long document appears after the first pass, before the table of contents has settled. (#88)
+      - Shorter full compiles. An edit during a compile no longer waits for all its passes, Biber runs only when its input changed, and the page walk is cheaper. (#80, #86)
+      Fixed
+      - Half-typed commands such as \frac before \end{equation} no longer stop the live engine in the common cases. (#80)
+      - A looping LaTeX run no longer blocks later edits for five minutes, or stays behind after the session closes. (#89)
+      - Live results that differed from the PDF: chapters after \appendix, caption names, text beside a wrapfigure, text after \selectlanguage, \cite link colours and more. (#80)
+      - Colours after a scoped \color and on the page after a break are right in the live preview. (plugin #54, #72)
+      - Overwritten figures no longer go back to their old size and picture. (plugin #55, #78)
+      - Split tcolorboxes have a place in the layout, so an editor can move between source and preview. (plugin #51, #71)
+      - Missing biber or bibtex: the pages show with unresolved citations and a warning, instead of nothing. (#79)
+      - Exports never overwrite your PDF with an old or unfinished one when LaTeX fails. (#83, #84)
+      - macOS: the first layout no longer sometimes fails after five minutes. (#85)
+      Changed for scripts and hosts
+      - rtex export exits 1 when it writes no PDF, the document has LaTeX errors or it does not converge. It used to exit 0 without --check. (#77)
+      - A wrong RTEX_TEXDIR is an error instead of being ignored. (#77)
+      - LayoutUpdate has a new restored field. Rust hosts that write out the whole session configuration need the new fields. See Reopening a document.
+      - rtex leaves installing TeX to you: see Installing TeX.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/HenryXiaoYang/realtime-tex/releases/tag/v0.0.12
+  ReleaseTime: 2026-12-31T14:31:42.0000000Z

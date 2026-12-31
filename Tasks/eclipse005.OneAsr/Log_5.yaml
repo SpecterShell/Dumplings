@@ -1,0 +1,55 @@
+StateFormat: 2
+State:
+  Version: 2.4.0
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/eclipse005/OneAsr/releases/download/v2.4.0/OneAsr_2.4.0_windows_setup.exe
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/eclipse005/OneAsr/releases/download/v2.4.0/OneAsr_2.4.0_windows_cli.zip
+    NestedInstallerFiles:
+    - RelativeFilePath: bin/ffmpeg.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/eclipse005/OneAsr/releases/tag/v2.4.0
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/eclipse005/OneAsr/releases/tag/v2.4.0
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      OneAsr 2.4.0
+      新增
+      - 新增标准 LRC 歌词导出（[mm:ss.xx]歌词，含 [by:OneAsr] 与已知时长 [length:mm:ss]），覆盖语音转录、文稿匹配、首启向导、设置页、历史记录复制/预览/导出、字幕编辑器（导入、拖入、另存为、全部与选中导出）及 CLI（--lrc）。LRC 默认关闭，在字幕编辑器中打开后始终走另存为而不覆写原件。
+      - 设置页「默认字幕样式」新增独立编辑弹窗：点击「编辑」留在设置页内以独立草稿操作并支持「另存为预设并选用」，不切换页面也不影响字幕编辑器里的当前文档或撤销栈。
+      - 明确模型页选择与历史时间轴来源记录：默认模型改为标题单选圈、显式按钮与菜单选择（不再误点空白卡身触发），卡片展示按语言推荐徽章并统一 Ultra / CTC 短名；历史记录改为冻结任务启动时的实际时间轴来源（无 / 内置 / 外置），不再重读实时设置。
+      - 字幕编辑器窄窗保留字幕列表（新增紧凑/精简档，样式检查器改为预览右侧非模态抽屉），时间轴胶囊增加全文悬停提示与拖动边界原因反馈，底部状态栏接入全局压制进度入口与完成后「打开所在文件夹」按钮。
+      - 热词页新建词组自动进入左侧行内改名态，顶部能力横幅改为按模型能力、识别语言（auto / zh / 其他）、SenseVoice 辅助模型状态与默认组边界动态说明。
+      - 升级转写、对齐与 VAD 引擎依赖为纯 Rust 重采样与正则分词，移除 rubato、onig_sys 及内嵌 soxr / cmake 编译依赖。
+      修复
+      - 恢复队列时，缺失或无法访问的源文件会保留已记录的文件大小与时长，并给出警示与「重新检查」按钮；单行、批量与出队启动全部先复查源文件与模型门禁再回写文稿，出队预检失败不再误显示绿色成功汇总。
+      - 队列、文稿与历史底栏改为只统计当前页任务（含排队与错误态），已完成行统一显示「重新转写 / 重新匹配」，无选中行时详情栏仍展示运行中进度，重跑期间旧产物明确标为「上次输出」；同步修正未保存状态文案与重复复选框无障碍角色。
+      - 区分不可测的模型加载阶段与百分比进度，剩余时间改为秒/分钟级并做 1 Hz 节流，运行均衡器移出复选框槽位。
+      - 修复打开查找/质检面板引起的字幕列表跳动，将文稿页整理操作统一为「整理文稿…」并拆分完成通知，统一「导出 ASS 样式副本…」文案与提示，保持脏文档下压制按钮可用，并修复 CLI --no-srt 警告条件与 done.outputs 重复列出 .lrc 的问题。
+      - 修复切页淡入在回访时重播、侧栏收起文字瞬移、历史导出与倍速浮层退场期间误拦截点击、菜单焦点归还与子菜单翻边退场、热词词牌飞行终点滞后/过冲，以及英文长文案下模型评分浮层在各平台越界遮挡邻卡的问题。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      OneAsr 2.4.0
+      New
+      - Added standard LRC lyrics export ([mm:ss.xx]text, with [by:OneAsr] and [length:mm:ss] when duration is known) across Transcription, Script matching, Setup wizard, Settings, History copy/preview/export, Subtitle Editor (import, drag-and-drop, Save As, and full/selected export), and the CLI (--lrc). LRC is off by default and always saves to a new file when opened in the editor.
+      - Added a standalone Default subtitle style editor modal in Settings. Clicking Edit now opens an isolated modal with Save as preset & select, keeping you on Settings without altering the Subtitle Editor document or its undo history.
+      - Refined Models selection and History timing records: selecting the default model now uses an explicit radio button, action button, or menu item rather than clicking blank card space; cards show a language-based recommendation badge and unified Ultra / CTC labels; History records the actual task timing source (None / Native / External) instead of re-reading live Settings.
+      - Kept the Subtitle Editor cue list visible on narrower windows with compact/minimal tiers (moving the style inspector into a non-modal drawer beside the preview), added timeline cue tooltips and drag boundary hints, and added a global burn-in progress entry with Open folder on completion.
+      - Creating a hotword group now opens inline rename directly in the sidebar, and the top capability banner dynamically explains model support, language scope (auto / zh / others), SenseVoice helper readiness, and default-group binding rules.
+      - Updated the ASR, aligner, and VAD engine dependencies to pure-Rust resampling and regex tokenization, removing rubato, onig_sys, and vendored soxr / cmake build dependencies.
+      Fixed
+      - Restored queue entries with missing or inaccessible source files now retain persisted file sizes and durations with warnings and a Recheck button; all start paths re-check source files and model gates before writing edited scripts back to disk, and dequeue failures never report a green success summary.
+      - Queue, Script matching, and History status bars now count only the active page (including queued and error states), completed rows display Re-transcribe / Re-match, running tasks remain visible in the detail pane with no selection, and old outputs are marked as Previous output while rerunning. Also cleaned up unsaved status wording and duplicate checkbox roles.
+      - Separated indeterminate model-loading progress from measurable percentages, switched ETAs to second/minute granularity with 1 Hz throttling, and moved the running equalizer out of the row checkbox slot.
+      - Fixed Subtitle Editor scroll jumps when opening Find or QA panels, renamed script-side cleanup to Tidy script… with a separate completion notice, unified Export ASS style copy… wording and tooltips, kept Burn visibly enabled on dirty documents, and fixed CLI --no-srt warnings and duplicate .lrc entries in done.outputs.
+      - Fixed navigation fade-in replaying on revisit, continuous sidebar label fading, click-through while history export and speed popovers exit, menu focus/submenu flip exits, hotword chip-flight overshoot/targeting, and model score tooltips overflowing their card on longer English text across platforms.
+  ReleaseTime: 2026-12-31T15:19:24.0000000Z
