@@ -1,0 +1,184 @@
+StateFormat: 2
+State:
+  Version: 1.0.0
+  Installer:
+  - InstallerUrl: https://github.com/QuantumNous/new-api/releases/download/v1.0.0/New-API-App.1.0.0.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      中文
+      New API v1.0.0 正式发布。
+      发 rc.44 那天，公告里写着「现在是最后几个 RC 版本」。
+      后来又发了 9 个。好险，还是个位数。
+      从 4 月 29 日的 rc.1 一路发到 12 月的 rc.53，算下来也有 8 个月了。
+      如果你是用管理面板装的 New API，这 8 个月可能连一次 v1 的更新提示都没收到。有些面板会直接跳过 RC 版本，所以到现在还有不少人停留在 0.x。
+      新功能晚几个月用倒是没什么。但是最近 AI 这块的安全问题越来越让人头疼，很多安全修复也是跟着新版本一起发的，还在用远古版本，这就不太好了。
+      所以我们想，干脆趁着新年，把 正式版 发了。
+      为什么正式版要加粗呢，实话说，v1.0.0 目前还不是稳定版。 bug 修不完的。
+      从 0.x 到 v1 改动很大，如果是从 0.x 升级的用户，麻烦先看一下文末的注意事项，记得备份数据库和配置。生产环境最好先拿数据库副本试一下。
+      谢谢这一年帮忙报 bug、修 bug 的各位。
+      祝大家新年快乐！明年见！
+      从 0.x 升上来，有哪些变化
+      - 控制台重做了。使用日志里可以查一笔请求的计费明细和上游请求 ID，也可以导出 CSV。
+      - 有了插件市场。安装提供商插件后就能把相应的服务配成渠道。图片、视频等异步任务可以通过任务插件统一查询进度、获取结果。
+      - 请求过滤、脱敏等插件可以按分组、渠道和模型启用。比如只想检查某个分组的输入，其他分组可以保持原样。
+      - 可以给管理员分配更细的权限。不同脚本也可以各用一枚面板访问令牌，单独设置权限和有效期。
+      已经用上 rc.53 的，这个版本更新了什么
+      - 修复了 Gemini 生成多张图片、客户端中途断开和音频按次计费时的几处扣费问题。同名任务模型的报价和结算会按实际提供服务的渠道匹配价格。
+      - 改进了 OpenAI Chat Completions、Responses 和 Claude Messages 互转时对工具调用和缓存标记的处理。
+      - 只检查输入时，内置过滤、脱敏和内容审核插件不再为此缓存整份回复。请求里带有大图片时，检查文字占用的内存也更少。
+      升级注意事项
+      请先备份数据库、配置和挂载数据。 从 0.x 或较早的 RC 跨版本升级时，建议先在数据库副本上试升一次，确认迁移耗时和常用请求的计费结果。Docker 部署可在镜像发布后指定 calciumion/new-api:v1.0.0。
+      - 如果日志表很大，请预留建索引的时间，参阅 rc.6 的日志表说明 和 rc.26 的额度字段说明。
+      - 用脚本调用管理接口的用户，请检查是否还在使用旧版面板访问令牌。rc.41 引入了 30 天过渡期，从首次启用这套机制时算起。升级到 1.0 不会重新计时。调用模型的 API Key 不受这项变更影响。
+      - 游乐场里有重要对话，且当前版本早于 rc.44 的话，请先另存对话。切换为按账号存储时，旧记录会被清空一次。
+      - 用过旧版敏感词功能的用户，升级后请检查「请求过滤」里的词表和启用状态。旧配置会在迁移时删除，单独换回旧程序不会恢复过滤。详见 rc.50 的迁移说明。
+      从 v0.13.2 查看全部改动 · 只看 rc.53 之后的改动
+
+      English
+      New API v1.0.0 is out.
+      In the rc.44 release notes, we said we were down to the last few release candidates.
+      Then we shipped nine more. Just barely kept it to single digits.
+      It’s been eight months since rc.1 came out on April 29. By December we’d made it to rc.53.
+      If you installed New API through a hosting control panel, you might not have seen a single v1 update in all that time. Some panels skip release candidates entirely, so quite a few of you are still on 0.x.
+      Waiting a few months to try a new feature is no big deal. But security issues in AI have been giving us more and more headaches lately, and a lot of the fixes ship with those same updates. Sticking with an ancient version isn’t such a great idea these days.
+      So we figured we’d get the official release out in time for the new year.
+      Why did we put “official release” in bold? Honestly, we’re not calling v1.0.0 stable yet. Turns out there’s always one more bug to fix.
+      It’s a big jump from 0.x to v1. If you’re still on 0.x, please read the upgrade notes at the end of this post and back up your database and configuration before upgrading. If you run New API in production, try the upgrade on a copy of your database first.
+      Thanks to everyone who reported or fixed a bug this year.
+      Happy New Year! See you in 2027!
+      Coming from 0.x
+      - Investigate a request. The redesigned console shows billing details and upstream request IDs in usage logs. You can also export logs as CSV.
+      - Connect a provider. Install a provider plugin from the marketplace and configure it as a channel. Task plugins let you track image and video generation jobs and retrieve their results through a common API.
+      - Choose where checks run. Apply filtering and redaction by group, channel, or model. For example, you can check prompts for just one group.
+      - Share administration. Assign more granular permissions to administrators and issue separate named access tokens for scripts, each with its own scope and expiry.
+      Coming from rc.53
+      - Fixed billing issues affecting Gemini requests with multiple generated images, disconnected clients, and per-request audio pricing. Quotes and settlement for task models with the same name now use the serving channel’s pricing.
+      - Improved handling of tool calls and cache markers when translating between OpenAI Chat Completions, Responses, and Claude Messages.
+      - Built-in checkers with reply checks turned off no longer require buffering the entire response. Text-only checks on requests with large inline images also use less memory.
+      Before upgrading
+      Back up your databases, configuration, and mounted data. If you’re coming from 0.x or an early RC, try the upgrade on a database copy first. Check migration time and billing for representative requests. Docker users can pin calciumion/new-api:v1.0.0 once the image is available.
+      - Large installations. Allow time for index creation. Review the log table changes in rc.6 and quota column changes in rc.26.
+      - Management scripts. Replace legacy dashboard access tokens. The 30-day transition introduced in rc.41 starts when your deployment first initializes it. Upgrading to 1.0 does not restart the clock. Model API keys are unaffected by this change.
+      - Playground history. If you’re upgrading from a version before rc.44, save any conversations you need first. Switching to per-account storage clears the old history once.
+      - Legacy sensitive word filters. Check the migrated word list and enabled state in Request Filter. Migration removes the old settings. Rolling back the binary alone won’t restore filtering. See the rc.50 migration notes.
+      All changes since v0.13.2 · Changes since rc.53
+      What's Changed
+      - feat(gemini): support gemini-helium thinking levels by @feitianbubu in https://github.com/QuantumNous/new-api/pull/8689
+      - fix(billing): 保证订阅退款事务原子性，避免重复退款及 SQLite 写锁超时 by @KoSukeWork in https://github.com/QuantumNous/new-api/pull/8713
+      - fix(release): 修复 Linux amd64 发布包在无 AVX 的 CPU 上启动崩溃 by @Calcium-Ion in https://github.com/QuantumNous/new-api/pull/8732
+      - fix(billing): 防止结算时钱包或订阅已扣款但令牌未更新 by @Calcium-Ion in https://github.com/QuantumNous/new-api/pull/8733
+      - fix(auth): 绑定与登录共用一次性验证码校验 by @Calcium-Ion in https://github.com/QuantumNous/new-api/pull/8734
+      - fix(billing): 按 Gemini 原生响应中的成品图数量结算 by @Calcium-Ion in https://github.com/QuantumNous/new-api/pull/8736
+      - fix(channel): 按管理权限返回渠道配置，隐藏短密钥 by @Calcium-Ion in https://github.com/QuantumNous/new-api/pull/8735
+      - fix(gemini): preserve reserved image charges on client disconnect by @Calcium-Ion in https://github.com/QuantumNous/new-api/pull/8759
+      - fix(billing): apply the configured per-request price to audio usage by @Calcium-Ion in https://github.com/QuantumNous/new-api/pull/8760
+      - fix(topup): unify credited quota calculation and stop scaling Creem amount by @seefs001 in https://github.com/QuantumNous/new-api/pull/8513
+      - fix(billing): reject wallet reservations based on stale Redis balances by @Calcium-Ion in https://github.com/QuantumNous/new-api/pull/8761
+      - fix(accounting): drain pending batch updates before shutdown by @jimmyleocn in https://github.com/QuantumNous/new-api/pull/7658
+      - fix(stripe): retry failed payment fulfillment without duplicate credits by @Calcium-Ion in https://github.com/QuantumNous/new-api/pull/8766
+      - feat(claude): support opus 5.6 and sonnet 5.6 thinking capabilities by @feitianbubu in https://github.com/QuantumNous/new-api/pull/8727
+      - fix(users): 修复管理订阅抽屉无法向下滚动的问题 by @seefs001 in https://github.com/QuantumNous/new-api/pull/8768
+      - test: derive expired auth flow fixture from cleanup retention constant by @feitianbubu in https://github.com/QuantumNous/new-api/pull/6767
+      - fix(plugin): send sampleCount instead of numberOfVideos in google veo requests by @feitianbubu in https://github.com/QuantumNous/new-api/pull/7311
+      - fix: allow reverting token group back to follow user group by @feitianbubu in https://github.com/QuantumNous/new-api/pull/7449
+      - fix(topup): preserve exact token credits across checkout and manual fulfillment by @Calcium-Ion in https://github.com/QuantumNous/new-api/pull/8765
+      - fix(stripe): align Checkout charges with discounts and token quantities by @Calcium-Ion in https://github.com/QuantumNous/new-api/pull/8767
+      - fix(pancake): retry paid webhooks when order lookup fails by @Calcium-Ion in https://github.com/QuantumNous/new-api/pull/8775
+      - fix(billing): honor OpenAI Responses tool_usage web search counts by @seefs001 in https://github.com/QuantumNous/new-api/pull/8511
+      - fix(billing): settle Imagen and Jimeng charges by delivered images by @Calcium-Ion in https://github.com/QuantumNous/new-api/pull/8774
+      - refactor(billing): share Responses web search accounting across JSON and SSE by @Calcium-Ion in https://github.com/QuantumNous/new-api/pull/8783
+      - fix(topup): align payment quotes and order amounts across providers by @Calcium-Ion in https://github.com/QuantumNous/new-api/pull/8784
+      - fix(accounting): isolate failed batch writes and drain pending charges on shutdown by @Calcium-Ion in https://github.com/QuantumNous/new-api/pull/8782
+      - feat(channel): add OpenCode provider by @vimtor in https://github.com/QuantumNous/new-api/pull/8751
+      - fix(dashboard): bound shutdown and cancel pending dashboard writes by @Calcium-Ion in https://github.com/QuantumNous/new-api/pull/8801
+      - chore(deps): bump moejs to v0.2.0-alpha.6 and moego to v0.1.0-alpha.6 by @Calcium-Ion in https://github.com/QuantumNous/new-api/pull/8802
+      - fix(relay): 修复 Chat 转 Messages 的流式事件和工具调用历史转换 by @Calcium-Ion in https://github.com/QuantumNous/new-api/pull/8803
+      - fix(relay): recognize standard Responses error events by @bufan1024 in https://github.com/QuantumNous/new-api/pull/8386
+      - fix(relaykit): keep Responses reasoning out of chat content by @sstar16 in https://github.com/QuantumNous/new-api/pull/8642
+      - fix(relaykit): 补齐 Responses 缓冲终帧遗漏的正文和工具调用 by @Calcium-Ion in https://github.com/QuantumNous/new-api/pull/8804
+      - fix(relay): 保留 Claude 多段思考并在明确结束时补齐 Chat 停止原因 by @Calcium-Ion in https://github.com/QuantumNous/new-api/pull/8805
+      - fix(relayconvert): Claude Messages 转 OpenAI 时不再向非 OpenRouter 上游透传 cache_control by @suqi8 in https://github.com/QuantumNous/new-api/pull/6691
+      - fix(relaykit): 修正 Responses 转 Chat 的 JSON Schema 包装 by @Calcium-Ion in https://github.com/QuantumNous/new-api/pull/8806
+      - perf(ci): skip unrelated frontend checks and run Vitest in parallel shards by @Calcium-Ion in https://github.com/QuantumNous/new-api/pull/8810
+      - fix(relay): validate Claude tool completion and preserve Responses stream outcomes by @Calcium-Ion in https://github.com/QuantumNous/new-api/pull/8811
+      - fix(relaykit): preserve Messages cache hints on OpenRouter Chat by @fengshao1227 in https://github.com/QuantumNous/new-api/pull/5991
+      - feat(claude): preserve cache_control in OpenAI chat conversion by @gpYang in https://github.com/QuantumNous/new-api/pull/8297
+      - fix(relaykit): preserve cache controls across OpenAI conversions by @ChisatoNishikigi73 in https://github.com/QuantumNous/new-api/pull/8376
+      - fix(relaykit): translate explicit Responses cache boundaries for native Claude by @seefs001 in https://github.com/QuantumNous/new-api/pull/8382
+      - fix(relaykit): translate Messages cache boundaries for supported OpenAI endpoints by @Calcium-Ion in https://github.com/QuantumNous/new-api/pull/8817
+      - feat(relay): optionally derive OpenAI prompt cache keys from Claude sessions by @FlamesCN in https://github.com/QuantumNous/new-api/pull/4150
+      - fix(relaykit): preserve prompt cache boundaries across Claude and OpenAI conversions by @Calcium-Ion in https://github.com/QuantumNous/new-api/pull/8820
+      - fix(audio): accept mp3 files that end inside a frame by @feitianbubu in https://github.com/QuantumNous/new-api/pull/8827
+      - chore(deps-dev): bump http-cache-semantics from 4.2.0 to 4.3.0 in /electron by @dependabot[bot] in https://github.com/QuantumNous/new-api/pull/8731
+      - fix(relaykit): avoid double audio/ prefix in input_audio MIME types by @seefs001 in https://github.com/QuantumNous/new-api/pull/8143
+      - fix(relay): preserve Gemini and Ollama truncation reasons with tool calls by @fancive in https://github.com/QuantumNous/new-api/pull/8779
+      - perf(model): eliminate per-request priority map/sort and per-bucket cache sorts by @yichen11818 in https://github.com/QuantumNous/new-api/pull/8560
+      - fix(web): 控制台 5 处文案改用已有的正确翻译键 by @Raymondxox in https://github.com/QuantumNous/new-api/pull/8643
+      - fix(web): 模型「绑定渠道」表的类型列显示渠道类型名 by @Raymondxox in https://github.com/QuantumNous/new-api/pull/8653
+      - chore(deps-dev): bump vitest from 5.0.4 to 5.1.2 in /web by @dependabot[bot] in https://github.com/QuantumNous/new-api/pull/8663
+      - fix(responses-ws): exclude metadata events from TTFT by @sdcb in https://github.com/QuantumNous/new-api/pull/8771
+      - fix(channel-test): 自动检测端点时遵循 Chat 转 Responses 策略 by @machache0603-hub in https://github.com/QuantumNous/new-api/pull/8661
+      - fix(web): recompute notification unread count when announcements are marked read by @oline88 in https://github.com/QuantumNous/new-api/pull/8697
+      - fix(relaykit): preserve refusal history and enforce cache boundary loss policies by @Calcium-Ion in https://github.com/QuantumNous/new-api/pull/8824
+      - fix(billing): apply DeepSeek off-peak rates on Chinese public holidays by @Calcium-Ion in https://github.com/QuantumNous/new-api/pull/8818
+      - fix(web): prevent storage of dashboard HTML by @bloodarea in https://github.com/QuantumNous/new-api/pull/8625
+      - fix(relay): keep task pre-consume errors local and stop spurious retries by @pzpupu in https://github.com/QuantumNous/new-api/pull/8807
+      - fix(web): keep ComboboxInput dropdown clear of input in mobile viewports by @seefs001 in https://github.com/QuantumNous/new-api/pull/8830
+      - fix(relaykit): preserve tool cache boundaries and report dropped instruction media by @Calcium-Ion in https://github.com/QuantumNous/new-api/pull/8831
+      - fix(relay): preserve tool calls and cache hints across Chat, Messages and Responses by @Calcium-Ion in https://github.com/QuantumNous/new-api/pull/8832
+      - fix(relay): guard explicit prompt caching by upstream endpoint and model by @Calcium-Ion in https://github.com/QuantumNous/new-api/pull/8835
+      - fix(models): 在管理列表分别显示默认价格与服务方独立定价 by @maidivh in https://github.com/QuantumNous/new-api/pull/8792
+      - fix(pricing): 避免未配置的普通价格遮盖任务定价 by @maidivh in https://github.com/QuantumNous/new-api/pull/8791
+      - fix(pricing): 按渠道绑定筛选模型广场的同名任务服务方 by @maidivh in https://github.com/QuantumNous/new-api/pull/8790
+      - fix(api): support dashboard writes on CDNs that block PATCH and DELETE by @Calcium-Ion in https://github.com/QuantumNous/new-api/pull/8844
+      - fix(requestplugin): skip buffering disabled built-in reply checks by @yuanyuanyuan430 in https://github.com/QuantumNous/new-api/pull/8836
+      - perf(requestplugin): reuse moego for inline media scanning by @yuanyuanyuan430 in https://github.com/QuantumNous/new-api/pull/8842
+      - fix(channel): keep each tag on one page in channel search by @Calcium-Ion in https://github.com/QuantumNous/new-api/pull/8851
+      - feat: add doubao-seedance-2-5-flash-261115 by @feitianbubu in https://github.com/QuantumNous/new-api/pull/8351
+      - feat: add doubao-seedance-2-6-261215 by @feitianbubu in https://github.com/QuantumNous/new-api/pull/8674
+      - fix(doubao): keep layer metadata in openai image responses by @feitianbubu in https://github.com/QuantumNous/new-api/pull/8853
+      - fix(monitor): 计算宿主机 CPU 使用率时不把 iowait 算作占用 by @RedwindA in https://github.com/QuantumNous/new-api/pull/8849
+      - fix(dto): report openai-video for advanced-custom /v1/videos routes by @tadatrolai in https://github.com/QuantumNous/new-api/pull/8624
+      - fix(relaykit): 流式工具调用缺少 type 时省略该字段 by @dmouD in https://github.com/QuantumNous/new-api/pull/8871
+      - fix(relaykit): preserve numbers in buffered Responses to Claude tool arguments by @arikon in https://github.com/QuantumNous/new-api/pull/8743
+      - feat(alibaba): add qwen-image-3.5 to task plugin by @feitianbubu in https://github.com/QuantumNous/new-api/pull/8903
+      - Separate channel recovery checks from active inspections by @Calcium-Ion in https://github.com/QuantumNous/new-api/pull/8909
+      - fix(gemini): preserve cacheControl on native generation requests by @Calcium-Ion in https://github.com/QuantumNous/new-api/pull/8912
+      - feat(plugin): add OIDC verification, refresh gating, and relay fixes for provider plugins by @Calcium-Ion in https://github.com/QuantumNous/new-api/pull/8896
+      - perf(relay): avoid redundant inline media copies during Responses token estimation by @walker1211 in https://github.com/QuantumNous/new-api/pull/8910
+      - fix(relay): skip empty Claude text blocks in chat conversion by @moqimoqidea in https://github.com/QuantumNous/new-api/pull/8716
+      - fix(security): keep access token dialog hidden while verified write completes by @ShiYioo in https://github.com/QuantumNous/new-api/pull/8908
+      - fix(system-tasks): fail running tasks that have no lock row by @feitianbubu in https://github.com/QuantumNous/new-api/pull/8887
+      - fix(doubao): allow 4k for seedance 2.5 by @feitianbubu in https://github.com/QuantumNous/new-api/pull/8856
+      - feat(doubao): add BytePlus model names by @feitianbubu in https://github.com/QuantumNous/new-api/pull/8857
+      - chore(plugins): bump Alibaba to 1.7.0 and Google to 1.2.1 by @Calcium-Ion in https://github.com/QuantumNous/new-api/pull/8915
+      New Contributors
+      - @vimtor made their first contribution in https://github.com/QuantumNous/new-api/pull/8751
+      - @bufan1024 made their first contribution in https://github.com/QuantumNous/new-api/pull/8386
+      - @suqi8 made their first contribution in https://github.com/QuantumNous/new-api/pull/6691
+      - @fengshao1227 made their first contribution in https://github.com/QuantumNous/new-api/pull/5991
+      - @gpYang made their first contribution in https://github.com/QuantumNous/new-api/pull/8297
+      - @ChisatoNishikigi73 made their first contribution in https://github.com/QuantumNous/new-api/pull/8376
+      - @FlamesCN made their first contribution in https://github.com/QuantumNous/new-api/pull/4150
+      - @fancive made their first contribution in https://github.com/QuantumNous/new-api/pull/8779
+      - @yichen11818 made their first contribution in https://github.com/QuantumNous/new-api/pull/8560
+      - @sdcb made their first contribution in https://github.com/QuantumNous/new-api/pull/8771
+      - @machache0603-hub made their first contribution in https://github.com/QuantumNous/new-api/pull/8661
+      - @oline88 made their first contribution in https://github.com/QuantumNous/new-api/pull/8697
+      - @bloodarea made their first contribution in https://github.com/QuantumNous/new-api/pull/8625
+      - @pzpupu made their first contribution in https://github.com/QuantumNous/new-api/pull/8807
+      - @maidivh made their first contribution in https://github.com/QuantumNous/new-api/pull/8792
+      - @yuanyuanyuan430 made their first contribution in https://github.com/QuantumNous/new-api/pull/8836
+      - @tadatrolai made their first contribution in https://github.com/QuantumNous/new-api/pull/8624
+      - @dmouD made their first contribution in https://github.com/QuantumNous/new-api/pull/8871
+      - @arikon made their first contribution in https://github.com/QuantumNous/new-api/pull/8743
+      - @walker1211 made their first contribution in https://github.com/QuantumNous/new-api/pull/8910
+      - @moqimoqidea made their first contribution in https://github.com/QuantumNous/new-api/pull/8716
+      - @ShiYioo made their first contribution in https://github.com/QuantumNous/new-api/pull/8908
+      Full Changelog: https://github.com/QuantumNous/new-api/compare/v1.0.0-rc.53...v1.0.0
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/QuantumNous/new-api/releases/tag/v1.0.0
+  ReleaseTime: 2026-12-31T13:17:42.0000000Z
