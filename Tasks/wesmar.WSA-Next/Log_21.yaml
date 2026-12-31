@@ -1,0 +1,49 @@
+StateFormat: 2
+State:
+  Version: 0.6.7
+  Installer:
+  - Architecture: x64
+    InstallerType: msi
+    InstallerUrl: https://github.com/wesmar/wsa-next/releases/download/latest/WSA-Next.msi
+    InstallerSha256: 201298850221CA0D696BCD007436D4DA3D952C587AEC76F7399AAC095C83B7DE
+  - Architecture: arm64
+    InstallerType: msi
+    InstallerUrl: https://github.com/wesmar/wsa-next/releases/download/latest/WSA-Next-arm64.msi
+    InstallerSha256: 79F7A8FCE8E0B804EDE09029DCC8CEC94289647673B3C06325BC965CB36C737B
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      - One version for every PC again: 0.6.7 was for Windows on ARM only, x64 and Windows 10 stayed at 0.6.6. The fourth number is there on purpose, to line the builds up: the program has the same source code as 0.6.7, built again for x64, Windows on ARM and Windows 10. All three now have one program version and one Android image number, and the next version starts from there for all of them. WSA-Next compares all four numbers when it looks for an update, so 0.6.6 and 0.6.7 both get this one. Windows Installer uses only the first three, so the list of installed apps in Windows shows 0.6.7. What changed is in the image below.
+      - OpenGL ES 3.1 looks for the right driver on a Snapdragon X: discussion #24, noticed by @Merlinox95, whose report showed the cause. In 15.0.20261230.3 I put the graphics card's own Vulkan driver first in the list, and on a Snapdragon X that changed nothing: Android stayed at 3.0. Direct3D and Dozen give that card the vendor ID 0x4D4F4351, Qualcomm's own Vulkan driver gives it 0x5143, and ANGLE looked for the ID it had from Direct3D. It now goes by the LUID, the number Windows itself gives a graphics card, which is the same in all three. I repeated the case on an Intel Arc 140V with a driver that reports Qualcomm's ID. Whether Qualcomm's driver takes WSA's textures is something only a real Snapdragon can tell, so a report from one is welcome.
+      - OpenGL ES 3.1 is tried out at every start: with OpenGL ES 3.1 (experimental) on, Vulkan first draws two small pictures into a texture shared the way WSA shares them, and Direct3D 11 reads back every pixel. If a picture doesn't arrive, Android uses Direct3D 11 and OpenGL ES 3.0. opengl-es-3.1.txt in LocalState\diagnostics now has the result, and what each Vulkan driver of the PC can do.
+      - Clicks reach a game in a window again when something hidden lies over it: issue #298 by @glassedguy-spec, who sent the logs. A hidden menu drawn over a game can be a window with no width. In a window on the desktop, Android 15 gave it the whole area of the game to touch, so it got every click, and in full screen everything worked. A window without a size takes no touches now. I found it with a small test app of my own, I have not run the game itself.
+      - Android is online when Windows uses a TUN proxy or VPN: issue #330, noticed by @Chuhe2333, whose dumpsys ethernet showed the cause. With Local network access on, WSA gives Android's network card the hardware address of the Windows adapter with the default route. A TUN adapter has none, so Android got 00:00:00:00:00:00, and Linux doesn't bring up a card with that address. WSA could also give Android its own address as the gateway, because it takes the first address of the subnet and TUN adapters often have that one themselves. Now the card keeps an address of its own, and the gateway gets another one. I repeated the case in a virtual machine with a Wintun adapter: no network before, and Android online after.
+      - One wrong request for a file list no longer takes the network away: found while I looked into issue #331 by @tuantran9311, who sent a very good timeline. Android's network cards and the folders shared from Windows live in one Windows process, DllHost.exe. When Android asked to read on in a shared folder from an impossible position, Microsoft's wsldevicehost.dll ended the whole process. Now it refuses that one request and everything else keeps running. I repeated it with the position from a crash dump of my own: before the change the process ends, after it the request gets an error. The crash in #331 itself is in the network part of the same DLL. This change doesn't cover it, and I'm still looking for its cause.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/wesmar/wsa-next/releases/tag/latest
+  InstallerTracking:
+    SchemaVersion: 1
+    Artifacts:
+      auto:F2DD096E0E4C74E31B3246ABC6AB75F1DDE0DAB7EAAB7DAE63B6AE1563B94BD4:
+        RequestIdentity: 9E5858A6D12A09F05809974CA85DFA7F8E686692686784FA1A97257D20BCF13D
+        SourceIdentity: 30EE50609E0D68D2B8830196792D7212A6ECCB00CA3BA2A7960AE5AF0175B62C
+        VersionReaderIdentity: C4CBB021E7248D36DEFA8894A35545990FD515AAFE847AA538870999C1371BFC
+        ValidatorKind: Hash
+        ValidatorName: SHA256
+        AcceptedValues: []
+        Sha256: 201298850221CA0D696BCD007436D4DA3D952C587AEC76F7399AAC095C83B7DE
+        Version: 0.6.7
+        RealVersion: ""
+      auto:08687646397C498B21F09838722CDEAFBE0A025E39136634378563D12BFF2D8D:
+        RequestIdentity: 2E0D657377C46BFFA2641D65A1B31DF9F99F82BFBD80070CB3B23433E9AF7CB3
+        SourceIdentity: 317946CA3E58B6831BB54932153D0D9454E63B873B7D64982AFF84C30736627E
+        VersionReaderIdentity: C4CBB021E7248D36DEFA8894A35545990FD515AAFE847AA538870999C1371BFC
+        ValidatorKind: Hash
+        ValidatorName: SHA256
+        AcceptedValues: []
+        Sha256: 79F7A8FCE8E0B804EDE09029DCC8CEC94289647673B3C06325BC965CB36C737B
+        Version: 0.6.7
+        RealVersion: ""
+  ReleaseTime: 2026-12-31T12:41:26.0000000Z
