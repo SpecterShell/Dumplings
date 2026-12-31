@@ -38,11 +38,20 @@ if ($TaskUpdate.NeedsMetadata) {
     $TaskUpdate.CandidateState.ReleaseTime = $Object2.Release.published_at.ToUniversalTime()
 
     if (-not [string]::IsNullOrWhiteSpace($Object2.Release.body)) {
+      $ReleaseNotesObject = $Object2.Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis'
+      $ReleaseNotes = $ReleaseNotesObject | Get-TextContent | Format-Text
+      if ($ReleaseNotes.Length -gt 10000) {
+        $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+          if ($Node.Name -eq 'h3' -and $Node.InnerText.Trim() -eq 'Fixes') { break }
+          $Node
+        }
+        $ReleaseNotes = $ReleaseNotesNodes | Get-TextContent | Format-Text
+      }
       # ReleaseNotes (en-US)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $Object2.Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis' | Get-TextContent | Format-Text
+        Value  = $ReleaseNotes
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
