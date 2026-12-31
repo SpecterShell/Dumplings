@@ -1,0 +1,61 @@
+StateFormat: 2
+State:
+  Version: 1.4.6
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/FortoGraphy/prism-download-manager/releases/download/v1.4.6/Prism_1.4.6_x64-setup.exe
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/FortoGraphy/prism-download-manager/releases/download/v1.4.6/Prism_1.4.6_x64_en-US.msi
+  Locale:
+  - Locale: en-GB
+    Key: ReleaseNotes
+    Value: |-
+      Prism 1.4.6 — Empty windows, memory and damaged files
+      A fast, open-source download manager for Windows, Linux and macOS, with browser integration
+      and video downloads.
+      What's new in 1.4.6
+      Fixes for empty windows, memory, damaged files and downloads that got stuck slow, and a few small
+      things you asked for.
+      - Draw without the graphics card (#566, #568). For windows that stay empty or flicker, or a
+        graphics driver that takes hundreds of MB. It's in Settings → Appearance. When you can't see
+        Settings at all, start Prism once with --software-rendering: on Windows press Win+R and enter
+        "%LOCALAPPDATA%\Prism\prism.exe" --software-rendering, on Linux run prism --software-rendering.
+      - Drag links from a page (#576). Select a part of a page with several links and drop it on Prism.
+        The links open in a list where you pick what to download.
+      - Enter starts the download in the windows that ask about a file, a video or a torrent.
+      - Export only the links (#510). Settings → Advanced → Download list → Export… can save a
+        .txt file with one link per line.
+      - Linux on ARM64. The deb, rpm and AppImage now also come for Raspberry Pi, Asahi Linux and other
+        ARM64 computers. By m-badawi (PR #511). Thank you!
+      - Ukrainian, by VoronUA1 (PR #548). Thank you!
+      Fixes
+      - Windows come back by themselves (#566). When the part of Windows or Linux that draws Prism's
+        windows crashed, they stayed empty until you restarted Prism. Now they load again, downloads keep
+        running, and the diagnostics say what happened. A window that can't be shown says so instead of
+        staying blank.
+      - Damaged beginnings of files (#570). Some servers send a short message, such as "too many connections",
+        labelled as a part of the file. Prism kept it, and archives then failed to open. The start of an answer
+        now counts only once the file really goes on.
+      - Downloads that stayed slow after a dropout (#550). When all connections dropped at once,
+        Prism took the server's first refusals for its limit and went on with a few connections. It now
+        returns to all of them.
+      - Prism Send: files that failed right at the end. Another program, often an antivirus, was
+        checking the finished file at that moment. Prism now waits for it. The same goes for downloads.
+      - HTTP 403 from some servers (#575), for example pictures from lg.com.
+      - Telegram Web files are left to the browser. They exist only inside its page, so Prism got an
+        HTTP 302 instead.
+      - Posts with several videos on X. They used to fail, now you tick the ones you want.
+        By Basheer009 (PR #564). Thank you!
+      - Brave on macOS (#562). The extension finds Prism even without Chrome installed. By chendashiFFF
+        (PR #563). Thank you!
+      - Progress bars in download windows (#546) move smoothly again, and Resume no longer shows 0 %
+        while connecting.
+      - Update yt-dlp now said "up to date" even when Prism used an old yt-dlp installed on the computer.
+        It now gets the newest one.
+      Earlier versions: all release notes.
+  - Locale: en-GB
+    Key: ReleaseNotesUrl
+    Value: https://github.com/FortoGraphy/prism-download-manager/releases/tag/v1.4.6
+  ReleaseTime: 2026-12-31T16:24:19.0000000Z

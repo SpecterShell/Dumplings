@@ -1,0 +1,19 @@
+StateFormat: 2
+State:
+  Version: 0.2.48
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/ZiChuanLan/agent-purge/releases/download/v0.2.48/agent-purge-0.2.48-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/ZiChuanLan/agent-purge/releases/tag/v0.2.48
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      v0.2.48
+      修复
+      - 补全全局安装落点探测（lib/detect.mjs commonBins）：新增 pnpm 全局（Windows %LOCALAPPDATA%\pnpm\*.cmd、Unix ~/.pnpm-globale/bin）、Volta（~/.volta/bin）、WinGet Links（%LOCALAPPDATA%\Microsoft\WinGet\Links\*.exe）、macOS/Linux 的 /opt/homebrew/bin 与 /usr/local/bin。这些目录常不在 GUI 启动进程继承的 PATH 里，以前用 pnpm 等装的 dsh / codex 等 CLI 会被误报「本机没装」、开关点不开（找不到入口）；补齐后不靠 PATH 也能认出来
+      - 新增探测回归测试：pnpm 全局的 dsh / codex（只有配置目录、PATH 为空）仍能命中程序本体
+  ReleaseTime: 2026-12-31T17:29:13.0000000Z

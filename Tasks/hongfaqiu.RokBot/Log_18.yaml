@@ -1,0 +1,122 @@
+StateFormat: 2
+State:
+  Version: 0.3.13
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/hongfaqiu/rokbot/releases/download/v0.3.13/RokBot-win-x64-v0.3.13-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Component Versions
+
+      | Platform / Component              | Version                  |
+      | --------------------------------- | ------------------------ |
+      | Host Server                       | v0.3.13                  |
+      | Cloud Box (GHCR multi-arch)       | v0.3.13                  |
+      | Tailcat helper                    | v0.3.13                  |
+      | Desktop (macOS / Windows / Linux) | v0.3.13                  |
+      | Web UI                            | v0.3.13                  |
+      | Android Native                    | v0.3.13 (versionCode 83) |
+      | iOS Native                        | v0.3.0 (build 71)        |
+
+      Host (v0.3.13)
+      New & Improved
+      - Unified Declarative HTTP Tools & Plugin Schedule Updates (#744, #746): Unifies declarative HTTP tools under tools[].handler.op = 'http.request' (keeping httpActions as a compatibility alias), adds parameters, description, and readOnlyHint support, and introduces schedule.update for declarative plugin schedules.
+      - Redesigned Bot Activity Panel & Stale Task Filtering (#748): Filters activeSubagents and backgroundJobs in session projections to active running items, attaches concise task titles, and enforces freshness windows on recent verification summaries.
+      - KV Prefix Stability, Streaming Latency & Cross-Subsystem Hardening (#745): Improves prompt/KV prefix stability and streaming latency, strengthens sandbox isolation, auth/event-bus/connector permissions, memory extraction, and concurrency/lifecycle cleanup across the Host kernel.
+      Fixes
+      - Non-Blocking fs Open & macOS TCC Path Guard (#742): Replaces blocking fs open paths that could stall the event loop and guards macOS TCC-protected app-data paths (Library/Containers, Mail, Messages, TCC.db, etc.) against kernel-blocking prompts.
+      - Usage Token Speed Accuracy on Buffered Reasoning Turns (#743): Fixes distorted output token speed calculations in usage.ts and Admin UI usage reports when reasoning turns arrive buffered.
+      - ManageMemory tags Parameter & Natural replyTo Quoting (#740, #747): Adds tags parameter support to ManageMemory and calibrates 1:1 replyTo quoting behavior so bots quote sparingly like human chat while retaining target entryId in coalesced wake prompts.
+      Cloud Box (v0.3.13)
+      Fixes
+      - Box Daemon Fork Lifecycle, Path Guard & Browser Stealth Hardening (#745): Hardens forksvc concurrent creation/shutdown cleanup, tightens pathguard boundary checks, and improves shared-browser state and supervisor reliability in container images.
+      Tailcat Helper (v0.3.13)
+      Fixes
+      - Bounded Connection Tracking & Accept Loop Resilience (#745): Adds a defaultMaxTrackedConnections cap (1024) to Tunnel and keeps the accept loop alive when rejecting excess connections instead of exiting prematurely.
+      Desktop (v0.3.13 — macOS / Windows / Linux)
+      New & Improved
+      - Bundled Web UI v0.3.13, Protocol & Tailcat v0.3.13 Sync (#738, #743, #745, #746, #747, #748): Ships Web UI v0.3.13 (redesigned bottom-left bot activity panel, persistent off-screen voice playback, declarative http.request plugin studio, fixed embedded app catalog cards, and accurate usage token speeds), hardened @rokbot/protocol SSE/ACP/deep-link bounds, and updated rokbot-tailcat v0.3.13.
+      Fixes
+      - IPC Security, Loopback Origin/CSRF & Process Lifecycle Hardening (#745): Hardens Electron IPC validation, loopback origin/CSRF checks, local-exec abort handling, agy-remote / coding-workbench containment, power-wake recovery, and updater/tray teardown.
+      Web UI (v0.3.13)
+      New & Improved
+      - Bottom-Left Bot Activity Panel Redesign & Stale Task Filtering (#748): Redesigns BotActivityRow with cleaner progress detail and filters out stale/expired tasks and outdated verification badges.
+      - Off-Screen Voice Memo Playback & Declarative http.request Studio (#746, #747): Persists voice memo playback and playlist continuity when bubbles scroll off-screen, and supports declarative tools[].handler.op = 'http.request' editing in PluginStudioModal.
+      Fixes
+      - Embedded Settings App Catalog Card Truncation & Usage Speed Display (#738, #743): Fixes clipped app catalog cards in embedded settings (ConnectorsModal) and aligns usage speed formatting for buffered reasoning turns.
+      - Transport URL Safety, Chat Store Races & Resource Cleanup (#745): Introduces strict url-safety protocol validation, fixes chat/outbox store races, and tightens SSE, media cache, and blob lifecycle cleanup.
+      Android (v0.3.13 · versionCode 83)
+      New & Improved
+      - Bottom-Left Bot Activity Panel Redesign & Stale Task Filtering (#748): Updates the mobile running capsule and ChatScreen activity panel with refreshed progress details and stale task filtering.
+      - Off-Screen Voice Memo Playback Persistence (#747): Keeps voice memo waveform playback active and synchronized when scrolling messages off-screen.
+      Fixes
+      - Usage Token Speed Fix & Cross-Platform Security/Concurrency Hardening (#743, #745): Fixes UsageReport token speed calculation on buffered reasoning turns, hardens origin auth, outbox concurrency, deep links, WebView download/workbench boundaries, SSE reconnects, and voice/media bounds.
+      iOS (v0.3.0 · build 71)
+      New & Improved
+      - Bottom-Left Bot Activity Panel Redesign & Stale Task Filtering (#748): Updates ChatView and RokBotCore models with the redesigned bot activity panel and stale task filtering.
+      - Off-Screen Voice Memo Playback Persistence (#747): Keeps voice memo playback alive and responsive across off-screen scrolling in ThemeComponents and ChatView.
+      Fixes
+      - Composer Text Scrambling & Caret Jump Fix (#741): Introduces ComposerTextEditorHelper and revision-tracked caret/text synchronization to prevent text scrambling and cursor jumps during typing, IME marked text, and suggestion acceptance.
+      - Usage Token Speed Fix & Cross-Platform Security/Concurrency Hardening (#743, #745): Fixes UsageReportModels token speed calculation on buffered reasoning turns and hardens Keychain storage, WebView URL policy, origin auth, outbox concurrency, SSE/voice engine bounds, and media disk cache cleanup.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      组件版本
+
+      | 平台 / 组件                               | 版本                      |
+      | ----------------------------------------- | ------------------------- |
+      | Host 服务端                               | v0.3.13                   |
+      | Cloud Box（GHCR 多架构镜像）              | v0.3.13                   |
+      | Tailcat 辅助组件                          | v0.3.13                   |
+      | Desktop 桌面端（macOS / Windows / Linux） | v0.3.13                   |
+      | Web UI                                    | v0.3.13                   |
+      | Android 原生端                            | v0.3.13（versionCode 83） |
+      | iOS 原生端                                | v0.3.0（build 71）        |
+
+      Host 服务端（v0.3.13）
+      新增与优化
+      - 声明式 HTTP 工具收口与插件定时任务更新（#744、#746）：将声明式 HTTP 工具统一收口至 tools[].handler.op = 'http.request'（保留 httpActions 兼容别名），支持 parameters、description 与 readOnlyHint 声明，并新增 schedule.update 定时任务更新原语。
+      - Bot 活动面板数据精简与过期任务过滤（#748）：在会话投影中过滤 activeSubagents 与 backgroundJobs 仅保留活跃运行项，生成简明任务标题，并为近期验证摘要增加时效窗口过滤。
+      - KV 前缀稳定性、流式延迟与跨模块安全加固（#745）：优化提示词与 KV 前缀稳定性和流式首字延迟，全面加固沙箱隔离、鉴权与事件总线、连接器权限、记忆抽取及并发与生命周期清理。
+      问题修复
+      - 阻塞式 fs 打开与 macOS TCC 路径防护（#742）：消除可能卡死事件循环的阻塞式文件打开路径，并为 macOS TCC 受保护应用数据目录（如 Library/Containers、Mail、Messages、TCC.db 等）增加防护拦截，避免触发内核阻塞弹窗。
+      - 缓冲推理回合 Token 速度统计失真修复（#743）：修复 usage.ts 与管理端用量页在缓冲推理回合下输出 Token 速度统计失真的问题。
+      - ManageMemory 支持 tags 参数与自然 replyTo 引用（#740、#747）：为 ManageMemory 工具补齐 tags 参数支持，并将 1:1 replyTo 引用策略调整为克制自然的真人聊天习惯，同时在合并唤醒提示词中保留目标 entryId。
+      Cloud Box 容器（v0.3.13）
+      问题修复
+      - Box Daemon 并发生命周期、路径边界与浏览器脚本加固（#745）：修复 forksvc 并发创建与关闭清理竞态，收紧 pathguard 路径校验边界，并加固共享浏览器状态与守护进程可靠性。
+      Tailcat 辅助组件（v0.3.13）
+      问题修复
+      - 连接追踪上限与 Accept 循环韧性加固（#745）：为 Tunnel 增加默认最大连接追踪上限（1024），在超限拒绝新连接时保持接收循环持续运行而不意外退出。
+      Desktop 桌面端（v0.3.13 — macOS / Windows / Linux）
+      新增与优化
+      - 同步内置 Web UI v0.3.13、协议包与 Tailcat v0.3.13（#738、#743、#745、#746、#747、#748）：内置新版 Web UI v0.3.13（左下角活动面板重设计、语音条离屏续播、声明式 http.request 插件工作台、内嵌设置 App 目录卡片修复与准确的 Token 速度展示）、加固后的 @rokbot/protocol 及新版 rokbot-tailcat v0.3.13。
+      问题修复
+      - IPC 安全、回环源/CSRF 校验与进程生命周期清理（#745）：加固 Electron IPC 参数校验、回环请求源与 CSRF 防护、local-exec 中止控制、agy-remote 与编码工作台隔离、息屏唤醒恢复以及更新器/托盘资源回收。
+      Web UI（v0.3.13）
+      新增与优化
+      - 左下角 Bot 活动面板重设计与过期任务过滤（#748）：重设计 BotActivityRow 活动面板的进度细节展示，并自动过滤过期任务与失效验证徽标。
+      - 语音条离屏续播与声明式 http.request 插件工作台（#746、#747）：语音备忘录滑出屏幕后继续稳定播放并保持播放列表连贯，PluginStudioModal 同步支持 tools[].handler.op = 'http.request' 声明式配置。
+      问题修复
+      - 内嵌设置 App 目录卡片截断与用量速度展示修复（#738、#743）：修复内嵌设置中 ConnectorsModal App 目录卡片被截断的问题，并对齐缓冲推理回合的用量速度展示格式。
+      - URL 安全校验、聊天状态竞态与资源回收加固（#745）：新增严格 url-safety 协议校验，修复聊天与发件箱状态竞态，并收紧 SSE、媒体缓存与 Blob 对象生命周期清理。
+      Android 原生端（v0.3.13 · versionCode 83）
+      新增与优化
+      - 左下角 Bot 活动面板重设计与过期任务过滤（#748）：更新 ChatScreen 底部活动面板与运行胶囊样式，支持更清晰的进度细节展示与过期任务过滤。
+      - 语音条离屏后继续播放（#747）：优化 AudioWaveformBubble 与列表生命周期联动，语音备忘录滑出屏幕后仍可持续播放并保持进度同步。
+      问题修复
+      - 用量 Token 速度统计修复与安全/并发加固（#743、#745）：修复 UsageReport 在缓冲推理回合下的 Token 速度计算失真，并全面加固源站鉴权、发件箱并发、Deep Link、WebView 下载与工作台边界、SSE 重连及语音媒体资源上限。
+      iOS 原生端（v0.3.0 · build 71）
+      新增与优化
+      - 左下角 Bot 活动面板重设计与过期任务过滤（#748）：更新 ChatView 与 RokBotCore 数据模型，上线全新左下角 Bot 活动面板样式并过滤过期任务。
+      - 语音条离屏后继续播放（#747）：优化 ThemeComponents 与 ChatView 语音播放状态管理，语音备忘录滑出可见区域后继续稳定播放。
+      问题修复
+      - 输入框打字乱序与光标跳动修复（#741）：引入 ComposerTextEditorHelper 与基于修订版本号的文本/光标同步机制，解决快速输入、输入法候选词（Marked Text）与采纳建议时的文字乱序和光标跳动问题。
+      - 用量 Token 速度统计修复与安全/并发加固（#743、#745）：修复 UsageReportModels 在缓冲推理回合下的 Token 速度计算失真，并加固 Keychain 存储、WebView URL 策略、源站鉴权、发件箱并发、SSE/语音引擎边界与媒体磁盘缓存清理。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/hongfaqiu/rokbot/releases/tag/v0.3.13
+  ReleaseTime: 2026-12-31T17:56:46.0000000Z
