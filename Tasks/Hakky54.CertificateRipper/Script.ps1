@@ -6,15 +6,15 @@ $Release = Invoke-DumplingsTaskSource
 $Context.CurrentState.Version = $Release.tag_name -replace '^v'
 
 # Installer
-$Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name -eq 'crip-windows-amd64.zip' } -Label 'Windows x64 portable zip'
+$X64Asset = Select-DumplingsAsset -Assets $Release.assets -Predicate { $_.name -match '^crip-windows-amd64\.zip$' } -Label 'Windows x64 portable zip'
 $Context.CurrentState.Installer += [ordered]@{
   Architecture        = 'x64'
   InstallerType       = 'zip'
   NestedInstallerType = 'portable'
-  InstallerUrl        = $Asset.browser_download_url | ConvertTo-UnescapedUri
+  InstallerUrl        = $X64Asset.browser_download_url | ConvertTo-UnescapedUri
 }
 
-$Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState
+$Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
 if ($Update.NeedsMetadata) {
   try {
     # ReleaseTime
