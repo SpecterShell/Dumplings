@@ -27,7 +27,7 @@ if ($Update.NeedsMetadata) {
         if ($Node.Name -match '^h([1-6])$') {
           $HeadingLevel = [int]$Matches[1]
           if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-            $Skip = $Node.InnerText -match '^\s*(?:Install(?:ation)?(?: on .+)?|License|Downloads?|Hash(?:es)?|Checksums?|SHA-256)\s*:?\s*$'
+            $Skip = $Node.InnerText -match '^\s*(?:Install(?:ation)?(?: on .+)?|Setup|Updating|License|Downloads?|Hash(?:es)?|Checksums?|SHA-256|Release validation|Thanks)\s*:?\s*$'
             if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
           }
         } elseif (-not $Skip -and $Node.InnerText -match '^\s*Downloads? for (?:each|every) system\b') {
