@@ -1,0 +1,42 @@
+StateFormat: 2
+State:
+  Version: 0.7.0
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/kromych/badc/releases/download/v0.7.0/badc-v0.7.0-x86_64-pc-windows-msvc.zip
+    NestedInstallerFiles:
+    - RelativeFilePath: badc-v0.7.0-x86_64-pc-windows-msvc\badc.exe
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/kromych/badc/releases/download/v0.7.0/badc-v0.7.0-aarch64-pc-windows-msvc.zip
+    NestedInstallerFiles:
+    - RelativeFilePath: badc-v0.7.0-aarch64-pc-windows-msvc\badc.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      badc now compiles Rust, next to C, C3, Fortran, Hare, Modula-2, and Zig. All seven languages share one optimizer, assembler, linker, and JIT, and each compiler is a single file that needs nothing else.
+      Rust
+      - The language: editions 2015 to 2024, with checks of types, lifetimes, and borrows, procedural macros, and a standard library of its own.
+      - Large programs: badc compiles rustc 1.100, which then compiles itself to a byte-identical fixed point. It also compiles the Zed editor and the hypervisors Firecracker, cloud-hypervisor, and OpenVMM. All three boot Linux, and OpenVMM also boots Windows Server 2022.
+      - Itself: badc is written in Rust. Compiled by its own Rust frontend, it reproduces itself byte for byte on all five systems and passes its own tests.
+      - Cargo packages: badr_cargo.py, which comes with badr and badx, builds them (how to use it).
+      Also new
+      - Faster programs: averaged over 20 test programs, each language takes between 9% less and 10% more time than with gcc, rustc, Zig, or gfortran at their highest optimization level. The performance page shows each program.
+      - Fewer errors: more than 150 issues are fixed. In some of them, 0.6.1 generates wrong code with -O, so the update is worth it even if you only use C.
+      - New targets: UEFI and CorgOS.
+      - Playground: DOOM in Rust runs in the browser.
+      What to expect
+      The Rust frontend is new. Most of rustc's lints are missing, and rebuilding after a small change takes longer than with rustc. The documentation lists what is missing. If something doesn't work, please open an issue.
+      What's Changed
+      - 0.7.0: Rust, targets for CorgOS and UEFI, and 152 fixed issues by @kromych in https://github.com/kromych/badc/pull/3469
+      - Large Rust programs build on all cores, and badc has an allocator of its own on Linux by @kromych in https://github.com/kromych/badc/pull/3716
+      - x86-64: -O stays fast beside 256-bit code, and compiles functions that merge many values by @kromych in https://github.com/kromych/badc/pull/3722
+      Full Changelog: https://github.com/kromych/badc/compare/v0.6.1...v0.7.0
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/kromych/badc/releases/tag/v0.7.0
+  ReleaseTime: 2026-12-31T19:14:22.0000000Z
