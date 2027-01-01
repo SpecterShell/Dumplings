@@ -1,0 +1,61 @@
+StateFormat: 2
+State:
+  Version: 0.1.8182
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.8182/magpie-cli-windows-amd64.exe
+  - Architecture: arm64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.8182/magpie-cli-windows-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Performance
+      magpie's image MCP server takes 3.2 MB of memory between uses instead of 10.8 MB.
+      An agent that has magpie's image server as a command keeps one background process for it in every session, and hardly ever asks it for anything. That process was the whole magpie app, the whole time. Now, after 15 seconds without a request, it turns into the small program magpie already carries, and turns back when the agent sends its next message. Antigravity's fast tools server does the same.
+
+      |                                                                  | Before (v0.1.8177) | After (v0.1.8182) | Change  |
+      | ---------------------------------------------------------------- | ------------------ | ----------------- | ------- |
+      | Image server while nothing is asked                              | 10.8 MB            | 3.2 MB            | −71%    |
+      | Fast tools server while nothing is asked                         | 10.5 MB            | 3.1 MB            | −71%    |
+      | Physical memory the image server occupies, shared parts included | 43 MB              | 4.7 MB            | −89%    |
+      | First answer after a rest                                        | under 1 ms         | about 22 ms       | +22 ms  |
+      | Answers after that                                               | 0.1 ms             | 0.2 ms            | +0.1 ms |
+
+      - Who gains: anyone whose agents start magpie mcp image or the fast tools themselves, on macOS and Linux, and most of all with many sessions left open. Ten idle sessions give back about 76 MB.
+      - Nothing is lost on the way: images and videos already made can still be asked for, and while one is being made the server stays as it is.
+      - An agent that asks every few moments doesn't pay for it each time: a server that is woken soon waits longer before its next rest, up to 5 minutes.
+      - What stays the same: memory while the server works, agents that reach it through the MCP router in the Library (they start no such process), and everything on Windows.
+      Measured on an Apple M4 Pro, old and new in turns, after 22 seconds without a request: the middle of six runs each for the image server and of four for the fast tools. The slowest first answer after a rest took 43 ms. The Linux version was tested but its memory was not measured.
+      Improvements
+      Library
+      - The image and fast tools MCP servers now wait for the small helper program to be ready.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      性能
+      magpie 的图像 MCP 服务，空闲时的内存从 10.8 MB 降到 3.2 MB。
+      如果 Agent 是用命令的方式接入 magpie 的图像服务，那么每开一个会话就会多一个后台进程，而它大部分时间都没事做。以前这个进程从头到尾都是一整个 magpie。现在只要 15 秒没有请求，它就会变成 magpie 里本来就带着的那个小程序，等 Agent 发来下一条消息时再变回来。Antigravity 的快速工具服务也一样。
+
+      |                                      | 之前（v0.1.8177） | 现在（v0.1.8182） | 变化      |
+      | ------------------------------------ | ----------------- | ----------------- | --------- |
+      | 图像服务，空闲时                     | 10.8 MB           | 3.2 MB            | −71%      |
+      | 快速工具服务，空闲时                 | 10.5 MB           | 3.1 MB            | −71%      |
+      | 图像服务占用的物理内存（含共享部分） | 43 MB             | 4.7 MB            | −89%      |
+      | 空闲之后的第一次回答                 | 不到 1 毫秒       | 约 22 毫秒        | +22 毫秒  |
+      | 之后的回答                           | 0.1 毫秒          | 0.2 毫秒          | +0.1 毫秒 |
+
+      - 谁受益：在 macOS 和 Linux 上，由 Agent 自己启动 magpie mcp image 或快速工具的用户，同时开着很多会话时最明显。十个空闲会话大约能省下 76 MB。
+      - 不会丢东西：已经生成的图片和视频照样能取到；正在生成时，服务会保持原样。
+      - 如果 Agent 隔一会儿就来问一次，也不用每次都付出代价：刚休息就被叫醒的服务，下次会等得更久才休息，最长 5 分钟。
+      - 不变的部分：服务工作时的内存；通过资源库里的 MCP 路由接入的 Agent（它们不会启动这个进程）；以及 Windows 上的一切。
+      在 Apple M4 Pro 上测量，新旧版本交替运行，都在 22 秒没有请求之后读数：图像服务各跑六次、快速工具各跑四次，取中间值。空闲之后的第一次回答，最慢的一次是 43 毫秒。Linux 版本做过测试，但没有测量内存。
+      改进
+      资源库
+      - 图像和快速工具 MCP 服务器现在会等待小型辅助程序准备就绪。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/yetone/magpie/releases/tag/v0.1.8182
+  ReleaseTime: 2027-01-01T01:12:11.0000000Z
