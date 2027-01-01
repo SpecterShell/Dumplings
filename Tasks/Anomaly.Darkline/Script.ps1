@@ -36,6 +36,22 @@ if ($Update.NeedsMetadata) {
         Value  = $Manifest.release.notes_url
       }
     }
+
+    try {
+      $GitHubRelease = Invoke-GitHubApi -Uri "https://api.github.com/repos/anomalyco/darkline/releases/tags/v$($Update.CandidateState.Version)"
+      if (Test-HasMeaningfulReleaseBody -Body $GitHubRelease.body) {
+        # ReleaseNotes (en-US)
+        $Update.CandidateState.Locale += [ordered]@{
+          Locale = 'en-US'
+          Key    = 'ReleaseNotes'
+          Value  = $GitHubRelease.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+        }
+      } else {
+        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No meaningful release body for version $($Update.CandidateState.Version)"
+      }
+    } catch {
+      Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
+    }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
   }
