@@ -1,0 +1,140 @@
+StateFormat: 2
+State:
+  Version: 2.0.3
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: cpamp-native-v2_v2.0.3_windows_amd64\bin\cpamp.exe
+    - RelativeFilePath: cpamp-native-v2_v2.0.3_windows_amd64\bin\cpamp-launcher.exe
+    InstallerUrl: https://github.com/cpamp-hq/cpamp/releases/download/v2.0.3/cpamp-native-v2_v2.0.3_windows_amd64.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: cpamp-native-v2_v2.0.3_windows_arm64\bin\cpamp.exe
+    - RelativeFilePath: cpamp-native-v2_v2.0.3_windows_arm64\bin\cpamp-launcher.exe
+    InstallerUrl: https://github.com/cpamp-hq/cpamp/releases/download/v2.0.3/cpamp-native-v2_v2.0.3_windows_arm64.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/cpamp-hq/cpamp/releases/tag/v2.0.3
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/cpamp-hq/cpamp/releases/tag/v2.0.3
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Release Highlights
+      - 2026 Annual Story (Full Web) (#1649):
+        - Launches a 9-act interactive 2026 Annual Story covering your first active day, total token scale and cache savings, lead-model guess challenge, peak day, concurrency rhythm, annual ledger, personal emblem, and finale share studio.
+        - Defaults to manual act navigation and supports one-click WYSIWYG PNG snapshots for every act, direct receipt image download, 16:9 / 2:3 Obsidian Pass poster export, and 8-second highlight video recording with audio—rendered completely locally in your browser with no external uploads.
+        - Adds a subtle animated 2026 Story entry in the top navigation bar (collapsing to an icon on mobile) plus a dismissible December–January seasonal banner on the Dashboard. Includes live-year caching stability, a deferred single-key index, and highlight scan time budgets to keep large databases responsive.
+      - Unified account credential availability and quota-window evaluation (#1642, #1645, #1570):
+        - Separates positive availability checks from dated authentication proofs, resolving false "re-login required" indicators on idle credentials after multi-workspace re-login or CPA v8 automatic token renewal.
+        - Aligns credential availability and merged quota windows consistently across account cards/tables, top summary metrics, status/quota filters, sorting, and detail drawers.
+      - Improved client User-Agent prefix recognition and classification (#1643):
+        - Extracts structured Product/Version prefixes while deprioritizing generic browser shells so clients such as Codex Desktop, codex_exec, @agentclientprotocol/codex-acp, GeminiCLI, Cursor, and WorkBuddy display readable prefixes and accurate categories instead of falling back to other or Mozilla/5.0.
+      - Clearer gateway retry and stream bootstrap configuration semantics (#1646):
+        - Clarifies labels, guidance, and effective boundaries for gateway retry and streaming startup settings.
+      - Fixed Claude row height inflation in Request Monitoring (#1652, #1650):
+        - Removes redundant inline quota diagnostic text rendered below the status badge in the realtime events table so Claude rows keep uniform height with Codex and other providers and successful requests no longer show raw overage strings in the narrow status column.
+      - Unified plugin install source resolution and clean reinstall checks (#1647):
+        - Resolves multi-source plugins deterministically across Installed Plugins and Plugin Store so unrelated store outages do not block uniquely matched actions and conflicted or unknown entries are never silently downgraded or reassigned. Adds explicit confirmations, pre-write/post-delete checks, and stage-aware failure feedback for updates and clean reinstalls.
+      Upgrade Summary
+      - Upgrading from v2.0.0–v2.0.2 or v2 Beta / RC: Delivered across the stable, rc, and beta channels. On Linux / Docker, install the signed update from System Updates or pull seakee/cpamp:latest (Slim) / seakee/cpamp:full (Full) or exact tags 2.0.3 / 2.0.3-full. For Linux user-mode (linux-user-external) and native macOS / Windows deployments, stop CPAMP and perform an offline package replacement for your architecture.
+      - Migrating from 1.x: Upgrade your source CPA to v8.0.55+ (v8.1.29+ recommended) before migrating via the controlled upgrade script. For databases of 512 MiB or larger, evaluate --history-mode deferred to shorten downtime. Never mount v2 directly over an existing 1.x /data volume. Upgrade and rollback guide
+      - Backups and rollback: Stop writes and back up the data directory, SQLite files, data.key, configuration, and auth files before upgrading. The new single-key query index is registered as a deferred maintenance index so non-empty databases start without blocking. Before rolling back, run upgrade rollback-check and restore the full pre-upgrade backup rather than opening an upgraded database with an older binary.
+      Acknowledgements
+      - @kai-wei-kfuse - Reported stale "re-login required" indicators on idle credentials after multi-workspace re-login (#1570)
+      - @ste0815 - Reported inflated row heights caused by inline Claude quota diagnostics in the Request Monitoring status column (#1650)
+
+      Deployment options, image tags, and all 13 release assets (click to expand)
+      Container Image Tags (Docker Hub / GHCR)
+
+      | Variant                    | Docker Hub                                                                                           | GHCR                                                                                                                                                   | Notes                                                          |
+      | -------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------- |
+      | Slim (external CPA)        | seakee/cpamp:latest<br>seakee/cpamp:slim<br>seakee/cpamp:2.0.3<br>seakee/cpamp:2.0<br>seakee/cpamp:2 | ghcr.io/cpamp-hq/cpamp:latest<br>ghcr.io/cpamp-hq/cpamp:slim<br>ghcr.io/cpamp-hq/cpamp:2.0.3<br>ghcr.io/cpamp-hq/cpamp:2.0<br>ghcr.io/cpamp-hq/cpamp:2 | CPAMP only; connects to external CPA v8.1.29+                  |
+      | Full (bundled CPA v8.1.29) | seakee/cpamp:full<br>seakee/cpamp:2.0.3-full                                                         | ghcr.io/cpamp-hq/cpamp:full<br>ghcr.io/cpamp-hq/cpamp:2.0.3-full                                                                                       | All-in-one managed deployment with bundled CLIProxyAPI v8.1.29 |
+
+      # Docker Full (all-in-one managed deployment)
+      docker pull seakee/cpamp:full
+      # Or pin exact version
+      docker pull seakee/cpamp:2.0.3-full
+
+      # Docker Slim (external CPA v8.1.29+)
+      docker pull seakee/cpamp:latest
+      # Or pin exact version
+      docker pull seakee/cpamp:2.0.3
+      The legacy seakee/cpa-manager-plus repository remains isolated for 1.x; stay on seakee/cpa-manager-plus:1.14 (or :1) for 1.x maintenance releases.
+      Release Assets (13)
+      - Native packages (6 platforms):
+        - cpamp-v2.0.3-linux-amd64.tar.gz / cpamp-v2.0.3-linux-arm64.tar.gz
+        - cpamp-v2.0.3-darwin-amd64.tar.gz / cpamp-v2.0.3-darwin-arm64.tar.gz
+        - cpamp-v2.0.3-windows-amd64.zip / cpamp-v2.0.3-windows-arm64.zip
+      - Linux signed slot updates: cpamp-linux-amd64-v2.0.3.tar.gz / cpamp-linux-arm64-v2.0.3.tar.gz
+      - Offline panel and metadata: management.html, docker-compose.v2-embedded.yml, embedded-release-pairing.json, release-info.json, checksums.txt
+      The windows/arm64 native archive is cross-compiled and verified for PE metadata and SHA-256 in the official pipeline without physical ARM64 Windows runtime testing.
+      Full Changelog: https://github.com/cpamp-hq/cpamp/compare/v2.0.2...v2.0.3
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/cpamp-hq/cpamp/blob/HEAD/docs/release-notes/v2.0.3-en.md
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      本次版本重点
+      - 2026 年度故事（Full Web 限定）（#1649）：
+        - 全新上线 9 幕沉浸式 2026 年度故事，串联全年首次点亮、Token 体量与缓存复用、年度主力模型竞猜、年度巅峰日、峰值并发节奏、全年算力总账、个人丝织徽章与终幕分享工作台。
+        - 默认手动翻幕，支持每幕一键保存所见即所得高清 PNG 截图、直接带走年度小票截图、导出横/竖版高清黑卡海报以及浏览器本地录制 8 秒带配乐高光视频（全程本地渲染，不上传任何数据）。
+        - 顶栏右上角新增轻量动效「2026 年度故事」入口（移动端自动收折为图标），并在每年 12–1 月于仪表盘首屏提供可关闭的季节性发现横幅；同时针对百万级用量库优化了缓存稳定性、单 Key 索引与高光扫描耗时预算，避免大库查看年度故事超时。
+      - 统一账号凭证可用性与配额窗口判断（#1642、#1645、#1570）：
+        - 分离正向可用判定边界与带日期的旧认证状态，修复同一账号在多工作空间重新登录或 CPA v8 自动续期后，闲置凭证仍误报「需重新登录」的问题。
+        - 统一账号列表、顶部汇总指标、状态与配额区间筛选、排序及详情抽屉中的可用性与合并配额窗口口径，消除列表与统计、筛选结果不一致的现象。
+      - 改进客户端 User-Agent 前缀识别与归类（#1643）：
+        - 采用结构化 Product/Version 识别并降低通用浏览器外壳优先级，使 Codex Desktop、codex_exec、@agentclientprotocol/codex-acp、GeminiCLI、Cursor、WorkBuddy 等客户端在实时监控与用量分析中展示清晰前缀与准确分类，不再被误归为 other 或 Mozilla/5.0。
+      - 明确网关重试与流式引导配置语义（#1646）：
+        - 梳理并清晰呈现网关请求重试与流式启动相关配置项的含义和生效边界，减少配置误解。
+      - 修复请求监控表 Claude 状态列行高异常（#1652、#1650）：
+        - 移除实时请求列表状态徽章下方多余的内联配额诊断文字，使 Claude 请求行高与 Codex 等其他供应商保持一致，成功请求不再在状态列显示冗余超额提示。
+      - 统一插件安装来源解析与全新重装校验（#1647）：
+        - 统一「已安装插件」与「插件商店」的多来源同名插件解析规则，避免无关商店源短暂异常阻塞正常操作，同时防止冲突或未知来源条目被误降级为全新安装或静默改绑来源；补充全新重装与更新前后的状态校验、明确风险提示与分阶段失败反馈。
+      升级摘要
+      - 从 v2.0.0–v2.0.2 或 v2 Beta / RC 升级：stable、rc 与 beta 更新通道均会收到本版。Linux / Docker 可直接在「系统更新」安装签名更新，或切换至 seakee/cpamp:latest（Slim）/ seakee/cpamp:full（Full）或精确标签 2.0.3 / 2.0.3-full。Linux 用户级（linux-user-external）以及 macOS / Windows 原生部署请停机后使用对应架构原生包离线替换升级。
+      - 从 1.x 迁移：请先将源 CPA 升级至 v8.0.55+（推荐 v8.1.29+），并使用受控迁移脚本执行；数据规模达到 512 MiB 以上时建议按提示评估 --history-mode deferred 缩短停机窗口。切勿直接用 v2 挂载覆盖原 1.x /data 卷。升级与回退指南
+      - 升级前备份与回退边界：升级前请停止写入并完整备份数据目录、SQLite、data.key、配置与认证文件。本版新增的年度单 Key 查询索引采用延迟维护机制，不会阻塞大库正常启动；如需回退，请先通过 upgrade rollback-check 核查状态并恢复升级前完整备份，切勿让旧版本直接打开已升级数据库。
+      致谢
+      - @kai-wei-kfuse - 反馈同一账号多工作空间重登后闲置凭证误报需重新登录的问题（#1570）
+      - @ste0815 - 反馈请求监控页面 Claude 状态列配额文本导致行高异常的问题（#1650）
+
+      部署方式、镜像标签与 13 项发行资产清单（点击展开）
+      镜像标签（Docker Hub / GHCR）
+
+      | 变体                     | Docker Hub                                                                                           | GHCR                                                                                                                                                   | 说明                                     |
+      | ------------------------ | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------- |
+      | Slim（外接 CPA）         | seakee/cpamp:latest<br>seakee/cpamp:slim<br>seakee/cpamp:2.0.3<br>seakee/cpamp:2.0<br>seakee/cpamp:2 | ghcr.io/cpamp-hq/cpamp:latest<br>ghcr.io/cpamp-hq/cpamp:slim<br>ghcr.io/cpamp-hq/cpamp:2.0.3<br>ghcr.io/cpamp-hq/cpamp:2.0<br>ghcr.io/cpamp-hq/cpamp:2 | 仅包含 CPAMP，需对接外部 CPA v8.1.29+    |
+      | Full（内置 CPA v8.1.29） | seakee/cpamp:full<br>seakee/cpamp:2.0.3-full                                                         | ghcr.io/cpamp-hq/cpamp:full<br>ghcr.io/cpamp-hq/cpamp:2.0.3-full                                                                                       | 一体化托管部署，内置 CLIProxyAPI v8.1.29 |
+
+      # Docker Full（一体化托管部署）
+      docker pull seakee/cpamp:full
+      # 或锁定精确版本
+      docker pull seakee/cpamp:2.0.3-full
+
+      # Docker Slim（外接已有 CPA v8.1.29+）
+      docker pull seakee/cpamp:latest
+      # 或锁定精确版本
+      docker pull seakee/cpamp:2.0.3
+      1.x 旧镜像仓库 seakee/cpa-manager-plus 完全独立隔离；如需维持 1.x 维护线请使用 seakee/cpa-manager-plus:1.14（或 :1）。
+      发行资产（13 项）
+      - 六平台原生运行包：
+        - cpamp-v2.0.3-linux-amd64.tar.gz / cpamp-v2.0.3-linux-arm64.tar.gz
+        - cpamp-v2.0.3-darwin-amd64.tar.gz / cpamp-v2.0.3-darwin-arm64.tar.gz
+        - cpamp-v2.0.3-windows-amd64.zip / cpamp-v2.0.3-windows-arm64.zip
+      - Linux 签名槽位更新包：cpamp-linux-amd64-v2.0.3.tar.gz / cpamp-linux-arm64-v2.0.3.tar.gz
+      - 单文件离线面板与元数据：management.html、docker-compose.v2-embedded.yml、embedded-release-pairing.json、release-info.json、checksums.txt
+      windows/arm64 原生包当前由官方发布流程交叉编译并附带 PE 与 SHA-256 校验，尚未在实体 ARM64 Windows 设备上做全流程交互实测。
+      Full Changelog: https://github.com/cpamp-hq/cpamp/compare/v2.0.2...v2.0.3
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/cpamp-hq/cpamp/blob/HEAD/docs/release-notes/v2.0.3-zh.md
+  ReleaseTime: 2027-01-01T00:08:32.0000000Z
