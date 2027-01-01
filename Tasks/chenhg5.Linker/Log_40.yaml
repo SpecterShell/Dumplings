@@ -1,0 +1,38 @@
+StateFormat: 2
+State:
+  Version: 0.8.3
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: linker_v0.8.3_windows_amd64\linker-windows-amd64.exe
+      PortableCommandAlias: linker
+    InstallerUrl: https://github.com/chenhg5/linker/releases/download/v0.8.3/linker_v0.8.3_windows_amd64.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: linker_v0.8.3_windows_arm64\linker-windows-arm64.exe
+      PortableCommandAlias: linker
+    InstallerUrl: https://github.com/chenhg5/linker/releases/download/v0.8.3/linker_v0.8.3_windows_arm64.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Fixes Linker on macOS running out of open files after many configuration changes, and cleans up saved choices of deleted groups.
+      - macOS, enhanced mode stops working after many configuration changes: each time the configuration was applied again (changing a setting or a group, an automation picking lines), Linker kept files of its local rule sets open and never gave them back. After a day or two of frequent changes it could not open files any more: rule sets failed with "too many open files" and enhanced mode stopped until the Linker Helper was restarted. Linker now gives these files back. This needs the updated Linker Helper: when Linker asks, choose Update now on Home. The Mac app without enhanced mode had the same leak and is fixed too. (#641)
+      - Saved choices of deleted groups: deleting or renaming a policy group, or replacing the configuration, left the group's saved choice in state.json. Linker now removes choices of groups that are gone, also those left by earlier versions the first time it starts, and a renamed group keeps its choice. A group that pointed to a renamed group now stays on it instead of going back to its first line. (#639)
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      修复 macOS 上频繁更改配置后打开的文件数用尽的问题，并清理已删除策略组的选中记录。
+      - macOS 增强模式在多次更改配置后失效： 每次重新应用配置（改设置、改策略组、自动任务选线路）时，Linker 都会多占一批本地规则集的打开文件，而且不再释放。频繁更改一两天后就打不开文件了：规则集报 "too many open files"，增强模式停止工作，直到重启 Linker Helper。现在这些文件会被释放。需要更新后的 Linker Helper：Linker 提示时，在首页选「立即更新」。没开增强模式的 Mac 版也有同样的问题，这次一并修复。(#641)
+      - 已删除策略组的选中记录： 删除或改名策略组、替换配置后，state.json 里还留着这个组的选中记录。现在 Linker 会清掉已经不存在的策略组的记录，以前版本留下的会在升级后第一次启动时清掉；改名的策略组保留原来的选择。原来指向被改名策略组的组也会继续指向它，不再退回到第一条线路。(#639)
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/chenhg5/linker/releases/tag/v0.8.3
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/chenhg5/linker/releases/tag/v0.8.3
+  ReleaseTime: 2027-01-01T07:06:51.0000000Z
