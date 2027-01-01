@@ -21,19 +21,27 @@ if ($TaskUpdate.NeedsMetadata) {
     $ReleaseNotes = $null
     if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
       # The body may only carry HTML comments
-      $ReleaseNotesDocument = ($Object1.body -replace '<!--.*?-->') | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+      $ReleaseNotesDocument = ($Object1.body -replace '(?s)<!--.*?-->', '') | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
       $Skip = $false
       $SkippedHeadingLevel = 0
-      $ReleaseNotesNodes = for ($Node = $ReleaseNotesDocument.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+      $ReleaseNotesNodes = [System.Collections.Generic.List[object]]::new()
+      for ($Node = $ReleaseNotesDocument.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+        if ($Node.Name -eq 'p' -and $Node.InnerText.Trim() -match '^(?:[^\p{L}\p{N}\s]+\s*)?(?:Downloads?|Verify(?:\s*\(optional\))?|Install(?:ation)?(?:\s+via\s+terminal)?|Checksums?)\s*$') {
+          break
+        }
         if ($Node.Name -match '^h([1-6])$') {
           $HeadingLevel = [int]$Matches[1]
           if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-            $Skip = $Node.InnerText -match '^\s*(?:Install(?:ation)?|Downloads?|Checksums?|SHA-?256)\b'
+            $Skip = $Node.InnerText.Trim() -match '^(?:[^\p{L}\p{N}\s]+\s*)?(?:Install(?:ation)?|Downloads?|Verify|Checksums?|SHA-?256)\b'
             if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
           }
         }
-        if (-not $Skip) { $Node }
+        if (-not $Skip) { $ReleaseNotesNodes.Add($Node) }
       }
+      while ($ReleaseNotesNodes.Count -gt 0 -and ($ReleaseNotesNodes[$ReleaseNotesNodes.Count - 1].Name -eq 'hr' -or [string]::IsNullOrWhiteSpace($ReleaseNotesNodes[$ReleaseNotesNodes.Count - 1].InnerText))) {
+        $ReleaseNotesNodes.RemoveAt($ReleaseNotesNodes.Count - 1)
+      }
+      $ReleaseNotesNodes = @($ReleaseNotesNodes)
       $ReleaseNotes = $ReleaseNotesNodes | Get-TextContent | Format-Text
       if ($ReleaseNotes.Length -gt 10000) {
         $FixedNode = $ReleaseNotesNodes.Where({ $_.Name -match '^h[1-6]$' -and $_.InnerText -match '^\s*Fixed\s*$' }, 'First')[0]
