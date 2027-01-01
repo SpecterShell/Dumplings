@@ -1,0 +1,28 @@
+StateFormat: 2
+State:
+  Version: 2.5.1
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/rustmailer/bichon/releases/download/2.5.1/bichon-server-2.5.1-x86_64-pc-windows-msvc.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Release Note
+      Fixes
+      - Long search terms no longer exhaust memory — a single long unbroken term (such as a pasted URL) could spawn quadratic trigram queries and grow server memory without bound; term queries now use a linear minimum-should-match plan with the same matches and BM25 scores, and search text is capped at 256 characters.
+      - OAuth2 UI permissions follow the account rules — Authorize, Import Tokens and the account-page OAuth2 token view now require account management and mail read on the target account, so they are disabled instead of failing with 403 after the click.
+      - Table header labels are no longer clipped (#432) — account table headers keep their full labels instead of an ellipsis or a sliver, wide text columns give up the space, and header tooltips are centred over the title.
+      - Top navigation on touch screens (#424) — top-bar group menus no longer close right after a tap: hover-to-open applies to a mouse only, and a tap-opened menu stays open until the trigger is tapped again, a link is chosen, or the user taps outside.
+      Performance
+      - Faster search — trigram queries now run as a single postings pass, and message counts and top results are collected from one search for both messages and attachments.
+      Docs
+      - README now includes the built-in IMAP server walkthrough and feature videos.
+      Acknowledgements
+      - Thanks to Zackary Loevseth for reporting the long search term memory issue.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/rustmailer/bichon/releases/tag/2.5.1
+  ReleaseTime: 2027-01-01T14:37:13.0000000Z

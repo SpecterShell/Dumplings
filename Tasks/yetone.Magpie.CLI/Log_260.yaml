@@ -1,0 +1,67 @@
+StateFormat: 2
+State:
+  Version: 0.1.8208
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.8208/magpie-cli-windows-amd64.exe
+  - Architecture: arm64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.8208/magpie-cli-windows-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Performance
+      When long chats in Anthropic's format are answered by a provider that speaks another one, magpie now holds 73 MB instead of 112 MB while eight answers come in.
+      This is the case of Claude Code used with a model whose provider speaks OpenAI's format. magpie has to take the whole conversation apart to translate it, and it kept those parts until the answer was finished, which can be many minutes. Now it lets them go as soon as the answer has said its first word, because nothing needs them from then on.
+
+      | Requests of 4 MB at once, magpie's memory 30 seconds later, answers still coming in | Before (v0.1.8200) | After (v0.1.8208) | Change       |
+      | ----------------------------------------------------------------------------------- | ------------------ | ----------------- | ------------ |
+      | Eight, in the app                                                                   | 112 MB             | 73 MB             | −35%         |
+      | Eight, magpie serve                                                                 | 117 MB             | 75 MB             | −36%         |
+      | Five, in the app                                                                    | 82 MB              | 57 MB             | −30%         |
+      | Three, in the app                                                                   | 60–75 MB           | 46–47 MB          | −22% or more |
+
+      - Who gains: people with several long chats at the same time whose agent and provider speak different formats, in any pairing.
+      - Later for slow answers: when the first word takes 9 seconds, nothing changes for the first half minute (144 → 143 MB with eight). The memory is given back about a minute after the requests: 147 → 73–74 MB.
+      - No clear change: the highest point, reached while the requests come in (159–161 → 158–159 MB in the app), CPU (with five at once it was 0.42–0.44 → 0.45–0.48 seconds, for the same amount of work), and chats whose agent and provider speak the same format (71 → 72 MB with eight in OpenAI's Responses format).
+      - Same as before: answers that the provider can carry on with when they break off (some DeepSeek and Kimi models, for example) keep the conversation until their first tool call, and OpenCode's free models keep it to the end.
+      - What stays the same: what is sent on and what comes back.
+      Measured on an Apple M4 Pro with 14 plugins installed, uncompressed requests going to a test server on the same computer that said a few words and then held its answers open. "In the app" means the app's own memory setting, tested without its window. The two versions ran in turns, 2 runs each, and the value between the two is shown. Runs differ: 112–113 → 73 MB in the first row, 115–119 → 75 MB in the second, 82–83 → 57–58 MB in the third.
+      Features
+      Other
+      - A contributor’s row now shows which accounts are linked to it, such as gandli on X.
+      Performance Improvements
+      Routing
+      - The gateway now frees the original conversation as soon as a translated reply is spoken, using less memory.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      性能
+      长会话用的是 Anthropic 格式，而供应商用的是另一种格式时，八个回复同时进行，magpie 占的内存从 112 MB 降到 73 MB。
+      比如在 Claude Code 里用一个 OpenAI 格式供应商的模型，就是这种情况。magpie 要把整个会话拆开才能翻译，以前拆出来的内容会一直留到回复结束，可能长达好多分钟。现在回复一说出第一个字就放掉，因为之后再也用不到了。
+
+      | 几个 4 MB 的请求同时来，30 秒后 magpie 的内存（回复还没结束） | 之前（v0.1.8200） | 现在（v0.1.8208） | 变化      |
+      | ------------------------------------------------------------- | ----------------- | ----------------- | --------- |
+      | 八个，应用里                                                  | 112 MB            | 73 MB             | −35%      |
+      | 八个，magpie serve                                            | 117 MB            | 75 MB             | −36%      |
+      | 五个，应用里                                                  | 82 MB             | 57 MB             | −30%      |
+      | 三个，应用里                                                  | 60–75 MB          | 46–47 MB          | −22% 以上 |
+
+      - 谁受益：同时跑着几个长会话，而且 agent 和供应商用的格式不一样的人，哪两种格式都算。
+      - 回复慢的要晚一些：第一个字要等 9 秒时，头半分钟没有变化（八个同时，144 → 143 MB）；请求来了大约一分钟后内存才还回去：147 → 73–74 MB。
+      - 没有明显变化：内存最高点，它出现在请求进来的时候（应用里 159–161 → 158–159 MB）；CPU（五个同时是 0.42–0.44 → 0.45–0.48 秒，工作量相同）；以及 agent 和供应商格式相同的会话（OpenAI 的 Responses 格式，八个同时，71 → 72 MB）。
+      - 和以前一样：中断后供应商能接着写的回复（比如部分 DeepSeek 和 Kimi 模型），要到第一次调用工具时才放掉会话；OpenCode 的免费模型会一直留到结束。
+      - 不变的：发出去和收回来的内容。
+      在 Apple M4 Pro 上测得，装了 14 个插件，请求不压缩，发到本机的测试服务器，服务器先回几个字，然后一直不结束回复。“应用里”是指用应用自己的内存设置来测，没有打开窗口。两个版本轮流跑，各跑 2 次，取两次的中间值。每次结果有差别：第一行 112–113 → 73 MB，第二行 115–119 → 75 MB，第三行 82–83 → 57–58 MB。
+      新功能
+      其他
+      - 贡献者所在的行现在会显示关联到该贡献者的账号，例如 X 上的 gandli。
+      性能改进
+      路由
+      - 网关现在会在翻译后的回复一说出口时就释放原始对话，从而使用更少内存。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/yetone/magpie/releases/tag/v0.1.8208
+  ReleaseTime: 2027-01-01T15:38:13.0000000Z
