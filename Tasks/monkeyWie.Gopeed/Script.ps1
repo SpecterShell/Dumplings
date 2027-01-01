@@ -6,7 +6,7 @@ $Object1 = Invoke-GitHubApi -Uri "https://api.github.com/repos/GopeedLab/gopeed/
 $Context.CurrentState.Version = $Object1.tag_name -replace '^v'
 
 # Installer
-$Asset = $Object1.assets.Where({ $_.name.EndsWith('.zip') -and $_.name -match 'windows' -and $_.name.Contains('amd64') -and $_.name -notmatch 'web' -and $_.name -notmatch 'portable' }, 'First')[0]
+$Asset = $Object1.assets.Where({ $_.name.EndsWith('.zip') -and $_.name -match 'windows' -and $_.name.Contains('amd64') -and $_.name -notmatch 'web|cli|portable' }, 'First')[0]
 $Context.CurrentState.Installer += [ordered]@{
   Architecture         = 'x64'
   InstallerUrl         = $Asset.browser_download_url | ConvertTo-UnescapedUri
@@ -16,7 +16,7 @@ $Context.CurrentState.Installer += [ordered]@{
     }
   )
 }
-$Asset = $Object1.assets.Where({ $_.name.EndsWith('.zip') -and $_.name -match 'windows' -and $_.name.Contains('arm64') -and $_.name -notmatch 'web' -and $_.name -notmatch 'portable' }, 'First')[0]
+$Asset = $Object1.assets.Where({ $_.name.EndsWith('.zip') -and $_.name -match 'windows' -and $_.name.Contains('arm64') -and $_.name -notmatch 'web|cli|portable' }, 'First')[0]
 $Context.CurrentState.Installer += [ordered]@{
   Architecture         = 'arm64'
   InstallerUrl         = $Asset.browser_download_url | ConvertTo-UnescapedUri
