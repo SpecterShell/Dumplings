@@ -20,8 +20,19 @@ if ($TaskUpdate.NeedsMetadata) {
 
     if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
       $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+      $Skip = $false
+      $SkippedHeadingLevel = 0
       $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
-        if ($Node.InnerText -notmatch 'Web installer|Close Krypton before installing|Checksums') { $Node }
+        if ($Node.Name -match '^h([1-6])$') {
+          $HeadingLevel = [int]$Matches[1]
+          if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
+            $Skip = $Node.InnerText -match '(?:^|[^\p{L}\p{N}])(?:Downloads?|Checksums?)\b'
+            if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
+          }
+        }
+        if ($Skip) { continue }
+        if ($Node.Name -eq 'table' -and $Node.InnerText -match 'KryptonSetup|\.exe') { continue }
+        if ($Node.InnerText -notmatch 'Web installer|Close Krypton before installing|Checksums|KryptonSetup') { $Node }
       }
       # ReleaseNotes (en-US)
       $TaskUpdate.CandidateState.Locale += [ordered]@{
