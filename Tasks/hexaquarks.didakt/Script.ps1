@@ -32,7 +32,7 @@ if ($Update.NeedsMetadata) {
             if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
           }
         }
-        if (-not $Skip -and -not ($Node.Name -eq 'table' -and $Node.InnerText -match 'SHA-256')) { $Node }
+        if (-not $Skip -and -not ($Node.Name -eq 'table' -and $Node.InnerText -match 'SHA-256') -and -not ($Node.Name -eq 'p' -and $Node.InnerText -match '^\s*(?:Install\s+Didakt\b|Installation\s+guide\s*$)')) { $Node }
       }
       # ReleaseNotes (en-US)
       $Update.CandidateState.Locale += [ordered]@{
