@@ -1,0 +1,58 @@
+param($Context)
+
+$Release = Invoke-DumplingsTaskSource
+
+# Version
+$Context.CurrentState.Version = $Release.tag_name -replace '^v'
+
+# Installer
+$X64NsisAsset = Select-DumplingsAsset -Assets $Release.assets -NamePattern '_x64-setup\.exe$' -Label 'Windows x64 NSIS installer'
+$Context.CurrentState.Installer += [ordered]@{
+  Architecture  = 'x64'
+  InstallerType = 'nullsoft'
+  Scope         = 'user'
+  InstallerUrl  = $X64NsisAsset.browser_download_url | ConvertTo-UnescapedUri
+}
+$Arm64NsisAsset = Select-DumplingsAsset -Assets $Release.assets -NamePattern '_arm64-setup\.exe$' -Label 'Windows arm64 NSIS installer'
+$Context.CurrentState.Installer += [ordered]@{
+  Architecture  = 'arm64'
+  InstallerType = 'nullsoft'
+  Scope         = 'user'
+  InstallerUrl  = $Arm64NsisAsset.browser_download_url | ConvertTo-UnescapedUri
+}
+$X64MsiAsset = Select-DumplingsAsset -Assets $Release.assets -NamePattern '_x64_en-US\.msi$' -Label 'Windows x64 WiX MSI installer'
+$Context.CurrentState.Installer += [ordered]@{
+  Architecture  = 'x64'
+  InstallerType = 'wix'
+  Scope         = 'machine'
+  InstallerUrl  = $X64MsiAsset.browser_download_url | ConvertTo-UnescapedUri
+}
+
+$Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState
+if ($Update.NeedsMetadata) {
+  try {
+    # ReleaseTime
+    $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
+
+    if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
+      # ReleaseNotes (en-US)
+      $Update.CandidateState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotes'
+        Value  = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+      }
+    } else {
+      Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No meaningful release body for version $($Update.CandidateState.Version)"
+    }
+
+    # ReleaseNotesUrl (en-US)
+    $Update.CandidateState.Locale += [ordered]@{
+      Locale = 'en-US'
+      Key    = 'ReleaseNotesUrl'
+      Value  = $Release.html_url
+    }
+  } catch {
+    Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
+  }
+}
+Complete-DumplingsTaskUpdate -Context $Context -Update $Update
