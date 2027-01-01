@@ -1,0 +1,63 @@
+StateFormat: 2
+State:
+  Version: 0.1.8230
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.8230/magpie-cli-windows-amd64.exe
+  - Architecture: arm64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.8230/magpie-cli-windows-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Performance
+      While many long chats are being answered at once, magpie now takes a little over half the memory it did: 39 MB instead of 71 MB with eight 4 MB requests.
+      magpie kept a copy of each request until its answer was finished, in case it had to be sent again. For a long chat that is several megabytes, held for the minutes an answer can take. Once an answer has started it can't be replaced by another one, so the copy was of no more use. Now magpie lets go of it as soon as the answer has said something.
+
+      | magpie's memory 30 seconds in, answers still coming                     | Before (v0.1.8211) | After (v0.1.8230) | Change |
+      | ----------------------------------------------------------------------- | ------------------ | ----------------- | ------ |
+      | Eight requests of 4 MB at once, Codex's format, in the app              | 71 MB              | 39 MB             | −45%   |
+      | The same, magpie serve                                                  | 75 MB              | 43 MB             | −43%   |
+      | Eight, Claude's format answered by an OpenAI-style provider, in the app | 74 MB              | 40 MB             | −46%   |
+      | The same, magpie serve                                                  | 76 MB              | 42 MB             | −44%   |
+      | Five, Codex's format, in the app                                        | 56 MB              | 36 MB             | −36%   |
+      | Five, Claude's format answered by an OpenAI-style provider, in the app  | 60 MB              | 36 MB             | −39%   |
+
+      - Who gains: people with several long chats running at the same time.
+      - No clear change: one long chat at a time (38 → 37–38 MB with Codex's format, 39 → 40–43 MB with Claude's), and the highest point, which comes earlier, while the requests are read (124 → 122 MB and 160 → 160 MB with eight in the app). When the first word takes long to come (9 seconds in the test), nothing was gained in the first 30 seconds.
+      - CPU: no gain. Five at once in Codex's format may take about 0.02 seconds more for all five together (0.46 → 0.48 seconds).
+      - What stays the same: what is sent on and what comes back. magpie still keeps the request when it is needed until the end: with a provider in Claude's format, until one of its answers that used the cache has shown how it counts the prompt (from then on its requests are let go of early too), and when the agent asks for the answer to be kept so it can go on from it.
+      Measured on an Apple M4 Pro with 14 plugins installed. The requests are made-up conversations of 4.1 MB, sent at once to a test server on the same computer that held its answers open for 35 seconds, the ones in Codex's format through a test plugin. "In the app" means the app's own memory setting, tested without its window. The two versions ran in turns, 2 to 5 runs each, and the middle value is shown. Runs differ: 70–72 → 38–39 MB in the first row, 74–75 → 41–44 MB in the second, 74 → 40 MB in the third, 75–76 → 42 MB in the fourth, 55–78 → 35–37 MB in the fifth, 58–61 → 36 MB in the last.
+      Performance Improvements
+      Routing
+      - The gateway releases a request's body once its reply has been spoken, reducing memory use.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      性能
+      很多长会话同时在出回复时，magpie 占的内存现在只有原来的一半多一点：八个 4 MB 的请求一起来，从 71 MB 降到 39 MB。
+      以前 magpie 会把每个请求留一份，直到回复结束，以防需要重新发送。长会话的一份就有好几 MB，而一条回复可能要出好几分钟。其实回复一旦开始，就不可能再换成另一条，这一份也就用不上了。现在回复一开口，magpie 就把它放掉。
+
+      | 30 秒后 magpie 的内存（回复还没结束）                   | 之前（v0.1.8211） | 现在（v0.1.8230） | 变化 |
+      | ------------------------------------------------------- | ----------------- | ----------------- | ---- |
+      | 八个 4 MB 的请求同时来，Codex 的格式，应用里            | 71 MB             | 39 MB             | −45% |
+      | 同上，magpie serve                                      | 75 MB             | 43 MB             | −43% |
+      | 八个，Claude 的格式、由 OpenAI 格式的供应商回答，应用里 | 74 MB             | 40 MB             | −46% |
+      | 同上，magpie serve                                      | 76 MB             | 42 MB             | −44% |
+      | 五个，Codex 的格式，应用里                              | 56 MB             | 36 MB             | −36% |
+      | 五个，Claude 的格式、由 OpenAI 格式的供应商回答，应用里 | 60 MB             | 36 MB             | −39% |
+
+      - 谁受益：同时开着好几个长会话的人。
+      - 没有明显变化：一次只有一个长会话（Codex 的格式 38 → 37–38 MB，Claude 的格式 39 → 40–43 MB）；最高点也没变，它出现得更早，在读入请求的时候（八个、应用里：124 → 122 MB 和 160 → 160 MB）。如果第一个字很久才来（测试里是 9 秒），前 30 秒里没有减少。
+      - CPU：没有减少。五个 Codex 格式的请求一起来时，五个加起来可能多用约 0.02 秒（0.46 → 0.48 秒）。
+      - 不变的：转发出去的内容和返回的内容。需要用到最后的，magpie 还是会留着：一是 Claude 格式的供应商，要等它有过一次用到缓存的回复、看清它怎么统计提示词（之后它的请求也会提早放掉）；二是 agent 要求保留回复、之后接着用的时候。
+      在 Apple M4 Pro 上测得，装了 14 个插件。请求是编出来的 4.1 MB 会话，同时发给同一台电脑上的测试服务器，它让回复保持 35 秒不结束；Codex 格式的经过一个测试插件。“应用里”是指用应用自己的内存设置来测，没有打开窗口。两个版本轮流跑，各跑 2 到 5 次，取中间值。每次结果会有差别：第一行 70–72 → 38–39 MB，第二行 74–75 → 41–44 MB，第三行 74 → 40 MB，第四行 75–76 → 42 MB，第五行 55–78 → 35–37 MB，最后一行 58–61 → 36 MB。
+      性能改进
+      路由
+      - 网关在回复被朗读后释放请求体，减少内存占用。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/yetone/magpie/releases/tag/v0.1.8230
+  ReleaseTime: 2027-01-01T20:03:27.0000000Z
