@@ -27,33 +27,61 @@ if ($TaskUpdate.NeedsMetadata) {
 
     if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
       $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-      $Skip = $false
-      $SkippedHeadingLevel = 0
-      $ReleaseNotesNodes = for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+      $Section = 'en'
+      $ReleaseNotesEnNodes = [System.Collections.Generic.List[object]]::new()
+      $ReleaseNotesZhNodes = [System.Collections.Generic.List[object]]::new()
+      for ($Node = $ReleaseNotesObject.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
         if ($Node.Name -match '^h([1-6])$') {
-          $HeadingLevel = [int]$Matches[1]
-          if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-            $Skip = $Node.InnerText -match 'Download'
-            if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
+          if ($Node.InnerText -match 'Download|\u4e0b\u8f7d') {
+            $Section = 'skip'
+          } elseif ($Node.InnerText -match '[\u4e00-\u9fff]') {
+            $Section = 'zh'
+          } elseif ($Section -eq 'skip') {
+            $Section = 'skip'
           }
         }
-        if (-not $Skip) { $Node }
+        if ($Section -eq 'en') {
+          $ReleaseNotesEnNodes.Add($Node)
+        } elseif ($Section -eq 'zh') {
+          $ReleaseNotesZhNodes.Add($Node)
+        }
       }
-      # ReleaseNotes (en-US)
-      $TaskUpdate.CandidateState.Locale += [ordered]@{
-        Locale = 'en-US'
-        Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+
+      $EnText = if ($ReleaseNotesEnNodes.Count -gt 0) { $ReleaseNotesEnNodes | Get-TextContent | Format-Text } else { '' }
+      if ($EnText.Length -gt 10000) {
+        $Cut = $EnText.LastIndexOf("`n", 9990)
+        $EnText = if ($Cut -gt 0) { $EnText.Substring(0, $Cut).TrimEnd() } else { $EnText.Substring(0, 9990).TrimEnd() }
+      }
+      if (-not [string]::IsNullOrWhiteSpace($EnText)) {
+        # ReleaseNotes (en-US)
+        $TaskUpdate.CandidateState.Locale += [ordered]@{
+          Locale = 'en-US'
+          Key    = 'ReleaseNotes'
+          Value  = $EnText
+        }
+      }
+
+      $ZhText = if ($ReleaseNotesZhNodes.Count -gt 0) { $ReleaseNotesZhNodes | Get-TextContent | Format-Text } else { '' }
+      if ($ZhText.Length -gt 10000) {
+        $Cut = $ZhText.LastIndexOf("`n", 9990)
+        $ZhText = if ($Cut -gt 0) { $ZhText.Substring(0, $Cut).TrimEnd() } else { $ZhText.Substring(0, 9990).TrimEnd() }
+      }
+      if (-not [string]::IsNullOrWhiteSpace($ZhText)) {
+        # ReleaseNotes (zh-CN)
+        $TaskUpdate.CandidateState.Locale += [ordered]@{
+          Locale = 'zh-CN'
+          Key    = 'ReleaseNotes'
+          Value  = $ZhText
+        }
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
     }
 
-    # ReleaseNotesUrl (en-US)
+    # ReleaseNotesUrl
     $TaskUpdate.CandidateState.Locale += [ordered]@{
-      Locale = 'en-US'
-      Key    = 'ReleaseNotesUrl'
-      Value  = $Object1.html_url
+      Key   = 'ReleaseNotesUrl'
+      Value = $Object1.html_url
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
