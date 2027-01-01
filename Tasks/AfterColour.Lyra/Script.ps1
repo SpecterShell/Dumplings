@@ -21,11 +21,16 @@ if ($Update.NeedsMetadata) {
 
     $EnglishBody = ($Release.body -split '(?m)^---\s*$', 2)[0]
     if (Test-HasMeaningfulReleaseBody -Body $EnglishBody) {
+      $ReleaseNotesDocument = $EnglishBody | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis'
+      $ReleaseNotesNodes = for ($Node = $ReleaseNotesDocument.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+        if ($Node.Name -eq 'p' -and $Node.InnerText -match '^\s*Download:\s*LyraSetup\.exe') { continue }
+        $Node
+      }
       # ReleaseNotes (en-US)
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $EnglishBody | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis' | Get-TextContent | Format-Text
+        Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No meaningful release body for version $($Update.CandidateState.Version)"
