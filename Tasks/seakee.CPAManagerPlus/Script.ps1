@@ -56,20 +56,16 @@ if ($TaskUpdate.NeedsMetadata) {
   try {
     $ReleaseNotesMarkdown = Invoke-RestMethod -Uri "https://raw.githubusercontent.com/cpamp-hq/cpamp/HEAD/docs/release-notes/v$($TaskUpdate.CandidateState.Version)-en.md" | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
     $ReleaseNotesTitleNode = $ReleaseNotesMarkdown.SelectSingleNode('./h2[1]')
-    if ($ReleaseNotesTitleNode) {
-      # ReleaseNotes (en-US)
-      $TaskUpdate.CandidateState.Locale += [ordered]@{
-        Locale = 'en-US'
-        Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesTitleNode.SelectNodes('.|./following-sibling::node()') | Get-TextContent | Format-Text
-      }
+    $ReleaseNotesNodes = if ($ReleaseNotesTitleNode) {
+      $ReleaseNotesTitleNode.SelectNodes('.|./following-sibling::node()') | Where-Object { $_.Name -notin @('details', 'hr') }
     } else {
-      # ReleaseNotes (en-US)
-      $TaskUpdate.CandidateState.Locale += [ordered]@{
-        Locale = 'en-US'
-        Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesMarkdown | Get-TextContent | Format-Text
-      }
+      $ReleaseNotesMarkdown.ChildNodes | Where-Object { $_.Name -notin @('details', 'hr') }
+    }
+    # ReleaseNotes (en-US)
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
+      Locale = 'en-US'
+      Key    = 'ReleaseNotes'
+      Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
     }
 
     # ReleaseNotesUrl (en-US)
@@ -85,20 +81,16 @@ if ($TaskUpdate.NeedsMetadata) {
   try {
     $ReleaseNotesCNMarkdown = Invoke-RestMethod -Uri "https://raw.githubusercontent.com/cpamp-hq/cpamp/HEAD/docs/release-notes/v$($TaskUpdate.CandidateState.Version)-zh.md" | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
     $ReleaseNotesCNTitleNode = $ReleaseNotesCNMarkdown.SelectSingleNode('./h2[1]')
-    if ($ReleaseNotesCNTitleNode) {
-      # ReleaseNotes (zh-CN)
-      $TaskUpdate.CandidateState.Locale += [ordered]@{
-        Locale = 'zh-CN'
-        Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesCNTitleNode.SelectNodes('.|./following-sibling::node()') | Get-TextContent | Format-Text
-      }
+    $ReleaseNotesCNNodes = if ($ReleaseNotesCNTitleNode) {
+      $ReleaseNotesCNTitleNode.SelectNodes('.|./following-sibling::node()') | Where-Object { $_.Name -notin @('details', 'hr') }
     } else {
-      # ReleaseNotes (zh-CN)
-      $TaskUpdate.CandidateState.Locale += [ordered]@{
-        Locale = 'zh-CN'
-        Key    = 'ReleaseNotes'
-        Value  = $ReleaseNotesCNMarkdown | Get-TextContent | Format-Text
-      }
+      $ReleaseNotesCNMarkdown.ChildNodes | Where-Object { $_.Name -notin @('details', 'hr') }
+    }
+    # ReleaseNotes (zh-CN)
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
+      Locale = 'zh-CN'
+      Key    = 'ReleaseNotes'
+      Value  = $ReleaseNotesCNNodes | Get-TextContent | Format-Text
     }
 
     # ReleaseNotesUrl (zh-CN)
