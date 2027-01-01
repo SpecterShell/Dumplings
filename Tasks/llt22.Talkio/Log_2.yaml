@@ -1,0 +1,27 @@
+StateFormat: 2
+State:
+  Version: 2.16.4
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/llt22/talkio/releases/download/v2.16.4/talkio_2.16.4_x64-setup.exe
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/llt22/talkio/releases/download/v2.16.4/talkio_2.16.4_x64_en-US.msi
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      🔒 安全与依赖
+      - 修复依赖安全告警：npm audit fix 更新约 50 个传递依赖（含 dompurify、undici、cross-spawn、parse5、mammoth、mermaid 等），高危/严重告警清零。
+      - @modelcontextprotocol/sdk 升级到 1.32.3，修复 MCP SDK 相关安全公告。
+      - 升级后剩余 11 个告警均为 low / moderate（涉及 i18next、KaTeX、Stackflow 等，需大版本升级），不影响本次发布。
+      🔧 构建与发布
+      - Release 工作流统一改用 npm（npm ci），与 package-lock.json 保持一致，避免因过期 pnpm 锁文件导致构建失败。
+      - 移除过期的 pnpm-lock.yaml，.gitignore 忽略 Playwright 测试产物。
+      🧪 开发体验
+      - 新增 npm run verify：串联 JSON 校验、Biome / TypeScript 检查与 Vitest 单测（36 个测试文件 / 240 个用例）。
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/llt22/talkio/releases/tag/v2.16.4
+  ReleaseTime: 2027-01-01T09:46:49.0000000Z
