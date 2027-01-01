@@ -1,0 +1,86 @@
+StateFormat: 2
+State:
+  Version: 0.99.0
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/openbot-hub/openbot/releases/download/v0.99.0/OpenBot-0.99.0-x64.exe
+  Locale:
+  - Locale: en-US
+    Key: LicenseUrl
+    Value: https://github.com/openbot-hub/openbot/blob/HEAD/LICENSE
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://openbot.run/changelog
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://openbot.run/changelog#v0-99-0
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      New
+      - Agents now know about more OpenBot features and settings when asked how to configure or use them, including Glide, Wisper, Read aloud, Profile, Billing, Invite friends, Notification rules, Keyboard shortcuts, Smart Turn, Google Meet, App Studio, Workflows, Dashboards, Side questions, Browser extension, Obsidian plugin, Server Personality, Audit log, Storage, Background processes, Data retention, Sites, Custom providers, SSO and SCIM, and phone features such as App lock, Android Assistant, Widgets, and Apple Watch.
+      - Add Pokka Mini and Pokka as local reply voices on desktop. OpenBot can now read Chinese, Cantonese, Persian, Arabic, Thai, Urdu, Bengali, and mixed Chinese-English replies aloud on this computer without an API key.
+      - Agents have a new avatar style, Glow: 24 soft, glowing characters, such as a star, a king and a wizard. Choose it for each agent in the agent's settings. Each character has its own colors, and you can also choose a color. Plush stays the default style.
+      - You can change the avatar style of all agents at the same time: in Agent defaults, go to Avatar style and choose Set all. Each agent keeps its color and eyes, and you can undo the change. New agents start with the style that all your agents have.
+      - Pause all notifications on all your devices for 1 hour or until tomorrow.
+      - Experimental: agents can now run on another of your computers. Add a VPS, a PC or a laptop that you own in Server Settings > Sharing, then select the computer under Effort in the model picker of a chat. Claude or ChatGPT then works on that computer, with its own shell and AI sign-in. The choice in the main chat also applies to the threads, routines and channels of the agent, and a thread can have its own. Both computers need this version of OpenBot.
+      - Work on another computer continues when your computer sleeps, loses its connection or closes OpenBot. When OpenBot is back, the chat shows what the agent did and follows it to the end. When the agent needs a memory or another OpenBot tool, it waits for your computer.
+      - OpenBot can install itself on your VPS over SSH. Select "New server on another computer", write an address such as root@203.0.113.7, and select "Install over SSH". It uses your SSH key. Agents then reach the VPS over SSH, and over the usual connection when SSH does not answer. For a computer that you already have, open Server Settings > Sharing and select "Add computer". Pick a computer from your SSH settings, or write its IP address, username and port. OpenBot looks for OpenBot there, connects it, and installs nothing until you ask for it. You need no terminal: OpenBot checks the SSH key of your runner by itself, and asks you one time to trust a new computer.
+      - Server Settings > Sharing lists the computers that you added and how each one is connected. A map shows them around this computer. Remove a computer to bring its agents back, and add it again at any time, over SSH or from your account. The copied files, and an OpenBot that you installed there, stay on that computer until you delete them.
+      - Give each of your computers its own name and icon in Server Settings > Sharing. Select one of 20 icons or upload an image. The model picker shows them.
+      - Memories, chats and channels stay on one computer, so all agents share the same knowledge. The files of the agent and the shared folder are copied between the two computers, with no need for Git. A file over 20 MB is copied only when the agent needs it; the agent knows that it exists and gets it by itself. When a file changed on both, OpenBot keeps both versions. Deleted files stay recoverable for 30 days.
+      - Settings > Voice has a new speech model, Cohere Transcribe 2 Nano. It runs on your computer, it is fast, and it knows 14 languages. You set the language that you speak. The download is 494 MB. You can also select it for a joined server.
+      - Connect Google Search Console in Marketplace > Apps. Agents can list your sites, read clicks, impressions, click rate and position by search, page, country, device or date, and check whether Google indexed a page. You sign in with Google, and agents can only read. A joined server must have this version too.
+      - Agents on a joined server can now browse through your own computer. Open the settings of an agent and turn on "Browse through my computer" in the new Browser group. All agents on that server then use the internet connection of your computer while OpenBot is open there, and the connection of the server when it is not. The group shows if your computer is online. The same switch is in Server settings > Browser profiles.
+      - When a site blocks the browser of an agent on a server, the agent can show a card in the chat that opens "Browse through my computer".
+      - Settings > Glide has a Speed list in place of the Fast mode switch: Standard, Fast and, when you choose a Codex model that has it on your account, Ultrafast. Your Fast mode choice stays. On a joined server, update the server to use Ultrafast.
+      - You can select Čeština (Czech) in the desktop app, in the web client, and on the OpenBot website.
+      - Ask in the main chat, and the agent can continue a thread that you opened. The answer also comes back to the main chat. Before, the agent could continue only the threads that it started itself, so it opened a new one. On a joined server, update the server too.
+      - Jump straight to an older date in a long agent chat. The markers at the side of the chat now show dates that are not loaded yet. Click a date to open the chat there. Before, you had to load the older messages in small steps. This works on this computer, on joined servers that have this version, and in the web client.
+      - ChatGPT (Codex) agents with an approved account and model now show a Daybreak choice in the model picker and Agent settings (Standard, Daybreak Blue, and Daybreak Red when approved) and send the selected program on each turn. Standard stays the default. On a joined server, update the server to change Daybreak.
+      - Proactivity now also uses the messages that you send in channels. A reminder or a promise that you write in a channel is saved in Follow-ups with the name of the channel, and it opens the original message. Only you get the alert. To leave a channel out, clear it in Settings > Proactivity > Sources > Edit.
+      - A task that an agent gives to another model can use the connected apps of that agent. Before, the other model had no connected apps. The access and approval settings of the agent also apply to the other model. If the agent asks before it uses an app, a ChatGPT model asks in the chat of the agent before each change. The question names the model and the app, and shows what the model will do, such as the title and text of a new note. A model that cannot ask gets no apps and tells the agent. An agent on a joined server needs the new version on that server.
+      - Let chosen agents use a shared computer without a message from you. In Server Settings > General > Your computer, Use without my message lets no agents, chosen agents or all agents use the computer in routines, in channels and for other agents. It is off by default. Work that starts from an email, a webhook, a script, an MCP client or an outside chat still cannot use the computer, and a routine or a workflow that such work creates or changes cannot use it either. This computer and the server both need this version.
+      - Talk with Claude, GPT and Gemini agents in Fast voice on the desktop. A quick model answers in a moment and tells you what happens, while your agent does the work. You can interrupt, add details, ask for the status, give a second task or say "stop" at any time. Turn it on in Settings → Voice. On a joined server, the server needs the new version.
+      - Channels now keep the recording of a message that you speak, and you can play it again. The replies of agents in channels have a button to read them aloud. On a joined server, the server needs the new version.
+
+      Improved
+      - A reply to an email now starts with the same people in Cc, and in Bcc when you used Bcc earlier in the conversation, so nobody is left out. To answer only the sender, click "Reply only to" and their name in the Cc row. Click "Reply all" to add everyone again. If you were possibly a hidden (Bcc) recipient, Cc starts empty so that your answer does not show it.
+      - Redesigned in-chat setting link cards as compact, content-hugging shortcuts with real section icons, cleaner de-duplicated paths, and smooth expansion for longer setting titles.
+      - The screen to create an agent is new. The name that you type makes the avatar: each name gets its own face, and it is different from the faces of your other agents. Random face gives you a new face, and you can also choose one from the list. In the desktop app, the screen opens on top of your chat.
+      - Notification settings are simpler. Choose once what OpenBot tells you about: all activity, only when it needs me, nothing, or the kinds that you select. Add an exception only for a server, agent or channel that must be different.
+      - "Mute server" is now "Pause" in the server menu, together with the other notification choices of that server. A pause lasts for 1 hour or until tomorrow, stops everything from the server, and applies on all your devices. For a joined server, update the server too. Before, "Mute" in the menu and "Mute" in the settings did different things.
+      - The "Desktop notifications" switch is gone, because the settings now apply to all your devices. If you turned it off, it stays off, and the settings show how to turn it on.
+      - The settings for the phone and watch are now one choice: always, after some time away from the computer, or never.
+      - Keep TinyASR as the default local speech model, rank Parakeet Ultra first for English and European languages in Settings > Voice and Settings > Wisper, add separate Automatic model updates toggles (enabled by default) for dictation and spoken replies, and show a dismissible upgrade banner in those settings plus a one-time toast after chat or Wisper dictation when a newer version replaces the model, or when the model is retired or is a poor fit for the user's languages. TinyASR does not get a suggestion for the languages that it supports.
+      - Use Parakeet Ultra as the default speech model for new Google Meet setups. Existing installations with Parakeet TDT 0.6B v3 on disk keep it until changed.
+      - Move existing installations with no saved model choice from Parakeet TDT 0.6B v3 (and from Whisper large-v3 turbo in Arabic, Bengali, Hindi, and Tamil) to TinyASR automatically, and grade Whisper large-v3 turbo lower on Hindi and Tamil.
+      - Read replies and selected text aloud with Pokka Mini by default on desktop. It starts to speak sooner and makes fewer mistakes in English and German than Supertonic 3. On a Mac with Apple silicon, OpenBot selects Pokka when Polish is one of your preferred languages. If you already selected or downloaded a voice model, OpenBot keeps it.
+      - Settings > Read aloud no longer says that OpenBot always uses Supertonic 3 to read selected text.
+      - The browser profile of an agent is now in the Browser group of the agent settings. Before, it was in Advanced.
+      - When you open a setting that an agent suggests in a chat, a soft dotted frame in the color of the agent now shows you the setting until you click outside it or press Esc. This also works in the web client, which before opened only the settings page.
+      - In the web client, a suggestion for the interface size or a font now tells you to open it in the OpenBot app. Before, it opened a page that does not have this setting.
+      - More links to a setting now show you where it is. OpenBot marks the setting with a soft dotted frame when you open it from an update notice, from the "connect your phone" step of the first morning card, from the notification settings of one server, and from Connect for a provider that uses an API key.
+      - When an agent in your Chrome asks before it types a password or payment data, signs in, or downloads a file, the page now shows a soft dotted frame around the field or button that the question is about. The frame goes away when you answer or take over the tab.
+      - When you ask Glide where something is, it now marks the place with the same soft dotted frame. Drawings and diagrams keep their solid lines.
+      - Show the soft dotted frame around the message, dashboard card or page part that you jump to. The frame stays until you click outside it or press Escape. Before, the mark on a message or a card went away after 2 seconds.
+      - Show the soft dotted frame around the message that a search result, a follow-up or a routine run opens, around the Memory setting that you choose in global search, and around the run that you choose above the chat. The frame stays until you click outside it or press Escape.
+      - Update the Terms & Conditions. They now cover credits, the referral program, App Studio, hosted websites, the Vault, agent payments, proactivity and account deletion. Send refund requests to refund@openbot.run.
+      - In Google Meet, the face of your agent now fills its camera picture, so you can see it in a small tile. It looks at you when someone speaks, looks up while it prepares a reply, and looks happy when it answers.
+      - When a ChatGPT agent asks to use an app, the question names the agent and the app, and shows what the agent will do. Before, it showed technical text such as run tool "create_note".
+      - In a voice conversation, agents give shorter spoken answers and say a short sentence before longer work. The voice starts to read an answer while the agent still writes it.
+      - All cards in the chat have one clean design: a clear title, one short hint, simple rows, and the main button at the right.
+      - The width of a card follows its text, so short hints and answers stay on one line.
+      - Permission cards name the agent that asks, show what it wants to do in readable rows, and say what "Always allow" covers.
+      - Question cards have a letter for each answer, a row for your own answer, and Back beside Next. Press the letter to answer, or type it in the message field. When you can choose more than one answer, each answer has a checkbox. All hints in one card have the same position.
+      - Codex agents ask to use an app with the same permission card as other agents, not with a numbered question.
+      - App sign-in cards show the app and the sign-in button on one row.
+      - Browser cards try again when the picture of the page does not load. If there is still no picture, the card does not show an empty box.
+      - On a desktop computer, the automatic "Threads at the same time" limit now follows the memory of the computer, for example 16 threads with 16 GB. Before, there was no limit. A limit that you chose, also "Unlimited", stays the same.
+      - When many agents start at once on a desktop computer, OpenBot starts up to four, checks the memory, and then starts the next ones. Your own messages do not wait for this check.
+
+      Security
+      - Update the WebSocket package that OpenBot uses for live connections. A person who could reach the server could send special messages that used much processor time or memory. Also update the packages for diagrams and YAML files to versions with security fixes.
+      - An agent that runs on Oh My Pi with "Local scripts" set to "Full" no longer gets the access token of Local scripts in its chat. Before, on macOS and Linux, Oh My Pi added the token to the chat and sent it to the model provider.
+  ReleaseTime: 2027-01-01T11:46:18.0000000Z

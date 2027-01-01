@@ -1,0 +1,34 @@
+StateFormat: 2
+State:
+  Version: 1.1.5
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/bfloat16/codex/releases/download/v1.1.5/codex-1.1.5-x86_64-pc-windows-msvc.zip
+    NestedInstallerFiles:
+    - RelativeFilePath: codex-1.1.5-x86_64-pc-windows-msvc\bin\codex.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      破坏性变更与清理
+      - 统一 Windows 沙箱后端为 elevated
+        - 移除 codex-mxc-sandbox crate、mxc-sdk 依赖、MXC 运行时接入以及 unelevated / legacy restricted-token Windows 沙箱后端（删除 crates/mxc-sandbox、crates/sandboxing/src/windows_mxc.rs 与 crates/windows-sandbox-rs/src/unified_exec/backends/legacy.rs 等）。
+        - 仅保留基于专用沙箱账号的 windows.sandbox = "elevated" 后端；旧的 windows.sandbox 别名与 features.experimental_windows_sandbox / features.windows_sandbox 开关统一映射到 Elevated，原有 unelevated 配置需更新为 elevated。
+        - 同步更新 app-server-protocol（移除 WindowsSandboxSetupMode::Unelevated 及对应 JSON/TS schema）、config.schema.json、deny.toml、Cargo.lock、codex doctor 与 TUI 沙箱设置/重试弹窗及快照（新增 windows_sandbox_prompts_tests.rs）。
+        - 补全 crates/core/README.md 标点并更新说明。
+      新功能与修复
+      - Windows 沙箱默认 Shell 启动探测与回退
+        - 新增 windows_shell_candidates 与 environment_selection::windows_shell::ShellProbe，在 Windows elevated 沙箱本地会话中按 Git Bash -> pwsh -> powershell -> cmd 顺序实际启动探测并缓存已验证的 shell 与 PowerShell 版本；失败时在下一回合重试，且无可用 shell 时显式提示 unavailable。
+        - 同步对齐 <environment_context> 的 <shell> / <shell_version>、工具说明（新增 Pwsh / Cmd / Unavailable 指引），并在已验证路径上跳过 PowerShell 二次回退；当继承环境变量存在 SHELL 且未显式覆盖时，随实际执行的 shell 程序同步更新。
+        - 新增单元测试 windows_shell_tests.rs、集成测试 crates/core/tests/suite/windows_sandbox_tests.rs 与渲染测试 sandbox_shell_change_updates_executable_and_version_together。
+      提示词与维护
+      - 明确主代理与子代理的后台等待语义
+        - 拆分 background_wait 为 ROOT_WAIT_REMINDER 与 SUBAGENT_WAIT_REMINDER，并在 models.json、默认基础指令及 agent / yield / monitor / exec_command / MCP 工具提示词中说明：主代理在仅剩等待后台工作时可直接结束当前回合（报告到达后会自动开启新回合），子代理仍需单独调用 yield。
+        - 删除 6 个未被引用的旧版提示词文件（crates/core/gpt-*.md 与 crates/core/templates/model_instructions/gpt-5.2-codex_instructions_template.md）。
+      - 发行版号升级至 1.1.5。
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/bfloat16/codex/blob/HEAD/changelog.md#115-2027-01-01
+  ReleaseTime: 2027-01-01T12:19:30.0000000Z
