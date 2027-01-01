@@ -1,0 +1,56 @@
+StateFormat: 2
+State:
+  Version: 0.2.0
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/zzzgydi/verge/releases/download/v0.2.0/Verge-windows-x86_64-setup.exe
+  - Architecture: arm64
+    InstallerType: inno
+    InstallerUrl: https://github.com/zzzgydi/verge/releases/download/v0.2.0/Verge-windows-arm64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      从 0.1.x 升级 / Upgrading from 0.1.x
+      0.2.0 与 0.1.x 不兼容。 配置和设置不会自动迁移，旧版导出的设置文件也无法导入。升级前请保存订阅地址、原始 YAML 和自定义脚本，并备份整个数据目录。手动替换应用前，请先关闭系统代理和 TUN，再从托盘或菜单栏退出 Verge。升级后请重新导入配置并检查网络设置。使用 TUN 时请更新 Helper。
+      Verge 0.2.0 is incompatible with 0.1.x. Profiles and settings do not migrate, and the new app cannot import old settings exports. Save your subscription URLs, original YAML files and custom scripts, then back up the entire data directory. Before a manual replacement, disable the system proxy and TUN and quit Verge from the tray or menu bar. Reimport your profiles, review network settings and update the helper if you use TUN.
+      主要更新
+      - 节点池与自组装配置 — 从订阅、本地配置或手动导入的节点中选择线路，批量测速、查询出口 IP，搭建代理链、策略组和分流规则。保存组装方案后可以随时调整并重新生成。
+      - 处理链与脚本 — 按顺序应用 YAML 覆写、规则和 JavaScript，单独启停每一步。脚本可先存草稿，已发布的版本继续运行。
+      - 规则集与本地 MCP — 集中管理规则集。授权的 AI 客户端可以检查节点、比较中转线路、查看规则集引用和预览配置改动。
+      - 跨平台安装与更新 — Windows 新增安装器，Linux 新增 ARM64 和多种软件包。应用内可选择正式版或测试版通道，安装前核验清单签名和下载包。
+      What’s new
+      - Node Pool and composed profiles — Test latency in batches and check exit IPs. Combine nodes from subscriptions, local profiles and manual imports into proxy chains, groups and routing rules. Save a recipe to edit and regenerate the profile later.
+      - Pipelines and scripts — Apply YAML overrides, rules and JavaScript in order. Toggle individual steps or save a draft while the published script keeps running.
+      - Rule sets and local MCP — Manage rule sets in one place. Authorized AI clients can inspect nodes, compare relay routes, check references and preview changes.
+      - Desktop installation and updates — Windows gains a per-user installer. Linux gains ARM64 builds and additional package formats. Choose Stable or Beta for in-app updates. Verge checks the signed manifest and downloaded package before installing.
+      下载安装 / Downloads
+
+      | 平台 / Platform           | 安装包 / Package                     |
+      | ------------------------- | ------------------------------------ |
+      | macOS 15+ (Apple Silicon) | DMG                                  |
+      | Windows x64               | Setup / ZIP                          |
+      | Windows ARM64             | Setup / ZIP                          |
+      | Linux x64                 | tar.gz / deb / rpm / Arch / AppImage |
+      | Linux ARM64               | tar.gz / deb / rpm / Arch / AppImage |
+
+      - macOS — 将 Verge.app 拖入「应用程序」。本版使用临时签名，未经 Apple 公证，Gatekeeper 可能阻止打开。Drag Verge.app to Applications. This build is ad hoc signed and has not been notarized by Apple. Gatekeeper may block it. The macOS ZIP is for in-app updates.
+      - Windows — 安装器和应用尚未使用 Authenticode 签名。Windows may show “Unknown publisher” for the unsigned installer and application.
+      - Linux — 官方归档基于 Ubuntu 24.04（glibc 2.39）。Official archives target Ubuntu 24.04 (glibc 2.39). Extract the full archive and run ./verge-gpui.
+      包含 Mihomo 1.19.36 和 Verge Tap 0.1.0。每个安装包均附有 SHA-256 校验文件。All packages include Mihomo 1.19.36 and Verge Tap 0.1.0. Each download has a matching SHA-256 file. Verge 0.2.0 verifies app updates using the ML-DSA-65 signature on the update manifest.
+      已知限制 / Known limitation — 在 macOS 上，Mihomo 可能无法识别本机回环连接的发起进程，按进程名抓包时可能漏掉这些请求。On macOS, process-based capture rules may miss loopback traffic when Mihomo cannot identify the originating process.
+      中文使用指南 / User guide / Code signing policy / Desktop privacy policy / Full changelog
+      Core package SHA-256 checksums
+      3eda70e1c319a31e0f2ef1ff941b7cf7507283ae705b8492b3050be078a08674  Verge-macos-arm64.dmg
+      0a8e4fe106570b1b83e8a094b7c484dd1e4a0675eaa986f6c6a697a4a1feee2b  Verge-macos-arm64.zip
+      2b77979339666716534654c9c38e9d7b03062cf7bee5401bdc6a9dce2b5c83c0  Verge-windows-x86_64.zip
+      23e45c90f1c98e61c96c44eb70ac163816f482595378972d85fca7beb3b667fa  Verge-windows-x86_64-setup.exe
+      6178f3dc8b221689b5cb45ed75ab587e76359f4374e656bfaa040663d979ffe2  Verge-windows-arm64.zip
+      893b20e86cfac248c0b9dd16d464af777cd34c25dec8fca3a55d0cb2794f40cd  Verge-windows-arm64-setup.exe
+      075edf6e68fcb25f1e282bf40663d2674a3e91f76a5a0c23c3f9174b8e1e2f43  Verge-linux-x86_64.tar.gz
+      3bf85a045065967fa6d22d48cef0cef3f804ea65bd6a8196c041379ed70153e8  Verge-linux-arm64.tar.gz
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/zzzgydi/verge/releases/tag/v0.2.0
+  ReleaseTime: 2027-01-01T04:27:38.0000000Z

@@ -1,0 +1,34 @@
+StateFormat: 2
+State:
+  Version: 3.0.0
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/BitterSecurity/Decepticon/releases/download/v3.0.0/decepticon-windows-amd64.exe
+  - Architecture: arm64
+    InstallerType: portable
+    InstallerUrl: https://github.com/BitterSecurity/Decepticon/releases/download/v3.0.0/decepticon-windows-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Decepticon v3.0.0
+      Highlights
+      - The OSS launcher now starts the Rust Quantum agent runtime. The terminal CLI is the supported OSS interface; the legacy web dashboard has been removed.
+      - OpenShell 0.1.15 runs through the authenticated gateway. The legacy Compose sandbox service and SANDBOX_URL configuration have been removed.
+      - Artifact writes, interrupted model replies, and cancellation reporting have additional safeguards.
+      Breaking changes and upgrade scope
+      This release is qualified for new installations. Existing v2.2.2 conversations do not automatically resume in v3. Keep the v2 home and Compose volumes, and use a separate DECEPTICON_HOME and DECEPTICON_STACK_NAME for v3. The optional decepticon migrate command is experimental: an installed v2.2.2 migration test failed during bridge-checkpoint verification. v3 data cannot be converted back to v2. See the installation boundary and migration tracker #1254.
+      Existing Compose customizations for the old sandbox service must use the current OpenShell gateway configuration. The gateway, supervisor, sandbox and SDK must use matching OpenShell versions.
+      The release build now compiles Quantum images separately on native amd64 and arm64 runners, with serialized Cargo download caches and Git CLI fetches. Build correction #2385.
+      Verification
+      - Release source: d2623425816afd98e1b57d1af7d80e6bf6562627. Full manual source CI 53171305304 passed at this exact SHA (36 success, 2 PR-only skips, 0 failures).
+      - In an isolated new-install QA stack, the source-built launcher and Codex OAuth model returned DECEPTICON_V3_QA_OK to a TUI prompt. Stopping the services and reattaching with the same home restored the conversation. CLI service status and MCP initialization, 21-tool listing, and decepticon_list_graphs passed. Cloud rootless Docker required a local OpenShell bind override and proxy exclusions; the sandbox image was an Alpine fixture. TUI reconnaissance was not completed.
+      - OpenShell admission run 53156347279 passed mTLS create, Ready, execution and deletion with the current gateway, official supervisor and Alpine fixture.
+      - Published v2 migration probe 53152790267 failed the actual import after successful preflight; v2 source hashes were unchanged. This is outside the v3.0.0 new-install support scope.
+      - Candidate build 53173931902 succeeded at the exact release commit. The downloaded launchers, config and skills matched their checksums. All eight versioned image manifests matched image-digests.txt; each digest had a verified keyless signature and OCI SBOM attestation. The candidate workflow also checked the Linux launcher, rendered image tags and a response from the pinned LiteLLM image.
+      - A full second local smoke test of the downloaded candidate images could not finish in the Cloud QA instance: its rootless Docker vfs driver exhausted the 32 GB disk while extracting the default images. An isolated nested Docker attempt could share layers but lacked the network namespace permission needed to run containers. The live Codex TUI result above used the source-built launcher and runtime images before the release build correction. The corrected release commit passed full CI and the candidate image build; this environment limit leaves the downloaded-image end-to-end smoke unverified.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/BitterSecurity/Decepticon/releases/tag/v3.0.0
+  ReleaseTime: 2027-01-01T18:32:24.0000000Z
