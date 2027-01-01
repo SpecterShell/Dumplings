@@ -123,17 +123,20 @@ The updater also has an explicit service-backed partial-analysis mode. It is not
 
 Full analysis extracts only the first authored `NestedInstallerFiles` path for a non-portable ZIP route. It does not expand ZIPs for portable metadata. For known installer families, a definitive type mismatch throws. Incomplete metadata can warn and preserve existing values. Generic `exe` parsing is best effort.
 
-Parser metadata refreshes these authored fields when they already exist and the task did not override them:
+Parser metadata refreshes these fields when the task did not override them (note that overriding either `ProductCode` or `AppsAndFeaturesEntries` in a task entry treats the entire ARP pair as task-owned and skips automatic ARP rebuilding):
 
-- installer `ProductCode`
+- installer `ProductCode` and `AppsAndFeaturesEntries` through the unified `WinGetArpPipeline` when family confidence is high, slice selection succeeds, and the parser proves a visible `Product` ARP owner:
+  - existing `ProductCode` is updated (and hoisted to installer level when all visible entries share one code), while `RandomPerInstall` installers remove stale `ProductCode` values; absent `ProductCode` and `UpgradeCode` are never auto-added
+  - cross-family visible ARP (such as a hidden MSI registering a custom `exe` key) automatically materializes `AppsAndFeaturesEntries[0].InstallerType: exe` and strips stale MSI `UpgradeCode` values
+  - `DisplayName` and `Publisher` are evaluated against all final locale manifests after locale updates and retained only when normalized values differ
+  - `DisplayVersion` is compared with `PackageVersion` via `WinGetVersion` normalization; when absent in the previous manifest but normalized-different, the pipeline retains `AppsAndFeaturesEntries[].DisplayVersion` and logs a warning
 - `InstallationMetadata.DefaultInstallLocation`
-- existing `AppsAndFeaturesEntries` values such as `DisplayName`, `DisplayVersion`, `Publisher`, `ProductCode`, and `UpgradeCode`
 - MSIX/AppX identity, signature, minimum OS, platform, and capability fields
 - an existing non-package `MinimumOSVersion` when the parser proves it
 
 Keep authored scope, dependencies, associations, and locale identity separate from parser refreshes. The final model still follows the shared [Apps & Features](../../../author-winget-manifest/references/manifest/apps-and-features.md) and [elevation](../../../author-winget-manifest/references/manifest/defaults-and-return-codes.md#elevationrequirement) cleanup rules.
 
-The parser also does not add every absent optional field. Author the desired manifest shape first. Subsequent task runs keep parser-owned fields current.
+The parser does not add every absent optional field (for example, `ProductCode`, `UpgradeCode`, `Scope`, or `Dependencies`). Author the desired manifest shape first. Subsequent task runs keep parser-owned fields current.
 
 ## Release date
 

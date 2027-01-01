@@ -70,10 +70,9 @@ Installers:
   ProductCode: <CustomARPProductCode>
   AppsAndFeaturesEntries:
   - InstallerType: exe
-    UpgradeCode: <UpgradeCode>
 ```
 
-The Apps & Features entry exists because the visible ARP type differs from the installer type. Any evidenced upgrade code comes from the MSI (never from the custom EXE uninstall key). Known example: `IPEVO.Vurbo-ai`.
+The Apps & Features entry exists because the visible ARP type differs from the installer type. Do not include the hidden MSI's `UpgradeCode` under `InstallerType: exe`: WinGet's `ARPHelper.cpp` only looks up MSI `UpgradeCodes` for ARP entries with `WindowsInstaller=1`, whereas manifest `UpgradeCode` values are still indexed unconditionally as strong match fields. Known example: `IPEVO.Vurbo-ai`.
 
 ## InstallShield MSI package
 
@@ -107,9 +106,8 @@ Installers:
   ProductCode: '{MSI-PRODUCT-CODE}.msq'
   AppsAndFeaturesEntries:
   - InstallerType: exe
-    UpgradeCode: <UpgradeCode>
 ```
 
-Choose the outer `InstallerType` from the MSI builder. This shape uses `wix` for the WiX-authored Figma machine installer. Other known `.msq` examples include `Dizzion.Frame`, `MuteMe.MuteMe`, and `Tulip.TulipPlayer`.
+Choose the outer `InstallerType` from the MSI builder, and omit the hidden MSI's `UpgradeCode` because the visible `.msq` or custom EXE uninstall key does not set `WindowsInstaller=1` and WinGet will not scan `UpgradeCode` for it. This shape uses `wix` for the WiX-authored Figma machine installer. Other known `.msq` examples include `Dizzion.Frame`, `MuteMe.MuteMe`, and `Tulip.TulipPlayer`, and custom non-GUID WiX EXE ARP keys such as `observIQ.BindplaneOTelCollector` follow the same shape.
 
 Velopack-generated MSIs use the same custom-entry pattern with a visible `MSI:<PackageId>` key. For example, the Tower MSI hides its GUID-based native entry with `ARPSYSTEMCOMPONENT=1` and explicitly writes `Software\Microsoft\Windows\CurrentVersion\Uninstall\MSI:Tower` without `WindowsInstaller=1`. The MSI artifact therefore has a native `{GUID}` product code, while the visible WinGet-matchable entry is EXE-style with installer-level `ProductCode: MSI:Tower`. Do not strip the prefix or reuse the Velopack EXE key `Tower` for the MSI entry.

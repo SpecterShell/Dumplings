@@ -37,7 +37,7 @@ Resolve-MsiARPInstallContext -ProductCode '{PRODUCT-CODE}'
 WinGet correlates manifests with installed entries through exact keys and normalized name/publisher evidence:
 
 - `ProductCode` matches the ARP uninstall key.
-- `UpgradeCode` expands to products registered for that MSI upgrade code.
+- `UpgradeCode` expands to products registered for that MSI upgrade code. In `winget-cli` (`ARPHelper.cpp`), `UpgradeCodes` are queried **only** for ARP entries with `WindowsInstaller=1` (`InstalledType = Msi`); EXE-style ARP entries never produce an installed `UpgradeCode`, so do not attach a hidden MSI's `UpgradeCode` to an `AppsAndFeaturesEntries` item with `InstallerType: exe`.
 - `PackageFamilyName` matches AppX/MSIX packages.
 - Normalized `DisplayName`/`PackageName` plus `Publisher` provides fallback identity.
 
@@ -106,4 +106,4 @@ Every change includes `Before` and `After` objects with stable registry identiti
 
 ## Source trace
 
-The helper behavior follows winget-cli's installed source, ARP correlation, manifest comparator, and AppX inventory implementations in [microsoft/winget-cli](https://github.com/microsoft/winget-cli). Dumplings keeps provider-neutral registry collection in `Plugins/WinGet.Inventory/Libraries/Infrastructure/ARP.psm1`, shared registry evidence in `Plugins/Installer.Toolkit/Libraries/Infrastructure/InstallerEvidence.psm1`, and WinGet normalization and matching in `Plugins/WinGet.Inventory/Libraries/WinGet/WinGetMatching.psm1`, all relative to `Modules/Dumplings.Plugins`.
+The helper behavior follows winget-cli's installed source, ARP correlation, manifest comparator, and AppX inventory implementations in [microsoft/winget-cli](https://github.com/microsoft/winget-cli). Dumplings keeps provider-neutral registry collection in `Plugins/WinGet.Inventory/Libraries/Infrastructure/ARP.psm1`, shared registry evidence and the unified inspection contract in `Plugins/Installer.Toolkit/Libraries/Infrastructure/InstallerEvidence.psm1` and `Plugins/Installer.Toolkit/Libraries/Infrastructure/InstallerInspectionContract.psm1`, family-agnostic ARP manifest projection in `Plugins/WinGet.Analysis/Libraries/WinGet/WinGetArpPipeline.psm1`, and WinGet normalization and matching in `Plugins/WinGet.Inventory/Libraries/WinGet/WinGetMatching.psm1`, all relative to `Modules/Dumplings.Plugins`.
