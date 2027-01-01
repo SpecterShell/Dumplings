@@ -1,0 +1,121 @@
+StateFormat: 2
+State:
+  Version: 0.2.4
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.2.4/Kettu-0.2.4-x64-setup.exe
+  - Architecture: arm64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/KettuAI/Kettu/releases/download/v0.2.4/Kettu-0.2.4-arm64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Brings calmer workflows that live as cards inside your conversation with step skipping and early finish, adds pop-out session windows, redraws Markdown tables and inline reply diagrams cleanly inside the reading column, speeds up live streaming, thread storage, and Marketplace browsing, and ships broad fixes from 37 community contributors.
+      What changed
+      New
+      - Workflows In-conversation workflow cards: Shows a running workflow as a collapsible card directly inside the originating conversation and lets you answer waiting prompts inline (#14109, #14724, #14775).
+      - Workflows Skip steps and finish early: Lets you leave out unneeded steps, step back to adjust a result, or wrap up early with "Good as it is" (#8396, #14723, #14755, #14783, thanks @kyonefq).
+      - Workflows Live task adjustments: Lets the agent update its own workflow plan mid-run via manage_task (#5250, #14757, thanks @mjnhmd).
+      - Sessions Pop-out windows: Opens any session in its own standalone window for side-by-side work (#4241, #14816, thanks @ShaoClean).
+      - Sessions Inline web images: Loads and previews external web image links directly inside replies (#9273, #14754).
+      - Markdown Plain-row tables: Redraws Markdown tables as clean plain rows so multi-column Chinese and wide tables stay readable at narrow widths (#13647, #14815).
+      - Diagrams Column-fitted replies: Keeps inline Mermaid and SVG diagrams inside the reading column and prevents nested same-name Mermaid groups from hanging the window (#14498, #14758, #14785, thanks @qq01-hub).
+      - Sidebar Open-work indicators: Marks chats that still have active or open work in the sidebar (#14349, thanks @cyancity).
+      - Composer Always-visible quota tooltip: Shows remaining quota in the agent rail tooltip on both new and existing sessions (#6784, #14321, thanks @Oct1AtJoe, @urzeye).
+      - Routines New-routine examples: Displays ready-to-use examples in the new Routine form (#13990, thanks @feuvan).
+      - Plugins Child-session tool calls: Allows plugins to invoke tools.call targeting child sessions (#14576, thanks @LiWithDream).
+      - Marketplace Partner cards: Adds FlyMux and APIKEY.FAN partner cards to Marketplace Discover (#14715, #14726).
+      Improved
+      - Workflows Quieter suggestions: Suggests workflows only when asked or for genuinely large work, keeping generated plans concise (#14709, #14728).
+      - UI Unified toasts: Standardizes toast width, fans stacked toasts out card by card, and uses a single toast format for every archive action (#14772, #14782).
+      - UI Side panel behavior: Collapses the side panel automatically when its last tab closes, draws a crisp resting edge, and resizes content live as you drag (#14771, #14773, #14774, #14812).
+      - Performance Faster streaming replies: Reveals streaming Markdown replies in small batches and draws live replies in fewer steps while typing (#14721, #14799, #14825).
+      - Performance Compact thread storage: Writes new conversations in the compact storage format and skips state saves when nothing changed (#14791, #14821, #14828, #14829).
+      - Performance Faster Marketplace and startup: Renders Marketplace lists without waiting for icons or screenshots, lazy-loads closed session menus, worktree menus, and composer popovers, and sends remote status only when it changes (#14561, #14710, #14713, #14714, #14718, #14731, #14796, #14827, thanks @mlosun).
+      - Diagnostics Actionable slow logs: Names the exact code path, step, and process responsible when Kettu slows down (#14794, #14830).
+      Fixed
+      - Workflows Reports a step stopped halfway or waiting for review accurately when a workflow finishes early (#14786, #14814, #14817, #14823).
+      - Sessions Prevents the brief flash back to the new-session screen and sidebar flicker when creating a chat (#13978, #14563, #14720, thanks @keleus, @o0oi1i).
+      - Sessions Eliminates page and Bot view transition flashes and spaces reply card results cleanly without universal sibling selectors (#14749, #14810).
+      - Sessions Explains when a conversation past its context limit begins compacting (#14669, thanks @Harukili0321).
+      - Sidebar Keeps ungrouped rows listed above session groups (#14784).
+      - UI Loads deferred Git, Settings, and Inbox CSS in lazy popovers, overlays, and settled decision enlarge dialogs so cards stay opaque and readable (#14613, #14631, #14634, #14639, #14658, #14712, #14727, thanks @kajhsdr, @Ne1ther, @Novices666, @XiaChuerwu).
+      - Marketplace Preserves Bot template limits, avatars, localized text, and recommended Routines when creating a Bot from a template (#14495, #14500, #14734, #14735, #14736, #14748, thanks @qq01-hub).
+      - Marketplace Displays full listing screenshots without clipping above the README and keeps avatar pack cards showing four faces after installation (#13886, #14190, #14545, #14548, thanks @flinzhao).
+      - Bots Passes full role definitions on handed-over jobs, forwards chat language for session titles, and keeps work-session permission inheritance aligned (#13751, #14379, #14547, #14599, #14778, #14779, thanks @Amadeus1P048596, @KaisonLiu, @Kel077).
+      - Bots Skips relocated stubs during MCP handoffs, bounds file reads during Bot moves and exports, and renders Muse option widgets as choice cards (#12023, #14116, #14124, #14219, #14221, #14573, thanks @cyancity, @Karry-cod, @Luojqq, @Sunshow).
+      - Bots Remembers the built-in browser drawer width when switching sessions (#14555, #14788, thanks @R-lmmortal).
+      - Alerts Suppresses premature turn-ended sounds while a Bot is waiting on delegated work (#13519, #14824, thanks @chairuosen).
+      - Island Stops counting completed Bot work sessions as unread alerts (#13584, #14649, thanks @Kel077).
+      - Agents Offers default thinking levels for DeepSeek Harness and Pi, names the actual model an alias runs in Claude Code, and reads OMP models without requiring an active session (#14750, #14751, #14763, #14764, #14811, #14822).
+      - Agents Clears the removing flag when re-enabling a default agent, retries SQLite busy locks in background Antigravity sync, fixes Kimi Code login and Node version requirement, waits for OpenCode CLI probes on Windows, and prevents CodeBuddy cold-start drops on same-account label mismatches (#13945, #13971, #14357, #14391, #14567, #14586, #14602, thanks @a6996660, @chiamsun, @Hi-Jiajun, @qianchi0524, @Sisyphe42).
+      - Usage Recovers Gemini subagent usage snapshots when the first JSONL line contains $set (#12434, #14402, thanks @Atingaii, @muuanjacker).
+      - Import Preserves Claude fork session IDs during conversation import (#14665, thanks @serein431).
+      - Browser Connects to Chrome when macOS blocks direct reads of DevToolsActivePort (#14413, #14421, thanks @MaxzMeng).
+      - Git Aligns diff overview scrollbar marks with folded rows and replaces deprecated NO_PROMPT with GLAB_NO_PROMPT (#12149, #14308, #14418, #14565, thanks @a6996660, @LovesAsuna).
+      - Files Preserves git ls-files execution timeout after queueing under load and handles missing folders gracefully on Windows startup and folder open (#14752, #14753, #14762, #14765, #14776, thanks @a6996660).
+      - Plugins Reports the permission mode of closed OpenCode sessions accurately (#14641, #14657, thanks @XiaChuerwu).
+      - Daemon Skips gaps in rotated log filenames during kettu logs --follow and bounds update log tail reads (#12258, #12583, #14401, #14574, thanks @Atingaii, @Luojqq, @qq01-hub).
+      - Remote Accepts SDP a=candidate: prefixes when parsing STUN ICE candidates for P2P remote desktop (#14385, #14601, thanks @qianchi0524).
+      - Proxy Redacts raw credentials containing # in malformed proxy URLs (#14351, #14756, thanks @chiamsun, @Karry-cod).
+      - Updates Stops showing active update progress and a Stop button while merely checking for updates (#13794, #13958, thanks @tianlrz).
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      带来更安静可控的工作流体验（在原对话内以可折叠卡片展示、支持跳过步骤与提前结束），新增独立窗口打开会话，重画 Markdown 表格与栏内回复图表，显著优化流式回复、对话存储与市场加载性能，并合入来自 37 位社区贡献者的大量修复。
+      新功能
+      - 工作流 对话内工作流卡片：在发起工作流的原对话中以可折叠卡片展示运行进度，并支持直接在卡片内回答等待确认的问题（#14109、#14724、#14775）。
+      - 工作流 跳过步骤与提前结束：支持去掉不需要的步骤、回退调整某一步结果，或通过「到这里就好」提前结束工作流（#8396、#14723、#14755、#14783，感谢 @kyonefq）。
+      - 工作流 运行中调整任务：支持智能体通过 manage_task 在运行途中动态修改工作流任务计划（#5250、#14757，感谢 @mjnhmd）。
+      - 会话 独立窗口打开：支持将任意会话弹出到独立窗口中并排查看与操作（#4241、#14816，感谢 @ShaoClean）。
+      - 会话 网页图片内联预览：支持在回复中直接加载并预览外部网页图片链接（#9273、#14754）。
+      - Markdown 纯行表格重绘：将 Markdown 表格重画为简洁的纯行样式，窄宽度下多列中文表格依然清晰易读（#13647、#14815）。
+      - 图表 栏内适配与防卡死：将回复中的 Mermaid 与 SVG 图表约束在阅读栏内，并修复嵌套同名 Mermaid 分组导致窗口挂死的问题（#14498、#14758、#14785，感谢 @qq01-hub）。
+      - 侧边栏 未完成工作标记：在侧边栏标记仍有进行中或待处理工作的对话（#14349，感谢 @cyancity）。
+      - 输入框 常驻额度悬浮提示：在智能体轨道悬浮提示中始终展示剩余额度，新建与已有会话通用（#6784、#14321，感谢 @Oct1AtJoe、@urzeye）。
+      - 定时任务 新建表单示例：在新建定时任务表单中提供可直接参考的示例（#13990，感谢 @feuvan）。
+      - 插件 子会话工具调用：允许插件通过 tools.call 调用子会话工具（#14576，感谢 @LiWithDream）。
+      - 市场 合作伙伴卡片：在市场发现页新增 FlyMux 与 APIKEY.FAN 合作伙伴卡片（#14715、#14726）。
+      改进
+      - 工作流 减少不必要的建议：仅在用户明确要求或任务确实庞大时才建议启用工作流，并精简生成方案（#14709、#14728）。
+      - 界面 统一 Toast 样式：统一消息提示宽度，多条提示逐张扇形展开，所有归档操作统一使用单条提示样式（#14772、#14782）。
+      - 界面 侧边面板交互：关闭最后一个标签页时默认自动收起侧边面板，静止时边界更清晰，拖拽缩放时内容实时跟随（#14771、#14773、#14774、#14812）。
+      - 性能 流式回复更顺滑：按小批次逐步展现流式 Markdown 回复，并减少输入期间实时渲染步骤（#14721、#14799、#14825）。
+      - 性能 紧凑对话存储：新对话改用紧凑存储格式写入，并在状态无变化时跳过落盘保存（#14791、#14821、#14828、#14829）。
+      - 性能 市场与启动提速：市场列表不再等待图标与截图加载即可展示，懒加载未打开的会话菜单、工作树菜单与输入框浮层，且仅在远程状态变化时才推送更新（#14561、#14710、#14713、#14714、#14718、#14731、#14796、#14827，感谢 @mlosun）。
+      - 诊断 性能慢日志定位：在应用变慢时直接记录具体的代码位置、步骤与进程名称，便于排查卡顿（#14794、#14830）。
+      修复
+      - 工作流 提前结束工作流时，准确呈现中途停止或等待审阅的步骤状态，不再误报为未完成（#14786、#14814、#14817、#14823）。
+      - 会话 修复新建会话发送首条消息时短暂闪回新建页以及侧边栏闪烁的问题（#13978、#14563、#14720，感谢 @keleus、@o0oi1i）。
+      - 会话 消除页面与 Bot 视图切换时的闪烁，并改用无全局兄弟选择器的样式稳妥排布卡片结果间距（#14749、#14810）。
+      - 会话 上下文超过上限触发压缩时明确提示当前正在压缩（#14669，感谢 @Harukili0321）。
+      - 侧边栏 未分组的会话行始终排列在分组列表上方（#14784）。
+      - 界面 为懒加载浮层、弹框以及已确认决策卡片的放大预览补齐 Git、设置与收件箱样式，避免透明漏字或错位（#14613、#14631、#14634、#14639、#14658、#14712、#14727，感谢 @kajhsdr、@Ne1ther、@Novices666、@XiaChuerwu）。
+      - 市场 修复从 Bot 模板创建 Bot 时丢失时长上限、头像、中文文案及推荐定时任务的问题（#14495、#14500、#14734、#14735、#14736、#14748，感谢 @qq01-hub）。
+      - 市场 完整展示市场详情页截图不再被 README 遮挡，并修复头像包卡片安装前后展示头像数量不一致的问题（#13886、#14190、#14545、#14548，感谢 @flinzhao）。
+      - Bot 移交给 Bot 的任务完整保留角色定义，新建对话传递聊天语言以触发标题本地化，并对齐工作会话权限继承规则（#13751、#14379、#14547、#14599、#14778、#14779，感谢 @Amadeus1P048596、@KaisonLiu、@Kel077）。
+      - Bot MCP 移交跳过已迁出旧桩，限制迁移与导出时的文件读取内存占用，并将 Muse 选项控件正确渲染为选择卡片（#12023、#14116、#14124、#14219、#14221、#14573，感谢 @cyancity、@Karry-cod、@Luojqq、@Sunshow）。
+      - Bot 切换会话后记住内置浏览器侧边栏宽度（#14555、#14788，感谢 @R-lmmortal）。
+      - 通知 主 Bot 等待委派任务期间不再提前播放回合结束提示音（#13519、#14824，感谢 @chairuosen）。
+      - 灵动岛 不再将已完成的 Bot 工作会话计入未读提醒（#13584、#14649，感谢 @Kel077）。
+      - 智能体 为 DeepSeek Harness 与 Pi 提供默认思考强度选项，修正 Claude Code 别名模型的实际名称展示，并支持无用户会话时读取 OMP 模型列表（#14750、#14751、#14763、#14764、#14811、#14822）。
+      - 智能体 重新启用默认智能体时正确复位停用标记，后台 Antigravity 同步遇 SQLite 忙锁自动重试，修正 Kimi Code 登录子命令与 Node 版本要求，在 Windows 上等待 OpenCode CLI 探测完成，并修复 CodeBuddy 冷启动因同账号标签不匹配被丢弃的问题（#13945、#13971、#14357、#14391、#14567、#14586、#14602，感谢 @a6996660、@chiamsun、@Hi-Jiajun、@qianchi0524、@Sisyphe42）。
+      - 用量 修复 Gemini 子会话 JSONL 首行含 $set 时用量快照被跳过漏计的问题（#12434、#14402，感谢 @Atingaii、@muuanjacker）。
+      - 导入 导入对话时保留 Claude 分支会话 ID（#14665，感谢 @serein431）。
+      - 浏览器 当 macOS 限制直接读取 DevToolsActivePort 时仍可正常连接 Chrome（#14413、#14421，感谢 @MaxzMeng）。
+      - Git 对齐 Diff 视图折叠行与右侧概览条标记，并将已废弃的 NO_PROMPT 替换为 GLAB_NO_PROMPT（#12149、#14308、#14418、#14565，感谢 @a6996660、@LovesAsuna）。
+      - 文件 保留高负载排队后 git ls-files 的执行超时时间，并妥善处理文件夹缺失或 Windows 找不到 appData 目录时的启动与打开操作（#14752、#14753、#14762、#14765、#14776，感谢 @a6996660）。
+      - 插件 已关闭的 OpenCode 会话仍能准确上报权限模式（#14641、#14657，感谢 @XiaChuerwu）。
+      - 守护进程 kettu logs --follow 跳过轮转日志文件名中的大号空洞，并限制更新日志尾部读取大小（#12258、#12583、#14401、#14574，感谢 @Atingaii、@Luojqq、@qq01-hub）。
+      - 远程 P2P 远程桌面解析 STUN ICE 候选地址时兼容 a=candidate: 前缀（#14385、#14601，感谢 @qianchi0524）。
+      - 代理 在非法代理 URL 中也正确脱敏包含 # 的原始凭据密码（#14351、#14756，感谢 @chiamsun、@Karry-cod）。
+      - 更新 检查更新期间不再误显示正在更新进度与停止按钮（#13794、#13958，感谢 @tianlrz）。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/KettuAI/Kettu/releases/tag/v0.2.4
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/KettuAI/Kettu/releases/tag/v0.2.4
+  ReleaseTime: 2026-12-31T21:38:36.0000000Z
