@@ -1,0 +1,59 @@
+StateFormat: 2
+State:
+  Version: 4.1.0
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/VoidNullable/lific/releases/download/v4.1.0/lific-windows-x86_64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/VoidNullable/lific/releases/tag/v4.1.0
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Two people can update an issue in the same second. In Lific 4.1, an agent can pick up at the exact entry it last read. It can also catch up on comments across a project in one call.
+      Before upgrading, stop the service and local agents and run lific dump with your current binary. Upgrade instructions
+      Agents and MCP
+      - list_comments accepts since for an issue, page or whole project. It includes the starting second and returns full comments oldest first, so two comments in the same second stay together. On a project, each comment names its issue or page. get_briefing shows the call when there are new comments.
+      - get_activity can resume after an entry with after_id, even when several changes share a timestamp. Use actor to follow one account in a project. REST activity feeds also accept after_id (#141 by @solar0x).
+      Attachments
+      - Set max_file_size_mb under [attachments] to allow files up to 63 MiB or lower the limit to 1 MiB. The default stays at 10 MiB (#142 by @Dryadwoods).
+      Web UI
+      - The project switcher shows how many issues are open. A colored count means at least one is active. REST clients can get the same counts with GET /api/projects/issue-counts (#148 by @davidsansome).
+      - Recent updates show their age in minutes or hours. Home sorts projects by the time of their last change (#147 by @davidsansome).
+      - Cancelled issues no longer count toward module progress. A module with nine finished issues and one cancelled issue now reads 100% (#143 by @solar0x).
+      Fixes
+      - Create an issue, open it and go Back. The new row appears immediately, even when the list was already in memory (#145 by @davidsansome).
+      - The inline composer accepts Cmd+Enter or Ctrl+Enter from the status button as well as the title. On Mac, the composer and Inbox show the Command shortcut (#146 by @davidsansome).
+      - Grouping by status leaves more room for module names beside Preview. Home and Assigned show the full overdue date on narrow screens, including the year.
+      Upgrading
+      - One migration (088) adds an index on the time of each comment. No data changes.
+      - Checks on dev.lific/toolSurface should expect 9. Upgrade all servers behind a multi-instance proxy together. The proxy requires matching tool definitions.
+      - Older versions reject the [attachments] section. Remove it before reusing the configuration with an older binary.
+  ReleaseTime: 2027-01-01T20:26:01.0000000Z
+IceSnapshot:
+  Target:
+    PackageIdentifier: VoidNullable.lific
+    PackageVersion: 4.1.0
+    SourceVersion: 4.1.0
+    PackageLocale: en-US
+    PublicationBindings:
+    - Mode: PullRequest
+      Writer:
+        Kind: GitHub
+        RepositoryId: "395891736"
+        ManifestPath: manifests
+      Destination:
+        Kind: GitHub
+        RepositoryId: "197275551"
+        ManifestPath: manifests
+      BaseRef: master
+  Lookup:
+    Repository: VoidNullable/lific
+    Tag: v4.1.0
+    ReleaseId: "506871820"
+  Fields:
+  - ReleaseNotes
+  RetryRuns: 3
+  MissingFields: []
