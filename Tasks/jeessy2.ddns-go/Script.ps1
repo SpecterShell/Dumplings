@@ -45,11 +45,10 @@ if ($Update.NeedsMetadata) {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No meaningful release body for version $($Update.CandidateState.Version)"
     }
 
-    # ReleaseNotesUrl (zh-CN)
+    # ReleaseNotesUrl
     $Update.CandidateState.Locale += [ordered]@{
-      Locale = 'zh-CN'
-      Key    = 'ReleaseNotesUrl'
-      Value  = $Release.html_url
+      Key   = 'ReleaseNotesUrl'
+      Value = $Release.html_url
     }
   } catch {
     Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
