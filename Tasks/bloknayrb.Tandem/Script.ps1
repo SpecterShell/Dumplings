@@ -27,23 +27,30 @@ if ($Update.NeedsMetadata) {
 
     if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
       $Document = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
-      $Skip = $false
-      $SkippedHeadingLevel = 0
-      $Nodes = for ($Node = $Document.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
-        if ($Node.Name -match '^h([1-6])$') {
-          $Level = [int]$Matches[1]
-          if (-not $Skip -or $Level -le $SkippedHeadingLevel) {
-            $Skip = $Node.InnerText -match '^\s*(Downloads?|Hash(?:es)?|Checksums?|SHA-256|Verification)\s*$'
-            if ($Skip) { $SkippedHeadingLevel = $Level }
+      $FilterNodes = {
+        param([string]$SkipPattern)
+        $Skip = $false
+        $SkippedHeadingLevel = 0
+        for ($Node = $Document.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+          if ($Node.Name -match '^h([1-6])$') {
+            $Level = [int]$Matches[1]
+            if (-not $Skip -or $Level -le $SkippedHeadingLevel) {
+              $Skip = $Node.InnerText -match $SkipPattern
+              if ($Skip) { $SkippedHeadingLevel = $Level }
+            }
           }
+          if (-not $Skip -and -not ($Node.Name -eq 'table' -and $Node.InnerText -match 'SHA-256')) { $Node }
         }
-        if (-not $Skip -and -not ($Node.Name -eq 'table' -and $Node.InnerText -match 'SHA-256')) { $Node }
+      }
+      $ReleaseNotesText = (& $FilterNodes '^\s*(Downloads?|Hash(?:es)?|Checksums?|SHA-256|Verification)\s*$') | Get-TextContent | Format-Text
+      if ($ReleaseNotesText.Length -gt 10000) {
+        $ReleaseNotesText = (& $FilterNodes '^\s*(Fixed|Downloads?|Hash(?:es)?|Checksums?|SHA-256|Verification)\s*$') | Get-TextContent | Format-Text
       }
       # ReleaseNotes (en-US)
       $Update.CandidateState.Locale += [ordered]@{
         Locale = 'en-US'
         Key    = 'ReleaseNotes'
-        Value  = $Nodes | Get-TextContent | Format-Text
+        Value  = $ReleaseNotesText
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message 'No release notes in the GitHub body.'
