@@ -49,27 +49,50 @@ if ($TaskUpdate.NeedsMetadata) {
     if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
       $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
 
+      $FilterSection = {
+        param($StartNode, [bool]$StopAtH1, [string]$SkipPattern)
+        $Skip = $false
+        for ($Node = $StartNode.NextSibling; $Node -and (-not $StopAtH1 -or $Node.Name -ne 'h1'); $Node = $Node.NextSibling) {
+          if ($Node.Name -eq 'h2') {
+            $Skip = [bool]($SkipPattern -and $Node.InnerText -match $SkipPattern)
+          }
+          if (-not $Skip) { $Node }
+        }
+      }
+
       $ReleaseNotesTitleNode = $ReleaseNotesObject.SelectSingleNode("./h1[contains(text(), 'Changes') or contains(text(), 'Release notes')]")
       if ($ReleaseNotesTitleNode) {
-        $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and $Node.Name -ne 'h1'; $Node = $Node.NextSibling) { $Node }
+        $EnText = (& $FilterSection $ReleaseNotesTitleNode $true '') | Get-TextContent | Format-Text
+        if ($EnText.Length -gt 10000) {
+          $EnText = (& $FilterSection $ReleaseNotesTitleNode $true 'Tests|Documentation|CI/CD|Internationalization') | Get-TextContent | Format-Text
+        }
+        if ($EnText.Length -gt 10000) {
+          $EnText = (& $FilterSection $ReleaseNotesTitleNode $true 'Bug Fixes|Tests|Documentation|CI/CD|Internationalization') | Get-TextContent | Format-Text
+        }
         # ReleaseNotes (en-US)
         $TaskUpdate.CandidateState.Locale += [ordered]@{
           Locale = 'en-US'
           Key    = 'ReleaseNotes'
-          Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+          Value  = $EnText
         }
       } else {
         Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
       }
 
-      $ReleaseNotesCNTitleNode = $ReleaseNotesObject.SelectSingleNode("./h1[contains(text(), '更新日志')]")
+      $ReleaseNotesCNTitleNode = $ReleaseNotesObject.SelectSingleNode("./h1[contains(text(), '$([char]0x66F4)$([char]0x65B0)$([char]0x65E5)$([char]0x5FD7)')]")
       if ($ReleaseNotesCNTitleNode) {
-        $ReleaseNotesNodes = for ($Node = $ReleaseNotesCNTitleNode.NextSibling; $Node; $Node = $Node.NextSibling) { $Node }
+        $ZhText = (& $FilterSection $ReleaseNotesCNTitleNode $false '') | Get-TextContent | Format-Text
+        if ($ZhText.Length -gt 10000) {
+          $ZhText = (& $FilterSection $ReleaseNotesCNTitleNode $false '\u6D4B\u8BD5|\u6587\u6863|\u6301\u7EED\u96C6\u6210|\u56FD\u9645\u5316') | Get-TextContent | Format-Text
+        }
+        if ($ZhText.Length -gt 10000) {
+          $ZhText = (& $FilterSection $ReleaseNotesCNTitleNode $false '\u95EE\u9898\u4FEE\u590D|\u6D4B\u8BD5|\u6587\u6863|\u6301\u7EED\u96C6\u6210|\u56FD\u9645\u5316') | Get-TextContent | Format-Text
+        }
         # ReleaseNotes (zh-CN)
         $TaskUpdate.CandidateState.Locale += [ordered]@{
           Locale = 'zh-CN'
           Key    = 'ReleaseNotes'
-          Value  = $ReleaseNotesNodes | Get-TextContent | Format-Text
+          Value  = $ZhText
         }
       } else {
         Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
