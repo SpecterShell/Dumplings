@@ -1,0 +1,31 @@
+StateFormat: 2
+State:
+  Version: 0.46.10012026122900
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/gfire-sigs/gvx/releases/download/v0.46.10012026122900/rungvx-v0.46.10012026122900-windows-amd64.zip
+    NestedInstallerFiles:
+    - RelativeFilePath: rungvx-v0.46.10012026122900-windows-amd64/rungvx.exe
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/gfire-sigs/gvx/releases/download/v0.46.10012026122900/rungvx-v0.46.10012026122900-windows-arm64.zip
+    NestedInstallerFiles:
+    - RelativeFilePath: rungvx-v0.46.10012026122900-windows-arm64/rungvx.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Save your work and stop running containers before upgrading. This release records reserved tmpfs pages in checkpoints. It cannot restore checkpoints from previous versions.
+      On Linux amd64 and arm64, --backend=kvm -gpu=virgl enables OpenGL with a separately built EGL/GBM renderer. The worker uses /dev/dri/renderD128 unless you set GVX_GPU_RENDER_NODE. You need access to /dev/kvm; auto and systrap don't support this mode. Extension authors should check the GPU extension options and update to SPI version 3.
+      - rungvx image append IMAGE LAYER NEW_IMAGE adds a local folder or tar archive to a cached image without changing the base. Use -keep-blobs on both pull and append if you plan to save or push the result.
+      - rungvx mount serve accepts -uid, -gid and -umask to set the ownership and permissions the guest sees. --exit-on-stdin-close stops the mount when its input closes. Repeated writes on Windows reuse file identity checks.
+      - On macOS, guest programs waiting on an imported pipe or terminal now wake up when input arrives. Signals can interrupt a guest read while it waits.
+      - Guests can release pages from tmpfs files and memfds without shrinking the file. fallocate supports KEEP_SIZE alone or with PUNCH_HOLE. MADV_REMOVE also releases pages through shared, write-capable mappings.
+      - The macOS GPU renderer now builds with spirv-llvm-translator 23.1.5.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/gfire-sigs/gvx/releases/tag/v0.46.10012026122900
+  ReleaseTime: 2027-01-01T08:18:16.0000000Z
