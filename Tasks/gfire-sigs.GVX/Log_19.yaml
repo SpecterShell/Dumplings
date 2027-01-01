@@ -1,0 +1,29 @@
+StateFormat: 2
+State:
+  Version: 0.46.10022026122900
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/gfire-sigs/gvx/releases/download/v0.46.10022026122900/rungvx-v0.46.10022026122900-windows-amd64.zip
+    NestedInstallerFiles:
+    - RelativeFilePath: rungvx-v0.46.10022026122900-windows-amd64/rungvx.exe
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/gfire-sigs/gvx/releases/download/v0.46.10022026122900/rungvx-v0.46.10022026122900-windows-arm64.zip
+    NestedInstallerFiles:
+    - RelativeFilePath: rungvx-v0.46.10022026122900-windows-arm64/rungvx.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Resume saved containers and finish your work before upgrading. This release changes the checkpoint format. Older full checkpoints won't load, even if io_uring was off.
+      - With -io-uring, worker requests can open /proc/self, /proc/thread-self and paths such as /dev/stdin on behalf of the submitting process. Restoring a checkpoint no longer lets a queued request install a descriptor after its owner has called execve.
+      - On named volumes, gvx writes adjacent changes to memory-mapped files together in file order. When space runs out, a synchronous write flushes the complete blocks it reports as written.
+      - With --memory set, gvx skips frequent residency scans while all allocated memory fits under the limit. The guard checks the refreshed total before it goes idle.
+      - If a Binder reader exits after being woken for shared work, the next waiting reader can pick it up.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/gfire-sigs/gvx/releases/tag/v0.46.10022026122900
+  ReleaseTime: 2027-01-01T13:23:48.0000000Z
