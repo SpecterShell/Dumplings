@@ -1,0 +1,55 @@
+StateFormat: 2
+State:
+  Version: 4.2.0
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/DigitalRuby/IPBan/releases/download/4.2.0/IPBan-Windows-x64_4_2_0.zip
+  - Architecture: x86
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/DigitalRuby/IPBan/releases/download/4.2.0/IPBan-Windows-x86_4_2_0.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      ⬆️ Upgrading
+      - Update your ipban.config rules. Upgrades keep your existing ipban.config, so you won't get the new detection rules automatically. We recommend that everyone copies the SSH, SQL Server and MailEnable entries from the new default ipban.config.
+      - Custom SSH log formats on Linux. The SSH rules now expect the usual sshd[pid]: or sshd-session[pid]: prefix on each line. If your syslog uses a different format, adjust the expressions to match.
+      🔍 Detection
+      - SSH: more accurate parsing of failed and successful logins on Linux and Windows. User names with spaces and newer sshd-session log lines are now handled.
+      - SQL Server: failed logins are detected in every SQL Server language, by @Claniel in #368.
+      - MailEnable: support for more log line and date formats.
+      ✨ New features
+      - Ids for log files and event viewer groups. Add an optional <Id> to an entry and it appears in the log for every login that entry matches, so you can see which rule fired. The default config and the recipes now have ids.
+      - Several log file entries for the same path. Entries with different ids can now share a path and mask.
+      - Pattern files. $$file:path$$ inserts each line of a file into an expression as a regular expression. The existing $$file(path) still inserts each line as plain text.
+      📚 Recipes
+      - Ban and unban alerts by e-mail (SMTP or pickup folder) or webhook (Slack, Teams, Discord or JSON), by @asimzeeshan in #366.
+      - SFTPGo failed logins on Windows.
+      - Plesk panel failed logins on Windows. This one is a draft and hasn't been verified on Windows yet.
+      - IIS: the 404 rule now matches any path and HTTP method, and works behind Application Request Routing.
+      🐛 Bug fixes
+      - Log files that grow by more than 64 KB between checks are now read to the end, instead of waiting for the file to grow again.
+      - Log file entries whose PlatformRegex no longer matches now stop when the config is reloaded, by @asimzeeshan in #367.
+      - If a pattern file is missing or empty, the last good copy is used. If there isn't one, that part of the expression matches nothing instead of everything.
+      - Regular expressions now stop after 5 seconds, so a slow custom expression can't hold up log parsing indefinitely.
+      - "Message repeated" counts in syslog lines are read more reliably.
+      - Linux (nftables): one address that was already added or removed no longer makes a whole firewall update fail.
+      - Linux (nftables): replies to connections the server itself opened are no longer dropped by block rules, such as country blocks.
+      - IPv6 unique local, link local and site local ranges are now fully recognized as internal addresses.
+      - External commands that write a lot of output no longer hang until they time out.
+      🛠️ Platform and build
+      - Now built on .NET 11.
+      - NuGet packages updated, including NLog 6.2.2 and the native SQLite library 3.53.3.
+      👩‍💻 For developers using IPBanCore
+      - Newtonsoft.Json is no longer a dependency. If your project relied on getting it through IPBanCore, reference it directly.
+      - ILogScanner has a new Id property that implementations must provide.
+      - Most strings in IPBanResources were removed.
+      - New helpers for reading and writing JSON safely in JsonValueHelpers.cs.
+      - The in-memory firewall now merges overlapping ranges, so every address in them is found, and it keeps the right ports when rules are combined.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/DigitalRuby/IPBan/releases/tag/4.2.0
+  ReleaseTime: 2026-09-28T14:40:24.0000000Z

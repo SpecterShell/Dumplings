@@ -1,0 +1,70 @@
+StateFormat: 2
+State:
+  Version: 2.0.5
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: cpamp-native-v2_v2.0.5_windows_amd64\bin\cpamp.exe
+    - RelativeFilePath: cpamp-native-v2_v2.0.5_windows_amd64\bin\cpamp-launcher.exe
+    InstallerUrl: https://github.com/cpamp-hq/cpamp/releases/download/v2.0.5/cpamp-native-v2_v2.0.5_windows_amd64.zip
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+    - RelativeFilePath: cpamp-native-v2_v2.0.5_windows_arm64\bin\cpamp.exe
+    - RelativeFilePath: cpamp-native-v2_v2.0.5_windows_arm64\bin\cpamp-launcher.exe
+    InstallerUrl: https://github.com/cpamp-hq/cpamp/releases/download/v2.0.5/cpamp-native-v2_v2.0.5_windows_arm64.zip
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/cpamp-hq/cpamp/releases/tag/v2.0.5
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/cpamp-hq/cpamp/releases/tag/v2.0.5
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Release Highlights
+      - Codex image-generation rate limits no longer disable whole credentials: When a Codex credential hits an image-generation 429 limit, CPAMP no longer auto-disables the entire credential or extends an active text-pool cooldown, so text requests continue normally.
+      - More reliable generic plugin quota state and isolation: Generic plugin refreshes that return subscription-only data, partial data, or fail temporarily now preserve existing quota windows and original observation timestamps. Out-of-range fraction values are discarded instead of rendering as 0% or 100%, and switching a credential's plugin binding, quota source, or runtime instance clears stale quota from the previous source.
+      - Unified frontend/backend pricing rules and coverage indicators: Dashboard, Live Monitor, Usage Analytics, Annual Story, and Account quota windows now apply consistent pricing rules and clearly distinguish configured $0.00, partial ≈$X.XX, and unavailable — costs. Model Prices separates explicit $0.0000/1M from unconfigured -- and rejects negative base rates.
+      - Missing pricing no longer hides quota window usage: The Accounts compact list and detail drawer keep actual token usage and token/request forecasts visible even when cost is partial or unavailable.
+      - Safer plugin installation and clean reinstall verification: Installed Plugins and Plugin Store now verify install and delete receipts against the confirmed target and show operation results separately from the currently running plugin, preventing false success messages during asynchronous reloads or confusion between restart-pending and rejected operations.
+      - Lower v2 server memory footprint: On-demand loading for the embedded offline panel, streamed static assets, leaner startup scanning, and a slimmer launcher cut steady-state memory usage and startup allocation spikes without changing configuration or data schemas.
+      Upgrade Summary
+      - No database schema migration or breaking changes. Full still bundles CPA v8.1.29.
+      - If a historical time bucket mixes fully priced and unpriced calls, cost displays explicitly mark it as partial (≈$X.XX) or unavailable (—) while keeping request and token totals complete. Configure missing model rates under Model Prices if full cost coverage is needed.
+      - Upgrading from v2.0.0–v2.0.4 or v2 Beta / RC: Delivered across the stable, rc, and beta channels. On Linux / Docker, install the signed update from System Updates or pull seakee/cpamp:latest (Slim) / seakee/cpamp:full (Full) or exact tags 2.0.5 / 2.0.5-full. For Linux user-mode (linux-user-external) and native macOS / Windows deployments, stop CPAMP and perform an offline package replacement for your architecture.
+      - Migrating from 1.x: Upgrade your source CPA to v8.0.55+ (v8.1.29+ recommended) before migrating via the controlled upgrade script. For databases of 512 MiB or larger, evaluate --history-mode deferred to shorten downtime. Never mount v2 directly over an existing 1.x /data volume. Upgrade and rollback guide
+      - Stop writes and back up the data directory, SQLite files, data.key, configuration and credentials before upgrading. To roll back, run upgrade rollback-check and restore the complete backup. Never open an upgraded database with an older version.
+      Acknowledgements
+      - @Shallow-dusty - Contributed the proposal to isolate Codex image-generation quota rate limits (#1224).
+      Full Changelog: https://github.com/cpamp-hq/cpamp/compare/v2.0.4...v2.0.5
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/cpamp-hq/cpamp/blob/HEAD/docs/release-notes/v2.0.5-en.md
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      本次版本重点
+      - Codex 生图限流不再误停整个凭据：当 Codex 凭据仅触发图像生成配额限流（429）时，不再自动禁用该凭据，也不会延长已有的文本配额冷却时间，同凭据的文本请求可继续正常使用。
+      - 通用插件配额更稳定、隔离更干净：通用插件刷新仅返回套餐信息、部分数据或临时失败时，会保留已有配额窗口与原始观测时间；异常越界比例会被直接忽略，不再误显示为 0% 或 100%；切换插件绑定、配额来源或插件实例后自动清理旧来源残留配额。
+      - 前后端费用口径统一与不完整计价清晰标注：仪表盘、实时监控、用量分析、年度回顾和账号配额窗口统一采用一致的计价规则，清晰区分明确配置的 $0.00、部分计价 ≈$X.XX 与暂不可用 —；模型定价页将明确设置的 $0.0000/1M 与未配置 -- 区分展示并拦截负数基础单价。
+      - 缺价不再隐藏配额窗口用量：账号精简列表与详情抽屉在缺少或仅有部分费用数据时，仍正常展示真实 Token 用量与 Token / 请求预估。
+      - 插件安装与干净重装核对更可靠：已安装插件与插件商店页会按确认目标核对安装和删除回执，并将本次操作结果与当前运行中的插件状态分开显示，避免异步重载期间误报成功或混淆“待重启”与“被拒绝”。
+      - 显著降低 v2 服务端内存占用：优化管理服务按需加载离线面板、流式输出静态资源与启动扫描开销，并精简启动器依赖，降低常驻内存与启动分配峰值。
+      升级摘要
+      - 本版无数据库结构变更或破坏性改动，Full 版仍内置 CPA v8.1.29。
+      - 若个别历史时段混合了已完整计价与缺少单价的请求，对应统计会明确标注为部分计价（≈$X.XX）或暂不可用（—），请求数与 Token 数保持完整；可在「模型定价」中补齐对应模型单价。
+      - 从 v2.0.0–v2.0.4 或 v2 Beta / RC 升级：stable、rc 与 beta 更新通道均会收到本版。Linux / Docker 可直接在「系统更新」安装签名更新，或切换至 seakee/cpamp:latest（Slim）/ seakee/cpamp:full（Full）或精确标签 2.0.5 / 2.0.5-full。Linux 用户级（linux-user-external）以及 macOS / Windows 原生部署请停机后使用对应架构原生包离线替换升级。
+      - 从 1.x 迁移：请先将源 CPA 升级至 v8.0.55+（推荐 v8.1.29+），并使用受控迁移脚本执行；数据规模达到 512 MiB 以上时建议按提示评估 --history-mode deferred 缩短停机窗口。切勿直接用 v2 挂载覆盖原 1.x /data 卷。升级与回退指南
+      - 升级前请停止写入，完整备份数据目录、SQLite、data.key、配置和认证文件。回退前请运行 upgrade rollback-check，恢复升级前的完整备份，避免用旧版打开升级后的数据库。
+      致谢
+      - @Shallow-dusty - 提交隔离 Codex 图像生成配额限流的改进方案（#1224）。
+      Full Changelog: https://github.com/cpamp-hq/cpamp/compare/v2.0.4...v2.0.5
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/cpamp-hq/cpamp/blob/HEAD/docs/release-notes/v2.0.5-zh.md
+  ReleaseTime: 2027-01-02T08:27:04.0000000Z
