@@ -1,16 +1,41 @@
 param($Context)
 
-$Object1 = Invoke-WebRequest -Uri 'https://mediaarea.net/RAWcooked/Download/Windows' | ConvertFrom-Html
+$BaseUrl = 'https://mediaarea.net/download/binary/rawcooked/'
+$Object1 = Invoke-WebRequest -Uri $BaseUrl
+$Versions = [regex]::Matches($Object1.Content, 'href="(\d+(?:\.\d+)+)/"') |
+  ForEach-Object { $_.Groups[1].Value } |
+  Sort-Object -Unique -Property { [version]$_ } -Descending
+
+$SelectedVersion = $null
+$InstallerUrl = $null
+foreach ($CandidateVersion in $Versions) {
+  $CandidateUrl = "${BaseUrl}${CandidateVersion}/RAWcooked_CLI_${CandidateVersion}_Windows_x64.zip"
+  try {
+    $null = Invoke-WebRequest -Uri $CandidateUrl -Method Head
+    $SelectedVersion = $CandidateVersion
+    $InstallerUrl = $CandidateUrl
+    break
+  } catch {
+    if ($_.Exception.Response -and $_.Exception.Response.StatusCode.value__ -eq 404) {
+      continue
+    }
+    throw
+  }
+}
+
+if (-not $SelectedVersion) {
+  throw "Could not find a Windows x64 CLI archive under $BaseUrl"
+}
 
 # Version
-$Context.CurrentState.Version = $Object1.SelectSingleNode('//table[contains(@class, "download")]/tbody/tr[./th/abbr/text()="CLI"]/td[1]/a').InnerText -replace '^v'
+$Context.CurrentState.Version = $SelectedVersion
 
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
   Architecture        = 'x64'
   InstallerType       = 'zip'
   NestedInstallerType = 'portable'
-  InstallerUrl        = "https://mediaarea.net/download/binary/rawcooked/$($Context.CurrentState.Version)/RAWcooked_CLI_$($Context.CurrentState.Version)_Windows_x64.zip"
+  InstallerUrl        = $InstallerUrl
 }
 
 $Update = Get-DumplingsTaskUpdate -Context $Context -CurrentState $Context.CurrentState -RecordCheck
