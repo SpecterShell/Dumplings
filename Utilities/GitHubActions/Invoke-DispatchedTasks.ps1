@@ -143,6 +143,7 @@ $PreferenceParamSpecs = @{
   EnableMessage = @{ Canonical = 'EnableMessage'; Kind = 'Bool' }
   EnableSubmit  = @{ Canonical = 'EnableSubmit'; Kind = 'Bool' }
   Timeout       = @{ Canonical = 'Timeout'; Kind = 'PositiveInt'; Max = 86400 }
+  TargetVersion = @{ Canonical = 'TargetVersion'; Kind = 'Version' }
 }
 
 $RunnerBound = [ordered]@{
@@ -246,6 +247,13 @@ if (-not [string]::IsNullOrWhiteSpace($RawParams)) {
           $ResolvedPaths.Add((Resolve-ApprovedRepoYamlPath -RootFull $ResolvedRoot -Candidate $Item -ParamName $Canonical))
         }
         $TargetMap[$Canonical] = [string[]]$ResolvedPaths.ToArray()
+      }
+      'Version' {
+        $StrVal = ConvertFrom-DispatchAstString -Expr $ValueAst -ParamName $Canonical
+        if ($StrVal -cnotmatch '\A[0-9A-Za-z][0-9A-Za-z.+_-]*\z') {
+          throw "Parameter '-$Canonical' requires a version literal, got: '$StrVal'."
+        }
+        $TargetMap[$Canonical] = $StrVal
       }
     }
   }
