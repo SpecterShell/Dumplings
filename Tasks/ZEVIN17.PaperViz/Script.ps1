@@ -20,34 +20,45 @@ if ($Update.NeedsMetadata) {
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
     if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
-      $ZhLines = [System.Collections.Generic.List[string]]::new()
-      $EnLines = [System.Collections.Generic.List[string]]::new()
-      $Section = ''
-      foreach ($Line in ($Release.body -split "`r?`n")) {
-        if ($Line -match '^#{1,6}\s+(.*)$') {
-          $Heading = $Matches[1].Trim()
-          if ($Heading -match '安装|Installation|Download|Checksums|Assets') {
-            $Section = 'skip'
+      $ZhBlocks = [System.Collections.Generic.List[string]]::new()
+      $EnBlocks = [System.Collections.Generic.List[string]]::new()
+      $Blocks = $Release.body -split '(?m)^\s*---\s*$'
+      foreach ($Block in $Blocks) {
+        $KeptLines = [System.Collections.Generic.List[string]]::new()
+        $Skip = $false
+        foreach ($Line in ($Block -split "`r?`n")) {
+          if ($Line -match '^#{1,6}\s+(.*)$') {
+            $Heading = $Matches[1].Trim()
+            if ($Heading -match '安装|Installation|Download|Checksums|Assets') {
+              $Skip = $true
+              continue
+            }
+            $Skip = $false
+          } elseif ($Line -match '^\s*(?:\*\*让\s*AI|\*\*Install\s+with\s+AI|也可以在下方下载|For manual installation|\[(?:使用指南|User guide)\])') {
+            $Skip = $true
             continue
-          } elseif ($Heading -match '[\u4e00-\u9fff]') {
-            $Section = 'zh-CN'
-          } else {
-            $Section = 'en-US'
+          }
+          if (-not $Skip) {
+            $KeptLines.Add($Line)
           }
         }
-        if ($Section -eq 'zh-CN') {
-          $ZhLines.Add($Line)
-        } elseif ($Section -eq 'en-US') {
-          $EnLines.Add($Line)
+        $Trimmed = ($KeptLines -join "`n").Trim()
+        if ([string]::IsNullOrWhiteSpace($Trimmed)) { continue }
+        $CjkCount = ([regex]::Matches($Trimmed, '[\u4e00-\u9fff]')).Count
+        $AsciiCount = ([regex]::Matches($Trimmed, '[A-Za-z]')).Count
+        if ($CjkCount -gt 0 -and ($CjkCount / [Math]::Max(1, $CjkCount + $AsciiCount)) -ge 0.15) {
+          $ZhBlocks.Add($Trimmed)
+        } else {
+          $EnBlocks.Add($Trimmed)
         }
       }
 
-      if ($EnLines.Count -gt 0) {
+      if ($EnBlocks.Count -gt 0) {
         # ReleaseNotes (en-US)
         $Update.CandidateState.Locale += [ordered]@{
           Locale = 'en-US'
           Key    = 'ReleaseNotes'
-          Value  = ($EnLines -join "`n") | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+          Value  = ($EnBlocks -join "`n`n") | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
         }
 
         # ReleaseNotesUrl (en-US)
@@ -58,12 +69,12 @@ if ($Update.NeedsMetadata) {
         }
       }
 
-      if ($ZhLines.Count -gt 0) {
+      if ($ZhBlocks.Count -gt 0) {
         # ReleaseNotes (zh-CN)
         $Update.CandidateState.Locale += [ordered]@{
           Locale = 'zh-CN'
           Key    = 'ReleaseNotes'
-          Value  = ($ZhLines -join "`n") | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+          Value  = ($ZhBlocks -join "`n`n") | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
         }
 
         # ReleaseNotesUrl (zh-CN)
