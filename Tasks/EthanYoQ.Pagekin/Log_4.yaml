@@ -1,0 +1,75 @@
+StateFormat: 2
+State:
+  Version: 1.6.2
+  Installer:
+  - InstallerType: nullsoft
+    Architecture: x64
+    InstallerUrl: https://github.com/EthanYoQ/Pagekin/releases/download/v1.6.2/ai-novel-writer-setup-1.6.2.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      1.6.2 是 1.5.6 之后的正式稳定大版本，已将 1.6.0 遗留的思考中断、知识库检索和导出等问题收口，并补齐了后续体验。这个版本可以不做蓝图、不配模型就自己起笔，新增了故事秘密、蓝图多章联动微调、角色改名同步蓝图与角色状态待补修清单。同时全面升级了原稿分章与参考书拆解续跑、三书架知识库与大纲导出，以及长思考模型和写作 Skills 的稳定性。
+      升级前请注意：从 1.5.6 或更早版本升级时，打开作品会升级作品数据格式，之后 1.5.6 及更早版本打不开这部作品，也恢复不了 1.6.2 导出的存档。重要的作品，请先在当前旧版本里打开，到「设置」的「项目备份」点「导出本地存档」留底，没有「项目备份」的早期版本可先复制整个作品文件夹留底；多台电脑同写一部作品，请把每台都升级到 1.6.2。如果你已经在用 1.6.0 或 1.6.1，数据格式一致，直接升级即可。
+      写正文、审稿与定稿：
+      - 新作品点「正文」再点「自己起笔」，不用先配模型或做蓝图就能从空白第一章开始写。正文、设定、角色和蓝图的未保存修改及正文批注都会在本地留存，并支持页内「查找和替换」和直接改章名。
+      - 点审稿引文可直接滚到原文位置，修稿按段落改写、保留未改动段的排版，合并后自动复查本次修改。审稿后自己改过正文再修稿时，原文已对不上的意见会自动标出并跳过。
+      - 正文自然收尾但字数偏短时，不再强行往结尾后续写，可以直接「采用此稿」或「扩充场景…」。批量自动定稿遇到偏短草稿时，会以「待确认」暂停等你决定，不再按失败或取消处理。
+      - 定稿整理角色状态加强了对模型格式瑕疵和物品部分损耗误删的容错。若仍出现漏更或冲突，顶栏和运行侧页会列出「角色状态待补修」清单，支持临时换模型单章或一键补修、查看诊断或标记已处理，正在补修时会暂禁定稿以避免状态冲突。
+      设定、角色与章节蓝图：
+      - 设定里可记下「故事秘密」以及各角色从哪一章开始知道，写作、审稿和修稿都会参考知情范围。还没定稿过一章，也能在蓝图页点「AI 检查」排查视角越界，并直接带入微调。
+      - 设定和角色支持按要求只改一栏，蓝图支持单栏或连续多章区间联动微调并逐栏选用。「生成架构」和「AI 生成蓝图」弹窗新增「本次模型」选择，只对这一次生效，不改全局默认和分工设置。
+      - 角色支持别名、别名查找和「自动」「常驻」「不带入」出场策略，后续蓝图会自动检查已故人物等状态冲突。在角色页改名保存后，会自动同步蓝图的「出场人物」与「视角人物」，遇到同名歧义留给你确认，并提示哪些正文、大纲或描述仍保留旧名。
+      - 从定稿或长篇创作资料提取角色时，同名候选会自动归组并标出已有角色匹配和内容差异线索。存在多组同名候选时，支持一键「全部合并」「其余全部合并」或分别保留，同时保留你已手选的修改和取消的关系。
+      原稿导入、参考书拆解与续跑：
+      - 导入入口分为「导入我的原稿」「只学文风」「拆解参考书」三条路径。导入原稿前可先核对分章预览，明确区分序章与第 0 章，并兼容书童导出的 TXT、合并 Markdown 和标准 EPUB，避免目录或前置页误拆出空章。
+      - 只学文风会先展示样章数与用量预估，并提醒可能夹带的参考书专名，改好后再决定是否写入。拆解参考书的结果单独存放在知识库「拆书参考」书架，不会自动混入本书设定或写章上下文。
+      - 拆书反推或为缺蓝图的定稿章补蓝图时，会按模型输出能力自动规划批次并显示动态剩余调用次数。遇到多章输出超长截断会自动拆小批次直至单章续跑，仅在单章仍超限时给出明确提示。
+      - 拆书运行中可随时点暂停，等当前这一批存好后停在安全断点。暂停、取消或失败后，都能在运行侧页直接「从断点继续」，也可以先换上限更高的模型再接着跑完。
+      知识库与项目导出：
+      - 知识库分为「创作资料」「定稿章节」「拆书参考」三个书架，支持按意思和字词混合查找并按实际相关度排序。审稿和修稿也会查创作资料，换检索模型后可边看进度边暂停或续建索引。
+      - 清空操作只删除确认清空的创作资料，保留定稿章节、拆书参考和旧版资料，并在完成后提示保留的定稿篇数。定稿检索缺失时支持一键恢复、单章失败单独重试，以及一键「补全语义索引」。
+      - 检测到定稿旧副本有改动而无法自动覆盖时，可弹窗查看旧副本全文，一键「另存为创作资料并覆盖同步」，既保留旧改动又恢复最新定稿检索。
+      - 合并 Markdown、分章 Markdown 和纯文本 TXT 三种导出格式都支持勾选「包含故事大纲」。导出不会覆盖目标目录里的已有同名文件，遇到只读或无权限文件夹时会提示检查权限或改选本地文件夹。
+      模型服务、写作 Skills 与外观：
+      - 去掉了回答前的思考字数与时长上限，模型持续返回思考时不再中途掐断。手动选定中、高或最高思考档位时不再先等低档检测，慢响应和临时报错会自动后台重试并保留已测能力。
+      - 新增 LM Studio 和 OpenCode Go 预设，本机和局域网服务可直连且不要求密钥。余额不足、密钥失效、地址填成网页或代理鉴权等原因都会在表单和诊断表里写明，请求遇跳转会主动停下保护稿件与密钥。
+      - 支持拖入单文件、文件夹或 ZIP 安装写作 Skills，可设为全局或当前作品生效、查看全文或复制自改，并新增「AI 写作痕迹审阅」及多阶段适用标签。
+      - 书房支持纸墨装帧、上传图片和 AI 插画三种作品封面，随存档一起导出和恢复。同步优化了各阶段排版与深色模式选区对比度，长章编辑与大体积参考书档案打开更流畅。
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      1.6.2 is the full stable release after 1.5.6. It resolves the reasoning cutoff, knowledge-base search, and export issues left over from 1.6.0 while completing the new workflow experience. You can now start writing without a blueprint or AI model, track story secrets, revise ranges of chapter blueprints together, sync character renames into blueprints, and manage persistent character state repairs. Manuscript import, reference-book breakdown with checkpoint resume, the three-shelf knowledge base, outline export, long-reasoning models, and writing skills are also upgraded.
+      Before you upgrade: when upgrading from 1.5.6 or earlier, opening a book upgrades its project data format. After that, 1.5.6 and earlier cannot open the book or restore archives exported from 1.6.2. For important books, open each one in your current version first, go to Settings > Project backup, and select Export local archive, or copy the whole book folder first on older versions without Project backup. If you write the same book on multiple computers, upgrade all of them to 1.6.2. If you are already on 1.6.0 or 1.6.1, the data format is the same and you can upgrade directly.
+      Writing, review, and finalizing:
+      - Open Chapters in a new book and select "Write it myself" to start from a blank first chapter with no model or blueprint required. Unsaved changes across chapters, setup, characters, and blueprints as well as pending chapter annotations are kept locally, alongside in-chapter Find and replace and inline chapter renaming.
+      - Click a review quote to scroll straight to the passage. Revision edits by paragraph to preserve untouched formatting and automatically rechecks the merged changes. If you edit the chapter after review, comments whose quotes no longer match are flagged and skipped.
+      - When a chapter ends naturally but comes up short of the target length, Pagekin keeps the draft instead of forcing extra continuation past the ending, letting you choose "Keep this draft" or "Expand scenes…". In batch auto-finalization, a short draft pauses in a non-failure "Needs confirmation" state rather than appearing failed or cancelled.
+      - Post-finalization character state updates are more resilient to minor formatting flaws and guard against falsely removing partially consumed items. If updates still fail or conflict, the top bar and run panel show a persistent "Character state repairs" list where you can switch models for single-chapter or batch repair, inspect diagnostics, or mark chapters handled. Finalization pauses while a repair is running to prevent state conflicts.
+      Setup, characters, and chapter blueprints:
+      - Record "Story secrets" in Setup with the chapter each character learns them; drafting, review, and revision all respect character knowledge boundaries. Even before finalizing your first chapter, run the AI check on the blueprint page to catch point-of-view leaks and send findings straight into revision.
+      - Revise a single field in setup or character profiles, or adjust a contiguous range of unfinalized blueprints together and accept changes field by field. The "Generate architecture" and "Generate blueprints" dialogs now include a "Model for this run" selector that overrides the model for that run only without changing global or stage defaults.
+      - Characters support aliases, alias search, and Auto, Always, or Never draft inclusion policies, while upcoming blueprints are checked for state conflicts such as deceased characters. Saving a renamed character automatically updates "Characters" and "Point of view" in chapter blueprints, leaves ambiguous shared names for manual review, and lists chapters, outlines, or descriptions that still keep the old name.
+      - When extracting characters from finalized chapters or long planning material, same-name candidates are grouped with existing-character matches and detail-difference clues. When multiple groups appear, quick actions let you merge or keep all remaining groups separate while preserving your manual edits and unchecked relationships.
+      Manuscript import, reference-book breakdown, and resume:
+      - Import is split into three paths: "Import my manuscript", "Learn writing style", and "Decompose reference book". Manuscript import previews detected chapters before writing, keeps prologues and Chapter 0 distinct from Chapter 1, and parses Pagekin TXT and merged Markdown exports as well as standard EPUBs without turning tables of contents or front matter into empty chapters.
+      - Style-only analysis previews sample counts and estimated usage, flags possible source names carried over, and lets you edit the draft before applying it. Reference-book analysis results stay isolated on the "Analyzed novels" shelf in the knowledge base and are never mixed into your book setup or drafting context.
+      - Inferring blueprints from reference books or finalized chapters without blueprints plans batches around your model's output capacity and shows live remaining call estimates. When a multi-chapter reply is cut off for length, Pagekin automatically splits into smaller batches down to single chapters and only stops with clear guidance if a single chapter still exceeds the limit.
+      - Pause a running breakdown anytime to stop cleanly at a safe batch checkpoint once the current batch is saved. After a pause, cancellation, or failure, use "Resume from checkpoint" in the run panel, or switch to a model with a higher output limit and continue from where it stopped.
+      Knowledge base and project export:
+      - The knowledge base separates "Planning material", "Final chapters", and "Analyzed novels" onto three shelves, with hybrid meaning-and-keyword search ranked by relevance. Review and revision also consult planning material, and index rebuilds after changing retrieval models show progress and can be paused or resumed.
+      - Clearing deletes only confirmed planning material while keeping finalized chapters, reference-book archives, and legacy items, and reports how many finalized chapters were kept. Missing finalized-chapter search entries can be restored in one click, retried per chapter if any fail, and followed by one-click "Complete semantic index".
+      - When an edited old copy of a finalized chapter blocks automatic overwrite, you can inspect the full old copy in a dialog and choose "Save to planning material and sync" to keep the old edits while restoring up-to-date chapter search.
+      - Merged Markdown, Chapter Markdown, and Plain text all support "Include story outline". Exports never overwrite existing files in the target folder, and read-only or restricted folders report a clear permission prompt asking you to check permissions or choose a local folder.
+      Model services, writing skills, and appearance:
+      - Removed the pre-answer character and time ceilings on reasoning so long-thinking models are not cut off mid-thought. Selecting Medium, High, or Maximum reasoning no longer waits on a Low-level probe first, and slow responses or temporary errors retry in the background while preserving detected capabilities.
+      - Added LM Studio and OpenCode Go presets, with direct LAN access and optional blank API keys for local servers. Invalid keys, low balance, web-page endpoints, and proxy logins are reported clearly in the form and diagnostics, and requests stop on redirects to protect manuscripts and keys.
+      - Install writing skills by dragging in single files, folders, or ZIP archives, scoped globally or to the current book, view or fork copies to edit, and use the built-in "AI Writing Trace Review" skill with multi-stage applicability tags.
+      - Choose paper-and-ink designs, uploaded images, or AI illustrations for book covers in the library, preserved through archive export and restore. Updated layouts across stages and dark-mode selection contrast, with smoother typing in long chapters and faster loading of large reference-book archives.
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/EthanYoQ/Pagekin/releases/tag/v1.6.2
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/EthanYoQ/Pagekin/releases/tag/v1.6.2
+  ReleaseTime: 2027-01-02T10:18:47.0000000Z

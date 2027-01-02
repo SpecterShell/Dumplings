@@ -1,0 +1,106 @@
+StateFormat: 2
+State:
+  Version: 1.10.0
+  Installer:
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/finch-xu/GetCat/releases/download/v1.10.0/GetCat-windows-x64.msi
+  - Architecture: arm64
+    InstallerType: wix
+    InstallerUrl: https://github.com/finch-xu/GetCat/releases/download/v1.10.0/GetCat-windows-arm64.msi
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      GetCat 1.10.0
+      ✨ Highlights
+      - Multi-Protocol Custom DNS Resolver, Public DNS Preset Catalog & Connection Telemetry:
+        - Built a unified custom DNS resolver powered by hickory-resolver (reusing the workspace aws-lc-rs, rustls, quinn, and h3 stack) supporting UDP, TCP, DoT (TLS), DoH (HTTP/2), DoQ (QUIC), and DoH3 (HTTP/3) across HTTP/1.1, HTTP/2, and HTTP/3—complete with optional Bootstrap IPs (non-recursive OS resolution), priority reordering, Sequential Failover / Concurrent Racing strategies, IP family selection, TTL caching with one-click clear, {{variable}} expansion, and live DNS query testing (while keeping static Host Resolve Overrides at highest priority).
+        - Added a categorized built-in Public DNS Preset Catalog covering 67 providers (115 variants, 467 validated DoH, DoH3, DoQ, DoT, and UDP IPv4/IPv6 endpoints) inside a split-pane popover picker with category navigation (Popular, China Direct, Public Anycast, Regional, Personal & Privacy, All), cross-category fuzzy search, protocol filter pills, policy badges, and multi-select toggles.
+        - Rebuilt both Custom DNS and Host Resolve Overrides (Hosts) editors as inline-editable Headers-style tables with live protocol detection badges, per-row enable checkboxes, auto-appending trailing rows, and inherited-row previews.
+        - Added full per-request DNS telemetry to Response Advanced Info (protocol tag, answering server/IP, lookup duration, TTL, cache badge, failover notes, OS-configured nameservers reference, static override, proxy remote DNS, direct IP, Unix socket, and connection reuse attribution) with drag-to-select support.
+      - Unified 3-Tier Network & Request Configuration (Global → Workspace → Request):
+        - Aligned Global, Workspace, and Per-Request settings into identical category order and shared interactive editors: a dedicated Network category (DNS Resolver, Host Resolve Overrides, Proxy) followed by Request (Protocol & Security, Timeouts & Redirects, Cookies & Behavior, LLM Response Display).
+        - Shared DNS, Hosts, Proxy, Custom Root CAs, and Client Certs editors now feature 3-tier provenance badges, inherited previews, Append / Replace list merge controls, and per-field Shared (Git) vs. Local storage toggles in Workspace settings.
+        - Upgraded Per-Request Settings and the streamlined URL-bar Request Options popover to resolve against effective workspace config—adding per-request Proxy, Hosts, Cookies, and Post-Quantum TLS overrides—and routed HTTP, Collection Runner, GraphQL, gRPC, WebSocket, Socket.IO, MQTT, STUN / TURN, WebRTC, S3 / WebDAV, MCP server, and getcat-cli through the unified effective config.
+      - Structured LLM Response Inspector (Concise / Advanced Views) & Display Preferences:
+        - Added global, workspace, and per-request LLM Response Display defaults: content presentation (Extract & Render / Extract Plain Text / Raw Payload), extracted layout (Concise / Advanced), and inline <think> tag splitting.
+        - Concise view focuses on the extracted final answer with a slim summary strip, clickable omitted-blocks badge, and empty-answer guidance when only thinking or tool calls are present.
+        - Advanced view (for both completed non-streaming LLM JSON responses and live SSE / NDJSON streams) introduces a collapsible Focus-only left directory rail organizing Thinking, individual Tool Calls (with JSON validation and JSON / parameter-table toggle), Refusal, Final Answer, Citations, Logprobs, Token Usage & Latency KPIs (dual stacked distribution bars, without pricing), Metadata & HTTP Rate-Limit gauges, and Provider JSONPath Ledger (with per-row Copy Path); completed SSE Events views gain LLM category filter chips.
+        - Improved compatibility with DeepSeek (Anthropic-compatible, OpenAI Chat Completions, and OpenAI Responses endpoints), Anthropic, and SSE streams (reasoning_text, thinking_tokens, usage.service_tier, x-ds-request-id / x-ds-trace-id gateway headers, and accurate classification of null/empty reasoning fields).
+      - Home Navigation, Adaptive Compact Layouts, Query Param Transparency & Markdown Frontmatter:
+        - Clicking the top-left GetCat logo or the new Home button on the left rail cleanly resets back to the unobstructed Requests workspace (dismissing drawers and collapsing the sidebar), while Workspace Overview moves to its own dashboard button.
+        - Narrow & compact window ergonomics: The sidebar switches to a slide-over overlay when editor room drops below 480 px (with auto-collapse and Esc focus restore); URL bar controls and request section tabs fold progressively without wrapping; the response pane enters compact mode below 260 px height (on-demand duration popover, collapsible filter bar) and adds a per-tab Maximize Response / Back to Edit toggle; WebSocket, MQTT, and Socket.IO adapt message details and collapsible composers for short viewports.
+        - Query param inspection, extract scope validation & onboarding: The Params tab counts URL-embedded query params and shows a read-only From URL panel (duplicate-key warnings, wire order, Locate in URL, Move to table), alongside cURL import param counts; Add Extract Rule validates Environment/Folder scopes upfront with live value previews and clickable failed/skipped op badges in the response status line; reopened history tabs display clear From history labels; idle response views offer Import cURL and Choose template quick actions, and sending with an empty URL focuses the URL bar with a localized prompt.
+        - Markdown YAML frontmatter rendering: Shared Markdown previews (HTTP, MCP, WebSocket results and request/folder docs) now render YAML frontmatter (including UTF-8 BOM-prefixed documents) as structured tables while leaving raw bytes untouched.
+      🔄 Changes
+      - Removed Model Compare drawer: Removed the right-rail Model Compare drawer and unused pricing helpers while keeping full single-request LLM streaming, Markdown rendering, metrics, and the new structured LLM response inspector.
+      - Memory bounds & daily hot-path optimizations:
+        - Bounded memory across load tests (batched latency spill files and zero-buffer streaming when body-independent), Capture Proxy & Mock Server (bounded observer channels with dropped-event badges, self-reaping task registries, 500-entry / 64 MiB virtualized capture list, body caps), long-lived HTTP/1–3 handshake/connection caches (LRU + TTL + single-flight connect coalescing), and real-time protocol histories (32 MiB byte budgets backed by anonymous memory mappings so cleared or closed tabs release memory back to the OS).
+        - Shared history entries and runner results via Arc to eliminate deep clones; added a live in-memory SavedHttpRequestIndex for $response.* autocomplete/hover with zero disk I/O; deferred JSON Table and >2 MiB XML/HTML formatting to cancellable background tasks; switched SSE/NDJSON parsing to linear scanning with 16 MiB caps; moved runner data file loading off the UI thread; and upgraded StoreWriter coalescing to an O(1) queue.
+      - Dependency upgrades & cross-platform guardrails: Upgraded gpui-kit to 1.2.0, gpui-updater-core to 0.5.3, reqwest to 0.13.6, and tokio to 1.55.1; replaced unmaintained serde_yaml_ng (unsafe-libyaml / RUSTSEC-2024-0449) with pure-Rust serde-saphyr 3.2.0; enabled workspace-wide safety/stack-size Clippy lints, cross-platform static guardrails, graded cargo-deny advisory checks, and expanded MQTT 3.1.1 / 5.0 local TLS/mTLS/WS/WSS integration tests.
+      🔧 Fixes
+      - Security hardening & unified Read-Only / Leak Guard preflight:
+        - Switched in-app updater staging to exclusive 0700 per-download directories managed by gpui-updater-core instead of reusing a predictable /tmp/getcat-updates path.
+        - Re-checked protected-environment (Prod Guard) mutating methods after pre-request scripts in MCP run_request / run_folder and $response.* chains (and blocked gRPC in protected MCP folder runs); made MCP workspace writability fail closed.
+        - Enforced team secret allowed_hosts restrictions consistently across desktop, CLI, and MCP (blocking pre-request redirects to disallowed hosts and MCP variable-overlay exfiltration).
+        - Unified Read-Only and Leak Guard preflight across tab saves, Capture Proxy direct saves, and collection imports (scanning Cookie headers, inline/table query params, form/GraphQL bodies, and mixed {{var}} literals, and masking sensitive query params in Capture Proxy rows) without falsely marking blocked/cancelled items as saved; redacted remaining secrets in Debug output for variables, MQTT, STUN/TURN, S3, WebDAV, and workspace options.
+      - Workspace switch isolation & complete data-directory migration: Added monotonic epoch guards (WorkspaceToken) to stop in-flight requests, runners, scheduled tasks, and mock/capture servers before switching workspaces and validate all async callbacks—preventing cross-workspace cookie, variable, history, or disk snapshot leaks (including A → B → A round-trips); completed DataLocation migration coverage for all split-layout root files, entity directories (folders, environments), and managed multi-workspace subtrees.
+      - Session recovery, content detection & UI fixes:
+        - Fixed HTTP/3 dial cancellation waiter release and WebRTC control/data ordering under backpressure and shutdown.
+        - Rescued valid JSON payloads mislabeled as text/html, text/xml, or text/plain, and preserved indentation of tagless text in pretty_xml (#20).
+        - Fixed Settings dialog MCP CLI long-path text overlap, sidebar corner-radius clipping, and uneven right scroll padding (#21).
+        - Fixed missing translation keys, icon-only button ARIA labels, focus-safe action dispatches, runtime locale placeholder refreshes, and macOS dev/test __eh_frame linker and startup sentinel font warnings.
+      ⚠️ Downgrade Notes
+      Older 1.8.0 builds can still read workspaces, collections, requests, folders, environments, history, and settings.json saved by 1.10.0; no existing persisted enum gained incompatible variants. New optional fields added in 1.10.0—custom DNS configurations (dns), per-request Proxy / Host Resolve Overrides / Cookies / Post-Quantum TLS overrides, 3-tier workspace network & request defaults and list merge modes (Append / Replace), and LLM response display preferences—are safely ignored by 1.8.0 on read, though editing and re-saving those files in 1.8.0 will drop the new fields. Back up your data directory before downgrading if you wish to preserve those settings.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/finch-xu/GetCat/releases/tag/v1.10.0
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      GetCat 1.10.0
+      ✨ 新增与亮点
+      - 多协议自定义 DNS 解析器、分类公共 DNS 预设库与连接遥测：
+        - 基于 hickory-resolver（复用工作区 aws-lc-rs、rustls、quinn 与 h3 栈）新增自定义上游 DNS 解析引擎，支持 UDP、TCP、DoT (TLS)、DoH (HTTP/2)、DoQ (QUIC) 与 DoH3 (HTTP/3)，统一覆盖 HTTP/1.1、HTTP/2 与 HTTP/3，支持可选 Bootstrap IP（非递归系统解析）、优先级排序、顺序故障转移 / 并发竞速策略、IP 协议族选择、TTL 缓存与一键清空、{{变量}} 展开以及实时 DNS 解析测试（静态 Hosts 覆盖保持最高优先级）。
+        - 内置分类 公共 DNS 预设库，收录 67 家公共 DNS 提供商（115 个方案、467 个经校验的 DoH / DoH3 / DoQ / DoT / UDP IPv4/IPv6 端点），以左右分栏弹窗呈现：支持分类侧栏（常用推荐、中国直连、全球公共任播、地区服务、个人与隐私、全部）、跨分类模糊搜索、协议筛选胶囊、策略标签与多选勾选。
+        - 将自定义 DNS 与主机解析覆盖（Hosts）编辑器重构为与请求 Headers 一致的行内编辑表格，内置实时协议识别徽章、逐行开关、自动追加末尾空行及继承项预览。
+        - 响应「高级信息」新增完整 DNS 解析遥测（协议标签、应答服务器与 IP、解析耗时、TTL、缓存命中徽章、故障转移记录、系统配置的 DNS 参考、静态覆盖、代理远端解析、直连 IP、Unix 域套接字与连接复用归属），支持鼠标拖选复制。
+      - 全局 → 工作区 → 单请求三层统一「网络」与「请求」设置体系：
+        - 在全局设置、工作区设置与单请求设置中对齐相同的分组顺序与共享交互组件：独立 网络 分类（DNS 解析、主机解析覆盖、代理）与 请求 分类（协议与安全、超时与重定向、Cookie 与行为、LLM 响应显示）。
+        - 共享 DNS、Hosts、代理、自定义根 CA 与客户端证书编辑器，提供三层来源徽章、继承项预览、列表 追加 / 替换 合并模式，以及工作区设置中逐项切换「共享（Git）/ 仅本地」存储开关。
+        - 单请求设置与精简后的地址栏快捷选项弹层升级为基于工作区生效配置解析，新增单请求级 代理、Hosts 覆盖、Cookie 与 后量子密钥交换（PQ） 覆盖；统一路由 HTTP、集合运行器、GraphQL、gRPC、WebSocket、Socket.IO、MQTT、STUN / TURN、WebRTC、S3 / WebDAV、MCP 服务与 getcat-cli 至三层生效配置。
+      - 结构化 LLM 响应检视器（精简 / 高级双视图）与显示偏好：
+        - 全局、工作区与单请求设置新增 LLM 响应显示 偏好：内容呈现方式（提取并渲染 / 提取纯文本 / 原始报文）、提取视图模式（精简 / 高级）与行内 <think> 标签拆分开关。
+        - 精简视图聚焦展示提取后的最终回答，附带精简摘要条、可点击的折叠块徽章，以及仅含思考过程或工具调用时的引导卡片。
+        - 高级视图（同时支持非流式 LLM JSON 与实时 SSE / NDJSON 流式响应）提供可折叠的聚焦式左侧目录栏，分项呈现 思考过程、逐条 工具调用（含 JSON 校验与源码 / 参数表切换）、拒绝原因、最终回答、引用来源、Logprobs、Token 用量与延迟 KPI（双堆叠分布条，不含计费估算）、元数据与 HTTP 限流仪表盘 以及 厂商 JSONPath 账本（逐行复制路径）；已完成的 SSE 事件视图同步新增 LLM 分类筛选胶囊。
+        - 增强 DeepSeek（Anthropic 兼容、OpenAI Chat Completions 与 OpenAI Responses 端点）、Anthropic 及 SSE 流式协议兼容（支持 reasoning_text、thinking_tokens、usage.service_tier、x-ds-request-id / x-ds-trace-id 网关头，以及空 reasoning_content / reasoning 正确分类）。
+      - 导航快捷回首页、窄屏 / 小窗口自适应布局、查询参数溯源与 Markdown Frontmatter：
+        - 左侧导航栏点击左上角 GetCat Logo 或新增的 主界面 按钮可一键复位至无遮挡的请求编辑界面（自动收起抽屉与侧栏），工作区概览 独立为专属仪表盘入口。
+        - 窄屏与小高度自适应：编辑器宽度不足 480 px 时侧栏自动切换为抽屉遮罩层并支持选后收起与 Esc 焦点恢复；地址栏按钮与请求分区页签按实际宽度渐进折叠，不再换行挤占；响应区高度低于 260 px 时自动切换紧凑模式（按需展开耗时弹层与筛选栏）并新增单标签页 放大响应 / 返回编辑 切换；WebSocket、MQTT 与 Socket.IO 在小高度下切换为原地消息详情与可折叠发送区。
+        - 查询参数透明化、提取作用域预检与新手引导：Params 页签计数纳入 URL 内嵌参数，新增只读 来自 URL 面板（重名告警、实际发送顺序、URL 定位与一键移入参数表）并在 cURL 导入摘要中展示参数数；新增响应提取规则弹窗前置校验环境 / 文件夹作用域（含匹配预览、一键改选与响应状态栏跳过/失败徽章）；从历史重新打开的标签页清晰标注 来自历史 来源；空白响应区新增 导入 cURL 与 选择模板 快捷按钮，空 URL 发送自动聚焦地址栏并显示本地化提示。
+        - Markdown YAML Frontmatter 渲染：HTTP / MCP / WebSocket 的 Markdown 响应预览以及请求 / 文件夹文档预览现已支持将 YAML Frontmatter（含 UTF-8 BOM 前缀）渲染为结构化表格，同时保持原始响应字节与 Raw 视图完全不变。
+      🔄 变更
+      - 移除右侧工具栏「模型对比（Model Compare）」抽屉：精简移除模型对比面板与闲置计费辅助逻辑，聚焦单请求 LLM 流式调试、Markdown 渲染、指标统计与全新结构化 LLM 响应检视器。
+      - 全面内存封顶与日常热路径性能优化：
+        - 为集合压测引入分批延迟落盘与无响应体依赖时的零缓冲流式计数，为抓包代理与 Mock 服务引入有界观测通道（带丢弃计数徽章）、自回收任务注册表、500 条 / 64 MiB 虚拟化抓包列表与请求体上限；为长生命周期 HTTP/1–3 握手与连接缓存引入 LRU + TTL 与单飞合并，为 WebSocket / MQTT / Socket.IO / gRPC / WebRTC 会话历史设置 32 MiB 字节预算并借助匿名内存映射在清理或关闭标签页时即时向操作系统归还内存。
+        - 历史条目与运行结果改用 Arc 共享避免深拷贝；$response.* 补全与悬浮提示改用内存实时索引消除热路径磁盘读取；JSON 表格提取延迟至切入表格视图时后台异步执行，超过 2 MiB 的 XML / HTML 重水合走可取消后台美化；SSE / NDJSON 解析改为线性扫描并设 16 MiB 单事件上限；运行器数据文件读取移出 UI 线程；StoreWriter 队列升级为 O(1) 合并调度。
+      - 依赖升级与跨平台安全门禁增强：升级 gpui-kit 至 1.2.0、gpui-updater-core 至 0.5.3、reqwest 至 0.13.6、tokio 至 1.55.1；将已停止维护的 serde_yaml_ng（unsafe-libyaml / RUSTSEC-2024-0449）替换为纯 Rust 的 serde-saphyr 3.2.0；工作区全面启用安全与栈体积 Clippy lint、跨平台静态护栏检查、分级 cargo-deny 安全通告审计，并补全 MQTT 3.1.1 / 5.0 的本地 TLS、自定义 CA、mTLS 与 WS / WSS 集成测试。
+      🔧 修复
+      - 安全加固与统一只读 / 泄漏防护预检：
+        - 应用内更新下载改由 gpui-updater-core 分配独占且不可预测的 0700 临时目录，不再复用固定路径 /tmp/getcat-updates。
+        - MCP run_request / run_folder 与 $response.* 链式解析在前置脚本运行后重新校验受保护环境（Prod Guard）变更方法，阻止前置脚本改写方法绕过保护并禁止在受保护 MCP 文件夹运行中执行 gRPC；MCP 工作区可写性判定改为严格失败（fail-closed）。
+        - 团队密钥 allowed_hosts 限制统一覆盖桌面端、CLI 与 MCP，阻止前置脚本将已暴露密钥重定向至未授权主机以及通过 MCP 变量覆盖外泄。
+        - 统一普通保存、抓包代理保存与集合导入的只读与 Leak Guard 预检流程（扩展扫描 Cookie 头、内嵌及表格查询参数、表单 / GraphQL 请求体及混合 {{变量}} 字面量，并在抓包列表遮罩敏感查询参数），并在被阻止或取消时不误标已保存；补全变量、MQTT、STUN / TURN、S3、WebDAV 与工作区选项的 Debug 密钥脱敏。
+      - 工作区切换隔离与数据目录完整迁移：引入单调递增的切换世代守卫（WorkspaceToken），在切换工作区前中止在途请求、集合运行、定时任务与本地 Mock / 抓包服务并校验所有异步回调，杜绝跨工作区（含 A → B → A 往返）写入 Cookie、变量、历史或落盘快照；补齐 DataLocation 迁移清单，完整涵盖拆分目录根文件、实体子目录（folders、environments）与托管多工作区子树。
+      - 会话恢复、响应类型识别与界面修复：
+        - 修复 HTTP/3 建连取消时等待者未唤醒与 WebRTC 背压/关闭时的消息顺序问题。
+        - 修复服务端将合法 JSON 误标为 text/html、text/xml 或 text/plain 时无法识别为 JSON 以及 pretty_xml 误删无标签纯文本缩进的问题（#20）。
+        - 修复设置弹窗中 MCP CLI 长路径与按钮文字重叠、左侧导航圆角溢出裁切及滚动区右侧留白不均的问题（#21）。
+        - 修复多处遗漏翻译键、纯图标按钮无障碍名称、焦点派发隐患与语言切换占位符刷新，并消除 macOS 开发/测试构建的 __eh_frame 链接警告与启动字体探测警告。
+      ⚠️ 降级须知
+      旧版（1.8.0）仍可正常读取 1.10.0 写入的工作区、集合、请求、文件夹、环境、历史记录与 settings.json，本次发布未向既有持久化枚举新增不兼容变体。1.10.0 新增的可选配置字段——包括自定义 DNS 解析配置（dns）、单请求级代理 / Hosts 覆盖 / Cookie / 后量子 TLS 覆盖、三层工作区网络与请求默认值及列表合并模式（Append / Replace），以及 LLM 响应显示偏好——在 1.8.0 读取时会被安全忽略；但降级后若在 1.8.0 中编辑并重新保存对应文件，这些新增配置将被丢弃，建议降级前先备份数据目录。
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/finch-xu/GetCat/blob/HEAD/release-notes/1.10.0/zh-CN.md
+  ReleaseTime: 2027-01-02T10:45:51.0000000Z

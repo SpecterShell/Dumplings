@@ -1,0 +1,95 @@
+StateFormat: 2
+State:
+  Version: 3.6.0
+  Installer:
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/FirebirdSQL/firebird-odbc-driver/releases/download/v3.6.0/firebird-odbc-driver-3.6.0-win-x64.msi
+  - Architecture: arm64
+    InstallerType: wix
+    InstallerUrl: https://github.com/FirebirdSQL/firebird-odbc-driver/releases/download/v3.6.0/firebird-odbc-driver-3.6.0-win-arm64.msi
+  - Architecture: x86
+    InstallerType: wix
+    InstallerUrl: https://github.com/FirebirdSQL/firebird-odbc-driver/releases/download/v3.6.0/firebird-odbc-driver-3.6.0-win-x86.msi
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Firebird ODBC Driver 3.6.0 adds the optional parts of ODBC 3.8 that 3.5.0 refused, such as asynchronous execution and streamed output parameters. It also gives specific error codes for server errors, and fixes crashes and cases of wrong rows and blobs. Please read "Changes that can affect your program" before you update.
+      Works with Firebird 3.0 and later. Tested with Firebird 3.0, 4.0 and 5.0, and on macOS with the development version of Firebird 6. The driver's code is the same as in release candidate 5.
+      New
+      - Asynchronous execution: with SQL_ATTR_ASYNC_ENABLE turned on, a slow call returns SQL_STILL_EXECUTING, and the program calls it again until it is done. It is off by default (#431). On Windows, programs can also connect, disconnect, commit and roll back this way (#436), and wait for an event instead of asking again and again (#437).
+      - Streamed output parameters: programs can read large output values of a procedure in parts, without a buffer for the whole value (#428).
+      - Exact values of Firebird 4 types: the new header FirebirdOdbc.h has C types for INT128, DECFLOAT and times with a time zone. Most of them need a setting in the connection string, see the README (#429). SQLGetTypeInfo lists these types for programs of ODBC 3.8 (#433).
+      - SQL after connecting: ConnSettings={SET TIME ZONE 'UTC'; SET BIND OF DECFLOAT TO VARCHAR} in the connection string or data source is executed after each connection. If a statement fails, connecting fails (#432).
+      - SQL_ATTR_CONNECTION_TIMEOUT limits how long a single call may take, for all statements of a connection (#422).
+      - SQLCancelHandle cancels a statement. For a connection it succeeds and stops nothing (#427).
+      - GUIDs: SQL_C_GUID can now be read from 16-byte binary columns and from text columns, not only sent (#434).
+      - SQLSetPos with SQL_REFRESH works for static cursors. It writes the rows to the bound columns again, without reading changes from the database (#440).
+      - Connection pools on Windows: msiexec /i <installer> CPTIMEOUT=60 turns pooling on during installation. An update keeps the setting (#430).
+      Wrong data that is fixed
+      These gave no error:
+      - Blobs and long texts when several rows are read at once: every row of a block could get the blob of the last row, for example in Node.js with a fetchSize above 1 (#452).
+      - Wrong row after scrolling: SQLSetPos with SQL_POSITION counted from the start of the result instead of the current rowset, so SQLGetData could return the data of another row (#423).
+      - Skipped rows: a program that set SQL_ROWSET_SIZE and read row by row with SQLFetch skipped rows (#449).
+      - Incomplete values: SQLGetData returned SQL_SUCCESS when the buffer had no room for any data (#420).
+      - Snapshot transactions in .NET: BeginTransaction(IsolationLevel.Snapshot) used read committed. Now it starts a snapshot transaction, as RepeatableRead does (#452).
+      Crashes and other problems that are fixed
+      - SAFETHREAD=N: every program with this setting crashed at its first statement. The default, Y, wasn't affected (#447).
+      - SQLPutData with an invalid negative length overwrote memory, and SQLGetInfo crashed when a number was asked for without a buffer (#439).
+      - Unexpected errors inside the driver are now returned to the program as ODBC errors in almost all functions, instead of possibly ending it (#439).
+      - Memory leak: SQLDisconnect didn't release a connection that the server had ended (#439).
+      - ODBC version: programs that ask for ODBC 3.8 no longer get the warning "Driver does not support the requested version" from unixODBC (#424).
+      - SQLEndTran with an unknown operation reported success. Now it returns HY012 (#448).
+      - Programs that use the driver without a driver manager get several fixes, for null handles, SQLTransact, SQLError and others (#421, #448).
+      Changes that can affect your program
+      Specific SQLSTATEs
+      Most server errors came with the general SQLSTATE HY000, and a few with a wrong one. Now they have the code that fits (#446). The native error codes and the messages are the same as before. A program that checks for HY000 may have to check for the new code:
+
+      | Error                                             | Before | Now                 |
+      | ------------------------------------------------- | ------ | ------------------- |
+      | Division by zero                                  | HY000  | 22012               |
+      | Number out of range, text too long                | HY000  | 22003, 22001        |
+      | Text that is no date or number, date out of range | HY000  | 22018, 22008        |
+      | Subquery with several rows                        | HY000  | 21000               |
+      | Wrong number of values in INSERT                  | HY000  | 21S01               |
+      | Table or view, index, column exists already       | HY000  | 42S01, 42S11, 42S21 |
+      | DROP of an unknown table, index, column           | HY000  | 42S02, 42S12, 42S22 |
+      | Unknown function, no privilege                    | HY000  | 42000               |
+      | Unknown procedure, ambiguous column               | 42S02  | 42000               |
+      | Connection killed by an administrator             | HY000  | 08S01               |
+
+      With pyodbc, these errors now raise more specific exceptions, such as DataError. Exceptions that your own SQL code raises keep HY000.
+      Two rowset sizes
+      ODBC has one rowset size for SQLFetch and SQLFetchScroll, SQL_ATTR_ROW_ARRAY_SIZE, and another for SQLExtendedFetch, SQL_ROWSET_SIZE. The driver mixed them up, so a program that set SQL_ROWSET_SIZE and read row by row with SQLFetch skipped rows without an error (#449). A program that sets the size of the other function now gets one row per call. It has to set the right one.
+      Smaller changes
+      - Cursor type: changing the cursor type, concurrency or similar attributes while a cursor is open gives 24000, and after SQLPrepare HY011. On Linux and macOS, unixODBC already did this (#443).
+      - Odd buffer lengths: functions such as SQLGetInfoW and SQLColAttributeW return HY090 if the length in bytes of a text buffer is odd. Before, it was rounded down (#442).
+      - Keyset-driven and dynamic cursors always worked as static ones. SQLSetStmtAttr now says so with SQL_SUCCESS_WITH_INFO and 01S02 (#440).
+      - SQLGetTypeInfo returns more rows: SQL_GUID for programs of ODBC 3, and the types of Firebird 4 for programs of ODBC 3.8 (#433, #434).
+      - SQLSetPos counts rows from the current rowset. A program that used it to jump to any row of the whole result now gets HY107; use SQLFetchScroll for that (#423). After it has moved a forward-only cursor to a row other than the last one of the rowset, UPDATE and DELETE ... WHERE CURRENT OF give HY109, because the server would change the wrong row (#452).
+      - SQLGetData with a buffer length of 0 returns SQL_SUCCESS_WITH_INFO with 01004 instead of SQL_SUCCESS if there is data (#420).
+      - Unknown connection attributes give the error HY092 instead of being ignored (#417), except the one that .NET uses for snapshots (#452).
+      - SQL_ATTR_CONNECTION_TIMEOUT was ignored before. Programs that set it now get the limit, and longer calls fail with HYT01 (#422).
+      - Building from source needs a C++20 compiler: Visual Studio 2022, GCC 11 or Clang 14 (#426). The build option without locking, DRIVER_LOCKED_LEVEL_NONE, is gone (#441).
+      The default character set stays NONE
+      Without a character set in the connection string or data source, text is read and written as with 3.5.0. Only 3.6.0-rc3 used UTF8. If you tested rc3: data sources that you created or edited with its setup dialog may contain UTF8, and text beyond ASCII that a program without CHARSET stored in columns with character set NONE may be UTF-8 (#450).
+      For new programs, CHARSET=UTF8 is recommended. The README lists what to check before you set it for an existing one. In odbc.ini the setting is called CharacterSet, and some other names differ too.
+      Known limits
+      - Blocks of a forward-only cursor: if every column is bound, SQLGetData can only read the last row of the block again. For the others it gives HY109.
+      - Asynchronous calls with unixODBC (Linux and macOS) cover only preparing, executing and the catalog functions. Others, such as SQLFetch, wait until they are done. Asynchronous connections and notifications need the driver manager of Windows (#380).
+      - Wide text (SQL_C_WCHAR) without CHARSET: the driver ignores the character set of text blobs, and on Windows also that of columns other than UTF8. It uses the character set of the system for them (#451).
+      - On Windows, a program can hang if one thread calls SQLEndTran for a whole environment while other threads connect in it. The cause is a deadlock in the driver manager of Windows. End the transactions of each connection instead.
+      - A bug in the Firebird server (firebird#9459) can hang a program that cancels a statement over a network. The driver works around it, but with a very overloaded server it can still happen.
+      Installing
+      - Windows: the installer replaces 3.5.0 and the release candidates of 3.6.0. If you still have 3.0.1, uninstall it first. The x64 installer contains the 32-bit driver too.
+      - Linux and macOS: unpack the archive and register the library in odbcinst.ini. A sample is included. The Linux packages need glibc 2.34 or later (Ubuntu 22.04, Debian 12, RHEL 9).
+      - macOS: the package is for Apple silicon and may be added some hours after the others.
+      - FirebirdOdbc.h is in the zip and tar.gz packages, not in the Windows installer.
+      Please report problems with the version of the driver, of Firebird and of the program, and with your CHARSET.
+      All changes: https://github.com/FirebirdSQL/firebird-odbc-driver/compare/v3.5.0...v3.6.0
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/FirebirdSQL/firebird-odbc-driver/releases/tag/v3.6.0
+  RealVersion: 3.6.0.0
+  ReleaseTime: 2026-12-29T08:37:29.0000000Z
