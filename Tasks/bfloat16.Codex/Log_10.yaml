@@ -1,0 +1,29 @@
+StateFormat: 2
+State:
+  Version: 1.1.7
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/bfloat16/codex/releases/download/v1.1.7/codex-1.1.7-x86_64-pc-windows-msvc.zip
+    NestedInstallerFiles:
+    - RelativeFilePath: codex-1.1.7-x86_64-pc-windows-msvc\bin\codex.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      优化
+      - 统一后台等待指引
+        - 收口主代理与子代理的等待策略至 TurnContext::background_wait_guidance：主代理在仅剩等待后台结果时直接结束当前回合（报告到达后自动开启新回合），子代理仍单独调用 yield。
+        - 在 background_wait.rs、yield_work.rs、agent.rs、exec_command.rs、monitor.rs、mcp_tool_call.rs 与 workflow.rs 中复用该指引，并同步精简 models.json、default.md、prompts/src/agent.rs、shell_spec.rs 与 workflow.md 中重复的静态说明。
+        - 更新 background.rs、interrupt.rs、workflow.rs 与 shell_spec_tests.rs 中的提示词断言。
+      修复
+      - TUI 展开块后自动对齐视口
+        - 新增 PagerContent::scroll_to_item_bottom，在展开工具组（conversation_viewport.rs）或文件变更（file_changes.rs）时先测量上方前缀并将展开项底部对齐视口底部，避免展开内容落在视口之外；新增快照测试 expanding_scrolls_to_the_clicked_block_end_above_later_messages。
+      维护
+      - 在 AGENTS.md 中新增 Changelog Format 章节，统一 ## X.Y.Z (YYYY-MM-DD) 标题与按序选用的 6 个三级章节（破坏性变更、新增、优化、修复、移除、维护），规定无内容章节省略不写。
+      - 发行版号升级至 1.1.7。
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/bfloat16/codex/blob/HEAD/changelog.md#117-2027-01-02
+  ReleaseTime: 2027-01-02T11:50:07.0000000Z
