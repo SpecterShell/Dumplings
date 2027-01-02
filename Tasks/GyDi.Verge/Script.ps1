@@ -26,11 +26,82 @@ if ($Update.NeedsMetadata) {
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
     if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
-      # ReleaseNotes (en-US)
-      $Update.CandidateState.Locale += [ordered]@{
-        Locale = 'en-US'
-        Key    = 'ReleaseNotes'
-        Value  = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+      $ReleaseNotesDocument = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+      $Skip = $false
+      $SkippedHeadingLevel = 0
+      $SectionLocale = 'bilingual'
+      $EnParts = [System.Collections.Generic.List[string]]::new()
+      $ZhParts = [System.Collections.Generic.List[string]]::new()
+
+      for ($Node = $ReleaseNotesDocument.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+        if ($Node.Name -eq '#text' -and [string]::IsNullOrWhiteSpace($Node.InnerText)) { continue }
+        if ($Node.Name -match '^h([1-6])$') {
+          $HeadingLevel = [int]$Matches[1]
+          $HeadingText = ($Node | Get-TextContent | Format-Text)
+          if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
+            $Skip = $HeadingText -match '(?i)(?:Downloads?|Install(?:ation)?|Checksums?|SHA-?256|Hash(?:es)?|\u4E0B\u8F7D|\u5B89\u88C5|\u6821\u9A8C)'
+            if ($Skip) {
+              $SkippedHeadingLevel = $HeadingLevel
+              continue
+            }
+          }
+          if ($Skip) { continue }
+          if ($HeadingText -match '[\u4E00-\u9FFF]' -and $HeadingText -match '\s*/\s*') {
+            $SectionLocale = 'bilingual'
+            foreach ($Segment in ($HeadingText -split '\s*/\s*')) {
+              $Trimmed = $Segment.Trim()
+              if (-not $Trimmed) { continue }
+              if ($Trimmed -match '[\u4E00-\u9FFF]') { $ZhParts.Add($Trimmed) } else { $EnParts.Add($Trimmed) }
+            }
+          } elseif ($HeadingText -match '[\u4E00-\u9FFF]') {
+            $SectionLocale = 'zh-CN'
+            $ZhParts.Add($HeadingText)
+          } else {
+            $SectionLocale = 'en-US'
+            $EnParts.Add($HeadingText)
+          }
+          continue
+        }
+        if ($Skip) { continue }
+        $NodeText = ($Node | Get-TextContent | Format-Text)
+        if ([string]::IsNullOrWhiteSpace($NodeText)) { continue }
+        if ($SectionLocale -eq 'zh-CN') {
+          $ZhParts.Add($NodeText)
+        } elseif ($SectionLocale -eq 'en-US') {
+          $EnParts.Add($NodeText)
+        } elseif ($NodeText -match '[\u4E00-\u9FFF]') {
+          $ZhParts.Add($NodeText)
+        } else {
+          $EnParts.Add($NodeText)
+        }
+      }
+
+      $EnReleaseNotes = ($EnParts -join "`n") | Format-Text
+      if (-not [string]::IsNullOrWhiteSpace($EnReleaseNotes)) {
+        # ReleaseNotes (en-US)
+        $Update.CandidateState.Locale += [ordered]@{
+          Locale = 'en-US'
+          Key    = 'ReleaseNotes'
+          Value  = $EnReleaseNotes
+        }
+      } else {
+        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($Update.CandidateState.Version)"
+      }
+
+      $ZhReleaseNotes = ($ZhParts -join "`n") | Format-Text
+      if (-not [string]::IsNullOrWhiteSpace($ZhReleaseNotes)) {
+        # ReleaseNotes (zh-CN)
+        $Update.CandidateState.Locale += [ordered]@{
+          Locale = 'zh-CN'
+          Key    = 'ReleaseNotes'
+          Value  = $ZhReleaseNotes
+        }
+        # ReleaseNotesUrl (zh-CN)
+        $Update.CandidateState.Locale += [ordered]@{
+          Locale = 'zh-CN'
+          Key    = 'ReleaseNotesUrl'
+          Value  = $Release.html_url
+        }
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No meaningful release body for version $($Update.CandidateState.Version)"
