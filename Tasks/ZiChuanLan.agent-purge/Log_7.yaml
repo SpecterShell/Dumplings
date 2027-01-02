@@ -1,0 +1,39 @@
+StateFormat: 2
+State:
+  Version: 0.2.50
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/ZiChuanLan/agent-purge/releases/download/v0.2.50/agent-purge-0.2.50-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/ZiChuanLan/agent-purge/releases/tag/v0.2.50
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      v0.2.50 — 2027-01-03
+      Magpie 插件提供统一的人设卡片与 Markdown 规则文件管理，并随 agent-purge npm 包直接安装。
+      新增
+      - magpie plugin add agent-purge 安装人设与规则插件，仓库根目录声明 Magpie 入口和发现元数据。
+      - 人设页面复用主控制台卡片、软件图标、选中效果与范围开关，支持深浅色和手机布局。
+      - 规则文件页支持项目与全局目录、读取方展示、本地和导入人设选择、差异预览、确认写入、移除及操作记录。
+      - 路由组在实际提供方确定后匹配模型人设，多上游重试分别使用原始请求。
+      修复
+      - 保留模型规则的配置顺序，兼容提供方限定规则、裸模型规则和单模型关闭。
+      - 改进 Anthropic 系统消息清洗与缓存标记保留，正确处理 Gemini 字符串系统指令。
+      - 规则移除预览依据备份显示还原后的原字节，外部编辑触发 SHA 冲突检查。
+      - 完善服务重载、错误恢复和键盘焦点，并隔离 WorkBuddy 单测的本机模板落点。
+      - 包含 Windows 安装版升级识别与 npm 调用修复。
+      安装与使用
+      magpie plugin add agent-purge
+      插件页面的本地服务默认使用 127.0.0.1:7791，可通过插件 port 配置调整。项目路径指向运行 Magpie 的电脑，人设与文件还原备份使用 ~/.agent-purge/，支持 AGENT_PURGE_HOME。
+      GitHub 仓库的 magpie-plugin topic 与 npm 元数据供未审核发现使用。Magpie 的聚合目录和本地缓存按各自周期更新。
+      验证
+      本机真实 Magpie 已验证页面写入与移除、原字节还原、人设切换、宿主重载、外部编辑冲突及桌面与手机布局。原项目规则、Web、插件页面和网关回归通过，发行包按发布工作流完成跨平台检查。
+      发行产物
+      - npm 包、Windows 便携 ZIP、安装器及独立 EXE。
+      - macOS arm64 与 x64 DMG，首次打开按系统的 Gatekeeper 提示操作。
+      - Linux x64 与 arm64 二进制、便携包和 Debian 安装包。
+      完整变更
+  ReleaseTime: 2027-01-02T18:40:00.0000000Z

@@ -1,0 +1,35 @@
+StateFormat: 2
+State:
+  Version: 1.2.10
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/insistanan/api-proxy/releases/download/v1.2.10/api-proxy-windows-amd64.exe
+  - Architecture: arm64
+    InstallerType: portable
+    InstallerUrl: https://github.com/insistanan/api-proxy/releases/download/v1.2.10/api-proxy-windows-arm64.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      新功能
+      - 项目文档：新增内置 project-docs 技能，支持只读查看项目进展、追踪跨模块调用与整理文档；可在管理台一次性领取查看模块地图、工程决策和双视角阅读资料。
+      - 智能体编排：支持从可核验的 OpenCode 或 Codex CLI 文字轮次直接发起接力，未指定客户端时沿用发起端；图片与额外上下文按本次任务授权，新会话支持有限恢复。移除全局接力开关与管理接口，旧配置仅兼容读取且不继承旧共享权限。内置 agent-orchestration 技能升级至 4.9.0。
+      - 内置技能同步：升级或覆盖内置技能时自动同步已启用的 Agent，并可在管理台核对同步范围与本地覆盖冲突；各技能目录附带 VERSION，便于确认副本版本。
+      修复
+      - 修复开启「无视 429」后普通模型请求仍因重试次数耗尽而停止的问题。临时限流时先轮换可用候选，再间隔重试，不限次数。429 保留失败统计但不触发熔断。
+      - 修复 Codex 调用子代理后，Responses 转 Chat、Messages 或 Gemini 拒绝明文 agent_message 或重复发送历史任务的问题。NEW_TASK 的 encrypted_content 块中可识别的明文任务也会保留并纳入脱敏检查。
+      - 修复 Responses 转 Chat 或 Gemini 时静默忽略仅由 Claude Messages 转换器处理的 tool_call、tool_result 历史条目的问题，改为明确拒绝。
+      - 修复 Messages 跨协议转换遗漏文本、打乱工具调用与图文结果顺序、丢失工具约束或推理预算的问题。用户消息中的 output_text 也纳入内容安全检查。
+      - 修复从 Git 市场升级插件后刷新插件目录失败时未保留已提交状态的问题，改为明确报告刷新失败并保留已提交结果。
+      - 修复 Responses 流式事件未校验增量与已登记条目的身份一致性，可能把同一输出索引的正文或工具参数写入其他条目的问题。
+      - 修复管理台页面资源加载失败时只显示顶栏的问题，提供明确提示与「重新加载」入口。
+      - 修复画布保存或追加任务断线后状态区分不清的问题，保留草稿以支持重新读取或核对结果。
+      改进
+      - 收敛配置迁移、准入快照、模型与 MCP 校验、插件操作和编排状态处理，补充协议转换、内容安全、插件升级、技能同步、项目文档及控制台状态回归用例。
+      - 重整文档总览、网关使用与开发指南，补充代码入口地图、数据归属、配置提交点、管理台关闭行为和常见问题排查，并同步中英文 README。
+      查看完整变更
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/insistanan/api-proxy/releases/tag/v1.2.10
+  ReleaseTime: 2027-01-02T18:26:12.0000000Z
