@@ -1,0 +1,37 @@
+StateFormat: 2
+State:
+  Version: 2.14.2
+  Installer:
+  - Architecture: x86
+    InstallerUrl: https://github.com/HyNetworks/hysteria/releases/download/app/v2.14.2/hysteria-windows-386.exe
+  - Architecture: x64
+    InstallerUrl: https://github.com/HyNetworks/hysteria/releases/download/app/v2.14.2/hysteria-windows-amd64.exe
+  - Architecture: arm64
+    InstallerUrl: https://github.com/HyNetworks/hysteria/releases/download/app/v2.14.2/hysteria-windows-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      - The server now notifies connected clients when it shuts down, so they can reconnect immediately after a server restart instead of waiting for the idle timeout
+      - Fixed slow BBR speed ramp-up when a connection starts sending after mostly receiving, e.g. an upload right after a download
+      - Fixed unnecessary memory allocations for every received packet, introduced in 2.14.0
+      - Fixed a possible sendmsg: invalid argument error on the client after its local IP address changes (e.g. when an IPv6 temporary address rotates), introduced in 2.14.0
+      - Fixed the client failing to start when mimic is enabled and server is a share link (hysteria2:// or hy2://)
+      - Improved the accuracy of Chrome QUIC fingerprint parroting: the client no longer sends ECN marks
+      - Updated quic-go to v0.67.0
+      - Various dependency updates
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      - 服务器关闭时现在会通知已连接的客户端，使其在服务器重启后可以立即重连，而不必等待超时
+      - 修复使用 BBR 时，连接在以接收为主之后开始发送数据（例如下载后紧接着上传）提速缓慢的问题
+      - 修复 2.14.0 引入的每收到一个数据包都会产生不必要内存分配的问题
+      - 修复 2.14.0 引入的客户端本地 IP 变化后（例如 IPv6 临时地址轮换时）可能出现 sendmsg: invalid argument 错误的问题
+      - 修复启用 mimic 且 server 为分享链接（hysteria2:// 或 hy2://）时客户端无法启动的问题
+      - 改进 Chrome QUIC 指纹模拟的准确性：客户端不再发送 ECN 标记
+      - quic-go 更新至 v0.67.0
+      - 若干依赖更新
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/HyNetworks/hysteria/releases/tag/app/v2.14.2
+  ReleaseTime: 2027-01-02T00:23:45.0000000Z
