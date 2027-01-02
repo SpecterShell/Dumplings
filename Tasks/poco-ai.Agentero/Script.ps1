@@ -45,12 +45,25 @@ if ($TaskUpdate.NeedsMetadata) {
           Value  = $ReleaseNotesCNNodes | Get-TextContent | Format-Text
         }
       } else {
-        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
-        # ReleaseNotes (en-US)
-        $TaskUpdate.CandidateState.Locale += [ordered]@{
-          Locale = 'en-US'
-          Key    = 'ReleaseNotes'
-          Value  = $ReleaseNotesObject | Get-TextContent | Format-Text
+        $ReleaseNotesText = $ReleaseNotesObject | Get-TextContent | Format-Text
+        $CjkCount = ([regex]::Matches($ReleaseNotesText, '[\u4e00-\u9fff]')).Count
+        $AsciiCount = ([regex]::Matches($ReleaseNotesText, '[A-Za-z]')).Count
+        if ($CjkCount -gt 0 -and ($CjkCount / [Math]::Max(1, $CjkCount + $AsciiCount)) -ge 0.15) {
+          Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
+          # ReleaseNotes (zh-CN)
+          $TaskUpdate.CandidateState.Locale += [ordered]@{
+            Locale = 'zh-CN'
+            Key    = 'ReleaseNotes'
+            Value  = $ReleaseNotesText
+          }
+        } else {
+          Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (zh-CN) for version $($TaskUpdate.CandidateState.Version)"
+          # ReleaseNotes (en-US)
+          $TaskUpdate.CandidateState.Locale += [ordered]@{
+            Locale = 'en-US'
+            Key    = 'ReleaseNotes'
+            Value  = $ReleaseNotesText
+          }
         }
       }
     } else {
