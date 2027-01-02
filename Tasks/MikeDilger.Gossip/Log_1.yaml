@@ -1,0 +1,77 @@
+StateFormat: 2
+State:
+  Version: 0.14.0
+  Installer:
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/mikedilger/gossip/releases/download/v0.14.0/gossip.0.14.0.msi
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Gossip Release 0.14.0
+      Gossip is a nostr client for desktop.
+      Gossip is open sourced at https://github.com/mikedilger/gossip
+      This is a major release with the following changes:
+      - New Features and Improvements
+        - Zappers and amounts are now shown (click on the zap total)
+        - Reactions and who reacted are now shown (click on the reaction numbers)
+        - Multiple search UI/UX improvements
+        - Undo Send works for DMs too
+        - Undo Send now restores the draft
+        - UI: Side panel contains less so it can be thinner. Bottom bar added.
+        - UI: frame count and spinner (optional)
+        - Relay UI: sorting by score puts important relays at the top.
+        - Relay UI: add more filters so all the bits are covered
+        - Image and video loading is much faster (significant lag reduction)
+        - Thread loading fix makes threads load far more reliably
+        - Settings have reset-to-default buttons, so you don't get too lost.
+        - Setting 'limit inbox seeking to inbox relays' may help avoid spam at the expense of possibly
+          missing non-spam replies.
+        - Subject in draft (when replying) can be edited
+        - DM feeds automatically update, and note order is fixed
+        - Reversed order of notifications
+        - Logging to stderr by default
+        - Relay errors and fetch errors are now considered as warnings (else too many ERRORs in log)
+      - Subtle Improvements
+        - Update the enabled kinds that can show in the feed
+        - For load more, the refresh is automatic as you would expect
+        - Subscriptions improved in a few different ways.
+        - Improvements to metadata seeking
+        - Major rewrite of the fetcher
+        - Improved UI responsiveness: force UI redraws immediately in certain situations
+        - Improved UI responsiveness: some tasks run more frequently
+        - Some links now remain links rather than rendered inline (if not clearly a note)
+      - Protocol upgrades
+        - Copy as note1 removed (nevent1 remains)
+        - Requests modified to only take one filter per REQ.
+        - Limited support for kind-20 pictures (can enable/disable in settings)
+        - Certain application links are auto-converted into nostr: urls
+        - Reposts of protected events do not include the event in the content
+        - Replies to events that are not kind-1 are now of kind-1111 (NIP-22) (configure in settings)
+        - Hashtags added in lowercase
+        - Consider 'q' tags as mentions
+        - base64: supply padding but do not require it
+        - fix: supply parent 'e' tag hint
+        - Replies searched for on READ relays
+        - Post relay list whenever posting (PR #1801)
+      - Fixes
+        - Fix newly generated keypair seemingly gone on restart for new users
+        - Fix duplicate relay query
+        - Fix Subject and content warning UI
+        - Fix Verify the seals inside of giftwraps
+        - Fix bookmarks by recomputing after edit
+        - Fix media loading race condition
+        - Fix wrongly outputting note1
+        - Fix positional tag rendering
+        - Fix wrong auth to relays when not approved
+        - Fix improper giving up when seeking replaceable events
+        - Fix tag picker scrolling back to the top; also fix getting smaller and not bigger again
+      - Documented CONFIGURATION.md
+      - Updated to egui 0.30
+      - commands: reset_relay_auth, reset_relay_connect
+      - gossip_cache separates out some non-UI functionality for reuse by another UI
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/mikedilger/gossip/releases/tag/v0.14.0
+  ReleaseTime: 2025-03-16T21:51:13.0000000Z

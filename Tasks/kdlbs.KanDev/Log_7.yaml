@@ -1,0 +1,88 @@
+StateFormat: 2
+State:
+  Version: 0.113.0
+  Installer:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/kdlbs/kandev/releases/download/v0.113.0/kandev-desktop-windows-x64-Kandev_0.113.0_x64-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Highlights
+      Breaking Changes
+      - Breaking change · Settings now lists active Sprites sandboxes and lets you test a token or selectively destroy sandboxes. Prepare scripts no longer receive SPRITES_API_TOKEN; update scripts that call the Sprites API and rotate tokens older sandboxes may hold. Release (#6599) by @carlosflorencio
+      - Breaking change · Dynamic agent routing and usage history are on by default. Office routing settings become dynamic profiles; check the Office dashboard. Claude mid-turn steering is gone, so messages now queue. Release (#6528) by @carlosflorencio
+      - Breaking change · After upgrade, active saved setup scripts run in every new eligible remote environment. Review scripts and secret bindings before upgrade; remove setup if future runs are unwanted. The features.environmentSetup flag and KANDEV_FEATURES_ENVIRONMENT_SETUP variable are retired. Release (#6157) by @carlosflorencio
+      Warnings
+      - Warning · Give OpenCode profiles separate circuit health by provider and login store. In the profile editor, see when a supported saved login may take priority over `OPENCODE_API_KEY`; set `XDG_DATA_HOME` per profile to use separate saved-login stores. Release (#6605) by @carlosflorencio
+      - Warning · Brief SQLite writer contention no longer makes healthy persistence appear unavailable; sustained deadline-only failures are recorded after about 60 seconds. Release (#6574) by @carlosflorencio
+      - Warning · New Docker task containers reap finished orphaned processes before zombies exhaust the PID limit. Reset existing environments to get the fix; Docker hosts need docker-init and Podman hosts need catatonit. Release (#6534) by @carlosflorencio
+      - Warning · Tasks with an attached GitHub repository can now use gh and git on other repositories your PAT or gh account can access. Attached repositories keep their own credentials. Content that steers an agent can use that access. Restart running sessions to get it. Release (#6460) by @carlosflorencio
+      Features
+      - Settings pages now share one cleaner layout with consistent dialogs and selectors, and duplicating an agent profile lets you rename it and pick its model before the copy is created. Release (#6615) by @carlosflorencio
+      - You can now use Kandev in Russian. Choose Русский in Settings > Preferences > Appearance > Display language. Release (#6606) by @neontsun
+      - Terminal programs can now copy text to your system clipboard through OSC 52 when a terminal is focused. Clipboard reads remain blocked. Release (#6607) by @carlosflorencio
+      - Archive confirmations show you the uncommitted changes and blocked subtasks before cleanup, and archived tasks can be restored from task menus with branch recovery status. Release (#6609) by @carlosflorencio
+      - You can now explore token usage in Stats by model, agent, task, session, day or month, then open a result to inspect its sources, coverage and contributing work. Release (#6612) by @carlosflorencio
+      - You can now enable the new Inbox to review blockers, unanswered questions, failed tasks, pull request attention, and unread updates together, with snooze, history, and agent follow-up; it is off by default. Release (#6579) by @carlosflorencio
+      - You can now see Go's detected cache path, clear cleanup estimates, and space freed and remaining after a partial run in Settings > System > Storage, while temporary save failures preserve your draft. Release (#6578) by @carlosflorencio
+      - While an agent works, hover over or hold the send button, or press Ctrl/Cmd+Shift+Enter, to stop it and start again with your message. Release (#6546) by @kyouch
+      - You can now set signal-gated workflow steps to continue after early stops and route repeated stops to the user or initial agent from workflow settings. Release (#6573) by @carlosflorencio
+      - A failing prepare or setup script on a remote executor no longer blocks your task. It starts with a warning, and you can ask the agent to propose a script fix that you approve before it is saved. Release (#6550) by @carlosflorencio
+      - After resuming from a provider usage limit, you can continue the unfinished turn from its history row. Release (#6570) by @carlosflorencio
+      - On phones, long task prompts keep writing and start controls reachable, running rows are quieter, and starting a task from the List or Board opens it once when auto-focus is on. Release (#6571) by @carlosflorencio
+      - You can now preview files from a task's .kandev-artifacts/ folder in Rich Output, and missing files are rejected before they leave broken preview cards in chat. Release (#6565) by @carlosflorencio
+      - Agents can now wait for pull request and merge request CI: they are woken when checks finish, or once when checks stop progressing, instead of polling. Release (#6540) by @carlosflorencio
+      - The sidebar now shows when a task has several repositories, for example cloud-app +2. Hover over the name to list them all, or open Task actions on a phone or tablet. Release (#6517) by @kyouch
+      - Fira Code and JetBrains Mono, with prompt icons, now show in terminals on every device, even on a phone that cannot install fonts. Choose one in Settings > Preferences > Terminal & Editors. Release (#6527) by @kyouch
+      - Show an icon for medium priority tasks with a new optional setting in Task Behavior. Release (#6507) by @kyouch
+      - You can now cap the memory that all tasks share on a Linux machine in Settings > Task Behavior > Runtime. At the limit, Linux stops the largest task process and Kandev keeps running. Release (#6519) by @carlosflorencio
+      - Kandev now compresses older command output and diffs in SQLite databases. The first start after this update can take about a minute longer on large databases. Run Vacuum later in Data & Logs > Database to shrink the file. Release (#6509) by @carlosflorencio
+      - Settings > Agents now groups agents as Ready, Sign in to use, and Other agents, with one Sign in button for each agent that needs it. Release (#6501) by @carlosflorencio
+      - Images agents read or generate now appear as thumbnail rows in chat. Open one to step through all the images of that turn. Release (#6508) by @carlosflorencio
+      - You can now follow subagents from the chat, the chip above the composer and a new Agents panel, and open each one to read what it did. Release (#6498) by @carlosflorencio
+      - Errors in a task are now easier to act on: a slim notice says what happened and offers the next step, side panels no longer repeat the failure, and a failed turn is a single quiet line. Release (#6500) by @carlosflorencio
+      - See the CPU and RAM each agent session uses beside the composer, and compare running sessions in the new Task Manager (Ctrl/Cmd+Shift+Esc). Choose labels, icons and background collection under Settings > General > Appearance. Release (#6434) by @carlosflorencio
+      - When you delete an agent profile that tasks still use, you now see which tasks use it and can archive them in the same step. Archiving deletes their worktrees and local changes. Release (#6490) by @carlosflorencio
+      - You can now sort the sidebar by task priority. Open the view filters, choose Sort, then Priority, to see critical and high tasks first. Release (#6491) by @kyouch
+      - You can now see active work first, background jobs next, and idle tasks last in Status views on desktop and phone. Release (#6479) by @carlosflorencio
+      - After an update that cleans up old delivery records, the top bar and Settings > Data & Logs now show the cleanup progress, and offer to shrink the database once it frees space. The shrink runs only after you confirm it. Release (#6476) by @carlosflorencio
+      - You can now let agent sessions watch task sessions or the task itself through MCP subscriptions, then review and remove those watchers from the desktop or phone Subscriptions panel. Release (#6188) by @carlosflorencio
+      - A workflow step can now choose its agent from the agent that started the task, so another model reviews the work. The step editor shows every move between steps, and lists each step's custom settings. Release (#6424) by @carlosflorencio
+      - You can sign in to Codex with ChatGPT from Settings, onboarding or Start Task. Open-source Kandev enables it by default; hosted and commercial operators must verify eligibility. Remote executor credential transfer is unchanged. Release (#5576) by @carlosflorencio
+      - On a phone, switch tasks and sessions from compact controls, keep chat state while rotating, and create tasks in a full-screen editor. Release (#6342) by @carlosflorencio
+      - Docker profiles can now set a container memory limit, SSH and Remote Docker tasks use ACP v2 when the agent supports it, and job output keeps following after you switch tabs. Release (#6446) by @carlosflorencio
+      - You can assign Quick Terminal a shortcut in Settings > Preferences > Keyboard Shortcuts to open or dismiss the active workspace's host terminal. Release (#6432) by @carlosflorencio
+      Bug Fixes
+      - Agents on Sprites now start even when your repository has an untrusted mise.toml or pins an older Node.js version. Create a new task to pick up the fix. Release (#6603) by @carlosflorencio
+      - OpenCode Go weekly usage limit errors now trigger Kandev's quota recovery and model fallback. Release (#6616) by @carlosflorencio
+      - Tasks no longer fail to start, including tasks created from a pull request, when a repository's checkout is marked as bare in its Git settings. Release (#6617) by @carlosflorencio
+      - An answer you send right after a Kandev restart now reaches the agent once its session resumes, and a started answer stays open when the agent moves on. Viewers can no longer change automations, and only workspace owners and maintainers can change or run workflow sync. Release (#6608) by @carlosflorencio
+      - Session Cost now keeps saved usage totals updating when a session's actor attribution, observed coverage, or transcript changes. Release (#6600) by @carlosflorencio
+      - Adopted Git worktrees now stay tracked after `git worktree move`, and resuming uses the new path. Changes also keep updating after a remote branch is deleted. Release (#6593) by @carlosflorencio
+      - Comments on a diff now quote changed lines that start with -- or ++, such as SQL comments. Release (#6576) by @arturict
+      - Sessions now reconnect after a restart when a dynamic profile had switched accounts, token usage after a restart is counted, and CI waits wake again when the remaining checks finish. Release (#6589) by @carlosflorencio
+      - Your sessions keep the model you chose when Kandev reconnects a running agent, for example after a backend restart. Previously, a session could silently switch to the provider's default model. Release (#6553) by @carlosflorencio
+      - When an agent hits a provider limit mid-turn after its task is completed, the next provider can continue without reopening the task. People can also use Retry or Try next on a completed task; automatic failed-route and policy retries stay in manual recovery. Release (#6555) by @carlosflorencio
+      - Your saved MCP package changes now reach idle Oh My Pi sessions after Python, JavaScript, and Bash calls, while active commands and named services keep the session protected. Release (#6566) by @carlosflorencio
+      - After an Org secret is used, eligible automatic prompts work again, and workspace readers can still load commits and diffs from a live shared workspace. Secret use continues to follow the recorded account and current policy. Release (#6564) by @carlosflorencio
+      - A long queued message can now be read to its end: the arrow opens it, the queue scrolls through it, and its actions stay in view. On phones the opened message uses the full width. Release (#6516) by @kyouch
+      - On phones, tasks now reopen on the agent session you last used, plugin actions in menus are full-width rows that are easy to tap, and Back closes the main drawers. Release (#6536) by @carlosflorencio
+      - Question forms now follow your Message Submit Key setting. With Cmd/Ctrl+Enter, Enter adds a line and Cmd/Ctrl+Enter saves the answer, then sends once every question is answered. Release (#6504) by @kyouch
+      - Agent results produced during a connection drop now appear on their own, and OpenCode background jobs stay visible after an idle workspace is unloaded. Release (#6521) by @carlosflorencio
+      - OpenCode sessions now recover automatically from temporary local storage failures during a turn instead of stopping, and show a quiet amber reconnecting row until the agent is back. Release (#6502) by @carlosflorencio
+      - When a dynamic profile hits a usage limit and switches agents, the old error no longer blocks the chat. If no other agent can take over, a slim bar shows when the limit resets. Release (#6473) by @carlosflorencio
+      - Deleting a task that used a managed SSH executor now stops its remote runtime and reclaims its task directory instead of leaving cleanup retrying with ssh_resource_changed. Release (#6483) by @sakur35a
+      - Idle sessions can now receive the next prompt while subagents continue working, without Kandev forcing an agent restart or stopping their background work. Release (#6481) by @carlosflorencio
+      - You can now delete a session while its agent is running or resuming. Kandev stops the agent gracefully first, so deleting no longer fails with a 'session changed' error. Release (#6474) by @carlosflorencio
+      - Stop now works while a message is still being sent: the agent no longer runs a prompt you stopped, and a session recovers if an agent finishes after Stop instead of staying stuck with delivery blocked. Release (#6463) by @carlosflorencio
+      - Kandev now removes old agent delivery data automatically, so busy databases stop growing as fast. The first cleanup can run for hours in the background. The file keeps its size, but freed space is reused. Release (#6405) by @carlosflorencio
+      - Sessions that stopped responding after a queued message was refused now recover when the agent becomes idle, and queued messages are delivered instead of leaving the queue full. Release (#6470) by @carlosflorencio
+      - Resume now restores saved agent conversations after slow startups or a damaged delivery record. Some agent output can be missing after a damaged record, and queued messages wait until you turn queue Auto-run on. Release (#6435) by @carlosflorencio
+      Performance
+      - Idle Kandev windows stop polling: a home page left open for a minute now sends 3 requests instead of 33, and an open chat sends 5 instead of 59, because updates arrive from the server. Release (#6503) by @carlosflorencio
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/kdlbs/kandev/releases/tag/v0.113.0
+  ReleaseTime: 2027-01-02T16:15:13.0000000Z
