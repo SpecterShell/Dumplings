@@ -1,4 +1,4 @@
-param($Context)
+﻿param($Context)
 
 $Object1 = Invoke-GitHubApi -Uri 'https://api.github.com/repos/Ciao1019/ArcMD/releases/latest'
 
@@ -15,6 +15,9 @@ $Context.CurrentState.Installer += [ordered]@{
 $TaskUpdate = Get-DumplingsTaskUpdate -Context $Context -RecordCheck
 if ($TaskUpdate.NeedsMetadata) {
   try {
+    # ReleaseTime
+    $TaskUpdate.CandidateState.ReleaseTime = $Object1.published_at.ToUniversalTime()
+
     if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
       $ReleaseNotesObject = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
       $Skip = $false
@@ -23,7 +26,7 @@ if ($TaskUpdate.NeedsMetadata) {
         if ($Node.Name -match '^h([1-6])$') {
           $HeadingLevel = [int]$Matches[1]
           if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
-            $Skip = $Node.InnerText -match '^\s*(Downloads?|Hash(?:es)?|Checksums?|SHA-256|下载|校验和)\s*$'
+            $Skip = $Node.InnerText -match '(?i)^\s*(?:Downloads?|Install(?:ation)?|Hash(?:es)?|Checksums?|SHA-?256|\u4E0B\u8F7D(?:[\u3001,\uFF0C/\s]*(?:\u5B89\u88C5|\u5347\u7EA7|\u8BF4\u660E))*|\u6821\u9A8C\u548C?)\s*:?\s*$'
             if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
           }
         }
