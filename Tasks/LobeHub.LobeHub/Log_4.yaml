@@ -1,0 +1,168 @@
+StateFormat: 2
+State:
+  Version: 2.3.13
+  Installer:
+  - InstallerUrl: https://github.com/lobehub/lobehub/releases/download/v2.3.13/LobeHub-2.3.13-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      From PR #26563: https://github.com/lobehub/lobehub/pull/26563
+      🚀 LobeHub Release (20270102)
+      Release Date: January 2, 2027
+      Since v2.3.12: 583 merged PRs · 15 contributors
+      A Go agent engine joins the runtime, remote control reaches Windows PCs, agents get a character card, and the Skills area is rebuilt around one library.
+
+      ✨ Highlights
+      - Agent Runtime: a Go agent engine — agents gain a third engine choice, topics switch both ways, and the Go runtime covers MCP retries, provider timeouts, device commands, cost accounting and evaluation. It stays off by default. (#25420, #26238, #26271, #26030, #26272, #26236, #26284)
+      - Remote control for Windows PCs — control a Windows PC from another device in a Remote Desktop mode, drag files both ways, and let a colleague watch or control a shared computer when its owner agrees. (#26302, #26330, #26331, #26338)
+      - An agent gets a character card — a character card page at the top of Shape, speaking style, cover art, voice preview, and tools that read and write the profile. (#25893, #25881, #25924, #25938, #25975, #26002, #26059, #26097, #25965, #25986)
+      - One Skills area — the library, every agent and installing live in one place; every write publishes a version with a summary, updates merge, and skills can be private, deleted, previewed and linked. (#25823, #25856, #25878, #25882, #25916, #26051, #26067, #26147, #25991, #26285)
+      - Page bodies on S3, collaboration on Loro — page bodies move to S3, page rooms run on Loro, and pages are limited by body size. (#25624, #25626, #25628, #25781)
+      - Several accounts per connector — the Market, Composio and built-in app connectors can hold several accounts. (#25953, #25968, #25983, #25884)
+      - OIDC service in Go — a Go OIDC service lets clients identified by a URL sign in, verifies tokens with its public keys, and gives internal services certificate identity. (#25818, #25820, #25846, #26135, #26163, #26181)
+      - Know what a context holds — an agent shows what instructions, skills, memories and tools take in context, with a Labs switch. (#26288, #26312, #26311)
+      - The next message, suggested — an empty input suggests what to send next. (#25963, #26252)
+      - A Python package on PyPI — the Python package is published to PyPI. (#26292)
+      - Desktop and editor — Lexical 0.54 and @lobehub/editor 7.7.0, a Cmd+F find bar in the page editor, 3D model previews, and native Mac streaming apps bundled in released builds. (#25795, #25913, #26077, #26115, #25998, #26167)
+      - Voice cloning — text-to-speech gains voice cloning on MiniMax, Fish Audio and ElevenLabs, with cloneVoice lifecycle hooks and router capability filtering. (#26449, #26467)
+      - LobeHub Remote home page — a home page for your computers, apps and recent sessions; the Windows publisher moves to LobeHub Cloud and the Mac viewer takes RDP-UDP, 60 fps and a PC's windows. (#26432, #26419)
+      - Channels everywhere — every run outside a Channel can list Channels and post, a Task run can read the Channels it is a member of, and Channel summaries get a model of their own. (#26418, #26415, #26361)
+      - Webhook delivery on the Channel route — unified direct and group channel delivery in UI and CLI, a first call wakes a topic's live run, and the feature flag is retired. (#26335, #26336, #26373, #26438)
+      - Webhook routes you can branch — webhook delivery routes are drawn in the UI, and events run through ordered if/else branches with parallel channel targets. (#26491, #26517)
+      - A Go API service — an API service in Go runs next to tRPC. (#26458)
+      - Voice cloning grows — MiniMax voice cloning and speech synthesis through fal, and Qwen3-TTS voice cloning. (#26524, #26536)
+      - LobeHub Remote reconnects — remote sessions reconnect after drops, unlock with Vault and get a redesigned home, with a reworked devices page and an entry in the macOS app menu. (#26556, #26530, #26505)
+      - Stream sessions bound to device identities — stream sessions are bound to device identities, and devices pair with compared digits. (#26527)
+      - Local tools in eval and chat — local-system tools run in the task's container, and executeCode runs Python and JavaScript. (#26480, #26514)
+
+      🏗️ Core Agent & Runtime
+      - The Go engine: engine choice per agent and per topic, runs that follow a Go turn to its end, retries where the previous engine retried, and a worker that rejoins a run it gave up waiting for. (#26238, #26208, #26340, #26243)
+      - Provider liveness: a provider ping counts as a sign of life, silent providers get a longer wait, and calls that keep failing with the same error stop. (#26182, #26260, #26258, #25979)
+      - Reasoning: preserve thinking is offered on every thinking model, historical thinking is kept by default, and Gemini thought signatures are handled. (#25920, #25921, #25926, #25927, #26106, #26112)
+      - Error classes: quota errors name whose account ran out, streamed OpenAI Responses refusals show, and unsupported clients get their own class. (#25931, #25961, #25964)
+      - Topic auto-summary is on by default, summarizes the main conversation, skips hidden system topics and users without budget, and stops retrying a failing provider. (#25929, #25934, #26008, #25988, #26080, #26098)
+      - Tasks: a task responsible person can allow saved credentials for scheduled runs and try a task with them; skipped DST times run on the same day. (#25433, #26178, #25936)
+      - Runs queue when an agent concurrency cap is full, and a client can limit the steps and LLM calls of a run. (#26241, #26274, #26281)
+      - Agent runs: images are sent inline when the upstream cannot download them, a file missing from history no longer stops the chat, and a sandbox file error says the sandbox was recycled. (#25942, #26001, #25982)
+      - Context: a 1M context window is assumed when a model names none. (#25933)
+      - Channel: an agent can move its exchange into a Thread from the CLI and MCP, reports carry what they ask of the person, and messages say when they were sent. (#26144, #26375, #26201)
+      - Brain-Hand: credential proxies for Codex and Antigravity, Hand skills and instructions injected, a sleeping cloud Hand auto-wakes, and a local credential proxy gets a per-account gate. (#26222, #26186, #26242, #26143)
+      - Memory: user memories stop loading into the client. (#26092)
+      - Steering: the send button shows whether a follow-up steers or queues, steered follow-ups appear in the conversation and send at once, and streamed replies keep their scroll position. (#26377, #26370, #26446)
+      - The Go engine follows and answers runs of the public API, and a worker takes turns by its memory instead of a fixed number. (#26453, #26466)
+      - The Go engine connects to its own Redis, chosen per turn by the host keys. (#26428, #26430)
+      - Agent runtime: a deleted conversation says it was deleted, an interrupted platform stream is retried, and the worker asks every channel of a model before giving up. (#26442, #26307, #26454)
+      - The Go engine judges the sources of a context, checks persona readability by id in both engines, and a fresh replay looks again after a summary. (#26547, #26549, #26541, #26552)
+      - Go engine performance: shown documents are re-read only when they changed, and a device that was asked before is not waited on long. (#26543, #26542)
+      - Agent runtime: a worker stays below its container memory limit, repeated clicks at one place get a repeat-signal guard in both engines, and an agent can work in a topic of another agent of its owner. (#26468, #26332, #26533, #26515)
+      - Heterogeneous agents: an Anthropic account rate-limit 429 is classified as usage_limit, and a lingering agent process stops after a terminal error. (#26546, #26526)
+      - Steering: steered messages stay in place when a run stops. (#26492)
+      - Model runtime: a dropped connection of a model request is named a network error. (#26427)
+      - Memory: listUserMemories, the builtin-user-memory tool rename, and context delete. (#26503)
+      - Agent runtime: what a request was made from is checked once while the request is built. (#26559)
+      🖥️ Desktop & Streaming
+      - Remote control: a Windows PC is controlled from another device with a Remote Desktop mode, files drag both ways, and the reason a remote view ended is shown. (#26302, #26331)
+      - Shared computer: a colleague can watch or control a shared computer when its owner agrees. (#26330)
+      - Mac streaming: Cmd+Tab and Cmd+Space go to the streamed Mac, only the pointed window outlines with Option+Cmd, and the stream viewer no longer crashes on close. (#26004, #26216, #26207)
+      - Desktop builds: native Mac streaming apps ship in released builds, macOS builds run on the Xcode 27 runner, and native addon builds run without pnpm. (#26167, #26187, #26156)
+      - Windows stream hosts: the video pacer keeps up and a Windows desktop can publish through the classical stream host. (#26118, #26124)
+      - Computer Use no longer takes focus from the person at the computer. (#26171)
+      - A 3D model preview lands in uploaded and local files, and page bodies move to S3 for snapshot-key rooms. (#25998, #25626)
+      - LobeHub Remote home page for your computers, apps and recent sessions. (#26432)
+      - The Windows publisher moves to LobeHub Cloud; the Mac viewer takes RDP-UDP, 60 fps and a PC's windows. (#26419)
+      - Computer Use: LobeHub Computer Use.app is the macOS AUV helper (auv 0.0.46), captures upload as downscaled lossy WebP with a pixel-to-screen map, and a colleague's screen request shows as a card. (#26352, #26393, #26395, #26389)
+      - Fusion windows stay aligned on resize and dismissed menus clear. (#26447)
+      - Streaming sessions are bound to device identities and devices pair with compared digits; the LAN picture stays sharp. (#26527, #26484)
+      - Stream Mac: a full-screen viewer with a hidden toolbar and the other Mac's Dock, a click raises the window, and a slow network suggests UDP or automatic density. (#26497, #26520, #26516, #26558)
+      - LobeHub Remote: reconnect after drops, Vault unlock, redesigned home, and an entry from the macOS app menu; the devices page and device detail are redone. (#26556, #26505, #26530)
+      - Desktop: Advanced security sits behind a feature flag, i18n is waited for before streaming presence shows, native addons no longer race on Windows install, and macOS menu labels follow HIG. (#26489, #26553, #26557, #25836)
+      - Computer Use steers the agent to background input and verified command lines; own vault delivery to own remote devices uses protected staging. (#26394, #26486)
+      - The StyleX migration of the app is finished. (#26487)
+      🎨 Experience
+      - Character card: a page at the top of Shape with cover art, personality tags, speaking style and voice preview. (#25893, #25938, #26002, #26009, #26059)
+      - Artboards: copy the board ID, link and prompt; loading skeleton; keep position and zoom across a reload; visitors of a shared agent get boards. (#25877, #25887, #25888, #25894, #26322)
+      - Home: a new conversation appears in Recents as soon as it is sent, CLI conversations are listed, one Daily brief row per task. (#26131, #26093, #26134)
+      - Command menu: dual-pane topic preview, speaker avatars, and refined agent search and CJK matching. (#25949, #26157, #26061)
+      - Page editor: Cmd+F find bar, outline on long pages, virtualized long pages. (#26115, #26096, #26099)
+      - Document panel: open panel documents for reading, comments go into the input, links work in a read-only document. (#25967, #26007)
+      - Topics: one menu for a topic; Channel topics get the same row; guest Channel runs open as a topic. (#26148, #26232, #25868)
+      - Custom emojis render in messages. (#25890)
+      - Mobile repairs across layouts, the topic modal, and the keyboard on chat open. (#26031, #24228, #26058)
+      - Settings: Billing becomes Invoices; OAuth Apps move into space Data and developer settings; each plan included seats copy is clearer. (#26343, #26368, #26344)
+      - Settings: Invoices merges into Usage and Referral moves; Skills starts in the "More" menu; storage cleanup copy covers the whole workspace and select-all. (#26388, #26409, #26411, #26425)
+      - Home stops refetching on every return while server push vouches for the copy. (#26398)
+      - Conversation notices and subtask rows adapt to Compact density; the quota popover shows quota pace and a run-out forecast. (#26429, #26404, #26439)
+      - Chat input: a creative model picker for CLI agents, suggestions that work without the picked model's key, and a follow-up send button aligned with steer. (#26539, #26416, #26471)
+      - Navigation: the left sidebar auto-folds beside an open Portal and floats when reopened. (#26548)
+      - Conversation: the user bubble is reshaped and its header quieted, and the desktop scroller paints an opaque background. (#26531, #26494)
+      - Settings: the API Key entry returns to the personal settings menu. (#26538)
+      - Auth and onboarding: auth CLS and font repaint are eliminated and onboarding boot is faster. (#26537)
+      - UI: connectors always show all custom connectors, the engine switch leaves the top of a topic, and workflow headers stay stable during updates. (#26522, #26521, #26496)
+      - Chat drawer: optional contextSelections and pendingFiles in TopicChatDrawerBody; a card-only subscription payment hint. (#26504, #26511)
+      🧩 Skills, Documents & Knowledge
+      - One Skills area for the library, every agent, and installing. (#25823)
+      - Every skill write publishes a version with a summary; concurrent updates merge on one version; blobs are stored by content hash and zips materialized lazily. (#25916, #25980, #26071, #25993)
+      - Library skills can be deleted, made one agent own, given a link, previewed from device and project skills. (#25856, #25882, #26051, #26147)
+      - Deployment-provided skills can be turned off per agent; private skills stay closed. (#25991, #26006, #26285)
+      - Agent documents: choose how and where an agent documents are used. (#25794)
+      - Page collaboration runs on Loro and moves Yjs pages over on open. (#25628)
+      - readReference tolerates .md paths and basename fallback, and lobehub resource keys are aligned. (#26510)
+      - Knowledge-base restrictions apply to document event subscriptions. (#26483)
+      🔌 Providers, Models & Connectors
+      - Preserve thinking: offered on every thinking model, on Claude, and by default. (#25920, #25926, #25927)
+      - Doubao Seed runs on the Responses API with encrypted reasoning replay. (#26043)
+      - Multiple accounts for the Market, Composio and built-in app connectors. (#25953, #25968, #25983)
+      - OpenAPI: OpenAI and Anthropic compatible model endpoints; agents and topics list and search like the app. (#25912, #25944, #25945, #25947, #25952, #25960)
+      - WeChat uses its voice transcript and decodes raw Opus otherwise. (#26364)
+      - A deployment can issue the tokens that identify users to the Market. (#25884)
+      - Hidden image models and sizing params in routing; inactive builtin provider rows are hidden. (#26225, #26235)
+      - Feishu bots read Bitable links. (#24757)
+      - GPT can leave out optional tool arguments and every Responses tool is declared non-strict by default; Gemini asks again when an answer loses its connection; fallback stops on image decode errors. (#26387, #26403, #26459, #26455)
+      - fal supports MiniMax voice cloning and speech synthesis; Qwen3-TTS gains voice cloning and speech synthesis. (#26524, #26536)
+      - ASR: a refused transcription answers with its own status and reason. (#26464)
+      - Model: a batch update validates the model cards it writes. (#26501)
+      - Device control: Antigravity and Codex credentials are guarded and run anomalies are detected. (#26502)
+      📦 CLI & Platform
+      - lh wrapped local agent scanner and skill installer; lh device fast-path shim and pooled remote mounts. (#26139, #26109, #26138)
+      - lh reads a task comment from a file or stdin, exports a topic as JSON, and reports the workspace an API key belongs to. (#25985, #26050, #26041)
+      - Managed cloud devices support user-space self-update and remote maintenance. (#26149)
+      - The OIDC service moves into pkg/oidc, and Agent Runtime and its gateways move into cmd, pkg and internal. (#26181, #26179)
+      - The Python package is published to PyPI. (#26292)
+      - Deployment internal services can authenticate with certificates. (#26135)
+      - LobeHub can run from its image in outside evaluations. (#26266)
+      - lh: configure task schedules, heartbeats and a pinned device; lh generate json can look at images. (#26353, #26421)
+      - Channels: every run outside a Channel can list Channels and post, a Task run reads the Channels it is a member of, and an inaccessible channel has its own copy. (#26418, #26415, #26407)
+      - Webhooks: unified direct and group channel delivery in UI and CLI, a unified channel route reader, a workspace-wide webhook limit, a plan-limit upgrade prompt, wake on first call and join the topic's live run, and the feature flag is retired. (#26335, #26336, #26366, #26372, #26373, #26438, #26435)
+      - Devices: private workspace cloud devices are restored with an admin governance hook, coding-plan cloud machines get their own tab, shared devices show live quota and read-only history, and personal metadata syncs to shared workspace devices. (#26405, #26391, #26461, #26444)
+      - Brain-Hand injects agent env and Vault credentials on the Hand execution device. (#26408)
+      - Auth: landingLoadBeacon relays through /webapi/handoff; hosted Codex login is allowed on devices registered by the caller. (#26406, #26440)
+      - A Go API service runs next to tRPC. (#26458)
+      - Webhooks: delivery routes are visualized, and events route through ordered if/else branches with parallel channel targets. (#26491, #26517)
+      - lh memory: CRUD, search and persona commands; lh channel post carries A2UI cards; lh moves files on a connected computer. (#26500, #26550, #26495)
+      - lh: owner deployment, artifact and public OAuth overrides; account-scoped egress proxy on the local credential proxy; local proxy rate-limit report throttle at 15s. (#25287, #26381, #26512)
+      - Local system: executeCode for Python and JavaScript, source files of any extension, and unconfigured search providers reported. (#26514, #26485)
+      - Eval: local-system tools run in the task's container, and inline system prompt, tool_mode and search_mode are supported. (#26480, #26509)
+      - Device gateway waits for commands silent for over 5 minutes. (#26499)
+      - Database: files, task handoffs and messages that hold a NUL are saved, and MessageModel writes sanitize null bytes. (#26518, #26519)
+      - Credentials: injection permission errors are preserved and the local token fallback is blocked. (#26525)
+      - Local file shell no longer spawns ps when killing a child process on POSIX. (#26554)
+      🧰 Maintenance & Tests
+      - Database coverage back to 100%; docs for keeping the two agent engines the same. (#26014, #25635, #26110)
+      - Go CI runs Agent Runtime tests and asks for a Go change when a copied file changes. (#26128, #26318)
+      - Desktop main process is type-checked in strict mode. (#26333)
+      - Dependencies: Lexical 0.54 and @lobehub/editor 7.7.0 come from a catalog. (#25913, #26077)
+      - Go README describes all services, and Zeabur deployment docs and README buttons are removed. (#26382, #26417)
+      - Go tests: the typed markdown tree for unified 11.0.6, sandbox facts in any order, group read and answer order, and stream retries. (#26423, #26434, #26437, #26465, #26431)
+      - TDD residue tests that guard no behavior are pruned; two agent-runtime tests are steadied and comparison programs get different ports. (#26507, #26540, #26545)
+
+      👥 Contributors
+      Huge thanks to 15 contributors who shipped 583 merged PRs this cycle.
+      @ImSingee · @arvinxx · @rdmclin2 · @Innei · @tjx666 · @AmAzing129 · @nekomeowww · @liuxzzz · @smbslt3 · @MarioJames · @aivoicedb-dev · @jiabaoliu101 · @YanpengQi7 · @ONLY-yours · @marunrun
+      Plus @lobehubbot for maintenance.
+
+      Full Changelog: v2.3.12...release/weekly-20270102
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/lobehub/lobehub/releases/tag/v2.3.13
+  ReleaseTime: 2027-01-02T12:37:12.0000000Z
