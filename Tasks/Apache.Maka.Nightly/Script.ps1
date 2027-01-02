@@ -1,6 +1,8 @@
 param($Context)
 
-$Object1 = (Invoke-GitHubApi -Uri 'https://api.github.com/repos/apache/maka/releases')[0]
+$Object1 = (Invoke-GitHubApi -Uri 'https://api.github.com/repos/apache/maka/releases').Where({
+  $_.tag_name -match '^v\d' -and $_.assets.Where({ $_.name.EndsWith('.exe') -and $_.name.Contains('x64') }).Count -gt 0
+}, 'First')[0]
 
 # Version
 $Context.CurrentState.Version = $Object1.tag_name -replace '^v'
@@ -8,7 +10,7 @@ $Context.CurrentState.Version = $Object1.tag_name -replace '^v'
 # Installer
 $Context.CurrentState.Installer += [ordered]@{
   Architecture  = 'x64'
-  InstallerType = 'nullsoft'
+  InstallerType = 'inno'
   InstallerUrl  = $Object1.assets.Where({ $_.name.EndsWith('.exe') -and $_.name.Contains('x64') }, 'First')[0].browser_download_url | ConvertTo-UnescapedUri
 }
 
@@ -19,11 +21,29 @@ if ($TaskUpdate.NeedsMetadata) {
     $TaskUpdate.CandidateState.ReleaseTime = $Object1.published_at.ToUniversalTime()
 
     if (-not [string]::IsNullOrWhiteSpace($Object1.body)) {
-      # ReleaseNotes (en-US)
-      $TaskUpdate.CandidateState.Locale += [ordered]@{
-        Locale = 'en-US'
-        Key    = 'ReleaseNotes'
-        Value  = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+      $ReleaseNotesDocument = $Object1.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+      $Skip = $false
+      $SkippedHeadingLevel = 0
+      $ReleaseNotesNodes = for ($Node = $ReleaseNotesDocument.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+        if ($Node.Name -match '^h([1-6])$') {
+          $HeadingLevel = [int]$Matches[1]
+          if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
+            $Skip = $Node.InnerText -match '^\s*(?:Downloads?|Install(?:ation)?|Hash(?:es)?|Checksums?|SHA-?256)\s*:?\s*$'
+            if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
+          }
+        }
+        if (-not $Skip) { $Node }
+      }
+      $ReleaseNotes = if ($ReleaseNotesNodes) { $ReleaseNotesNodes | Get-TextContent | Format-Text } else { $null }
+      if (-not [string]::IsNullOrWhiteSpace($ReleaseNotes)) {
+        # ReleaseNotes (en-US)
+        $TaskUpdate.CandidateState.Locale += [ordered]@{
+          Locale = 'en-US'
+          Key    = 'ReleaseNotes'
+          Value  = $ReleaseNotes
+        }
+      } else {
+        Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseNotes (en-US) for version $($TaskUpdate.CandidateState.Version)"
