@@ -1,4 +1,4 @@
-param($Context)
+﻿param($Context)
 
 $Object1 = Invoke-GitHubApi -Uri "https://api.github.com/repos/kamjin3086/chatless/releases/latest"
 
@@ -33,7 +33,10 @@ if ($TaskUpdate.NeedsMetadata) {
       foreach ($ReleaseNotesLocale in @('zh-CN', 'en-US')) {
         $ReleaseNotesTitleNode = $ReleaseNotesObject.SelectSingleNode("./h2[normalize-space(.)='$ReleaseNotesLocale']")
         if ($ReleaseNotesTitleNode) {
-          $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and $Node.Name -notin @('h1', 'h2'); $Node = $Node.NextSibling) { $Node }
+          $ReleaseNotesNodes = for ($Node = $ReleaseNotesTitleNode.NextSibling; $Node -and $Node.Name -notin @('h1', 'h2', 'hr'); $Node = $Node.NextSibling) {
+            if ($Node.Name -match '^h[3-6]$' -and $Node.InnerText -match '^\s*(?:下载|Downloads?|Install(?:ation)?|Checksums?|Assets)\s*:?\s*$') { break }
+            $Node
+          }
           $ReleaseNotes = $ReleaseNotesNodes | Get-TextContent | Format-Text
           if (-not [string]::IsNullOrWhiteSpace($ReleaseNotes)) {
             # ReleaseNotes ($ReleaseNotesLocale)
@@ -56,6 +59,12 @@ if ($TaskUpdate.NeedsMetadata) {
     # ReleaseNotesUrl (zh-CN)
     $TaskUpdate.CandidateState.Locale += [ordered]@{
       Locale = 'zh-CN'
+      Key    = 'ReleaseNotesUrl'
+      Value  = $Object1.html_url
+    }
+    # ReleaseNotesUrl (en-US)
+    $TaskUpdate.CandidateState.Locale += [ordered]@{
+      Locale = 'en-US'
       Key    = 'ReleaseNotesUrl'
       Value  = $Object1.html_url
     }
