@@ -1,0 +1,55 @@
+StateFormat: 2
+State:
+  Version: 0.1.8292
+  Installer:
+  - Architecture: x64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.8292/magpie-cli-windows-amd64.exe
+  - Architecture: arm64
+    InstallerType: portable
+    InstallerUrl: https://github.com/yetone/magpie/releases/download/v0.1.8292/magpie-cli-windows-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Performance
+      Magpie's plugin process needs about 12% less memory while several long requests are passed on at once, and about 9% less CPU.
+      A long request reaches the plugin process in some ninety small pieces. They used to lie around after they had been put together, so for a while the request was there twice. Each piece is now freed as soon as it has been used.
+
+      | Eight 4 MB requests at once, 16 plugins on, passed on as they are | Before (v0.1.8289) | After (v0.1.8292) | Change |
+      | ----------------------------------------------------------------- | ------------------ | ----------------- | ------ |
+      | Plugin process, highest memory                                    | 69 MB (65–75)      | 61 MB (56–69)     | −12%   |
+      | Plugin process, CPU for 24 requests                               | 92.5 ms (89–100)   | 84 ms (74–92)     | −9%    |
+
+      Together with v0.1.8289 the highest memory went from 81 MB to 61 MB in this case.
+      - Who gains: anyone whose subscription or provider is served by a plugin, with several long conversations running at once.
+      - No clear change: slow answers (46 and 47.5 MB, CPU 63.5 and 64 ms, 20 starts each), requests a plugin has to rebuild (88 and 84.5 MB, CPU 163.5 and 157.5 ms, 12 starts each), and the time to a reply.
+      - What stays the same: what is sent to the provider, and how plugins work.
+      Measured on an Apple M4 Pro with a copy of a real setup, magpie web, both versions taking turns and the order turned round halfway, 12 starts each, middle values shown (ranges). The 81 MB is from v0.1.8289's own measurement. Not measured in the app's own window.
+      Performance Improvements
+      Plugins
+      - Reduced memory usage when handling plugin request bodies.
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      性能
+      同时原样转发几个长请求时，Magpie 的插件进程少用约 12% 的内存和约 9% 的 CPU。
+      一个长请求是分成九十来个小块送进插件进程的。以前这些小块拼好之后还会留一阵子，等于同一个请求存了两份。现在每一块用完就马上释放。
+
+      | 同时 8 个 4 MB 的请求，开着 16 个插件，原样转发 | 之前（v0.1.8289） | 现在（v0.1.8292） | 变化 |
+      | ----------------------------------------------- | ----------------- | ----------------- | ---- |
+      | 插件进程内存峰值                                | 69 MB（65–75）    | 61 MB（56–69）    | −12% |
+      | 插件进程处理 24 个请求用的 CPU                  | 92.5 ms（89–100） | 84 ms（74–92）    | −9%  |
+
+      加上 v0.1.8289，这种情况下的内存峰值一共从 81 MB 降到了 61 MB。
+      - 谁受益： 订阅或供应商由插件提供服务，并且同时跑几个长对话的人。
+      - 没有明显变化： 回复较慢的时候（46 和 47.5 MB，CPU 63.5 和 64 ms，各 20 次启动）、插件需要重新生成的请求（88 和 84.5 MB，CPU 163.5 和 157.5 ms，各 12 次启动）、回复时间。
+      - 不变的： 发给供应商的内容，以及插件的用法。
+      在 Apple M4 Pro 上用一份真实配置的副本测的，运行 magpie web，两个版本轮流启动，一半时间调换先后顺序，各 12 次，表里是中间值（括号里是范围）。81 MB 来自 v0.1.8289 当时的测量。没有在应用窗口里测。
+      性能改进
+      插件
+      - 减少了处理插件请求体时的内存使用。
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/yetone/magpie/releases/tag/v0.1.8292
+  ReleaseTime: 2027-01-02T14:44:21.0000000Z

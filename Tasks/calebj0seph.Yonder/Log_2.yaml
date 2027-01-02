@@ -1,0 +1,30 @@
+StateFormat: 2
+State:
+  Version: 0.1.1
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/calebj0seph/yonder/releases/download/v0.1.1/yonder-windows-x86_64.zip
+    NestedInstallerFiles:
+    - RelativeFilePath: yonder-windows-x86_64\yonder.exe
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/calebj0seph/yonder/releases/download/v0.1.1/yonder-windows-aarch64.zip
+    NestedInstallerFiles:
+    - RelativeFilePath: yonder-windows-aarch64\yonder.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Fixed
+      - Windows: the Yonder daemon no longer exits together with the program that started it, such as a coding agent. This caused other running yonder exec commands to fail with exit code 255.
+      - The daemon no longer exits when the command that started it is killed.
+      - yonder daemon stop no longer leaves a daemon running when other commands start at the same time.
+      Upgrading
+      Run yonder daemon stop, then install the new version. Servers on 0.1.0 don't need to be updated.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/calebj0seph/yonder/releases/tag/v0.1.1
+  ReleaseTime: 2027-01-02T14:22:19.0000000Z
