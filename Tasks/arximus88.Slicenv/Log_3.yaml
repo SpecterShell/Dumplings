@@ -1,0 +1,76 @@
+StateFormat: 2
+State:
+  Version: 0.3.0
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/arximus88/slicenv/releases/download/v0.3.0/slicenv-0.3.0-x86_64-windows-setup.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Slicenv is a free, open-source desktop app for 3D printing: you arrange models, look through the sliced layers and send jobs to your printer, while OrcaSlicer or Bambu Studio does the slicing underneath. Website: slicenv.borys.app.
+      This version is mostly about Preview and about what happens after you press Print. There was no 0.2.1: its fixes are included here.
+      What's new
+      Highlights
+      - Layers before slicing. With Fast layer preview turned on, Preview draws the layers as soon as you open it and redraws them when you change the model or the layer settings. It is off by default and is a download of about 2 MB.
+      - The current print in 3D. On Device, the model grows layer by layer together with the real print.
+      - Pause at a layer. Pick a layer in Preview, press + next to it and add a pause or a filament change.
+      - Printing a file that is already sliced. Open a .gcode.3mf, choose the plate and send it to a Bambu Lab printer.
+      - See inside a part. Section view, X-ray, a view without perspective, part names and the center of mass are in the new View menu by the navigation cube.
+      - Five more languages: German, Spanish, French, Brazilian Portuguese and Simplified Chinese.
+      - Our own slicing engines, Rattle and Blood (Experimental). You can slice with them if you choose to. OrcaSlicer and Bambu Studio remain the usual choice.
+      - Several computers in one Claude connector (Experimental). Claude can work with Slicenv on more than one of your computers.
+      Preview
+      - Before slicing you see walls and solid layers. Infill, supports, print time and filament weight appear after slicing, and only a real slice can be printed or exported.
+      - New layer and move sliders. At rest they show the layer, its height and the time since the start. Point at a slider to see how long each layer takes, the slowest layers, line types, speed, and the places where the filament or the layer height changes. The pin on a slider keeps these details open.
+      - Pause or filament change at a layer. The + button, the M key and a right click on the layer slider open the same menu. A filament change needs at least two filaments in the project. After slicing, Slicenv looks for each event in the G-code and warns you if the engine skipped or moved it.
+      - Photo mode has a rounder seam, more natural transparent, Silk and Marble filaments, and hides supports at first.
+      Prepare
+      - Section view (V) is now by the navigation cube. The cut is filled and hatched, and the half nearer to you is hidden. Move the plane with Alt + mouse wheel, with the wheel over the button, with the [ and ] keys, or type a position in mm.
+      - View menu. It lists the view modes of the current page. Pin the ones you use most to keep their buttons under the cube.
+      - X-ray (X) makes models and layers see-through, so cavities, modifiers and supports are visible. Orthographic view (P) removes perspective. Both also work with layers in Preview.
+      - Part names and Center of mass and support area can be shown over the scene. Slicenv warns before slicing when a part may tip over or has a small support area for its height, and offers to add a brim.
+      - Changing the engine. Before you switch, the Slicing engine window shows which of your settings will carry over, which will not, and which profiles will be replaced.
+      - Filament catalog now also has 111 product lines from ten Ukrainian makers, with 622 colors.
+      Printing
+      - Current print in 3D. The Model tab next to Camera appears for prints sent from this Slicenv. The layer number comes from the printer; the position within the layer is an estimate. If Slicenv is not sure which file is printing, it does not show a model.
+      - Ready .gcode.3mf files. Time, weight, printer model and nozzle are read from the file. Slicenv does not send a file made for another printer model or nozzle, or a plate with several filaments.
+      - Pause, resume and stop over Bambu Cloud. Commands were numbered in a way that newer printer firmware rejects; this is changed. If the printer does not carry out a command, Slicenv now says so instead of staying silent.
+      - The open plugin on Linux is updated with one button.
+      - Bambuddy. Its CA certificate can be added in the window where the connection fails, after you compare the fingerprint.
+      Our own engines (Experimental)
+      - slicenv-engine contains two programs. Rattle is the main one; Blood is faster and has a few extra settings. Both print with one filament and take profiles from an installed OrcaSlicer. They are available on Linux x86_64 and Windows x64.
+      - Slicenv never selects them by itself. It lists what the engine cannot do with your plate before slicing, and checks the finished G-code for the bed limits and temperatures.
+      Languages
+      - The translations were made by AI and have not been proofread by native speakers. If something reads badly, please open an issue.
+      Claude on several computers (Experimental)
+      - One connector, several computers. When more than one is on, the chat asks which one to use. Every answer names the computer that did the work, and you can remove a computer at any time. This works with the shared Slicenv server, not with your own.
+      - Adding the second computer. Ask Claude to add a computer and send it the code that Slicenv shows in Claude and MCP on that computer. There you choose what Claude may do. No account is needed.
+      - What the server keeps. It does not store models or answers. For the connection it keeps the names of your computers, which chats are connected, hashes of the access keys and, for up to a day, a salted hash of your IP address. Traffic is not end-to-end encrypted, so the person who runs the server is technically able to see it.
+      - Claude in the title bar. Once Claude is connected, an icon shows whether the chat is slicing or editing right now. Pause access is in the same place.
+      Also new
+      - Windows without the Visual C++ runtime. Slicenv 0.2.0 did not start on a PC where the Microsoft Visual C++ Redistributable was not installed. The needed files now come with Slicenv.
+      - Notice of a new version. Once a day Slicenv asks GitHub for the latest release and shows a notice on Home. It does not download or replace anything by itself. To turn this off, use Check for new versions in About.
+      - Copies keep their settings. In projects created in Slicenv, every copy of an object except the first could be printed without its own settings, modifiers and height ranges. This is fixed.
+      - Custom printers created in Slicenv can be sliced with OrcaSlicer 2.5 again.
+      - Opening a 3MF no longer drops a setting that the printer's own profile does not list, such as a brim that was turned off.
+      For AI agents (MCP)
+      - Choosing the engine. An agent can list the installed engines with list_engines and slice the open plate with any of them, for example to compare time and filament. The engine selected in Slicenv and the slice in the window stay as they are. If the other engine has no profile with the same name, the agent gets an error instead of a similar profile.
+      - Tool descriptions, hints and errors are now in English.
+      Known limits
+      - Not yet tried on a real printer: the pause and filament change at a layer, the current print in 3D, printing a ready .gcode.3mf, and the changed Bambu Cloud commands. They were checked with real engines and a simulated printer. Please stay near the printer the first time.
+      - Rattle has printed only two small PLA parts, on a Bambu Lab A1. Blood has not printed anything yet. They do not support pauses at a layer, negative parts or several filaments, and ignore modifiers, per-object settings and painted supports. Look through the layers and watch the start of the print.
+      - macOS builds are not signed and have not been run on a real Mac.
+      - Pause at a layer is not added by OrcaSlicer when the print sequence is By object, and by Bambu Studio when such a plate has several models.
+      - Ready files cannot be sent to Klipper printers. Bambu Connect does not accept a plate number, so check the plate there.
+      - Simplified Chinese needs a font with Chinese characters, for example Noto Sans CJK SC.
+      - Several computers in Claude were tested with a local copy of the server, not yet with claude.ai and two real computers.
+      - Claude 3D Builds is Anthropic's beta for paid plans. The shared server has daily limits, and models are limited to 30 MB. Slicenv is not affiliated with Anthropic.
+      - Bambu Cloud does not accept print jobs from Slicenv. Print over the local network, or through Bambu Connect on Windows and macOS. On Linux you can choose the third-party open plugin at your own risk.
+      - The print dialog cannot assign filaments to AMS slots: jobs are sent for the external spool.
+      - Klipper support has been tested only against a Moonraker emulator.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/arximus88/slicenv/releases/tag/v0.3.0
+  ReleaseTime: 2027-01-02T18:08:20.0000000Z

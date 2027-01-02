@@ -1,0 +1,43 @@
+StateFormat: 2
+State:
+  Version: 2.8.0
+  Installer:
+  - Architecture: x64
+    InstallerType: inno
+    InstallerUrl: https://github.com/NoyceDev/noyce/releases/download/v2.8.0/Noyce-Setup.exe
+  - Architecture: arm64
+    InstallerType: inno
+    InstallerUrl: https://github.com/NoyceDev/noyce/releases/download/v2.8.0/Noyce-Setup-arm64.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      New
+      - Computer use: an agent can use another app on this computer, such as a settings window, an installer or a desktop app it is building. Turn it on in Settings > Computer use; it is off until you do. The agent asks for each app (once, for 10 minutes or always) and again for every step that cannot be taken back. It can open an installed app after you say yes. It reads an app's controls as text and acts on them by name, which is faster and cheaper than pictures, and takes a picture only when it has to; in apps that draw their own interface it clicks, drags and scrolls with the mouse. Files are handled in the file manager as you would; deleting past the Recycle Bin asks first. While it works, the screen edges glow green, the window is outlined, a pointer shows where it acts and a bar at the top says what it does; your mouse and keyboard are held back for those seconds. Esc or Stop ends it at once, and Ctrl+Alt+Esc (Control+Option+Esc on a Mac) from anywhere. The agent's question also shows on top of the screen, so you can answer without going back to Noyce. Settings has two switches to be asked less, both off: one for every app, and one, after a warning, for steps that cannot be undone. The agent graph shows each use of the computer. Password managers, banking apps and terminals can only be looked at, passwords are never read or typed, and Noyce itself and administrator windows are refused. Steps that worked can be saved as a routine and replayed. On Windows, macOS and Linux (X11); on Wayland it reads and acts by name only. The macOS part has not been run on a Mac yet.
+      - noyce evals desktop measures how well agents do small tasks in desktop apps, by method (pictures only, one step per call, lists of steps, replay). Antigravity is started through its protocol there, so it uses the tools of the Noyce that runs the benchmark.
+      Improvements
+      - Antigravity gets Noyce's tools from the Noyce that started it, with the launch, as Claude Code and Codex do. Nothing in Antigravity's own settings is changed. In a project you trust, it uses them without asking each time. Needs agy 1.6.7 or later.
+      - Computer use on a Mac: turning it on in Settings now brings up macOS's own questions for the Accessibility and Screen Recording permissions, each only if it is still missing. Before, the switch could not be used until Accessibility had been given by hand in System Settings. Until you allow them, Settings > Computer use names the permission that is missing and where to give it.
+      Fixes
+      - The desktop app no longer says "Noyce could not start" when Noyce was already running in the background.
+      - Windows Settings no longer stops responding when an agent opens System > Advanced.
+      - When the lock screen or a security prompt of the system takes the screen in the middle of a run of computer use, the run stops there and says so, instead of going on unseen or reporting a refusal of the system.
+      - On a Linux desktop whose accessibility setting is off, an agent is told why a Chromium, Electron or Qt app shows no controls and how the person can turn the setting on. Noyce does not change it.
+      - On Linux, an agent can use Qt apps whose window is a plain Qt widget (they showed no controls), opens the menus of a Qt menu bar by name, and sees a Qt drop-down list under its label with the chosen item as its value. Text in a picture of a window is read at twice its size, where Tesseract no longer loses spaces and capital letters. An app that stops answering while its window is read no longer holds up computer use for every other app for most of a minute. Computer use on Linux no longer stops answering for good when a window says a lot about itself just as Noyce starts listening to it.
+      - A Codex turn that could not run (a model the account may not use, for example) now says why in the chat.
+      - Codex now sees the pictures Noyce's tools take (of an app, a device or a page). It was given only the text that came with them.
+      - In a diff pane of middling width, Close no longer drops to a second row of the header: the file name shortens instead. In the header of any pane whose buttons wrap, such as a file's in a narrow pane or on a phone, Close stays at the end of the first row.
+      - Computer use on a Mac: while a password field has the keyboard, or Secure Keyboard Entry is on in Terminal, macOS shows key presses to no other app, so Esc could not stop an agent although your keyboard and mouse were said to be held back. Noyce now holds nothing back then and the bar at the top no longer offers Esc: click Stop. Settings > Computer use says so.
+      - Computer use on a Mac: a shortcut with a letter or a digit, such as Control+A or Command+S, was refused when macOS did not let Noyce read the keyboard layout. It now presses the key a US keyboard has for it when the layout that is on has its letters there, and also on a layout without Latin letters. With any other layout it is still refused rather than guessed.
+      - In a narrow terminal or Workers pane, the buttons of the header no longer push its name away and then Close past the pane's edge: End shell, Pause all, Resume all and New plan wrap under the name, and Close stays at the end of the first row.
+      - The same in a narrow chat pane and agent graph: the chat pane's buttons and the graph's summary wrap under the name instead of taking its room and pushing Close past the pane's edge. In a narrow browser pane, a long profile name shortens and no longer takes the room of "Browser".
+      - A signed-in computer with Remote on sent the times its limits are expected to reset to noyce.dev every 5 seconds, also when nothing had changed. It now sends them when they change, and again every 6 hours.
+      - A GitHub, GitLab, Linear, Jira or Bitbucket sign-in whose renewal the sign-in service refused was asked for again every minute, for as long as it was refused. Noyce now waits longer after each refusal, from a minute up to an hour, and says so when the sign-in is used meanwhile.
+      - noyce evals desktop: the first run starts in seconds instead of waiting up to five minutes for the agents' whole history to be read. What an agent asks in the middle of a run (to run a command, say) is refused, so the run goes on; a question only its own terminal shows ends the run at once, and the report says why. Model calls and tokens are read once the agent's log has been read to its end.
+      - On a phone or in a browser over Remote, a chat's subagents are no longer listed as chats of their own on the home screen and in the list of chats. As on the computer, they are inside their chat. It happened to the subagents of every chat started in Noyce, and to those of a chat turned off for the phone when all chats are shown. When only picked chats are shown, a chat started in Noyce now has its subagents on the phone too.
+      - On a Mac, NOYCE_AUTO_UPDATE=0 still counts after an update has restarted Noyce. Before, the checks it turns off came back until you opened Noyce yourself.
+      - On Linux, an app that has just opened and is slow to answer is asked a second time, so an agent is no longer told that its window does not respond.
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/NoyceDev/noyce/releases/tag/v2.8.0
+  ReleaseTime: 2027-01-02T17:53:41.0000000Z
