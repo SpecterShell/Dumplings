@@ -27,11 +27,40 @@ if ($Update.NeedsMetadata) {
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
     if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
-      # ReleaseNotes (en-US)
-      $Update.CandidateState.Locale += [ordered]@{
-        Locale = 'en-US'
-        Key    = 'ReleaseNotes'
-        Value  = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+      $ReleaseNotesDocument = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak'
+      $Skip = $false
+      $SkippedHeadingLevel = 0
+      $FullChangelogNode = $null
+      $ReleaseNotesNodes = for ($Node = $ReleaseNotesDocument.ChildNodes[0]; $Node; $Node = $Node.NextSibling) {
+        if ($Node.Name -eq 'p' -and $Node.InnerText -match '^\s*Full Changelog:\s*https://') {
+          $FullChangelogNode = $Node
+          $Node
+          continue
+        }
+        if ($Node.Name -match '^h([1-6])$') {
+          $HeadingLevel = [int]$Matches[1]
+          if (-not $Skip -or $HeadingLevel -le $SkippedHeadingLevel) {
+            $Skip = $Node.InnerText -match '^\s*(Install(?:\s+and\s+validation)?|Installation|Downloads?|Hash(?:es)?|Checksums?|SHA-256)\s*$'
+            if ($Skip) { $SkippedHeadingLevel = $HeadingLevel }
+          }
+        }
+        if (-not $Skip) { $Node }
+      }
+
+      $ReleaseNotes = $ReleaseNotesNodes | Get-TextContent | Format-Text
+      if ($ReleaseNotes.Length -gt 10000) {
+        $SummaryNodes = for ($Node = $ReleaseNotesDocument.ChildNodes[0]; $Node -and $Node.Name -ne 'h3'; $Node = $Node.NextSibling) { $Node }
+        if ($FullChangelogNode) { $SummaryNodes = @($SummaryNodes) + @($FullChangelogNode) }
+        $ReleaseNotes = $SummaryNodes | Get-TextContent | Format-Text
+      }
+
+      if ($ReleaseNotes) {
+        # ReleaseNotes (en-US)
+        $Update.CandidateState.Locale += [ordered]@{
+          Locale = 'en-US'
+          Key    = 'ReleaseNotes'
+          Value  = $ReleaseNotes
+        }
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No release body for version $($Update.CandidateState.Version)"
