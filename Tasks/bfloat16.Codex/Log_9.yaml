@@ -1,0 +1,31 @@
+StateFormat: 2
+State:
+  Version: 1.1.6
+  Installer:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/bfloat16/codex/releases/download/v1.1.6/codex-1.1.6-x86_64-pc-windows-msvc.zip
+    NestedInstallerFiles:
+    - RelativeFilePath: codex-1.1.6-x86_64-pc-windows-msvc\bin\codex.exe
+  Locale:
+  - Locale: zh-CN
+    Key: ReleaseNotes
+    Value: |-
+      新功能与改进
+      - Yield 等待状态展示
+        - 在 ModelRequestProgressPhase 中新增 YieldStarted / YieldEnded（同步更新 app-server-protocol JSON/TS schema 与 app-server 事件转发）。
+        - background_wait 在真正挂起等待时才发送 YieldStarted，并在唤醒/取消时发送 YieldEnded（立即返回时不会闪烁状态条）。
+        - TUI 在收到当前回合的 YieldStarted 时恢复可能被流式消息隐藏的状态栏，显示 Codex · Waiting… 并暂时替换计划标题、抑制 stall 与 thinking 动画；收到 YieldEnded、新请求或回合重置时恢复。
+        - 新增 yield_status_clears_on_wakeup_next_request_or_turn_reset、live_yield_restores_hidden_banner_and_interrupt_clears_it、yielding_temporarily_replaces_the_plan_title（含快照）及 immediate_yield_does_not_emit_wait_progress 等测试。
+      - 底部任务计数与 agent_panel 聚焦整合
+        - 将原先独立的 Background tasks · N active 行合并进 footer 左侧的任务计数片段（如 1 background shell / 4 background tasks / Recent tasks），支持点击、↓ / shift+↓ 聚焦及 ❯ ... (Enter to manage) 高亮，任务清空时自动释放焦点；同步更新 5 个快照并新增 narrow_shell_count_releases_focus_when_tasks_disappear。
+      - /config 新增动态 workflow 规模设置
+        - 当没有更高优先级配置层覆盖 workflows.size 且启用 ultracode 时，在配置菜单提供 Dynamic workflow size 选项（unrestricted / small / medium / large），持久化至用户配置并实时更新当前运行时配置；Session::refresh_runtime_config 按配置层优先级重新解析 workflows.size。
+        - 新增集成测试 workflow_size_refresh_changes_the_next_turn_tool_description 与 TUI 快照 dynamic_workflow_size_cycles_and_persists_typed_choices。
+      更新
+      - 发行版号升级至 1.1.6。
+  - Locale: zh-CN
+    Key: ReleaseNotesUrl
+    Value: https://github.com/bfloat16/codex/blob/HEAD/changelog.md#116-2027-01-02
+  ReleaseTime: 2027-01-02T10:14:58.0000000Z
