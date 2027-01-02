@@ -1,0 +1,260 @@
+StateFormat: 2
+State:
+  Version: 0.63.0
+  Installer:
+  - Architecture: x86
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/GitoxideLabs/gitoxide/releases/download/v0.63.0/gitoxide-max-pure-v0.63.0-i686-pc-windows-msvc.zip
+    NestedInstallerFiles:
+    - RelativeFilePath: gitoxide-max-pure-v0.63.0-i686-pc-windows-msvc\gix.exe
+    - RelativeFilePath: gitoxide-max-pure-v0.63.0-i686-pc-windows-msvc\ein.exe
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/GitoxideLabs/gitoxide/releases/download/v0.63.0/gitoxide-max-pure-v0.63.0-x86_64-pc-windows-msvc.zip
+    NestedInstallerFiles:
+    - RelativeFilePath: gitoxide-max-pure-v0.63.0-x86_64-pc-windows-msvc\gix.exe
+    - RelativeFilePath: gitoxide-max-pure-v0.63.0-x86_64-pc-windows-msvc\ein.exe
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    InstallerUrl: https://github.com/GitoxideLabs/gitoxide/releases/download/v0.63.0/gitoxide-max-pure-v0.63.0-aarch64-pc-windows-msvc.zip
+    NestedInstallerFiles:
+    - RelativeFilePath: gitoxide-max-pure-v0.63.0-aarch64-pc-windows-msvc\gix.exe
+    - RelativeFilePath: gitoxide-max-pure-v0.63.0-aarch64-pc-windows-msvc\ein.exe
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      Documentation
+      - clarify PQC preference, fallback, scope, and TLS behavior
+        Distinguish preferring hybrid post-quantum key exchange
+        (X25519MLKEM768) from guaranteeing it in the root Cargo.toml feature
+        documentation: note that rustls falls back to classical key exchange
+        (SECP384R1 first) when a server does not support it, and add one
+        shared explanation of hybrid key exchange and its confidentiality-only
+        scope under Build Configuration.
+        Clarify curl-over-gix-reqwest precedence (replacing the stale
+        statements claiming only one HTTP backend can be enabled) so users know
+        default max enables curl and overrides gix-reqwest unless default
+        features are disabled. Note under lean (as under max) that libcurl
+        decides TLS behavior, clarify http-client-curl and
+        http-client-curl-openssl, and add brief TLS summaries to the
+        http-client-* building blocks.
+      - note post-quantum key exchange with http-client-curl-rustls
+        max can be amended with http-client-curl-rustls, which now uses
+        rustls and so offers the hybrid post-quantum X25519MLKEM768 first.
+        Say so, so that users of max who want post-quantum key exchange know
+        how to get it.
+      - correct max-pure's documented build requirements
+        The max-pure documentation said it needs no C compiler, but its
+        cryptography library compiles C: ring when the sentence was written,
+        aws-lc-sys now. The README already says installing it needs "just
+        Rust and a C compiler", and the project's pure-rust check
+        (tests/it/qa/pure-rust.sh) builds it with gcc but without cmake,
+        g++, make or pkg-config, and warns when a C compiler runs.
+        Say so, while keeping the statement that only Rust is allowed and
+        naming aws-lc-sys as a current exception. In a comment that
+        isn't rendered as documentation, tell maintainers not to add
+        dependencies that compile code in other languages, so that the C
+        compiler isn't read as permission for more.
+        The documentation names max-pure as a build that offers post-quantum
+        key exchange, so its requirements should be stated accurately.
+      - note post-quantum key exchange in max and max-pure
+        With max, HTTPS goes through libcurl, which may be the system's and
+        decides whether post-quantum key exchange is offered. max-pure uses
+        rustls, which offers the hybrid post-quantum X25519MLKEM768 first.
+        Document this so users who want post-quantum key exchange know which
+        build offers it, and note that max-pure's reqwest transport supports
+        only Basic authentication with HTTP and HTTPS proxies.
+      New Features
+      - show repository paths in gix env
+        Linked worktrees and configuration overrides can move repository metadata
+        away from the default layout. Report the effective directories, index,
+        and shallow file so users can see which paths Gitoxide will use.
+      - configure watch status pooling with --pool
+        Give each repository its own pool by default to keep changes in its watch
+        coverage local. Offer a shared pool for runs that benefit from deduplicating
+        watches across repositories.
+        Use --pool none in place of --no-pool. Use --pool shared to retain the
+        previous cross-repository pooling behavior.
+      - accept -r in ein
+        Let callers select a repository from another directory the same way as in gix.
+        Use that selection as the default for init and tool while honoring explicit
+        command paths.
+      - add gix worktree relocate <destination>
+        Move a main checkout, linked worktree or bare repository without
+        breaking the links between checkouts. Unlike bulk organization, the
+        command takes an exact destination and requires its parent to exist.
+      - accept ein t organise -e
+        The organizer is easy to reach with either spelling. Accept
+        organise alongside organize and -e alongside --execute.
+        The CLI journey exercises the new spellings with an origin override
+        and retains coverage of the other spellings.
+      - render live status for gix status --monitor
+        While editing and staging files, it's useful to see what remains to be
+        committed at a glance. Repeatedly running gix status fills the terminal
+        with stale copies, and gix watch status logs changes across checkouts.
+        Use monitored snapshots from gix to keep the familiar status listing
+        for one worktree current without writing the index. Redraw only the
+        listing and its footer so earlier terminal output stays visible. Leave
+        the last snapshot in place on Ctrl-C.
+        Fit the listing to the terminal and report how many rows are hidden.
+        For redirected output, emit a complete snapshot whenever the displayed
+        status changes, with a blank line between snapshots.
+      - log changes across checkouts with gix watch status
+        When watching several checkouts, raw filesystem notifications make it
+        hard to tell which files are staged, which paths are clean again and
+        which branch moved. Keep a monitored status snapshot per checkout and
+        print timestamped changes under its path and HEAD. Show full scans,
+        coverage interruptions and worktree transitions alongside those changes.
+        Follow nested repositories and initialized submodules from the existing
+        ignore-aware inventory. Compare shared refs once per project and keep
+        private refs with their checkout. Leave plain gix watch available for
+        inspecting the underlying notifications.
+      - walk all refs and list objects with gix rev list
+        Use --all to start from refs and worktree HEADs. An explicit revision
+        can add another starting point. Apply --limit to the commit iterator.
+        --objects lists full IDs for reachable commits, annotated tags, trees
+        and blobs, with names for non-commit objects. Accept direct tree and
+        blob inputs in object mode. Emit commits before traversing trees,
+        deduplicate reachable objects, and check blob presence without inflating
+        contents. Stream the listing through a buffered writer.
+      - support ein -t tracing
+        Expose the same trace levels in ein as in gix so tools like ein t hours
+        can be profiled through their existing spans. Share the trace arguments,
+        subscriber setup, and completion generation. Buffer traces for stderr so
+        callers can capture command output separately.
+        Use --threads for the thread limit when tracing is enabled. Keep the -t
+        thread shorthand in builds without tracing.
+      - accept -c configuration overrides in ein
+        Allow one-off changes such as disabling the commit-graph while timing
+        ein t hours without editing repository configuration or spelling out
+        the numbered Git environment variables.
+        Share the flag definition and the open-options handling with gix.
+        Open repositories with the overrides before passing them to hours and
+        query. Let init apply them during creation and organize use an explicit
+        origin URL when choosing a destination.
+      Bug Fixes
+      - fix documentation builds on docs.rs
+        Since 0.54.0, every published gitoxide release (0.54.0 through 0.62.0)
+        has failed to build on docs.rs because document-features interprets
+        the five ## comments introduced under [workspace.lints.clippy] in
+        3bbae6f651 as unattached feature documentation.
+        Change those five ## comments to single # comments so gitoxide
+        documentation builds cleanly on docs.rs and locally with
+        cargo +nightly doc -p gitoxide --features document-features,max.
+      Performance
+      - default gix rev list to a 4 MiB delta cache
+        Use a 4 MiB pack delta cache for the command when neither
+        core.deltaBaseCacheLimit nor gitoxide.core.defaultPackCacheMemoryLimit
+        is configured. Apply the default to the in-memory repository config so
+        existing settings, including an explicit zero, keep their meaning.
+        Benchmark gix rev list --objects --all against
+        git rev-list --objects --all on arm64 macOS with Apple Git 2.54.0.
+        The release build used --no-default-features --features small,fast.
+        Both commands used the same frozen refs, worktree tips, and packs, with
+        stdout redirected to /dev/null. The Git snapshot (566b6997dd) has
+        848,364 reachable objects and the Gitoxide snapshot (39d55cf7c5) has
+        505,130.
+        The table shows median wall time and peak RSS from 3–11 interleaved
+        warm runs per configuration. The prior 64-slot cache uses
+        -c gitoxide.core.defaultPackCacheMemoryLimit=96m to reproduce the
+        previous default. Larger cache budgets use core.deltaBaseCacheLimit.
+
+        | Snapshot | CLI and delta cache      | Wall time (s) | Peak RSS (MiB) |
+        | -------- | ------------------------ | ------------- | -------------- |
+        | Git      | Git CLI                  | 4.852         | 729.4          |
+        | Git      | gix, prior 64-slot cache | 6.102         | 316.7          |
+        | Git      | gix, 4 MiB default       | 4.141         | 352.4          |
+        | Git      | gix, 8 MiB               | 3.860         | 409.6          |
+        | Git      | gix, 24 MiB              | 3.665         | 515.0          |
+        | Git      | gix, 32 MiB              | 3.622         | 590.3          |
+        | Git      | gix, 56 MiB              | 3.608         | 733.1          |
+        | Git      | gix, 128 MiB             | 3.548         | 1056.5         |
+        | Gitoxide | Git CLI                  | 0.832         | 209.4          |
+        | Gitoxide | gix, prior 64-slot cache | 0.462         | 170.5          |
+        | Gitoxide | gix, 4 MiB default       | 0.401         | 192.6          |
+        | Gitoxide | gix, 9 MiB               | 0.410         | 210.8          |
+
+        At comparable RSS, gix took 26% less time on the Git snapshot with
+        56 MiB and 51% less on the Gitoxide snapshot with 9 MiB.
+        The smallest tested budget on Git within 3% of the fastest median was
+        32 MiB (590 MiB peak RSS). The 128 MiB budget (1057 MiB RSS) was 2%
+        quicker and had the fastest median through 512 MiB. On Gitoxide, the
+        4 MiB default (193 MiB RSS) had the fastest median through 256 MiB.
+        Verified cache selection for absent settings, explicit budgets, and
+        explicit zero. Both CLIs produced the same reachable object IDs.
+        gix listings were byte-identical across the checked cache settings.
+      New Features (BREAKING)
+      - watch multiple repositories with gix watch status
+        Use one status log for repositories that previously needed separate commands.
+        Accept additional paths and service each watch with its usual worktree and
+        nested repository coverage.
+        Keep the primary event format and add a repository path to events from other
+        watches. Preserve each explicit watch's normal opening and refresh behavior.
+      Commit Statistics
+      - 51 commits contributed to the release over the course of 40 calendar days.
+      - 41 days passed between releases.
+      - 17 commits were understood as conventional.
+      - 0 issues like '(#ID)' were seen in commit messages
+      Commit Details
+
+      view details
+      - Uncategorized
+        - Merge pull request #3483 from GitoxideLabs/watch-status-interactive (ea28c1c)
+        - Merge pull request #3466 from GitoxideLabs/ahead-behind-perf (2332f04)
+        - Merge pull request #3477 from EliahKagan/claude/update-cargo-deny-pin (06c2af5)
+        - Update the pinned cargo-deny to 0.22.3 (014048e)
+        - Merge pull request #3391 from GitoxideLabs/include-order (4f32397)
+        - Merge pull request #3449 from GitoxideLabs/fix-curl-redirect (2df43bb)
+        - Use the Crossterm terminal hangup fixes in workspace builds (ae00e1b)
+        - Merge pull request #3447 from GitoxideLabs/ssh-revoke (58c655e)
+        - Merge pull request #3390 from GitoxideLabs/ceiling-dirs (265dac6)
+        - Show repository paths in gix env (0fe3cbd)
+        - Merge pull request #3441 from GitoxideLabs/sync-followup (5ead4fa)
+        - Merge pull request #3428 from GitoxideLabs/dedup-watches-trials (ff7613f)
+        - Configure watch status pooling with --pool (2c1bd61)
+        - Accept -r in ein (4865029)
+        - Merge pull request #3410 from yuxino/fix-rustdoc-redundant-monitor-links (4ef6b6f)
+        - Fix Clippy warnings from Rust 1.101 (53fba1b)
+        - Merge pull request #3400 from GitoxideLabs/worktree-notification-batching (20e23e8)
+        - Merge pull request #3376 from GitoxideLabs/ein-organise-fix (5bfba9e)
+        - Add gix worktree relocate <destination> (1946117)
+        - Accept ein t organise -e (906fe34)
+        - Merge pull request #3382 from GitoxideLabs/status-watch-more (cb7fb5c)
+        - Watch multiple repositories with gix watch status (a114a58)
+        - Merge pull request #3041 from GitoxideLabs/tix-improvements (dae14be)
+        - Initialize gix tix before repository discovery (d606d45)
+        - Merge pull request #3212 from GitoxideLabs/status-streaming (ce69d0e)
+        - Render live status for gix status --monitor (16ed676)
+        - Log changes across checkouts with gix watch status (b452660)
+        - Merge pull request #3373 from EliahKagan/copilot/run-ci/pqc-tls-docs (77da467)
+        - Clarify PQC preference, fallback, scope, and TLS behavior (5a9603c)
+        - Fix documentation builds on docs.rs (db94425)
+        - Merge pull request #3362 from GitoxideLabs/sirocco-default (a9fe42d)
+        - Merge pull request #3337 from GitoxideLabs/glob-case-sensitive-bracket (820cd82)
+        - Merge pull request #3335 from GitoxideLabs/status-failure-resistance (6474ab7)
+        - Merge pull request #3313 from EliahKagan/claude/run-ci/curl-rust-tls-static-libcurl (aa58158)
+        - Note post-quantum key exchange with http-client-curl-rustls (a4d1492)
+        - Merge pull request #3312 from EliahKagan/claude/run-ci/gix-reqwest-prefer-pq-kx (abc3d4c)
+        - Correct max-pure's documented build requirements (92eb444)
+        - Note post-quantum key exchange in max and max-pure (a84e244)
+        - Merge pull request #3289 from GitoxideLabs/supersede-3287 (d13f759)
+        - Merge pull request #3017 from GitoxideLabs/http-proxy-reqwest (26224bf)
+        - Import the upstream reqwest snapshot for gix-reqwest (a84f3c8)
+        - Merge pull request #3265 from MarkBlum-Shopify/perf/pack-zlib-hashtable (8b8bb8b)
+        - Default gix rev list to a 4 MiB delta cache (6b88b28)
+        - Walk all refs and list objects with gix rev list (a25753a)
+        - Merge pull request #3282 from GitoxideLabs/gitoxide-core-perf (b86e3e2)
+        - Support ein -t tracing (beda428)
+        - Accept -c configuration overrides in ein (dc728dd)
+        - Merge pull request #3274 from GitoxideLabs/fix-fuxx (f9b2c54)
+        - Merge pull request #3255 from sambrightman/dirwalk-ignored-and-empty-collapse (43687a6)
+        - Merge pull request #3242 from bharathvbcr/fix/status-iter-interrupt (883fd8b)
+        - Merge pull request #3151 from GitoxideLabs/report (2f9654e)
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/GitoxideLabs/gitoxide/releases/tag/v0.63.0
+  ReleaseTime: 2027-01-02T06:31:40.0000000Z
