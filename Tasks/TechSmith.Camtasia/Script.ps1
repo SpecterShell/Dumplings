@@ -24,13 +24,17 @@ if ($Object1.Envelope.Body.CheckForUpdatesResponse.CheckForUpdatesResult -is [st
 $Context.CurrentState.Version = $Object1.Envelope.Body.CheckForUpdatesResponse.CheckForUpdatesResult.NextVersion
 
 # Installer
-# Since 27.x the bundled MSI aborts in LaunchConditions when the .NET 10 Desktop Runtime is missing
+# Since 27.x the bundled MSI aborts in LaunchConditions when the .NET 10 Desktop Runtime or ASP.NET Core Runtime is missing
 $Context.CurrentState.Installer += $Installer = [ordered]@{
   InstallerType = 'burn'
   InstallerUrl  = $Object1.Envelope.Body.CheckForUpdatesResponse.CheckForUpdatesResult.DownloadLink
   Dependencies  = [ordered]@{
     PackageDependencies = @(
-      # The MSI LaunchCondition requires 10.0.12 or later; without a MinimumVersion the dependency check passes on a preinstalled older .NET 10 and the runtime is not upgraded
+      # The MSI LaunchConditions require 10.0.12 or later; without a MinimumVersion the dependency check passes on a preinstalled older .NET 10 and the runtime is not upgraded
+      [ordered]@{
+        PackageIdentifier = 'Microsoft.DotNet.AspNetCore.10'
+        MinimumVersion    = '10.0.12'
+      }
       [ordered]@{
         PackageIdentifier = 'Microsoft.DotNet.DesktopRuntime.10'
         MinimumVersion    = '10.0.12'
@@ -44,6 +48,10 @@ $Context.CurrentState.Installer += [ordered]@{
   # The MSI is not self-contained, unlike the burn bundle
   Dependencies  = [ordered]@{
     PackageDependencies = @(
+      [ordered]@{
+        PackageIdentifier = 'Microsoft.DotNet.AspNetCore.10'
+        MinimumVersion    = '10.0.12'
+      }
       [ordered]@{
         PackageIdentifier = 'Microsoft.DotNet.DesktopRuntime.10'
         MinimumVersion    = '10.0.12'
@@ -66,7 +74,7 @@ switch -Regex ($TaskUpdate.StatusFlags -join '|') {
     $Context.CurrentState.RealVersion = $InstallerFile | Read-ProductVersionFromExe
 
     try {
-      $Object2 = Invoke-WebRequest -Uri 'https://support.techsmith.com/hc/en-us/articles/41261973472269-Camtasia-Windows-2026-Version-History' | ConvertFrom-Html
+      $Object2 = Invoke-WebRequest -Uri ($ReleaseNotesUrl = 'https://support.techsmith.com/hc/en-us/articles/50283063534989-Camtasia-Windows-2027-Version-History') | ConvertFrom-Html
 
       $ReleaseNotesTitleNode = $Object2.SelectSingleNode("//h2[contains(text(), '20$($Context.CurrentState.Version)')]")
       if ($ReleaseNotesTitleNode) {
@@ -82,6 +90,13 @@ switch -Regex ($TaskUpdate.StatusFlags -join '|') {
         }
       } else {
         Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No ReleaseTime and ReleaseNotes (en-US) for version $($Context.CurrentState.Version)"
+      }
+
+      # ReleaseNotesUrl (en-US)
+      $Context.CurrentState.Locale += [ordered]@{
+        Locale = 'en-US'
+        Key    = 'ReleaseNotesUrl'
+        Value  = $ReleaseNotesUrl
       }
     } catch {
       Write-DumplingsTaskWarning -Context $Context -ErrorRecord $_
