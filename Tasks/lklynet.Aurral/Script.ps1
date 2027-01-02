@@ -20,11 +20,23 @@ if ($Update.NeedsMetadata) {
     $Update.CandidateState.ReleaseTime = $Release.published_at.ToUniversalTime()
 
     if (Test-HasMeaningfulReleaseBody -Body $Release.body) {
-      # ReleaseNotes (en-US)
-      $Update.CandidateState.Locale += [ordered]@{
-        Locale = 'en-US'
-        Key    = 'ReleaseNotes'
-        Value  = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+      $ReleaseNotes = $Release.body | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+      if ($ReleaseNotes.Length -gt 10000 -and $Release.body -match '(?is)<details\b.*?</details>') {
+        $CompareMatch = [regex]::Match($Release.body, 'https://github\.com/[^\s<>)"'']+/compare/[^\s<>)"'']+')
+        $TrimmedBody = [regex]::Replace($Release.body, '(?is)<details\b.*?</details>', '')
+        $ReleaseNotes = $TrimmedBody | Convert-MarkdownToHtml -Extensions 'advanced', 'emojis', 'hardlinebreak' | Get-TextContent | Format-Text
+        if ($CompareMatch.Success -and $ReleaseNotes -notmatch [regex]::Escape($CompareMatch.Value)) {
+          $ReleaseNotes = (@($ReleaseNotes, "Full Changelog: $($CompareMatch.Value)") | Where-Object { $_ }) -join "`n"
+        }
+      }
+
+      if ($ReleaseNotes) {
+        # ReleaseNotes (en-US)
+        $Update.CandidateState.Locale += [ordered]@{
+          Locale = 'en-US'
+          Key    = 'ReleaseNotes'
+          Value  = $ReleaseNotes
+        }
       }
     } else {
       Write-DumplingsTaskLog -Context $Context -Level Warning -Message "No meaningful release body for version $($Update.CandidateState.Version)"
