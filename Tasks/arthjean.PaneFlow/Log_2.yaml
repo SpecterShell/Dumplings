@@ -1,0 +1,231 @@
+StateFormat: 2
+State:
+  Version: 0.21.0
+  Installer:
+  - Architecture: x64
+    InstallerType: wix
+    InstallerUrl: https://github.com/arthjean/paneflow/releases/download/v0.21.0/paneflow-0.21.0-x86_64-pc-windows-msvc.msi
+  Locale:
+  - Locale: en-US
+    Key: ReleaseNotesUrl
+    Value: https://github.com/arthjean/paneflow/releases/tag/v0.21.0
+  - Locale: en-US
+    Key: ReleaseNotes
+    Value: |-
+      One server for your terminals, on every computer
+      Paneflow 0.21.0 moves your terminals, layout, and agents into one server that outlives the window. Close the app and everything keeps running. Open it again, from this computer or a paired one, and your workspaces are where you left them. Remote hosts appear in the same sidebar, over SSH, Tailscale, or a relay you run.
+      Programs come back after a crash or a restart, panes can float, Paneflow speaks Lua, and most commands work without a window. The app also has a new look, new defaults, and sounds. Several of these changes affect existing setups, so read the upgrade notes first.
+      Upgrade notes
+      Before you update
+      - Updating from 0.20.0 ends your running sessions. The update is carried out by version 0.20.0, which stops the session host before it restarts: let your agents finish first. Saved workspaces, tabs, and panes come back. Claude Code and Codex conversations that 0.20.0 recorded reopen once in their pane, and so does fx on Linux and macOS, unless agents.restore_conversations is off. Other programs do not restart. If a conversation is missing, run the agent's own command, such as claude --resume or codex resume. From 0.21.0 on, an update keeps sessions running.
+      - A one-time restart moves a host that is still running to the Paneflow server. If you updated outside the app (a system package, Homebrew, or the MSI by hand) and the previous session host still runs, Paneflow opens on Restart server?. Quit leaves the old host and its programs running. Restart server ends them and reopens your workspaces on paneflow-server.
+      - Going back to 0.20.0 loses later layout changes. The layout moves from session.json to state.db. The first start imports session.json and leaves it as it was, so 0.20.0 still opens the layout you had before the update. Scripts that read session.json see a file that no longer changes: use paneflow ls --json or the API.
+      What looks or behaves differently
+      - Closing the window keeps everything running, without asking. In 0.20.0, quitting with live sessions asked what to do. To end programs on quit, turn off Keep agents and terminals running after closing the window in Settings › General, or set "on_quit": "stop". A saved "ask" now means "keep". Quit Paneflow in the new tray icon stops the server and ends its programs, without asking unless on_quit is stop and agents are working.
+      - The window opens in Rounded, with tabs above the panes. This applies if you never chose an interface style or a tab placement. For the 0.20.0 layout, set "interface_style": "classic" and "tab_placement": "left", or pick them in Settings › Interface.
+      - Inactive panes are dimmed. unfocused_pane_opacity now defaults to 0.65 instead of 1.0, and mixes colors toward the background. Set it to 1.0 for the former look.
+      - Notifications and sounds are on by default. A sound reports an agent that works, waits, fails, or finishes in a tab you are not viewing. When no Paneflow window is active, a system notification reports one that waits, fails, or finishes. Turn them off in Settings › Notifications, or use Mute all sounds. If you had set agent notifications to never, that still holds for agents, but programs that notify through OSC 9 or OSC 777 now have their own switch, Terminal notifications, which is on.
+      - Colors change. The Paneflow, Vercel, Claude, Cursor, and Tailwind themes are gone, and a config that names one opens Default Dark or Default Light. Terminal colors with too little contrast against the theme are adjusted: turn off Adaptive color palette in Settings › Themes to keep them exact. The selection uses your system accent color when there is one.
+      - The sidebar starts at 240 px wide instead of 432. A width you set is kept.
+      - Detached windows become floating panes. A pane can no longer live in its own window, on a second monitor for example. Panes detached in 0.20.0 return to their tab, and docks and window sizes now live in window-state.json. A binding to toggle_detached_pane must name toggle_floating_pane; the default shortcut is now Ctrl+Alt+Enter (Cmd+Alt+Enter on macOS).
+      - A pane closes when its program ends, and its output goes with it. Closing the last pane closes its tab, closing the last tab closes the workspace, and closing the last workspace quits Paneflow. The pane stays only if the program failed within a quarter of a second, crashed, or was stopped by a signal. To keep the output of a command, start it with paneflow run --keep-open.
+      - New Branch… in the menu of a tab acts on that tab. It adds a pane there instead of opening a new tab.
+      - New Tab opens a shell at once instead of the New pane picker. To start an agent, right-click the + of a pane, or run New pane… from the command palette. New tabs open in the folder of the current terminal; to open one at the root, right-click the workspace and choose New Tab at Workspace Root.
+      - The Agent sessions sidebar is gone, with no replacement in the window. So are the Resume conversation and New session banners. Agents come back through Program Resume, described below.
+      - Some settings no longer exist. Paneflow ignores comfortable_density, workspace_icon, sidebar_group_by, automation.tab_auto_naming, ai_unrestricted, and ai_injection_fence. The app_icon names of 0.20.0 open the new installed icon. sidebar_show.agent_logo: false no longer hides the icons of tab rows: set sidebar_show.agent_icons to false too.
+      - One background_style key replaces Mica and the per-platform material switches. Values are themed and blended, in Settings › Interface. Without the key, a material switch that was on gives Blended and window_backdrop set to opaque or off gives Themed. Windows users on Mica get Blended. PANEFLOW_WINDOW_BACKDROP is no longer read.
+      Shortcuts
+      - An uppercase letter in paneflow.json no longer means Shift. ctrl-D was Ctrl+Shift+D and is now Ctrl+D. Write ctrl-shift-d.
+      - New default shortcuts take keys from terminal programs. Alt+PageUp, Alt+PageDown, Alt+[, and Alt+] move between panes, Ctrl+Shift+B and Ctrl+Alt+Shift+[ or ] go back and forward, and Ctrl+/ shows or hides the sidebar (Cmd+Shift+B and Cmd+/ on macOS, where Alt+[ and Alt+] are not bound). Change them in Settings › Shortcuts.
+      - Ctrl with a digit works on layouts that type digits with Shift. On AZERTY, the key now runs the Paneflow shortcut instead of reaching the program.
+      - Find in terminal swaps its keys. Enter goes to the previous match, toward older output, and Shift+Enter to the next. F3 and Shift+F3 do the same, and Tab no longer moves between matches. Regular expression search, Alt+R, and toggle_search_regex are gone.
+      - In the command palette, Ctrl+Enter and Shift+Enter record a shortcut for the selected command instead of running it.
+      - Alt+Shift+letter sends the capital letter. Programs receive ESC B where they received ESC b. On macOS this applies with option_as_meta on.
+      Scripts, agents, and the command line
+      - Any program running as you can act on any pane. In 0.20.0 a script needed PANEFLOW_IPC_SCRIPTING=1, AI free access, or your approval to type into a pane. Those gates are gone: a script or an agent can now read, type into, restart, and close any pane of any workspace. There is no setting to restore them. Another computer still needs a paired device or a listener you opened.
+      - The MCP bridge is removed. Agents use the paneflow command instead: ls, read, search, and send replace list_panes, read_pane, search_pane, and write_pane. Run paneflow integrations install claude-code to install the skill that teaches it; the same command takes codex, fx, goose, grok, and vibe. Other agents, such as Gemini CLI and OpenCode, have no skill: tell them to run paneflow api guide. The first start removes the paneflow MCP entries that Paneflow wrote. If an agent still reports a failed server, run paneflow mcp uninstall.
+      - paneflow-host is now paneflow-server. No alias is installed. paneflow host stop and paneflow serve stop fail and name paneflow server stop, which stops the server and every program in it. It asks first: in a script, pass --yes to end the programs, or --if-idle to stop only when nothing runs. The server runs from a versioned copy in ~/.paneflow/server/: update firewall or antivirus rules that name the install folder.
+      - The window no longer has its own socket. Panes do not export PANEFLOW_SOCKET_PATH. Scripts that used it must call the paneflow command or the server API, and set PANEFLOW_SERVER to choose a server. PANEFLOW_ALLOW_SOCKET_OVERRIDE has no effect. The session host no longer accepts line-delimited JSON.
+      - paneflow watch prints different events. Lines carry the server's numbered events, such as pane.created and agent.state_changed, instead of surface_changed and ai.*. An old name given to --type matches nothing, without an error.
+      - paneflow ls lists one workspace, that of the calling pane or else the active one. Pass --scope all for every workspace.
+      - paneflow read prints plain text. The <untrusted_terminal_output> block is gone. paneflow search still prints JSON, or lines of text with --human.
+      - paneflow key refuses Enter with any modifier, and Ctrl+J and Ctrl+M. Use paneflow send --submit to submit a line.
+      - paneflow up --dry-run fails on a missing folder, and its JSON replaces managed_worktree with worktree and worktree_plan.
+      - Some JSON fields and states change. API calls refuse a parameter of the wrong type instead of ignoring it. surface.split answers "split": false when it opened a new tab. pid can be null in paneflow ps --json. paneflow host status reports a full server as busy with exit code 1, and one that does not answer as unanswered. The unread field, agent.acknowledge, and paneflow sessions ack are gone.
+      - Agent status reports follow stricter rules. An OSC 7501 report past the size limits is ignored instead of cut, and typing no longer clears a done or error status. fx before 0.0.14 gets no agent row.
+      - Targets are stricter. paneflow split without a target splits the focused pane, not the first one. send and key to a pane that shows a document exit 3. session.resize is refused while another client owns the terminal, and the API now names the refusal to close a workspace with unsaved files conflict.
+      - Exit codes are more exact. On Windows, an agent started in a pane returns exit codes above 255 as they are, where 0.20.0 turned them into 1, and a program the server stops reports 0xC000013A. On Linux, paneflow --update-and-exit exits 4 instead of 1 when a release is not signed. On Linux and macOS, a closed pane's program receives SIGHUP first.
+      Environment
+      - PANEFLOW_HOME must be a full path that can be used. A relative path, or a Git Bash path such as /c/state on Windows, was ignored and your usual home opened. Paneflow now refuses to start and shows the value. PANEFLOW_HOME inside terminal.env is ignored.
+      - On Windows, panes no longer run as administrator when you start Paneflow from an administrator terminal. To keep those rights, stop the server, then run paneflow host start --elevated from an administrator terminal. Only programs with administrator rights can then use that server.
+      - Panes set BROWSER and SSH_AUTH_SOCK. Pages that a program opens go through the Paneflow window when you had set no BROWSER; set PANEFLOW_BROWSER to off under terminal.env in paneflow.json to turn this off in new terminals. SSH_AUTH_SOCK points at a socket of Paneflow that relays to your agent.
+      - On Windows, a local link that leads to a network share no longer opens. Open the share by its own path.
+      - Restored terminals use your current default shell, not the one they were started with, unless the pane names its shell.
+      - A file path with %, !, $, a backtick, or a double quote is refused when you drop or paste it into a program that is not a shell.
+      - Claude Code and Codex come back after a restart only if their hooks are installed, from Settings › Agents. A pane without them reopens as a shell.
+      - OpenCode 1 gets no update from Paneflow. Update it with its own installer, or move to OpenCode 2.
+      - Building from source needs Rust 1.100.0, pinned in rust-toolchain.toml. Packagers must run scripts/generate-crate-licenses.sh before building a package.
+      Added
+      Server and remote hosts
+      - One server holds your workspaces. paneflow-server owns the terminals, the layout, and the agents' activity. Several windows can show the same workspace, commands work with no window open, and your panes are there when you come back. A terminal shown in several windows takes the size of the one where you last typed or clicked.
+      - Work on other computers from the same window. Use Add Remote Host… in the main menu with an ssh://, ws://, wss://, or pairing address. The sidebar lists the workspaces and tabs of each host with their agents and status. Open one and its panes split, zoom, float, and resize like local ones. Paneflow connects by itself and keeps trying after a cut. The Files, Changes, and editor views stay with local workspaces.
+      - Mix computers in one tab. New terminal on… (Ctrl+Alt+Shift+T, Cmd+Alt+Shift+T on macOS) opens a terminal of a saved host beside your local panes. Its tab shows the computer's name.
+      - Pair devices with a link or a QR code. Settings › Devices or paneflow pair creates a link valid for five minutes. Both sides show a 6-digit code to compare, and you can remove a paired device at any time.
+      - Reach a server through a relay you run. paneflow-relay passes encrypted traffic between your servers and their paired devices and cannot read it. Set it with paneflow pair relay or in Settings › Devices. Tailscale works too, through the service on your computer or a node built into the server (paneflow server tailscale).
+      - Install a server on a Linux machine. paneflow server install ssh://dev@studio installs it there as a service and saves it in your list, asking before each step. paneflow-server-install.sh does the same on the machine itself, and separate paneflow-server and paneflow-relay packages exist as .deb, .rpm, and archives for x86_64 and arm64.
+      - Start the server with the machine. paneflow server install sets it up when you sign in to Windows, or as a systemd service on Linux. On Windows, --boot starts it before sign-in, when Paneflow is installed in Program Files. On Linux, starting before sign-in needs lingering; the command says so if an administrator must allow it.
+      - Forward ports and sockets. Forward port… in the command palette, or a click on a localhost link in a remote pane, opens a remote port on your computer. paneflow forward keeps a forward on the server, where it survives a restart.
+      - Remote files and pages open where you are. Click a path in a remote pane to copy the file to Downloads/Paneflow/<host> and open it. Pages that remote programs open use your browser, including the return of a sign-in page. Drop files or paste images into a remote terminal to send them.
+      - SSH questions appear in the window or in the terminal. Paneflow asks for passphrases, passwords, and unknown host keys. Choose another SSH agent, such as 1Password, in Settings › Devices.
+      - Listen on a local address for other programs. server.listen takes loopback TCP addresses and needs server.allow_anonymous; server.allowed_origins names the web origins that can connect.
+      - Paneflow stays in the notification area. The icon shows whether the server runs, and opens the window, checks for updates, or quits. Hide it in Settings › General.
+      Programs that come back
+      - Programs return to their panes after a crash, a reboot, or a server restart. A program that reports how to resume it (OSC 7577) starts again with that command: fx, Goose, Mistral Vibe, OpenCode, and Pi can do so, and Claude Code, Codex, and Antigravity do through their hooks. Grok reopens its latest conversation with --continue, and so does OpenCode when it reported no session. Each rule decides what may run; add yours under terminal.program_resume.rules, or set terminal.program_resume.mode to off. paneflow resume shows why a program did or did not come back.
+      - Other panes reopen as a shell in the folder where they were.
+      Agents
+      - Goose, Mistral Vibe, and Antigravity are recognized, with their icon, turn status, launcher, and resume. Mistral Vibe does not report its status on Windows.
+      - Grok, OpenCode, and Pi are supported on Windows.
+      - Use several accounts per agent. Add account in Settings › Agents gives Claude Code, Codex, or Grok another configuration folder, and each space can choose its own. Account emails are blurred until you click them.
+      - An activity view lists the panes that need you. The eye button of the sidebar groups terminals of every workspace under Blocked, Error, Working, and Done, with the agent's last message. Hover a tab in the sidebar to see what runs in it.
+      - Sounds, notifications, and a badge on the app icon report each state. Settings › Notifications chooses them one by one, with volume and previews.
+      - Agents can ask you a question. paneflow ask "Deploy now?" --option yes --option no shows the question in the window, under the name of the agent, and prints your answer. It waits 20 seconds, then prints pending <id> and exits 4; use --timeout to wait longer.
+      - Answer Claude Code and Codex from Paneflow. Set "agent_prompts": "paneflow" to see Claude Code's questions, and the permission requests of both, as a Paneflow prompt. Only you can answer, and an approval counts once. The default, native, changes nothing.
+      - The conductor skill covers more agents. paneflow integrations install adds it for Claude Code, Codex, fx, Goose, Grok, and Mistral Vibe, or for one project with --project.
+      Panes, tabs, and sidebar
+      - Floating panes. The float button lifts a pane over the others. Drag it by its header, or anywhere with Alt or Ctrl held, resize it from its edges, and minimize it to a small capsule (Ctrl+Alt+Shift+M).
+      - Rearrange by dragging. The layout previews the move live while you drag a pane. A drop on the center of a pane swaps the two. Tabs of a pane reorder, move to another pane, or go to a tab of the sidebar.
+      - Place tabs above, below, left, or right in Settings › Interface › Tab placement.
+      - Sidebar. Drag it from 44 px to most of the window, hide it with Ctrl+/, and drag tabs and workspaces to reorder them. Below 120 px it shows one tile per tab. Right-click for Close Other Workspaces, Copy Workspace Link, Mute Tab, and more.
+      - Undo lasts 60 seconds. Ctrl+Shift+T (Cmd+Shift+T) brings back a closed pane, tab, floating window, or workspace with its programs still running. Past that time, or once the program has ended, nothing is restored; 0.20.0 opened a new shell.
+      - Move through panes in order, or back to those you visited, across tabs and workspaces.
+      - Panes are named after their program. The header shows the title the program gives; a name you type wins. terminal.prefer_generated_titles turns this off.
+      - First run in six steps. Look, agents, your existing configuration, and access from other computers. Open it again with Open onboarding….
+      Terminal
+      - Smooth scrolling. The terminal, editor, diff, Markdown, file tree, and Settings follow a touchpad exactly, and a mouse wheel glides on Windows and Linux.
+      - Choose your shells in Settings › Shells: the default one, its arguments, and your own entries, listed in the new tab menu.
+      - Cursor and font controls. Rounded cursor, smooth movement, and nine optional effects when the cursor jumps, all off by default. Pick a font face, a weight in steps of 50, and proportional fonts.
+      - Images survive. Images drawn with the Kitty protocol stay when you reopen the window or open a second one, and programs can name an image file instead of sending it.
+      - Quick Look previews the files linked on screen, here or on a remote host. Run it from the command palette.
+      - Drag files out of a Files pane to the desktop or another app, on Windows, macOS, and Wayland.
+      - File Browser and File Viewer panes list, rename, copy, and show the files of a server. Open them with New pane… in the command palette.
+      - Idle terminals free their memory after 60 seconds while their programs keep running. They return at the next use. Set the delay with the server option --sleep-after.
+      - Programs that use the mouse receive horizontal scrolling.
+      - A terminal description of its own. paneflow terminfo install adds xterm-paneflow here or on an SSH host, on Linux and macOS, for true color and styled underlines. New terminals use it once installed; others keep xterm-256color.
+      - Backgrounds reach the edge of the pane, so a highlighted line spans its whole width.
+      Editor and diff
+      - Files open already colored, in 152 languages. Kotlin, Lua, Swift, SQL, Zig, and others without a full grammar are now colored in the editor and in the diff. In the editor, files up to 10 MB are colored, with simpler colors past 2 MB.
+      - Language servers can refine colors. Turn on Semantic highlighting in Settings › Editor. Paneflow asks once per project before it starts a server; rust-analyzer and zls are set up, and language_servers adds others.
+      Appearance
+      - 33 palettes, and a separate choice for light and dark. Settings › Themes follows the system and lets you pick one for each. light_theme and dark_theme are the keys.
+      - A new app icon, with three variants (Aurora, Eclipse, Nova), in Settings › General. The choice shows in the taskbar, in the macOS Dock while Paneflow is closed, and on Linux under Wayland.
+      - Glass, in Settings › Interface, lights the edges of panes. Tabs of the sidebar and of the activity view have their own style there, and 17 loaders are available for working tabs.
+      Scripting and command line
+      - Script Paneflow in Lua. ~/.paneflow/init.lua declares actions, shortcuts, handlers, and timers, and reloads when you save it. paneflow do script.lua runs a script, and paneflow config check finds its errors.
+      - Key sequences and key modes. paneflow.bind("ctrl-b>c", "new_tab") runs after two key presses, and a mode such as resize/left gives keys another meaning while it is active.
+      - Build your own panes. paneflow.surface_type writes one in Lua, and paneflow.plugin runs a separate program that provides some. Plugins restart after a crash and reload with the configuration.
+      - A documented API. paneflow api list, describe, and call reach every method of the server, /llms.txt describes them in text, and paneflow events follows a numbered log of changes that can be replayed.
+      - Many new commands. run, cp, ports, open, capture, move, swap, zoom, surface, session, window, client, hosts, forward, pair, keymap, whoami, terminfo, and completion for bash, zsh, fish, PowerShell, and Nushell. paneflow wait <target> now also waits for a program to end. -S <host> sends most commands to another server.
+      - Name things the same way everywhere. A target is an id, a name, the start of a name, or position:2. paneflow resolve prints what a name stands for, and an ambiguous name is refused.
+      - Work with no window. paneflow up, split, and ls build and read a layout while only the server runs. The server starts by itself when a command needs it; PANEFLOW_AUTOSTART=false prevents that.
+      - Set limits when the server starts with --max-workspaces, --max-tabs, --max-panes, and others. A workspace saved with more than 32 tabs comes back whole.
+      Changed
+      - Updates keep sessions running, starting with the next one. An idle server is replaced when you open the updated app. A server in use keeps running until you choose Update server… in Settings › General. Updates are announced in a message and a blue dot on the app icon; the title bar button is gone. On Windows, installing the MSI by hand no longer stops your terminals, except when the server runs as a Windows service.
+      - Settings are reorganized. Interface, Notifications, Devices, Shells, and Editor are new pages. Appearance is now Themes, and Keyboard Shortcuts is now Shortcuts, where you can search by name or by pressing the keys. Agents shows one card per agent, and Spaces and Workspaces are lists with one page per item.
+      - The command palette ranks commands, lists your commands entries, and lets you set a shortcut in place. The file finder, clone dialog, and prompts share its panel.
+      - Insert path opens at the cursor (Ctrl+Shift+I) and completes the word you are typing, one folder at a time. Recent paths are no longer kept.
+      - Menus have a search field when they hold five items or more. A bare letter then types in it, and Alt with the letter runs an item.
+      - Title bar, sidebar, and pane headers are redrawn. One menu button holds New Session, Open Folder…, Settings, and Help. Each pane header has maximize and close buttons, and a double-click on it maximizes the pane. Interface icons come from Lucide, and controls and links keep the arrow pointer.
+      - Usage shows plan limits only. The activity calendars and Import past activity are gone from Settings › Usage.
+      - Blended blurs the desktop on GNOME 51 and later and on KDE Plasma under Wayland, and covers the whole window on macOS.
+      - A progress chip clears after 15 seconds without an update from its program.
+      - A click in the terminal scrollbar track moves by a page. Hold Alt to jump to the position.
+      - terminal.scrollback_lines sets what the server keeps, so the history is the same after you reopen the window.
+      - Stopping the server can take up to two minutes when programs are slow to end; 0.20.0 gave up after 5 seconds. Raise the time limit of a script that stops it.
+      - Small visual changes. Messages are capsules, settings switches are green, usage bars are thinner, unchanged line counts are hidden in the sidebar, and an invitation to star Paneflow on GitHub shows at the foot of the sidebar until you dismiss it.
+      - Settings › Workspaces › Launch always opens a new workspace. To reuse an open one, right-click it and choose Run Workflow.
+      - Paneflow runs on GPUI c016f436, and on ConPTY 1.25 on Windows.
+      Removed
+      - The Agent sessions sidebar, detached pane windows, the MCP bridge, and the Plugins page of Settings.
+      - The Paneflow, Vercel, Claude, Cursor, and Tailwind themes, the 21 app icons of 0.20.0, and the workspace folder icon styles.
+      - Comfortable density, AI free access, Injection fence, automatic tab names written by an agent, and the cursor color picker. terminal.cursor_color still works in paneflow.json.
+      - Regular expression search in the terminal.
+      Fixed
+      Worktrees and Git
+      - Removing a worktree no longer loses work. The snapshot missed files that Git both tracks and ignores, changes hidden by assume-unchanged or skip-worktree, staged content, commits on a detached checkout, and, on Windows, paths over 260 characters. They are now saved and restored. Paneflow keeps the worktree and says why when it holds work it cannot save, such as a submodule or another repository with uncommitted changes.
+      - Removing a worktree on Windows no longer leaves its folder behind. A program that still uses the folder stops the removal before anything is deleted, and Paneflow tries again once it is free.
+      - Deleting a folder never goes through a mount. On Linux and macOS, removing a worktree could erase what another disk or folder mounted inside it held.
+      - Closing a workspace removes its worktrees, unless another workspace or a running program uses them. Kept worktrees stay listed in Settings › Worktrees, with their snapshots.
+      - Paneflow no longer switches a checkout under a working agent. It offers to create a worktree instead.
+      - Files rewritten while Paneflow reads Git are no longer damaged on Windows. An agent could fail to save a file larger than 32 KB, or leave the end of the old one (#124).
+      - A repository owned by another account shows the command that trusts it, instead of the last line of Git's error.
+      - A failed paneflow up no longer leaves its new branch behind, and restoring a worktree keeps its branch when Git is slow to answer.
+      - Canceling a clone whose name ends in a dot or a space now works on Windows.
+      Terminals and sessions
+      - A pane that has scrolled gives each line once. paneflow read, search, and the text kept after a program ends repeated the history.
+      - Long pasted text arrives whole on macOS. Past 1,024 bytes, a busy shell could receive lines repeated, cut, or lost.
+      - Fast typing is no longer refused after 64 keys waiting for a slow program.
+      - History full of links is kept whole when a window opens on it.
+      - Option+B no longer types a character as well when option_as_meta is on, on macOS.
+      - Selecting text stays in its pane. A drag also selected text in panes clicked before, and a cleared selection could come back.
+      - Programs are recognized when they start silently, replace the shell with exec, or run through sudo or npx. Background jobs left by a closed shell still count for their pane.
+      - Paneflow never ends an unrelated program whose process number was reused.
+      - A pane no longer freezes when its window falls behind a program that prints a lot, and closing several panes stops their programs at the same time instead of one after the other.
+      - Layouts restored from a script run the commands and prompts of their panes.
+      - A refused step fails alone in paneflow flow run, with its reason, instead of ending the flow. Agent teams can press Enter and named keys in a teammate's pane.
+      - A PATH folder named like a program is no longer taken for it on Windows.
+      - Panes saved with more than eight tabs come back whole.
+      - Stopping the server no longer hangs on a session that had already ended, on a stopped Windows pipe, or while a workspace closes.
+      - Clicked paths find files created a moment ago.
+      - On Windows, text printed after an image lands below it.
+      - A slow disk or a full server is reported as such instead of as a failed terminal or a missing server.
+      Window and editor
+      - Very long colored lines no longer freeze the editor and the diff on Windows.
+      - Find in a rendered Markdown file scrolls to each match.
+      - Editor banners wrap in a narrow dock, and their buttons stay visible.
+      - The next waiting agent is shown even when it is in another tab.
+      - Dropping a tab on a full pane says why it is refused.
+      - The pane header icons stay clear of the window controls while the Changes dock opens or closes.
+      - commands entries that run a shell command appear in the command palette.
+      - The App icon setting works on Wayland, and GNOME shows the change at once.
+      Agents, notifications, and usage
+      - macOS notifications arrive. The first one could open a "Choose Application" dialog that froze the window.
+      - A pane reports only for its own agent. A program in a pane could change the agent shown on another one.
+      - Codex no longer shows its weekly limit twice.
+      - paneflow send --submit confirms a turn that ends quickly, and paneflow ps names the process of an agent started again.
+      - Two windows show one notification, not two.
+      - A plan account shared by several spaces is named after all of them.
+      Accessibility
+      - The window is usable with a screen reader in many more places. Settings pages, menus, the command palette, the New pane palette, dialogs, the file tree, tab lists, diff headers, and editor banners now have roles and names, and controls answer even when scrolled out of view. The sidebar and terminals no longer leave the accessibility tree, a known issue of 0.20.0. Shift+F10 opens the menu of a sidebar row.
+      Updates and packages
+      - An update that fails says why, and a slow server can no longer hold a download past its limit.
+      - Packages carry the license texts of every linked Rust crate, and the AppImage its own license.
+      Security
+      - D-Bus messages with unknown fields no longer end the connection on Linux: zbus 5.19.3 fixes RUSTSEC-2026-0724.
+      - url is updated to 2.5.9 for RUSTSEC-2026-0592, and serde_json to 1.0.157 for RUSTSEC-2026-0649. We did not establish whether Paneflow was exposed to either.
+      - On Windows, opening a path on your computer never follows a link to a network share, so it cannot contact that share.
+      Install and validation
+      Download the signed artifacts from this release or use the installation instructions.
+      Every primary artifact carries a .sha256 sidecar and a minisign .minisig; each AppImage also ships an .AppImage.zsync for delta updates. 77 assets in total.
+      Pipeline: run 53203993998.
+      What passed on the release commit 731d5247:
+      - Tests: the whole run_tests workflow (run 53196643490), with the test suites on Linux x86_64, Linux aarch64, macOS aarch64, and Windows x86_64, cargo fmt --check, cargo clippy -D warnings, and the cargo-deny audit
+      - Build: x86_64-unknown-linux-gnu and aarch64-unknown-linux-gnu (AppStream validation, Lintian, signed .deb and .rpm), aarch64-apple-darwin (signed and notarized), x86_64-pc-windows-msvc (Authenticode-signed binaries and MSI)
+      - Install and update tests, on a dry run of the same commit (run 53196646477): the app on Debian 12, Ubuntu 22.04, Fedora 40, openSUSE Tumbleweed, and Arch Linux; the server and the relay on Debian 12, Ubuntu 22.04, and Fedora 40; the automatic update on Linux x86_64; the Windows MSI update over a running host
+      Known issue, found by the Windows install test of that dry run: if you update from 0.17.6 or older and later uninstall Paneflow, a few unused programs of retired agents stay in the bin folder of the install folder. You can delete them by hand.
+      Downloads of the app grow by 84 to 127 %. They now carry the whole paneflow-server, where 0.20.0 carried a much smaller session host, and a built-in Tailscale node:
+
+      | Artifact                                   | 0.20.0  | 0.21.0  |
+      | ------------------------------------------ | ------- | ------- |
+      | paneflow-0.21.0-x86_64.AppImage            | 40.3 MB | 78.6 MB |
+      | paneflow-0.21.0-x86_64.deb                 | 24.6 MB | 54.7 MB |
+      | paneflow-0.21.0-x86_64.rpm                 | 25.3 MB | 57.4 MB |
+      | paneflow-0.21.0-x86_64.tar.gz              | 42.3 MB | 84.2 MB |
+      | paneflow-0.21.0-aarch64.AppImage           | 38.9 MB | 74.5 MB |
+      | paneflow-0.21.0-aarch64.deb                | 22.3 MB | 48.6 MB |
+      | paneflow-0.21.0-aarch64.rpm                | 24.2 MB | 54.4 MB |
+      | paneflow-0.21.0-aarch64.tar.gz             | 40.9 MB | 79.9 MB |
+      | paneflow-0.21.0-aarch64-apple-darwin.dmg   | 42.4 MB | 78.0 MB |
+      | paneflow-0.21.0-x86_64-pc-windows-msvc.msi | 37.9 MB | 80.9 MB |
+
+      Full Changelog: https://github.com/arthjean/paneflow/compare/v0.20.0...v0.21.0
+  ReleaseTime: 2027-01-01T22:22:31.0000000Z
